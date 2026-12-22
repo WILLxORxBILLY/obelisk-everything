@@ -1,0 +1,18 @@
+model PersistentHistory { case [empty, aabbcc, aa, acbacbacbcc, abcabcabccc] }
+read rivalEndpoint = [0,0,1,0,0]
+read quaternionEndpoint = [0,1,1,2,3]
+read immediateRepeat = [0,0,1,0,0]
+read quaternionSign = [0,1,1,0,1]
+refute covers(rivalEndpoint, quaternionSign)
+refute covers(quaternionEndpoint, immediateRepeat)
+prove covers([rivalEndpoint,quaternionEndpoint], immediateRepeat)
+prove covers([rivalEndpoint,quaternionEndpoint], quaternionSign)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,0,1]
+prove covers([rivalEndpoint,extraBit0],quaternionSign)
+prove covers([rivalEndpoint,quaternionSign],extraBit0)
+refute covers(rivalEndpoint,quaternionSign)
+read allCases = [1,1,1,1,1]
+decoder0 = derive([rivalEndpoint,extraBit0],quaternionSign)
+read prediction0 = other(extraBit0, change(rivalEndpoint, other(other(allCases, extraBit0), extraBit0)))
+prove force(allCases,1,other(prediction0,quaternionSign),0)

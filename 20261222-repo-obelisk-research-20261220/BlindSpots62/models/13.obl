@@ -1,0 +1,21 @@
+# Same central edge, two available noncentral directions on each side.
+model SignedFourLetterReturn { case [bothFirst,leftFirstRightSecond,leftSecondRightFirst,bothSecond] }
+read centralEdge = [1,1,1,1]
+read leftArmDirection = [0,0,1,1]
+read rightArmDirection = [0,1,0,1]
+read negativeReturn = [0,1,1,0]
+read anticommutesAcrossArms = other(leftArmDirection,rightArmDirection)
+refute covers(centralEdge,negativeReturn)
+refute covers([centralEdge,leftArmDirection],negativeReturn)
+refute covers([centralEdge,rightArmDirection],negativeReturn)
+prove covers([centralEdge,anticommutesAcrossArms],negativeReturn)
+prove covers(negativeReturn,anticommutesAcrossArms)
+read sharedLabel = [0,1,1,0]
+prove covers([centralEdge,sharedLabel],negativeReturn)
+prove covers([centralEdge,leftArmDirection,sharedLabel],negativeReturn)
+prove covers([centralEdge,rightArmDirection,sharedLabel],negativeReturn)
+prove covers([centralEdge,leftArmDirection,rightArmDirection],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([centralEdge,leftArmDirection,rightArmDirection,acquired],[negativeReturn])
+prove covers([centralEdge,leftArmDirection,rightArmDirection,negativeReturn],acquired)
+prove covers([centralEdge,leftArmDirection,rightArmDirection,acquired],sharedLabel)

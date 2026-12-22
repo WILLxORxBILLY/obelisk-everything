@@ -1,0 +1,33 @@
+model PooledAnswerOwnership { case [unknown,zeroByAlice,zeroByBob,zeroByBoth,oneByAlice,oneByBob,oneByBoth] }
+
+read aliceKnows = [0,1,0,1,1,0,1]
+read bobKnows = [0,0,1,1,0,1,1]
+read aliceOne = [0,0,0,0,1,0,1]
+read bobOne = [0,0,0,0,0,1,1]
+
+read sharedKnowledge = change(aliceKnows,bobKnows)
+read exclusiveKnowledge = other(aliceKnows,bobKnows)
+read pooledKnown = other(sharedKnowledge,exclusiveKnowledge)
+read sharedOne = change(aliceOne,bobOne)
+read exclusiveOne = other(aliceOne,bobOne)
+read pooledOne = other(sharedOne,exclusiveOne)
+read recoveredAliceOne = change(pooledOne,aliceKnows)
+read recoveredBobOne = change(pooledOne,bobKnows)
+
+refute covers([pooledKnown,pooledOne],aliceKnows)
+refute covers([pooledKnown,pooledOne],bobKnows)
+refute covers([pooledKnown,pooledOne,aliceKnows],bobKnows)
+refute covers([pooledKnown,pooledOne,bobKnows],aliceKnows)
+prove covers([pooledKnown,pooledOne,aliceKnows,bobKnows],[aliceKnows,aliceOne,bobKnows,bobOne])
+prove covers(recoveredAliceOne,aliceOne)
+prove covers(recoveredBobOne,bobOne)
+read sharedLabel = [0,0,1,2,0,1,2]
+prove covers([pooledKnown,pooledOne,sharedLabel],aliceKnows)
+prove covers([pooledKnown,pooledOne,sharedLabel],bobKnows)
+prove covers([pooledKnown,pooledOne,aliceKnows,sharedLabel],bobKnows)
+prove covers([pooledKnown,pooledOne,bobKnows,sharedLabel],aliceKnows)
+prove covers([aliceKnows,bobKnows,pooledKnown,pooledOne],sharedLabel)
+read acquired = [0,0,0,0,0,0,0]
+prove covers([aliceKnows,bobKnows,pooledKnown,pooledOne,acquired],[aliceKnows,bobKnows])
+prove covers([aliceKnows,bobKnows,pooledKnown,pooledOne,aliceKnows,bobKnows],acquired)
+prove covers([aliceKnows,bobKnows,pooledKnown,pooledOne,acquired],sharedLabel)

@@ -1,0 +1,18 @@
+model SwitchingDiagnostic { case [firstRepeat,secondRepeat,firstSwitch,secondSwitch] }
+read implementation = [1,0,1,0]
+read alternating = [0,0,1,1]
+read repeatRecord = [1,1,1,1]
+read lostSignal = change(implementation,alternating)
+refute covers(repeatRecord,lostSignal)
+refute covers(implementation,lostSignal)
+refute covers(alternating,lostSignal)
+prove covers([implementation,alternating],lostSignal)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,0]
+prove covers([repeatRecord,extraBit0],lostSignal)
+prove covers([repeatRecord,lostSignal],extraBit0)
+refute covers(repeatRecord,lostSignal)
+read allCases = [1,1,1,1]
+decoder0 = derive([repeatRecord,extraBit0],lostSignal)
+read prediction0 = other(other(allCases,allCases), change(repeatRecord, other(extraBit0, other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,lostSignal),0)

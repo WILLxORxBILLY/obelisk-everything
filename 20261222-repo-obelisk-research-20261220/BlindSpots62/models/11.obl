@@ -1,0 +1,38 @@
+model BoundaryFutures {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+
+z = other(A,A)
+a = other(A,z)
+b = other(B,z)
+c = turn(b,a)
+case inputs = [z,a,b,c]
+
+# The present complement fibre splits under a native turn.
+read complementView = compare(c,inputs)
+refute reuse(inputs,complementView,[turn(A)])
+prove compile(inputs,complementView,[turn(A)],4)
+
+# E retracts the zero profile to a, then actor b takes both to c.
+ez = other(turn(z,a),other(turn(a,z),z))
+ea = other(turn(a,a),other(turn(a,a),a))
+eb = other(turn(b,a),other(turn(a,b),b))
+ec = other(turn(c,a),other(turn(a,c),c))
+case merged = [turn(b,ez),turn(b,ea),turn(b,eb),turn(b,ec)]
+read inputA = compare(a,inputs)
+read inputB = compare(b,inputs)
+read nextA = compare(a,merged)
+read nextB = compare(b,merged)
+read hadActivePast = other(other(inputA,inputB),change(inputA,inputB))
+
+refute covers([nextA,nextB],hadActivePast)
+prove covers([nextA,nextB,hadActivePast],inputA)
+prove covers([nextA,nextB,hadActivePast],inputB)
+read sharedLabel = [0,1,0,0]
+prove covers([nextA,nextB,sharedLabel],hadActivePast)
+refute covers([nextA,nextB],sharedLabel)
+read acquired = [0,1,0,0]
+prove covers([nextA,nextB,acquired],[hadActivePast])
+prove covers([nextA,nextB,hadActivePast],acquired)
+prove covers([nextA,nextB,acquired],sharedLabel)

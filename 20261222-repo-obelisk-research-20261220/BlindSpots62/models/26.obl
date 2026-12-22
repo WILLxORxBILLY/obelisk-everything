@@ -1,0 +1,26 @@
+model LiteralProfileFibre {
+  case [answer7,answer23,answer39,answer55,answer71,answer87,answer103,answer119,answer135,answer151,answer167,answer183,answer199,answer215,answer231,answer247]
+}
+read literalProfile = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read intrinsicAnswer = [7,23,39,55,71,87,103,119,135,151,167,183,199,215,231,247]
+read translation16 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read translation32 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read translation64 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read translation128 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+refute covers(literalProfile,intrinsicAnswer)
+refute covers([literalProfile,translation32,translation64,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation64,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation32,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation32,translation64],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,translation128],intrinsicAnswer)
+read sharedLabel = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers([literalProfile,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation64,translation128,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation64,translation128,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation128,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation128,translation16,translation32,translation64],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove covers([literalProfile,translation128,translation16,translation32,translation64,acquired],[intrinsicAnswer])
+prove covers([literalProfile,translation128,translation16,translation32,translation64,intrinsicAnswer],acquired)
+prove covers([literalProfile,translation128,translation16,translation32,translation64,acquired],sharedLabel)

@@ -1,0 +1,33 @@
+# Exact-support witness profiles from the six-switch C76 controller.
+model C76BoundarySupport { case [enabled,uncalibratedNine,hidden,unwiredSix,blockedSix,unwiredNine,blockedNine,uncalibratedSix] }
+read visible = [1,1,0,1,1,1,1,1]
+read wireSix = [1,1,1,0,1,1,1,1]
+read allowSix = [1,1,1,1,0,1,1,1]
+read wireNine = [1,1,1,1,1,0,1,1]
+read allowNine = [1,1,1,1,1,1,0,1]
+read exactNine = [1,0,1,1,1,1,1,1]
+read front = change(visible,change(wireSix,allowSix))
+read route = change(front,change(wireNine,allowNine))
+read safe = change(route,exactNine)
+read leak = other(route,safe)
+read support = [visible,route,leak]
+read verdicts = [visible,safe]
+# For instance, the uncalibrated L9 case reaches the last hit in both worlds.
+read expectedLeak = [0,1,0,0,0,0,0,0]
+read one = [1,1,1,1,1,1,1,1]
+read leakError = other(leak,expectedLeak)
+prove force(one,1,leakError,0)
+prove covers(support,verdicts)
+refute covers(verdicts,support)
+# Repair P6 on a fresh copy. BlockedSix and unwiredSix previously collided.
+read repairedSafe = change(change(visible,wireSix),change(wireNine,change(allowNine,exactNine)))
+refute covers(support,repairedSafe)
+prove covers([visible,wireSix,wireNine,allowNine,exactNine],repairedSafe)
+read sharedLabel = [0,0,0,2,1,2,2,0]
+prove covers([visible,safe,sharedLabel],support)
+prove covers([visible,route,leak,sharedLabel],repairedSafe)
+refute covers([leak,route,safe,visible],sharedLabel)
+read acquired = [0,0,0,0,1,0,0,0]
+prove covers([leak,route,safe,visible,acquired],[leak,repairedSafe,route,visible])
+prove covers([leak,route,safe,visible,leak,repairedSafe,route,visible],acquired)
+prove covers([leak,route,safe,visible,acquired],sharedLabel)

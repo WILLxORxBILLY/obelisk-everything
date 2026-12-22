@@ -1,0 +1,21 @@
+model ComplementContinuation { case [support12,support34,support13,support24] }
+read probe12 = [0,0,1,1]
+read probe13 = [1,1,0,0]
+read probe23 = other(probe12,probe13)
+read probe15 = [1,0,1,0]
+read localAndBoundaryReply = change(probe12,probe15)
+prove covers(probe12,probe13)
+prove covers(probe12,probe23)
+refute covers(probe12,probe15)
+refute covers(probe12,localAndBoundaryReply)
+refute covers(probe15,localAndBoundaryReply)
+prove covers([probe12,probe15],localAndBoundaryReply)
+read sharedLabel = [0,1,1,0]
+prove covers([probe12,sharedLabel],probe15)
+prove covers([probe12,sharedLabel],localAndBoundaryReply)
+prove covers([probe15,sharedLabel],localAndBoundaryReply)
+prove covers([probe12,probe15],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([probe12,probe15,acquired],[localAndBoundaryReply,probe15])
+prove covers([probe12,probe15,localAndBoundaryReply,probe15],acquired)
+prove covers([probe12,probe15,acquired],sharedLabel)

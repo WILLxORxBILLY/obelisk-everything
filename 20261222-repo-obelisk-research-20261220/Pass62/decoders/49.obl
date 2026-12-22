@@ -1,0 +1,35 @@
+model Anticipation { case [quiet,rightOnly,leftOnly,paired] }
+read leftArrival = [0,0,1,1]
+read rightArrival = [0,1,0,1]
+read rightGate = [48,441,41,441]
+read widthThree = [33,50,19,51]
+read lossWithinTwo = change(leftArrival,rightArrival)
+read widerDifference = other(leftArrival,rightArrival)
+read sustainingLeft = other(leftArrival,widerDifference)
+read sustainingRight = other(rightArrival,widerDifference)
+refute covers(rightGate,lossWithinTwo)
+refute covers(widerDifference,lossWithinTwo)
+prove covers([rightGate,widerDifference],lossWithinTwo)
+refute covers(rightGate,sustainingRight)
+prove covers(widthThree,sustainingLeft)
+prove covers(widthThree,sustainingRight)
+prove covers(rightArrival,sustainingLeft)
+prove covers(leftArrival,sustainingRight)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([rightGate,extraBit0],lossWithinTwo)
+prove covers([rightGate,lossWithinTwo],extraBit0)
+refute covers(rightGate,lossWithinTwo)
+read entryReading0b0 = [0,1,1,1]
+read entryReading0b1 = [0,0,0,0]
+read entryReading0b2 = [0,0,0,0]
+read entryReading0b3 = [0,1,1,1]
+read entryReading0b4 = [1,1,0,1]
+read entryReading0b5 = [1,1,1,1]
+read entryReading0b6 = [0,0,0,0]
+read entryReading0b7 = [0,1,0,1]
+read entryReading0b8 = [0,1,0,1]
+read allCases = [1,1,1,1]
+decoder0 = derive([entryReading0b0,entryReading0b1,entryReading0b2,entryReading0b3,entryReading0b4,entryReading0b5,entryReading0b6,entryReading0b7,entryReading0b8,extraBit0],lossWithinTwo)
+read prediction0 = other(other(allCases,allCases), change(entryReading0b0, other(other(other(other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b2, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases))))))), change(entryReading0b1, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b2, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))))))))), other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,lossWithinTwo),0)

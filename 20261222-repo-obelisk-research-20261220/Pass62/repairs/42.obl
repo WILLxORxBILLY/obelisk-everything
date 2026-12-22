@@ -1,0 +1,17 @@
+model EncounterClosure { case [idle, p, q, pq, pqpq, centralP, centralQ, centralPQ] }
+read leftDistinct = [0,1,1,1,0,1,1,1]
+read rightDistinct = [1,1,1,0,1,1,1,0]
+read outerDistinct = [1,1,0,1,1,1,0,1]
+read returnedToSeed = [1,0,0,0,0,0,0,0]
+read one = [1,1,1,1,1,1,1,1]
+read seedPattern = other(one,leftDistinct)
+read oppositeOrigin = other(seedPattern,returnedToSeed)
+refute covers([leftDistinct,rightDistinct,outerDistinct],returnedToSeed)
+refute covers(leftDistinct,oppositeOrigin)
+refute covers(returnedToSeed,oppositeOrigin)
+prove covers([leftDistinct,returnedToSeed],oppositeOrigin)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,1,0,0,0]
+prove covers([leftDistinct,rightDistinct,outerDistinct,extraBit0],returnedToSeed)
+prove covers([leftDistinct,rightDistinct,outerDistinct,returnedToSeed],extraBit0)
+refute covers([leftDistinct,rightDistinct,outerDistinct],returnedToSeed)

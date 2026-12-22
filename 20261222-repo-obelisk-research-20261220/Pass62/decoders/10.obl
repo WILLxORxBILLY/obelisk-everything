@@ -1,0 +1,40 @@
+# Exact-support witness profiles from the six-switch C76 controller.
+model C76BoundarySupport { case [enabled,uncalibratedNine,hidden,unwiredSix,blockedSix,unwiredNine,blockedNine,uncalibratedSix] }
+read visible = [1,1,0,1,1,1,1,1]
+read wireSix = [1,1,1,0,1,1,1,1]
+read allowSix = [1,1,1,1,0,1,1,1]
+read wireNine = [1,1,1,1,1,0,1,1]
+read allowNine = [1,1,1,1,1,1,0,1]
+read exactNine = [1,0,1,1,1,1,1,1]
+read front = change(visible,change(wireSix,allowSix))
+read route = change(front,change(wireNine,allowNine))
+read safe = change(route,exactNine)
+read leak = other(route,safe)
+read support = [visible,route,leak]
+read verdicts = [visible,safe]
+# For instance, the uncalibrated L9 case reaches the last hit in both worlds.
+read expectedLeak = [0,1,0,0,0,0,0,0]
+read one = [1,1,1,1,1,1,1,1]
+read leakError = other(leak,expectedLeak)
+prove force(one,1,leakError,0)
+prove covers(support,verdicts)
+refute covers(verdicts,support)
+# Repair P6 on a fresh copy. BlockedSix and unwiredSix previously collided.
+read repairedSafe = change(change(visible,wireSix),change(wireNine,change(allowNine,exactNine)))
+refute covers(support,repairedSafe)
+prove covers([visible,wireSix,wireNine,allowNine,exactNine],repairedSafe)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1,1,1,1,0]
+prove covers([visible,safe,extraBit0],[visible,route,leak])
+prove covers([visible,safe,visible,route,leak],extraBit0)
+refute covers([visible,safe],[visible,route,leak])
+read allCases = [1,1,1,1,1,1,1,1]
+decoder0 = derive([visible,safe,extraBit0],visible)
+decoder1 = derive([visible,safe,extraBit0],route)
+decoder2 = derive([visible,safe,extraBit0],leak)
+read prediction0 = other(other(allCases,allCases), change(visible, other(other(allCases, change(safe, other(other(allCases, extraBit0), allCases))), other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,visible),0)
+read prediction1 = other(other(allCases,allCases), change(visible, other(other(allCases, extraBit0), other(allCases,allCases))))
+prove force(allCases,1,other(prediction1,route),0)
+read prediction2 = other(other(allCases,allCases), change(visible, other(other(other(allCases, extraBit0), change(safe, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))
+prove force(allCases,1,other(prediction2,leak),0)

@@ -1,0 +1,16 @@
+model ExchangeOrbitMemory { case [forward,reverse,mixture] }
+read presentNinths = [6,6,6]
+read nextNinths = [1,9,5]
+read nextAboveHalf = [0,1,1]
+read nextAboveThreeQuarters = [0,1,0]
+refute covers(presentNinths,nextNinths)
+refute covers([presentNinths,nextAboveHalf],nextNinths)
+refute covers([presentNinths,nextAboveThreeQuarters],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters],nextNinths)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0]
+read extraBit1 = [0,0,1]
+prove covers([presentNinths,extraBit0,extraBit1],nextNinths)
+prove covers([presentNinths,nextNinths],[extraBit0,extraBit1])
+refute covers([presentNinths,extraBit1],nextNinths)
+refute covers([presentNinths,extraBit0],nextNinths)

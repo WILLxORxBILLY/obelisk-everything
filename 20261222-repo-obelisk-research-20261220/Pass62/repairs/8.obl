@@ -1,0 +1,24 @@
+model GeneratedAdmission {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+Child = produce(A,B)
+Zero = other(A,A)
+# Open and frame-restricted laws on the parent and the generated child.
+case proposed = [B,B,Child,Child]
+case laws = [Zero,A,Zero,A]
+read restricted = compare(B,laws)
+read contact = compare(A,proposed)
+read otherParent = compare(B,proposed)
+read frameParity = other(contact,otherParent)
+# The frame-restricted law can veto only when frameParity is zero.
+read dissent = change(restricted,other(contact,frameParity))
+read admitted = other(contact,dissent)
+refute covers([contact,otherParent],admitted)
+refute covers(restricted,admitted)
+prove covers([contact,otherParent,restricted],admitted)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([contact,otherParent,extraBit0],admitted)
+prove covers([contact,otherParent,admitted],extraBit0)
+refute covers([contact,otherParent],admitted)

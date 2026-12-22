@@ -1,0 +1,30 @@
+model FourMarkPolarization {
+  case [nativeZero,nativeX,nativeZ,nativeXZ,shiftXZero,shiftXX,shiftXZ,shiftXXZ,shiftZZero,shiftZX,shiftZZ,shiftZXZ,ghzZero,ghzX,ghzZ,ghzXZ]
+}
+read x = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read z = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read linearX = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read linearZ = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read nativeExchange = change(x,z)
+read refinementCorrection = other(change(linearX,x),change(linearZ,z))
+read rawSign = other(nativeExchange,refinementCorrection)
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read shiftedX = other(x,one)
+read shiftedZ = other(z,one)
+read steppedX = other(change(shiftedX,z),other(change(linearX,shiftedX),change(linearZ,z)))
+read steppedZ = other(change(x,shiftedZ),other(change(linearX,x),change(linearZ,shiftedZ)))
+read crossX = other(other(rawSign,steppedX),linearX)
+read crossZ = other(other(rawSign,steppedZ),linearZ)
+refute covers(crossX,nativeExchange)
+refute covers([crossX,crossZ],rawSign)
+prove covers([crossX,crossZ],nativeExchange)
+prove covers([crossX,crossZ,linearX,linearZ],rawSign)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+prove covers([crossX,extraBit0],nativeExchange)
+prove covers([crossX,nativeExchange],extraBit0)
+refute covers(crossX,nativeExchange)
+read allCases = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+decoder0 = derive([crossX,extraBit0],nativeExchange)
+read prediction0 = other(other(allCases,allCases), change(crossX, other(extraBit0, other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,nativeExchange),0)

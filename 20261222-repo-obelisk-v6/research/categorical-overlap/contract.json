@@ -1,0 +1,14 @@
+{
+  "claim_id": "categorical-overlap-dec11",
+  "mathematics": {
+    "assertion_tested": "Check the faithful four-cycle counterexample, local residue blocks, certified graph components and supports, six-strand representation and ten lifting steps. Certify nonvanishing for all six-strand signed words of length at most 18 using two residue evaluations and a projective meet-in-the-middle search.",
+    "coefficient_domain": "Z[z]/(1+z+z^2+z^3+z^4), F5, F27581 and exact integers and rationals",
+    "conventions": "Left paths where 0 is vacuum. Divide path amplitudes by sqrt(1/phi) for each intermediate zero. Positive generator ratio -z^-1. Row to column shuffle acts in chronological order 3,2,4.",
+    "inputs": ["four edges carrying 1 plus chi in Z3", "four and six Fibonacci strands", "all active counts w from 2 to L", "signed generators 1 through 5 and their inverses"],
+    "bounds": {"L_min": 2, "L_max": 12, "correction_digits": 10, "prefix_length": 10, "suffix_length": 8},
+    "non_claims": ["No decision for all braid lengths", "Finite graph checks do not establish the general categorical theorem"]
+  },
+  "execution_artifacts": ["check.py", "fibonacci_three_search.cpp"],
+  "software": [{"name": "Python", "version": "3.12.16"}, {"name": "Apple clang", "version": "21.0.0 (clang-2100.1.1.101)"}],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

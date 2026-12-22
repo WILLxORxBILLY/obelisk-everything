@@ -1,0 +1,38 @@
+model FirstTurn { case [waitBoth, turnOnlyA, turnOnlyB, turnBoth] }
+
+# The exchanged preparations have odd profile B and odd profile A respectively.
+# In either preparation waiting leaves fusion A+B. Turning leaves A for odd B
+# and B for odd A. These are the two comparisons of each resulting fusion.
+read firstWithA = [1,1,0,0]
+read firstWithB = [1,1,1,1]
+read secondWithA = [1,1,1,1]
+read secondWithB = [1,0,1,0]
+read unit = [1,1,1,1]
+read equalAtA = other(unit,other(firstWithA,secondWithA))
+read equalAtB = other(unit,other(firstWithB,secondWithB))
+read collision = change(equalAtA,equalAtB)
+
+read turnForOddB = [0,0,1,1]
+read turnForOddA = [0,1,0,1]
+read asymmetric = other(turnForOddB,turnForOddA)
+read bothTurn = change(turnForOddB,turnForOddA)
+read recovery = other(unit,collision)
+read policyDisagrees = other(recovery,bothTurn)
+
+refute covers(turnForOddB,recovery)
+refute covers(turnForOddA,recovery)
+refute covers(asymmetric,recovery)
+refute covers(bothTurn,recovery)
+prove covers([turnForOddB,turnForOddA],recovery)
+prove force(asymmetric,0,policyDisagrees,0)
+prove force(asymmetric,1,recovery,1)
+read sharedLabel = [0,1,1,1]
+prove covers([turnForOddB,sharedLabel],recovery)
+prove covers([turnForOddA,sharedLabel],recovery)
+prove covers([asymmetric,sharedLabel],recovery)
+prove covers([bothTurn,sharedLabel],recovery)
+prove covers([asymmetric,bothTurn,turnForOddA,turnForOddB],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([asymmetric,bothTurn,turnForOddA,turnForOddB,acquired],[recovery])
+prove covers([asymmetric,bothTurn,turnForOddA,turnForOddB,recovery],acquired)
+prove covers([asymmetric,bothTurn,turnForOddA,turnForOddB,acquired],sharedLabel)

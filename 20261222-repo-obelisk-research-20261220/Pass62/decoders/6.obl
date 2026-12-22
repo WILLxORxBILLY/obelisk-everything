@@ -1,0 +1,23 @@
+model PortIncidenceFutures { case [pZeroQZero,pZeroQOne,pZeroQTwo,pOneQZero,pOneQOne,pTwoQZero] }
+read incidenceNow = [1,1,1,0,0,0]
+read incidenceAfterOne = [0,0,0,1,1,0]
+read incidenceAfterTwo = [1,0,0,0,0,1]
+read incidenceAfterThree = [0,1,0,0,0,0]
+read incidenceAfterFour = [0,0,1,1,0,0]
+read oneThenZero = [0,0,0,1,0,0]
+read oneThenOne = [0,0,0,0,1,0]
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],incidenceAfterFour)
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],oneThenZero)
+read firstHitOneSecondHitFour = change(incidenceAfterOne,incidenceAfterFour)
+read firstHitOneNoHitFour = change(incidenceAfterOne,other(incidenceAfterOne,incidenceAfterFour))
+prove covers(firstHitOneSecondHitFour,oneThenZero)
+prove covers(firstHitOneNoHitFour,oneThenOne)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,1,0]
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,extraBit0],incidenceAfterFour)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,incidenceAfterFour],extraBit0)
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],incidenceAfterFour)
+read allCases = [1,1,1,1,1,1]
+decoder0 = derive([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,extraBit0],incidenceAfterFour)
+read prediction0 = other(other(other(allCases,allCases), change(incidenceAfterOne, other(other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))), change(incidenceNow, other(other(other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(incidenceAfterOne, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), other(other(allCases,allCases), change(incidenceAfterOne, other(other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))))))
+prove force(allCases,1,other(prediction0,incidenceAfterFour),0)

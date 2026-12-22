@@ -1,0 +1,24 @@
+model RepeatedObservation {
+  case [onceFalse,onceTrue,twiceFalse,twiceTrue]
+}
+read firstEvidence = [0,1,0,1]
+read duplicateEvidence = [0,1,0,1]
+read compatibility = change(firstEvidence,duplicateEvidence)
+read repeatedOccurrence = [0,0,1,1]
+prove covers(firstEvidence,compatibility)
+prove covers(compatibility,firstEvidence)
+refute covers(compatibility,repeatedOccurrence)
+refute covers(repeatedOccurrence,compatibility)
+read jointContrast = other(compatibility,repeatedOccurrence)
+refute covers(compatibility,jointContrast)
+refute covers(repeatedOccurrence,jointContrast)
+prove covers([compatibility,repeatedOccurrence],jointContrast)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,1]
+prove covers([compatibility,extraBit0],repeatedOccurrence)
+prove covers([compatibility,repeatedOccurrence],extraBit0)
+refute covers(compatibility,repeatedOccurrence)
+read allCases = [1,1,1,1]
+decoder0 = derive([compatibility,extraBit0],repeatedOccurrence)
+read prediction0 = extraBit0
+prove force(allCases,1,other(prediction0,repeatedOccurrence),0)

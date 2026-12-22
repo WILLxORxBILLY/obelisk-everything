@@ -1,0 +1,15 @@
+model ArchiveOccurrence { case [firstUser,firstComment,secondComment,middleFinal,lastFinal] }
+read entry = [1,1,1,69,133]
+read role = [0,1,1,2,2]
+read segment = [0,0,0,0,0]
+read roleOrdinal = [1,1,2,1,1]
+read physicalLine = [15,16,109,14498,29623]
+refute covers(entry,role)
+refute covers([entry,role,segment],physicalLine)
+prove covers([entry,role,roleOrdinal],physicalLine)
+prove covers([segment,physicalLine],entry)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,1,0,0]
+prove covers([entry,extraBit0],role)
+prove covers([entry,role],extraBit0)
+refute covers(entry,role)

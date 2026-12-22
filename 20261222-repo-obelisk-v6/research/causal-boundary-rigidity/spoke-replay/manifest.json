@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "claim_id": "CBR-single-spoke",
+  "repository": {
+    "commit": "efe23882fd388237c2504764c123411fb7240ed3",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-B",
+    "research/causal-boundary-rigidity/verify_spoke.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Reconstruct symplectic planes via orthogonality, check the forced spoke maps, cubic family samples, seed ranks, qutrit Kraus products and hybrid phase sums.",
+    "coefficient_domain": "F2, integers, cyclotomic sums by exact exponents",
+    "conventions": "The first three coordinates are X and the last three are Z. Vertex 0 and vertex 5 bound the exceptional edge.",
+    "inputs": [
+      "Petersen graph in the labeling of rigidity.md",
+      "Three-layer module construction of capacity.md",
+      "Eight qutrit Weyl labels and five hybrid labels"
+    ],
+    "bounds": {
+      "planes": 336,
+      "root_normalized_choices": 20,
+      "graph_samples": [
+        3,
+        4,
+        5,
+        7,
+        11
+      ],
+      "labels": 8,
+      "hybrid_labels": 5
+    },
+    "non_claims": [
+      "No simulation of general CPTP circuits. General claims use the mathematical reductions in the accompanying proofs."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-11T22:25:34.422251+00:00",
+    "runtime_seconds": 0.07417,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 60.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "research/causal-boundary-rigidity/verify_spoke.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "research/causal-boundary-rigidity/verify_spoke.py",
+      "sha256": "fa5b642f86459f146e7c8e144439951bd3427eb9c87ad6e8b1410f66191456a2",
+      "sha256_after": "fa5b642f86459f146e7c8e144439951bd3427eb9c87ad6e8b1410f66191456a2"
+    }
+  ],
+  "output_directory": "research/causal-boundary-rigidity/spoke-replay",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "research/causal-boundary-rigidity/spoke-replay/stdout.txt",
+      "sha256": "bb16053d264a4263a65bd69ba3a620e77e8d31f2e21ee0753a69243f60d642cd",
+      "kind": "log"
+    },
+    {
+      "path": "research/causal-boundary-rigidity/spoke-replay/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

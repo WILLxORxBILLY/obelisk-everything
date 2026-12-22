@@ -1,0 +1,17 @@
+model DiamondParticipation { case [roleA,roleB,roleC,roleD] }
+read againstA = [0,1,1,1]
+read againstB = [1,0,1,1]
+read againstC = [1,1,0,0]
+read actualAB = [1,1,0,0]
+read actualAC = [1,0,1,0]
+read differenceAB = other(againstA,againstB)
+read differenceAC = other(againstA,againstC)
+refute covers(againstA,actualAB)
+prove covers(differenceAB,actualAB)
+refute covers(differenceAC,actualAC)
+refute covers([againstA,againstC],actualAC)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,1]
+prove covers([againstA,extraBit0],actualAB)
+prove covers([againstA,actualAB],extraBit0)
+refute covers(againstA,actualAB)

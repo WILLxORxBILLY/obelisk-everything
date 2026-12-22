@@ -1,0 +1,28 @@
+model TomographyBeforeTarget { case [maskZero,maskOne,maskTwo,maskThree,maskFour,maskFive,maskSix] }
+read legalRead = [1,1,1,1,1,1,1]
+read drawOneLoss = [1,0,1,1,2,1,2]
+read drawOneLossNonzero = [1,0,1,1,1,1,1]
+read drawFourLoss = [1,1,1,1,1,0,1]
+read drawOneOptimal = [0,1,0,0,0,0,0]
+read drawFourOptimal = [0,0,0,0,0,1,0]
+read jointlyOptimal = change(drawOneOptimal,drawFourOptimal)
+prove force(drawOneLoss,0,drawOneOptimal,1)
+prove force(drawOneOptimal,1,drawOneLossNonzero,0)
+prove force(drawFourLoss,0,drawFourOptimal,1)
+prove force(drawFourOptimal,1,drawFourLoss,0)
+refute force(legalRead,1,drawOneOptimal,0)
+refute force(legalRead,1,drawFourOptimal,0)
+prove force(legalRead,1,jointlyOptimal,0)
+refute force(drawOneOptimal,1,jointlyOptimal,1)
+refute force(drawFourOptimal,1,jointlyOptimal,1)
+refute covers(legalRead,drawOneOptimal)
+prove covers(drawOneLoss,drawOneOptimal)
+refute covers(drawOneOptimal,drawFourOptimal)
+read sharedLabel = [2,0,2,2,2,1,2]
+prove covers([legalRead,sharedLabel],drawOneOptimal)
+prove covers([drawOneOptimal,sharedLabel],drawFourOptimal)
+refute covers([drawOneOptimal,legalRead],sharedLabel)
+read acquired = [0,0,0,0,0,1,0]
+prove covers([drawOneOptimal,legalRead,acquired],[drawFourOptimal,drawOneOptimal])
+prove covers([drawOneOptimal,legalRead,drawFourOptimal,drawOneOptimal],acquired)
+prove covers([drawOneOptimal,legalRead,acquired],sharedLabel)

@@ -1,0 +1,59 @@
+model LiteralProfileFibre {
+  case [answer7,answer23,answer39,answer55,answer71,answer87,answer103,answer119,answer135,answer151,answer167,answer183,answer199,answer215,answer231,answer247]
+}
+read literalProfile = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read intrinsicAnswer = [7,23,39,55,71,87,103,119,135,151,167,183,199,215,231,247]
+read translation16 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read translation32 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read translation64 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read translation128 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+refute covers(literalProfile,intrinsicAnswer)
+refute covers([literalProfile,translation32,translation64,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation64,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation32,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation32,translation64],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,translation128],intrinsicAnswer)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read extraBit1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read extraBit2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read extraBit3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove covers([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],intrinsicAnswer)
+prove covers([literalProfile,intrinsicAnswer],[extraBit0,extraBit1,extraBit2,extraBit3])
+refute covers([literalProfile,extraBit1,extraBit2,extraBit3],intrinsicAnswer)
+refute covers([literalProfile,extraBit0,extraBit2,extraBit3],intrinsicAnswer)
+refute covers([literalProfile,extraBit0,extraBit1,extraBit3],intrinsicAnswer)
+refute covers([literalProfile,extraBit0,extraBit1,extraBit2],intrinsicAnswer)
+read answerReading0b0 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read answerReading0b1 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read answerReading0b2 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read answerReading0b3 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read answerReading0b4 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read answerReading0b5 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read answerReading0b6 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read answerReading0b7 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read allCases = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+decoder0 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b0)
+decoder1 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b1)
+decoder2 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b2)
+decoder3 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b3)
+decoder4 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b4)
+decoder5 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b5)
+decoder6 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b6)
+decoder7 = derive([literalProfile,extraBit0,extraBit1,extraBit2,extraBit3],answerReading0b7)
+read prediction0 = other(allCases, literalProfile)
+prove force(allCases,1,other(prediction0,answerReading0b0),0)
+read prediction1 = other(allCases, literalProfile)
+prove force(allCases,1,other(prediction1,answerReading0b1),0)
+read prediction2 = other(allCases, literalProfile)
+prove force(allCases,1,other(prediction2,answerReading0b2),0)
+read prediction3 = other(allCases,allCases)
+prove force(allCases,1,other(prediction3,answerReading0b3),0)
+read prediction4 = other(extraBit0, change(literalProfile, other(other(allCases,allCases), extraBit0)))
+prove force(allCases,1,other(prediction4,answerReading0b4),0)
+read prediction5 = other(extraBit1, change(literalProfile, other(other(allCases,allCases), extraBit1)))
+prove force(allCases,1,other(prediction5,answerReading0b5),0)
+read prediction6 = other(extraBit2, change(literalProfile, other(other(allCases,allCases), extraBit2)))
+prove force(allCases,1,other(prediction6,answerReading0b6),0)
+read prediction7 = other(extraBit3, change(literalProfile, other(other(allCases,allCases), extraBit3)))
+prove force(allCases,1,other(prediction7,answerReading0b7),0)

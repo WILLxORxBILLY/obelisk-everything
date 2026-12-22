@@ -1,0 +1,25 @@
+model TriangleDelivery { case [h0000,h0001,h0010,h0011,h0100,h0101,h0110,h0111,h1000,h1001,h1010,h1011,h1100,h1101,h1110,h1111] }
+read firstDelivery = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read secondDelivery = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read thirdDelivery = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read polarity = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read firstDisplay = [0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1]
+read secondDisplay = [0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1]
+read thirdDisplay = [0,1,0,1,1,0,1,0,1,0,1,0,0,1,0,1]
+read firstTwoFirings = other(firstDelivery,secondDelivery)
+read firingParity = other(firstTwoFirings,thirdDelivery)
+read firstTwoDisplays = other(firstDisplay,secondDisplay)
+read calibratedPolarity = other(firstTwoDisplays,thirdDisplay)
+prove covers(calibratedPolarity,polarity)
+prove covers(polarity,calibratedPolarity)
+refute covers([firstDisplay,secondDisplay,thirdDisplay],firingParity)
+refute covers(firingParity,firstDelivery)
+prove covers([firstDisplay,secondDisplay,thirdDisplay,firingParity],firstDelivery)
+prove covers([firstDisplay,secondDisplay,thirdDisplay,firingParity],secondDelivery)
+prove covers([firstDisplay,secondDisplay,thirdDisplay,firingParity],thirdDelivery)
+prove covers([firstDisplay,secondDisplay,thirdDisplay,firingParity],polarity)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove covers([firstDisplay,secondDisplay,thirdDisplay,extraBit0],firingParity)
+prove covers([firstDisplay,secondDisplay,thirdDisplay,firingParity],extraBit0)
+refute covers([firstDisplay,secondDisplay,thirdDisplay],firingParity)

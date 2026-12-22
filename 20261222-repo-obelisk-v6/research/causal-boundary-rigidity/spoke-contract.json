@@ -1,0 +1,43 @@
+{
+  "claim_id": "CBR-single-spoke",
+  "mathematics": {
+    "assertion_tested": "Reconstruct symplectic planes via orthogonality, check the forced spoke maps, cubic family samples, seed ranks, qutrit Kraus products and hybrid phase sums.",
+    "coefficient_domain": "F2, integers, cyclotomic sums by exact exponents",
+    "conventions": "The first three coordinates are X and the last three are Z. Vertex 0 and vertex 5 bound the exceptional edge.",
+    "inputs": [
+      "Petersen graph in the labeling of rigidity.md",
+      "Three-layer module construction of capacity.md",
+      "Eight qutrit Weyl labels and five hybrid labels"
+    ],
+    "bounds": {
+      "planes": 336,
+      "root_normalized_choices": 20,
+      "graph_samples": [
+        3,
+        4,
+        5,
+        7,
+        11
+      ],
+      "labels": 8,
+      "hybrid_labels": 5
+    },
+    "non_claims": [
+      "No simulation of general CPTP circuits. General claims use the mathematical reductions in the accompanying proofs."
+    ]
+  },
+  "execution_artifacts": [
+    "research/causal-boundary-rigidity/verify_spoke.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

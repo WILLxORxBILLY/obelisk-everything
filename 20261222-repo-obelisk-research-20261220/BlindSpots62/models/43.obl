@@ -1,0 +1,25 @@
+model TriangleSwitch { case [evenZero, evenBC, evenAC, evenAB, oddC, oddB, oddA, oddABC] }
+read edge02 = [0,0,1,1,0,0,1,1]
+read edge09 = [0,1,0,1,0,1,0,1]
+read edge29 = [0,1,1,0,1,0,0,1]
+read firstPairParity = other(edge02,edge09)
+read switchSide = other(firstPairParity,edge29)
+read firstPairPresent = change(edge02,edge09)
+read allTriangleEdges = change(firstPairPresent,edge29)
+refute covers([edge02,edge09],switchSide)
+refute covers([edge02,edge29],switchSide)
+refute covers([edge09,edge29],switchSide)
+refute covers([edge02,edge09],allTriangleEdges)
+prove covers([edge02,edge09,edge29],switchSide)
+prove covers([edge02,edge09,switchSide],edge29)
+prove covers([edge02,edge09,switchSide],allTriangleEdges)
+read sharedLabel = [0,0,0,0,1,1,1,1]
+prove covers([edge02,edge09,sharedLabel],switchSide)
+prove covers([edge02,edge29,sharedLabel],switchSide)
+prove covers([edge09,edge29,sharedLabel],switchSide)
+prove covers([edge02,edge09,sharedLabel],allTriangleEdges)
+prove covers([edge02,edge09,edge29],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0]
+prove covers([edge02,edge09,edge29,acquired],[allTriangleEdges,switchSide])
+prove covers([edge02,edge09,edge29,allTriangleEdges,switchSide],acquired)
+prove covers([edge02,edge09,edge29,acquired],sharedLabel)

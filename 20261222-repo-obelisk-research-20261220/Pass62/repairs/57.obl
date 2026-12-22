@@ -1,0 +1,24 @@
+model CanonicleFork { case [bottomBottom,bottomLeft,bottomRight,leftBottom,leftLeft,leftRight,rightBottom,rightLeft,rightRight] }
+read nowPositive = [1,1,1,0,1,0,0,0,1]
+read nowNegative = [1,0,0,1,1,0,1,0,1]
+read afterALeftPositive = [0,1,0,0,1,0,0,1,0]
+read afterALeftNegative = [1,1,0,1,1,0,1,1,0]
+read afterBRightPositive = [1,1,1,0,0,0,1,1,1]
+read afterBRightNegative = [0,0,0,0,0,0,1,1,1]
+read aBottom = [1,1,1,0,0,0,0,0,0]
+read aRight = [0,0,0,0,0,0,1,1,1]
+read bBottom = [1,0,0,1,0,0,1,0,0]
+read bLeft = [0,1,0,0,1,0,0,1,0]
+refute covers(nowPositive,afterALeftPositive)
+refute covers([nowPositive,nowNegative],afterALeftPositive)
+refute covers([afterALeftPositive,afterALeftNegative],aBottom)
+refute covers([afterBRightPositive,afterBRightNegative],bLeft)
+prove covers([afterBRightPositive,afterBRightNegative],aBottom)
+prove covers(afterBRightNegative,aRight)
+prove covers([afterALeftPositive,afterALeftNegative],bBottom)
+prove covers(afterALeftPositive,bLeft)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,0,1,0,0,1,0]
+prove covers([nowPositive,extraBit0],afterALeftPositive)
+prove covers([nowPositive,afterALeftPositive],extraBit0)
+refute covers(nowPositive,afterALeftPositive)

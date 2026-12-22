@@ -1,0 +1,17 @@
+model ReceiverResponse { case [abWithCa,baWithCa,abWithBc,baWithBc] }
+read reversedSource = [0,1,0,1]
+read receiverIsBc = [0,0,1,1]
+read responseFlips = [0,0,0,1]
+read jointCondition = change(reversedSource,receiverIsBc)
+refute covers(reversedSource,responseFlips)
+refute covers(receiverIsBc,responseFlips)
+prove covers(jointCondition,responseFlips)
+prove covers(responseFlips,jointCondition)
+read sharedLabel = [0,1,1,0]
+prove covers([reversedSource,sharedLabel],responseFlips)
+prove covers([receiverIsBc,sharedLabel],responseFlips)
+prove covers([receiverIsBc,reversedSource],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([receiverIsBc,reversedSource,acquired],[responseFlips])
+prove covers([receiverIsBc,reversedSource,responseFlips],acquired)
+prove covers([receiverIsBc,reversedSource,acquired],sharedLabel)

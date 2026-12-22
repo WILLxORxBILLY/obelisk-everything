@@ -1,0 +1,17 @@
+model Participation {
+  case [holdZero,holdOne,flipZero,flipOne,resetZero,resetOne]
+}
+
+read start = [0,1,0,1,0,1]
+read flipReported = [0,0,1,1,0,0]
+read nonResetReported = [1,1,1,1,0,0]
+read next = change(nonResetReported,other(start,flipReported))
+
+refute covers(start,next)
+prove covers([start,flipReported,nonResetReported],next)
+refute covers([flipReported,nonResetReported,next],start)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,1,0,1]
+prove covers([start,extraBit0],next)
+prove covers([start,next],extraBit0)
+refute covers(start,next)

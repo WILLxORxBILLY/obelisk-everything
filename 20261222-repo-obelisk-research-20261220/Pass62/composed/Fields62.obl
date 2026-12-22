@@ -1,0 +1,35 @@
+model ClosedRouteWithQuantumReference { case [d0r0s0m0,d0r0s0m1,d0r0s1m0,d0r0s1m1,d0r1s0m0,d0r1s0m1,d0r1s1m0,d0r1s1m1,d1r0s0m0,d1r0s0m1,d1r0s1m0,d1r0s1m1,d1r1s0m0,d1r1s0m1,d1r1s1m0,d1r1s1m1] }
+read ab = [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0]
+read ac = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read ad = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read bc = [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0]
+read bd = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read cd = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read sourceAC = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read routeTriangle = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read referencePhase = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read sharedFlag = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read matchedCertainMinus = [0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0]
+read matchedCertainPlus = [1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0]
+read triangleABC = other(other(ab,ac),bc)
+read triangleACD = other(other(ac,ad),cd)
+read crossedReturn = other(other(ac,bc),other(bd,ad))
+read relativePhase = other(referencePhase,crossedReturn)
+read restoredPhase = other(relativePhase,crossedReturn)
+read certainMinus = change(sharedFlag,relativePhase)
+read certainPlus = change(sharedFlag,other(one,relativePhase))
+read halfProbability = other(one,sharedFlag)
+read visibleSource = change(sharedFlag,sourceAC)
+refute covers([triangleABC,triangleACD],sourceAC)
+prove covers(crossedReturn,sourceAC)
+prove covers(sourceAC,crossedReturn)
+refute covers(crossedReturn,routeTriangle)
+refute covers(restoredPhase,sourceAC)
+prove covers(referencePhase,restoredPhase)
+prove covers(restoredPhase,referencePhase)
+prove covers(certainMinus,matchedCertainMinus)
+prove covers(certainPlus,matchedCertainPlus)
+refute covers([certainMinus,certainPlus,halfProbability],visibleSource)
+prove covers([certainMinus,certainPlus,halfProbability,referencePhase],visibleSource)
+refute covers([certainMinus,certainPlus,halfProbability,referencePhase],sourceAC)

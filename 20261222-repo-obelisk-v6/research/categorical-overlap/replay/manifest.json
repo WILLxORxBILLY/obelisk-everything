@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "claim_id": "categorical-overlap-dec11",
+  "repository": {
+    "commit": "5b1fe8a204237ac0e46c1dc69506c7ff81084145",
+    "dirty": true
+  },
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-W",
+    "error",
+    "check.py",
+    "--search"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Apple clang",
+        "version": "21.0.0 (clang-2100.1.1.101)"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Check the faithful four-cycle counterexample, local residue blocks, certified graph components and supports, six-strand representation and ten lifting steps. Certify nonvanishing for all six-strand signed words of length at most 18 using two residue evaluations and a projective meet-in-the-middle search.",
+    "coefficient_domain": "Z[z]/(1+z+z^2+z^3+z^4), F5, F27581 and exact integers and rationals",
+    "conventions": "Left paths where 0 is vacuum. Divide path amplitudes by sqrt(1/phi) for each intermediate zero. Positive generator ratio -z^-1. Row to column shuffle acts in chronological order 3,2,4.",
+    "inputs": [
+      "four edges carrying 1 plus chi in Z3",
+      "four and six Fibonacci strands",
+      "all active counts w from 2 to L",
+      "signed generators 1 through 5 and their inverses"
+    ],
+    "bounds": {
+      "L_min": 2,
+      "L_max": 12,
+      "correction_digits": 10,
+      "prefix_length": 10,
+      "suffix_length": 8
+    },
+    "non_claims": [
+      "No decision for all braid lengths",
+      "Finite graph checks do not establish the general categorical theorem"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-11T23:10:19.080002+00:00",
+    "runtime_seconds": 24.643172,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 262144,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "check.py",
+    "fibonacci_three_search.cpp"
+  ],
+  "input_artifacts": [
+    {
+      "path": "check.py",
+      "sha256": "9be06b895139fcb7d542085765a394d54deddcc2cd4df12abeddbe588d8a3c63",
+      "sha256_after": "9be06b895139fcb7d542085765a394d54deddcc2cd4df12abeddbe588d8a3c63"
+    },
+    {
+      "path": "fibonacci_three_search.cpp",
+      "sha256": "851f90db929f6eb562f89f9c64a86d5f945ff2f463b9d2167f3abde1accb443a",
+      "sha256_after": "851f90db929f6eb562f89f9c64a86d5f945ff2f463b9d2167f3abde1accb443a"
+    }
+  ],
+  "output_directory": "replay",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "replay/stdout.txt",
+      "sha256": "13e3e7ae30425dab690ad9d11b82e03ef645f6d3416e47a6ec55d08143346709",
+      "kind": "log"
+    },
+    {
+      "path": "replay/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

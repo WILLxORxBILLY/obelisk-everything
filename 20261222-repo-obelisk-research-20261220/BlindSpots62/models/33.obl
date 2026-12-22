@@ -1,0 +1,16 @@
+model OpenFuture { case [objectA,objectB,objectC,expressionAB] }
+read againstA = [0,1,1,1]
+read againstB = [1,0,1,1]
+read againstC = other(againstA,againstB)
+read againstD = [1,1,1,0]
+read futureDifference = other(againstC,againstD)
+prove covers([againstA,againstB],againstC)
+refute covers([againstA,againstB,againstC],futureDifference)
+prove covers([againstA,againstB,againstD],futureDifference)
+read sharedLabel = [0,0,0,1]
+prove covers([againstA,againstB,againstC,sharedLabel],futureDifference)
+refute covers([againstA,againstB,againstC],sharedLabel)
+read acquired = [0,0,0,1]
+prove covers([againstA,againstB,againstC,acquired],[futureDifference])
+prove covers([againstA,againstB,againstC,futureDifference],acquired)
+prove covers([againstA,againstB,againstC,acquired],sharedLabel)

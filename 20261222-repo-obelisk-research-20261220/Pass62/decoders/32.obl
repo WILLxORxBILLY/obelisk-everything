@@ -1,0 +1,23 @@
+model LastBit { case [xLeft,yLeft,yRight,zRight,constant] }
+read leftReceipt = [1,1,0,0,0]
+read rightReceipt = [0,0,1,1,0]
+read previouslyDifferent = [1,1,1,1,0]
+read producerReturnsZero = [1,0,0,0,0]
+read producerReturnsTwo = [0,0,0,1,0]
+read receiptDistinction = other(leftReceipt,rightReceipt)
+refute covers(leftReceipt,previouslyDifferent)
+refute covers(rightReceipt,previouslyDifferent)
+refute covers([leftReceipt,rightReceipt],producerReturnsZero)
+refute covers([leftReceipt,rightReceipt],producerReturnsTwo)
+prove covers([leftReceipt,rightReceipt],previouslyDifferent)
+prove covers(receiptDistinction,previouslyDifferent)
+prove covers(previouslyDifferent,receiptDistinction)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,1]
+prove covers([leftReceipt,extraBit0],previouslyDifferent)
+prove covers([leftReceipt,previouslyDifferent],extraBit0)
+refute covers(leftReceipt,previouslyDifferent)
+read allCases = [1,1,1,1,1]
+decoder0 = derive([leftReceipt,extraBit0],previouslyDifferent)
+read prediction0 = other(allCases, extraBit0)
+prove force(allCases,1,other(prediction0,previouslyDifferent),0)

@@ -1,0 +1,26 @@
+model PendingAndFirstPair {
+  case [silentTie,silentEmit,pendingATie,pendingAEmit,pendingBTie,pendingBEmit]
+}
+read emittedFirstIsB = [0,0,0,0,0,0]
+read emittedSecondIsB = [0,0,0,0,0,0]
+read pendingA = [0,0,1,1,0,0]
+read pendingB = [0,0,0,0,1,1]
+read firstIsB = [1,0,0,0,1,0]
+read secondIsB = [1,1,0,1,1,1]
+read pending = other(pendingA,pendingB)
+read emittedFirstPair = other(firstIsB,secondIsB)
+refute covers([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB],emittedFirstPair)
+refute covers(pendingA,pending)
+prove covers([pendingA,pendingB],pending)
+refute covers(firstIsB,emittedFirstPair)
+refute covers(secondIsB,emittedFirstPair)
+prove covers([firstIsB,secondIsB],emittedFirstPair)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,1,0,1]
+prove covers([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB,extraBit0],emittedFirstPair)
+prove covers([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB,emittedFirstPair],extraBit0)
+refute covers([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB],emittedFirstPair)
+read allCases = [1,1,1,1,1,1]
+decoder0 = derive([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB,extraBit0],emittedFirstPair)
+read prediction0 = other(other(other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0))), change(emittedSecondIsB, other(other(allCases,allCases), other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0)))))), change(emittedFirstIsB, other(other(allCases,allCases), other(other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0))), change(emittedSecondIsB, other(other(allCases,allCases), other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0)))))))))
+prove force(allCases,1,other(prediction0,emittedFirstPair),0)

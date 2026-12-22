@@ -1,0 +1,14 @@
+model ReceiverResponse { case [abWithCa,baWithCa,abWithBc,baWithBc] }
+read reversedSource = [0,1,0,1]
+read receiverIsBc = [0,0,1,1]
+read responseFlips = [0,0,0,1]
+read jointCondition = change(reversedSource,receiverIsBc)
+refute covers(reversedSource,responseFlips)
+refute covers(receiverIsBc,responseFlips)
+prove covers(jointCondition,responseFlips)
+prove covers(responseFlips,jointCondition)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([reversedSource,extraBit0],responseFlips)
+prove covers([reversedSource,responseFlips],extraBit0)
+refute covers(reversedSource,responseFlips)

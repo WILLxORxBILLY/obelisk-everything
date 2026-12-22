@@ -1,0 +1,18 @@
+model PrivateClassicalFlag { case [quietNoFlag, quietFlag, markedNoFlag, markedFlag] }
+read publicReport = [0,0,1,1]
+read privateFlag = [0,1,0,1]
+read retainedQubits = [0,0,0,0]
+read continuation = change(publicReport,privateFlag)
+refute covers(publicReport,continuation)
+refute covers([publicReport,retainedQubits],continuation)
+refute covers(privateFlag,continuation)
+prove covers([publicReport,privateFlag],continuation)
+read sharedLabel = [0,1,1,0]
+prove covers([publicReport,sharedLabel],continuation)
+prove covers([publicReport,retainedQubits,sharedLabel],continuation)
+prove covers([privateFlag,sharedLabel],continuation)
+prove covers([privateFlag,publicReport,retainedQubits],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([privateFlag,publicReport,retainedQubits,acquired],[continuation])
+prove covers([privateFlag,publicReport,retainedQubits,continuation],acquired)
+prove covers([privateFlag,publicReport,retainedQubits,acquired],sharedLabel)

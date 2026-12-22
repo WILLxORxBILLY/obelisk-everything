@@ -1,0 +1,19 @@
+model PortIncidenceFutures { case [pZeroQZero,pZeroQOne,pZeroQTwo,pOneQZero,pOneQOne,pTwoQZero] }
+read incidenceNow = [1,1,1,0,0,0]
+read incidenceAfterOne = [0,0,0,1,1,0]
+read incidenceAfterTwo = [1,0,0,0,0,1]
+read incidenceAfterThree = [0,1,0,0,0,0]
+read incidenceAfterFour = [0,0,1,1,0,0]
+read oneThenZero = [0,0,0,1,0,0]
+read oneThenOne = [0,0,0,0,1,0]
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],incidenceAfterFour)
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],oneThenZero)
+read firstHitOneSecondHitFour = change(incidenceAfterOne,incidenceAfterFour)
+read firstHitOneNoHitFour = change(incidenceAfterOne,other(incidenceAfterOne,incidenceAfterFour))
+prove covers(firstHitOneSecondHitFour,oneThenZero)
+prove covers(firstHitOneNoHitFour,oneThenOne)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,1,0]
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,extraBit0],incidenceAfterFour)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,incidenceAfterFour],extraBit0)
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],incidenceAfterFour)

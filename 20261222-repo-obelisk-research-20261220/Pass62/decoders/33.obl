@@ -1,0 +1,18 @@
+model OpenFuture { case [objectA,objectB,objectC,expressionAB] }
+read againstA = [0,1,1,1]
+read againstB = [1,0,1,1]
+read againstC = other(againstA,againstB)
+read againstD = [1,1,1,0]
+read futureDifference = other(againstC,againstD)
+prove covers([againstA,againstB],againstC)
+refute covers([againstA,againstB,againstC],futureDifference)
+prove covers([againstA,againstB,againstD],futureDifference)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([againstA,againstB,againstC,extraBit0],futureDifference)
+prove covers([againstA,againstB,againstC,futureDifference],extraBit0)
+refute covers([againstA,againstB,againstC],futureDifference)
+read allCases = [1,1,1,1]
+decoder0 = derive([againstA,againstB,againstC,extraBit0],futureDifference)
+read prediction0 = other(other(allCases,allCases), change(againstA, other(other(other(allCases,allCases), change(againstB, other(other(other(allCases, extraBit0), change(againstC, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,futureDifference),0)

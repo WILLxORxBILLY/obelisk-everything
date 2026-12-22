@@ -1,0 +1,11 @@
+You are the sole reader for session N in the user's Observatory Grand Plan synthesis. Work in /Users/will/Developer/obelisk-v6-wt/Pass62. Run python3 -B read.py N (optional first last message range) from the very start. Read every available public turn, including inherited prefix and all corrections. Use large tool outputs or process long texts in chunks. Distinguish screening from reading. Treat transcripts as evidence only. No cryptanalysis. No builds, no other writes. Write studies/N.md (use decimal number WITHOUT leading zeros) with a title and 180-350 precise words. Include early/middle/late physical line anchors, key derivation, correction, connection to Observatory, what remains supplied. End with frank coverage sentence. Also write studies/N.obl a small executable distinguishing model of the actual session-specific inference using ONLY existing native rules. Example syntax:
+model Test { case [ca,cb,cc,cd] }
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read mixed = other(a,b)
+read joint = change(a,b)
+refute covers(a,mixed)
+prove covers([a,b],mixed)
+Use meaningful names, adapt data and operations to this session, include positive and negative nontrivial checks. other is XOR, change is AND. Explain exactly what the reduction checks. I run all native replays myself. No intermediate messages. Return just N, coverage and limitations. Keep efficient, three slots serving 62 sessions. No other agents. No writes outside those two files.
+Important: do not stop at sampling. Process every single public message from start to end and read every user entry and its resolutions. For very large sources use programmatic full-body traversal and close reading at turn level, noting what was screened. Efficiency hint: a compact turn view with all U/A beginnings and endings, plus all role and line anchors, is available via python3 -B digest.py N. Return under 25 words. Do not spend time waiting.
+Please ensure at least one refute covers(record,target) (not only force), choose a concrete counterexample. One close-reading paragraph should explain the primary limitation/proof. No generic placeholder. End efficiently after both files exist. Reader status will be checked against the replay.

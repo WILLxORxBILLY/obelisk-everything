@@ -1,0 +1,24 @@
+model FiringCut { case [eightEdits,nineEdits,eightEditsPressed,nineEditsPressed] }
+read referenceLink = [1,1,1,1]
+read dataLink = [0,0,0,0]
+read liveWitnessLink = [0,1,0,1]
+read press = [0,0,1,1]
+read routeAfterTwoContacts = [1,0,0,1]
+read dataBit = other(referenceLink,dataLink)
+read firingRecord = other(referenceLink,liveWitnessLink)
+read predictedRoute = other(firingRecord,press)
+refute covers([referenceLink,dataBit],firingRecord)
+refute covers(firingRecord,routeAfterTwoContacts)
+refute covers(press,routeAfterTwoContacts)
+prove covers([firingRecord,press],routeAfterTwoContacts)
+read mismatch = other(predictedRoute,routeAfterTwoContacts)
+prove force(referenceLink,1,mismatch,0)
+read sharedLabel = [0,1,2,3]
+prove covers([referenceLink,dataBit,sharedLabel],firingRecord)
+prove covers([firingRecord,sharedLabel],routeAfterTwoContacts)
+prove covers([press,sharedLabel],routeAfterTwoContacts)
+prove covers([dataBit,firingRecord,press,referenceLink],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([dataBit,firingRecord,press,referenceLink,acquired],[firingRecord,routeAfterTwoContacts])
+prove covers([dataBit,firingRecord,press,referenceLink,firingRecord,routeAfterTwoContacts],acquired)
+prove covers([dataBit,firingRecord,press,referenceLink,acquired],sharedLabel)

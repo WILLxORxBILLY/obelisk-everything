@@ -1,0 +1,22 @@
+model CrossingRecovery { case [base,swap,contract,complete,c76base,c76swap,c76contract,c76complete] }
+read bulk = [0,0,0,0,1,1,1,1]
+read contraction = [0,0,1,1,0,0,1,1]
+read transposition = [0,1,0,1,0,1,0,1]
+read contractDifference = other(bulk,contraction)
+read contractOverlap = change(bulk,contraction)
+read contractAccess = other(contractDifference,contractOverlap)
+read transposeDifference = other(bulk,transposition)
+read transposeOverlap = change(bulk,transposition)
+read transposeAccess = other(transposeDifference,transposeOverlap)
+read beatsBound = change(contractAccess,transposeAccess)
+read markedReturn = [0,0,0,0,1,1,1,1]
+refute covers([contractAccess,transposeAccess],bulk)
+refute covers(contractAccess,beatsBound)
+refute covers(transposeAccess,beatsBound)
+prove covers([contractAccess,transposeAccess],beatsBound)
+prove covers(markedReturn,bulk)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,1,1,1,1]
+prove covers([contractAccess,transposeAccess,extraBit0],bulk)
+prove covers([contractAccess,transposeAccess,bulk],extraBit0)
+refute covers([contractAccess,transposeAccess],bulk)

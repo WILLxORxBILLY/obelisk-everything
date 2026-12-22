@@ -1,0 +1,25 @@
+model PairedErasure {
+  case [e00,e01,e02,e03,e10,e11,e12,e13,e20,e21,e22,e23,e30,e31,e32,e33]
+}
+read leftLow = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read leftHigh = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read rightLow = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read rightHigh = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read bothLossesMatch = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+read lowMismatch = other(leftLow,rightLow)
+read highMismatch = other(leftHigh,rightHigh)
+read disagreement = other(other(lowMismatch,highMismatch),change(lowMismatch,highMismatch))
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read live = other(disagreement,one)
+prove force(live,1,bothLossesMatch,1)
+prove force(live,0,bothLossesMatch,0)
+prove covers([lowMismatch,highMismatch],bothLossesMatch)
+refute covers(lowMismatch,bothLossesMatch)
+refute covers(highMismatch,bothLossesMatch)
+refute covers([leftLow,leftHigh],bothLossesMatch)
+refute covers([rightLow,rightHigh],bothLossesMatch)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0]
+prove covers([lowMismatch,extraBit0],bothLossesMatch)
+prove covers([lowMismatch,bothLossesMatch],extraBit0)
+refute covers(lowMismatch,bothLossesMatch)

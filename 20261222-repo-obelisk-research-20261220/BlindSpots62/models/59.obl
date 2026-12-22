@@ -1,0 +1,20 @@
+model OwnershipAfterPooling { case [firstOnly, secondOnly, bothOwners] }
+read pooledAnswer = [1,1,1]
+read firstCanAnswer = [1,0,1]
+read secondCanAnswer = [0,1,1]
+read bothCanAnswer = change(firstCanAnswer,secondCanAnswer)
+prove covers([firstCanAnswer,secondCanAnswer],bothCanAnswer)
+refute covers(pooledAnswer,firstCanAnswer)
+refute covers(pooledAnswer,secondCanAnswer)
+refute covers(firstCanAnswer,bothCanAnswer)
+refute covers(secondCanAnswer,bothCanAnswer)
+read sharedLabel = [0,1,2]
+prove covers([pooledAnswer,sharedLabel],firstCanAnswer)
+prove covers([pooledAnswer,sharedLabel],secondCanAnswer)
+prove covers([firstCanAnswer,sharedLabel],bothCanAnswer)
+prove covers([secondCanAnswer,sharedLabel],bothCanAnswer)
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer],sharedLabel)
+read acquired = [0,0,0]
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,acquired],[bothCanAnswer,firstCanAnswer,secondCanAnswer])
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,bothCanAnswer,firstCanAnswer,secondCanAnswer],acquired)
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,acquired],sharedLabel)

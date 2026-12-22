@@ -1,0 +1,27 @@
+model ReciprocalExchange {
+  case [rest_first,swap_first,rest_second,swap_second,rest_silent,swap_silent]
+}
+read before_left = [0,0,1,1,0,0]
+read before_right = [1,1,0,0,0,0]
+read exchange_instruction = [0,1,0,1,0,1]
+
+read distinction = other(before_left,before_right)
+read moved_reading = change(distinction,exchange_instruction)
+read after_left = other(before_left,moved_reading)
+read after_right = other(before_right,moved_reading)
+read rebuilt_distinction = other(after_left,after_right)
+
+prove covers(distinction,rebuilt_distinction)
+prove covers(rebuilt_distinction,distinction)
+refute covers(distinction,moved_reading)
+refute covers([distinction,before_left],after_left)
+prove covers([distinction,exchange_instruction,before_left],after_left)
+prove covers([before_left,after_left],moved_reading)
+read sharedLabel = [0,1,0,1,0,0]
+prove covers([distinction,sharedLabel],moved_reading)
+prove covers([distinction,before_left,sharedLabel],after_left)
+refute covers([before_left,distinction],sharedLabel)
+read acquired = [0,1,0,1,0,0]
+prove covers([before_left,distinction,acquired],[after_left,moved_reading])
+prove covers([before_left,distinction,after_left,moved_reading],acquired)
+prove covers([before_left,distinction,acquired],sharedLabel)
