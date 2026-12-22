@@ -6,50 +6,51 @@ Agent-written notes from one Mac folder (`developer/notes`), dated 2026-11-08 an
 
 ## What it says about the algorithm
 
-It gives no Obelisk procedure. It gives a different thing: a law of motion for a model that borrows Obelisk's poles, apex and some rules.
+It states no Obelisk procedure. It gives a law of motion for a model that borrows Obelisk's poles, apex and some rules.
 
-- **Compass.** Obelisk's global, output, local and input are re-read as one exchange loop: outside, going out, inside, coming in (001, 011). This is an agent reinterpretation. Whether "local/global" ever meant inner/outer is not recorded.
-- **A.** A is the apex. Height is "how much else rests on this" (003, 004). The horizontal plane is directions of departure from A, and A has none (005, 006, 012). Obelisk's reserved apex and radius 1 − h are cited as the same idea (007).
+- **Compass.** Obelisk's global, output, local and input are re-read as one exchange loop: outside, going out, inside, coming in (001, 010). This is an agent reinterpretation. Whether "local/global" ever meant inner/outer is not recorded (001).
+- **A.** A is the apex. Height is "how much else rests on this" (003, 004). The horizontal plane is directions of departure from A, and A has none (005, 006, 011). Obelisk's reserved apex and radius 1 − h are cited as the same idea (007).
 - **Round or square.** A round cone needs one shared budget. A square one would make Obelisk's four corners real features (008, 009).
-- **Motion.** Successive versions: settle-plus-circulate flow (016), Markov cells (017), finite-speed persistent walk (018, 019), then a firing network on 24 fixed cells (033, 036).
-- **Latest motion law (11-09).** A symmetric coupling only settles. A one-sided (chiral) coupling alone gives direction (051, 036). Moments tick only with persuasive uptake (038). Excitation opens a gate only together with persuasion (042).
+- **Motion.** Successive versions: settle-plus-circulate flow (015), Markov cells (016), finite-speed persistent walk (017, 018), then a firing network on fixed cells (033, 036).
+- **Latest motion law (11-09).** A symmetric coupling only settles. A one-sided coupling alone gives direction (053). Moments tick only with persuasive uptake (038). New order content opens a gate only together with persuasion (042).
 
-## Changes and corrections, in order
+## Changes and corrections
 
-1. A billion-mile point for later readers: the billed "four cells cannot keep a cycle" result (017) holds only in continuous time. The agent withdrew the wider claim (050).
-2. Travel along the cone's downstream order can never turn the loop (030). It was replaced by influence running over reality's own moments (031). Billy: model across unnamed moments, not time (032). This also limits the earlier minimal law's "window is the audience" result (046), which assumes downstream signals.
-3. The agent had dropped the earlier dynamics machinery; Billy caught it (049).
-4. Persuadability: Billy's order is close and relax first, then open (039, 040). "A low resting gate behind the wave" was withdrawn (041).
-5. Two perception tests fail under the newest law (043). Particle deaths were a float bug (044).
-6. Load shortened the trigger's own wave while lengthening the episode (054).
+- "Four cells cannot keep a cycle" (016) holds only in continuous time. The wider claim was withdrawn (052).
+- Influence along the cone's downstream order can never turn the loop (030). It was replaced by influence over reality's own moments (031). Billy: model across unnamed moments, not time (032). This also limits the earlier minimal law's "window is the audience" result (047), which assumes downstream signals.
+- The agent had dropped the earlier dynamics machinery, and Billy caught it (051).
+- Billy's persuadability order is close and relax first, then open (039, 040). "A low resting gate behind the wave" was withdrawn (041).
+- Two perception tests fail under the newest law (043). Particle deaths were a float bug (044).
+- Load shortened the trigger's own wave while lengthening the episode (054).
 
 The latest statements are in `LAW-AS-NETWORK.md` (to about 17:30, 11-09).
 
-## What is tested against reality
+## Tested against reality
 
 Little, and it does not support the loop.
 
-- Refractory exclusion did not show under any clock (027).
-- The predicted loop direction did not hold across five movements, with no rotating mode (028).
-- Tension (recent triggers plus job loss) correlated with longer protest response, exploratory (024). The law with tension still lost to "stays put" (025).
-- The simulations that pass do so largely by construction (034). The phase-bearing rival failed (035). A direction-check null failed, explained as sampling (055).
+- The predicted refractory exclusion did not show under any clock (025).
+- The predicted loop direction did not hold across five movements, with no rotating mode (026).
+- Recent triggers plus job loss correlated with longer protest response, exploratory (022). The law with that term still lost to "stays put" (023).
+- Simulation passes are largely by construction (034). The phase-bearing rival failed (035). A direction-check null failed, explained as sampling (055).
 
 ## Links to December themes
 
 - **Charge, otherness, the 32 words:** not in this pack.
 - **Cone:** strongly present.
-- **Force:** only as model pushes: hold, pull, turn, drive (045), and A as attractor (019).
-- **Record test:** the rival-axiom swap, frozen hashes, four-way verdict and reader's gate (048). Obelisk's reader was reported not yet qualified (047).
-- **Recovery:** only as neuron-style recovery after firing.
-- **Language:** wave amplitude per cell and "no dots" (014, 015, 020).
-- **Life as loops:** quiet is maintained configuration (045's companion, 045–046).
+- **Force:** only as model pushes: hold, pull, turn, drive (045), and A as attractor (018).
+- **Record test:** rival-axiom swap, frozen hashes, four-way verdict and reader's gate (050). Obelisk's reader was reported not yet qualified (049).
+- **Recovery:** only as a cell's refractory recovery.
+- **Language:** wave amplitude per cell and "no dots" (013, 014, 019).
+- **Dropped or unadopted:** the square cone (008), the quantum wave (019, 035), diffusion as the law (017).
+- **Life as loops:** quiet is maintained configuration (046).
 
 ## Contradictions
 
-- Version 8 said four parts cannot carry the loop; the later note says that depends on the clock (017, 050).
-- One strand proposes a diffusion law; another says diffusion leaks out of the cone and cannot be the law (016, 018).
-- The model's loop direction is assumed, not learned or observed (016, 028, 037).
-- The handover to Obelisk has open choices, above all input against output (029). Obelisk's own stated position was to settle meaning before more science (030 is separate; see the seam claim 029 and its neighbour).
+- Version 8 said four parts cannot carry the loop. The later note says that depends on the clock (016, 052).
+- One strand proposes a diffusion law. Another says diffusion leaks out of the cone (015, 017).
+- The loop's direction is not a theorem, not learnable without anchors, and not seen in data (015, 026, 037).
+- The handover to Obelisk has open choices, above all input against output (027). Obelisk's own stated position was to settle meaning before more science (028). Billy had ruled the cone model the reference, with care about what travels (029).
 
 ## Not read, not settled
 
