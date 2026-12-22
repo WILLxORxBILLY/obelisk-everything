@@ -1,6 +1,18 @@
 # Every list of steps for the algorithm found in the readers' claims
 
-Agent-written, 2026-12-22. 131 rows, newest first. Dates and times come from the claim or from the saved session files. The speaker is a plain label.
+Agent-written, 2026-12-22. 242 rows, newest first. Dates and times come from the claim or from the saved session files. The speaker is a plain label.
+
+## 2026-12-22 · ai · `F-outside-045-001`
+
+1. Formulate a sharp structural conjecture
+2. Probe it with exact arithmetic
+3. Collide failures or unexpected witnesses against algebraic invariants
+4. Extract an irreducible theorem
+5. Certify in Lean
+
+- Differs: Conjecture-probe-certify loop; no admissibility, observation or repeat after composition.
+- Where: `4-outside-problems/24cell_contextuality_dossier_p1_p15/24cell_dossier_sources_lean4_ontology_and_code.zip!24cell_contextuality_dossier_p1_p15/01_MONOLITHIC_HUMAN_AND_AI_DOSSIER.md` line 41
+- Quote: "driven by the **Obelisk Algorithm**: formulate a sharp structural conjecture, probe it with 100% zero-float exact rational/algebraic arithmetic (`Fraction` + `QSqrtD`), collide any failure or unexpected witness against algebraic invariants"
 
 ## 2026-12-21 · ai · `B-recovery-exports-000-022`
 
@@ -22,6 +34,237 @@ Agent-written, 2026-12-22. 131 rows, newest first. Dates and times come from the
 - Differs: Component list of the architecture, not the six-step test.
 - Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!RECOVERED-THREADS.md` line 17263
 - Quote: "original architecture. F8 supplies the comparison. F18 supplies the reversible interaction. F12 identifies the supplied selection procedure and resource accounting. F15 specifies what survives in the retained outcome."
+
+## 2026-12-21 · ai · `B-recovery-exports-006-026`
+
+1. Which existing foundational objects does it use?
+2. Which existing operations construct it?
+
+- Differs: A grounding checklist for new concepts, not the collision loop or the four closing answers.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!sources/S08.md` line 11211
+- Quote: "7. The rule | will use going forward Every subsequent proposed concept should answer these questions. 1 Which existing foundational objects does it use? 2 Which existing operations construct it?"
+
+## 2026-12-21 · ai · `B-recovery-exports-009-027`
+
+1. Which distinctions exist
+2. Which are available
+3. Which can be constructed
+4. Which are logically forced
+5. Which must survive
+6. What does it cost to preserve or reproduce them
+
+- Differs: Six different questions, including availability, survival and cost; no collision search, minimum repair or next reduction.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/latex/VERBATIM-LOAD-BEARING-EXCERPTS.tex` line 483
+- Quote: "\textbf{What distinctions exist, which are available, which can be
+constructed, which are logically forced, which must survive, and what
+does it cost to preserve or reproduce them?}"
+
+## 2026-12-21 · ai · `B-recovery-exports-009-028`
+
+1. Existing definition
+2. Constituent expressions
+3. Dependency edges
+4. Supplied assumptions
+5. Retained record
+6. Query
+7. Force judgment
+8. Counterexample
+9. Minimum repair
+10. Verification
+
+- Differs: Ten-field per-item checklist; adds definitions, dependencies, force judgment and verification; no repeat after composition.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!04-pixel-evidence/previous/codex-15-minute-evidence-01.zip!Codex-15-minute-checked-excerpts.md` line 784
+- Quote: "| Existing definition | Where it enters the approved architecture |
+| Constituent expressions | How it is constructed |
+| Dependency edges | What it uses and what depends upon it |
+| Supplied assumptions | What the original definitions leave unspecified |
+| Retained record | Which distinctions are kept |"
+
+## 2026-12-21 · ai · `B-recovery-exports-011-042`
+
+1. Step 2: locate the fiber collision
+
+- Differs: Collision is step 2 here; in the six-step text it is step 3.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!07-sprint30c/drive-dossiers/obelisk-survey-v6-to-current-20261222.zip!obelisk-survey-v6-to-current-20261222/05_dossier_digests/pauli_quadrics_complete_session_dossier.md` line 19
+- Quote: "gives `Obelisk.recovery_iff_constant_on_fibres` as step 2 of the "Obelisk Algorithm" ("locate the fiber collision")."
+
+## 2026-12-21 · ai · `F-outside-046-023`
+
+1. Strip a candidate premise or coarse observable sensor f: X to Y
+
+- Differs: Starts by stripping a premise, not by specifying what is admissible.
+- Where: `4-outside-problems/fermionic_mre_obelisk_complete_dossier.zip!fermionic_mre_obelisk_complete_dossier/docs/01_ARC_OF_REASONING_WAVES_1_TO_9.md` line 14
+- Quote: "1. **Strip a candidate premise or coarse observable sensor** $f : \mathcal{X} \to \mathcal{Y}$"
+
+## 2026-12-21 · ai · `F-outside-046-024`
+
+1. Construct an exact rational collision pair with f(x)=f(y) but different target
+
+- Differs: Matches six-step 3 and 4, but is step 2 of a four-step loop.
+- Where: `4-outside-problems/fermionic_mre_obelisk_complete_dossier.zip!fermionic_mre_obelisk_complete_dossier/docs/01_ARC_OF_REASONING_WAVES_1_TO_9.md` line 15
+- Quote: "2. **Construct an exact rational collision pair** $(x, y) \in \mathcal{X} \times \mathcal{X}$ such that $f(x) = f(y)$ yet $\nu_2(x) \ne \nu_2(y)$"
+
+## 2026-12-21 · ai · `F-outside-046-025`
+
+1. Identify the exact minimum-repair algebraic invariant that separates the colliding fibre
+
+- Differs: Matches six-step 5 in substance.
+- Where: `4-outside-problems/fermionic_mre_obelisk_complete_dossier.zip!fermionic_mre_obelisk_complete_dossier/docs/01_ARC_OF_REASONING_WAVES_1_TO_9.md` line 16
+- Quote: "3. **Identify the exact minimum-repair algebraic invariant** that separates the colliding fibre."
+
+## 2026-12-21 · ai · `F-outside-046-026`
+
+1. Promote the repaired structure into a universal theorem, SOS certificate or duality
+2. Verify it cold in Lean 4.36.0
+
+- Differs: Ends with theorem promotion and verification instead of repeating after composition.
+- Where: `4-outside-problems/fermionic_mre_obelisk_complete_dossier.zip!fermionic_mre_obelisk_complete_dossier/docs/01_ARC_OF_REASONING_WAVES_1_TO_9.md` line 17
+- Quote: "4. **Promote the repaired structure** into a universal theorem, Sum-of-Squares (SOS) certificate, or representation-theoretic duality, and verify it cold in Lean 4.36.0"
+
+## 2026-12-21 · ai · `F-outside-047-001`
+
+1. What is forced?
+2. What collides?
+3. Minimum repair & complete index
+4. Inhabitance & next irreducible reduction
+
+- Differs: Four questions, but 'what collides' replaces 'what is supplied', and inhabitance and complete index are added.
+- Where: `4-outside-problems/obelisk_cone3d_2adic_session_dossier.zip!obelisk_cone3d_2adic_session_dossier/docs/01_SESSION_CHRONICLE_AND_REASONING_ARC.md` line 3
+- Quote: "under the **4-Step Obelisk Algorithm** (`1. What is forced?` → `2. What collides?` → `3. Minimum repair & complete index` → `4. Inhabitance & next irreducible reduction`)."
+
+## 2026-12-21 · ai · `F-outside-048-002`
+
+1. Quotient / symmetry reduction first (never brute-force ambient space)
+
+- Differs: Five stages; begins with symmetry reduction, not admissibility.
+- Where: `4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md` line 9
+- Quote: "**Quotient / Symmetry Reduction First (Never Brute-Force Ambient Space)**"
+
+## 2026-12-21 · ai · `F-outside-048-003`
+
+1. Actively search for counterexamples to ambient relaxations before a final SOS or SDP
+
+- Differs: Adversarial falsification of one's own relaxation.
+- Where: `4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md` line 13
+- Quote: "Before writing a final SOS or SDP, actively search for counterexamples to ambient relaxations (e.g., $\mathfrak{so}(8)$ vs. $\mathfrak{spin}(7)$ rank-2 skew witnesses;"
+
+## 2026-12-21 · ai · `F-outside-048-004`
+
+1. Extract the exact rational witness
+2. Identify the invariant separating the true cone from the ambient space
+
+- Differs: Parallels collision and least distinction.
+- Where: `4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md` line 13
+- Quote: "If an ambient relaxation fails, extract the exact rational witness and identify the exact Lie-algebraic or geometric invariant that separates the true Clifford cone from the ambient space."
+
+## 2026-12-21 · ai · `F-outside-048-005`
+
+1. Certify every final inequality in exact integer or Fraction arithmetic
+
+- Differs: Certification stage not in the six steps.
+- Where: `4-outside-problems/obelisk_fourth_moment_all_n_session_dossier.zip!obelisk_fourth_moment_all_n_session_dossier/01_ARC_OF_REASONING/01_METHODOLOGY_OBELISK_ALGORITHM.md` line 15
+- Quote: "Every final inequality is certified in **exact integer or `Fraction` arithmetic** (`diff == 0` polynomial identity"
+
+## 2026-12-21 · ai · `F-outside-048-008`
+
+1. Strip to the invariant core (map the problem onto an operator, representation or fiber map)
+
+- Differs: Three-step version; begins by stripping to a core.
+- Where: `4-outside-problems/pauli_quadrics_complete_session_dossier.zip!pauli_quadrics_dossier/01_MASTER_DOSSIER/DOSSIER_MONOLITH.md` line 57
+- Quote: "1. **Strip to the invariant core** (map the discrete problem onto an operator, representation, or fiber map"
+
+## 2026-12-21 · ai · `F-outside-048-009`
+
+1. Locate the fiber collision
+
+- Differs: Collision is step 2.
+- Where: `4-outside-problems/pauli_quadrics_complete_session_dossier.zip!pauli_quadrics_dossier/01_MASTER_DOSSIER/DOSSIER_MONOLITH.md` line 58
+- Quote: "2. **Locate the fiber collision** (`Obelisk.recovery_iff_constant_on_fibres`: where two inequivalent states share the same low-order invariants, blocking naive bounds or decoders)."
+
+## 2026-12-21 · ai · `F-outside-048-010`
+
+1. Introduce the exact observable that separates colliding fibers, or prove no state survives the splitting
+
+- Differs: Allows an emptiness proof instead of repair; no repeat after composition.
+- Where: `4-outside-problems/pauli_quadrics_complete_session_dossier.zip!pauli_quadrics_dossier/01_MASTER_DOSSIER/DOSSIER_MONOLITH.md` line 59
+- Quote: "3. **Introduce the exact symmetry/2-adic/cohomological splitting observable** that separates colliding fibers, or prove that no state survives the splitting."
+
+## 2026-12-21 · ai · `F-outside-049-001`
+
+1. Split
+2. Map
+3. Force
+4. Check
+5. Repair
+
+- Differs: Five different step names; no admissibility, observation or repeat after composition.
+- Where: `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/00_MASTER_INDEX_AND_DOSSIER/MASTER_DOSSIER.md` line 5
+- Quote: "evolved across **13 Phases** under the **Obelisk Algorithm** (`Split -> Map -> Force -> Check -> Repair`) into a unified operator-theoretic"
+
+## 2026-12-21 · ai · `F-outside-049-004`
+
+1. What are we fixing (hidden space X)?
+
+- Differs: Not CANON.md's 'what is forced'.
+- Where: `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/05_VERBATIM_CODE_PROOFS_AND_RECEIPTS/OBELISK_PHASE12.md` line 15
+- Quote: "**Q1 (What are we fixing / hidden space $X$?)**: Chiral-conjugate and general RS Boolean function pairs"
+
+## 2026-12-21 · ai · `F-outside-049-005`
+
+1. What do we read (observation map)?
+
+- Differs: Not 'what is supplied'.
+- Where: `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/05_VERBATIM_CODE_PROOFS_AND_RECEIPTS/OBELISK_PHASE12.md` line 16
+- Quote: "**Q2 (What do we read / observation map $\mathrm{obs}$?)**: Full all-repetition-count"
+
+## 2026-12-21 · ai · `F-outside-049-006`
+
+1. Are targets separated: is the target constant on each fibre?
+
+- Differs: Not 'what is the minimum repair'.
+- Where: `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/05_VERBATIM_CODE_PROOFS_AND_RECEIPTS/OBELISK_PHASE12.md` line 18
+- Quote: "verified through $M = 7$ and previously extrapolated in Phase 6 Table 1.2 to $M = 8, 9, 10$, **is NOT constant on $p \le M + 2$ fibres for $M \ge 8$**"
+
+## 2026-12-21 · ai · `F-outside-049-007`
+
+1. What certificate comes out?
+
+- Differs: Not 'next irreducible reduction'.
+- Where: `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/05_VERBATIM_CODE_PROOFS_AND_RECEIPTS/OBELISK_PHASE12.md` line 20
+- Quote: "**Q4 (What certificate comes out?)**: Explicit finite Moore quotient homomorphisms"
+
+## 2026-12-21 · ai · `F-outside-049-035`
+
+1. Exact formulation
+2. Exhaustive computational falsification before proof
+3. Lean certification
+
+- Differs: Three pillars; no collision-then-least-distinction or repeat after composition. The claim does not say it is named Obelisk.
+- Where: `4-outside-problems/subset-transversal-hadamard-phantom-dossier.zip!subset-transversal-hadamard-phantom-dossier/01_REASONING_ARC_AND_WAVE_CHRONICLE.md` line 11
+- Quote: "**Exhaustive Computational Falsification Before Proof**: Test every candidate hypothesis against adversarial finite-code counterexamples"
+
+## 2026-12-21 · ai · `J-extra-062-005`
+
+1. Local Taylor probes
+2. False positives broken by alphabet lifting
+3. Obelisk fibre collisions
+4. Minimum repairs
+
+- Differs: Narrative sequence; no admissibility step or repeat after composition.
+- Where: `4-outside-problems/obelisk_em_p7_sibson_chain_rule_complete_dossier.zip!obelisk_em_p7_sibson_chain_rule_complete_dossier/01_MASTER_DOSSIER_DOCS/OBELISK_SIBSON_COMPLETE_DOSSIER.pdf` line p.2
+- Quote: "Rather than presenting isolated static theorems, this section documents the exact investigative sequence—including
+local Taylor probes, 2 × 2 × 2 false positives shattered by alphabet lifting, Obelisk Fibre Collisions, and minimum
+repairs."
+
+## 2026-12-21 · ai · `J-extra-063-009`
+
+1. Build the same-future minimal automaton quotient
+2. Compute periodic Walsh trace
+3. Find collision and repair
+
+- Differs: Starts from a same-future quotient; no four closing answers listed.
+- Where: `4-outside-problems/quadratic_ecc_obelisk_master_dossier_phases1_to_13.zip!quadratic_ecc_obelisk_master_dossier_phases1_to_13/03_MACHINE_READABLE_KNOWLEDGE_GRAPH/local_disk_manifest.json` line text 2
+- Quote: "Obelisk Canon Attack: SameFuture Minimal Automaton Quotient, Periodic Walsh Trace, & (1,2,4) vs (1,2,5) Collision/Repair"
 
 ## 2026-12-20T13:42 · ai · `S-sessions-042-066`
 
@@ -45,6 +288,58 @@ Agent-written, 2026-12-22. 131 rows, newest first. Dates and times come from the
 - Quote: "- `derive` constructs an executable formulation from what has become determined.
 - Subsequent interactions operate on the retained expression."
 
+## 2026-12-20T12:55 · ai · `S-sessions-007-030`
+
+1. drop any alternative population contained in another
+2. apply the interaction to each survivor
+3. repeat
+
+- Differs: Containment pruning and iteration, with no observation, collision or repair.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/12` line 24160
+- Quote: "Now apply the Obelisk reduction to the alternatives themselves."
+
+## 2026-12-20T10:42 · ai · `S-sessions-018-031`
+
+1. merge
+2. propagate forward
+3. cancel backward
+4. close under equivalence until stable
+
+- Differs: A partition-closure algorithm, unlike the six steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/17` line 13431
+- Quote: "There is now a general Obelisk algorithm for computing the **greatest reversible distinction that every autonomous controller must preserve**."
+
+## 2026-12-20T10:10 · ai · `S-sessions-059-004`
+
+1. state what the record forced
+2. state what it did not force
+3. state the exact minimum repair via the recovery theorem
+
+- Differs: Three of the four; next reduction absent, and 'not forced' replaces 'supplied'.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/9` line 28757
+- Quote: "The fully recorded quantum process also forces a minimum closed carrier dimension, while leaving its coherent confinement behavior undetermined."
+
+## 2026-12-20T09:48 · billy-typed · `S-sessions-007-002`
+
+1. go back through sessions and formal work
+2. ask what is already derived
+3. forcibly use Obelisk to derive R and W from the same operation from the original axiom
+
+- Differs: A research loop over prior work, not the six-step test.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/12` line 13535
+- Quote: "THEN FORCIBLY USE OBELISK TO DERIVE R AND W FROM THE SAME OPERATION FROM THE ORIGINAL AXIOM. KEEP THE QUARTER TURN CENTRAL."
+
+## 2026-12-20T09:43 · ai · `S-sessions-020-001`
+
+1. strip assumptions
+2. find collisions
+3. repair
+4. compose
+
+- Differs: Starts with assumption stripping; no explicit observation or required-disagreement steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/19` line 13420
+- Quote: "I followed the Obelisk assumption-stripping, collision, repair and composition procedure. I consulted the frozen canon and existing proofs, replayed earlier fixtures, used both native engines"
+
 ## 2026-12-20T09:37 · ai · `S-sessions-042-069`
 
 1. Recovery: distinguish possibilities a record collapsed
@@ -56,6 +351,119 @@ Agent-written, 2026-12-22. 131 rows, newest first. Dates and times come from the
 - Quote: "1. **Recovery** — distinguish existing possibilities that a record has collapsed.
 2. **Admission** — introduce a previously absent possibility, changing the population and its available interactions.
 3. **Continuation**"
+
+## 2026-12-20T07:57 · ai · `S-sessions-018-012`
+
+1. determine what each theory forgets
+2. intersect the distinctions they preserve
+3. calculate the resulting necessary state space
+
+- Differs: A theory-composition procedure, expanding step 6 differently.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/17` line 11254
+- Quote: "**This gives Obelisk a common operation for composing theories.** Determine what each theory forgets, intersect the distinctions they preserve, and calculate the resulting necessary state space."
+
+## 2026-12-20T07:30 · ai · `S-sessions-019-037`
+
+1. admissible cases
+2. observation
+3. indistinguishability fibre
+4. required future answer
+5. collision or recovery
+6. minimum supplement
+7. physical implementation
+
+- Differs: Adds physical implementation; no repeat after composition.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/19` line 10023
+- Quote: "The classical Obelisk recovery theorem occupies the middle of that sequence.
+
+The quantum memory problem adds the final implementation constraint."
+
+## 2026-12-20T02:21 · ai · `S-sessions-006-010`
+
+1. find the distinctions it preserves
+2. find the distinctions it collapses
+3. determine whether the collapse changes a required consequence
+4. establish what additional information would repair it
+
+- Differs: Four steps; omits specifying admissible cases and repeat after composition; repair is not stated as minimal.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/12` line 2185
+- Quote: "Find the distinctions it preserves. Find the distinctions it collapses. Determine whether the collapse changes a required consequence. Establish what additional information would repair it."
+
+## 2026-12-20T02:21 · ai · `S-sessions-042-030`
+
+1. Find the distinctions it preserves
+2. Find the distinctions it collapses
+3. Determine whether the collapse changes a required consequence
+4. Establish what additional information would repair it
+
+- Differs: Four moves; no specification of admissibility, no repeat after composition, no four closing questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` line 2185
+- Quote: "Find the distinctions it preserves. Find the distinctions it collapses. Determine whether the collapse changes a required consequence. Establish what additional information would repair it."
+
+## 2026-12-20T02:21 · ai · `S-sessions-048-027`
+
+1. Find the distinctions it preserves
+2. Find the distinctions it collapses
+3. Determine whether the collapse changes a required consequence
+4. Establish what additional information would repair it
+
+- Differs: Four moves on a representation; no composition repeat or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` line 2185
+- Quote: "Find the distinctions it preserves. Find the distinctions it collapses. Determine whether the collapse changes a required consequence. Establish what additional information would repair it."
+
+## 2026-12-20T01:45 · ai · `S-sessions-011-026`
+
+1. compare the possibilities
+2. identify which surviving differences change the next composition
+3. acquire the observation that eliminates the most consequential ambiguity
+4. repeat
+
+- Differs: Acquires the most consequential observation instead of deriving the least distinction; no admissibility step.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13` line 22077
+- Quote: "**Compare the possibilities. Identify which surviving differences change the next composition. Acquire the observation that eliminates the most consequential ambiguity. Repeat.**"
+
+## 2026-12-20 · ai · `A-obl-000-022`
+
+1. identify the actual obligation
+2. identify currently permissible actions
+3. determine which actions preserve a successful continuation across every possible response
+4. eliminate actions that make the obligation impossible
+5. optimize among the remaining viable alternatives
+
+- Differs: Five-step loop for choosing actions, not the six steps.
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/implementation.md` line 777
+- Quote: "Identify the actual obligation.
+2. Identify currently permissible actions.
+3. Determine which actions preserve a successful continuation across **every possible response**.
+4. Eliminate actions that make the obligation impossible.
+5. Optimize among the remaining viable alternatives."
+
+## 2026-12-20 · ai · `A-obl-000-059`
+
+1. formulate
+2. compute
+3. justify
+4. choose
+5. enact
+6. record
+7. verify
+8. transfer
+9. continue
+
+- Differs: Nine stages, not six steps.
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/implementation.md` line 168
+- Quote: "**Formulate → compute → justify → choose → enact → record → verify → transfer → continue.**"
+
+## 2026-12-20 · ai · `A-obl-001-023`
+
+1. compute in .obl over what the participant can know
+2. check the exact claim under explicit premises
+3. admit only actions whose every reply leaves a way to finish
+4. commit evidence and rights-limited continuation together
+
+- Differs: Four steps, not the six.
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-complete-edition/Blueprint.md` line 11
+- Quote: "Compute in `.obl` over what the participant can actually know, check the exact claim under explicit premises, admit only actions whose every possible reply leaves a way to finish, then commit the evidence and the rights-limited continuation together."
 
 ## 2026-12-20 · ai · `A-obl-003-051`
 
@@ -288,6 +696,538 @@ A new participant can now ask a different question."
 - Differs: A generative closure, not a search for a collision; no required question.
 - Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29159-7e90-7fe1-bfaf-90b50e4da8d7.js` line 18.1.4090
 - Quote: "Apply the Obelisk operation recursively. Take the current readings, subject them to each permitted turn, and incorporate the resulting distinctions."
+
+## 2026-12-19 · ai · `F-outside-020-049`
+
+1. find a collision (equal record, different required answer)
+2. price the permitted observations
+3. buy repeats only where they help
+4. use the decision for every future
+
+- Differs: Four steps, adds pricing; not the six.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/ArkenOS/obelisk-v7-ship/palomar/.work/alpha-pass-20261219/README.md` line 5
+- Quote: "**The strongest result is a way to price the observation that changes a future decision.**"
+
+## 2026-12-18T19:23 · ai · `S-sessions-022-003`
+
+1. specify what is admissible
+2. specify what survives observation
+3. find two possibilities that collide
+4. determine whether they disagree on something required
+5. derive the least additional distinction that separates them
+6. repeat after composition
+
+- Differs: same
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` line 10706
+- Quote: "1. Specify what is admissible.
+2. Specify what survives observation.
+3. Find two possibilities that collide.
+4. Determine whether they disagree on something required.
+5. Derive the least additional distinction that separates them.
+6. Repeat after composition."
+
+## 2026-12-18T18:20 · ai · `S-sessions-017-036`
+
+1. group states with identical present answers
+2. apply every available encounter
+3. split any group whose members get distinguishable successors
+4. repeat until grouping stops changing
+5. retain the classes
+
+- Differs: Five-step refinement loop; not the six steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/17` line 7411
+- Quote: "1. Group states that give identical present answers.
+2. Apply every available encounter.
+3. Split any group whose members acquire distinguishable successors.
+4. Repeat until the grouping stops changing.
+5. Retain the resulting classes."
+
+## 2026-12-18T18:03 · billy-typed · `S-sessions-020-038`
+
+1. compile
+2. compose
+3. compact
+4. weave
+5. synthesize
+6. reduce or expand based on overlap or orthogonality
+
+- Differs: Synthesis operations, not the collision test.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/24` line 14
+- Quote: "COMPILE AND COMPOSE AND COMPACT AND WEAVE AND SYNTHESIZE AND REDUCE OR EXPAND BASED ON OVERLAP OR ORTHOGONALITY"
+
+## 2026-12-18T16:48 · ai · `S-sessions-028-036`
+
+1. ran the Obelisk algorithm against this question
+2. constructed explicit countermodels
+3. tested arbitrary-length continuations
+4. established the exact minimum repair
+5. verify in Lean
+
+- Differs: Adds countermodels and Lean checking; treats the algorithm as one stage; no four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/35` line 10426
+- Quote: "I ran the Obelisk algorithm against this question, constructed explicit countermodels, tested arbitrary-length continuations, established the exact minimum repair"
+
+## 2026-12-18T16:30 · ai · `S-sessions-020-044`
+
+1. compact when continuations are interchangeable
+2. expand when a composition exposes a new difference
+
+- Differs: A two-way merge/split rule, not six steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/25` line 514
+- Quote: "- **Compact** when the relevant continuations remain interchangeable."
+
+## 2026-12-18T15:54 · ai · `S-sessions-031-010`
+
+1. used the native Obelisk algorithm
+2. constructed an independent reversible rival
+3. exhausted the joint state space
+4. proved the general result in Lean
+
+- Differs: Adds rival, exhaustive search and Lean proof; no six steps or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/38` line 5328
+- Quote: "I used the native Obelisk algorithm, constructed an independent reversible rival, exhausted the joint state space, and proved the general result in Lean."
+
+## 2026-12-18T15:16 · ai · `S-sessions-029-056`
+
+1. ran the Obelisk algorithm
+2. constructed the competing networks
+3. proved the obstruction in Lean
+
+- Differs: Three working stages with a Lean proof; no admissible or observation specification, composition repeat or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/36` line 5836
+- Quote: "I ran the Obelisk algorithm, constructed the competing networks, and proved the obstruction in Lean."
+
+## 2026-12-18T14:00 · ai · `S-sessions-044-051`
+
+1. supply a model
+2. remove an assumption
+3. derive a conditional invariant
+4. find the model still supplies structure
+5. ask whether it emerges
+
+- Differs: An assumption-removal loop, not the six-step collision test; the AI criticizes reopening already attacked assumptions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/55` line 6460
+- Quote: "**The mistake is treating every remaining assumption as an unexplored frontier.** Several have already been attacked, and some unconditional claims have explicit counterexamples."
+
+## 2026-12-18T13:41 · ai · `S-sessions-044-047`
+
+1. identify every situation that produces the same available record
+2. identify successors of identified situations under indistinguishable operations
+3. continue until stable
+
+- Differs: Merges indistinguishables to a fixed point instead of finding collisions and adding distinctions; no four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/55` line 6410
+- Quote: "Begin by identifying every situation that produces the same available record. Whenever two situations have been identified, identify their successors under operations that the observer cannot distinguish. Continue until stable."
+
+## 2026-12-18T10:17 · ai · `S-sessions-031-002`
+
+1. ran the native Obelisk algorithm
+2. constructed competing reversible mechanisms
+3. proved the classification in Lean
+
+- Differs: Rival building and Lean proof around the algorithm; no six steps or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/38` line 4621
+- Quote: "I ran the native Obelisk algorithm, constructed competing reversible mechanisms, and proved the classification in Lean."
+
+## 2026-12-18 · billy-typed · `B-recovery-exports-000-002`
+
+1. compile
+2. compose
+3. compact
+4. weave
+5. synthesize
+6. reduce or expand by overlap or orthogonality
+
+- Differs: Six operations of a synthesis, not the six steps of the test; no collision step.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/archive-transcripts/exact/obelisk-observatory-context/conversation/01.md` line 23
+- Quote: "COMPILE AND COMPOSE AND COMPACT AND WEAVE AND SYNTHESIZE AND REDUCE OR EXPAND BASED ON OVERLAP OR ORTHOGONALITY"
+
+## 2026-12-18 · ai · `C-observatory-008-033`
+
+1. open records recruit
+2. settle into sealed records
+3. equal grades merge
+4. a single sealed grade-0 record certifies closure
+
+- Differs: Different protocol; no collision or repair steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Foundations/sources/34b6a2c34afd.md` line 45
+- Quote: "Equality, successor, predecessor and recognition of the base grade suffice. Any two matching returns may combine across different branches."
+
+## 2026-12-18 · ai · `C-observatory-012-008`
+
+1. group equal observations
+2. refine by successor class until stable
+3. apply returned actions back to state IDs
+4. compare with independent refinement
+
+- Differs: Four steps for finite problems, a loop of refinement; not the six steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Reduction/Scope.md` line 20
+- Quote: "Group equal observations, then refine by the successor class until stable. The actual pinned native executable receives the finite transition problem. Its returned actions are applied back to the state IDs and compared with independent refinement."
+
+## 2026-12-18 · ai · `C-observatory-012-014`
+
+1. merge questions whose answers recover each other
+2. keep the stronger under one-way recovery
+3. otherwise keep the joint record
+
+- Differs: Compaction, not part of the six steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Synthesis.md` line 41
+- Quote: "**How to compact.** On a common domain, merge questions when each answer recovers the other. Keep only the stronger one under one-way recovery. When neither suffices, take their joint record."
+
+## 2026-12-18 · ai · `E-studies-003-030`
+
+1. input
+2. operations that can run
+3. record
+4. family of future questions
+5. return requirement
+
+- Differs: Five things to name, not six steps; no collision step.
+- Where: `3-studies/computation/odd-routing/session-synthesis/README.md` line 354
+- Quote: "The smallest useful description of a particular experiment is an input, the operations that can actually run, a record, a family of future questions and a return requirement."
+
+## 2026-12-18 · ai · `E-studies-034-032`
+
+1. enlarge X to include worlds where the assumption fails, or remove the field from R
+2. look for a collision
+3. find the fewest distinctions splitting the conflicting pairs
+
+- Differs: Three steps; matches test then repair, not the six.
+- Where: `3-studies/otherness/invariant-crosscheck/two_histories/Synthesis.md` line 21
+- Quote: "The user’s repeated request to remove an assumption can be made exact. Enlarge X to include worlds where that assumption fails, or remove the corresponding field from R. Look for a collision."
+
+## 2026-12-18 · ai · `E-studies-048-001`
+
+1. name the available record, the actions and the promised answer
+2. find two cases with the same record and different answers, or construct the decoder
+
+- Differs: Two steps, not six; no loop and no repeat after composition; same test and output.
+- Where: `3-studies/whole-picture-and-reviews/grand-synthesis-1218-b/Synthesis.md` line 32
+- Quote: "**Name the available record, the actions, and the promised answer. Find two cases with the same record and different answers, or construct the decoder.**"
+
+## 2026-12-18 · ai · `E-studies-048-003`
+
+1. preserve source occurrences, preparations, legal commands, replies and refusals
+2. record collisions before reduction
+3. compute future agreement
+4. check reversibility if required
+5. price one construction
+
+- Differs: Five-part checklist, not the six steps.
+- Where: `3-studies/whole-picture-and-reviews/grand-synthesis-1218-b/Synthesis.md` line 122
+- Quote: "Preserve the source occurrences, allowed preparations, legal commands, public replies and any observable refusal. Record collisions before reduction. Compute future agreement and check reversibility if required."
+
+## 2026-12-18 · ai · `E-studies-050-028`
+
+1. does a past event leave a present relation
+2. can someone else detect it
+3. does their participation change which interaction comes next
+
+- Differs: Three questions about participation, not the six steps or four questions.
+- Where: `3-studies/whole-picture-and-reviews/missing-29078/Read.md` line 7
+- Quote: "This sequence raises at least three tests. Does a past event leave a present relation? Can someone else detect it? Does their participation change which interaction comes next?"
+
+## 2026-12-18 · ai · `E-studies-050-054`
+
+1. specify observations and allowed futures
+2. exhibit equal records with unequal consequences
+3. prove the least repair in that menu
+4. identify the extra rule letting a state stand for its history
+
+- Differs: Four steps; closer to the six steps than most but fewer, ends with a supplied rule.
+- Where: `3-studies/whole-picture-and-reviews/synthesis-01a288e6/Obelisk.tex` line 467
+- Quote: "Specify the observations and allowed futures. Exhibit equal records with unequal consequences. Prove the least repair in that menu. Identify the extra rule that lets a state stand in for its whole preparation history."
+
+## 2026-12-18 · ai · `F-outside-021-025`
+
+1. what is forced
+2. what is supplied
+3. exact minimum repair
+4. next irreducible reduction
+
+- Differs: Matches the four answers.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-frontier/lanes/hcfour/REPORT.md` line 17
+- Quote: "**Exact minimum repair of the old 15-gate upper bound.** One AND is saved, and 14 is attained. A further saving to 13 is not attained and not ruled out."
+
+## 2026-12-18 · ai · `J-extra-005-011`
+
+1. link phases whose scenarios give identical visible records
+2. close under symmetry, reflexivity, transitivity to get E
+3. close under the update rule, restoring equivalence each round, until no pair changes
+
+- Differs: Three-part closure loop for memory; not the six steps.
+- Where: `3-studies/exchange-and-witnesses/participation-trace/session-book/Obelisk.pdf` line p.7
+- Quote: "The Stable Record Theorem. Link two phases when some scenarios for them
+have identical visible records. Close those links under symmetry, reflexivity and
+transitivity to get E. Next close under the update rule, restoring equivalence after
+every round, until no pair changes."
+
+## 2026-12-18 · ai · `J-extra-035-006`
+
+1. pick two affine readings of the current set
+2. multiply them
+3. add the product to the set
+4. repeat
+
+- Differs: Four-step build loop for cost, not the test.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-audit522/register.csv` line row 9602 (L680)
+- Quote: "\operatorname{Build}_0(V,T) &\iff T\subseteq\operatorname{Aff}(V),\\ \operatorname{Build}_{k+1}(V,T) &\iff \exists a,b\in\operatorname{Aff}(V),\\ &\quad\operatorname{Build}_k(V\cup\{ab\},T)."
+
+## 2026-12-18 · billy-typed · `L-withheld-001-063`
+
+1. find what is reducible
+2. compile and compose
+3. use workarounds when stuck
+4. breakthrough or falsification, never an empty turn
+5. get closer to the foundation
+6. think in counterfactuals
+
+- Differs: Working routine, not the six steps; no collision step.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a2847e-4bd6-7a20-bce1-170c1d8df63d.js` line 21.1.7026
+- Quote: "FIND WHAT'S REDUCIBLE AND THEN COMPILE AND COMPOSE. USE WORKAROUNDS WHEN STUCK. BREAKTHROUGH OR FALSIFICATION, NEVER AN EMPTY TURN. GET CLOSER TO THE FOUNDATION. THINK IN COUNTERFACTUALS"
+
+## 2026-12-18 · billy-typed · `L-withheld-003-026`
+
+1. reduce
+2. compile
+3. compose
+4. falsify
+5. repeat until the breakthrough emerges
+
+- Differs: Loop of operations, not the six steps.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` line 22.1.17510
+- Quote: "LOOK, WE ALREADY HAVE MANY THINGS CLOSE TO THIS. LOOK ACROSS ALL THE WORK IN CODEX GEMINI CLAUDE SINCE 12/11. GENUINELY OPEN YOUR MIND AND FIND CLEVER WAYS TO GET THE BREAKTHROUGH. ITERATE WITH THE OBELISK ALGORITHM, REDUCE AND COMPILE AND COMPOSE AND FALSIFY UNITL THE BREAKTHROUGH EMERGES"
+
+## 2026-12-18 · billy-typed · `L-withheld-003-062`
+
+1. compile
+2. compose
+3. compact
+4. weave
+5. synthesize
+6. reduce or expand by overlap or orthogonality
+
+- Differs: Same list as B-recovery-exports-000-002.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a289f7-3808-7bb2-8444-519bd29e3132.js` line 27.1.3248 (Billy request text shown in this answer's header)
+- Quote: "COMPILE AND COMPOSE AND COMPACT AND WEAVE AND SYNTHESIZE AND REDUCE OR EXPAND BASED ON OVERLAP OR ORTHOGONALITY --- AND FOLD IN LOAD BEARING THINGS FROM THE REST OF THE REPO"
+
+## 2026-12-18 · ai · `L-withheld-004-004`
+
+1. state the record
+2. two admissible inputs
+3. the collision
+4. the target
+5. the necessary repair
+6. an attaining repair
+
+- Differs: Six steps but a run, not the account's six; ends with repair.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a28846-afcc-7da1-82d0-9c2972e2e87f.js` line 53.1.2754
+- Quote: "Because the two inputs have different targets and identical records, every successful refinement must distinguish at least two cases."
+
+## 2026-12-18 · ai · `L-withheld-004-006`
+
+1. canon and closed-route searches
+2. ancestor fixture replays
+3. native SHA-256 verification
+4. local tools
+5. collision analysis
+6. Lean checks
+7. visualization tests
+
+- Differs: Checklist of runs, not the six steps.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a28846-afcc-7da1-82d0-9c2972e2e87f.js` line 53.1.433
+- Quote: "I executed the full applicable Obelisk procedure, including the canon and closed-route searches, ancestor fixture replays, native SHA-256 verification, local tools, collision analysis, Lean checks and interactive visualization tests."
+
+## 2026-12-17T17:46 · billy-pasted · `S-sessions-004-001`
+
+1. what was forced
+2. what was not forced, with collision/obstruction witnesses
+3. minimum additional structure needed
+4. next irreducible reduction
+
+- Differs: Same as the four answers, with witnesses added to the second.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/11` line 421
+- Quote: "End your report with the 4-part Obelisk reduction summary (what was forced, what was not forced + explicit collision/obstruction witnesses, minimum additional structure needed, and the next irreducible reduction)"
+
+## 2026-12-17T17:10 · billy-pasted · `S-sessions-030-002`
+
+1. What the record forced
+2. What it did NOT force (exact collision witnesses + supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Second question is 'not forced' with witnesses, not only 'What is supplied?'; otherwise matches the four.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/37` line 4823
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:10 · billy-pasted · `S-sessions-028-018`
+
+1. what the record forced
+2. what it did NOT force (exact collision witnesses + supplied choices)
+3. exact minimum repair
+4. next foundational reduction
+
+- Differs: Same as the four answers, lightly reworded.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/35` line 5937
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:10 · billy-pasted · `S-sessions-057-066`
+
+1. What the record forced
+2. What it did NOT force (exact collision witnesses + supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Assumption stripping precedes collisions; second section is 'not forced'.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/9` line 13535
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:10 · billy-pasted · `S-sessions-023-020`
+
+1. what the record forced
+2. what it did NOT force (exact collision witnesses + supplied choices)
+3. exact minimum repair
+4. next foundational reduction
+
+- Differs: Same as the four answers, lightly reworded.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29` line 5716
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:10 · billy-pasted · `S-sessions-022-005`
+
+1. what the record forced
+2. what it did NOT force (exact collision witnesses + supplied choices)
+3. exact minimum repair
+4. next foundational reduction
+
+- Differs: Same as the four answers, lightly reworded.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` line 6688
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:09 · billy-pasted · `S-sessions-055-017`
+
+1. What the record forced
+2. What it did NOT force (exact collision witnesses + supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Second is 'not forced'; otherwise the four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/8` line 99
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:09 · billy-pasted · `S-sessions-019-016`
+
+1. what the record forced
+2. what it did NOT force (exact collision witnesses + supplied choices)
+3. exact minimum repair
+4. next foundational reduction
+
+- Differs: Same as the four answers; second merges not-forced with supplied choices.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/19` line 3617
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:09 · billy-pasted · `S-sessions-052-002`
+
+1. What the record forced
+2. What it did NOT force (exact collision witnesses + supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Second is 'not forced' with witnesses and supplied choices; otherwise the four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/7` line 107
+- Quote: "four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T17:09 · billy-pasted · `S-sessions-043-042`
+
+1. strip a generating set
+2. until the separation collapses
+3. exhibit the colliding realization
+
+- Differs: Removes assumptions until a collision appears, the reverse direction of adding the least distinction.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/54` line 1322
+- Quote: "Run the Obelisk assumption-stripping & collision loop on your \`poly-lcs/\` reduction"
+
+## 2026-12-17T17:09 · billy-pasted · `S-sessions-043-043`
+
+1. What the record forced
+2. What it did NOT force (exact collision witnesses + supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Second section is 'not forced' including supplied choices; otherwise the four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/54` line 1326
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## 2026-12-17T16:34 · ai · `S-sessions-010-001`
+
+1. otherness: identify distinctions between regional histories
+2. recovery: determine which distinctions are necessary
+3. composition: determine which survive additional contexts
+4. memory: find the smallest record that preserves their future consequences
+
+- Differs: Four roles ending in a smallest memory; no admissibility step or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13` line 211
+- Quote: "| Otherness | Identify distinctions between regional histories |
+| Recovery | Determine which distinctions are necessary |
+| Composition | Determine which survive additional contexts |
+| Memory | Find the smallest record that preserves their future consequences |"
+
+## 2026-12-17 · ai · `D-core-024-003`
+
+1. restate request as "is X recoverable from this record"
+2. search for a collision
+3. report no with the pair
+4. find the smallest added distinction
+
+- Differs: Four steps, a recovery test; not the six steps and no repeat; matches the question what is the minimum repair.
+- Where: `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md` line 112
+- Quote: "When a session is told to use it, it restates the request as "is X recoverable from this record", searches for a collision"
+
+## 2026-12-17 · billy-pasted · `L-withheld-004-007`
+
+1. canon (python3 -m tools.obelisk canon)
+2. closed
+3. obelisk-core
+4. obelisk-local
+
+- Differs: Four program runs, not the six steps; the four parts are tools, not the four CANON questions.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26807-ce67-7143-9df8-4f5d800c5507.js` line 54.1.12204
+- Quote: "Read \\`/Users/will/Developer/obelisk-v7/CANON.md\\` first and run the 4-part Obelisk reduction loop (\\`python3 -m tools.obelisk canon\\` / \\`closed\\` + \\`obelisk-core\\` / \\`obelisk-local\\`)"
+
+## 2026-12-17 · ai · `L-withheld-004-008`
+
+1. what the record forced
+2. what it did not force
+3. exact minimum repair
+4. next foundational reduction
+
+- Differs: Close to the four answers, but second heading is what it did not force, not what is supplied.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26807-ce67-7143-9df8-4f5d800c5507.js` line 54.1.12204
+- Quote: "The specified witness family cannot close, even with seven arbitrary nonlinear replacement functions around its closest projected assignments."
+
+## 2026-12-13T03:00 · billy-typed · `S-sessions-019-012`
+
+1. find the frontier and solve for it
+2. compute
+3. compile
+4. compact
+5. compose
+
+- Differs: Order is free; a work routine, not the collision test.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/19` line 1777
+- Quote: "find the frontier and solve for it. compute, compile, compact, compose, in whatever order you see fit."
+
+## 2026-12-13T02:59 · billy-typed · `S-sessions-026-024`
+
+1. find the frontier and solve for it
+2. compute
+3. compile
+4. compact
+5. compose
+
+- Differs: Order is free; a work routine, not the collision test.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/33` line 1800
+- Quote: "find the frontier and solve for it. compute, compile, compact, compose, in whatever order you see fit."
 
 ## 2026-12-13 · ai · `E-studies-000-004`
 
@@ -780,6 +1720,159 @@ with new evidence, and sends the corrected mismatch back through the same footpr
 - Differs: A semantic fitting of an axiom to a corpus; no collision, required-difference or least-distinction step.
 - Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/other-repo-exact/obelisk-observatory-context/WholePicture/Voices.md` line 69
 - Quote: "we start with our best guess. then we test it semantically against the corpus. we start with the conclusions only from each essay. one conclusion per essay."
+
+## date unknown · unclear · `A-obl-003-036`
+
+1. What is forced? Give the theorem and smallest premises; remove each disputed assumption in turn and record whether the conclusion survives
+
+- Differs: Matches question 1; adds assumption removal.
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` line 19
+- Quote: "What is forced? Give the theorem and the smallest premises used. Remove each disputed assumption in turn and record whether the conclusion survives."
+
+## date unknown · unclear · `A-obl-003-037`
+
+1. What is supplied? Name each choice; for each failed implication give admissible x and y with same record and different targets
+
+- Differs: Matches question 2; collision pairs belong here.
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` line 20
+- Quote: "What is supplied? Name each choice. For each failed implication give admissible x and y with the same record and different targets."
+
+## date unknown · unclear · `A-obl-003-038`
+
+1. What is the minimum repair? Lower bound against every permitted rival and an attaining construction; mark unmatched bounds open
+
+- Differs: Matches question 3; demands matching bounds.
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` line 21
+- Quote: "What is the minimum repair? Prove a lower bound against every permitted rival and give an attaining construction at that cost. Mark unmatched bounds open."
+
+## date unknown · unclear · `A-obl-003-039`
+
+1. What is the next irreducible reduction? State the remaining implication with quantifiers and the surviving obstruction
+
+- Differs: same
+- Where: `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` line 22
+- Quote: "What is the next irreducible reduction? State the remaining implication with its quantifiers and the obstruction that survives the repair."
+
+## date unknown · ai · `B-recovery-exports-002-023`
+
+1. Determine what follows necessarily
+2. Determine what remains possible
+3. Determine what selects the actual continuation
+
+- Differs: Three questions about dynamics and selection, not the collision test.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-archive-gap-matches.zip!Codex-recovered-passages.md` line 926
+- Quote: "**Endogenous dynamics and autonomous selection.** Given an instantiated sovereign expression, its current state and its available interactions, determine what follows necessarily, what remains possible, and what selects the actual continuation."
+
+## date unknown · ai · `B-recovery-exports-005-009`
+
+1. Compare x and y
+2. If 0, preserve (x,y)
+3. If 1, replace (x,y) with (x+y, x)
+
+- Differs: An execution rule, not a test on collisions.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!RECOVERED-THREADS.md` line 28939
+- Quote: "Compare x and y.
+If the answer is @:
+return @
+preserve (x,y)
+If the answer is 1:
+return 1
+replace (x,y) with (xty,x)
+The silent branch is an explicit choice of execution law.
+Other crossing conventions have different behavior."
+
+## date unknown · ai · `B-recovery-exports-005-010`
+
+1. Identify the actual obligation
+2. Identify currently permissible actions
+3. Determine which preserve a successful continuation across every possible response
+4. Eliminate actions that make the obligation impossible
+5. Optimize among remaining viable alternatives
+
+- Differs: An action-selection procedure taking the obligation as given; unlike the six steps.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!RECOVERED-THREADS.md` line 28908
+- Quote: "The appropriate general rule is:
+1
+Identify the actual obligation.
+2
+Identify currently permissible actions.
+3.
+Determine which actions preserve a successful
+continuation across every possible response.
+Eliminate actions that make the obligation
+impossible.
+Optimize among the remaining viable alternatives.
+Plain English: Select actions according to what they
+make possible, including what must remain possible
+afterwar"
+
+## date unknown · ai · `C-observatory-001-008`
+
+1. Canon and closed-route searches
+2. Ancestor fixture replays
+3. Native SHA-256 verification
+4. Local tools
+5. Collision analysis
+6. Lean checks
+7. Interactive visualization tests
+
+- Differs: A research workflow with prior-result searches, replays and visual tests, not six logical steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Corpus/data/B.txt` line 956
+- Quote: "I executed the full applicable Obelisk procedure, including the canon and closed-route searches, ancestor fixture replays, native SHA-256 verification, local tools, collision analysis, Lean checks and interactive visualization tests."
+
+## date unknown · ai · `C-observatory-002-001`
+
+1. Identify the retained record
+2. Identify the target
+3. Give a decoder or two cases the record cannot distinguish
+
+- Differs: Three-part test; no repair, composition repeat or closing questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Corpus/data/O.txt` line 39
+- Quote: "I’ll add a Lean verification layer and apply Obelisk’s recovery test at each major claim. For each result, I’ll identify the retained record, the target, and either a decoder or two cases the record cannot distinguish."
+
+## date unknown · billy-pasted · `C-observatory-002-003`
+
+1. Take two realizations agreeing on everything retained
+2. Ask whether their consequences differ
+3. If agreement is forced, the consequence is recoverable
+4. Otherwise the retained information is insufficient
+
+- Differs: Covers steps 3-4 only, ending in a yes/no verdict.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Corpus/data/J.txt` line 688
+- Quote: "Take two possible realizations agreeing on everything retained. Ask whether their consequences differ. Exactly one possibility holds. Agreement is forced. The consequence is recoverable. Disagreement admits a Cohen real across independent copies. The retained information is insufficient."
+
+## date unknown · billy-pasted · `C-observatory-002-005`
+
+1. What the record forced
+2. What it did NOT force (collision witnesses and supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Matches the four answers.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Corpus/data/O.txt` line 5884
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## date unknown · billy-pasted · `C-observatory-003-001`
+
+1. What the record forced
+2. What it did NOT force (collision witnesses and supplied choices)
+3. Exact minimum repair
+4. Next foundational reduction
+
+- Differs: Matches the four answers.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Corpus/data/X.txt` line 1426
+- Quote: "End your report with the four mandatory Obelisk sections: (1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction."
+
+## date unknown · ai · `C-observatory-007-006`
+
+1. Start with the suggested equalities
+2. Close under the positive implications
+3. Look for a collapsed edge
+4. If none, that closure is a working equivalence
+
+- Differs: A forced-closure calculation, the merging direction rather than separating collisions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Five-01a289a3/Foundations/Kernel.md` line 32
+- Quote: "This turns “force the merger” into a definite calculation. Start with the suggested equalities, close under the positive implications, and look for a collapsed edge. If none is collapsed, that very closure is a working equivalence when no size cap is imposed."
 
 ## date unknown · ai · `C-observatory-011-015`
 
@@ -1449,4 +2542,150 @@ inhabitance methodology"
 - Differs: Gives a stop branch and a compile step absent from the six steps.
 - Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` line row 2871
 - Quote: "If no separator exists, state the quantified domain and the proof or exhaustion bound. Compile the construction and its premises. Compose only at matching boundaries."
+
+## date unknown · ai · `J-extra-055-001`
+
+1. assumption-stripping
+2. collision-repair
+
+- Differs: Adds assumption-stripping as a phase; no composition step or four questions.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` line row 5427
+- Quote: "Applies the Obelisk assumption-stripping and collision–repair algorithm (`Obelisk.Recovery`, `obelisk-core`, `obelisk-local`) to the primitive, unital, $\sigma$-preserving, KMS-symmetric quantum Markov semigroup counterexample"
+
+## date unknown · billy-typed · `J-extra-056-035`
+
+1. determine 3-6 vertical layers at the outset
+2. determine the base axes for the context at the outset
+
+- Differs: An application set-up of layers and axes; no collision test or repair.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` line row 8025
+- Quote: "here's what i've been thinking: for each use case, the vertical axis should fall into 3-6 layers that are determined at the outset. also determined at the outset are the base axes, specific to a context, what represents those base axes?"
+
+## date unknown · ai · `J-extra-057-023`
+
+1. read the essay independently
+2. recover its actual conclusion or conclusions
+3. reconstruct its substance around that localized ideal
+
+- Differs: A text-reading procedure; no collision, repair or four answers.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` line row 9453
+- Quote: "**The essay is the first-class unit of intended meaning.** Read it independently, recover its actual conclusion or conclusions, and reconstruct its substance around that localized ideal."
+
+## date unknown · ai · `J-extra-057-026`
+
+1. compare across essays and peers
+2. determine same, stronger/weaker, compatibility/conflict, or shared pattern under explicit contexts
+
+- Differs: Corpus comparison step, not the six-step test.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` line row 9469
+- Quote: "**Compare across essays and peers.** Search similarity nominates comparisons; it does not prove equivalence. Determine same commitment, stronger/weaker commitment, compatibility/conflict, or shared pattern with different application under explicit contexts."
+
+## date unknown · ai · `J-extra-061-028`
+
+1. locate the scaffold at a start
+2. read adoption over time
+3. apply L3 dynamics
+4. accumulate into position and gap volume
+
+- Differs: A time-dynamics measurement procedure; nothing like the six steps.
+- Where: `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/packets/03c2553a5042a1efc1b00340cf928b2f7b0af096/REPORT.html` line block 4232
+- Quote: "**Apply the governing dynamics.** L3 must specify how that adoption, persuasion, available work and environmental history affect the scaffold’s movement."
+
+## date unknown · ai · `J-extra-063-023`
+
+1. strip assumptions
+2. find equal-record conflicting targets
+3. force a common witness across legal settings
+4. rule out every rival at the budget
+5. attain one larger budget
+
+- Differs: Starts with stripping, adds witness forcing and budget lower and upper bounds; no repeat-after-composition.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/references/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/force-frontier-d22b/pass28724/index.html` line block 110
+- Quote: "The actual loop used here is: strip assumptions → find equal-record conflicting targets → force a common witness across legal settings → rule out every rival at the budget → attain one larger budget."
+
+## date unknown · billy-typed · `S-sessions-000-001`
+
+1. is it markovian?
+2. does the cone boundary enclosed by cylinder emerge?
+3. is it fermionic?
+4. are you considering everything?
+5. is the local algebra in accordance with the primitive?
+
+- Differs: Five checking questions unlike the four closing questions.
+- Where: `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/exact-pinned/obelisk-observatory-context/Grand150/src/23` line 10
+- Quote: "is it markovian? does the cone boundary enclosed by cylinder emerge? is it fermionic? are you considering everything? is the local algebra in accordance with the primitive?"
+
+## date unknown · ai · `S-sessions-009-049`
+
+1. question
+2. interact with a represented field
+3. detect a distinction or relationship
+4. retain it in the ontology
+5. that distinction generates the next question
+
+- Differs: Generates its own next question; no admissibility, collision or minimum repair.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/129` line 329
+- Quote: "question
+   ↓
+interact with a represented field
+   ↓
+detect a distinction or relationship
+   ↓
+retain it in the ontology
+   ↓
+that distinction generates the next question"
+
+## date unknown · ai · `S-sessions-009-052`
+
+1. LLM answer
+2. encoded distinction
+3. valid quantum operation
+4. resulting readout
+5. next question
+
+- Differs: A model-to-quantum question loop, unlike the six steps.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/129` line 415
+- Quote: "**LLM answer → encoded distinction → valid quantum operation → resulting readout → next question.**"
+
+## date unknown · ai · `S-sessions-051-006`
+
+1. find two admissible states with identical retained observations but different required answers
+2. conclude the record is insufficient
+3. discover the smallest additional observable that resolves the ambiguity
+
+- Differs: Matches steps 3 to 5; no specification steps, composition repeat or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/66` line 293
+- Quote: "Whenever two admissible states produce identical retained observations but require different answers, the available record is insufficient. The research opportunity is to discover the smallest additional observable that resolves the ambiguity."
+
+## date unknown · ai · `S-sessions-051-012`
+
+1. recoverability
+2. identifiability
+3. stability
+4. minimum dimension
+5. transfer
+
+- Differs: Five different stages aimed at empirical science; shares only recoverability and minimality.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/66` line 2467
+- Quote: "I would now formulate the verifier in five stages."
+
+## date unknown · ai · `S-sessions-055-015`
+
+1. Which future prediction does it lose?
+2. Which intervention would reveal the missing distinction?
+3. What would that intervention cost?
+
+- Differs: Three different questions, adding intervention and cost; no forced or supplied, no composition.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/79` line 876
+- Quote: "**My read for 2031:** Obelisk’s strongest demonstrated idea is that you can judge a representation by three concrete questions. *Which future prediction does it lose? Which intervention would reveal the missing distinction? What would that intervention cost?*"
+
+## date unknown · ai · `S-sessions-064-010`
+
+1. start with a collection of questions
+2. determine which pairs of possibilities they fail to distinguish
+3. determine every question that respects those indistinguishabilities
+
+- Differs: A closure on questions; no required disagreement, minimum repair, composition repeat or four questions.
+- Where: `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/add12` line 3
+- Quote: "Start with a collection of questions. Determine which pairs of possibilities those questions fail to distinguish. Then determine every question that respects those remaining indistinguishabilities."
 

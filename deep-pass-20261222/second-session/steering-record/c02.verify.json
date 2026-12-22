@@ -1,0 +1,19 @@
+{
+ "chunk": "c02",
+ "claims_checked": 10,
+ "check_result": "bw_check_claims.py c02.claims.jsonl --show 50: {'exact': 92}, exit 0. Added file: see notes.",
+ "wrong": [
+  {
+   "id": "c02-085",
+   "problem": "A question is read as a statement. The whole record is \"are you treating the space projected by the arms as the space available for \\\"work\\\" to be done across the boundary?\". The claim says outright that the arms project a space where work can be done. The AI answered no. The idea comes back two messages later (01-codex-03243, label unsure, reader's c02-087) only as a condition: \"if the arms define the space where cells can do work across the boundary and change factspace\". Nowhere in these messages is it stated flatly.",
+   "fix": "reword: He asks whether the AI treats the space projected by the arms as the space available for \"work\" to be done across the boundary. It is a question; the AI said no. The next order (01-codex-03243) builds the test on that reading as a condition (\"if the arms define the space…\"). | set weight=supporting"
+  },
+  {
+   "id": "c02-067",
+   "problem": "The quote is a \"what if\" followed by two questions (\"how would this work? and do you agree with my framing here?\"). The claim text says so honestly, but the weight \"defining\" treats a proposal he is asking about as a statement of what the thing is.",
+   "fix": "set weight=supporting"
+  }
+ ],
+ "labels_wrong": [],
+ "notes": "All 10 defining claims read in their whole records. Eight hold: c02-021, 032, 065, 068, 069, 072, 076, 081. Small points on those, no fix needed: c02-021, the record says \"it\", not \"cone\"; the two messages before say \"this geometric configuration\" and the message after says \"perfect taper up to an apex\", so the reading is fair. c02-072 leaves out the word \"just\" (\"the geometry is just a way to…\") and the record ends in \"yes?\", a statement put for agreement; the AI agreed. c02-068 is a statement followed by \"are you factoring this in?\"; the statement part is his. c02-065 adds the word \"fixed\", which the record does not use (it says \"VERY CLEAR\"). The contexts the reader gives for what the AI said were not rechecked, except around 01-codex-03182 and 03190. Keyword search (algorithm, steps, loop, canon, axiom, strip, forced, supplied, in its entirety, what obelisk is): 21 records hit, 12 already have claims. The 9 without: 01-codex-03406 (\"algorithm\" is inside pasted AI text about quantum grammars; the typed line asks only whether the output is deterministic), 03412 (machine form reply), 03297 and 03300 (pasted search prompts; \"steps\" means steps along links), 03216 (\"next steps\"), and 03182, 03183, 03185, 03188 (\"the full loop\" test orders in session 115). None states what the algorithm is or corrects an account of it. Two claims added: c02-v001 for the repeated \"full loop\" order, with the AI's own account of that loop and its later withdrawal of the label in the context field; c02-v002 for 01-codex-03190 (use all of Obelisk, do not hand it the answer in the wiring), seen next to the hits. Both carry the reader's label \"unsure\". No hits at all for axiom, strip, forced, supplied or \"in its entirety\" in this chunk. The reader's summary stands: this chunk gives no steps, start, stop or questions for the algorithm. The labels file was not audited and the whole chunk was not read."
+}
