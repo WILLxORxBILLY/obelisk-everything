@@ -1,0 +1,69 @@
+p06 RESULT l.15: | S7d (sketch: opening the door lowers the threshold) | FAILS AS STATED; repaired version holds | PROVED, COMPUTED | Under the owner's conservation rule with the taken-in share kept as work, opening the door RAISES the threshold, 
+p06 VERIFY l.122: **T2(ii) (taking in, some returned): confirmed with correction.** The local-return case
+p01 VERIFY l.31: | T3 | confirmed with correction | Main resolution (Phi_A acts as a reflectivity, rho_s = k~_s Phi_s / c <= 1) holds. The side claim that R = Phi I^2/(1 + Phi I) "equals the bargain's Phi I^2 for small I" mixes two things: under t
+p17 VERIFY l.130: - **S8** (held far from equilibrium). Re-derived detailed balance for rates exp(beta(Phi_j-Phi_i)/2)
+p14 VERIFY l.675: OUT OF RANGE (file has 106 lines)
+p09 RESULT l.29: | T1 | RESOLVED | [PROVED] | One balance, d sigma/dt = build - release. Over any steady or periodic regime the mean outflux through the surface equals Q times the mean build rate: what absorbed work builds is what a burn later rel
+p09 VERIFY l.33: | T1 resolution | confirmed with correction | The identity <F> = Q <b> is proved; "this resolves T1" is a reading [INFERENCE], and it is proved only for one lumped patch. |
+p09 VERIFY l.200: ## T1: confirmed with correction
+p07 RESULT l.32: | P07-11 | T1, building half: building and slow loss in one law | HOLDS UNDER STATED CONDITIONS | PROVED, INFERENCE | One law covers building (kappa W > lam rho) and slow undoing (kappa W < lam rho). It never produces a surge. The
+p17 RESULT l.50: | R2 | HOLDS UNDER STATED CONDITIONS | OWNER words (tentative) + INFERENCE | A pure-accretion update in the sense of `InteriorDynamics.Accretes`, which Lean proves is a ratchet; so it cannot also carry R6 without a release term (T
+p09 RESULT l.28: | R10 | HOLDS UNDER STATED CONDITIONS | [PROVED] [COMPUTED] | Build (absorbed work stored at rate b) joined to the burn gives exactly: (i) a steady maintained state when the equilibrium's trace is negative, (ii) repeated build-and
+p12 RESULT l.21: | R10 (charge and discharge) | HOLDS UNDER STATED CONDITIONS | SOURCE + PROVED + COMPUTED | The Sal'nikov thermokinetic scheme gives exactly slow build / sudden release / reset, but only in a window: supply above a minimum and bel
+p14 RESULT l.50: | R10a | Slow build and sudden release form a cycle | HOLDS UNDER STATED CONDITIONS | SOURCE (GL14; CDS96; SS07) + PROVED (A2) + COMPUTED | Needs a steady supply, a slow store, a fast release past a threshold, and dynamics that ar
+p14 VERIFY l.677: OUT OF RANGE (file has 106 lines)
+p06 RESULT l.111: ### Theorem T2 (the door and the threshold)
+p06 RESULT l.125: 
+p14 RESULT l.43: | S8c | Staying away from equilibrium takes a steady supply and somewhere for disorder to go | HOLDS; the sharpened form is PROVED | SOURCE (P77 §2; S44 §57, Note) + PROVED (A1) | A steady state needs entropy outflow equal to inte
+p01 RESULT l.17: | R1-bargain | HOLDS | [PROVED] [COMPUTED] | The section 3 bargain is exactly the ledger's place-block with reflectivity rho_s = k_s·Phi_s / c. Conservation (rho_s ≤ 1) forces the largest gain value of the bargain to be ≤ c, so it
+p01 RESULT l.19: | T3 | RESOLVED | [PROVED] | The conserving version of "payoff boosted by Phi_A × I" is: the patch returns rho_s·I_s, rho_s ≤ 1; the bargain's Phi_A plays the part of a reflectivity (set by structure), not of the interior's emitte
+p01 VERIFY l.29: | R1e(iii) / R1-bargain bounded under conservation | confirmed with correction | Holds, but P7 uses the medium budget k_x <= 1 (sum_s K(x,s) <= 1); the verdict's "no extra assumption" should read "given the medium budget k_x <= 1 
+p01 RESULT l.22: | R2-check | HOLDS UNDER STATED CONDITIONS | [PROVED] [COMPUTED] | With r increasing and interior output growing with structure, a patch under steady arrivals I settles at a unique structure sigma*(I) that is globally attracting a
+p13 VERIFY l.158: is 0.33, 0.48, 0.62, 0.71, 0.77, 0.80, 0.82, levelling off: the 1/d law is asymptotic, not
+p01 RESULT l.46:   the column-stochastic split (out, in) = [[rho, τ],[1 − rho, 1 − τ]]·(I, Psi). The candidate is τ = 1.)
+p01 RESULT l.20: | T4 | RESOLVED: special case, reconcilable | [PROVED] | The net flow into the interior at patch s is J_s = (1 − rho_s)·I_s − Phi_s. The pressure balance "I against Phi_A" is exactly the sign of J_s when rho_s = 0. For general rho
+p01 VERIFY l.32: | T4 | confirmed with correction | Algebra correct. "Coincide iff rho_s = 0" needs "when Phi_s > 0"; label of the identification should be [INFERENCE], not [PROVED]. |
+p13 RESULT l.15: | S2-c (Kirchhoff addition) | HOLDS UNDER STATED CONDITIONS | [SOURCE] [INFERENCE] | For a linear, reciprocal surface in local thermal equilibrium, its efficiency at sending out equals its efficiency at taking in, channel by chann
+p05 RESULT l.19: | N6 | T5: concentrate or starve | RESOLVED, both hold in stated regimes | PROVED + COMPUTED | One place's cast: no concentration per unit surface under spreading, starvation in total in proportion to area. All places together: th
+p05 VERIFY l.38: | N6 (T5) | confirmed with correction | (i), (ii), (iii)-S3 and (iii)-removal confirmed exactly; the smearing layer near A is thinner than "of order 1/lambda": it is about 0.2 to 0.3 / lambda. |
+p17 RESULT l.51: | R3 | FAILS AS STATED, REPAIRED | COMPUTED + PROVED | Under S3 alone a far place at height h still lands at height h. What S3 does give: the region feeding a surface patch shrinks to nothing at A (and at the base rim). The "far o
+p04 RESULT l.19: | T6 removal vs smearing vs both | RESOLVED: neither is forced; they are separate, jointly identifiable parameters | [PROVED] [COMPUTED] | Two straight lines in d (log total arrival; log cast-point share of the arrival) give gamma
+p04 RESULT l.120: **E6. Separating measurement (T6), Proposition 6.** For a place at cast length d with known
+p13 RESULT l.23: | S6-c (correction: physical smearing also returns energy backward) | FAILS AS STATED, REPAIRED VERSION HOLDS | [COMPUTED] [INFERENCE] | S6(b)'s walk only ever moves down or across, so its total arrival holds. A physical scatterin
+p11 RESULT l.29: | C3 | (c) Near-fine / far-coarse: fade rate of surface detail with cast length, per medium | removal: FAILS AS STATED; smearing: HOLDS UNDER STATED CONDITIONS (with a ceiling); both: HOLDS UNDER STATED CONDITIONS | [PROVED] [COMP
+p04 VERIFY l.122: **C11. R9, rows "sharp" and "total" of E7. Confirmed with correction.** The arithmetic is right
+p13 VERIFY l.162: as a boundary-value problem: tau = 2.000000, 4.000000, 20.000000 for gamma = 0, 0.5, 0.9,
+p11 VERIFY l.119: OUT OF RANGE (file has 58 lines)
+p03 VERIFY l.277: 0.5: 0.954. [COMPUTED, part 5]
+p08 RESULT l.23: | T7-a | The section 3 bargain is relaxation to rest | HOLDS UNDER STATED CONDITIONS | [PROVED] [COMPUTED] | Gradient flow of F: F falls, rest point has no net flow anywhere, no rotation, no lasting cycle; requires c > largest ove
+p08 RESULT l.25: | T7-c | Condition that separates the two | HOLDS | [PROVED] [COMPUTED] | Held away ⟺ s_i/(λ_i π_i) is not the same at all linked places ⟺ some cycle through the reservoir has non-zero affinity ⟺ σ > 0. |
+p08 VERIFY l.43: | T7-a (iv) | confirmed with correction | "c < q1 ⇒ no rest state at all" is false in general. F is unbounded below, but a metastable local minimum exists when T is large enough (found at T = 5 and 10). It is true for the package'
+p14 RESULT l.53: | A2 | A pure roll-downhill law cannot pulse | PROVED | PROVED | For du/dt = -grad F, F falls strictly along any non-resting run, so there is no periodic orbit. Section 3's bargain as written cannot give R10 |
+p14 VERIFY l.680: OUT OF RANGE (file has 106 lines)
+p08 RESULT l.33: | T8 | W8 "low energy = within a shared cast" vs "lowest state = patternless" | RESOLVED: both hold, in different situations | [PROVED] [COMPUTED] | Patternless is the minimum with no field held; W8 is the marginal cost (∂F/∂u_i) 
+p17 RESULT l.48: | S8 | FAILS AS STATED, REPAIRED | PROVED + COMPUTED | A static field gives an equilibrium that is not sameness (Lean `drift_settled_log_gradient`); away-from-equilibrium needs supply plus a sink, and S2's absorption is that sink.
+p08 VERIFY l.54: | T8 | confirmed with correction | The math is right (Spearman 1.0000 at every field scale > 0; max/min 2.2638 … 1.0000). Reading W8 as the marginal cost relative to a held field is [INFERENCE], not [PROVED]. |
+p03 RESULT l.25: | S4-theta | HOLDS | [PROVED] | The cast geometry of S3 (each place lights only its own theta) forces the wave reading to be a family of uncoupled 1+1 planes: no non-degenerate 3D Lorentz metric has past cones confined to a meridi
+p03 VERIFY l.270: unfolded form gives False. The exact statement is
+p17 RESULT l.44: | S4 | HOLDS UNDER STATED CONDITIONS | PROVED + COMPUTED | The identity holds; its light-cone reading (arms light-like, surface not) is the opposite of S5 and of `WedgeLorentz` (surface light-like). One of the two must be named as
+p03 RESULT l.28: | S5-ident | NOT A THEOREM (model choice; enumerated) | [INFERENCE] | Six separate choices turn those theorems into a reading of the model: the form G with speed 1, depth as energy, across as momentum, landings as null contributio
+p02 RESULT l.20: | S3f receives back from its strip | HOLDS UNDER STATED CONDITIONS (repaired wording) | [PROVED] [COMPUTED] | Under mirror reflection, the surface points from which reflected light can reach x are exactly x's strip; but the light 
+p02 VERIFY l.36: | S3f receive back (repaired wording) | confirmed | Reflected light reaches x from exactly its strip; it is mostly other places' light from the swapped line; own light only at the foot h − d/2; arm partners x*, x** correct. |
+p17 VERIFY l.84: - **S3** (cast geometry). Re-derived: down arm lands at (r, 1-r), needs 0 <= 1-r <= h, i.e. r <= 1
+p13 VERIFY l.163: exactly eq 58; P(absorbed exactly at b/v) = 0.3679, 0.1839, 0.0368. [COMPUTED] Closed form
+p17 VERIFY l.97: - **S4** (cast rule = wave equation solution). The lattice identity holds (residual 0 for
+p12 RESULT l.20: | R8 (preheating lowers the barrier) | FAILS AS STATED, REPAIRED VERSION HOLDS | SOURCE + COMPUTED | Preheating does not lower E. It raises the background, which raises the rate exp(-E/RT), moves the state toward the ignition thre
+p10 RESULT l.31: | R8 preheating (model of p09's kind) | HOLDS UNDER STATED CONDITIONS | [PROVED] [COMPUTED] | Steady uniform stirring s below lam u* is exactly equivalent to lowering the barrier from u* to u* - s/lam, and never crosses it; the cr
+p10 RESULT l.32: | R8 preheating (smooth barrier) | HOLDS UNDER STATED CONDITIONS | [PROVED] [COMPUTED] | In the lumped Semenov-type balance, stirring s raises the cold state and lowers the unstable one; the push threshold is W0(z) - W_-1(z), z = 
+p10 VERIFY l.722: OUT OF RANGE (file has 201 lines)
+p09 RESULT l.24: | R6 (ignition, W21) | HOLDS UNDER STATED CONDITIONS | [PROVED] [COMPUTED] | With a smooth barrier, stored structure in a slice becomes combustible exactly when it exceeds sigma_c = lam (u_c - u_a) / (Q w(u_c)), u_c = (B - sqrt(B^
+p12 RESULT l.15: | R6 (combustion) | FAILS AS STATED, REPAIRED VERSION HOLDS | SOURCE + PROVED + COMPUTED | The threshold is not "one piece gives back more than it took" (every exothermic event does that); it is collective: release rate beating lo
+p17 RESULT l.55: | R7 | FAILS AS STATED, REPAIRED | COMPUTED | The ratio 2*sqrt(2)/(1-h) holds; "dies as it climbs" needs an added loss law (line 197). |
+p10 RESULT l.28: | R5 (c) "more switching smears more" (implicit in S6(b)) | FAILS AS STATED; REPAIRED VERSION HOLDS | [PROVED] [COMPUTED] | Smearing is greatest when a d is about 1.5 to 3.3 (two or three switches over the cast); beyond that, more
+p01 VERIFY l.53: - R1c correction, exact statement that does hold: if sum_x P_x <= P-bar and there is E1 with
+p17 VERIFY l.61: - **X5. "Most of the owner's words are not yet in the record."** True when the package ran (ledger
+p03 VERIFY l.275: The Green-function weights are reproduced by separate code on the same grid, for all eight runs.
+p08 VERIFY l.53: | R4 (b) | confirmed with correction | The numbers reproduce. But C3 ("limiting") is not met in the source's sense: coupling *lowers* the outside's own gradient by 90.9 %. The window is about 0.25 ≲ P < 2.5, not 0.3 ≲ P ≤ 2. Score
+p10 RESULT l.30: | R5 (e) "far places mostly stir, however hard they emit" | FAILS AS STATED; REPAIRED VERSION HOLDS | [PROVED] [COMPUTED] | The free-energy work SHARE does not depend on emission, so a far place's share is low however hard it emit
+p01 VERIFY l.94: J_s = (1 - rho_s) I_s - Phi_s. If Phi_s > 0, sign(J_s) = sign(I_s - Phi_s) for all I_s iff rho_s = 0
+p06 VERIFY l.668: OUT OF RANGE (file has 209 lines)

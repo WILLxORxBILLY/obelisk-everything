@@ -1,0 +1,36 @@
+runs kept 4704, dropped for not settling 0
+Leak = unforced agents' extra use of the rival name (per thousand choices), failed challenges only, medians.
+kind   match rival+ | leak at 3  +-unc  (n failed) | leak at 2 | third name at 3 | tip size 60k (half A / half B) | tip 15k | decay after release (minority 3) | tipped share at 3
+habit   1.00    0.0 |     2.65   0.13  (40)       |     0.94  |     0.50        |   6.0  (  6.2 /   5.8)         |   6.5   | 1052.6                            | 0.00
+habit   1.00    0.5 |     4.99   0.19  (40)       |     1.78  |     0.51        |   4.5  (  4.5 /   4.5)         |   5.3   | 294.1                            | 0.00
+habit   0.80    0.0 |     0.97   0.12  (40)       |     0.41  |     0.33        |   8.6  (  8.7 /   8.5)         |   9.1   | -15482.3                            | 0.00
+habit   0.80    0.5 |     2.04   0.11  (40)       |     0.64  |     0.18        |   6.8  (  6.6 /   7.2)         |   7.3   | 814.7                            | 0.00
+habit   0.65    0.0 |     0.26   0.12  (40)       |     0.00  |     0.09        |  12.5  ( 12.5 /  12.5)         |  13.3   | 1169.0                            | 0.00
+habit   0.65    0.5 |     0.92   0.12  (40)       |     0.38  |     0.01        |   9.5  (  9.5 /   9.5)         |  10.3   |   n/a                            | 0.00
+plan    1.00    0.0 |     1.92   0.13  (40)       |     0.80  |     0.32        |   5.4  (  5.5 /   5.3)         |   5.4   | 815.0                            | 0.00
+plan    1.00    0.5 |     4.66   0.25  (40)       |     1.57  |     0.28        |   3.7  (  3.6 /   4.0)         |   3.7   | 1024.4                            | 0.00
+plan    0.80    0.0 |     0.85   0.09  (40)       |     0.29  |     0.23        |   7.7  (  7.6 /   8.0)         |   7.9   |   n/a                            | 0.00
+plan    0.80    0.5 |     1.93   0.18  (40)       |     0.76  |     0.19        |   5.9  (  6.0 /   5.8)         |   5.9   | 1128.0                            | 0.00
+plan    0.65    0.0 |     0.29   0.08  (40)       |     0.05  |     0.06        |  12.0  ( 12.0 /  12.0)         |  11.8   |   n/a                            | 0.00
+plan    0.65    0.5 |     0.82   0.09  (40)       |     0.34  |     0.04        |   8.1  (  8.0 /   8.2)         |   8.1   |   n/a                            | 0.00
+
+Reliability of the true tipping sizes (two halves of the runs): rank agreement 1.00 (needs 0.85)
+Conditions with fewer than 20 failed challenges at a minority of 3: 0 (more than 2 makes the run uninformative)
+Rank agreement, leak at 3 against true tipping size, 12 conditions: -0.87 (pass needs -0.70 or stronger)
+Typical miss predicting each condition from the others: from the leak 0.65 agents; from the others' average 1.97 agents
+OUTCOME BY THE PRE-STATED RULES: PASS
+
+Reported alongside (does not decide):
+  within habit: rank agreement -1.00 over 6 conditions
+  within plan: rank agreement -0.94 over 6 conditions
+  within matching pays 1.00: rank agreement -0.60 over 4 conditions
+  within matching pays 0.80: rank agreement -0.60 over 4 conditions
+  within matching pays 0.65: rank agreement -0.80 over 4 conditions
+  pair habit 1.00: plain rival tips at   6.0, leak 2.65; attractive rival tips at   4.5, leak 4.99  -> larger leak for the attractive rival: yes
+  pair habit 0.80: plain rival tips at   8.6, leak 0.97; attractive rival tips at   6.8, leak 2.04  -> larger leak for the attractive rival: yes
+  pair habit 0.65: plain rival tips at  12.5, leak 0.26; attractive rival tips at   9.5, leak 0.92  -> larger leak for the attractive rival: yes
+  pair plan 1.00: plain rival tips at   5.4, leak 1.92; attractive rival tips at   3.7, leak 4.66  -> larger leak for the attractive rival: yes
+  pair plan 0.80: plain rival tips at   7.7, leak 0.85; attractive rival tips at   5.9, leak 1.93  -> larger leak for the attractive rival: yes
+  pair plan 0.65: plain rival tips at  12.0, leak 0.29; attractive rival tips at   8.1, leak 0.82  -> larger leak for the attractive rival: yes
+  attractive rival shows the larger leak in 6 of 6 pairs
+  rank agreement of leak at 3 with tipping size after 15,000 meetings: -0.87

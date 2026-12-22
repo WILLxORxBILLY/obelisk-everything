@@ -1,0 +1,38 @@
+$ /Library/Developer/CommandLineTools/usr/bin/python3 .github/scripts/check_all.py --output /private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/sim/check_all
+core-python/runtime: PASS exit=0 — completed
+core-python/tests: PASS exit=0 — completed
+worlds/dependencies: PASS exit=0 — completed
+worlds/tests: PASS exit=0 — completed
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: PASS exit=0 — completed
+viewer/types: PASS exit=0 — completed
+viewer/build: PASS exit=0 — completed
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/statements: KNOWN exit=1 — KNOWN STATE, not a pass of the statement check: 19 refused entries listed in the log: carrier lines (and claim-map rows bound to them) the builder will not register, each with its reason (tracker #68); a person settles each. No other difference
+register/citations: PASS exit=0 — completed
+register/check: PASS exit=0 — completed
+register-tests/unittest: FAIL exit=1 — see log
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs/index: PASS exit=0 — completed
+docs: node tests use local node_modules
+docs/render-guards: PASS exit=0 — completed
+docs/render: PASS exit=0 — completed
+context-offline/sdk: PASS exit=0 — completed
+context-offline/tests: PASS exit=0 — completed
+core-python: PASS exit=0
+worlds: PASS exit=0
+viewer: PASS exit=0
+proofs-structure: PASS exit=0
+register: PASS exit=0
+register-tests: FAIL exit=1
+docs: PASS exit=0
+context-offline: PASS exit=0
+KNOWN STATE (accepted, not a pass of that check): register/statements: KNOWN STATE, not a pass of the statement check: 19 refused entries listed in the log: carrier lines (and claim-map rows bound to them) the builder will not register, each with its reason (tracker #68); a person settles each. No other difference
+Overall exit=1; evidence: /private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/sim/check_all
+
+exit 1

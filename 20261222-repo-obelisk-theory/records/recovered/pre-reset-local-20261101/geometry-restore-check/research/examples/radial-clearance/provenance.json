@@ -1,0 +1,21 @@
+{
+  "reference_commit": "f76ab3482cea0d3ac1419cf6d18f64fcbe52a43b",
+  "reference_files": [
+    {
+      "path": "package/src/obelisk/geometry.py",
+      "git_blob": "bfa15e79a74705b54721d3e7c8393cfcbe3d05da",
+      "relations": ["unit height/radius cone", "departure", "is_cell_position"]
+    },
+    {
+      "path": "package/src/obelisk/cells.py",
+      "git_blob": "d38ca69ad3b97061ff13a48ad431b359b4fdc794",
+      "relations": ["Cell height in [0,1)", "nonnegative departure", "axis_distance"]
+    }
+  ],
+  "implementation": "New minimal independent implementation of these geometric relations; no legacy module or private history is copied or loaded at runtime.",
+  "distance_from_a": "Euclidean distance in the common unit: hypot(axis_distance, 1-height).",
+  "data": "Two explicitly supplied synthetic positions in a shared radial half-plane, not observations of a real system or an inferred trajectory.",
+  "identity_scope": "The example pairs two supplied positions; it does not adopt a universal cell-identity or one-point-per-moment claim.",
+  "not_computed": ["activation", "L3", "combined reading", "exterior envelope", "motion law"],
+  "theory_adoption_changed": false
+}

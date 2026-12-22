@@ -1,0 +1,28 @@
+n=2 theta=0: dE/dt = L E + E L^T exactly: True
+n=2 theta=random: dE/dt = L E + E L^T + contact exactly: True
+n=3 theta=0: dE/dt = L E + E L^T exactly: True
+n=3 theta=random: dE/dt = L E + E L^T + contact exactly: True
+n=4 theta=0: dE/dt = L E + E L^T exactly: True
+n=4 theta=random: dE/dt = L E + E L^T + contact exactly: True
+n=5 theta=0: dE/dt = L E + E L^T exactly: True
+n=5 theta=random: dE/dt = L E + E L^T + contact exactly: True
+n=6 theta=0: dE/dt = L E + E L^T exactly: True
+n=6 theta=random: dE/dt = L E + E L^T + contact exactly: True
+n=2 w=1/2: T^w closing dim conserving=3 (3(n-1)=3), with removal=5
+n=2 w=1/3: T^w closing dim conserving=3 (3(n-1)=3), with removal=5
+n=3 w=1/2: T^w closing dim conserving=6 (3(n-1)=6), with removal=9
+n=3 w=1/3: T^w closing dim conserving=6 (3(n-1)=6), with removal=9
+n=4 w=1/2: T^w closing dim conserving=9 (3(n-1)=9), with removal=12
+n=4 w=1/3: T^w closing dim conserving=9 (3(n-1)=9), with removal=12
+n=5 w=1/2: T^w closing dim conserving=12 (3(n-1)=12), with removal=14
+n=5 w=1/3: T^w closing dim conserving=12 (3(n-1)=12), with removal=14
+n=6 w=1/2: T^w closing dim conserving=15 (3(n-1)=15), with removal=16
+n=6 w=1/3: T^w closing dim conserving=15 (3(n-1)=15), with removal=16
+n=7 w=1/2: T^w closing dim conserving=18 (3(n-1)=18), with removal=19
+n=7 w=1/3: T^w closing dim conserving=18 (3(n-1)=18), with removal=19
+n=3 flat count rho=1, t=1/2: closing media keeping it at rest, dim=2 (n-1=2); the all-ones fold (half cells) keeps it at rest: True
+n=4 flat count rho=1, t=1/2: closing media keeping it at rest, dim=3 (n-1=3); the all-ones fold (half cells) keeps it at rest: True
+n=5 flat count rho=1, t=1/2: closing media keeping it at rest, dim=4 (n-1=4); the all-ones fold (half cells) keeps it at rest: True
+n=6 flat count rho=1, t=1/2: closing media keeping it at rest, dim=5 (n-1=5); the all-ones fold (half cells) keeps it at rest: True
+n=2 whole cells all ones: p_0=1/2, q_1=1/2, theta_0 from r((1,0)->(0,0))=1: 1; check r((1,0)->(1,1)) = p_0 + w theta_0 = 1
+   and that medium is a state: True

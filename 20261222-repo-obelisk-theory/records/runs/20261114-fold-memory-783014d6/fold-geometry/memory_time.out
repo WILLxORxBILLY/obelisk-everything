@@ -1,0 +1,9 @@
+     M= 8: cone memory/drift -0.0280, mean memory time 3.63e-03 | random links memory/drift -0.0608, mean memory time 3.13e-03
+     M=16: cone memory/drift -0.0291, mean memory time 2.47e-03 | random links memory/drift -0.0627, mean memory time 1.28e-03
+     M=24: cone memory/drift -0.0296, mean memory time 2.13e-03 | random links memory/drift -0.0632, mean memory time 6.74e-04
+     M=32: cone memory/drift -0.0300, mean memory time 1.98e-03 | random links memory/drift -0.0716, mean memory time 4.07e-04
+     M=40: cone memory/drift -0.0302, mean memory time 1.89e-03 | random links memory/drift -0.0776, mean memory time 3.41e-04
+PASS MT1 both memories have a finite exact size under refinement (no growth like the first-order estimate)
+PASS MT2 the cone's memory keeps a finite duration under refinement: successive changes shrink and the last is under 5% | mean memory times 3.634e-03, 2.467e-03, 2.134e-03, 1.978e-03, 1.887e-03
+PASS MT3 the random-link memory's duration shrinks under refinement, toward an instantaneous renormalisation | slope of mean memory time against M: -1.42
+ALL PASS

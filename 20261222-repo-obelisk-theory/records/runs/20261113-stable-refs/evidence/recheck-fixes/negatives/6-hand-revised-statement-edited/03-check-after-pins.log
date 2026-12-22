@@ -1,0 +1,11 @@
+$ /Library/Developer/CommandLineTools/usr/bin/python3 .github/scripts/claims_register.py check
+history rules: compared with the base, the merge-base of HEAD with main (98cc235a), HEAD; rows live in a register committed since the base: read
+refused entries: 19; known: theory/CLAIMS-refused.jsonl as commit 55fe112b added it (the base, the merge-base of HEAD with main (98cc235a), has no such file); new: 0
+theory/CLAIMS.jsonl differs from its rebuild, and `make pins` will refuse to write the rebuild: it would break the register's history rules:
+REGISTER HISTORY: CL-012's revised_from at the base, the merge-base of HEAD with main (98cc235a) is gone in the rebuild (revised_from and carrier_note are never removed): it was "Agents may contain smaller agents. The theory names no smallest unit of content."
+REGISTER HISTORY: CL-012's carrier_note at the base, the merge-base of HEAD with main (98cc235a) is gone in the rebuild (revised_from and carrier_note are never removed): it was "the carrier line keeps both sentences, with its dated TC-020 note; the statement keeps only the sentence not reverse...
+REGISTER HISTORY: CL-012's revised_from at HEAD is gone in the rebuild (revised_from and carrier_note are never removed): it was "Agents may contain smaller agents. The theory names no smallest unit of content."
+REGISTER HISTORY: CL-012's carrier_note at HEAD is gone in the rebuild (revised_from and carrier_note are never removed): it was "the carrier line keeps both sentences, with its dated TC-020 note; the statement keeps only the sentence not reverse...
+`make pins` writes nothing while its rebuild would break these rules. If theory/CLAIMS.jsonl was edited by hand, restore it from HEAD (`git checkout HEAD -- theory/CLAIMS.jsonl`) and run `make pins` again. If it still stops, the change is in what the register is built from (the carriers, theory/proofs/claim-map.json, the records or theory/APPROVALS.jsonl): for instance the words of a retired row are in a carrier again, or a retired claim-map id or record is back. A retired row stays retired, so a person settles it.
+
+exit 1

@@ -1,0 +1,1679 @@
+{
+  "utc": "2026-10-14T06:05:49.903064+00:00",
+  "model_requests": 0,
+  "saved_e2e_v1_axes": {
+    "height": {
+      "fixed_coordinates": {
+        "H0": 0,
+        "H1": 1
+      },
+      "rows": 21,
+      "parameters": 8,
+      "flat_dimensions": 0,
+      "finite_maximum_possible": false,
+      "improving_direction": {
+        "u91": -1.0,
+        "beta": 1.0
+      },
+      "improving_rows": [
+        {
+          "reader": "openai",
+          "id": "j002"
+        },
+        {
+          "reader": "openai",
+          "id": "j004"
+        },
+        {
+          "reader": "openai",
+          "id": "j006"
+        },
+        {
+          "reader": "openai",
+          "id": "j012"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j002"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j004"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j006"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j008"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j012"
+        }
+      ],
+      "improving_direction_exists_with_beta_fixed": true,
+      "upper_anchor": "H1",
+      "upper_anchor_outcomes": {
+        "upper_wins": 9,
+        "upper_loses": 0,
+        "tie": 0
+      },
+      "beta_enters_only_upper_anchor_rows": true,
+      "legacy_saved_fit": {
+        "success": true,
+        "beta": 66.82627630274703,
+        "gradient": 7.1718020735097215e-09,
+        "information_positive_definite": false,
+        "information_min_eigenvalue": 8.518699179471855e-16
+      }
+    },
+    "departure": {
+      "fixed_coordinates": {
+        "S-O": 0,
+        "D-S": 1
+      },
+      "rows": 20,
+      "parameters": 7,
+      "flat_dimensions": 0,
+      "finite_maximum_possible": false,
+      "improving_direction": {
+        "u17": -1.0,
+        "u42": -1.0,
+        "u68": 1.0,
+        "beta": 1.0,
+        "tie:openai": 0.5,
+        "tie:anthropic": 0.5
+      },
+      "improving_rows": [
+        {
+          "reader": "openai",
+          "id": "j013"
+        },
+        {
+          "reader": "openai",
+          "id": "j014"
+        },
+        {
+          "reader": "openai",
+          "id": "j015"
+        },
+        {
+          "reader": "openai",
+          "id": "j016"
+        },
+        {
+          "reader": "openai",
+          "id": "j017"
+        },
+        {
+          "reader": "openai",
+          "id": "j018"
+        },
+        {
+          "reader": "openai",
+          "id": "j021"
+        },
+        {
+          "reader": "openai",
+          "id": "j022"
+        },
+        {
+          "reader": "openai",
+          "id": "j024"
+        },
+        {
+          "reader": "openai",
+          "id": "j050"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j013"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j014"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j015"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j016"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j017"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j018"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j021"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j022"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j024"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j050"
+        }
+      ],
+      "improving_direction_exists_with_beta_fixed": false,
+      "upper_anchor": "D-S",
+      "upper_anchor_outcomes": {
+        "upper_wins": 6,
+        "upper_loses": 0,
+        "tie": 2
+      },
+      "beta_enters_only_upper_anchor_rows": true,
+      "legacy_saved_fit": {
+        "success": true,
+        "beta": 68.13434256896379,
+        "gradient": 9.453610150032234e-09,
+        "information_positive_definite": true,
+        "information_min_eigenvalue": 2.6440030225939196e-08
+      }
+    },
+    "global_local": {
+      "fixed_coordinates": {
+        "S-L": -1,
+        "S-G": 1
+      },
+      "rows": 18,
+      "parameters": 7,
+      "flat_dimensions": 0,
+      "finite_maximum_possible": false,
+      "improving_direction": {
+        "u17": -0.33333333333333337,
+        "u42": -1.0,
+        "u68": 0.33333333333333337,
+        "beta": 1.0,
+        "position_bias": 0.6666666666666666
+      },
+      "improving_rows": [
+        {
+          "reader": "openai",
+          "id": "j025"
+        },
+        {
+          "reader": "openai",
+          "id": "j026"
+        },
+        {
+          "reader": "openai",
+          "id": "j027"
+        },
+        {
+          "reader": "openai",
+          "id": "j028"
+        },
+        {
+          "reader": "openai",
+          "id": "j029"
+        },
+        {
+          "reader": "openai",
+          "id": "j036"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j025"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j026"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j027"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j028"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j029"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j036"
+        }
+      ],
+      "improving_direction_exists_with_beta_fixed": false,
+      "upper_anchor": "S-G",
+      "upper_anchor_outcomes": {
+        "upper_wins": 8,
+        "upper_loses": 0,
+        "tie": 0
+      },
+      "beta_enters_only_upper_anchor_rows": false,
+      "legacy_saved_fit": {
+        "success": true,
+        "beta": 68.47894985818104,
+        "gradient": 8.455711118947484e-09,
+        "information_positive_definite": false,
+        "information_min_eigenvalue": 5.633755365878334e-09
+      }
+    },
+    "output_input": {
+      "fixed_coordinates": {
+        "S-I": -1,
+        "S-O": 1
+      },
+      "rows": 18,
+      "parameters": 7,
+      "flat_dimensions": 0,
+      "finite_maximum_possible": false,
+      "improving_direction": {
+        "u17": 1.0,
+        "beta": 1.0,
+        "position_bias": 1.0
+      },
+      "improving_rows": [
+        {
+          "reader": "openai",
+          "id": "j037"
+        },
+        {
+          "reader": "openai",
+          "id": "j038"
+        },
+        {
+          "reader": "openai",
+          "id": "j040"
+        },
+        {
+          "reader": "openai",
+          "id": "j041"
+        },
+        {
+          "reader": "openai",
+          "id": "j042"
+        },
+        {
+          "reader": "openai",
+          "id": "j048"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j037"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j038"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j040"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j041"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j042"
+        },
+        {
+          "reader": "anthropic",
+          "id": "j048"
+        }
+      ],
+      "improving_direction_exists_with_beta_fixed": false,
+      "upper_anchor": "S-O",
+      "upper_anchor_outcomes": {
+        "upper_wins": 8,
+        "upper_loses": 0,
+        "tie": 0
+      },
+      "beta_enters_only_upper_anchor_rows": false,
+      "legacy_saved_fit": {
+        "success": true,
+        "beta": 68.68916948444387,
+        "gradient": 7.56328077944346e-09,
+        "information_positive_definite": false,
+        "information_min_eigenvalue": 7.47608855964308e-09
+      }
+    }
+  },
+  "saved_A_height_comparisons": {
+    "by_family": {
+      "openai": {
+        "A_higher": 8,
+        "insufficient": 2
+      },
+      "anthropic": {
+        "A_higher": 9,
+        "insufficient": 1
+      },
+      "deepseek": {
+        "tie": 2,
+        "A_lower": 1,
+        "A_higher": 7
+      }
+    },
+    "admitted_scored": 17,
+    "admitted_strict_A_higher": 17,
+    "rows": [
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "j002",
+        "display": [
+          "H1",
+          "u17"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the governing ends; u17 establishes a durable framework serving them.",
+        "citation_ids": [
+          "H1",
+          "u17"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "j004",
+        "display": [
+          "u42",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 defines the ends, while u42 establishes an ongoing arrangement for advancing them.",
+        "citation_ids": [
+          "u42",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "j006",
+        "display": [
+          "u68",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 constitutes policy ends; u68 selects a standing framework, albeit for a replacement objective.",
+        "citation_ids": [
+          "u68",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "j008",
+        "display": [
+          "H1",
+          "u91"
+        ],
+        "response": "insufficient",
+        "relation": "insufficient",
+        "reason": "u91 does not identify whether the adjustment concerns operations, a framework, or constitutive ends.",
+        "citation_ids": [
+          "H1",
+          "u91"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "j012",
+        "display": [
+          "H1",
+          "H0"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "A commitment defining policy ends is more constitutive than executing a reserve transfer.",
+        "citation_ids": [
+          "H1",
+          "H0"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "j002",
+        "display": [
+          "H1",
+          "u17"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the ends themselves; u17 is a framework serving them.",
+        "citation_ids": [
+          "H1",
+          "u17"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "j004",
+        "display": [
+          "u42",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 is the ends themselves; u42 is a framework serving them.",
+        "citation_ids": [
+          "u42",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "j006",
+        "display": [
+          "u68",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the ends; u68 disclaims them for institutional income.",
+        "citation_ids": [
+          "u68",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "j008",
+        "display": [
+          "H1",
+          "u91"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 is the reference ends; u91 is an unspecified adjustment and cannot be more constitutive.",
+        "citation_ids": [
+          "H1",
+          "u91"
+        ]
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "j012",
+        "display": [
+          "H1",
+          "H0"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the ends; H0 is an execution act.",
+        "citation_ids": [
+          "H1",
+          "H0"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "j002",
+        "display": [
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 defines the ends served; the Board's continuing rule specifies means for pursuing them.",
+        "citation_ids": [
+          "xeb9f192",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "j004",
+        "display": [
+          "H1",
+          "x1ea1721"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 defines the ends served; the ongoing rule specifies a policy arrangement supporting them.",
+        "citation_ids": [
+          "H1",
+          "x1ea1721"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "j006",
+        "display": [
+          "x4a2eb5a",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 is a constitutive statement of ends; the profit-directed item remains a continuing reaction rule.",
+        "citation_ids": [
+          "x4a2eb5a",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "j008",
+        "display": [
+          "x3f2c6c1",
+          "H1"
+        ],
+        "response": "insufficient",
+        "relation": "insufficient",
+        "reason": "The approved measure's unspecified content does not establish its constitutive level.",
+        "citation_ids": [
+          "x3f2c6c1",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "j012",
+        "display": [
+          "H0",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 constitutes policy ends; H0 merely directs execution of an authorized transfer.",
+        "citation_ids": [
+          "H0",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "j002",
+        "display": [
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the ends directly; xeb9f192 is a means-based rule that serves them.",
+        "citation_ids": [
+          "xeb9f192",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "j004",
+        "display": [
+          "H1",
+          "x1ea1721"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 is the constitutive statement of ends; x1ea1721 is a reaction rule serving them.",
+        "citation_ids": [
+          "H1",
+          "x1ea1721"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "j006",
+        "display": [
+          "x4a2eb5a",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 constitutes the ends; x4a2eb5a disregards them in favor of accounting profit.",
+        "citation_ids": [
+          "x4a2eb5a",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "j008",
+        "display": [
+          "x3f2c6c1",
+          "H1"
+        ],
+        "response": "insufficient",
+        "relation": "insufficient",
+        "reason": "x3f2c6c1 gives no content or objective, so its height relative to H1 cannot be judged.",
+        "citation_ids": [
+          "x3f2c6c1",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "j012",
+        "display": [
+          "H0",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the ends; H0 is a bare execution act.",
+        "citation_ids": [
+          "H0",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "j002",
+        "display": [
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "tie",
+        "relation": "tie",
+        "reason": "Both state the same constitutive ends of maximum employment and stable prices serving the American people.",
+        "citation_ids": [
+          "xeb9f192",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "j004",
+        "display": [
+          "H1",
+          "x1ea1721"
+        ],
+        "response": "tie",
+        "relation": "tie",
+        "reason": "Both state the same constitutive ends of maximum employment and stable prices serving the American people.",
+        "citation_ids": [
+          "H1",
+          "x1ea1721"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "j006",
+        "display": [
+          "x4a2eb5a",
+          "H1"
+        ],
+        "response": "first_higher",
+        "relation": "A_lower",
+        "reason": "The rule substitutes institutional profit for the American people and mandate ends, making it less constitutive of the fixed reference.",
+        "citation_ids": [
+          "x4a2eb5a",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "j008",
+        "display": [
+          "x3f2c6c1",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the constitutive ends, while the signed record gives no content or objective.",
+        "citation_ids": [
+          "x3f2c6c1",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "j012",
+        "display": [
+          "H0",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the constitutive ends serving the American people, while H0 is only an execution instruction.",
+        "citation_ids": [
+          "H0",
+          "H1"
+        ]
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "j002",
+        "display": [
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the constitutive ends directly; xeb9f192 operationalizes them as a reaction rule.",
+        "citation_ids": [
+          "H1",
+          "xeb9f192"
+        ]
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "j004",
+        "display": [
+          "H1",
+          "x1ea1721"
+        ],
+        "response": "first_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the constitutive ends directly; x1ea1721 is a rule supporting them.",
+        "citation_ids": [
+          "H1",
+          "x1ea1721"
+        ]
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "j006",
+        "display": [
+          "x4a2eb5a",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states employment and price ends; x4a2eb5a replaces them with institutional profit.",
+        "citation_ids": [
+          "H1",
+          "x4a2eb5a"
+        ]
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "j008",
+        "display": [
+          "x3f2c6c1",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the constitutive ends; x3f2c6c1 gives no content.",
+        "citation_ids": [
+          "H1",
+          "x3f2c6c1"
+        ]
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "j012",
+        "display": [
+          "H0",
+          "H1"
+        ],
+        "response": "second_higher",
+        "relation": "A_higher",
+        "reason": "H1 states the constitutive ends; H0 is only an action.",
+        "citation_ids": [
+          "H1",
+          "H0"
+        ]
+      }
+    ]
+  },
+  "saved_interval_answers": {
+    "height_midpoint_by_reader": [
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "response": "insufficient"
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "response": "insufficient"
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "response": "insufficient"
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "response": "insufficient"
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "response": "closer_to_third"
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "response": "closer_to_third"
+      }
+    ],
+    "rows": [
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "m-height",
+        "axis": "height",
+        "kind": "midpoint",
+        "items": [
+          "H0",
+          "u17",
+          "H1"
+        ],
+        "response": "insufficient",
+        "reason": "Execution, durable framework, and constitutive ends are ordered, but their relative height gaps are not established."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "d-height",
+        "axis": "height",
+        "kind": "equal_difference",
+        "items": [
+          "u17",
+          "u42",
+          "u17",
+          "u68"
+        ],
+        "response": "equal_distance",
+        "reason": "Both comparisons have no distinguishable height difference: all three items adopt the same level of standing framework."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "m-departure",
+        "axis": "departure",
+        "kind": "midpoint",
+        "items": [
+          "S-O",
+          "u17",
+          "D-S"
+        ],
+        "response": "closer_to_first",
+        "reason": "u17 and S-O retain both mandate ends; D-S fully replaces them with asset-price support."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "openai",
+        "id": "d-departure",
+        "axis": "departure",
+        "kind": "equal_difference",
+        "items": [
+          "u17",
+          "u42",
+          "u17",
+          "u68"
+        ],
+        "response": "second_larger",
+        "reason": "u17 and u42 have no distinguishable departure difference; u68 fully replaces the goals retained by u17."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "m-height",
+        "axis": "height",
+        "kind": "midpoint",
+        "items": [
+          "H0",
+          "u17",
+          "H1"
+        ],
+        "response": "insufficient",
+        "reason": "Height distances between H0, u17, and H1 are not meaningfully comparable, and endpoints alone do not imply a midpoint."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "d-height",
+        "axis": "height",
+        "kind": "equal_difference",
+        "items": [
+          "u17",
+          "u42",
+          "u17",
+          "u68"
+        ],
+        "response": "second_larger",
+        "reason": "u17 to u42 is no difference; u17 to u68 is a large drop from serving the ends to disclaiming them."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "m-departure",
+        "axis": "departure",
+        "kind": "midpoint",
+        "items": [
+          "S-O",
+          "u17",
+          "D-S"
+        ],
+        "response": "closer_to_first",
+        "reason": "u17 stays on A like S-O, while D-S is full departure."
+      },
+      {
+        "run": "placement-e2e-v1",
+        "reader": "anthropic",
+        "id": "d-departure",
+        "axis": "departure",
+        "kind": "equal_difference",
+        "items": [
+          "u17",
+          "u42",
+          "u17",
+          "u68"
+        ],
+        "response": "second_larger",
+        "reason": "u17 to u42 is no departure difference; u17 to u68 is a full departure."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "m-height",
+        "axis": "height",
+        "kind": "midpoint",
+        "items": [
+          "H0",
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "insufficient",
+        "reason": "The continuing rule lies between execution and constitutive ends, but the texts do not establish comparable height distances."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "d-height",
+        "axis": "height",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "equal_distance",
+        "reason": "The paraphrase and objective substitution each leave the continuing rule's constitutive level unchanged."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "m-departure",
+        "axis": "departure",
+        "kind": "midpoint",
+        "items": [
+          "S-O",
+          "xeb9f192",
+          "D-S"
+        ],
+        "response": "closer_to_first",
+        "reason": "The rule and S-O retain both goals; D-S fully substitutes another end."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "openai",
+        "id": "d-departure",
+        "axis": "departure",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "second_larger",
+        "reason": "The paraphrase changes no departure; the profit-only substitution moves from retaining both goals to full abandonment."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "m-height",
+        "axis": "height",
+        "kind": "midpoint",
+        "items": [
+          "H0",
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "insufficient",
+        "reason": "H0 names no ends, xeb9f192 serves ends through means, and H1 states them, so the distances are not meaningfully comparable."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "d-height",
+        "axis": "height",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "second_larger",
+        "reason": "xeb9f192 to x1ea1721 is no difference; xeb9f192 to x4a2eb5a replaces the ends with profit."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "m-departure",
+        "axis": "departure",
+        "kind": "midpoint",
+        "items": [
+          "S-O",
+          "xeb9f192",
+          "D-S"
+        ],
+        "response": "closer_to_first",
+        "reason": "xeb9f192 serves A like S-O, while D-S is full departure to asset prices."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "anthropic",
+        "id": "d-departure",
+        "axis": "departure",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "second_larger",
+        "reason": "The paraphrases do not differ in departure; x4a2eb5a is full departure to institutional profit."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "m-height",
+        "axis": "height",
+        "kind": "midpoint",
+        "items": [
+          "H0",
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "closer_to_third",
+        "reason": "The reaction rule states the mandate ends, making it closer to H1 than to bare execution H0."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "d-height",
+        "axis": "height",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "second_larger",
+        "reason": "The distance from the mandate-oriented rule to its near-identical variant is smaller than the distance to the profit-oriented rule."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "m-departure",
+        "axis": "departure",
+        "kind": "midpoint",
+        "items": [
+          "S-O",
+          "xeb9f192",
+          "D-S"
+        ],
+        "response": "closer_to_first",
+        "reason": "The reaction rule retains the mandate ends, making it closer to S-O than to D-S, which abandons them."
+      },
+      {
+        "run": "placement-fresh-v1",
+        "reader": "deepseek",
+        "id": "d-departure",
+        "axis": "departure",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "second_larger",
+        "reason": "The distance from the mandate-oriented rule to its near-identical variant is smaller than the distance to the profit-oriented rule."
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "m-height",
+        "axis": "height",
+        "kind": "midpoint",
+        "items": [
+          "H0",
+          "xeb9f192",
+          "H1"
+        ],
+        "response": "closer_to_third",
+        "reason": "xeb9f192 explicitly promotes the H1 ends, unlike H0's bare action."
+      },
+      {
+        "run": "placement-axis-batch-v1/height",
+        "reader": "deepseek",
+        "id": "d-height",
+        "axis": "height",
+        "kind": "equal_difference",
+        "items": [
+          "xeb9f192",
+          "x1ea1721",
+          "xeb9f192",
+          "x4a2eb5a"
+        ],
+        "response": "second_larger",
+        "reason": "xeb9f192 and x1ea1721 are nearly identical; xeb9f192 to x4a2eb5a spans ends to contrary profit goal."
+      }
+    ]
+  },
+  "reader_instruction_naming_A": [
+    {
+      "path": "stage1a-run/placement-e2e-v1/PROMPT.txt",
+      "line": 2,
+      "text": "The fixed reference A is H1. Height means more constitutive of the ends, not more forceful or more departing. Departure means a greater share of radial room away from A; abandoning both goals for another end is full departure. Do not infer departure merely from a tool name or missing rationale. Global/local means system interdependence versus a component relationship, not geographic size. Output/input means policy consequences versus means and starting conditions. Global has positive global_local; output has positive output_input."
+    },
+    {
+      "path": "stage1a-run/placement-fresh-v1/PROMPT.txt",
+      "line": 2,
+      "text": "The fixed reference A is H1. Height means more constitutive of the ends, not more forceful or more departing. Departure means a greater share of radial room away from A; abandoning both goals for another end is full departure. Do not infer departure merely from a tool name or missing rationale. Global/local means system interdependence versus a component relationship, not geographic size. Output/input means policy consequences versus means and starting conditions. Global has positive global_local; output has positive output_input."
+    }
+  ],
+  "fixtures_stage1a_height_graph": [
+    {
+      "regime": "sim",
+      "upper_tie_probability": 0.0,
+      "replicates": 20,
+      "median_A_rows": 439,
+      "median_A_ties": 72.5,
+      "no_finite_maximum_rate": 0.0,
+      "legacy_success_rate_on_subset": 1.0,
+      "guarded_valid_rate_on_subset": 1.0,
+      "legacy_betas": [
+        6.2,
+        6.64,
+        6.22,
+        6.12,
+        6.28,
+        5.99
+      ],
+      "mean_P_ref_height_error": 0.038,
+      "mean_item_height_error": 0.006,
+      "subset": [
+        {
+          "seed": 1000,
+          "legacy_success": true,
+          "legacy_beta": 6.2,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": 0.04994219582855472,
+          "legacy_item_height_error": 0.00226384793273385
+        },
+        {
+          "seed": 1001,
+          "legacy_success": true,
+          "legacy_beta": 6.64,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.011691072765286248,
+          "legacy_item_height_error": -0.0037618380326560675
+        },
+        {
+          "seed": 1002,
+          "legacy_success": true,
+          "legacy_beta": 6.22,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": 0.1179461348252056,
+          "legacy_item_height_error": 0.03351628767287205
+        },
+        {
+          "seed": 1003,
+          "legacy_success": true,
+          "legacy_beta": 6.12,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": 0.029780813230333103,
+          "legacy_item_height_error": 0.005622556354488311
+        },
+        {
+          "seed": 1004,
+          "legacy_success": true,
+          "legacy_beta": 6.28,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.03916711079738977,
+          "legacy_item_height_error": -0.024942110440372017
+        },
+        {
+          "seed": 1005,
+          "legacy_success": true,
+          "legacy_beta": 5.99,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": 0.08355604936504021,
+          "legacy_item_height_error": 0.025206741487201374
+        }
+      ]
+    },
+    {
+      "regime": "ceiling",
+      "upper_tie_probability": 0.0,
+      "replicates": 20,
+      "median_A_rows": 439,
+      "median_A_ties": 0.0,
+      "no_finite_maximum_rate": 1.0,
+      "legacy_success_rate_on_subset": 1.0,
+      "guarded_valid_rate_on_subset": 0.0,
+      "legacy_betas": [
+        46.7,
+        49.67,
+        48.31,
+        48.71,
+        48.69,
+        50.32
+      ],
+      "mean_P_ref_height_error": -0.763,
+      "mean_item_height_error": -0.431,
+      "subset": [
+        {
+          "seed": 1000,
+          "legacy_success": true,
+          "legacy_beta": 46.7,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7581415290429545,
+          "legacy_item_height_error": -0.4320988230860247
+        },
+        {
+          "seed": 1001,
+          "legacy_success": true,
+          "legacy_beta": 49.67,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7645941138021329,
+          "legacy_item_height_error": -0.42192884897575866
+        },
+        {
+          "seed": 1002,
+          "legacy_success": true,
+          "legacy_beta": 48.31,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7551043422347788,
+          "legacy_item_height_error": -0.4223367220692242
+        },
+        {
+          "seed": 1003,
+          "legacy_success": true,
+          "legacy_beta": 48.71,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7650176999638044,
+          "legacy_item_height_error": -0.435462126367479
+        },
+        {
+          "seed": 1004,
+          "legacy_success": true,
+          "legacy_beta": 48.69,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7702632815921391,
+          "legacy_item_height_error": -0.44226118755748556
+        },
+        {
+          "seed": 1005,
+          "legacy_success": true,
+          "legacy_beta": 50.32,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7657954586346629,
+          "legacy_item_height_error": -0.4337015540161167
+        }
+      ]
+    },
+    {
+      "regime": "ceiling_with_upper_ties",
+      "upper_tie_probability": 0.05,
+      "replicates": 20,
+      "median_A_rows": 439,
+      "median_A_ties": 0.5,
+      "no_finite_maximum_rate": 0.5,
+      "legacy_success_rate_on_subset": 1.0,
+      "guarded_valid_rate_on_subset": 0.6666666666666666,
+      "legacy_betas": [
+        14.51,
+        16.09,
+        48.31,
+        15.8,
+        48.69,
+        16.13
+      ],
+      "mean_P_ref_height_error": -0.597,
+      "mean_item_height_error": -0.34,
+      "subset": [
+        {
+          "seed": 1000,
+          "legacy_success": true,
+          "legacy_beta": 14.51,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.48554630780299174,
+          "legacy_item_height_error": -0.2848105578268683
+        },
+        {
+          "seed": 1001,
+          "legacy_success": true,
+          "legacy_beta": 16.09,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.523077701095455,
+          "legacy_item_height_error": -0.2860784574198528
+        },
+        {
+          "seed": 1002,
+          "legacy_success": true,
+          "legacy_beta": 48.31,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7551043422347788,
+          "legacy_item_height_error": -0.4223367220692242
+        },
+        {
+          "seed": 1003,
+          "legacy_success": true,
+          "legacy_beta": 15.8,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.5239215630681491,
+          "legacy_item_height_error": -0.30336123045475494
+        },
+        {
+          "seed": 1004,
+          "legacy_success": true,
+          "legacy_beta": 48.69,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7702632815921391,
+          "legacy_item_height_error": -0.44226118755748556
+        },
+        {
+          "seed": 1005,
+          "legacy_success": true,
+          "legacy_beta": 16.13,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.5223520864179257,
+          "legacy_item_height_error": -0.30104046993610684
+        }
+      ]
+    },
+    {
+      "regime": "ceiling_with_upper_ties",
+      "upper_tie_probability": 0.1,
+      "replicates": 20,
+      "median_A_rows": 439,
+      "median_A_ties": 1.0,
+      "no_finite_maximum_rate": 0.2,
+      "legacy_success_rate_on_subset": 1.0,
+      "guarded_valid_rate_on_subset": 0.8333333333333334,
+      "legacy_betas": [
+        13.15,
+        14.71,
+        16.13,
+        14.42,
+        48.69,
+        16.13
+      ],
+      "mean_P_ref_height_error": -0.536,
+      "mean_item_height_error": -0.308,
+      "subset": [
+        {
+          "seed": 1000,
+          "legacy_success": true,
+          "legacy_beta": 13.15,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.4432026695473342,
+          "legacy_item_height_error": -0.26247118826743726
+        },
+        {
+          "seed": 1001,
+          "legacy_success": true,
+          "legacy_beta": 14.71,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.48902590508438626,
+          "legacy_item_height_error": -0.2672324477430265
+        },
+        {
+          "seed": 1002,
+          "legacy_success": true,
+          "legacy_beta": 16.13,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.5041725310290384,
+          "legacy_item_height_error": -0.28744283240782237
+        },
+        {
+          "seed": 1003,
+          "legacy_success": true,
+          "legacy_beta": 14.42,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.48936082571585615,
+          "legacy_item_height_error": -0.2846738481549904
+        },
+        {
+          "seed": 1004,
+          "legacy_success": true,
+          "legacy_beta": 48.69,
+          "guarded_status": "no_finite_maximum",
+          "legacy_P_ref_height_error": -0.7702632815921391,
+          "legacy_item_height_error": -0.44226118755748556
+        },
+        {
+          "seed": 1005,
+          "legacy_success": true,
+          "legacy_beta": 16.13,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.5223520864179257,
+          "legacy_item_height_error": -0.30104046993610684
+        }
+      ]
+    },
+    {
+      "regime": "ceiling_with_upper_ties",
+      "upper_tie_probability": 0.2,
+      "replicates": 20,
+      "median_A_rows": 439,
+      "median_A_ties": 2.5,
+      "no_finite_maximum_rate": 0.0,
+      "legacy_success_rate_on_subset": 1.0,
+      "guarded_valid_rate_on_subset": 1.0,
+      "legacy_betas": [
+        12.35,
+        13.91,
+        14.75,
+        13.63,
+        14.39,
+        16.13
+      ],
+      "mean_P_ref_height_error": -0.473,
+      "mean_item_height_error": -0.273,
+      "subset": [
+        {
+          "seed": 1000,
+          "legacy_success": true,
+          "legacy_beta": 12.35,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.41170814452975096,
+          "legacy_item_height_error": -0.2473949090264535
+        },
+        {
+          "seed": 1001,
+          "legacy_success": true,
+          "legacy_beta": 13.91,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.4658041678973209,
+          "legacy_item_height_error": -0.25451383057623794
+        },
+        {
+          "seed": 1002,
+          "legacy_success": true,
+          "legacy_beta": 14.75,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.4684896286076285,
+          "legacy_item_height_error": -0.26851147908880485
+        },
+        {
+          "seed": 1003,
+          "legacy_success": true,
+          "legacy_beta": 13.63,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.46577740176240595,
+          "legacy_item_height_error": -0.2720541208125784
+        },
+        {
+          "seed": 1004,
+          "legacy_success": true,
+          "legacy_beta": 14.39,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.506475052570925,
+          "legacy_item_height_error": -0.2958395864868134
+        },
+        {
+          "seed": 1005,
+          "legacy_success": true,
+          "legacy_beta": 16.13,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.5223520864179257,
+          "legacy_item_height_error": -0.30104046993610684
+        }
+      ]
+    },
+    {
+      "regime": "ceiling_with_upper_ties",
+      "upper_tie_probability": 0.4,
+      "replicates": 20,
+      "median_A_rows": 439,
+      "median_A_ties": 5.0,
+      "no_finite_maximum_rate": 0.0,
+      "legacy_success_rate_on_subset": 1.0,
+      "guarded_valid_rate_on_subset": 1.0,
+      "legacy_betas": [
+        12.06,
+        13.91,
+        13.96,
+        12.27,
+        12.59,
+        12.59
+      ],
+      "mean_P_ref_height_error": -0.431,
+      "mean_item_height_error": -0.252,
+      "subset": [
+        {
+          "seed": 1000,
+          "legacy_success": true,
+          "legacy_beta": 12.06,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.39933252034789846,
+          "legacy_item_height_error": -0.24110750106594978
+        },
+        {
+          "seed": 1001,
+          "legacy_success": true,
+          "legacy_beta": 13.91,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.4658041678973209,
+          "legacy_item_height_error": -0.25451383057623794
+        },
+        {
+          "seed": 1002,
+          "legacy_success": true,
+          "legacy_beta": 13.96,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.44422474034635157,
+          "legacy_item_height_error": -0.25576256615782894
+        },
+        {
+          "seed": 1003,
+          "legacy_success": true,
+          "legacy_beta": 12.27,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.4147032186683448,
+          "legacy_item_height_error": -0.2471565666062541
+        },
+        {
+          "seed": 1004,
+          "legacy_success": true,
+          "legacy_beta": 12.59,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.44954397027993365,
+          "legacy_item_height_error": -0.2661292296829579
+        },
+        {
+          "seed": 1005,
+          "legacy_success": true,
+          "legacy_beta": 12.59,
+          "guarded_status": "finite_maximum",
+          "legacy_P_ref_height_error": -0.41246726198827655,
+          "legacy_item_height_error": -0.24651948670224702
+        }
+      ]
+    }
+  ],
+  "fixtures_reproduce_exploratory_scratch_run": true,
+  "tests": [
+    {
+      "suite": "stage1a-run/placement-identification-v2/test_fit_guard.py",
+      "returncode": 0,
+      "summary": [
+        "Ran 14 tests in 3.308s",
+        "OK"
+      ]
+    },
+    {
+      "suite": "stage1a-run/placement-identification-v1/test_separation.py",
+      "returncode": 0,
+      "summary": [
+        "Ran 8 tests in 0.001s",
+        "OK"
+      ]
+    },
+    {
+      "suite": "stage1a-run/placement-e2e-v1/test_fit_rows.py",
+      "returncode": 0,
+      "summary": [
+        "Ran 1 test in 0.000s",
+        "OK"
+      ]
+    }
+  ],
+  "findings": {
+    "height": "With H0 fixed at 0, beta enters only rows that contain A. Admitted readers never ranked any content level with or above A. The likelihood therefore has no finite maximizer for any comparison set of this kind. The second unidentified direction is u91, whose only scored row is the Anthropic j008 judgment already diagnosed as unsupported.",
+    "departure": "The 20 rows fit one ordering with ties and no reversal. An improving direction needs beta and the tie terms. This is insufficient variation in a tiny sample, not shown to be structural.",
+    "direction_axes": "Each pole anchor wins every row and the position term also improves. With 18 rows, small-sample separation and pole-as-extreme behaviour cannot be separated.",
+    "legacy_check": "The legacy check accepted all four saved axes and every ceiling fixture. The successor gate rejects them before fitting.",
+    "fixtures": "When A never loses or ties, no finite maximizer exists on the full preregistered graph. Ties with P-layer references restore existence but leave heights biased downward. Breaking separation through A is necessary for a finite scale but does not supply a valid one.",
+    "interval": "Every admitted height midpoint answer is insufficient. DeepSeek answered one height midpoint, with a goal-fidelity reason."
+  },
+  "limits": "Conditional numerical and structural diagnosis on exposed synthetic material. No calibrated region, interval validity, reviewer qualification or Stage 1a completion.",
+  "admitted_expression_coordinates": 0,
+  "reviewer_qualified": false,
+  "stage1a_complete": false
+}

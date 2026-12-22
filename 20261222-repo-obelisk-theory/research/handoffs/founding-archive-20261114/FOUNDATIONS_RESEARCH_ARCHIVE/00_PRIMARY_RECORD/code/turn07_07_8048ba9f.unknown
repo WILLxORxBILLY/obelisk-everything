@@ -1,0 +1,5 @@
+bash -lc which pandoc || true; which xelatex || true; which weasyprint || true; which wkhtmltopdf || true; python - <<'PY'
+import importlib.util
+for p in ['markdown','markdown2','weasyprint','reportlab','fitz']:
+ print(p, bool(importlib.util.find_spec(p)))
+PY

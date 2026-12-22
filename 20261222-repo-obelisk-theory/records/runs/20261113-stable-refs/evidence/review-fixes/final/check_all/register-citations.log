@@ -1,0 +1,10 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/claims_register.py", "check", "--citations"]
+Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 375 rows, sha256 d09fe19ea2e7fbd55ef05d23b1bcb424270b7c55d8d018caa79b2b84cbee3229
+checked: 375 rows, 3835 fields; 591 TC- citations, 373 W- citations, 704 approval keys, 10 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: d09fe19ea2e7fbd55ef05d23b1bcb424270b7c55d8d018caa79b2b84cbee3229 (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+status: pass; exit_code: 0; reason: completed

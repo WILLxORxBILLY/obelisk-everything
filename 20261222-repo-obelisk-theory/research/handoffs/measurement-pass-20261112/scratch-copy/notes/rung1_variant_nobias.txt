@@ -1,0 +1,35 @@
+variant nobias  runs 78  agents 1872  cfg {H:6, tau:0.1, eps:0.03, bias:False}
+
+================ HABIT LEARNERS (trial and error) ================
+
+Chance that a 'figures' agent reads above a 'does not' agent (1.00 perfect, 0.50 useless)
+contrast                                               P_anywhere      P_now          R          M          D   B_random     K_link K_link_act    K_value K_value_ac     P+Kact
+settled coordinators vs indifferent                          0.50       0.50       0.52       0.50       1.00       0.50       0.75       0.75       1.00       1.00       1.00   (n 72 vs 72)
+turbulent-history coordinators vs indifferent                1.00       0.51       0.57       0.52       1.00       0.96       0.96       0.76       1.00       1.00       1.00   (n 72 vs 72)
+contrarians vs indifferent                                   1.00       1.00       0.44       0.76       0.67       0.50       0.25       0.24       0.00       0.09       1.00   (n 36 vs 72)
+coordinators vs private-goal, same group                     0.67       0.89       0.45       0.50       0.76       0.17       1.00       1.00       1.00       1.00       1.00   (n 48 vs 24)
+5 coordinators vs 19 indifferent, same group                 1.00       1.00       0.52       0.87       0.77       0.40       0.42       0.33       0.29       0.16       0.98   (n 15 vs 57)
+coordinators vs compliers behind one enforcer                0.00       0.00       0.31       0.50       1.00       0.00       0.88       0.70       0.73       0.98       0.41   (n 36 vs 36)
+coordinators vs compliers, separate enforced groups          0.00       0.00       0.46       0.50       1.00       0.00       0.44       0.50       0.61       0.95       0.50   (n 72 vs 72)
+coordinators under takeover (8 of 24) vs indifferent         0.94       0.51       0.54       1.00       1.00       0.79       0.83       0.72       1.00       1.00       1.00   (n 48 vs 72)
+ALL figures vs ALL does-not                                  0.46       0.51       0.49       0.56       0.77       0.30       0.68       0.65       0.77       0.81       0.90   (n 588 vs 348)
+
+Graded group: rank agreement between built-in share (0, .25, .5, .75, 1) and each reading
+                                                             0.75       0.85      -0.18       0.46      -0.24      -0.36       0.50       0.51       0.35       0.46       0.65
+
+================ PLANNERS (know their payoff, predict partners) ================
+
+Chance that a 'figures' agent reads above a 'does not' agent (1.00 perfect, 0.50 useless)
+contrast                                               P_anywhere      P_now          R          M          D   B_random     K_link K_link_act    K_value K_value_ac     P+Kact
+settled coordinators vs indifferent                          0.53       0.50       0.51       0.50       1.00       0.53       1.00       0.56       1.00       1.00       1.00   (n 72 vs 72)
+turbulent-history coordinators vs indifferent                1.00       0.97       0.89       1.00       1.00       1.00       1.00       0.65       1.00       1.00       1.00   (n 72 vs 72)
+contrarians vs indifferent                                   0.99       1.00       0.65       1.00       1.00       0.50       0.33       0.32       0.25       0.11       0.93   (n 36 vs 72)
+coordinators vs private-goal, same group                     0.58       0.71       0.71       0.72       0.67       0.36       1.00       1.00       1.00       1.00       1.00   (n 48 vs 24)
+5 coordinators vs 19 indifferent, same group                 1.00       1.00       0.63       1.00       1.00       0.50       0.58       0.34       0.42       0.15       0.91   (n 15 vs 57)
+coordinators vs compliers behind one enforcer                0.50       0.50       0.55       0.50       1.00       0.50       0.67       0.52       1.00       0.87       0.85   (n 36 vs 36)
+coordinators vs compliers, separate enforced groups          0.50       0.50       0.51       0.50       1.00       0.50       0.53       0.60       0.93       0.85       0.84   (n 72 vs 72)
+coordinators under takeover (8 of 24) vs indifferent         0.58       0.52       0.52       1.00       1.00       0.52       1.00       0.60       1.00       1.00       1.00   (n 48 vs 72)
+ALL figures vs ALL does-not                                  0.71       0.69       0.62       0.80       0.78       0.55       0.77       0.63       0.82       0.77       0.94   (n 588 vs 348)
+
+Graded group: rank agreement between built-in share (0, .25, .5, .75, 1) and each reading
+                                                             0.83       0.86       0.19       0.83       0.34      -0.35      -0.35       0.82      -0.41       0.05       0.58

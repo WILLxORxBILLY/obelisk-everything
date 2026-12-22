@@ -1,0 +1,62 @@
+experiments read: 276 | sites: 23 | {'rows with no run label, left out': 1, 'DRY runs, rained on': 257, 'WET runs, rained on': 217, 'WET2 runs, rained on': 72, 'WET runs, fed from the top': 55, 'WET2 runs, fed from the top': 10}
+
+================ rules: Addendum A (fitted to the table)
+   experiments: 276
+   usable for share_dry: 100
+   usable for speed_ratio: 37
+   usable for leak_gap_after_onset: 37
+   usable for rise_index: 55
+   usable for plateau_gap: 73
+   left out: dry run too slow to have settled (under six times its time to half): 51
+   left out: not exactly one dry run and one rained-on wet run: 74
+   left out: dry run not settled: 84
+   left out: wet run's first rate more than 10% from the dry run's: 11
+   left out: a run does not start at the base rate: 7
+   left out: share at the base rate outside 5% to 95%: 12
+   left out: highest settled rate below 140 mm/h: 1
+   -- verdicts
+   QA is the second run quicker to get half-way? (described, not a test): quicker
+   QB one forgetting rate? (the law as written, timed from the start of rain): undecided
+   QB the same, timed from when runoff began (puddles forgiven): undecided
+   QC does the rate taken in rise with the rain rate as the law's curve needs?: does not rise (a fixed capacity, or hardening during the run)
+   -- numbers (median over experiments, 90% range from resampling sites)
+   speed_ratio: 0.777  [0.665, 0.858]  from 37 experiments at 14 sites
+   leak_gap: 0.144  [0.064, 0.255]  from 37 experiments at 14 sites
+   speed_ratio_after_onset: 0.736  [0.667, 0.873]  from 37 experiments at 14 sites
+   leak_gap_after_onset: -0.120  [-0.269, 0.249]  from 37 experiments at 14 sites
+   rise_index: -0.108  [-0.237, 0.101]  from 55 experiments at 14 sites
+   rise_index_low: -0.295  [-0.535, -0.109]  from 55 experiments at 14 sites
+   rise_index_high: 0.130  [0.001, 0.255]  from 55 experiments at 14 sites
+   rise: 1.167  [-6.400, 4.750]  from 80 experiments at 18 sites
+   plateau_gap: 0.110  [0.082, 0.136]  from 73 experiments at 16 sites
+   described_overshoot: {'burned: does not': 41, 'burned: early share exceeds the plateau by more than 0.10': 2, 'unburned: does not': 57}
+   described: share sent back at the dry run's plateau: median 0.31, quarter 0.12, three quarters 0.59 (n=100)
+   described: top rate, mm/h: median 178.00, quarter 174.00, three quarters 180.00 (n=80)
+   described: predicted rise, mm/h: median 31.65, quarter 9.27, three quarters 52.68 (n=80)
+   described: observed rise, mm/h: median 1.17, quarter -10.00, three quarters 9.17 (n=80)
+   described, unburned plots: experiments 185; share at plateau 0.32 (n=57); speed ratio 0.81 (n=18); wet minus dry plateau 0.10 (n=43); rise index -0.16 (n=31); early overshoot -0.02 (n=57); wet run never half-way 0
+   described, burned plots: experiments 91; share at plateau 0.31 (n=43); speed ratio 0.77 (n=19); wet minus dry plateau 0.14 (n=30); rise index -0.10 (n=24); early overshoot -0.01 (n=43); wet run never half-way 0
+
+================ rules: the plan as first written
+   experiments: 276
+   usable for share_dry: 14
+   usable for speed_ratio: 5
+   usable for leak_gap_after_onset: 5
+   usable for rise_index: 7
+   usable for plateau_gap: 8
+   left out: dry run not settled: 148
+   left out: not exactly one dry run and one rained-on wet run: 74
+   left out: a run does not start at the base rate: 33
+   left out: dry run too slow to have settled (under six times its time to half): 6
+   left out: share at the base rate outside 5% to 95%: 3
+   left out: wet run's first rate more than 10% from the dry run's: 7
+   left out: highest settled rate below 140 mm/h: 1
+   -- verdicts
+   QA is the second run quicker to get half-way? (described, not a test): cannot say
+   QB one forgetting rate? (the law as written, timed from the start of rain): cannot say
+   QB the same, timed from when runoff began (puddles forgiven): cannot say
+   QC does the rate taken in rise with the rain rate as the law's curve needs?: cannot say
+   -- numbers (median over experiments, 90% range from resampling sites)
+   rise: 0.833  [-8.000, 5.000]  from 8 experiments at 5 sites
+   plateau_gap: 0.209  [0.032, 0.238]  from 8 experiments at 5 sites
+   described_overshoot: {'burned: does not': 7, 'burned: early share exceeds the plateau by more than 0.10': 1, 'unburned: does not': 5, 'unburned: early share exceeds the plateau by more than 0.10': 1}

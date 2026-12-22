@@ -1,0 +1,40 @@
+core-python/runtime: PASS exit=0 — completed
+core-python/tests: PASS exit=0 — completed
+worlds/dependencies: PASS exit=0 — completed
+worlds/tests: PASS exit=0 — completed
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: PASS exit=0 — completed
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/statements: FAIL exit=2 — the register differs from its rebuild in more than refused lines (see log)
+register/citations: PASS exit=0 — completed
+register/check: FAIL exit=1 — see log
+register-tests/unittest: FAIL exit=1 — see log
+governance/guards: PASS exit=0 — completed
+governance/approved-text: PASS exit=0 — completed
+state-law/guards: PASS exit=0 — completed
+state-law/formulas: PASS exit=0 — completed
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs/index: PASS exit=0 — completed
+SKIP: node tests (set OBELISK_NODE_MODULES= to a folder holding markdown-it, katex and github-slugger, or run `npm ci --prefix .github/scripts`)
+docs/render-guards: UNAVAILABLE exit=None — SKIP: node tests (set OBELISK_NODE_MODULES= to a folder holding markdown-it, katex and github-slugger, or run `npm ci --prefix .github/scripts`); no install attempted (not executed)
+docs/render: UNAVAILABLE exit=None — SKIP: node tests (set OBELISK_NODE_MODULES= to a folder holding markdown-it, katex and github-slugger, or run `npm ci --prefix .github/scripts`); no install attempted (not executed)
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/Users/will/Developer/obelisk/.claude/worktrees/agent-a3fb0c1f3c28aa460/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: PASS exit=0
+worlds: PASS exit=0
+viewer: UNAVAILABLE exit=2
+proofs-structure: PASS exit=0
+register: FAIL exit=1
+register-tests: FAIL exit=1
+governance: PASS exit=0
+state-law: PASS exit=0
+docs: UNAVAILABLE exit=2
+context-offline: UNAVAILABLE exit=2
+SKIPPED (not run, not a pass): docs/render-guards, docs/render
+Overall exit=1; evidence: /Users/will/Developer/obelisk/.claude/worktrees/agent-a3fb0c1f3c28aa460/.arkenos/runs/20261114T194844873156-local-checks

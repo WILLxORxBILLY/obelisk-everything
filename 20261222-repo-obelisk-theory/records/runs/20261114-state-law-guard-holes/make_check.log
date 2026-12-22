@@ -1,0 +1,50 @@
+python3 -m unittest discover -s tests -p 'test_*.py'
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 8.890s
+
+OK
+cd package && ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+..............................................................s...s..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 241 tests in 85.532s
+
+OK (skipped=2)
+python3 tools/verify_repository.py
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+repository: passed: 0 errors, 2010 canonical files, 1965 local links, 65 sources, 4 investigations
+python3 tools/operating_state.py check
+operating-state: check passed (structural checks only)
+python3 .github/scripts/check_governance.py
+Approved-text governance check (tracker #214):
+  base: the merge-base of HEAD with main (a59c6fa9)
+  PASS: the approved text is unchanged since the base
+python3 -m unittest discover -s .github/scripts -p 'test_check_state_law.py'
+..................F.........
+======================================================================
+FAIL: test_current_tree_passes (test_check_state_law.RepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-aaa9447053bc63d2e/.github/scripts/test_check_state_law.py", line 56, in test_current_tree_passes
+    self.assertEqual(errors, [], "\n".join(errors))
+AssertionError: Lists differ: ["theory/formalization/ONTOLOGY.json:1498:[343 chars]ord"] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"theory/formalization/ONTOLOGY.json:1498: L3 = ...: the carrier says L3 = n(rv(record at start W) - rv(record at stop W)), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(rv(recordatstartW)-rv(recordatstopW))' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the approved text, or change the approved text with a change record"
+
++ []
+- ['theory/formalization/ONTOLOGY.json:1498: L3 = ...: the carrier says L3 = '
+-  'n(rv(record at start W) - rv(record at stop W)), the approved text '
+-  '(theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: '
+-  "'n(rv(recordatstartW)-rv(recordatstopW))' vs 'n(gapatt′-gapatt)'); remedy: "
+-  'make the carrier agree with the approved text, or change the approved text '
+-  'with a change record'] : theory/formalization/ONTOLOGY.json:1498: L3 = ...: the carrier says L3 = n(rv(record at start W) - rv(record at stop W)), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(rv(recordatstartW)-rv(recordatstopW))' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the approved text, or change the approved text with a change record
+
+----------------------------------------------------------------------
+Ran 28 tests in 102.783s
+
+FAILED (failures=1)
+make: *** [verify] Error 1

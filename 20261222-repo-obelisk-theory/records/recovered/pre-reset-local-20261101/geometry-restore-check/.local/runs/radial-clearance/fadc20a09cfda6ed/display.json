@@ -1,0 +1,51 @@
+{
+  "fragment_css": "\n.diagram { display:block; width:100%; height:auto; margin-top:12px; }\n.diagram text { fill:var(--muted); font:12px var(--font-ui); }\n.diagram .axis,.diagram .gridline { stroke:var(--chart-grid); stroke-width:1; }\n.diagram .cone { fill:var(--surface-2); stroke:var(--chart-4); stroke-width:1.5; }\n.diagram .from-a { stroke:var(--chart-3); stroke-width:2; stroke-dasharray:7 5; }\n.diagram .clearance { stroke:var(--chart-1); stroke-width:3; }\n.diagram .point { fill:var(--chart-1); }\n.diagram .surface-point { fill:var(--surface-1); stroke:var(--chart-1); stroke-width:1.5; }\n.diagram .strong { fill:var(--foreground); font-weight:600; }\n.legend { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px; font-size:12px; color:var(--muted); }\n.legend .line { display:inline-block; width:25px; border-top:3px solid var(--chart-1); margin-right:5px; vertical-align:middle; }\n.legend .ray { border-top:2px dashed var(--chart-3); }\n.provenance { overflow-wrap:anywhere; } .panel-input { font-size:12px; color:var(--muted); margin-top:5px; }\n.geometry-table th.num { text-align:right; } .scope-list { margin:10px 0 0; padding-left:20px; }\n",
+  "html_fragment": "<main class=\"page\">\n<header class=\"header\"><h1>Two positions, two distances</h1>\n<p class=\"subtitle\">Compare horizontal surface clearance and distance from A for two supplied coordinates. No motion law or progress score is inferred.</p>\n<div class=\"meta\"><span class=\"badge\">Declared synthetic pair</span><span class=\"badge\">Fixed unit-cone reference</span><span class=\"badge\">No L2 or L3</span></div></header>\n<section class=\"grid two\" aria-label=\"Computed geometric quantities\"><div class=\"card stat\"><span class=\"label\">Horizontal surface clearance</span><span class=\"value\" data-value=\"horizontal_clearance\">0.200 \u2192 0.100</span><span class=\"delta\">After minus before: -0.100</span></div><div class=\"card stat\"><span class=\"label\">Distance from A</span><span class=\"value\" data-value=\"distance_from_a\">1.140 \u2192 0.781</span><span class=\"delta\">After minus before: -0.359</span></div></section>\n<section class=\"section\"><p class=\"caption\">The two panels use the same frame and equal scales. They show positions, not a path between them.</p>\n<div class=\"grid two\" style=\"margin-top:10px\"><article class=\"card\"><h2>Before</h2><p class=\"panel-input\">Supplied height 0.30; axis distance 0.90</p><svg class=\"diagram\" viewBox=\"0 0 440 365\" role=\"img\" aria-label=\"before supplied position in a radial half-section\">\n<title>before: height 0.30, axis distance 0.90</title>\n<line class=\"gridline\" x1=\"60\" y1=\"300\" x2=\"385\" y2=\"300\"/><text x=\"46\" y=\"304\" text-anchor=\"end\">0</text><text x=\"60\" y=\"322\" text-anchor=\"middle\">0</text><line class=\"gridline\" x1=\"60\" y1=\"175.0\" x2=\"385\" y2=\"175.0\"/><text x=\"46\" y=\"179.0\" text-anchor=\"end\">0.5</text><text x=\"185.0\" y=\"322\" text-anchor=\"middle\">0.5</text><line class=\"gridline\" x1=\"60\" y1=\"50\" x2=\"385\" y2=\"50\"/><text x=\"46\" y=\"54\" text-anchor=\"end\">1</text><text x=\"310\" y=\"322\" text-anchor=\"middle\">1</text>\n<path class=\"cone\" d=\"M 60 50 L 60 300 L 310 300 Z\"/>\n<line class=\"axis\" x1=\"60\" y1=\"30\" x2=\"60\" y2=\"300\"/>\n<line class=\"axis\" x1=\"60\" y1=\"300\" x2=\"385\" y2=\"300\"/>\n<line class=\"from-a\" x1=\"60\" y1=\"50\" x2=\"285.0\" y2=\"225.0\"/>\n<line class=\"clearance\" x1=\"235.0\" y1=\"225.0\" x2=\"285.0\" y2=\"225.0\"/>\n<circle class=\"point\" cx=\"60\" cy=\"50\" r=\"4\"/>\n<circle class=\"surface-point\" cx=\"235.0\" cy=\"225.0\" r=\"3\"/>\n<circle class=\"point\" cx=\"285.0\" cy=\"225.0\" r=\"5\"/>\n<text class=\"strong\" x=\"49\" y=\"39\">A</text>\n<text class=\"strong\" x=\"294.0\" y=\"219.0\">Point</text>\n<text x=\"294.0\" y=\"243.0\">Clearance 0.200</text>\n<text x=\"84\" y=\"245\">Reference cone</text>\n<text x=\"24\" y=\"25\">Height</text>\n<text x=\"222\" y=\"351\" text-anchor=\"middle\">Axis distance (cone height = 1)</text>\n</svg></article><article class=\"card\"><h2>After</h2><p class=\"panel-input\">Supplied height 0.50; axis distance 0.60</p><svg class=\"diagram\" viewBox=\"0 0 440 365\" role=\"img\" aria-label=\"after supplied position in a radial half-section\">\n<title>after: height 0.50, axis distance 0.60</title>\n<line class=\"gridline\" x1=\"60\" y1=\"300\" x2=\"385\" y2=\"300\"/><text x=\"46\" y=\"304\" text-anchor=\"end\">0</text><text x=\"60\" y=\"322\" text-anchor=\"middle\">0</text><line class=\"gridline\" x1=\"60\" y1=\"175.0\" x2=\"385\" y2=\"175.0\"/><text x=\"46\" y=\"179.0\" text-anchor=\"end\">0.5</text><text x=\"185.0\" y=\"322\" text-anchor=\"middle\">0.5</text><line class=\"gridline\" x1=\"60\" y1=\"50\" x2=\"385\" y2=\"50\"/><text x=\"46\" y=\"54\" text-anchor=\"end\">1</text><text x=\"310\" y=\"322\" text-anchor=\"middle\">1</text>\n<path class=\"cone\" d=\"M 60 50 L 60 300 L 310 300 Z\"/>\n<line class=\"axis\" x1=\"60\" y1=\"30\" x2=\"60\" y2=\"300\"/>\n<line class=\"axis\" x1=\"60\" y1=\"300\" x2=\"385\" y2=\"300\"/>\n<line class=\"from-a\" x1=\"60\" y1=\"50\" x2=\"210.0\" y2=\"175.0\"/>\n<line class=\"clearance\" x1=\"185.0\" y1=\"175.0\" x2=\"210.0\" y2=\"175.0\"/>\n<circle class=\"point\" cx=\"60\" cy=\"50\" r=\"4\"/>\n<circle class=\"surface-point\" cx=\"185.0\" cy=\"175.0\" r=\"3\"/>\n<circle class=\"point\" cx=\"210.0\" cy=\"175.0\" r=\"5\"/>\n<text class=\"strong\" x=\"49\" y=\"39\">A</text>\n<text class=\"strong\" x=\"219.0\" y=\"169.0\">Point</text>\n<text x=\"219.0\" y=\"193.0\">Clearance 0.100</text>\n<text x=\"84\" y=\"245\">Reference cone</text>\n<text x=\"24\" y=\"25\">Height</text>\n<text x=\"222\" y=\"351\" text-anchor=\"middle\">Axis distance (cone height = 1)</text>\n</svg></article></div>\n<div class=\"legend\"><span><i class=\"line ray\"></i>Distance from A</span><span><i class=\"line\"></i>Horizontal surface clearance</span></div></section>\n<section class=\"section card flush\"><table class=\"geometry-table\"><thead><tr><th>Quantity</th><th class=\"num\">Before</th><th class=\"num\">After</th></tr></thead><tbody><tr><td>Supplied height</td><td class=\"num\">0.300000</td><td class=\"num\">0.500000</td></tr><tr><td>Supplied axis distance</td><td class=\"num\">0.900000</td><td class=\"num\">0.600000</td></tr><tr><td>Cone radius at this height</td><td class=\"num\">0.700000</td><td class=\"num\">0.500000</td></tr><tr><td>Horizontal clearance</td><td class=\"num\">0.200000</td><td class=\"num\">0.100000</td></tr><tr><td>Distance from A</td><td class=\"num\">1.140175</td><td class=\"num\">0.781025</td></tr></tbody></table></section>\n<details class=\"section card\"><summary>What this does\u2014and does not\u2014show</summary><ul class=\"scope-list\">\n<li>Horizontal clearance is measured at the point\u2019s current height. It is not the shortest Euclidean distance to the cone.</li>\n<li>The pair and shared radial half-plane are supplied for this illustration. No universal identity rule or trajectory is adopted.</li>\n<li>No activation, exterior envelope, L3, combined reading or real-system measurement is calculated.</li>\n<li>Linear arithmetic uses supplied decimal coordinates; the norm is floating point. Display values are rounded.</li></ul></details>\n<p class=\"hint section provenance\">Data: <code>research/examples/radial-clearance/input.json</code>. Reference: <code>f76ab34</code>. Implementation/input fingerprint: <code>fadc20a09cfda6ed</code>. Exact computed values and source fingerprints are in the sibling report.</p>\n</main>",
+  "report": {
+    "changes": {
+      "distance_from_a": -0.3591504575084725,
+      "horizontal_clearance": -0.1
+    },
+    "fingerprint": "fadc20a09cfda6edc05d2ea5041d7cfd03cd8446546c794c70444317b49c5dd7",
+    "frame": "unit-cone-radial-half-section",
+    "input_sha256": "d3e4b943bcbc661c56cc924ad8110b422b62c9f5459687583ffef6afc8ece36f",
+    "kind": "declared-synthetic-pair",
+    "not_computed": [
+      "activation (L2)",
+      "L3",
+      "combined reading",
+      "exterior envelope",
+      "motion law"
+    ],
+    "numeric_method": "Decimal linear arithmetic (50 digits); binary floating-point Euclidean norm; display rounding is separate",
+    "positions": [
+      {
+        "axis_distance": 0.9,
+        "distance_from_a": 1.140175425099138,
+        "height": 0.3,
+        "horizontal_clearance": 0.2,
+        "name": "before",
+        "surface_radius": 0.7
+      },
+      {
+        "axis_distance": 0.6,
+        "distance_from_a": 0.7810249675906655,
+        "height": 0.5,
+        "horizontal_clearance": 0.1,
+        "name": "after",
+        "surface_radius": 0.5
+      }
+    ],
+    "reference_commit": "f76ab3482cea0d3ac1419cf6d18f64fcbe52a43b",
+    "schema_version": 1,
+    "scope": "Two supplied synthetic positions, not an inferred trajectory or real-system measurement",
+    "source_sha256": {
+      "research/examples/radial-clearance/provenance.json": "96166fe431e301a2c6acbf25892ea3a5d49e0dd060b2de32ee9d0d752c59c767",
+      "software/obelisk_slice/__init__.py": "4384827e58debdd991b83f0c692eba7b14808fa55b8a291fa39e9bf09b1083b5",
+      "software/obelisk_slice/geometry.py": "704cc3435db4be6905f01ce837222db900da723bde3435bec5d3b66a7dfe8726",
+      "software/obelisk_slice/render.py": "cf09e772a44c55904d89288847e746db736f2a70a8a97e76f36a3f01937a8821",
+      "software/obelisk_slice/view.css": "32722902258d9721d51c07e989b99a793ec78b906a252e5241fdf2c7c0490517",
+      "tools/run_geometry_example.py": "a04cdd3ea62a4c652e7789e00f2c2ea183c1f097b220ff2dc9c9c50632e16bcb"
+    }
+  }
+}

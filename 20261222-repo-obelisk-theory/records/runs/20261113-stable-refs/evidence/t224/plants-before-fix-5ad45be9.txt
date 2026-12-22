@@ -1,0 +1,49 @@
+## P1: RULES E4 paragraph of CL-175 deleted, nothing declared
+$ claims_register.py build  -> exit 0
+  claim-map rows emitted without this binding: h1
+  wrote theory/CLAIMS.jsonl: 392 rows {'approved': 205, 'retired': 58, 'unapproved': 129}; 19 refused entries stay unregistered
+  wrote theory/CLAIMS-refused.jsonl: 19 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  approved rows new since the base without a new approval and change record: 0
+  PASS: claims register current: 392 rows {'approved': 205, 'retired': 58, 'unapproved': 129}
+$ claims_register.py check --statements  -> exit 1
+  claim-map rows emitted without this binding: h1
+  FAIL: 19 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 19 refused)
+
+## P2: CL-175 moved to history, declared with tc TC-036 (a change record at the base)
+$ claims_register.py build  -> exit 0
+  claim-map rows emitted without this binding: h1
+  wrote theory/CLAIMS.jsonl: 392 rows {'approved': 205, 'retired': 58, 'unapproved': 129}; 19 refused entries stay unregistered
+  wrote theory/CLAIMS-refused.jsonl: 19 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  approved rows new since the base without a new approval and change record: 0
+  PASS: claims register current: 392 rows {'approved': 205, 'retired': 58, 'unapproved': 129}
+$ claims_register.py check --statements  -> exit 1
+  claim-map rows emitted without this binding: h1
+  FAIL: 19 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 19 refused)
+
+(P5a: section approval of '1. The reference that makes a mapping meaningful' was 'S41'; set to null)
+## P5a: a section approval removed from the bindings (null), nothing declared
+$ claims_register.py build  -> exit 0
+  claim-map rows emitted without this binding: h1
+  wrote theory/CLAIMS.jsonl: 392 rows {'unapproved': 131, 'approved': 204, 'retired': 57}; 19 refused entries stay unregistered
+  wrote theory/CLAIMS-refused.jsonl: 19 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  approved rows new since the base without a new approval and change record: 0
+  PASS: claims register current: 392 rows {'unapproved': 131, 'approved': 204, 'retired': 57}
+$ claims_register.py check --statements  -> exit 1
+  claim-map rows emitted without this binding: h1
+  FAIL: 19 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 19 refused)
+
+## P5b: the claim-map row model-nonvacuity made unapproved in the bindings, nothing declared
+$ claims_register.py build  -> exit 0
+  claim-map rows emitted without this binding: h1
+  wrote theory/CLAIMS.jsonl: 392 rows {'approved': 205, 'retired': 57, 'unapproved': 130}; 19 refused entries stay unregistered
+  wrote theory/CLAIMS-refused.jsonl: 19 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  approved rows new since the base without a new approval and change record: 0
+  PASS: claims register current: 392 rows {'approved': 205, 'retired': 57, 'unapproved': 130}
+$ claims_register.py check --statements  -> exit 1
+  claim-map rows emitted without this binding: h1
+  FAIL: 19 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 19 refused)
+

@@ -1,0 +1,20 @@
+== d5 CL-014 both predecessor of a succession and declared retired
+  $ build -> exit 1
+    RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[30] (CL-014) fails condition (g): a succession names CL-014 as its predecessor (successor CL-252); declare one or the other. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+    BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+  $ check -> exit 1
+    history rules: compared with the base, the merge-base of HEAD with main (6cc2c06c; main is local main), HEAD; rows live in a register committed since the base: read
+    approved claims new since the base without a licence: 1
+    approved claims left since the base without a declared retirement: 1; retirements declared since the base and accepted: 30; spent (at the base): 0
+    RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[30] (CL-014) fails condition (g): a succession names CL-014 as its predecessor (successor CL-252); declare one or the other. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+    APPROVED WORDS WITHOUT A NEW APPROVAL: CL-252 (in the rebuild), theory/CURRENT-POSITION.md (2. What the formal representation contains): these words under W-107 were not approved at the base: "The input pole always leans toward constitutive.". Missing: the new approval W-107 is not tied to the ledger: its verbatim occurs in a quote of the ledger rows its input field names (dec-20261113-sure-commit-freely-push-on-approval), but not as whole sentences or whole lines of it: a fragment that starts or ends inside a sentence, or is shorter than one, ties nothing. approved words changed or appeared w
+    APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-014 in the rebuild, theory/CURRENT-POSITION.md (2. What the formal representation contains): "The input pole does not necessarily lean toward constitutive." is approved at the base under S40 and is retired with the successor CL-252, whose words have no licence (see the APPROVED WORDS WITHOUT A NEW APPROVAL: line naming it) in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in t
+  $ check --statements -> exit 2
+    Statement differs, same id (0):
+    Status differs, same id (0):
+    Approval key or quote differs, same id (0):
+    approved claims new since the base without a licence, or left without a declared retirement: 2
+    RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[30] (CL-014) fails condition (g): a succession names CL-014 as its predecessor (successor CL-252); declare one or the other. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+    INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+  CL-014: approved None 
+  governance exit: 0

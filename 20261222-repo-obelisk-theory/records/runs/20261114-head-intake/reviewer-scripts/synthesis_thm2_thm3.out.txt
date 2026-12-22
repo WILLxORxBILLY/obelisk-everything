@@ -1,0 +1,26 @@
+== (a) exact bit Gram identity and spectrum ==
+  ok   m=2: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+  ok   m=3: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+  ok   m=4: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+  ok   m=5: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+  ok   m=6: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+  ok   m=7: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+  ok   m=8: B B^T = 2^(m-2)(I+J); Sigma eigenpairs exact
+== (b) finite s: the bound the proof yields, against the sharp-slot value ==
+   m=4 s=     5: finite-s bound / sharp-slot value  r=1: 0.3381  r=2: 0.1626  r=3: 0.0448
+   m=4 s=    20: finite-s bound / sharp-slot value  r=1: 0.7453  r=2: 0.6369  r=3: 0.4926
+   m=4 s=   100: finite-s bound / sharp-slot value  r=1: 0.9946  r=2: 0.9919  r=3: 0.9853
+   m=4 s=  1000: finite-s bound / sharp-slot value  r=1: 1.0000  r=2: 1.0000  r=3: 1.0000
+   m=4 s= 20000: finite-s bound / sharp-slot value  r=1: 1.0000  r=2: 1.0000  r=3: 1.0000
+   m=8 s=     5: finite-s bound / sharp-slot value  r=1: 0.2837  r=4: 0.0506  r=7: 0.0004
+   m=8 s=    20: finite-s bound / sharp-slot value  r=1: 0.5873  r=4: 0.3612  r=7: 0.1177
+   m=8 s=   100: finite-s bound / sharp-slot value  r=1: 0.9518  r=4: 0.9171  r=7: 0.8254
+   m=8 s=  1000: finite-s bound / sharp-slot value  r=1: 1.0000  r=4: 1.0000  r=7: 1.0000
+   m=8 s= 20000: finite-s bound / sharp-slot value  r=1: 1.0000  r=4: 1.0000  r=7: 1.0000
+   (at small s the finite-chain bound is far below the limit; the theorem's '-delta' is not quantified)
+== (c) exact integral comparison ==
+  ok   sum_{k=r+1}^K (k-1/2)^-2 >= 1/(r+1/2) - 1/(K+1/2) for all 1 <= r < K <= 80
+== (d) singular values of the summation matrix (floats) ==
+  ok   sigma_k(U) = 1/(2 sin((2k-1)pi/(4K+2))) to relative 2.6e-15
+
+RESULT: ALL AS EXPECTED

@@ -1,0 +1,240 @@
+tracker #203 falsifier: f3_t2_broken.py (agent-written 2026-11-13, adopts nothing)
+T2: the fold's conditions broken. Exact first-order rates of the log square differences.
+
+===== n=3 draw=0: p=['1/5', '1'] q=['4', '2'] pA=['1/3', '2/5'] qA=['5/6', '2']
+  L0 half cells, one profile (fold): stationary state H_unf = 2.090e-31, D_OB = 2.461e-04
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/1, deeper squares 0/0, diagonal half-squares 0/2; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 1.2953e-28 at t=1e-2, 8.5887e-27 at t=1e-3, 8.7036e-25 at t=1e-4); value at t=20: 8.976e-33, max along run 7.099e-32
+        square w=(0, 0) (wall): rate 0
+        diagonal half-square k=0: rate 0
+        diagonal half-square k=1: rate 0
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 2.2504e+00 (measure/t^2 from exp(tM): 1.8624e+00 at t=1e-2, 2.2067e+00 at t=1e-3, 2.2460e+00 at t=1e-4); value at t=20: 2.461e-04, max along run 6.676e-03
+        square w=(0, 0) (wall): rate -76/7
+        diagonal half-square k=0: rate -2942/105
+        diagonal half-square k=1: rate -367/105
+  L1 half cells, two profiles: stationary state H_unf = 2.949e-02, D_OB = 1.542e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 2.2174e+00 (measure/t^2 from exp(tM): 1.9733e+00 at t=1e-2, 2.1898e+00 at t=1e-3, 2.2146e+00 at t=1e-4); value at t=20: 2.949e-02, max along run 1.372e-01
+        square w=(0, 0) (wall): rate 13/5
+        diagonal half-square k=0: rate 32
+        diagonal half-square k=1: rate -9/5
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 1.4425e-01 (measure/t^2 from exp(tM): 1.3008e-01 at t=1e-2, 1.4276e-01 at t=1e-3, 1.4410e-01 at t=1e-4); value at t=20: 1.542e-03, max along run 1.965e-03
+        square w=(0, 0) (wall): rate -2309/840
+        diagonal half-square k=0: rate 173/210
+        diagonal half-square k=1: rate -982/175
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 1.861e-03, D_OB = 1.788e-32
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 3.7161e+00 (measure/t^2 from exp(tM): 3.2290e+00 at t=1e-2, 3.6618e+00 at t=1e-3, 3.7106e+00 at t=1e-4); value at t=20: 1.861e-03, max along run 4.098e-02
+        square w=(0, 0) (wall): rate 611/40
+        diagonal half-square k=0: rate 85/4
+        diagonal half-square k=1: rate 23/2
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 2.1700e-01 (measure/t^2 from exp(tM): 1.9612e-01 at t=1e-2, 2.1478e-01 at t=1e-3, 2.1677e-01 at t=1e-4); value at t=20: 2.348e-24, max along run 1.490e-03
+        square w=(0, 0) (wall): rate 118/35
+        diagonal half-square k=0: rate -884/105
+        diagonal half-square k=1: rate 794/105
+  L3 whole cells, two profiles: stationary state H_unf = 4.663e-02, D_OB = 1.615e-33
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 3.2760e+00 (measure/t^2 from exp(tM): 2.9379e+00 at t=1e-2, 3.2380e+00 at t=1e-3, 3.2721e+00 at t=1e-4); value at t=20: 4.664e-02, max along run 2.440e-01
+        square w=(0, 0) (wall): rate 67/8
+        diagonal half-square k=0: rate 449/12
+        diagonal half-square k=1: rate 98/15
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 1.4663e-01 (measure/t^2 from exp(tM): 1.3876e-01 at t=1e-2, 1.4582e-01 at t=1e-3, 1.4655e-01 at t=1e-4); value at t=20: 1.914e-13, max along run 5.095e-03
+        square w=(0, 0) (wall): rate 97/35
+        diagonal half-square k=0: rate 2593/420
+        diagonal half-square k=1: rate 2393/1050
+
+===== n=3 draw=1: p=['1', '5/6'] q=['3', '1/5'] pA=['2/5', '1/2'] qA=['2', '1']
+  L0 half cells, one profile (fold): stationary state H_unf = 6.942e-32, D_OB = 3.055e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/1, deeper squares 0/0, diagonal half-squares 0/2; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 1.2585e-28 at t=1e-2, 9.6703e-28 at t=1e-3, 8.8901e-25 at t=1e-4); value at t=20: 1.912e-32, max along run 1.587e-31
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 7.6377e+00 (measure/t^2 from exp(tM): 5.0480e+00 at t=1e-2, 7.2794e+00 at t=1e-3, 7.6004e+00 at t=1e-4); value at t=20: 3.056e-03, max along run 1.029e-02
+  L1 half cells, two profiles: stationary state H_unf = 1.043e-01, D_OB = 2.844e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 3.0733e-01 (measure/t^2 from exp(tM): 2.9761e-01 at t=1e-2, 3.0634e-01 at t=1e-3, 3.0723e-01 at t=1e-4); value at t=20: 1.043e-01, max along run 1.043e-01
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 3.7187e+00 (measure/t^2 from exp(tM): 2.7980e+00 at t=1e-2, 3.6030e+00 at t=1e-3, 3.7069e+00 at t=1e-4); value at t=20: 2.844e-03, max along run 1.256e-02
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 5.118e-02, D_OB = 3.003e-32
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 6.1933e-01 (measure/t^2 from exp(tM): 5.8032e-01 at t=1e-2, 6.1529e-01 at t=1e-3, 6.1893e-01 at t=1e-4); value at t=20: 5.136e-02, max along run 5.164e-02
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 8.5381e-02 (measure/t^2 from exp(tM): 8.3831e-02 at t=1e-2, 8.5149e-02 at t=1e-3, 8.5357e-02 at t=1e-4); value at t=20: 2.644e-10, max along run 4.681e-03
+  L3 whole cells, two profiles: stationary state H_unf = 3.296e-02, D_OB = 5.362e-33
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 3.2160e-01 (measure/t^2 from exp(tM): 3.0583e-01 at t=1e-2, 3.1998e-01 at t=1e-3, 3.2144e-01 at t=1e-4); value at t=20: 3.298e-02, max along run 3.429e-02
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 1/1, deeper squares 0/0, diagonal half-squares 2/2; kappa = 5.6326e-02 (measure/t^2 from exp(tM): 5.5338e-02 at t=1e-2, 5.6203e-02 at t=1e-3, 5.6313e-02 at t=1e-4); value at t=20: 4.633e-12, max along run 4.705e-03
+
+===== n=4 draw=0: p=['2', '3', '4'] q=['6/5', '1', '5'] pA=['6', '2', '1/2'] qA=['2/5', '2', '1']
+  L0 half cells, one profile (fold): stationary state H_unf = 7.720e-31, D_OB = 1.434e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/2, deeper squares 0/1, diagonal half-squares 0/3; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 2.8030e-28 at t=1e-2, 5.4095e-27 at t=1e-3, 1.7628e-24 at t=1e-4); value at t=20: 3.839e-32, max along run 8.433e-32
+        square w=(0, 0) (wall): rate 0
+        square w=(1, 0): rate 0
+        square w=(1, 1) (wall): rate 0
+        diagonal half-square k=0: rate 0
+        diagonal half-square k=1: rate 0
+        diagonal half-square k=2: rate 0
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 7.0335e+00 (measure/t^2 from exp(tM): 5.0558e+00 at t=1e-2, 6.7785e+00 at t=1e-3, 7.0073e+00 at t=1e-4); value at t=20: 1.434e-02, max along run 1.789e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+        square w=(0, 0) (wall): rate -268/15
+        square w=(1, 0): rate 37/3
+        square w=(1, 1) (wall): rate -347/9
+        diagonal half-square k=0: rate -197/20
+        diagonal half-square k=1: rate -775/12
+        diagonal half-square k=2: rate -247/18
+  L1 half cells, two profiles: stationary state H_unf = 3.233e-02, D_OB = 1.360e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 2/2, deeper squares 0/1, diagonal half-squares 3/3; kappa = 2.9862e+00 (measure/t^2 from exp(tM): 2.6462e+00 at t=1e-2, 2.9492e+00 at t=1e-3, 2.9825e+00 at t=1e-4); value at t=20: 3.233e-02, max along run 3.233e-02
+        square w=(0, 0) (wall): rate 4/5
+        square w=(1, 0): rate 0
+        square w=(1, 1) (wall): rate -13/6
+        diagonal half-square k=0: rate 96/5
+        diagonal half-square k=1: rate -32/3
+        diagonal half-square k=2: rate -25/6
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 5.4927e+00 (measure/t^2 from exp(tM): 3.9637e+00 at t=1e-2, 5.2920e+00 at t=1e-3, 5.4719e+00 at t=1e-4); value at t=20: 1.360e-02, max along run 2.268e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+        square w=(0, 0) (wall): rate -269/15
+        square w=(1, 0): rate 38/3
+        square w=(1, 1) (wall): rate -589/18
+        diagonal half-square k=0: rate 139/20
+        diagonal half-square k=1: rate -923/12
+        diagonal half-square k=2: rate 647/72
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 5.036e-02, D_OB = 2.848e-32
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 6.2559e+00 (measure/t^2 from exp(tM): 5.4287e+00 at t=1e-2, 6.1664e+00 at t=1e-3, 6.2469e+00 at t=1e-4); value at t=20: 5.036e-02, max along run 5.088e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+        square w=(0, 0) (wall): rate 39/5
+        square w=(1, 0): rate -2
+        square w=(1, 1) (wall): rate 35/3
+        diagonal half-square k=0: rate 47/5
+        diagonal half-square k=1: rate 66/5
+        diagonal half-square k=2: rate 58/3
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 0/1, diagonal half-squares 3/3; kappa = 8.8876e-01 (measure/t^2 from exp(tM): 6.3829e-01 at t=1e-2, 8.5739e-01 at t=1e-3, 8.8554e-01 at t=1e-4); value at t=20: 4.586e-22, max along run 9.641e-04
+        square w=(0, 0) (wall): rate 28/15
+        square w=(1, 0): rate 0
+        square w=(1, 1) (wall): rate -41/3
+        diagonal half-square k=0: rate 11/4
+        diagonal half-square k=1: rate -1843/60
+        diagonal half-square k=2: rate 205/18
+  L3 whole cells, two profiles: stationary state H_unf = 2.091e-02, D_OB = 3.374e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 4.8623e+00 (measure/t^2 from exp(tM): 4.2996e+00 at t=1e-2, 4.8013e+00 at t=1e-3, 4.8562e+00 at t=1e-4); value at t=20: 2.091e-02, max along run 4.100e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+        square w=(0, 0) (wall): rate 89/10
+        square w=(1, 0): rate -7/2
+        square w=(1, 1) (wall): rate 32/3
+        diagonal half-square k=0: rate 27
+        diagonal half-square k=1: rate 86/15
+        diagonal half-square k=2: rate 19/2
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 0/1, diagonal half-squares 3/3; kappa = 6.1608e-01 (measure/t^2 from exp(tM): 4.2575e-01 at t=1e-2, 5.9188e-01 at t=1e-3, 6.1360e-01 at t=1e-4); value at t=20: 2.068e-22, max along run 1.872e-03
+        square w=(0, 0) (wall): rate 8/15
+        square w=(1, 0): rate 0
+        square w=(1, 1) (wall): rate -71/6
+        diagonal half-square k=0: rate 343/20
+        diagonal half-square k=1: rate -2531/60
+        diagonal half-square k=2: rate 1471/72
+
+===== n=4 draw=1: p=['1/2', '3', '5/2'] q=['1', '1/5', '2'] pA=['1', '1/3', '5/3'] qA=['1/3', '1/3', '2']
+  L0 half cells, one profile (fold): stationary state H_unf = 8.395e-31, D_OB = 6.814e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/2, deeper squares 0/1, diagonal half-squares 0/3; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 2.5997e-28 at t=1e-2, 7.8008e-27 at t=1e-3, 1.5374e-24 at t=1e-4); value at t=20: 2.782e-32, max along run 6.863e-32
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 5.2522e+00 (measure/t^2 from exp(tM): 4.0097e+00 at t=1e-2, 5.0985e+00 at t=1e-3, 5.2364e+00 at t=1e-4); value at t=20: 6.823e-03, max along run 1.555e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 8.207e-02, D_OB = 1.176e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 2/2, deeper squares 0/1, diagonal half-squares 3/3; kappa = 2.0039e+00 (measure/t^2 from exp(tM): 1.9101e+00 at t=1e-2, 1.9941e+00 at t=1e-3, 2.0029e+00 at t=1e-4); value at t=20: 8.208e-02, max along run 1.279e-01
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 5.9663e+00 (measure/t^2 from exp(tM): 4.7011e+00 at t=1e-2, 5.8113e+00 at t=1e-3, 5.9505e+00 at t=1e-4); value at t=20: 1.176e-02, max along run 2.547e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 5.097e-02, D_OB = 1.232e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 1.8716e+00 (measure/t^2 from exp(tM): 1.6804e+00 at t=1e-2, 1.8509e+00 at t=1e-3, 1.8695e+00 at t=1e-4); value at t=20: 5.110e-02, max along run 5.732e-02; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 0/1, diagonal half-squares 3/3; kappa = 2.4606e-01 (measure/t^2 from exp(tM): 2.2617e-01 at t=1e-2, 2.4390e-01 at t=1e-3, 2.4584e-01 at t=1e-4); value at t=20: 2.078e-08, max along run 3.646e-03
+  L3 whole cells, two profiles: stationary state H_unf = 5.534e-02, D_OB = 1.019e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 2/2, deeper squares 1/1, diagonal half-squares 3/3; kappa = 1.9853e+00 (measure/t^2 from exp(tM): 1.8755e+00 at t=1e-2, 1.9737e+00 at t=1e-3, 1.9841e+00 at t=1e-4); value at t=20: 5.542e-02, max along run 1.280e-01; deeper squares hit: [(1, 0)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 2/2, deeper squares 0/1, diagonal half-squares 3/3; kappa = 6.6242e-02 (measure/t^2 from exp(tM): 5.5267e-02 at t=1e-2, 6.4988e-02 at t=1e-3, 6.6115e-02 at t=1e-4); value at t=20: 8.389e-09, max along run 1.522e-03
+
+===== n=5 draw=0: p=['1', '3/2', '2', '1/3'] q=['3/4', '1', '2/3', '4/3'] pA=['3/5', '5/2', '5/6', '1/2'] qA=['1/2', '2/3', '1', '1/3']
+  L0 half cells, one profile (fold): stationary state H_unf = 1.577e-31, D_OB = 1.574e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/3, deeper squares 0/3, diagonal half-squares 0/4; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 3.7357e-28 at t=1e-2, 2.0422e-26 at t=1e-3, 1.3273e-24 at t=1e-4); value at t=20: 1.090e-31, max along run 2.224e-31
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 1.1258e+00 (measure/t^2 from exp(tM): 1.0308e+00 at t=1e-2, 1.1158e+00 at t=1e-3, 1.1248e+00 at t=1e-4); value at t=20: 1.574e-02, max along run 1.874e-02; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 6.601e-02, D_OB = 1.386e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 3/3, deeper squares 0/3, diagonal half-squares 4/4; kappa = 1.1496e+00 (measure/t^2 from exp(tM): 1.0913e+00 at t=1e-2, 1.1436e+00 at t=1e-3, 1.1490e+00 at t=1e-4); value at t=20: 6.600e-02, max along run 7.041e-02
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 9.9062e-01 (measure/t^2 from exp(tM): 8.9797e-01 at t=1e-2, 9.8067e-01 at t=1e-3, 9.8961e-01 at t=1e-4); value at t=20: 1.386e-02, max along run 1.757e-02; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 3.783e-02, D_OB = 3.794e-32
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 5.4273e-01 (measure/t^2 from exp(tM): 5.1149e-01 at t=1e-2, 5.3948e-01 at t=1e-3, 5.4240e-01 at t=1e-4); value at t=20: 3.784e-02, max along run 4.076e-02; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 0/3, diagonal half-squares 4/4; kappa = 9.8071e-02 (measure/t^2 from exp(tM): 9.2819e-02 at t=1e-2, 9.7529e-02 at t=1e-3, 9.8017e-02 at t=1e-4); value at t=20: 1.380e-11, max along run 2.641e-03
+  L3 whole cells, two profiles: stationary state H_unf = 9.851e-02, D_OB = 6.371e-32
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 1.8630e+00 (measure/t^2 from exp(tM): 1.7552e+00 at t=1e-2, 1.8518e+00 at t=1e-3, 1.8619e+00 at t=1e-4); value at t=20: 9.828e-02, max along run 1.064e-01; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 0/3, diagonal half-squares 4/4; kappa = 1.3246e-01 (measure/t^2 from exp(tM): 1.2526e-01 at t=1e-2, 1.3171e-01 at t=1e-3, 1.3238e-01 at t=1e-4); value at t=20: 1.089e-09, max along run 4.178e-03
+
+===== n=5 draw=1: p=['5/6', '1/2', '1/3', '3'] q=['5', '3/5', '3', '2/5'] pA=['5/2', '1', '5/4', '3/2'] qA=['1', '3/5', '1', '4']
+  L0 half cells, one profile (fold): stationary state H_unf = 1.450e-30, D_OB = 3.903e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/3, deeper squares 0/3, diagonal half-squares 0/4; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 1.1214e-28 at t=1e-2, 2.1695e-26 at t=1e-3, 6.4082e-25 at t=1e-4); value at t=20: 3.907e-31, max along run 5.633e-31
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 2.2091e+00 (measure/t^2 from exp(tM): 1.5645e+00 at t=1e-2, 2.1231e+00 at t=1e-3, 2.2002e+00 at t=1e-4); value at t=20: 4.100e-03, max along run 8.738e-03; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 3.056e-01, D_OB = 1.401e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 3/3, deeper squares 0/3, diagonal half-squares 4/4; kappa = 1.1217e+01 (measure/t^2 from exp(tM): 1.0212e+01 at t=1e-2, 1.1111e+01 at t=1e-3, 1.1207e+01 at t=1e-4); value at t=20: 3.092e-01, max along run 3.195e-01
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 9.1729e-01 (measure/t^2 from exp(tM): 7.8386e-01 at t=1e-2, 9.0267e-01 at t=1e-3, 9.1582e-01 at t=1e-4); value at t=20: 1.380e-02, max along run 1.380e-02; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 2.056e-02, D_OB = 5.094e-32
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 3.1595e+00 (measure/t^2 from exp(tM): 2.8193e+00 at t=1e-2, 3.1231e+00 at t=1e-3, 3.1558e+00 at t=1e-4); value at t=20: 2.175e-02, max along run 2.226e-02; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 0/3, diagonal half-squares 4/4; kappa = 1.4467e-01 (measure/t^2 from exp(tM): 1.3231e-01 at t=1e-2, 1.4335e-01 at t=1e-3, 1.4453e-01 at t=1e-4); value at t=20: 6.272e-06, max along run 1.157e-03
+  L3 whole cells, two profiles: stationary state H_unf = 4.303e-01, D_OB = 1.055e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 3/3, deeper squares 2/3, diagonal half-squares 4/4; kappa = 1.4612e+01 (measure/t^2 from exp(tM): 1.3402e+01 at t=1e-2, 1.4484e+01 at t=1e-3, 1.4599e+01 at t=1e-4); value at t=20: 4.417e-01, max along run 4.615e-01; deeper squares hit: [(1, 0), (2, 1)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 3/3, deeper squares 0/3, diagonal half-squares 4/4; kappa = 3.1404e-02 (measure/t^2 from exp(tM): 2.8355e-02 at t=1e-2, 3.1079e-02 at t=1e-3, 3.1371e-02 at t=1e-4); value at t=20: 8.397e-06, max along run 1.408e-03
+
+===== n=6 draw=0: p=['1', '1/5', '5/3', '4/5', '2/5'] q=['1/2', '5/4', '2', '4', '1/5'] pA=['1/3', '1', '6', '3/2', '1/3'] qA=['3', '2/3', '3/4', '1', '5']
+  L0 half cells, one profile (fold): stationary state H_unf = 2.659e-29, D_OB = 1.366e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/4, deeper squares 0/6, diagonal half-squares 0/5; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 2.0367e-28 at t=1e-2, 6.7646e-27 at t=1e-3, 1.9891e-24 at t=1e-4); value at t=20: 8.792e-32, max along run 3.809e-31
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 2.6276e+00 (measure/t^2 from exp(tM): 2.3113e+00 at t=1e-2, 2.5935e+00 at t=1e-3, 2.6242e+00 at t=1e-4); value at t=20: 1.390e-02, max along run 1.854e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 3.707e-01, D_OB = 8.427e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 4/4, deeper squares 0/6, diagonal half-squares 5/5; kappa = 9.5878e+00 (measure/t^2 from exp(tM): 8.6520e+00 at t=1e-2, 9.4867e+00 at t=1e-3, 9.5776e+00 at t=1e-4); value at t=20: 4.317e-01, max along run 4.517e-01
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 2.6229e+00 (measure/t^2 from exp(tM): 2.1554e+00 at t=1e-2, 2.5695e+00 at t=1e-3, 2.6175e+00 at t=1e-4); value at t=20: 1.006e-02, max along run 1.192e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 4.006e-02, D_OB = 4.909e-30
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 1.0146e+00 (measure/t^2 from exp(tM): 9.2321e-01 at t=1e-2, 1.0048e+00 at t=1e-3, 1.0136e+00 at t=1e-4); value at t=20: 4.126e-02, max along run 4.192e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 0/6, diagonal half-squares 5/5; kappa = 5.5590e-02 (measure/t^2 from exp(tM): 5.0620e-02 at t=1e-2, 5.5070e-02 at t=1e-3, 5.5538e-02 at t=1e-4); value at t=20: 1.275e-05, max along run 5.137e-04
+  L3 whole cells, two profiles: stationary state H_unf = 3.382e-01, D_OB = 2.950e-29
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 9.1930e+00 (measure/t^2 from exp(tM): 8.4443e+00 at t=1e-2, 9.1135e+00 at t=1e-3, 9.1850e+00 at t=1e-4); value at t=20: 4.338e-01, max along run 4.582e-01; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 0/6, diagonal half-squares 5/5; kappa = 7.4369e-01 (measure/t^2 from exp(tM): 6.7296e-01 at t=1e-2, 7.3615e-01 at t=1e-3, 7.4293e-01 at t=1e-4); value at t=20: 3.617e-04, max along run 8.013e-03
+
+===== n=6 draw=1: p=['1', '3/2', '3', '1/3', '3/5'] q=['1/3', '5/6', '1/3', '5/4', '5/6'] pA=['1/2', '1', '4/3', '5/4', '3'] qA=['3', '1', '1', '4', '1']
+  L0 half cells, one profile (fold): stationary state H_unf = 6.758e-30, D_OB = 1.293e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/4, deeper squares 0/6, diagonal half-squares 0/5; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 1.4722e-28 at t=1e-2, 1.1738e-26 at t=1e-3, 2.5093e-24 at t=1e-4); value at t=20: 1.017e-31, max along run 2.446e-31
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 7.6504e-01 (measure/t^2 from exp(tM): 6.9139e-01 at t=1e-2, 7.5714e-01 at t=1e-3, 7.6425e-01 at t=1e-4); value at t=20: 1.293e-02, max along run 1.762e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 2.563e-01, D_OB = 6.683e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 4/4, deeper squares 0/6, diagonal half-squares 5/5; kappa = 1.3825e+00 (measure/t^2 from exp(tM): 1.2898e+00 at t=1e-2, 1.3728e+00 at t=1e-3, 1.3815e+00 at t=1e-4); value at t=20: 2.559e-01, max along run 2.559e-01
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 1.9923e+00 (measure/t^2 from exp(tM): 1.7494e+00 at t=1e-2, 1.9659e+00 at t=1e-3, 1.9896e+00 at t=1e-4); value at t=20: 6.703e-03, max along run 1.664e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 2.933e-02, D_OB = 6.883e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 3.6992e-01 (measure/t^2 from exp(tM): 3.4989e-01 at t=1e-2, 3.6785e-01 at t=1e-3, 3.6971e-01 at t=1e-4); value at t=20: 2.934e-02, max along run 3.604e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 0/6, diagonal half-squares 5/5; kappa = 1.1925e-01 (measure/t^2 from exp(tM): 1.1078e-01 at t=1e-2, 1.1836e-01 at t=1e-3, 1.1916e-01 at t=1e-4); value at t=20: 2.266e-12, max along run 3.057e-03
+  L3 whole cells, two profiles: stationary state H_unf = 2.033e-01, D_OB = 9.122e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 4/4, deeper squares 3/6, diagonal half-squares 5/5; kappa = 1.9188e+00 (measure/t^2 from exp(tM): 1.7789e+00 at t=1e-2, 1.9040e+00 at t=1e-3, 1.9173e+00 at t=1e-4); value at t=20: 2.022e-01, max along run 2.022e-01; deeper squares hit: [(1, 0), (2, 1), (3, 2)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 4/4, deeper squares 0/6, diagonal half-squares 5/5; kappa = 3.8448e-01 (measure/t^2 from exp(tM): 3.5131e-01 at t=1e-2, 3.8099e-01 at t=1e-3, 3.8413e-01 at t=1e-4); value at t=20: 1.525e-07, max along run 4.240e-03
+
+===== n=7 draw=0: p=['6/5', '4/5', '1', '4/5', '3/5', '1'] q=['1/3', '1', '2', '5', '2/5', '1'] pA=['2', '2', '4/5', '3', '5', '4'] qA=['1', '3', '1/3', '3/4', '3/2', '6/5']
+  L0 half cells, one profile (fold): stationary state H_unf = 4.847e-30, D_OB = 1.923e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/5, deeper squares 0/10, diagonal half-squares 0/6; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 1.0408e-28 at t=1e-2, 1.6976e-26 at t=1e-3, 1.7624e-24 at t=1e-4); value at t=20: 1.694e-31, max along run 3.381e-31
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 4.6401e+00 (measure/t^2 from exp(tM): 3.7291e+00 at t=1e-2, 4.5316e+00 at t=1e-3, 4.6291e+00 at t=1e-4); value at t=20: 1.927e-02, max along run 2.270e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 4.318e-01, D_OB = 1.506e-02
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 5/5, deeper squares 0/10, diagonal half-squares 5/6; kappa = 1.9856e+00 (measure/t^2 from exp(tM): 1.7788e+00 at t=1e-2, 1.9632e+00 at t=1e-3, 1.9833e+00 at t=1e-4); value at t=20: 4.682e-01, max along run 4.682e-01
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 1.4795e+00 (measure/t^2 from exp(tM): 1.2667e+00 at t=1e-2, 1.4546e+00 at t=1e-3, 1.4770e+00 at t=1e-4); value at t=20: 1.573e-02, max along run 2.436e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 4.558e-02, D_OB = 1.955e-30
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 3.4542e-01 (measure/t^2 from exp(tM): 3.2656e-01 at t=1e-2, 3.4346e-01 at t=1e-3, 3.4522e-01 at t=1e-4); value at t=20: 4.582e-02, max along run 4.589e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 0/10, diagonal half-squares 6/6; kappa = 1.3215e+00 (measure/t^2 from exp(tM): 1.1596e+00 at t=1e-2, 1.3037e+00 at t=1e-3, 1.3197e+00 at t=1e-4); value at t=20: 6.096e-07, max along run 8.342e-03
+  L3 whole cells, two profiles: stationary state H_unf = 5.643e-01, D_OB = 7.224e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 2.7653e+00 (measure/t^2 from exp(tM): 2.5142e+00 at t=1e-2, 2.7383e+00 at t=1e-3, 2.7626e+00 at t=1e-4); value at t=20: 6.220e-01, max along run 6.220e-01; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 0/10, diagonal half-squares 6/6; kappa = 1.5183e+00 (measure/t^2 from exp(tM): 1.4105e+00 at t=1e-2, 1.5068e+00 at t=1e-3, 1.5171e+00 at t=1e-4); value at t=20: 2.193e-05, max along run 4.785e-02
+
+===== n=7 draw=1: p=['3/5', '2/5', '1/3', '6', '5/3', '6/5'] q=['2', '1/2', '5/4', '1/3', '2', '1/5'] pA=['5/6', '2', '3/5', '1', '3/2', '5/3'] qA=['1', '1', '5/4', '3/5', '3/4', '1']
+  L0 half cells, one profile (fold): stationary state H_unf = 7.846e-30, D_OB = 5.141e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 0/5, deeper squares 0/10, diagonal half-squares 0/6; kappa = 0.0000e+00 (measure/t^2 from exp(tM): 4.3159e-28 at t=1e-2, 1.4926e-26 at t=1e-3, 1.2628e-24 at t=1e-4); value at t=20: 5.959e-31, max along run 1.507e-30
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 1.0710e+01 (measure/t^2 from exp(tM): 7.9162e+00 at t=1e-2, 1.0368e+01 at t=1e-3, 1.0675e+01 at t=1e-4); value at t=20: 5.484e-03, max along run 2.185e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+  L1 half cells, two profiles: stationary state H_unf = 6.711e-02, D_OB = 6.437e-03
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 5/5, deeper squares 0/10, diagonal half-squares 6/6; kappa = 2.7756e+00 (measure/t^2 from exp(tM): 2.5210e+00 at t=1e-2, 2.7482e+00 at t=1e-3, 2.7728e+00 at t=1e-4); value at t=20: 6.862e-02, max along run 8.519e-02
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 1.2063e+01 (measure/t^2 from exp(tM): 8.9894e+00 at t=1e-2, 1.1682e+01 at t=1e-3, 1.2024e+01 at t=1e-4); value at t=20: 7.916e-03, max along run 2.559e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+  L2 whole cells, one profile (= blocked triangle): stationary state H_unf = 2.678e-02, D_OB = 1.589e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 7.9269e-01 (measure/t^2 from exp(tM): 7.1921e-01 at t=1e-2, 7.8470e-01 at t=1e-3, 7.9188e-01 at t=1e-4); value at t=20: 2.679e-02, max along run 2.679e-02; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 0/10, diagonal half-squares 6/6; kappa = 3.1276e+00 (measure/t^2 from exp(tM): 2.5131e+00 at t=1e-2, 3.0568e+00 at t=1e-3, 3.1204e+00 at t=1e-4); value at t=20: 8.878e-06, max along run 8.448e-03
+  L3 whole cells, two profiles: stationary state H_unf = 3.778e-02, D_OB = 9.821e-31
+    from folded product (H_unf = 0): H_unf rate of log square differences nonzero at wall squares 5/5, deeper squares 4/10, diagonal half-squares 6/6; kappa = 3.2973e+00 (measure/t^2 from exp(tM): 3.0301e+00 at t=1e-2, 3.2688e+00 at t=1e-3, 3.2945e+00 at t=1e-4); value at t=20: 7.481e-02, max along run 1.004e-01; deeper squares hit: [(1, 0), (2, 1), (3, 2), (4, 3)] (all have b = a - 1, one row in from the wall: True)
+    from cone product (D_OB = 0): D_OB rate of log square differences nonzero at wall squares 5/5, deeper squares 0/10, diagonal half-squares 6/6; kappa = 2.4451e+00 (measure/t^2 from exp(tM): 1.9015e+00 at t=1e-2, 2.3816e+00 at t=1e-3, 2.4387e+00 at t=1e-4); value at t=20: 5.588e-05, max along run 5.350e-03
+
+===== random starts: how often does each measure rise on a grid (t = 0..20 in steps of 0.02)?
+  L0 half cells, one profile (fold): 60 runs; H_unf rose in 0 (largest rise 1.235e-31); D_OB rose in 41 (largest rise 8.947e-03)
+  L1 half cells, two profiles: 60 runs; H_unf rose in 58 (largest rise 1.657e-02); D_OB rose in 45 (largest rise 1.928e-02)
+  L2 whole cells, one profile (= blocked triangle): 60 runs; H_unf rose in 46 (largest rise 3.847e-03); D_OB rose in 41 (largest rise 2.850e-03)
+  L3 whole cells, two profiles: 60 runs; H_unf rose in 57 (largest rise 1.842e-02); D_OB rose in 35 (largest rise 8.819e-03)
+
+===== SUMMARY: first-order location of creation from exact products (counts over n = 3..7, two draws)
+  L0 half cells, one profile (fold), H_unf from its own products: created (kappa > 0) in 0/10; nonzero rates at wall squares in 0, at deeper squares in 0, at diagonal half-squares in 0; stationary value range 6.94e-32..2.66e-29
+  L0 half cells, one profile (fold), D_OB from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 8, at diagonal half-squares in 10; stationary value range 2.46e-04..1.92e-02
+  L1 half cells, two profiles, H_unf from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 0, at diagonal half-squares in 10; stationary value range 2.95e-02..4.32e-01
+  L1 half cells, two profiles, D_OB from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 8, at diagonal half-squares in 10; stationary value range 1.54e-03..1.51e-02
+  L2 whole cells, one profile (= blocked triangle), H_unf from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 8, at diagonal half-squares in 10; stationary value range 1.86e-03..5.12e-02
+  L2 whole cells, one profile (= blocked triangle), D_OB from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 0, at diagonal half-squares in 10; stationary value range 1.79e-32..4.91e-30
+  L3 whole cells, two profiles, H_unf from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 8, at diagonal half-squares in 10; stationary value range 2.09e-02..5.64e-01
+  L3 whole cells, two profiles, D_OB from its own products: created (kappa > 0) in 10/10; nonzero rates at wall squares in 10, at deeper squares in 0, at diagonal half-squares in 10; stationary value range 1.61e-33..2.95e-29
+
+===== SUMMARY: how much (kappa: measure ~ kappa t^2 from the product; max along the run t = 0..20; stationary value)
+  L0 half cells, one profile (fold), H_unf: kappa 0.000e+00..0.000e+00; max along run 6.863e-32..1.507e-30; value at t=20 8.976e-33..5.959e-31
+  L0 half cells, one profile (fold), D_OB: kappa 7.650e-01..1.071e+01; max along run 6.676e-03..2.270e-02; value at t=20 2.461e-04..1.927e-02
+  L1 half cells, two profiles, H_unf: kappa 3.073e-01..1.122e+01; max along run 3.233e-02..4.682e-01; value at t=20 2.949e-02..4.682e-01
+  L1 half cells, two profiles, D_OB: kappa 1.443e-01..1.206e+01; max along run 1.965e-03..2.559e-02; value at t=20 1.542e-03..1.573e-02
+  L2 whole cells, one profile (= blocked triangle), H_unf: kappa 3.454e-01..6.256e+00; max along run 2.226e-02..5.732e-02; value at t=20 1.861e-03..5.136e-02
+  L2 whole cells, one profile (= blocked triangle), D_OB: kappa 5.559e-02..3.128e+00; max along run 5.137e-04..8.448e-03; value at t=20 2.348e-24..1.275e-05
+  L3 whole cells, two profiles, H_unf: kappa 3.216e-01..1.461e+01; max along run 3.429e-02..6.220e-01; value at t=20 2.091e-02..6.220e-01
+  L3 whole cells, two profiles, D_OB: kappa 3.140e-02..2.445e+00; max along run 1.408e-03..4.785e-02; value at t=20 2.068e-22..3.617e-04

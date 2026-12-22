@@ -1,0 +1,65 @@
+================================================================================
+A. Bargain on the 66-place lattice
+places 66, patches 12, unlit patches [11], k_x range [0.3998, 0.9200]
+power iteration lambda_max(G) at Phi=1: 3.55364; Phi* = 0.2814; eigvalsh check 3.55364; min(v) = 3.282e-02 (>= 0)
+  0.8 Phi*: lambda-c = -0.2000; implied rho max = 1.2300; sum u at t=0..60 step 10: 3.3000e+01, 1.1459e+01, 1.1218e+01, 1.1215e+01, 1.1215e+01, 1.1215e+01, 1.1215e+01
+    root-found steady state sum u = 11.21543 (converged False, residual 3.5e-17)
+  1.5 Phi*: lambda-c = +0.5000; implied rho max = 2.3062; sum u at t=0..60 step 10: 3.3000e+01, 3.3064e+03, 4.8598e+05, 7.2118e+07, 1.0703e+10, 1.5885e+12, 2.3575e+14
+    late growth rate (t 50->60) = 0.50000
+  conserving cap, asked 1.5 Phi*: lambda = 0.74390, max colsum = 0.92004, sum u(60) = 10.4017, root steady = 10.4017 (False)
+  conserving cap, asked 10 Phi*: lambda = 0.74733, max colsum = 0.92004, sum u(60) = 10.4509, root steady = 10.4509 (False)
+  conserving cap, asked 1000 Phi*: lambda = 0.74733, max colsum = 0.92004, sum u(60) = 10.4509, root steady = 10.4509 (False)
+  gamma=0, rho=1: power-iteration lambda = 1.000000000000
+
+  P6 correspondence (T=0): ledger place RHS vs bargain RHS on random states
+    max |difference| over 100 random states: 4.44e-16
+
+  P7 inequality on random kernels: lambda_max(G) <= c * max k_x when Phi_s <= c/ktilde_s
+    max over 2000 trials of lambda_max - c max k_x: 0.000e+00 (should be <= 0)
+
+  P5 lower bound check: for T>0 above threshold, v.u grows at least at rate (lambda-c)/2
+    min one-step growth rate of v.u: 0.4520; (lambda-c)/2 = 0.2500; late rate 0.50000
+
+================================================================================
+B. Full ledger, solved with solve_ivp on an augmented state (u, sigma, lost, supplied)
+  B1: E at t=0,5,...,40: 46.8417, 14.7876, 7.3343, 3.8990, 2.1460, 1.2064, 0.6869, 0.3940, 0.2270
+       max |ledger residual| = 6.2e-14; E nonincreasing: True; max u at end 0.0007; min stock 0.0e+00
+  B2: E at t=0,5,...,40: 46.8417, 15.3309, 7.9786, 4.4168, 2.5072, 1.4404, 0.8319, 0.4816, 0.2790
+       max |ledger residual| = 3.2e-14; E nonincreasing: True; max u at end 0.0009; min stock 0.0e+00
+  B3: E at t=0,5,...,40: 280.8417, 32.1841, 20.6514, 20.0593, 20.0290, 20.0275, 20.0274, 20.0274, 20.0274
+       max |ledger residual| = 2.1e-12; E nonincreasing: True; max u at end 0.0000; min stock 0.0e+00
+  B4: E at t=0,50,...,400: 46.8417, 7.5600, 7.5522, 7.5522, 7.5522, 7.5522, 7.5522, 7.5522, 7.5522
+       max |ledger residual| = 2.1e-13; E nonincreasing: True; max u at end 2.0236; min stock 0.0e+00
+       bound max(E0, Pbar/delta) = 125.069 with lambda=0.0800
+  B5: E at t=0,50,...,400: 46.8417, 40.0117, 52.1044, 62.3312, 71.3573, 79.5270, 87.0458, 94.0482, 100.6280
+       max |ledger residual| = 3.3e-13; E nonincreasing: False; max u at end 2.0199; min stock 0.0e+00
+       late slope (t 350->400) = 0.1316
+  B6: E at t=0,2,..,10: 4.6842e+01, 1.1581e+02, 2.9773e+02, 7.7765e+02, 2.0436e+03, 5.3832e+03
+
+================================================================================
+C. Solid-angle fraction of a face-on disc (radius 0.05) by quadrature vs area/(4 pi d^2)
+  d=0.5: naive 0.0025, quadrature 0.0025
+  d=0.1: naive 0.0625, quadrature 0.0528
+  d=0.05: naive 0.2500, quadrature 0.1464
+  d=0.02: naive 1.5625, quadrature 0.3143
+  d=0.01: naive 6.2500, quadrature 0.4019
+  d=0.001: naive 625.0000, quadrature 0.4900
+
+================================================================================
+D. Single-patch hardening: brentq root and solve_ivp from sigma(0)=0 and 50
+  I=0.01: root 0.047723, sim from 0 -> 0.047723, from 50 -> 0.047723, rho* = 0.0455
+  I=0.1: root 0.366025, sim from 0 -> 0.366025, from 50 -> 0.366025, rho* = 0.2679
+  I=0.5: root 1.158312, sim from 0 -> 1.158312, from 50 -> 1.158312, rho* = 0.5367
+  I=1.0: root 1.791288, sim from 0 -> 1.791288, from 50 -> 1.791288, rho* = 0.6417
+  I=2.0: root 2.701562, sim from 0 -> 2.701562, from 50 -> 2.701562, rho* = 0.7298
+  I=5.0: root 4.524938, sim from 0 -> 4.524938, from 50 -> 4.524938, rho* = 0.8190
+
+================================================================================
+E. T4: sign of J=(1-rho)I-Phi vs sign of I-Phi on random triples
+  rho random, Phi>0: disagreements 24949 / 100000; rho=0: 0; Phi=0, rho<1: 0
+
+================================================================================
+F. T3: bargain return per patch is linear in I under the P6 reading
+  u scaled x1: total return 18.116926  (ratio to x1: 1.000)
+  u scaled x2: total return 36.233851  (ratio to x1: 2.000)
+  u scaled x4: total return 72.467703  (ratio to x1: 4.000)

@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 1 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 45.788833
+  type: 'test'
+  ...
+# Subtest: CLI checks the real reading set and reports its counts
+not ok 2 - CLI checks the real reading set and reports its counts
+  ---
+  duration_ms: 1529.969041
+  type: 'test'
+  location: '/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_research.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the pinned document set changed; re-pin checkedDocuments if the change is intended
+    + actual - expected
+    
+      {
+    +   count: 355,
+    +   sha256: 'b48ce71042d5822582f223f45e2581331dc4651d453a2566f06ed83de24206a7'
+    -   count: 361,
+    -   sha256: '64f12afd88606cfabf65a202b32aef16582981505b74e3752e0094ebf3c4878b'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    count: 361
+    sha256: '64f12afd88606cfabf65a202b32aef16582981505b74e3752e0094ebf3c4878b'
+  actual:
+    count: 355
+    sha256: 'b48ce71042d5822582f223f45e2581331dc4651d453a2566f06ed83de24206a7'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_research.mjs:26:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+ok 3 - the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+  ---
+  duration_ms: 1548.306917
+  type: 'test'
+  ...
+# Subtest: THEORY.md is pinned whole: a preamble edit fails (tracker \#41, review finding 2)
+ok 4 - THEORY.md is pinned whole: a preamble edit fails (tracker \#41, review finding 2)
+  ---
+  duration_ms: 9.227083
+  type: 'test'
+  ...
+# Subtest: only the listed refresh blocks may carry theory values (tracker \#41, recheck R1)
+ok 5 - only the listed refresh blocks may carry theory values (tracker \#41, recheck R1)
+  ---
+  duration_ms: 7.877625
+  type: 'test'
+  ...
+# Subtest: scope paths stay inside this repository (tracker \#41)
+ok 6 - scope paths stay inside this repository (tracker \#41)
+  ---
+  duration_ms: 0.288584
+  type: 'test'
+  ...
+# Subtest: a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+ok 7 - a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+  ---
+  duration_ms: 1.530083
+  type: 'test'
+  ...
+# Subtest: the real linkBases pins match today's declared files (tracker \#149, review finding 2)
+ok 8 - the real linkBases pins match today's declared files (tracker \#149, review finding 2)
+  ---
+  duration_ms: 28.850667
+  type: 'test'
+  ...
+# Subtest: links check rendered targets, headings, escapes, and duplicates
+ok 9 - links check rendered targets, headings, escapes, and duplicates
+  ---
+  duration_ms: 2.147042
+  type: 'test'
+  ...
+# Subtest: listed repository targets are not additional checked documents
+ok 10 - listed repository targets are not additional checked documents
+  ---
+  duration_ms: 0.521292
+  type: 'test'
+  ...
+# Subtest: a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+ok 11 - a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+  ---
+  duration_ms: 0.325459
+  type: 'test'
+  ...
+# Subtest: external directories require listed children and validate README fragments
+ok 12 - external directories require listed children and validate README fragments
+  ---
+  duration_ms: 0.346792
+  type: 'test'
+  ...
+# Subtest: no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+ok 13 - no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+  ---
+  duration_ms: 0.309125
+  type: 'test'
+  ...
+# Subtest: coverage rejects omissions, source changes, and core-theory changes
+ok 14 - coverage rejects omissions, source changes, and core-theory changes
+  ---
+  duration_ms: 58.9665
+  type: 'test'
+  ...
+# Subtest: public-reading privacy rejects identifiers and process suffixes
+ok 15 - public-reading privacy rejects identifiers and process suffixes
+  ---
+  duration_ms: 0.340292
+  type: 'test'
+  ...
+# Subtest: unpaired dollar prices render as text without accepting broken math
+ok 16 - unpaired dollar prices render as text without accepting broken math
+  ---
+  duration_ms: 0.687333
+  type: 'test'
+  ...
+# Subtest: math delimiters fail closed, but code and escaped dollars are not math
+ok 17 - math delimiters fail closed, but code and escaped dollars are not math
+  ---
+  duration_ms: 0.180542
+  type: 'test'
+  ...
+# Subtest: render inline and display math; reject an invalid command
+ok 18 - render inline and display math; reject an invalid command
+  ---
+  duration_ms: 0.282167
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 17
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3301.773375

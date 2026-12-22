@@ -1,0 +1,19 @@
+python3 -m unittest discover -s tests -p 'test_*.py'
+.....................................................................................................
+----------------------------------------------------------------------
+Ran 101 tests in 7.303s
+
+OK
+cd package && ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+..............................................................s...s..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 241 tests in 35.991s
+
+OK (skipped=2)
+python3 tools/verify_repository.py
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+repository: passed: 0 errors, 984 canonical files, 1876 local links, 65 sources, 4 investigations
+python3 tools/operating_state.py check
+operating-state: check passed (structural checks only)

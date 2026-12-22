@@ -1,0 +1,8 @@
+bash -lc python - <<'PY'
+from PIL import Image
+import glob
+print(glob.glob('/mnt/data/*'))
+for f in glob.glob('/mnt/data/*2026-11-14*'):
+ im=Image.open(f);print(repr(f),im.size)
+ im.crop((180,450,880,1450)).resize((1400,2000)).save('/mnt/data/detail_225.png')
+PY

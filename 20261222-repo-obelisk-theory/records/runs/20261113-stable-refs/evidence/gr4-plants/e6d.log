@@ -1,0 +1,16 @@
+bypass build errors: []
+CL-014 now: retired
+$ check -> exit 0
+    history rules: compared with the base, HEAD's first parent (09d3ed22; no main ref), HEAD; rows live in a register committed since the base: read
+    approved claims new since the base without a licence: 0
+    approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 0; spent (at the base): 30
+    PASS: claims register current: 392 rows {'approved': 175, 'retired': 89, 'unapproved': 128}
+$ check --statements -> exit 1
+    approved claims new since the base without a licence, or left without a declared retirement: 0
+$ build -> exit 0
+with origin/main restored as a remote name:
+$ check -> exit 1
+    history rules: compared with the base, the merge-base of HEAD with origin/main (6cc2c06c), HEAD; rows live in a register committed since the base: read
+    approved claims new since the base without a licence: 0
+    approved claims left since the base without a declared retirement: 1; retirements declared since the base and accepted: 30; spent (at the base): 0
+    APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-014, theory/CURRENT-POSITION.md (2. What the formal representation contains): "The input pole does not necessarily lean toward constitutive." is approved at the base under S40 and is retired: say which ruling ended it and where its words are kept, 

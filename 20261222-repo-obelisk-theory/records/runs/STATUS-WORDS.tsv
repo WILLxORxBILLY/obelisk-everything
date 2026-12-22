@@ -1,0 +1,216 @@
+# tracker #104 (step 0). Hand-kept status word per run folder: folder<TAB>status<TAB>note.
+# Words: current / in force / held / superseded by <folder> / history / retired. Seeded 2026-10-29 from
+# records/runs/20261029-organization/inventory/B-records-runs.md (section 1.3 'State' column and section 3.2). Not yet reviewed.
+# 2026-11-13, tracker #211 (agent-written): rows added for the folders since 2026-10-29, using only the words above in the sense the earlier rows use them: 'in force' for a folder that applied a change record now applied and not superseded (as for TC-021 to TC-027); 'superseded by <folder>' where a later record says so; 'current' for the latest state notes, the formal statement, and a folder whose Lean the candidate-record index lists for a proved record (as 'current' is used for 20261029-predictions: standing work, not adopted); 'held' where a current note says an item is held; 'history' for merges, completed bookkeeping and completed reviewed work. A folder none of these settles is 'unclassified', the word the generator gives a folder with no row, with a note on what it is. Five 'current' rows of 2026-10-29 got dated notes; four of their words were changed, each note gives the old word.
+folder	status	note
+20261022-cell-integration	history	complete, unreviewed; holds an unanswered 9-item list for Will
+20261022-drawing-rule-straight-line	history	complete+reviewed; history
+20261022-height-measurement	history	unreviewed; orphan; background only
+20261022-l2-recovery	history	abandoned (judged moot by W-055); branch still unmerged
+20261022-lean-cell-rules	in force	Lean of record (cited by the claim map)
+20261022-lean-local-setup	history	bookkeeping
+20261022-main-integration	history	bookkeeping (merge record)
+20261022-nlab-prior-art	history	complete+reviewed; refs carried into theory/REFERENCES.md
+20261022-pplx-triage	history	complete+reviewed (review copied from 1023 set review)
+20261022-ratification-reader	held	held reader protocol; D1-D7 still Will's; real text on Hold (W-058)
+20261022-schreiber-reading	in force	ruling record: dialogue.md is the origin of the tent preference
+20261022-shadow-vs-minkowski	history	complete+reviewed; history
+20261022-what-occupies	in force	ruling record: Will's 10-22 answers (most-cited folder); DECISIONS.md stale
+20261022-worlds-viewer-cells	history	complete+reviewed (review after merge)
+20261023-carry-forward-plan	history	complete, unreviewed; executed; history
+20261023-flow-tent-default	in force	live code: _load.py pinned by protocols
+20261023-measurement-from-a	history	complete+reviewed; later corrections by #25 not marked here
+20261023-members-or-rules	history	complete+reviewed; history
+20261023-research-packet-review	history	review-only folder (reviews other folders)
+20261023-where-cells-go	history	complete+reviewed; later-result notes appended (good practice)
+20261024-flow-protocol	in force	v4 governs the test of record; v5 NOT in force (queue item 7)
+20261024-flow-test	superseded by 20261025-flow-test-rerun	superseded by 20261025-flow-test-rerun (not marked)
+20261024-ident-protocol	in force	v4 governs the test of record; v5 NOT in force; build_cache.py is the cache recipe
+20261024-identifiability-scope	history	complete+reviewed; design A done, B/C never scoped
+20261024-lean-week-facts	in force	Lean of record (cited by the claim map)
+20261024-sources-flows	history	complete+reviewed; refs not adopted
+20261025-flow-test-rerun	in force	motion-test result of record
+20261025-ident-test	superseded by 20261025-ident-test-v4	superseded by 20261025-ident-test-v4 (said in v4, not here)
+20261025-ident-test-v4	in force	identifiability result of record
+20261026-activation-speed	history	complete+reviewed; cited by APPROVALS
+20261026-attraction-map	history	complete+reviewed; cited by claim map and Lean
+20261026-carrier-integration	in force	carrier change TC-021
+20261026-lead-handover	superseded by 20261029-head2-standdown	bookkeeping (handover); superseded by later state notes
+20261026-lean-proofs	history	complete+reviewed; cited by claim map
+20261026-lean-registration	in force	Lean of record (cited by the claim map)
+20261026-nlab-references	history	complete+reviewed; Will's ok was pending, merged on head's pick
+20261026-pictures-for-will	in force	ruling record: QUESTIONS.md holds the wording of W-031 to W-039
+20261026-research-contract	history	complete+reviewed; tooling in force
+20261026-research-packet-review	history	review-only folder
+20261026-software-housekeeping	history	complete+reviewed; code in force
+20261027-anchors	retired	complete+reviewed; recheck errata partly unapplied; retired with real-text line
+20261027-assumption-audit	history	head-reviewed only (no independent review)
+20261027-axiom-report-gaps	history	complete+reviewed; tooling in force
+20261027-blur-bias	history	complete+reviewed; history
+20261027-change-request-advice	history	complete+reviewed; advice for a held protocol
+20261027-check-all-lanes	history	complete+reviewed; tooling in force
+20261027-check-proofs-axioms	history	complete+reviewed; tooling in force (list later cut to 12)
+20261027-checker-scope	in force	live tooling: check_all.py loads resolve_external_modules.mjs from here
+20261027-contract-refresh-2	superseded by 20261027-contract-refresh-tc025	complete+reviewed; pin superseded by tc025 refresh
+20261027-contract-refresh-tc025	superseded by 20261029-apply-tc026-027	complete+reviewed; superseded by 20261029-apply-tc026-027 pins
+20261027-corpus-count	current	the supply fact
+20261027-drawing-evidence	history	complete+reviewed; partly stale (W-040 keeps four)
+20261027-drawings-in-play	in force	carrier change TC-025
+20261027-expression-residue	in force	carrier change TC-023
+20261027-flow-test-v5	history	complete+reviewed; evidence for v5 (NOT in force)
+20261027-head-batch	history	bookkeeping; queue items 1-11 (front door)
+20261027-head-batch-2	history	bookkeeping; front door
+20261027-head-batch-3	history	bookkeeping; front door
+20261027-head-batch-4	history	bookkeeping; front door
+20261027-head-batch-5	history	bookkeeping; front door
+20261027-head-batch-6	history	bookkeeping; front door
+20261027-head-batch-7	history	bookkeeping; front door; corrected after audit #90
+20261027-head-consolidated	history	bookkeeping; front door; partly superseded by its own addenda
+20261027-ident-test-v5	in force	work/sector_cache.json is a live input; v5 itself NOT in force
+20261027-lead-handover-2	superseded by 20261029-head2-standdown	bookkeeping (handover); one claim now false (rule-floor cache)
+20261027-lean-admissibility	in force	Lean of record (cited by the claim map)
+20261027-lean-attraction	in force	Lean of record (cited by the claim map)
+20261027-lean-drawings	in force	Lean of record (cited by the claim map)
+20261027-lean-heredity	in force	Lean of record (cited by the claim map)
+20261027-lean-wedges	in force	Lean of record (cited by the claim map)
+20261027-meaning-lenses	history	head-reviewed only
+20261027-mixed-populations	retired	complete+reviewed; retired with real-text line
+20261027-neighbour-map	history	complete+reviewed; recount left half-applied
+20261027-own-target-pilot	retired	complete+reviewed; history; retired with the real-text line (B section 3.2, QUEUE-CUT.md)
+20261027-pairwise-reader	history	complete+reviewed; v1 superseded inside folder
+20261027-prior-art-scan2	history	complete+reviewed; history
+20261027-prior-art-scan3	history	complete+reviewed; history
+20261027-protocol-repin	history	reviewed; NOT in force (Will's queue item 7)
+20261027-real-motion-scope	superseded by 20261027-real-motion-scope-v2	reviewed; population parts superseded by -v2; line retired
+20261027-real-motion-scope-v2	retired	reviewed; retired with real-text line (W-049)
+20261027-register-check	superseded by 20261027-register-guard	complete+reviewed; snapshot superseded by register-guard
+20261027-register-guard	in force	live tooling: the pins check_all enforces
+20261027-register-reconciliation	in force	carrier change TC-024
+20261027-rule-floor	retired	complete+reviewed; 36 MB cache committed though records say not; retired with the real-text line (B section 3.2, QUEUE-CUT.md)
+20261027-settler-test	retired	complete+reviewed; followed by six-looks; retired with the real-text line (B section 3.2, QUEUE-CUT.md)
+20261027-shared-bias	retired	complete+reviewed; retired with line
+20261027-six-looks	retired	complete+reviewed; retired with line
+20261027-sources-scout	history	complete+reviewed; content partly marked 'not to be relied on'
+20261027-squeeze-tolerance	retired	complete+reviewed; retired with line
+20261027-theory-place-fix	in force	carrier change TC-022
+20261027-uneven-spacing	retired	complete+reviewed; retired with line
+20261028-counted-calendars	retired	complete+reviewed; retired with line
+20261028-direction-check-run	current	the one real-text result, closed by W-049
+20261028-first-real-check	history	reviewed; was in force for one run only; finished
+20261028-head-batch-10	history	bookkeeping; front door
+20261028-head-batch-11	history	bookkeeping; front door
+20261028-head-batch-8	history	bookkeeping; front door
+20261028-head-batch-9	history	bookkeeping; front door
+20261028-head-morning	history	bookkeeping; front door
+20261028-look-counting-rule	retired	reviewed; NOT in force; retired with the real-text line (B section 3.2, QUEUE-CUT.md)
+20261028-merge-1	history	bookkeeping (merge record)
+20261028-merge-2	history	bookkeeping (merge record)
+20261028-ooda	history	bookkeeping; front door; its pick became W-049
+20261028-rate-measurability	retired	complete+reviewed; retired with line
+20261028-second-reader-run	history	complete+reviewed; terminated
+20261028-step-classing	in force	live code: the verdict code the protocol pins
+20261029-agent-tc	in force	carrier change TC-026
+20261029-apply-tc026-027	in force	TC-026/027 applied; holds the current pins
+20261029-clean-edition	in force	carrier change TC-029 (the clean edition of the approved text; tracker #106)
+20261029-click-corrections	history	bookkeeping: seven dated click corrections in APPROVALS.jsonl (W-074; tracker #104)
+20261029-fifteen-october-wordings	in force	carrier change TC-028 (Will's four wordings of 15 October; tracker #105)
+20261029-head-note	history	latest note to Will (2026-11-13, tracker #211: no longer the latest note to Will; the word was 'current')
+20261029-head2-standdown	superseded by 20261030-head-handover	latest state note (2026-11-13, tracker #211: no longer the latest state note; STATUS.md's notice of 2026-10-30 names 20261030-head-handover; the word was 'current')
+20261029-l2-supplied-tc	in force	carrier change TC-027
+20261029-lean-cell-era	in force	carrier change TC-030 (status ruled): the seven oldest Lean modules in the cell era (tracker #107)
+20261029-merge-3	history	latest merge (2026-11-13, tracker #211: no longer the latest merge; later: 20261029-merge-4, 20261029-merge-5, 20261030-merge-6, 20261113-head-integration; the word was 'current')
+20261029-merge-4	history	bookkeeping (merge record)
+20261029-merge-5	history	bookkeeping (merge record)
+20261029-nine-results	in force	carrier change TC-031 (carrier catch-up)
+20261029-notes-vault	unclassified	plan for the notes vault's home outside the code project (W-076; tracker #104); whether it was carried out is not recorded here
+20261029-organization	history	in progress (tracker #104) (2026-11-13, tracker #211: finished 2026-10-30 (HANDOVER.md there); tracker #104 is done; the word was 'current')
+20261029-predictions	current	candidate predictions; two questions parked with Will
+20261029-real-text-close	current	LESSON.md and QUEUE-CUT.md: the current decision list for queue items 6-41
+20261029-register-builder-scope	unclassified	desk scope for repairing the claims-register builder (W-070); the builder waits on tracker #48 (open)
+20261029-rival-dynamics	current	first synthetic loop; latest science result (2026-11-13, tracker #211: no longer the latest science result, the candidate records C-040 to C-078 came after; the word is left as it was)
+20261029-seven-sentences	history	complete, unreviewed; seven approved sentences checked against the approval records (W-079)
+20261030-activation-measurement-scope	unclassified	brief and reviews for arkenOS's desk-only activation-measurement proposal (tracker #108, open); no PROPOSAL.md in this folder
+20261030-arkenos-context	history	bookkeeping: context note for arkenOS (tracker #104)
+20261030-head-handover	superseded by 20261111-seal	bookkeeping (handover, W-084); on 2026-11-10 the current state moved to research/proposals/standing-2026-11-10/WHERE-EVERYTHING-STANDS.md, then to the seal's HANDOFF.md
+20261030-merge-6	history	bookkeeping (merge record)
+20261030-portfolio-review	history	complete+reviewed; stress-test of arkenOS's portfolio (tracker #109)
+20261108-link-disposition-checks	unclassified	a check run of 2026-11-08: logs and config only, no Markdown, no tracker number; its viewer-dist/ build is untracked
+20261110-angle-test-out	in force	carrier change TC-036 (the angle test from A leaves the theory; tracker #126)
+20261110-archive-envelope	in force	carrier change TC-032 (archive the tent and the envelope measure); the TC-033 draft here was superseded by TC-037
+20261110-cone-field	current	Lean module ConeField (tracker #125), listed by candidate record C-047 (proved in Lean, not adopted)
+20261110-cylinder-invariant	superseded by 20261111-no-cylinder	TC-033 and CylinderModel (tracker #118); TC-033 superseded by TC-037 (W-092)
+20261110-departure-measures	unclassified	Lean module DepartureMeasures (tracker #116, done); no candidate record lists it
+20261110-dynamics-activation-placement	history	bookkeeping: inventory of dynamics, activation and placement (tracker #122)
+20261110-expressionspace	unclassified	Lean module Expressionspace (tracker #112, done); no candidate record lists it
+20261110-factspace-version-research	unclassified	deliberation and Lean on factspace versions (VersionCandidates, VersionReadings2); no candidate record lists them
+20261110-fixed-cells	in force	carrier change TC-035 (a cell is a fixed place)
+20261110-fold-in	unclassified	fold-in of the 2026-11-09 Lean work (five modules); ConeDynamics in the build root waits on tracker #140 (open, Will's)
+20261110-gated-slide	unclassified	Lean module GatedSlide (tracker #114, done); no candidate record lists it
+20261110-inside-to-outside	unclassified	Lean modules InsideToOutside, OutsideComplexity, FactSaturation, ContentLink (tracker #121, done); no candidate record lists them
+20261110-inventory	current	RightAngleLaw (right-angle-RESULTS.md), listed by candidate record C-041; the rest is the inventory of 2026-11-10 (tracker #127)
+20261110-reconciliation	history	bookkeeping: the reconciliation register (tracker #123)
+20261110-slide-law	unclassified	Lean module SlideLaw (tracker #113, done); no candidate record lists it
+20261110-stale-factspace	unclassified	Lean module StaleFactspace (tracker #115, done); no candidate record lists it
+20261110-thread-into-lean	unclassified	the Gemini thread moved into Lean (tracker #120, done); no candidate record lists its modules
+20261111-bookkeeping-fixes	history	bookkeeping fixes from the order audit (tracker #148)
+20261111-cell-pixel-expression	in force	carrier change TC-038 (a cell is one fixed spot; expression is what sits in the space)
+20261111-check-configuration	history	complete+reviewed; tooling in force (check configuration, tracker #149)
+20261111-defense-prior-art	current	PRIOR-ART.md, the prior work the formal statement cites; PANEL-BRIEF.md, carried forward with each record (tracker #159)
+20261111-formal-edition	current	FORMAL-STATEMENT.md, the theory in dependency order; review.md, the reviews of the formal records; Lean results for seven modules of C-041 to C-049 (tracker #160)
+20261111-interior-dynamics	unclassified	Lean module InteriorDynamics (tracker #129, done); no candidate record lists it
+20261111-lattice-and-law	current	Lean modules PlaceLattice, DriftDiffusion, DriftDiffusionConvergence (tracker #144, #146), listed by candidate record C-046
+20261111-no-cylinder	in force	carrier change TC-037 (no cylinder): carriers and Lean notes (tracker #135)
+20261111-order-and-watch	unclassified	the order audit of 2026-11-11 (tracker #147, open: a standing watch)
+20261111-pixel-nodes	unclassified	Lean module PixelNodes (tracker #130, done), imported by PlaceLattice; no candidate record lists it
+20261111-placement-methods	unclassified	research sweep (tracker #162, open); byte copy preserved 2026-11-13 from an uncommitted working copy (20261113-head-integration/PRESERVED-RUNS.md)
+20261111-seal	superseded by 20261113-head-onboarding	bookkeeping: the seal's HANDOFF.md, the state on 2026-11-11 (tracker #111, #131)
+20261111-session-accounting	history	bookkeeping: session accounting, surveys and MUST-DO (tracker #131)
+20261111-structure-methods	unclassified	research sweep (tracker #163, open); byte copy preserved 2026-11-13 from an uncommitted working copy (20261113-head-integration/PRESERVED-RUNS.md)
+20261111-surface-questions	unclassified	research sweep (tracker #161, open); byte copy preserved 2026-11-13 from an uncommitted working copy (20261113-head-integration/PRESERVED-RUNS.md)
+20261111-surface-rule-change	in force	carrier change TC-039 (the surface, an open conjecture; drafted under tracker #158)
+20261111-theorist-check	unclassified	the research session's theorist check (tracker #163, open); byte copy preserved 2026-11-13 from an uncommitted working copy (20261113-head-integration/PRESERVED-RUNS.md); its proof files were taken into the proof tree under tracker #171 (20261112-theorist-check-intake)
+20261111-two-part-state	unclassified	Lean module TwoPartState (tracker #128, done); no candidate record lists it
+20261112-any-medium	current	candidate record C-067 (Obelisk/AnyMedium.lean), proved in Lean, not adopted
+20261112-arrival-profile	current	candidate record C-054 (Obelisk/ArrivalProfile.lean), proved in Lean, not adopted
+20261112-balanced-or-driven	current	candidate record C-050 (Obelisk/BalancedOrDriven.lean), proved in Lean, not adopted
+20261112-boundary-cone-intake	current	the pinned Boundary-Cone Dynamics package and one test of its main claim (tracker #194, open; the onboarding brief lists it as a loose end)
+20261112-cone-flow	current	candidate record C-066 (Obelisk/ConeFlow.lean), proved in Lean, not adopted
+20261112-cone-folds	current	candidate record C-068 (Obelisk/ConeFolds.lean), proved in Lean, not adopted
+20261112-cone-lit-state	current	candidate record C-062 (Obelisk/ConeLitState.lean), proved in Lean, not adopted
+20261112-cone-switch	current	candidate record C-057 (Obelisk/ConeSwitch.lean), proved in Lean, not adopted
+20261112-cone-with-stores	current	candidate record C-058 (Obelisk/ConeWithStores.lean), proved in Lean, not adopted
+20261112-continuous-time	current	candidate record C-060 (Obelisk/WholeSystemFlow.lean), proved in Lean, not adopted
+20261112-flow-existence	current	candidate record C-063 (Obelisk/WholeSystemExistence.lean), proved in Lean, not adopted
+20261112-keeps-time	current	candidate record C-075 (Obelisk/KeepsTime.lean), proved in Lean, not adopted
+20261112-landing-kernel	current	candidate record C-069 (Obelisk/LandingKernel.lean), proved in Lean, not adopted
+20261112-margin-bridge	current	MarginFacts and the margin bridge (tracker #196); no candidate record, its statements are in lean/lean-RESULTS.md; rechecked under tracker #205
+20261112-measurement-handover-intake	held	the note that Langmuir's law is the exception is held (LANGMUIR-SOURCE-CHECK.md); the rest of the intake went in (tracker #197 to #199)
+20261112-memory-divide	current	candidate record C-065 (Obelisk/MemoryDivide.lean), proved in Lean, not adopted
+20261112-out-and-back	current	candidate record C-074 (Obelisk/OutAndBack.lean), proved in Lean, not adopted
+20261112-product-reply	current	candidate record C-073 (Obelisk/ProductReply.lean), proved in Lean, not adopted
+20261112-record-sharpenings	current	candidate record C-051 (Obelisk/RecordSharpenings.lean), proved in Lean, not adopted
+20261112-rectangle-split	current	candidate record C-071 (Obelisk/RectangleSplit.lean), proved in Lean, not adopted
+20261112-reply-count	current	candidate record C-070 (Obelisk/ReplyCount.lean), proved in Lean, not adopted
+20261112-round-the-axis	current	candidate record C-059 (Obelisk/RoundTheAxis.lean), proved in Lean, not adopted
+20261112-shape-near-switch	current	candidate record C-064 (Obelisk/ShapeNearSwitch.lean), proved in Lean, not adopted
+20261112-stores-round-the-axis	current	candidate record C-061 (Obelisk/StoresRoundTheAxis.lean), proved in Lean, not adopted
+20261112-the-wall	current	candidate record C-072 (Obelisk/TheWall.lean), proved in Lean, not adopted
+20261112-theorist-check-intake	current	candidate record C-055 (CheckLoopSwitch and four more modules), proved in Lean, not adopted (tracker #171)
+20261112-twoam-promotion	history	the mapping of the thought-experiment entries onto the records C-068 to C-075 (tracker #182, done)
+20261112-wave-to-flow	current	candidate record C-053 (Obelisk/WaveToFlow.lean), proved in Lean, not adopted
+20261112-whole-system	current	candidate record C-052 (Obelisk/WholeSystem.lean), proved in Lean, not adopted
+20261112-whole-system-runs	current	candidate record C-056 (Obelisk/WholeSystemRuns.lean), proved in Lean, not adopted
+20261113-approvals-catchup	current	APPROVALS brought up to date: W-096, W-097 (tracker #211, workstream B); NOTE.md
+20261113-arrival-share	current	candidate record C-077 (Obelisk/ArrivalShare.lean), proved in Lean, not adopted
+20261113-cone-state-space	current	the #203 research pass: five Lean modules outside the core build with no candidate records (HiddenInformation, ConeStateSpace, ConeMirror, ArrowRate, FoldCondition), merged under tracker #210
+20261113-fork-map	current	FORK-MAP.md: the open choices the candidate records branch on (tracker #211, workstream G); four since chosen (W-097, W-098)
+20261113-head-integration	current	latest merge and integration record (INTEGRATION.md, tracker #210)
+20261113-head-onboarding	current	latest state note (BRIEF.md, 2026-11-13 03:30Z); its dated note says main has moved since
+20261113-head-readiness	current	READINESS.md: readiness, and a test design that is not a run (tracker #205 to #207)
+20261113-lit-patch-rests	current	candidate record C-078 (Obelisk/LitPatchRests.lean), proved in Lean, not adopted
+20261113-register-sync	current	the claims register builder, tests and pins; a rebuild reproduces CLAIMS.jsonl (tracker #211, workstream P3); review.md (R2)
+20261113-reply-conservation	current	candidate record C-079 (Obelisk/ReplyConservation.lean): among replies split by link only the shared-out one conserves; proved in Lean, not adopted (tracker #211)
+20261113-store-rest-rise	current	candidate record C-076 (Obelisk/StoreRestRise.lean), proved in Lean, not adopted
+20261113-surface-store-hooks	held	PROPOSALS.md: proposal A held as a draft on Will's word (tracker #201); proposal B became C-077
+20261113-trunk	current	candidate record C-080 (Obelisk/Trunk.lean, in the build root): the trunk on Will's four choices; proved in Lean, not adopted; review.md (R1) (tracker #211)
+20261113-untracked-provenance	current	PROVENANCE.md: where four untracked items in the main checkout came from (tracker #211, workstream F); three wait on Will

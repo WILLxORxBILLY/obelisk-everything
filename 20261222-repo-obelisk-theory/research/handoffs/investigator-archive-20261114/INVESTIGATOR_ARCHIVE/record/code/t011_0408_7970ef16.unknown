@@ -1,0 +1,19 @@
+bash -lc python - <<'PY'
+import numpy as np, scipy.linalg as la, itertools, math
+N=8; states=np.array(list(itertools.product([0,1],repeat=N)),dtype=np.int8); idx={tuple(s):k for k,s in enumerate(states)}
+S=len(states); kap=N*N/(4*np.pi**2);G=np.zeros((S,S));x=2*np.pi*np.arange(N)/N;phi=np.sqrt(2)*np.sin(x);w=(np.roll(phi,-1)-phi)**2*kap/N
+A=np.sum((states-np.roll(states,-1,axis=1))**2*w[None,:],axis=1)
+for a,s in enumerate(states):
+ for i in range(N):
+  j=(i+1)%N
+  if s[i]!=s[j]:
+   ss=s.copy();ss[i],ss[j]=ss[j],ss[i];G[a,idx[tuple(ss)]]+=kap;G[a,a]-=kap
+H=np.zeros((N,N))
+for i in range(N):
+ H[i,(i+1)%N]=kap;H[i,(i-1)%N]=kap;H[i,i]-=2*kap
+for T in (0.005,0.1,0.5):
+ expH=la.expm(T*H);expG=la.expm(T*G);print('T',T)
+ for name,s in [('alt',np.array([i%2 for i in range(N)])),('block',np.array([int(i<N//2) for i in range(N)])),('single',np.array([int(i==0) for i in range(N)])),('nearNy',np.array([int(i%4<2) for i in range(N)]))]:
+  mu=expG[idx[tuple(s)],:];p=expH@s;exact=mu@A;approx=2*np.sum(w*p*(1-p));v=mu@(A-exact)**2
+  print(name,'E A:',round(exact,5),'Q:',round(approx,5),'diff:',round(exact-approx,5),'Var:',round(v,5))
+PY

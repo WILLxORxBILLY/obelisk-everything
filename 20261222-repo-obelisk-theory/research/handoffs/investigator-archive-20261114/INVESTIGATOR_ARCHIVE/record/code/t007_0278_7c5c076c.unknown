@@ -1,0 +1,12 @@
+bash -lc python - <<'PY'
+import numpy as np
+for R in [5,10,20,100]:
+ for M in [3,6,10]:
+  ks=np.array([float(R**(j+1)) for j in range(M)]);lam=2*ks**2
+  B=np.zeros((M,M))
+  for i in range(M):
+   ti=1/lam[i]
+   for j in range(M): B[i,j]=lam[i]*(np.exp(-2*ti)-np.exp(-lam[j]*ti))/(lam[j]-2)
+  Tr=np.tril(np.ones((M,M)),-1)+np.eye(M)*(1-np.exp(-1))
+  print(R,M,np.linalg.norm(B-Tr,np.inf),np.linalg.norm(np.linalg.inv(B),np.inf))
+PY

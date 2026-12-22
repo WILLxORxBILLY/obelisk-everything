@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/least_start.py", line 25, in <module>
+    lo, hi, st = least(join, n, g, sig0)
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/least_start.py", line 16, in least
+    mid = math.sqrt(lo*hi); st = lights(join, n, gam, mid, sig0)
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/least_start.py", line 11, in lights
+    out = subprocess.run(cmd, capture_output=True, text=True).stdout.splitlines()[0]
+IndexError: list index out of range

@@ -1,0 +1,319 @@
+{
+  "_note": "tracker #148. Agent-written 2026-11-11 by quintus-prime for the Claude Code session e13cf057 (lead for the bookkeeping fixes). Drafts only: nothing here is on the tracker, nothing is adopted, and no question here has been put to Will. The lead writes the tracker. Every quotation of Will was checked character for character against research/history/decisions.jsonl or theory/APPROVALS.jsonl (the ledger id or approval row is in 'sources'). Quotations of the approved text are marked as such and are not his typed words. The '#9' entry has one extra field, 'items', because that issue holds several separate questions.",
+  "updates": [
+    {
+      "num": 137,
+      "plain_question": "Your rulings that a cell is \"a fixed place\" and, asked whether each cell is one fixed spot the same as a pixel or voxel, \"1st\", are in the main theory text. The longer companion documents (the readable account of the theory, the definitions files, and the headers of some older proof files) still describe a cell as the thing that is placed, with a height and direction that may change from one moment to the next. May an agent add a dated note beside each of those lines quoting your two rulings, keeping the old words and adding no wording of its own, without bringing them to you one line at a time? Agent's pick (procedure only): yes.",
+      "context": "Procedure question, so a marked agent's pick is allowed. It is not a wording change to an approved line: the approved text already carries both rulings (CURRENT-POSITION lines 23 and 25); the question is only whether the carriers may be brought into line with them by dated notes, in the form TC-026, TC-027 and TC-031 used. Where the stale lines are: MUST-DO item 6 (THEORY 20, 47, 61, 108, 367; RULES A10; SYNTAX; SIGNATURE; ONTOLOGY md and json, e.g. ONTOLOGY.md:49 'height and direction may change between moments' and THEORY.md:47 'the fundamental unit placed in the geometry'; CONNECTED-RESEARCH; GAPS; CLAIM-MAP; Lean Cells and CellRules headers) and records/runs/20261111-cell-pixel-expression/DOWNSTREAM.md for W-093. Lean headers in Cells, CellRules and the 13 out-of-root modules that move cells already carry dated W-090 notes (HANDOFF section 6). When to put it: HANDOFF section 6 says leave it unless substantive work needs it, because of his words on wording lines. MISSED b4 gives the lead a second route instead of a question: record under STATUS 'decided for you' that his 'those are fine' covers dated notes in the carriers, undoable by his 'undo'. The lead chooses between the question and that route; it must not do both. Body currently has no plain question (RECONCILIATION row 38). Reviewer to name: starscream (never the owner).",
+      "sources": [
+        "theory/APPROVALS.jsonl W-090 (verbatim: yes, cell is \"a fixed place\". \"fills it\" .... who ever said fills? where is that coming from?)",
+        "theory/APPROVALS.jsonl W-093 (verbatim: 1st); question as put recorded in theory/CURRENT-POSITION.md line 23 and ledger dec-20261111-cell-is-one-fixed-spot",
+        "research/history/decisions.jsonl dec-20261111-wording-lines-fine-get-to-substance (\"i dont really care that much about your wording lines. those are fine.\")",
+        "records/runs/20261111-session-accounting/MUST-DO.md item 6",
+        "records/runs/20261111-cell-pixel-expression/DOWNSTREAM.md",
+        "records/runs/20261111-seal/HANDOFF.md section 6; MISSED.md b4",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md row 38",
+        "records/tracker/export-20261111/issues/i137.json"
+      ]
+    },
+    {
+      "num": 138,
+      "plain_question": "(Not ripe; not to be put yet, and when it is, one sentence at a time.) Some sentences in the approved theory text still picture cells travelling: that a cell has \"one point per moment at which it is present\", that \"an agent is whatever moves cells toward a target pattern and back to it when disturbed\", and \"The theory itself does not say how cells move.\" Your answer \"A.\" on 10 November also chose, from three drawings, how a cell moves when it comes to fit better. Since then you ruled that a cell is \"a fixed place\". For the sentence in front of you, what should it say now that places do not move?",
+      "context": "Not ripe. HANDOFF section 3 item 10: do not raise these as wording; raise one only when the work of carrying the moving-cell results over to fixed places (AGENDA item 11, MUST-DO item 26) reaches a sentence whose meaning actually forks, and then one sentence at a time with a before-and-after picture. What makes a sentence ripe: a research piece shows, for that sentence, what it would say about expression at fixed places and what would be lost, so that the question carries findings and not only his words back to him (ledger dec-20261111-d4e1903d-l409). The plain question above is the issue's statement, not the form to put. Sentences listed in MUST-DO item 7: CURRENT-POSITION line 25 ('one point per moment'), 31 (configuration as expressions each at its position; TC-038 touched it), 35 (the agent; this is where W-054 '3' sits, so it also carries TC-026's questions 1 and 3, see #9), 61 ('current height', W-017), 275 ('how cells move', W-050), and the 'A.' answer (ledger dec-20261110-move-question-answer-A; the three drawings and the pick were the head's). Quotations above from lines 25, 35 and 275 are approved-text sentences, not words he typed. Overlaps: the coordinate-transformation issue drafted below (new item a) bears on all of these; agents (line 35) also tie to register R-6 in the umbrella (new item d). No law of motion is to be offered to him as a choice (ledger dec-20261111-law-of-dynamics-is-not-a-pick). Reviewer to name: starscream.",
+      "sources": [
+        "theory/CURRENT-POSITION.md lines 25, 31, 35, 61, 275 (approved text)",
+        "theory/APPROVALS.jsonl W-090",
+        "research/history/decisions.jsonl dec-20261110-move-question-answer-A (\"A.\")",
+        "research/history/decisions.jsonl dec-20261111-law-of-dynamics-is-not-a-pick",
+        "research/history/decisions.jsonl dec-20261111-d4e1903d-l409",
+        "records/runs/20261111-session-accounting/MUST-DO.md items 7 and 26",
+        "records/runs/20261111-seal/HANDOFF.md section 3 item 10; AGENDA.md item 11",
+        "records/tracker/export-20261111/issues/i138.json"
+      ]
+    },
+    {
+      "num": 140,
+      "plain_question": "The proof file written on 9 November about how cells move around the cone is in the set of proof files that is always built together with the core of the theory. You said \"idk what the problem is here\" when asked whether it should go in. Since then you ruled that a cell is \"a fixed place\", and an independent review found that its proofs hold, that 17 of its 70 results rest on things you have since ruled out (15 of them on cells that move), that about 30 are true just by how they are set up, and that nothing else in that set depends on it. Should it stay in that set as it is, be moved out of it, or stay in with a note on each result that rests on something ruled out? Agent's pick (procedure only; it is the reviewer's): move it out and mark it.",
+      "context": "Procedure question about where a proof file lives; it decides nothing about what the theory means, so the reviewer's pick may be shown, marked. Order: ADOPTION-PATH Part 5 questions 4 and 5 (what being in the core set means; whether a new proof stays outside until he says it goes in) come first; if he answers those, this may follow from them and need not be put separately. A second question the review leaves to him, whether the file's notion of a cell should change (it admits a point level with A and heights below 0), is a separate question and is not folded in here; it becomes moot if the file moves out. Register R-8 is this issue (only whether ConeDynamics stays in the build root is still his, per the register note). 'idk what the problem is here' was read by the head as a go-ahead to put it in; that reading is the head's (ledger row). Reviewer to name: starscream.",
+      "sources": [
+        "research/history/decisions.jsonl dec-20261110-conedynamics-build-root (\"idk what the problem is here\")",
+        "theory/APPROVALS.jsonl W-090",
+        "records/runs/20261111-seal/CONEDYNAMICS-REVIEW.md (pass with changes, 9 findings; 17 of 70 on ruled-out bases; about 30 true by construction)",
+        "records/runs/20261111-seal/HANDOFF.md section 3 item 5",
+        "records/runs/20261110-reconciliation/REGISTER.md R-8",
+        "records/runs/20261111-order-and-watch/ADOPTION-PATH.md Part 5 questions 4 and 5",
+        "records/tracker/export-20261111/issues/i140.json (note_reviewed)"
+      ]
+    },
+    {
+      "num": 141,
+      "plain_question": "No question for Will yet (not ripe). What is open is his own question to us, from 10 November: \"okay well don't be reductionist. is activation indeed = L2 = the measurement of state of expressionspace?\" It is owed a researched answer, not a question back.",
+      "context": "Not ripe (seal; MUST-DO item 10). On the record there is no conflict to put: W-055 ('Keep it given from outside') settles that L2 is supplied and never computed by the theory; W-082 and W-083 say what activation means; CLAUDE.md states both together as standing ('L2 stays given from outside (W-055); no measurement method, actor unit, aggregation or formula is approved'). The issue title's 'against' names no fork that any research has produced. What would make a question ripe: a research piece that answers his 10 November question from the record (what the text says L2 is, what it says activation means, and that nothing in it says L2 is read from the state of expressionspace), and that then shows a concrete consequence on which his two rulings would point different ways. Only such a fork is put, in plain words, with no pick. Never read anything as activation, and do not propose that expressionspace's state is or is not activation. Do not sharpen this into a fork now. His later words that bear on measurement, not rulings: ledger dec-20261111-ab74b5fe-l718 (measurable proxies across domains). Suggested body change: replace 'MUST-DO item 10' with the two sentences above (no question yet; his own question owed an answer). Reviewer to name: starscream.",
+      "sources": [
+        "theory/APPROVALS.jsonl W-055 (\"Keep it given from outside\"), W-082, W-083",
+        "CLAUDE.md, 'What activation means' paragraph",
+        "research/history/decisions.jsonl dec-20261111-cylinder-talk-typed-messages-backfill (2026-11-10T21:04:13Z: \"okay well don't be reductionist. is activation indeed = L2 = the measurement of state of expressionspace?\")",
+        "research/history/decisions.jsonl dec-20261111-ab74b5fe-l718",
+        "records/runs/20261111-session-accounting/MUST-DO.md item 10",
+        "records/runs/20261111-seal/HANDOFF.md section 2 (activation) and section 3 item 6",
+        "records/tracker/export-20261111/issues/i141.json"
+      ]
+    },
+    {
+      "num": 9,
+      "plain_question": "No single question. This issue holds several separate questions left open on 22 October; their status is in 'items'. None is to be put now: each open one either rests on a picture he has since changed or waits on research, as noted per item.",
+      "context": "Read from the live copy (records/tracker/export-20261111/issues/i9.json) and checked against the approved text's own list (CURRENT-POSITION line 273), APPROVALS and the ledger. Answered: D4 and D15 (W-054 '3'), D5 (W-055 'Keep it given from outside'), D12 (W-082, W-083, recorded in CLAUDE.md as answered and 'never to be reopened'). Overtaken, with evidence, but not taken off his list by this draft (that is the lead's record to make, or his word): D2, PREDICTIONS section 8 question 4. Must not be put: PREDICTIONS section 8 question 3 (held, W-094) and TC-026 question 2 in its drafted form (it offers 'how active the cells are' as a reading). Still open, not ripe: D8, D11, D13, D14, the departure-along-the-ray reading, TC-026 questions 1 and 3, TC-027 question 1. The issue has no reviewer (RECONCILIATION row 38); name starscream. Suggested body: retitle to 'Decisions left open on 22 October: what is still open', list the items below in plain words with their status, and drop the coded D-labels from anything that will be shown to Will.",
+      "items": [
+        {
+          "label": "D2",
+          "status": "overtaken (its object is archived); lead to record, not to put",
+          "plain": "Must the drawn region around the cone hold every cell?",
+          "evidence": "W-053 'Still don't know' (2026-10-29). The drawn region it asks about was archived by W-085 to W-087 (W-086: \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\"), TC-032. CURRENT-POSITION line 273 still lists 'containment of every cell (\"Idk yet\")' as open; that line is approved text and is not changed by this draft."
+        },
+        {
+          "label": "D4, D15",
+          "status": "answered",
+          "plain": "What is an agent now that cells are the units, and what form does it take?",
+          "evidence": "W-054 '3' (2026-10-29), TC-026 applied. Its wording ('moves cells') now sits against W-090; that is #138 (line 35), not this issue."
+        },
+        {
+          "label": "D5",
+          "status": "answered",
+          "plain": "Is the activation level supplied, or may it be worked out from the cells?",
+          "evidence": "W-055 'Keep it given from outside' (2026-10-29), TC-027 applied."
+        },
+        {
+          "label": "D12",
+          "status": "answered; never to be reopened",
+          "plain": "(not to be shown to him)",
+          "evidence": "W-082 and W-083 (2026-10-30); CLAUDE.md: 'The old open question \"directedness toward A or intensity\" is answered by this ruling, not open.' Issue note note_w082 says the same."
+        },
+        {
+          "label": "D8",
+          "status": "open; not ripe",
+          "plain": "Can two cells be at one point?",
+          "evidence": "'unclear' (2026-10-22, CURRENT-POSITION line 273). W-093 ('1st': each cell is one fixed spot, the same as a pixel or voxel) bears on whether the question still has an object. Research should state what W-093 implies before anything is put; no reading is proposed here."
+        },
+        {
+          "label": "D11",
+          "status": "open; not ripe",
+          "plain": "When only part of a system is observed, should a coverage figure be carried beside the activation level?",
+          "evidence": "'i'm not sure on 2' (2026-10-22). W-055 (supplied from outside) bears on it: how an application reports partial observation may be the application's. Not answered by his words."
+        },
+        {
+          "label": "D13",
+          "status": "open; not ripe; handle with care",
+          "plain": "(no plain wording drafted)",
+          "evidence": "'i don't know these things.' (2026-10-22). The question presumes cells that may be present or absent and a per-cell activation; W-093 (a cell is a spot of the canvas) changes the first, and per CLAUDE.md nothing is to be read as activation. Not to be put in its 22 October form."
+        },
+        {
+          "label": "D14",
+          "status": "open; not ripe",
+          "plain": "Does a cell have a size of its own?",
+          "evidence": "'i don't know these things.' (2026-10-22). W-093 (pixel or voxel) bears on it. Not answered by his words."
+        },
+        {
+          "label": "R2 reading (c)",
+          "status": "open; basis changed; not ripe",
+          "plain": "Should the distance from the surface be read along the line from the top point through the place?",
+          "evidence": "CURRENT-POSITION line 61: 'not ruled'. Since then W-091 ('the angle test from A has no meaning. it does not belong in the theory.') and ledger dec-20261110-measures-from-a-kept-no-meaning (\"just don't say that they mean anything or that they impose any constraints?\"). Compatibility with the address now including distance beyond the surface is AGENDA item 12 research; the question waits on it."
+        },
+        {
+          "label": "TC-026 question 1 (one agent inside another)",
+          "status": "open; rests on the moving-cell picture; carried with #138 line 35",
+          "plain": "(as drafted in TC-026; to be redrafted when #138 reaches line 35)",
+          "evidence": "theory/changes/TC-026 'Questions for Will' 1; framed on an agent that moves cells, which W-090 changes."
+        },
+        {
+          "label": "TC-026 question 2 ('to some varying degree')",
+          "status": "must not be put in its drafted form",
+          "plain": "(none)",
+          "evidence": "Its drafted form offers 'how active the cells are' as a reading of his 15 October words; that reads something as activation (CLAUDE.md). If it is ever put, it must be redrafted with no candidate reading."
+        },
+        {
+          "label": "TC-026 question 3 (which cells an agent moves)",
+          "status": "open; rests on the moving-cell picture; carried with #138 line 35",
+          "plain": "(as drafted in TC-026; to be redrafted when #138 reaches line 35)",
+          "evidence": "theory/changes/TC-026 'Questions for Will' 3; W-090."
+        },
+        {
+          "label": "TC-027 question 1 (equally active cells)",
+          "status": "open; not ripe",
+          "plain": "(as drafted in TC-027)",
+          "evidence": "theory/changes/TC-027 'Questions for Will' 1. Not answered by any later word of his; nothing forces it now (W-055)."
+        },
+        {
+          "label": "PREDICTIONS section 8 question 3",
+          "status": "must not be put (held)",
+          "plain": "(none)",
+          "evidence": "It asks what 'the surface is an asymptotic limit' means; that hypothesis is held: W-094 (\"... so do nothing with them. idk why you even brought them up if there are no conflicts\"), and HANDOFF section 2 lists it among the held items."
+        },
+        {
+          "label": "PREDICTIONS section 8 question 4",
+          "status": "overtaken; lead to record, not to put",
+          "plain": "(none)",
+          "evidence": "It rests on 'no, nothing can be placed inside the cone.', withdrawn by W-089 (\"... it was never supposed to be a binding constraint.\"), TC-034."
+        }
+      ],
+      "sources": [
+        "records/tracker/export-20261111/issues/i9.json (body and notes note_w053, note_w054, note_w055, note_w082, note_tc_questions)",
+        "theory/CURRENT-POSITION.md lines 61 and 273 (approved text)",
+        "theory/APPROVALS.jsonl W-053, W-054, W-055, W-082, W-083, W-085, W-086, W-087, W-089, W-091, W-093, W-094",
+        "CLAUDE.md, 'What activation means' paragraph",
+        "theory/changes/TC-020-cells-are-the-fundamental-units.md (D-table, lines 51-56, 119-125)",
+        "theory/changes/TC-026-an-agent-moves-cells-toward-a-target.md 'Questions for Will'",
+        "theory/changes/TC-027-l2-stays-given-from-outside.md 'Questions for Will'",
+        "records/runs/20261029-predictions/PREDICTIONS.md section 8",
+        "research/history/decisions.jsonl dec-20261110-measures-from-a-kept-no-meaning, dec-20261111-three-lines-do-nothing",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md row 38"
+      ]
+    }
+  ],
+  "new": [
+    {
+      "title": "Decision for Will: his word that calling cells \"fixed\" is a coordinate transformation, and whether it goes into the theory text",
+      "body": "On 10 November Will wrote: \"i want to err on the side of caution calling cells \"fixed\". in the physics sense yes we are doing coordinate transformation which i want to make clear. is that how it is reflected currently?\" He was told it is not: the theory text carries only his ruling that a cell is \"a fixed place\", and the Lean module FixedCells reads 'fixed' literally and proves that today's motion laws cannot hold of such cells, which under his reading is the wrong conclusion (ledger row). Nothing was done since.\n\nQuestion for Will (one question, no pick): You wrote that you want it made clear that calling cells fixed is, in the physics sense, a coordinate transformation, and asked whether that is how it is reflected; it is not yet: the theory text says only that a cell is \"a fixed place\". Should your words about coordinate transformation go into the theory text, word for word and dated, beside that sentence?\n\nPicture to show with it (description, for the lead to draw): the same stretch of time drawn twice. Left: dots that each travel along a path. Right: a fixed grid of squares where nothing travels and each square only changes how much expression it holds, so that what looked like a travelling dot shows as a bump passing from square to square. Under it, one finding in plain words: on a continuous space the left drawing can always be redrawn as the right one, but on a grid of separate fixed spots some of the old moving-cell results cannot be redrawn exactly; they would become new rules rather than the same rule seen differently. No rule of change is offered to him as a choice.\n\nWork that does not wait on him (lead's, bookkeeping): a dated note in the FixedCells module header and in the ledger row's disposition recording his words and that the module's literal reading is not his stated sense; MUST-DO gains an item for it (it was dropped, MISSED b1). Research that bears on it: the drift-and-spread work on fixed places (#144, #146) is built on the right-hand drawing; the translation of moving-cell results (AGENDA item 11) should say, per result, whether it carries over exactly.\n\nDone when: Will's answer is recorded verbatim in the ledger (and as a W-row if it changes the text); if yes, a change record applies it with his words only; the FixedCells note and the MUST-DO item exist; starscream has reviewed the record.",
+      "owner": "will",
+      "reviewer": "starscream",
+      "labels": [
+        "decision",
+        "theory"
+      ],
+      "priority": "p1",
+      "refs": [
+        "research/history/decisions.jsonl dec-20261110-fixed-is-coordinate-transformation",
+        "theory/APPROVALS.jsonl W-090",
+        "theory/CURRENT-POSITION.md line 25",
+        "theory/proofs/lean/Obelisk/FixedCells.lean",
+        "records/runs/20261111-seal/MISSED.md b1, c2",
+        "records/runs/20261111-seal/HANDOFF.md section 3 item 3; section 5 item 11",
+        "research/history/decisions.jsonl dec-20261111-cylinder-talk-typed-messages-backfill (20:25:34Z, \"lattice coordinates that is characterized by waves of charge or expression\")",
+        "research/history/decisions.jsonl dec-20261111-law-of-dynamics-is-not-a-pick",
+        "research/history/decisions.jsonl dec-20261111-d4e1903d-l409",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md row 39",
+        "tracker #144, #146 (related work)",
+        "tracker #148 (this draft)"
+      ],
+      "status": "open",
+      "context_for_lead": "Why the question is 'should his words go in' and not 'what did you mean': his own direction was to make it clear, and on 11 November he objected to being asked whether quoted words are what he meant (\"how about you do some research or something instead of just quoting words back at me and asking me if that's what i meant to say\", ledger dec-20261111-d4e1903d-l409). It is a question about adopting his statement into the text, so no pick is given. HANDOFF lists the statement under 'statements, not rulings': until he answers, nothing is built on it as a rule. The finding in the picture (finite lattice not closed under the old slide) is from HANDOFF section 5 item 11 and ConeField section 4's note; the lead should check it against the current Lean before showing it."
+    },
+    {
+      "title": "Decision for Will: the up-and-down direction of the cone (his question \"why does z \"height\"? ???? constitutive????\")",
+      "body": "On 11 November, in the cylinder-talk session, looking at the 3D drawing, Will wrote: \"why does z \"height\"? ???? constitutive???? what are you thinking\". It was never answered and is not in MUST-DO (MISSED b2).\n\nFirst, the answer he is owed (plain words, for the lead to send before any question): the drawing named the up-and-down direction 'height' and its top end 'constitutive' because the approved theory text says so, in words he approved in October: \"Height runs from material at the base toward constitutive at the apex. A is the constitutive end.\" (his own addition, 11 October), and \"Height is the continuum between materiality and constitutiveness.\" (approved text), with height a true scale from 0 at the material end to 1 at A.\n\nQuestion for Will (one question, no pick): In October you added the sentence \"Height runs from material at the base toward constitutive at the apex. A is the constitutive end.\" Does it still say what the up-and-down direction of the cone means for you?\n\nUntil he answers, nothing new rests on what height means (HANDOFF section 3 item 4). The measure of height itself (a true scale from 0 to 1) is used by the fixed-place work only as a coordinate; that use needs no answer here.\n\nDone when: the answer above has been given to him; his reply is recorded verbatim in the ledger; if it changes the text, a change record applies it with his words; starscream has reviewed the record.",
+      "owner": "will",
+      "reviewer": "starscream",
+      "labels": [
+        "decision",
+        "theory"
+      ],
+      "priority": "p1",
+      "refs": [
+        "research/history/decisions.jsonl dec-20261111-cylinder-talk-typed-messages-backfill (2026-11-11T00:59:48Z: \"why does z \"height\"? ???? constitutive???? what are you thinking\")",
+        "theory/APPROVALS.jsonl S40 (verbatim includes: Add after \"The apex is A.\": \"Height runs from material at the base toward constitutive at the apex. A is the constitutive end.\")",
+        "theory/CURRENT-POSITION.md lines 53 (S15; S39), 57 (S40), 59 (S49)",
+        "records/runs/20261111-seal/MISSED.md b2",
+        "records/runs/20261111-seal/HANDOFF.md section 3 item 4",
+        "research/history/decisions.jsonl dec-20261111-d4e1903d-l409",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md row 39",
+        "tracker #148 (this draft)"
+      ],
+      "status": "open",
+      "context_for_lead": "Not verified by me: what the 3D drawing's axis labels actually said, and whether his '????' was aimed at the drawing's labels or at the October sentence. The transcript is outside my scope; MISSED b2 (starscream, who read it) says it questions S40. If the lead finds he was objecting only to the drawing, the question is not needed and the answer alone closes the item. Lead with the answer, not the question (ledger dec-20261111-d4e1903d-l409). His later what-ifs on angles and log scales ('The sides are 45 bc the top is 90'; log transformations of the lattice) are research items (MISSED c5), not part of this question."
+    },
+    {
+      "title": "Decision for Will: confirmations of readings agents took of his words (one line each)",
+      "body": "Each line is its own question, put on its own, in this order, with no pick. Each is about whether an agent read his words rightly; each action stays as done unless he says otherwise (his 'undo').\n\n1. On 10 November, after an agent said the shared copy was seven saved versions ahead of the copy on GitHub, you wrote \"okay\" and then \"why wouldnt i?\", and the agent then put the shared copy on GitHub. Did you mean those as your word to do that?\n2. On 11 November you wrote \"idk what all this really means. i just want gh to reflect the latest to the extent possible\", and the agent then moved the shared copy forward to that session's work, put both on GitHub, and marked about 25 finished items on the issue list as done. Did you mean that as your word to do those things?\n3. On 10 November, about your 22 October answer on a cell moving along a line from the top point, you wrote \"that's just a line in a model. nothing says we can or cant or should or shouldnt measure it. idk what the question is here. was it ratified as some loadbearing piece of the model?\"; the agent answered that it was approved but never made binding and bears on nothing now, and set it aside. Should it stay set aside?\n4. (Lead's call whether to put; see context_for_lead.) On 11 November you wrote \"i dont really care that much about your wording lines. those are fine.\"; the agent took that as your word to make its four proposed changes to the opening lines of the theory text about cells and expression, and made them. Did you mean that?\n\nNot put, already answered: whether \"seal it all up\" covered saving the work as a commit. The commit was refused at the seal and was made later on his \"Yes, commit it\" (ledger dec-20261111-commit-the-seal); the earlier commit was on his typed \"Yep commit\" (dec-20261111-commit-click).\n\nDone when: each line put to him has his answer recorded verbatim in the ledger, the matching row's disposition updated, and the STATUS 'decided for you' entry closed or undone; starscream has reviewed the records.",
+      "owner": "will",
+      "reviewer": "starscream",
+      "labels": [
+        "decision",
+        "confirmation"
+      ],
+      "priority": "p2",
+      "refs": [
+        "line 1: research/history/decisions.jsonl dec-20261111-push-neworigin-main-fact (\"okay\" 2026-11-10T14:30:46Z; \"why wouldnt i?\" 14:31:02Z; push 14:31:15Z; 'seven commits ahead' said at 14:28:57Z); MISSED a6, b6; MUST-DO A item 1; RECONCILIATION row 45; ADOPTION-PATH Part 5 question 6",
+        "line 2: research/history/decisions.jsonl dec-20261111-gh-reflect-latest; STATUS.md 2026-11-11 seal block (the closed issues); ADOPTION-PATH Part 5 question 7",
+        "line 3: research/history/decisions.jsonl dec-20261110-line-from-a-not-a-question; REGISTER.md R-17 (Settled); theory/APPROVALS.jsonl W-021; ADOPTION-PATH Part 5 question 8",
+        "line 4: research/history/decisions.jsonl dec-20261111-wording-lines-fine-get-to-substance; theory/changes/TC-038-a-cell-is-one-fixed-spot.md; STATUS.md 2026-11-11 seal block; HANDOFF section 3 item 7",
+        "answered: research/history/decisions.jsonl dec-20261111-seal-and-handoff, dec-20261111-commit-the-seal, dec-20261111-commit-click; HANDOFF section 3 item 7 ('moot')",
+        "records/runs/20261111-seal/HANDOFF.md section 3 item 7; MISSED.md b6",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md rows 39, 45",
+        "tracker #148 (this draft)"
+      ],
+      "status": "open",
+      "context_for_lead": "Line 4 conflicts between two records: HANDOFF section 3 item 7 lists it as a confirmation; ADOPTION-PATH Part 5's closing paragraph says the TC-038 change is not to be put back to him, because he was shown it and asking again would be the redundant ratification the runbook warns against, and its question 2 (wait for a plain 'apply' or go ahead on a reading) covers future cases. If the lead follows ADOPTION-PATH, drop line 4 and keep the STATUS entry. Lines 1 and 2 are the ones ADOPTION-PATH questions 6 and 7 already word; line 3 is its question 8, reworded to quote his words. Line 3 does not quote his 22 October words, because they mention L3, which is held. Not included, by the brief's scope: TC-037 applied in the same step as 'No cylinder. No need for it' (MISSED a7); the TC-031 question, which has its own issue (new item e). 'about 25': 26 exported issues cite the move to 875adfc, one of which (#132) stays open."
+    },
+    {
+      "title": "Umbrella: the open rows of the reconciliation register that have no issue (R-6, R-9, R-11, R-14, R-16)",
+      "body": "One line per open row of records/runs/20261110-reconciliation/REGISTER.md that no issue holds. None is a question for Will now; each says what it waits on. Nothing is built on an open row as if settled (the register's own rule).\n\n- R-6 Targets: the approved agent sentence (an agent 'moves cells toward a target pattern', line 35) against modules that give each cell its own aim (VersionCandidates, VersionReadings2 `moves`, ConeDynamics). Research. Under W-090 it travels with #138's line 35 and TC-026's questions 1 and 3 (#9). Ripe for Will only when that work shows a sentence whose meaning forks.\n- R-9 Root modules on the archived drawing basis: overtaken in substance. TC-032 notes are now in Cells, WeekFacts, NeverRaisesInstances, Heredity, CellAdmissibility, Wedges, Attraction and ReachInSweep (LEAN-NOTES-RESULTS.md), and ConeDynamics carries it in its review note. Left: move the row to Settled (lead, bookkeeping); whether such modules stay in the core build is ADOPTION-PATH Part 5 question 4.\n- R-11 Modules outside the core build: now 30 (25 at the seal plus five of #144 to #146; RECONCILIATION row 47), none tied to a theory sentence. Whether any enters is his, one module at a time; the general rule is ADOPTION-PATH Part 5 question 5. Update the count when the five are committed.\n- R-14 Whether the cone's innards are independent of the cells: basis changed by TC-036 (the text no longer builds an interior from the cells). Research: #145 (the field from what sits inside the cone). His later statements, not rulings, that the research must account for: ledger dec-20261111-d4e1903d-l1029 and dec-20261111-d4e1903d-l1133.\n- R-16 Whether the inside of the cone can change while A stays the same: approved line 15 against his statements on feedback and on absorbed energy changing the interior structure (statements, not rulings). Research first (AGENDA item 13; MUST-DO item 24); raise only when the work gives a clear fork (HANDOFF section 3 item 6).\n\nRows with a home elsewhere, not repeated here: R-7 (what remains is the carriers, #137); R-8 (#140); R-1 and S-2 (held by his word on L3; no issue, no action).\n\nDone when: each of the five rows is settled in the register by a cited authority or carried by its own issue; R-9 moved to Settled; R-11's count corrected; starscream has reviewed the register changes.",
+      "owner": "lead",
+      "reviewer": "starscream",
+      "labels": [
+        "research",
+        "bookkeeping"
+      ],
+      "priority": "p2",
+      "refs": [
+        "records/runs/20261110-reconciliation/REGISTER.md R-6, R-7, R-8, R-9, R-11, R-14, R-16, R-1, S-2",
+        "records/runs/20261111-seal/LEAN-NOTES-RESULTS.md",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md rows 39, 47",
+        "records/runs/20261111-order-and-watch/ADOPTION-PATH.md Part 5 questions 4 and 5",
+        "research/history/decisions.jsonl dec-20261110-field-determined-by-innards, dec-20261110-door-open-interior-exterior-feedback, dec-20261111-d4e1903d-l1029, dec-20261111-d4e1903d-l1133",
+        "theory/CURRENT-POSITION.md lines 15, 35 (approved text)",
+        "records/runs/20261111-seal/HANDOFF.md section 3 item 6; AGENDA.md item 13",
+        "tracker #137, #138, #140, #144, #145, #146 (related)",
+        "tracker #148 (this draft)"
+      ],
+      "status": "open",
+      "context_for_lead": "Owner is the lead, not Will: no row is a question for him now (rule 7 files a Will-owned issue only for a question only he can answer). R-14 and R-16 must not be put to him as a choice between laws of change (ledger dec-20261111-law-of-dynamics-is-not-a-pick). The R-16 statements quoted in the register are his: \"we should leave the door open to there being at least some sort of feedback mechanism between interior and exterior dynamics.\" and, since the register was written, \"i think, just broadly speaking, the \"rule\" would be something like a tie in to the conservation of energy: whatever energy the cone doesn't reflect, it absorbs. and absorbed energy is work that then changes the interior structure\" (statements, not rulings). R-6's quoted statement \"the cone surface, as it relates to some concept of agents on the outside, is perhaps the reflection of that projection\" is also a statement. The brief's list omitted R-7; it is open in the register but its remainder is #137's."
+    },
+    {
+      "title": "Retroactive: TC-031 (his activation words and the nine-proofs words added to the carriers), applied 2026-11-09 with no recorded word of his",
+      "body": "Facts. TC-031 ('Carrier catch-up') is applied and on main: commit b296db0, 2026-11-09 19:25:56 -0600, made outside the Claude Code sessions (reportedly by Cursor: WHERE-EVERYTHING-STANDS.md line 141, from the handoff bundle; not verified). It appended, as dated notes, Will's W-082 and W-083 words to CURRENT-POSITION line 110 and SIGNATURE Σ-F18 and as addenda to CL-038 and CL-039, and his W-073 words to nine claim-map notes and CL-207. Old sentences stay; no statement was rewritten; no agent gloss was added. TC-031 line 12 says 'No tracker issue was opened'. No word of Will's authorizing the application has been found: the head's correction of 2026-11-10 (TC-031 line 75) says a read of the Letta transcripts found none, Cursor's records were not read, and 'Whether TC-031 stands as applied is Will's to say.' W-082's own binding said carrying it awaited his word. The ledger lists b296db0 as unaccounted (dec-20261110-unaccounted-branches-and-commits); no row records his word on it.\n\nQuestion for Will (one question, no pick): On 9 November an agent added two sets of dated notes made only of your own words: your 30 October words on what activation means (the passage that ends \"make damn sure it is never forgotten again in this project\", and \"nothing in the theory requires human domain\"), beside the older sentence on activation in the theory text and in the definitions file; and your 29 October words \"Record all nine as proved under their stated assumptions, but not adopted into the theory.\" beside nine proof records. No word of yours asking for those notes has been found. Should they stay?\n\nBookkeeping (lead, after his answer or meanwhile): a dated note on TC-031 line 12 naming this issue; the change-record index row (theory/changes/README.md line 51) names no authorizing word and should say none is recorded.\n\nDone when: his answer is recorded verbatim in the ledger; if he says no, a change record removes the notes; the TC-031 and index notes exist; starscream has reviewed the record.",
+      "owner": "will",
+      "reviewer": "starscream",
+      "labels": [
+        "decision",
+        "theory",
+        "retroactive"
+      ],
+      "priority": "p3",
+      "refs": [
+        "theory/changes/TC-031-carrier-catch-up.md (lines 12, 75)",
+        "theory/changes/README.md line 51",
+        "research/proposals/carrier-catch-up-2026-11-09.md",
+        "git commit b296db0 (on main)",
+        "theory/APPROVALS.jsonl W-082, W-083, W-073",
+        "research/history/decisions.jsonl dec-20261110-unaccounted-branches-and-commits",
+        "research/proposals/standing-2026-11-10/WHERE-EVERYTHING-STANDS.md lines 76, 141, 155",
+        "research/proposals/standing-2026-11-10/readers/R1-contract-and-carriers.md section 4.4",
+        "records/runs/20261110-inventory/B-handoffs-and-standing.md M5 ('Not touched')",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md row 31",
+        "tracker #48 (the commit message cites it for the register re-pin)",
+        "tracker #148 (this draft)"
+      ],
+      "status": "open",
+      "context_for_lead": "Status as the facts show: applied (b296db0, on main), by an agent outside these sessions, on no recorded word of his. The question is a confirmation about his own words already in the text; it proposes no meaning and reads nothing as activation. Priority p3: the notes contain only his words and nothing builds on them; put it after the p1 questions, or fold it into the confirmations issue as a fifth line if the lead prefers one issue."
+    },
+    {
+      "title": "(Do not file.) Retroactive issue for TC-034: already filed as tracker #119",
+      "body": "Already filed. Tracker #119, 'Withdraw \"nothing can be placed inside the cone\" (TC-034, W-089)', was filed retroactively on 2026-11-11 by session 62d1a55c on Will's word \"Do the issues stuff retroactively please\" (ledger dec-20261111-tracker-retroactive), owner lead, reviewer starscream, and closed 2026-11-11 with the move of main ce12dcf to 875adfc on his \"i just want gh to reflect the latest to the extent possible\". Facts it records: TC-034 was applied on 2026-11-10 by the Claude Code session cee128fc (the cylinder-talk session), in the shared checkout, on Will's typed ruling W-089 (\"... it was never supposed to be a binding constraint.\"; ledger dec-20261110-inside-cone-placeholder-withdrawn) and his click 'Live text only' for the scope (ledger dec-20261110-inside-cone-live-text-only); committed in 6dc5ee2, now on main.\n\nWhat is left is bookkeeping, not an issue: TC-034 line 12 still says 'No tracker issue. Nothing committed.'; a dated note should name #119 and 6dc5ee2. RECONCILIATION row 31 (written by me) was wrong to say TC-034 has no issue; only TC-031 lacks one.\n\nDone when: not applicable (not to be filed); the TC-034 line 12 note is done under #148.",
+      "owner": "lead",
+      "reviewer": "starscream",
+      "labels": [
+        "bookkeeping"
+      ],
+      "priority": "p3",
+      "refs": [
+        "records/tracker/export-20261111/issues/i119.json",
+        "theory/changes/TC-034-nothing-inside-the-cone-withdrawn.md line 12",
+        "theory/APPROVALS.jsonl W-089",
+        "research/history/decisions.jsonl dec-20261110-inside-cone-placeholder-withdrawn, dec-20261110-inside-cone-live-text-only, dec-20261111-tracker-retroactive, dec-20261111-gh-reflect-latest",
+        "git commit 6dc5ee2 (on main)",
+        "records/runs/20261111-order-and-watch/RECONCILIATION.md row 31",
+        "tracker #148 (this draft)"
+      ],
+      "status": "not to be filed: already tracker #119 (done)"
+    }
+  ]
+}

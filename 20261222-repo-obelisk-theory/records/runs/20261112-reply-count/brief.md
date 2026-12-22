@@ -1,0 +1,42 @@
+# Brief: the reply's count: heard in full, per unit of surface, or shared out (tracker #185)
+
+Agent-written 2026-11-12 by the Claude Code session `e13cf057`. Owner: alpha-trion. Reviewer: starscream. On Will's typed direction to promote the thought-experiment session's results into formal records (ledger `dec-20261112-promote-2am-results-to-formal-records`); third record of the sequence in `records/runs/20261112-twoam-promotion/MAPPING.md` (tracker #182). Nothing here is adopted; no reply and no way of counting is chosen for the theory.
+
+## Question
+
+A patch receives from many places and sends a share of it back. How does what it sends back reach each of those places? C-057 and C-067 take one answer (each place hears the patch's reply per unit of surface) and find a threshold of gain × share = 2 in a flat slice; C-059 takes the same answer round the axis and finds no threshold as the surface is divided. The thought-experiment session's notes take another (each place counted as one unit, the reply heard in full) and find the round trip growing with the fineness, and a third (the reply shared out among the places that fed the patch) for which the fineness drops out. What does each give, exactly, and what does the third give round the axis?
+
+## Picture
+
+A patch has received ten units from twenty places and sends back six. Heard in full, every one of the twenty places hears "six": twenty times six comes back, and the more places stand behind a patch the more the loop is amplified. Per unit of surface, each place hears six divided by the patch's size. Shared out, the six units are divided among the twenty places in proportion to what each sent in: what comes back in total is exactly what the patch sent back, however many places there are. Under the third the round trip cannot amplify: a pattern goes out, a share σ of it comes back, and the largest factor by which any pattern is returned is σ.
+
+## What has been checked (cheapest test first)
+
+- The thought-experiment session's `mix_check.py` part D and `log_check.py` part I (pinned copies in `records/runs/20261112-twoam-promotion/input/`, rerun by this session, outputs identical): with whole cells and each place one unit, out-and-back between two different patches is 1/4 and from a patch to itself (N + 3)/4, exact at N = 6, 10, 14, so the largest value is (N + 1)/2 and the other N − 1 values are (N + 2)/4; shared out equally the largest value is the share, 0.6000 at N = 6, 12, 24, 48.
+- This session's `records/runs/20261112-twoam-promotion/numerics/conserving.py`, `conserving.log`: reply shared out in proportion to what each place fed, C-057's weights (flat slice) and C-059's (round the axis), splits 0.5, 0.7, 0.2, 6, 12 and 24 cells: largest value 1.000000 in all eighteen cases, where the reply per unit of surface gives 0.50 to 0.65 in a flat slice and 0.8 to 15.4 round the axis.
+- Its hand-off brief (`git show 05d82a34:records/runs/20261112-thought-experiments/HANDOFF.md`, items B1, B2, B4) gives statements and one-line routes; read it, and do not check that branch out or merge it.
+
+## Statements to settle (prove, or disprove and correct)
+
+Setting: places X and cells S finite; a medium K ≥ 0 with every place's shares adding to one (`AnyMedium.Lossless`); positive place weights a (C-057's `coneA` in a flat slice, C-059's `volP` round the axis); the feed of a cell, `AnyMedium.reach K a k` = Σ_x a x · K x k. The round trip between places with patch weight w and share σ is `SurfaceLoop.loopM K w σ x y · a y`.
+
+1. **Shared out: the largest value is the share.** With patch weight 1/feed (every cell's feed positive) and a uniform share σ ≥ 0: the place weights a are a positive pattern that the round trip returns, read from the other side, multiplied by σ (Σ_x a x · T x y = σ · a y). Conclude that σ is the largest value in the sense the switch theorem needs, and that no non-negative pattern is returned more than σ-fold. For a share that varies with the cell, the largest value lies between the smallest and the largest share.
+2. **The switch under a shared-out reply.** For a response in C-044's class with slope γ at zero: a state that is not silence and nowhere negative exists if and only if γ·σ > 1. Use `AnyMedium.switch_any` with surface measure s = feed if it applies (it asks for a non-negative pattern ψ on cells with Σ_l form K a k l · ψ l = μ · s k · ψ k and an area bound; the level pattern ψ = 1 with μ = 1 should serve), or prove it directly. State it for any lossless medium with every cell fed, and then as two corollaries: C-057's lattice with sharp casting at any split strictly between none and all, and C-059's lattice round the axis. The second is the point: under a shared-out reply the cone round the axis has a threshold, the same on every lattice.
+3. **Heard in full, each place one unit.** For sharp casting at an even split with every place weighing one (whole cells): the surface form is ¼ everywhere plus (n + 2)/4 on the diagonal; its largest value is (n + 1)/2, with the level pattern, and every pattern of zero sum is returned (n + 2)/4-fold; (n + 1)/2 equals places ÷ cells. State how this is C-057 item 2 in other units: with C-057's weights (a surface place one half) and patch weight 1/n it is ¼ everywhere plus 1/4 on the diagonal, largest value 1/2 (`ConeSwitch.gram`, `half_spectrum`).
+4. **For any lossless medium, heard in full with unit places:** the largest value is at least places ÷ cells (C-067 item 2 in the unit count). Only if cheap.
+5. **The three side by side.** For sharp casting at an even split in a flat slice, a single statement giving the three thresholds in gain × share: heard in full with unit places, 2/(n + 1); per unit of surface, 2; shared out, 1. Round the axis: per unit of surface no bound as n grows (C-059 item 2, cited); shared out, 1.
+6. **Shared out, with stores** (if within reach). Define the cone as a `WholeSystem.System` in which what a store counts as arriving at a cell is the arrival divided by the cell's feed, and the reply reaches a place in proportion to the place's share of that feed (so that with a uniform share it is item 1's round trip). Prove: a level sending is returned level, at every split and in both ways of weighting places; so the level resting states are those of the one-place, one-patch family with the same constants and the full gain (not half), and the fold is at gain 1 + 2·√(loss/uptake) on every lattice. Compare with C-058 (even split only, half the gain) and C-061 (the fold falling as one over the number of bands under the density count). If the definitions do not fit `System` cleanly, say so and stop at item 5.
+7. Anything false above: say so with the counterexample.
+
+## Rules
+
+- A new module `theory/proofs/lean/Obelisk/ReplyCount.lean`, outside the core build, header "ADDED candidate encoding, adopts nothing", importing `AnyMedium`, `ConeLitState`, `RoundTheAxis`, `ConeSwitch`, `SurfaceLoop`, and for item 6 `ConeWithStores`, `StoresRoundTheAxis`, `WholeSystemRuns`, as needed and changing none. Axiom report `theory/proofs/lean/check/ReplyCountAxioms.lean` in the form of `check/ConeFoldsAxioms.lean`.
+- No line of any comment or docstring may begin with the word `import`.
+- No `sorry`, no new axioms, no `native_decide`; only `propext`, `Classical.choice`, `Quot.sound`. Build with `cd theory/proofs/lean && lake build Obelisk.ReplyCount`. Never run `lake exe cache get` or anything that downloads; never set `OBELISK_FETCH_CACHE`. Another agent is building `LandingKernel` in the same folder and a reviewer may be rebuilding existing modules: build only your own target; on a lock, wait and retry.
+- Do not edit any existing file. Commit nothing. Write only inside `records/runs/20261112-reply-count/`, plus the module and its axiom report. Do not touch anything under `.claude/worktrees/`.
+- No reply and no way of counting is proposed for the theory; this says what each implies. Nothing is read as, or measures, activation; no meaning is proposed for any held item, for the 45° angle, or for A beyond the approved text. No experiments on data: numerics are exact small cases and float checks of the encoding only.
+- Priority if time is short: 1, 2, 3, 5, then 6, 4.
+
+## Deliverable
+
+`records/runs/20261112-reply-count/RESULTS.md`: a picture first; per statement true / corrected / not proved / not done, theorem names, every hypothesis; build receipt (`build.log`, `axioms.log`); what was not done; corrections to this brief. Cite tracker #185. End with one status line.

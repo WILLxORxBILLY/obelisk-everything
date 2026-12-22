@@ -1,0 +1,112 @@
+T2_RoundTrip.lean:157:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.Mρ_eq_B_Bt`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:167:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.Mρ_isHermitian`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:196:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.loopM_eigen_nonneg`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:216:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.loopM_trace_mono`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:268:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.patch_side_entry`:
+  [Fintype S]
+  [DecidableEq X]
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] [DecidableEq X] [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:331:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.Bt_mulVec_eq_zero_iff`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:516:0: warning: automatically included section variable(s) unused in theorem `Obelisk.TheoristCheck.T2.ownDirection_of_sectors`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T2_RoundTrip.lean:572:35: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:755:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:755:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+T2_RoundTrip.lean:758:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:758:39: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:765:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+T2_RoundTrip.lean:768:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:768:66: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:772:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:772:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+T2_RoundTrip.lean:774:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:774:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+T2_RoundTrip.lean:816:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T2_RoundTrip.lean:816:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'Obelisk.TheoristCheck.T2.eigenvalues_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.eigenvalues_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.Mρ_eq_B_Bt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.Mρ_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.Mρ_eigenvalues_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.loopM_eigen_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.Mρ_eigenvalues_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.loopM_trace_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.eigvec_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.place_patch_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.place_patch_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.patch_side_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.Mρ_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.loopM_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.loopM_kills_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.Bt_mulVec_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.loopM_cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.loopM_apply_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.eigen_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.rayleigh_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.block_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.cast_cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.ownDirection_of_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.respects_iff_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.respects_of_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.rank_through_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.K2_uncoupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.shared_drive_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.shared_drive_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.shared_drive_comonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.slope_le_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.lit_local_gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.fitted_drive_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.answer_local_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.g8_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.TheoristCheck.T2.g8_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.loopM_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.loopM_quad_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.loopM_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.top_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.top_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.strict_fails_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.fixed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.SurfaceLoop.forced_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.CastGeometry.cell_strips_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.CastGeometry.strips_meet_only_at_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.RecordSharpenings.loopM_quad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.RecordSharpenings.loopM_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.RecordSharpenings.loopMap_unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.RecordSharpenings.lit_looks_driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WholeSystem.System.fixed_iff_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WholeSystem.System.restsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

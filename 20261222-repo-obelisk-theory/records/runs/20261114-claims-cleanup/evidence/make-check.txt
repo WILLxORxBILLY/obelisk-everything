@@ -1,0 +1,30 @@
+python3 -m unittest discover -s tests -p 'test_*.py'
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 6.700s
+
+OK
+cd package && ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+..............................................................s...s..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 241 tests in 68.970s
+
+OK (skipped=2)
+python3 tools/verify_repository.py
+repository: 2 x broken local link in formal/README.md
+repository: 4 x broken local link in papers/README.md
+repository: 5 x broken local link in research/architecture.md
+repository: 2 x broken local link in research/history/README.md
+repository: 1 x broken local link in research/programme.md
+repository: 3 x broken local link in research/system-spec.md
+repository: 2 x broken local link in research/test-discovery.md
+repository: 9 x broken local link in sources/intake/preservation-20261104.md
+repository: 1 x broken local link in theory/current.md
+repository: 2 x broken local link in theory/decisions.md
+repository: 1 x operating-state validation failed; run python3 tools/operating_state.py check
+repository: 2 x unavailable-target record mismatch or unsafe source
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+repository: failed: 34 errors, 2020 canonical files, 1946 local links, 65 sources, 4 investigations
+make: *** [verify] Error 1

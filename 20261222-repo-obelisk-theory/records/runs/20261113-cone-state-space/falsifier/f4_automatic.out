@@ -1,0 +1,99 @@
+tracker #203 falsifier: f4_automatic.py (agent-written 2026-11-13, adopts nothing)
+A. records' discrete step from exact folded products
+  n=3 tau=      3/16: identity exact True; H before 0, after one step 2.9341e-06; 1/2 tau^4 (sum delta^2/m')^2 = 2.9314e-06; ratio 1.000924
+  n=3 tau=     3/160: identity exact True; H before 0, after one step 3.2586e-10; 1/2 tau^4 (sum delta^2/m')^2 = 3.2586e-10; ratio 1.000014
+  n=3 tau=    3/1600: identity exact True; H before 0, after one step 3.2978e-14; 1/2 tau^4 (sum delta^2/m')^2 = 3.2978e-14; ratio 1.000000
+  n=3 tau=   3/16000: identity exact True; H before 0, after one step 3.3018e-18; 1/2 tau^4 (sum delta^2/m')^2 = 3.3018e-18; ratio 1.000000
+  n=4 tau=       2/9: identity exact True; H before 0, after one step 1.5748e-02; 1/2 tau^4 (sum delta^2/m')^2 = 1.5003e-02; ratio 1.049677
+  n=4 tau=      1/45: identity exact True; H before 0, after one step 1.5376e-06; 1/2 tau^4 (sum delta^2/m')^2 = 1.5370e-06; ratio 1.000365
+  n=4 tau=     1/450: identity exact True; H before 0, after one step 1.6433e-10; 1/2 tau^4 (sum delta^2/m')^2 = 1.6433e-10; ratio 1.000006
+  n=4 tau=    1/4500: identity exact True; H before 0, after one step 1.6558e-14; 1/2 tau^4 (sum delta^2/m')^2 = 1.6558e-14; ratio 1.000000
+  n=5 tau=      1/18: identity exact True; H before 0, after one step 1.3951e-02; 1/2 tau^4 (sum delta^2/m')^2 = 1.3744e-02; ratio 1.015009
+  n=5 tau=     1/180: identity exact True; H before 0, after one step 2.5781e-06; 1/2 tau^4 (sum delta^2/m')^2 = 2.5726e-06; ratio 1.002116
+  n=5 tau=    1/1800: identity exact True; H before 0, after one step 3.0091e-10; 1/2 tau^4 (sum delta^2/m')^2 = 3.0090e-10; ratio 1.000030
+  n=5 tau=   1/18000: identity exact True; H before 0, after one step 3.0616e-14; 1/2 tau^4 (sum delta^2/m')^2 = 3.0616e-14; ratio 1.000000
+  n=6 tau=       1/8: identity exact True; H before 0, after one step 4.7389e-04; 1/2 tau^4 (sum delta^2/m')^2 = 4.4902e-04; ratio 1.055394
+  n=6 tau=      1/80: identity exact True; H before 0, after one step 2.6324e-08; 1/2 tau^4 (sum delta^2/m')^2 = 2.6319e-08; ratio 1.000174
+  n=6 tau=     1/800: identity exact True; H before 0, after one step 2.5284e-12; 1/2 tau^4 (sum delta^2/m')^2 = 2.5284e-12; ratio 1.000002
+  n=6 tau=    1/8000: identity exact True; H before 0, after one step 2.5186e-16; 1/2 tau^4 (sum delta^2/m')^2 = 2.5186e-16; ratio 1.000000
+  n=7 tau=      1/11: identity exact True; H before 0, after one step 6.6102e-03; 1/2 tau^4 (sum delta^2/m')^2 = 6.5691e-03; ratio 1.006251
+  n=7 tau=     1/110: identity exact True; H before 0, after one step 9.4505e-07; 1/2 tau^4 (sum delta^2/m')^2 = 9.4435e-07; ratio 1.000740
+  n=7 tau=    1/1100: identity exact True; H before 0, after one step 1.0354e-10; 1/2 tau^4 (sum delta^2/m')^2 = 1.0354e-10; ratio 1.000010
+  n=7 tau=   1/11000: identity exact True; H before 0, after one step 1.0459e-14; 1/2 tau^4 (sum delta^2/m')^2 = 1.0459e-14; ratio 1.000000
+
+B. the records' step on the square is a mixture of two product channels
+  n=2 tau=5/2: I + tau(G(+)G) == 1/2(K(x)I) + 1/2(I(x)K) exactly: True; == the records' square step matrix: True
+  n=3 tau=1/3: I + tau(G(+)G) == 1/2(K(x)I) + 1/2(I(x)K) exactly: True; == the records' square step matrix: True
+  n=4 tau=2/3: I + tau(G(+)G) == 1/2(K(x)I) + 1/2(I(x)K) exactly: True; == the records' square step matrix: True
+  n=5 tau=2/5: I + tau(G(+)G) == 1/2(K(x)I) + 1/2(I(x)K) exactly: True; == the records' square step matrix: True
+
+C. the product step (not the records' law) on starts where the records' step raised H
+  n=3 near folded product        tau=0.1/out: largest rise, records' step +1.104e-06; product step -2.132e-17  (product step nonnegative: True)
+  n=3 near folded product        tau=0.5/out: largest rise, records' step +3.031e-04; product step +3.747e-32  (product step nonnegative: True)
+  n=3 near folded product        tau=1.0/out: largest rise, records' step +7.240e-03; product step +4.727e-32  (product step nonnegative: True)
+  n=3 point mass below surface   tau=0.1/out: largest rise, records' step -1.581e-06; product step -1.611e-06  (product step nonnegative: True)
+  n=3 point mass below surface   tau=0.5/out: largest rise, records' step -1.924e-25; product step -3.025e-25  (product step nonnegative: True)
+  n=3 point mass below surface   tau=1.0/out: largest rise, records' step +5.507e-32; product step +4.258e-32  (product step nonnegative: True)
+  n=4 near folded product        tau=0.1/out: largest rise, records' step +2.001e-07; product step -1.435e-14  (product step nonnegative: True)
+  n=4 near folded product        tau=0.5/out: largest rise, records' step +6.496e-05; product step -8.452e-26  (product step nonnegative: True)
+  n=4 near folded product        tau=1.0/out: largest rise, records' step +1.225e-03; product step +4.603e-32  (product step nonnegative: True)
+  n=4 point mass below surface   tau=0.1/out: largest rise, records' step +5.960e-05; product step -5.867e-05  (product step nonnegative: True)
+  n=4 point mass below surface   tau=0.5/out: largest rise, records' step +3.236e-03; product step -3.788e-16  (product step nonnegative: True)
+  n=4 point mass below surface   tau=1.0/out: largest rise, records' step +1.410e-02; product step -2.204e-31  (product step nonnegative: True)
+  n=5 near folded product        tau=0.1/out: largest rise, records' step +1.917e-06; product step -4.084e-12  (product step nonnegative: True)
+  n=5 near folded product        tau=0.5/out: largest rise, records' step +2.751e-04; product step -5.221e-18  (product step nonnegative: True)
+  n=5 near folded product        tau=1.0/out: largest rise, records' step +3.520e-03; product step -5.330e-26  (product step nonnegative: True)
+  n=5 point mass below surface   tau=0.1/out: largest rise, records' step +2.281e-04; product step -7.763e-05  (product step nonnegative: True)
+  n=5 point mass below surface   tau=0.5/out: largest rise, records' step +8.415e-03; product step -4.279e-10  (product step nonnegative: True)
+  n=5 point mass below surface   tau=1.0/out: largest rise, records' step +3.848e-02; product step -4.375e-18  (product step nonnegative: True)
+  n=6 near folded product        tau=0.1/out: largest rise, records' step +1.299e-07; product step -1.931e-11  (product step nonnegative: True)
+  n=6 near folded product        tau=0.5/out: largest rise, records' step +3.451e-05; product step -1.803e-15  (product step nonnegative: True)
+  n=6 near folded product        tau=1.0/out: largest rise, records' step +4.863e-04; product step -2.955e-22  (product step nonnegative: True)
+  n=6 point mass below surface   tau=0.1/out: largest rise, records' step +1.303e-04; product step -4.193e-05  (product step nonnegative: True)
+  n=6 point mass below surface   tau=0.5/out: largest rise, records' step +6.019e-03; product step -5.944e-08  (product step nonnegative: True)
+  n=6 point mass below surface   tau=1.0/out: largest rise, records' step +2.672e-02; product step -1.065e-14  (product step nonnegative: True)
+  n=7 near folded product        tau=0.1/out: largest rise, records' step +5.202e-07; product step -5.898e-12  (product step nonnegative: True)
+  n=7 near folded product        tau=0.5/out: largest rise, records' step +8.299e-05; product step -5.252e-19  (product step nonnegative: True)
+  n=7 near folded product        tau=1.0/out: largest rise, records' step +1.365e-03; product step -7.490e-29  (product step nonnegative: True)
+  n=7 point mass below surface   tau=0.1/out: largest rise, records' step +1.374e-04; product step -2.519e-05  (product step nonnegative: True)
+  n=7 point mass below surface   tau=0.5/out: largest rise, records' step +6.697e-03; product step -1.116e-10  (product step nonnegative: True)
+  n=7 point mass below surface   tau=1.0/out: largest rise, records' step +3.048e-02; product step -1.604e-20  (product step nonnegative: True)
+
+D. data processing for two independent walkers with arbitrary generators
+  240 runs (n = 2..7, dense random generators, same or different on the two coordinates): largest rise of H +8.396e-32 (tolerance 1e-12)
+
+E. a negative rate (item 5's 'any real rates')
+  n=3, p[0] = -1/5: of 20 positive starts, 20 left positivity within t = 5; 20 had a rise of H above tolerance before that (largest +5.990e-03)
+  n=4, p[0] = -1/5: of 20 positive starts, 20 left positivity within t = 5; 19 had a rise of H above tolerance before that (largest +3.567e-03)
+  n=5, p[0] = -1/5: of 20 positive starts, 20 left positivity within t = 5; 20 had a rise of H above tolerance before that (largest +3.571e-03)
+  n=6, p[0] = -1/5: of 20 positive starts, 20 left positivity within t = 5; 20 had a rise of H above tolerance before that (largest +2.283e-03)
+
+F. the two zero sets, and how T1's H relates to out-and-back
+  n=2: uniform pattern D_OB = 0.000e+00, H_unf = 5.6633e-02; folded product H_unf = 0.000e+00, D_OB = 0.0000e+00
+  n=3: uniform pattern D_OB = 0.000e+00, H_unf = 5.8892e-02; folded product H_unf = 0.000e+00, D_OB = 1.2982e-03
+  n=4: uniform pattern D_OB = 0.000e+00, H_unf = 5.4115e-02; folded product H_unf = 0.000e+00, D_OB = 1.4598e-02
+  n=5: uniform pattern D_OB = 0.000e+00, H_unf = 4.8728e-02; folded product H_unf = 0.000e+00, D_OB = 1.5653e-02
+  n=6: uniform pattern D_OB = 0.000e+00, H_unf = 4.3891e-02; folded product H_unf = 0.000e+00, D_OB = 1.5419e-02
+  n=7: uniform pattern D_OB = 0.000e+00, H_unf = 3.9755e-02; folded product H_unf = 0.000e+00, D_OB = 1.7712e-02
+  Pythagorean check H_unf(v) = KL(v||v*) + KL(v*||folded product of v*'s marginal), 25 random v: largest relative difference 8.85e-16
+
+G. the late ratio is 4 only for generic starts
+  rate one, n=3, generic              : fitted late rate/lam1 3.9998; mode prediction 4.0000 (1, 1); 4 lam2/lam1 = 12.0000
+  rate one, n=3, reflection-symmetric : fitted late rate/lam1 12.0008; mode prediction 12.0000 (2, 2); 4 lam2/lam1 = 12.0000
+  rate one, n=4, generic              : fitted late rate/lam1 4.0000; mode prediction 4.0000 (1, 1); 4 lam2/lam1 = 13.6569
+  rate one, n=4, reflection-symmetric : fitted late rate/lam1 13.6573; mode prediction 13.6569 (2, 2); 4 lam2/lam1 = 13.6569
+  rate one, n=5, generic              : fitted late rate/lam1 4.0000; mode prediction 4.0000 (1, 1); 4 lam2/lam1 = 14.4721
+  rate one, n=5, reflection-symmetric : fitted late rate/lam1 14.4715; mode prediction 14.4721 (2, 2); 4 lam2/lam1 = 14.4721
+  rate one, n=6, generic              : fitted late rate/lam1 3.9999; mode prediction 4.0000 (1, 1); 4 lam2/lam1 = 14.9282
+  rate one, n=6, reflection-symmetric : fitted late rate/lam1 14.9291; mode prediction 14.9282 (2, 2); 4 lam2/lam1 = 14.9282
+  n=4, start with d_11 = -2.4e-17 (float), d_12 = 1.89e-02: fitted rate/lam1 over H0*[1e-12, 1e-4] 8.2342; 2(lam1+lam2)/lam1 = 8.2146; 4 = generic
+  n=5, start with d_11 = -1.3e-17 (float), d_12 = 9.77e-03: fitted rate/lam1 over H0*[1e-12, 1e-4] 7.5786; 2(lam1+lam2)/lam1 = 7.5843; 4 = generic
+  n=6, start with d_11 = 2.2e-18 (float), d_12 = 1.08e-03: fitted rate/lam1 over H0*[1e-12, 1e-4] 6.6760; 2(lam1+lam2)/lam1 = 6.6718; 4 = generic
+
+H. discrete step: exact mode formula for the dependence against simulation
+  n=3 tau=0.1/out: largest relative difference, simulated dependence vs exact mode formula over 200 steps (while the dependence is above 1e-8 of its start): 1.96e-11
+  n=3 tau=1.0/out: largest relative difference, simulated dependence vs exact mode formula over 200 steps (while the dependence is above 1e-8 of its start): 3.60e-08
+  n=5 tau=0.1/out: largest relative difference, simulated dependence vs exact mode formula over 200 steps (while the dependence is above 1e-8 of its start): 1.03e-12
+  n=5 tau=1.0/out: largest relative difference, simulated dependence vs exact mode formula over 200 steps (while the dependence is above 1e-8 of its start): 2.42e-08
+  n=7 tau=0.1/out: largest relative difference, simulated dependence vs exact mode formula over 200 steps (while the dependence is above 1e-8 of its start): 9.05e-14
+  n=7 tau=1.0/out: largest relative difference, simulated dependence vs exact mode formula over 200 steps (while the dependence is above 1e-8 of its start): 7.09e-12

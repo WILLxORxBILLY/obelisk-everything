@@ -1,0 +1,9 @@
+grid N=100
+D | k | Lambda | beta | local quench h_q (Bessel slice) | (surface-to-volume) | reached height | burned volume fraction
+
+control: release switched off above the local quench height h_q (Bessel). If the reach is unchanged,
+the top was reached by heat carried up from the burned wide end, not by a burn running there.
+D=0.01 beta=0.0707: h_q=0.762  reach with release everywhere 0.990  reach with no release above h_q 0.880
+D=0.01 beta=0.6: h_q=0.672  reach with release everywhere 0.830  reach with no release above h_q 0.750
+D=0.1 beta=0.0707: h_q=0.634  reach with release everywhere 0.990  reach with no release above h_q 0.990
+D=0.1 beta=0.3: h_q=0.169  reach with release everywhere 0.920  reach with no release above h_q 0.250

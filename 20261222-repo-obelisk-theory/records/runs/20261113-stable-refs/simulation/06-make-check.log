@@ -1,0 +1,22 @@
+$ make check
+python3 -m unittest discover -s tests -p 'test_*.py'
+cd package && ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+python3 tools/verify_repository.py
+repository: passed: 0 errors, 1747 canonical files, 1906 local links, 65 sources, 4 investigations
+python3 tools/operating_state.py check
+operating-state: check passed (structural checks only)
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 8.873s
+
+OK
+..............................................................s...s..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 241 tests in 38.049s
+
+OK (skipped=2)
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+
+exit 0

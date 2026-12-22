@@ -1,0 +1,64 @@
+# Run folders preserved from an uncommitted working copy (tracker #161, #162, #163, #211)
+
+Agent-written 2026-11-13 by the head session `b7231f99`, on Will's typed direction to fix and reconcile what needs no new ruling (ledger `dec-20261113-fix-everything-now`).
+
+The four folders below existed only as uncommitted files in the working copy `.claude/worktrees/activation-l2-answer-0de6a4` (the nested session 'activation-l2-answer', tracker #141), on no branch, last modified 2026-11-11. They are copied here byte for byte so they are not lost; nothing in them is edited, adopted or rechecked by this copy. That session's fifth folder, `20261111-activation-l2-answer` (the answer for tracker #141), is not copied: Will said that branch stays unmerged, and it waits on his word.
+
+```text
+ce11b49c3de2460e80864b14bfdfb63462913baef19e16361e0a8842d1f7337e  20261111-placement-methods/FINDINGS.md
+8b3ea204c93b2e119425698b0a00bab47ab7a6a8e7bc1e02e01d6864d2f6264b  20261111-placement-methods/brief.md
+62bdcc59418064e019f0a2a19bcfe256f5747ba630d9f73c3b82c10b8c15ae67  20261111-placement-methods/em_search.py
+61d7c55d674194635e95cf01c02dafbe6f6534c79a3ea3e8d2deea6c0bdd193f  20261111-placement-methods/review.md
+0504170c94ddaddbc78eb24d7b84d62f08ed5f49948186bad0a6f86130e475c9  20261111-placement-methods/sweep-geometry.md
+42580273585eb50b43d11517fe3aae271ee70edadf1a8a52da1cd05fa3dd3286  20261111-placement-methods/sweep-spectral.md
+414f5068aacfce3646784684e718d10e3e5db24331ac22b9d943703164ea38d1  20261111-structure-methods/FINDINGS.md
+2a1796cf7b12e88a5304ce1ea3a98c683a1153e87fc8c7494e2d060843616494  20261111-structure-methods/QUEUE.md
+115b6ffb930ed95610a39ed0a4caf536a72f2b46c2add1b681ae7506b1f661bd  20261111-structure-methods/arxiv_gate.py
+066cda6f3be2afdbca93b8962c9a013804f088e97b4909d9b499f13e78674168  20261111-structure-methods/brief.md
+5416e5bc4865e5c9cdd43c79231bed616c5977b5480a282cfc9433c72ef68feb  20261111-structure-methods/review-A.md
+71ffb7525f37f995e444d8b1b0730e52cc2b0c99d6721fa93b85e19378df1c6b  20261111-structure-methods/review-B.md
+98af48dbaae0705864bca42bb1fd5f009ed95d72f9163708362c2bc70dba8b18  20261111-structure-methods/sweep-1-hidden-state-and-sequences.md
+6cd7dfa207e417122dbdd878b962bbfd5a42ef6dd2b8211bad8f6e255ac8608a  20261111-structure-methods/sweep-2-kernels-and-regularisation.md
+8f916db5807de42504187af4660409057008f2d3177c652f41274effa084c420  20261111-structure-methods/sweep-3-relaxation-and-transport.md
+1cf1447e8e83bc6fc6c95905ac861921fb61190331ee80f7afd330aebaf8bd4c  20261111-structure-methods/sweep-4-order-without-a-clock.md
+f64e0213ad473bf44f42fce46abb58e6903f0db41963d92a9795a53f3c44d0ac  20261111-structure-methods/sweep-5-multiway-and-topology.md
+07bd3ad7e878d077fa75c7a8fdb58df69c8300d0d0f43e60814545631707e7d1  20261111-structure-methods/sweep-6-loops-curvature-coupling.md
+01be5d2be90d6945d82871166f03e30fd4bfec1006a8dc498678afdf0a079fb0  20261111-structure-methods/sweep-7-valleys-scales-critical-points.md
+caa462d9a883b02792c4a942f54c706a05f9a9e977bedac9eea828cc3c83e089  20261111-structure-methods/sweep-8-self-excitation-and-cross-influence.md
+da8e451ce477908f06ef485d8e221e41c7ea934b70ff73777f2127ca3dd0270d  20261111-surface-questions/FINDINGS.md
+5b349f4ca344aba9cb8c88a5b7a45e5ff066d12a68a8b22996a3e29d5172dddb  20261111-surface-questions/RESULTS.md
+a8d5b1d5aa0227468b0e59df3c2da163f88c0308c043b1a65d768f3c3ee00f02  20261111-surface-questions/brief.md
+a30c7c7e691c24985dd4d31a5c50c95afed713eade05d2c689000d811026242b  20261111-surface-questions/coupled_example.out
+7335c0c5cabfe9c8ea8eb683d3cba581aae05127b3525c6fd4b62cd66107ba35  20261111-surface-questions/coupled_example.py
+6dd856a0a0b68e914eda8623f9ef78c62065a62c6609c2fae63f4057cf07e077  20261111-surface-questions/interactions.md
+a8152ca6ebdf142f822999de5d15107831b1535fbec2add7f5faccea0a7d0c85  20261111-surface-questions/review.md
+8a2650d10627dd7d97b938aad942ca8ca6595fcfe63aa509c7c6b7ad2a675f26  20261111-surface-questions/sweep-medium.md
+a9f6d51354cbfaf12a7d7728eea0ecf73ab1b1c8327f8b68b6190706181ec8d1  20261111-surface-questions/sweep-memory.md
+d115d3661d57fa739d9798c68b93310b598d7225565bd47c8bfc37b1a080e5c2  20261111-surface-questions/sweep-patch.md
+27f058d2c0ebcef6f0e23f705d6ef8033b62fdc69abd874984cd1b54eff16bd0  20261111-surface-questions/sweep-prior-art.md
+e4ae26640f52437ac6b5940354439dec0ace43211ea051a808e7dbe4e1912e5f  20261111-theorist-check/RESULTS.md
+18c888577f508e8a76ddf197744064bbd1e3e2355e1b6857f41d3f6fe4c558bc  20261111-theorist-check/T1-the-loops-switch.md
+5a80037aabeba24962ba0dc28ee82fc6f96e6b6697448b2e195c0573557ee306  20261111-theorist-check/T2-the-round-trips-structure.md
+990893d136c7a4a5fabd05ba5361144db38c657483fd097ddddbc0a23f7c5988  20261111-theorist-check/T3-store-memory-medium.md
+a5030c58d529b6e7ab73ac418a170976120a497559d14b3c152601808f8cc9fa  20261111-theorist-check/T4-balanced-laws-and-loops.md
+eacc129f2ddf7ca82a5934c01279df907247960f63ad9bccce16e4bae294cb80  20261111-theorist-check/T5-waves-inside-cone.md
+b545c40ab91841cb0a867dc120181187c85828bf4b799fbe4805dd416050b337  20261111-theorist-check/brief.md
+4ac89cf3c96a1eb17c653ccc3b69073cbe798269d87c7ad2b65e329fb1395d58  20261111-theorist-check/lean/Smoke.lean
+7315269426665907579fa7fe3e29442941f14f4dc4951827029eca57f46a8370  20261111-theorist-check/lean/T1_LoopSwitch.lean
+25f76c1b8fdcef6ff2d9018f90eef11803a68f1c84355c63f3542ecd1f5f5670  20261111-theorist-check/lean/T2_RoundTrip.build.log
+898956f0b199d150cb3188fcee6553e379e7c630617f5380b5248a9bc3c56e78  20261111-theorist-check/lean/T2_RoundTrip.lean
+360206607a9b95380d317ef37b78123e35ee23ce1a5be4e53be8de2a34c160c9  20261111-theorist-check/lean/T3_StoreMemoryMedium.lean
+34bf24c778c0c353690a39d08cda09412115f367d0ce083b7e46e1502d8828d2  20261111-theorist-check/lean/T4_BalancedLoops.lean
+684250f4e0762bf6574f8278123446b542a044235eb72950e43da6ae4bcfc148  20261111-theorist-check/lean/T5_WavesInsideCone.lean
+b94578f50ff22fa10e28b5d857391f047b95b1823411ffe778ae584281516cd4  20261111-theorist-check/lean/T5_WavesInsideCone.log
+a669718413e98b944214d068de739c1aff819ba5191a6da0fc4214b4d8f3aea3  20261111-theorist-check/leancheck.sh
+6e1c1bd6f8db630f181947b913b1c9bd476a2366df82ae0e87643bbfd9584519  20261111-theorist-check/review-1.md
+feb3aaa1aa14ee6996d51987a1734727a12d3a8e33bb686e9a3a4479fe4d7f1a  20261111-theorist-check/review-2.md
+3c058b72293c506a62eac68751dc7277afff21c5873b764d712f7af84c273e40  20261111-theorist-check/t1_checks.py
+346f7875718730825ba6d9e7ea96a7c7abc18b464d4923ee533dbae23f1372c2  20261111-theorist-check/t2_checks.out
+647e3ca304799d2716e96ddfd97310937b600cd97f56484de093b82fa9e57da6  20261111-theorist-check/t2_checks.py
+1c838cfab74df50bcb0c4c1ed11344839bae97f529278bcd8fb9218126d36688  20261111-theorist-check/t3_checks.py
+f2bc7b16b3e68a8df56f0dbae7b444607175f715d741fcd97763ff9bf338de4a  20261111-theorist-check/t4_axioms.log
+23936e63b2e146340cb097aff6ca9684f07e10040a9b857398d4e83c68cfa72a  20261111-theorist-check/t4_checks.py
+4296f10e31010d45e7f34122dde08219470622c147c3864cde6a8fb0c90b5072  20261111-theorist-check/t5_checks.py
+```

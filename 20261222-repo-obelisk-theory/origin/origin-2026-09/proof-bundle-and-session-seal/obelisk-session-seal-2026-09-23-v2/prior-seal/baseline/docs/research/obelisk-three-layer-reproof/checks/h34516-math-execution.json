@@ -1,0 +1,481 @@
+{
+  "reviewer": "/root/manuscript_math_review",
+  "status": "PASS_INDEPENDENT_CURRENT_MATHEMATICAL_SCOPE",
+  "telemetry": {
+    "started_utc": "2026-09-21T16:49:22.656651+00:00",
+    "target_seconds": 1200,
+    "diagnostic_cutoff_seconds": 900,
+    "scope": "Independent adversarial review of H34516 actual L3 admissibility and ideal/scaffold correction; final-hash review pending freeze",
+    "note": "Actual elapsed includes author revision and final freeze waits; target/cutoff were diagnostic planning, not renewed mission cap; no token count asserted.",
+    "first_pass_completed_utc": "2026-09-21T16:58:55.455261+00:00",
+    "first_pass_status": "PASS_DRAFT_AFTER_PRECISION_CORRECTIONS_FINAL_INTEGRATION_PENDING",
+    "finished_utc": "2026-09-21T17:06:36.373951+00:00",
+    "elapsed_wall_seconds": 1033.717342
+  },
+  "final_inputs": {
+    "started_unix": 1790010331.7410638,
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "/tmp/obelisk425-h34516-adversarial/check_final.py"
+    ],
+    "scope": "Independent current primary/spec/obligation/render and executable checks; not full archive verification",
+    "sources": {
+      "dialogue_rows": 288,
+      "source_commitments": 108
+    },
+    "obligations": {
+      "historical": 24,
+      "excluded_with_reason": 10,
+      "counterexample": 7,
+      "empirical_hypothesis": 21,
+      "conditional_theorem": 22,
+      "definition": 59,
+      "research_scope": 4,
+      "unresolved_mathematical_hypothesis": 3,
+      "application_parameter": 3,
+      "authorial_interpretation": 1
+    },
+    "mutations": {
+      "remove_L1": "rejected: missing or substituted core variable",
+      "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+      "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+      "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted",
+      "restore_unidentified_T3": "rejected: L3 law/readout conflated",
+      "permit_persistent_L3_zero": "rejected: L3 law/readout conflated",
+      "require_all_zeros_isolated": "rejected: L3 law/readout conflated",
+      "substitute_window_mean_for_L3": "rejected: L3 law/readout conflated",
+      "confuse_ideal_with_cone": "rejected: auxiliary semantics substituted",
+      "confuse_representation_with_cone": "rejected: auxiliary semantics substituted"
+    },
+    "render": {
+      "status": "PASS_RENDER_SOURCE_AGREEMENT",
+      "chapters": [
+        "MODEL.md",
+        "PROOF.md",
+        "proofs/general.md",
+        "proofs/temporal.md",
+        "proofs/axiom-allowance.md",
+        "proofs/joined.md",
+        "proofs/coupling.md"
+      ],
+      "anchors": 196,
+      "internal_links": 88,
+      "html_bytes": 377552,
+      "sha256": "4458879ba893cf407a686578524858135f996c1b07d352ebb37ea4fb473171a0",
+      "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+    },
+    "runs": [
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/test_model.py"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "test_all_receptor_bridge_zero_obstruction (__main__.ThreeLayerChecks.test_all_receptor_bridge_zero_obstruction) ... ok\ntest_exact_chain_bounds_and_signs (__main__.ThreeLayerChecks.test_exact_chain_bounds_and_signs) ... ok\ntest_joint_and_network_information (__main__.ThreeLayerChecks.test_joint_and_network_information) ... ok\ntest_mean_loses_distribution (__main__.ThreeLayerChecks.test_mean_loses_distribution) ... ok\ntest_missing_is_not_zero (__main__.ThreeLayerChecks.test_missing_is_not_zero) ... ok\ntest_nonrejection_not_entailment_or_joint (__main__.ThreeLayerChecks.test_nonrejection_not_entailment_or_joint) ... ok\ntest_normalized_gap_is_auxiliary_bridge (__main__.ThreeLayerChecks.test_normalized_gap_is_auxiliary_bridge) ... ok\ntest_scalar_family_is_not_one_selected_mean (__main__.ThreeLayerChecks.test_scalar_family_is_not_one_selected_mean) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n",
+        "elapsed_seconds": 0.02935194969177246
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/coupling.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"passed\",\n  \"scope\": \"exact constructed examples; universal claims require accompanying written proofs\",\n  \"instruments\": {\n    \"L2\": \"witness-only weighted mean\",\n    \"L3\": \"r/(1+abs(r)), declared rate unit\"\n  },\n  \"simultaneous_witnesses\": [\n    {\n      \"name\": \"high-adoption growth\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"-1/4\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"1/5\",\n      \"V\": \"3/20\"\n    },\n    {\n      \"name\": \"high-adoption decay\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-3/20\"\n    },\n    {\n      \"name\": \"moderate adoption equal geometric decay\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"1/2\",\n          \"3/4\",\n          \"1/4\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"1/2\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-1/10\"\n    },\n    {\n      \"name\": \"low adoption faster decay\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"1/4\",\n          \"1/2\",\n          \"0\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/2\",\n      \"L2_witness_mean\": \"1/4\",\n      \"L3_witness_normalization\": \"-1/3\",\n      \"V\": \"-1/12\"\n    },\n    {\n      \"name\": \"inoperative theoretical A\",\n      \"state\": \"Inoperative\",\n      \"A\": \"fixed-A\",\n      \"L1\": 0,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"0\",\n          \"0\",\n          \"0\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      }\n    }\n  ],\n  \"fixed_cone_samples\": [\n    {\n      \"q\": \"3/4\",\n      \"normalized_volume_gap\": \"279/64\"\n    },\n    {\n      \"q\": \"1\",\n      \"normalized_volume_gap\": \"7\"\n    },\n    {\n      \"q\": \"5/4\",\n      \"normalized_volume_gap\": \"665/64\"\n    }\n  ],\n  \"stationary_scalar\": [\n    {\n      \"name\": \"stationary scalar / changing state\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"1/2\",\n          \"3/4\",\n          \"1/4\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"1/2\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-1/10\"\n    },\n    {\n      \"name\": \"stationary scalar / changing state\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"5/8\",\n          \"5/8\",\n          \"1/4\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"5/4\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"1/2\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-1/10\"\n    }\n  ],\n  \"no_new_signal_countermodels\": [\n    {\n      \"new_signals\": 0,\n      \"q_start\": \"1\",\n      \"q_end\": \"3/4\",\n      \"q_dot\": \"-1/4\"\n    },\n    {\n      \"new_signals\": 0,\n      \"q_start\": \"1\",\n      \"q_end\": \"5/4\",\n      \"q_dot\": \"1/4\"\n    },\n    {\n      \"new_signals\": 0,\n      \"q_start\": \"1\",\n      \"q_end\": \"1\",\n      \"q_dot\": \"0\"\n    }\n  ],\n  \"isolated_zero\": [\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"5/4\",\n      \"q_dot\": \"-1\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"17/16\",\n      \"q_dot\": \"-1/2\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"1/3\",\n      \"V\": \"1/4\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"0\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"17/16\",\n      \"q_dot\": \"1/2\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"-1/3\",\n      \"V\": \"-1/4\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"5/4\",\n      \"q_dot\": \"1\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"-1/2\",\n      \"V\": \"-3/8\"\n    }\n  ],\n  \"limiting_gap_examples\": [\n    {\n      \"t\": \"0\",\n      \"positive_limit_q\": \"2\",\n      \"zero_limit_q\": \"1\",\n      \"L3\": \"1/2\"\n    },\n    {\n      \"t\": \"1\",\n      \"positive_limit_q\": \"3/2\",\n      \"zero_limit_q\": \"1/2\",\n      \"L3\": \"1/5\"\n    },\n    {\n      \"t\": \"3\",\n      \"positive_limit_q\": \"5/4\",\n      \"zero_limit_q\": \"1/4\",\n      \"L3\": \"1/17\"\n    },\n    {\n      \"t\": \"9\",\n      \"positive_limit_q\": \"11/10\",\n      \"zero_limit_q\": \"1/10\",\n      \"L3\": \"1/101\"\n    }\n  ],\n  \"association_countermodel\": {\n    \"first\": \"7/16\",\n    \"second\": \"13/16\"\n  },\n  \"coupling\": {\n    \"low_rate\": \"59/192\",\n    \"high_rate\": \"17/32\",\n    \"slope\": \"43/48\",\n    \"exhausted_low_rate\": \"1/2\",\n    \"exhausted_high_rate\": \"5/8\"\n  },\n  \"diverging_density_finite_arrival_diagnostic\": [\n    {\n      \"t\": \"0\",\n      \"q\": \"1\"\n    },\n    {\n      \"t\": \"1\",\n      \"q\": \"1/4\"\n    },\n    {\n      \"t\": \"2\",\n      \"q\": \"0\"\n    }\n  ]\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.019389867782592773
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/joined.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_CONSTRUCTED_EXAMPLES\",\n  \"worlds\": 12,\n  \"cases\": 24,\n  \"examples\": [\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    }\n  ],\n  \"scope\": \"Finite diagnostics; full cells, boundary, metric and work proofs are written J1-J8; central joins also Lean.\"\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.01695990562438965
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/general_cases.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_FINITE_DIAGNOSTICS\",\n  \"scope\": \"B sizes 0 through 4; finite checks are not universal proof\",\n  \"admissible_families\": 194,\n  \"families_by_belief_count\": {\n    \"0\": 1,\n    \"1\": 2,\n    \"2\": 5,\n    \"3\": 19,\n    \"4\": 167\n  },\n  \"package_intersection_cases\": 2849,\n  \"positive_negative_contact_cases\": 44057,\n  \"transition_observation_cases\": 270\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09822487831115723
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"scope\": \"Exact declared piecewise-affine functions and rational algebra; universal proofs are written T1-T6.\",\n  \"profiles\": {\n    \"isolated_zero\": true,\n    \"positive_nonzero\": true,\n    \"negative_nonzero\": true,\n    \"persistent_zero\": false,\n    \"initial_zero_plateau\": false,\n    \"zero_endpoints_only\": true\n  },\n  \"cancelling_nonzero_channels_rejected\": true,\n  \"zero_window_integral_without_zero_interval\": true,\n  \"operative_median_zero_with_independent_nonzero_l3\": true,\n  \"varying_adoption_primitive\": [\n    \"0\",\n    \"0\",\n    \"1/4\",\n    \"1/12\"\n  ],\n  \"old_general_steps_under_explicit_sample_hold_assumption\": {\n    \"numeric_admitted\": 72,\n    \"numeric_excluded\": 108,\n    \"inverse_unsigned\": 90\n  },\n  \"arbitrary_function_sampling_claim\": false\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.017477035522460938
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/tmp/obelisk425-h34516-adversarial/independent_temporal_checks.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"counts\": {\n    \"interpolated_lists\": 775,\n    \"original_plateau_lists\": 75,\n    \"endpoint_log_ratio_cases\": 40,\n    \"zero_mean_witnesses\": 8\n  },\n  \"elapsed_seconds\": 0.004969583009369671,\n  \"scope\": \"Finite piecewise-affine class checked exactly through endpoint coefficients; no certification of arbitrary functions by finite sampling; exponential endpoint values represented by exact log ratios.\"\n}\n",
+        "stderr": ""
+      }
+    ],
+    "elapsed_seconds": 0.24107909202575684,
+    "status": "PASS_FINAL_INPUT_AND_EXECUTABLE_CHECKS"
+  },
+  "independent_compile": {
+    "reviewer": "independent adversarial mathematics agent",
+    "started_utc": "2026-09-21T17:04:03.901749+00:00",
+    "snapshot_hashes": {
+      "verify.py": "fb7acc30c11fab649c6508241a3fcf5122f99300e6e45dfd2d4ae8cd23f55015",
+      "checks/dependencies.json": "5636593876711a945eafb78d6e0ef466a366ba572dd7ff222bd5388e62f59b7c",
+      "proofs/lake-manifest.json": "8f67b2cf24143ac091cdb425e886c2164b2fc2d6fbccd6db9454b697f9541a67",
+      "proofs/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+      "proofs/Core.lean": "ea9055c8ebf2a285fa35694e57dd6803dfccfd64a8b4e9f9ab40170df43eaddd",
+      "proofs/Cone.lean": "cf7e1318c6068ff0c70014ae43dbba02abbe0445791a325fb059b5f36d6a9372",
+      "proofs/Semantics.lean": "b4bacf57ee48c7a901fa4ec2119a23468e4c7997f0b67890afb66d55ab43e897",
+      "proofs/Dynamics.lean": "8601cc66295e78c6ae39cc482e12402d5d419252f6106d891e11e9a95d74a474",
+      "proofs/Joined.lean": "ab5e0acee45d6a1b780eb63409b6a3c7c3f80f50cc9937b339bdaa33eb764c1b"
+    },
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "/tmp/obelisk425-h34516-adversarial/compile_independent.py"
+    ],
+    "note": "Independent external copy compiled with actual pinned tools; no root-source writes. Snapshot verifier reused solely for tool invocation and axiom audit.",
+    "runs": [
+      {
+        "command": [
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+          "--version"
+        ],
+        "started_unix": 1790010243.9018428,
+        "elapsed_seconds": 0.23136210441589355,
+        "exit": 0,
+        "stdout": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.1332412,
+        "elapsed_seconds": 0.010295629501342773,
+        "exit": 0,
+        "stdout": "5ed2965256430c3649e86755f9576b54eca72435\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/plausible",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.143884,
+        "elapsed_seconds": 0.009368181228637695,
+        "exit": 0,
+        "stdout": "118aa17ee84656b8bd727fef7c458ee8c833385c\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/LeanSearchClient",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.1533198,
+        "elapsed_seconds": 0.009368181228637695,
+        "exit": 0,
+        "stdout": "ddf04cf3949fa556442341e87d47f9f6e6074707\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/importGraph",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.162761,
+        "elapsed_seconds": 0.009078025817871094,
+        "exit": 0,
+        "stdout": "e928b72544873815af278d38681b31c0293588e3\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/proofwidgets",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.171875,
+        "elapsed_seconds": 0.008626937866210938,
+        "exit": 0,
+        "stdout": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/aesop",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.180543,
+        "elapsed_seconds": 0.00826120376586914,
+        "exit": 0,
+        "stdout": "355695d523e41d0554926416cba2a2b3544fbbc9\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/Qq",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.188843,
+        "elapsed_seconds": 0.008426904678344727,
+        "exit": 0,
+        "stdout": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/batteries",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.1973069,
+        "elapsed_seconds": 0.00899195671081543,
+        "exit": 0,
+        "stdout": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/12-real-analysis-certificate/mathlib4/.lake/packages/Cli",
+          "rev-parse",
+          "HEAD"
+        ],
+        "started_unix": 1790010244.206333,
+        "elapsed_seconds": 0.008157968521118164,
+        "exit": 0,
+        "stdout": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+          "--root=/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs",
+          "-o",
+          "/var/folders/g2/r3zdqd2137q_m8ry9l594vcc0000gp/T/obelisk-lean-qos5skzf/Core.olean",
+          "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Core.lean"
+        ],
+        "started_unix": 1790010244.2152991,
+        "elapsed_seconds": 7.23197078704834,
+        "exit": 0,
+        "stdout": "'ThreeLayer.identity_immutable' does not depend on any axioms\n'ThreeLayer.L1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.absent_unscored' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.inoperative_unscored' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.operative_measured_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.missing_dynamics_unscored' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.missing_adoption_unscored' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.inoperative_not_measured' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.absent_not_inoperative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.product_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.positive_adoption_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.measured_zero_causes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.stronger_adoption_more_negative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.weighted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.operative_implies_positive_weighted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.operative_zero_bridge_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.active_witness' depends on axioms: [propext]\n'ThreeLayer.inactive_witness' does not depend on any axioms\n'ThreeLayer.finite_population_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.high_adoption_signed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.zero_missing_is_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+          "--root=/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs",
+          "-o",
+          "/var/folders/g2/r3zdqd2137q_m8ry9l594vcc0000gp/T/obelisk-lean-qos5skzf/Cone.olean",
+          "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean"
+        ],
+        "started_unix": 1790010251.4480672,
+        "elapsed_seconds": 3.5073866844177246,
+        "exit": 0,
+        "stdout": "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:54:2: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:174:14: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:214:15: warning: This simp argument is unused:\n  PiLp.add_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.smul_apply, smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:214:31: warning: This simp argument is unused:\n  PiLp.smul_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.add_apply, smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:214:48: warning: This simp argument is unused:\n  smul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.add_apply, PiLp.smul_apply]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:217:15: warning: This simp argument is unused:\n  PiLp.add_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.smul_apply, smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:217:31: warning: This simp argument is unused:\n  PiLp.smul_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.add_apply, smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:217:48: warning: This simp argument is unused:\n  smul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.add_apply, PiLp.smul_apply]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:230:15: warning: This simp argument is unused:\n  PiLp.add_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.smul_apply, smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:230:31: warning: This simp argument is unused:\n  PiLp.smul_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.add_apply, smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:230:48: warning: This simp argument is unused:\n  smul_eq_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [PiLp.add_apply, PiLp.smul_apply]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Cone.lean:335:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nObeliskGeometry.solidCone3 (R H : \u211d) : Set Point3\nObeliskGeometry.unitCone3_compact : IsCompact unitCone3\nObeliskGeometry.unitCone3_convex : Convex \u211d unitCone3\nObeliskGeometry.unitConeCenter_mem_interior : unitConeCenter \u2208 interior unitCone3\nObeliskGeometry.unitCone3_volume_pos : 0 < volume.real unitCone3\nObeliskGeometry.unitCone3_strict_enclosure {scale : \u211d} (hscale : 1 < scale) :\n  unitCone3 \u2286 interior (scaffold unitConeCenter scale unitCone3)\nObeliskGeometry.unitCone3_disjoint_outerBoundary {scale : \u211d} (hscale : 1 < scale) :\n  Disjoint unitCone3 (outerBoundary unitConeCenter scale unitCone3)\nObeliskGeometry.unitCone3_residual_volume_cubic {scale : \u211d} (hscale : 1 < scale) :\n  volume.real (residual unitConeCenter scale unitCone3) = (scale ^ 3 - 1) * volume.real unitCone3\nObeliskGeometry.unitCone3_residual_volume_pos {scale : \u211d} (hscale : 1 < scale) :\n  0 < volume.real (residual unitConeCenter scale unitCone3)\nObeliskGeometry.unitCone3_residual_mono {scale\u2081 scale\u2082 : \u211d} (hscale\u2081 : 0 \u2264 scale\u2081) (hscale\u2082 : 0 < scale\u2082)\n  (h12 : scale\u2081 \u2264 scale\u2082) : residual unitConeCenter scale\u2081 unitCone3 \u2286 residual unitConeCenter scale\u2082 unitCone3\nObeliskGeometry.unitCone3_residual_volume_strictMono {scale\u2081 scale\u2082 : \u211d} (hscale\u2081 : 1 < scale\u2081)\n  (h12 : scale\u2081 < scale\u2082) :\n  volume.real (residual unitConeCenter scale\u2081 unitCone3) < volume.real (residual unitConeCenter scale\u2082 unitCone3)\nObeliskGeometry.unitCone3_scale_two_certificate :\n  unitCone3 \u2286 interior (scaffold unitConeCenter 2 unitCone3) \u2227\n    Disjoint unitCone3 (outerBoundary unitConeCenter 2 unitCone3) \u2227\n      residual unitConeCenter 1 unitCone3 \u2286 residual unitConeCenter 2 unitCone3 \u2227\n        volume.real (residual unitConeCenter 2 unitCone3) = 7 * volume.real unitCone3 \u2227\n          0 < volume.real unitCone3 \u2227 0 < volume.real (residual unitConeCenter 2 unitCone3)\n'ObeliskGeometry.unitCone3_compact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitConeCenter_mem_interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_strict_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_disjoint_outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_residual_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_residual_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_residual_volume_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.unitCone3_scale_two_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.strict_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.ideal_disjoint_outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ObeliskGeometry.residual_volume_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+          "--root=/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs",
+          "-o",
+          "/var/folders/g2/r3zdqd2137q_m8ry9l594vcc0000gp/T/obelisk-lean-qos5skzf/Semantics.olean",
+          "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Semantics.lean"
+        ],
+        "started_unix": 1790010254.9559,
+        "elapsed_seconds": 0.8115119934082031,
+        "exit": 0,
+        "stdout": "'SemanticsCertificate.CompatComplex.packageRegion_eq_iInter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.CompatComplex.mem_family_iff_packageRegion_nonempty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SemanticsCertificate.CompatComplex.mem_family_iff_iInter_nonempty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SemanticsCertificate.directImage_nonempty_iff' does not depend on any axioms\n'SemanticsCertificate.directImage_eq_empty_iff' depends on axioms: [propext, Quot.sound]\n'SemanticsCertificate.directImage_iUnion' depends on axioms: [propext, Quot.sound]\n'SemanticsCertificate.directImage_iInter_subset' depends on axioms: [propext]\n'SemanticsCertificate.directImage_comp' depends on axioms: [propext, Quot.sound]\n'SemanticsCertificate.incompatible_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.incompatible_regions_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.coarse_unary_overlap_but_joint_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemanticsCertificate.witness_exact_finite_joint' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+          "--root=/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs",
+          "-o",
+          "/var/folders/g2/r3zdqd2137q_m8ry9l594vcc0000gp/T/obelisk-lean-qos5skzf/Dynamics.olean",
+          "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Dynamics.lean"
+        ],
+        "started_unix": 1790010255.767773,
+        "elapsed_seconds": 4.0848681926727295,
+        "exit": 0,
+        "stdout": "'ThreeLayer.stepGap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.stepGap_direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.all_finite_gaps_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.normalized_rate_abs_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.normalized_rate_has_signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.coupled_cone_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.coupled_cone_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.coupled_cone_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.every_finite_scaffold_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.high_readout_from_retained_population' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.explicit_two_branch_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.simultaneous_three_layer_cone_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.stronger_adoption_faster_decay_in_selected_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.positive_adoption_dynamics_direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeLayer.zero_adoption_stationary_despite_negative_dynamics' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/07-formal/toolchain/lean-4.34.0-darwin_aarch64/bin/lean",
+          "--root=/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs",
+          "-o",
+          "/var/folders/g2/r3zdqd2137q_m8ry9l594vcc0000gp/T/obelisk-lean-qos5skzf/Joined.olean",
+          "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Joined.lean"
+        ],
+        "started_unix": 1790010259.853817,
+        "elapsed_seconds": 4.192641973495483,
+        "exit": 0,
+        "stdout": "/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Joined.lean:33:4: warning: Try `simp at hi` instead of `simpa using hi`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Joined.lean:61:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Joined.lean:65:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Joined.lean:71:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/tmp/obelisk425-h34516-adversarial/compiler-snapshot/proofs/Joined.lean:164:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'Joined.common_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.both_contexts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.association_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.same_belief_association' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.joined_readouts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.observation_identifies_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.progress_is_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.zero_nonidentifiability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.below_apex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.interaction_iff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.semantic_point_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.semantic_height' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.apex_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.contact_base_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.contact_in_scaffold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.noncontact_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.contacted_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.uniform_joined_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joined.active_inactive_same_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    ],
+    "status": "PASS_PINNED_FIVE_LEAN",
+    "exit": 0,
+    "elapsed_seconds": 20.14503962500021
+  },
+  "independent_temporal": {
+    "status": "PASS_EXACT_TEMPORAL_DIAGNOSTICS",
+    "counts": {
+      "interpolated_lists": 775,
+      "original_plateau_lists": 75,
+      "endpoint_log_ratio_cases": 40,
+      "zero_mean_witnesses": 8
+    },
+    "elapsed_seconds": 0.005300624994561076,
+    "scope": "Finite piecewise-affine class checked exactly through endpoint coefficients; no certification of arbitrary functions by finite sampling; exponential endpoint values represented by exact log ratios."
+  },
+  "independent_temporal_source": "\"\"\"Exact finite piecewise-affine diagnostics, not tests of arbitrary functions.\"\"\"\nfrom fractions import Fraction as Q\nimport itertools,json,time\nstart=time.monotonic()\n\ndef segments(points):\n return [(points[i],points[i+1]) for i in range(len(points)-1)]\ndef nzi_certificate(points):\n assert all(x0<x1 for ((x0,y0),(x1,y1)) in segments(points))\n # An affine piece on positive duration vanishes on an interval iff both endpoint values are0.\n return all(y0 or y1 for ((x0,y0),(x1,y1)) in segments(points))\ndef integral(points):\n return sum((x1-x0)*(y0+y1)/2 for ((x0,y0),(x1,y1)) in segments(points))\ndef repair(points):\n out=[points[0]]\n for (x0,y0),(x1,y1) in segments(points):\n  if y0==y1==0: out.append(((x0+x1)/2,Q(1,2)))\n  out.append((x1,y1))\n return out\ncounts={'interpolated_lists':0,'original_plateau_lists':0,'endpoint_log_ratio_cases':0,'zero_mean_witnesses':0}\nvalues=[Q(-1),Q(-1,2),Q(0),Q(1,2),Q(1)]\nfor size in (2,3,4):\n for ys in itertools.product(values,repeat=size):\n  points=list(zip(map(Q,range(size)),ys));fixed=repair(points)\n  counts['original_plateau_lists']+=not nzi_certificate(points)\n  assert nzi_certificate(fixed)\n  assert all(-1<=y<=1 for x,y in fixed)\n  assert all(p in fixed for p in points)\n  counts['interpolated_lists']+=1\nfor tau,a,dt,m in itertools.product([Q(1,3),Q(1)], [Q(1,4),Q(1)], [Q(1,2),Q(2)], values):\n # q1/q0=exp(-tau*a*dt*m); exact logarithmic endpoint target.\n target=-tau*a*dt*m\n points=[(Q(0),m),(dt,m)] if m else [(Q(0),Q(-1,2)),(dt,Q(1,2))]\n assert nzi_certificate(points) and abs(target)<=tau*a*dt\n assert -tau*a*integral(points)==target\n counts['endpoint_log_ratio_cases']+=1\n counts['zero_mean_witnesses']+=not m\nassert not nzi_certificate([(Q(0),Q(0)),(Q(1),Q(0))])\nassert nzi_certificate([(Q(-1),Q(-1)),(Q(1),Q(1))])\nassert integral([(Q(-1),Q(-1)),(Q(1),Q(1))])==0\n# Nonzero channels can cancel to a forbidden actual zero trajectory.\nassert not nzi_certificate([(Q(0),Q(1,2)+Q(-1,2)),(Q(1),Q(1,2)+Q(-1,2))])\nprint(json.dumps({'status':'PASS_EXACT_TEMPORAL_DIAGNOSTICS','counts':counts,'elapsed_seconds':time.monotonic()-start,'scope':'Finite piecewise-affine class checked exactly through endpoint coefficients; no certification of arbitrary functions by finite sampling; exponential endpoint values represented by exact log ratios.'},indent=2))\n",
+  "primary_readback": {
+    "database": "/Users/founder/.hermes/state.db",
+    "read_only": true,
+    "query_only": true,
+    "rows": [
+      {
+        "id": 34510,
+        "session_id": "20260919_183854_9760c6",
+        "role": "user",
+        "content": "okay, what can i the human rule on to make the path towards the fix more realizable?",
+        "compressed_summary": 0,
+        "sha256": "c62ed6acde7701328b7d8d5ad6cec6ee6a1e193849f28ded0d92618b5a26985d"
+      },
+      {
+        "id": 34515,
+        "session_id": "20260919_183854_9760c6",
+        "role": "assistant",
+        "content": "You can settle the intended meaning and the scope. You should not have to supply the mathematics.\n\nMy recommended ruling:\n\n\u201cProve the construction for any finite collection of beliefs and participants satisfying explicitly stated constraints\u2014not just the example you picked. Treat that as a milestone, not completion of the entire theory. Keep broader cases and limitations visible.\u201d\n\n\u201cFinite\u201d here limits the number of beliefs and participants. It does not turn your three-dimensional geometry into a grid or require discrete time. This gives us a precise, substantial target without pretending to prove everything at once.\n\nTwo optional authorial rulings could also remove branching:\n\n1. T3 and zero. When you wrote \u201cT3 can\u2019t ever actually be 0,\u201d did T3 mean L3? If so, the consequential distinction is whether zero is impossible altogether or can occur instantaneously but never persist.\n\n2. Loss at the apex. You already accepted loss. The remaining question is whether the ideal representation still distinguishes what the axiom allows from what it rejects\u2014or whether that distinction exists only in the underlying logic, not in the collapsed representation.\n\nNeither ambiguity needs to stop the current work; we can retain separate cases.\n\nYou do not need to choose our equations, numerical weights, or distance formula to make the proof succeed. Constructing and justifying those without changing your theory is our job.",
+        "compressed_summary": 0,
+        "sha256": "4476b3d9993600c5c73d1a10f8673ed4f4e1c7f5f06e23f6dd324d93df09986b"
+      },
+      {
+        "id": 34516,
+        "session_id": "20260919_183854_9760c6",
+        "role": "user",
+        "content": "1. yes, i meant L3. and that just meant it can only ever be instantaneous. 2. the way i'm thinking about it is that the ideal maps to the local axiom, and then the axiomatic conespace and edges are the theoretical boundaries that logically follow from the axiom. the ideal representation is the scaffolding, the obelisk, that envelopes the axiomatic cone. what else can i help with?",
+        "compressed_summary": 0,
+        "sha256": "f34cb60fc96750c2ef4dd3b8199676257bbc142d5c8922af44b5f9e0d3d9507a"
+      }
+    ]
+  },
+  "scope": "New real-analysis/logical results are written proofs. The actual five Lean recompilations certify the unchanged theorem bodies plus corrected Cone comments, not NZ continuum mathematics. Root full final verifier/clean archive follow seals and are not preclaimed.",
+  "final_browser_evidence": {
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+      "--output-directory",
+      "/tmp/obelisk425-h34516-render-final"
+    ],
+    "playwright_version": "1.61.0",
+    "started_unix": 1790010351.9171462,
+    "html_sha256": "4458879ba893cf407a686578524858135f996c1b07d352ebb37ea4fb473171a0",
+    "inspections": [
+      {
+        "name": "opening",
+        "selector": "h1",
+        "screenshot": "/tmp/obelisk425-h34516-render-final/opening.png",
+        "sha256": "ff6eba78dbd75ac50ae53c63053ce3e2ec36c1b20479eed4c9d3fd6dbbd836ef",
+        "visible_text": "Obelisk: three layers, conditional realizations and limits"
+      },
+      {
+        "name": "general-proof",
+        "selector": "#general-g2-full-cone-occupancy-with-arbitrary-finite-prescribed-contacts",
+        "screenshot": "/tmp/obelisk425-h34516-render-final/general-proof.png",
+        "sha256": "a9686a18ccbfa5e047596da89975a3ef04544a79a03cde2d576df9148efdcc47",
+        "visible_text": "G2. Full cone occupancy with arbitrary finite prescribed contacts"
+      },
+      {
+        "name": "work-proof",
+        "selector": "#proof-p8",
+        "screenshot": "/tmp/obelisk425-h34516-render-final/work-proof.png",
+        "sha256": "174c46c4cb083ecfc58cba34379195f4e0d4cf0158276cbd9c56bf29c5508656",
+        "visible_text": "P8"
+      },
+      {
+        "name": "temporal-proof",
+        "selector": "#temporal-t3-uniform-current-temporal-realization-in-the-general-finite-family",
+        "screenshot": "/tmp/obelisk425-h34516-render-final/temporal-proof.png",
+        "sha256": "90626e6f770c1449cf25c9c4bd20e596975c01e1cef770edd4db26ffac19b3e9",
+        "visible_text": "T3. Uniform current temporal realization in the general finite family"
+      },
+      {
+        "name": "axiom-allowance-proof",
+        "selector": "#axiom-allowance",
+        "screenshot": "/tmp/obelisk425-h34516-render-final/axiom-allowance-proof.png",
+        "sha256": "0275503f92b10fd5be7f3ebda3f87708a53662aaf6c406d9356b3beb292aa526",
+        "visible_text": "A finite logical candidate connecting local axiom and allowance"
+      }
+    ],
+    "browser": "153.0.8010.52",
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "mathCount": 1,
+      "mainWords": 29420,
+      "headings": 87,
+      "paragraphs": 416,
+      "tableRows": 175,
+      "details": 108
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "page_errors": [],
+    "remote_requests": [],
+    "elapsed_seconds": 3.956301689147949,
+    "status": "PASS_BROWSER_RENDER_CHECKS"
+  },
+  "browser_inspection_scope": "Reviewer visually inspected temporal and axiom-allowance screenshots; root executed browser. Same proof text final heading-aligned HTML is independently checked by renderer validation."
+}

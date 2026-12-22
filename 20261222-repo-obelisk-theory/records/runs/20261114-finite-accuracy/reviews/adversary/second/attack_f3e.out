@@ -1,0 +1,35 @@
+1-2. inside carries away (inside toward 0.3, away 1.0), outside toward 2, away 1:
+      outside: max variation 1.000 <= 1 + sqrt(share/pi0) = 1.998 [ok]; max |D| |sin| / (V+1) = 0.329 [ok]; pi0 = 4.59e-05; steps 1012
+      inside: max variation 1.000 <= 1 + sqrt(share/pi0) = 148.554 [ok]; max |D| |sin| / (V+1) = 0.340 [ok]; pi0 = 4.59e-05; steps 399999
+1-2. tiny surface share (surface row leaves at 50 to each side):
+      outside: max variation 0.505 <= 1 + sqrt(share/pi0) = 8.057 [ok]; max |D| |sin| / (V+1) = 0.222 [ok]; pi0 = 9.94e-03; steps 399999
+      inside: max variation 0.505 <= 1 + sqrt(share/pi0) = 8.057 [ok]; max |D| |sin| / (V+1) = 0.222 [ok]; pi0 = 9.94e-03; steps 399999
+1-2. both: inside carries away, surface leaves fast:
+      outside: max variation 0.998 <= 1 + sqrt(share/pi0) = 5.437 [ok]; max |D| |sin| / (V+1) = 0.313 [ok]; pi0 = 1.23e-04; steps 12303
+      inside: max variation 0.997 <= 1 + sqrt(share/pi0) = 91.026 [ok]; max |D| |sin| / (V+1) = 0.314 [ok]; pi0 = 1.23e-04; steps 399999
+1-2. no net transport, N = 12:
+      outside: max variation 0.520 <= 1 + sqrt(share/pi0) = 4.464 [ok]; max |D| |sin| / (V+1) = 0.239 [ok]; pi0 = 4.00e-02; steps 399999
+      inside: max variation 0.520 <= 1 + sqrt(share/pi0) = 4.464 [ok]; max |D| |sin| / (V+1) = 0.239 [ok]; pi0 = 4.00e-02; steps 399999
+1-2. transport away on both sides (toward 1, away 1.6), N = 7:
+      outside: max variation 0.506 <= 1 + sqrt(share/pi0) = 7.563 [ok]; max |D| |sin| / (V+1) = 0.218 [ok]; pi0 = 1.15e-02; steps 399999
+      inside: max variation 0.506 <= 1 + sqrt(share/pi0) = 7.563 [ok]; max |D| |sin| / (V+1) = 0.218 [ok]; pi0 = 1.15e-02; steps 399999
+3. Gamma: the stated formula against (1/2pi) int min(J, pi(V+1)/|theta|), at accuracy 5 per cent
+   pi0 = 0.3, R2 T = 0: J = 4, V + 1 = 3.83; stated Gamma 3.996, true 3.996  [ok]
+   pi0 = 0.3, R2 T = 0.5: J = 6, V + 1 = 3.83; stated Gamma 5.547, true 5.547  [ok]
+   pi0 = 0.05, R2 T = 0: J = 4, V + 1 = 6.47; stated Gamma 3.358, true 4.000  [stated < true: the r bound is not what the proof gives]
+   pi0 = 0.05, R2 T = 2: J = 10, V + 1 = 6.47; stated Gamma 9.288, true 9.288  [ok]
+   pi0 = 0.01, R2 T = 0: J = 4, V + 1 = 12.00; stated Gamma -1.183, true 4.000  [stated < true: the r bound is not what the proof gives]
+   pi0 = 0.01, R2 T = 2: J = 10, V + 1 = 12.00; stated Gamma 9.812, true 10.000  [stated < true: the r bound is not what the proof gives]
+   pi0 = 0.01, R2 T = 5: J = 18, V + 1 = 12.00; stated Gamma 16.866, true 16.866  [ok]
+   pi0 = 0.001, R2 T = 10: J = 31, V + 1 = 33.62; stated Gamma 30.892, true 31.000  [stated < true: the r bound is not what the proof gives]
+4. Where the guaranteed size 4r + 1 falls below K (5 per cent, R2 T = 6K, pi0 = 0.3, as in the claim)
+   first power of two: K = 2^35 = 3.44e+10 depths (size 3.28e+10); at 2^34: size 3.04e+10
+   finer: first K of the form 10^(x/10) with size < K: 3.98e+10
+   growth of the guarantee when pi0 depends on n (horizon R2 T = 6K, 5 per cent; Gamma = the true integral, since the stated formula is negative for transport away at N = 30, J < V + 1):
+   N =      10: K = 21; pi0 = 1/3: 3.8e+08 (1.8e+07 K); pi0 = 1/K (no net transport): 9.77e+08 (4.7e+07 K); pi0 = 2^-N (transport away): 1.25e+10
+   N =      30: K = 61; pi0 = 1/3: 6.11e+08 (1e+07 K); pi0 = 1/K (no net transport): 3.19e+09 (5.2e+07 K); pi0 = 2^-N (transport away): 1.19e+12
+   N =     100: K = 201; pi0 = 1/3: 9.61e+08 (4.8e+06 K); pi0 = 1/K (no net transport): 1.25e+10 (6.2e+07 K); pi0 = 2^-N (transport away): 1.49e+13
+   N =     300: K = 601; pi0 = 1/3: 1.38e+09 (2.3e+06 K); pi0 = 1/K (no net transport): 4.52e+10 (7.5e+07 K); pi0 = 2^-N (transport away): 1.49e+14
+   N =    1000: K = 2e+03; pi0 = 1/3: 1.96e+09 (9.8e+05 K); pi0 = 1/K (no net transport): 1.87e+11 (9.3e+07 K); pi0 = 2^-N (transport away): inf
+   N =   10000: K = 2e+04; pi0 = 1/3: 3.49e+09 (1.7e+05 K); pi0 = 1/K (no net transport): 2.82e+12 (1.4e+08 K); pi0 = 2^-N (transport away): inf
+   N = 1000000: K = 2e+06; pi0 = 1/3: 8.52e+09 (4.3e+03 K); pi0 = 1/K (no net transport): 5.88e+14 (2.9e+08 K); pi0 = 2^-N (transport away): inf

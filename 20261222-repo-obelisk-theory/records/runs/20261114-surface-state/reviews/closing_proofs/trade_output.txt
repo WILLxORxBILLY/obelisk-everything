@@ -1,0 +1,29 @@
+validation of closing.py on the records' lattice (n, dim T^1/2 conserving, dim T^1/3 with removal, dim Shadow with removal):
+   (2, 3, 5, 5)  expected (2, 3, 5, 5)
+   (3, 6, 9, 9)  expected (3, 6, 9, 9)
+   (4, 9, 12, 12)  expected (4, 9, 12, 12)
+   (5, 12, 14, 15)  expected (5, 12, 14, 15)
+   (6, 15, 16, 18)  expected (6, 15, 16, 18)
+(a) n=3: {('theta=0', 'right'): True, ('theta=0', 'one pace'): False, ('theta=0', 'wrong sign'): False, ('theta=0', 'curved at one place'): False, ('theta random', 'right'): True, ('theta random', 'one pace'): False, ('theta random', 'wrong sign'): False, ('theta random', 'curved at one place'): False, 'closed law as stated (theta=0)': True}
+(a) n=4: {('theta=0', 'right'): True, ('theta=0', 'one pace'): False, ('theta=0', 'wrong sign'): False, ('theta=0', 'curved at one place'): False, ('theta random', 'right'): True, ('theta random', 'one pace'): False, ('theta random', 'wrong sign'): False, ('theta random', 'curved at one place'): False, 'closed law as stated (theta=0)': True}
+(a) n=5: {('theta=0', 'right'): True, ('theta=0', 'one pace'): False, ('theta=0', 'wrong sign'): False, ('theta=0', 'curved at one place'): False, ('theta random', 'right'): True, ('theta random', 'one pace'): False, ('theta random', 'wrong sign'): False, ('theta random', 'curved at one place'): False, 'closed law as stated (theta=0)': True}
+(a) n=6: {('theta=0', 'right'): True, ('theta=0', 'one pace'): False, ('theta=0', 'wrong sign'): False, ('theta=0', 'curved at one place'): False, ('theta random', 'right'): True, ('theta random', 'one pace'): False, ('theta random', 'wrong sign'): False, ('theta random', 'curved at one place'): False, 'closed law as stated (theta=0)': True}
+(b) n=3 w=1/2: one pace closes True; one place with a second pace closes {(2, 0): False, (2, 2): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=3 w=1/3: one pace closes True; one place with a second pace closes {(2, 0): False, (2, 2): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=4 w=1/2: one pace closes True; one place with a second pace closes {(3, 0): False, (3, 3): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=4 w=1/3: one pace closes True; one place with a second pace closes {(3, 0): False, (3, 3): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=5 w=1/2: one pace closes True; one place with a second pace closes {(4, 0): False, (4, 4): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=5 w=1/3: one pace closes True; one place with a second pace closes {(4, 0): False, (4, 4): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=6 w=1/2: one pace closes True; one place with a second pace closes {(5, 0): False, (5, 5): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(b) n=6 w=1/3: one pace closes True; one place with a second pace closes {(5, 0): False, (5, 5): False, (1, 0): False}; trade with removal kappa and kappa+tau constant closes True
+(d) n=5 count D: components (size, nullity, sides) [(25, 15, 'IOS')]; two paces (outside 2, inside 7, surface as stated) closed: False
+(d) n=5 count E: components (size, nullity, sides) [(10, 5, 'O'), (10, 5, 'I'), (1, 0, 'S'), (1, 0, 'S'), (1, 0, 'S'), (1, 0, 'S'), (1, 0, 'S')]; two paces (outside 2, inside 7, surface as stated) closed: True
+(d) n=5 count F: components (size, nullity, sides) [(15, 10, 'OS'), (10, 5, 'I')]; two paces (outside 2, inside 7, surface as stated) closed: True
+(e) n=3 rho=2i+1,t=1/2: ("non-zero admissible trade exists (exact: rates >= 0 True, 9 positive rates; distinct paces 3: ['-30', '-10', '10'])", 4)
+(e) n=3 rho=(i+1)^2,t=1/3: ("non-zero admissible trade exists (exact: rates >= 0 True, 9 positive rates; distinct paces 3: ['-30', '-10', '10'])", 4)
+(e) n=4 rho=2i+1,t=1/2: ('trade forced to zero (exact strictly positive certificate)', 3)
+(e) n=4 rho=(i+1)^2,t=1/3: ('trade forced to zero (exact strictly positive certificate)', 3)
+(e) n=5 rho=2i+1,t=1/2: ('no trade at all in the space', 1)
+(e) n=5 rho=(i+1)^2,t=1/3: ('no trade at all in the space', 1)
+(e) n=6 rho=2i+1,t=1/2: ('no trade at all in the space', 1)
+(e) n=6 rho=(i+1)^2,t=1/3: ('no trade at all in the space', 1)

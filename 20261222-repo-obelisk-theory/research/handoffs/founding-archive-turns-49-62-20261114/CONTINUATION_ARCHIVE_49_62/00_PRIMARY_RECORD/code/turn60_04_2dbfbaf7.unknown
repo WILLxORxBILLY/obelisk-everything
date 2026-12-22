@@ -1,0 +1,12 @@
+bash -lc python - <<'PY'
+from PIL import Image
+import glob
+p=glob.glob('/mnt/data/*4.01.03*')[0]
+im=Image.open(p)
+print(p,im.size)
+# create 3 crops center x 280 to 800? actual dimensions
+w,h=im.size
+for idx,(t,b) in enumerate(((.24,.50),(.47,.73),(.70,.94))):
+ a=im.crop((int(w*.28),int(h*t),int(w*.84),int(h*b)))
+ a.resize((a.width*2,a.height*2)).save(f'/mnt/data/crop_226_{idx}.png')
+PY

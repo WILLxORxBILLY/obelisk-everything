@@ -1,0 +1,523 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport json, pathlib, sys, unittest\nfolder, pattern, config = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])\nsuite = unittest.defaultTestLoader.discover(folder, pattern=pattern)\noutcomes = {}\nclass Result(unittest.TextTestResult):\n    def addSuccess(self, test):\n        super().addSuccess(test); outcomes[test.id()] = ('pass', None)\n    def addFailure(self, test, err):\n        super().addFailure(test, err); outcomes[test.id()] = ('failure', f'{err[0].__name__}: {err[1]}')\n    def addError(self, test, err):\n        super().addError(test, err); outcomes[test.id()] = ('error', f'{err[0].__name__}: {err[1]}')\n    def addSkip(self, test, reason):\n        super().addSkip(test, reason); outcomes[test.id()] = ('skip', reason)\n    def addExpectedFailure(self, test, err):\n        super().addExpectedFailure(test, err); outcomes[test.id()] = ('expected-failure', None)\n    def addUnexpectedSuccess(self, test):\n        super().addUnexpectedSuccess(test); outcomes[test.id()] = ('unexpected-success', None)\n    def addSubTest(self, test, subtest, err):\n        # A failing subtest suppresses its parent's addSuccess; record it under its own id (never a known name).\n        super().addSubTest(test, subtest, err)\n        if err is not None:\n            kind = 'failure' if issubclass(err[0], test.failureException) else 'error'\n            outcomes[subtest.id()] = (kind, f'{err[0].__name__}: {err[1]}')\nresult = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(suite)\ncounted = sum(1 for kind, _ in outcomes.values() if kind in ('failure', 'error'))\nif counted != len(result.failures) + len(result.errors):\n    print('UNEXPECTED: failures and errors not all attributed:', counted, len(result.failures), len(result.errors))\n    sys.exit(1)\ntree = (pathlib.Path(folder).resolve().parents[1] / config['external_tree'])\ntree_absent = not tree.exists()\nexternal_text = 'FileNotFoundError: ' + str(FileNotFoundError(2, 'No such file or directory', str(tree)))\nknown, external, unexpected, recovered = [], [], [], []\nfor name, (kind, text) in sorted(outcomes.items()):\n    if kind == 'pass':\n        if name in config['known_failures'] or name in config['known_external_errors']:\n            recovered.append(name)\n    elif kind == 'failure' and config['known_failures'].get(name) == text:\n        known.append(name)\n    elif kind == 'error' and tree_absent and name in config['known_external_errors'] and text == external_text:\n        external.append(name)\n    elif (kind == 'skip' and tree_absent and name in config['known_external_errors']\n          and text == config.get('external_skip_text')):\n        # The fixture skips when a sibling tree it needs is absent. Accepted only under the same\n        # conditions as the error form: the same declared names, the same absent tree, and the\n        # exact declared reason. A skip for any other cause stays unexpected.\n        external.append(name)\n    else:\n        unexpected.append((name, kind, text))\nfor cls in config['required_classes']:\n    ran = [n for n in outcomes if n.rsplit('.', 1)[0] == cls]\n    if not ran:\n        unexpected.append((cls, 'missing', 'required class ran no tests'))\nfor name in config.get('required_tests', []):  # a non-pass outcome is already unexpected above\n    if name not in outcomes:\n        unexpected.append((name, 'missing', 'required pin test did not run'))\nmissing = sorted(set(config['known_failures']) - set(outcomes)) + sorted(set(config['known_external_errors']) - set(outcomes))\npassed = sum(1 for kind, _ in outcomes.values() if kind == 'pass')\nprint(f'register tests: {len(outcomes)} run, {passed} passed, {len(known)} known failures, '\n      f'{len(external)} known external errors ({config[\"external_tree\"]} absent: {tree_absent}), '\n      f'{len(unexpected)} unexpected')\nfor name in recovered: print('NOTE: known failure now passes:', name)\nfor name in missing: print('NOTE: known failure no longer exists:', name)\nfor name, kind, text in unexpected: print('UNEXPECTED:', kind, name, '--', repr(text))\nsys.exit(0 if passed and not unexpected else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts", "test_claims_register.py", "{\"known_failures\": {}, \"external_tree\": \"../experiments/register\", \"external_skip_text\": \"canonicle-era sibling layout absent: ../experiments/register is not part of this repository\", \"known_external_errors\": [\"test_claims_register.FixtureTests.test_build_is_deterministic\", \"test_claims_register.FixtureTests.test_changed_carrier_makes_register_stale\", \"test_claims_register.FixtureTests.test_changed_claim_gets_new_id_and_old_id_retires\", \"test_claims_register.FixtureTests.test_claim_map_id_without_binding_fails\", \"test_claims_register.FixtureTests.test_cp_proof_status_span_uses_w015_only_for_both_sentences\", \"test_claims_register.FixtureTests.test_cp_span_carrier_drift_and_duplicate_match_fail_closed\", \"test_claims_register.FixtureTests.test_fixture_copy_passes\", \"test_claims_register.FixtureTests.test_invalid_cp_span_bindings_fail_closed\", \"test_claims_register.FixtureTests.test_line_only_ref_to_split_cp_block_is_rejected\", \"test_claims_register.FixtureTests.test_missing_header_field_fails\", \"test_claims_register.FixtureTests.test_quote_must_be_verbatim\", \"test_claims_register.FixtureTests.test_record_header_index_links_and_reuse\", \"test_claims_register.FixtureTests.test_section_without_approval_binding_fails\", \"test_claims_register.FixtureTests.test_session_ruling_on_unknown_id_fails\", \"test_claims_register.FixtureTests.test_session_rulings_approve_reject_revise\", \"test_claims_register.FixtureTests.test_unknown_explicit_rules_approval_is_rejected\", \"test_claims_register.FixtureTests.test_unmatched_cp_span_fails_without_rewriting_register\"], \"required_classes\": [\"test_claims_register.StatementCheckRepositoryTests\", \"test_claims_register.StatementCheckFixtureTests\"], \"required_tests\": [\"test_claims_register.StatementCheckRepositoryTests.test_current_repository_differs_from_its_rebuild_only_by_refused_lines\", \"test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register\", \"test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_repository\", \"test_claims_register.StatementCheckRepositoryTests.test_scratch_rebuild_refuses_the_noted_lines\", \"test_claims_register.StatementCheckRepositoryTests.test_build_refuses_and_writes_nothing\", \"test_claims_register.StatementCheckRepositoryTests.test_repository_citations_resolve\", \"test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail\", \"test_claims_register.StatementCheckFixtureTests.test_reviewers_forged_builder_field_keys_fail\", \"test_claims_register.StatementCheckFixtureTests.test_reviewers_planted_notes_are_refused\", \"test_claims_register.StatementCheckRepositoryTests.test_build_reproduces_the_register_byte_for_byte\", \"test_claims_register.StatementCheckRepositoryTests.test_plain_check_passes_and_never_writes\", \"test_claims_register.StatementCheckRepositoryTests.test_approved_words_bind_again_and_tagged_sentences_are_registered\", \"test_claims_register.StatementCheckRepositoryTests.test_lines_added_above_change_only_positions\", \"test_claims_register.StatementCheckRepositoryTests.test_the_stop_holds_when_lines_were_added_above\", \"test_claims_register.StatementCheckRepositoryTests.test_a_binding_whose_words_are_gone_fails\", \"test_claims_register.StatementCheckRepositoryTests.test_no_binding_names_a_line\", \"test_claims_register.StatementCheckRepositoryTests.test_an_untracked_record_draft_is_not_read\"]}"]
+test_build_is_deterministic (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_changed_carrier_makes_register_stale (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_changed_claim_gets_new_id_and_old_id_retires (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_claim_map_id_without_binding_fails (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_cp_proof_status_span_uses_w015_only_for_both_sentences (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_cp_span_carrier_drift_and_duplicate_match_fail_closed (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_fixture_copy_passes (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_invalid_cp_span_bindings_fail_closed (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_line_only_ref_to_split_cp_block_is_rejected (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_missing_header_field_fails (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_quote_must_be_verbatim (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_record_header_index_links_and_reuse (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_section_without_approval_binding_fails (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_session_ruling_on_unknown_id_fails (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_session_rulings_approve_reject_revise (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_unknown_explicit_rules_approval_is_rejected (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_unmatched_cp_span_fails_without_rewriting_register (test_claims_register.FixtureTests) ... skipped 'canonicle-era sibling layout absent: ../experiments/register is not part of this repository'
+test_anchor_resolves_only_words_found_once (test_claims_register.ParserTests) ... ok
+test_colon_block_merges_with_next (test_claims_register.ParserTests) ... ok
+test_inline_tags_split_a_paragraph_into_tagged_segments (test_claims_register.ParserTests) ... ok
+test_inserted_span_needs_one_insertion_citing_a_change_or_ruling (test_claims_register.ParserTests) ... ok
+test_key_line_applies_to_preceding_unkeyed_blocks_only (test_claims_register.ParserTests) ... ok
+test_line_map_follows_the_unchanged_lines (test_claims_register.ParserTests) ... ok
+test_markdown_link_is_not_a_ruling_tag (test_claims_register.ParserTests) ... ok
+test_multiline_rules_claim_spans_its_whole_text (test_claims_register.ParserTests) ... ok
+test_placeholder_tag_is_unresolved (test_claims_register.ParserTests) ... ok
+test_ranges_expand (test_claims_register.ParserTests) ... ok
+test_untagged_tail_is_marked_and_its_citations_reach_the_segments_before_it (test_claims_register.ParserTests) ... ok
+test_committed_register_is_current (test_claims_register.RepositoryRegisterTests) ... ok
+test_every_approved_row_quotes_its_approval_verbatim (test_claims_register.RepositoryRegisterTests) ... ok
+test_every_claim_map_id_has_a_row_or_a_reason (test_claims_register.RepositoryRegisterTests) ... ok
+test_record_row_carries_its_claim_map_ids (test_claims_register.RepositoryRegisterTests) ... ok
+test_carry_forward_keeps_recorded_history_and_never_a_self_or_later_supersession (test_claims_register.StatementCheckFixtureTests) ... ok
+test_crash_has_its_own_exit_code (test_claims_register.StatementCheckFixtureTests) ... ok
+test_duplicate_id_is_counted_whichever_copy_comes_first (test_claims_register.StatementCheckFixtureTests) ... test_fixture_citations_pass (test_claims_register.StatementCheckFixtureTests) ... ok
+test_fixture_copy_matches_the_repository (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_forged_approval_quote_is_counted (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_forged_carrier_line_already_refused_changes_the_fingerprint (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) ... test_forged_pointer_style_row_is_compared (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_forged_retired_row_changes_only_the_committed_map (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_forged_statement_on_a_gone_row_changes_the_fingerprint (test_claims_register.StatementCheckFixtureTests) ... ok
+test_hand_added_fields_and_other_fields_are_ignored (test_claims_register.StatementCheckFixtureTests) ... ok
+test_hand_retired_rule_ignores_stored_line_numbers (test_claims_register.StatementCheckFixtureTests) ... ok
+test_id_rename_is_invisible_to_the_rebuild_but_changes_the_committed_map (test_claims_register.StatementCheckFixtureTests) ... ok
+test_id_swap_is_invisible_to_the_rebuild_but_changes_the_committed_map (test_claims_register.StatementCheckFixtureTests) ... ok
+test_listed_pointer_row_removed_or_reshaped_is_counted (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) ... ok
+test_moved_carrier_line_changes_no_statement (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_placeholder_tag_is_refused (test_claims_register.StatementCheckFixtureTests) ... ok
+test_planted_amendment_binds_only_a_row_whose_hand_note_records_it (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_planted_carrier_edit_is_caught (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_planted_dated_note_on_a_clean_line_is_refused (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_planted_removed_row_is_caught (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_planted_statement_edit_in_register_is_caught (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_pointer_rows_are_reported_not_compared (test_claims_register.StatementCheckFixtureTests) ... ok
+test_pointer_rows_retired_rows_and_hand_fields_survive_a_build (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_rebuild_out_refuses_the_repository_and_existing_files (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_register_matching_the_rebuild_passes_with_hand_fields (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_removed_row_bound_to_a_refused_line_stays_refused (test_claims_register.StatementCheckFixtureTests) ... ok
+test_reviewers_forged_builder_field_keys_fail (test_claims_register.StatementCheckFixtureTests) ... test_reviewers_planted_notes_are_refused (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_row_relabelled_as_a_pointer_is_still_compared (test_claims_register.StatementCheckFixtureTests) ... ok
+test_statements_and_citations_are_separate (test_claims_register.StatementCheckFixtureTests) ... ok
+test_status_flipped_to_approved_is_counted (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_a_binding_that_names_a_line_is_refused (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_a_binding_whose_words_are_gone_fails (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_a_new_tagged_sentence_is_registered_by_one_build (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_an_untracked_record_draft_is_not_read (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_approved_words_bind_again_and_tagged_sentences_are_registered (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_build_reproduces_the_register_byte_for_byte (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_current_repository_differs_from_its_rebuild_only_by_refused_lines (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_lines_added_above_change_only_positions (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_no_binding_names_a_line (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_plain_check_passes_and_never_writes (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_repository_citations_resolve (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_scratch_rebuild_refuses_the_noted_lines (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_statement_check_never_changes_the_committed_register (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_the_stop_holds_when_lines_were_added_above (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_id_is_counted_whichever_copy_comes_first (test_claims_register.StatementCheckFixtureTests) (forged_copy_first=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1122, in test_duplicate_id_is_counted_whichever_copy_comes_first
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_duplicate_id_is_counted_whichever_copy_comes_first (test_claims_register.StatementCheckFixtureTests) (forged_copy_first=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1122, in test_duplicate_id_is_counted_whichever_copy_comes_first
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_fixture_copy_matches_the_repository (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 858, in test_fixture_copy_matches_the_repository
+    self.assertEqual(errors, [])
+AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'theory/conjectures/C-998-draft.md: missing fenced key: value header'
+
+- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']
++ []
+
+======================================================================
+FAIL: test_forged_approval_quote_is_counted (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1108, in test_forged_approval_quote_is_counted
+    self.assert_counted("approval", "CL-001")
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 850, in assert_counted
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='W-999 in text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1067, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 1a4dcc8814b454f44ed17f018c9111fb3f6bf0d913da962ad1c22f782fb0a1f5
+checked: 357 rows, 3643 fields; 557 TC- citations, 340 W- citations, 679 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 1a4dcc8814b454f44ed17f018c9111fb3f6bf0d913da962ad1c22f782fb0a1f5 (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='W-999 / TC-999 (#60 finding 7)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1069, in test_forged_citations_fail
+    self.assertIn(f": {cited} (", out)
+AssertionError: ': W-999 (' not found in 'Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 35a679d85f228965300ccc44005a2169c30f8a1d8e87e5f74541f071b8f02b82\nchecked: 357 rows, 3643 fields; 558 TC- citations, 340 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\n  DANGLING CL-007 tc_applied.text: TC-999 (no theory/changes/TC-999-*.md)\nregister sha256 after: 35a679d85f228965300ccc44005a2169c30f8a1d8e87e5f74541f071b8f02b82 (unchanged)\nFAIL: 1 citations do not resolve\n'
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='authority approvals')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1067, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 73c4659bd59d87ffc38abe6956d64c303ab90b40844caaa0291c676f101b7a8c
+checked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 73c4659bd59d87ffc38abe6956d64c303ab90b40844caaa0291c676f101b7a8c (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='supersedes key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1067, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 beb392313bb7783301f10f3fed8f4b9ef63d310878980f526e330e1dbf4c969f
+checked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 680 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: beb392313bb7783301f10f3fed8f4b9ef63d310878980f526e330e1dbf4c969f (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='approval key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1067, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 1e67d53b51cf349308b0a4da160c619f0e4bcd074d2f3717e46f375a02ad709a
+checked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 1e67d53b51cf349308b0a4da160c619f0e4bcd074d2f3717e46f375a02ad709a (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='successor_approval')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1067, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 6b9d5ad48ad5511f614e73c032cb9342d1faddb9667b710c78212ffcbfd090d8
+checked: 357 rows, 3644 fields; 557 TC- citations, 339 W- citations, 680 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 6b9d5ad48ad5511f614e73c032cb9342d1faddb9667b710c78212ffcbfd090d8 (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='statement')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1067, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 9e5920fd4e3a42ac7db567e820e94c0332fd542695f2947fcfcda2c54e1053ee
+checked: 357 rows, 3643 fields; 557 TC- citations, 340 W- citations, 679 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 9e5920fd4e3a42ac7db567e820e94c0332fd542695f2947fcfcda2c54e1053ee (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_forged_pointer_style_row_is_compared (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1161, in test_forged_pointer_style_row_is_compared
+    self.assert_counted("gone", "H-018")
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 850, in assert_counted
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_forged_retired_row_changes_only_the_committed_map (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 893, in test_forged_retired_row_changes_only_the_committed_map
+    self.assertEqual(run(self.root, "check")[0], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_listed_pointer_row_removed_or_reshaped_is_counted (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1165, in test_listed_pointer_row_removed_or_reshaped_is_counted
+    self.assert_counted("pointer_missing", "H-005")
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 850, in assert_counted
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_moved_carrier_line_changes_no_statement (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1192, in test_moved_carrier_line_changes_no_statement
+    self.assertEqual(code, cr.EXIT_DIFFER if self.baseline[1] else cr.EXIT_PASS, err)
+AssertionError: 2 != 1 : theory/conjectures/C-998-draft.md: missing fenced key: value header
+INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+
+======================================================================
+FAIL: test_planted_amendment_binds_only_a_row_whose_hand_note_records_it (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1228, in test_planted_amendment_binds_only_a_row_whose_hand_note_records_it
+    self.assertEqual(errors, [])
+AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'theory/conjectures/C-998-draft.md: missing fenced key: value header'
+
+- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']
++ []
+
+======================================================================
+FAIL: test_planted_carrier_edit_is_caught (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 914, in test_planted_carrier_edit_is_caught
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_planted_dated_note_on_a_clean_line_is_refused (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 951, in test_planted_dated_note_on_a_clean_line_is_refused
+    self.assertEqual(errors, [])
+AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'theory/conjectures/C-998-draft.md: missing fenced key: value header'
+
+- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']
++ []
+
+======================================================================
+FAIL: test_planted_removed_row_is_caught (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 923, in test_planted_removed_row_is_caught
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_planted_statement_edit_in_register_is_caught (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 868, in test_planted_statement_edit_in_register_is_caught
+    out = self.assert_counted("statement", "CL-001")
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 850, in assert_counted
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_pointer_rows_retired_rows_and_hand_fields_survive_a_build (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1249, in test_pointer_rows_retired_rows_and_hand_fields_survive_a_build
+    self.assertEqual(run(self.root, "build")[0], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_rebuild_out_refuses_the_repository_and_existing_files (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1279, in test_rebuild_out_refuses_the_repository_and_existing_files
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_register_matching_the_rebuild_passes_with_hand_fields (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1204, in test_register_matching_the_rebuild_passes_with_hand_fields
+    self.assertEqual(code, cr.EXIT_PASS, out + err)
+AssertionError: 2 != 0 : Claims register statement check (tracker #57). The register is not written.
+register theory/CLAIMS.jsonl: 370 rows, sha256 57b257c8f63fc2d334e7eeb9b5a1168b5521ed269e97768f133280be74faeb2c
+rebuild /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/obelisk-local-checks-x5b3ceu9/claims-register-rebuild-57foq3qd/CLAIMS.rebuild.jsonl: 370 rows, sha256 57b257c8f63fc2d334e7eeb9b5a1168b5521ed269e97768f133280be74faeb2c (scratch; removed after the check)
+
+Compared per row: statement, status, approval key, approval quote. Not compared: every other field.
+  hand-added field 'tc_applied' (the builder never emits it): 50 rows
+  hand-added field 'tc_note' (the builder never emits it): 55 rows
+  hand-added field 'notes' (the builder never emits it): 0 rows
+Pointer rows, not compared (17 of the 17 listed): H-001, H-002, H-003, H-004, H-005, H-006, H-007, H-008, H-009, H-010, H-011, H-012, H-013, H-014, H-015, H-016, H-017
+  (H-001 to H-017: records outside this repository, kept as pointers (W-102))
+
+Statement differs, same id (0):
+Status differs, same id (0):
+Approval key or quote differs, same id (0):
+In the register, no longer in the carriers or records; a rebuild would retire it (0):
+Retired in the register, present again in the carriers (0):
+In the rebuild, not in the register (0):
+Duplicate ids in the register (0): none
+Refused (tracker #68): 0 carrier lines and 0 claim-map rows; no row is minted for them:
+Amended lines (tracker #211): 13; each row keeps its recorded words and the amendment is not registered:
+  theory/formalization/RULES.md:131 plain of CL-161: **For cells (TC-020):** replaced by tilt dominance, `TiltDom p q := ∃ c > 0, q.1 = c • p.1 ∧ 1 − q.2 ≤ c (1 − p.2)`, same azimuth and larger tilt from A; ray...
+  theory/formalization/RULES.md:132 plain of CL-162: **Inapplicable to cells (TC-020, W-017, W-025):** a cell has one position per moment, so there is no outermost to choose. The Lean theorems stand for `Placem...
+  theory/formalization/RULES.md:133 plain of CL-163: *Note 2026-11-10 (TC-032; agent-written, session `62d1a55c`): "no drawing rule" says this interior law needs none; the drawing rules that had been named are ...
+  theory/formalization/RULES.md:134 plain of CL-164: **For cells this is the ordering that survives (TC-020).**
+  theory/formalization/RULES.md:158 statement of CL-178: For cells (TC-020, W-026): identity is by label at the level of the theory ("same cell" after a turn); the application still declares how it identifies the s...
+  theory/formalization/RULES.md:159 statement of CL-179: ; narrowed for cells to height < 1 by TC-020, W-020
+  theory/formalization/RULES.md:22 plain of CL-097: **Reopened 2026-10-22 (TC-020, W-029):** asked "must the envelope contain every cell?", Will: "Idk yet". Stays as ruled text; not settled; Lean's `StateSpace...
+  theory/formalization/RULES.md:25 plain of CL-100: For cells (TC-020): the cells present at the moment, one position per cell per moment (`Cells.placesAt`, Obelisk/Cells.lean).
+  theory/formalization/RULES.md:28 plain of CL-103: Stands for cells (Q20c P4; TC-020).
+  theory/formalization/RULES.md:29 plain of CL-104: Cells lie on or outside the cone, the place expressions had (S13; G07; carried to cells by W-018); the apex is reserved for A; a point level with A is not an...
+  theory/formalization/RULES.md:29 statement of CL-104: ; **for cells (TC-020, W-018, W-020): and `height (place e) < 1`**, i.e. tilt from A in [45°, 90°)
+  theory/formalization/RULES.md:92 plain of CL-137: *Note 2026-11-11 ([TC-037](../changes/TC-037-no-cylinder.md), W-092; tracker #135):* Will: "No cylinder. No need for it" (W-092), replacing W-088 (TC-033). T...
+  theory/formalization/RULES.md:95 plain of CL-140: For cells the domain is [0,1) (TC-020, W-020); the Lean theorem's [0,1] statement stands as mathematics.
+Listed pointer rows missing or no longer pointer-shaped (0): none
+
+Fingerprint (sha256 of statement, status, approval key and quote; '-' = no such row):
+committed map sha256: 7ba411ff63daeec08ac3ace8180b11d4cd5a998d824485687b959adb12558d07
+rebuild map sha256: 7ba411ff63daeec08ac3ace8180b11d4cd5a998d824485687b959adb12558d07
+differences sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+amendments sha256: 454685a9a59a4774209898b84fe233585772f9d458c200099aeb33bfdcd663ef
+
+register sha256 after: 57b257c8f63fc2d334e7eeb9b5a1168b5521ed269e97768f133280be74faeb2c (unchanged)
+theory/conjectures/C-998-draft.md: missing fenced key: value header
+INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+
+======================================================================
+FAIL: test_reviewers_forged_builder_field_keys_fail (test_claims_register.StatementCheckFixtureTests) (row='CL-002')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1083, in test_reviewers_forged_builder_field_keys_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 0ab19e2873c3220b4c20b76c56a835b5af0bd58c8c9a60cd5430054e17c71eca
+checked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 0ab19e2873c3220b4c20b76c56a835b5af0bd58c8c9a60cd5430054e17c71eca (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_reviewers_forged_builder_field_keys_fail (test_claims_register.StatementCheckFixtureTests) (row='CL-006')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1083, in test_reviewers_forged_builder_field_keys_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 357 rows, sha256 7e0ae89379348d6cd535a9362c1ad8e4084ca8a2d8e1d8983342bbb8740c4c68
+checked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 7e0ae89379348d6cd535a9362c1ad8e4084ca8a2d8e1d8983342bbb8740c4c68 (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_reviewers_planted_notes_are_refused (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1021, in test_reviewers_planted_notes_are_refused
+    self.assertEqual(errors, [])
+AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'theory/conjectures/C-998-draft.md: missing fenced key: value header'
+
+- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']
++ []
+
+======================================================================
+FAIL: test_status_flipped_to_approved_is_counted (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 1100, in test_status_flipped_to_approved_is_counted
+    out = self.assert_counted("status", target)
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 850, in assert_counted
+    self.assertEqual(code, cr.EXIT_DIFFER)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_a_new_tagged_sentence_is_registered_by_one_build (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 730, in test_a_new_tagged_sentence_is_registered_by_one_build
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header
+
+
+======================================================================
+FAIL: test_an_untracked_record_draft_is_not_read (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 790, in test_an_untracked_record_draft_is_not_read
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header
+
+
+======================================================================
+FAIL: test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 691, in test_build_refuses_and_writes_nothing
+    self.assertIn("BUILD STOPPED: 1 register rows would be retired at refused lines (CL-007)", err)
+AssertionError: 'BUILD STOPPED: 1 register rows would be retired at refused lines (CL-007)' not found in 'theory/conjectures/C-998-draft.md: missing fenced key: value header\n'
+
+======================================================================
+FAIL: test_build_reproduces_the_register_byte_for_byte (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 673, in test_build_reproduces_the_register_byte_for_byte
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header
+
+
+======================================================================
+FAIL: test_lines_added_above_change_only_positions (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 710, in test_lines_added_above_change_only_positions
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header
+
+
+======================================================================
+FAIL: test_the_stop_holds_when_lines_were_added_above (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/.github/scripts/test_claims_register.py", line 749, in test_the_stop_holds_when_lines_were_added_above
+    self.assertIn("BUILD STOPPED: 1 register rows would be retired at refused lines (CL-007)", err)
+AssertionError: 'BUILD STOPPED: 1 register rows would be retired at refused lines (CL-007)' not found in 'theory/conjectures/C-998-draft.md: missing fenced key: value header\n'
+
+----------------------------------------------------------------------
+Ran 81 tests in 7.736s
+
+FAILED (failures=33, skipped=17)
+register tests: 89 run, 39 passed, 0 known failures, 17 known external errors (../experiments/register absent: True), 35 unexpected
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_duplicate_id_is_counted_whichever_copy_comes_first (forged_copy_first=False) -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_duplicate_id_is_counted_whichever_copy_comes_first (forged_copy_first=True) -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_repository -- "AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'theory/conjectures/C-998-draft.md: missing fenced key: value header'\n\n- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']\n+ []"
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_approval_quote_is_counted -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='W-999 / TC-999 (#60 finding 7)') -- "AssertionError: ': W-999 (' not found in 'Claims register citation check (tracker #68). The register is not written.\\nregister theory/CLAIMS.jsonl: 357 rows, sha256 35a679d85f228965300ccc44005a2169c30f8a1d8e87e5f74541f071b8f02b82\\nchecked: 357 rows, 3643 fields; 558 TC- citations, 340 W- citations, 679 approval keys, 4 successor ids\\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\\n  DANGLING CL-007 tc_applied.text: TC-999 (no theory/changes/TC-999-*.md)\\nregister sha256 after: 35a679d85f228965300ccc44005a2169c30f8a1d8e87e5f74541f071b8f02b82 (unchanged)\\nFAIL: 1 citations do not resolve\\n'"
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='W-999 in text') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 1a4dcc8814b454f44ed17f018c9111fb3f6bf0d913da962ad1c22f782fb0a1f5\nchecked: 357 rows, 3643 fields; 557 TC- citations, 340 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 1a4dcc8814b454f44ed17f018c9111fb3f6bf0d913da962ad1c22f782fb0a1f5 (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='approval key') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 1e67d53b51cf349308b0a4da160c619f0e4bcd074d2f3717e46f375a02ad709a\nchecked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 1e67d53b51cf349308b0a4da160c619f0e4bcd074d2f3717e46f375a02ad709a (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='authority approvals') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 73c4659bd59d87ffc38abe6956d64c303ab90b40844caaa0291c676f101b7a8c\nchecked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 73c4659bd59d87ffc38abe6956d64c303ab90b40844caaa0291c676f101b7a8c (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='statement') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 9e5920fd4e3a42ac7db567e820e94c0332fd542695f2947fcfcda2c54e1053ee\nchecked: 357 rows, 3643 fields; 557 TC- citations, 340 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 9e5920fd4e3a42ac7db567e820e94c0332fd542695f2947fcfcda2c54e1053ee (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='successor_approval') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 6b9d5ad48ad5511f614e73c032cb9342d1faddb9667b710c78212ffcbfd090d8\nchecked: 357 rows, 3644 fields; 557 TC- citations, 339 W- citations, 680 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 6b9d5ad48ad5511f614e73c032cb9342d1faddb9667b710c78212ffcbfd090d8 (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail (case='supersedes key') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 beb392313bb7783301f10f3fed8f4b9ef63d310878980f526e330e1dbf4c969f\nchecked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 680 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: beb392313bb7783301f10f3fed8f4b9ef63d310878980f526e330e1dbf4c969f (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_pointer_style_row_is_compared -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_retired_row_changes_only_the_committed_map -- 'AssertionError: 1 != 0'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_listed_pointer_row_removed_or_reshaped_is_counted -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_moved_carrier_line_changes_no_statement -- 'AssertionError: 2 != 1 : theory/conjectures/C-998-draft.md: missing fenced key: value header\nINCOMPLETE: the rebuild reported errors; the comparison above may be partial\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_amendment_binds_only_a_row_whose_hand_note_records_it -- "AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'theory/conjectures/C-998-draft.md: missing fenced key: value header'\n\n- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']\n+ []"
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_carrier_edit_is_caught -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_dated_note_on_a_clean_line_is_refused -- "AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'theory/conjectures/C-998-draft.md: missing fenced key: value header'\n\n- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']\n+ []"
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_removed_row_is_caught -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_statement_edit_in_register_is_caught -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_pointer_rows_retired_rows_and_hand_fields_survive_a_build -- 'AssertionError: 1 != 0'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_rebuild_out_refuses_the_repository_and_existing_files -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_register_matching_the_rebuild_passes_with_hand_fields -- 'AssertionError: 2 != 0 : Claims register statement check (tracker #57). The register is not written.\nregister theory/CLAIMS.jsonl: 370 rows, sha256 57b257c8f63fc2d334e7eeb9b5a1168b5521ed269e97768f133280be74faeb2c\nrebuild /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/obelisk-local-checks-x5b3ceu9/claims-register-rebuild-57foq3qd/CLAIMS.rebuild.jsonl: 370 rows, sha256 57b257c8f63fc2d334e7eeb9b5a1168b5521ed269e97768f133280be74faeb2c (scratch; removed after the check)\n\nCompared per row: statement, status, approval key, approval quote. Not compared: every other field.\n  hand-added field \'tc_applied\' (the builder never emits it): 50 rows\n  hand-added field \'tc_note\' (the builder never emits it): 55 rows\n  hand-added field \'notes\' (the builder never emits it): 0 rows\nPointer rows, not compared (17 of the 17 listed): H-001, H-002, H-003, H-004, H-005, H-006, H-007, H-008, H-009, H-010, H-011, H-012, H-013, H-014, H-015, H-016, H-017\n  (H-001 to H-017: records outside this repository, kept as pointers (W-102))\n\nStatement differs, same id (0):\nStatus differs, same id (0):\nApproval key or quote differs, same id (0):\nIn the register, no longer in the carriers or records; a rebuild would retire it (0):\nRetired in the register, present again in the carriers (0):\nIn the rebuild, not in the register (0):\nDuplicate ids in the register (0): none\nRefused (tracker #68): 0 carrier lines and 0 claim-map rows; no row is minted for them:\nAmended lines (tracker #211): 13; each row keeps its recorded words and the amendment is not registered:\n  theory/formalization/RULES.md:131 plain of CL-161: **For cells (TC-020):** replaced by tilt dominance, `TiltDom p q := ∃ c > 0, q.1 = c • p.1 ∧ 1 − q.2 ≤ c (1 − p.2)`, same azimuth and larger tilt from A; ray...\n  theory/formalization/RULES.md:132 plain of CL-162: **Inapplicable to cells (TC-020, W-017, W-025):** a cell has one position per moment, so there is no outermost to choose. The Lean theorems stand for `Placem...\n  theory/formalization/RULES.md:133 plain of CL-163: *Note 2026-11-10 (TC-032; agent-written, session `62d1a55c`): "no drawing rule" says this interior law needs none; the drawing rules that had been named are ...\n  theory/formalization/RULES.md:134 plain of CL-164: **For cells this is the ordering that survives (TC-020).**\n  theory/formalization/RULES.md:158 statement of CL-178: For cells (TC-020, W-026): identity is by label at the level of the theory ("same cell" after a turn); the application still declares how it identifies the s...\n  theory/formalization/RULES.md:159 statement of CL-179: ; narrowed for cells to height < 1 by TC-020, W-020\n  theory/formalization/RULES.md:22 plain of CL-097: **Reopened 2026-10-22 (TC-020, W-029):** asked "must the envelope contain every cell?", Will: "Idk yet". Stays as ruled text; not settled; Lean\'s `StateSpace...\n  theory/formalization/RULES.md:25 plain of CL-100: For cells (TC-020): the cells present at the moment, one position per cell per moment (`Cells.placesAt`, Obelisk/Cells.lean).\n  theory/formalization/RULES.md:28 plain of CL-103: Stands for cells (Q20c P4; TC-020).\n  theory/formalization/RULES.md:29 plain of CL-104: Cells lie on or outside the cone, the place expressions had (S13; G07; carried to cells by W-018); the apex is reserved for A; a point level with A is not an...\n  theory/formalization/RULES.md:29 statement of CL-104: ; **for cells (TC-020, W-018, W-020): and `height (place e) < 1`**, i.e. tilt from A in [45°, 90°)\n  theory/formalization/RULES.md:92 plain of CL-137: *Note 2026-11-11 ([TC-037](../changes/TC-037-no-cylinder.md), W-092; tracker #135):* Will: "No cylinder. No need for it" (W-092), replacing W-088 (TC-033). T...\n  theory/formalization/RULES.md:95 plain of CL-140: For cells the domain is [0,1) (TC-020, W-020); the Lean theorem\'s [0,1] statement stands as mathematics.\nListed pointer rows missing or no longer pointer-shaped (0): none\n\nFingerprint (sha256 of statement, status, approval key and quote; \'-\' = no such row):\ncommitted map sha256: 7ba411ff63daeec08ac3ace8180b11d4cd5a998d824485687b959adb12558d07\nrebuild map sha256: 7ba411ff63daeec08ac3ace8180b11d4cd5a998d824485687b959adb12558d07\ndifferences sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\namendments sha256: 454685a9a59a4774209898b84fe233585772f9d458c200099aeb33bfdcd663ef\n\nregister sha256 after: 57b257c8f63fc2d334e7eeb9b5a1168b5521ed269e97768f133280be74faeb2c (unchanged)\ntheory/conjectures/C-998-draft.md: missing fenced key: value header\nINCOMPLETE: the rebuild reported errors; the comparison above may be partial\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_reviewers_forged_builder_field_keys_fail (row='CL-002') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 0ab19e2873c3220b4c20b76c56a835b5af0bd58c8c9a60cd5430054e17c71eca\nchecked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 0ab19e2873c3220b4c20b76c56a835b5af0bd58c8c9a60cd5430054e17c71eca (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_reviewers_forged_builder_field_keys_fail (row='CL-006') -- 'AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLAIMS.jsonl: 357 rows, sha256 7e0ae89379348d6cd535a9362c1ad8e4084ca8a2d8e1d8983342bbb8740c4c68\nchecked: 357 rows, 3643 fields; 557 TC- citations, 339 W- citations, 679 approval keys, 4 successor ids\nfields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only\nregister sha256 after: 7e0ae89379348d6cd535a9362c1ad8e4084ca8a2d8e1d8983342bbb8740c4c68 (unchanged)\nPASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).\n'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_reviewers_planted_notes_are_refused -- "AssertionError: Lists differ: ['theory/conjectures/C-998-draft.md: missing fenced key: value header'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'theory/conjectures/C-998-draft.md: missing fenced key: value header'\n\n- ['theory/conjectures/C-998-draft.md: missing fenced key: value header']\n+ []"
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_status_flipped_to_approved_is_counted -- 'AssertionError: 2 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_a_new_tagged_sentence_is_registered_by_one_build -- 'AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header\n'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_an_untracked_record_draft_is_not_read -- 'AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header\n'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_build_refuses_and_writes_nothing -- "AssertionError: 'BUILD STOPPED: 1 register rows would be retired at refused lines (CL-007)' not found in 'theory/conjectures/C-998-draft.md: missing fenced key: value header\\n'"
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_build_reproduces_the_register_byte_for_byte -- 'AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header\n'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_lines_added_above_change_only_positions -- 'AssertionError: 1 != 0 : theory/conjectures/C-998-draft.md: missing fenced key: value header\n'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_the_stop_holds_when_lines_were_added_above -- "AssertionError: 'BUILD STOPPED: 1 register rows would be retired at refused lines (CL-007)' not found in 'theory/conjectures/C-998-draft.md: missing fenced key: value header\\n'"
+UNEXPECTED: missing test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail -- 'required pin test did not run'
+UNEXPECTED: missing test_claims_register.StatementCheckFixtureTests.test_reviewers_forged_builder_field_keys_fail -- 'required pin test did not run'
+
+status: fail; exit_code: 1; reason: see log

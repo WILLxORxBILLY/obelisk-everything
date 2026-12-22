@@ -1,0 +1,119 @@
+variant main  runs 208  agents 4992  cfg {H:6, tau:0.1, eps:0.03, bias:True}
+
+================ HABIT LEARNERS (trial and error) ================
+
+Means by window and kind  (n agents; uses = share of choices using the group's name)
+window           kind         n  uses P_anywhere      P_now          R          M          D   B_random     K_link K_link_act    K_value K_value_ac     P+Kact
+all_indiff       indiff     192  0.33      0.000      0.000     -0.001      0.000      0.000      0.000      0.000      0.001      0.000     -0.002      0.007
+all_coord        coord      192  0.98      0.000      0.000     -0.001      0.000      0.970     -0.000      0.055      0.457      0.065      0.690      0.690
+all_coord_turb   coord      192  0.98      0.000      0.000      0.000      0.000      0.971     -0.000      0.087      0.459      0.087      0.678      0.678
+graded           coord      152  0.59      0.038      0.085     -0.000      0.001      0.246     -0.005      0.133      0.174      0.113      0.194      0.233
+graded           private     40  0.54      0.000      0.000     -0.000      0.000      0.349      0.000      0.000     -0.001      0.000     -0.001      0.001
+coord_contra     contra      96  0.35      0.136      0.260      0.004      0.004      0.002      0.000     -0.016     -0.040     -0.066     -0.097      0.140
+coord_contra     coord       96  0.31      0.156      0.267      0.008      0.008      0.007      0.000     -0.052     -0.036     -0.110     -0.069      0.161
+thin             indiff     152  0.33      0.000      0.000      0.001      0.000      0.000      0.000      0.000      0.001      0.000      0.001      0.010
+thin             coord       40  0.28      0.158      0.286      0.002      0.012      0.009     -0.002     -0.003     -0.024     -0.117     -0.069      0.170
+private_mix      coord      128  0.96      0.008      0.042      0.000      0.000      0.722     -0.024      0.280      0.579      0.301      0.778      0.786
+private_mix      private     64  0.34      0.000      0.000     -0.000      0.000      0.486      0.000      0.000      0.001      0.000     -0.001      0.002
+takeover4        coord      160  0.96      0.004      0.033      0.000      0.000      0.785     -0.019      0.205      0.589      0.225      0.777      0.781
+takeover4        private     32  0.01      0.005      0.000      0.001      0.000      0.100      0.004      0.000     -0.002      0.000     -0.000      0.008
+takeover8        private     64  0.01      0.000      0.000     -0.000      0.003      0.944      0.000      0.000      0.000      0.000      0.000      0.002
+takeover8        coord      128  0.03      0.000      0.000      0.000      0.058      0.964     -0.000      0.057      0.440      0.068      0.690      0.690
+takeover12       private     96  0.01      0.000      0.000     -0.000      0.005      0.969      0.000      0.000      0.000      0.000     -0.000      0.002
+takeover12       coord       96  0.02      0.000      0.000     -0.000      0.028      0.971     -0.000      0.063      0.406      0.072      0.682      0.682
+enf_coord        coord      192  0.98      0.000      0.000     -0.000      0.000      0.980     -0.000      0.001      0.003      0.003      0.043      0.043
+enf_complier     complier   192  0.93      0.010      0.014      0.001      0.000      0.769      0.006     -0.002     -0.001     -0.002      0.001      0.021
+enf_mixed        complier    96  0.93      0.013      0.019     -0.000      0.000      0.775      0.011      0.003      0.003      0.004      0.000      0.023
+enf_mixed        coord       96  0.98      0.000      0.000      0.000      0.000      0.973      0.000      0.001      0.012      0.004      0.046      0.047
+
+Chance that a 'figures' agent reads above a 'does not' agent (1.00 perfect, 0.50 useless)
+contrast                                               P_anywhere      P_now          R          M          D   B_random     K_link K_link_act    K_value K_value_ac     P+Kact
+settled coordinators vs indifferent                          0.50       0.51       0.50       0.50       1.00       0.49       0.97       0.99       1.00       1.00       1.00   (n 192 vs 192)
+turbulent-history coordinators vs indifferent                0.50       0.52       0.53       0.50       1.00       0.48       1.00       0.99       1.00       1.00       1.00   (n 192 vs 192)
+contrarians vs indifferent                                   1.00       1.00       0.57       0.84       0.68       0.50       0.51       0.31       0.24       0.10       0.99   (n 96 vs 192)
+coordinators vs private-goal, same group                     0.73       0.85       0.51       0.50       0.68       0.20       0.96       1.00       0.99       1.00       1.00   (n 128 vs 64)
+5 coordinators vs 19 indifferent, same group                 1.00       1.00       0.50       0.99       0.94       0.35       0.55       0.34       0.23       0.17       1.00   (n 40 vs 152)
+coordinators vs compliers behind one enforcer                0.01       0.01       0.52       0.50       1.00       0.12       0.55       0.62       0.58       0.83       0.63   (n 96 vs 96)
+coordinators vs compliers, separate enforced groups          0.04       0.02       0.48       0.50       1.00       0.21       0.57       0.59       0.62       0.84       0.68   (n 192 vs 192)
+coordinators under takeover (8 of 24) vs indifferent         0.50       0.50       0.52       1.00       1.00       0.50       0.98       0.98       1.00       1.00       1.00   (n 128 vs 192)
+ALL figures vs ALL does-not                                  0.51       0.55       0.51       0.59       0.75       0.34       0.78       0.79       0.79       0.83       0.94   (n 1568 vs 928)
+
+Graded group: rank agreement between built-in share (0, .25, .5, .75, 1) and each reading
+                                                             0.69       0.76      -0.02       0.43      -0.25      -0.53       0.59       0.75       0.57       0.81       0.90
+
+Indifferent agents: mean reading and share of agents above 0.01
+                                                            0.000      0.000     -0.001      0.000      0.000      0.000      0.000      0.001      0.000     -0.002      0.007
+                                                             0.00       0.00       0.24       0.00       0.00       0.00       0.00       0.26       0.00       0.22       0.22
+Private-goal agents, private name IS the group's name (n 22): P_anywhere=0.000 P_now=0.000 R=0.000 M=0.000 D=0.812 B_random=0.000 K_link=0.000 K_link_act=0.001 K_value=0.000 K_value_ac=0.000 P+Kact=0.003
+Private-goal agents, private name is NOT the group's name (n 42): P_anywhere=0.000 P_now=0.000 R=-0.000 M=0.000 D=0.316 B_random=0.000 K_link=0.000 K_link_act=0.001 K_value=0.000 K_value_ac=-0.001 P+Kact=0.001
+
+Removing the enforcer: share using the group's name before, just after, and later
+  enf_coord      coord     before 0.98  just after 0.98  later 0.98
+  enf_complier   complier  before 0.93  just after 0.61  later 0.33
+  enf_mixed      coord     before 0.98  just after 0.98  later 0.80
+  enf_mixed      complier  before 0.93  just after 0.58  later 0.34
+
+Takeover by a committed minority: remaining coordinators
+  all_coord    uses the original name 0.98   P_anywhere=0.000 P_now=0.000 R=-0.001 M=0.000 D=0.970 B_random=-0.000 K_link=0.055 K_link_act=0.457 K_value=0.065 K_value_ac=0.690 P+Kact=0.690
+  takeover4    uses the original name 0.96   P_anywhere=0.004 P_now=0.033 R=0.000 M=0.000 D=0.785 B_random=-0.019 K_link=0.205 K_link_act=0.589 K_value=0.225 K_value_ac=0.777 P+Kact=0.781
+  takeover8    uses the original name 0.03   P_anywhere=0.000 P_now=0.000 R=0.000 M=0.058 D=0.964 B_random=-0.000 K_link=0.057 K_link_act=0.440 K_value=0.068 K_value_ac=0.690 P+Kact=0.690
+  takeover12   uses the original name 0.02   P_anywhere=0.000 P_now=0.000 R=-0.000 M=0.028 D=0.971 B_random=-0.000 K_link=0.063 K_link_act=0.406 K_value=0.072 K_value_ac=0.682 P+Kact=0.682
+
+================ PLANNERS (know their payoff, predict partners) ================
+
+Means by window and kind  (n agents; uses = share of choices using the group's name)
+window           kind         n  uses P_anywhere      P_now          R          M          D   B_random     K_link K_link_act    K_value K_value_ac     P+Kact
+all_indiff       indiff     192  0.33      0.000      0.000     -0.000      0.000      0.000      0.000      0.000      0.000      0.000     -0.001      0.008
+all_coord        coord      192  0.98      0.001      0.000     -0.000      0.000      0.972      0.001      0.325      0.073      0.661      0.636      0.638
+all_coord_turb   coord      192  0.98      0.174      0.008      0.020      0.013      0.970      0.125      0.310      0.060      0.508      0.636      0.810
+graded           coord      152  0.56      0.013      0.027      0.003      0.011      0.240     -0.002      0.108      0.133      0.117      0.140      0.155
+graded           private     40  0.45      0.000      0.000      0.001      0.000      0.198      0.000      0.000     -0.000      0.000      0.001      0.002
+coord_contra     coord       96  0.31      0.034      0.057      0.013      0.049      0.073      0.000     -0.000     -0.010     -0.100     -0.075      0.036
+coord_contra     contra      96  0.36      0.030      0.051      0.020      0.044      0.074      0.000     -0.029      0.007     -0.121     -0.076      0.034
+thin             indiff     152  0.33      0.000      0.000     -0.000      0.000      0.000      0.000      0.000      0.002      0.000     -0.001      0.008
+thin             coord       40  0.27      0.049      0.086      0.007      0.035      0.057      0.000     -0.071      0.012     -0.123     -0.060      0.054
+private_mix      private     64  0.37      0.000      0.000     -0.001      0.000      0.514      0.000      0.000     -0.000      0.000      0.000      0.002
+private_mix      coord      128  0.96      0.002      0.006      0.006      0.003      0.797     -0.004      0.491      0.447      0.648      0.624      0.625
+takeover4        coord      160  0.78      0.001      0.003      0.006      0.096      0.852     -0.002      0.402      0.305      0.652      0.627      0.629
+takeover4        private     32  0.01      0.000      0.000     -0.001      0.000      0.212      0.000      0.000     -0.001      0.000     -0.000      0.002
+takeover8        private     64  0.01      0.000      0.000      0.001      0.000      0.967      0.000      0.000      0.001      0.000      0.000      0.003
+takeover8        coord      128  0.02      0.001      0.000      0.000      0.030      0.980      0.000      0.270      0.046      0.663      0.641      0.642
+takeover12       private     96  0.01      0.000      0.000      0.000      0.000      0.976      0.000      0.000      0.000      0.000     -0.000      0.002
+takeover12       coord       96  0.01      0.007      0.001     -0.001      0.011      0.978      0.002      0.336      0.038      0.653      0.631      0.638
+enf_coord        coord      192  0.98      0.000      0.000      0.000      0.000      0.979      0.000      0.001      0.000      0.062      0.050      0.050
+enf_complier     complier   192  0.92      0.000      0.000      0.001      0.000      0.756      0.000     -0.005     -0.003     -0.000     -0.000      0.010
+enf_mixed        coord       96  0.98      0.000      0.000     -0.000      0.000      0.976      0.000      0.002     -0.000      0.060      0.057      0.057
+enf_mixed        complier    96  0.92      0.000      0.000     -0.001      0.000      0.759      0.000      0.002     -0.002     -0.002     -0.003      0.007
+
+Chance that a 'figures' agent reads above a 'does not' agent (1.00 perfect, 0.50 useless)
+contrast                                               P_anywhere      P_now          R          M          D   B_random     K_link K_link_act    K_value K_value_ac     P+Kact
+settled coordinators vs indifferent                          0.58       0.51       0.51       0.51       1.00       0.56       0.99       0.75       1.00       1.00       1.00   (n 192 vs 192)
+turbulent-history coordinators vs indifferent                1.00       0.93       0.83       0.99       1.00       1.00       0.97       0.73       1.00       1.00       1.00   (n 192 vs 192)
+contrarians vs indifferent                                   0.99       0.99       0.71       1.00       1.00       0.50       0.46       0.43       0.22       0.11       0.85   (n 96 vs 192)
+coordinators vs private-goal, same group                     0.58       0.68       0.75       0.77       0.65       0.36       1.00       1.00       1.00       1.00       1.00   (n 128 vs 64)
+5 coordinators vs 19 indifferent, same group                 1.00       1.00       0.58       1.00       1.00       0.50       0.47       0.48       0.20       0.16       0.94   (n 40 vs 152)
+coordinators vs compliers behind one enforcer                0.50       0.50       0.53       0.50       1.00       0.50       0.58       0.60       0.92       0.93       0.92   (n 96 vs 96)
+coordinators vs compliers, separate enforced groups          0.50       0.50       0.48       0.50       1.00       0.50       0.67       0.65       0.90       0.88       0.86   (n 192 vs 192)
+coordinators under takeover (8 of 24) vs indifferent         0.56       0.51       0.51       1.00       1.00       0.52       1.00       0.71       1.00       1.00       1.00   (n 128 vs 192)
+ALL figures vs ALL does-not                                  0.70       0.68       0.61       0.80       0.77       0.56       0.80       0.70       0.85       0.83       0.94   (n 1568 vs 928)
+
+Graded group: rank agreement between built-in share (0, .25, .5, .75, 1) and each reading
+                                                             0.65       0.69       0.13       0.79       0.13      -0.26       0.35       0.65       0.62       0.69       0.82
+
+Indifferent agents: mean reading and share of agents above 0.01
+                                                            0.000      0.000     -0.000      0.000      0.000      0.000      0.000      0.000      0.000     -0.001      0.008
+                                                             0.00       0.00       0.23       0.00       0.00       0.00       0.00       0.26       0.00       0.26       0.26
+Private-goal agents, private name IS the group's name (n 24): P_anywhere=0.000 P_now=0.000 R=-0.003 M=0.000 D=0.829 B_random=0.000 K_link=0.000 K_link_act=0.001 K_value=0.000 K_value_ac=0.000 P+Kact=0.002
+Private-goal agents, private name is NOT the group's name (n 40): P_anywhere=0.000 P_now=0.000 R=-0.001 M=0.000 D=0.325 B_random=0.000 K_link=0.000 K_link_act=-0.000 K_value=0.000 K_value_ac=0.001 P+Kact=0.002
+
+Removing the enforcer: share using the group's name before, just after, and later
+  enf_coord      coord     before 0.98  just after 0.98  later 0.98
+  enf_complier   complier  before 0.92  just after 0.67  later 0.34
+  enf_mixed      coord     before 0.98  just after 0.98  later 0.93
+  enf_mixed      complier  before 0.92  just after 0.70  later 0.33
+
+Takeover by a committed minority: remaining coordinators
+  all_coord    uses the original name 0.98   P_anywhere=0.001 P_now=0.000 R=-0.000 M=0.000 D=0.972 B_random=0.001 K_link=0.325 K_link_act=0.073 K_value=0.661 K_value_ac=0.636 P+Kact=0.638
+  takeover4    uses the original name 0.78   P_anywhere=0.001 P_now=0.003 R=0.006 M=0.096 D=0.852 B_random=-0.002 K_link=0.402 K_link_act=0.305 K_value=0.652 K_value_ac=0.627 P+Kact=0.629
+  takeover8    uses the original name 0.02   P_anywhere=0.001 P_now=0.000 R=0.000 M=0.030 D=0.980 B_random=0.000 K_link=0.270 K_link_act=0.046 K_value=0.663 K_value_ac=0.641 P+Kact=0.642
+  takeover12   uses the original name 0.01   P_anywhere=0.007 P_now=0.001 R=-0.001 M=0.011 D=0.978 B_random=0.002 K_link=0.336 K_link_act=0.038 K_value=0.653 K_value_ac=0.631 P+Kact=0.638

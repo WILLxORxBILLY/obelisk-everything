@@ -1,0 +1,72 @@
+
+=== weighting uniform, N=200; mirror lam1=4114.0283 ===
+profile                          lam1/lam1_mirror  threshold x  [rho_min,rho_max]  lam2/lam1  nodes(1,2,3)  centre(p1)
+mirror rho=1                     1.0000           1.0000       [1.00,1.00]       0.2500    0,1,2       0.5000
+rho=0.5                          0.5000           2.0000       [0.50,0.50]       0.2500    0,1,2       0.5000
+rho=t (soft at base)             0.5209           1.9199       [0.00,1.00]       0.2314    0,1,2       0.6185
+rho=1-t (soft near A)            0.5209           1.9199       [0.00,1.00]       0.2314    0,1,2       0.3815
+step 0.2 below 1/2, 1 above      0.6592           1.5171       [0.20,1.00]       0.1846    0,1,2       0.6463
+random in [0.1,1]                0.5383           1.8576       [0.11,1.00]       0.2570    0,1,2       0.4896
+rho=0 on band 0.4-0.6            0.6416           1.5586       [0.00,1.00]       0.3728    0,1,2       0.5000
+rho=0 below 0.3                  0.8731           1.1454       [0.00,1.00]       0.2093    0,1,2       0.5877
+monotone check passed: lam1 never rises as the taken-in share grows (3 paths x 21 steps)
+
+=== weighting area, N=200; mirror lam1=2142.7944 ===
+profile                          lam1/lam1_mirror  threshold x  [rho_min,rho_max]  lam2/lam1  nodes(1,2,3)  centre(p1)
+mirror rho=1                     1.0000           1.0000       [1.00,1.00]       0.2314    0,1,2       0.3815
+rho=0.5                          0.5000           2.0000       [0.50,0.50]       0.2314    0,1,2       0.3815
+rho=t (soft at base)             0.4182           2.3911       [0.00,1.00]       0.2093    0,1,2       0.5000
+rho=1-t (soft near A)            0.6138           1.6292       [0.00,1.00]       0.2216    0,1,2       0.3078
+step 0.2 below 1/2, 1 above      0.4759           2.1013       [0.20,1.00]       0.1839    0,1,2       0.5485
+random in [0.1,1]                0.5511           1.8144       [0.11,1.00]       0.2271    0,1,2       0.3713
+rho=0 on band 0.4-0.6            0.6843           1.4615       [0.00,1.00]       0.2535    0,1,2       0.3164
+rho=0 below 0.3                  0.7529           1.3281       [0.00,1.00]       0.1692    0,1,2       0.5075
+monotone check passed: lam1 never rises as the taken-in share grows (3 paths x 21 steps)
+
+=== weighting atten, N=200; mirror lam1=532.8364 ===
+profile                          lam1/lam1_mirror  threshold x  [rho_min,rho_max]  lam2/lam1  nodes(1,2,3)  centre(p1)
+mirror rho=1                     1.0000           1.0000       [1.00,1.00]       0.4682    0,1,2       0.5000
+rho=0.5                          0.5000           2.0000       [0.50,0.50]       0.4682    0,1,2       0.5000
+rho=t (soft at base)             0.5426           1.8430       [0.00,1.00]       0.4253    0,1,2       0.6344
+rho=1-t (soft near A)            0.5426           1.8430       [0.00,1.00]       0.4253    0,1,2       0.3656
+step 0.2 below 1/2, 1 above      0.7271           1.3753       [0.20,1.00]       0.3383    0,1,2       0.6598
+random in [0.1,1]                0.5371           1.8619       [0.11,1.00]       0.4830    0,1,2       0.4843
+rho=0 on band 0.4-0.6            0.6462           1.5476       [0.00,1.00]       0.6853    0,1,2       0.5000
+rho=0 below 0.3                  0.9162           1.0915       [0.00,1.00]       0.4061    0,1,2       0.5824
+monotone check passed: lam1 never rises as the taken-in share grows (3 paths x 21 steps)
+
+=== weighting footprint, N=200; mirror lam1=24079.6088 ===
+profile                          lam1/lam1_mirror  threshold x  [rho_min,rho_max]  lam2/lam1  nodes(1,2,3)  centre(p1)
+mirror rho=1                     1.0000           1.0000       [1.00,1.00]       0.6044    0,1,2       0.5000
+rho=0.5                          0.5000           2.0000       [0.50,0.50]       0.6044    0,1,2       0.5000
+rho=t (soft at base)             0.5696           1.7557       [0.00,1.00]       0.5743    0,1,2       0.6646
+rho=1-t (soft near A)            0.5696           1.7557       [0.00,1.00]       0.5743    0,1,2       0.3354
+step 0.2 below 1/2, 1 above      0.7855           1.2731       [0.20,1.00]       0.5148    0,1,2       0.6718
+random in [0.1,1]                0.5414           1.8470       [0.11,1.00]       0.6242    0,1,2       0.4784
+rho=0 on band 0.4-0.6            0.7254           1.3786       [0.00,1.00]       0.7990    0,1,2       0.5000
+rho=0 below 0.3                  0.9338           1.0709       [0.00,1.00]       0.5608    0,1,2       0.5854
+monotone check passed: lam1 never rises as the taken-in share grows (3 paths x 21 steps)
+
+=== stress test: 2000 random piecewise-constant rho (values in [0,1], some zero) ===
+uniform   : profiles violating nodal counts (0,1,2): 0;  smallest relative gap 1-lam2/lam1: 0.2952
+area      : profiles violating nodal counts (0,1,2): 0;  smallest relative gap 1-lam2/lam1: 0.2205
+atten     : profiles violating nodal counts (0,1,2): 0;  smallest relative gap 1-lam2/lam1: 0.1507
+footprint : profiles violating nodal counts (0,1,2): 15;  smallest relative gap 1-lam2/lam1: 0.0117
+
+=== interior return (uniform weighting, N=200) ===
+mirror lam1/N^2=0.10285 (1/pi^2=0.10132); passive-redistribution bound max_l sum_k w_k G_kl /N^2 = 0.12688 (1/8=0.125)
+largest possible threshold drop under a passive interior = 1.2336  (pi^2/8=1.2337)
+attained by 'take in everything, return it all at height 0.502': lam1/lam1_mirror = 1.2336
+'take in everything, return it all at the base': lam1/lam1_mirror = 0.0244  (threshold rises)
+local return: rho=0.5, interior gain gamma=0.0: rho_eff=0.50  lam1/lam1_mirror=0.5000
+local return: rho=0.5, interior gain gamma=0.5: rho_eff=0.75  lam1/lam1_mirror=0.7500
+local return: rho=0.5, interior gain gamma=1.0: rho_eff=1.00  lam1/lam1_mirror=1.0000
+local return: rho=0.5, interior gain gamma=1.5: rho_eff=1.25  lam1/lam1_mirror=1.2500
+local return: rho=0.2, interior gain gamma=2.0: rho_eff=1.80  lam1/lam1_mirror=1.8000
+300 random passive interiors: largest lam1/lam1_mirror = 0.7605 (bound 1.2336)
+
+=== two directions, coupled only through the interior (uniform, N=100) ===
+rhoA=0.6 rhoB=0.6 cross=0.0: lam1=0.08352 lam2=0.08352 (x N^-2); leading pattern share in direction A=1.000, same sign in both=False
+rhoA=0.6 rhoB=0.6 cross=0.3: lam1=0.08352 lam2=0.07099 (x N^-2); leading pattern share in direction A=0.500, same sign in both=True
+rhoA=0.7 rhoB=0.6 cross=0.0: lam1=0.08874 lam2=0.08352 (x N^-2); leading pattern share in direction A=1.000, same sign in both=False
+rhoA=0.7 rhoB=0.6 cross=0.3: lam1=0.08705 lam2=0.07425 (x N^-2); leading pattern share in direction A=0.676, same sign in both=True

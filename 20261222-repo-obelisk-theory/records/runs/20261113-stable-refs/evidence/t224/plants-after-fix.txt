@@ -1,0 +1,169 @@
+## P1: RULES E4 paragraph of CL-252 deleted, nothing declared
+$ claims_register.py build  -> exit 1
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired: say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in theory/claims-bindings.json: id,...
+  BUILD STOPPED: 0 approved claims of the rebuild are new since the base without a licence, and 1 claims approved at the base left it without a declared retirement; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild: say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in th...
+$ claims_register.py check --statements  -> exit 6
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired: say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in theory/claims-bindings.json: id,...
+  RULE BROKEN: 1 lines above name approved claims that are new since the base without a licence, or that left it without a declared retirement
+
+## P2: CL-252 moved to history, declared with tc TC-036 (a change record at the base)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (d): 0 files theory/changes/TC-036-*.md are added between the base and the tree, not exactly one (the change record of this retirement is a new one this branch adds; one already at the base, even if modified here, licenses nothing further). Only a row approved at the base, whose words are kept ...
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (d): 0 files theory/changes/TC-036-*.md are added between the base and the tree, not exactly one (the change record of this retirement is a new one this branch adds; one already at the base, even if modified here, licenses nothing further). Only a row approved at the base, whose words are kept ...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (d): 0 files theory/changes/TC-036-*.md are added between the base and the tree, not exactly one (the change record of this retirement is a new one this branch adds; one already at the base, even if modified here, licenses nothing further). Only a row approved at the base, whose words are kept ...
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+## P3a: the moved_to file lacks the words (CL-252)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): theory/history/RULES-retired-fixture.md does not contain CL-252's complete statement as it stood at the base, whitespace collapsed: "**Fixture: ι is never called compatibility.** It can change the departure order across heights.". Only a row approved at the base, whose words are kept under...
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): theory/history/RULES-retired-fixture.md does not contain CL-252's complete statement as it stood at the base, whitespace collapsed: "**Fixture: ι is never called compatibility.** It can change the departure order across heights.". Only a row approved at the base, whose words are kept under...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): theory/history/RULES-retired-fixture.md does not contain CL-252's complete statement as it stood at the base, whitespace collapsed: "**Fixture: ι is never called compatibility.** It can change the departure order across heights.". Only a row approved at the base, whose words are kept under...
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+## P3b: moved_to not under a history folder (CL-252)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): moved_to theory/RULES-retired-fixture.md does not lie under a folder named 'history'. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): moved_to theory/RULES-retired-fixture.md does not lie under a folder named 'history'. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): moved_to theory/RULES-retired-fixture.md does not lie under a folder named 'history'. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+## P3c: moved_to untracked (CL-252)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): theory/history/RULES-retired-fixture.md is not tracked or staged (`git add` it); an untracked file is never read. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): theory/history/RULES-retired-fixture.md is not tracked or staged (`git add` it); an untracked file is never read. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (e): theory/history/RULES-retired-fixture.md is not tracked or staged (`git add` it); an untracked file is never read. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+## P4a: unknown ruling key W-999 (CL-252)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (c): ruling W-999 is not a key in theory/APPROVALS.jsonl. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (c): ruling W-999 is not a key in theory/APPROVALS.jsonl. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (c): ruling W-999 is not a key in theory/APPROVALS.jsonl. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+## P4b: empty reason (CL-252)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (a): it must have exactly the fields id, ruling, tc, moved_to, reason, each a string that is not blank (the reason says in plain words why the row left)
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (a): it must have exactly the fields id, ruling, tc, moved_to, reason, each a string that is not blank (the reason says in plain words why the row left)
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (a): it must have exactly the fields id, ruling, tc, moved_to, reason, each a string that is not blank (the reason says in plain words why the row left)
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+## P4c: the id declared twice (CL-252)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (f): CL-252 is declared 2 times. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[33] (CL-252) fails condition (f): CL-252 is declared 2 times. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (f): CL-252 is declared 2 times. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[33] (CL-252) fails condition (f): CL-252 is declared 2 times. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-252 in the rebuild, theory/formalization/RULES.md (RULES A not-axiom 38): "**Fixture: ι is never called compatibility.** It can change the departure order across heights." is approved at the base under S52 and is retired in the rebuild (its declaration in retirements is refused: see the RETIREMENT DECLARATION REFUSED: line naming it): say whic...
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[32] (CL-252) fails condition (f): CL-252 is declared 2 times. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[33] (CL-252) fails condition (f): CL-252 is declared 2 times. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+
+(P5a: section approval of '1. The reference that makes a mapping meaningful' was 'S41'; set to null)
+## P5a: a section approval removed from the bindings (null), nothing declared
+$ claims_register.py build  -> exit 1
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-002, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): these words under S23 were not approved at the base: "The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too d...". Missing: S23 is in theory/APPROVALS.jsonl at the base: an approval already...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-001, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "Obelisk is a formal geometric representation. It represents a local space defined with respect to an operative axiom. The axiom is not a ..." is approved at the base under S41 and is unapproved: say which ruling ended it and where its words are kept, or restor...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-002, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too d..." is approved at the base under S41 and now holds other words or another approval, and that claim has no licence (see th...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-003, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "L1 concerns whether that axiom is operative with respect to the mapped space. If it is not operative, the model turns it off rather than ..." is approved at the base under S41 and is unapproved: say which ruling ended it and where its words are kept, or restor...
+  BUILD STOPPED: 1 approved claims of the rebuild are new since the base without a licence, and 3 claims approved at the base left it without a declared retirement; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-002 (in the rebuild), theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): these words under S23 were not approved at the base: "The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too d...". Missing: S23 is in theory/APPROVALS.jsonl at the base: an...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-001 in the rebuild, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "Obelisk is a formal geometric representation. It represents a local space defined with respect to an operative axiom. The axiom is not a ..." is approved at the base under S41 and is unapproved in the rebuild: say which ruling ended it and where...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-002 in the rebuild, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too d..." is approved at the base under S41 and now holds other words or another approval, and that claim has no ...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-003 in the rebuild, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "L1 concerns whether that axiom is operative with respect to the mapped space. If it is not operative, the model turns it off rather than ..." is approved at the base under S41 and is unapproved in the rebuild: say which ruling ended it and where...
+$ claims_register.py check --statements  -> exit 6
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-002, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): these words under S23 were not approved at the base: "The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too d...". Missing: S23 is in theory/APPROVALS.jsonl at the base: an approval already...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-001, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "Obelisk is a formal geometric representation. It represents a local space defined with respect to an operative axiom. The axiom is not a ..." is approved at the base under S41 and is unapproved: say which ruling ended it and where its words are kept, or restor...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-002, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too d..." is approved at the base under S41 and now holds other words or another approval, and that claim has no licence (see th...
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-003, theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "L1 concerns whether that axiom is operative with respect to the mapped space. If it is not operative, the model turns it off rather than ..." is approved at the base under S41 and is unapproved: say which ruling ended it and where its words are kept, or restor...
+  RULE BROKEN: 4 lines above name approved claims that are new since the base without a licence, or that left it without a declared retirement
+
+## P5b: the claim-map row model-nonvacuity made unapproved in the bindings, nothing declared
+$ claims_register.py build  -> exit 1
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: model-nonvacuity, claim-map: "The axioms have a model, with nonempty windows, a reading, and each of the three reports" is approved at the base under S52 and is unapproved: say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in theory/claims-bindings.json: id, ruling, tc, moved_to, reason; or nam...
+  BUILD STOPPED: 0 approved claims of the rebuild are new since the base without a licence, and 1 claims approved at the base left it without a declared retirement; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: model-nonvacuity in the rebuild, claim-map: "The axioms have a model, with nonempty windows, a reading, and each of the three reports" is approved at the base under S52 and is unapproved in the rebuild: say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in theory/claims-bindings.json: id, ruling...
+$ claims_register.py check --statements  -> exit 6
+  APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: model-nonvacuity, claim-map: "The axioms have a model, with nonempty windows, a reading, and each of the three reports" is approved at the base under S52 and is unapproved: say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in theory/claims-bindings.json: id, ruling, tc, moved_to, reason; or nam...
+  RULE BROKEN: 1 lines above name approved claims that are new since the base without a licence, or that left it without a declared retirement
+
+## P6: CL-252 moved verbatim to theory/history/RULES-retired-fixture.md, TC-901 added naming it, declared under W-091
+$ claims_register.py build  -> exit 0
+  wrote theory/CLAIMS.jsonl: 393 rows {'approved': 174, 'retired': 91, 'unapproved': 128}; 6 refused entries stay unregistered; 1 rows retired under a declaration
+  wrote theory/CLAIMS-refused.jsonl: 6 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  PASS: claims register current: 393 rows {'approved': 174, 'retired': 91, 'unapproved': 128}
+$ claims_register.py check --statements  -> exit 1
+  FAIL: 6 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 6 refused)
+
+second make pins -> exit 0; register unchanged: True
+the row as written: {"approval": {"basis": "formal encoding: what is left out", "carrier": {"line": 38, "path": "theory/formalization/RULES.md"}, "date": "2026-10-12T00:37:42.368688+00:00", "key": "S52", "quote": "I approved the formal encoding (RULES.md) in five items: A, space and windows; the State Law as a calculation; the geometry; states and the gap; what is left out and the encoding choices.", "quote_match": "approval-sentence", "source": {"attachment": "/Users/founder/.hermes/composer-pastes/pasted_content_2026-10-12_00-37-41-537_417e77.txt", "attachment_character_range": [7258, 7632], "attachment_sha256": "91dc27f2eba0ba10a9f36dc3b997727ca0a87ed3f21c4623e9a564a69f990849", "message_uid": "df556036c56b494c8b635e09529a11e7", "platform": "Hermes desktop", "row": 137167, "session": "20261010_193414_91c09d"}}, "carriers": [{"lines": [38, 38], "path": "theory/formalization/RULES.md", "section": "RULES A not-axiom 38"}], "id": "CL-252", "key": "d3280c180885c966", "kind": "carrier", "note": "archived by TC-901 (Will, 2026-11-10, W-091); its words are kept in theory/history/RULES-retired-fixture.md; the id stays reserved", "retirement_moved_to": "theory/history/RULES-retired-fixture.md", "retirement_reason": "A fixture retirement.", "retirement_ruling": "W-091", "retirement_tc": "TC-901", "statement": "**Fixture: ι is never called compatibility.** It can change the departure order across heights.", "status": "retired", "supersedes": []}
+## P6, then: a branch whose base already holds the declaration
+$ claims_register.py build  -> exit 0
+  wrote theory/CLAIMS.jsonl: 393 rows {'approved': 174, 'retired': 91, 'unapproved': 128}; 6 refused entries stay unregistered
+  wrote theory/CLAIMS-refused.jsonl: 6 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  PASS: claims register current: 393 rows {'approved': 174, 'retired': 91, 'unapproved': 128}
+$ claims_register.py check --statements  -> exit 1
+  FAIL: 6 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 6 refused)
+
+## P7: CL-001 reworded under the new approval W-900 with a succession (the existing mechanism)
+$ claims_register.py build  -> exit 0
+  wrote theory/CLAIMS.jsonl: 394 rows {'retired': 91, 'approved': 175, 'unapproved': 128}; 6 refused entries stay unregistered
+  wrote theory/CLAIMS-refused.jsonl: 6 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  PASS: claims register current: 394 rows {'retired': 91, 'approved': 175, 'unapproved': 128}
+$ claims_register.py check --statements  -> exit 1
+  FAIL: 6 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 6 refused)
+
+(P8: 20 approved rows in '## 4. Signed change and the product': CL-046, CL-047, CL-048, CL-049, CL-050, CL-051, CL-052, CL-053, CL-054, CL-055, CL-056, CL-057, CL-058, CL-059, CL-060, CL-061, CL-062, CL-063, CL-064, CL-221)
+## P8: section 4 moved to history with 20 declarations and one change record
+$ claims_register.py build  -> exit 0
+  wrote theory/CLAIMS.jsonl: 393 rows {'approved': 155, 'retired': 110, 'unapproved': 128}; 6 refused entries stay unregistered; 20 rows retired under a declaration
+  wrote theory/CLAIMS-refused.jsonl: 6 refused entries, by their words
+$ claims_register.py check  -> exit 0
+  PASS: claims register current: 393 rows {'approved': 155, 'retired': 110, 'unapproved': 128}
+$ claims_register.py check --statements  -> exit 1
+  FAIL: 6 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 6 refused)
+
+## P8, then: one mistake, in the declaration of CL-152 (moved_to a file without its words)
+$ claims_register.py build  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[7] (CL-152) fails condition (h): it changes a declaration that is in the bindings file at the base with the same id; a declaration at the base is never edited, only spent or removed
+  BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[7] (CL-152) fails condition (h): it changes a declaration that is in the bindings file at the base with the same id; a declaration at the base is never edited, only spent or removed
+$ claims_register.py check --statements  -> exit 2
+  RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[7] (CL-152) fails condition (h): it changes a declaration that is in the bindings file at the base with the same id; a declaration at the base is never edited, only spent or removed
+  INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+

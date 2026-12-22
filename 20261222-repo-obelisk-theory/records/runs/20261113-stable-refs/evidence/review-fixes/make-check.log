@@ -1,0 +1,29 @@
+2026-11-13T17:25:23Z
+python3 -m unittest discover -s tests -p 'test_*.py'
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 9.944s
+
+OK
+cd package && ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+..............................................................s...s..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 241 tests in 42.070s
+
+OK (skipped=2)
+python3 tools/verify_repository.py
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+repository: passed: 0 errors, 1753 canonical files, 1918 local links, 65 sources, 4 investigations
+python3 tools/operating_state.py check
+operating-state: check passed (structural checks only)
+python3 .github/scripts/check_governance.py
+Approved-text governance check (tracker #214):
+  base: the merge-base of HEAD with main (98cc235a)
+  approved text changed since the base: theory/CURRENT-POSITION.md, theory/THEORY.md, theory/formalization/RULES.md, theory/APPROVALS.jsonl
+  change records changed in that range: theory/changes/TC-031-carrier-catch-up.md, theory/changes/TC-038-a-cell-is-one-fixed-spot.md, theory/changes/TC-040-the-surface-adds-what-arrives-by-the-two-arms.md, theory/changes/TC-041-the-count-the-store-and-the-split.md, theory/changes/TC-042-answers-of-13-november.md, theory/changes/TC-043-proved-results-and-modal-reachability.md
+  rows added to theory/APPROVALS.jsonl in that range: W-099, W-100, W-101, W-102, W-103, W-104
+  PASS: the approved text changed together with a change record or a new approval (whether they fit the edit is for review)
+exit 0
+2026-11-13T17:26:17Z

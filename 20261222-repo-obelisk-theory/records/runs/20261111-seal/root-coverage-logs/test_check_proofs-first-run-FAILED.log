@@ -1,0 +1,31 @@
+.........................................
+======================================================================
+FAIL: test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) (module='Obelisk/Heredity.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.github/scripts/test_check_proofs.py", line 301, in test_deleted_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Axi[55 chars] for theorem Obelisk.Interior.Sec_cone of Obel[139 chars]ne)'] != ['Axi[55 chars] for Obelisk/Heredity.lean:Sec_cone (Obelisk.I[14 chars]ne)']
+
+First differing element 0:
+'Axio[54 chars] for theorem Obelisk.Interior.Sec_cone of Obel[13 chars]lean'
+'Axio[54 chars] for Obelisk/Heredity.lean:Sec_cone (Obelisk.I[13 chars]one)'
+
+First list contains 1 additional elements.
+First extra element 1:
+'Axiom report check/HeredityAxioms.lean omits #print axioms for Obelisk/Heredity.lean:Sec_cone (Obelisk.Interior.Sec_cone)'
+
+- ['Axiom report check/HeredityAxioms.lean omits #print axioms for theorem '
+-  'Obelisk.Interior.Sec_cone of Obelisk/Heredity.lean',
+-  'Axiom report check/HeredityAxioms.lean omits #print axioms for '
+? ^
+
++ ['Axiom report check/HeredityAxioms.lean omits #print axioms for '
+? ^
+
+   'Obelisk/Heredity.lean:Sec_cone (Obelisk.Interior.Sec_cone)']
+
+----------------------------------------------------------------------
+Ran 42 tests in 49.548s
+
+FAILED (failures=1)

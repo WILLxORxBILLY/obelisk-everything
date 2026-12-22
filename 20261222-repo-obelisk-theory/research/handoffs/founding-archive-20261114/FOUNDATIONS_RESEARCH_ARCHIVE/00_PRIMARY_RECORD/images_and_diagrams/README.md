@@ -1,0 +1,95 @@
+# Images and diagrams
+
+The 30 images resolved inside the chat’s rendered components, fetched from the share’s content URL. Titles and queries belong to the chat.
+
+- `01.jpg` — Електричне поле (turn 1, 129954 bytes)
+  - query: electromagnetic field lines electric charges physics visualization blue orange field lines
+  - sha256: `9a74f9a7a00bdeae0527e3785a375597f536eeed819fa42407f5ea92f6491d9c`
+- `02.jpg` — The Reynolds Number (turn 3, 128954 bytes)
+  - query: laminar flow versus turbulent flow scientific visualization
+  - sha256: `adab9e6ccc46aa500110a6670b97e727f599524eb510a54801d88acc3fe266a6`
+- `03.jpg` — STRUCTURES Blog | Mathematical Models for Climate and Weather Prediction (turn 3, 104765 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `94b31e53804d38403d45b2088d17e28fc208d964b9f2cca9a3f3582b6a3c102b`
+- `04.jpg` — Robert van Liere at CWI (turn 3, 132982 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `31705f42b5c2930d1b8e53127356bf9f51c3e7cb08d466430fca1db3142735b1`
+- `05.jpg` — Max Planck Institute for Meteorology: Climate and Weather Extremes (turn 3, 531062 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `ba7e436d3faf7b6132e447c137f9e62057b89d1964808d930ac4e1bcc671229e`
+- `06.jpg` — 周期境界条件下の3次元のNavier-Stokes方程式のシミュレーション結果の可視化 (turn 3, 190755 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `91356b2f490144770d0f522a736fd7ac4f36221825f4a2869162e34574e6be00`
+- `07.jpg` — Scale-by-scale kinetic energy flux calculations in simulations of rotating convection | Journal of Fluid Mechanics | Cambridge Core (turn 3, 47376 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `af30b264ef964e6ab0870df0369c494d0513b899842a3239cb8d47c332ef5ad0`
+- `08.jpg` — Applied Science in Mechanical Engineering |  CTU FME (turn 3, 48543 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `7d1668a1e0d11190a8a05ddd1dfa622e3f15689be3ea4c19b75ec02cc9c4ea27`
+- `09.jpg` — Journal of Fluid Mechanics: Volume 1011 -  | Cambridge Core (turn 3, 148089 bytes)
+  - query: fluid dynamics turbulent vortex flow visualization
+  - sha256: `ebd021b719774f39caeaf1b8727d743a14a3acfe6703dfbda196e4774a14eb59`
+- `10.jpg` — University of Chicago theoretical physicist honored as MacArthur Fellow - Chicago Sun-Times (turn 8, 134477 bytes)
+  - query: Vincenzo Vitelli University of Chicago physicist portrait
+  - sha256: `1e98c829a13e2bbc7393d19085a92e5110f6ae58302d2feb5a5fc985a2620e8b`
+- `11.jpg` — Biography and publications | Jean-Philippe Bouchaud - Technological Innovation Liliane Bettencourt | Collège de France (turn 8, 107281 bytes)
+  - query: Jean Philippe Bouchaud physicist portrait
+  - sha256: `0e1d3ca26a63bcd5eae6e5df620fccd8ac6127e8aa4b33cff06238f3293d905d`
+- `12.jpg` — MIT Connection Science (turn 8, 44443 bytes)
+  - query: Alex Pentland MIT professor portrait
+  - sha256: `ed1e67fb6ac3fb31f28b626be1fc647bd1fe514a257e8c00d5bba37572b3bc4a`
+- `13.jpg` — BILLIONAIRE Magazine | BLLNR | Network Theory (turn 8, 1109722 bytes)
+  - query: Albert Laszlo Barabasi network scientist portrait
+  - sha256: `005c60291b96058aff0da7509450e5ae0372c2ac9dc75e827b3cb7f72de0e7c5`
+- `14.jpg` — Excellence in Research and Creative Activity Award | Academic Honors (turn 8, 17794 bytes)
+  - query: David Lazer Northeastern University professor portrait
+  - sha256: `e4b022c5d2cd45c714966e8dd7fe60809ab6c2af52e5c5b73ed4f8c50450b689`
+- `15.jpg` — (PDF) Computational electromagnetism with variational integrators and discrete differential forms (turn 11, 78355 bytes)
+  - query: discrete exterior calculus simplicial mesh tetrahedral geometric lattice scientific visualization
+  - sha256: `6e5dc8c3ca8b760879102ba6b24540db11fa9e9baa679a0f508efbfed8279b07`
+- `16.jpg` — general relativity - 1+1D curved spacetime diagram example - Physics Stack Exchange (turn 12, 129646 bytes)
+  - query: physics spacetime curved grid with point particle worldline scientific illustration
+  - sha256: `69a8ec3ff46f54cf9000918ceff62b3705d23228b9ced81bbff6e8c98937c4a0`
+- `17.jpg` — 粒子物理行（一） 粒子、場和量子場 | 物理雙月刊 (turn 12, 23459 bytes)
+  - query: quantum field theory wave packet localized field excitation visualization scientific
+  - sha256: `a88af3822a6e897f96f53c9190b247014234b48939bc04ef7c5bf54b2f9f0aa6`
+- `18.jpg` — Photonic Hopfions: Light Shaped as a Smoke Ring Behaves Like a Particle (turn 12, 166626 bytes)
+  - query: abstract geometry topological soliton knotted field lines hopfion scientific visualization
+  - sha256: `ab3d1b82ff77c77a042d622badb56a6abf4994b83f001417f26504d9dd2b56d1`
+- `19.jpg` — Ising Modelを平易に解説してみる - めもめも (turn 16, 83339 bytes)
+  - query: 2D Ising model spins high temperature random black white lattice simulation
+  - sha256: `650b33c7ea8b74e06aa526a8746707bd084f30d950290119a970dd7078d6ee91`
+- `20.jpg` — PPT - A Brief Introduction to the Renormalization Group PowerPoint Presentation - ID:1909412 (turn 16, 145269 bytes)
+  - query: 2D Ising model low temperature ferromagnetic clusters black white spins lattice simulation
+  - sha256: `8f5b8ff989c31353a43850c5d0a4ae9a4ad1787f54022b4105cc2480edfec398`
+- `21.jpg` — What’s Special about Life? Bulk Orchestration and the Rulial Ensemble in Biology and Beyond—Stephen Wolfram Writings (turn 22, 130201 bytes)
+  - query: 
+  - sha256: `60e6c9f74baab0308b3d5bc77d36408660ed6b7251a58b904cdabc600dd353e4`
+- `22.jpg` — With living robots, scientists unlock cells' power to heal (turn 23, 139287 bytes)
+  - query: Michael Levin Tufts bioelectric pattern voltage dye fluorescent frog embryo cells developmental bioelectricity research
+  - sha256: `57059eddd9534e419e587e169d1cb1fc75b020a37c03cf5484152a0ef1cbbfa7`
+- `23.jpg` — Stentor coeruleus micrograph (turn 23, 188008 bytes)
+  - query: Stentor coeruleus trumpet shaped single cell organism microscope microscopy
+  - sha256: `37b1d7b26e862f06e922e715d7df84bdbcd91fe0d306f7164fea1d81476f758c`
+- `24.jpg` — Cognition all the way down 2.0: neuroscience beyond neurons in the diverse intelligence era | Synthese | Springer Nature Link (turn 23, 40422 bytes)
+  - query: 
+  - sha256: `67e37ed428ca53493f23016985bf6a429087af0e79746f5bbf70d438a02c8c51`
+- `25.jpg` — PPT - Multipartite Entanglement Measures from Matrix and Tensor Product States PowerPoint Presentation - ID:2004466 (turn 27, 52697 bytes)
+  - query: scientific tensor network matrix product state nodes connected bonds physics diagram
+  - sha256: `127dac77b4b54ec591e3793f57edab506572a684681c0b556c1891ac4528883c`
+- `26.jpg` — Measuring chaos: Using machine learning to satisfy our need to know | EurekAlert! (turn 27, 79484 bytes)
+  - query: information bottleneck latent phase space pendulum scientific manifold data visualization
+  - sha256: `826d83453c115de3d24d7c40679cf15d57105154ba0d867b1eb582f9dca1b0ac`
+- `27.jpg` — The why, how, and when of representations for complex systems (turn 27, 72430 bytes)
+  - query: higher order network hypergraph simplicial complex triangles scientific visualization
+  - sha256: `60b3903b8a18a178bddbbe1217bd54230a771c00c6fe5a7ed7f9f336c16a8e17`
+- `28.jpg` — Physics - Failed Barrier Crossings Tell a Story (turn 27, 21128 bytes)
+  - query: stochastic trajectories rare event paths energy landscape barrier transition scientific diagram
+  - sha256: `aa3271252a20db3dd392415ac3b6840afb2f1b59f4573febe3690fe6e342d7a4`
+- `29.jpg` — distributions - Graphical intuition of statistics on a manifold - Cross Validated (turn 27, 24646 bytes)
+  - query: Fisher information geometry curved statistical manifold phase transition scientific illustration
+  - sha256: `75dfd1962fb1eb11f9de53888faf2b1f28965b0e672aeb71c68f04f6a0e89746`
+- `30.jpg` — PPT - Two electron spin qubits in GaAs quantum dots Hendrik Bluhm Harvard University PowerPoint Presentation - ID:6570238 (turn 27, 75032 bytes)
+  - query: Bloch sphere quantum density matrix scientific physics diagram
+  - sha256: `7733d520d5e2e46ca1bd3fc52e772c231da562b2aeff0d22a376373f33a83f2f`
+

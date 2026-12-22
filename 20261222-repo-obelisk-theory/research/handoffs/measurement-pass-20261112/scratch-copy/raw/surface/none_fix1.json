@@ -1,0 +1,97 @@
+{
+ "none": {
+  "40": {
+   "kept:raises|bounced:lowers|old:uninformative": 3,
+   "kept:uninformative|bounced:lowers|old:uninformative": 3,
+   "kept:uninformative|bounced:uninformative|old:uninformative": 3,
+   "kept:raises|bounced:uninformative|old:lowers": 1,
+   "kept:raises|bounced:uninformative|old:uninformative": 2
+  },
+  "100": {
+   "kept:raises|bounced:lowers|old:uninformative": 7,
+   "kept:raises|bounced:no effect|old:raises": 1,
+   "kept:raises|bounced:uninformative|old:uninformative": 2,
+   "kept:raises|bounced:no effect|old:uninformative": 1,
+   "kept:no effect|bounced:lowers|old:uninformative": 1
+  },
+  "200": {
+   "kept:raises|bounced:lowers|old:uninformative": 7,
+   "kept:raises|bounced:lowers|old:raises": 1,
+   "kept:raises|bounced:lowers|old:lowers": 1,
+   "kept:raises|bounced:no effect|old:uninformative": 2,
+   "kept:no effect|bounced:lowers|old:uninformative": 1
+  },
+  "parser_agreement": 0.9985207254773211,
+  "example": [
+   [
+    40,
+    {
+     "articles": 40,
+     "arrivals": 9354,
+     "sent_back": 694,
+     "kept": {
+      "odds_ratio": 1.2770759157787526,
+      "lo": 1.0814403089633648,
+      "hi": 1.5181071044064551
+     },
+     "bounced": {
+      "odds_ratio": 0.8349045284606058,
+      "lo": 0.6781377249004841,
+      "hi": 0.995149388850457
+     },
+     "old": {
+      "odds_ratio": 0.8724550831642648,
+      "lo": 0.456988284132037,
+      "hi": 1.654387426374268
+     }
+    }
+   ],
+   [
+    100,
+    {
+     "articles": 100,
+     "arrivals": 26352,
+     "sent_back": 1907,
+     "kept": {
+      "odds_ratio": 1.1896175478113529,
+      "lo": 1.0682152481739873,
+      "hi": 1.303856725368141
+     },
+     "bounced": {
+      "odds_ratio": 0.8313559909435093,
+      "lo": 0.7365505884714305,
+      "hi": 0.9135290453428334
+     },
+     "old": {
+      "odds_ratio": 0.9572058495200434,
+      "lo": 0.6857790569129447,
+      "hi": 1.3959295198622301
+     }
+    }
+   ],
+   [
+    200,
+    {
+     "articles": 200,
+     "arrivals": 54779,
+     "sent_back": 3712,
+     "kept": {
+      "odds_ratio": 1.1869223481105984,
+      "lo": 1.0989495452321456,
+      "hi": 1.2824532702952465
+     },
+     "bounced": {
+      "odds_ratio": 0.823480986472256,
+      "lo": 0.7656638714084358,
+      "hi": 0.903012080407825
+     },
+     "old": {
+      "odds_ratio": 1.0558430904909921,
+      "lo": 0.8026481284076641,
+      "hi": 1.4543007043459413
+     }
+    }
+   ]
+  ]
+ }
+}

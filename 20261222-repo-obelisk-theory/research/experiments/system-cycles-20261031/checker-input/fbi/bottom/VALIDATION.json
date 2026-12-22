@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "checked_at_utc": "2026-10-31T08:14:04.964160+00:00",
+  "working_story_sha256": "b673b1b7ce6a4dd741b703787cd82fadd5c75dfc0ae49ebdcab02f562d9a1196",
+  "counts": {
+    "coordinates_checked": 196,
+    "keyframes_checked": 46,
+    "transitions_checked": 48,
+    "moments_checked": 12,
+    "cell_ids_checked": 21,
+    "angular_poles_checked": 4
+  },
+  "checks": [
+    "all h in [0,1), theta in [0,360), d nonnegative",
+    "all positions outside or on reference surface and never apex",
+    "all Cartesian values and radius via independent recomputation",
+    "four angular poles and trigonometric directions",
+    "all labels unique and all moments partition present/absent",
+    "all keyframes, initial anchors, represented births and exits, and changed-anchor events",
+    "all point-to-anchor hold rules and axis rationale keys",
+    "agreement and frozen working spine IDs and SHA",
+    "historical L2, gap, L3 and V remain null"
+  ],
+  "mutation_tests": {
+    "h_at_apex": {
+      "rejected": true,
+      "first_error": "M00 C00: domain"
+    },
+    "negative_departure": {
+      "rejected": true,
+      "first_error": "M00 C00: domain"
+    },
+    "cartesian_error": {
+      "rejected": true,
+      "first_error": "M00 C00: Cartesian"
+    },
+    "angular_pole_error": {
+      "rejected": true,
+      "first_error": "azimuth pole definitions"
+    },
+    "missing_transition": {
+      "rejected": true,
+      "first_error": "M00: transition set mismatch"
+    },
+    "duplicate_cell_id": {
+      "rejected": true,
+      "first_error": "KeyError: 'C01'"
+    }
+  },
+  "errors": [],
+  "limits": "These are structural and arithmetic checks. They do not establish empirical truth, A operativity, coordinate scale calibration, cell placeability, historical causality, or geometric volume."
+}

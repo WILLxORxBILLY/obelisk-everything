@@ -1,0 +1,40 @@
+{
+  "status": "phase2_top_complete_conditional",
+  "phase1_complete": true,
+  "phase2_complete": true,
+  "role": "top",
+  "completed_at_utc": "2026-10-31T08:17:37Z",
+  "working_story_sha256": "b673b1b7ce6a4dd741b703787cd82fadd5c75dfc0ae49ebdcab02f562d9a1196",
+  "story_agreement_status": "agree_with_corrections",
+  "agreement_scope": "Top's assessed signoff on the corrected working spine, not a claim that the partner has accepted the corrections or that numeric maps agree.",
+  "files": [
+    {"path":"STORY-SEED.md","role":"phase 1 narrative seed"},
+    {"path":"STORY-SEED.json","role":"phase 1 machine-readable seed"},
+    {"path":"PHASE1.json","role":"phase 1 receipt"},
+    {"path":"REPORT.md","role":"phase 2 sourced story and top-down conditional geometry","sha256":"c9618c661ea7a72d691b3fb067afd32521a8d1cab2e778fff95a788304404945"},
+    {"path":"MAP.json","role":"20-label, twelve-moment illustrative shadow map and counterfactual","sha256":"6cd7efba562f3126faaa7a8a12be84e62e54e4d81f85cd16d6fd3c26015c10ee"},
+    {"path":"STORY-AGREEMENT.md","role":"one-sided narrative reconciliation","sha256":"51b415f1bdf55042be10d34b30a59f5b0d6acd2853c48e281e05ea98282dbaaa"},
+    {"path":"STORY-AGREEMENT.json","role":"machine-readable one-sided reconciliation","sha256":"dd0ade25e4684218816337cbb3aa8c9ce8bc2ba146dbf1f32e701ea9845a24c9"},
+    {"path":"VALIDATION-TOP.json","role":"actual validation results","sha256":"ad8f4bb85b4e74115b598b471d940993348f6cf30d08e0b01b79e06f25e8c2f9"},
+    {"path":"build_top_map.py","role":"reproducible illustrative tent map construction"},
+    {"path":"counterexamples.py","role":"reproducible rotation and band counterexamples"},
+    {"path":"validate_top.py","role":"structural, domain and shadow cross-checks"},
+    {"path":"citation-ledger.json","role":"source citation ledger"},
+    {"path":"COMPLETE.json","role":"this completion receipt"}
+  ],
+  "checks_actually_run": [
+    "Read both phase-1 narrative seeds and both machine-readable seeds, plus the complete frozen working story; checked its SHA-256.",
+    "Generated all twelve finite example configurations; calculated shadow gaps on fine 72x216x60 and coarse 48x144x40 grids; all 11 whole-gap transition signs agreed between resolutions, which is not a formal error bound.",
+    "Ran validate_top.py: 40 checks passed, zero failed, including 197 coordinate domain and Cartesian checks, sector and band sums, matching moment IDs and titles, and presence of required files.",
+    "Compared shadow integrator to the shared repository package implementation on M00, M04, M07, M08 and M11 at the same grid; maximum observed difference below 7e-16. This is an implementation comparison at one grid, not independent empirical validation or a convergence proof.",
+    "Executed the rotation and cross-height synthetic counterexamples and an M08 alternative retaining all M07 coordinates while adding C14.",
+    "Citation ledger verified report citation identities: citations OK; 6 cited sources; one unused registered source and one multi-citation warning. Citation checking does not independently prove every claim."
+  ],
+  "unresolved": [
+    "Whether the proposed candidate A was historically operative across the declared circuit and how the target/press interface should be bounded.",
+    "Partner assessment of these concrete corrections and comparison with their coordinate map; no mutual agreement is asserted.",
+    "Historical L2, justified empirical cell coordinates and actual gap trajectories are unknown; all reported gap signs are conditional outputs of an illustrative finite model.",
+    "The drawing rule is unselected; two-grid agreement does not prove convergence or determine which candidate best represents the system.",
+    "Specific interagency causal channels, individual career motives, any elite overproduction or purge, and post-1976 outcomes need additional evidence."
+  ]
+}

@@ -1,0 +1,335 @@
+WhyWeShouldUsetheGiniCoefficienttoAssess
+PunctuatedEquilibriumTheory
+ConstantinKaplaner 1andYvesSteinebach 2
+1ResearchFellow,GeschwisterSchollInstituteofPoliticalScience,LMUMunich,Germany.
+Email:constantin.kaplaner@gsi.uni-muenchen.de
+2AssistantProfessor,GeschwisterSchollInstituteofPoliticalScience,LMUMunich,Germany.
+Email:yves.steinebach@gsi.uni-muenchen.de
+Abstract
+Punctuated Equilibrium Theory posits that policy-making is generally characterized by long periods of
+stabilitythatareinterruptedbyshortperiodsoffundamentalpolicychange.Theliteratureconvergedonthe
+measureofkurtosisandL-kurtosistoassessthesechangepatterns.Inthisletter,wecriticallydiscussthese
+measuresandproposetheGinicoefficientasa(1)comparable,but(2)moreintuitive,and(3)moreprecise
+measureof“punctuated”changepatterns.
+Keywords: PunctuatedEquilibrium,policychange,Ginicoefficient,kurtosis
+https://doi.org/10.1017/pan.2021.25 Published online by Cambridge University Press
+PoliticalAnalysis(2022)
+vol.30:450–455
+DOI:10.1017/pan.2021.25
+Published
+23July2021
+Correspondingauthor
+YvesSteinebach
+Editedby
+JeffGill
+1 Introduction
+PunctuatedEquilibriumTheory(PET)isoneofthemostinfluentialtheorieswhenitcomesto
+explainingthedynamicsofpolicychange.Ittheorizesthatpolicy-makingisgenerallycharacter-
+izedbylongperiodsofstability,withonlyincrementaldeparturesfromthestatusquo.These
+longperiodsofstasisareoccasionallyinterruptedbyshortperiodsoffundamentalpolicychange
+(BaumgartnerandJones1993).Toinvestigatethesetheoreticalpropositions,whichinthefollow-
+ingwillbereferredtoas“punctuation,”theliteraturehasoftenreliedonassessingchangevalues
+indifferentstepsofthepolicy-makingcycle,rangingfromelectionstoparliamentaryhearings,
+and,mostprominently,statebudgets(Baumgartneretal.2009).Followingtheexpectationsof
+PET,thesechangevaluesshouldformdistributionswithhighpeaksaround0thatrepresentthe
+longperiodsofincrementalismandfattailsrepresentingtheperiodsofrapidchange.Although
+therehavebeeneffortstoinvestigatepunctuationswithdifferentapproaches(e.g.,Breunigand
+Jones2011;Flink2017;Fatke2020),theliteraturestillheavilyfocusesonthemeasuresofkurtosis
+andL-kurtosis.1 Inthisletter,wecriticallydiscussthesedifferentmeasuresandproposetheGini
+coefficientasa(1)comparablebut(2)moreintuitive,and(3)moreprecisemeasureofpunctua-
+tions.TheGinicoefficientiswidelyusedwhenstudyinginequalitysinceitcapturesthedispersion
+ofafrequencydistribution.AppliedtoPETresearchitcantellushowconcentratedpolicychange
+eventsareinrelationtothemonths,years,orparliamentarytermsintheobservationperiod.Put
+simply,itindicateshowmanyoftherespectivetimeunits“get”howmuchchange.Thisalignswith
+thetheoreticalassumptionsofpunctuationswherewewouldexpectfewobservationstoaccount
+forthemajorityofchangestakingplace.
+©TheAuthor(s),2021.Published
+byCambridgeUniversityPress
+onbehalfoftheSocietyfor
+2 WhatExactlyisMeasured?
+PoliticalMethodology.Thisisan
+The kurtosis (k) is defined as the fourth moment of a distribution. Contrary to the first three
+OpenAccessarticle,distributed
+underthetermsoftheCreative
+moments(mean,variance,andskewness),theinterpretationofkistheobjectofdebate.Itisoften
+CommonsAttributionlicence
+(http://creativecommons.org/
+licenses/by/4.0/),whichpermits
+unrestrictedre-use,distribution,
+andreproductioninany
+medium,providedtheoriginal
+workisproperlycited
+1 AcomprehensiveliteraturereviewexpandingonKuhlmannandvanderHeijden(2018)ofthemeasurementsusedinPET
+literaturecanbefoundintheSupplementaryMaterial.
+450
+https://doi.org/10.1017/pan.2021.25 Published online by Cambridge University Press
+wronglyinterpretedasthepeakednessofadistribution.Thisinterpretationhasbeencommon
+inpoliticalscienceandamongstatisticians,eventhoughresearchpointedoutforalongtime
+thatthekurtosisofagivendistributionanditspeakednessdonotnecessarilyalignwitheach
+other(Kaplansky1945).Ifanything,kcanbeseenasameasureforthetailednessofadistribution
+(Westfall2014).Thisbecomesclearwhenlookingatthestandardizedmeasureofkforarandom
+variableXwhichisdefinedas:
+k=E(Z4), (1)
+X−E(X).
+Z=
+(2)
+σX
+Thisdefinitionallowsforanintuitiveinterpretationofwhykonlyconcernsthetails.Zisdefinedas
+thedifferencebetweentheobservedvalueXanditsexpectedvalueE(X)dividedbythestandard
+deviationσX.Therefore,theZ-scoreindicatesthenumberofstandarddeviationsseparatinga
+valuefromitsexpectedvalue.Therefore,outlierswithhighZ-scores,heavilyinfluencethevalue
+ofk whilevaluesaround0havenearlynoinfluence.Tosomewhatalleviatethisproblem,the
+literaturemovedforwardusingmomentsthatarebasedonL-statistics(Hosking1990).L-moments
+buildonthelinearcombinationoforderstatistics,whereXk:r isisthekthsmallestobservationin
+asampleofthesizer.TheL-kurtosis(τ4)isdefinedastheratioofthefourth(λ4)andthesecond
+L-moment(λ2):
+λ4
+τ4 =
+(3)
+λ2
+λ2 representsameasureofscaleandisdefinedastheexpecteddifferenceoftworandomlydrawn
+values(X)fromagivendistribution:
+1
+λ2 =
+E(X2:2−X1:2). (4)
+2
+The definition of λ4 is more complicated. It is defined as the “central third difference of the
+expectedorderstatisticofasampleofthesize4”(Hosking1990,109):
+1
+λ4 =
+E(X4:4−3X3:4 +3X2:4−X1:4). (5)
+4
+AsHosking(1990,p.111)states,τ4 is“equallydifficulttointerpretuniquely”askbutshouldbe
+interpretedsimilartoit,althoughwithlesssensitivitytoobservationsinthetails.Thus,whileτ4
+mightbelesssensitivetooutlierscomparedtokitisequallyasdifficulttointerpretwhatexactly
+ismeasuredwithit.
+Insteadofrelyingonmeasuresthatmightbeoverlysensitivetooutliers,arehardtointer-
+pret, and, consequently, difficult to align with the foundations of PET, we propose to use the
+Ginicoefficient(G)thatcommonlyhasbeenusedtoassessincomedisparityasabetter-suited
+alternative.Asstatedbefore,thepatternofPETmanifestsitselfthroughmanyobservationsclose
+to0andafewobservationswithhighchangevalues.Therefore,punctuationcouldbemeasured
+byassessingthedispersionorinequalitybetweenthechangevalues;Gdoesexactlythat.Itcan
+be formalized in several, mathematical identical ways. The most intuitive way is through the
+Lorenz-curve(L(X)).L(X)depictstherelativecumulativedistributionofavariableXagainstthe
+cumulativefrequencydistributionoftheproportionofindividualsinthepopulation(Lorenz1905).
+Underperfectequalitythevaluesshouldalignwitheachother;10%ofthepopulationshouldhave
+ConstantinKaplanerandYvesSteinebach PoliticalAnalysis 451
+https://doi.org/10.1017/pan.2021.25 Published online by Cambridge University Press
+10%ofitsincome,20%shouldhave20%oftheincome,andsoon.Thiswouldformastraightline
+witha45◦ anglesometimescalledthelineofperfectequality.WhenL(X)isconcaveontheother
+hand,forexample,whenthelast10%ofapopulationhave60%ofitsincome,itsignalsanunequal
+distribution.GmeasurestheratiooftheareabetweenL(X)andthelineofperfectequalitydivided
+bythetotalareaundertheperfectdistributionline(Gini1912).Sincethetotalareaequatesto0.5
+thiscanbeformalizedas:
+G =1−2∫1
+0
+L(X)dX. (6)
+InthecaseofPET,L(X)woulddepictthecumulativepercentageofabsolutechangevaluesagainst
+therelativecumulativeproportionoftimeunits.Thus,wewouldmeasurehowconcentratedthe
+absolutechangevaluesareinrelationtothetimeunitsintheobservationperiod.HighvaluesofG
+wouldindicateapolicy-makingpatternthatisinlinewiththeexpectationsofPETsincepolicy
+changeisconcentratedwithinafewtimeunits.Gisboundbetween0(perfectequality)and1
+(absoluteinequality).
+3 SensitivityandPrecisionof(L-)KurtosisandGiniCoefficient
+Howthedifferentmeasurescomparecanbeshownthroughsimulations.2 Firstoff,weinvestigate
+theirsensitivitytooutliers.Figure1showsthedensitydistributionofarandomsamplewithn =
+10, 000drawnfromat-distributionwith4degreesoffreedom(df).Weusethet-distributionsince
+itallowsustosimulateapunctuateddistributionbycontrollingdf (Fernández-i-Marínetal.2019).
+Thedashedlinesmarkthe0.005andthe0.995quantiles,therefore,1%ofthevalueslieoutside
+oftherangeencompassedbythem.
+The resulting distribution has a high peak with few values deviating strongly from 0. To
+investigatetheeffectofoutliersonthemeasures,weremovedthe100largestoutliersinastep-
+wiseprocedurestartingwiththelargestabsolutevalueandre-estimatedthethreemeasuresfor
+eachoutlierremoved.Figure1showstheresultingmeasuresonthey-axesandthenumberof
+outliersremovedonthex-axes.Themeasureswerenormalizedbetween0and1toallowfora
+bettercomparison.LookingatFigure1clearlyshowsthatkisheavilyinfluencedbyoutliers,with
+thefirstthreevaluesremovedhavinganimmenseimpactonthemeasurement.Bycontrast,τ4 and
+Garefarmorestable,withGbeingslightlylesssensitive.Thus,kisnotsuitedtoassesspunctuation
+reliablyandwewillonlyconcentrateonGandτ4 inthefollowing.
+Tocomparethemeasures,weassessifGandτ4 capturethesameconcept,aswellastheir
+precision.Wesimulated10,000sampledistributionswithn = 250 drawnfromat-distributions
+withdf =4andestimatedGandτ4 foreachsampledistribution.Againweuseat-distributionto
+simulateapunctuateddistribution.Wechoosen =250asarepresentationofthetypicalsample
+Density
+0.4
+0.3
+0.2
+0.1
+0.0
+.005 & .995
+Quantile
+Measure
+1.00
+0.75
+0.50
+0.25
+0.00
+Gini Coefficient L − Kurtosis (τ4)
+Kurtosis (k)
+(G)
+−10 0 10 20
+Value
+0 25 50 75 100
+Number of observations removed
+Figure1.Left:Densitydistributionofarandomsamplen =10, 000drawnfromat-distributionwithdf =4.
+Right:NormalizedmeasurementsofL-kurtosis(τ4),kurtosis(k),andGinicoeefficient(G)forstep-wiseexclu-
+sionofoutliers.
+2 ThereplicationmaterialisavailableatHarvardDataverse(KaplanerandSteinebach2021)
+ConstantinKaplanerandYvesSteinebach PoliticalAnalysis 452
+https://doi.org/10.1017/pan.2021.25 Published online by Cambridge University Press
+95% CI Mean
+95% CI Mean
+20
+20
+Density
+10
+Density
+10
+0
+0
+0.00 0.25 0.50 0.75 1.00
+0.00 0.25 0.50 0.75 1.00
+Gini Coefficient (G)
+L−Kurtosis (τ4)
+Figure2.DensitydistributionsofGinicoefficient(G)andL-kurtois(τ4)basedon10,000sampledistribution
+withn =250drawnfromt-distributionwithdf =4.
+sizeusedinthestudyofPET.3 Sinceallsampledistributionsweredrawnfromthesameunderlying
+distribution,variationbetweenthemiscausedbypurechance.TheresultingmeasuresofGand
+τ4 arecorrelatedwithp =0.9.Therefore,itcanbeassumedthatbothmeasurementscapturethe
+sameunderlyingpatternsinthedata.Yet,Goutperformsτ4 whenitcomestoprecision.
+Figure 2 shows the density distributions for the resulting measures of G and τ4 with their
+approximated95%confidenceintervals.ThedensitydistributionofGshowsahigherpeakandless
+variationthanthedensitydistributionofτ4.TheresultingstandarddeviationsareSDG =0.02and
+SDτ4 =0.03, respectively.WhendividedbythemeanwegetcoefficientsofvariationofCVG =0.05
+andCVτ4 = 0.15.Whilethedifferenceseemssmallatfirst,toreachasimilarstandarddeviation
+withτ4 onewouldhavetodoublethesamplesizethevaluesarecalculatedfrom.Forasimilar
+CV itwouldhavetobeseventimesaslarge.Thisfindingisnotuniquetosimulateddata.Wefind
+asimilarpatternwhenapplyingthetwomeasurestoadistributionofU.S.budgetoutlays.The
+resultsareshownintheSupplementaryMaterial.
+4 ImplicationsforTypeIErrors
+The lack of precision has direct implications for the creation of Type I errors, especially for
+researchers that are interested if change distributions are punctuated or are interested in the
+comparison between different change distributions (e.g., in the case of varying institutional
+friction4).Weshowthisthroughsimulationforthefirstcaseandgiveanempiricalexamplefor
+thesecondoneintheSupplementaryMaterial.
+Jones and Baumgartner (2005) assess punctuation as the deviation of the change pattern
+fromtheshapeofanormaldistribution.Thisisjustifiedbytheassumptionthat“incremental
+decisionmakingupdatedbyproportionalresponsestoincomingsignalswill[ultimately]result
+inanormaldistributionofpolicychanges”(p.132).Therefore,thecommonH0 inPETresearch
+isthatthechangedistributionsresembleanormaldistribution.WhileGallowsustosoftenthis
+assumption,sinceithasaninterpretationwithoutreferencingthenormaldistribution,itishelpful
+totakethisbaselinetoshowthepronenessforTypeIerrorsofthetwomeasures.InPETresearch,
+thehypothesisisoftennottestedintheclassicalsense,instead,theliteraturemostlyrelieson
+assessingifτ4 deviatesfromthetruevalueofτ4 foranormaldistribution.Howthiscanleadto
+Type1errorscanbeillustratedthroughsimulation.
+First, we calculate an approximation for the true values of G andτ4 for a standard normal
+distribution.Forthis,wesimulate10,000drawsofthesizen = 1, 000 fromastandardnormal
+distributionandcalculatethemeasuresforeachdraw.Assumingthatthetruevaluesconverge
+tothesamplemeanweobtainG =0.414andτ4 =0.123astheapproximatelytruevalues.Inthe
+literaturemeasuresofτ4 areoftentakenatfacevalueignoringtheirpotentialimprecision.We
+createascenariowherearesearcherwouldrejectH0 iftheobtainedvalueis0.05higherthanthe
+3 ForadiscussionofsamplesizesusedinPETresearchseetheSupplementaryMaterial.
+4 InPETtheory,thedegreeofpunctuationisexpectedtobemorepronouncedwhendecision-makingisassociatedwith
+higherinstitutionalfriction,thatishigherinstitutionalcoordinationandconsensusrequirements.
+ConstantinKaplanerandYvesSteinebach PoliticalAnalysis 453
+https://doi.org/10.1017/pan.2021.25 Published online by Cambridge University Press
+Frequency of Rejection of H0 in %
+15
+Gini Coefficient (G)
+L−Kurtosis (τ4)
+10
+5
+0
+100 200 300 400 500
+Sample Size
+Figure3.RejectionrateofH0 forGandτ4 outof1,000triesinpercentdependentonsamplesizerangingfrom
+50to500.Rejectioncriterion:Simulatedvalueabove0.05oftruevalue.Line:LOESSwith95%confidence
+intervals.
+truevalue,therefore,0.173forτ4 and0.464forG.Wethensimulate1,000drawsfromastandard
+normaldistribution.Foreachdraw,wecalculatethevalueofGandthevalueofτ4 andcheckifit
+fallsoutsidethedefinedrejectioncriterion.Thesamplesizesofthedrawingsarevariedfrom50
+to500inone-stepincrementstoaccountforthefact,thattheprecisionmightbeworseinsmaller
+samples.Thus,wesimulate1,000drawsofthesamplesize50,1,000drawsofthesamplesize51,
+andsoon.Figure3showsinpercenthowoftentheresearcherwouldwronglyrejectH0 foreach
+samplesizebasedonthe1,000drawsandtherefore,howoftenaTypeIerroriscreated.
+The rejection rate of τ4 is significantly higher than the rejection rate of G reaching nearly
+15%forsmallsamplesizesaround50.Therefore,usingGinsteadofτ4 couldreducetheTypeI
+errorrateespeciallyinresearchscenarioswithsmallersamplesizesduetoitshigherprecision.
+Onehastokeepinmindthatthepresentedscenariostillisthemostfavorableforτ4.Incases
+whereresearchersareinterestedincomparingdifferentempiricalchangedistributions,thelack
+ofprecisionofτ4 mightbeevenmoredetrimental.AsweshowintheSupplementaryMaterial
+weobservelowerprecisioninempiricaldistributionsthataremorepunctuated.Therefore,when
+tryingtocomparetwopunctuateddistributionstheerrorratecouldbemuchhigher.
+5 WhyShouldWeCare?
+Inthisletter,wehavecompareddifferentmeasurestoassessPET.Moreprecisely,wecomparedthe
+kurtosisandtheL-kurtosiswiththeGinicoefficientandpromotedthelatterasabetteralternative.
+Butwhyshouldwecare?Whyshouldpoliticalresearchoptfora“new”measureofpunctuations
+aftermorethantwodecades(successfully)usingthe(L-)kurtosis?Mostimportantly,wearguethat
+itisofgreatadvantagetohaveameasurethatthereaderknowsandmoreorlessintuitively
+understands.MostreadershavecomeacrosstheGinicoefficientinthecontextofincomeinequal-
+ity. Moreover, wedeem the Lorenz curveto be an intuitive and powerful tool toillustrate the
+“inequality”ofpolicychangeeventsacrosstime.Knowingthat90%ofthechangesoccurredin
+only10%ofthetimeisaneasilyanduniquelyinterpretableinformation.Theinformationthatthe
+L-kurtosisis0.8doesnottellusmuchwithoutfurtherinsights.Yet,itisnotonlytheinterpretability
+thatmakestheGinicoefficientasuperiormeasureofpunctuations.Whenitcomestoassessing
+changeevents,politicalscientistsstronglydependontheaccuracyoftheinformationprovided
+byexperts,researchassistants,orcomputers.Theseinputsarepronetoallkindsofsystematic
+andunsystematicmeasurementerrors.Facingthesechallenges,wemustrelyonmeasuresthat
+areleastaffectedbyoutliers,arethe“bestpossible”estimateofthetruevalue,andarethemost
+precise measure, especially when dealing with rather small sample sizes. The Gini coefficient
+outperformsthe(L-)kurtosisinalltheseaspects.ThisgivesresearchersinterestedinassessingPET
+anadditionaltooltousethatcaneasilybecombinedwithotherapproachessuchaslog-logplots,
+andquantileregression.
+ConstantinKaplanerandYvesSteinebach PoliticalAnalysis 454
+https://doi.org/10.1017/pan.2021.25 Published online by Cambridge University Press
+Acknowledgments
+WewishtothankChristophKnill,AlexaLenz,thethreeanonymousPoliticalAnalysisreferees,and
+theeditorsfortheirveryhelpfulsuggestionsinimprovingourmanuscript.Furthermore,weliketo
+thankJohannaKuhlmannandJeroenvanderHeijdenforgenerouslysharingtheirdata.
+Funding
+This research was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research
+Foundation)—407514878:“EUPLEX—CopingwithPolicyComplexityintheEuropeanUnion”;and
+theEuropeanResearchCouncil(ERC)—788941:“ACCUPOL—UnlimitedGrowth?CausesandCon-
+sequencesofPolicyAccumulation”
+DataAvailabilityStatement
+ThereplicationmaterialsforthispapercanbefoundatKaplanerandSteinebach(2021).
+Disclosures
+Theauthorsdeclarenoconflictsofinterestinthisresearch.
+SupplementaryMaterial
+For supplementary material accompanying this paper, please visit https://doi.org/10.1017.pan.
+2021.25.
+References
+Baumgartner,F.R.,C.Breunig,C.Green-Pedersen,B.D.Jones,P.B.Mortensen,M.Nuytemans,and
+S.Walgrave2009.“PunctuatedEquilibriuminComparativePerspective.”AmericanJournalofPolitical
+Science53(3):603–620.https://doi.org/10.1111/j.1540-5907.2009.00389.x.
+Baumgartner,F.R.,andB.D.Jones.1993.AgendasandInstabilityinAmericanPolitics.Chicago,IL:University
+ofChicagoPress.
+Breunig,C.,andB.D.Jones.2011.“StochasticProcessMethodswithanApplicationtoBudgetaryData.”
+PoliticalAnalysis19(1):103–117.https://doi.org/10.1093/pan/mpq038.
+Fatke,M.2020.“HowtoAssessPowerLawBehaviorUsingStochasticProcessMethods:ANoteofCaution.”
+PoliticalAnalysis28(1):134–138.https://doi.org/10.1017/pan.2019.33.
+Fernández-i-Marín,X.,S.Hurka,C.Knill,andY.Steinebach.2019.“SystemicDynamicsofPolicyChange:
+OvercomingSomeBlindSpotsofPunctuatedEquilibriumTheory.”PolicyStudiesJournal1–26.
+https://doi.org/10.1111/psj.12379.
+Flink,C.M.2017.“RethinkingPunctuatedEquilibriumTheory:APublicAdministrationApproachto
+BudgetaryChanges:RethinkingPunctuatedEquilibriumTheory.”PolicyStudiesJournal45(1):101–120.
+https://doi.org/10.1111/psj.12114.
+Gini,C.1912.Variabilitàemutabilità:contributoallostudiodelledistribuzioniedellerelazionistatistiche.
+Bologna,Italy:Tipogr.diPaoloCuppini.
+Hosking,J.R.M.1990.“L-Moments:AnalysisandEstimationofDistributionsUsingLinearCombinationsof
+OrderStatistics.”JournaloftheRoyalStatisticalSociety:SeriesB(Methodological)52(1):105–124.
+https://doi.org/10.1111/j.2517-6161.1990.tb01775.x.
+Jones,B.D.,andF.R.Baumgartner.2005.ThePoliticsofAttention:HowGovernmentPrioritizesProblems.
+Chicago,IL:UniversityofChicagoPress.
+Kaplaner,C.,andY.Steinebach.2021.“ReplicationDatafor:WhyweshouldusetheGiniCoefficientto
+AssessPunctuatedEquilibriumTheory.”https://doi.org/10.7910/DVN/ZIKRB3,HarvardDataverse,V1.
+Kaplansky,I.1945.“ACommonErrorConcerningKurtosis.”JournaloftheAmericanStatisticalAssociation
+40(230):259–259.https://doi.org/10.1080/01621459.1945.10501856.
+Kuhlmann,J.,andJ.vanderHeijden.2018.“WhatIsKnownaboutPunctuatedEquilibriumTheory?And
+WhatDoesThatTellUsabouttheConstruction,Validation,andReplicationofKnowledgeinthePolicy
+Sciences?”ReviewofPolicyResearch35(2):326–347.https://doi.org/10.1111/ropr.12283.
+Lorenz,M.O.1905.“MethodsofMeasuringtheConcentrationofWealth.”PublicationsoftheAmerican
+StatisticalAssociation9(70):209.https://doi.org/10.2307/2276207.
+Westfall,P.H.2014.“KurtosisasPeakedness,1905–2014.R.I.P.”TheAmericanStatistician68(3):191–195.
+https://doi.org/10.1080/00031305.2014.917055.
+ConstantinKaplanerandYvesSteinebach PoliticalAnalysis 455

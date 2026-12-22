@@ -1,0 +1,36 @@
+== T1. Same cells, same column lengths, same folded drift: memory decided by how links meet the columns
+PASS T1 M = 1: fibre-following links: reversible, local (moves of at most one column and one level), same folded drift as the fixed-depth cone, and no memory | fixed-depth cone in-coupling 1.00, fibre-following 0.0e+00
+PASS T1 M = 2: fibre-following links: reversible, local (moves of at most one column and one level), same folded drift as the fixed-depth cone, and no memory | fixed-depth cone in-coupling 1.33, fibre-following 1.1e-15
+PASS T1 M = 4: fibre-following links: reversible, local (moves of at most one column and one level), same folded drift as the fixed-depth cone, and no memory | fixed-depth cone in-coupling 1.60, fibre-following 9.5e-16
+PASS T1 M = 7: fibre-following links: reversible, local (moves of at most one column and one level), same folded drift as the fixed-depth cone, and no memory | fixed-depth cone in-coupling 1.75, fibre-following 1.5e-15
+== T2. The axis-aligned class: the first-order memory is kh^2 times a geometric resistance
+PASS T2a random vertical rates: per-link first-order factor = -kh * sum_l (1 - l/N)^2 / c_l / (N - 1), exactly | worst deviation 1.2e-15
+PASS T2b with unit rates the sum is (N - 1)(2N - 1)/(6N)
+PASS T2c continuum limit: factor -> -(kh/w) int (1 - x/w)^2 / kv dx (here kv = 1 + 3x^2) | lattice -0.26406, -0.27180, -0.27368, -0.27415 -> continuum -0.27430
+PASS T2d tilted channel (equal column lengths, both ends slope 1) and double cone (opposite end slopes): exact per-link factors match the two-end Green formula | worst deviations 5.1e-15, 4.0e-16
+PASS T2e continuum limits: tilted channel -> -kh/kv (three times the cone), double cone -> -kh/(3 kv); so the cone's memory comes from slanted ends, not from unequal column lengths | at N = 400: 1.0000 and 0.3325 (times kh/kv); small lattices: N=4: -1.000, -0.286, N=7: -1.000, -0.296, N=12: -1.000, -0.311, N=20: -1.000, -0.319
+== T3. Order in the wavenumber and behaviour under refinement
+PASS T3a flat cylinder, uniform rates: no first-order memory at any refinement or wavelength | largest |c1/g| 2.1e-32
+PASS T3b flat cylinder, smooth depth-varying horizontal rate: memory/drift proportional to the lattice wave factor (fourth order in q), with a finite limit under refinement | c1/g at q = 2pi: M=8 -4.81e-02, M=16 -4.95e-02, M=32 -4.99e-02, M=64 -5.00e-02; at M = 64, ratios for q = 2pi, 4pi, 8pi: -4.997e-02, -1.994e-01, -7.899e-01
+PASS T3c flat cylinder, random depth pattern of horizontal rates (the same pattern for every column pair): fading like 1/M under refinement (its q-dependence has the exact form of T3b) | c1/g at q = 2pi (mean of 6 draws): M=8 -6.94e-03, M=16 -3.22e-03, M=32 -2.62e-03, M=64 -5.60e-04; slope -1.12
+PASS T3d cone, same scaling (kh = 1, kv = 10): the per-link factor (q-independent by T2a, so second order in q) tends to -kh/(3 kv) = -0.0333 | M=8 -0.03000, M=16 -0.03148, M=32 -0.03235, M=64 -0.03283
+== T3e. An irregular graph: a flat cylinder with randomly missing column-to-column links
+PASS T3e randomly missing links (30%, independent for each column pair): the FIRST-ORDER estimate of the memory grows about in proportion to M, so the first-order expansion fails under refinement (the exact memory stays finite: memory_time.py) | M=6 4.99e-02, M=12 8.10e-02, M=24 1.87e-01; slope 0.95
+PASS T3e planted ('random irregular graphs: the first-order memory fades under refinement') is rejected
+== T4. The kernel's onset: half-order for a slanted end, regular for smooth bulk variation
+PASS T4a slanted end: K(s) = 1/sqrt(pi kv_side s) - 1/w, set by the vertical diffusivity at the side itself | K / prediction: 0.993, 0.990, 0.984, 0.969, 0.944 (the drift at the larger lags is the diffusivity rising away from the side)
+PASS T4a planted ('set by the column-average diffusivity') is rejected | K / average-diffusivity prediction: 1.149, 1.148, 1.143
+PASS T4b smooth bulk variation: the kernel is finite at zero lag, so sqrt(s) K(s) -> 0 | K at s = 4e-05: 4.994e-01; at 3e-03: 4.595e-01
+PASS T4c full cone lattice, off-axis link, fast column mixing: kernel = kh^2 x column end kernel | relative deviations 0.003, 0.013, 0.044
+== T5. How much hidden information prediction needs: accuracy, horizon, relaxation
+     M=4: hidden 16, coupling rank 7, relaxation range 8; needed at T = inf: eps 1e-02 -> 15, eps 1e-04 -> 16, eps 1e-06 -> 16; at eps 1e-4 by horizon: T=0.0001 -> 12, T=0.001 -> 15, T=0.01 -> 16, T=0.1 -> 16, T=inf -> 16
+     M=8: hidden 64, coupling rank 15, relaxation range 26; needed at T = inf: eps 1e-02 -> 40, eps 1e-04 -> 58, eps 1e-06 -> 64; at eps 1e-4 by horizon: T=0.0001 -> 29, T=0.001 -> 48, T=0.01 -> 58, T=0.1 -> 58, T=inf -> 58
+     M=12: hidden 144, coupling rank 23, relaxation range 55; needed at T = inf: eps 1e-02 -> 72, eps 1e-04 -> 111, eps 1e-06 -> 132; at eps 1e-4 by horizon: T=0.0001 -> 61, T=0.001 -> 91, T=0.01 -> 110, T=0.1 -> 111, T=inf -> 111
+PASS T5a cone: needed hidden numbers <= coupling rank x (1 + log(4 Lambda/lambda) log(4/eps^2)/pi^2) (twice that at finite horizon). VACUOUS at these sizes: the bound exceeds the hidden dimension | violations 0
+PASS T5b on the uniform cones tried (eps 1e-4), the relative count does not fall with the horizon
+PASS T5b planted ('the relative count never falls as the horizon grows') is rejected; the count above a FIXED threshold does not fall | relative counts by horizon [2, 2, 2, 1, 1, 1]; fixed-threshold counts [2, 2, 2, 2, 2, 2]
+PASS T5c cone with fibre-following links: no hidden number is ever needed
+     one end-coupled column, cells -> needed numbers at eps 1e-2, 1e-4, 1e-6: 25: [6, 10, 13]; 50: [7, 12, 17]; 100: [8, 14, 20]; 200: [9, 16, 23]; 400: [9, 19, 27]
+PASS T5d one end-coupled column under refinement: within the (non-vacuous) bound 1 + log(4N^2) log(4/eps^2)/pi^2, and still growing slowly with N (the continuum values are 12, 39, 82: adv_t5d_cont.py) | bounds at N = 400: 16, 28, 41
+PASS T5d planted ('the count at every fixed accuracy has stopped growing by N = 400') is rejected
+ALL PASS

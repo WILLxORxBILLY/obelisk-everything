@@ -1,0 +1,22 @@
+R=1.0
+  gamma=0.0: top/mid 15.512  second/mid 5.196  base/mid 0.775  cap total (midpoint rule) 0.1576
+  gamma=2.0: top/mid 8.016  second/mid 2.986  base/mid 0.581  cap total (midpoint rule) 0.0520
+  gamma=5.0: top/mid 4.080  second/mid 1.782  base/mid 0.518  cap total (midpoint rule) 0.0159
+R=2.0
+  gamma=0.0: top/mid 17.988  second/mid 6.004  base/mid 0.571  cap total (midpoint rule) 0.6288
+  gamma=2.0: top/mid 7.913  second/mid 2.937  base/mid 0.844  cap total (midpoint rule) 0.0794
+  gamma=5.0: top/mid 3.918  second/mid 1.710  base/mid 0.939  cap total (midpoint rule) 0.0165
+MC S3 R=1: top/mid 15.480 (bin average; closed form at midpoint 15.51)
+  exact bin-average of per-area for top bin [0.95,1]: total/area = 15.515 relative to mid-bin midpoint
+
+S3, R=2: departure bin -> mean cap fraction, share of places with h >= 0.9
+  [0.00,0.10): 0.01205   share h>=0.9: 0.0182
+  [0.10,0.25): 0.01681   share h>=0.9: 0.0336
+  [0.25,0.50): 0.02431   share h>=0.9: 0.0486
+  [0.50,1.00): 0.03187   share h>=0.9: 0.0637
+  [1.00,2.00): 0.08698   share h>=0.9: 0.1740
+same, only places with r <= 1 (no cut-off effect from the edge R):
+  [0.00,0.10): 0.01329   share h>=0.9: 0.0201
+  [0.10,0.25): 0.02344   share h>=0.9: 0.0469
+  [0.25,0.50): 0.04971   share h>=0.9: 0.0994
+  [0.50,1.00): 0.16647   share h>=0.9: 0.3329

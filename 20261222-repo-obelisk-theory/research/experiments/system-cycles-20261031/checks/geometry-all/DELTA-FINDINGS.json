@@ -1,0 +1,17 @@
+{
+  "status": "corrected",
+  "supersedes_scope": "Opposition-domain and severity claims in REPORT.md and all eight entries of FINDINGS.json; original files retained unchanged.",
+  "withdrawals": [
+    {"case":"brands:Cracker Barrel", "moment":"M00 CB01/CB07", "prior_severity":"high", "action":"withdraw mapping-blocker and formal-cell-opposition claim; retain negative cell-vector dot only as application-uninterpreted algebra"},
+    {"case":"brands:Jaguar", "moment":"M10 JG01/JG04", "prior_severity":"high", "action":"withdraw mapping-blocker and formal-cell-opposition claim; retain negative cell-vector dot only as application-uninterpreted algebra"},
+    {"case":"church", "moment":"M00 C09/C11", "prior_severity":"medium", "action":"withdraw opposition-defect claim; preserve algebra"},
+    {"case":"waco", "moment":"M00 C07/C18", "prior_severity":"medium", "action":"withdraw opposition-defect claim; preserve algebra and independently scoped missing-data qualification"},
+    {"case":"board", "moment":"M00 C01/C09", "prior_severity":"medium", "action":"withdraw opposition-defect claim; preserve algebra and matched-map distinction"},
+    {"case":"blm", "moment":"M00 C07/C13", "prior_severity":"medium", "action":"withdraw opposition-defect claim; preserve algebra and matched-trajectory distinctions"},
+    {"case":"kibbutz", "moment":"M00 C16/C18", "prior_severity":"medium", "action":"withdraw opposition-defect claim; preserve algebra and pooling-cell distinction"},
+    {"case":"fbi", "moment":"M00 C06/C19", "prior_severity":"medium", "action":"withdraw opposition-defect claim; preserve algebra and formal-program/exception distinction"}
+  ],
+  "theory_domain": {"source":"inputs/theory/THEORY.md:260-277", "statement":"B is defined for points, but the stated opposition is a cell p against a cone point q with B(q,p)<0; the dual interior is the cone points with B(q,p)>=0 for all cells.", "later_cell_cell_rule":"No explicit newer rule found in CURRENT-POSITION.md and searched frozen APPROVALS.jsonl; not an exhaustive claim about other historical records."},
+  "receipt_verification": {"manifest_entries":8, "receipt_hash_matches":8, "original_source_hash_matches":8, "church_bottom_hash_match":true, "fbi_bottom_hash_match":true, "fbi_canonical_story_hash_match":true, "brands_canonical_story_hash_match":true, "brands_bottom_hash_embedded":false, "waco_bottom_hash_embedded":false, "waco_data_receipt_present":false, "calculations_executed_in_delta":false, "parent_replay":"reported in progress, result not independently observed"},
+  "remaining_limits": ["Receipt/source byte matches do not establish that the recorded outputs are correct or that brands or Waco used the frozen bottom-map bytes in the historical calculation.", "Do not transfer conditional results across distinct configurations or treat a diagnostic computation as adoption or empirical measurement."]
+}

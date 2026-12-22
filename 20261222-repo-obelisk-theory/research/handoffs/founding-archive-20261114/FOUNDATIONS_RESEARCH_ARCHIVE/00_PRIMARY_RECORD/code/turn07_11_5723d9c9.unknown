@@ -1,0 +1,11 @@
+bash -lc python - <<'PY'
+from pathlib import Path
+import re
+p=Path('/mnt/data/_transcript_pdf_ready.md');s=p.read_text()
+s=re.sub(r'\\\((.*?)\\\)',lambda m:'$'+m.group(1)+'$',s)
+p.write_text(s)
+PY
+python /home/oai/skills/pdfs/scripts/md_to_pdf.py /mnt/data/_transcript_pdf_ready.md -o /mnt/data/session_verbatim_transcript.pdf
+pdfinfo /mnt/data/session_verbatim_transcript.pdf | head -17
+python /home/oai/skills/pdfs/scripts/render_pdf.py /mnt/data/session_verbatim_transcript.pdf --out_dir /mnt/data/_transcript_renders --dpi 90 >/dev/null
+ls /mnt/data/_transcript_renders | head

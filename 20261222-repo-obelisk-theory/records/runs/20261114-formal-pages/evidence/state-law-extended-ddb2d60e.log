@@ -1,0 +1,60 @@
+approved: V = ... -> L2 · L3  [theory/CURRENT-POSITION.md:142]
+approved: V ∈ ... -> [-1, 1]  [theory/CURRENT-POSITION.md:177]
+approved: L3 = ... -> n(gap at t′ - gap at t)  [theory/CURRENT-POSITION.md:136]
+approved: L3 ∈ ... -> [-1,1]  [theory/CURRENT-POSITION.md:134]
+approved: L2 ∈ ... -> (0,1] (written 0 < L2 ≤ 1)  [theory/CURRENT-POSITION.md:124]
+approved: L2 ∈ ... -> [0, 1]  [theory/CURRENT-POSITION.md:124]
+approved: V=0 ⇔ ... -> L3(W)=0  [theory/CURRENT-POSITION.md:177]
+equal   theory/THEORY.md:179: L2 ∈ ... -> [0,1] (written 0 ≤  L2 ≤ 1)
+equal   theory/THEORY.md:185: L2 ∈ ... -> (0,1] (written 0<L2 ≤ 1)
+equal   theory/THEORY.md:209: L3 = ... -> n(gap at t′-gap at t)
+equal   theory/THEORY.md:212: L3 ∈ ... -> [-1,1]
+equal   theory/THEORY.md:253: V ∈ ... -> [-1,1] (written -1 ≤  V(W) ≤ 1)
+equal   theory/THEORY.md:253: V = ... -> L2(W) L3(W)
+equal   theory/THEORY.md:276: V = ... -> L2 · L3
+equal   theory/formalization/RULES.md:53: L3 = ... -> n <$> rawChange W   (Lean: L3 n W := ...)
+equal   theory/formalization/RULES.md:54: V = ... -> x * y   (Lean: V x y := ...)
+equal   theory/formalization/RULES.md:89: V ∈ ... -> [-1,1] (written -1 ≤ V ≤ 1)
+equal   theory/formalization/RULES.md:90: V=0 ⇔ ... -> L3=0
+equal   theory/formalization/SIGNATURE.md:83: L2 ∈ ... -> [0,1]
+equal   theory/formalization/SIGNATURE.md:85: L3 ∈ ... -> [-1,1]
+equal   theory/formalization/SIGNATURE.md:85: L3 = ... -> n ∘ rawChange   (Lean: L3 := ...)
+equal   theory/formalization/SIGNATURE.md:86: V = ... -> (·×·)   (Lean: V := ...)
+equal   theory/formalization/SIGNATURE.md:86: V = ... -> L2 · L3
+equal   theory/formalization/ONTOLOGY.md:83: V = ... -> L2 · L3
+equal   theory/formalization/ONTOLOGY.md:127: L3 = ... -> n(gap at t′ - gap at t)
+equal   theory/formalization/ONTOLOGY.md:127: L3 ∈ ... -> [-1, 1]
+equal   theory/formalization/ONTOLOGY.json:311: L2 ∈ ... -> [0,1]
+equal   theory/formalization/ONTOLOGY.json:329: V = ... -> L2 · L3
+equal   theory/formalization/ONTOLOGY.json:1388: V ∈ ... -> [-1,1] (written -1 ≤ V ≤ 1)
+equal   theory/formalization/ONTOLOGY.json:1388: V=0 ⇔ ... -> L3=0
+equal   theory/formalization/ONTOLOGY.json:1398: L3 ∈ ... -> [-1,1]
+equal   theory/formalization/ONTOLOGY.json:1427: L3 ∈ ... -> [-1,1]
+equal   theory/formalization/ONTOLOGY.json:1477: L2 ∈ ... -> [0,1]
+equal   theory/formalization/ONTOLOGY.json:1488: L3 = ... -> n(gap at t′ - gap at t)
+equal   theory/formalization/ONTOLOGY.json:1499: L2 ∈ ... -> [0,1]
+equal   theory/formalization/GAPS.md:11: L2 ∈ ... -> (0,1] (written 0 < L2 ≤ 1)
+equal   theory/formalization/GAPS.md:11: L2 ∈ ... -> (0,1] (written 0 < L2(W) ≤ 1)
+equal   theory/formalization/GAPS.md:11: V ∈ ... -> [-1, 1]
+equal   theory/formalization/GAPS.md:11: L2 ∈ ... -> [0, 1]
+equal   theory/formalization/GAPS.md:11: L2 ∈ ... -> (0, 1]
+equal   theory/formalization/GAPS.md:11: V = ... -> L2(W) · L3(W)
+equal   theory/formalization/GAPS.md:11: V ∈ ... -> [-1, 1]
+equal   theory/formalization/GAPS.md:11: V ∈ ... -> [-1, 1]
+equal   theory/formalization/GAPS.md:12: L3 = ... -> n(gap at t′ - gap at t)
+equal   theory/formalization/GAPS.md:13: V=0 ⇔ ... -> L3(W)=0
+equal   theory/formalization/GAPS.md:14: L3 = ... -> n(gap at t′ - gap at t)
+equal   theory/formalization/GAPS.md:18: L3 = ... -> n(gap at t′ - gap at t)
+equal   theory/formalization/LEAN.md:142: V = ... -> L2·L3
+equal   theory/formalization/LEAN.md:142: V ∈ ... -> [-1,1]
+equal   theory/formalization/LEAN.md:142: V=0 ⇔ ... -> L3=0
+equal   theory/current.md:29: L2 ∈ ... -> (0,1] (written 0 < L2 ≤ 1)
+equal   theory/current.md:29: L2 ∈ ... -> [0, 1]
+equal   theory/current.md:30: L3 = ... -> n(gap at t′ - gap at t)
+equal   theory/current.md:30: L3 ∈ ... -> [-1, 1]
+equal   theory/current.md:31: V = ... -> L2(W) · L3(W)
+equal   theory/current.md:31: V ∈ ... -> [-1, 1]
+equal   theory/current.md:31: V=0 ⇔ ... -> L3(W)=0
+per file: theory/THEORY.md: 7; theory/formalization/RULES.md: 4; theory/formalization/SIGNATURE.md: 5; theory/formalization/SYNTAX.md: 0; theory/formalization/ONTOLOGY.md: 3; theory/formalization/ONTOLOGY.json: 9; theory/formalization/GAPS.md: 12; theory/formalization/LEAN.md: 3; theory/current.md: 7
+carriers: 9; formulas compared: 50; differing: 0
+OK: every State Law formula in the carriers equals the approved text's

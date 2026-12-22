@@ -1,0 +1,58 @@
+==============================================================================
+1. Exact distribution: forward recursion vs closed form
+max discrepancy (dist, total mass, mean, variance, cast-point share): 3.01e-12
+compact even-split form vs recursion, max discrepancy: 5.55e-17
+==============================================================================
+2. Session table, a = 0.1, even split (pD = 1/2)
+   d  cast pts  (1-a)^(d-1) | middle-half share under four readings
+                            |  d/4<=k<=3d/4  d/4<k<3d/4  cell-ctr continuous
+   4    0.7290       0.7290 |        0.2710      0.0910    0.2710     0.1810
+  16    0.2059       0.2059 |        0.5217      0.4141    0.5217     0.4679
+  64    0.0013       0.0013 |        0.8378      0.8089    0.8378     0.8234
+session reported: d=4: 73% / 27%; d=16: 21% / 52%; d=64: 0.1% / 84%
+==============================================================================
+3. Continuum limit: cell size eps, d = L/eps, a = beta*eps; xi = K/d
+lam= 0.4: continuous part integrates to 0.329677; 1 - e^-lam = 0.329680; atoms 0.6703; middle half 0.1663
+lam= 1.6: continuous part integrates to 0.798098; 1 - e^-lam = 0.798103; atoms 0.2019; middle half 0.4423
+lam= 6.4: continuous part integrates to 0.998338; 1 - e^-lam = 0.998338; atoms 0.0017; middle half 0.7995
+discrete -> continuum convergence (lam = beta L = 1.6), sup |d*P[k] - f(k/d)| over interior k:
+   d=   16  a=0.10000  atoms 0.20589 (e^-1.6 = 0.20190)  sup err 0.0603
+   d=   64  a=0.02500  atoms 0.20290 (e^-1.6 = 0.20190)  sup err 0.0144
+   d=  256  a=0.00625  atoms 0.20215 (e^-1.6 = 0.20190)  sup err 0.0035
+   d= 1024  a=0.00156  atoms 0.20196 (e^-1.6 = 0.20190)  sup err 0.0009
+   d= 4096  a=0.00039  atoms 0.20191 (e^-1.6 = 0.20190)  sup err 0.0002
+diffusive limit: variance of xi times 4 a d / (1-a) -> 1 as d grows (fixed a = 0.1):
+   d=   16: 0.7300
+   d=   64: 0.9306
+   d=  256: 0.9826
+   d= 1024: 0.9957
+==============================================================================
+4. Removal, smearing, both: accounting (pD = 1/2), per unit emitted
+gamma = 0.05, a = 0.1
+   d    medium  total arr   removed  sharp arr sharp/total middle arr
+   4   removal    0.81873   0.18127    0.81873     1.00000    0.00000
+   4  smearing    1.00000   0.00000    0.72900     0.72900    0.27100
+   4      both    0.81873   0.18127    0.59685     0.72900    0.22188
+  16   removal    0.44933   0.55067    0.44933     1.00000    0.00000
+  16  smearing    1.00000  -0.00000    0.20589     0.20589    0.52168
+  16      both    0.44933   0.55067    0.09251     0.20589    0.23440
+  64   removal    0.04076   0.95924    0.04076     1.00000    0.00000
+  64  smearing    1.00000  -0.00000    0.00131     0.00131    0.83784
+  64      both    0.04076   0.95924    0.00005     0.00131    0.03415
+factorisation both = e^(-gamma d) * smearing, max discrepancy 2.50e-16
+==============================================================================
+5. Conserved and decaying quantities along the walk (d = 20, a = 0.1, pD = 0.8, gamma = 0.05)
+gamma=0.0: |mass(t) - e^(-gamma t)| max 6.66e-16;  |imbalance(t) - e^(-gamma t)(2pD-1)(1-2a)^(t-1)| max 1.25e-16
+gamma=0.05: |mass(t) - e^(-gamma t)| max 3.33e-16;  |imbalance(t) - e^(-gamma t)(2pD-1)(1-2a)^(t-1)| max 2.22e-16
+==============================================================================
+6. R9: emission needed per unit of target arrival (a = 0.1, gamma = 0.05)
+   d | sharp: rem      smear       both | total: rem  smear     both | mid cell: smear sqrt(2pi var)
+   4 |      1.221      1.372      1.675 |      1.221   1.00    1.221 |          10.989         4.411
+  16 |      2.226      4.857     10.809 |      2.226   1.00    2.226 |          16.392        12.850
+  64 |     24.533    763.347  18726.829 |     24.533   1.00   24.533 |          30.640        29.016
+ 256 | 362217.450 465757753086.948 168705585459819840.000 | 362217.450   1.00 362217.450 |          60.430        59.635
+==============================================================================
+7. Other conventions for the session table (a = 0.1): switch before every step, (1-a)^d; continuum e^(-a d)
+   d=  4: (1-a)^d = 0.65610;  e^(-a d) = 0.67032
+   d= 16: (1-a)^d = 0.18530;  e^(-a d) = 0.20190
+   d= 64: (1-a)^d = 0.00118;  e^(-a d) = 0.00166

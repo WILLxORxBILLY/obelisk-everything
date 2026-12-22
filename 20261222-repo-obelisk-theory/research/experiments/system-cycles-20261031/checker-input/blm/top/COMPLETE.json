@@ -1,0 +1,62 @@
+{
+  "status": "complete_top_role_provisional_reconciliation",
+  "phase1": "completed",
+  "phase2": "completed_by_top_worker",
+  "partner_assent": "not_claimed",
+  "completed_at": "2026-10-31T08:13:58.315322+00:00",
+  "deadline_utc": "2026-10-31T08:22:34.093Z",
+  "before_deadline": true,
+  "working_story_sha256": "a2c8b315ad1ecda80fdfb6a2c01fa15fd198c2da512d927ddd7fdeddb301fadc",
+  "agreement_status": "agree_with_corrections",
+  "files": [
+    "STORY-SEED.md",
+    "STORY-SEED.json",
+    "PHASE1.json",
+    "REPORT.md",
+    "MAP.json",
+    "STORY-AGREEMENT.md",
+    "STORY-AGREEMENT.json",
+    "citations.json",
+    "build_phase2_map.py",
+    "validate_phase2.py",
+    "COMPLETE.json"
+  ],
+  "checks": {
+    "required_files_exist_and_nonempty": true,
+    "working_story_sha256_verified": true,
+    "working_story_moments_and_titles_match_both_json_outputs": true,
+    "reconciled_story_matches_across_machine_outputs": true,
+    "report_and_agreement_md_contain_all_moment_ids": true,
+    "prior_links_checked": true,
+    "every_moment_has_three_directional_band_conditions": true,
+    "every_moment_has_four_angular_sectors": true,
+    "whole_gap_direction_and_rivals_checked": true,
+    "historical_L2_null_for_every_moment": true,
+    "citation_checks": {
+      "REPORT.md": {
+        "exit_code": 0,
+        "output": "info: stats: 102 prose sentence(s), 14 with declared provenance (14%) — 14 cited, 0 marked [unverified] (a sentence may be both); 6 distinct source(s) cited, 7 in ledger (0 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [6]\ncitations OK",
+        "warnings": ""
+      },
+      "STORY-AGREEMENT.md": {
+        "exit_code": 0,
+        "output": "info: stats: 26 prose sentence(s), 3 with declared provenance (12%) — 3 cited, 0 marked [unverified] (a sentence may be both); 4 distinct source(s) cited, 7 in ledger (0 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [4], [6]\ncitations OK",
+        "warnings": ""
+      }
+    },
+    "moment_count": 10,
+    "provisional_cell_count": 18
+  },
+  "not_checked_or_not_run": [
+    "Partner phase-2 outputs and partner agreement were not read; no pair agreement is asserted.",
+    "No historical coordinates or gap volumes were calculated; no empirical calibration or validation, historical L2, L3, V or dynamics were computed.",
+    "Source verifier checks citation identifiers and source block, not factual sufficiency; organizer testimony is situated and other local perspectives remain incomplete."
+  ],
+  "unresolved": [
+    "Whether the candidate A is genuinely operative across the full local ecology and every window, or a narrower/separate invocation is needed.",
+    "Which external influences become locally received cells, and which remain conditioned inputs; stable identity and evidence-based births/exits require pair reconciliation.",
+    "The actual trajectories of funding, staffing, competition for leadership, defections, community provision, compliance and late-2023 residue; no elite overproduction or general purge is established.",
+    "Historical coordinates, activation L2, full gap and signed L3 are unmeasured; the drawing and normalization remain open and no V is computed.",
+    "This worker has not inspected or obtained the partner’s phase-2 agreement or coordinates; cross-role reconciliation remains to be checked."
+  ]
+}

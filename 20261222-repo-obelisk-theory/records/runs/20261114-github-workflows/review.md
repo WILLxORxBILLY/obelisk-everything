@@ -1,0 +1,94 @@
+# Review: tracker #236 (GitHub's workflows, check_ci_parity.py, push_main.sh)
+
+Reviewer: Starscream (independent; not the owner). Reviewed commit `fafc38ad15fae82803b7f27b8ad0fb3153d3d4dc` (branch claude/head-b7231f99-20261113; diff base 931f1f9d). Experiments in scratch clones under this folder (`clone/`, `c2/`, `h/`); nothing pushed, nothing installed, only read-only `gh` calls.
+
+**Verdict: pass with changes (10 findings: 2 must-fix, 6 should-fix, 2 notes).**
+The three causes are fixed and GitHub is green for fafc38ad (all three workflows, see below). The claim "now checks what GitHub checks" and "not repeatable" is overstated: the local check covers three of GitHub's failure modes, and the push script can report exit 0 while GitHub's result is unknown.
+
+## GitHub state for fafc38ad (read with gh)
+- Package checks run 43646740334: completed / success, 3m39s (9 matrix jobs; windows 3.13 build+test 2m26s).
+- Architecture checks run 43646740358: completed / success, 6m26s. Test repository checkers 5m54s (check_all exit=2 accepted), research tests 12s, whitespace step 0s (success).
+- Proof checks run 43646740540: completed / success, 28m49s. Steps: checkout 13s, check_proofs 1s, elan install 0s, `lake exe cache get` 3m00s, `reproduce.sh` 25m26s. No log lines needed (no failure).
+- RESULTS.md says the provisioning step's "outcome is recorded below"; nothing is recorded below (the file ends at "Checks"). See finding 9.
+
+## Findings
+
+### 1. must-fix: push_main.sh exits 0 when GitHub's result is unknown (not logged in, network down, slow, or run list read early)
+`IDS=$(gh run list ... 2>/dev/null || true)` swallows every gh error; after 12 empty polls the script prints "no workflow run started ... (path filters may have matched nothing)" and `exit 0`.
+Evidence: with a bad token the real command fails (`failed to get runs: HTTP 401: Bad credentials`, rc 1, swallowed by `|| true`). In my harness (stub `gh`, local bare remote, `sleep` stubbed) STUB=loggedout and STUB=none both ended `rc=0` after "pushed: main is 728453ef". The Architecture workflow has no path filter, so for any push to main at least one run must appear; "no run" can never mean "all skipped by path filters" and must not be success.
+Fix must achieve: exit non-zero (and say "NOT KNOWN") when no run appears, when `gh run list` itself fails (check its status, do not discard stderr), or when gh is unauthenticated (`gh auth status` before the push, not after). The 2-minute window should be longer or configurable.
+
+### 2. must-fix: the run list can be incomplete when read; the script then reports "green" for a subset
+The loop breaks at the first poll where any ID exists; the other workflows may not be created yet. Harness STUB=one (one of three runs listed) printed "GitHub is green for 728453ef." rc=0. Nothing computes which workflows should run (Architecture always; Package and Proof depend on path filters).
+Fix must achieve: wait until the expected set of workflows for that commit is present (Architecture always; Package/Proof when the changed paths match their filters, computed from the same filters), or poll until the set is stable for a settling interval and the always-run workflow is in it; report each expected workflow by name.
+
+### 3. should-fix: `-whitespace`/parity check measures against whichever remote main is closest; a stale or foreign remote hides violations, and no-ancestor falls to local main, giving an empty range
+`remote_main()` takes the remote-tracking `*/main` that HEAD descends from with fewest commits ahead. Experiment (c2): HEAD two commits ahead of origin/main, first commit has trailing whitespace: finding reported (rc 1). Then `git update-ref refs/remotes/other/main HEAD`: "clean against refs/remotes/other/main", rc 0. With no remote ancestor and `main` = HEAD: "clean against refs/heads/main", rc 0 (range empty). In this repo bundle-archive/main is also an ancestor of HEAD (far behind, so neworigin wins today); recovery-record/main is not.
+push_main.sh calls the check without telling it the push remote, although it knows `$REMOTE`.
+Fix must achieve: the base is the remote the push goes to (argument or env), fetched fresh; if that ref is not an ancestor of HEAD the check stops (exit 2) rather than falling back to another ref or to local main; an empty range is reported as "nothing checked", not "clean".
+
+### 4. should-fix: push_main.sh does not run `make check` / `check_all.py`, and nothing forces its use
+The header admits it ("run both on <commit> first"). It runs only check_ci_parity.py. A bare `git push neworigin main` still works: there is no pre-push hook (`ls .git/hooks | grep -v sample` is empty, `core.hooksPath` unset) and no branch protection is claimed. So "unrepeatable" rests on the head reading CLAUDE.md. A check that can be skipped does not make the mistake unrepeatable.
+Fix must achieve either (a) the script runs `make check` and `check_all.py` itself on the commit (or refuses without a recorded pass for that exact sha), plus a pre-push hook that refuses a push to main not made through the script, or (b) the docs say plainly that this is a procedure, not an enforcement.
+
+### 5. should-fix: a failed `git push` leaves local main moved and the next attempt wedged
+Order is `update-ref` (or `merge --ff-only` in the root folder) then `git push`. Harness with a rejecting pre-receive hook: push fails, "main now: 728453ef ; remote main: fafc38ad"; the second attempt prints `STOP: fake/main (...) differs from local main (...)` and cannot proceed without manual `git branch -f`. In the root-folder case the root's files have also moved.
+Fix must achieve: push the commit by SHA (`git push REMOTE TIP:refs/heads/main`) and move local main only after the push succeeded (or restore it on failure).
+
+### 6. should-fix: parity is thin for the Package workflow; one regex stands in for Windows and Python 3.13/3.14
+Local runs: unittest of package/tests on macOS, the project venv Python 3.12.16, from the source tree (`make test-package`); `check_package.py` (`python -I`, `python -m build`, wheel/sdist allow-lists, clean venv install, `pip check`), `twine check --strict`, the 3.13/3.14 interpreters and Windows are not run by `make check`, `check_all.py` or check_ci_parity.py (grep of Makefile, TESTING.md, check_all.py finds no `check_package` or `twine`). The SEPARATOR lint (`\bstr\([^\n#]*\.relative_to\(`) misses, by experiment (each planted in package/tests, rc 0): `str(\n p.relative_to(ROOT))` split over two lines; `os.path.relpath`; `os.sep`; an f-string of a Path (`f"{p.relative_to(ROOT)}"`); `"\\".join(...)`; `"%s" % p.relative_to(ROOT)`; `rel = p.relative_to(ROOT); str(rel)`; `[str(p) for p in ...]`. It also false-positives on `str(p.relative_to(ROOT).as_posix())` and on `str(p.relative_to(ROOT)).replace("\\","/")` (flagged, rc 1). Tests under `tests/` and `.github/scripts/` are right to be left out: those run only inside check_all/Architecture on ubuntu (Linux), not on the Windows matrix. The sdist test-file path `package/tests/repository/obelisk_record_view.py:116` uses `relative_to` unwrapped and is the next candidate.
+Fix must achieve: either a real Windows/3.13/3.14 check (not available here) or an honest description of the lint as one known pattern; make the regex an AST check (`Call(str)` whose argument contains `relative_to`/`relpath`/`os.sep`, and none of `as_posix`/`replace`) so line splitting does not hide it.
+
+### 7. should-fix: the "whitespace" claim of equivalence has gaps
+Holds: planted in c2 (rc): working tree trailing space (1), staged only (1, reported as working tree), committed (1), blank line at EOF (1, "new blank line at EOF"), CRLF file (1, each line "trailing whitespace"), ` \tb` space-before-tab in indent (1), `a \tb` (0, git's rule applies to indent only, same on GitHub), untracked file with whitespace (0, not pushed), `records/runs/zz/a.md` (0, exempt), `theory/history/n.md` (0), `docs/records/runs/a.md` (1) and `records/runs2/a.md` (1) (not exempt, correct). Range: GitHub `event.before..HEAD` and local `merge-base(HEAD, remote main)..HEAD` are the same for a fast-forward push; `git diff --check A B` compares trees, so whitespace added then removed inside the range is invisible on both sides (consistent). First push of a branch or a vanished `before`: GitHub skips (exit 0) and local checks more (fine). pull_request events: `github.event.before` is empty, so GitHub's whitespace step is skipped for PRs.
+Real gaps: (a) GitHub checks only `before..HEAD`. With `cancel-in-progress: true`, if push A is followed by push B before A's run reaches the whitespace step (the last step, about 6 minutes in), A's run is cancelled and B's `before` is A: A's range is never checked on GitHub. Only the local check covers it, and only if it ran on A. (b) the step does not use `if: always()`, so a failure in an earlier step hides the whitespace result.
+Fix must achieve: the workflow checks the range against the last commit known green (or the commits since the previous non-cancelled run), or the push procedure always pushes batches that were checked as one range and says so.
+
+### 8. should-fix: the CLAUDE.md note adds operating rules, and the words behind it are not in the ledger
+`git diff 931f1f9d fafc38ad -- CLAUDE.md` is an addition of one 14-line block only; no existing line is changed. But beyond saying what "the checks pass" covers it adds new obligations: "Push with `sh .github/scripts/push_main.sh`", "a red run is fixed before anything else is pushed", "pushes are batched, not sent one per merge", then states "This note changes no other rule." CLAUDE.md's own rule: the rules (this file) are never changed without Will's word. His quoted words ("FIX IT SYSTEMATICALLY ... MAKE THEM NOT REPEATABLE") are general; they appear only in CLAUDE.md and `records/runs/20261114-github-workflows/brief.md`, not in `records/WILLS-WORDS.md` or any ledger row (grep). RESULTS.md records Will's "Yes" for the workflow patch only.
+Fix must achieve: a ledger row for his words; ask him (one plain question) whether the note, including "batched" and "red run first", stands; or label the three obligations as the head's proposal, not as rule.
+
+### 9. note: the record overstates in three places
+- "checks what GitHub checks" (commit message of ba47022e, TESTING.md "repeats that check", CLAUDE.md "checks what GitHub checks"): see the coverage table, it checks three things.
+- RESULTS.md: "The provisioning step ... is tested by the push that carries it; the outcome is recorded below": nothing is below. Outcome from gh: success, `lake exe cache get` 3m00s, build 25m26s.
+- RESULTS.md "Checks: See the commit message of the change": the fafc38ad commit message holds no make check / check_all exit codes (grep of the full message: no match), so RESULTS points at nothing. (I ran check_all.py myself, below.)
+
+### 10. note: other gaps in the workflow lint and workflows
+- check_ci_parity `workflows()` (textual): passes `timeout-minutes: 99999`; ignores `.yaml` workflow files (planted `zz.yaml` without concurrency or limit: clean); ignores a job that is a reusable `uses:` call; a `# lake exe cache get` comment placed before reproduce.sh satisfies the provisioning rule. Rejects, correctly: step-level `timeout-minutes` only, inline `concurrency: build`, `cancel-in-progress: false` with a commented true, an expression value.
+- Proof workflow path filter: a change outside `theory/proofs/**`, `check_proofs.py`, `lean_roots.py`, `proofs.yml` that can change the Lean outcome: none found in the repo's own files (check_proofs.py also reads `theory/PROOFS.md`, but that is a text check the Architecture workflow's check_all `proofs-structure` lane already runs on every push). Not covered by any path filter: drift outside the repo (ubuntu-latest image, elan installer, Mathlib's cache server, the runner's Lean packages) is only noticed at the next proofs change, because there is no schedule. If `lake exe cache get` fails the step goes red at once (bash -e); if the cache is partial the build compiles from source and the 150-minute limit turns it red, not green. I did not test a missing cache.
+- `lake exe cache get` downloads Mathlib's prebuilt oleans; reproduce.sh still never fetches. "Lean verification only from a build" still holds on the runner (Obelisk's own modules and axiom report are compiled there; only Mathlib is prebuilt). This is a change in provisioning that Will approved in words, and the TESTING/REPRODUCTION text says reproduce.sh "never runs cache get": still true, but note the proofs README should say the CI does.
+- Concurrency: a failing commit cannot go unnoticed because a newer push was skipped by a path filter: a skipped workflow creates no run, so nothing is cancelled (cancellation only happens when a new run of the same group is queued). A cancelled run is non-success in push_main.sh (STUB=cancelled and STUB=skipped both gave `STOP`, rc 2).
+
+
+## Item 1 detail: fresh clone, no ignored material
+`git clone --no-hardlinks` of the worktree, checkout fafc38ad, no .arkenos/.optimus/venvs/node_modules. `python3 .github/scripts/check_all.py` exit **2**, no lane exit 1. Lanes: core-python/runtime UNAVAILABLE(2), core-python/tests UNAVAILABLE, worlds/dependencies UNAVAILABLE(2), worlds/tests UNAVAILABLE, viewer/node PASS, viewer/auditor PASS, viewer/entry PASS, viewer/reading UNAVAILABLE, viewer/build UNAVAILABLE, proofs-structure/check PASS, proofs-structure/guards PASS, register/statements KNOWN (exit 1, accepted, known state), register/citations PASS, register/check PASS, register-tests/unittest PASS, governance/guards PASS, governance/approved-text PASS, state-law/guards PASS, state-law/formulas PASS, docs/guards PASS, docs/scope PASS, docs/links PASS, docs/index PASS, docs/render-guards UNAVAILABLE (SKIP: no node_modules), docs/render UNAVAILABLE (same), context-offline/sdk UNAVAILABLE, context-offline/tests UNAVAILABLE, baseline/guards PASS, baseline/check PASS. Roll-up: proofs-structure, register, register-tests, governance, state-law, baseline PASS; core-python, worlds, viewer, docs, context-offline UNAVAILABLE(2). The Architecture run on GitHub for fafc38ad shows the same except docs (PASS: docs/render-guards and docs/render PASS after `npm ci`) and overall exit=2 accepted. `check_proofs.py` in the clone: PASS, rc 0. Holds. Lock file vs package.json: dependencies equal (github-slugger 2.0.0, katex 0.19.0, markdown-it 15.0.2); I could not run `npm ci` (download), so a stale lock beyond the root entry is unchecked. Test file test_check_ci_parity.py in the clone: 10 tests OK.
+Weakness: `exit 2` is accepted on the runner, so a lane that regresses from PASS to UNAVAILABLE there (for example docs/render if `npm ci` stops installing) goes unnoticed; nothing compares the runner's lane list with an expected list.
+
+## Coverage table: every workflow step against local coverage
+| Workflow / step | Local equivalent | Verdict |
+|---|---|---|
+| All: concurrency, timeout-minutes | check_ci_parity.workflows() (text lint) | weaker (finding 10) |
+| Architecture: checkout fetch-depth 0, setup-node 22 | none | nothing (local node version unchecked) |
+| Architecture: `npm ci --prefix .github/scripts --ignore-scripts` | none; lock vs package.json root entry equal (my check, not in any script) | nothing |
+| Architecture: `check_all.py \| tail -40`, exit 1 fails, 2 accepted | `check_all.py` locally | same command; local has more lanes PASS (venv, node_modules); GitHub accepts UNAVAILABLE |
+| Architecture: `node --test test_research.mjs` | check_all docs lanes run the node tests when node_modules exists | weaker/indirect (in my clone: SKIP) |
+| Architecture: whitespace `git diff --check before HEAD` | check_ci_parity.whitespace() | same command, base is a chosen remote ref (finding 3); GitHub misses cancelled predecessors (7a) |
+| Package (3 OS x py3.12/3.13/3.14): `pip install requirements-dev.txt` | none | nothing |
+| Package: `python -I check_package.py` (build, allow-lists, clean install, source tests, pip check) | none; `make test-package` runs source unittest on py3.12 macOS only | weaker; Windows/3.13/3.14 nothing but one path regex |
+| Package: `python -m build --outdir dist package` | none (only inside check_package) | nothing |
+| Package: `twine check --strict` | none | nothing |
+| Proof: checkout | none | n/a |
+| Proof: `check_proofs.py` | check_all lane proofs-structure + `.github/scripts/check_proofs.py` | same (PASS in fresh clone) |
+| Proof: elan install | `lake` locally if installed | nothing in make check |
+| Proof: `lake exe cache get` | none (not run anywhere locally by rule) | nothing; verified only by the GitHub run (3m00s, success) |
+| Proof: `reproduce.sh` | `cd theory/proofs && sh reproduce.sh` (manual, not in make check) | same command, not in make check |
+| Proof: path filter, workflow_dispatch | check_ci_parity does not read triggers | nothing |
+
+## What I did not check
+- A Linux-only, Windows-only or Python 3.13/3.14-only failure other than by reading: no such interpreter or OS here.
+- `npm ci` itself, `lake exe cache get` failure behaviour, the elan installer URL, a missing prebuilt cache.
+- `gh run watch` failing for network reasons against real GitHub (stub only); `gh` default-repo selection when several GitHub remotes exist (neworigin and recovery-record are both GitHub URLs; the script's `$REMOTE` argument does not select the repo for `gh`).
+- push_main.sh under zsh: with a stub gh returning three ids, `zsh push_main.sh` treats `$IDS` as one word and printed "GitHub is green" with a failing run hidden; with the real `gh` `gh run view "<ids joined by newlines>"` would error and `set -e` would abort, so I did not establish a false green; the doc says `sh` and the shebang is `/bin/sh`.
+- Running the script from the root folder against the real repository (not done: pushes). The branch with main checked out in the root path (`merge --ff-only`) was read, not run.
+- The 12 000 files under records/runs and the 890 under research/handoffs: .gitattributes exempts them wholesale, including authored pages (RESULTS/review/brief/HANDOFF .md, .py scripts). Without the exemption `git diff --check 931f1f9d fafc38ad` reports 467 lines, with it 0 (checked with an `info/attributes` override), so the exemption is what made GitHub green; the cost is that whitespace in authored run-folder pages is no longer caught (note-level: trailing whitespace in prose, no theory effect). `git check-attr` shows `whitespace: unset` for those three folders and for upstream ONTOLOGY.md; `unspecified` for README.md. The same git reads the same attributes on GitHub (the Architecture run is green on a range that would otherwise report 467 lines).
+- The Lean build itself (no rebuild; the GitHub Proof run passed; this change touches no Lean file).

@@ -1,0 +1,139 @@
+{
+  "cases_expected": 7,
+  "cases_checked": 7,
+  "total_moments": 88,
+  "total_coordinate_rows_checked": 1301,
+  "all_coordinate_checks_pass": true,
+  "all_pairs_signed_identical_story": true,
+  "tolerance": 2e-08,
+  "checks": [
+    "finite h/theta/d",
+    "0<=h<1",
+    "0<=theta<360",
+    "d>=0",
+    "r=1-h+d",
+    "Cartesian conversions where supplied",
+    "surface exclusion",
+    "known and unique per-moment cell IDs",
+    "unique moment IDs",
+    "canonical story/map moment sets",
+    "both signoffs exact SHA256"
+  ],
+  "not_checked": [
+    "empirical coordinate validity",
+    "historical source truth",
+    "drawing-dependent volume",
+    "geometric parity of initial independent top maps",
+    "causal dynamics"
+  ],
+  "results": [
+    {
+      "case": "church",
+      "moments": 12,
+      "vocabulary_cells": 24,
+      "placements_checked": 228,
+      "unknown_or_unplaced_rows": 0,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "church/bottom/MAP.json",
+      "source_sha256": "d6fea48852801c8f7292c62f9851793829924c31dbcf159143f7d7e94df6ebe3"
+    },
+    {
+      "case": "waco",
+      "moments": 11,
+      "vocabulary_cells": 22,
+      "placements_checked": 148,
+      "unknown_or_unplaced_rows": 94,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "waco/bottom/MAP.json",
+      "source_sha256": "0d9485873babf7aea800249d5231c9bba5ff8b7008d6f93a1a4b112596392102"
+    },
+    {
+      "case": "board",
+      "moments": 12,
+      "vocabulary_cells": 18,
+      "placements_checked": 158,
+      "unknown_or_unplaced_rows": 0,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "board/bottom/MATCHED-MAP.json",
+      "source_sha256": "9d95cda4499076a5acf3a863eb8fb584889226cc3b8f0f66294774f0fa083c3b"
+    },
+    {
+      "case": "brands",
+      "moments": 20,
+      "vocabulary_cells": 24,
+      "placements_checked": 202,
+      "unknown_or_unplaced_rows": 0,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "brands/bottom/MAP.json",
+      "source_sha256": "1b03ca9e6ffd62a5173c3d098bfbfbfe0cdfd0c6d2f0c9e195551436f7f4581e"
+    },
+    {
+      "case": "blm",
+      "moments": 10,
+      "vocabulary_cells": 20,
+      "placements_checked": 183,
+      "unknown_or_unplaced_rows": 0,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "blm/bottom/MAP.json",
+      "source_sha256": "865af34f1467451a623c368352316b1ebffb1225b5f7ca5b4cfacee16502f41c"
+    },
+    {
+      "case": "kibbutz",
+      "moments": 11,
+      "vocabulary_cells": 21,
+      "placements_checked": 186,
+      "unknown_or_unplaced_rows": 0,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "kibbutz/bottom/MAP.json",
+      "source_sha256": "f8cabe1f56cdd88e7318015a66a3535d9bf2e091f70c1794c9262eda04ae1dcc"
+    },
+    {
+      "case": "fbi",
+      "moments": 12,
+      "vocabulary_cells": 21,
+      "placements_checked": 196,
+      "unknown_or_unplaced_rows": 0,
+      "canonical_story_both_signatures": true,
+      "errors": [],
+      "source_map": "fbi/bottom/MAP.json",
+      "source_sha256": "ee09e5dac9552928a35d85244c1041833b1af12924715378810a1f23666bea0d"
+    }
+  ],
+  "normalized_manifest": [
+    {
+      "path": "normalized/blm.json",
+      "sha256": "47099ccb7e2084a9dd4e4524e7de181601f108f0ae9b08b97fa17bc5a16f4cb4"
+    },
+    {
+      "path": "normalized/board.json",
+      "sha256": "6e7dd940a05f0d3e70ab3ef008daaeefd8e337ce75b747a429bbb7014b40e313"
+    },
+    {
+      "path": "normalized/brands.json",
+      "sha256": "9a87c62743f4ad3f16ffc7ed4378c99589759f4991de2e8d8a412de346f5ee73"
+    },
+    {
+      "path": "normalized/church.json",
+      "sha256": "4f67c3e921d6f13762eea5be4f82975ea5774461b7f3435d72c4bf4c03eed6e2"
+    },
+    {
+      "path": "normalized/fbi.json",
+      "sha256": "562e2bb7b627c80078889c70ebedf52a22b2a172f497414cfae8a077eade8794"
+    },
+    {
+      "path": "normalized/kibbutz.json",
+      "sha256": "85806c3f0cc9bf48d4cdd9a2debf79b9f4cdf1f68865cd5e9a2d95dac898f865"
+    },
+    {
+      "path": "normalized/waco.json",
+      "sha256": "33ed46c652f1d67a2fc665f5934e2efd1e9555c2f16978ff577b6aa8c4a08311"
+    }
+  ],
+  "semantic_review_status": "See REVIEW-DISPOSITIONS.json; domain pass does not settle flagged cell identities, compatibility rationales or placeability."
+}

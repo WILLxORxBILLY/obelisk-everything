@@ -1,0 +1,7 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/claims_register.py", "check"]
+NEW REFUSED ENTRY: theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "A second sentence, written after the tag, with no tag of its own." (untagged tail: text after its paragraph's last ruling tag, with no tag of its own). It is not among the refused entries known at theory/CLAIMS-refused.jsonl as commit 55fe112b added it (the base, the merge-base of HEAD with main (98cc235a), has no such file), so it has no register row and no approval bound to it. A person settles it: tag the sentence with the W- key of the approval that governs it, or bind it in cp_span_approvals in theory/claims-bindings.json. `make pins` does not settle it.
+history rules: compared with the base, the merge-base of HEAD with main (98cc235a), HEAD; rows live in a register committed since the base: read
+refused entries: 20; known: theory/CLAIMS-refused.jsonl as commit 55fe112b added it (the base, the merge-base of HEAD with main (98cc235a), has no such file); new: 1
+
+status: fail; exit_code: 1; reason: a refused entry not in the known set at the base (see log, which names its remedy): tag the sentence with the W- key of its approval, or, for a CURRENT-POSITION span, bind it in cp_span_approvals in theory/claims-bindings.json; `make pins` does not settle it

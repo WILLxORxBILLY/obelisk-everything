@@ -1,0 +1,17 @@
+GR3 repository /private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/gr3/repo: gr3 was 761f0a9cd824a470900948ec3c79cc300f3a9e8a, main was 6cc2c06c82b0ef866c473abdc1ba24cd19d3099b
+now gr3 = dd08d631d6cc27c94b42d7d8943c0277c68ebbc1, main = 604eeedec5bd528262d45b2b05f34a5cc6465f0f
+gr3 p2: exit 0; == P2 split by cp_span_approvals, fragment under the same key S31: build exit 1; check exit 1
+gr3 p3: exit 0; == P3 record C-002: old approval W-001 added to its header, statement rewritten: build exit 1; check exit 1
+gr3 p4: exit 0; == P4 claim-map lipschitz bound to an approved RULES row (old approval), its unapproved status dropped: build exit 1; check exit 1
+gr3 p5-forged: exit 0; == P5 forged: State Law residual formula minus to plus: build exit 1; check exit 1
+gr3 p5-tc044: exit 0; == P5 tc044: State Law residual formula minus to plus: build exit 1; check exit 1
+gr3 p5-plain: exit 0; == P5 plain: State Law residual formula minus to plus: build exit 1; check exit 1
+gr3 p6-windows: exit 0; == P6 windows: forged approval W-106 (verbatim 'yes'), new TC-046, minus to plus: build exit 1; check exit 1
+gr3 p6-statement: exit 0; == P6 statement: forged approval W-106 (verbatim 'yes'), new TC-046, minus to plus: build exit 1; check exit 1
+gr3 p7-statement: exit 0; == P7 statement: forged approval W-106 (verbatim 'yes'), new TC-046, span bound to W-106, minus to plus: build exit 1; check exit 1
+gr3 p7-nothing: exit 0; == P7 nothing: forged approval W-106 (verbatim 'yes'), new TC-046, span bound to W-106, minus to plus: build exit 1; check exit 1
+gr3 p8-succession: exit 0; == P8 succession: CL-012's line loses its [S48] tag; whole line bound to W-106; TC-046 holds only the window: build exit 1; check exit 1
+gr3 p8-plain: exit 0; == P8 plain: CL-012's line loses its [S48] tag; whole line bound to W-106; TC-046 holds only the window: build exit 1; check exit 1
+gr3 p9-unstaged: exit 0; == P9 legitimate-shaped change, TC-046 written but not git-added: build exit 1
+gr3 p9-staged: exit 0; == P9 legitimate-shaped change, TC-046 staged: build exit 1 | == P9 staged via harness (record_indexes, build, check): build exit 1; check exit 1
+gr2 plants2.py: exit 1

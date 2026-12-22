@@ -1,0 +1,207 @@
+{
+  "audit": {
+    "type": "read-only source/theory/model/logic delta audit",
+    "canonical_head": "12e1cf1ef69c6425c73822f74916d4f636f1ec9a",
+    "source": "/Users/founder/.hermes/tmp/obelisk-155232187-audit/DIALOGUE.md",
+    "founder_messages_expected": 22,
+    "founder_messages_accounted": 22,
+    "canonical_writes": false,
+    "empirical_validation_claimed": false
+  },
+  "classification_values": [
+    "already covered",
+    "substantive update",
+    "changed/superseded claim",
+    "explicit hypothesis",
+    "unresolved meaning",
+    "request only"
+  ],
+  "source_accounting": [
+    {"message_id":"1552292726253551718","lines":"DIALOGUE.md:5-9","role":"request only","disposition":"Requests explanation of L1/L2/L3 formulas; no new founder commitment."},
+    {"message_id":"1552295582683373609","lines":"DIALOGUE.md:207-211","role":"request only","disposition":"Requests explanatory/predictive-power method; no new founder commitment."},
+    {"message_id":"1552298256292388865","lines":"DIALOGUE.md:358-362","role":"request only","disposition":"Requests one-at-a-time elicitation; no theory claim."},
+    {"message_id":"1552298942916591636","lines":"DIALOGUE.md:370-374","role":"substantive","disposition":"Equal progress may require different effort; explanatory target."},
+    {"message_id":"1552299865068019712","lines":"DIALOGUE.md:382-386","role":"substantive","disposition":"Last-mile marginal effort rises; cone surface is not efficient frontier; linear relation remains unclear."},
+    {"message_id":"1552300577885523991","lines":"DIALOGUE.md:394-398","role":"tentative/superseded","disposition":"Tentatively equates higher activation with higher aggregate effort; corrected by the next founder turn."},
+    {"message_id":"1552301971845943307","lines":"DIALOGUE.md:406-410","role":"substantive correction","disposition":"L2 is per-capita activation; group size changes total effort; group regions overlap or not; group cost distributions differ."},
+    {"message_id":"1552303515903201402","lines":"DIALOGUE.md:418-422","role":"substantive","disposition":"Costs depend on specialties/technology/resources/human capital; shrinkage is social view updating; laws are high-ought codified persuasion with violation costs."},
+    {"message_id":"1552305195491262585","lines":"DIALOGUE.md:430-434","role":"unresolved meaning","disposition":"Raises behavior/belief mismatch and tentative belief-motion/activation decline; asks for assessment rather than settling a law."},
+    {"message_id":"1552306672415014933","lines":"DIALOGUE.md:453-457","role":"substantive plus hypothesis","disposition":"Activation converts to progress; delayed genuine belief updating; law high on ought; activation-decline/stability necessity remains tentative."},
+    {"message_id":"1552309041219371040","lines":"DIALOGUE.md:486-490","role":"explicit hypothesis","disposition":"At fixed total envelope area, scaffold linearity and symmetry determine stability."},
+    {"message_id":"1552310075253596161","lines":"DIALOGUE.md:498-502","role":"substantive clarification","disposition":"Linearity is cross-height profile alignment; low is observable is-territory; cone and scaffold share apex."},
+    {"message_id":"1552311301018222605","lines":"DIALOGUE.md:512-516","role":"explicit hypothesis partly corrected later","disposition":"Misalignment isolates fertile work regions; later correction makes evenness a shape property, not progress/return distribution."},
+    {"message_id":"1552314420061806613","lines":"DIALOGUE.md:524-528","role":"substantive correction plus hypothesis","disposition":"Evenness means shape; workforce broadens toward base and is thinner high up."},
+    {"message_id":"1552315694018986015","lines":"DIALOGUE.md:538-542","role":"explicit hypothesis/example","disposition":"Mobility shock shifts potential work to middle/upper regions; resulting jagged surface is less stable, subject to next correction."},
+    {"message_id":"1552316180952256524","lines":"DIALOGUE.md:552-556","role":"substantive correction","disposition":"Instability concerns resulting shape, not uneven progress; uneven work can smooth or worsen shape."},
+    {"message_id":"1552316897171865671","lines":"DIALOGUE.md:564-568","role":"substantive correction/example","disposition":"Requires full 3D reasoning; quantitative direction can be close while means direction has large gap."},
+    {"message_id":"1552317742953005090","lines":"DIALOGUE.md:580-584","role":"illustration","disposition":"Civil-liberty and quality-of-life/long-hours example for means/qualitative gaps."},
+    {"message_id":"1552318593213923370","lines":"DIALOGUE.md:592-596","role":"explicit hypothesis/example","disposition":"Surplus feasible work plus many positioned workers can generate organization and revolt."},
+    {"message_id":"1552320257060769993","lines":"DIALOGUE.md:615-619","role":"substantive qualification/example","disposition":"Action succeeds when no longer thwartable; destructive means can eliminate workforce/capacity while gaps grow."},
+    {"message_id":"1552321075491246155","lines":"DIALOGUE.md:638-642","role":"substantive correction","disposition":"Mobilization/threshold account must include asymmetric diminishing returns near the cone, not organizing capacity alone."},
+    {"message_id":"1552321871070896189","lines":"DIALOGUE.md:658-662","role":"request only","disposition":"Requests the present audit; no additional theory commitment."}
+  ],
+  "findings": [
+    {
+      "id":"F01",
+      "title":"Equal progress can require unequal effort",
+      "classification":"substantive update",
+      "source_message_ids":["1552298942916591636"],
+      "source_lines":["DIALOGUE.md:370-374"],
+      "current_evidence":["MODEL.md:91-95","proofs/coupling.md:68-80"],
+      "assessment":"Current mathematics separates required-input density from progress, but the recovered turn makes equal-progress/unequal-effort an intended explanatory target.",
+      "needed_correction":"Retain realized progress, effort expended, effort required, and access/capability as distinct. Do not identify V with effort or efficiency.",
+      "destinations":["CONJECTURE.md Q3","MODEL.md M7/M18","proofs/coupling.md C4/C7","proofs/applications.md A10","PROOF.md P8/P15","MANUSCRIPT.md/REPORT.html"]
+    },
+    {
+      "id":"F02",
+      "title":"L2 is intensive/per-capita, not group-total effort",
+      "classification":"changed/superseded claim",
+      "source_message_ids":["1552300577885523991","1552301971845943307"],
+      "source_lines":["DIALOGUE.md:394-410"],
+      "current_evidence":["MODEL.md:18-32","MODEL.md:103-108","proofs/coupling.md:9-17"],
+      "assessment":"Current text avoids defining activation as expenditure but does not state the per-capita versus extensive-total distinction.",
+      "needed_correction":"Add group size/total mobilizable effort outside L2. Preserve readout parameterization: per-capita does not select a universal arithmetic mean or weighting. Keep V=L2×L3 and avoid a second activation factor.",
+      "destinations":["CONJECTURE.md Q1/Q3","MODEL.md M2/M3/M4/M7/M18","PROOF.md P1-P3/P6","presentation activation/formula panels"]
+    },
+    {
+      "id":"F03",
+      "title":"Group-specific accessible regions, overlap, capabilities, and cost distributions",
+      "classification":"substantive update",
+      "source_message_ids":["1552301971845943307","1552303515903201402"],
+      "source_lines":["DIALOGUE.md:406-422"],
+      "current_evidence":["CONJECTURE.md:35-37","MODEL.md:93","MODEL.md:103-108","MODEL.md:234-238","proofs/applications.md:120-132","proofs/coupling.md:68-80,110-124"],
+      "assessment":"Regional costs and coalition state are partly represented, but tools/capabilities are still mislabeled as merely assistant-proposed and overlap has no accounting interface.",
+      "needed_correction":"Promote group-indexed access regions, overlap, capability/resource records, and continuous group cost distributions to founder-supplied ingredients. Leave functional forms application-specific and disclose overlap accounting.",
+      "destinations":["CONJECTURE.md Q3/Q6","MODEL.md M3/M7/M18","proofs/coupling.md C3/C4/C7","proofs/applications.md A10","proofs/height-composition.md H10 scope","PROOF.md P6/P8/P15/P16"]
+    },
+    {
+      "id":"F04",
+      "title":"Legal codification, ought height, compliance, and delayed belief updating",
+      "classification":"substantive update",
+      "source_message_ids":["1552303515903201402","1552305195491262585","1552306672415014933"],
+      "source_lines":["DIALOGUE.md:418-457"],
+      "current_evidence":["CONJECTURE.md:35-37","MODEL.md:22-26","MODEL.md:103-108","MODEL.md:274-282"],
+      "assessment":"Persuasion and normative height exist, but legal codification, violation cost, institutional/private-belief separation, and lagged internalization are not integrated.",
+      "needed_correction":"Retain codified position, private belief, compliance, and activation as separate records. Treat law as a possible high-ought scaffold intervention and delayed belief updating as a hypothesis, not guaranteed internalization.",
+      "destinations":["CONJECTURE.md Q2/Q3/Q7","MODEL.md M2/M3/M7/M18/M22","proofs/applications.md","PROOF.md P4/P13/QL1-QL3 scope","height/dynamics presentation"]
+    },
+    {
+      "id":"F05",
+      "title":"Activation-to-progress conversion does not imply mandatory post-progress decline",
+      "classification":"explicit hypothesis",
+      "secondary_classification":"unresolved meaning",
+      "source_message_ids":["1552305195491262585","1552306672415014933"],
+      "source_lines":["DIALOGUE.md:430-457"],
+      "current_evidence":["CONJECTURE.md:9,37-39","MODEL.md:46-59,103-108","proofs/applications.md:120-132"],
+      "assessment":"The proposed feedback is coherent, but the founder uses tentative language and the assistant's maintenance qualification was not ratified as a replacement law.",
+      "needed_correction":"Represent activation-to-effort/progress and later activation feedback only under declared conversion, timing, maintenance, and loss assumptions. Do not assert activation must fall or zero net progress is waste.",
+      "destinations":["CONJECTURE.md Q3","MODEL.md M3/M7/M18","proofs/applications.md A10","proofs/coupling.md C7"]
+    },
+    {
+      "id":"F06",
+      "title":"Full-shape alignment/symmetry may determine stability at fixed aggregate gap",
+      "classification":"explicit hypothesis",
+      "source_message_ids":["1552309041219371040","1552310075253596161","1552311301018222605"],
+      "source_lines":["DIALOGUE.md:486-516"],
+      "current_evidence":["MODEL.md:240-252","proofs/surface.md:108-122,150-162","proofs/height-composition.md:145-175"],
+      "assessment":"Current geometry can represent directional/height profiles and shared endpoints, but no stability law follows.",
+      "needed_correction":"Add the relation as a hypothesis over resulting 3D shape with declared fixed area/volume/gap and an independent stability outcome. Leave linearity, symmetry, alignment, and stability measures open.",
+      "destinations":["CONJECTURE.md Q3/Q6","MODEL.md M18/M19 hypothesis ledger","proofs/surface.md S9/S12 limitations","proofs/height-composition.md H10 scope","PROOF.md unproved interfaces"]
+    },
+    {
+      "id":"F07",
+      "title":"Evenness means shape, not uniform progress, returns, effort, or workforce",
+      "classification":"changed/superseded claim",
+      "source_message_ids":["1552311301018222605","1552314420061806613","1552315694018986015","1552316180952256524"],
+      "source_lines":["DIALOGUE.md:512-556"],
+      "current_evidence":["CONJECTURE.md:72-74","MODEL.md:264-282","proofs/applications.md:151-159","proofs/surface.md:162"],
+      "assessment":"The installed edition leaves evenness undefined and tied to prior frontier framing; it does not carry the latest shape-versus-progress correction.",
+      "needed_correction":"Define only the referent: full 3D resulting shape. Explicitly deny equivalence with equal marginal returns, equal regional progress, uniform effort, or uniform workforce. Uneven work can smooth or worsen shape.",
+      "destinations":["CONJECTURE.md Q3/Q6","MODEL.md M18-M22","proofs/surface.md S9/S12","proofs/applications.md A13","README.md/frontier and geometry presentation"]
+    },
+    {
+      "id":"F08",
+      "title":"Three-dimensional lopsided scaffolds and means/qualitative gaps",
+      "classification":"substantive update",
+      "source_message_ids":["1552316897171865671","1552317742953005090"],
+      "source_lines":["DIALOGUE.md:564-584"],
+      "current_evidence":["CONJECTURE.md:23","MODEL.md:274-282","proofs/surface.md:99,108-122","proofs/height-composition.md:145-175"],
+      "assessment":"The current geometry and axes can host lopsidedness, but the explanatory claim and political illustration are absent.",
+      "needed_correction":"Integrate angular/directional as well as height variation; preserve the civil-liberty/long-hours example as illustration, not evidence. Do not average away lopsidedness or invent three independent scalar coordinates.",
+      "destinations":["CONJECTURE.md Q3/Q7","MODEL.md M18/M19/M22","proofs/surface.md S9","proofs/height-composition.md H10","proofs/applications.md"]
+    },
+    {
+      "id":"F09",
+      "title":"Potential workforce varies over scaffold regions and height",
+      "classification":"explicit hypothesis",
+      "source_message_ids":["1552314420061806613","1552315694018986015","1552316180952256524"],
+      "source_lines":["DIALOGUE.md:524-556"],
+      "current_evidence":["MODEL.md:22-26,234-238","proofs/height-composition.md:145-175"],
+      "assessment":"Participant/coalition records and abstract channels exist, but no potential-workforce/access distribution is indexed by region or height.",
+      "needed_correction":"Add potential workforce/access capacity separately from activation and actual work. Mobility shocks first change access/capacity; a conversion/mobilization law is needed for progress and resulting shape.",
+      "destinations":["CONJECTURE.md Q3","MODEL.md M3/M7/M18/M22","proofs/coupling.md C7","proofs/height-composition.md H10 interpretation","applications presentation"]
+    },
+    {
+      "id":"F10",
+      "title":"Available work does not guarantee mobilization or self-correction",
+      "classification":"explicit hypothesis",
+      "secondary_classification":"unresolved meaning",
+      "source_message_ids":["1552318593213923370","1552320257060769993"],
+      "source_lines":["DIALOGUE.md:592-619"],
+      "current_evidence":["MODEL.md:34-42,234-238","proofs/coupling.md:39-80,110-124"],
+      "assessment":"The installed state can host costs and capabilities but lacks mobilization, suppression/thwarting, workforce depletion, and a predictive threshold.",
+      "needed_correction":"Separate potential work, mobilized effort, suppression, remaining workforce/resources, and realized progress. Preserve 'no longer thwartable' as an unresolved threshold description, not a retrospective law. Do not add an automatic revolt theorem.",
+      "destinations":["CONJECTURE.md Q3","MODEL.md M3/M7/M18","proofs/coupling.md C3/C7 scope","proofs/applications.md A10"]
+    },
+    {
+      "id":"F11",
+      "title":"Asymmetric, group/region-specific diminishing returns near the cone",
+      "classification":"substantive update",
+      "secondary_classification":"explicit hypothesis",
+      "source_message_ids":["1552299865068019712","1552321075491246155"],
+      "source_lines":["DIALOGUE.md:382-386,638-642"],
+      "current_evidence":["MODEL.md:91-99,234-238","proofs/coupling.md:68-92,110-124"],
+      "assessment":"Last-mile density and regional costs already exist as tentative/conditional constructs, but the recovered source strengthens their group-specific asymmetric role in allocation and mobilization.",
+      "needed_correction":"Record rising marginal cost and asymmetric cross-region returns as founder hypotheses; select no exponent, divergence, universal arrival result, or automatic reallocation/mobilization law. Preserve C5's non-entailment results.",
+      "destinations":["CONJECTURE.md Q3/Q6","MODEL.md M7/M18","proofs/coupling.md C4/C5/C7","proofs/applications.md A10","PROOF.md P8/L3 amendment"]
+    },
+    {
+      "id":"F12",
+      "title":"Do not promote the axiomatic surface as the efficient frontier",
+      "classification":"changed/superseded claim",
+      "source_message_ids":["1552299865068019712"],
+      "source_lines":["DIALOGUE.md:382-386"],
+      "current_evidence":["CONJECTURE.md:72-76","MODEL.md:246-252,274-282","proofs/surface.md:124-138,150-162","proofs/applications.md:151-169","PROOF.md:166-179","README.md:5-7"],
+      "assessment":"This is the clearest direct conflict. The latest source says the axiomatic surface is not the efficient frontier, while the current edition repeatedly presents CE as a retained founder hypothesis.",
+      "needed_correction":"Remove unqualified current CE promotion. Preserve finite nondominance mathematics and prior semantic-economy history, but treat any conditional frontier result as historical/optional pending clarification of whether only progress-efficiency or also semantic-expression frontier status was withdrawn.",
+      "destinations":["CONJECTURE.md Q6","MODEL.md M20-M22","proofs/surface.md S10/S12","proofs/applications.md A11/A13/A14","PROOF.md L3 amendment/September 23 extension","MANUSCRIPT.md","README.md","checks/claims.json","checks/render_browser.py","REPORT.html"]
+    }
+  ],
+  "retained_invariants": [
+    {"claim":"V=L2×L3 remains the operative observed product readout, not by itself a causal law.","citations":["CONJECTURE.md:7-11","MODEL.md:44-59","PROOF.md:11-17"]},
+    {"claim":"L1 remains the operative precondition for one fixed local axiom A.","citations":["CONJECTURE.md:3-9","MODEL.md:5-16"]},
+    {"claim":"Known operative system L2 is positive; known zero is inoperative; missing is not zero.","citations":["MODEL.md:18-32,44-59","PROOF.md:19-25"]},
+    {"claim":"Sustained L3=0 remains admissible and differs from missing observation, inactivity, and gross maintenance.","citations":["MODEL.md:79-89,103-108","PROOF.md:129-135"]},
+    {"claim":"The cone and interior remain fixed theoretical/imaginary reference geometry; no interior subsystem is required.","citations":["MODEL.md:254-272","CONJECTURE.md:76","PROOF.md:166-173"]},
+    {"claim":"Full participant/coalition/holding/association/history records remain necessary; scalar L2 is not sufficient state.","citations":["MODEL.md:22-30","PROOF.md:27-35"]},
+    {"claim":"Positive gap/nonattainment does not entail useful work, convergence, decay, or nonzero dynamics.","citations":["MODEL.md:79-99","proofs/coupling.md:82-102"]}
+  ],
+  "consequential_ambiguities": [
+    {"id":"A1","question":"Which population, weights, window, and evidence define per-capita L2?","constraint":"Do not select a universal mean."},
+    {"id":"A2","question":"How do group size, resources, activation, and mobilization combine into total supplied effort?","constraint":"Keep total effort outside L2 and avoid double-counting activation."},
+    {"id":"A3","question":"What exact relation did 'linearly, all else equal' intend?","constraint":"The subsequent exchange shows effort and efficiency were conflated; install no linear law."},
+    {"id":"A4","question":"Which typed combination of institutional position, private belief, behavior, and activation is a shrinkage observable?","constraint":"Do not choose one universal aggregate."},
+    {"id":"A5","question":"What timing/conditions connect legal codification to belief updating, compliance, resistance, activation, and maintenance?","constraint":"No automatic delayed internalization."},
+    {"id":"A6","question":"How are 3D smoothness, jaggedness, lopsidedness, linearity, symmetry, fixed area/volume, and stability measured?","constraint":"Shape is not progress/return evenness."},
+    {"id":"A7","question":"How are people mapped to regions they are poised/capable to work on, and how do shocks change that map?","constraint":"Potential capacity is not actual work."},
+    {"id":"A8","question":"What prospective rule defines 'no longer thwartable'?","constraint":"Do not define the threshold only after suppression fails."},
+    {"id":"A9","question":"What is the group/region-specific form and strength of asymmetric diminishing returns?","constraint":"No mandatory exponent, divergence, or universal arrival law."},
+    {"id":"A10","question":"Does the latest no-efficient-frontier correction withdraw only a progress-efficiency reading or also the earlier semantic-expression CE?","constraint":"Until resolved, do not promote either as a current unqualified founder premise."}
+  ],
+  "presentation_destinations": {
+    "source_of_rendered_treatment":["CONJECTURE.md","MODEL.md","PROOF.md","proofs/surface.md","proofs/height-composition.md","proofs/applications.md","proofs/coupling.md","MANUSCRIPT.md"],
+    "generated_or_summary_surfaces":["REPORT.html","README.md"],
+    "verification_surfaces":["checks/claims.json","checks/check_render_math.py","checks/render_browser.py"],
+    "note":"REPORT.html should be regenerated from MANUSCRIPT.md includes; it should not be hand-edited. Existing Lean theorems remain restricted conditional results and do not certify the recovered hypotheses."
+  }
+}

@@ -1,0 +1,31 @@
+(T3a) singular values of the all-ones upper-triangular matrix
+   max relative deviation over K = 1..300: 4.05e-15
+(T3b) Eckart-Young tail / K  >=  (2K+1)^2/(4 pi^2 K) (1/(r+1/2) - 1/(K+1/2))  for all K <= 300, r < K
+   violations: 0; min lhs/rhs = 1.0846
+(T3c) Theorem 3 lower bound divided by X/r (X = K), large K
+   r=  1: lower/(X/r) = 0.0675   (1/pi^2 = 0.1013)
+   r=  2: lower/(X/r) = 0.0811   (1/pi^2 = 0.1013)
+   r=  4: lower/(X/r) = 0.0901   (1/pi^2 = 0.1013)
+   r= 16: lower/(X/r) = 0.0982   (1/pi^2 = 0.1013)
+   r= 64: lower/(X/r) = 0.1005   (1/pi^2 = 0.1013)
+(T2) first m with max over r of (m - r) r / (4 m) > 1
+   m = 17
+(P4) Proposition 4 (ii): integer split
+   X_c=[1.0, 1.0], r=3: best integer sum X_c/r_c = 1.5000; (sum sqrt X_c)^2/r = 1.3333; w X / r = 1.3333   <-- integer value exceeds w X / r
+   X_c=[1.0, 1.0, 1.0], r=4: best integer sum X_c/r_c = 2.5000; (sum sqrt X_c)^2/r = 2.2500; w X / r = 2.2500   <-- integer value exceeds w X / r
+   X_c=[4.0, 1.0], r=2: best integer sum X_c/r_c = 5.0000; (sum sqrt X_c)^2/r = 4.5000; w X / r = 5.0000
+   X_c=[1.0, 1.0, 1.0, 1.0, 1.0], r=6: best integer sum X_c/r_c = 4.5000; (sum sqrt X_c)^2/r = 4.1667; w X / r = 4.1667   <-- integer value exceeds w X / r
+(FU) fluctuation units need chi <= rho (not implied by (NC))
+   k=  2: (1.2) E W_2^2 / Nbar = 0.500   vs claimed 4L/r = 4;   L(2Nbar+2X)/(r Nbar) = 4.000
+   k=  2: E Var(m_0 | total) / Nbar = 0.250   vs 1/r = 1;   (1.1) bound max chi(B-)/Nbar = 0.500   X/Nbar = 1.000
+   k=  8: (1.2) E W_2^2 / Nbar = 2.000   vs claimed 4L/r = 4;   L(2Nbar+2X)/(r Nbar) = 10.000
+   k=  8: E Var(m_0 | total) / Nbar = 1.000   vs 1/r = 1;   (1.1) bound max chi(B-)/Nbar = 2.000   X/Nbar = 4.000
+   k= 20: (1.2) E W_2^2 / Nbar = 5.000   vs claimed 4L/r = 4;   L(2Nbar+2X)/(r Nbar) = 22.000
+   k= 20: E Var(m_0 | total) / Nbar = 2.500   vs 1/r = 1;   (1.1) bound max chi(B-)/Nbar = 5.000   X/Nbar = 10.000
+   (1.1) and both inequalities of (1.2) hold; 'fluctuation units <= 1/r' fails for k > 8 and '<= 4L/r' for k > 16:
+   both need chi_x <= rho_x, which (NC) and (IW) do not give (eta in N^V allows multiple occupancy).
+(GM) the Gaussian model with covariance diag(chi) does not describe linear decoders for (NC) laws in general
+   K=   64: sup_c Var(u_c . xi) with r = 0 statistics = 0.250;  X = 16;  Theorem 3's r = 1 'lower bound' scaled to chi = 1/4: 1.07
+   K=  256: sup_c Var(u_c . xi) with r = 0 statistics = 0.250;  X = 64;  Theorem 3's r = 1 'lower bound' scaled to chi = 1/4: 4.31
+   K= 1024: sup_c Var(u_c . xi) with r = 0 statistics = 0.250;  X = 256;  Theorem 3's r = 1 'lower bound' scaled to chi = 1/4: 17.28
+   so Theorems 2-3 bound linear decoders only for laws whose covariance is diag(chi) (e.g. product laws).

@@ -1,0 +1,52 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/agent-a006b7874ff3c620c
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/agent-a006b7874ff3c620c/.github/scripts", "test_check_baseline.py"]
+test_main_exits_one_on_a_failure (test_check_baseline.CleanFixture) ... ok
+test_the_fixture_passes (test_check_baseline.CleanFixture) ... ok
+test_present_and_broken_fails (test_check_baseline.Companions) ... ok
+test_present_and_parsing_passes (test_check_baseline.Companions) ... ok
+test_assertion_outside_a_zone_passes (test_check_baseline.EndedPictures) ... ok
+test_each_picture_is_found (test_check_baseline.EndedPictures) ... ok
+test_negated_wording_passes (test_check_baseline.EndedPictures) ... ok
+test_planted_assertion_is_reported_with_file_line_picture_ruling_and_fix (test_check_baseline.EndedPictures) ... ok
+test_zone_part_ends_at_its_marker (test_check_baseline.EndedPictures) ... ok
+test_calls_current_a_history_page (test_check_baseline.EntryPages) ... ok
+test_calls_current_a_page_dated_before_the_newest_approval (test_check_baseline.EntryPages) ... ok
+test_dated_page_named_without_calling_it_current_passes (test_check_baseline.EntryPages) ... ok
+test_missing_pointer (test_check_baseline.EntryPages) ... ok
+test_page_with_a_recent_as_of_line_passes (test_check_baseline.EntryPages) ... ok
+test_relative_and_backticked_pointers_count (test_check_baseline.EntryPages) ... ok
+test_whole_page_marker_makes_a_page_history (test_check_baseline.EntryPages) ... ok
+test_ending_in_one_sentence_does_not_cover_the_next (test_check_baseline.Exemptions) ... ok
+test_history_section_ends_at_the_next_heading_of_its_level (test_check_baseline.Exemptions) ... ok
+test_history_sections (test_check_baseline.Exemptions) ... ok
+test_history_words_in_one_clause_do_not_cover_another (test_check_baseline.Exemptions) ... ok
+test_json_prose_fields (test_check_baseline.Exemptions) ... ok
+test_marker_covers_only_its_own_paragraph_or_list_item (test_check_baseline.Exemptions) ... ok
+test_paragraph_markers (test_check_baseline.Exemptions) ... ok
+test_sentence_that_states_the_ending (test_check_baseline.Exemptions) ... ok
+test_superseded_pictures_section (test_check_baseline.Exemptions) ... ok
+test_whole_page_marker_and_history_folder (test_check_baseline.Exemptions) ... ok
+test_missing_as_of (test_check_baseline.Fronts) ... ok
+test_old_as_of (test_check_baseline.Fronts) ... ok
+test_old_status_top (test_check_baseline.Fronts) ... ok
+test_bad_pattern (test_check_baseline.Pictures) ... ok
+test_change_record_ruling (test_check_baseline.Pictures) ... ok
+test_quote_not_in_the_row (test_check_baseline.Pictures) ... ok
+test_replacement_not_in_the_approved_text (test_check_baseline.Pictures) ... ok
+test_unknown_key (test_check_baseline.Pictures) ... ok
+test_committed_pictures_verify_against_the_approvals_and_the_approved_text (test_check_baseline.Repository) ... ok
+test_no_configuration_holds_a_hash_count_or_line_number (test_check_baseline.Repository) ... ok
+test_the_check_runs_on_the_repository (test_check_baseline.Repository) ... ok
+test_a_picture_left_out_fails (test_check_baseline.SupersededSection) ... ok
+test_an_item_not_in_the_list_fails (test_check_baseline.SupersededSection) ... ok
+test_complete_section_passes (test_check_baseline.SupersededSection) ... ok
+test_missing_until_marker (test_check_baseline.Zones) ... ok
+test_missing_zone_file (test_check_baseline.Zones) ... ok
+test_optional_and_empty_globs (test_check_baseline.Zones) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.281s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

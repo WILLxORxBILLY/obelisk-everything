@@ -1,0 +1,65 @@
+branch 'main' set up to track 'origin/main'.
+branch 'main' set up to track 'origin/main'.
+branch 'main' set up to track 'origin/main'.
+branch 'main' set up to track 'origin/main'.
+## plant 1a: one character of section 8's heading
+$ check_research.mjs -> exit 1
+  "status": "FAIL",
+  "Contract refresh: heading target missing: 8. The interior accounted for by expressions -> 8. The inside of the cone",
+  "Theory section missing: 8. The interior accounted for by expressions"
+$ claims_register.py check -> exit 0
+  PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+$ check_governance.py -> exit 0
+  approved text changed since the base: theory/THEORY.md, theory/formalization/RULES.md
+  PASS (a reminder only): a change record or a new approval came with the approved-text change. This does not show that it fits the edit or names it, and any record touched since the base satisfies it; that is for review
+$ check_baseline.py -> exit 1
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:364: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "cluster of content" in "- "A cluster of content" (what) and "a pattern of content expression" (how) are different things, given Wil
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: cells that move or travel (ended by W-090: "cell is "a fixed place""): "Different heights at different moments" in "(read as "Different heights at different moments"), azimuth "Can change", and "it's "cells" and those are the fundamental unit
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "content is expressed" in "A cell's height and direction may differ between moments; departure stays measured from the surface at th
+  Fix: reword it to the current statement (theory/CURRENT-POSITION.md: "the theory receives L2 as one value per window, or missing, and never computes it."), or, if it is kept as history, mark it as records/HISTORY-CONVENTION.md says: a "(History:" or leading "*History:*" marker in the paragraph, a se
+
+(changed 'T' at character 20090 of theory/THEORY.md)
+## plant 1b: one character of section 8's body
+$ check_research.mjs -> exit 0
+  "status": "PASS",
+$ claims_register.py check -> exit 0
+  PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+$ check_governance.py -> exit 0
+  approved text changed since the base: theory/THEORY.md, theory/formalization/RULES.md
+  PASS (a reminder only): a change record or a new approval came with the approved-text change. This does not show that it fits the edit or names it, and any record touched since the base satisfies it; that is for review
+$ check_baseline.py -> exit 1
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:364: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "cluster of content" in "- "A cluster of content" (what) and "a pattern of content expression" (how) are different things, given Wil
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: cells that move or travel (ended by W-090: "cell is "a fixed place""): "Different heights at different moments" in "(read as "Different heights at different moments"), azimuth "Can change", and "it's "cells" and those are the fundamental unit
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "content is expressed" in "A cell's height and direction may differ between moments; departure stays measured from the surface at th
+  Fix: reword it to the current statement (theory/CURRENT-POSITION.md: "the theory receives L2 as one value per window, or missing, and never computes it."), or, if it is kept as history, mark it as records/HISTORY-CONVENTION.md says: a "(History:" or leading "*History:*" marker in the paragraph, a se
+
+## plant 2a: one character of the W-015 sentence in the history notes
+$ check_research.mjs -> exit 1
+  "status": "FAIL",
+  "Required phrase missing from theory/history/THEORY-history-notes-20261114.md: Adoption remains separate and unruled (W-015)"
+$ claims_register.py check -> exit 0
+  PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+$ check_governance.py -> exit 0
+  approved text changed since the base: theory/THEORY.md, theory/formalization/RULES.md
+  PASS (a reminder only): a change record or a new approval came with the approved-text change. This does not show that it fits the edit or names it, and any record touched since the base satisfies it; that is for review
+$ check_baseline.py -> exit 1
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:364: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "cluster of content" in "- "A cluster of content" (what) and "a pattern of content expression" (how) are different things, given Wil
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: cells that move or travel (ended by W-090: "cell is "a fixed place""): "Different heights at different moments" in "(read as "Different heights at different moments"), azimuth "Can change", and "it's "cells" and those are the fundamental unit
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "content is expressed" in "A cell's height and direction may differ between moments; departure stays measured from the surface at th
+  Fix: reword it to the current statement (theory/CURRENT-POSITION.md: "the theory receives L2 as one value per window, or missing, and never computes it."), or, if it is kept as history, mark it as records/HISTORY-CONVENTION.md says: a "(History:" or leading "*History:*" marker in the paragraph, a se
+
+(changed 'A' at character 864 of theory/history/THEORY-section-8-archived-20261114.md)
+## plant 2b: one character in the archived section 8
+$ check_research.mjs -> exit 0
+  "status": "PASS",
+$ claims_register.py check -> exit 0
+  PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+$ check_governance.py -> exit 0
+  approved text changed since the base: theory/THEORY.md, theory/formalization/RULES.md
+  PASS (a reminder only): a change record or a new approval came with the approved-text change. This does not show that it fits the edit or names it, and any record touched since the base satisfies it; that is for review
+$ check_baseline.py -> exit 1
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:364: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "cluster of content" in "- "A cluster of content" (what) and "a pattern of content expression" (how) are different things, given Wil
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: cells that move or travel (ended by W-090: "cell is "a fixed place""): "Different heights at different moments" in "(read as "Different heights at different moments"), azimuth "Can change", and "it's "cells" and those are the fundamental unit
+  BASELINE ENDED PICTURE: theory/formalization/GAPS.md:394: content that fills a place (content as a thing in the theory) (ended by W-105: "there is no more "content""): "content is expressed" in "A cell's height and direction may differ between moments; departure stays measured from the surface at th
+  Fix: reword it to the current statement (theory/CURRENT-POSITION.md: "the theory receives L2 as one value per window, or missing, and never computes it."), or, if it is kept as history, mark it as records/HISTORY-CONVENTION.md says: a "(History:" or leading "*History:*" marker in the paragraph, a se
+

@@ -1,0 +1,121 @@
+{
+ "controls": {
+  "deepseek": {
+   "correct": 32,
+   "presented": 36,
+   "passes": false
+  },
+  "openai": {
+   "correct": 36,
+   "presented": 36,
+   "passes": true
+  },
+  "anthropic": {
+   "correct": 36,
+   "presented": 36,
+   "passes": true
+  }
+ },
+ "dropped_family": "deepseek",
+ "failing_families": [
+  "deepseek"
+ ],
+ "fields": {
+  "q1": {
+   "alpha": 0.7538137128924911,
+   "ci95": [
+    0.6340261969623465,
+    0.8555918227108744
+   ],
+   "use": "tentative",
+   "fails": false
+  },
+  "q2": {
+   "alpha": 0.9356527093596059,
+   "ci95": [
+    0.8917593297791317,
+    0.9740533829919304
+   ],
+   "use": "used",
+   "fails": false
+  },
+  "q3": {
+   "alpha": 0.9448999382879308,
+   "ci95": [
+    0.9035748920038791,
+    0.9790514496396849
+   ],
+   "use": "used",
+   "fails": false
+  },
+  "q4_reach": {
+   "alpha": 0.775880469583778,
+   "ci95": [
+    0.6479791395045632,
+    0.885668580031994
+   ],
+   "use": "tentative",
+   "fails": false
+  },
+  "q4_later": {
+   "alpha": 0.8360870705481249,
+   "ci95": [
+    0.7368029923951547,
+    0.9106249106249106
+   ],
+   "use": "used",
+   "fails": false
+  },
+  "q5": {
+   "alpha": 0.7455994916953746,
+   "ci95": [
+    0.6707089975927693,
+    0.8158627275682705
+   ],
+   "use": "tentative",
+   "fails": false
+  },
+  "q6_mixed": {
+   "alpha": 0.879605864184104,
+   "ci95": [
+    0.8243243243243243,
+    0.9284694686756543
+   ],
+   "use": "used",
+   "fails": false
+  },
+  "q7_changed": {
+   "alpha": 0.5341370185239636,
+   "ci95": [
+    0.4229426995384442,
+    0.6358110455019104
+   ],
+   "use": "fails",
+   "fails": true
+  },
+  "q7_contingency": {
+   "alpha": 0.6086482558139534,
+   "ci95": [
+    0.2350852272727273,
+    0.8695494186046512
+   ],
+   "use": "not estimable",
+   "fails": false
+  },
+  "q7_scheduled": {
+   "alpha": 0.8224177256435321,
+   "ci95": [
+    0.6414473684210527,
+    0.9597637504614249
+   ],
+   "use": "used",
+   "fails": false
+  }
+ },
+ "missing_replies": {},
+ "units": 316,
+ "moments": 57,
+ "moments_with_A1": 30,
+ "moments_with_MC1": 52,
+ "A3_T5a": "abstain (N7)"
+}

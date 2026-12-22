@@ -1,0 +1,3927 @@
+{
+ "provisional": true,
+ "default": {
+  "hits": {
+   "E1": false,
+   "E2": false,
+   "E3": true,
+   "E4": true,
+   "E5": true,
+   "E6": false,
+   "E7": true,
+   "E8": true
+  },
+  "tally": 5,
+  "stance": {
+   "monetarist": {
+    "P": 10,
+    "Z": 2,
+    "X": 76
+   },
+   "keynesian": {
+    "P": 45,
+    "Z": 21,
+    "X": 22
+   },
+   "new_classical": {
+    "P": 51,
+    "Z": 34,
+    "X": 3
+   },
+   "mmt": {
+    "P": 40,
+    "Z": 45,
+    "X": 3
+   }
+  },
+  "engine_errors": {},
+  "all_abstain_maps": []
+ },
+ "variants_run": 97,
+ "not_run": [
+  {
+   "variant": "D06:CPI throughout",
+   "why": "data-level"
+  },
+  {
+   "variant": "D06:PCE throughout",
+   "why": "data-level"
+  },
+  {
+   "variant": "D06:Core measures",
+   "why": "data-level"
+  },
+  {
+   "variant": "D08:The Fed's own definition at each time",
+   "why": "data-level"
+  },
+  {
+   "variant": "D09:The 2020-25 makeup exception",
+   "why": "data-level"
+  },
+  {
+   "variant": "D11:An employment test for new classical",
+   "why": "data-level"
+  },
+  {
+   "variant": "D13:Update with public non-Fed estimates released before each act",
+   "why": "data-level"
+  },
+  {
+   "variant": "D15:Potential moving with estimates",
+   "why": "data-level"
+  },
+  {
+   "variant": "D20:Keep the region as a separate comparison-track reading only",
+   "why": "data-level"
+  },
+  {
+   "variant": "D22:No clause",
+   "why": "data-level"
+  },
+  {
+   "variant": "D23:Calendar quarters (run 1)",
+   "why": "data-level"
+  },
+  {
+   "variant": "D23:No window cuts at data changes",
+   "why": "data-level"
+  },
+  {
+   "variant": "D25:All four schools",
+   "why": "consensus-only"
+  },
+  {
+   "variant": "D25:All five maps",
+   "why": "consensus-only"
+  },
+  {
+   "variant": "D26:Quorum rule (secondary line)",
+   "why": "consensus-only"
+  },
+  {
+   "variant": "D34:Count from the issue date itself",
+   "why": "data-level"
+  },
+  {
+   "variant": "D34:Count from the mid-month of issue",
+   "why": "data-level"
+  },
+  {
+   "variant": "D38:M-1A",
+   "why": "data-level"
+  },
+  {
+   "variant": "D39:12 comparisons per calibration item, per axis",
+   "why": "data-level"
+  },
+  {
+   "variant": "D40:Equal bands of 1/4",
+   "why": "data-level"
+  },
+  {
+   "variant": "D40:Order-only height (no volumes)",
+   "why": "data-level"
+  },
+  {
+   "variant": "D41:Ordinal only (no volumes)",
+   "why": "consensus-only"
+  },
+  {
+   "variant": "D41:Alternative spacings",
+   "why": "consensus-only"
+  },
+  {
+   "variant": "D42:Release date",
+   "why": "data-level"
+  },
+  {
+   "variant": "D45:Paid newspaper archives",
+   "why": "data-level"
+  },
+  {
+   "variant": "D48:Bill roll-overs from auction to settlement without padding",
+   "why": "data-level"
+  },
+  {
+   "variant": "D49:M-1+ before 1980-02-07",
+   "why": "data-level"
+  },
+  {
+   "variant": "D50:Population controls as a vintage switch only (one cut)",
+   "why": "data-level"
+  },
+  {
+   "variant": "D50:Also cut at series-specific definition changes",
+   "why": "data-level"
+  },
+  {
+   "variant": "D52:Count from the issue or survey date itself",
+   "why": "data-level"
+  },
+  {
+   "variant": "D53:Survey of Current Business print dates for the new classical deflator",
+   "why": "data-level"
+  },
+  {
+   "variant": "D54:30-day persistence",
+   "why": "data-level"
+  },
+  {
+   "variant": "D54:180-day persistence",
+   "why": "data-level"
+  },
+  {
+   "variant": "D54:Until superseded, with no time limit",
+   "why": "data-level"
+  },
+  {
+   "variant": "D55:Every offering including bills",
+   "why": "data-level"
+  },
+  {
+   "variant": "D56:Narrow the windows to quarterly refundings only",
+   "why": "data-level"
+  },
+  {
+   "variant": "D59:Any two targets with no stated precedence",
+   "why": "data-level"
+  },
+  {
+   "variant": "D59:Only when the text acknowledges possible conflict",
+   "why": "data-level"
+  },
+  {
+   "variant": "D60:Most severe possible solvency value",
+   "why": "data-level"
+  },
+  {
+   "variant": "D60:Abstain",
+   "why": "data-level"
+  },
+  {
+   "variant": "D61:Score ambiguous prongs as positive",
+   "why": "data-level"
+  },
+  {
+   "variant": "D68:7 days",
+   "why": "data-level"
+  },
+  {
+   "variant": "D68:30 days",
+   "why": "data-level"
+  },
+  {
+   "variant": "D70:Before the first day of a two-day meeting",
+   "why": "data-level"
+  },
+  {
+   "variant": "D70:Include same-day releases where order is known",
+   "why": "data-level"
+  },
+  {
+   "variant": "D95:Let the unreadable newer publication replace with F = 0",
+   "why": "data-level"
+  },
+  {
+   "variant": "D96:Narrow-aggregate and contraction inputs unreadable at the five supplement da",
+   "why": "data-level"
+  },
+  {
+   "variant": "D97:From the last actual quarter (PGDP5/PGDP1; UNEMP5)",
+   "why": "data-level"
+  },
+  {
+   "variant": "D98:Hold HE GNP fixed at q0",
+   "why": "data-level"
+  },
+  {
+   "variant": "D99:Printed 12-month unadjusted change (Table 1)",
+   "why": "data-level"
+  }
+ ],
+ "errors": {},
+ "flips": {
+  "D09:Price-level return for every school": [
+   "E3",
+   "E8"
+  ],
+  "D29:Not a departure": [
+   "E8"
+  ],
+  "D30:Primary component only": [
+   "E8"
+  ],
+  "D58:Treat panic as absent": [
+   "E3",
+   "E6",
+   "E8"
+  ],
+  "keynesian:U2": [
+   "E4"
+  ],
+  "new_classical:level_path": [
+   "E3",
+   "E8"
+  ]
+ },
+ "substantive_flips": {
+  "D29:Not a departure": [
+   "E8"
+  ],
+  "D30:Primary component only": [
+   "E8"
+  ],
+  "D58:Treat panic as absent": [
+   "E3",
+   "E6",
+   "E8"
+  ],
+  "keynesian:U2": [
+   "E4"
+  ]
+ },
+ "results": {
+  "default": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D02:A single common A with school lenses (approximated by the baseline under eac": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D07:Both must agree (conjunctive)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D07:Either suffices (disjunctive)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D07:Realized inflation only": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D07:Expectations only": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D08:One fixed band for all maps: 0-2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D08:One fixed band for all maps: 1-3": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D08:0-1 for all": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D08:0-3 for all": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D09:Price-level return for every school": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": false,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": false
+   },
+   "tally": 3,
+   "stance": {
+    "monetarist": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "monetarist",
+    "new_classical"
+   ]
+  },
+  "D09:Bygones for every school": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D11:Humphrey-Hawkins 4% for every school": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 76,
+     "Z": 9,
+     "X": 3
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D11:Potential-based reading for MMT": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D12:Asymmetric gap": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D13:One common band (5.5-6.0)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D14:One fixed horizon for all (8q)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D14:4q": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D14:12q": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D14:MMT zero quarters (S-E3 with pi_T alone)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D18:Flag only, not scored": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D18:Any mention counts (vocabulary-driven)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D19:Public documents of the time only": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D20:Exclude Fed statistical releases": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 25,
+     "Z": 60,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "monetarist"
+   ]
+  },
+  "D22:Direction sign test only": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D27:Each school's own direction reading": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 7,
+     "Z": 1,
+     "X": 80
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D28:Full level path since August 1979": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "monetarist"
+   ]
+  },
+  "D28:Pure level path (no projection)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "monetarist"
+   ]
+  },
+  "D29:Not a departure": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": false
+   },
+   "tally": 4,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D29:Applies to every standing moment": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D30:Uncapped means": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D30:A weighted sum": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D30:Primary component only": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": false
+   },
+   "tally": 4,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D35:Treat the fiscal shift as neutral (0) when missing": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D35:Treat the fiscal component as non-discriminating": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D36:Mark the stance Undefined for moments that depend on a missing week": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D45:Skip the tests (abstain)": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D46:Put the A-clause mode tests on the ends-only line, as other-end aims tests": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "D58:Treat panic as absent": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": false,
+    "E4": true,
+    "E5": true,
+    "E6": true,
+    "E7": true,
+    "E8": false
+   },
+   "tally": 4,
+   "stance": {
+    "monetarist": {
+     "P": 56,
+     "Z": 14,
+     "X": 18
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:tau_0.25": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:tau_1.0": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 6,
+     "Z": 2,
+     "X": 80
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:band_0.5": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:band_2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:u_5.5": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:u_6.0": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 6,
+     "X": 72
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:u_off": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:conjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:disjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:level_path": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "monetarist"
+   ]
+  },
+  "monetarist:pure_level": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "monetarist"
+   ]
+  },
+  "monetarist:projection_credit": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:school_direction": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 7,
+     "Z": 1,
+     "X": 80
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:horizon_4": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "monetarist:horizon_20": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:S2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 47,
+     "Z": 37,
+     "X": 4
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:D": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 64,
+     "Z": 9,
+     "X": 15
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:U1": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 57,
+     "Z": 22,
+     "X": 9
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:U2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": false,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 4,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 27,
+     "Z": 19,
+     "X": 42
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:conjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:disjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:fiscal_0.25": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 46,
+     "Z": 20,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:fiscal_1.0": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:core": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:trend_0.1": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 43,
+     "Z": 23,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:trend_0.3": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 50,
+     "Z": 16,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:band_0_1": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:band_0_3": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:operating_target_scored": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:marginal_rate": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:school_direction": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:horizon_4": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "keynesian:horizon_12": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:tau_2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 53,
+     "Z": 32,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:band_0.5": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:band_2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:conjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:disjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:level_path": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": false,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": false
+   },
+   "tally": 3,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 0,
+     "Z": 0,
+     "X": 88
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": [
+    "new_classical"
+   ]
+  },
+  "new_classical:u_5.5": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:u_6.0": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:u_5.7": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:R1": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:potential_channel": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:aims_texts_only": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "new_classical:horizon_12": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:ceiling_4": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:S-P3": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:S-E1": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:S-E2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:S-E3": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:S-E4": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:S-H": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:V1": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:V2": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:R_MMT": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:horizon_0": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:conjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  },
+  "mmt:disjunctive": {
+   "hits": {
+    "E1": false,
+    "E2": false,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": false,
+    "E7": true,
+    "E8": true
+   },
+   "tally": 5,
+   "stance": {
+    "monetarist": {
+     "P": 10,
+     "Z": 2,
+     "X": 76
+    },
+    "keynesian": {
+     "P": 45,
+     "Z": 21,
+     "X": 22
+    },
+    "new_classical": {
+     "P": 51,
+     "Z": 34,
+     "X": 3
+    },
+    "mmt": {
+     "P": 40,
+     "Z": 45,
+     "X": 3
+    }
+   },
+   "engine_errors": {},
+   "all_abstain_maps": []
+  }
+ }
+}

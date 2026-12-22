@@ -1,0 +1,17 @@
+A. n=6: kernel dim of lattice rule = 11, expected 2n-1 = 11
+A. n=11: kernel dim of lattice rule = 21, expected 2n-1 = 21
+A. n=17: kernel dim of lattice rule = 33, expected 2n-1 = 33
+B0. law-region places whose mirror point is not covered by the outside field alone: 300 of 325
+B. field marched from arbitrary data on two diagonals (N=24): law points 325, missing 0, mirror failures 0, separability failures 0
+   law-region lattice points for N=40: 861
+C. exhaustive D+(surface segment) vs law region, convention 'end', 5580 points with i+j>=N: mismatches = 0
+C. exhaustive D+(surface segment) vs law region, convention 'slide', 5580 points with i+j>=N: mismatches = 4719
+D. spectral wave solver vs d'Alembert with cast-point endpoints, 40 places: max diff = 8.9e-16
+   bump in surface data outside the strip [-0.60,0.20] (support [0.40,1.00]): value change = 5.6e-17
+E. Goursat solver n=100: max |U - J0(m sqrt(ab))| at (1,1),(1,0.5) = 1.04e-05
+E. Goursat solver n=200: max |U - J0(m sqrt(ab))| at (1,1),(1,0.5) = 2.60e-06
+E. Goursat solver n=400: max |U - J0(m sqrt(ab))| at (1,1),(1,0.5) = 6.51e-07
+F. discrete massive rule (c=0.05) at (24,24), closed binomial sum: -0.6752; tachyonic: 2404.0953; continuum J0(2 sqrt(c*24*24)) = -0.2123
+G. leapfrog u(n+1,k)=u(n,k+1)+u(n,k-1)-u(n-1,k) on sampled F(i)+G(j): failures = 0
+H. interaction statistic over 5 own seeds: wave max 6.2e-16; wave+noise range 0.064-0.080; diffusion range 0.654-0.708
+I. energy flux through p's two arms = through mirror arms = through the strip: max diff 4.4e-16

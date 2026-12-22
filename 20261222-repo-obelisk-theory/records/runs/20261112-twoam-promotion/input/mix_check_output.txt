@@ -1,0 +1,79 @@
+== A. A surface that keeps time ==
+  N=10 share down=1/2 turning=0: recovered 55 of 55 places
+  N=10 share down=1/2 turning=1/4: recovered 55 of 55 places
+  N=10 share down=1/2 turning=1/2: recovered 55 of 55 places
+  N=10 share down=1/2 turning=3/4: recovered 55 of 55 places
+  N=10 share down=1/2 turning=1: recovered 55 of 55 places
+  N=10 share down=1/3 turning=0: recovered 55 of 55 places
+  N=10 share down=1/3 turning=1/4: recovered 55 of 55 places
+  N=10 share down=1/3 turning=1/2: recovered 55 of 55 places
+  N=10 share down=1/3 turning=3/4: recovered 55 of 55 places
+  N=10 share down=1/3 turning=1: recovered 55 of 55 places
+  smallest stretch factor (how faint the faintest pattern arrives), N=12, even split:
+   turning=0.0: d=1: 1.31e-01  d=2: 2.59e-01  d=4: 5.00e-01  d=6: 7.07e-01  d=8: 7.07e-01
+   turning=0.1: d=1: 1.31e-01  d=2: 2.14e-01  d=4: 3.20e-01  d=6: 3.62e-01  d=8: 2.90e-01
+   turning=0.25: d=1: 1.31e-01  d=2: 1.69e-01  d=4: 1.28e-01  d=6: 8.89e-02  d=8: 4.48e-02
+   turning=0.5: d=1: 1.31e-01  d=2: 3.90e-02  d=4: 1.20e-02  d=6: 1.10e-02  d=8: 2.42e-02
+== B. The turning dial and the summed landing ==
+  N=12: places 78, patches 12, squares part 55, two-profile part 23, places per patch 6.500
+  turning=0.0 : sees 12 things; share of them lying in the squares part 0.000; top of round trip 6.500, next 3.500, smallest 3.500
+  turning=0.05: sees 12 things; share of them lying in the squares part 0.012; top of round trip 6.627, next 3.629, smallest 2.393
+  turning=0.1 : sees 12 things; share of them lying in the squares part 0.043; top of round trip 6.863, next 3.790, smallest 1.814
+  turning=0.25: sees 12 things; share of them lying in the squares part 0.177; top of round trip 7.639, next 4.404, smallest 1.203
+  turning=0.5 : sees 12 things; share of them lying in the squares part 0.351; top of round trip 8.684, next 5.562, smallest 1.000
+  turning=0.75: sees 12 things; share of them lying in the squares part 0.446; top of round trip 9.579, next 6.795, smallest 1.118
+  turning=1.0 : sees 12 things; share of them lying in the squares part 0.480; top of round trip 10.727, next 8.690, smallest 1.207
+== C. An internal field (first-order flow along links, collecting law) ==
+  no field
+     amounts: share of a square's change that lands in the wave part 1.237e-03; worst by the square's nearest departure  0:1.6e-02 1:2.0e-32 2:1.2e-32 3:9.7e-33 4:1.3e-32
+     amounts relative to settled: 1.237e-03; by departure  0:1.6e-02 1:2.0e-32 2:1.2e-32 3:9.7e-33 4:1.3e-32
+     settled pattern: squares-to-wave ratio 2.197e-32; squares in its logarithm 0.0e+00
+  pull toward the surface (two-profile)
+     amounts: share of a square's change that lands in the wave part 1.755e-03; worst by the square's nearest departure  0:2.2e-02 1:1.7e-32 2:1.9e-32 3:1.6e-32 4:1.2e-32
+     amounts relative to settled: 1.951e-03; by departure  0:2.5e-02 1:7.0e-04 2:5.4e-04 3:4.4e-04 4:3.7e-04
+     settled pattern: squares-to-wave ratio 7.716e-02; squares in its logarithm 9.0e-30
+  random down-profile + across-profile
+     amounts: share of a square's change that lands in the wave part 1.362e-03; worst by the square's nearest departure  0:2.0e-02 1:1.6e-32 2:1.6e-32 3:1.5e-32 4:1.3e-32
+     amounts relative to settled: 2.483e-02; by departure  0:6.9e-02 1:5.7e-02 2:5.0e-02 3:4.1e-02 4:4.2e-02
+     settled pattern: squares-to-wave ratio 3.401e-02; squares in its logarithm 1.1e-30
+  field with squares in it (product)
+     amounts: share of a square's change that lands in the wave part 1.711e-03; worst by the square's nearest departure  0:3.5e-02 1:4.2e-05 2:3.0e-05 3:2.4e-05 4:2.0e-05
+     amounts relative to settled: 1.299e-03; by departure  0:1.8e-02 1:2.2e-03 2:1.3e-03 3:8.2e-04 4:6.3e-04
+     settled pattern: squares-to-wave ratio 2.326e-02; squares in its logarithm 8.0e+00
+== D. The ratio ==
+  N=6: out-and-back between patches = 1/4 everywhere + (N+2)/4 on the diagonal: True; so top = (N+1)/2 = 7/2 = places/patches = 7/2 = 1 + destroyed/seen = 7/2; the other 5 all equal (N+2)/4 = 2
+  N=10: out-and-back between patches = 1/4 everywhere + (N+2)/4 on the diagonal: True; so top = (N+1)/2 = 11/2 = places/patches = 11/2 = 1 + destroyed/seen = 11/2; the other 9 all equal (N+2)/4 = 3
+  N=14: out-and-back between patches = 1/4 everywhere + (N+2)/4 on the diagonal: True; so top = (N+1)/2 = 15/2 = places/patches = 15/2 = 1 + destroyed/seen = 15/2; the other 13 all equal (N+2)/4 = 4
+  uneven surface, N=12: the 12 values of the round trip: 3.94 3.06 2.60 2.20 1.85 1.54 1.28 1.05 0.87 0.72 0.62 0.56
+     bounds: smallest share x places/patches = 1.01 <= top 3.94 <= largest share x places/patches = 6.18
+  up the ladder (tanh answer): gain x top | lit max | hidden/seen by the round trip | squares/wave | gain x wave return / (1 + hidden/seen) | saturation
+      1.02 | 0.383 | 0.0001 | 8.25e-06 | 1.0194 | 1.0194
+      1.10 | 0.721 | 0.0018 | 1.51e-04 | 1.0898 | 1.0898
+      1.30 | 0.919 | 0.0066 | 5.62e-04 | 1.2455 | 1.2455
+      1.60 | 0.979 | 0.0098 | 8.10e-04 | 1.4604 | 1.4604
+      2.50 | 0.999 | 0.0065 | 4.89e-04 | 2.0688 | 2.0688
+      4.00 | 1.000 | 0.0014 | 9.11e-05 | 3.0881 | 3.0881
+      8.00 | 1.000 | 0.0000 | 9.13e-07 | 5.9702 | 5.9702
+     20.00 | 1.000 | 0.0000 | 2.42e-12 | 14.8851 | 14.8851
+  joined riff: gain needed to switch on when expression also moves along links (1.00 = no motion)
+     no field: motion 0.1: 1.010  motion 1.0: 1.052  motion 10.0: 1.175
+     pull toward the surface: motion 0.1: 1.015  motion 1.0: 1.073  motion 10.0: 1.185
+     push away from the surface: motion 0.1: 1.006  motion 1.0: 1.034  motion 10.0: 1.141
+== E. Circulation round a little square ==
+  places 78, links 132, independent loops = links - places + 1 = 55, little squares 55, destroyed when headings are told apart 55
+  even pattern stays settled under every little circulation: residual 0.0e+00
+  a square's own (+,-,-,+) pattern under its own circulation: -2 x itself, residual 0.0e+00
+  largest stirring wave -> squares 0.669; squares -> wave 0.586 (0 would mean the two parts stay apart)
+== F. The other direction, and a square that moves ==
+  no field: wave -> squares deep inside, largest overlap 8.75e-16
+  pull toward the surface (two-profile): wave -> squares deep inside, largest overlap 1.05e-15
+  random down-profile + across-profile: wave -> squares deep inside, largest overlap 9.68e-01
+  field with squares in it (product): wave -> squares deep inside, largest overlap 1.53e-02
+  one little square ((5, 8), (5, 9), (4, 9), (4, 8)), sharp cast, even split: how much of its (+,-,-,+) pattern the surface receives when the pattern turns over at a steady rate
+     turn per tick 0.00: received 0.0000   (2 sin(turn/2) = 0.0000)
+     turn per tick 0.05: received 0.0500   (2 sin(turn/2) = 0.0500)
+     turn per tick 0.10: received 0.1000   (2 sin(turn/2) = 0.1000)
+     turn per tick 0.20: received 0.1997   (2 sin(turn/2) = 0.1997)
+     turn per tick 0.50: received 0.4948   (2 sin(turn/2) = 0.4948)
+     turn per tick 1.00: received 0.9589   (2 sin(turn/2) = 0.9589)
+     turn per tick 3.14: received 2.0000   (2 sin(turn/2) = 2.0000)

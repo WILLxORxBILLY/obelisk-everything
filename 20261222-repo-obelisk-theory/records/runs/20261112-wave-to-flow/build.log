@@ -1,0 +1,77 @@
+⚠ [8927/8928] Replayed Obelisk.BalancedOrDriven
+warning: Obelisk/BalancedOrDriven.lean:342:77: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stepWeight, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true, mul_assoc, ← Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Obelisk/BalancedOrDriven.lean:433:66: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/BalancedOrDriven.lean:761:0: automatically included section variable(s) unused in theorem `Obelisk.DriftDiffusion.BalancedOrDriven.driveLoop_not_balanced`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Obelisk/BalancedOrDriven.lean:767:34: This simp argument is unused:
+  hca
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [driveLoop, hab, hbc, hab.symm, hbc.symm, hca.symm, and_self, and_true, true_and, and_false,
+    false_and, ite_true, ite_false, add_zero] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Obelisk/BalancedOrDriven.lean:767:49: This simp argument is unused:
+  hbc.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [driveLoop, hab, hbc, hca, hab.symm, hca.symm, and_self, and_true, true_and, and_false, false_and,
+    ite_true, ite_false, add_zero] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Obelisk/BalancedOrDriven.lean:768:4: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [driveLoop, hab, hbc, hca, hab.symm, hbc.symm, hca.symm, and_self, and_true, and_false, false_and,
+    ite_true, ite_false, add_zero] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Obelisk/BalancedOrDriven.lean:768:25: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [driveLoop, hab, hbc, hca, hab.symm, hbc.symm, hca.symm, and_self, and_true, true_and, and_false,
+    ite_true, ite_false, add_zero] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Obelisk/BalancedOrDriven.lean:774:0: automatically included section variable(s) unused in theorem `Obelisk.DriftDiffusion.BalancedOrDriven.balanced_smul`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Obelisk/BalancedOrDriven.lean:774:78: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/BalancedOrDriven.lean:1189:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/BalancedOrDriven.lean:1268:0: automatically included section variable(s) unused in theorem `Obelisk.DriftDiffusion.BalancedOrDriven.balanced_loop_product`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8928/8928] Built Obelisk.WaveToFlow (44s)
+Build completed successfully (8928 jobs).
+exit 0

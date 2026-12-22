@@ -1,0 +1,39 @@
+python3 -m unittest discover -s tests -p 'test_*.py'
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 10.331s
+
+OK
+cd package && ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+..............................................................s...s..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 241 tests in 48.214s
+
+OK (skipped=2)
+python3 tools/verify_repository.py
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+repository: passed: 0 errors, 2010 canonical files, 1965 local links, 65 sources, 4 investigations
+python3 tools/operating_state.py check
+operating-state: check passed (structural checks only)
+python3 .github/scripts/check_governance.py
+Approved-text governance check (tracker #214):
+  base: the merge-base of HEAD with main (5b0c7141)
+  PASS: the approved text is unchanged since the base
+python3 -m unittest discover -s .github/scripts -p 'test_check_state_law.py'
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 2.390s
+
+OK
+python3 .github/scripts/check_state_law.py
+approved: V = ... -> L2 · L3  [theory/CURRENT-POSITION.md:142]
+approved: V ∈ ... -> [-1, 1]  [theory/CURRENT-POSITION.md:177]
+approved: L3 = ... -> n(gap at t′ - gap at t)  [theory/CURRENT-POSITION.md:136]
+approved: L3 ∈ ... -> [-1,1]  [theory/CURRENT-POSITION.md:134]
+approved: L2 ∈ ... -> (0,1] (written 0 < L2 ≤ 1)  [theory/CURRENT-POSITION.md:124]
+approved: L2 ∈ ... -> [0, 1]  [theory/CURRENT-POSITION.md:124]
+approved: V=0 ⇔ ... -> L3(W)=0  [theory/CURRENT-POSITION.md:177]
+carriers: 8; formulas compared: 27; differing: 0
+OK: every State Law formula in the carriers equals the approved text's

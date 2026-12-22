@@ -1,0 +1,74 @@
+== A. The exact eliminated-variable law (any generator, any fold, any lift)
+PASS A1 folded law = drift + memory kernel + unresolved-initial term (Laplace domain, 100 cases) | worst 5.6e-17
+PASS A1 planted (drop the unresolved-initial term) is rejected | smallest error 1.8e-05
+PASS A2 product chain: in-coupling zero, so no memory and no initial term, for an arbitrary lift | |N| 3.3e-16; |M| 0.32 (out-coupling need not vanish)
+== B. Reversible dynamics: the four conditions are one
+PASS B1 in-coupling = adjoint of out-coupling: N = D_pibar M^T D_pi^{-1} | worst 2.8e-14
+PASS B2 second-moment identity: P G^2 R - (P G R)^2 = N M | worst relative 6.0e-15
+PASS B2 and it is non-zero for generic reversible chains | smallest 5.1e+01
+PASS B3 memory kernel self-adjoint and non-negative in the weighted inner product, at every lag | worst 6.8e-13
+PASS B4 memory kernel completely monotone: a sum of decaying exponentials with non-negative weights | worst 1.0e-12
+PASS B5 K(0)/(fastest hidden rate) <= total memory <= K(0)/(slowest hidden rate) | worst violation 1.7e-14
+PASS B6 reversible product chain: N = M = 0, second-moment defect 0, stationary CMI 0 | CMI 1.6e-32
+PASS B6 one extra cross-column conductance: all three couplings non-zero, CMI > 0 at every sampling step | CMI 2.12e-04, 2.81e-05, 3.76e-10
+== C. Without reversibility: zero memory at stationarity, yet no autonomous folded law
+PASS C1 the compass ring is not reversible, its out-coupling vanishes, its in-coupling does not | detailed-balance defect 0.23; |M| 5.4e-16; |N| 0.95
+PASS C2 second-moment defect is zero although the fold is not autonomous (reversibility is needed in B)
+PASS C3 stationary folded process: one-step CMI = 0 | CMI 1.6e-32
+PASS C4 from a known hidden bit, the folded density leaves the autonomous law | largest gap 0.045
+== D. The lattice cone: where memory enters
+PASS D1 exact folded flux: flux(i -> i+1) = kh (p_i - p_{i+1} - side content of the longer column) | worst 2.2e-15
+PASS D2 a hidden rearrangement away from the side does not change the folded rate at that instant | worst 8.9e-16 (it is seen later, once column motion brings it to the side: K1)
+PASS D2 a hidden rearrangement that moves side content is always seen | smallest 1.00
+PASS D3 cylinder with depth-independent horizontal rates: the fold is exactly autonomous | |P G| on ker P: 1.4e-15
+PASS D3 cylinder whose horizontal rate depends on depth: not autonomous | smallest 0.89
+PASS D3 cone, any positive rates (depth-dependent too), M = 1..5: never autonomous | smallest 0.62
+PASS D4 planted ('no lift is ever preserved, whatever the column motion') is rejected: base-cell lift preserved | |G R - R Gbar| = 0.0e+00 with motion only toward the base
+== E. The four-cell cone (M = 1): exact eliminated-variable law
+PASS E1 drift: Fick-Jacobs on the lattice (the two-cell column spreads its content evenly)
+PASS E2 kernel K(s) = c d^T exp(-(2 kv + kh) s), rank one | worst 1.5e-15
+PASS E3 unresolved-initial term = c theta0 exp(-(2 kv + kh) t), theta0 = apex excess | worst 8.1e-16
+PASS E4 the kernel is weighted-symmetric and non-negative (B3 on the smallest cone)
+== F. Two layers on a ring: which differences make memory
+PASS F1 drift = mean diffusivity; kernel per wave = lam^2 p1 p2 (D1 - D2)^2 exp(-(a + b + lam Dtil) s) | worst 4.7e-15
+PASS F2 equal layer diffusivities, unequal exchange rates (0.3 vs 4.0): exactly autonomous
+PASS F3 minimal completion: Ncol - 1 hidden numbers (the summed layer imbalance is never seen) | observable hidden dimension 6 of 7
+PART A-F: ALL PASS
+== G. Fast mixing along the columns: what is absorbable and what is genuine memory
+PASS G1 first-order (Kubo) correction on the lattice cone: per-link factor 1 - (kh/kv)(2N - 1)/(6N) off the axis; the apex column's two links share one side cell | worst 4.4e-16
+PASS G1b four-cell cone: correction/base flux = -1/2 for a symmetric step and 0 for an antisymmetric one (planted per-link -1/4 rejected) | -0.5000, -0.0000 at kh = kv
+PASS G2 the spectrum splits, and the split widens in proportion to kv | at kv = 50: slow <= 3.07, fast >= 30.4; at kv = 800: fast >= 470
+PASS G3 exact slow generator - naive averaged drift ~ 1/kv | slope -1.02
+PASS G3 exact slow generator - (averaged drift + Kubo correction) ~ 1/kv^2 | slope -2.01
+PASS G4 column-equilibrated start: initial slip ~ 1/kv^2 | slope -2.03
+PASS G4 hidden start: slip = P B (-A_hidden)^{-1} q to within ~ 1/kv^2, the slip itself ~ 1/kv | error slope -2.00, size slope -1.00
+PASS G5 for all times, folded law - exact slow law from the unshifted start ~ 1/kv^2 | slope -2.03; at kv = 800: 1.1e-06
+PASS G6 that gap is all initial slip: from the slipped start, after 10 fast relaxation times the gap is negligible | largest 1.4e-10 (at kv = 50: 1.4e-10; at kv = 800: 4.1e-13)
+PASS G5 for all times, folded law - naive averaged law ~ 1/kv (apparent memory, absorbable) | slope -1.00; at kv = 800: 1.7e-04
+== H. Memory as information: I(future ; past | present)
+PASS H1 cone M = 1: CMI > 0 at every vertical rate (reversible, never autonomous) | smallest 2.1e-14
+PASS H2b cone M = 1: reversible, so what the past leaves in the hidden state = what it tells the future
+PASS H2 cone M = 1: CMI <= sum_b pi(b) Ichi2(past ; hidden | b) Ichi2(hidden ; future | b) | ratio CMI/bound at kv = 256: 0.50
+PASS H3 cone M = 1: each factor ~ kv^-2, the CMI ~ kv^-4 | slopes: in -2.03, out -2.03, CMI -4.05; CMI at kv = 8: 4.4e-08 nats
+PASS H1 cone M = 2: CMI > 0 at every vertical rate (reversible, never autonomous) | smallest 2.8e-13
+PASS H2b cone M = 2: reversible, so what the past leaves in the hidden state = what it tells the future
+PASS H2 cone M = 2: CMI <= sum_b pi(b) Ichi2(past ; hidden | b) Ichi2(hidden ; future | b) | ratio CMI/bound at kv = 256: 0.50
+PASS H3 cone M = 2: each factor ~ kv^-2, the CMI ~ kv^-4 | slopes: in -2.02, out -2.02, CMI -4.04; CMI at kv = 8: 5.4e-07 nats
+PASS H4 four-cell cone: two past + two future steps add nothing measurable at these rates (memory < one step) | largest relative gap to the one-step value 2.4e-07; at kv = 0.5, h = 0.3 they differ (1.67e-02 vs 7.30e-03)
+== I. What the memory cannot tell apart: a branched and an unbranched column
+PASS I1 the Lanczos column is a genuine reversible chain, a path t - u1 - u2 (t not joined to u2) | path weights [0.4    0.5721 0.0279] vs star weights [0.4  0.35 0.25]
+PASS I2 branched vs unbranched columns: identical stationary folded process (all 5-time laws) | largest difference 6.9e-17; CMI 3.5e-04 (memory present)
+PASS I3 and identical folded dynamics from every column-equilibrated start (transfer functions) | largest difference 1.6e-15
+PASS I4 the two hidden graphs differ: the visible cell has two hidden neighbours in one, one in the other
+PASS I5 two columns with one hidden cell each (rates 1.3 and 5.0) vs two with two hidden cells each: same folded-density law, different path statistics | transfer functions differ by 3.1e-15; three-time laws by 1.7e-03; CMI 1.952e-03 vs 1.450e-03
+== J. The continuum column: constants and time scales
+PASS J1 endpoint Green value of an N-cell column = (N - 1)(2N - 1)/(6N) exactly, N = 2..60 | worst relative 1.0e-13; per link at N = 60: 0.3306 -> 1/3
+PASS J2 first and second inverse moments of the endpoint spectral measure: N/3 and N^3/45 | ratios 0.9950, 1.0000
+PASS J3 short-lag kernel at the side = 1/sqrt(pi kv s) - 1/N (half-order), for 1 << kv s << N^2 | worst relative 0.006
+PASS J4 slowest hidden rate of an N-cell column * N^2 / pi^2 -> 1 | 0.999991; one-pole rate matching both moments = 14.93/N^2 (15/N^2 in the limit)
+== K. How many hidden numbers the lattice cone's folded law can ever depend on
+PASS K1 cone M = 1: every hidden direction is both stirred by and seen in the folded density | observable 1, reachable 1, hidden 1
+PASS K1 cone M = 2: every hidden direction is both stirred by and seen in the folded density | observable 4, reachable 4, hidden 4
+PASS K1 cone M = 3: every hidden direction is both stirred by and seen in the folded density | observable 9, reachable 9, hidden 9
+PASS K1 cone M = 4: every hidden direction is both stirred by and seen in the folded density | observable 16, reachable 16, hidden 16
+ALL PASS (each planted error was caught)

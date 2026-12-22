@@ -1,0 +1,67 @@
+{
+ "none": {
+  "400": {
+   "activity:no effect | kept share:no effect": 4
+  },
+  "parser_agreement": 0.9983316200510342,
+  "example": [
+   [
+    400,
+    {
+     "articles": 399,
+     "arrivals": 97568,
+     "sent_back": 2995,
+     "activity": {
+      "odds_ratio": 0.9180105285474588,
+      "lo": 0.8515348245071758,
+      "hi": 0.993770844685444
+     },
+     "share_raw": 1.3614841791405083,
+     "share_shuffled_reference": 1.219867064408147,
+     "share": {
+      "odds_ratio": 1.116092252069344,
+      "lo": 1.0251796784779823,
+      "hi": 1.235401884274817
+     },
+     "verdict": {
+      "activity": "no effect",
+      "share": "no effect"
+     }
+    }
+   ]
+  ]
+ },
+ "store": {
+  "400": {
+   "activity:raises | kept share:raises": 3,
+   "activity:no effect | kept share:raises": 1
+  },
+  "parser_agreement": 0.9985734343683348,
+  "example": [
+   [
+    400,
+    {
+     "articles": 398,
+     "arrivals": 97885,
+     "sent_back": 9015,
+     "activity": {
+      "odds_ratio": 1.1816534944449792,
+      "lo": 1.125275508357293,
+      "hi": 1.2360416354727186
+     },
+     "share_raw": 1.4467610569226632,
+     "share_shuffled_reference": 1.1824965549830055,
+     "share": {
+      "odds_ratio": 1.223480145312944,
+      "lo": 1.1555150594477965,
+      "hi": 1.3071948193087433
+     },
+     "verdict": {
+      "activity": "raises",
+      "share": "raises"
+     }
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+[null200_a] world=none cfg={'base': -3.0, 'hl': 30.0} articles=200 runs=40 parser_agree=0.9984 events/article=8.0
+   share vs ref: mean OR 1.028 range 0.84-1.21; 95% range excludes 1 in 3/40; verdict raises/lowers in 3/40; mean raw 1.246 mean ref 1.210
+   activity:     mean OR 1.017 range 0.90-1.12; 95% range excludes 1 in 2/40; verdict raises/lowers in 0/40
+   verdicts: activity:no effect | share:no effect x27; activity:no effect | share:uninformative x8; activity:uninformative | share:no effect x2; activity:uninformative | share:lowers x1; activity:uninformative | share:raises x1; activity:no effect | share:raises x1
+[null400] world=none cfg={'base': -3.0, 'hl': 30.0} articles=400 runs=20 parser_agree=0.9984 events/article=7.8
+   share vs ref: mean OR 1.032 range 0.93-1.18; 95% range excludes 1 in 2/20; verdict raises/lowers in 1/20; mean raw 1.255 mean ref 1.214
+   activity:     mean OR 1.000 range 0.94-1.06; 95% range excludes 1 in 0/20; verdict raises/lowers in 0/20
+   verdicts: activity:no effect | share:no effect x18; activity:no effect | share:raises x1; activity:no effect | share:uninformative x1
+[null200_b22] world=none cfg={'base': -2.2, 'hl': 30.0} articles=200 runs=40 parser_agree=0.9985 events/article=15.9
+   share vs ref: mean OR 1.023 range 0.96-1.18; 95% range excludes 1 in 3/40; verdict raises/lowers in 1/40; mean raw 1.231 mean ref 1.202
+   activity:     mean OR 0.999 range 0.95-1.11; 95% range excludes 1 in 2/40; verdict raises/lowers in 0/40
+   verdicts: activity:no effect | share:no effect x39; activity:no effect | share:raises x1
+[store200] world=store cfg={'base': -3.0, 'hl': 30.0} articles=200 runs=20 parser_agree=0.9986 events/article=22.5
+   share vs ref: mean OR 1.243 range 1.15-1.34; 95% range excludes 1 in 20/20; verdict raises/lowers in 19/20; mean raw 1.474 mean ref 1.185
+   activity:     mean OR 1.169 range 1.08-1.24; 95% range excludes 1 in 20/20; verdict raises/lowers in 11/20
+   verdicts: activity:raises | share:raises x11; activity:no effect | share:raises x8; activity:no effect | share:uninformative x1

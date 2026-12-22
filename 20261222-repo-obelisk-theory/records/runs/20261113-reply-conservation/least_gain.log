@@ -1,0 +1,10 @@
+proved bound at p = 1/2, kappa = lambda = 1 (dens_lit_half): 1 + 2*sqrt(2) = 3.828427
+n=  1  store per unit of surface: least gain 3.828427 (undecided steps 6)  bound - least = -0.000000   |  store per unit of feed: 3.000000 (undecided 5)
+n=  2  store per unit of surface: least gain 3.445836 (undecided steps 6)  bound - least = 0.382591   |  store per unit of feed: 3.000000 (undecided 5)
+n=  3  store per unit of surface: least gain 3.366399 (undecided steps 3)  bound - least = 0.462028   |  store per unit of feed: 3.000000 (undecided 5)
+n=  4  store per unit of surface: least gain 3.340895 (undecided steps 4)  bound - least = 0.487532   |  store per unit of feed: 3.000000 (undecided 5)
+n=  6  store per unit of surface: least gain 3.324939 (undecided steps 6)  bound - least = 0.503488   |  store per unit of feed: 3.000000 (undecided 5)
+n=  8  store per unit of surface: least gain 3.319459 (undecided steps 5)  bound - least = 0.508968   |  store per unit of feed: 3.000000 (undecided 5)
+n= 12  store per unit of surface: least gain 3.133343 (undecided steps 6)  bound - least = 0.695084   |  store per unit of feed: 3.000000 (undecided 5)
+n= 16  store per unit of surface: least gain 2.988872 (undecided steps 5)  bound - least = 0.839555   |  store per unit of feed: 3.000000 (undecided 5)
+# n = 24 not finished here: stopped by hand after about 15 CPU-minutes (the per-unit-of-feed bisection near its fold is slow at 300 places). The n = 24 least gain for the store per unit of surface is in least_gain_n24.log (narrow bisection in the bracket [2.80, 2.82] that lit_shape.py found); the per-unit-of-feed value is proved for every lattice (C-070 shared_fold_at/above with feed_no_lit).

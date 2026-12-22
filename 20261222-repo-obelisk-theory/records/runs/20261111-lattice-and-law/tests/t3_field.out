@@ -1,0 +1,29 @@
+A. Positions inside known, weights unknown: rank of the readings matrix (places x inside points)
+  k= 1 inside points, one slice, N=4 (10 places): rank 1 (need 1)
+  k= 1 inside points, four directions, N=4 (40 places): rank 1 (need 1)
+  k= 2 inside points, one slice, N=4 (10 places): rank 2 (need 2)
+  k= 2 inside points, four directions, N=4 (40 places): rank 2 (need 2)
+  k= 3 inside points, one slice, N=4 (10 places): rank 3 (need 3)
+  k= 3 inside points, four directions, N=4 (40 places): rank 3 (need 3)
+  k= 5 inside points, one slice, N=4 (10 places): rank 5 (need 5)
+  k= 5 inside points, four directions, N=4 (40 places): rank 5 (need 5)
+  k= 8 inside points, one slice, N=4 (10 places): rank 8 (need 8)
+  k= 8 inside points, four directions, N=4 (40 places): rank 8 (need 8)
+  k=12 inside points, one slice, N=4 (10 places): rank 10 (need 12)
+  k=12 inside points, four directions, N=4 (40 places): rank 12 (need 12)
+B. Mirror pair across the slice: places all in one slice cannot tell them apart
+  one slice, N=8: identical readings
+  two directions, N=8: different
+C. Positions AND weights unknown: rank of the derivative of readings w.r.t. (weight, x, y, h) of each inside point
+  k=1, one slice (10 places): rank 4 (need 4 to pin down everything locally)
+  k=1, four directions (40 places): rank 4 (need 4 to pin down everything locally)
+  k=2, one slice (10 places): rank 7 (need 8 to pin down everything locally)
+  k=2, four directions (40 places): rank 8 (need 8 to pin down everything locally)
+  k=3, one slice (10 places): rank 10 (need 12 to pin down everything locally)
+  k=3, four directions (40 places): rank 12 (need 12 to pin down everything locally)
+  k=4, one slice (10 places): rank 10 (need 16 to pin down everything locally)
+  k=4, four directions (40 places): rank 16 (need 16 to pin down everything locally)
+D. Look-alikes from the seal (pair left/right of axis vs one double fact on the axis): how many grid places tell them apart?
+  places: 144, told apart at: 144, largest gap 0.0936, smallest nonzero gap 0.00104
+E. Can negative weights hide an inside from every grid place? (null space of readings matrix, k > places)
+  3 places, 4 inside points: rank 3 -> a nonzero weight vector (signs mixed) reads 0 everywhere on these places

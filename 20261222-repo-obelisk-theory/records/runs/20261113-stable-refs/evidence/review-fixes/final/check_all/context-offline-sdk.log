@@ -1,0 +1,5 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/tools/context/.venv/bin/python", "-I", "-B", "-c", "\nimport importlib.util, sys\nmissing = []\nfor name in ('context.dev', 'httpx'):\n    try: found = importlib.util.find_spec(name)\n    except ModuleNotFoundError: found = None\n    if found is None: missing.append(name)\nprint('Missing SDK dependencies:', missing)\nsys.exit(2 if missing else 0)\n"]
+Missing SDK dependencies: []
+
+status: pass; exit_code: 0; reason: completed

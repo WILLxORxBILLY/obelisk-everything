@@ -1,0 +1,36 @@
+FIELD: shape only [0.0, 0.125, 0.25, 0.375, 0.5]
+  (a) field sets where it collects, strength +4.0: [0.0580, 0.0956, 0.1577, 0.2600, 0.4287]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.0580, 0.0956, 0.1577, 0.2600, 0.4287]  total 1.000000
+  (a) field sets where it collects, strength -4.0: [0.4287, 0.2600, 0.1577, 0.0956, 0.0580]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.4287, 0.2600, 0.1577, 0.0956, 0.0580]  total 1.000000
+  (b) field sets only how fast, after 20 steps:   [0.0239, 0.0759, 0.1841, 0.3152, 0.4009]  total 1.000000
+  (b) field sets only how fast, after 200000 steps:   [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+      same with no field, after 20 steps:          [0.0089, 0.0357, 0.1250, 0.3128, 0.5176]  total 1.000000
+  (c) change in place:                             [0.0000, 0.1250, 0.2500, 0.3750, 0.5000]  total 1.250000
+FIELD: shape + fact on axis (w=2) [1.6, 1.5632, 1.53, 1.5077, 1.5]
+  (a) field sets where it collects, strength +4.0: [0.2512, 0.2168, 0.1899, 0.1737, 0.1684]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.2512, 0.2168, 0.1899, 0.1737, 0.1684]  total 1.000000
+  (a) field sets where it collects, strength -4.0: [0.1558, 0.1805, 0.2061, 0.2253, 0.2324]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.1558, 0.1805, 0.2061, 0.2253, 0.2324]  total 1.000000
+  (b) field sets only how fast, after 20 steps:   [0.1287, 0.1550, 0.1989, 0.2443, 0.2730]  total 1.000000
+  (b) field sets only how fast, after 200000 steps:   [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+      same with no field, after 20 steps:          [0.0089, 0.0357, 0.1250, 0.3128, 0.5176]  total 1.000000
+  (c) change in place:                             [1.6000, 1.5632, 1.5300, 1.5077, 1.5000]  total 7.700946
+FIELD: fact on axis only (w=2) [1.6, 1.4382, 1.28, 1.1327, 1.0]
+  (a) field sets where it collects, strength +4.0: [0.4886, 0.2558, 0.1359, 0.0754, 0.0443]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.4886, 0.2558, 0.1359, 0.0754, 0.0443]  total 1.000000
+  (a) field sets where it collects, strength -4.0: [0.0416, 0.0796, 0.1498, 0.2699, 0.4591]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.0416, 0.0796, 0.1498, 0.2699, 0.4591]  total 1.000000
+  (b) field sets only how fast, after 20 steps:   [0.1120, 0.1407, 0.1936, 0.2550, 0.2988]  total 1.000000
+  (b) field sets only how fast, after 200000 steps:   [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+      same with no field, after 20 steps:          [0.0089, 0.0357, 0.1250, 0.3128, 0.5176]  total 1.000000
+  (c) change in place:                             [1.6000, 1.4382, 1.2800, 1.1327, 1.0000]  total 6.450946
+FIELD: flat [0, 0, 0, 0, 0]
+  (a) field sets where it collects, strength +4.0: [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+  (a) field sets where it collects, strength -4.0: [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+      predicted exp(strength*field)/sum:           [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+  (b) field sets only how fast, after 20 steps:   [0.0089, 0.0357, 0.1250, 0.3128, 0.5176]  total 1.000000
+  (b) field sets only how fast, after 200000 steps:   [0.2000, 0.2000, 0.2000, 0.2000, 0.2000]  total 1.000000
+      same with no field, after 20 steps:          [0.0089, 0.0357, 0.1250, 0.3128, 0.5176]  total 1.000000
+  (c) change in place:                             [0.0000, 0.0000, 0.0000, 0.0000, 0.0000]  total 0.000000

@@ -1,0 +1,43 @@
+sharp-front continuum value (1/pi^2) sum_{k>r}(k-1/2)^-2: r=1:0.0947  r=2:0.0497  r=4:0.0252  r=8:0.0126  r=16:0.0063  r=32:0.0032
+
+(E) extension at fixed rates a=2, b=1, horizon 2N (Pe_lattice = (a-b)N/((a+b)/2) = 2N/3)
+   N=   32 tau/T=0.484  3.140e-02  5.377e-03  2.527e-04  5.842e-07  1.447e-14  0.000e+00
+  ok   (E) N=32: rel(r) <= 1/r
+   N=   64 tau/T=0.492  4.200e-02  9.679e-03  8.063e-04  8.302e-06  1.723e-10  4.266e-25
+  ok   (E) N=64: rel(r) <= 1/r
+  ok   (E) N=64: rel(r) does not decrease with N at r=4,8 (approach to the envelope)
+   N=  128 tau/T=0.496  5.255e-02  1.531e-02  2.091e-03  5.673e-05  3.299e-08  4.481e-17
+  ok   (E) N=128: rel(r) <= 1/r
+  ok   (E) N=128: rel(r) does not decrease with N at r=4,8 (approach to the envelope)
+   N=  256 tau/T=0.498  6.209e-02  2.152e-02  4.349e-03  2.712e-04  1.099e-06  1.554e-12
+  ok   (E) N=256: rel(r) <= 1/r
+  ok   (E) N=256: rel(r) does not decrease with N at r=4,8 (approach to the envelope)
+   N=  512 tau/T=0.499  7.010e-02  2.751e-02  7.383e-03  8.864e-04  1.522e-05  1.636e-09
+  ok   (E) N=512: rel(r) <= 1/r
+  ok   (E) N=512: rel(r) does not decrease with N at r=4,8 (approach to the envelope)
+   N= 1024 tau/T=0.500  7.649e-02  3.275e-02  1.071e-02  2.037e-03  1.074e-04  1.926e-07
+  ok   (E) N=1024: rel(r) <= 1/r
+  ok   (E) N=1024: rel(r) does not decrease with N at r=4,8 (approach to the envelope)
+
+(P) refinement of a fixed column, V=1, D=0.02 (Pe = 50), horizon 2, chi = h per site
+   N=   50 (rates ~75) 4.455e-02  1.085e-02  9.933e-04  1.023e-05  1.003e-10  2.107e-27
+  ok   (P) N=50: rel(r) <= 1/r
+   N=  100 (rates ~250) 4.440e-02  1.087e-02  1.030e-03  1.457e-05  1.722e-09  1.997e-20
+  ok   (P) N=100: rel(r) <= 1/r
+   N=  200 (rates ~900) 4.429e-02  1.085e-02  1.037e-03  1.612e-05  6.442e-09  2.782e-17
+  ok   (P) N=200: rel(r) <= 1/r
+   N=  400 (rates ~3400) 4.423e-02  1.084e-02  1.038e-03  1.654e-05  1.217e-08  1.455e-15
+  ok   (P) N=400: rel(r) <= 1/r
+   N=  800 (rates ~13200) 4.419e-02  1.083e-02  1.037e-03  1.664e-05  1.688e-08  1.200e-14
+  ok   (P) N=800: rel(r) <= 1/r
+   successive |change| of rel(4): 3.70e-05  7.13e-06  3.10e-07  6.96e-07
+  ok   (P) rel(4) converged under refinement (finest change < 1% relative)
+
+(P') same, D=0.002 (Pe = 500): closer to the sharp-front envelope, still convergent
+   N=200: b<0, skipped
+   N=  400 7.385e-02  3.052e-02  9.208e-03  1.452e-03  4.706e-05  1.660e-08
+  ok   (P') N=400: rel(r) <= 1/r
+   N=  800 7.381e-02  3.051e-02  9.210e-03  1.456e-03  4.863e-05  2.864e-08
+  ok   (P') N=800: rel(r) <= 1/r
+
+RESULT: ALL PASS

@@ -1,0 +1,165 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Users/will/.nvm/versions/node/v22.23.4/bin/node", "--test", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_proof_status_correction.mjs", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_research.mjs", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_state_clarifications.mjs"]
+environment additions: {}
+TAP version 13
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 1 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 45.614291
+  type: 'test'
+  ...
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 2 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 46.244833
+  type: 'test'
+  ...
+# Subtest: CLI checks the real reading set and reports its counts
+not ok 3 - CLI checks the real reading set and reports its counts
+  ---
+  duration_ms: 1417.430042
+  type: 'test'
+  location: '/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_research.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the pinned document set changed; re-pin checkedDocuments if the change is intended
+    + actual - expected
+    
+      {
+    +   count: 351,
+    +   sha256: '1a4ae64952b397604f37b6631a12c85fd84d60008a6b6bc9ea27b8498cb5a497'
+    -   count: 352,
+    -   sha256: 'dd8527312952d7594cd2fe706271b094d2bc3f154d4c7730fb63013117ed9efa'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    count: 352
+    sha256: 'dd8527312952d7594cd2fe706271b094d2bc3f154d4c7730fb63013117ed9efa'
+  actual:
+    count: 351
+    sha256: '1a4ae64952b397604f37b6631a12c85fd84d60008a6b6bc9ea27b8498cb5a497'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_research.mjs:26:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+ok 4 - the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+  ---
+  duration_ms: 1355.839833
+  type: 'test'
+  ...
+# Subtest: THEORY.md is pinned whole: a preamble edit fails (tracker \#41, review finding 2)
+ok 5 - THEORY.md is pinned whole: a preamble edit fails (tracker \#41, review finding 2)
+  ---
+  duration_ms: 8.039458
+  type: 'test'
+  ...
+# Subtest: only the listed refresh blocks may carry theory values (tracker \#41, recheck R1)
+ok 6 - only the listed refresh blocks may carry theory values (tracker \#41, recheck R1)
+  ---
+  duration_ms: 6.904125
+  type: 'test'
+  ...
+# Subtest: scope paths stay inside this repository (tracker \#41)
+ok 7 - scope paths stay inside this repository (tracker \#41)
+  ---
+  duration_ms: 0.254333
+  type: 'test'
+  ...
+# Subtest: a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+ok 8 - a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+  ---
+  duration_ms: 1.474458
+  type: 'test'
+  ...
+# Subtest: the real linkBases pins match today's declared files (tracker \#149, review finding 2)
+ok 9 - the real linkBases pins match today's declared files (tracker \#149, review finding 2)
+  ---
+  duration_ms: 25.084708
+  type: 'test'
+  ...
+# Subtest: links check rendered targets, headings, escapes, and duplicates
+ok 10 - links check rendered targets, headings, escapes, and duplicates
+  ---
+  duration_ms: 1.975125
+  type: 'test'
+  ...
+# Subtest: listed repository targets are not additional checked documents
+ok 11 - listed repository targets are not additional checked documents
+  ---
+  duration_ms: 0.496625
+  type: 'test'
+  ...
+# Subtest: a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+ok 12 - a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+  ---
+  duration_ms: 0.3335
+  type: 'test'
+  ...
+# Subtest: external directories require listed children and validate README fragments
+ok 13 - external directories require listed children and validate README fragments
+  ---
+  duration_ms: 0.347
+  type: 'test'
+  ...
+# Subtest: no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+ok 14 - no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+  ---
+  duration_ms: 0.307791
+  type: 'test'
+  ...
+# Subtest: coverage rejects omissions, source changes, and core-theory changes
+ok 15 - coverage rejects omissions, source changes, and core-theory changes
+  ---
+  duration_ms: 47.623959
+  type: 'test'
+  ...
+# Subtest: public-reading privacy rejects identifiers and process suffixes
+ok 16 - public-reading privacy rejects identifiers and process suffixes
+  ---
+  duration_ms: 0.165917
+  type: 'test'
+  ...
+# Subtest: unpaired dollar prices render as text without accepting broken math
+ok 17 - unpaired dollar prices render as text without accepting broken math
+  ---
+  duration_ms: 0.416625
+  type: 'test'
+  ...
+# Subtest: math delimiters fail closed, but code and escaped dollars are not math
+ok 18 - math delimiters fail closed, but code and escaped dollars are not math
+  ---
+  duration_ms: 0.119917
+  type: 'test'
+  ...
+# Subtest: render inline and display math; reject an invalid command
+ok 19 - render inline and display math; reject an invalid command
+  ---
+  duration_ms: 0.204417
+  type: 'test'
+  ...
+# Subtest: approved state clarification is accepted but its removal is rejected
+ok 20 - approved state clarification is accepted but its removal is rejected
+  ---
+  duration_ms: 53.040417
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 19
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2973.897167
+
+status: fail; exit_code: 1; reason: see log

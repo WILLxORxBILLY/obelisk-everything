@@ -1,0 +1,42 @@
+# Brief: the product reply: silence at every gain, and the least start that lights (tracker #187)
+
+Agent-written 2026-11-12 by the Claude Code session `e13cf057`. Owner: alpha-trion. Reviewer: starscream. On Will's typed direction to promote the thought-experiment session's results into formal records (ledger `dec-20261112-promote-2am-results-to-formal-records`); sixth record of the sequence in `records/runs/20261112-twoam-promotion/MAPPING.md` (tracker #182). Nothing here is adopted. **The reply studied here is in no record. It is an encoding whose consequences are stated, like the counts of C-061 and C-070; it is not a law put forward for choice.**
+
+## Question
+
+Every record so far lets a place hear the sum of what its two patches send back. Suppose instead it hears their product: something comes back to a place only when both of its patches reply. What does the loop do then?
+
+## Picture
+
+A place sends; its sending lands on two patches. Each patch totals what it receives and replies with a share of it. Under the sum, a faint pattern is returned faintly, in proportion, and the loop lights when the proportion passes one. Under the product a faint pattern is returned as the product of two faint things, fainter still: twice as faint a sending comes back four times as faint. So silence cannot be tipped by anything small, at any gain. But a sending that is strong enough is returned stronger, and the loop runs away until the places' answers saturate. There is a least start that lights. How large it must be depends on how many places stand along each of a place's two arms: the reply to a place is a product of two totals, one along each arm.
+
+## What has been checked (cheapest test first)
+
+The thought-experiment session's `log_check.py` part I column D and `wall_check.py` parts K4 and K5 (pinned in `records/runs/20261112-twoam-promotion/input/`, rerun by this session, outputs identical): with G = gain × share² × N²/4, the smallest level start that lights is 0.16359, 0.04180, 0.01065, 0.00269 at N = 12, 24, 48, 96 (times G: 2.120, 2.167, 2.209, 2.232); the same G gives the same start whatever the gain and share; at N = 6 with gain 1 and share 0.6 nothing lights; the first reply to a level pattern at a place is (places above its down point) × (places out from its across point). A continuum reduction divides at 2.2552. Its hand-off brief (`git show 05d82a34:records/runs/20261112-thought-experiments/HANDOFF.md`, section C) gives statements and routes; read it, and do not check that branch out or merge it. This session's own one-line check of the upper bound proposed in statement 6: on the block of places whose down cell is in the upper half and whose across cell is in the lower half, a level x is returned as g((G/4)·x²), which for tanh is at least x at x = 1/2 once G is at least about 8.8.
+
+## Statements to settle (prove, or disprove and correct)
+
+Setting: C-057's places `ConeSwitch.Place n` (down cell i, across cell j, j ≤ i), every place counted as one unit (the thought-experiment session's count). Down reading and across reading as in `LandingKernel` (`dnL`, `acL`). The map: Φ(e)(i, j) = g(c · Dn(e)(i) · Ac(e)(j)), with c = gain × share²/4 ≥ 0 and g non-decreasing with g(0) = 0 and 0 ≤ g(x) ≤ x for x ≥ 0, bounded above by a ceiling (state exactly the class you use: tanh on x ≥ 0 and `CoupledMemory.answer 1` should both be instances; prove that for at least one).
+
+1. **Order.** Φ preserves order on non-negative patterns, and maps the box between zero and the ceiling into itself. So it has a least and a greatest fixed point there (`WholeSystem.lfpBox`, `gfpBox`, `gfpBox_spec`, `lfpBox_spec`), and the least is silence.
+2. **Silence holds at every gain.** With G = c·n²: if 0 ≤ e ≤ ε at every place and G·ε < 1, then Φ(e) ≤ (G·ε)·ε at every place; so the largest entry shrinks at every step, at least as fast as ε ↦ G·ε², and the iterates converge to silence. Hence every start below 1/G everywhere ends silent, whatever the gain; there is no gain at which silence is tipped by an arbitrarily small start. State the convergence precisely.
+3. **One number.** The map depends on gain and share only through c; before saturation (g the identity) Q(e) = c·Dn·Ac satisfies Q(λe) = λ²·Q(e) and c·Q_c(e) = Q_1(c·e).
+4. **The first reply to a level pattern.** For g the identity, Φ applied to the level pattern s is c·s²·(number of places with down cell i)·(number of places with across cell j) at the place (i, j); give the two counts in closed form in your coordinates (the hand-off brief's form is dn·(N − ac + 1) in its own). On the surface place of cell k it is c·s² times the product of the two counts there, the lattice form of C-041's receiving rectangle.
+5. **Level patterns do not stay level** (from 4, for n ≥ 2). So there is no level reduction of the kind C-058 and C-066 use.
+6. **A lit resting state exists above an explicit level, and the least level start that lights is of order one over G.** Find an explicit non-zero pattern e₀ (for instance level x on the block of places whose down cell is in the upper half and whose across cell is in the lower half, zero elsewhere) with e₀ ≤ Φ(e₀) under an explicit condition on G and x (for g with g(y) ≥ some explicit lower bound: do it for `answer 1`, or for tanh if its lower bound is convenient). Conclude: the greatest fixed point is not silence; every start at or above e₀ stays at or above it under iteration; and a level start s lights (its iterates stay above e₀) once s ≥ x. Together with 2: the least level start whose iterates do not go to silence lies between 1/G and C/G for an explicit constant C, when G is above an explicit bound. State exactly what "lights" means in the theorem (does not converge to silence; or stays above e₀).
+7. **Per unit of surface.** With the readings divided by the number of cells (arrival per unit of surface, as in C-057), the same statements hold with G replaced by c, with no dependence on n: state and prove the rescaled forms of 2 and 6, or show how they follow from 3.
+8. **Three resting states?** Say what is and is not proved about a middle resting state between silence and the greatest (the numerics suggest a divide, as in C-049, with no store). Existence of a third fixed point is not required; if it follows cheaply from the order structure and continuity, prove it; otherwise state it as not done.
+9. Anything false above: say so with the counterexample.
+
+## Rules
+
+- A new module `theory/proofs/lean/Obelisk/ProductReply.lean`, outside the core build, header "ADDED candidate encoding, adopts nothing", importing `LandingKernel`, `WholeSystem`, `CoupledMemory`, `ConeSwitch` as needed and changing none. Axiom report `theory/proofs/lean/check/ProductReplyAxioms.lean` in the form of `check/LandingKernelAxioms.lean`. Name every instance you declare (an unnamed instance listed in the axiom report fails the proof-structure check).
+- No line of any comment or docstring may begin with the word `import`.
+- No `sorry`, no new axioms, no `native_decide`; only `propext`, `Classical.choice`, `Quot.sound`. Build with `cd theory/proofs/lean && lake build Obelisk.ProductReply`. Never run `lake exe cache get` or anything that downloads; never set `OBELISK_FETCH_CACHE`. Another agent is building `RectangleSplit` in the same folder and a reviewer may be rebuilding existing modules: build only your own target; on a lock, wait and retry.
+- Do not edit any existing file. Commit nothing. Write only inside `records/runs/20261112-product-reply/`, plus the module and its axiom report. Do not touch anything under `.claude/worktrees/`.
+- This reply is an encoding, not a proposal. Do not call it the cone's law, and do not compare it with the summed reply as better or worse. Nothing is read as, or measures, activation; no meaning is proposed for any held item, for the 45° angle, or for A beyond the approved text. The number 2.2552 is numerical and is not to be stated as a theorem. No experiments on data: numerics are exact small cases and float checks of the encoding only.
+- Priority if time is short: 1, 2, 3, 4, then 6, 5, then 7, 8.
+
+## Deliverable
+
+`records/runs/20261112-product-reply/RESULTS.md`: a picture first; per statement true / corrected / not proved / not done, theorem names, every hypothesis; build receipt (`build.log`, `axioms.log`); what was not done; corrections to this brief. Cite tracker #187. End with one status line.

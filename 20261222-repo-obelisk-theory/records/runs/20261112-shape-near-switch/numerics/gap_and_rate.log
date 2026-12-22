@@ -1,0 +1,23 @@
+tracker #177. Agent-written float checks of the encoding (alpha-trion, session e13cf057, 2026-11-12); output of gap_and_rate.py
+(a) rate: |w|/|e| (weighted) and spread of e/v minus one, divided by eps
+flat p=0.7 n=12 gamma b/(1+b): eps=0.1: |w|/|e|/eps=0.982 spread/eps=3.410; eps=0.05: |w|/|e|/eps=1.152 spread/eps=3.624; eps=0.02: |w|/|e|/eps=1.291 spread/eps=3.776; eps=0.01: |w|/|e|/eps=1.346 spread/eps=3.832; eps=0.005: |w|/|e|/eps=1.376 spread/eps=3.861
+flat p=0.7 n=12 tanh(gamma b): eps=0.1: |w|/|e|/eps=1.505 spread/eps=5.866; eps=0.05: |w|/|e|/eps=1.880 spread/eps=6.363; eps=0.02: |w|/|e|/eps=2.237 spread/eps=6.754; eps=0.01: |w|/|e|/eps=2.393 spread/eps=6.896; eps=0.005: |w|/|e|/eps=2.480 spread/eps=6.974
+axis p=0.5 n=10 gamma b/(1+b): eps=0.1: |w|/|e|/eps=0.145 spread/eps=2.979; eps=0.05: |w|/|e|/eps=0.151 spread/eps=2.871; eps=0.02: |w|/|e|/eps=0.156 spread/eps=2.808; eps=0.01: |w|/|e|/eps=0.158 spread/eps=2.788; eps=0.005: |w|/|e|/eps=0.159 spread/eps=2.778
+axis p=0.5 n=10 tanh(gamma b): eps=0.1: |w|/|e|/eps=0.282 spread/eps=4.869; eps=0.05: |w|/|e|/eps=0.327 spread/eps=4.745; eps=0.02: |w|/|e|/eps=0.362 spread/eps=4.673; eps=0.01: |w|/|e|/eps=0.376 spread/eps=4.649; eps=0.005: |w|/|e|/eps=0.383 spread/eps=4.637
+(b) surface values: largest mu, second nu2, relative gap (mu-nu2)/mu; flat also max m(mid)
+flat p=0.5: n=6: mu=0.50000 nu2=0.25000 gap=0.5000 maxm=0.25000 | n=12: mu=0.50000 nu2=0.25000 gap=0.5000 maxm=0.25000 | n=24: mu=0.50000 nu2=0.25000 gap=0.5000 maxm=0.25000 | n=48: mu=0.50000 nu2=0.25000 gap=0.5000 maxm=0.25000
+flat p=0.7: n=6: mu=0.55713 nu2=0.42083 gap=0.2446 maxm=0.45667 | n=12: mu=0.55921 nu2=0.45838 gap=0.1803 maxm=0.47333 | n=24: mu=0.55977 nu2=0.47545 gap=0.1506 maxm=0.48167 | n=48: mu=0.55991 nu2=0.48323 gap=0.1369 maxm=0.48583
+flat p=0.3: n=6: mu=0.55713 nu2=0.42083 gap=0.2446 maxm=0.45667 | n=12: mu=0.55921 nu2=0.45838 gap=0.1803 maxm=0.47333 | n=24: mu=0.55977 nu2=0.47545 gap=0.1506 maxm=0.48167 | n=48: mu=0.55991 nu2=0.48323 gap=0.1369 maxm=0.48583
+axis p=0.5: n=10: mu=2.55703 nu2=0.92146 gap=0.6396 | n=20: mu=5.02678 nu2=1.70629 gap=0.6606 | n=40: mu=10.01294 nu2=3.35147 gap=0.6653 | n=80: mu=20.00636 nu2=6.67535 gap=0.6663
+axis p=0.7: n=10: mu=1.04628 nu2=0.54921 gap=0.4751 | n=20: mu=1.85724 nu2=0.74282 gap=0.6000 | n=40: mu=3.62517 nu2=1.24646 gap=0.6562 | n=80: mu=7.21187 nu2=2.41928 gap=0.6645
+(c) place pattern bounds vmax/vmin and (d) off-A share round the axis, even split
+n=10: vmax/vmin=82.002 offA(leading)=0.01657 | eps=0.1: offA(lit)=0.01779 diff/eps=+0.0123 | eps=0.02: offA(lit)=0.01680 diff/eps=+0.0118 | eps=0.005: offA(lit)=0.01663 diff/eps=+0.0117
+n=20: vmax/vmin=361.138 offA(leading)=0.00328 | eps=0.1: offA(lit)=0.00340 diff/eps=+0.0012 | eps=0.02: offA(lit)=0.00331 diff/eps=+0.0011 | eps=0.005: offA(lit)=0.00329 diff/eps=+0.0011
+n=40: vmax/vmin=1520.348 offA(leading)=0.00072 | eps=0.1: offA(lit)=0.00073 diff/eps=+0.0001 | eps=0.02: offA(lit)=0.00072 diff/eps=+0.0001 | eps=0.005: offA(lit)=0.00072 diff/eps=+0.0001
+(e) the proved bound against the computed part off the leading pattern, response gamma b/(1+b),
+    bend constants on (0, 1): c1 = gamma/2, c2 = gamma (rat_bend), so Q = c2 vmax/(c1 vmin) = 2 vmax/vmin;
+    proved: |perp|/|e| <= rho/kappa, rho = Q eps/(1 + eps - Q eps), kappa = 1 - (1 + eps) nu2/mu,
+    valid when 2 eps vmax/vmin/(1 + eps) < 1 (Y < delta = 1) and Q eps < 1 + eps and kappa > 0
+flat p=0.7 n=12 vmax/vmin=5.270 nu2/mu=0.8197: eps=0.1: computed=9.82e-02 proved=2.32e+02; eps=0.01: computed=1.35e-02 proved=6.77e-01; eps=0.001: computed=1.40e-03 proved=5.93e-02
+flat p=0.5 n=12 vmax/vmin=1.000 nu2/mu=0.5000: eps=0.1: computed=1.53e-15 proved=4.94e-01; eps=0.01: computed=1.04e-15 proved=4.08e-02; eps=0.001: computed=7.37e-16 proved=4.01e-03
+axis p=0.5 n=10 vmax/vmin=82.002 nu2/mu=0.3604: eps=0.1: computed=1.45e-02 proved=nan; eps=0.01: computed=1.58e-03 proved=nan; eps=0.001: computed=1.60e-04 proved=3.07e-01

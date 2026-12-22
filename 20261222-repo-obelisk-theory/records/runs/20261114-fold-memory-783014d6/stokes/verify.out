@@ -1,0 +1,158 @@
+
+=== Stage 1 ===
+PASS  S1-00  written-out matrix equals (S0 I + S.sigma)/2; worst 0.0e+00
+PASS  S1-01  exact rationals, 300 cases: Hermitian; trace = S0; det = (S0^2 - r^2)/4
+PASS  S1-02  exact, 300 cases: u*Ju = (S0|u|^2 + S1 b + S2 c + S3 a)/2 and b^2+c^2+a^2 = |u|^4
+PASS  S1-03  eigenvalues equal (S0 -+ r)/2; worst 2.2e-15
+PASS  S1-04  no negative value iff r <= S0: 191 inside, 210 exactly on the cone, 199 outside
+PASS  S1-05  five regions agree with the matrix (zero / scalar / positive / rank one / negative value): {'exterior': 100, 'apex': 95, 'interior': 99, 'boundary': 112, 'axis': 94}
+PASS  S1-06  outside: least eigenvalue = -(r - (1-h))/2; worst 5.6e-16
+PASS  S1-07  every Jones vector has r = S0 (worst 2.2e-16); angle theta becomes 2 theta (2.2e-16); horizontal, 45 degree and circular all on the cone, only the 45 degree one at 90 degrees to the axis; orthogonal vectors give opposite arrows (8.9e-16)
+PASS  S1-08  500 states: 0 <= own entropy <= entropy seen on the axis <= 1 bit; both equal h2((1+x)/2); worst 2.8e-15
+PASS  S1-09  gap is 0 exactly for arrows along the axis (either way) or no arrow; 1 bit exactly for a full-length sideways arrow
+PASS  S1-10  coherent sideways state and the even mixture: axis entropy 1 and 1, own entropy 0 and 1 [(1.0, 0.0), (1.0, 1.0)]
+PASS  S1-11  gap = D(state || state with its sideways part removed); worst 1.0e-15; removal keeps (S0, (s.n) n) (3.3e-16)
+PASS  S1-12  Tr(J P_n) = (S0 + s.n)/2; worst 4.4e-16
+PASS  S1-13  shadow zero with no arrow has gap 0; shadow zero with a sideways arrow has gap 1 - h2((1+V_perp)/2), rising to 1; at any fixed shadow the hidden part runs over [0, axis entropy]
+--- stage 1: 0.2 s
+
+=== Stage 2 ===
+PASS  S2-01  exact, 300 places: down = J + N.1, across = J - N n.sigma, mirror = both, mirror^2 = J^2, half the two landings = ((r+D)/2) P_n
+PASS  S2-02  mirror = |J|; half the two landings = positive part; trace norm = r, trace = 1-h, departure = their difference; (r-D)/(r+D) = -least/greatest; worst 1.6e-15; nearest-positive search agrees to 1.1e-08
+PASS  S2-03  300 passive boundaries: incident = reflected + absorbed + dissipated, each share >= 0, absorbed matrix in the cone; worst 3.6e-15
+PASS  S2-04  6 runs, arrivals varying in time, boundary and loss answering the interior, with dephasing: least eigenvalue never below -3.1e-15; stays Hermitian (9.9e-16)
+PASS  S2-05  solution = carried start + carried arrivals (each a congruence of a matrix in the cone); worst 2.5e-12
+PASS  S2-06  amplitude-level loss and rotation sit exactly on the edge of the cone condition (QG + G^T Q = -tr(loss) Q; worst 0.0e+00) and keep a state on the cone on the cone (det stays 0: 4.2e-16)
+PASS  S2-07  exact, 200 cases: det(T J T*) = |det T|^2 det J, so a congruence scales the cone's form by |det T|^2
+PASS  S2-08  26 laws that keep the cone and 34 that do not: max over xi of the least eigenvalue of QG + G^T Q - xi Q equals the least outward rate on the cone's surface (worst relative gap 2.2e-15) and the flow's first move; its sign decides whether the flow ever leaves; with symmetric coupling it is (least arrow fading) - (total fading), worst 1.6e-15
+PASS  S2-09  a law that drains the total faster than the arrow leaves the cone at t = ln(1/m0)/(k0 - gamma); worst 7.4e-10
+PASS  S2-10  fading rates (total k0; arrow g1, g2, g3): stays in the cone iff every g >= k0; is a mixture of amplitude maps iff g_i + g_j - g_k >= k0 for all three; {'both': 56, 'P only': 67, 'neither': 180}
+PASS  S2-11  even loss (and any turning about the reading axis): the state's contrast at one moment equals the arrivals' two-port contrast over the interior's own fading window; worst 5.6e-15; at rest it is the arrival contrast (1.4e-16)
+PASS  S2-12  where they part, 40 arrivals with arrows in any direction: turning at rate w about an axis e across the reading axis n gives the lean at rest k(k x lean along n + w x lean along n x e)/(k^2+w^2) (1.1e-16), the part along e untouched (2.2e-16); extra fading of the arrow gives k/(k+g) (5.6e-17); at rest under even loss the lean is length x cosine, the cosine itself only for a full-length arrow; the in-minus-out contrast is the change of the total over the throughput and dies at rest
+PASS  S2-13  exact, 200 steps: reflected share = ((Z2-Z1)/(Z2+Z1))^2, same from either side; the amplitude changes sign
+PASS  S2-14  an outside place's own matrix, landed as it is, takes the inside out of the cone: at once from an empty inside, and from a start c.1 at time ln(1 + kc/N)/k (least value there 2.2e-16); its two cast landings never do
+PASS  S2-15  300 boundaries: (absorbed - reflected)/incident = (tp + tm - 1) + (tp - tm) x (arrow length x cosine), worst 8.7e-16; with tp = 1, tm = 0 and a full-length arrow it is the cosine itself (3.3e-16); with tp = tm it does not depend on the lean
+--- stage 2: 5.7 s
+
+=== Stage 3 ===
+PASS  S3-01  volume element of the folded cone against a numerical Jacobian determinant, 300 points, both meridian maps; worst relative 2.0e-09; cone volume pi R^3/3 from R^3 q(1-q)
+PASS  S3-02  amount is conserved: rho0/J integrated in physical coordinates over the folded cone (and over the part inside q < 1/2) equals the starting amount, for a density that is not level, three overall factors (0.8, 1, 3.7), four fold parameters, both maps; worst 4.4e-16
+PASS  S3-03  limit of the fold: the pushed measure tends to the surface density sigma = R q(1-q) (column average)/(sin(alpha) alpha') on the hemisphere, tested against four functions, both maps, general and closed forms; worst 1.0e-15; the distance shrinks in proportion to 1 - lambda
+PASS  S3-04  cos(alpha) = (1-q)^2 (1+2q) sends a level cone to a level hemisphere (sigma = R rho/6) and is the map with sin(alpha) alpha' = 6q(1-q); under alpha = pi q/2 a level cone gives 4R rho/pi^2 at the pole and 0 at the rim; both carry the whole amount
+PASS  S3-05  exact, a 3x2x4 grid: the fold is onto; its kernel has dimension 18 = columns x (depth cells - 1), is exactly the patterns whose every column sums to zero, and does not depend on the meridian map
+PASS  S3-06  what a fold loses is H(X|Y): H(X) = H(Y) + H(X|Y) on 200 random folds; a 2-to-1 fold loses at most one bit, exactly one when the two halves are equally likely; distance to a reference = kept + erased; column distances to level in closed form; worst 1.3e-15
+PASS  S3-07  column at rest: fold coordinate = coth(Pe/2) - 2/Pe (3.3e-16), below 1 at every finite push, 1 - lambda -> 2/Pe; modes fade at rates (n pi)^2 + Pe^2/4 (formula 3.2e-06, ends 1.3e-06, discretised operator 3.9e-05)
+PASS  S3-08  with a push that varies in time: rate of the fold coordinate = 2 x (total flux)/(amount) at every moment (worst 9.1e-06); the column's amount is conserved (1.3e-11)
+PASS  S3-09  work of a slow fold (push times displacement) = distance of the column from level (1.7e-10); it grows without bound; for a strong push each doubling of it costs ln 2 per unit of amount (to 1.1e-16 at P = 200, 2000); at stored work x the unfolded part is (2/e) e^-x (to 9.0e-11 at x = 6, 10, 14)
+PASS  S3-10  resting folds: one and only one when the boundary takes in no more as the field gathers (200 laws); with a self-feeding push Pe = gI lam a fold appears from rest exactly at gI = 6 (direct count 6.0000), growing like sqrt((5/3)(gI/6 - 1)), and the column with the push fed back does the same (ends at 1.1e-10 for gI = 5, 0.5997 for gI = 8 against 0.5998); with a steeper push Pe = I lam^2 a folded state appears suddenly at I = 13.2369 with lam = 0.6405 (direct count 13.2369, 0.6405)
+PASS  S3-11  fold coordinate = 1 - 2 x (transport distance from the column's profile to 'all of it at the boundary'); worst 2.2e-15
+--- stage 3: 5.0 s
+
+=== Stage 4 ===
+PASS  S4-01  exact, 59 closed and 59 open random laws: 'the law carries the kernel into itself' agrees with 'a law for the seen part exists'; when closed, P exp(tL) = exp(t Lbar) P (2.2e-12); when open, a hidden pattern becomes visible
+PASS  S4-02  exact, 360 lattices (two-point, even-share shadow, flat shadow, one-arm landings on 2 to 4 bands): the bands' arrivals close iff every place fades at the pace of the surface place of each band it lands on; for the two-point landing and both shadows that means one pace for all; the first separation is -K^T(tau x difference) {'two points:True': 11, 'two points:False': 79, 'shadow:True': 8, 'shadow:False': 82, 'flat shadow:True': 12, 'flat shadow:False': 78, 'one arm:True': 47, 'one arm:False': 43}
+PASS  S4-03  exact, 42 closed and 38 open laws on a ring of 4 columns of depth 3: the folded density has a law of its own iff carrying along the surface does not depend on depth (any exchange within a column is allowed)
+PASS  S4-04  exact, 81 closed and 119 open laws: the reading along n (total and the arrow's part along n) has a law of its own iff the arrow feeds the total only along n and the sideways part of Gamma^T n equals n x Omega (40 cases have the second and not the first); with even fading and no feeding across n, iff the turning is about n
+PASS  S4-05  40 random linear laws with Gaussian noise: I(state now; seen later | seen now) = (1/2) log det(1 + N^-1 B S B^T), with B the law's map from hidden to seen-later and S the spread of the hidden part given what is seen (worst 3.9e-14); zero when the kernel is carried into itself (1.6e-13); grows as the square of a small departure (exponents 1.999 to 2.001)
+PASS  S4-06  two equally likely states read once through Gaussian noise: bits = 1 - E log2(1 + exp(-d(g + d/2))) (worst 2.9e-11); small separations give d^2/(8 ln 2) (3.1e-04); wide ones give one bit
+PASS  S4-07  two places with one total and two paces: the totals part by 2h|exp(-g1 t) - exp(-g2 t)| (2.4e-16), most at t = ln(g2/g1)/(g2 - g1) (2.4e-04); the bits a reading carries grow as the square of the spread of paces (exponent 2.000)
+PASS  S4-08  lattice with a non-linear reply, two states with the same arrivals today: with one pace their arrivals never part (5.3e-11); with two paces they part (up to 0.050), starting at the rate -K^T(a tau x difference)
+PASS  S4-09  depth-dependent carrying: the spreading it makes along the surface is the integral of G^2/pi, against the discretised operator's own eigenvalue (worst 9.7e-05); 1/120 for a level column (7.9e-06); 2/Pe^4 = (1-lambda)^4/8 for a folded one (to 5.7e-15 at Pe = 60, 200); to first order in the shear a hidden depth pattern shows on the surface as -ik(u.psi)(1 - e^-g1 t)/g1 (worst 7.5e-03, for k t <= 0.01); values Pe=0: 8.333e-03, Pe=2: 6.160e-03, Pe=6: 1.126e-03, Pe=12: 9.594e-05
+PASS  S4-10  the coherent sideways state and the even mixture read the same today; after a turn phi about an axis across the reading axis one reading tells them apart by h2((2 + sin phi)/4) - h2((1 + sin phi)/2)/2 - 1/2 bits (worst 2.2e-16), 0.311278 at a quarter turn, sin^2(phi)/(8 ln 2) for small turns; nothing if the turn is about the reading axis (0.0e+00)
+PASS  S4-11  a turning rate that varies with depth washes out the folded sideways part by the factor b(e^(b+ix) - 1)/((b+ix)(e^b - 1)), x = (rate slope) x time (worst 2.9e-16); for a folded column it falls to 1/sqrt(2) at time Pe/(rate slope) = 2/((rate slope)(1 - lambda)) (1.1e-16)
+--- stage 4: 3.3 s
+
+=== Pins (numbers quoted in RESULTS.md) ===
+PASS  PIN-01  place (0.5, 0.8): values 0.65, -0.15; mirror 0.65, 0.15; half the landings 0.65; departure 0.3; max|diff|=5.551e-17 (tol 1e-12)
+PASS  PIN-02  seen 0.881, own 0.469, hidden 0.412 bits; max|diff|=2.953e-04 (tol 5e-04)
+PASS  PIN-03  leaves the cone at time 2.31; max|diff|=4.906e-04 (tol 5e-03)
+PASS  PIN-04  level cone on the hemisphere: 0.405 at the pole (linear laying), one sixth (level-to-level laying); max|diff|=2.847e-04 (tol 5e-04)
+PASS  PIN-05  fold coordinate at pushes 2, 6, 12, 40; max|diff|=3.346e-03 (tol 5e-03)
+PASS  PIN-06  fold from rest at slope 6; sudden fold at 13.24 with 0.64; max|diff|=3.054e-03 (tol 5e-03)
+PASS  PIN-07  resting fold 0.600 at gI = 8; max|diff|=1.607e-04 (tol 5e-04)
+PASS  PIN-08  paces 1 and 2, half a unit each way: totals part by 0.25 at time ln 2; max|diff|=0.000e+00 (tol 1e-12)
+PASS  PIN-09  quarter turn: 0.311 bits; max|diff|=2.781e-04 (tol 5e-04)
+PASS  PIN-10  leak 1/120 for a level column; 87 times smaller at push 12 (fold 0.83); max|diff|=3.346e-03 (tol 6e-03)
+PASS  PIN-11  section 6: factors 1/2 at equal rates; a fully selective boundary reads the lean, an unselective one does not; max|diff|=5.551e-17 (tol 1e-12)
+PASS  PIN-13  the review's counterexample: arrival arrow (0, 0.5, 0.6), k = 1, w = 0.7 gives 0.638; the first form gave 0.403; max|diff|=4.161e-04 (tol 5e-04)
+PASS  PIN-14  doubling the push costs 0.33 at push 2, 0.68 at push 6, ln 2 in the limit; max|diff|=4.164e-03 (tol 5e-03)
+PASS  PIN-15  a raw landing takes an inside that starts at half the even table out of the cone at time 1.47; max|diff|=3.663e-03 (tol 5e-03)
+PASS  PIN-12  Lean files: 90 and 15 theorems, each with its axiom report line (90, 15)
+--- stage 5: 0.0 s
+
+=== Planted errors (each must make a named check fail) ===
+CAUGHT  M1-a  sign of S2 flipped in the matrix  -> fails ['S1-00']
+CAUGHT  M1-b  determinant with 1/2 in place of 1/4  -> fails ['S1-01']
+CAUGHT  M1-c  eigenvalues without the factor 1/2  -> fails ['S1-03']
+CAUGHT  M1-d  cone condition turned round (r >= S0)  -> fails ['S1-04']
+CAUGHT  M1-e  the cone's surface counted as its inside  -> fails ['S1-05']
+CAUGHT  M1-f  least value outside taken as minus the departure, not minus half  -> fails ['S1-06']
+CAUGHT  M1-g  Jones angle not doubled  -> fails ['S1-07']
+CAUGHT  M1-h  entropy in nats called bits  -> fails ['S1-08', 'S1-09']
+CAUGHT  M1-i  zero gap claimed only for arrows pointing the same way as the axis  -> fails ['S1-09']
+CAUGHT  M1-j  relative entropy taken the wrong way round  -> fails ['S1-11']
+CAUGHT  M1-k  reading along an axis without the factor 1/2  -> fails ['S1-12']
+CAUGHT  M1-l  sign of the second Hopf coordinate flipped  -> fails ['S1-02']
+CAUGHT  M2-a  the arm straight down takes N.1 away instead of adding it  -> fails ['S2-01']
+CAUGHT  M2-b  the arm straight across adds N n.sigma instead of taking it away  -> fails ['S2-01']
+CAUGHT  M2-c  trace norm taken as (r+D)/2  -> fails ['S2-02']
+CAUGHT  M2-d  dissipated share forgets what was absorbed  -> fails ['S2-03']
+CAUGHT  M2-e  an extra drain on the total that leaves the arrow alone  -> fails ['S2-04']
+CAUGHT  M2-f  carried arrivals with the second factor not conjugated  -> fails ['S2-05']
+CAUGHT  M2-g  sign of the edge constant  -> fails ['S2-06']
+CAUGHT  M2-h  congruence scale (Re det T)^2 in place of |det T|^2  -> fails ['S2-07']
+CAUGHT  M2-i  cone condition tested with the wrong form (all plus signs)  -> fails ['S2-08']
+CAUGHT  M2-j  margin taken from the greatest arrow fading rate  -> fails ['S2-08']
+CAUGHT  M2-k  exit time with k0 + gamma  -> fails ['S2-09']
+CAUGHT  M2-l  'stays in the cone' passed off as 'is a mixture of amplitude maps'  -> fails ['S2-10']
+CAUGHT  M2-m  cone condition g >= 0 with the total's fading forgotten  -> fails ['S2-10']
+CAUGHT  M2-n  memory window fading twice as fast  -> fails ['S2-11']
+CAUGHT  M2-o  lean under turning with the part along n x e left out (the form first written in this run)  -> fails ['S2-12']
+CAUGHT  M2-s  exit time of a raw landing with the fading rate left out of the logarithm  -> fails ['S2-14']
+CAUGHT  M2-p  reflected share |rho| in place of rho^2  -> fails ['S2-13']
+CAUGHT  M2-q  landing contrast doubled  -> fails ['S2-02']
+CAUGHT  M2-r  flux contrast with slope tp + tm in place of tp - tm  -> fails ['S2-15']
+CAUGHT  M3-a  volume element R^3 q with the factor (1-q) dropped  -> fails ['S3-01']
+CAUGHT  M3-b  Jacobian with the meridian stretch left out  -> fails ['S3-01', 'S3-02']
+CAUGHT  M3-c  surface density with cos(alpha) in place of sin(alpha)  -> fails ['S3-03']
+CAUGHT  M3-d  the mission's formula without its pi/2  -> fails ['S3-03']
+CAUGHT  M3-e  level-to-level density R rho/3  -> fails ['S3-03', 'S3-04']
+CAUGHT  M3-f  level-to-level map cos(alpha) = (1-q)^2  -> fails ['S3-04']
+CAUGHT  M3-g  loss taken as H(Y) in place of H(X|Y)  -> fails ['S3-06']
+CAUGHT  M3-h  fold coordinate coth(Pe) - 1/Pe (Pe not halved)  -> fails ['S3-07']
+CAUGHT  M3-i  mode rates with Pe^2/2  -> fails ['S3-07']
+CAUGHT  M3-j  distance from level with the sign of log Z flipped  -> fails ['S3-06', 'S3-09']
+CAUGHT  M3-k  unfolded part 2 e^-x without the 1/e  -> fails ['S3-09']
+CAUGHT  M3-l  fold threshold 3 in place of 6  -> fails ['S3-10']
+CAUGHT  M3-m  onset coefficient 5/9  -> fails ['S3-10']
+CAUGHT  M3-n  fold coordinate 1 - W1 without the 2  -> fails ['S3-11']
+CAUGHT  M3-o  sudden-fold threshold without its factor 2  -> fails ['S3-10']
+CAUGHT  M3-p  sudden-fold size off by 0.004  -> fails ['S3-10']
+CAUGHT  M3-q  onset coefficient 4% high  -> fails ['S3-10']
+CAUGHT  M3-r  unfolded part at stored work x 1.5% high  -> fails ['S3-09']
+CAUGHT  M4-a  closure tested on the complement of the kernel  -> fails ['S4-01']
+CAUGHT  M4-b  lattice closure with the surface places left out  -> fails ['S4-02']
+CAUGHT  M4-c  first separation with the wrong sign  -> fails ['S4-02']
+CAUGHT  M4-d  'the fold always closes'  -> fails ['S4-03']
+CAUGHT  M4-e  axis-reading closure with the turning forgotten  -> fails ['S4-04']
+CAUGHT  M4-r  axis-reading closure with the arrow's feeding of the total forgotten  -> fails ['S4-04']
+CAUGHT  M4-f  leak formula without its 1/2  -> fails ['S4-05']
+CAUGHT  M4-g  leak formula with the whole spread in place of the hidden spread given what is seen  -> fails ['S4-05']
+CAUGHT  M4-h  leak said to grow linearly in the departure  -> fails ['S4-05']
+CAUGHT  M4-i  two-pace separation with a sum in place of a difference  -> fails ['S4-07']
+CAUGHT  M4-j  peak time taken as one over the mean pace  -> fails ['S4-07']
+CAUGHT  M4-k  small-separation bits d^2/(4 ln 2)  -> fails ['S4-06']
+CAUGHT  M4-l  level-column spreading 1/60  -> fails ['S4-09']
+CAUGHT  M4-m  folded-column spreading 1/Pe^4  -> fails ['S4-09']
+CAUGHT  M4-n  spreading formula doubled  -> fails ['S4-09']
+CAUGHT  M4-s  folded-column spreading 2.3/Pe^4  -> fails ['S4-09']
+CAUGHT  M4-t  folded-column spreading (1-lambda)^4/7  -> fails ['S4-09']
+CAUGHT  M4-o  surface trace of a hidden depth pattern growing without limit  -> fails ['S4-09']
+CAUGHT  M4-p  coherence bits with the wrong mixture  -> fails ['S4-10']
+CAUGHT  M4-q  wash-out time halved  -> fails ['S4-11']
+
+=== Summary ===
+checks: 66 of 66 pass
+planted errors: 69 of 69 caught
+time: 64.6 s
+exit=0

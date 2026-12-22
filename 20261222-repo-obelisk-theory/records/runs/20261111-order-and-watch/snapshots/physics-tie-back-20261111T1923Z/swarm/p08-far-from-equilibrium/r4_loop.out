@@ -1,0 +1,26 @@
+===== Y plain =====
+[1] coupled, started lit: settles at x=16.8186 rho=0.9872 S=1.8240; Jacobian eigenvalues real parts max = -0.1000
+    energy book: sum of rates 1.599000 vs W' formula 1.599000
+[2] coupled, started dark (tiny seed): x=-7.53e-23 rho=-5.00e-22 S=20.000
+    ignition seed needed (rho=0, S full): x0 ~ 0.0831
+[3] breach (rho -> 10% of target): returns to x=16.8186 rho=0.9872 S=1.8240
+    knock x -> 30%: returns to x=16.8186 rho=0.9872
+[4] X without Y (no field, nothing sent back): x=-1.066e-16, S=20.000  
+    Y without X's work: rho=-1.150e-16, x=-1.006e-13
+[5] closed loop (P=0): end state x=-4.22e-13 rho=-2.78e-24 S=-3.50e-22; W non-increasing = True
+[6] at target, X draws 1.8176 from S per unit time; to hold the same x with rho=0 and no field it would need 35.3191 (ratio 19.43)
+    taken in at target (1-rho) kappa x = 0.4319; rho stays below 1: 0.9872
+[7] lit target vs outside supply: P=0.2: x=-0.000,rho=-0.000; P=0.5: x=3.218,rho=0.936; P=1.0: x=7.740,rho=0.973; P=1.5: x=12.277,rho=0.982; P=2.0: x=16.819,rho=0.987; P=4.0: x=34.994,rho=0.994; P=8.0: x=71.355,rho=0.997
+===== Y self-catalysing =====
+[1] coupled, started lit: settles at x=16.7671 rho=0.9870 S=1.8241; Jacobian eigenvalues real parts max = -0.0997
+    energy book: sum of rates 1.100091 vs W' formula 1.100091
+[2] coupled, started dark (tiny seed): x=-4.90e-14 rho=-1.07e-12 S=20.000
+    ignition seed needed (rho=0, S full): x0 ~ 0.1050
+[3] breach (rho -> 10% of target): returns to x=16.7671 rho=0.9870 S=1.8241
+    knock x -> 30%: returns to x=16.7671 rho=0.9870
+[4] X without Y (no field, nothing sent back): x=-9.865e-16, S=20.000  
+    Y without X's work: rho=-4.622e-18, x=-2.261e-12
+[5] closed loop (P=0): end state x=-2.35e-13 rho=-1.10e-12 S=-6.76e-13; W non-increasing = True
+[6] at target, X draws 1.8176 from S per unit time; to hold the same x with rho=0 and no field it would need 35.2109 (ratio 19.37)
+    taken in at target (1-rho) kappa x = 0.4370; rho stays below 1: 0.9870
+[7] lit target vs outside supply: P=0.2: x=-0.000,rho=-0.000; P=0.5: x=2.932,rho=0.926; P=1.0: x=7.628,rho=0.971; P=1.5: x=12.207,rho=0.982; P=2.0: x=16.767,rho=0.987; P=4.0: x=34.970,rho=0.994; P=8.0: x=71.343,rho=0.997

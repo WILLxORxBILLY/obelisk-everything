@@ -1,0 +1,6 @@
+cwd: /Users/will/Developer/obelisk
+command: ["/Users/will/Developer/obelisk/package/.venv/bin/python3", "-I", "-B", "-c", "\nimport importlib.metadata as m, importlib.util, re, sys\nfor name, low, high in [('numpy', (2, 0), (3, 0)), ('scipy', (1, 14), (2, 0))]:\n    if importlib.util.find_spec(name) is None:\n        print('Missing [worlds] dependency:', name); sys.exit(2)\n    version = m.version(name)\n    parts = tuple(int(x) for x in re.match(r'^(\\d+)\\.(\\d+)', version).groups())\n    if not low <= parts < high:\n        print('Unsupported [worlds] dependency:', name, version); sys.exit(2)\n    print(name, version)\nimport numpy, scipy\n"]
+numpy 2.5.4
+scipy 1.18.1
+
+status: pass; exit_code: 0; reason: completed

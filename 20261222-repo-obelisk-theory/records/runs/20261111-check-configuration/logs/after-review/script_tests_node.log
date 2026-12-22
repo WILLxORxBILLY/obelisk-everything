@@ -1,0 +1,132 @@
+2026-11-11T22:00:48Z
+TAP version 13
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 1 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 52.743833
+  type: 'test'
+  ...
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 2 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 52.607417
+  type: 'test'
+  ...
+# Subtest: CLI checks the real reading set and reports its counts
+ok 3 - CLI checks the real reading set and reports its counts
+  ---
+  duration_ms: 1122.781167
+  type: 'test'
+  ...
+# Subtest: the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+ok 4 - the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+  ---
+  duration_ms: 1118.196083
+  type: 'test'
+  ...
+# Subtest: THEORY.md is pinned whole: a preamble edit fails (tracker \#41, review finding 2)
+ok 5 - THEORY.md is pinned whole: a preamble edit fails (tracker \#41, review finding 2)
+  ---
+  duration_ms: 8.523833
+  type: 'test'
+  ...
+# Subtest: only the listed refresh blocks may carry theory values (tracker \#41, recheck R1)
+ok 6 - only the listed refresh blocks may carry theory values (tracker \#41, recheck R1)
+  ---
+  duration_ms: 7.454791
+  type: 'test'
+  ...
+# Subtest: scope paths stay inside this repository (tracker \#41)
+ok 7 - scope paths stay inside this repository (tracker \#41)
+  ---
+  duration_ms: 0.259375
+  type: 'test'
+  ...
+# Subtest: a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+ok 8 - a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+  ---
+  duration_ms: 1.656875
+  type: 'test'
+  ...
+# Subtest: the real linkBases pins match today's declared files (tracker \#149, review finding 2)
+ok 9 - the real linkBases pins match today's declared files (tracker \#149, review finding 2)
+  ---
+  duration_ms: 26.046666
+  type: 'test'
+  ...
+# Subtest: links check rendered targets, headings, escapes, and duplicates
+ok 10 - links check rendered targets, headings, escapes, and duplicates
+  ---
+  duration_ms: 2.219417
+  type: 'test'
+  ...
+# Subtest: listed repository targets are not additional checked documents
+ok 11 - listed repository targets are not additional checked documents
+  ---
+  duration_ms: 0.521833
+  type: 'test'
+  ...
+# Subtest: a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+ok 12 - a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+  ---
+  duration_ms: 0.325334
+  type: 'test'
+  ...
+# Subtest: external directories require listed children and validate README fragments
+ok 13 - external directories require listed children and validate README fragments
+  ---
+  duration_ms: 0.445958
+  type: 'test'
+  ...
+# Subtest: no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+ok 14 - no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+  ---
+  duration_ms: 0.451041
+  type: 'test'
+  ...
+# Subtest: coverage rejects omissions, source changes, and core-theory changes
+ok 15 - coverage rejects omissions, source changes, and core-theory changes
+  ---
+  duration_ms: 51.42775
+  type: 'test'
+  ...
+# Subtest: public-reading privacy rejects identifiers and process suffixes
+ok 16 - public-reading privacy rejects identifiers and process suffixes
+  ---
+  duration_ms: 0.197542
+  type: 'test'
+  ...
+# Subtest: unpaired dollar prices render as text without accepting broken math
+ok 17 - unpaired dollar prices render as text without accepting broken math
+  ---
+  duration_ms: 0.46725
+  type: 'test'
+  ...
+# Subtest: math delimiters fail closed, but code and escaped dollars are not math
+ok 18 - math delimiters fail closed, but code and escaped dollars are not math
+  ---
+  duration_ms: 0.146583
+  type: 'test'
+  ...
+# Subtest: render inline and display math; reject an invalid command
+ok 19 - render inline and display math; reject an invalid command
+  ---
+  duration_ms: 0.241584
+  type: 'test'
+  ...
+# Subtest: approved state clarification is accepted but its removal is rejected
+ok 20 - approved state clarification is accepted but its removal is rejected
+  ---
+  duration_ms: 60.236375
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2459.118333
+exit=0

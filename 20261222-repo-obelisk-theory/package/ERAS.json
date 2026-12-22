@@ -1,0 +1,814 @@
+{
+  "tracker": 231,
+  "written": "2026-11-14",
+  "agent_written": true,
+  "authority": "Will's typed direction of 2026-11-14 to the head session, tracker #231: \"we need the whole repo to be on the same page and not regressive and entropic\". Bookkeeping: it adopts nothing, retires nothing, deletes nothing.",
+  "current_model": [
+    "theory/CURRENT-POSITION.md",
+    "theory/current.md",
+    "theory/APPROVALS.jsonl"
+  ],
+  "rules": {
+    "current": "implements what the approved text states today; the entry says which lines of theory/CURRENT-POSITION.md.",
+    "history": "rests on a picture a ruling ended, or on the package's own earlier choice that the approved text has since narrowed (said in the entry); kept runnable and tested as software; not the model. The entry names the ruling and quotes it.",
+    "not-settled": "the record does not settle it, or no ruling speaks of it; the entry says exactly what. Nothing is guessed: when in doubt, an entry is here."
+  },
+  "how_to_read": "Each path is listed in exactly one group, the group of its docstring label. A module with parts in another group lists them under `parts` (by public function or class name) and every other public name of the module is in the module's group (`other_names`). `quotes` lists every quotation with its source: a key of theory/APPROVALS.jsonl (found in that row) or theory/CURRENT-POSITION.md (found in it). Line numbers are as of main 5b0c7141 and drift; the quoted words are what binds. The test cannot judge whether a ruling bears on a module: that is a classification, read by a person.",
+  "groups": {
+    "current": [
+      {
+        "path": "package/src/obelisk/__init__.py",
+        "says": "Names the package and its one job: apply the State Law to one window of supplied records; it picks no axiom, drawing rule, normalization or reader.",
+        "lines": "theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141)",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "Reading(W) is defined **if and only if** all four conditions hold"
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "V(W) = L2(W) · L3(W) ∈ [−1, 1], and V(W) = 0 ⇔ L3(W) = 0."
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"Reading(W) is defined **if and only if** all four conditions hold\" | theory/CURRENT-POSITION.md: \"V(W) = L2(W) · L3(W) ∈ [−1, 1], and V(W) = 0 ⇔ L3(W) = 0.\"",
+        "label": "ERA: current. Implements what the approved text states today: the State Law over one window, theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. Citations below to theory/THEORY.md are to it as it stood when the module was written; the approved text is theory/CURRENT-POSITION.md. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/__main__.py",
+        "says": "Lets `python -m obelisk` run the command-line entry point.",
+        "lines": "theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141), through obelisk.cli",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "Reading(W) is defined **if and only if** all four conditions hold"
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"Reading(W) is defined **if and only if** all four conditions hold\"",
+        "label": "ERA: current. Implements what the approved text states today: the command that runs the State Law, theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141), through obelisk.cli. Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. Citations below to theory/THEORY.md are to it as it stood when the module was written; the approved text is theory/CURRENT-POSITION.md. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/cli.py",
+        "says": "Reads one window as JSON, runs the State Law on it and writes JSON; it measures nothing.",
+        "lines": "theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141) and line 126",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "the theory receives L2 as one value per window, or missing, and never computes it."
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"the theory receives L2 as one value per window, or missing, and never computes it.\"",
+        "label": "ERA: current. Implements what the approved text states today: the State Law over one window, read from JSON, theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141) and line 126. Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. Citations below to theory/THEORY.md are to it as it stood when the module was written; the approved text is theory/CURRENT-POSITION.md. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/window.py",
+        "says": "Validates one invocation and two endpoint records and applies the State Law: Absent, Inoperative, Unsigned, contradictory data, or V = L2 times L3, with a supplied gap or state volume (gap = volume minus pi/3).",
+        "lines": "theory/CURRENT-POSITION.md section 4, lines 130 to 191 (as of main 5b0c7141): L3 and V, the incompatible pairing (line 150), the State Law (lines 166 to 189), zero net change (line 191); section 2 line 77 for the gap",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "L3(W) = n(gap at t′ − gap at t)."
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "is contradictory data. It gets no verdict and is flagged"
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "The residual volume is volume(state space) − volume(cone)."
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"L3(W) = n(gap at t′ − gap at t).\" | theory/CURRENT-POSITION.md: \"is contradictory data. It gets no verdict and is flagged\" | theory/CURRENT-POSITION.md: \"The residual volume is volume(state space) − volume(cone).\"",
+        "label": "ERA: current. Implements what the approved text states today: the State Law and the gap from a supplied volume, theory/CURRENT-POSITION.md section 4, lines 130 to 191 (as of main 5b0c7141): L3 and V, the incompatible pairing (line 150), the State Law (lines 166 to 189), zero net change (line 191); section 2 line 77 for the gap. Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. Citations below to theory/THEORY.md are to it as it stood when the module was written; the approved text is theory/CURRENT-POSITION.md. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/normalize.py",
+        "says": "Two caller-named maps from a raw gap change to [-1, 1]; neither is a default and neither is claimed by the theory.",
+        "lines": "theory/CURRENT-POSITION.md section 4, line 138 (as of main 5b0c7141)",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "every normalization gives 0 for no change, rises strictly, and stays in [−1, 1]. No formula is selected."
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"every normalization gives 0 for no change, rises strictly, and stays in [−1, 1]. No formula is selected.\"",
+        "label": "ERA: current. Implements what the approved text states today: the conditions any normalization must meet, with no formula selected, theory/CURRENT-POSITION.md section 4, line 138 (as of main 5b0c7141). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. Citations below to theory/THEORY.md are to it as it stood when the module was written; the approved text is theory/CURRENT-POSITION.md. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/geometry.py",
+        "says": "The reference cone (unit height, base radius 1, volume pi/3), departure from the surface at a cell's height, the cell domain (outside the cone, below A) and the gap from a supplied volume; it also keeps three older functions (see parts).",
+        "lines": "theory/CURRENT-POSITION.md section 2, lines 25, 67, 73 and 77 (as of main 5b0c7141)",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "the cone has unit height, base radius 1 and 45° sides, the same for every A."
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "A cell is located at a point outside the cone"
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "Departure is measured from the surface at the cell's height (d = r − (1 − h))"
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"the cone has unit height, base radius 1 and 45° sides, the same for every A.\" | theory/CURRENT-POSITION.md: \"A cell is located at a point outside the cone\" | theory/CURRENT-POSITION.md: \"Departure is measured from the surface at the cell's height (d = r − (1 − h))\"",
+        "parts": [
+          {
+            "names": [
+              "pairing_b"
+            ],
+            "group": "history",
+            "says": "The pairing of a cone point with a cell, measured from A (the angle test's quantity).",
+            "rulings": [
+              "W-091"
+            ],
+            "quotes": [
+              {
+                "source": "W-091",
+                "text": "the angle test from A has no meaning. it does not belong in the theory."
+              }
+            ],
+            "evidence": "W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\""
+          },
+          {
+            "names": [
+              "opposes"
+            ],
+            "group": "history",
+            "says": "Says a cell 'opposes' a cone point when the pairing from A is negative.",
+            "rulings": [
+              "W-091"
+            ],
+            "quotes": [
+              {
+                "source": "W-091",
+                "text": "the angle test from A has no meaning. it does not belong in the theory."
+              }
+            ],
+            "evidence": "W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\""
+          },
+          {
+            "names": [
+              "is_expression_position"
+            ],
+            "group": "history",
+            "says": "The package's own occupant domain from before TC-020, kept for the viewer and the worlds: it still admits a point at height 1 off the axis. No ruling ended a picture here: the approved text's domain (W-020) is implemented by is_cell_position, and this function was never brought up to it.",
+            "rulings": [
+              "W-020"
+            ],
+            "quotes": [
+              {
+                "source": "W-020",
+                "text": "In theory, sliding straight out would constitute another A altogether"
+              },
+              {
+                "source": "W-020",
+                "text": "the cell domain is 45° ≤ tilt < 90°, i.e. height < 1 for every cell"
+              },
+              {
+                "source": "theory/CURRENT-POSITION.md",
+                "text": "The cell domain is height < 1."
+              }
+            ],
+            "evidence": "W-020 (2026-10-22): \"In theory, sliding straight out would constitute another A altogether\" | W-020 (2026-10-22): \"the cell domain is 45° ≤ tilt < 90°, i.e. height < 1 for every cell\" | theory/CURRENT-POSITION.md: \"The cell domain is height < 1.\""
+          }
+        ],
+        "other_names": [
+          "GeometryDomainError",
+          "Place",
+          "cone_volume",
+          "departure",
+          "reference_cone_contains",
+          "is_cell_position",
+          "exterior_gap"
+        ],
+        "label": "ERA: current. Implements what the approved text states today: the reference cone, departure and the residual volume, theory/CURRENT-POSITION.md section 2, lines 25, 67, 73 and 77 (as of main 5b0c7141). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. Citations below to theory/THEORY.md are to it as it stood when the module was written; the approved text is theory/CURRENT-POSITION.md. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json. Parts in another group: pairing_b (history); opposes (history); is_expression_position (history). Every other public name here is current."
+      },
+      {
+        "path": "package/src/obelisk/examples/synthetic-window.json",
+        "says": "The packaged example window for the command: made-up records, a fixed made-up axiom, no domain.",
+        "lines": "theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141)",
+        "quotes": [
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "A window lies inside one invocation."
+          }
+        ],
+        "evidence": "theory/CURRENT-POSITION.md: \"A window lies inside one invocation.\""
+      }
+    ],
+    "history": [
+      {
+        "path": "package/src/obelisk/cells.py",
+        "says": "Labelled cells that change height and azimuth between moments, read in place or in polar form at A, with a per-cell route (drew in or out, tilt rose or fell, turned, along its A-ray).",
+        "rulings": [
+          "W-090",
+          "W-091"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\"",
+        "parts": [
+          {
+            "names": [
+              "Cell",
+              "Configuration"
+            ],
+            "group": "not-settled",
+            "says": "Holds one labelled place and its supplied activation, and a set of them.",
+            "unsettled": "what a fixed place carries and how cells are identified across records (W-090's open list); the text says only that each application declares cell identity.",
+            "quotes": [
+              {
+                "source": "W-090",
+                "text": "what a fixed place carries; what, if anything, changes between moments; how cells are identified across records"
+              },
+              {
+                "source": "theory/CURRENT-POSITION.md",
+                "text": "Each application declares cell identity across records."
+              }
+            ],
+            "evidence": "W-090 (2026-11-10): \"what a fixed place carries; what, if anything, changes between moments; how cells are identified across records\" | theory/CURRENT-POSITION.md: \"Each application declares cell identity across records.\""
+          }
+        ],
+        "other_names": [
+          "wrap_azimuth",
+          "azimuth_difference",
+          "Polar",
+          "CellRoute",
+          "direction_in_fan",
+          "a_dominates",
+          "route",
+          "RouteBook",
+          "route_book"
+        ],
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: cells whose height and azimuth change between moments and keep one identity by label (W-024, W-025, W-026), and measures from A (tilt, fan, A-dominance) that belong to the angle test. Rulings: W-090 (2026-11-10, \"a fixed place\"); W-091 (2026-11-10, \"the angle test from A has no meaning\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json. Parts in another group: Cell, Configuration (not-settled). Every other public name here is history."
+      },
+      {
+        "path": "package/src/obelisk/polar.py",
+        "says": "Readings in polar coordinates at A: the sector drawing's gap, the interior share, one-cell closed forms and point-membership tests for the tent, fan and sector; RuleVolume carries a drawing rule's volume (the rule's own, not the cone's) with its error.",
+        "rulings": [
+          "W-091",
+          "W-085",
+          "W-086",
+          "W-028"
+        ],
+        "quotes": [
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-028",
+            "text": "no i don't believe so"
+          }
+        ],
+        "evidence": "W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-028 (2026-10-22): \"no i don't believe so\"",
+        "parts": [
+          {
+            "names": [
+              "in_cone"
+            ],
+            "group": "current",
+            "says": "A closed-cone membership test (tolerance 1e-12).",
+            "lines": "theory/CURRENT-POSITION.md section 2, line 73 (as of main 5b0c7141)",
+            "quotes": [
+              {
+                "source": "theory/CURRENT-POSITION.md",
+                "text": "the cone has unit height, base radius 1 and 45° sides, the same for every A."
+              }
+            ],
+            "evidence": "theory/CURRENT-POSITION.md: \"the cone has unit height, base radius 1 and 45° sides, the same for every A.\""
+          }
+        ],
+        "other_names": [
+          "RuleVolume",
+          "snap_to_surface",
+          "sector_gap_estimate",
+          "sector_rule",
+          "interior_share_estimate",
+          "interior_share",
+          "tent_solid_angle",
+          "tan_minus_angle",
+          "sector_gap_one_cell",
+          "shadow_gap_one_cell",
+          "interior_share_one_cell",
+          "in_shadow_of",
+          "in_fan_of",
+          "in_sector_of",
+          "opposed_direction",
+          "monte_carlo_gap",
+          "self_check"
+        ],
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: the sector and tent drawings of the region around the cone (W-085, W-086), the fan from A and the interior share, which are the angle test (W-091), and the hull as an L3 candidate (W-028); RuleVolume carries the shadow, sector and hull rule names and takes its gap from the rule's own empty volume, not from pi/3. Rulings: W-091 (2026-11-10, \"the angle test from A has no meaning\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"); W-028 (2026-10-22, the hull's bridge is not gap). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json. Parts in another group: in_cone (current). Every other public name here is history."
+      },
+      {
+        "path": "package/src/obelisk/regions.py",
+        "says": "Three drawings of the region a configuration carves around the cone (tent, sector, sweep): membership, volumes, the reach function from A and the direction-wise split of a window.",
+        "rulings": [
+          "W-085",
+          "W-086",
+          "W-091"
+        ],
+        "quotes": [
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          }
+        ],
+        "evidence": "W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: the tent, sector and sweep drawings, with the tent as the default for testing, which W-085 and W-086 archived, and the reach from A, a measure along lines from A (W-091). Rulings: W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"); W-091 (2026-11-10, \"the angle test from A has no meaning\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/drawing.py",
+        "says": "Candidate drawing rules (hull as a reference, shadow, sector) for the gap, computed side by side with numpy and scipy.",
+        "rulings": [
+          "W-085",
+          "W-086",
+          "W-028"
+        ],
+        "quotes": [
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-028",
+            "text": "no i don't believe so"
+          }
+        ],
+        "evidence": "W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-028 (2026-10-22): \"no i don't believe so\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: the list of drawing rules for the region around the cone, the tent (shadow) and the hull among them (W-085, W-086, W-028). Rulings: W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"); W-028 (2026-10-22, the hull's bridge is not gap). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/flow.py",
+        "says": "A made-up law of motion in which each cell moves in the direction that shrinks its drawn region fastest, with landing maps; for test worlds only.",
+        "rulings": [
+          "W-090",
+          "W-085",
+          "W-086"
+        ],
+        "note": "W-030 is not withdrawn; the drawings it was paired with (its scope names the tent as the default for testing) are archived by W-085 and W-086.",
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-030",
+            "text": "ONLY as a declared synthetic law for driving test worlds and experiments"
+          },
+          {
+            "source": "W-030",
+            "text": "it is labelled ours and is not a claim about real systems"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-030: \"ONLY as a declared synthetic law for driving test worlds and experiments\" | W-030: \"it is labelled ours and is not a claim about real systems\" | W-030 is not withdrawn; the drawings it was paired with (its scope names the tent as the default for testing) are archived by W-085 and W-086.",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: cells that travel through space (W-090: a cell is a fixed place) and a drawn region taken from the archived tent, sector and sweep (W-085, W-086). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/__init__.py",
+        "says": "Names the synthetic worlds: a planted world of moving cells, a self-sorting-array world and the reading chain.",
+        "rulings": [
+          "W-090",
+          "W-091",
+          "W-085"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: worlds built from moving cells and the archived drawing rules (see each world below). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-091 (2026-11-10, \"the angle test from A has no meaning\"); W-085 (2026-11-10, \"the tent is dead\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/flow_world.py",
+        "says": "A planted world whose cells follow the shrink-fastest flow and are read end to end through a drawing and the State Law.",
+        "rulings": [
+          "W-090",
+          "W-085",
+          "W-086"
+        ],
+        "note": "W-030 is not withdrawn; the drawings it was paired with are archived by W-085 and W-086.",
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-030",
+            "text": "it is labelled ours and is not a claim about real systems"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-030: \"it is labelled ours and is not a claim about real systems\" | W-030 is not withdrawn; the drawings it was paired with are archived by W-085 and W-086.",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: cells that travel under the made-up flow (W-090) and the archived drawings (W-085, W-086). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/planted.py",
+        "says": "Planted worlds with known truth: cells moved by declared kinds (depart, rise, turn, along the A-ray, tilt) and the planted direction of each drawing's gap and of the interior share.",
+        "rulings": [
+          "W-090",
+          "W-091",
+          "W-085",
+          "W-086"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: cells moved between moments (W-090), planted truth for the shadow, sector and hull drawings (W-085, W-086, W-028) and the interior share (W-091). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-091 (2026-11-10, \"the angle test from A has no meaning\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/reading.py",
+        "says": "The reading chain: cells, a drawing rule, a gap, then the State Law; reported side by side for the tent, sector, sweep and hull, with per-cell routes and the interior share.",
+        "rulings": [
+          "W-085",
+          "W-086",
+          "W-091",
+          "W-090"
+        ],
+        "quotes": [
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          },
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          }
+        ],
+        "evidence": "W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\" | W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: reading the gap through the archived drawing rules (W-085, W-086), the interior share (W-091) and per-cell routes of moving cells (W-090). Rulings: W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"); W-091 (2026-11-10, \"the angle test from A has no meaning\"); W-090 (2026-11-10, \"a fixed place\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/rivals.py",
+        "says": "Made-up rival dynamics (shrink fastest, its reverse, bounded confidence mapped into the cone, null drift, shuffled time) for the rival-dynamics loop.",
+        "rulings": [
+          "W-090",
+          "W-085",
+          "W-086"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: cells that travel under made-up laws (W-090) with the gap taken from the archived drawings (W-085, W-086). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/rival_scoring.py",
+        "says": "Scores the rival dynamics: readings, observables, an excess-disagreement estimate, verdicts and checks fixed by the rival-dynamics protocol.",
+        "rulings": [
+          "W-090",
+          "W-085",
+          "W-086"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\"",
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: scoring the motion of travelling cells (W-090) against the gap of the archived drawings (W-085, W-086). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/sorting.py",
+        "says": "Self-sorting arrays as an application: each element is placed as a labelled cell by a declared mapping, read through the shadow and sector drawings, with MEG as L2.",
+        "rulings": [
+          "W-090",
+          "W-085",
+          "W-086"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\"",
+        "parts": [
+          {
+            "names": [
+              "ArrayWorld",
+              "Trajectory",
+              "enumerate_states",
+              "build_mdp",
+              "simulate",
+              "random_world"
+            ],
+            "group": "not-settled",
+            "says": "The self-sorting array and the finite decision process it gives; no drawing is used here.",
+            "unsettled": "no ruling speaks of the sorting dynamics or the decision process; they do not depend on the October picture, and whether the MEG instrument run on them measures activation is the open point of meg.py.",
+            "quotes": [],
+            "evidence": "no ruling speaks of the sorting dynamics or the decision process; they do not depend on the October picture, and whether the MEG instrument run on them measures activation is the open point of meg.py."
+          }
+        ],
+        "other_names": [
+          "CellMapping",
+          "configuration",
+          "places"
+        ],
+        "label": "ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: elements placed as labelled cells whose place changes between records (W-090) and read through the archived drawings (W-085, W-086). Rulings: W-090 (2026-11-10, \"a fixed place\"); W-085 (2026-11-10, \"the tent is dead\"); W-086 (2026-11-10, \"archive it. no longer part of the theory\"). Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json. Parts in another group: ArrayWorld, Trajectory, enumerate_states, build_mdp, simulate, random_world (not-settled). Every other public name here is history."
+      },
+      {
+        "path": "package/viewer",
+        "says": "A browser viewer of scenarios and a Cells tab and Flow page, drawn on the October picture: points that move from moment to moment, an opposition layer, an envelope, the tent, sector and sweep, and the shrink-fastest flow.",
+        "kind": "viewer",
+        "rulings": [
+          "W-090",
+          "W-091",
+          "W-085",
+          "W-086",
+          "W-092"
+        ],
+        "quotes": [
+          {
+            "source": "W-090",
+            "text": "yes, cell is \"a fixed place\"."
+          },
+          {
+            "source": "W-091",
+            "text": "the angle test from A has no meaning. it does not belong in the theory."
+          },
+          {
+            "source": "W-085",
+            "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+          },
+          {
+            "source": "W-086",
+            "text": "no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact"
+          },
+          {
+            "source": "W-092",
+            "text": "No cylinder. No need for it"
+          }
+        ],
+        "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-091 (2026-11-10): \"the angle test from A has no meaning. it does not belong in the theory.\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\" | W-086 (2026-11-10): \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" | W-092 (2026-11-11): \"No cylinder. No need for it\"",
+        "files": [
+          "package/viewer/src/app.js",
+          "package/viewer/src/cells.js",
+          "package/viewer/src/flow.js",
+          "package/viewer/src/flow-view.js",
+          "package/viewer/flow.html",
+          "package/viewer/src/reading.js",
+          "package/viewer/src/stage.js",
+          "package/viewer/src/workbench.js",
+          "package/viewer/src/view-state.ts",
+          "package/viewer/src/style.css",
+          "package/viewer/index.html",
+          "package/viewer/baseline",
+          "package/viewer/scripts",
+          "package/viewer/tests",
+          "package/viewer/public",
+          "package/viewer/README.md"
+        ],
+        "parts": [
+          {
+            "names": [
+              "package/viewer/src/reading.js",
+              "package/viewer/tests/reading.test.mjs"
+            ],
+            "group": "current",
+            "says": "A bounded signed-tanh adapter of the State Law, checked against obelisk.window by a test.",
+            "lines": "theory/CURRENT-POSITION.md section 4, the State Law (lines 166 to 189, as of main 5b0c7141)",
+            "quotes": [
+              {
+                "source": "theory/CURRENT-POSITION.md",
+                "text": "Reading(W) is defined **if and only if** all four conditions hold"
+              },
+              {
+                "source": "theory/CURRENT-POSITION.md",
+                "text": "V(W) = L2(W) · L3(W) ∈ [−1, 1]"
+              }
+            ],
+            "evidence": "theory/CURRENT-POSITION.md: \"Reading(W) is defined **if and only if** all four conditions hold\" | theory/CURRENT-POSITION.md: \"V(W) = L2(W) · L3(W) ∈ [−1, 1]\""
+          },
+          {
+            "names": [
+              "package/viewer/src/stage.js",
+              "package/viewer/src/workbench.js",
+              "package/viewer/src/view-state.ts",
+              "package/viewer/src/style.css",
+              "package/viewer/index.html"
+            ],
+            "group": "not-settled",
+            "says": "The Three.js stage shell, the inspection and saved-view code and the page: they draw whatever the scenario code supplies.",
+            "unsettled": "no ruling speaks of the shell; it is neutral, and what it shows is the picture the scenario code feeds it. It was imported from a design project (package/viewer/PROVENANCE.md) and its upstream provenance is not established.",
+            "quotes": [],
+            "evidence": "no ruling speaks of the shell; it is neutral, and what it shows is the picture the scenario code feeds it. It was imported from a design project (package/viewer/PROVENANCE.md) and its upstream provenance is not established."
+          },
+          {
+            "names": [
+              "package/viewer/baseline"
+            ],
+            "group": "history",
+            "says": "The original imported HTML and stage, byte-preserved; not served or built.",
+            "rulings": [
+              "W-090",
+              "W-085"
+            ],
+            "quotes": [
+              {
+                "source": "W-090",
+                "text": "yes, cell is \"a fixed place\"."
+              },
+              {
+                "source": "W-085",
+                "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+              }
+            ],
+            "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\""
+          },
+          {
+            "names": [
+              "package/viewer/scripts",
+              "package/viewer/tests/cells.test.mjs",
+              "package/viewer/tests/flow.test.mjs",
+              "package/viewer/tests/entry.test.mjs",
+              "package/viewer/tests/test_export_disposition.py",
+              "package/viewer/public",
+              "package/viewer/flow.html"
+            ],
+            "group": "history",
+            "says": "The export and browser checks, the parity tests of the cells and flow ports, the licence file and the flow page: they follow what app.js and the ports draw.",
+            "rulings": [
+              "W-090",
+              "W-085"
+            ],
+            "quotes": [
+              {
+                "source": "W-090",
+                "text": "yes, cell is \"a fixed place\"."
+              },
+              {
+                "source": "W-085",
+                "text": "the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature."
+              }
+            ],
+            "evidence": "W-090 (2026-11-10): \"yes, cell is \"a fixed place\".\" | W-085 (2026-11-10): \"the tent is dead. kill the tent. kill the measurement of the envelope its all entirely premature.\""
+          }
+        ]
+      }
+    ],
+    "not-settled": [
+      {
+        "path": "package/src/obelisk/meg.py",
+        "says": "The maximum-entropy goal-directedness (MEG) measure for a finite decision process: an instrument an application may declare for L2, with declared choices.",
+        "unsettled": "whether goal-directedness toward a declared utility is activation as the record defines it: W-082 defines activation by how strongly the actors across the system recognize or observe A as a guiding reference, W-083 says it is system-general and that coupling, regulation or rule use is not thereby activation, W-077 approves no particular measurement method, and L2 stays supplied (W-055). No ruling says MEG is, or is not, a measure of that.",
+        "quotes": [
+          {
+            "source": "W-082",
+            "text": "how strongly the actors (cells agents whatev) across the system recognizes or observes A as existential, nontrivial to the system, recognized as being a guiding reference for co-actors withing the same system"
+          },
+          {
+            "source": "W-082",
+            "text": "Mere mentions, endorsement or agreement, compliance or rule use, effort or resources, and successful effects do not by themselves establish activation"
+          },
+          {
+            "source": "W-083",
+            "text": "coupling, regulation or rule use is not thereby activation"
+          },
+          {
+            "source": "W-077",
+            "text": "This approves no particular measurement method"
+          },
+          {
+            "source": "W-055",
+            "text": "Keep it given from outside"
+          }
+        ],
+        "evidence": "W-082: \"how strongly the actors (cells agents whatev) across the system recognizes or observes A as existential, nontrivial to the system, recognized as being a guiding reference for co-actors withing the same system\" | W-082: \"Mere mentions, endorsement or agreement, compliance or rule use, effort or resources, and successful effects do not by themselves establish activation\" | W-083: \"coupling, regulation or rule use is not thereby activation\" | W-077: \"This approves no particular measurement method\" | W-055: \"Keep it given from outside\"",
+        "label": "ERA: not-settled. The record does not settle what this module rests on: whether goal-directedness toward a declared utility is activation as the record defines it: W-082 defines activation by how strongly the actors across the system recognize or observe A as a guiding reference, W-083 says it is system-general and that coupling, regulation or rule use is not thereby activation, W-077 approves no particular measurement method, and L2 stays supplied (W-055). No ruling says MEG is, or is not, a measure of that. Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      },
+      {
+        "path": "package/src/obelisk/worlds/planted_agents.py",
+        "says": "Planted agents with a known pull toward A (a myopic softmax mixed with noise) on the sorting decision process, to test whether MEG recovers the order of the pull.",
+        "unsettled": "the same as meg.py (whether MEG measures activation as W-082 defines it), and what an agent is in the fixed-place picture: the text says an agent drives what is expressed across cells and is not itself a cell, and does not yet say what one agent containing another means; this module's agent acts on the sorting array, which the sorting world maps to moving cells.",
+        "quotes": [
+          {
+            "source": "W-082",
+            "text": "how strongly the actors (cells agents whatev) across the system recognizes or observes A as existential, nontrivial to the system, recognized as being a guiding reference for co-actors withing the same system"
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "an agent is whatever drives what is expressed across cells toward a target pattern and back to it when disturbed, and is not itself a cell."
+          },
+          {
+            "source": "theory/CURRENT-POSITION.md",
+            "text": "what it does mean is not yet said."
+          }
+        ],
+        "evidence": "W-082: \"how strongly the actors (cells agents whatev) across the system recognizes or observes A as existential, nontrivial to the system, recognized as being a guiding reference for co-actors withing the same system\" | theory/CURRENT-POSITION.md: \"an agent is whatever drives what is expressed across cells toward a target pattern and back to it when disturbed, and is not itself a cell.\" | theory/CURRENT-POSITION.md: \"what it does mean is not yet said.\"",
+        "label": "ERA: not-settled. The record does not settle what this module rests on: the same as meg.py (whether MEG measures activation as W-082 defines it), and what an agent is in the fixed-place picture: the text says an agent drives what is expressed across cells and is not itself a cell, and does not yet say what one agent containing another means; this module's agent acts on the sorting array, which the sorting world maps to moving cells. Agent-written 2026-11-14 (tracker #231); it adopts and retires nothing. The current model is stated in theory/CURRENT-POSITION.md (theory/current.md opens with it in plain words); this module's group and evidence are in package/ERAS.json."
+      }
+    ]
+  },
+  "readmes": {
+    "package/src/README.md": "> **ERA label (agent-written 2026-11-14, tracker #231; bookkeeping, it adopts and retires nothing).** This software was written module by module while the theory was changing, and several modules open on the October picture as if it were current. It is not. Which parts belong to which picture is listed in [package/ERAS.json](../ERAS.json), one group per module: **current** (implements what the approved text states today), **history** (rests on a picture a later ruling ended; kept runnable and tested as software; not the model) and **not-settled** (the record does not settle it). The current model is stated in [theory/CURRENT-POSITION.md](../../theory/CURRENT-POSITION.md); [theory/current.md](../../theory/current.md) opens with it in plain words. The docstring of every module under `obelisk/` opens with its label. A docstring or README that says \"the theory\" and cites `theory/THEORY.md` sections describes the picture of its date, not the current text.",
+    "package/tests/README.md": "> **ERA label (agent-written 2026-11-14, tracker #231; bookkeeping, it adopts and retires nothing).** A passing test here shows the software does what it says, not that the picture it computes is the current model. Each test file belongs to the picture of the module it exercises, as [package/ERAS.json](../ERAS.json) lists them. **Current:** `test_window.py`, `test_cli.py`, `test_installed.py`, the cone, departure and gap tests of `test_geometry.py`, and the normalization tests of `test_worlds.py`. **History** (the picture a ruling ended; kept runnable): `test_cells.py`, `test_polar.py`, `test_regions.py`, `test_drawing.py`, `test_flow.py`, `test_flow_world.py`, `test_planted_cells.py`, `test_rivals.py`, `test_rival_scoring.py`, the pairing and opposition tests of `test_geometry.py`, and the planted-world, reading and sorting tests of `test_worlds.py`. **Not settled:** the MEG and planted-agent tests of `test_worlds.py`. `test_eras.py` checks that ERAS.json and the module labels agree. `repository/` checks the retained 2026-10-18 record, outside these pictures. The current model is stated in [theory/CURRENT-POSITION.md](../../theory/CURRENT-POSITION.md); [theory/current.md](../../theory/current.md) opens with it in plain words.",
+    "package/viewer/README.md": "> **ERA label (agent-written 2026-11-14, tracker #231; bookkeeping, it adopts and retires nothing).** **ERA: history** for the viewer as a whole; not the current model. It draws the October picture (History: points that move from moment to moment, an opposition layer, an envelope, the tent, sector and sweep drawings and the shrink-fastest flow). Rulings that ended that picture: W-090 (2026-11-10, \"a fixed place\"), W-091 (2026-11-10, \"the angle test from A has no meaning. it does not belong in the theory.\"), W-085 and W-086 (2026-11-10, \"the tent is dead\", \"archive it. no longer part of the theory\") and W-092 (2026-11-11, \"No cylinder\"). One file is current: `src/reading.js`, the State Law adapter (checked against `obelisk.window`). The shell (`src/stage.js`, `workbench.js`, `view-state.ts`, `style.css`) is not-settled: no ruling speaks of it. Per-file groups are in [package/ERAS.json](../ERAS.json). The current model is stated in [theory/CURRENT-POSITION.md](../../theory/CURRENT-POSITION.md); [theory/current.md](../../theory/current.md) opens with it in plain words."
+  }
+}

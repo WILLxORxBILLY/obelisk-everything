@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk research system</title><link rel="stylesheet" href="arkenos.css">
+<style>
+.band{margin:14px 0}.connector{text-align:center;color:var(--muted);padding:5px}.mode{display:flex;flex-direction:column;gap:12px}.mode p{font-size:13px}.mode .caption{margin-top:auto}.explanation{display:grid;gap:12px}.source{overflow-wrap:anywhere}.table-wrap{overflow-x:auto}.scenario-controls{display:flex;flex-wrap:wrap;gap:8px}.scenario-controls button{max-width:100%;height:auto;min-height:30px;white-space:normal;text-align:left}.scenario-controls [aria-pressed="true"]{border-color:var(--border-strong);background:var(--surface-hover)}.layer-title{margin-bottom:8px}.hint{overflow-wrap:anywhere}.kv{grid-template-columns:minmax(80px,110px) minmax(0,1fr)}.page{min-width:0}.grid>*{min-width:0}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="header"><h1>Obelisk's research system</h1><p class="subtitle" id="recommendation">A readable atlas, three concurrent working modes and explicit bridges.</p><div class="meta"><span class="status warn" id="status">Loading proposal</span><span class="badge">Not deployed</span></div></header>
+<div class="callout warn"><div><strong>Design evidence is not operational validation</strong><span id="scope">Reference tests do not prove intent fidelity, theory, live integration or reduced human burden.</span></div></div>
+<section class="section" aria-label="Architecture map">
+<div class="section-head"><h2>How the pieces fit</h2><p>Responsibilities, not folders</p></div>
+<div class="card"><h3 class="layer-title">Your wider knowledge space</h3><p id="outside"></p></div>
+<div class="connector" aria-hidden="true">↕ selected context, attributed and versioned</div>
+<div class="card"><h3 class="layer-title">Living atlas + shared semantic references</h3><p id="glue"></p></div>
+<div class="connector" aria-hidden="true">↕ independent work, explicit correspondence and evidence</div>
+<div class="grid three" id="modes"></div>
+<div class="connector" aria-hidden="true">↕ reviewed integration, not silent promotion</div>
+<div class="card"><h3 class="layer-title">Bounded research steward on arkenOS</h3><p id="steward"></p></div>
+<div class="connector" aria-hidden="true">↓ approved revisions and selected evidence</div>
+<div class="well"><h3 class="layer-title">Portable scientific record and publication</h3><p id="outputs"></p></div>
+</section>
+<section class="section"><div class="section-head"><h2>Exercise the design</h2><p>Select a concrete case</p></div><div class="card stack"><div class="scenario-controls" id="scenario-controls"></div><h3 id="scenario-name">Cases loading</h3><dl class="kv"><dt>Input</dt><dd id="case-input"></dd><dt>Required behavior</dt><dd id="case-behavior"></dd><dt>Evidence limit</dt><dd id="case-limit"></dd></dl></div></section>
+<section class="section"><div class="section-head"><h2>Platform choices</h2><p>Initial loadout and growth conditions</p></div><div class="card flush table-wrap"><table><thead><tr><th>Responsibility</th><th>Initial choice</th><th>Boundary / growth condition</th></tr></thead><tbody id="stack-rows"></tbody></table></div></section>
+<section class="section"><div class="section-head"><h2>Decisions and deployment gates</h2></div><div class="card"><ul id="gates"></ul></div></section>
+<p class="hint section">This visual is a generated reading view, not an independently maintained authority. Data: <span class="mono">data/obelisk-research-system.json</span>. Full recommendation: <span class="mono source" id="source"></span>. Rights, access, installations, versioning, migration and publication need separate authorization.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let currentData;
+function text(id,value){$(id).textContent=value;}
+function chooseCase(id){
+ const c=currentData.scenarios.find(x=>x.id===id)||currentData.scenarios[0];
+ text('scenario-name',c.name);text('case-input',c.input);text('case-behavior',c.behavior);text('case-limit',c.limit);
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===c.id)));
+ window.arkenos?.state?.set('obelisk-case',c.id);
+}
+function render(data){
+ currentData=data;
+ for(const id of ['recommendation','outside','glue','steward','outputs','source','scope'])text(id,data[id]);
+ text('status',data.status);
+ $('modes').replaceChildren(...data.modes.map(m=>{const e=document.createElement('article');e.className='card mode';const h=document.createElement('h3');h.textContent=m.name;const own=document.createElement('p');own.textContent=m.owner;const out=document.createElement('p');out.textContent=m.output;const bound=document.createElement('p');bound.className='caption';bound.textContent=m.boundary;e.append(h,own,out,bound);return e;}));
+ $('scenario-controls').replaceChildren(...data.scenarios.map(c=>{const b=document.createElement('button');b.className='button small';b.dataset.case=c.id;b.type='button';b.textContent=c.name;b.addEventListener('click',()=>chooseCase(c.id));return b;}));
+ $('stack-rows').replaceChildren(...data.stacks.map(s=>{const tr=document.createElement('tr');for(const k of ['component','choice','condition']){const td=document.createElement('td');td.textContent=s[k];tr.append(td);}return tr;}));
+ $('gates').replaceChildren(...data.gates.map(g=>{const li=document.createElement('li');li.textContent=g;return li;}));
+ chooseCase(window.arkenos?.state?.get('obelisk-case','A')||'A');
+}
+function missing(){text('status','Data unavailable');$('status').className='status bad';text('scope','Open this artifact within arkenOS to load its sibling data. Missing data is not a passed check.');}
+window.initializeArtifact=()=>window.arkenos?.watch?window.arkenos.watch('data/obelisk-research-system.json',render,missing):missing();
+window.initializeArtifact();
+</script>
+</body></html>

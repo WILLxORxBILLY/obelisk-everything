@@ -1,0 +1,54 @@
+== 1. Where each arm lands; lengths (grid r in [0,1.6], h in [-0.3,1.3], step 0.02) ==
+places on/outside checked: 4416; strictly outside with both arms landing: 1275
+max |landing point - closed form| = 2.22e-16; max |arm length - d| = 4.44e-16
+cases where brute-force landing disagrees with (down lands iff r<=1, across lands iff 0<=h<=1): 0
+  region r<=1,0<=h<=1  : (down lands, across lands) observed = [(True, True)]
+  region r<=1,h>1      : (down lands, across lands) observed = [(True, False)]
+  region r>1,0<=h<=1   : (down lands, across lands) observed = [(False, True)]
+  region r>1,h<0       : (down lands, across lands) observed = [(False, False)]
+  region r>1,h>1       : (down lands, across lands) observed = [(False, False)]
+
+== 2. Equal arms at 45 degrees only (cone r = tan(a)(1-h), apex fixed at h=1) ==
+half-angle 20 deg: n=110  down/across ratio min=2.747477419 max=2.747477419  cot(a)=2.747477419  max|down-across|=5.721e-01
+half-angle 30 deg: n=168  down/across ratio min=1.732050808 max=1.732050808  cot(a)=1.732050808  max|down-across|=3.636e-01
+half-angle 40 deg: n=205  down/across ratio min=1.191753593 max=1.191753593  cot(a)=1.191753593  max|down-across|=9.537e-02
+half-angle 44 deg: n=212  down/across ratio min=1.035530314 max=1.035530314  cot(a)=1.035530314  max|down-across|=1.766e-02
+half-angle 45 deg: n=223  down/across ratio min=1.000000000 max=1.000000000  cot(a)=1.000000000  max|down-across|=1.110e-16
+half-angle 46 deg: n=226  down/across ratio min=0.965688775 max=0.965688775  cot(a)=0.965688775  max|down-across|=1.681e-02
+half-angle 50 deg: n=234  down/across ratio min=0.839099631 max=0.839099631  cot(a)=0.839099631  max|down-across|=8.035e-02
+half-angle 60 deg: n=257  down/across ratio min=0.577350269 max=0.577350269  cot(a)=0.577350269  max|down-across|=2.110e-01
+half-angle 70 deg: n=267  down/across ratio min=0.363970234 max=0.363970234  cot(a)=0.363970234  max|down-across|=3.167e-01
+
+== 3. The lit strip: rays of the right-angle wedge (psi from 0=down to 90deg=across) ==
+200 places, 721 rays each: max endpoint error = 1.11e-16 (heights 1-r and h)
+monotone failures = 0; largest gap between consecutive hits / d = 2.18e-03 (covers the strip)
+max |ray length - d/(sin psi + cos psi)| = 3.33e-16; shortest ray at psi=45deg, length d/sqrt2: err 2.22e-16
+
+== 4. Receiving wedge at a surface point: who lights s? ==
+(surface point, place) pairs tested: 5230; disagreements with 'r_x >= rho_s and h_x >= h_s': 0
+
+== 5. Mirror reflection at the surface in 3D: down -> out, across -> up ==
+500 surface points: max error of (down->out, across->up, (sin,cos)->(cos,sin) swap) = 4.56e-10
+max out-of-meridian component of a reflected wedge ray = 2.64e-10
+
+== 6. Which surface points send reflected light to x? (all senders on a grid, all wedge rays) ==
+senders 2460, reflected rays 147480
+x=(r=0.6,h=0.7), d=0.300: reflected rays reaching x leave the surface at heights [0.4000, 0.7000]; strip is [0.4000, 0.7000]
+x=(r=0.9,h=0.4), d=0.300: reflected rays reaching x leave the surface at heights [0.1000, 0.4000]; strip is [0.1000, 0.4000]
+x=(r=0.3,h=0.95), d=0.250: reflected rays reaching x leave the surface at heights [0.7000, 0.9500]; strip is [0.7000, 0.9500]
+x=(r=1.0,h=0.5), d=0.500: reflected rays reaching x leave the surface at heights [-0.0000, 0.5000]; strip is [0.0000, 0.5000]
+x=(r=0.75,h=0.75), d=0.500: reflected rays reaching x leave the surface at heights [0.2500, 0.7500]; strip is [0.2500, 0.7500]
+max |reach interval - strip endpoints| = 1.11e-16 (grid/tolerance limited)
+max sine of angle between (sender - s) and swapped (dh, dr) = 2.18e-02
+own light returned to x: 5 cases, all at the normal foot height h - d/2: True
+arm partners x*=(r+d,h-d), x**=(r-d,h+d): max landing mismatch / d mismatch = 3.14e-16
+
+== 7. Strips of two places meet only in the same direction (3D sampling) ==
+different directions, both heights < 1: smallest (min distance / (1 - higher height)) = 0.083 (> 0: never meet)
+different directions, both at height 1: 56 pairs, all share exactly the apex A
+same direction: 2000 pairs, disagreements with 'max(1-r1,1-r2) <= min(h1,h2)': 0
+
+== 8. The bridge: r^2 - (1-h)^2 = d (d + 2(1-h)) ==
+polynomial identity, 200000 random (r,h) incl. inside and out of range: max residual = 1.33e-15
+with sep = sqrt clamped as in Lean: identity sep^2 = d(d+2D) holds on 1.000 of points with r^2>=D^2 and on 0.000 of points with r^2<D^2
+tan(alpha/2) = d/sigma, alpha = arccos(D/r), on 74975 points: max rel residual = 9.80e-14

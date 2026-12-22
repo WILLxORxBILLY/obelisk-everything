@@ -1,0 +1,31 @@
+A. exact-rational brute force (d=2..10, 4 values of a, 3 splits): mismatches in Prop1 / Cor1 / mean / compact / var = 0
+B. session table from generating functions, a = 0.1, even split
+  d cast pts  incl mid strict mid
+  4   0.7290    0.2710     0.0910   (1-a)^(d-1)=0.72900, (1-a)^d=0.65610, total=1.000000000000
+ 16   0.2059    0.5217     0.4141   (1-a)^(d-1)=0.20589, (1-a)^d=0.18530, total=1.000000000000
+ 64   0.0013    0.8378     0.8089   (1-a)^(d-1)=0.00131, (1-a)^d=0.00118, total=1.000000000000
+C1. Monte Carlo, 2,000,000 quanta per d, a = 0.1, even split
+   d=  4: cast 0.7288  incl middle half 0.2712  mean K 1.998  var K 3.095
+   d= 16: cast 0.2062  incl middle half 0.5210  mean K 7.998  var K 26.302
+   d= 64: cast 0.0013  incl middle half 0.8381  mean K 32.009  var K 133.820
+F/C2. continuum density by quad vs continuous-time telegraph Monte Carlo (400,000 paths)
+   lam=0.4: integral 0.329680 (1-e^-lam 0.329680); atoms MC 0.6694 vs e^-lam 0.6703; middle half quad 0.1663 vs MC 0.1669
+   lam=1.6: integral 0.798103 (1-e^-lam 0.798103); atoms MC 0.2023 vs e^-lam 0.2019; middle half quad 0.4423 vs MC 0.4419
+   lam=6.4: integral 0.998338 (1-e^-lam 0.998338); atoms MC 0.0016 vs e^-lam 0.0017; middle half quad 0.7995 vs MC 0.7995
+   g(1/2)/sqrt(2lam/pi) at lam=6.4: 0.9798
+   g(1/2)/sqrt(2lam/pi) at lam=25.6: 0.9951
+   g(1/2)/sqrt(2lam/pi) at lam=102.4: 0.9988
+D. explicit (r,h) lattice: place at gap d, track amounts by position, a = 0.1, pD = 0.8, gamma in {0, 0.05}
+   gamma=0.0: mass err 6.7e-16; imbalance err 1.1e-16; all amount at gap d-t at step t: True; Q (rescaled) nonincreasing: True; landing = e^(-gamma d) x walk law err 0.0e+00
+   gamma=0.05: mass err 2.8e-16; imbalance err 2.2e-16; all amount at gap d-t at step t: True; Q (rescaled) nonincreasing: True; landing = e^(-gamma d) x walk law err 2.8e-17
+   pD=1/2, a=0.3: max |Delta| = 0.0e+00 (both heading totals conserved)
+R9: emission per unit target, a = 0.1, gamma = 0.05
+   d=4: sharp rem 1.221 smear 1.372 both 1.675; mid cell smear 10.989 sqrt(2 pi var) 4.411 sqrt(pi d (1-a)/(2a)) 7.520
+   d=16: sharp rem 2.226 smear 4.857 both 10.809; mid cell smear 16.392 sqrt(2 pi var) 12.850 sqrt(pi d (1-a)/(2a)) 15.040
+   d=64: sharp rem 24.533 smear 763.347 both 18726.829; mid cell smear 30.640 sqrt(2 pi var) 29.016 sqrt(pi d (1-a)/(2a)) 30.080
+   d=256: sharp rem 362217.450 smear 465757753086.948 both 168705585459819840.000; mid cell smear 60.430 sqrt(2 pi var) 59.635 sqrt(pi d (1-a)/(2a)) 60.159
+E. T6 by weighted log-linear regression (not ML). d = 2..40 step 2, E = 400 quanta, Poisson, 200 worlds per truth
+   truth removal : gamma_hat 0.0499+-0.0017, a_hat 0.0000+-0.0000, calls {'removal': 200, 'smearing': 0, 'both': 0, 'neither': 0}
+   truth smearing: gamma_hat -0.0001+-0.0009, a_hat 0.0994+-0.0018, calls {'removal': 0, 'smearing': 199, 'both': 1, 'neither': 0}
+   truth both    : gamma_hat 0.0497+-0.0018, a_hat 0.0981+-0.0033, calls {'removal': 0, 'smearing': 0, 'both': 200, 'neither': 0}
+   confound: smearing a=0.1 vs removal gamma*=-ln(0.9), cast-point arrival ratio at d=2,8,32: [1.111111, 1.111111, 1.111111]

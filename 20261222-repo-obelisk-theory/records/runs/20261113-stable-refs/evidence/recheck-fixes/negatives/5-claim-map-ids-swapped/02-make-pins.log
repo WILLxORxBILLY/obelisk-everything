@@ -1,0 +1,10 @@
+$ make pins
+python3 .github/scripts/record_indexes.py
+record indexes complete; nothing written
+python3 .github/scripts/claims_register.py build
+REGISTER HISTORY: arrangement's tc_note at the base, the merge-base of HEAD with main (98cc235a) was {"authority": {"approvals": ["W-091"], "tc": "TC-036"}, "date": "2026-11-10", "effect": "claim noted by TC-036", "tc"... and is now {"authority": {"approvals": ["W-091"], "tc": "TC-036"}, "date": "2026-11-10", "effect": "claim noted by TC-036", "tc"... (a field written by hand may be added, or added to, never changed or removed)
+REGISTER HISTORY: aperture's tc_note at the base, the merge-base of HEAD with main (98cc235a) was {"authority": {"approvals": ["W-091"], "tc": "TC-036"}, "date": "2026-11-10", "effect": "claim noted by TC-036", "tc"... and is now {"authority": {"approvals": ["W-091"], "tc": "TC-036"}, "date": "2026-11-10", "effect": "claim noted by TC-036", "tc"... (a field written by hand may be added, or added to, never changed or removed)
+BUILD STOPPED: theory/CLAIMS.jsonl already breaks its history rules (compared with the base, the merge-base of HEAD with main (98cc235a), HEAD; rows live in a register committed since the base: read); theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written. These rows of theory/CLAIMS.jsonl are source data the builder carries forward, so `make pins` cannot repair them. Restore the file from HEAD (`git checkout HEAD -- theory/CLAIMS.jsonl`), then run `make pins`. Where HEAD itself holds the edit (a rule broken against the base by a committed row, or a row committed only as retired), restoring keeps it: put those rows right by hand as the lines above say.
+make: *** [pins] Error 1
+
+exit 2

@@ -1,0 +1,10 @@
+E, n=5, paces 2 on outside cells with j=0, 1 elsewhere: closed = False
+D: closing space with removal dim 7; named rates 16; named rates alive: []
+E: closing space with removal dim 39; named rates 16; named rates alive: []
+F: closing space with removal dim 23; named rates 16; named rates alive: []
+A: dim 42
+  alive rates surface->inside: [((0, 0), (0, 1)), ((4, 4), (3, 4))]
+  alive rates inside->surface: [((0, 1), (0, 0)), ((0, 1), (1, 1)), ((3, 4), (3, 3)), ((3, 4), (4, 4))]
+  alive rates outside->surface: [((1, 0), (1, 1)), ((4, 3), (3, 3))]
+  from strict outside, some inside cell reachable by alive rates: False
+  from inside, some strict-outside cell reachable: True

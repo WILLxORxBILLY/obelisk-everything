@@ -1,0 +1,18 @@
+FLAT slice, even split: is the lit state level across places?
+ n=6 gam=2.05: lam=0.500000 e min=0.05000000 max=0.05000000 level root=0.05000000
+ n=6 gam=2.5: lam=0.500000 e min=0.50000000 max=0.50000000 level root=0.50000000
+ n=6 gam=4.0: lam=0.500000 e min=2.00000000 max=2.00000000 level root=2.00000000
+ n=6 gam=10.0: lam=0.500000 e min=8.00000000 max=8.00000000 level root=8.00000000
+ n=12 gam=2.05: lam=0.500000 e min=0.05000000 max=0.05000000 level root=0.05000000
+ n=12 gam=2.5: lam=0.500000 e min=0.50000000 max=0.50000000 level root=0.50000000
+ n=12 gam=4.0: lam=0.500000 e min=2.00000000 max=2.00000000 level root=2.00000000
+ n=12 gam=10.0: lam=0.500000 e min=8.00000000 max=8.00000000 level root=8.00000000
+FLAT slice, p=0.7: lit state against the leading place pattern
+ gam*lam=1.02: e/v max/min=1.0755; arrival density rim/A=5.0318
+ gam*lam=1.2: e/v max/min=1.6174; arrival density rim/A=3.9250
+ gam*lam=2.0: e/v max/min=2.9276; arrival density rim/A=2.8513
+ gam*lam=5.0: e/v max/min=4.2894; arrival density rim/A=2.3721
+ROUND THE AXIS, even split: share (area x density^2) of arrivals off the band at A
+ n=10 lam=2.5570 leading offA=0.0166 | x1.02: offA=0.017 e(col0) mean=0.00844 e(rest) max=0.00033 | x1.5: offA=0.024 e(col0) mean=0.204 e(rest) max=0.0183 | x3.0: offA=0.120 e(col0) mean=0.804 e(rest) max=0.393 | x10.0: offA=0.496 e(col0) mean=3.57 e(rest) max=3.27
+ n=20 lam=5.0268 leading offA=0.0033 | x1.02: offA=0.003 e(col0) mean=0.00415 e(rest) max=4.22e-05 | x1.5: offA=0.004 e(col0) mean=0.102 e(rest) max=0.00235 | x3.0: offA=0.019 e(col0) mean=0.402 e(rest) max=0.113 | x10.0: offA=0.383 e(col0) mean=1.8 e(rest) max=1.65
+ n=40 lam=10.0129 leading offA=0.0007 | x1.02: offA=0.001 e(col0) mean=0.00204 e(rest) max=5.25e-06 | x1.5: offA=0.001 e(col0) mean=0.0505 e(rest) max=0.000289 | x3.0: offA=0.003 e(col0) mean=0.201 e(rest) max=0.0292 | x10.0: offA=0.257 e(col0) mean=0.901 e(rest) max=0.824

@@ -1,0 +1,45 @@
+{
+  "status": "phase2_top_complete_pending_pair_reconciliation",
+  "role": "top",
+  "working_story_sha256": "be5f0926ab05a027a81bf46993387489211b36a16006393ca7f01416ff98768a",
+  "files": [
+    "STORY-SEED.md",
+    "STORY-SEED.json",
+    "PHASE1.json",
+    "REPORT.md",
+    "MAP.json",
+    "STORY-AGREEMENT.md",
+    "STORY-AGREEMENT.json",
+    "build_phase2.py",
+    "illustrative_geometry.py",
+    "COMPLETE.json"
+  ],
+  "checks_actually_run": [
+    "SHA-256 frozen working story equals requested digest",
+    "read both seed markdown and JSON plus frozen working spine",
+    "JSON parsed; 12 ordered moment IDs match working story in both phase2 JSON files",
+    "18 unique working-story cell IDs",
+    "all moment morphology and direction fields present",
+    "named files exist before COMPLETE.json was written",
+    "illustrative coordinate domains and reconstruction for every cell at every moment",
+    "executed per-cell tent union midpoint quadrature at 90^3 and 130^3 grids",
+    "verified bands and sectors sum to whole gap",
+    "recorded grid sign agreement or sensitivity at each transition",
+    "independent seeded 2000-point brute lambda-grid comparison of optimized tent membership: 0 discrepancies above analytical discretization bound"
+  ],
+  "not_run": [
+    "formal quadrature error bounds",
+    "comparison with bottom worker coordinate/domain checks",
+    "peer acceptance or joint reconciliation",
+    "empirical validation",
+    "L3 normalization or V calculation"
+  ],
+  "unresolved": [
+    "This is the top worker’s assessment of the provisional spine; the partner has not necessarily read or accepted these corrections. Election clarification, M09 additions and the M06 action encoding require pair reconciliation.",
+    "Whether the withholding action is placeable under the candidate A and, if so, its departure is unresolved; do not force incompatible material into A-space.",
+    "The illustrative tent drawing and numerical placements are only the top worker’s scenario, not an empirically calibrated or pair-reconciled map; other rules and placements may produce different sector or whole-gap directions. The partner’s independently executed coordinates and checks have not been inspected.",
+    "The exact activation evidence and aggregation are not supplied. A stipulated fictional L2 is illustrative only; no actual reading follows without readable endpoint L3 and all State Law conditions.",
+    "Illustrative top-down numeric placements and the partner bottom-up numeric map are independent; numerical agreement has not been checked."
+  ],
+  "completed_at_utc": "2026-10-31T08:12:26.354641+00:00"
+}

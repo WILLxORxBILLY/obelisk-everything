@@ -1,0 +1,41 @@
+== A: product laws, exact ==
+   A product: 1845 (law, r, y) cases; worst E Var / max chi(B-) = 0.7343; worst E Var / (X/r) = 0.6514
+  ok   A product: (1.1) holds in every case
+== B: walkers from fixed starts (sum of independent one-hot vectors), exact ==
+   B walkers: 960 (law, r, y) cases; worst E Var / max chi(B-) = 0.9468; worst E Var / (X/r) = 0.9013
+  ok   B walkers: (1.1) holds in every case
+== C: positively correlated start: L light cells that are all full or all empty, below a heavy top ==
+   L=2: Cov(eta_0, eta_1) = 1/4; blocks [(0, 2)]; E Var = 0.9088; max chi(B-) = 0.5000; X/r = 10.5000; ratio to max chi(B-) = 1.818
+  ok   C L=2: without NC the first inequality of (1.1) fails (ratio > 1)
+   L=3: Cov(eta_0, eta_1) = 1/4; blocks [(0, 3)]; E Var = 1.8308; max chi(B-) = 0.7500; X/r = 10.7500; ratio to max chi(B-) = 2.441
+  ok   C L=3: without NC the first inequality of (1.1) fails (ratio > 1)
+   L=4: Cov(eta_0, eta_1) = 1/4; blocks [(0, 4)]; E Var = 2.8174; max chi(B-) = 1.0000; X/r = 11.0000; ratio to max chi(B-) = 2.817
+  ok   C L=4: without NC the first inequality of (1.1) fails (ratio > 1)
+   L=6: Cov(eta_0, eta_1) = 1/4; blocks [(0, 6)]; E Var = 4.3573; max chi(B-) = 1.5000; X/r = 11.5000; ratio to max chi(B-) = 2.905
+  ok   C L=6: without NC the first inequality of (1.1) fails (ratio > 1)
+   front-position mixture: w.p. 1/2 depths 0..3 hold Bernoulli(3/4), else Bernoulli(1/4); top Binomial(40,1/2)
+   Cov(eta_0, eta_1) = 1/16; E Var = 1.4888; max chi(B-) = 1.0000; ratio 1.489
+  ok   C mixture of two profiles: the bound fails (ratio > 1)
+== D: slight order violation: y_d = delta * (d mod 2), product Bernoulli(1/2), K = 48 ==
+  ok   D delta=1/2 r=1: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/2 r=4: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/2 r=8: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/2 r=16: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/2 r=24: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+   delta=1/2: r=1: E Var/(X/r)=0.062; r=4: E Var/(X/r)=0.248; r=8: E Var/(X/r)=0.491; r=16: E Var/(X/r)=1.000; r=24: E Var/(X/r)=1.333
+  ok   D delta=1/2: X/r exceeded at some r tested iff r > 4/delta^2 is tested (floor ~ delta^2 r/4)
+  ok   D delta=1/4 r=1: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/4 r=4: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/4 r=8: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/4 r=16: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+  ok   D delta=1/4 r=24: robust bound E Var <= (sqrt(max chi(B-)) + dist*sqrt(X))^2 holds
+   delta=1/4: r=1: E Var/(X/r)=0.016; r=4: E Var/(X/r)=0.062; r=8: E Var/(X/r)=0.123; r=16: E Var/(X/r)=0.250; r=24: E Var/(X/r)=0.333
+  ok   D delta=1/4: X/r exceeded at some r tested iff r > 4/delta^2 is tested (floor ~ delta^2 r/4)
+== E: unequal rates within a depth: two lanes (fast, slow) toward the surface, pooled per depth (floats) ==
+   r= 2: sup_t E Var / (X/r): depth blocks pooled over lanes 0.323; same number of blocks, split per lane 0.197
+   r= 4: sup_t E Var / (X/r): depth blocks pooled over lanes 0.616; same number of blocks, split per lane 0.166
+   r= 8: sup_t E Var / (X/r): depth blocks pooled over lanes 1.219; same number of blocks, split per lane 0.126
+   r=12: sup_t E Var / (X/r): depth blocks pooled over lanes 1.825; same number of blocks, split per lane 0.100
+   (pooled ratios rise with r: no r-uniform X/r bound for depth-pooled counts when rates differ within a depth)
+
+RESULT: ALL AS EXPECTED

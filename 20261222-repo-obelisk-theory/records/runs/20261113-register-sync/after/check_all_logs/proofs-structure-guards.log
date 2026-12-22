@@ -1,0 +1,550 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts", "test_check_proofs.py", "test_package_workflow.py", "test_check_all.py"]
+test_closed_gap_must_leave_the_pinned_list (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_commented_out_print_line_fails (test_check_proofs.AxiomReportCoverageTests) ... ok
+test_covered_module_losing_its_report_fails (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_covered_modules_can_only_grow (test_check_proofs.AxiomReportCoverageTests) ... ok
+test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) ... test_exceptions_are_fixed_at_the_12_interior_gaps (test_check_proofs.AxiomReportCoverageTests) ... ok
+test_head_reports_pass (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_print_line_from_another_module_fails (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_qualified_names_follow_namespaces (test_check_proofs.AxiomReportCoverageTests) ... ok
+test_removed_foreign_line_must_leave_the_pinned_list (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_report_of_an_unlisted_module_fails (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_stray_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) ... FAIL
+test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) ... test_cell_era_report_rejects_stray_names_and_loss (test_check_proofs.FullCoverageRootTests) ... FAIL
+test_declaration_regex_reads_greek_names_whole (test_check_proofs.FullCoverageRootTests) ... ok
+test_greek_name_print_is_required_in_a_root_report (test_check_proofs.FullCoverageRootTests) ... FAIL
+test_original_modules_are_the_seven (test_check_proofs.FullCoverageRootTests) ... ok
+test_root_module_report_missing_a_print_fails_with_its_name (test_check_proofs.FullCoverageRootTests) ... FAIL
+test_cache_download_is_opt_in (test_check_proofs.OutOfRootTests) ... ok
+test_missing_out_of_root_module_fails (test_check_proofs.OutOfRootTests) ... ok
+test_out_of_root_list_matches_the_root (test_check_proofs.OutOfRootTests) ... ok
+test_out_of_root_module_must_be_built_and_reported (test_check_proofs.OutOfRootTests) ... FAIL
+test_out_of_root_module_needs_an_inventory_entry (test_check_proofs.OutOfRootTests) ... FAIL
+test_out_of_root_report_must_print_every_theorem (test_check_proofs.OutOfRootTests) ... FAIL
+test_out_of_root_report_still_rejects_stray_names (test_check_proofs.OutOfRootTests) ... FAIL
+test_root_importing_an_out_of_root_module_fails (test_check_proofs.OutOfRootTests) ... FAIL
+test_added_file_cannot_hide_a_preserved_file (test_check_proofs.ProofStructureTests) ... ok
+test_added_file_without_ruling_fails (test_check_proofs.ProofStructureTests) ... ok
+test_added_module_must_be_built (test_check_proofs.ProofStructureTests) ... ok
+test_axiom_declaration_fails (test_check_proofs.ProofStructureTests) ... ok
+test_broken_import_fails (test_check_proofs.ProofStructureTests) ... ok
+test_circle_segment_cannot_omit_its_final_theorem (test_check_proofs.ProofStructureTests) ... ok
+test_circle_segment_is_proved_and_reproduced (test_check_proofs.ProofStructureTests) ... FAIL
+test_circle_segment_requires_its_axiom_report (test_check_proofs.ProofStructureTests) ... ok
+test_claim_on_added_file_needs_assumptions (test_check_proofs.ProofStructureTests) ... ok
+test_comment_placeholders_are_not_proofs (test_check_proofs.ProofStructureTests) ... ok
+test_dated_copy_bytes_are_pinned (test_check_proofs.ProofStructureTests) ... ok
+test_dated_copy_is_not_a_project_file_and_takes_no_extra_files (test_check_proofs.ProofStructureTests) ... FAIL
+test_h1_cannot_be_marked_proved (test_check_proofs.ProofStructureTests) ... ok
+test_lean_build_cache_is_ignored (test_check_proofs.ProofStructureTests) ... ok
+test_missing_preserved_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_repository_proofs_pass (test_check_proofs.ProofStructureTests) ... FAIL
+test_root_imports_every_module (test_check_proofs.ProofStructureTests) ... ok
+test_sorry_in_a_claimed_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_sorry_in_consequences_fails (test_check_proofs.ProofStructureTests) ... ok
+test_sorry_is_found_outside_comments (test_check_proofs.ProofStructureTests) ... ok
+test_unlisted_added_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_unlisted_lean_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_build_inputs_use_current_layout (test_package_workflow.PackageWorkflowTests) ... ok
+test_documentation_does_not_trigger_package_matrix (test_package_workflow.PackageWorkflowTests) ... ok
+test_documentation_workflow_stays_unfiltered (test_package_workflow.PackageWorkflowTests) ... ok
+test_package_inputs_trigger_each_event (test_package_workflow.PackageWorkflowTests) ... ok
+test_proof_reproduction_uses_current_layout (test_package_workflow.PackageWorkflowTests) ... ok
+test_commands_logs_and_summary_preserve_raw_exits (test_check_all.LocalCheckTests) ... ok
+test_context_guard_blocks_network_and_real_key_path_before_io (test_check_all.LocalCheckTests) ... ok
+test_default_package_python_is_the_package_venv_when_present (test_check_all.LocalCheckTests) ... ok
+test_docs_probe_distinguishes_external_input_from_available_scope (test_check_all.LocalCheckTests) ... ok
+test_existing_evidence_is_not_overwritten (test_check_all.LocalCheckTests) ... ok
+test_gated_check_does_not_run_after_missing_prerequisite (test_check_all.LocalCheckTests) ... ok
+test_known_state_counts_toward_pass_and_is_listed (test_check_all.LocalCheckTests) ... ok
+test_missing_runtime_is_unavailable_not_a_pass (test_check_all.LocalCheckTests) ... ok
+test_node_environment_local_external_and_skip (test_check_all.LocalCheckTests) ... ok
+test_register_only_known_external_closure_is_unavailable (test_check_all.LocalCheckTests) ... ok
+test_register_plain_stale_is_a_known_state_only_with_its_prerequisites (test_check_all.LocalCheckTests) ... ok
+test_register_snapshot_pin_matches_the_register_tests (test_check_all.LocalCheckTests) ... ok
+test_register_statements_pass_only_on_zero_or_the_pinned_snapshot (test_check_all.LocalCheckTests) ... ok
+test_register_suite_accepts_only_pinned_outcomes (test_check_all.LocalCheckTests) ... ok
+test_run_with_environment_records_additions (test_check_all.LocalCheckTests) ... ok
+test_skip_is_unavailable_and_listed_in_summary (test_check_all.LocalCheckTests) ... ok
+test_status_precedence (test_check_all.LocalCheckTests) ... ok
+test_suite_passes_real_tests_but_rejects_empty_and_skipped (test_check_all.LocalCheckTests) ... ok
+test_timeout_is_failure_not_unavailable (test_check_all.LocalCheckTests) ... ok
+test_timeout_must_be_finite_and_positive (test_check_all.LocalCheckTests) ... ok
+
+======================================================================
+FAIL: test_closed_gap_must_leave_the_pinned_list (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 348, in test_closed_gap_must_leave_the_pinned_list
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[521 chars].py'] != ['Stale axiom-report gap in check_proofs.py[45 chars]ted']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Stale axiom-report gap in check_proofs.py[44 chars]nted'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 764 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_covered_module_losing_its_report_fails (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 390, in test_covered_module_losing_its_report_fails
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[516 chars]ean'] != ['Axiom report missing for covered module O[40 chars]ean']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report missing for covered module O[39 chars]lean'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 680 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) (module='Obelisk/Heredity.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 301, in test_deleted_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[553 chars].py'] != ['Axiom report check/HeredityAxioms.lean om[77 chars]ne)']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/HeredityAxioms.lean om[76 chars]one)'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 916 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) (module='Obelisk/CellAdmissibility.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 301, in test_deleted_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[569 chars].py'] != ['Axiom report check/CellAdmissibilityAxiom[93 chars]om)']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/CellAdmissibilityAxiom[92 chars]Dom)'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 962 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) (module='Obelisk/Wedges.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 301, in test_deleted_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[547 chars]lf)'] != ['Axiom report check/WedgesAxioms.lean omit[71 chars]lf)']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/WedgesAxioms.lean omit[70 chars]alf)'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 711 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) (module='Obelisk/NeverRaisesInstances.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 301, in test_deleted_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[567 chars].py'] != ['Axiom report check/NeverRaisesInstancesAx[91 chars]sq)']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/NeverRaisesInstancesAx[90 chars]dsq)'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 948 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deleted_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests) (module='Obelisk/WeekFacts.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 301, in test_deleted_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[549 chars]ne)'] != ['Axiom report check/WeekFactsAxioms.lean o[73 chars]ne)']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/WeekFactsAxioms.lean o[72 chars]one)'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 716 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_head_reports_pass (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 250, in test_head_reports_pass
+    self.assertEqual([e for e in check_project(ROOT) if "xiom report" in e or "axiom-report" in e], [])
+AssertionError: Lists differ: ['Axiom report check/ReplyConservationAxio[98 chars].py'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py'
+
++ []
+- ['Axiom report check/ReplyConservationAxioms.lean is not covered: add '
+-  'Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py']
+
+======================================================================
+FAIL: test_print_line_from_another_module_fails (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 338, in test_print_line_from_another_module_fails
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[562 chars].py'] != ['Axiom report check/HeredityAxioms.lean pr[86 chars]gle']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/HeredityAxioms.lean pr[85 chars]ngle'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 940 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_removed_foreign_line_must_leave_the_pinned_list (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 408, in test_removed_foreign_line_must_leave_the_pinned_list
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[550 chars].py'] != ['Stale foreign axiom-report line in check_[74 chars]oom']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Stale foreign axiom-report line in check_[73 chars]room'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 926 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_report_of_an_unlisted_module_fails (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 398, in test_report_of_an_unlisted_module_fails
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[551 chars].py'] != ['Axiom report check/WedgesAxioms.lean is n[75 chars].py']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/WedgesAxioms.lean is n[74 chars]s.py'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 731 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_stray_print_line_fails_with_its_name (test_check_proofs.AxiomReportCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 327, in test_stray_print_line_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[550 chars]dge'] != ['Axiom report check/WedgesAxioms.lean prin[74 chars]dge']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/WedgesAxioms.lean prin[73 chars]edge'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 720 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/Core.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.Spaces.space_injective of Obelisk/Core.lean']
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/StateLaw.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.Normalization.eq_zero_iff of Obelisk/StateLaw.lean']
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/Geometry.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.CompatFn.more_compatible of Obelisk/Geometry.lean']
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/Residual.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.StateSpace.residualVolume_eq of Obelisk/Residual.lean']
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/Model.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.apex_right_angle of Obelisk/Model.lean']
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/Coverage.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.window_cover of Obelisk/Coverage.lean']
+
+======================================================================
+FAIL: test_cell_era_report_missing_a_print_fails_for_each_original_module (test_check_proofs.FullCoverageRootTests) (module='Obelisk/Interior.lean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 612, in test_cell_era_report_missing_a_print_fails_for_each_original_module
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py', 'Axiom report check/CellEraUpdateAxioms.lean omits #print axioms for theorem Obelisk.Interior.interior_residual_zero_iff of Obelisk/Interior.lean']
+
+======================================================================
+FAIL: test_cell_era_report_rejects_stray_names_and_loss (test_check_proofs.FullCoverageRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 625, in test_cell_era_report_rejects_stray_names_and_loss
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[543 chars]uch'] != ['Axiom report check/CellEraUpdateAxioms.le[67 chars]uch']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/CellEraUpdateAxioms.le[66 chars]such'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 720 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_greek_name_print_is_required_in_a_root_report (test_check_proofs.FullCoverageRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 575, in test_greek_name_print_is_required_in_a_root_report
+    self.assertEqual(len(errors), 1, errors)
+AssertionError: 7 != 1 : ['Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean', 'Lean files on disk do not match the preserved manifest and the added files', 'No inventory entry: Obelisk/ReplyConservation.lean', 'No inventory entry: check/ReplyConservationAxioms.lean', 'Obelisk.lean does not import ReplyConservation', 'Axiom report check/LipschitzAxioms.lean omits #print axioms for lemma Obelisk.Interior.aOf_ρstar_sq of Obelisk/Lipschitz.lean', 'Axiom report check/ReplyConservationAxioms.lean is not covered: add Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py']
+
+======================================================================
+FAIL: test_root_module_report_missing_a_print_fails_with_its_name (test_check_proofs.FullCoverageRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 560, in test_root_module_report_missing_a_print_fails_with_its_name
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[563 chars].py'] != ['Axiom report check/LipschitzAxioms.lean o[87 chars]ean']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/LipschitzAxioms.lean o[86 chars]lean'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 942 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_out_of_root_module_must_be_built_and_reported (test_check_proofs.OutOfRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 450, in test_out_of_root_module_must_be_built_and_reported
+    self.assertEqual(
+AssertionError: Lists differ: ['Axiom report check/ReplyConservationAxiom[558 chars]Law'] != ['reproduce.sh does not build added module [82 chars]Law']
+
+First differing element 0:
+'Axiom report check/ReplyConservationAxiom[96 chars]s.py'
+'reproduce.sh does not build added module SlideLaw'
+
+First list contains 6 additional elements.
+First extra element 2:
+'No inventory entry: Obelisk/ReplyConservation.lean'
+
+Diff is 708 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_out_of_root_module_needs_an_inventory_entry (test_check_proofs.OutOfRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 473, in test_out_of_root_module_needs_an_inventory_entry
+    self.assertEqual(check_project(root), ["No inventory entry: Obelisk/SlideLaw.lean"])
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[473 chars].py'] != ['No inventory entry: Obelisk/SlideLaw.lean']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'No inventory entry: Obelisk/SlideLaw.lean'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 700 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_out_of_root_report_must_print_every_theorem (test_check_proofs.OutOfRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 484, in test_out_of_root_report_must_print_every_theorem
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[559 chars]ean'] != ['Axiom report check/SlideLawAxioms.lean om[83 chars]ean']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/SlideLawAxioms.lean om[82 chars]lean'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 733 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_out_of_root_report_still_rejects_stray_names (test_check_proofs.OutOfRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 499, in test_out_of_root_report_still_rejects_stray_names
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[687 chars]q_1'] != ['Axiom report check/SlideLawAxioms.lean pr[211 chars]q_1']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Axiom report check/SlideLawAxioms.lean pr[85 chars]ngle'
+
+First list contains 6 additional elements.
+First extra element 2:
+'No inventory entry: Obelisk/ReplyConservation.lean'
+
+Diff is 868 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_root_importing_an_out_of_root_module_fails (test_check_proofs.OutOfRootTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 437, in test_root_importing_an_out_of_root_module_fails
+    self.assertEqual(
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConserv[521 chars].py'] != ['Obelisk.lean imports out-of-root module S[45 chars]py)']
+
+First differing element 0:
+'Unlisted Lean files: Obelisk/ReplyConserv[42 chars]lean'
+'Obelisk.lean imports out-of-root module S[44 chars].py)'
+
+First list contains 6 additional elements.
+First extra element 1:
+'Lean files on disk do not match the preserved manifest and the added files'
+
+Diff is 768 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_circle_segment_is_proved_and_reproduced (test_check_proofs.ProofStructureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 37, in test_circle_segment_is_proved_and_reproduced
+    self.assertEqual(check_project(ROOT), [])
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConser[429 chars].py'] != []
+
+First list contains 6 additional elements.
+First extra element 0:
+'Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean'
+
++ []
+- ['Unlisted Lean files: Obelisk/ReplyConservation.lean, '
+-  'check/ReplyConservationAxioms.lean',
+-  'Lean files on disk do not match the preserved manifest and the added files',
+-  'No inventory entry: Obelisk/ReplyConservation.lean',
+-  'No inventory entry: check/ReplyConservationAxioms.lean',
+-  'Obelisk.lean does not import ReplyConservation',
+-  'Axiom report check/ReplyConservationAxioms.lean is not covered: add '
+-  'Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py']
+
+======================================================================
+FAIL: test_dated_copy_is_not_a_project_file_and_takes_no_extra_files (test_check_proofs.ProofStructureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 118, in test_dated_copy_is_not_a_project_file_and_takes_no_extra_files
+    self.assertEqual(check_project(root), [])
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConser[429 chars].py'] != []
+
+First list contains 6 additional elements.
+First extra element 0:
+'Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean'
+
++ []
+- ['Unlisted Lean files: Obelisk/ReplyConservation.lean, '
+-  'check/ReplyConservationAxioms.lean',
+-  'Lean files on disk do not match the preserved manifest and the added files',
+-  'No inventory entry: Obelisk/ReplyConservation.lean',
+-  'No inventory entry: check/ReplyConservationAxioms.lean',
+-  'Obelisk.lean does not import ReplyConservation',
+-  'Axiom report check/ReplyConservationAxioms.lean is not covered: add '
+-  'Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py']
+
+======================================================================
+FAIL: test_repository_proofs_pass (test_check_proofs.ProofStructureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_check_proofs.py", line 68, in test_repository_proofs_pass
+    self.assertEqual(check_project(ROOT), [])
+AssertionError: Lists differ: ['Unlisted Lean files: Obelisk/ReplyConser[429 chars].py'] != []
+
+First list contains 6 additional elements.
+First extra element 0:
+'Unlisted Lean files: Obelisk/ReplyConservation.lean, check/ReplyConservationAxioms.lean'
+
++ []
+- ['Unlisted Lean files: Obelisk/ReplyConservation.lean, '
+-  'check/ReplyConservationAxioms.lean',
+-  'Lean files on disk do not match the preserved manifest and the added files',
+-  'No inventory entry: Obelisk/ReplyConservation.lean',
+-  'No inventory entry: check/ReplyConservationAxioms.lean',
+-  'Obelisk.lean does not import ReplyConservation',
+-  'Axiom report check/ReplyConservationAxioms.lean is not covered: add '
+-  'Obelisk/ReplyConservation.lean to AXIOM_REPORT_MODULES in check_proofs.py']
+
+----------------------------------------------------------------------
+Ran 73 tests in 145.226s
+
+FAILED (failures=30)
+
+status: fail; exit_code: 1; reason: see log

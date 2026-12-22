@@ -1,0 +1,5 @@
+# FBI anti-subversion: McCarthy-era pressure, COINTELPRO, exposure and institutional aftermath
+
+Bound FBI anti-subversion institutional cycle approximately 1947–1976; distinguish prehistory, McCarthy the senator and his political mechanisms, FBI/Hoover, executive oversight, field agents, targeted organizations, press and Congress. COINTELPRO 1956–1971 and 1971 exposure/Church Committee 1975–1976 supply a bounded ending and residue. McCarthyism and the FBI are NOT identical. Candidate A could concern lawful constitutional security; show tension between constitutional ‘ought’, anti-subversive mission absolutization, career/loyalty incentives, field operations, target portrayal, secrecy, leaks, hearings and reforms. Don’t adopt the state’s characterization of targets as narrator truth. Distinguish organization from broad national society and its nested invocations.
+
+Use the shared semantic contract, not the old viewer’s scripted mechanics. Both roles must tell the SAME full story with stable moments; disagreements stay explicit.

@@ -1,0 +1,21 @@
+PLANT tally weight on j: 1/2 -> 1/3: exit 1; failed checks 5; missed planted errors 0; crash False
+    PASS  check_obstruction: 20 of 20 checks pass; 3 of 3 planted errors caught
+    PASS  check_depth: 34 of 34 checks pass; 3 of 3 planted errors caught
+    PASS  check_lower_bound: 68 of 68 checks pass; 3 of 3 planted errors caught
+    FAIL  check_band_resolved: 50 of 55 checks pass; 3 of 3 planted errors caught
+    PASS  check_minimal_state: 22 of 22 checks pass; 3 of 3 planted errors caught
+    PASS  check_equality: 7 of 7 checks pass; 2 of 2 planted errors caught
+PLANT is_closed always True: exit 1; failed checks 4; missed planted errors 1; crash False
+    PASS  check_obstruction: 20 of 20 checks pass; 3 of 3 planted errors caught
+    FAIL  check_depth: 33 of 34 checks pass; 2 of 3 planted errors caught
+    FAIL  check_lower_bound: 67 of 68 checks pass; 3 of 3 planted errors caught
+    PASS  check_band_resolved: 55 of 55 checks pass; 3 of 3 planted errors caught
+    FAIL  check_minimal_state: 21 of 22 checks pass; 3 of 3 planted errors caught
+    FAIL  check_equality: 6 of 7 checks pass; 2 of 2 planted errors caught
+PLANT irreducible always True: exit 1; failed checks 1; missed planted errors 0; crash True
+    PASS  check_obstruction: 20 of 20 checks pass; 3 of 3 planted errors caught
+    PASS  check_depth: 34 of 34 checks pass; 3 of 3 planted errors caught
+    FAIL  I4  on random layered chains (two sectors joined through a middle set)
+    PASS  check_band_resolved: 55 of 55 checks pass; 3 of 3 planted errors caught
+    FAIL  check_minimal_state: 21 of 22 checks pass; 3 of 3 planted errors caught
+    FAIL  I8 (a), (b)  the criterion and the basis

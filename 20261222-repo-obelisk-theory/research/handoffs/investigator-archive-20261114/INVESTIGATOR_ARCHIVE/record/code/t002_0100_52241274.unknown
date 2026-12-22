@@ -1,0 +1,31 @@
+import itertools, numpy as np
+def fixed_lumps(n,k,edges,weights):
+    configs=list(itertools.combinations(range(n),k))
+    index={a:i for i,a in enumerate(configs)}
+    Q=np.zeros((len(configs),len(configs)),dtype=int)
+    for i,a in enumerate(configs):
+        for (u,v),w in zip(edges,weights):
+            b=set(a)
+            if (u in b)!=(v in b):
+                b.symmetric_difference_update({u,v})
+                j=index[tuple(sorted(b))]
+                Q[i,j]+=w
+                Q[i,i]-=w
+    ok=[]
+    for p in partitions(len(configs)):
+        blocks={b: [i for i, v in enumerate(p) if v==b] for b in set(p)}
+        if all(all(sum(Q[i,j] for j in ids)==sum(Q[isrc[0],j] for j in ids)
+                       for i in isrc[1:])
+               for isrc in blocks.values() for ids in blocks.values()):
+            ok.append(p)
+    return configs,Q,ok
+for n,k in [(4,2),(5,2)]:
+    cfg,Q,ok=fixed_lumps(n,k,[(i,i+1) for i in range(n-1)], [2**i for i in range(n-1)])
+    print(n,k, "fixed rate count",len(ok),"sizes",[len(set(p)) for p in ok])
+cfg,Q,_=fixed_lumps(4,2,[(0,1),(1,2),(2,3)],[1,2,4])
+blocks=[[(0,1),(2,3)],[(0,2),(1,3)],[(0,3),(1,2)]]
+inds={c:i for i,c in enumerate(cfg)}
+Qbar=np.array([[sum(Q[inds[b[0]],inds[d]] for d in b2) for b2 in blocks] for b in blocks],dtype=int)
+print('configs:',cfg)
+print('full generator:\n',Q)
+print('quotient:\n',Qbar)

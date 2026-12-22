@@ -1,0 +1,205 @@
+######## track4_partA_agents.py
+T4a verification: candidate agent as a connection on links. Candidate mathematics; nothing adopted.
+
+[G1-1] E(psi) summed link by link equals (1/2) psi^H L_U psi, 25 random graphs: PASS (max abs diff 7.11e-15, tol=1e-10 (rounding only))
+[G1-2] flat U = g_i/g_j: kernel of L_U is one complex line, spanned by g: PASS (kernel dim 1 in all 25; max |v - c g| = 9.75e-15, tol=1e-9)
+[G1-3] target g recovered from the link values alone (path products on a tree): PASS (max |g_rec - g| = 8.18e-16, tol=1e-10)
+[G1-4] the law L_U determines the agent (U, J) one-to-one: PASS (max reconstruction error 2.48e-16, tol=1e-12)
+[G1-5] E is unchanged by a change of frames at the places (gauge invariance): PASS (max abs diff 1.42e-14, tol=1e-10)
+[G1-6] configuration and agent vary independently: same places, the zero-energy pattern of one agent is off-pattern for another: PASS (E under agent 1 = 7.0e-32, under agent 2 = 2.116)
+[G2-1] flow with flat U equals the frame change of the flow with trivial connection: PASS (max |exp(-L_U t)psi - G exp(-L_0 t) G^H psi| = 3.21e-14, tol=1e-9)
+[G2-2] every start converges to c g with c = <g, psi0>/N (linear flow; basin = everything): PASS (max error at t = 60/lambda2: 3.32e-14, tol=1e-9)
+[G2-3] departure from target <= exp(-J lambda2 t) x initial departure, all t sampled: PASS (max violation 0.00e+00 (must be <= 0))
+[G2-4] late-time return rate equals J lambda2 (generic start), and scales with J: PASS (fit on t in [15, 20]/lambda2: max |rate/(J lambda2) - 1| = 6.36e-03, tol=1e-2 (tail exp(-(lambda3-lambda2)t)); min rate/(J lambda2) = 1.000000 (>= 1); rate(J=0.3K)/rate(J=K) in [0.3000, 0.3000], expect 0.3)
+[G2-5] rigid-size places: local return rate near the target is J lambda2 (RK4, dt and dt/2): PASS (lambda2=1.28568, rate(dt=.05)=1.281887, rate(dt=.025)=1.281888, tol 2e-2 rel (mode tail), 1e-6 between steps)
+[G2-6-NEG] claim 'with rigid-size places the zero-energy set attracts every start' is false: a twisted ring state (N=8, winding 1) is a resting state outside the zero-energy set and a perturbed copy returns to it (whether it is 'off the target' is a point of meaning): CONFIRMED (|grad| at twisted state = 3.1e-16; winding after perturbation and relaxation = 1.000000)
+[G3-1] +g and -g: identical stiffness spectra, equal to J lambda_k(L_0) + 2 mu (numeric Hessian of E): PASS ((max|+g vs -g|, max|vs formula|) = [(1.8e-15, 1.6e-08), (1.3e-15, 1.6e-08)], tol=1e-5 (FD error h^2))
+[G3-2] the target's influence on the law of change is proportional to J and vanishes at J=0 (the target drops out of the law): PASS (max |grad(target g) - grad(target g')| at J = K, .1K, .01K, 0: [2.645, 0.2645, 0.02645, 0.0])
+[G3-3] with an outside push that cancels the agent, for each supplied coupling x and target y a window whose stand-in change is y exists (15 grid pairs, RK4): PASS (max |stand-in change - y| = 5.6e-16, max change dt->dt/2 = 4.4e-16, tol=1e-10 (was 1e-3 before review))
+[G3-6] on a triangle (a graph with a loop), with the connection and so its loop phase held fixed, the stand-in change takes every value y in {-1, -0.4, 0, 0.3, 1}, for each of three loop phases: it is not a function of the holonomy: PASS (loop phases [0.5, 2.0, 3.0]; E_min, E_max match 3(1-cos(Phi*/3)) and 6-3(1-cos((Phi+pi)*/3)): True; max |stand-in - y| = 1.4e-13, dt->dt/2 1.9e-13, tol 1e-10)
+[G3-4] under the agent's own flow alone the energy gap never rises (so the stand-in change is >= 0 with gap = E): PASS (max rise between records 0.0e+00 over 10 random agents x 40 records, tol=1e-12)
+[G3-5] under the agent's own flow alone the summed-departure gap CAN rise (stand-in change < 0 with gap = departure): PASS (N=7, 15 links, window records (0, 8): stand-in change (departure) = -0.1011 (dt/2: diff 1.7e-09); same window, E falls 18.4603 -> 15.0559)
+[G4-1] Hodge split of the link phases: gradient + curl + harmonic, mutually orthogonal, d1 d0 = 0: PASS (8 places, 16 links, 9 filled triangles, harmonic dimension 1; max cross inner product 1.4e-14)
+[G4-2] removing the gradient part by a change of frames leaves spectrum (all energies) and loop phases unchanged: PASS (spectrum diff 3.6e-15, holonomy diff 4.7e-16, residual gradient 3.6e-15)
+[G4-3] a connection with only a gradient part is flat, and its target is exp(i phi) of that gradient: PASS (lambda_min = 1.2e-14, |v - c exp(i phi)| = 1.4e-15)
+[G4-4] least energy (lowest eigenvalue) is zero for 20 random flat connections and positive for 20 generic ones: PASS (flat: all |lambda_min| < 1e-9; generic: all lambda_min > 1e-6)
+[G4-5-NEG] claim 'least energy is zero exactly when the curl and harmonic parts vanish' is false as stated (true only mod 2 pi): triangle with 2pi/3 on each link: CONFIRMED (curl+harmonic norm 3.6276 (nonzero), lambda_min = -1.9e-32; random flat cases: curl+harmonic norms >= 16.13)
+[G4-6] triangle, equal couplings J, loop phase Phi: lowest eigenvalue 2J(1-cos(Phi*/3)) and least unit-size energy 3J(1-cos(Phi*/3)), Phi* = Phi reduced to (-pi, pi]: PASS (8 values of Phi incl. >pi; max error eigen 1.2e-15, unit-size minimisation 9.9e-14, tol 1e-8)
+[G4-7] C = 1 - Re(U01 U12 U20) equals (1-u)(1+2u)^2 with u = 1 - E_min/(3J); E_min/(J C/3) -> 1 as Phi -> 0: PASS (identity error 6.2e-15; ratio at Phi=0.05,0.1,0.2,0.4,1,2,3: [1.000185, 1.000741, 1.002968, 1.01194, 1.077638, 1.360745, 2.079043] (error ~ Phi^2))
+[G4-8] unit-size least energy >= sum over edge-disjoint loops of Jmin*len*(1 - cos(loop phase*/len)), 15 random graphs: PASS (max (bound - E_min) = 0.0e+00 (must be <= 0); bound/E_min in [0.006, 0.295])
+[G4-8b] the G4-8 bound is attained on a single loop of equal couplings (lengths 3, 4, 5, 7; four loop phases each): PASS (max |bound - E_min| = 7.8e-15, tol 1e-8; bound/E_min = [1.0])
+[G4-9-NEG] claim 'the triangle least energy 3J(1-cos(Phi*/3)) holds for unequal couplings with J the mean or the least coupling' is false (J = 1, 1, 0.2; Phi = 2): CONFIRMED (E_min = 0.245705; mean-J formula 0.471048; least-J formula 0.128468)
+[G5-1] rings N=12, 13, 17, 19: Hessian at twisted state q equals cos(2 pi q/N) x ring Laplacian; stable exactly when cos > 0 (windings with cos near 0 included): PASS (61 of 61 windings classified correctly; max |H - cos L| = 3.6e-07, tol 1e-6 (FD); windings with |cos| < 0.2 (N, q, cos, stable): [(12, 3, 0.0, False), (12, 9, -0.0, False), (13, 3, 0.1205, True), (13, 10, 0.1205, True), (17, 4, 0.0923, True), (17, 13, 0.0923, True), (19, 5, -0.0826, False), (19, 14, -0.0826, False)])
+[G5-2] marginal winding (N=8, q=2, cos = 0) is not a minimum: energy falls at third order along one direction: PASS (dE(+s), dE(-s), dE(+2s), dE(-2s) = [-1e-06, 1e-06, -7.999e-06, 7.999e-06]; ratio 2s/s = 7.999 (cubic -> 8))
+[G5-0] winding reader: on twisted states theta_k = c - 2 pi q k/N (plus small noise) it returns q, with its sign (N = 7, 13; every q with |q| < N/2): PASS (all correct)
+    loop table (cycle, Phi, winding, mean link current sin(theta_k - theta_k+1 - Phi/N)):
+      cycle1 up     Phi=   2.25  winding=  0  current=-0.1722
+      cycle1 up     Phi=   4.50  winding=  0  current=-0.3393
+      cycle1 up     Phi=   6.75  winding=  0  current=-0.4962
+      cycle1 up     Phi=   9.00  winding=  0  current=-0.6383
+      cycle1 up     Phi=  11.25  winding=  0  current=-0.7613
+      cycle1 up     Phi=  13.50  winding=  0  current=-0.8616
+      cycle1 up     Phi=  15.75  winding=  0  current=-0.9362
+      cycle1 up     Phi=  18.00  winding=  0  current=-0.9827
+      cycle1 up     Phi=  20.25  winding=  0  current=-0.9999
+      cycle1 up     Phi=  22.50  winding=  2  current=-0.6919
+      cycle1 up     Phi=  24.75  winding=  2  current=-0.8059
+      cycle1 up     Phi=  27.00  winding=  2  current=-0.8958
+      cycle1 down   Phi=  24.75  winding=  2  current=-0.8059
+      cycle1 down   Phi=  22.50  winding=  2  current=-0.6919
+      cycle1 down   Phi=  20.25  winding=  2  current=-0.5572
+      cycle1 down   Phi=  18.00  winding=  2  current=-0.4059
+      cycle1 down   Phi=  15.75  winding=  2  current=-0.2425
+      cycle1 down   Phi=  13.50  winding=  2  current=-0.0718
+      cycle1 down   Phi=  11.25  winding=  2  current=+0.1011
+      cycle1 down   Phi=   9.00  winding=  2  current=+0.2709
+      cycle1 down   Phi=   6.75  winding=  2  current=+0.4326
+      cycle1 down   Phi=   4.50  winding=  2  current=+0.5814
+      cycle1 down   Phi=   2.25  winding=  2  current=+0.7129
+      cycle1 down   Phi=   0.00  winding=  2  current=+0.8230
+      cycle2 up     Phi=  -2.25  winding=  2  current=+0.9085
+      cycle2 up     Phi=  -4.50  winding=  2  current=+0.9669
+      cycle2 up     Phi=  -6.75  winding=  2  current=+0.9964
+      cycle2 up     Phi=  -9.00  winding=  0  current=+0.6383
+      cycle2 up     Phi= -11.25  winding=  0  current=+0.7613
+      cycle2 up     Phi= -13.50  winding=  0  current=+0.8616
+      cycle2 up     Phi= -15.75  winding=  0  current=+0.9362
+      cycle2 up     Phi= -18.00  winding=  0  current=+0.9827
+      cycle2 up     Phi= -20.25  winding=  0  current=+0.9999
+      cycle2 up     Phi= -22.50  winding= -2  current=+0.6919
+      cycle2 up     Phi= -24.75  winding= -2  current=+0.8059
+      cycle2 up     Phi= -27.00  winding= -2  current=+0.8958
+      cycle2 down   Phi= -24.75  winding= -2  current=+0.8059
+      cycle2 down   Phi= -22.50  winding= -2  current=+0.6919
+      cycle2 down   Phi= -20.25  winding= -2  current=+0.5572
+      cycle2 down   Phi= -18.00  winding= -2  current=+0.4059
+      cycle2 down   Phi= -15.75  winding= -2  current=+0.2425
+      cycle2 down   Phi= -13.50  winding= -2  current=+0.0718
+      cycle2 down   Phi= -11.25  winding= -2  current=-0.1011
+      cycle2 down   Phi=  -9.00  winding= -2  current=-0.2709
+      cycle2 down   Phi=  -6.75  winding= -2  current=-0.4326
+      cycle2 down   Phi=  -4.50  winding= -2  current=-0.5814
+      cycle2 down   Phi=  -2.25  winding= -2  current=-0.7129
+      cycle2 down   Phi=  -0.00  winding= -2  current=-0.8230
+[G5-3] the reported run (N=13, rate 0.01, temperature 1e-9, seed 99): a slow cycle of the shared twist Phi (0 -> 27 -> 0, then 0 -> -27 -> 0) leaves the ring in a new winding; up and down branches differ (a loop); the particular windings belong to this run (G5-3b): PASS (windings at the three records Phi=0: 0, 2, -2; dt/2 rerun: 2, -2; Phi values with different winding up vs down: [2.25, 4.5, 6.75, 9.0, 11.25, 13.5, 15.75, 18.0, 20.25])
+[G5-4] the two later records differ in winding but every place's size is 1 and the multiset of place values agrees up to one global rotation (N=13 prime): PASS (resting (|grad| 2.2e-14); census distance record1 vs record2 = 8.4e-14; record0 vs record1 = 1.985 (q=0 is visible to a census, as it must be))
+    winding read on links: record0 0, record1 2, record2 -2; per-place values cannot separate record1 from record2
+[G5-5] soft-size places: twisted state size a = sqrt(1 - (2J/mu)(1 - cos(2 pi q/N))), same for q and -q: PASS (sizes q=1: 0.97094182 (pred 0.97094182), q=-1: 0.97094182, q=2: 0.88545603 (pred 0.88545603); err 1.1e-15)
+[G5-6-NEG] claim 'every place's own size is the same before and after' fails for soft-size places when the winding changes in magnitude: CONFIRMED (size at winding 1 = 0.970942, at winding 2 = 0.885456: a census of sizes sees |q|, not the sign)
+[G5-7-NEG] claim 'the unit-size stability criterion cos(2 pi q/N) > 0 also decides stability with soft sizes' is false: at N=13, J=1, mu=4 the winding-3 state rests (a^2 as G5d) but grows along some direction: CONFIRMED ((|rhs|, largest, second eigenvalue, a^2) by winding: {1: (1.0547118733938987e-15, -6.223889758464049e-12, -0.17819012825948524, 0.942728), 2: (1.1657341758564144e-15, -1.2269579405138368e-11, -0.038200326804711006, 0.784032), 3: (1.1102230246251565e-15, 0.5313748061015452, 0.5313748060752017, 0.560268)} (winding 1 and 2: only the rotation zero mode at 0))
+[G5-3b] every run tried whose peak twist passes the loss-of-stability point of winding 0 by more than 5 ends each cycle at a nonzero, stable winding with different up and down branches; the windings themselves vary from run to run: PASS (runs (N, peak, rate, temperature, seed, winding after cycle 1, after cycle 2): (13, 27.0, 0.05, 1e-09, 1, 2, -2); (13, 27.0, 0.05, 1e-09, 2, 3, -1); (13, 27.0, 0.02, 1e-09, 1, 2, -1); (13, 27.0, 0.01, 1e-06, 3, 2, -2); (13, 40.0, 0.02, 1e-09, 1, 2, -3); (7, 27.0, 0.02, 1e-09, 1, 1, -1); (17, 40.0, 0.02, 1e-09, 1, 3, -3); (20, 40.0, 0.02, 1e-09, 1, 3, -2); distinct (cycle 1, cycle 2) pairs at N=13: [(2, -3), (2, -2), (2, -1), (3, -1)])
+    observation, not a check: N=17, peak 27.0 (threshold 26.70), rate 0.02: winding after cycle 1 = 0 (the twist left the stable range too briefly to slip)
+
+runtime 30.2 s
+SUMMARY T4a: 37/37 checks passed
+######## track4_partA_agents.py: exit code 0
+######## track4_partB_memory.py
+== H1: linear growth of a ripple, threshold, conservation, free energy ==
+[H1-1] measured growth of mode 1 equals the discrete-scheme formula (phi0=0.3,kappa=5.5): PASS (measured=0.0132163168, formula=0.0132163166, |diff|=1.59e-10, tol=1e-6 rel (amplitude 1e-7 so nonlinear error ~1e-7))
+[H1-2] growth rates of five further ripples (growing and decaying, nu=0 and nu=1.5) match the formula: PASS (m2,k5.5,nu0.0: 0.028511 vs 0.028511; m3,k5.5,nu0.0: -0.022611 vs -0.022611; m6,k5.5,nu0.0: -1.607951 vs -1.607951; m1,k3.0,nu1.5: -0.019839 vs -0.019839; m2,k4.0,nu1.5: -0.020596 vs -0.020596, tol 1e-5 rel)
+[H1-3] formula comparison (not a measurement): the scheme's growth-rate formula tends to the continuum formula at order h^2 (mode 3): PASS (errors N=32,64,128: 5.401e-03,1.388e-03,3.493e-04; ratios 3.893,3.973 (expect 4))
+[H1-4] RK4 time stepping is fourth order on the nonlinear flow (kappa=7, t=20, reference dt=0.0025): PASS (err dt=0.04: 2.442e-09, dt=0.02: 1.382e-10, ratio 17.68 (expect 16))
+[H1-5] long-wave limit only (box L=2000): the longest ripple decays just below and grows just above m*kappa=T (kappa_c=T/(phi0(1-phi0))=4.7619): PASS (sigma(kappa_c-0.05)=-1.034e-07, sigma(kappa_c+0.05)=1.034e-07, L=2000)
+[H1-6] total amount conserved along a nonlinear run (telescoping fluxes): PASS (max |sum(phi)-sum(phi0)| = 8.88e-15 over t=80, tol 1e-12)
+[H1-7] discrete free energy F = h*sum[T(phi ln phi+(1-phi)ln(1-phi)) - kappa phi^2/2 + Gamma/2 (Dphi)^2] never increases: PASS (max step change -8.15e-05, total drop 2.5374e-01, tol 1e-13)
+[H1-8] dissipation identity dF/dt = -h sum M_{i+1/2} (Dmu)^2: PASS (finite-difference dF/dt=-4.0638443721e-04, identity=-4.0638442715e-04)
+[H1-9] finite box L=20, N=32: the measured onset of the first ripple is T/m + Gamma lam_k1 (scheme), not the long-wave T/m and not the continuum T/m + Gamma (2pi/L)^2: PASS (measured 4.860284126; scheme formula 4.860284126; continuum 4.860600806; long-wave 4.761905; tol 1e-8)
+== H2: hysteresis loop, its window, and where the memory is ==
+   branch with 1 dense domain(s): fold kappa_d=4.70936; branch ends at kappa=4.86016 (amplitude 1.5e-03); kappa_s for ripple 1 = 4.86028
+   branch with 2 dense domain(s): fold kappa_d=5.15164; branch ends at kappa=5.15164 (amplitude 1.2e-03); kappa_s for ripple 2 = 5.15164
+[H2-1] one-domain branch folds at kappa_d below kappa_s, where the level state loses stability: a non-empty window of two resting states: PASS (kappa_d=4.70936, kappa_s=4.86028, window width 0.1509 (N=32, L=20.0, phi0=0.3))
+[H2-2] each branch, continued past its fold, ends on the level state exactly where the matching ripple goes unstable (end extrapolated to amplitude 0): PASS (n=1: last point 4.86016, extrapolated end 4.8602833 vs kappa_s 4.8602841; n=2: last point 5.15164, extrapolated end 5.1516416 vs kappa_s 5.1516416; tol 1e-5 (was 0.02 before review))
+[H2-3] fold position converges at second order under grid refinement (N=32,64,128; one domain): PASS (kappa_d = 4.70936, 4.71228, 4.71302; difference ratio 3.92 (expect 4); extrapolated continuum value 4.71327)
+   sweeps (kappa 4 -> 7 -> 4), segregation threshold S=0.08: rate, noise, seed: up-jump, down-jump, width, area, domains at top, domains before the drop
+   rate=1e-03 eps=1e-08 seed=1: up=5.5600 down=4.4900 width=1.0700 area=0.2825 domains top=1 before drop=1
+   rate=1e-03 eps=1e-08 seed=2: up=5.5700 down=4.4900 width=1.0800 area=0.2713 domains top=1 before drop=1
+   rate=1e-03 eps=1e-07 seed=1: up=5.5300 down=4.4900 width=1.0400 area=0.2764 domains top=1 before drop=1
+   rate=1e-03 eps=1e-07 seed=2: up=5.4900 down=4.4900 width=1.0000 area=0.2425 domains top=1 before drop=1
+   rate=1e-03 eps=1e-06 seed=1: up=5.3800 down=4.4900 width=0.8900 area=0.2081 domains top=1 before drop=1
+   rate=1e-03 eps=1e-06 seed=2: up=5.5100 down=4.4900 width=1.0200 area=0.2546 domains top=1 before drop=1
+   rate=1e-03 eps=1e-05 seed=1: up=5.4200 down=4.4900 width=0.9300 area=0.2188 domains top=1 before drop=1
+   rate=1e-03 eps=1e-05 seed=2: up=5.3100 down=4.5000 width=0.8100 area=0.1887 domains top=1 before drop=1
+   rate=3e-03 eps=1e-08 seed=1: up=5.8924 down=4.3108 width=1.5816 area=0.3583 domains top=2 before drop=1
+   rate=3e-03 eps=1e-08 seed=2: up=5.8625 down=4.3108 width=1.5517 area=0.3373 domains top=2 before drop=1
+   rate=3e-03 eps=1e-07 seed=1: up=5.8227 down=4.3208 width=1.5019 area=0.3059 domains top=2 before drop=1
+   rate=3e-03 eps=1e-07 seed=2: up=5.8426 down=4.3108 width=1.5318 area=0.3376 domains top=2 before drop=1
+   rate=3e-03 eps=1e-06 seed=1: up=5.7032 down=4.3108 width=1.3924 area=0.3396 domains top=2 before drop=1
+   rate=3e-03 eps=1e-06 seed=2: up=5.7131 down=4.3706 width=1.3426 area=0.2351 domains top=2 before drop=2
+   rate=3e-03 eps=1e-05 seed=1: up=5.6434 down=4.3108 width=1.3326 area=0.3505 domains top=2 before drop=1
+   rate=3e-03 eps=1e-05 seed=2: up=5.7131 down=4.3108 width=1.4023 area=0.3756 domains top=1 before drop=1
+   rate=1e-02 eps=1e-08 seed=1: up=6.4600 down=4.8100 width=1.6500 area=0.4262 domains top=2 before drop=2
+   rate=1e-02 eps=1e-08 seed=2: up=6.4400 down=4.8100 width=1.6300 area=0.4223 domains top=2 before drop=2
+   rate=1e-02 eps=1e-07 seed=1: up=6.2900 down=4.8100 width=1.4800 area=0.3732 domains top=2 before drop=2
+   rate=1e-02 eps=1e-07 seed=2: up=6.3400 down=4.8100 width=1.5300 area=0.3820 domains top=2 before drop=2
+   rate=1e-02 eps=1e-06 seed=1: up=6.1900 down=4.8100 width=1.3800 area=0.3368 domains top=2 before drop=2
+   rate=1e-02 eps=1e-06 seed=2: up=6.2900 down=4.8100 width=1.4800 area=0.3695 domains top=2 before drop=2
+   rate=1e-02 eps=1e-05 seed=1: up=6.1200 down=4.8100 width=1.3100 area=0.3284 domains top=2 before drop=2
+   rate=1e-02 eps=1e-05 seed=2: up=6.0700 down=4.7200 width=1.3500 area=0.3209 domains top=2 before drop=2
+[H2-4] every one of the 24 sweeps shows a loop: up-jump above down-jump, positive enclosed area: PASS (min width 0.8100, min area 0.1887)
+[H2-5] the level state leaves later the faster the sweep: up-jump falls as the rate drops a decade (1e-2 -> 3e-3 -> 1e-3), at every noise level: PASS (eps=1e-08: 6.450,5.877,5.565; eps=1e-07: 6.315,5.833,5.510; eps=1e-06: 6.240,5.708,5.445; eps=1e-05: 6.095,5.678,5.365)
+[H2-6] more noise lets the level state leave earlier: up-jump falls from eps=1e-8 to 1e-5 (three decades), at every rate: PASS (rate=1e-02: 6.450,6.315,6.240,6.095; rate=3e-03: 5.877,5.833,5.708,5.678; rate=1e-03: 5.565,5.510,5.445,5.365)
+[H2-7a] the 16 sweeps at rates 3e-3 and 1e-3 contain the one-domain window: every up-jump at or beyond kappa_s and every down-jump at or below the fold kappa_d: PASS (window [4.7094, 4.8603]; slow sweeps: min up 5.3100, max down 4.5000)
+[H2-7b-NEG] the claim 'every one of the 24 measured loops contains the window' is false: the 8 sweeps at rate 1e-2 came down on the two-domain branch and dropped inside the one-domain window: CONFIRMED (rate 1e-2 down-jumps [4.72, 4.81], all inside (4.7094, 4.8603); domains before the drop [2])
+[H2-7c] every up-jump at or beyond kappa_s; every down-jump at or below the lowest kappa at which the branch it was on exists (one domain: the fold kappa_d; two domains: its end, 5.1516); this does not make every loop contain the one-domain window (H2-7b): PASS (window [4.7094, 4.8603]; min up-jump 5.3100; one-domain drops: max 4.5000 (limit 4.7094); two-domain drops: max 4.8100 (limit 5.1516); counts before drop [1, 2])
+   mean loop width by rate: 1e-02: 1.4762, 3e-03: 1.4546, 1e-03: 0.9800; quasi-static limit is the window 0.1509 (one domain) / -0.2914 (two domains)
+[H2-8] inside the window the level state and the one-domain state are both resting and both stable (no growing direction): PASS (kappa=4.7848: largest eigenvalue segregated 1.43e-15 (zero modes: mass, shift), level -1.53e-15; S_segregated=0.1753)
+[H2-9] same list of place values, different arrangement: identical histograms, different futures: PASS (histograms identical: True; max|difference| at t=50: 0.416; scrambled copy at t=3000 has S=1.1e-04 (it went to the level state) vs 0.1753 for the original)
+[H2-9b] the shuffle of H2-9 is one instance: over 50 fresh shuffles of the same values, some go to the level state and some return to a one-domain state: PASS (31 went to the level state, 19 to a segregated state (of 50))
+[H2-10] same arrangement, same parameters: identical futures (the configuration is predictively sufficient for this law): PASS (max|difference| = 0.0e+00 (exact))
+[H2-11] a one-domain state reached by a long noisy sweep and relaxed at fixed kappa is the same resting state as the one computed directly by Newton, up to its position: same free energy and same chemical potential: PASS (F -16.537191795136 vs -16.537191795176; mu -2.3741886539 vs -2.3741886539; it sits at a fractional grid shift (integer-shift distance 3.82e-02; the shift mode has eigenvalue ~1e-9, so positions form a near-continuous family) (sweep seed 20))
+[H2-12-NEG] the claim 'a loop whose area falls below half over two decades of slowing shows there is no bistability' is false: the density law, which has a two-resting-state window, fails that same test: CONFIRMED (density law, noise 1e-8: mean area 0.424 at rate 1e-2, 0.096 at rate 1e-4 (ratio 0.23); slow loops still contain the window (up [5.1, 5.12], down [4.65, 4.65]))
+   H2 time 84.2 s
+== H3: memoryless movers (the paper's 'agents'; not the approved text's agents) versus the density law ==
+[H3-1] mover rule: the mover's change of neighbour count equals the change of the total number of neighbouring pairs (exact, integers): PASS (2138 random moves, all equal; with Glauber rates w(d)/w(-d)=exp(d) this is detailed balance for exp(+kappa'*pairs/8))
+   1/S(k1) measured: kappa'=0.0: 1.4937, kappa'=0.5: 1.2098, kappa'=1.0: 1.0505, kappa'=2.0: 0.8740, kappa'=3.0: 0.5640, kappa'=3.5: 0.3956; standard errors 0.0581, 0.0467, 0.0506, 0.0762, 0.0310, 0.0309; density-law (RPA) line 1/S = (1/S0)(1 - m hhat kappa') = 1.4233 - 0.2905 kappa'
+[H3-2] estimator check: at kappa'=0 the measured S(k1) equals the exact value for random placement (N-n)/(N-1): PASS (measured 1/S 1.4937 +- 0.0581, exact 1.4233; tol 2.5 standard errors (8 estimates: 4 seeds x 2 directions))
+[H3-3] weak coupling: the measured fall of 1/S between kappa'=0 and 1 agrees with the density law's slope -m hhat(k1)/S0 within 2.5 standard errors: PASS (measured slope -0.4431 +- 0.0771, density law -0.2905)
+   movers' 1/S extrapolated to zero (from kappa'=2..3.5): kappa'* = 4.758; density-law threshold 1/(m hhat) = 4.900; exclusion-corrected mean field 1/(m(hhat+1/8)) = 4.343
+[H3-4] threshold: 1/S of the movers' mixed state, extrapolated linearly from kappa'=2..3.5, reaches zero within 10 percent of the density-law threshold 1/(m hhat) (a weak test: see H3-7): PASS (kappa'* = 4.758 vs 4.900 (ratio 0.971); exclusion-corrected closure would give 4.343)
+[H3-7-NEG] the claim 'the movers extrapolate to the density-law threshold within 3 percent, so they pick out that closure' is not supported: the 95 percent interval of the extrapolation contains both the RPA threshold and the exclusion-corrected one: CONFIRMED (median 4.759, 68% [4.509, 5.106], 95% [4.328, 5.638]; RPA 4.900, exclusion-corrected 4.343; draws within 10% of RPA 0.87, of exclusion-corrected 0.53)
+   40 sweeps per step, up:   0.05 0.09 0.10 0.13 0.16 0.13 0.20 0.20 0.24 0.29 0.28 0.33 0.32 0.34 0.34 0.35 0.38
+   40 sweeps per step, down: 0.12 0.14 0.16 0.23 0.24 0.33 0.32 0.38 0.37 0.37 0.38 0.41 0.40 0.40 0.41 0.40 0.38
+   400 sweeps per step, up:   0.07 0.10 0.11 0.18 0.14 0.20 0.25 0.32 0.38 0.37 0.41 0.43 0.50 0.54 0.53 0.54 0.55
+   400 sweeps per step, down: 0.04 0.11 0.10 0.15 0.22 0.29 0.32 0.38 0.40 0.49 0.46 0.51 0.49 0.51 0.54 0.53 0.55
+   4000 sweeps per step, up:   0.07 0.13 0.12 0.13 0.22 0.22 0.31 0.33 0.43 0.43 0.49 0.52 0.54 0.53 0.57 0.56 0.58
+   4000 sweeps per step, down: 0.05 0.11 0.13 0.12 0.18 0.23 0.34 0.40 0.43 0.48 0.49 0.53 0.51 0.54 0.55 0.54 0.54
+   loop areas: 40 sweeps/step: [0.749, 0.283]; 400 sweeps/step: [0.224, 0.344]; 4000 sweeps/step: [-0.002, -0.048]
+[H3-5] memoryless movers show a loop (down branch above up branch) at the fastest sweep: PASS (areas [0.749, 0.283])
+[H3-6-NEG] the claim 'the movers' loop, like the density law's, keeps a finite width as the sweep slows' is not supported at these sweep times (lag shown; bistability neither shown nor excluded, since the density law fails the same fixed-ratio test, H2-12): CONFIRMED (mean areas 40/400/4000 sweeps per step: 0.516, 0.284, -0.025)
+   H3 time 22.0 s
+== H4: two species; free energy when reciprocal; travelling states and loop affinities when not ==
+[H4-1] reciprocal couplings (kappa12 = kappa21 = 2): the free energy never increases and the pattern slows towards rest instead of travelling: PASS (max change of F per 0.4 time -3.0e-07; late phase drift 4.0e-04 rad/time (vs 1.1e-02 non-reciprocal); rms dphi/dt 2.2e-04 at t=325 -> 1.7e-05 at t=1300 (slow coarsening))
+[H4-2] non-reciprocal couplings at the one pair tuned for it (kappa12 = 6, kappa21 = -2): a pattern that travels at constant speed over t = 700..1300 and does not come to rest there: PASS (phase speed 0.01088 rad/time (wave speed 0.0346), max phase residual over t=700..1300 5.9e-04, min late rms dphi/dt 5.36e-03)
+[H4-3] the travelling state returns to itself after one period (a closed orbit), while a quarter period later it is far from where it was: PASS (period 577.69; max|state(t+P)-state(t)| = 9.50e-04 (P sampled to 0.4), after P/4: 0.869)
+[H4-4-NEG] the claim 'the same free energy still descends when the couplings are non-reciprocal' is false: CONFIRMED (along the travelling state F rises by up to 8.75e-06 per 0.4 time (and falls by up to -2.08e-05))
+[H4-5] obstruction: d mu1/d phi2 - d mu2/d phi1 = kappa21 - kappa12 (= -8 here), so no F has mu^a = dF/dphi^a: PASS (finite differences -8.00000000 vs -8.0)
+[H4-6] linear check: a tiny ripple on the level state grows and turns as the 2x2 matrix -lam M H - Gamma lam^2 M predicts (complex rates: an oscillatory instability): PASS (rates 0.01110+0.04925j, 0.01110-0.04925j; max|measured - predicted| / |mode| = 1.2e-09)
+[H4-7] lattice, reciprocal couplings: every independent loop affinity is exactly zero (Kolmogorov criterion of C-050 holds): PASS (60 configurations, 108 links, 49 independent loops, all exactly 0 (Fraction arithmetic))
+[H4-8] lattice, non-reciprocal couplings (kappa_AB=3, kappa_BA=-1): nonzero loop affinities, each an exact integer multiple of (kappa_AB - kappa_BA)/T = 4, and that unit is attained (greatest common divisor exactly 4): PASS (33 of 49 independent loops nonzero, values [-24, -8, -4, 4, 12, 20, 24]; gcd 4, unit 4)
+[H4-9] stationary net currents: zero on every link when reciprocal; a standing loop current when not: PASS (max net link current reciprocal 3.7e-16, non-reciprocal 1.145e-02)
+[H4-10-NEG] the claim 'non-reciprocal couplings with an oscillatory linear instability give a travelling state' is false: at (kappa12, kappa21) = (3, -1) the linear rates are complex, yet the same run comes to near rest: CONFIRMED ((3,-1): linear rates [(0.0111+0.02132j), (0.0111-0.02132j)], late phase speed -1.2e-06, min late rms dphi/dt 9.2e-05 (travelling pair: speed 1.1e-02, rms 5.4e-03))
+   observation, not a check: (6,2) (non-reciprocal, linear rates [(0.0111+0j), (0.0111+0j)]): min late rms dphi/dt 1.0e-04, late phase speed 1.2e-03 over t=700..1300; slowed, but whether it comes to rest is not shown
+   H4 time 56.2 s
+== H5: bistable tissue (one voltage at each tissue site): attractor, regeneration, rewriting ==
+[H5-1] the non-uniform pattern (+ on sites 0-19, - on 20-39) is a resting state and an attractor: PASS (max|dV/dt|=5.6e-15, largest Jacobian eigenvalue -1.5161, g=0.1)
+[H5-2] the tissue law is downhill flow of E = sum(V^4/4 - V^2/2) + (1/2) sum_links g (V_i - V_j)^2: E never increases: PASS (max change per 0.5 time 1.8e-15)
+[H5-3] regeneration: sites 5-10 reset to 0 return, and the whole pattern is restored: PASS (max|V - pattern| after t=300: 7.1e-15)
+[H5-4-NEG] the claim 'any block disturbance regenerates' is false: sites 5-10 set to the other rest value stay there: CONFIRMED (max|V - pattern| after t=300: 2.000 (a second pinned domain))
+[H5-4b] H5-4 depends on the coupling: at g=1 the same forced block regenerates (the half-and-half pattern is still a stable rest there): PASS (g=1: largest eigenvalue at the pattern -0.0369; max|V - pattern| after t=1500: 1.4e-13)
+[H5-5] reset straddling the boundary (sites 16-21) regrows the boundary at the reset block's centre, one site off the original: its place is not stored: PASS (original first '-' site 20, after regrowth 19)
+[H5-6] rewriting: junctions of sites 30-37 closed and a bias 0.6 applied for t=30, then everything restored: a different resting attractor (a second '+' region): PASS (max|V - old pattern|=2.000, largest eigenvalue -1.5149; law afterwards identical (same g, zero bias))
+[H5-7] the rewritten state equals the attractor reached from a direct start in the new pattern: the intervention's history is not in the state: PASS (max|difference| = 7.1e-15)
+[H5-8] the rewritten pattern regenerates itself the same way (sites 31-35 reset to 0 return to the new pattern, not the old): PASS (max|V - new|=7.5e-15, max|V - old|=2.000)
+[H5-9] a short intervention is undone: the same intervention for t=1 only returns the tissue to the old pattern, so the response does not depend on it: PASS (max|V - old pattern|=5.4e-15)
+[H5-10] the law has many attractors: on 10 sites at g=0.1 every one of the 1024 sign patterns is a stable resting state: PASS (1024/1024)
+[H5-11-NEG] the claim 'the tissue holds any pattern whatever the junction strength' is false: at g=1 most sign patterns are lost: CONFIRMED (10/1024 sign patterns keep their sign to t=200 at g=1.0 under RK4 (dt 0.02); see H5-12 for the integrator-free count)
+[H5-12] integrator-free count at g=1: exactly 8 sign patterns are stable resting states (both uniform states and the single kinks after site 4, 5 or 6); the RK4 survivors are these 8 plus patterns mapped to themselves by reflection and sign flip whose values have decayed to the unstable zero state: PASS (stable sets by coupling: g=0.1: 1024, 0.25: 178, 0.5: 28, 1: 8 ['++++++++++', '++++++----', '+++++-----', '++++------', '----++++++', '-----+++++', '------++++', '----------']; RK4 extras ['+--++--++-', '-++--++--+'] with max|V| 9.8e-88)
+   H5 time 14.9 s
+== H6: inside the amounts picture only (not offered for Track 2's wave-picture surface): a double-well interface is a logistic layer ==
+[H6-1] quartic double well: the relaxed interface is logistic with thickness w = sqrt(2 Gamma/lambda)/(step): PASS (step 0.20: fitted w 1.1179, formula 1.1180; step 0.40: fitted w 0.5587, formula 0.5590; step 0.80: fitted w 0.2788, formula 0.2795; tol 1 percent (grid h=0.1))
+[H6-2] thickness times step is the same for all three steps (inverse proportionality): PASS (products [np.float64(0.22357), np.float64(0.22347), np.float64(0.22304)])
+runtime 191.8 s
+SUMMARY T4b: 56/56 checks passed
+######## track4_partB_memory.py: exit code 0
+runner wall time 222.8 s
+SUMMARY Track 4: 93/93 checks passed

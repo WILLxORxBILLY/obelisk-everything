@@ -1,0 +1,48 @@
+tracker #203 falsifier: f5_rate_form.py (agent-written 2026-11-13, adopts nothing)
+A. item 5's law: the rate of H along the records' rate
+  n=3 draw=0: largest dH over 14 starts -3.8930e-06; at a folded product +0.0e+00; random start dH -8.216858e-01 vs central difference of exp -8.216858e-01
+  n=3 draw=1: largest dH over 14 starts -1.4147e-07; at a folded product +0.0e+00; random start dH -1.111186e+00 vs central difference of exp -1.111186e+00
+  n=3 draw=2: largest dH over 14 starts -6.9901e-07; at a folded product +0.0e+00; random start dH -9.694930e-01 vs central difference of exp -9.694930e-01
+  n=4 draw=0: largest dH over 14 starts -2.2901e-07; at a folded product +0.0e+00; random start dH -6.274749e+00 vs central difference of exp -6.274751e+00
+  n=4 draw=1: largest dH over 14 starts -4.2745e-07; at a folded product +0.0e+00; random start dH -6.015654e-01 vs central difference of exp -6.015654e-01
+  n=4 draw=2: largest dH over 14 starts -2.3965e-06; at a folded product +0.0e+00; random start dH -1.275495e+00 vs central difference of exp -1.275495e+00
+  n=5 draw=0: largest dH over 14 starts -5.6122e-07; at a folded product +0.0e+00; random start dH -1.056144e+00 vs central difference of exp -1.056144e+00
+  n=5 draw=1: largest dH over 14 starts -2.9839e-07; at a folded product +0.0e+00; random start dH -1.724226e+00 vs central difference of exp -1.724226e+00
+  n=5 draw=2: largest dH over 14 starts -5.7619e-07; at a folded product +0.0e+00; random start dH -3.760749e+00 vs central difference of exp -3.760750e+00
+  n=6 draw=0: largest dH over 14 starts -1.1963e-06; at a folded product +0.0e+00; random start dH -4.150838e+00 vs central difference of exp -4.150838e+00
+  n=6 draw=1: largest dH over 14 starts -2.5543e-06; at a folded product +0.0e+00; random start dH -8.847327e-01 vs central difference of exp -8.847327e-01
+  n=6 draw=2: largest dH over 14 starts -5.4688e-07; at a folded product +0.0e+00; random start dH -5.089529e-01 vs central difference of exp -5.089529e-01
+  n=7 draw=0: largest dH over 14 starts -9.0377e-07; at a folded product +0.0e+00; random start dH -1.109417e+00 vs central difference of exp -1.109417e+00
+  n=7 draw=1: largest dH over 14 starts -7.4683e-07; at a folded product +0.0e+00; random start dH -1.972643e+00 vs central difference of exp -1.972643e+00
+  n=7 draw=2: largest dH over 14 starts -1.4171e-06; at a folded product +0.0e+00; random start dH -1.458640e+00 vs central difference of exp -1.458640e+00
+  n=8 draw=0: largest dH over 14 starts -1.1328e-06; at a folded product +0.0e+00; random start dH -5.109222e+00 vs central difference of exp -5.109224e+00
+  n=8 draw=1: largest dH over 14 starts -9.2861e-07; at a folded product +0.0e+00; random start dH -1.655199e+00 vs central difference of exp -1.655199e+00
+  n=8 draw=2: largest dH over 14 starts -1.2115e-06; at a folded product +0.0e+00; random start dH -2.594607e+00 vs central difference of exp -2.594607e+00
+  over all: largest dH -1.4147e-07 (should be <= 0); smallest |dH| at a start that is not a folded product 1.415e-07
+
+B. broken laws: dH can be positive
+  n=3 L1 half cells, two profiles: dH > 0 at 1/14 starts (largest +3.075e-02); at a folded product +0.0e+00
+  n=3 L2 whole cells, one profile: dH > 0 at 2/14 starts (largest +2.369e-02); at a folded product +0.0e+00
+  n=3 L3 whole cells, two profiles: dH > 0 at 2/14 starts (largest +5.978e-02); at a folded product +0.0e+00
+  n=4 L1 half cells, two profiles: dH > 0 at 1/14 starts (largest +1.294e-04); at a folded product +0.0e+00
+  n=4 L2 whole cells, one profile: dH > 0 at 0/14 starts (largest -3.989e-05); at a folded product +0.0e+00
+  n=4 L3 whole cells, two profiles: dH > 0 at 0/14 starts (largest -3.380e-04); at a folded product +0.0e+00
+  n=5 L1 half cells, two profiles: dH > 0 at 0/14 starts (largest -2.622e-04); at a folded product +0.0e+00
+  n=5 L2 whole cells, one profile: dH > 0 at 0/14 starts (largest -2.766e-04); at a folded product +0.0e+00
+  n=5 L3 whole cells, two profiles: dH > 0 at 1/14 starts (largest +6.979e-04); at a folded product +0.0e+00
+  n=6 L1 half cells, two profiles: dH > 0 at 1/14 starts (largest +3.691e-04); at a folded product +0.0e+00
+  n=6 L2 whole cells, one profile: dH > 0 at 1/14 starts (largest +3.075e-05); at a folded product +0.0e+00
+  n=6 L3 whole cells, two profiles: dH > 0 at 0/14 starts (largest -2.711e-04); at a folded product +0.0e+00
+  n=7 L1 half cells, two profiles: dH > 0 at 1/14 starts (largest +5.264e-05); at a folded product +0.0e+00
+  n=7 L2 whole cells, one profile: dH > 0 at 1/14 starts (largest +6.183e-05); at a folded product +0.0e+00
+  n=7 L3 whole cells, two profiles: dH > 0 at 0/14 starts (largest -3.986e-04); at a folded product +0.0e+00
+
+C. records' step: H(tau) - H(0) - tau dH = c2 tau^2 + ...
+  n=4 random                    : dH -8.491e-01; (H(tau)-H0-tau dH)/tau^2 at tau = 1.58e-02: +2.512e+00 (H change -1.28e-02), 1.58e-03: +2.491e+00 (H change -1.33e-03), 1.58e-04: +2.489e+00 (H change -1.34e-04)
+  n=4 edge of positivity        : dH -5.553e+01; (H(tau)-H0-tau dH)/tau^2 at tau = 1.58e-02: +2.933e+03 (H change -1.46e-01), 1.58e-03: +2.568e+04 (H change -2.37e-02), 1.58e-04: +2.206e+05 (H change -3.27e-03)
+  n=4 point mass                : dH -6.438e+00; (H(tau)-H0-tau dH)/tau^2 at tau = 1.58e-02: +4.105e+02 (H change +6.99e-04), 1.58e-03: +4.058e+03 (H change -4.77e-05), 1.58e-04: +3.929e+04 (H change -3.68e-05)
+  n=4 folded product            : dH +0.000e+00; (H(tau)-H0-tau dH)/tau^2 at tau = 1.58e-02: +3.673e-03 (H change +9.16e-07), 1.58e-03: +3.787e-05 (H change +9.44e-11), 1.58e-04: +3.800e-07 (H change +9.47e-15)
+  n=6 random                    : dH -2.104e+00; (H(tau)-H0-tau dH)/tau^2 at tau = 1.25e-02: +1.764e+01 (H change -2.35e-02), 1.25e-03: +2.229e+01 (H change -2.59e-03), 1.25e-04: +2.304e+01 (H change -2.63e-04)
+  n=6 edge of positivity        : dH -3.117e+01; (H(tau)-H0-tau dH)/tau^2 at tau = 1.25e-02: +2.042e+03 (H change -7.05e-02), 1.25e-03: +1.783e+04 (H change -1.11e-02), 1.25e-04: +1.525e+05 (H change -1.51e-03)
+  n=6 point mass                : dH -3.243e+00; (H(tau)-H0-tau dH)/tau^2 at tau = 1.25e-02: +2.595e+02 (H change +9.46e-06), 1.25e-03: +2.552e+03 (H change -6.69e-05), 1.25e-04: +2.334e+04 (H change -4.07e-05)
+  n=6 folded product            : dH +0.000e+00; (H(tau)-H0-tau dH)/tau^2 at tau = 1.25e-02: +4.051e-04 (H change +6.33e-08), 1.25e-03: +4.154e-06 (H change +6.49e-12), 1.25e-04: +4.166e-08 (H change +6.51e-16)

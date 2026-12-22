@@ -1,0 +1,86 @@
+== 1. General theorem check: doubly stochastic smoothing never raises either work measure ==
+max increase of D(p||u) over 4000 random smoothings: 6.661e-16 (theorem: <= 0)
+max increase of threshold work over 4000 random smoothings: 1.110e-16 (theorem: <= 0)
+
+== 2. Monotonicity in cast length d of the entropy of the arrival (fixed window) ==
+a= 0.01: min step of H_joint=+2.25e-03  min step of H_cell=+2.09e-03  H_joint-H_cell in [0.0000,0.6507] (ln2=0.6931)  H_cell(d=400)=5.8772
+a= 0.02: min step of H_joint=+1.42e-03  min step of H_cell=+1.37e-03  H_joint-H_cell in [0.0000,0.6756] (ln2=0.6931)  H_cell(d=400)=5.6309
+a= 0.05: min step of H_joint=+1.30e-03  min step of H_cell=+1.28e-03  H_joint-H_cell in [0.0000,0.6864] (ln2=0.6931)  H_cell(d=400)=5.1813
+a= 0.10: min step of H_joint=+1.28e-03  min step of H_cell=+1.27e-03  H_joint-H_cell in [0.0000,0.6896] (ln2=0.6931)  H_cell(d=400)=4.8144
+a= 0.20: min step of H_joint=+1.26e-03  min step of H_cell=+1.26e-03  H_joint-H_cell in [0.0000,0.6912] (ln2=0.6931)  H_cell(d=400)=4.4123
+a= 0.30: min step of H_joint=+1.26e-03  min step of H_cell=+1.25e-03  H_joint-H_cell in [0.0000,0.6917] (ln2=0.6931)  H_cell(d=400)=4.1440
+a= 0.40: min step of H_joint=+1.26e-03  min step of H_cell=+1.25e-03  H_joint-H_cell in [0.0000,0.6918] (ln2=0.6931)  H_cell(d=400)=3.9237
+a= 0.50: min step of H_joint=+1.25e-03  min step of H_cell=+1.25e-03  H_joint-H_cell in [0.0000,0.6919] (ln2=0.6931)  H_cell(d=400)=3.7215
+a= 0.60: min step of H_joint=+1.25e-03  min step of H_cell=+1.25e-03  H_joint-H_cell in [0.0000,0.6918] (ln2=0.6931)  H_cell(d=400)=3.5193
+a= 0.70: min step of H_joint=+1.25e-03  min step of H_cell=+1.25e-03  H_joint-H_cell in [0.0000,0.6917] (ln2=0.6931)  H_cell(d=400)=3.2991
+a= 0.80: min step of H_joint=+1.25e-03  min step of H_cell=-5.41e-02  H_joint-H_cell in [0.0000,0.6912] (ln2=0.6931)  H_cell(d=400)=3.0307
+a= 0.90: min step of H_joint=+1.25e-03  min step of H_cell=-2.99e-01  H_joint-H_cell in [0.0000,0.6897] (ln2=0.6931)  H_cell(d=400)=2.6284
+a= 0.95: min step of H_joint=+1.24e-03  min step of H_cell=-4.60e-01  H_joint-H_cell in [0.0000,0.6867] (ln2=0.6931)  H_cell(d=400)=2.2610
+a= 1.00: min step of H_joint=+0.00e+00  min step of H_cell=-6.93e-01  H_joint-H_cell in [0.0000,0.6931] (ln2=0.6931)  H_cell(d=400)=-0.0000
+
+== 3. Entropic work per unit emitted, W/(theta e) = exp(-gamma d) (ln N - H_cell), N = 513 ==
+columns: d | smearing a=0.1: H_cell, work fraction omega=1-H/lnN, W | removal gamma=0.05 (a=0): W | both: W | local-CLT H ~ 0.5 ln(2 pi e Var K)
+d=   1 | H= 0.6931 omega=0.8889 W= 5.5471 | W_rem=  5.27659 | W_both=  5.27659 | H_CLT= 0.7258
+d=   2 | H= 0.9489 omega=0.8479 W= 5.2914 | W_rem=  5.01925 | W_both=  4.78782 | H_CLT= 1.3663
+d=   4 | H= 1.3873 omega=0.7777 W= 4.8530 | W_rem=  4.54160 | W_both=  3.97330 | H_CLT= 1.9840
+d=   8 | H= 2.0386 omega=0.6733 W= 4.2017 | W_rem=  3.71835 | W_both=  2.81646 | H_CLT= 2.5539
+d=  16 | H= 2.7947 omega=0.5522 W= 3.4456 | W_rem=  2.49249 | W_both=  1.54820 | H_CLT= 3.0534
+d=  32 | H= 3.4226 omega=0.4515 W= 2.8176 | W_rem=  1.11995 | W_both=  0.56887 | H_CLT= 3.4826
+d=  64 | H= 3.8610 omega=0.3813 W= 2.3793 | W_rem=  0.22611 | W_both=  0.09698 | H_CLT= 3.8679
+d= 128 | H= 4.2316 omega=0.3219 W= 2.0087 | W_rem=  0.00922 | W_both=  0.00334 | H_CLT= 4.2327
+d= 256 | H= 4.5880 omega=0.2648 W= 1.6523 | W_rem=  0.00002 | W_both=  0.00000 | H_CLT= 4.5882
+d= 512 | H= 4.9391 omega=0.2085 W= 1.3011 | W_rem=  0.00000 | W_both=  0.00000 | H_CLT= 4.9392
+
+== 4. At fixed d, entropy against switching chance a: smearing is greatest at a*(d), not at large a ==
+d=   8: a*=0.1879  a*d= 1.503  H_max=2.1916  ln(d+1)=2.1972  H(a=0)=0.6931  H(a=0.5)=1.7635  H(a->1)=0.0158
+d=  16: a*=0.1229  a*d= 1.967  H_max=2.8156  ln(d+1)=2.8332  H(a=0)=0.6931  H(a=0.5)=2.1117  H(a->1)=0.0288
+d=  32: a*=0.0750  a*d= 2.399  H_max=3.4615  ln(d+1)=3.4965  H(a=0)=0.6931  H(a=0.5)=2.4586  H(a->1)=0.0518
+d=  64: a*=0.0435  a*d= 2.783  H_max=4.1193  ln(d+1)=4.1744  H(a=0)=0.6931  H(a=0.5)=2.8052  H(a->1)=0.0920
+d= 128: a*=0.0240  a*d= 3.070  H_max=4.7844  ln(d+1)=4.8598  H(a=0)=0.6931  H(a=0.5)=3.1518  H(a->1)=0.1598
+d= 256: a*=0.0130  a*d= 3.326  H_max=5.4544  ln(d+1)=5.5491  H(a=0)=0.6931  H(a=0.5)=3.4984  H(a->1)=0.2694
+
+   own-strip reference D_own(d) = ln(d+1) - H_cell(d), a = 0.1 (NOT monotone):
+   d=1:0.0000  d=2:0.1497  d=4:0.2222  d=8:0.1586  d=16:0.0385  d=24:0.0300  d=32:0.0739  d=48:0.1977  d=64:0.3134  d=128:0.6282  d=256:0.9611  d=512:1.3011
+
+== 5. Threshold work: peak arrival per cell and the emission needed to exceed a per-cell barrier b ==
+monotonicity of max_k P_{a,d}(k) in d (d = 1..400):
+  a= 0.01: largest rise of the peak from d to d+1 = -9.158e-05  peak(d=400)=0.00907
+  a= 0.02: largest rise of the peak from d to d+1 = -6.668e-06  peak(d=400)=0.00561
+  a= 0.05: largest rise of the peak from d to d+1 = -1.068e-05  peak(d=400)=0.00910
+  a= 0.10: largest rise of the peak from d to d+1 = -1.470e-05  peak(d=400)=0.01326
+  a= 0.20: largest rise of the peak from d to d+1 = -1.870e-05  peak(d=400)=0.01992
+  a= 0.30: largest rise of the peak from d to d+1 = -1.868e-05  peak(d=400)=0.02609
+  a= 0.40: largest rise of the peak from d to d+1 = -1.360e-05  peak(d=400)=0.03255
+  a= 0.50: largest rise of the peak from d to d+1 = +0.000e+00  peak(d=400)=0.03987
+  a= 0.60: largest rise of the peak from d to d+1 = +1.000e-01  peak(d=400)=0.04883
+  a= 0.70: largest rise of the peak from d to d+1 = +2.000e-01  peak(d=400)=0.06089
+  a= 0.80: largest rise of the peak from d to d+1 = +3.000e-01  peak(d=400)=0.07968
+  a= 0.90: largest rise of the peak from d to d+1 = +4.000e-01  peak(d=400)=0.11934
+  a= 0.95: largest rise of the peak from d to d+1 = +4.500e-01  peak(d=400)=0.17285
+  a= 1.00: largest rise of the peak from d to d+1 = +5.000e-01  peak(d=400)=1.00000
+emission needed for some cell to reach b, e*/b = 1/(exp(-gamma d) max_k P(k)):
+  d | smearing a=0.1 | removal gamma=0.05 | both | sqrt(2 pi Var K) (local CLT, smearing)
+  d=   1 |     2.000 |       2.103 |        2.103 |    1.253
+  d=   2 |     2.222 |       2.210 |        2.456 |    2.378
+  d=   4 |     2.743 |       2.443 |        3.351 |    4.411
+  d=   8 |     4.182 |       2.984 |        6.238 |    7.798
+  d=  16 |     9.714 |       4.451 |       21.619 |   12.850
+  d=  32 |    22.107 |       9.906 |      109.496 |   19.738
+  d=  64 |    30.640 |      49.065 |      751.673 |   29.016
+  d= 128 |    42.926 |    1203.690 |    25834.697 |   41.794
+  d= 256 |    60.430 |  724434.899 | 21888668.139 |   59.635
+
+== 6. 'However hard they emit': share of the arrival above a per-cell barrier b, far place (d=64) vs near (d=2), a=0.1 ==
+  e/b | far: work share W_b/E, stirring share | near: work share
+       1 |  0.0000   1.0000 |  0.0000
+       2 |  0.0000   1.0000 |  0.0000
+       5 |  0.0000   1.0000 |  0.5000
+      10 |  0.0000   1.0000 |  0.7000
+      20 |  0.0000   1.0000 |  0.8500
+      50 |  0.2028   0.7972 |  0.9400
+     100 |  0.5168   0.4832 |  0.9700
+    1000 |  0.9365   0.0635 |  0.9970
+
+== 7. Joint (cell, heading) entropy step at a=1 and a=0 (equality cases of the theorem) ==
+  a=0.0: H_joint for d=1..8: [0.693147, 0.693147, 0.693147, 0.693147, 0.693147, 0.693147, 0.693147, 0.693147]
+  a=1.0: H_joint for d=1..8: [0.693147, 0.693147, 0.693147, 0.693147, 0.693147, 0.693147, 0.693147, 0.693147]

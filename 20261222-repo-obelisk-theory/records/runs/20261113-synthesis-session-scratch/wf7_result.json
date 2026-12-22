@@ -1,0 +1,248 @@
+{
+ "P1": {
+  "issues": [
+   {
+    "where": "Check 2, 'A pull held fully on only raises a constant': 'The grids of 12 and 24 give 1.38 and 1.56'",
+    "problem": "These are the author's j3 values at t=1e6 (1.3751, 1.5575 in j3_table.txt). Both independent checks of the same always-on case come out lower in the last quoted digit. Rebuild B gives lattice limits of 1.3654 and 1.5466 (cmp lists claims 1.378/1.561 against checker values 1.3654/1.5466, inside its 1.5% tolerance). Review e1 (J1) predicts 1.365 and 1.546 at lattice equilibrium and measured 1.3689 and 1.5502 at t of about 9e5. At three digits the checked values are 1.37 and 1.55, not 1.38 and 1.56. The 'first order' reading still holds.",
+    "fix": "Quote 1.37 and 1.55 (the lattice-equilibrium values both checkers agree on), or say 'about 1.37 to 1.38 and 1.55 to 1.56'.",
+    "severity": "minor"
+   },
+   {
+    "where": "Join 1/Join 2 table, row 'Least even start that lights at gain 12', first Join 1 cell 0.160; repeated in the bullet 'falls from 0.160 to 0.098'",
+    "problem": "ls_1_6.txt brackets the value between 0.1593 and 0.1596. The midpoint is 0.15945, which rounds to 0.159, and checker C gives 0.15945. 0.160 rounds the upper end of the bracket. The other cells were checked and are right: 0.125, 0.106, 0.098, and for Join 2 6.30, 6.41, 6.44, 6.45.",
+    "fix": "Write 0.159 in the table and in the bullet ('falls from 0.159 to 0.098').",
+    "severity": "minor"
+   },
+   {
+    "where": "Join 1/Join 2 bullets 'Sensitivity to the loss', 'Join 2's own constant' and 'The split between the arms'",
+    "problem": "Each list mixes grids without saying so. The middle value (loss 4, baseline speed, even split) is the extrapolated limit: 3.750 and 8.643/8.64 (grid 24 would give 3.751 and 8.638). The other values are raw grid-24 values for loss and split (3.364, 4.958, 4.944, 19.63, 3.894, 2.818, 10.83, 11.60) and raw grid-48 values for surface speed (3.776, 2.545). Extrapolating the c_*.txt series the same second-order way moves several of them in the quoted digit: Join 2 loss 16 is about 19.65 (not 19.63), Join 2 loss 1 about 4.945, Join 1 loss 16 about 4.960, Join 2 all-down about 10.84, Join 2 all-across about 11.61, Join 1 all-across about 2.817, Join 1 all-down about 3.895. The ordering conclusions do not change.",
+    "fix": "Either label these as grid-24 (and grid-48 for surface speed) values and use the grid-24 baseline (3.751, 8.638) beside them, or quote extrapolated limits throughout (e.g. 19.65, 10.84, 11.61).",
+    "severity": "unclear"
+   },
+   {
+    "where": "Check 1, bullet 'A weaker pull, speed 6': 'head for about 0.35, which is 2.9 times no pull'",
+    "problem": "This is the high end of what the data support. A straight-line fit in cell size to grids 24 and 48 gives 0.344 (fitted) and 0.338 (as written), which is 2.8 times no pull. Reviewer e1 (J4) gave 'about 2.7 to 2.9' and its suggested wording says 'about 2.8 times no pull at level 6'. Only a geometric (Aitken) tail on the fitted series reaches 0.354.",
+    "fix": "Write 'head for about 0.34 to 0.35, roughly 2.8 times no pull', or state which extrapolation gives 0.35.",
+    "severity": "minor"
+   },
+   {
+    "where": "Check 2, start-density bullet: 'about 0.012, 0.010 and 0.009 units of amount per unit t for starts of 50, 500 and 5,000'",
+    "problem": "The source is reviewer J5: 0.012 (start 50), 0.0098 (start 500), and for start 5000 a rate of 0.0101 falling to 0.0086. The value 0.009 for start 5000 is a single point taken from a falling range that begins at about 0.010. Simple differences of the j3_table crossing times also give falling, interval-dependent rates (for example 0.0080 from t90 to t50 at start 5000). The figures are not wrong, but they are not single measured values.",
+    "fix": "Write 'about 0.012, 0.010, and 0.010 falling to 0.009' or 'about 0.01 in each case, falling slowly', and keep the 16.6 units for start 50.",
+    "severity": "minor"
+   },
+   {
+    "where": "Check 2, 'measured values at t near 900,000 are 0.166 to 0.168 at pull speeds 6 to 48 with either rule'",
+    "problem": "Speeds 12 and 48 were run with the fitted rule only (j3_table.txt), so 'either rule' holds only for speeds 6 and 24. The grid-48 runs at speed 24 (acr48/conf48) stopped at t of about 2,820 with S*t of 0.21 to 0.23. They are not among the t near 900,000 values, and the short answer's 'Every run at that pull speed ended on the same falling law' is supported only for grids up to 24.",
+    "fix": "Write 'at speeds 6 and 24 with either rule and 12 and 48 with the fitted rule (grids 6 to 24)', and say that the grid-48 runs were stopped near t = 2,800.",
+    "severity": "minor"
+   },
+   {
+    "where": "Short answer, balanced bullet: 'the delay settles at about 4.8 times the no-pull time, where the grid of 6 gave 1.6'",
+    "problem": "1.6 is the as-written grid-6 ratio (0.198/0.123). The fitted grid-6 ratio is 17.8 (2.19/0.123). The body states this correctly, but the short answer does not say which rule the 1.6 belongs to.",
+    "fix": "Write 'where the grid of 6 with the rule as written gave 1.6'.",
+    "severity": "unclear"
+   },
+   {
+    "where": "Check 1 table, 'Across twice down, as written, Grid 6' = 0.73",
+    "problem": "The source value is 0.73369. Every neighbouring cell is given to three significant figures, which here would be 0.734. The two-figure value is not wrong, only inconsistent with the rest of the table.",
+    "fix": "Write 0.734.",
+    "severity": "minor"
+   }
+  ],
+  "checked_ok": "I traced every number in the draft to the evidence files. Nothing was rerun, because nothing needed it; I only computed extrapolations by hand from the files.\n\nCheck 1 table: all 22 grid cells match j3_table.txt, bal48.txt, acr48.txt and conf48.txt at speed 24 and start 50, with the stated rule and grid. The figures 690 and 670 are straight-line fits in 1/n to grids 24 and 48 (687.7 fitted, 672 as written), as J3 also found. Also confirmed: 690/16.2 is about 43 (the draft's 'about 40', J3's '40 to 43'); 0.58/0.121 = 4.8; 0.198/0.123 = 1.6; the grid-24 fitted tilts 12, 233, 0.075 and 0.036; the speed-6 sequences 0.185 to 0.308 and 0.257 to 0.329.\n\nCheck 2: the closed formula gives 1/6 at G=0 and 1.752 at G=6. Confirmed against j3_table.txt: S*t of 0.166 to 0.168 for start 50; 0.19 for start 5,000; for \u03b8=10 on grid 6, 0.986 at t=20 (rebuild A: 0.98563) and crossings 2,450 and 4,470. The start scan 0.23, 34, 629, 8,711 and 99,700, with U0 = 16.6, also matches. From reviewer e1 (J2, J5): the densities 0.041 and 0.047, and 12,800 on grid 48. The near-A shares 0.5%, 3%, 23%, 49%, 66% and 76% (grid 24, t near 5) match j3_table and curves_n24_fitted.json. The 0.46% count share I computed from the SPEC (21/4606). Speed 240: 2,450, 4,690, 6,650 and 7,180, and more than 99% held on grids 6 and 12.\n\nJoin table: the least gains on grids 6 to 96, both share rules, match the r*_file and r*_round files. Their limits 3.7504 and 8.6429 are confirmed by second-order Richardson. The true-share Join 2 value 8.643 is K2's three-point fit. The lit-state limits (6.698, 2.775, 0.3700, 0.7896, 15.69, 23.50, 10.63, 0.3714, 0.7692, 51.47, 10.08 of 104.07) come from grids 24, 48 and 96, and K5 agrees. The bare count 0.375 is 3/8. The middle-state rows match, as do the Join 2 least starts and the Join 1 starts 0.125, 0.106 and 0.098. The ratio 3.8 is U_core, 10.63/2.775 = 3.83. The loss 1/9 per m and the speeds 24 and 240 as \u03b8 times 6 times 4 also check.\n\nChecker tallies from wf6_result.json: there are 75 comparisons (22+10+20+23) and 74 match. The one mismatch, A_across_th10_n6_E5_St_late, was judged a different read-out time. The verdicts are five held (J1, J3, K1, K3, K5), six held with corrections (J4, J5, J6, K2, K4, K6) and one failed (J2). From the reviews: 200 to 300 starts, grids of 12 or less, 3% nudges, and agreement to 8 digits. The draft's parts agree with each other wherever they repeat a value; the only cross-section differences are the unlabelled grid mixing and the 1.6 rule label already listed.",
+  "verdict": "The numbers are sound. Every value traces to an evidence file, and the checker tallies (74 of 75; 5, 6 and 1) are exact. None is badly wrong. There are two last-digit errors: Join 1's least start on grid 6 should read 0.159, not 0.160, and the always-on values 1.38 and 1.56 sit one digit above the independent checks (1.37 and 1.55). One sensitivity paragraph mixes extrapolated limits with grid-24 and grid-48 values without labels; in a few cases this moves the quoted digit, for example Join 2 at loss 16 is about 19.65 against 19.63. A few soft extrapolations should be worded more cautiously. No file was written under v6/P1."
+ },
+ "P2": {
+  "issues": [
+   {
+    "where": "Short answer, bullet 2 ('Every run at that pull speed ended on the same falling law as no pull at all')",
+    "problem": "Stated more strongly than the runs show. The grid-48 runs at speed 24 were stopped at t up to 3,000 and ended with share times t at 0.21 to 0.29, not on the 1/6 law. The start-5,000 run is at 0.19 and still falling, which the draft itself says in Check 2.",
+    "fix": "'Every run at that speed carried to t near 900,000 (grids 6 to 24) was on the no-pull law or still closing on it.'",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Short answer, bullets 2 and 5 ('It is still a trap that empties', 'Balanced pull delays and never holds')",
+    "problem": "These are not qualified by pull speed. Review J2 failed the general claim and J4 flagged 'never holds': with fitted rates at speed 240, grids 6 and 12 hold more than 99% to t of about 1e6, for across-only and also for balanced (S = 0.996 at grid 12). The headline reads as if the 'standard argument' settles emptying, which the draft correctly says it does not.",
+    "fix": "Open bullet 2 with 'At pull speeds 6 to 48 it is a trap that empties' and bullet 5 with 'At speeds 6 and 24, balanced pull delays and does not hold'.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "What is not settled, the pull speed 240 bullet",
+    "problem": "Only the across-only coarse-grid hold is listed. The J2/J6 counterexample is missing: fitted, balanced, speed 240, grid 12 holds S = 0.996 at t = 9.4e5 with only 2.2% of the amount near the centre line, in surface cells. It is also the one case where holding does not go with piling toward A.",
+    "fix": "Add: 'The same happens with balanced pull at grid 12 (0.996 inside at t = 940,000), held in the surface cells rather than near A.'",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Short answer, bullet 1",
+    "problem": "Qualifiers are missing. 'The grid of 6 gave 16' holds only for the rule as written; the fitted rule gave 559 on that grid. 'About 690' is extrapolated from fitted grids 36 and 48 (670 at grid 48), at speed 24 and start 50.",
+    "fix": "'...for about 690 units of t (fitted rates, extrapolated; start 50, speed 24). The rule as written on the grid of 6 gave 16...'",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Short answer, bullet 5 ('settles at about 4.8 times ... where the grid of 6 gave 1.6')",
+    "problem": "Only the fitted rule settles; the rule as written is still rising at grid 48 (J4). The 1.6 is the rule as written; the fitted grid-6 value 2.19 is 18 times no pull, so the grid of 6 overstated as well as understated. The section says this, so the short answer contradicts it by omission.",
+    "fix": "'With speed 24 fixed, the fitted rule settles at about 4.8 times the no-pull time. On the grid of 6 the rule as written gave 1.6 and the fitted rule 18.'",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Short answer, bullet 3 ('loses a nearly fixed amount per unit t, about 0.01, whatever it holds')",
+    "problem": "'Whatever it holds' is shown only for starts of 50, 500 and 5,000. A start of 5 loses about 0.02 per unit t (0.67 units between t90 = 2.25 and t50 = 33.7), and a start of 0.5 is not held. The setting qualifiers are also missing.",
+    "fix": "'...about 0.01, for starts of 50 and more (fitted, across only, speed 24, grid 12).'",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Short answer, bullet 4 ('three quarters of the inside amount sits in the 0.5%...')",
+    "problem": "The 76% is for fitted rates at grid 24 near t = 5. With the rule as written, grid 24 gives 52% and grid 48 a peak of 62%.",
+    "fix": "Add '(fitted rates, grid 24, near t = 5)'.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Check 1, across-only bullet ('puts the two limits at about 690 and 670'), and the table's 'about 690' reading",
+    "problem": "The order is ambiguous. 690 is the fitted rule (fit to grids 36 and 48, and grid 36 is not in the table); 670 is the rule as written (fit to 24 and 48). The as-written differences shrink by only 1.55 per halving, so a straight-line fit may undershoot it. The table shows 690 as a reading although grid 48 gives 670.",
+    "fix": "'...about 690 for the fitted rule (from grids 36 and 48) and 670 for the rule as written (from 24 and 48)'. Mark the table entry '(extrapolated)'.",
+    "severity": "unclear"
+   },
+   {
+    "where": "Check 2, 'No resting state can hold a share (a standard argument)'",
+    "problem": "The conclusion is correct, but one step is misstated. With the pull frozen at its rest values, the unique resting distribution does not have 'the same density all the way out'. Near the core it differs, and only far out does the density tend to a positive constant: the slab exterior spreads in two dimensions, so the walk returns, and the net outward flow is zero. 'Hold a share' is also vague, since a rest state with an infinite total is still a rest state.",
+    "fix": "'Such a distribution's density tends to a positive constant far out (the slab spreads in two dimensions), so its total is infinite. No rest state holds a finite, nonzero amount.' The draft correctly says this does not show every run empties; keep that sentence.",
+    "severity": "wrong"
+   },
+   {
+    "where": "Check 2, 'Why the loss is fixed' ('A checker confirmed it directly')",
+    "problem": "J5 says the mechanism is 'supported', from edge densities 0.041 and 0.047 read at different times (t = 282 and t = 898). It is not a direct confirmation.",
+    "fix": "'A checker's runs support it: ... (at t = 282 and 898).'",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Check 2, 'The pull as written switches itself off'",
+    "problem": "'As written' is already the name of one rate rule, but here it means the store-driven pull (as opposed to always-on), with either rule. A reader will take it as the rule.",
+    "fix": "'The store-driven pull switches itself off.'",
+    "severity": "unclear"
+   },
+   {
+    "where": "Check 2, 'A pull held fully on only raises a constant'",
+    "problem": "The heading does not say which constant, so the point (the share still falls like 1/t) is easy to miss. 'Approaching 1.752 at first order' rests on two raw values at t = 1e6 that are still falling; the first-order claim comes from the checker's lattice values (1.365, 1.546, 1.646, 1.698).",
+    "fix": "'Even a pull held fully on leaves the share falling like 1/t; it only raises the constant in front.' Cite the lattice values for the first-order claim.",
+    "severity": "unclear"
+   },
+   {
+    "where": "Check 2, 'The picture above shows...'",
+    "problem": "There is no picture in the draft, and its settings are not given. The no-pull curve, one of the six, does not 'hold for a while'.",
+    "fix": "'The chart (fitted, grid 24, speed 24, start 50) shows... Each pull holds for a while...'",
+    "severity": "minor"
+   },
+   {
+    "where": "Check 2, 'within a sixth of the base radius of the centre line'",
+    "problem": "'Base radius' is not defined. The SPEC region is i < n/6, that is within distance 1/6 of the centre line.",
+    "fix": "'within distance 1/6 of the centre line'.",
+    "severity": "unclear"
+   },
+   {
+    "where": "Join table row 'Rest states above the least gain: three', and short answer 'Both have three rest states'",
+    "problem": "K3: the search covered only gains 4 and 12 (Join 1) and 12 and 24 (Join 2) on grids of 12 or less. 'Every gain above the least gain' is inferred from the branch. The dynamic tests were at Join 1 gain 12 and Join 2 gain 24, and the middle state's instability comes from one nudge each way, not an eigenvalue.",
+    "fix": "Use 'three found (gains tested)' in the table and 'Both have three rest states at the gains searched' in the short answer. Give the gains in the 'Three rest states' bullet.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Join section, faint-middle-state bullet",
+    "problem": "The K4 correction is only partly in. It asked to say the Join 1 middle state converges at about first order toward about 0.015 at gain 12. The draft says only that it 'needs a fine grid', which reads as not converging.",
+    "fix": "Add: 'Its total converges, at about first order, toward about 0.015.'",
+    "severity": "minor"
+   },
+   {
+    "where": "Join section, loss-sensitivity and 'Join 2's own constant' bullets",
+    "problem": "The rows mix grids. The 1 and 16 entries are grid 24 (loss) or grid 48 (surface speed), while 3.750 and 8.643 are limits. The bullet also says 'own constant' (singular) where the closing says Join 2 'needs two constants'.",
+    "fix": "Add '(grid 24; the middle values are limits)' and '(grid 48)'. Write 'One of Join 2's two constants'.",
+    "severity": "minor"
+   },
+   {
+    "where": "Opening paragraph ('six held with corrections that are now in')",
+    "problem": "Not all corrections are in yet: see the J2/J4 items above (balanced speed-240 hold, 'never holds').",
+    "fix": "Apply those fixes, or write 'and are in, except as listed under What is not settled'.",
+    "severity": "minor"
+   },
+   {
+    "where": "Terms throughout",
+    "problem": "These terms are used without explanation: 'file share' / 'true share' and 'the diagonal cell correction' (how surface cells are counted); 'surface speed' and 'reply conversion' (the SPEC's \u03b1 and \u03c1); 'least gain' and 'lit'; 'first/second order'. A reader with the stated background will not know them.",
+    "fix": "Add one line each: 'surface cells count as half a cell (file share) or by their exact part of the cone (true share)'; 'surface speed \u03b1, the rate the surface takes amount'; 'reply factor \u03c1'; 'least gain: the smallest gain with a lit (non-empty) rest state'; 'second order: the error falls about four times each time the cell is halved'.",
+    "severity": "unclear"
+   },
+   {
+    "where": "Definitions paragraph (pull speed) and tilt labels",
+    "problem": "For a tilted pull it is not said which direction's speed is quoted. In the runs, 'speed 24' is the stronger direction (2:1 is c_a = 6, c_d = 3). Labels also switch between 'across twice down' and '2:1'.",
+    "fix": "Add 'For a tilted pull, the speed of the stronger direction.' Use one label (e.g. 'across to down 2:1') throughout.",
+    "severity": "minor"
+   },
+   {
+    "where": "One question: what separates Join 1 from the repaired Join 2",
+    "problem": "The description is accurate per the SPEC as far as it goes. In Join 1, arrivals are read along both arms from core amounts and storing removes nothing. In Join 2, arrivals are \u03b1 u(k,k) and T_k = (1 \u2212 r_k) \u03b1 u(k,k) is removed from the surface cell. It is incomplete, though. The joins also differ in the bulk: Join 1 has \u03c4(a g \u2212 u), which gives amount up everywhere inside, while Join 2 has the pure source \u03c4 a g and the reply factor \u03c1. Answering 'removed' therefore does not by itself pick Join 2 as specified.",
+    "fix": "Add one sentence: 'Join 2 also differs inside: it only adds amount, where Join 1 also gives amount up everywhere inside; your answer settles the surface part only.'",
+    "severity": "unclear"
+   },
+   {
+    "where": "One question: the pick's reasoning",
+    "problem": "The question is one question, in plain words, with the pick first. Its reasoning, though, rests only on a reading of earlier words and not on what the report shows. The report's main cost of Join 1 is left out: arrivals grow near A, so the faint state and least start depend on the grid there, which bears on W-099. Join 2 has no such growth.",
+    "fix": "Add: 'The cost of this pick, shown above, is that Join 1's arrivals grow toward A, which bears on W-099; Join 2 avoids that.'",
+    "severity": "unclear"
+   },
+   {
+    "where": "Check 1, speed-6 bullet ('2.9 times no pull')",
+    "problem": "A straight-line fit to fitted grids 24 and 48 gives 0.343, which is 2.8 times. J4 gives 2.7 to 2.9 and suggests 2.8. The figure 0.35 / 2.9 sits at the top of that range.",
+    "fix": "'head for about 0.34 to 0.35, about 2.8 times no pull'.",
+    "severity": "minor"
+   }
+  ],
+  "checked_ok": "Every number I compared matches the evidence. The checks were: the 75 rebuild keys (22 + 10 + 20 + 23), with 74 matching and the one mismatch adjudicated as the same quantity read at different times; the verdict counts (5 held, 6 held with corrections, 1 failed); every entry of the Check 1 table against j3_table.txt, bal48.txt, acr48.txt and conf48.txt; the extrapolations (689 fitted, 672 as written); the tilt values, the down-tilt values and the speed-6 series; the closed formula (1/6 at G = 0, 1.752 at G = 6) and the always-on grid values; the speed-240 values; the start-scan times and loss rates; the shares near A and the 0.46% region; and every Join 1 / Join 2 table entry against r1/r2 files (least gains on grids 6 to 96, Join 1 true share 3.7423, 3.7482, 3.7499, 3.7503, second order, limit 3.7504, Join 2 true share first order, lit-state limits, middle states, least starts from ls_*.txt, split, loss and alpha values). The fitted-rate description is correct: the ratio is e^p and the net drift p equals the rule as written. The definition of pull speed, \u03b8\u00b7n\u00b7\u03b3 = c\u00b7\u03b3, is correct. The K2 corrections (8.643, error first order across the whole surface) and the J5 corrections ('slightly faster than in proportion', 'where the stores stop charging') are applied, and J6's 'the same thing' is dropped. The 'not proved that every run empties' item and the Join 1 least-start item are listed honestly under What is not settled. The closing is a single question, in plain words, with the pick stated first.",
+  "verdict": "The numbers hold, but the report should not go out as worded. The short answer drops the qualifiers the sections carry: which rate rule, which grid, pull speed 24, start 50, and which values are extrapolated. It also keeps 'never holds' and an unqualified 'trap that empties', even though J2 and J4 found coarse grids at pull speed 240 that hold (balanced pull included), and that case is missing from What is not settled. The 'standard argument' reaches the right conclusion and is not stretched into a claim that every run empties, but it misstates one step: the density far out tends to a constant, it is not the same everywhere. The closing question is well formed, and its account of the surface difference between Join 1 and Join 2 is right as far as it goes. It leaves out the bulk difference, though, and the reasoning for the pick does not weigh the report's own finding against Join 1 near A. All the fixes are small wording changes; none of the numbers needs changing."
+ },
+ "P3": {
+  "issues": [
+   {
+    "where": "Check 2, 'Start density' bullet: 'The loss in the held phase is about 0.012, 0.010 and 0.009 units of amount per unit t for starts of 50, 500 and 5,000' (and 'about 0.01, whatever it holds' in the short answer)",
+    "problem": "I reran fitted, across only, speed 24, grid 12 with j3 (the same arguments as long3.py) and got the crossing times back exactly (t50 = 629.159, 8711.07, 99695.8). I then measured how much the inside amount drops per unit t. From share 0.8 to 0.6 the drop is 0.0121, 0.0090 and 0.0079. From 0.9 to 0.5 it is 0.0122, 0.0090 and 0.0080. The draft's 0.010 and 0.009 fit only the first part of the held phase (0.9 to 0.8 gives 0.0134, 0.0098 and 0.0086). In the middle of the held phase the figures for starts 500 and 5,000 are about 10 to 15% too high. The loss also keeps falling through the held phase, by about 15% between the 0.9 and 0.4 levels.",
+    "fix": "Write 'about 0.012, 0.009 and 0.008 per unit t (share 0.8 to 0.6)', or say which window was measured. The short answer's 'about 0.01, nearly fixed' still holds as a rough figure. Files: /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/v6/P3/loss.py and loss_50.txt, loss_500.txt, loss_5000.txt.",
+    "severity": "wrong"
+   },
+   {
+    "where": "Check 1, across-only bullet: 'A straight-line fit in cell size puts the two limits at about 690 and 670'",
+    "problem": "Which grids give these figures: fitted 690 comes from grids 36 and 48 (689.1); grid 36 is in conf48.txt but not in the table. Grids 24 and 48 give 687.7, grids 12, 24 and 48 give 681.3, and all five grids give 685.4. As written, 670 comes from grids 24 and 48 only (672.0); grids 12, 24 and 48 give 639. A straight-line fit assumes first order, but the data are not first order. For the fitted rule the differences 22.8 (grid 12 to 24) and 17.9 (24 to 48) have ratio 1.28. The grids 24, 36 and 48 give an observed order of about 0.67, and a power-law fit to them gives about 700. For the rule as written the differences 229 and 147 have ratio 1.56, and Aitken extrapolation gives about 790. So both straight-line limits are probably low, and the as-written 670 is very uncertain. The as-written limit of 670 also equals the fitted value already reached at grid 48, while the fitted rule is still rising.",
+    "fix": "Name the grids (fitted: 36 and 48; as written: 24 and 48). Say the observed order is below 1, so these are lower estimates, with the fitted limit plausibly 690 to 700 and the as-written limit not pinned down. In the short answer write 'at least about 690' or 'about 700'.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Check 1, speed-6 bullet: 'head for about 0.35, which is 2.9 times no pull'",
+    "problem": "A straight-line fit in cell size to grids 24 and 48 gives 0.343 (fitted) and 0.337 (as written). That is 2.83 and 2.79 times the no-pull time of 0.121. A three-term fit to grids 12, 24 and 48 gives 0.345 and 0.342. Only Aitken extrapolation reaches 0.35 (fitted 0.351, as written 0.371), because the observed order is about 0.5 to 0.7. The checker in e1 J4 also suggested 2.8. The 0.35 and 2.9 sit at the top of the range the data support.",
+    "fix": "Write 'about 0.34 to 0.35, roughly 2.8 to 2.9 times no pull', or say which extrapolation was used.",
+    "severity": "minor"
+   },
+   {
+    "where": "Join 1 vs Join 2 table, least-start row, Join 1 grid 6: '0.160'",
+    "problem": "ls_1_6.txt brackets the value between 0.1593 and 0.1596, so to three digits it is 0.159. The text repeats 0.160 ('falls from 0.160 to 0.098').",
+    "fix": "Change to 0.159 in the table and the bullet.",
+    "severity": "minor"
+   },
+   {
+    "where": "Sensitivity bullets (loss 1, 4, 16; split; surface speed)",
+    "problem": "The baseline figures (3.750, 8.643) are grid limits, but most of the other figures are grid-24 values, not limits. Taking each to its limit at second order (they converge at second order) gives: Join 1 with loss 16: 4.958 becomes 4.960. Join 2 with loss 1: 4.944 becomes 4.945. Join 2 with loss 16: 19.63 becomes 19.65. Join 1 split all down: 3.894 becomes 3.895; all across: 2.818 becomes 2.817. Join 2 all down: 10.83 becomes 10.84; all across: 11.60 becomes 11.61. The surface-speed figures (3.776, 2.545, from grid 48) reproduce as limits. The orderings do not change.",
+    "fix": "Either say these are grid-24 values or quote the extrapolated limits.",
+    "severity": "minor"
+   },
+   {
+    "where": "Short answer, across-arm bullet: 'the 0.5% of the inside count nearest the centre line'; Check 2: 'That region is 0.46% of the inside count'",
+    "problem": "Both figures are correct: the continuum gives (1/6)^3 = 0.463%, and the grid of 24 gives 21/4606 = 0.456%. The draft just writes the same quantity two ways.",
+    "fix": "Use 0.46% (or 'about half a percent') in both places.",
+    "severity": "minor"
+   },
+   {
+    "where": "Join 1 vs Join 2 table, 'Same, counting surface cells by their true share': Join 2 '8.643, first order'",
+    "problem": "The first order is confirmed: the difference ratios are 2.15 and 2.10. The limit depends on the extrapolation: a three-term fit to grids 12, 24 and 48 gives 8.6431, a two-point first-order extrapolation from 24 and 48 gives 8.6451, and Aitken gives 8.6397. So 8.643 is the three-term figure, uncertain by about 0.003, and does not have the four-decimal precision of the file-share 8.6429.",
+    "fix": "Optionally write 'about 8.643 (three-grid fit)'.",
+    "severity": "minor"
+   }
+  ],
+  "checked_ok": "(a) Least gains reproduce. Join 1 with the file share: differences shrink by 4.76, 4.28 and 4.14 per halving, so second order, limit 3.75044 (draft 3.7504). Join 2 with the file share: ratios 3.95, 4.02 and 4.03, limit 8.64287 (draft 8.6429). Join 1 with the true share: ratios 3.61 and 3.86, second order, limit 3.75044. Join 2 with the true share: ratios 2.15 and 2.10, first order, about 8.643. The table rows for grids 6 to 96 match r*_file*.txt. The lit state at gain 12, extrapolated at second order from grids 24, 48 and 96, reproduces to the digits quoted. Join 1: U 6.6977, U_core 2.7748, M_core 0.36995, M 0.78963, Lambda 15.692. Join 2: U 23.4979, U_core 10.6308, M_core 0.37142, M 0.76917, Lambda 51.4685, taking 10.0801, made 104.072. Every grid sequence for these lit-state values shrinks by about 4 per halving. The middle-state rows for grids 6 to 96 and the least-start rows for Join 2 match (Join 1 apart from the grid-6 entry). For the balanced pull at speed 24, fitted: a straight-line fit to grids 24 and 48 gives 0.585, so 'about 0.58' is fine. The table entries for grids 6 to 48 all match j3_table.txt, bal48.txt, acr48.txt and conf48.txt. So do the other tilts (12, 233, 0.075, 0.036), the speed-6 sequences, and the speed-240 figures (2,450, 4,470, 4,690, 6,650, 7,180, and the checker's 12,772 shown as 'about 12,800'). The early reading of 0.986 at t = 20 matches the checker's 0.9856.\n(b) Ratios: 690/16.2 = 42.6, so 'about 40' is fine. 0.58/0.121 = 4.8 and 0.198/0.123 = 1.61. U_core 10.63/2.775 = 3.83, so '3.8 times' holds for the amount inside distance 1. The share near A of 0.7612 is 'three quarters', and the list 0.5, 3, 23, 49, 66 and 76% matches the grid-24 fitted rows at t near 5. The count share within a sixth of the base radius is (1/6)^3 = 0.463% in the continuum and 21/4606 = 0.456% on the grid of 24. A start of 50 holds U0 = 16.64 on grid 12 (continuum 50/3 = 16.67). The start-scan times 0.23, 34, 629, 8,711 and 99,700 match, and their tenfold growth factors of 13.8 and 11.4 do mean 'a little faster than in proportion'. Late values of share times t (0.166 to 0.168; 0.19 for a start of 5,000) match.\n(c) The closed formula reproduces. At G = 6 it gives 756.8576/432 = 1.75199. As G goes to 0 it tends to 1/6, since 2e^G \u2212 G\u00b2 \u2212 2G \u2212 2 \u2248 G\u00b3/3. I also derived it independently. With D = 1 per unit t and a slab-like exterior, the no-pull constant is (count inside)/(4\u03c0) times the right factor, which gives 1/6. An always-on inward drift G makes the resting density relative to count e^{G(1\u2212y)} for y < 1, so the constant becomes (1/2)\u222b\u2080\u00b9 y\u00b2 e^{G(1\u2212y)} dy, which equals (2e^G \u2212 G\u00b2 \u2212 2G \u2212 2)/(2G\u00b3) exactly. Grid 12 gives 1.3751 and grid 24 gives 1.5575; the gaps to 1.752 are 0.377 and 0.195 (ratio 1.94), so the approach is first order.\n(e) The bare-count M_core in the continuum is \u222by\u00b7y\u00b2/2 dy \u00f7 \u222by\u00b2 dy = (1/8)/(1/3) = 0.375.\n(f) The claimed orders are confirmed: second order for both joins with the file share, second order for Join 1 with the true share, first order for Join 2 with the true share, and first order for the always-on constant.",
+  "verdict": "Nearly every derived figure reproduces, including all the Join 1 and Join 2 limits and convergence orders, the lit-state extrapolations, the closed formula, the 0.375 and the 0.46% count share. One figure is wrong: the held-phase loss for starts 500 and 5,000. In the middle of the held phase it is about 0.009 and 0.008, not 0.010 and 0.009. One limit is overstated as firm: the across-only 'about 690 / 670' assumes first-order convergence the data do not show, so it is probably a lower estimate, and the as-written limit is very uncertain. Also minor: 0.35 / 2.9 is at the top of the range (0.34 / 2.8 by a straight-line fit), Join 1's grid-6 least start is 0.159 not 0.160, and the sensitivity figures are grid-24 values set beside baseline limits."
+ }
+}

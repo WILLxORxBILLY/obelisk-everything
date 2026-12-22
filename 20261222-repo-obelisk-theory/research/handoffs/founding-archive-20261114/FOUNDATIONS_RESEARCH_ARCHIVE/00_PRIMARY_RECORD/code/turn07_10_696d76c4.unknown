@@ -1,0 +1,12 @@
+bash -lc python - <<'PY'
+from pathlib import Path
+s=Path('/mnt/data/session_verbatim_transcript.md').read_text()
+# Pandoc markdown uses $$ math blocks; replace display delimiters on these single-line equations.
+import re
+s=re.sub(r'(?m)^\\\[(.*?)\\\]$',lambda m:'$$\n'+m.group(1)+'\n$$',s)
+Path('/mnt/data/_transcript_pdf_ready.md').write_text(s)
+PY
+python /home/oai/skills/pdfs/scripts/md_to_pdf.py /mnt/data/_transcript_pdf_ready.md -o /mnt/data/session_verbatim_transcript.pdf --extra=--highlight-style=tango
+pdfinfo /mnt/data/session_verbatim_transcript.pdf | head -17
+python /home/oai/skills/pdfs/scripts/render_pdf.py /mnt/data/session_verbatim_transcript.pdf --out_dir /mnt/data/_transcript_renders --dpi 95 >/dev/null
+ls /mnt/data/_transcript_renders | head

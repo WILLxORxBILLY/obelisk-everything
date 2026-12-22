@@ -1,0 +1,80 @@
+a. lit state, and whether a dark stretch beside a lit stretch stays. shares by cell in tenths, "." = dark
+   q 0.2 gain  8.0: lit 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   after 8 end cells wiped and released: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   FRONT STAYS: 6 cells dark
+   q 0.2 gain  8.5: lit 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   after 8 end cells wiped and released: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   FRONT STAYS: 6 cells dark
+   q 0.2 gain  9.0: lit 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   after 8 end cells wiped and released: 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   healed: all lit again
+   q 0.2 gain  9.2: lit 7 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 7   after 8 end cells wiped and released: 7 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 7   healed: all lit again
+   q 0.2 gain  9.5: lit 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   after 8 end cells wiped and released: 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   healed: all lit again
+   q 0.2 gain  9.8: lit 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   after 8 end cells wiped and released: 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   healed: all lit again
+   q 0.2 gain 10.0: lit 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   after 8 end cells wiped and released: 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   healed: all lit again
+   q 0.2 gain 10.5: lit 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   after 8 end cells wiped and released: 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   healed: all lit again
+   q 0.2 gain 11.0: lit 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   after 8 end cells wiped and released: 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   healed: all lit again
+   q 0.2 gain 12.0: lit 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   after 8 end cells wiped and released: 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   healed: all lit again
+   q 0.3 gain  8.0: no lit state
+   q 0.3 gain  8.5: lit 1 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 1   after 8 end cells wiped and released: . . . . . 0 0 1 6 7 7 7 7 7 7 7 7 7 7 7 7 7 6 1   FRONT STAYS: 5 cells dark
+   q 0.3 gain  9.0: lit 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   after 8 end cells wiped and released: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   healed: all lit again
+   q 0.3 gain  9.2: lit 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   after 8 end cells wiped and released: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   healed: all lit again
+   q 0.3 gain  9.5: lit 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   after 8 end cells wiped and released: 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   healed: all lit again
+   q 0.3 gain  9.8: lit 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   after 8 end cells wiped and released: 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7   healed: all lit again
+   q 0.3 gain 10.0: lit 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   after 8 end cells wiped and released: 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   healed: all lit again
+   q 0.3 gain 10.5: lit 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   after 8 end cells wiped and released: 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   healed: all lit again
+   q 0.3 gain 11.0: lit 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   after 8 end cells wiped and released: 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   healed: all lit again
+   q 0.3 gain 12.0: lit 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   after 8 end cells wiped and released: 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8   healed: all lit again
+   q 0.5 gain  8.0: no lit state
+   q 0.5 gain  8.5: no lit state
+   q 0.5 gain  9.0: no lit state
+   q 0.5 gain  9.2: no lit state
+   q 0.5 gain  9.5: lit 2 5 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 5 2   after 8 end cells wiped and released: 2 5 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 5 2   healed: all lit again
+   q 0.5 gain  9.8: lit 4 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 4   after 8 end cells wiped and released: 4 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 4   healed: all lit again
+   q 0.5 gain 10.0: lit 5 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 5   after 8 end cells wiped and released: 5 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 5   healed: all lit again
+   q 0.5 gain 10.5: lit 6 7 7 7 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 7 7 7 6   after 8 end cells wiped and released: 6 7 7 7 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 7 7 7 6   healed: all lit again
+   q 0.5 gain 11.0: lit 6 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 6   after 8 end cells wiped and released: 6 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 6   healed: all lit again
+   q 0.5 gain 12.0: lit 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   after 8 end cells wiped and released: 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7   healed: all lit again
+
+   using q 0.2, gain 8.0. front state: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   first lit cell (the edge): 6
+
+b. one cell wiped (held 600) and released, from the fully lit state
+   cell  0: 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   0 dark
+   cell  5: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   back
+   cell 12: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   back
+   cell 18: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   back
+   cell 23: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 1   0 dark
+   a block of s neighbouring cells in the middle wiped and released:
+   s = 1: 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   back
+   s = 2: 6 7 7 7 7 7 7 7 7 7 1 1 7 7 7 7 7 7 7 7 7 7 7 6   0 dark
+   s = 3: 6 7 7 7 7 7 7 7 7 7 1 0 1 7 7 7 7 7 7 7 7 7 7 6   0 dark
+   s = 4: 6 7 7 7 7 7 7 7 7 7 1 0 0 1 7 7 7 7 7 7 7 7 7 6   0 dark
+   s = 6: 6 7 7 7 7 7 7 7 7 7 1 0 . . 0 1 7 7 7 7 7 7 7 6   2 dark
+
+c. with the front in place: least sustained attack on ONE lit cell (held 400, then released) that leaves a LASTING change anywhere
+   (first version of this part asked only whether the attacked cell itself ended below 0.001, and so missed a front that had moved; corrected 2026-11-12)
+   cell   cells in from the edge   share before   least intensity   what the surface looks like after the least lasting attack
+      6            0            0.003        none up to 400    . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   (undone)
+      7            1            0.075        none up to 400    . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   (undone)
+      8            2            0.657            0.2187        . . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+      9            3            0.674            0.3453        . . . . . . 0 1 6 2 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+     10            4            0.676        none up to 400    . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   (undone)
+     14            8            0.677        none up to 400    . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6   (undone)
+     22           16            0.671            0.3194        . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 1 6
+     23           17            0.629            0.1450        . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 1
+
+d. share moved on that cell by a small push (0.02, held 400) on it alone, front in place
+   cell  6 ( 0 in from the edge): share 0.003, moved 0.00008
+   cell  7 ( 1 in from the edge): share 0.075, moved 0.00235
+   cell  8 ( 2 in from the edge): share 0.657, moved 0.00975
+   cell 10 ( 4 in from the edge): share 0.676, moved 0.00838
+   cell 14 ( 8 in from the edge): share 0.677, moved 0.00836
+   cell 23 (17 in from the edge): share 0.629, moved 0.01146
+
+e. every lit cell attacked alike, front in place: which cells go dark first as the intensity rises (held 400, released)
+   intensity 0.02: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+   intensity 0.05: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+   intensity 0.10: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+   intensity 0.15: . . . . . . 0 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 1
+   intensity 0.20: . . . . . . . . . . . . . . . . . . . . . . . .
+   intensity 0.30: . . . . . . . . . . . . . . . . . . . . . . . .
+   intensity 0.50: . . . . . . . . . . . . . . . . . . . . . . . .
+
+f. the same lattice at higher gain (q 0.2): do holes last, and where?
+   gain  9.0: end cell: heals | interior cell: heals | 2 interior: heals | 4 interior: heals | 8 interior: heals | 8 at the end: heals | 16 of 24: heals | 22 of 24: heals
+   gain 10.0: end cell: heals | interior cell: heals | 2 interior: heals | 4 interior: heals | 8 interior: heals | 8 at the end: heals | 16 of 24: heals | 22 of 24: heals
+   gain 12.0: end cell: heals | interior cell: heals | 2 interior: heals | 4 interior: heals | 8 interior: heals | 8 at the end: heals | 16 of 24: heals | 22 of 24: heals

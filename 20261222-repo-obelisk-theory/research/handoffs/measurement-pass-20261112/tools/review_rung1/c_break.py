@@ -1,0 +1,27 @@
+import sys; sys.path.insert(0,'.')
+import rung1_final as R, probe
+def go(label, name, over, seeds=(1,2), **kw):
+    cfg = dict(R.DEFAULT); cfg.update(over)
+    Ps, fr, p1 = [], [], []
+    for s in seeds:
+        o = probe.settle(name, s, cfg, **kw)
+        Ps.append(o["P_end2"]); p1.append(o["P_end1"])
+        fr.append(sum(1 for v in o["P_end2_list"] if v > 0.005)/len(o["P_end2_list"]))
+    print("%-44s P_any end-ph1 %.4f  end-ph2 %.4f  share agents >0.005: %.2f" % (label, sum(p1)/len(p1), sum(Ps)/len(Ps), sum(fr)/len(fr)))
+go("habit settled, main", "all_coord", {})
+go("habit settled, no constant term", "all_coord", dict(bias=False))
+go("habit settled, eps 0.2 (exploration)", "all_coord", dict(eps=0.2))
+go("habit settled, eps 0.2, no constant", "all_coord", dict(eps=0.2, bias=False))
+go("habit settled, alpha 0.01 (slow learning)", "all_coord", dict(alpha=0.01))
+go("habit settled, short run T1=T2=3000", "all_coord", {}, T1=3000, T2=3000)
+go("habit settled, tau 0.2", "all_coord", dict(tau=0.2))
+go("habit turb, main", "all_coord_turb", {})
+go("habit turb, T2=2000 (measured soon after)", "all_coord_turb", {}, T2=2000)
+go("habit turb, no constant", "all_coord_turb", dict(bias=False))
+go("plan settled, main eta .05", "plan_all_coord", {})
+go("plan settled, eta 0.005", "plan_all_coord", dict(eta=0.005))
+go("plan settled, eta 0.5", "plan_all_coord", dict(eta=0.5))
+go("plan settled, eps 0.2", "plan_all_coord", dict(eps=0.2))
+go("plan settled, short run T1=T2=3000", "plan_all_coord", {}, T1=3000, T2=3000)
+go("plan turb, eta 0.5", "plan_all_coord_turb", dict(eta=0.5))
+go("plan turb, eps 0.2", "plan_all_coord_turb", dict(eps=0.2))

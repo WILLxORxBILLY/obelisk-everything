@@ -1,0 +1,119 @@
+==========================================================================================
+PART A. Section-3 bargain as written, and with conserving coefficients
+patches never lit (k_s = 0): [11]
+places X=66, patches S=12, k_x in [0.3998, 0.9200]
+lambda_max(G) at Phi=1: 3.55364; uniform threshold Phi* = c/lambda = 0.2814
+
+  below threshold, Phi = 0.8 Phi*: lambda_max(G) - c = -0.2000
+    t=   0.0  sum u = 3.300000e+01  max u = 5.000000e-01
+    t=  10.0  sum u = 1.145869e+01  max u = 2.472799e-01
+    t=  20.0  sum u = 1.121776e+01  max u = 2.395259e-01
+    t=  30.0  sum u = 1.121545e+01  max u = 2.394506e-01
+    t=  40.0  sum u = 1.121543e+01  max u = 2.394499e-01
+    t=  50.0  sum u = 1.121543e+01  max u = 2.394499e-01
+    t=  60.0  sum u = 1.121543e+01  max u = 2.394499e-01
+    implied reflectivity rho_s = k_s Phi_s / c: max = 1.2300
+
+  above threshold, Phi = 1.5 Phi*: lambda_max(G) - c = +0.5000
+    t=   0.0  sum u = 3.300000e+01  max u = 5.000000e-01
+    t=  10.0  sum u = 3.306360e+03  max u = 9.362069e+01
+    t=  20.0  sum u = 4.859812e+05  max u = 1.371748e+04
+    t=  30.0  sum u = 7.211799e+07  max u = 2.035455e+06
+    t=  40.0  sum u = 1.070325e+10  max u = 3.020876e+08
+    t=  50.0  sum u = 1.588503e+12  max u = 4.483378e+10
+    t=  60.0  sum u = 2.357547e+14  max u = 6.653923e+12
+    measured growth rate of sum u over last interval: 0.5000 (predicted asymptote lambda_max - c = 0.5000)
+    implied reflectivity rho_s = k_s Phi_s / c: max = 2.3062
+
+  Conserving version: Phi_s replaced by min(Phi_s, c/k_s)  (rho_s <= 1)
+    asked Phi =     1.5 Phi*: lambda_max(G) = 0.74390 <= c = 1.0; max column sum of G = 0.92004; sum u at t=0,20,40,60: 33.0000, 10.4021, 10.4017, 10.4017
+    asked Phi =    10.0 Phi*: lambda_max(G) = 0.74733 <= c = 1.0; max column sum of G = 0.92004; sum u at t=0,20,40,60: 33.0000, 10.4514, 10.4509, 10.4509
+    asked Phi =  1000.0 Phi*: lambda_max(G) = 0.74733 <= c = 1.0; max column sum of G = 0.92004; sum u at t=0,20,40,60: 33.0000, 10.4514, 10.4509, 10.4509
+
+  Edge case gamma = 0, rho_s = 1 everywhere: lambda_max(G) = 1.000000000000 (marginal, = c)
+
+==========================================================================================
+PART B. The full ledger (places, medium, surface, interior)
+
+  B1. Closed system (no supply), rho = sigma/(sigma+1), interior field 0.2 sigma:
+          t  E=sum u+sum sigma       max u   max sigma  rho min  rho max  ledger residual
+        0.0          46.841696     0.98459     0.50000   0.3333   0.3333        0.000e+00
+        5.0          14.778074     0.07234     1.26110   0.1552   0.5577        3.553e-14
+       10.0           7.327988     0.02875     0.66764   0.0633   0.4004       -1.599e-14
+       15.0           3.894244     0.01413     0.36333   0.0242   0.2665        3.997e-14
+       20.0           2.142700     0.00739     0.20500   0.0090   0.1701        1.332e-15
+       25.0           1.204190     0.00401     0.11765   0.0033   0.1053        7.327e-14
+       30.0           0.685401     0.00223     0.06815   0.0012   0.0638        9.392e-14
+       35.0           0.393061     0.00126     0.03965   0.0005   0.0381        1.864e-13
+       40.0           0.226409     0.00072     0.02312   0.0002   0.0226        2.432e-13
+    max |ledger residual| = 2.43e-13; E nonincreasing: True
+
+  B2. Closed system, cooperative reflectivity rho = [sigma/(sigma+1)] [I/(I+0.05)]:
+          t  E=sum u+sum sigma       max u   max sigma  rho min  rho max  ledger residual
+        0.0          46.841696     0.98459     0.50000   0.0000   0.3286        0.000e+00
+        5.0          15.322168     0.07013     1.32462   0.0000   0.4638        5.329e-15
+       10.0           7.972699     0.02902     0.73476   0.0000   0.2647       -1.155e-14
+       15.0           4.412141     0.01503     0.41617   0.0000   0.1368       -4.707e-14
+       20.0           2.503777     0.00822     0.24221   0.0000   0.0633       -6.040e-14
+       25.0           1.437995     0.00462     0.14206   0.0000   0.0267       -3.730e-14
+       30.0           0.830323     0.00263     0.08344   0.0000   0.0105       -2.864e-14
+       35.0           0.480519     0.00151     0.04895   0.0000   0.0039        5.451e-14
+       40.0           0.278331     0.00087     0.02866   0.0000   0.0014        7.905e-14
+    max |ledger residual| = 7.90e-14
+
+  B3. Closed system, stimulated release (interior output 5 I sigma/(sigma+0.01), paid from store), large initial store sigma = 20:
+          t  E=sum u+sum sigma       max u   max sigma  rho min  rho max  ledger residual
+        0.0         280.841696     0.98459    20.00000   0.9524   0.9524        0.000e+00
+        5.0          32.179427     0.32191    20.00000   0.0044   0.9524        1.634e-12
+       10.0          20.650634     0.01597    20.00000   0.0025   0.9524        2.135e-12
+       15.0          20.059252     0.00080    20.00000   0.0025   0.9524        1.016e-12
+       20.0          20.029040     0.00004    20.00000   0.0025   0.9524        1.286e-12
+       25.0          20.027498     0.00000    20.00000   0.0025   0.9524        1.116e-12
+       30.0          20.027419     0.00000    20.00000   0.0025   0.9524        1.577e-12
+       35.0          20.027415     0.00000    20.00000   0.0025   0.9524        4.579e-12
+       40.0          20.027415     0.00000    20.00000   0.0025   0.9524        3.766e-12
+    max |ledger residual| = 4.58e-12; bound E(0) = 280.8417
+
+  B4. Driven, supply P_bar = 2.0 on the farthest places, medium loss per transit >= 0.0800; predicted uniform bound max(E0, P_bar/delta) with delta = lambda*min(kappa, phi) = 0.0160 -> 125.069
+          t  E=sum u+sum sigma       max u   max sigma  rho min  rho max  ledger residual
+        0.0          46.841696     0.98459     0.50000   0.3333   0.3333        0.000e+00
+       50.0           7.559976     2.02368     0.45720   0.0000   0.3138        2.116e-12
+      100.0           7.552183     2.02365     0.45646   0.0000   0.3134       -2.944e-11
+      150.0           7.552180     2.02365     0.45646   0.0000   0.3134       -1.792e-11
+      200.0           7.552180     2.02365     0.45646   0.0000   0.3134        4.749e-11
+      250.0           7.552180     2.02365     0.45646   0.0000   0.3134        4.738e-11
+      300.0           7.552180     2.02365     0.45646   0.0000   0.3134        4.726e-11
+      350.0           7.552180     2.02365     0.45646   0.0000   0.3134        4.726e-11
+      400.0           7.552180     2.02365     0.45646   0.0000   0.3134        4.726e-11
+    max |ledger residual| = 4.75e-11
+
+  B5. Driven, but the interior never radiates (phi = 0) and has no loss: structure grows without bound, linearly (the extra assumption is needed):
+          t  E=sum u+sum sigma       max u   max sigma  rho min  rho max  ledger residual
+        0.0          46.841696     0.98459     0.50000   0.3333   0.3333        0.000e+00
+       50.0          40.024978     2.01567     3.67636   0.3333   0.7862        2.672e-12
+      100.0          52.115588     2.01716     4.76925   0.3333   0.8267       -2.848e-11
+      150.0          62.341005     2.01803     5.70627   0.3333   0.8509       -1.670e-11
+      200.0          71.366213     2.01863     6.53932   0.3333   0.8674        7.331e-11
+      250.0          79.535183     2.01907     7.29674   0.3333   0.8795        1.646e-10
+      300.0          87.053437     2.01941     7.99597   0.3333   0.8888        2.580e-10
+      350.0          94.055431     2.01968     8.64862   0.3333   0.8964        3.458e-10
+      400.0         100.634844     2.01991     9.26533   0.3333   0.9026        4.375e-10
+    late slope dE/dt = 0.1316 (<= P_bar = 2.0); max u stays bounded: 2.0199
+
+  B6. Counterexample to 'S2 alone suffices': surface conserves (rho <= 1) but the medium creates energy (k_x = 1.5):
+          t  sum u + sum sigma
+        0.0       4.684170e+01
+        2.0       1.157810e+02
+        4.0       2.975962e+02
+        6.0       7.771019e+02
+        8.0       2.041714e+03
+       10.0       5.376906e+03
+
+==========================================================================================
+PART C. Section 3(d): caught fraction ~ area/d^2 can exceed 1; solid-angle fraction cannot
+    d =  0.500: area/(4 pi d^2) =     0.0025   exact solid-angle fraction = 0.0025
+    d =  0.100: area/(4 pi d^2) =     0.0625   exact solid-angle fraction = 0.0528
+    d =  0.050: area/(4 pi d^2) =     0.2500   exact solid-angle fraction = 0.1464
+    d =  0.020: area/(4 pi d^2) =     1.5625   exact solid-angle fraction = 0.3143
+    d =  0.010: area/(4 pi d^2) =     6.2500   exact solid-angle fraction = 0.4019
+    d =  0.001: area/(4 pi d^2) =   625.0000   exact solid-angle fraction = 0.4900

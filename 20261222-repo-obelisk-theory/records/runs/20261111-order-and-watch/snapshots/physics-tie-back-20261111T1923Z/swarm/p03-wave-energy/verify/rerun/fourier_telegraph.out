@@ -1,0 +1,16 @@
+1. F(r)+G(h): spectral power off the axes {k_r=0 or k_h=0} / total = 2.62e-32
+2. on k_r k_h = m^2/4: max |E^2 - p^2 - m^2| = 9.5e-15 ; all E > |p| (inside the frequency cone): True
+3. telegraph T=  0.5, origin cut 0.05: weight strictly inside 0.032, strictly outside 0.963, on grid diagonal 0.005, within 0.2 of the cone 0.905; min density in box 2.48e-05 (> 0)
+3. telegraph T=  2.0, origin cut 0.05: weight strictly inside 0.155, strictly outside 0.813, on grid diagonal 0.033, within 0.2 of the cone 0.893; min density in box 1.56e-06 (> 0)
+3. telegraph T=  8.0, origin cut 0.05: weight strictly inside 0.299, strictly outside 0.577, on grid diagonal 0.124, within 0.2 of the cone 0.963; min density in box 9.77e-08 (> 0)
+3. telegraph T= 32.0, origin cut 0.05: weight strictly inside 0.269, strictly outside 0.309, on grid diagonal 0.422, within 0.2 of the cone 0.992; min density in box 6.10e-09 (> 0)
+3. telegraph T=  0.5, origin cut 0.5: weight strictly inside 0.281, strictly outside 0.713, on grid diagonal 0.007, within 0.2 of the cone 0.162; min density in box 2.48e-05 (> 0)
+3. telegraph T=  2.0, origin cut 0.5: weight strictly inside 0.422, strictly outside 0.554, on grid diagonal 0.023, within 0.2 of the cone 0.469; min density in box 1.56e-06 (> 0)
+3. telegraph T=  8.0, origin cut 0.5: weight strictly inside 0.441, strictly outside 0.470, on grid diagonal 0.090, within 0.2 of the cone 0.820; min density in box 9.77e-08 (> 0)
+3. telegraph T= 32.0, origin cut 0.5: weight strictly inside 0.322, strictly outside 0.326, on grid diagonal 0.352, within 0.2 of the cone 0.954; min density in box 6.10e-09 (> 0)
+4. walk a=0.0: max |eigenvalue| for k != 0 = 1.000000; (a=0: |eigenvalue|=1, on the cone)
+4. walk a=0.05: max |eigenvalue| for k != 0 = 1.000000; envelope-removed real frequencies satisfy |Omega| <= |k| (space-like): True on 3866 of 4001 k-values (rest overdamped)
+   a=0.05: at k=1, Omega^2 = 0.99822; continuum k^2 - 1/(4T^2) with T=1/(2a) = 0.99750
+4. walk a=0.2: max |eigenvalue| for k != 0 = 1.000000; envelope-removed real frequencies satisfy |Omega| <= |k| (space-like): True on 3358 of 4001 k-values (rest overdamped)
+   a=0.2: at k=1, Omega^2 = 0.95804; continuum k^2 - 1/(4T^2) with T=1/(2a) = 0.96000
+5. walk a=0.1, tau=30: mass outside |x|<=tau = 0.0e+00; total = 1.000000000000; mass on the two ends = 0.0471 (= (1-a)^(tau-1) = 0.0471, start split half/half)

@@ -1,0 +1,13 @@
+# Multiscale world models
+
+Two constructions in the chat share a name and should not be fused carelessly.
+
+**Universe V1** is a specified classical world. Flat Lorentzian 3-torus, vacuum Maxwell theory, one right-moving wave, no charges. It exists so that “portable unit” means something a program can step without smuggling in axes, particles, or a preferred origin. Porting, in the chat’s later correction, is not “the lattice is the world.” The lattice is a chart. Gauge-invariant observables are what must agree after a refinement, a cut into joints, or a change of dimension of the mesh. Non-invertible symmetry is explored as a possible way to move structure when an invertible map between theories does not exist. SymTFT is mentioned as the construction to study, not as a format that has been implemented.
+
+Matter in that world is not a bag of points. The chat’s options, in increasing speculative order, are source currents in Maxwell’s equations, topological defects and solitons, and geometry itself. Only the first is ordinary physics. The wave already shows that a vacuum can carry energy.
+
+**The 2031 multiscale model** is a forecasting system, not a universe. The TLDR in turn 25 states it: top-down constraints and bottom-up rules, joined by a learner that decides which microscopic detail the forecast needs. The unlocked capabilities the chat is willing to write down as hypotheses are automated discovery of collective variables, earlier detection of regime change, simulators of interventions that remain subject to validation, models that transfer structure across domains, and signals that survive more than one representation. The limitation is written in the same breath. Irreducibility, strategic adaptation, and missing data can make a universal social forecaster impossible. The evidence that would count is prospective, out-of-distribution prediction and an intervention test.
+
+Quantum machines, if they enter, enter as a solver for hard microscopic physical models inside that stack. Classical machines run the reduced law. AI is the proposed way to find the reduction. For social data the chat tells you to skip the quantum machine until a quantum-inspired classical method has already won a baseline.
+
+A clean research sequence follows from keeping the two constructions apart. First make Universe V1 portable: refine the mesh, check that the wave’s gauge-invariant energy and flux agree. That is a software theorem, small and finishable. Then, separately, take one social series and one closure and do the prospective split. Do not claim the social closure inherits Maxwell’s consistency because both were called field theories.

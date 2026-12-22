@@ -1,0 +1,44 @@
+== Gmin(ell) and the lower bound Gmin >= 2 ell (+ check G increasing in ell) ==
+ell=  0.000  Gmin=   1.00000  c_at_min= 0.00000  2*ell=  0.000  Gmin-2ell= 1.00000
+ell=  0.001  Gmin=   1.09144  c_at_min= 0.20915  2*ell=  0.002  Gmin-2ell= 1.08944
+ell=  0.010  Gmin=   1.30284  c_at_min= 0.36343  2*ell=  0.020  Gmin-2ell= 1.28284
+ell=  0.050  Gmin=   1.73246  c_at_min= 0.52255  2*ell=  0.100  Gmin-2ell= 1.63246
+ell=  0.100  Gmin=   2.09443  c_at_min= 0.60456  2*ell=  0.200  Gmin-2ell= 1.89443
+ell=  0.200  Gmin=   2.66491  c_at_min= 0.69319  2*ell=  0.400  Gmin-2ell= 2.26491
+ell=  0.500  Gmin=   4.00000  c_at_min= 0.81650  2*ell=  1.000  Gmin-2ell= 3.00000
+ell=  1.000  Gmin=   5.82843  c_at_min= 0.91018  2*ell=  2.000  Gmin-2ell= 3.82843
+ell=  2.000  Gmin=   9.00000  c_at_min= 1.00000  2*ell=  4.000  Gmin-2ell= 5.00000
+ell=  5.000  Gmin=  17.32456  c_at_min= 1.10686  2*ell= 10.000  Gmin-2ell= 7.32456
+G strictly increasing in ell on test grid: True
+closed form Gmin = (1+sqrt(2 ell))^2, max abs deviation from numerical min: 1.0658141036401503e-14
+
+== quench loss ratio ell_q(Lambda), front speed there, and lossless speed sqrt(Lambda-1) ==
+Lambda=  1.20  ell_q=  0.00455  ell_q/Lambda= 0.0038  c_at_quench= 0.30182  c_lossless= 0.44721  ratio=0.6749  closed ell_q=(sqrtL-1)^2/2=  0.00455  closed c_q= 0.30182
+Lambda=  1.50  ell_q=  0.02526  ell_q/Lambda= 0.0168  c_at_quench= 0.44949  c_lossless= 0.70711  ratio=0.6357  closed ell_q=(sqrtL-1)^2/2=  0.02526  closed c_q= 0.44949
+Lambda=  2.00  ell_q=  0.08579  ell_q/Lambda= 0.0429  c_at_quench= 0.58579  c_lossless= 1.00000  ratio=0.5858  closed ell_q=(sqrtL-1)^2/2=  0.08579  closed c_q= 0.58579
+Lambda=  3.00  ell_q=  0.26795  ell_q/Lambda= 0.0893  c_at_quench= 0.73205  c_lossless= 1.41421  ratio=0.5176  closed ell_q=(sqrtL-1)^2/2=  0.26795  closed c_q= 0.73205
+Lambda=  5.00  ell_q=  0.76393  ell_q/Lambda= 0.1528  c_at_quench= 0.87403  c_lossless= 2.00000  ratio=0.4370  closed ell_q=(sqrtL-1)^2/2=  0.76393  closed c_q= 0.87403
+Lambda= 10.00  ell_q=  2.33772  ell_q/Lambda= 0.2338  c_at_quench= 1.01931  c_lossless= 3.00000  ratio=0.3398  closed ell_q=(sqrtL-1)^2/2=  2.33772  closed c_q= 1.01931
+Lambda= 20.00  ell_q=  6.02786  ell_q/Lambda= 0.3014  c_at_quench= 1.12651  c_lossless= 4.35890  ratio=0.2584  closed ell_q=(sqrtL-1)^2/2=  6.02786  closed c_q= 1.12651
+Lambda= 50.00  ell_q= 18.42893  ell_q/Lambda= 0.3686  c_at_quench= 1.22654  c_lossless= 7.00000  ratio=0.1752  closed ell_q=(sqrtL-1)^2/2= 18.42893  closed c_q= 1.22654
+
+== closed-form speeds vs numerical root of G = Lambda ==
+Lambda=3.0 ell=0.1: closed fast=1.25961888 numeric fast=1.25961888  closed slow=0.25424858 numeric slow=0.25424858
+Lambda=3.0 ell=0.25: closed fast=0.89442719 numeric fast=0.89442719  closed slow=0.57735027 numeric slow=0.57735027
+Lambda=5.0 ell=0.5: closed fast=1.48263708 numeric fast=1.48263708  closed slow=0.40672306 numeric slow=0.40672306
+Lambda=10.0 ell=2.0: closed fast=1.63299316 numeric fast=1.63299316  closed slow=0.57735027 numeric slow=0.57735027
+Lambda=50.0 ell=10.0: closed fast=4.57214936 numeric fast=4.57214936  closed slow=0.21603179 numeric slow=0.21603179
+
+== PDE check of the exact speed (D=k=u*=1), fast branch prediction vs measured ==
+Lambda=3.0 ell=0.0: predicted fast c=1.4142  slow c=nan  PDE c=1.4104  final front x=242.6  ell_q=0.2679
+Lambda=3.0 ell=0.1: predicted fast c=1.2596  slow c=0.2542  PDE c=1.2550  final front x=242.4  ell_q=0.2679
+Lambda=3.0 ell=0.3: predicted fast c=nan  slow c=nan  PDE c=-0.0000  final front x=8.5  ell_q=0.2679
+Lambda=3.0 ell=0.5: predicted fast c=nan  slow c=nan  PDE c=-0.0000  final front x=4.0  ell_q=0.2679
+Lambda=5.0 ell=0.5: predicted fast c=1.4826  slow c=0.4067  PDE c=1.4716  final front x=241.6  ell_q=0.7639
+Lambda=5.0 ell=1.0: predicted fast c=nan  slow c=nan  PDE c=-0.0000  final front x=4.6  ell_q=0.7639
+
+== PDE just above / below quench (Lambda=3) ==
+ell = 0.90 ell_q = 0.2412: PDE speed over late window=0.9208, front at t=300: x=279.9
+ell = 0.97 ell_q = 0.2599: PDE speed over late window=0.8197, front at t=300: x=250.0
+ell = 1.03 ell_q = 0.2760: PDE speed over late window=0.0000, front at t=300: x=13.8
+ell = 1.10 ell_q = 0.2947: PDE speed over late window=0.0000, front at t=300: x=9.1

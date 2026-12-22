@@ -1,0 +1,115 @@
+====================================================================================================
+OPEN-BASELINE | verdict: needs-fixes | findings: 8 | confirmed: 20
+
+ [wording] Section 2 open-baseline row, set against Section 1 (cross-section consistency; outside the main scope of this check)
+   PROBLEM: Section 2's open baseline at n=8 and t = 0.25 (crossed 0.6499, flux 0.830) does not match section 1's own t = 0.25 values for the same lattice. Neither my Euler-0.05 values nor my converged ones reproduce it, with the cut at radius 3 or at radius 36.
+   EVIDENCE: My n=8 runs at t = 0.25 give crossed = 1 - core = 0.6495 and flux 0.8327 with step 0.05, at both radius 3 and radius 36. With step 0.0125 they give 0.6492 and 0.8344.
+   FIX: Rerun section 2's open baseline with section 1's code and step, or state what differs: the law, the stepping, or the definition of "crossed". Say so in a sentence under section 2.
+
+  CONFIRMED:
+   - Place count at n=8: 2276 (36 in the core, 2240 beyond).
+   - Total is conserved: sum of u = 1.0000000 at every reading for n = 4, 6, 8 and both shares.
+   - n=8, file's share, t=0.25: core 0.350503, G 0.808022, M_core 0.368371, face flow 0.832701; matches 0.3505 / 0.8080 / 0.3684 / 0.8327.
+   - n=8 t=1: 0.124394 / 1.56691 / 0.369651 / 0.104796; matches.
+   - n=8 t=5: 0.0297952 / 3.65064 / 0.370365 / 0.00551985; matches.
+   - n=8 t=10: 0.0155352 / 5.25492 / 0.370473 / 0.00147802; matches.
+   - n=8 t=20: 0.00798006 / 7.54493 / 0.370529 / 0.000386839; matches.
+   - n=8 t=30: 0.00537737 / 9.31043 / 0.370549 / 0.000175165; matches. The face flows at t = 20 and 30 are reported to only 2 significant figures.
+   - 6t times the core total: 0.5258, 0.7464, 0.8939, 0.9321, 0.9576, 0.9679; matches.
+   - G/sqrt(pi t): 0.9118, 0.8840, 0.9211, 0.9375, 0.9518, 0.9590; matches.
+   - 6t^2 times the face flow: 0.3123, 0.6288, 0.8280, 0.8868, 0.9284, 0.9459; matches.
+   - The count's mean departure on the core at n=8 is 0.370588 = 189/510. M_core rises to it: 0.370549 at t=30 and 0.370588 in the limit. At n=4 the limit is 5/14 = 0.357143, with 0.357142 reached at t=240.
+   - Four and six bands, file's share, t=30: core 0.00531246 and 0.00536055, G 9.31178 and 9.31077; matches 0.00531 / 0.00536 / 9.3118 / 9.3108.
+   - Round share at t=30: core 0.00540048, 0.00539968, 0.00539938 at n = 4, 6, 8; matches 0.00540. M_core 0.351545, 0.364548, 0.369098; matches 0.3515 / 0.3645 / 0.3691.
+   - The round share raises the core total by 1.66%, 0.73%, 0.41% and lowers M_core by 1.57%, 0.70%, 0.39% at n = 4, 6, 8; matches. G changes by 0.03%, 0.013%, 0.007%, under the stated 0.1%.
+   - Outer cut at radius 24, 36, 48 (n=4 and n=6): core total, M_core and face flow are identical to 6 figures at every reading time. G at t=30 depends on the cut: at n=4 it is 9.2730 (24), 9.31178 (36), 9.31185 (48), so a cut at 24 is too close and 36 is adequate 
+   - Halving the step does not change any value at t >= 5 to 4 significant figures (n=4: core 0.00531246 vs 0.00531273 at t=30).
+   - Single-place starts at n=4, (0,0), (3,3) and (10,2): M_core at t=30 is 0.357136 in every case, independent of the start. 6t times the core total at t=30 is 0.9596, 0.9537, 0.9139 against 0.9562 for the count start, a start-dependent correction that shrinks wit
+   - The spreading constant is 1 in t = m/n^2: each link has rate 1 and step 1/n, so the diffusion constant is D = 1.
+   - The report names the mirror surface, the closed top and bottom faces and the outer cut as choices, but leaves out the beyond-core slab (see findings).
+====================================================================================================
+ROUTE-A | verdict: needs-fixes | findings: 3 | confirmed: 10
+
+ [error] Section 2, reading 3 ('At beta = 1 the slowed-places version does not vanish: about 0.28 of the amount crosses however fine the cells') and the closing 'not at all at bet
+   PROBLEM: The amount counted as 'crossed' in this case is mostly piled up against the face, not carried beyond it. The amount that actually gets past the face falls as the cells shrink. In the continuum this is an exit edge: the amount reaches distance 1 and stays there. The 0.28 is also slightly above the limit the data point to.
+   EVIDENCE: Radius line, beta = 1, slowed places, t = 0.25, n = 16, 32, 64, 128. Crossed: 0.2216, 0.2205, 0.2195, 0.2187. Amount within 1/8 outside the face: 0.1816, 0.1913, 0.1970, 0.2006, which is rising. Amount beyond distance 1 + 1/8: 0.0400, 0.0292, 0.0225, 0.0181, which is falling. Amount beyond 1 + 1/4: 0.0156, 0.0108, 0.0081, 0.0064. The two bands either side of the face hold 0.37 to 0.21 of the total. With no horizon th
+   FIX: Replace reading 3 with: 'At beta = 1 the slowed-places version reaches the face: the amount counted beyond distance 1 tends to a positive limit, about 0.27 on the full lattice (0.284 at n = 32, still falling by about 0.002 per halving) and about 0.22 on the radius line. That amount is piled against the face, not carried past it. The amount beyond distance 1 + 1/8 falls from 0.040 to 0.018 between n = 16 and n = 128. This matches the continuum, where the edge is an exit at 1 <= beta < 2: reached, and held there.' In the closing sentence, replace 'and not at all at beta = 1 for slowed places' with 'and not at beta = 1 for slowed places, where the amount reaches the face and piles there.'
+
+ [gap] Section 2, reading 2 ('consistent with a logarithm, not a power')
+   PROBLEM: The data rule out a fixed power, but 1/crossed plotted against log n is not yet a straight line. The logarithm is a plausible asymptote, not something the data show.
+   EVIDENCE: Radius line, links weakened, beta = 1, n = 8 to 256. Local exponents -dln(crossed)/dln(n) between successive n: 0.335, 0.315, 0.280, 0.245, 0.216. They keep falling, so no fixed power fits. The rise in 1/crossed per doubling is 1.878, 2.216, 2.417, 2.540, 2.617. For c = A/(ln n + B) it would be constant. It is still growing, though by less each time (+0.34, +0.20, +0.12, +0.08). Fitting the last three points gives A 
+   FIX: Replace with: 'At beta = 1 the weakened-links version falls, but more slowly than any fixed power: the local exponent drops from 0.33 to 0.22 between n = 8 and n = 256. 1/crossed rises by 1.9 to 2.6 per halving of the cells, and the increments are still growing but levelling off. That fits a 1/log n decay with a lattice correction. It is the borderline case.'
+
+ [wording] Section 2, reading 1 ('both versions vanish in refinement, halving each time the cells halve')
+   PROBLEM: This holds exactly for 'crossed' under weakened links. For slowed places, and for the slowed-places flux, it holds only in the limit: the exponent approaches 1 from below.
+   EVIDENCE: Full lattice, beta = 2, crossed. Local exponents for links weakened: 1.012, 1.002, 1.000. For places slowed: 0.922, 0.950, 0.973. Radius line, places slowed: 0.975, 0.989, 0.995, 0.998. Full-lattice flux, places slowed: 0.211, 0.120, 0.065, 0.034, a ratio of 0.567, 0.540, 0.521 per halving (exponent 0.82 to 0.94).
+   FIX: 'At beta = 2 both versions vanish in refinement like 1/n: the fitted exponent is 1.00 for weakened links, and for slowed places it rises toward 1 (0.92 to 0.97 on the full lattice, 0.975 to 0.998 on the radius line). The face flux behaves the same way.'
+
+  CONFIRMED:
+   - Full lattice, crossed and flux, n = 4, 8, 16, 32, all five versions: all 40 values match the report to 3 significant figures (e.g. links b1 crossed 0.2506, 0.2027, 0.1615, 0.1304; places b1 flux 0.860, 0.839, 0.819, 0.802). Total stays 1.00000000 and the minim
+   - Radius line, crossed, n = 8 to 128, all five versions: all 25 match to 3 s.f. Independent n = 256 runs: links b1 0.05301, links b2 0.000460, places b1 0.2181, all matching. Open baseline: 0.5223, 0.5234, 0.5237, 0.5238, 0.5238.
+   - t = 1 reading on the radius line at n = 64: 0.7999, 0.2088, 0.00634, 0.4947, 0.01941, matching the report's 0.800, 0.209, 0.0063, 0.495, 0.0194.
+   - Weakened links at beta = 2: crossed halves exactly with each refinement (local exponent 1.000 on the radius line, 1.000 to 1.012 on the full lattice).
+   - Sensitivity to the arithmetic mean for the link weight: beta = 2 crossed changes by 0.3 percent (0.0009232 vs 0.0009200 at n = 128). At beta = 1 it rises about 8 percent (0.0665 vs 0.0616) with the same slow decline. No conclusion changes.
+   - Sensitivity to removing the cap at 1 (dt = 0.02): beta = 1 links changes in the 5th s.f. (0.061552); places b1 0.21867 vs 0.21868; beta = 2 is unchanged to 4 s.f. No conclusion changes.
+   - Sensitivity to reading at t = 0.5 (radius line): links b2 still exactly 1/n (0.02788 down to 0.001743); places b2 exponent 0.91 to 0.99; links b1 local exponent 0.311 down to 0.215; places b1 0.372 down to 0.360, still slowly falling. The ordering and all conc
+   - Sensitivity to halving the time step (dt = 0.05): every value changes only in the 4th to 5th s.f. (e.g. links b1 line n = 8 0.13891 vs 0.13897).
+   - Continuum sentence: for weakened links (u_t = (w u_r)_r, scale density y^(-beta)) the edge cannot be reached iff beta >= 1, and for slowed places (scale y, speed y^(-beta)) iff beta >= 2. The report's classification is right; only the reading of 'crossed' at s
+   - Not independently rerun: the full lattice at n = 64 and the radius line at n = 256 for places slowed b2 (0.00060) and for the open baseline. Scripts: /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/chk_rout
+====================================================================================================
+ROUTE-C-JOINS | verdict: needs-fixes | findings: 9 | confirmed: 8
+
+ [error] Section 3, COMMON TO JOINS 1 TO 3
+   PROBLEM: The claim that silence rests, a lit state needs a finite start and there is a bracket for the gain is false for join 3. By join 3's own book line, dU/dm = -mu U, so the total falls as e^{-mu m} from every start, whatever theta. With mu > 0 every run ends at silence and there is no lit resting state at any gain. With mu = 0 every total is kept, so there is no threshold of any kind.
+   EVIDENCE: The exact check (n = 2, cut 4; n = 3, cut 5; fractions) confirms join 3's sum of du/dm equals -mu U exactly. That is the decay e^{-mu m}, independent of theta and of g(b).
+   FIX: Replace the heading with "COMMON TO JOINS 1 AND 2" and add: "Join 3 makes no amount. By its book every run loses its total as e^{-mu m}, whatever theta, so with mu > 0 it has no lit resting state at any gain, and with mu = 0 every total is kept. In join 3 the question is where the amount sits, not whether it is lit."
+
+ [error] Section 3, JOIN 2
+   PROBLEM: Join 2 silently drops the trunk's place relaxation (-tau e, which would be -tau u). Its only removals are mu and the surface taking. At store rest the taking is bounded: T_k = (1 - sigma_k) omega_k arr_k = lambda sigma_k omega_k / kappa < lambda omega_k / kappa. So with mu = 0 the total grows without bound once production exceeds (lambda/kappa) times the sum of omega_k, and then there is no lit rest at all.
+   EVIDENCE: Run with n = 2, cut 4, gamma = 3, kappa = 1, lambda = 3/4, tau = 1, alpha = 2/5, mu = 0, starting at 1000 times the count (U = 312.5): U = 2539 at m = 4000, still rising with slope about 0.56. That matches tau gamma (sum of a over the core) - (lambda/kappa)(sum of omega) = 15/16 - 3/8 = 0.5625. Starts at 0.1 and 10 times the count fall to silence.
+   FIX: Add to join 2: "Join 2 has no relaxation of what a place holds, unlike the trunk's tau(g(b) - e). Its only removals are mu and the surface taking, and at store rest the taking at band k is below lambda omega_k / kappa. So with mu = 0 the total grows without bound once tau gamma (sum over the core of a) exceeds (lambda/kappa)(sum over k of omega_k), which at n = 2 is 15/16 against 3/8. A lit rest in join 2 needs mu > 0 or an added relaxation term."
+
+ [gap] Section 3, JOIN 1 (and the COMMON paragraph)
+   PROBLEM: Amount that the medium carries beyond the face is removed only by mu. With mu = 0, a lit core rests on a cut lattice only by filling the whole region beyond the face, and that region's total grows with the cut. In the uncut model there is then no lit rest of finite total. With mu > 0 the lit core level itself depends on the cut. The report gives join 1 a bracket without saying any of this, although section 1 states that the cut is not an edge of the model.
+   EVIDENCE: Join 1, n = 2, gamma = 8, kappa = 1, lambda = 3/4, tau = 1, file share, start 5 times the count. With mu = 0: the core total is 2.1331 at cuts 3, 6 and 12, while the total over all places is 6.40, 29.42 and at least 120.36, the last still rising at m = 800 (83.32 at m = 200). With mu = 0.01: the core total is 2.059, 1.853 and 1.547 at cuts 3, 6 and 12.
+   FIX: Add: "In joins 1 and 2 nothing removes the amount beyond the face except mu. With mu = 0, a lit core rests on a cut lattice only by filling the region beyond the face. At n = 2 the total is 6.40, 29.42 and above 120 at cuts 3, 6 and 12, while the core total stays at 2.133. So in the uncut model there is no lit rest of finite total. With mu > 0 the lit core falls as the cut moves out (2.06, 1.85, 1.55 at mu = 0.01). Any bracket for these joins must state its cut, or take mu > 0 and the uncut limit."
+
+ [gap] Section 3, JOIN 1, reduction sentence
+   PROBLEM: The diagonal correction is not tracked in section 3. Join 1 reduces to the trunk on file only with the file's share of 1/2. With the round-the-axis share, the count a no longer equals the file's volP, so join 1 reduces to a trunk whose a, reach and R are all different, and that trunk is not on file.
+   EVIDENCE: At n = 2, surface place (0,0): the file's volP is (1/2)(1/2)/8 = 1/32, and the round-the-axis count is (1/2 + 1/6)(1/2)/8 = 1/24. The exact reduction check holds in both cases only when the trunk is rebuilt with the same count.
+   FIX: Replace with: "With the file's share of 1/2, it reduces to the trunk on file when the medium and mu are switched off. With the share 1/2 + (cell size)/(12 r), it reduces to the trunk with that share in a, reach and R, which is not on file (at n = 2 the place at A's band counts 1/24 instead of 1/32)."
+
+ [gap] Section 3, final NOT ON FILE sentence and part (vi)
+   PROBLEM: The claim that in every join the choice "arrivals that add" survives only as a reading, moves to the place, or has nothing to act on comes from the report's own selection of joins. There is a natural join, the ledger that WholeSystem.lean section 7 (def book) asks for, in which each place's sending is carried as amount along its two arms while the medium spreads what it holds. In that join the arrivals are amounts and add at the band, the even split acts on what is cast, and the open surface sentence acts on amount.
+   EVIDENCE: Candidate join 4. At a core place x: du_x/dm = netFlow(u)_x - mu u_x - tau u_x + a_x (sum over k of R(k,x) r(sigma_k) A_k) + tau a_x g(b_x), where A_k = (1/omega_k) sum over core places of M(x,k) tau u_x, and b_x = (1/tau)(sum over k of R(k,x) r(sigma_k) A_k). The store law is kappa(1 - r) A_k / tau - lambda sigma_k. The sum over k of M(x,k) is 1, and the sum over x of a_x M(x,k) / reach_k is 1. So dU/dm = -mu U - (s
+   FIX: Add a join 4, labelled candidate, with the equation above. Replace the last sentence with: "In joins 0 to 3 the choice that arrivals add survives only as a reading (1 and 3), moves to the place (2) or has nothing to act on (0). In join 4, where what a place sends is carried along its two arms as amount, the arrivals are amounts and add at the band. Whether to keep it, and in which sense, is his to say."
+
+ [gap] Section 3, JOIN 0
+   PROBLEM: Join 0 has no book lines, although the task asks for them for each join. own_k and T_k have no law, because no arrival is defined in join 0.
+   EVIDENCE: Surface places carry departure 0, so the surface terms leave G unchanged.
+   FIX: Add: "Book: dU/dm = -mu U + sum over k of (own_k - T_k). dG/dm = sum of c u - mu G, because the surface places carry departure 0. own_k, T_k and the arrival they act on have no law here."
+
+ [wording] Section 3, COMMON paragraph, the silence sentence
+   PROBLEM: The sentence conflates rest with stability, and misreads the bracket. Silence rests for any answer with g(0) = 0 (trunk_silence_rests), with no second-order argument needed. What the second-order hearing gives is linear stability of silence, which is not on file. And the file's bracket is the reach of its proofs: on one band the two ends meet (trunk_one_ring_sharp). The bracket is not a sign of the second-order onset.
+   EVIDENCE: Near silence, with stores at rest for their arrivals, the largest b / eps^2 is 0.577 at eps = 1/10 and 0.644 at eps = 1/100 for n = 2, and 0.836 and 0.960 for n = 3. So b is second order in the start. The trunk's linearisation at silence then has eigenvalues -tau and -lambda only.
+   FIX: Replace with: "Silence rests in every join with g(0) = 0. With the share equal to the store, what a place hears is second order near silence, so silence is linearly stable (in the trunk and in join 1 the rates there are -tau and -lambda), and a lit state, if there is one, needs a finite start. This stability is not on file. On file, the least gain with a lit state lies between 1 + 2 sqrt(2 lambda/(kappa n)) and 1 + 2 sqrt(2 lambda/kappa), exactly at the upper end on one band, and both ends lie above 1."
+
+ [wording] Section 3, the trunk paragraph and the 'His choices' lines
+   PROBLEM: The report never says that the shared-out reply R, the store law (kappa, lambda, share equal to the store, clamped) and the answer gamma b/(1+b) are not his and are used as hypotheses (Trunk.lean header; CURRENT-POSITION W-103). It also never maps the choices to W-097 and W-098, which the user asked for. In join 2, the even split is moved onto the hearing weights, as "adds" is, but only the move of "adds" is flagged.
+   EVIDENCE: The Trunk.lean header lists the reply rule, the store law and the answer law under "Not his rulings". CURRENT-POSITION: "The reply is not his choice".
+   FIX: After the four choices, add: "Arrivals that add is W-097; the other three are W-098. The shared-out reply R, the store law and the answer law are not his; they are used as hypotheses." In join 2, write "even split moves from the cast to the hearing: the two references weigh equally".
+
+ [wording] Section 3, JOIN 2 and the books
+   PROBLEM: alpha (join 2) and c (all the book lines) are never defined. The trunk paragraph omits the answer's value for b < 0, and says the trunk has no transported amount, although section T7 of Trunk.lean has a ring medium (not coupled to e or sigma).
+   EVIDENCE: Exact check: at a place with all four links, c(x) = sum of rate times (d(y) - d(x)) = 2/(n(2i+1)) = 1/(n^2 r).
+   FIX: Add: "alpha >= 0 is a new constant, not on file: the rate per step at which a surface place's amount reaches its band. c(x) = sum over the links out of x of rate times (d(y) - d(x)), which is 1/(n^2 r) at a place with all four links. g(b) = 0 for b < 0. The trunk's e and sigma have no transported amount; T7's ring medium is not coupled to them."
+
+  CONFIRMED:
+   - The trunk's K(x,k) = a M/omega_k, R(k,x) = M omega_k/reach_k, arr_k, b(x) = sum of R r(sigma) arr, the place law tau(g(b) - e), the store law kappa(1-r)arr - lambda sigma and r = clamp01 all match countSys, System.arrivals, retState, placeRateW, storeRateW and
+   - The four choices map onto M's two terms, p = 1/2, 1/omega_k = 1/area, and volP with area, as in the Trunk.lean header.
+   - Join 1 is well formed with u = a phi, and with the medium and mu off it reduces exactly to the trunk with e = phi (fractions, n = 2 with cut 4 and n = 3 with cut 5, file share).
+   - The book lines of joins 1, 2 and 3 (dU/dm and dG/dm) hold exactly at random states for n = 2 (cut 4) and n = 3 (cut 5).
+   - In join 3 the inward radius link and the downward depth link each lower the departure by 1/n, and c_b = c - (theta g/n)(r_in + r_down) holds exactly.
+   - Interior drift c(x) = 1/(n^2 r) holds exactly.
+   - Near silence what a place hears is second order: the largest b/eps^2 is 0.644 (n = 2) and 0.960 (n = 3) at eps = 1/100.
+   - The bulk loss mu is kept apart from the stores' lambda throughout, and every join is labelled candidate.

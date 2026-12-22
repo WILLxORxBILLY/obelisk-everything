@@ -1,0 +1,17 @@
+n=115, q1=5.763218
+[T7a] c=2q1 Newton rest: |grad|=6.3e-16, max u=0.03493, max real eig -7.6295, max|imag| 0.0e+00, corr(top)=0.960
+[T7a-iv] c=0.5q1, T=0.05: rest points found (max u, min Hess eig) = []
+    1-D: T=0.05, q-c=2.8816: max f' = T ln(T/(q-c)) = -0.2027 -> local rest exists: False
+    1-D: T=1.0, q-c=2.8816: max f' = T ln(T/(q-c)) = -1.0583 -> local rest exists: False
+    full model c=0.5q1, T=1: rest found False, min Hess eig -0.0050 (local min if >0)
+[T8] alpha=1: max/min=2.2638, spearman(u,Qu)=1.0000
+[T8] alpha=0.5: max/min=1.4331, spearman(u,Qu)=1.0000
+[T8] alpha=0.25: max/min=1.1869, spearman(u,Qu)=1.0000
+[T8] alpha=0.1: max/min=1.0693, spearman(u,Qu)=1.0000
+[T8] alpha=0: max/min=1.0000, spearman(u,Qu)=nan
+[T7b] ODE steady: |rhs|=1.9e-10, supply 53.8391, loss 53.8391
+      sigma moves 1.6938 + reservoir 1.2633 = 2.9571; s/lam range 0.7959..4.6372
+[T7b-stoch] s=(3.0, 1.0), lam=0.5, k=1.0: stochastic EP 0.878890, mean-field formula 0.878890, max|p - product Poisson| 4.0e-16
+[T7b-stoch] s=(2.0, 2.0), lam=0.5, k=1.0: stochastic EP 0.000000, mean-field formula 0.000000, max|p - product Poisson| 3.1e-15
+[T7d] tau=1e-5 max|(C-C^T)/tau - J| / max|J| = 4.20e-05
+[T7d-MC] 3 places, tau=0.2: C01-C10 sampled 0.2149, exact 0.2151; net flow 0->1 = 1.5810

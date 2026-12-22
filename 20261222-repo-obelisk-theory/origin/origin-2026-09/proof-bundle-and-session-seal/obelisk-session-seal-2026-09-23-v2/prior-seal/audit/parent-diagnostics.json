@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "affine_profile_with_shared_endpoints",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "equations": [
+          "R(h)=m*h+q",
+          "R(0)=1",
+          "R(1)=0"
+        ],
+        "unique_solution": "{m: -1, q: 1}",
+        "gap_from_cone": "0",
+        "limit": "No positive-gap scaffold can be globally affine in height at every azimuth while keeping these same endpoints. This does not refute approximate/local linearity, curved symmetry, or a different founder meaning."
+      }
+    },
+    {
+      "name": "shared_apex_does_not_force_lower_larger_movement",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "initial_gap": "h*(1 - h)/4",
+        "inward_displacement": "h**4*(1 - h)/8",
+        "displacement_fraction_of_gap": "h**3/2",
+        "lower_at_quarter": "3/8192",
+        "upper_at_three_quarters": "81/8192",
+        "shared_rim_and_apex": true,
+        "gap_remains_positive_on_open_height_interval": true,
+        "scope": "Profiles R0=1-h+D and R1=R0-move are within the cylinder. R0<=1 since D<=h/4; R1>=cone since move/D=h^3/2<=1/2. Extra straightness/alignment hypotheses are needed for a larger-lower displacement theorem."
+      }
+    },
+    {
+      "name": "conditional_straight_ray_displacement",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "law": "delta*(1 - h)",
+        "lower_to_upper_displacement_ratio": "3",
+        "limit": "This ray family generally moves the base rim and is not a global positive-gap witness of the installed shared-rim family."
+      }
+    },
+    {
+      "name": "same_installed_volume_different_full_3D_shapes",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "squared_radius": "(1-h)^2 + alpha*h*(1-h)^2*(1+eps*cos(k*theta))",
+        "volume": "pi*alpha/12",
+        "volume_independent_of_eps_and_integer_frequency": true,
+        "profiles": "alpha=1/2; 0<=eps<=1/2; k positive integer. Smooth lateral profiles, shared apex and rim, positive interior gap. eps=0 axisymmetric; eps>0 lopsided/oscillatory.",
+        "bounds_certificate": "1-h <= R; R^2 <= (1-h)^2*(1+2*h) <=1 on [0,1].",
+        "angular_checks": [
+          {
+            "angular_frequency": 1,
+            "angular_variation_diagnostic": "pi*alpha**2*eps**2/105"
+          },
+          {
+            "angular_frequency": 4,
+            "angular_variation_diagnostic": "16*pi*alpha**2*eps**2/105"
+          }
+        ],
+        "limit": "G here is the installed exterior VOLUME, not a choice of what founder means by envelope AREA. J is an illustrative diagnostic, not the adopted stability functional. Differentiability alone does not distinguish a smooth low-frequency shape from smooth high-frequency ripples."
+      }
+    },
+    {
+      "name": "same_uneven_progress_opposite_shape_effects",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "initial_squared_radius": "(1-h)^2 + alpha*h*(1-h)^2*(1 +/- cos(theta)/4)",
+        "same_removed_squared_radius": "alpha*h*(1-h)^2*(1+cos(theta))/8",
+        "same_removed_volume": "pi*alpha/96",
+        "results": [
+          {
+            "initial_angular_coefficient": "1/4",
+            "after_coefficient": "1/8",
+            "mean_before": "1",
+            "mean_after": "7/8",
+            "variation_before": "pi*alpha**2/1680",
+            "variation_after": "pi*alpha**2/6720",
+            "change": "-pi*alpha**2/2240"
+          },
+          {
+            "initial_angular_coefficient": "-1/4",
+            "after_coefficient": "-3/8",
+            "mean_before": "1",
+            "mean_after": "7/8",
+            "variation_before": "pi*alpha**2/1680",
+            "variation_after": "3*pi*alpha**2/2240",
+            "change": "pi*alpha**2/1344"
+          }
+        ],
+        "limit": "All shapes preserve the shared boundaries; both changes are everywhere nonnegative inward work. This establishes the founder correction about initial-versus-final shape for this diagnostic, not stability itself."
+      }
+    },
+    {
+      "name": "legacy_effort_law_sign",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "historical_C3_allocation": "E*T*(1 - a)",
+        "derivative_in_activation": "-E*T",
+        "limit": "Negative derivative for positive E,T. The theorem remains valid under its old assumptions, but this cannot silently serve as the new all-else-equal increasing activation-to-effort bridge."
+      }
+    },
+    {
+      "name": "last_mile_exponent_not_selected",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "cost": "c(g)=g^(-p), explicitly illustrative",
+        "integrals_from_epsilon_to_one": {
+          "1/2": "2 - 2*sqrt(lower)",
+          "1": "-log(lower)",
+          "2": "(1 - lower)/lower"
+        },
+        "limit": "Every p>0 has divergent cost per unit near0, but total work is finite for p<1. No exponent or physical-energy interpretation is adopted; different measures need their own Jacobians."
+      }
+    },
+    {
+      "name": "geometry_alone_does_not_select_angular_stability",
+      "scope": "synthetic diagnostic of explicit mathematical premises, not empirical theory validation",
+      "results": {
+        "family": "R^2=(1-h)^2+alpha*h*(1-h)^2*(1+b*cos(theta)), alpha=1/2, |b|<=1/2",
+        "same_reference_state": "b=0",
+        "law_one": "b*(1/4 - b**2)",
+        "law_two": "-b*(1/4 - b**2)",
+        "linearization_at_symmetric_state": [
+          "+1/4: repelling angular perturbations",
+          "-1/4: restoring angular perturbations"
+        ],
+        "bounds": "Both laws leave [-1/2,1/2] invariant, preserving the same cone/cylinder/rim/apex family.",
+        "aggregate_volume": "pi*alpha/12 for every b in either trajectory",
+        "limit": "Shape descriptors and aggregate net motion alone do not determine dynamical stability without a governing law. This is non-entailment from the current unconstrained interface, not a refutation of the founder hypothesis once a shape/cost/allocation coupling is supplied."
+      }
+    }
+  ]
+}

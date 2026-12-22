@@ -1,0 +1,11 @@
+tau = 1 (p01 candidate)          conservation residual 1.8e-15; sign(J) = sign(I - Psi) in 80.776% of cases
+tau = 1 - rho (Kirchhoff, p13)   conservation residual 1.8e-15; sign(J) = sign(I - Psi) in 100.000% of cases
+tau = 0.5 fixed                  conservation residual 1.8e-15; sign(J) = sign(I - Psi) in 85.591% of cases
+max |J - (1 - rho)(I - Psi)| under Kirchhoff: 1.78e-15
+
+outside pushes in (J > 0) when I exceeds:
+  rho = 0.00:  tau = 1 -> I >    1.000 ;  tau = 1 - rho -> I > 1.000 ; rate of change of the store at I = 2: tau=1 +1.000, Kirchhoff +1.000
+  rho = 0.30:  tau = 1 -> I >    1.429 ;  tau = 1 - rho -> I > 1.000 ; rate of change of the store at I = 2: tau=1 +0.400, Kirchhoff +0.700
+  rho = 0.60:  tau = 1 -> I >    2.500 ;  tau = 1 - rho -> I > 1.000 ; rate of change of the store at I = 2: tau=1 -0.200, Kirchhoff +0.400
+  rho = 0.90:  tau = 1 -> I >   10.000 ;  tau = 1 - rho -> I > 1.000 ; rate of change of the store at I = 2: tau=1 -0.800, Kirchhoff +0.100
+  rho = 0.99:  tau = 1 -> I >  100.000 ;  tau = 1 - rho -> I > 1.000 ; rate of change of the store at I = 2: tau=1 -0.980, Kirchhoff +0.010

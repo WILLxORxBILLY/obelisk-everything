@@ -1,0 +1,15 @@
+==============================================================================
+record: full strip
+ truth removal   (gamma=0.05, a=0.0): gamma_hat 0.0502+-0.0011, a_hat 0.0000+-0.0000; calls {'removal': 20, 'smearing': 0, 'both': 0, 'neither': 0}
+ truth smearing  (gamma=0.0, a=0.1): gamma_hat 0.0002+-0.0003, a_hat 0.1000+-0.0011; calls {'removal': 0, 'smearing': 20, 'both': 0, 'neither': 0}
+ truth both      (gamma=0.05, a=0.1): gamma_hat 0.0501+-0.0010, a_hat 0.0997+-0.0023; calls {'removal': 0, 'smearing': 0, 'both': 20, 'neither': 0}
+==============================================================================
+record: cast points only
+ truth removal   (gamma=0.05, a=0.0): gamma_hat 0.0384+-0.0153, a_hat 0.0118+-0.0159; calls {'removal': 2, 'smearing': 0, 'both': 0, 'neither': 18}
+ truth smearing  (gamma=0.0, a=0.1): gamma_hat 0.0134+-0.0209, a_hat 0.0865+-0.0198; calls {'removal': 0, 'smearing': 13, 'both': 0, 'neither': 7}
+ truth both      (gamma=0.05, a=0.1): gamma_hat 0.0504+-0.0351, a_hat 0.0996+-0.0339; calls {'removal': 2, 'smearing': 10, 'both': 0, 'neither': 8}
+==============================================================================
+confound on the cast points: sharp arrival per unit emitted, removal gamma* = -ln(1-a) vs smearing a
+ d=  2: smearing a=0.1 -> 0.900000;  removal gamma*=0.10536 -> 0.810000;  ratio 1.111111 = 1/(1-a) = 1.111111
+ d=  8: smearing a=0.1 -> 0.478297;  removal gamma*=0.10536 -> 0.430467;  ratio 1.111111 = 1/(1-a) = 1.111111
+ d= 32: smearing a=0.1 -> 0.038152;  removal gamma*=0.10536 -> 0.034337;  ratio 1.111111 = 1/(1-a) = 1.111111

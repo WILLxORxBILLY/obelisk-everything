@@ -1,0 +1,66 @@
+== V0: owner's words W1..W21 searched in ledger / approvals / CURRENT-POSITION (normalised text)
+  W1: ledger lines [195]; approvals rows [138]; CP lines []
+  W2: ledger lines [196]; approvals rows []; CP lines []
+  W3: ledger lines [187]; approvals rows [139]; CP lines []
+  W4: ledger lines [190]; approvals rows []; CP lines []
+  W5: ledger lines [203]; approvals rows []; CP lines []
+  W6: ledger lines []; approvals rows []; CP lines []
+  W7: ledger lines []; approvals rows []; CP lines []
+  W8: ledger lines []; approvals rows []; CP lines []
+  W9: ledger lines []; approvals rows []; CP lines []
+  W10: ledger lines [153]; approvals rows []; CP lines []
+  W11: ledger lines []; approvals rows []; CP lines []
+  W12: ledger lines [257] (all uncommitted rows); approvals rows []; CP lines []
+  W13: ledger lines [256] (all uncommitted rows); approvals rows []; CP lines []
+  W14: ledger lines [208]; approvals rows []; CP lines []
+  W15: ledger lines []; approvals rows []; CP lines []
+  W16: ledger lines []; approvals rows []; CP lines []
+  W17: ledger lines []; approvals rows []; CP lines []
+  W18: ledger lines []; approvals rows []; CP lines []
+  W19: ledger lines [264] (all uncommitted rows); approvals rows []; CP lines []
+  W20: ledger lines [266] (all uncommitted rows); approvals rows []; CP lines []
+  W21: ledger lines [267] (all uncommitted rows); approvals rows []; CP lines []
+== V1: S3 in exact rational arithmetic on a 40x40 grid of the half-plane
+  places checked 2420; violations of (a) down lands iff r<=1, (b) across lands, (c) equal arms = r+h-1: 0
+== V2: mirror return by 3-D ray tracing against the cone surface r = 1 - h (normal from the 3-D gradient)
+  place r=0.75 h=0.5 d=0.25: own arms land at heights/reflect dir/miss-distance [('down', np.float64(0.25), array([ 0.7648,  0.6442, -0.    ]), np.float64(0.25)), ('across', np.float64(0.5), array([-0.,  0.,  1.]), np.float64(0.25))]
+     surface points whose reflected down/across light passes the place: [('across', np.float64(0.25)), ('down', np.float64(0.5))]
+  place r=0.9 h=0.6 d=0.50: own arms land at heights/reflect dir/miss-distance [('down', np.float64(0.1), array([ 0.7648,  0.6442, -0.    ]), np.float64(0.5)), ('across', np.float64(0.6), array([-0.,  0.,  1.]), np.float64(0.5))]
+     surface points whose reflected down/across light passes the place: [('across', np.float64(0.1)), ('down', np.float64(0.6))]
+  place r=0.6 h=0.55 d=0.15: own arms land at heights/reflect dir/miss-distance [('down', np.float64(0.4), array([0.7648, 0.6442, 0.    ]), np.float64(0.15)), ('across', np.float64(0.55), array([-0., -0.,  1.]), np.float64(0.15))]
+     surface points whose reflected down/across light passes the place: [('across', np.float64(0.4)), ('down', np.float64(0.55))]
+== V3: S4 lattice rule phi(i+1,j+1)=phi(i+1,j)+phi(i,j+1)-phi(i,j): which surface data does a place depend on?
+  place (i,j)=(8, 6), cast points on the surface: down (8,2), across (4,6)
+  data points with non-zero weight: [(5, 5), (5, 6), (6, 4), (6, 5), (7, 3), (7, 4), (8, 3)]
+  weights: [-1, 1, -1, 1, -1, 1, 1]
+  for phi=f(i)+g(j): phi(P) - [phi(down)+phi(across)-phi(M-j, M-i)] = 0.00e+00  (the third point (M-j, M-i) is NOT on the surface: i+j = 6)
+== V4: S5 two null vectors from A, random directions (3-D: plane vector v, depth D)
+  max |m^2 - 2 D1 D2 (1 - cos)| over 10000 draws: 1.72e-15
+== V5: R3 feeding region of a surface point at height t (places with 1-t<=r<=1, t<=h<1), Monte Carlo
+  t=0.1000: area 0.0901 (t(1-t)=0.0900); r-weighted 0.0856 ((1-(1-t)^2)(1-t)/2=0.0855)
+  t=0.2500: area 0.1874 (t(1-t)=0.1875); r-weighted 0.1640 ((1-(1-t)^2)(1-t)/2=0.1641)
+  t=0.4226: area 0.2442 (t(1-t)=0.2440); r-weighted 0.1926 ((1-(1-t)^2)(1-t)/2=0.1925)
+  t=0.5000: area 0.2503 (t(1-t)=0.2500); r-weighted 0.1877 ((1-(1-t)^2)(1-t)/2=0.1875)
+  t=0.7500: area 0.1878 (t(1-t)=0.1875); r-weighted 0.1174 ((1-(1-t)^2)(1-t)/2=0.1172)
+  t=0.9000: area 0.0901 (t(1-t)=0.0900); r-weighted 0.0495 ((1-(1-t)^2)(1-t)/2=0.0495)
+  r-weighted maximum near t = 0.423
+== V7: R7 lateral area / volume of a thin slice [h, h+dh], computed from frustum formulas
+  h=0.0: lat/vol = 2.8284, 2 sqrt2/(1-h) = 2.8284
+  h=0.5: lat/vol = 5.6569, 2 sqrt2/(1-h) = 5.6569
+  h=0.9: lat/vol = 28.2844, 2 sqrt2/(1-h) = 28.2843
+== V8: S8 by time-stepping the master equation
+  closed chain: shares min 0.0445 max 0.2558; max |current| 8.3e-16
+  open chain: amounts [2.    2.44  2.783 3.05  3.258 3.42  3.546 3.644]; currents [-1. -1. -1. -1. -1. -1. -1.]; absorbed 1.0000
+  closed 4-cycle with a directed (non-reversible) bias, no supply or sink: stationary [0.25 0.25 0.25 0.25], current per link 0.2500
+== V9: S7/R1 largest characteristic value of the strip-overlap matrix by power iteration (exact rational entries)
+  N=12: places 78, power-iteration lambda_max 14.6739
+  k*rho*lam=0.5: steady solution min entry 3.407e-02 (positive: bounded fixed point)
+  k*rho*lam=0.8: steady solution min entry 5.452e-02 (positive: bounded fixed point)
+  k*rho*lam=0.99: steady solution min entry 6.747e-02 (positive: bounded fixed point)
+  k*rho*lam=1.01: steady solution min entry -1.107e+01 (not positive: no admissible bounded state)
+  N=23: places 276; second/first characteristic value, unweighted: 0.251
+  N=23: second/first, places weighted by r (symmetrised): 0.218
+== V10: R13 exact rational identity r^2 - D^2 = d(d+2D)
+  violations: 0
+== V11: R14 two half-planes share only the axis; surface on the axis only at h=1 (A)
+  surface heights with r = 1-h = 0: [Fraction(1, 1)]

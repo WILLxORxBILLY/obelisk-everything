@@ -1,0 +1,8 @@
+@@ -350,2 +350,3 @@
+ - Lev-Ari, Ephraim and Mark, “Traffic rate network tomography with higher-order cumulants”: increasing inverse-problem rank through cumulant matching. [Primary article](https://onlinelibrary.wiley.com/doi/10.1002/net.22127).
++- “Measuring the photon distribution by ON/OFF photodetectors”: reconstruction by variable efficiency and binary detection. This is direct precedent for the no-detection generating-function access, which is not claimed as a new general technique. [Primary preprint](https://arxiv.org/abs/quant-ph/0601175).
+ 
+@@ -355,3 +356,3 @@
+ 
+-The accompanying check_acquisition.py checks the pooled generating law, finite-mask inversion, gain calibration including an exact singular ambiguity, the partial-control rank theorem, the rectangle's mixed-noise signal, and a synthetic experiment recording only total window counts. Proofs are by hand. No independent review or formal proof-assistant certification is claimed for this continuation.
++The accompanying check_acquisition.py passed 14 exact model checks, including binary-mask reconstruction and full-rank minimal designs, and 168 exact generating-function identities. It verified partial-control ranks for n=2 through 9 and five points of an exact singular calibration fiber. A fixed-seed synthetic experiment used 400,000 windows per mask, independently thinned the hidden halves, and retained pooled counts and their empty/nonempty reductions. Full results are in acquisition-results.json. These are finite checks and synthetic illustrations, not empirical validation. Proofs are by hand. No independent review or formal proof-assistant certification is claimed for this continuation.

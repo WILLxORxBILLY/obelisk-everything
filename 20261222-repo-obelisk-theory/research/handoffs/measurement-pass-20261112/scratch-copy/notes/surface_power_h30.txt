@@ -1,0 +1,41 @@
+
+=== world: store   (parser agrees with the known fate on 0.999 of arrivals)
+  first run,  40 articles: 10160 primary arrivals, 1710 sent back | kept 1.63 [1.39, 1.90] | bounced 0.94 [0.80, 1.10] | old 0.84 [0.56, 1.34]
+  first run, 100 articles: 27467 primary arrivals, 5004 sent back | kept 1.46 [1.35, 1.61] | bounced 0.90 [0.82, 0.98] | old 1.10 [0.80, 1.47]
+  first run, 200 articles: 51110 primary arrivals, 9254 sent back | kept 1.49 [1.41, 1.60] | bounced 0.87 [0.82, 0.93] | old 1.23 [0.99, 1.50]
+   40 articles, 12 runs: kept:raises|bounced:no effect|old:uninformative x7; kept:raises|bounced:uninformative|old:uninformative x3; kept:raises|bounced:lowers|old:uninformative x2
+  100 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x7; kept:raises|bounced:no effect|old:uninformative x5
+  200 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x5; kept:raises|bounced:lowers|old:no effect x4; kept:raises|bounced:no effect|old:uninformative x3
+
+=== world: watch   (parser agrees with the known fate on 0.999 of arrivals)
+  first run,  40 articles: 11369 primary arrivals, 2932 sent back | kept 1.52 [1.38, 1.69] | bounced 1.38 [1.21, 1.53] | old 1.40 [0.99, 2.19]
+  first run, 100 articles: 24155 primary arrivals, 6223 sent back | kept 1.45 [1.34, 1.58] | bounced 1.37 [1.26, 1.48] | old 1.21 [0.93, 1.62]
+  first run, 200 articles: 47551 primary arrivals, 12030 sent back | kept 1.44 [1.37, 1.53] | bounced 1.34 [1.26, 1.42] | old 0.97 [0.81, 1.17]
+   40 articles, 12 runs: kept:raises|bounced:raises|old:uninformative x12
+  100 articles, 12 runs: kept:raises|bounced:raises|old:uninformative x12
+  200 articles, 12 runs: kept:raises|bounced:raises|old:uninformative x6; kept:raises|bounced:raises|old:no effect x5; kept:raises|bounced:raises|old:lowers x1
+
+=== world: memory   (parser agrees with the known fate on 0.999 of arrivals)
+  first run,  40 articles: 9246 primary arrivals, 2840 sent back | kept 1.30 [1.17, 1.47] | bounced 0.98 [0.88, 1.09] | old 0.91 [0.73, 1.27]
+  first run, 100 articles: 24958 primary arrivals, 6975 sent back | kept 1.29 [1.20, 1.40] | bounced 0.91 [0.85, 0.99] | old 1.07 [0.87, 1.32]
+  first run, 200 articles: 47993 primary arrivals, 13396 sent back | kept 1.24 [1.18, 1.32] | bounced 0.89 [0.84, 0.94] | old 1.08 [0.91, 1.32]
+   40 articles, 12 runs: kept:raises|bounced:no effect|old:uninformative x5; kept:raises|bounced:lowers|old:uninformative x5; kept:raises|bounced:uninformative|old:uninformative x1; kept:uninformative|bounced:no effect|old:uninformative x1
+  100 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x10; kept:raises|bounced:no effect|old:uninformative x2
+  200 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x9; kept:raises|bounced:lowers|old:no effect x3
+
+=== world: soften   (parser agrees with the known fate on 0.998 of arrivals)
+  first run,  40 articles: 11158 primary arrivals, 273 sent back | kept 1.24 [0.87, 1.71] | bounced 0.85 [0.59, 1.14] | old 4.20 [1.11, 30.60]
+  first run, 100 articles: 26403 primary arrivals, 721 sent back | kept 0.99 [0.77, 1.25] | bounced 0.83 [0.69, 0.98] | old 2.13 [0.96, 6.47]
+  first run, 200 articles: 54424 primary arrivals, 1327 sent back | kept 1.02 [0.89, 1.21] | bounced 0.79 [0.66, 0.92] | old 1.67 [1.03, 2.77]
+   40 articles, 12 runs: kept:uninformative|bounced:uninformative|old:uninformative x5; kept:uninformative|bounced:lowers|old:uninformative x4; kept:uninformative|bounced:uninformative|old:raises x2; kept:lowers|bounced:uninformative|old:uninformative x1
+  100 articles, 12 runs: kept:uninformative|bounced:uninformative|old:uninformative x5; kept:uninformative|bounced:lowers|old:uninformative x4; kept:no effect|bounced:lowers|old:uninformative x1; kept:lowers|bounced:lowers|old:uninformative x1; kept:lowers|bounced:uninformative|old:uninformative x1
+  200 articles, 12 runs: kept:no effect|bounced:lowers|old:uninformative x5; kept:no effect|bounced:uninformative|old:uninformative x2; kept:uninformative|bounced:uninformative|old:uninformative x2; kept:no effect|bounced:lowers|old:raises x1; kept:lowers|bounced:lowers|old:uninformative x1; kept:lowers|bounced:uninformative|old:uninformative x1
+
+=== world: none   (parser agrees with the known fate on 0.999 of arrivals)
+  first run,  40 articles: 9354 primary arrivals, 694 sent back | kept 1.28 [1.08, 1.52] | bounced 0.83 [0.68, 1.00] | old 0.87 [0.46, 1.65]
+  first run, 100 articles: 26352 primary arrivals, 1907 sent back | kept 1.19 [1.07, 1.30] | bounced 0.83 [0.74, 0.91] | old 0.96 [0.69, 1.40]
+  first run, 200 articles: 54779 primary arrivals, 3712 sent back | kept 1.19 [1.10, 1.28] | bounced 0.82 [0.77, 0.90] | old 1.06 [0.80, 1.45]
+   40 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x3; kept:uninformative|bounced:lowers|old:uninformative x3; kept:uninformative|bounced:uninformative|old:uninformative x3; kept:raises|bounced:uninformative|old:uninformative x2; kept:raises|bounced:uninformative|old:lowers x1
+  100 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x7; kept:raises|bounced:uninformative|old:uninformative x2; kept:raises|bounced:no effect|old:raises x1; kept:raises|bounced:no effect|old:uninformative x1; kept:no effect|bounced:lowers|old:uninformative x1
+  200 articles, 12 runs: kept:raises|bounced:lowers|old:uninformative x7; kept:raises|bounced:no effect|old:uninformative x2; kept:raises|bounced:lowers|old:raises x1; kept:raises|bounced:lowers|old:lowers x1; kept:no effect|bounced:lowers|old:uninformative x1
+python3 surface_test.py power ../raw/surface/power_h30.json 12  785.01s user 5.78s system 485% cpu 2:42.99 total

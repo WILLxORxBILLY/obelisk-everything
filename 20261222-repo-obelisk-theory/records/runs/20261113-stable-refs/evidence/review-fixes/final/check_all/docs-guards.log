@@ -1,0 +1,26 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts", "test_check_docs.py"]
+test_changed_declared_file_keeps_its_folder_and_every_link_must_resolve (test_check_docs.DocumentLinkTests) ... ok
+test_declared_copy_resolves_against_its_declared_folder (test_check_docs.DocumentLinkTests) ... ok
+test_declared_copy_still_fails_when_target_missing_in_declared_folder (test_check_docs.DocumentLinkTests) ... ok
+test_declared_elision_is_skipped_in_that_file_only (test_check_docs.DocumentLinkTests) ... ok
+test_elided_accepts_only_elision_marks (test_check_docs.DocumentLinkTests) ... ok
+test_elided_target_must_occur_in_its_file (test_check_docs.DocumentLinkTests) ... ok
+test_existing_relative_file (test_check_docs.DocumentLinkTests) ... ok
+test_external_links_are_not_network_checks (test_check_docs.DocumentLinkTests) ... ok
+test_fragment_does_not_hide_missing_file (test_check_docs.DocumentLinkTests) ... ok
+test_link_cannot_escape_repository (test_check_docs.DocumentLinkTests) ... ok
+test_main_reads_tracked_files_only (test_check_docs.DocumentLinkTests) ... ok
+test_main_rejects_a_deleted_tracked_document (test_check_docs.DocumentLinkTests) ... ok
+test_missing_relative_file (test_check_docs.DocumentLinkTests) ... ok
+test_real_scope_declares_existing_files_only (test_check_docs.DocumentLinkTests) ... ok
+test_real_scope_elisions_are_valid (test_check_docs.DocumentLinkTests) ... ok
+test_relative_link_from_nested_document (test_check_docs.DocumentLinkTests) ... ok
+test_stale_or_outside_declarations_are_errors (test_check_docs.DocumentLinkTests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.021s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

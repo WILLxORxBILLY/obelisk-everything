@@ -1,0 +1,12 @@
+  ok   a run is split into its two steps
+  ok   the plateau is the mean of the last five minutes
+  ok   time to a level is counted from the start of water, in a straight line between readings
+  ok   if the first reading is already past the level, the time is read between time zero and that reading, not as zero
+  ok   a step still rising is not counted as settled, and a flat one is
+  ok   readings out of order are sorted; missing or not-a-number values and a zero rate in mid-run are left out
+  ok   where the time runoff began is recorded, the rise is read from there, not from time zero
+  ok   a plot that settles fast and sends back little is predicted to forget the first dose
+  ok   a plot that sends back almost everything is predicted to remember it
+  ok   exact plain-law experiments: median leak gap +0.001 (want about 0), median rise index 1.000 (want about 1)
+  ok   an experiment with two runs labelled wet is left out, not guessed at
+SELF-CHECK passed

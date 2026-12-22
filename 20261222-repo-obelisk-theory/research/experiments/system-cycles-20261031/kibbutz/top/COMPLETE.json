@@ -1,0 +1,44 @@
+{
+  "status": "top_phase2_complete_with_unresolved_reconciliation",
+  "role": "top-down",
+  "phase1_completed": true,
+  "phase2_completed": true,
+  "working_story_sha256": "7a45979f7a8a9ca1b4d53ca86fcd9f434b9cb5add878d379142e1726e0420999",
+  "individual_agreement_status": "agree_with_corrections",
+  "pair_agreement_verified": false,
+  "files": [
+    "BRIEF.md",
+    "STORY-SEED.md",
+    "STORY-SEED.json",
+    "PHASE1.json",
+    "STORY-AGREEMENT.md",
+    "STORY-AGREEMENT.json",
+    "REPORT.md",
+    "MAP.json",
+    "VALIDATION.json",
+    "build_phase2.py",
+    "build_report.py",
+    "validate_phase2.py",
+    "REPORT-TEMPLATE.md",
+    "citations.json"
+  ],
+  "checked": [
+    "Read both frozen seeds and full provisional WORKING-STORY.json; did not read or poll partner phase-2 output.",
+    "Computed exact SHA-256 of the frozen working story, matching the supplied hash.",
+    "Read mandatory COMMON.md, CASE.md, CURRENT-POSITION.md and HANDOVER.md in phase 1.",
+    "Used the shared M00-M10 titles and C00-C15 identity vocabulary; made top seed identity collisions explicit.",
+    "Executed validate_phase2.py: 16 structural checks passed, zero failed; checks cover moment order and titles, prior links, all three height bands, all four sectors, band tendencies, 16 cell labels, citations of working-story hash, and a Python-computed A-centered dot product of zero for the illustrative opposed-azimuth example.",
+    "Ran grounded citation-ledger verification on REPORT.md: citations OK for 3 distinct checked sources. Snir checked at abstract and accessible notes only; other source scopes are stated in report.",
+    "REPORT.md and MAP.json provide per-moment conditional gap tendencies and rival possibilities; no actual envelope volume was computed."
+  ],
+  "unresolved": [
+    "The partner has not signed off on this exact top-role reconciliation; compare the partner's agreement and coordinate map before asserting pair consensus.",
+    "Whether the broad mutual-responsibility A remained operative, or a stricter equal-sharing A was replaced, is unresolved.",
+    "The composite's hypothetical placements, per-band geometry and whole-gap direction require the actual coordinate map and chosen drawing; no historical L1, L2, L3 or V has been measured.",
+    "C07's precise persistence, timing of C03/C10 and treatment of nonmember labor require pair-level comparison; source studies do not establish these synthetic events."
+  ],
+  "limitations": [
+    "A stipulated fictional L2=0.65 for M05–M06 is an illustrative externally given value, not inferred from counts and not a historical measurement.",
+    "Validation is structural and does not establish empirical validity, select a drawing rule, or assert complete source-paper review."
+  ]
+}

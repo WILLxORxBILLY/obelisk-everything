@@ -1,0 +1,18 @@
+== d5 CL-014 both predecessor of a succession and declared retired
+  $ build -> exit 1
+    RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[30] (CL-014) fails condition (g): a succession names CL-014 as its predecessor (successor CL-252); declare one or the other. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+    BUILD STOPPED: a declaration in retirements (theory/claims-bindings.json) is invalid; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+  $ check -> exit 1
+    history rules: compared with the base, the merge-base of HEAD with main (6cc2c06c; main is local main), HEAD; rows live in a register committed since the base: read
+    approved claims new since the base without a licence: 0
+    approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 30; spent (at the base): 0
+    RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[30] (CL-014) fails condition (g): a succession names CL-014 as its predecessor (successor CL-252); declare one or the other. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+  $ check --statements -> exit 2
+    Statement differs, same id (0):
+    Status differs, same id (0):
+    Approval key or quote differs, same id (0):
+    approved claims new since the base without a licence, or left without a declared retirement: 0
+    RETIREMENT DECLARATION REFUSED: theory/claims-bindings.json: retirements[30] (CL-014) fails condition (g): a succession names CL-014 as its predecessor (successor CL-252); declare one or the other. Only a row approved at the base, whose words are kept under a history folder and whose retirement a new change record names, is retired by a declaration
+    INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+  CL-014: approved None 
+  governance exit: 0

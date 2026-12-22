@@ -1,0 +1,77 @@
+tracker #203 falsifier: f1_encoding.py (agent-written 2026-11-13, adopts nothing)
+A. fold commutes with the half-cell law (C-072 item 5)
+  PASS  n=2 trial=0 positive: rate True, steps True, read back True
+  PASS  n=2 trial=1 signed: rate True, steps True, read back True
+  PASS  n=2 trial=2 positive: rate True, steps True, read back True
+  PASS  n=2 trial=3 signed: rate True, steps True, read back True
+  PASS  n=2 trial=4 positive: rate True, steps True, read back True
+  PASS  n=2 trial=5 signed: rate True, steps True, read back True
+  PASS  n=3 trial=0 positive: rate True, steps True, read back True
+  PASS  n=3 trial=1 signed: rate True, steps True, read back True
+  PASS  n=3 trial=2 positive: rate True, steps True, read back True
+  PASS  n=3 trial=3 signed: rate True, steps True, read back True
+  PASS  n=3 trial=4 positive: rate True, steps True, read back True
+  PASS  n=3 trial=5 signed: rate True, steps True, read back True
+  PASS  n=4 trial=0 positive: rate True, steps True, read back True
+  PASS  n=4 trial=1 signed: rate True, steps True, read back True
+  PASS  n=4 trial=2 positive: rate True, steps True, read back True
+  PASS  n=4 trial=3 signed: rate True, steps True, read back True
+  PASS  n=4 trial=4 positive: rate True, steps True, read back True
+  PASS  n=4 trial=5 signed: rate True, steps True, read back True
+  PASS  n=5 trial=0 positive: rate True, steps True, read back True
+  PASS  n=5 trial=1 signed: rate True, steps True, read back True
+  PASS  n=5 trial=2 positive: rate True, steps True, read back True
+  PASS  n=5 trial=3 signed: rate True, steps True, read back True
+  PASS  n=5 trial=4 positive: rate True, steps True, read back True
+  PASS  n=5 trial=5 signed: rate True, steps True, read back True
+  PASS  n=6 trial=0 positive: rate True, steps True, read back True
+  PASS  n=6 trial=1 signed: rate True, steps True, read back True
+  PASS  n=6 trial=2 positive: rate True, steps True, read back True
+  PASS  n=6 trial=3 signed: rate True, steps True, read back True
+  PASS  n=6 trial=4 positive: rate True, steps True, read back True
+  PASS  n=6 trial=5 signed: rate True, steps True, read back True
+B. the square's law is two independent walkers
+  PASS  n=2: generator = G(x)I + I(x)G exactly True; exp run vs product channel rel err 5.42e-16
+  PASS  n=3: generator = G(x)I + I(x)G exactly True; exp run vs product channel rel err 3.28e-16
+  PASS  n=4: generator = G(x)I + I(x)G exactly True; exp run vs product channel rel err 4.36e-15
+  PASS  n=5: generator = G(x)I + I(x)G exactly True; exp run vs product channel rel err 1.28e-15
+  PASS  n=6: generator = G(x)I + I(x)G exactly True; exp run vs product channel rel err 1.32e-15
+C. added arrivals (C-072 item 6)
+  PASS  n=2: addArr = rowTot(fold) True; one-line step True
+  PASS  n=3: addArr = rowTot(fold) True; one-line step True
+  PASS  n=4: addArr = rowTot(fold) True; one-line step True
+  PASS  n=5: addArr = rowTot(fold) True; one-line step True
+  PASS  n=6: addArr = rowTot(fold) True; one-line step True
+D. the two proved counterexamples on two cells
+  PASS  tau=1: whole cells [Fraction(1, 2), Fraction(1, 2)] != [Fraction(0, 1), Fraction(1, 1)]: True; two profiles [Fraction(0, 1), Fraction(1, 1)] != [Fraction(1, 2), Fraction(1, 2)] and != [Fraction(-1, 4), Fraction(5, 4)]: True
+  PASS  tau=1/3: whole cells [Fraction(5, 6), Fraction(1, 6)] != [Fraction(2, 3), Fraction(1, 3)]: True; two profiles [Fraction(1, 3), Fraction(2, 3)] != [Fraction(1, 2), Fraction(1, 2)] and != [Fraction(1, 4), Fraction(3, 4)]: True
+  PASS  tau=-5/2: whole cells [Fraction(9, 4), Fraction(-5, 4)] != [Fraction(7, 2), Fraction(-5, 2)]: True; two profiles [Fraction(7, 4), Fraction(-3, 4)] != [Fraction(1, 2), Fraction(1, 2)] and != [Fraction(19, 8), Fraction(-11, 8)]: True
+E. C-072 items 3 and 4 (whole cells)
+  PASS  item 4, n=3: wall rate (n+1)/((k+1)(n-k)), times u = n+1, deeper 0: True
+  PASS  item 4, n=4: wall rate (n+1)/((k+1)(n-k)), times u = n+1, deeper 0: True
+  PASS  item 4, n=5: wall rate (n+1)/((k+1)(n-k)), times u = n+1, deeper 0: True
+  PASS  item 4, n=6: wall rate (n+1)/((k+1)(n-k)), times u = n+1, deeper 0: True
+  PASS  item 4, n=7: wall rate (n+1)/((k+1)(n-k)), times u = n+1, deeper 0: True
+  PASS  item 4, n=8: wall rate (n+1)/((k+1)(n-k)), times u = n+1, deeper 0: True
+  PASS  item 3, n=3, four random profiles, random product: wall -Q/u, deeper 0: True
+  PASS  item 3, n=4, four random profiles, random product: wall -Q/u, deeper 0: True
+  PASS  item 3, n=5, four random profiles, random product: wall -Q/u, deeper 0: True
+  PASS  item 3, n=6, four random profiles, random product: wall -Q/u, deeper 0: True
+  PASS  item 3, n=7, four random profiles, random product: wall -Q/u, deeper 0: True
+F. C-074 out and back: closed form vs alternate scaling
+  PASS  n=2: same readings True, unit-square minors zero True, closed form vs scaling rel err 2.1e-16 (14 sweeps)
+  PASS  n=3: same readings True, unit-square minors zero True, closed form vs scaling rel err 2.2e-16 (19999 sweeps)
+  PASS  n=4: same readings True, unit-square minors zero True, closed form vs scaling rel err 2.2e-16 (19999 sweeps)
+  PASS  n=5: same readings True, unit-square minors zero True, closed form vs scaling rel err 1.7e-16 (19999 sweeps)
+  PASS  n=6: same readings True, unit-square minors zero True, closed form vs scaling rel err 3.2e-16 (36 sweeps)
+  PASS  n=7: same readings True, unit-square minors zero True, closed form vs scaling rel err 2.2e-16 (19999 sweeps)
+  PASS  n=8: same readings True, unit-square minors zero True, closed form vs scaling rel err 2.2e-16 (19999 sweeps)
+G. plain triangle with moves across the diagonal blocked = whole-cell law, one profile
+  PASS  n=2: square's rates restricted to the triangle == wallRate p q p q: True
+  PASS  n=3: square's rates restricted to the triangle == wallRate p q p q: True
+  PASS  n=4: square's rates restricted to the triangle == wallRate p q p q: True
+  PASS  n=5: square's rates restricted to the triangle == wallRate p q p q: True
+  PASS  n=6: square's rates restricted to the triangle == wallRate p q p q: True
+  PASS  n=7: square's rates restricted to the triangle == wallRate p q p q: True
+
+ALL ENCODING CHECKS PASS

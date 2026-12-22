@@ -1,0 +1,44 @@
+
+===== population with r <= R = 1.0 (0 <= h <= 1); eps = 0.1 =====
+S3 alone                           cap total  0.1576  base-band total  0.2989  per-area: top bin/mid  15.51, second-top/mid   5.20, base bin/mid  0.78 
+S3 + removal gamma=2.0             cap total  0.0520  base-band total  0.1412  per-area: top bin/mid   8.02, second-top/mid   2.99, base bin/mid  0.58 
+S3 + removal gamma=5.0             cap total  0.0159  base-band total  0.0722  per-area: top bin/mid   4.08, second-top/mid   1.78, base bin/mid  0.52 
+S3 + smearing (lam=10/unit)        cap total  0.0189  base-band total  0.0898  per-area: top bin/mid   0.44, second-top/mid   0.53, base bin/mid  0.09 [nothing 0.000]
+spreading beam beta=0.05           cap total  0.1308  base-band total  0.2820  per-area: top bin/mid  10.20, second-top/mid   5.20, base bin/mid  0.69 [nothing 0.021]
+spreading beam beta=0.1            cap total  0.1041  base-band total  0.2662  per-area: top bin/mid   5.99, second-top/mid   4.85, base bin/mid  0.62 [nothing 0.041]
+spreading beam beta=0.2            cap total  0.0603  base-band total  0.2345  per-area: top bin/mid   2.82, second-top/mid   3.01, base bin/mid  0.52 [nothing 0.083]
+per unit surface profile (brief measure), bins of height, normalised to mid bin:
+  h'          S3    rem2.0    rem5.0     smear  beam0.05   beam0.1   beam0.2
+ 0.025     0.775     0.581     0.518     0.088     0.690     0.617     0.518
+ 0.225     0.800     0.768     0.809     0.443     0.803     0.798     0.796
+ 0.425     0.897     0.921     0.952     0.877     0.894     0.895     0.894
+ 0.625     1.179     1.099     1.044     0.887     1.179     1.180     1.178
+ 0.825     2.282     1.606     1.219     0.738     2.264     2.279     2.250
+ 0.925     5.196     2.986     1.782     0.528     5.200     4.853     3.008
+ 0.975    15.512     8.016     4.080     0.441    10.204     5.993     2.823
+
+===== population with r <= R = 2.0 (0 <= h <= 1); eps = 0.1 =====
+S3 alone                           cap total  0.6288  base-band total  0.7702  per-area: top bin/mid  17.99, second-top/mid   6.00, base bin/mid  0.57 
+S3 + removal gamma=2.0             cap total  0.0794  base-band total  0.3065  per-area: top bin/mid   7.91, second-top/mid   2.94, base bin/mid  0.84 
+S3 + removal gamma=5.0             cap total  0.0165  base-band total  0.1307  per-area: top bin/mid   3.92, second-top/mid   1.71, base bin/mid  0.94 
+S3 + smearing (lam=10/unit)        cap total  0.0190  base-band total  1.6058  per-area: top bin/mid   0.31, second-top/mid   0.37, base bin/mid  1.64 [nothing 0.443]
+spreading beam beta=0.05           cap total  0.4158  base-band total  0.7426  per-area: top bin/mid   6.97, second-top/mid   5.62, base bin/mid  0.53 [nothing 0.430]
+spreading beam beta=0.1            cap total  0.2419  base-band total  0.7138  per-area: top bin/mid   3.40, second-top/mid   3.47, base bin/mid  0.50 [nothing 0.451]
+spreading beam beta=0.2            cap total  0.1145  base-band total  0.6719  per-area: top bin/mid   1.47, second-top/mid   1.68, base bin/mid  0.47 [nothing 0.493]
+per unit surface profile (brief measure), bins of height, normalised to mid bin:
+  h'          S3    rem2.0    rem5.0     smear  beam0.05   beam0.1   beam0.2
+ 0.025     0.571     0.844     0.939     1.642     0.531     0.496     0.466
+ 0.225     0.667     0.892     0.959     1.288     0.670     0.667     0.660
+ 0.425     0.847     0.952     0.984     1.167     0.844     0.844     0.837
+ 0.625     1.241     1.077     1.023     0.736     1.239     1.241     1.235
+ 0.825     2.589     1.565     1.171     0.524     2.592     2.562     1.747
+ 0.925     6.004     2.937     1.710     0.369     5.618     3.475     1.681
+ 0.975    17.988     7.913     3.918     0.307     6.965     3.398     1.470
+
+===== fraction of emission landing in the cap (depth 0.1), by departure, R = 2 =====
+ departure bin                   S3   S3+removal g=2.0   S3+removal g=5.0      beam beta=0.1      beam beta=0.2
+ [0.00,0.10)               0.01257            0.01132            0.00974            0.01190            0.01146
+ [0.10,0.25)               0.01653            0.01147            0.00672            0.01515            0.01325
+ [0.25,0.50)               0.02428            0.01131            0.00374            0.01970            0.01442
+ [0.50,1.00)               0.03216            0.00710            0.00086            0.01917            0.00917
+ [1.00,2.00)               0.08684            0.00477            0.00010            0.02419            0.00885

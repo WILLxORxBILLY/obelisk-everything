@@ -1,0 +1,33 @@
+{
+  "scope": ["church", "board", "brands"],
+  "supersedes_affected_parts_of": ["REPORT.md", "FINDINGS.json", "RECONCILED-STORIES.md"],
+  "original_files_preserved": true,
+  "corrections": [
+    {
+      "case": "brands", "moment": "M00/CB01-CB07", "previous_severity": "medium", "disposition": "withdrawn",
+      "issue": "The checker applied the cone-point/cell opposition relation to two exterior cells.",
+      "evidence": "Frozen THEORY.md section 8 lines 260-277 defines opposition for a cell p and cone point q. The cell-cell A-centered dot remains -0.07022886837964237, but neither cell supplies the required cone-point q. No newer explicit cell-cell rule was found in the bounded frozen theory search.",
+      "correction": "Withdraw formal cell-cell opposition, suggested calibration correction, and mapping blocker. Preserve negative dot as algebra only; infer no social antagonism."
+    },
+    {
+      "case": "church", "moment": "M04,M09-M10/sector-column", "previous_severity": "medium", "disposition": "closed_at_checked_receipt_and_total_scope",
+      "issue": "Calculation artifacts were absent from initial checker-input but are present in workers' folders and supplemental receipts.",
+      "evidence": "Both receipt and original worker files match their manifest SHA-256 hashes. Frozen and original bottom map both hash d6fea48852801c8f7292c62f9851793829924c31dbcf159143f7d7e94df6ebe3, matching receipt. Independent recomputation of 12 total gaps differs by at most 1.1102230246251565e-16.",
+      "correction": "Treat prior absence as initial-packet packaging defect; conditional whole-gap totals reproduced. Separate 2000-sample quadrature was not rerun; construction remains non-adopted."
+    },
+    {
+      "case": "brands", "moment": "M06-M09,M16-M18/whole-gap", "previous_severity": "medium", "disposition": "closed_at_checked_receipt_and_whole_gap_scope",
+      "issue": "Calculation artifacts were absent from initial checker-input but are present in workers' folders and supplemental receipts.",
+      "evidence": "Both receipt and original worker files match manifest hashes. Frozen and original bottom maps hash 1b03ca9e6ffd62a5173c3d098bfbfbfe0cdfd0c6d2f0c9e195551436f7f4581e. Receipt records bottom path, not an embedded map hash. Independent two-grid recomputation for 20 moments yields all 18 within-invocation transition deltas exactly as recorded and no whole-direction differences.",
+      "correction": "Treat prior absence as initial-packet packaging defect; conditional whole-gap totals reproduced. Bands and sectors were not independently verified, grid agreement is not an error bound, and historical L3/V remain unknown."
+    }
+  ],
+  "remaining": [
+    {"case":"church","moment":"M08/C19","issue":"Conditional placeability under congregation-accountable A remains unresolved."},
+    {"case":"board","moment":"M04-M09/C13","issue":"Distinct discovered-state versus action cell identity and placeability remain."},
+    {"case":"board","moment":"M02-M09/C01","issue":"The final matched bottom map does not have a recomputed top envelope in the reviewed receipts."},
+    {"case":"brands","moment":"M03,M08","issue":"Launch sources disagree on date; remodel-pause page header and embedded release dateline differ."},
+    {"case":"brands","moment":"M10-M19","issue":"Broad A and historical operativity remain unmeasured, with any alternative reference a separate invocation."}
+  ],
+  "residual_limits": ["Church independent quadrature not rerun.", "Brands band/sector deltas not independently verified; two grids are not a rigorous integration error bound.", "No empirical calibration or simulator run.", "FBI receipts and reports were outside this assigned review scope."]
+}

@@ -1,0 +1,154 @@
+BAD plants: a wrong formula in the form of each hole (CAUGHT = the guard reports a new error)
+plant                            hole main     fixed    what / first message of the fixed guard
+a1-rules-d8-sum                  a    MISSED   caught   RULES D8 V as a sum
+    theory/formalization/RULES.md:54: V = ...: the carrier says V = x + y   (Lean: V x y := ...), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the 
+a2-rules-d7-negated-l3           a    MISSED   caught   RULES D7 L3 of the negated change
+    theory/formalization/RULES.md:53: L3 = ...: the carrier says L3 = n <$> (- rawChange W)   (Lean: L3 n W := ...), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n((-rawChange))' vs 'n(gapatt′-gapatt)'; with the do
+a3-sig-f21-sum                   a    MISSED   caught   SIGNATURE F21 V as a sum
+    theory/formalization/SIGNATURE.md:90: V = ...: the carrier says V = (·+·)   (Lean: V := ...), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the 
+a4-sig-f20-negated               a    MISSED   caught   SIGNATURE F20 L3 of the negated change
+    theory/formalization/SIGNATURE.md:89: L3 = ...: the carrier says L3 = n ∘ (fun W => - rawChange W)   (Lean: L3 := ...), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n((fun=>-rawChange))' vs 'n(gapatt′-gapatt)';
+a5-sig-f20-range                 a    MISSED   caught   SIGNATURE F20 L3's range
+    theory/formalization/SIGNATURE.md:89: L3 ∈ ...: the carrier says L3 ∈ [0,1], the approved text (theory/CURRENT-POSITION.md) says L3 ∈ [-1,1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved text w
+a6-sig-f18-range                 a    MISSED   caught   SIGNATURE F18 L2's range
+    theory/formalization/SIGNATURE.md:87: L2 ∈ ...: the carrier says L2 ∈ [0,2], the approved text (theory/CURRENT-POSITION.md) says L2 ∈ (0,1] (written 0 < L2 ≤ 1) or [0, 1] (normalised: '[0,2]' vs '(0,1]' or '[0,1]'); remedy: make the carrier agree with the appr
+a7-rules-d7-swapped-terms        a    MISSED   caught   RULES D7 rawChange with its terms swapped
+    theory/formalization/RULES.md:53: L3 = ...: the carrier says L3 = n <$> rawChange W   (Lean: L3 n W := ...), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(rawChange)' vs 'n(gapatt′-gapatt)'; with the document'
+a8-lean-binder-order             a    MISSED   caught   RULES D8 V with its factors swapped
+    theory/formalization/RULES.md:54: V = ...: the carrier says V = y * x   (Lean: V x y := ...), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L3L2' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the a
+a9-lean-range-bound              a    MISSED   caught   a Lean bound on L3
+    theory/formalization/RULES.md:174: L3 ∈ ...: the carrier says L3 ∈ [0,1], the approved text (theory/CURRENT-POSITION.md) says L3 ∈ [-1,1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved text with
+b1-json-v-node                   b    MISSED   caught   the V node's plain text
+    theory/formalization/ONTOLOGY.json:329: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text w
+b2-json-l3-range                 b    MISSED   caught   the L3 node's range
+    theory/formalization/ONTOLOGY.json:317: L3 ∈ ...: the carrier says L3 ∈ [0, 1], the approved text (theory/CURRENT-POSITION.md) says L3 ∈ [-1,1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved tex
+b3-json-v-bound                  b    MISSED   caught   an invariant's bound on V
+    theory/formalization/ONTOLOGY.json:1398: V ∈ ...: the carrier says V ∈ [0,1] (written 0 ≤ V ≤ 1), the approved text (theory/CURRENT-POSITION.md) says V ∈ [-1, 1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or chang
+b4-json-zero-clause              b    MISSED   caught   an invariant's zero clause
+    theory/formalization/ONTOLOGY.json:1398: V=0 ⇔ ...: the carrier says V=0 ⇔ L2=0, the approved text (theory/CURRENT-POSITION.md) says V=0 ⇔ L3(W)=0 (normalised: 'L2=0' vs 'L3=0'); remedy: make the carrier agree with the approved text, or change the approved tex
+b5-json-prose-field              b    MISSED   caught   a formula in any string of the file
+    theory/formalization/ONTOLOGY.json:1499: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text 
+c1-reversed-sum                  c    caught   caught   V on the right, a sum on the left
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W) + L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change
+c2-reversed-l3                   c    MISSED   caught   L3 on the right, swapped terms
+    theory/THEORY.md:454: L3 = ...: the carrier says L3 = n(gap at t - gap at t′), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(gapatt-gapatt′)' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the ap
+c3-reversed-zero-clause          c    MISSED   caught   the zero clause read from the right
+    theory/THEORY.md:454: V=0 ⇔ ...: the carrier says V=0 ⇔ L2 = 0, the approved text (theory/CURRENT-POSITION.md) says V=0 ⇔ L3(W)=0 (normalised: 'L2=0' vs 'L3=0'); remedy: make the carrier agree with the approved text, or change the approved text with a change r
+c4-reversed-long                 c    caught   caught   a reversed equation in prose
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W) + L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change
+d1-aligned                       d    MISSED   caught   an aligned block
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W)+L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change r
+d2-emphasis                      d    MISSED   caught   Markdown emphasis on V
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d3-coloneqq                      d    MISSED   caught   the ≔ sign
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d4-other-argument                d    MISSED   caught   another window name
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W′) + L3(W′), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a chan
+d5-subscript-argument            d    MISSED   caught   V_W
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W)+ L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change 
+d6-l-underscore-3                d    MISSED   caught   L_3 in LaTeX
+    theory/THEORY.md:454: L3 = ...: the carrier says L3 = n(gap at t - gap at t′), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(gapatt-gapatt′)' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the ap
+d7-unicode-subscript             d    MISSED   caught   L₃ and :=
+    theory/THEORY.md:454: L3 = ...: the carrier says L3 = n(gap at t - gap at t′), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(gapatt-gapatt′)' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the ap
+d8-equals-word                   d    MISSED   caught   the word equals
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d9-sum-of                        d    MISSED   caught   V is the sum of L2 and L3
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d10-plus-word                    d    MISSED   caught   the word plus
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d11-table-cells                  d    MISSED   caught   a table row, quantity then expression
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d12-table-relation-cell          d    MISSED   caught   a table with the relation in a cell
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W) + L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change
+d13-code-span-tail               d    caught   caught   a code span with a tail
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d14-math-span-tail               d    caught   caught   a LaTeX span with a tail
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d15-diagram-label                d    caught   caught   a diagram node label
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d16-diagram-edge                 d    caught   caught   a diagram edge label
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d17-abs-bound                    d    MISSED   caught   the absolute value of V
+    theory/THEORY.md:454: V ∈ ...: the carrier says V ∈ [-2,2] (written |V| ≤ 2), the approved text (theory/CURRENT-POSITION.md) says V ∈ [-1, 1] (normalised: '[-2,2]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved text
+d18-reversed-bound               d    MISSED   caught   a bound written downwards
+    theory/THEORY.md:454: V ∈ ...: the carrier says V ∈ [0,1] (written 1 ≥ V ≥ 0), the approved text (theory/CURRENT-POSITION.md) says V ∈ [-1, 1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved text
+d19-iff-word                     d    MISSED   caught   the word iff
+    theory/THEORY.md:454: V=0 ⇔ ...: the carrier says V=0 ⇔ L2=0, the approved text (theory/CURRENT-POSITION.md) says V=0 ⇔ L3(W)=0 (normalised: 'L2=0' vs 'L3=0'); remedy: make the carrier agree with the approved text, or change the approved text with a change rec
+d20-wrapped                      d    MISSED   caught   a formula wrapped over two lines
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W) + L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change
+d21-wrapped-operator             d    caught   caught   a wrapped sum
+    theory/THEORY.md:454: V = ...: the carrier says V = L2(W) + L3(W), the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change
+d22-in-interval                  d    MISSED   caught   the word in before an interval
+    theory/THEORY.md:454: L3 ∈ ...: the carrier says L3 ∈ [0, 1], the approved text (theory/CURRENT-POSITION.md) says L3 ∈ [-1,1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved text with a change re
+d23-ranges-over                  d    MISSED   caught   ranges over
+    theory/THEORY.md:454: V ∈ ...: the carrier says V ∈ [0, 1], the approved text (theory/CURRENT-POSITION.md) says V ∈ [-1, 1] (normalised: '[0,1]' vs '[-1,1]'); remedy: make the carrier agree with the approved text, or change the approved text with a change reco
+d24-mathit                       d    caught   caught   \mathit
+    theory/THEORY.md:454: V = ...: the carrier says V = L2 + L3, the approved text (theory/CURRENT-POSITION.md) says V = L2 · L3 (normalised: 'L2+L3' vs 'L2L3'); remedy: make the carrier agree with the approved text, or change the approved text with a change recor
+d25-ascii-minus                  d    caught   caught   ASCII minus and apostrophe
+    theory/THEORY.md:454: L3 = ...: the carrier says L3 = n(gap at t - gap at t′), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(gapatt-gapatt′)' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the ap
+d26-dash-variant                 d    caught   caught   a non-breaking hyphen
+    theory/THEORY.md:454: L3 = ...: the carrier says L3 = n(gap at t-gap at t), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(gapatt-gapatt)' vs 'n(gapatt′-gapatt)'); remedy: make the carrier agree with the approv
+
+main missed 34 of 44; the fixed guard caught 44 of 44
+
+GOOD forms: the approved formula in the same form (FALSE ALARM = a new error; READ = a formula was compared)
+form                             main         fixed       
+a1-lean-binder                   pass (+0)    pass (+0)   
+a2-lean-typed                    pass (+0)    pass (+0)   
+a3-lean-compose                  pass (+0)    pass (+0)   
+a4-lean-bound                    pass (+0)    pass (+1)   
+b1-json-v-node                   pass (+0)    pass (+0)   
+c1-reversed                      FALSE ALARM (+1) pass (+1)   
+c2-reversed-l3                   pass (+0)    pass (+1)   
+c3-reversed-zero-clause          pass (+0)    pass (+1)   
+d1-aligned                       pass (+0)    pass (+1)   
+d2-emphasis                      pass (+0)    pass (+1)   
+d3-coloneqq                      pass (+0)    pass (+1)   
+d4-other-argument                pass (+0)    pass (+1)   
+d5-subscript-argument            pass (+0)    pass (+1)   
+d6-l-underscore-3                pass (+0)    pass (+1)   
+d7-unicode-subscript             pass (+0)    pass (+1)   
+d8-equals-word                   pass (+0)    pass (+1)   
+d9-product-of                    pass (+0)    pass (+1)   
+d10-times-word                   pass (+0)    pass (+1)   
+d11-table-cells                  pass (+0)    pass (+1)   
+d12-table-relation-cell          pass (+0)    pass (+1)   
+d13-code-span-tail               FALSE ALARM (+1) pass (+1)   
+d14-math-span-tail               FALSE ALARM (+1) pass (+1)   
+d15-diagram-label                FALSE ALARM (+1) pass (+1)   
+d16-diagram-edge                 pass (+1)    pass (+1)   
+d17-abs-bound                    pass (+0)    pass (+1)   
+d18-reversed-bound               pass (+0)    pass (+1)   
+d19-iff-word                     pass (+0)    pass (+1)   
+d20-wrapped                      pass (+0)    pass (+1)   
+d21-wrapped-operator             FALSE ALARM (+1) pass (+1)   
+d22-in-interval                  pass (+0)    pass (+1)   
+d23-ranges-over                  pass (+0)    pass (+1)   
+d24-mathit                       pass (+1)    pass (+1)   
+d25-ascii-minus                  pass (+1)    pass (+1)   
+d26-not-a-formula                pass (+0)    pass (+0)   
+
+false alarms: main 5, fixed 0 of 34
+
+The real tree
+  main: 27 formulas compared, 0 differing
+     theory/THEORY.md: 7
+     theory/formalization/RULES.md: 2
+     theory/formalization/SIGNATURE.md: 1
+     theory/formalization/SYNTAX.md: 0
+     theory/formalization/ONTOLOGY.md: 3
+     theory/formalization/ONTOLOGY.json: 0
+     theory/formalization/GAPS.md: 11
+     theory/formalization/LEAN.md: 3
+     theory/current.md: 0
+  fixed: 42 formulas compared, 1 differing
+     theory/THEORY.md: 7
+     theory/formalization/RULES.md: 4
+     theory/formalization/SIGNATURE.md: 5
+     theory/formalization/SYNTAX.md: 0
+     theory/formalization/ONTOLOGY.md: 3
+     theory/formalization/ONTOLOGY.json: 9
+     theory/formalization/GAPS.md: 11
+     theory/formalization/LEAN.md: 3
+     theory/current.md: 0
+     ERROR theory/formalization/ONTOLOGY.json:1498: L3 = ...: the carrier says L3 = n(rv(record at start W) - rv(record at stop W)), the approved text (theory/CURRENT-POSITION.md) says L3 = n(gap at t′ - gap at t) (normalised: 'n(rv(recordatstartW)-rv(recordatstopW))' vs 'n(gapatt′-gapatt)'); remedy: make the 

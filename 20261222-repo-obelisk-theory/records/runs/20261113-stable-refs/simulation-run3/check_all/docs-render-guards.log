@@ -1,0 +1,135 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Users/will/.nvm/versions/node/v22.23.4/bin/node", "--test", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_proof_status_correction.mjs", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_research.mjs", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts/test_state_clarifications.mjs"]
+environment additions: {}
+TAP version 13
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 1 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 56.29375
+  type: 'test'
+  ...
+# Subtest: proof-status successor is accepted without permitting adoption or reversion
+ok 2 - proof-status successor is accepted without permitting adoption or reversion
+  ---
+  duration_ms: 56.369
+  type: 'test'
+  ...
+# Subtest: CLI checks the real reading set and reports its counts
+ok 3 - CLI checks the real reading set and reports its counts
+  ---
+  duration_ms: 1559.390291
+  type: 'test'
+  ...
+# Subtest: the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+ok 4 - the checked set is exactly its definition; link targets do not expand it (tracker \#41)
+  ---
+  duration_ms: 1564.0965
+  type: 'test'
+  ...
+# Subtest: an approved THEORY.md edit needs no refresh block; what the checker requires still fails (tracker \#214)
+ok 5 - an approved THEORY.md edit needs no refresh block; what the checker requires still fails (tracker \#214)
+  ---
+  duration_ms: 35.329667
+  type: 'test'
+  ...
+# Subtest: the contracts keep no hand-kept count or hash of a set that grows (tracker \#214)
+ok 6 - the contracts keep no hand-kept count or hash of a set that grows (tracker \#214)
+  ---
+  duration_ms: 0.43175
+  type: 'test'
+  ...
+# Subtest: scope paths stay inside this repository (tracker \#41)
+ok 7 - scope paths stay inside this repository (tracker \#41)
+  ---
+  duration_ms: 0.299625
+  type: 'test'
+  ...
+# Subtest: a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+ok 8 - a declared run-folder copy resolves its links against its declared folder, and only there (tracker \#149)
+  ---
+  duration_ms: 2.374
+  type: 'test'
+  ...
+# Subtest: the real linkBases entries resolve (tracker \#149; no count or pin since \#214)
+ok 9 - the real linkBases entries resolve (tracker \#149; no count or pin since \#214)
+  ---
+  duration_ms: 28.034208
+  type: 'test'
+  ...
+# Subtest: links check rendered targets, headings, escapes, and duplicates
+ok 10 - links check rendered targets, headings, escapes, and duplicates
+  ---
+  duration_ms: 3.169583
+  type: 'test'
+  ...
+# Subtest: listed repository targets are not additional checked documents
+ok 11 - listed repository targets are not additional checked documents
+  ---
+  duration_ms: 0.607375
+  type: 'test'
+  ...
+# Subtest: a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+ok 12 - a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker \#41)
+  ---
+  duration_ms: 0.348041
+  type: 'test'
+  ...
+# Subtest: external directories require listed children and validate README fragments
+ok 13 - external directories require listed children and validate README fragments
+  ---
+  duration_ms: 0.33725
+  type: 'test'
+  ...
+# Subtest: no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+ok 14 - no relocation table in this repository: sealed links must resolve directly (tracker \#41)
+  ---
+  duration_ms: 0.305792
+  type: 'test'
+  ...
+# Subtest: coverage rejects omissions, source changes, and core-theory changes
+ok 15 - coverage rejects omissions, source changes, and core-theory changes
+  ---
+  duration_ms: 59.820375
+  type: 'test'
+  ...
+# Subtest: public-reading privacy rejects identifiers and process suffixes
+ok 16 - public-reading privacy rejects identifiers and process suffixes
+  ---
+  duration_ms: 0.238959
+  type: 'test'
+  ...
+# Subtest: unpaired dollar prices render as text without accepting broken math
+ok 17 - unpaired dollar prices render as text without accepting broken math
+  ---
+  duration_ms: 0.609375
+  type: 'test'
+  ...
+# Subtest: math delimiters fail closed, but code and escaped dollars are not math
+ok 18 - math delimiters fail closed, but code and escaped dollars are not math
+  ---
+  duration_ms: 0.180958
+  type: 'test'
+  ...
+# Subtest: render inline and display math; reject an invalid command
+ok 19 - render inline and display math; reject an invalid command
+  ---
+  duration_ms: 0.207833
+  type: 'test'
+  ...
+# Subtest: approved state clarification is accepted but its removal is rejected
+ok 20 - approved state clarification is accepted but its removal is rejected
+  ---
+  duration_ms: 71.293625
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3385.07
+
+status: pass; exit_code: 0; reason: completed

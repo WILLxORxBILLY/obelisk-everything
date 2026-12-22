@@ -1,0 +1,37 @@
+E2. even split, 12 cells: cells wiped (intensity 10^4, held 600) then released
+   gain   one-patch gam   margin    fewest wiped cells that bring the cone down   (as a share of the surface)
+      6       3.0        0.2500        3                                  0.25
+      7       3.5        0.8125        7                                  0.58
+      8       4.0        1.5000       10                                  0.83
+     10       5.0        3.2500       12                                  1.00
+     14       7.0        8.2500       12                                  1.00
+     20      10.0       19.5000       12                                  1.00
+   (with all 12 wiped and gain 20: all dark)
+
+E3. uneven split p = 0.7, gain 6, 12 cells; cell 0 receives least, cell 11 most
+   (a) s cells wiped then released            low-arrival end (cells 0..s-1)        high-arrival end (cells 12-s..11)
+       s = 1:                              back                                  back
+       s = 2:                              back                                  back
+       s = 3:                              back                                  all dark
+       s = 4:                              back                                  all dark
+       s = 5:                              back                                  all dark
+       s = 6:                              back                                  all dark
+   (b) s cells attacked at intensity a for 200, then released; "back" means the whole cone returns
+       a = 0.6, s = 2:   low-arrival end: back                               high-arrival end: back
+       a = 0.6, s = 4:   low-arrival end: back                               high-arrival end: back
+       a = 0.6, s = 6:   low-arrival end: back                               high-arrival end: back
+       a = 1.0, s = 2:   low-arrival end: back                               high-arrival end: back
+       a = 1.0, s = 4:   low-arrival end: back                               high-arrival end: back
+       a = 1.0, s = 6:   low-arrival end: back                               high-arrival end: all dark
+       a = 2.0, s = 2:   low-arrival end: back                               high-arrival end: back
+       a = 2.0, s = 4:   low-arrival end: back                               high-arrival end: all dark
+       a = 2.0, s = 6:   low-arrival end: back                               high-arrival end: all dark
+       a = 5.0, s = 2:   low-arrival end: back                               high-arrival end: back
+       a = 5.0, s = 4:   low-arrival end: back                               high-arrival end: all dark
+       a = 5.0, s = 6:   low-arrival end: back                               high-arrival end: all dark
+   (c) the same total intensity 6 spread over s cells for 200: where does it do lasting damage?
+       s =  2 (a = 3.00 each):   low-arrival end: back                               high-arrival end: back
+       s =  3 (a = 2.00 each):   low-arrival end: back                               high-arrival end: all dark
+       s =  4 (a = 1.50 each):   low-arrival end: back                               high-arrival end: all dark
+       s =  6 (a = 1.00 each):   low-arrival end: back                               high-arrival end: all dark
+       s = 12 (a = 0.50 each):   low-arrival end: back                               high-arrival end: back

@@ -1,0 +1,14 @@
+uniform   : inv(G) off-tridiagonal size 1.1e-14, max super-diagonal -2.44e-02; random rho profiles tested 1443, nodal-count (0,1,2) violations 0
+area      : inv(G) off-tridiagonal size 1.1e-14, max super-diagonal -2.44e-02; random rho profiles tested 1449, nodal-count (0,1,2) violations 0
+atten     : inv(G) off-tridiagonal size 5.4e-15, max super-diagonal -5.73e-02; random rho profiles tested 1441, nodal-count (0,1,2) violations 0
+ringplace : inv(G) off-tridiagonal size 2.1e-14, max super-diagonal -2.50e-02; random rho profiles tested 1436, nodal-count (0,1,2) violations 0
+footprint : inv(G) off-tridiagonal size 4.0e-02, max super-diagonal -1.10e-04; random rho profiles tested 1451, nodal-count (0,1,2) violations 7; first: nodes=(0, 2, 1) ratios=[1.    0.488 0.338] rho(every 4th bin)=[0.8  0.   0.98 0.   0.   0.   0.   0.   0.26 0.26]
+area weighting with rho=t: first-pattern centre = 0.5000
+uniform rho=t:0.521  rho=1-t:0.521  step 0.2/1:0.659  band 0.4-0.6 zero:0.643  zero below 0.3:0.872
+   gap by band width: 0.1:0.694  0.5:0.404  0.9:0.086
+area rho=t:0.418  rho=1-t:0.614  step 0.2/1:0.475  band 0.4-0.6 zero:0.685  zero below 0.3:0.751
+   gap by band width: 0.1:0.753  0.5:0.806  0.9:0.879
+atten rho=t:0.543  rho=1-t:0.543  step 0.2/1:0.727  band 0.4-0.6 zero:0.647  zero below 0.3:0.916
+   gap by band width: 0.1:0.421  0.5:0.103  0.9:0.008
+footprint rho=t:0.570  rho=1-t:0.570  step 0.2/1:0.785  band 0.4-0.6 zero:0.726  zero below 0.3:0.933
+   gap by band width: 0.1:0.287  0.5:0.057  0.9:0.002

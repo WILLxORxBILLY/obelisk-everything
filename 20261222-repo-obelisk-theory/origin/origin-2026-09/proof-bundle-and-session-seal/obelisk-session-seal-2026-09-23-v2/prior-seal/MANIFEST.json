@@ -1,0 +1,816 @@
+{
+  "title": "Obelisk session seal — activation, effort, full3D shape and audit continuation",
+  "version": 1,
+  "sealed_at": "2026-09-23T14:59:17.812219+00:00",
+  "source_session": "20260921_131342_013a66d7",
+  "cutoff_message": "1552330536163217409",
+  "baseline": "12e1cf1ef69c6425c73822f74916d4f636f1ec9a",
+  "hash_algorithm": "SHA-256",
+  "excluded": [
+    "MANIFEST.json",
+    "VERIFY-RESULT.json"
+  ],
+  "exclusion_reason": "Manifest cannot include its own hash; verification receipt is written after manifest verification. Both are included in the archive and covered by its external SHA-256.",
+  "files": [
+    {
+      "path": "BUILD-NOTE.md",
+      "bytes": 649,
+      "sha256": "07c9b84c63ba44161d67d596fe283f8ee8ab39f56a28d491db30182412d51108"
+    },
+    {
+      "path": "COPY-MAP.json",
+      "bytes": 60539,
+      "sha256": "c538ae2d552ae9d78d35ff12376c3828ab3cbb6423565c7334353043ad12fe56"
+    },
+    {
+      "path": "DETERMINED-AND-OPEN.md",
+      "bytes": 12753,
+      "sha256": "74f8b0ca0f3cedcf332e60edde050ccfc7fe247d130076b6d4cb2c02b92e0da6"
+    },
+    {
+      "path": "DIAGNOSTIC-REPLAY.json",
+      "bytes": 222,
+      "sha256": "62bc1bcc39de1d73875668804c2b966fa111c87005b19f6ad94be1ffdcad8c95"
+    },
+    {
+      "path": "ENTRYPOINT.md",
+      "bytes": 1382,
+      "sha256": "50293eccd5b196b99858c1d2a84cba894f10c51553b58d3a7031bf280c58ab85"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 11686,
+      "sha256": "9ca84efa0ea09a1d4547e16a9c1acead9180eb951f9c264bbeb4dfceea213890"
+    },
+    {
+      "path": "LIVE-CHECKPOINT.json",
+      "bytes": 1194,
+      "sha256": "b292a6a818273be3a805f958de291e58c73fa369e36b5ae32c1e60d27104a77f"
+    },
+    {
+      "path": "NEXT-SESSION.txt",
+      "bytes": 803,
+      "sha256": "412e61b3bed793a0e0fd0dfaebee1a0ada66ffd61750b58a99b86347905acf42"
+    },
+    {
+      "path": "REDACTIONS.json",
+      "bytes": 191,
+      "sha256": "b10ba64c102e8c60b5f3484539993e83c033f5db73d091a50de5345e4b7a0732"
+    },
+    {
+      "path": "SOURCE-BOUNDARY.json",
+      "bytes": 1593,
+      "sha256": "9415a5638eb491d668a21285239c8c9d2fa01fb070b6100079cfaaaa78c954b0"
+    },
+    {
+      "path": "audit/DIALOGUE.md",
+      "bytes": 40771,
+      "sha256": "e5c066e0e8be18a02aaa7593c238d8175dec4ecf804fa29ee49f40239a65019a"
+    },
+    {
+      "path": "audit/REVIEW-ADJUDICATION.md",
+      "bytes": 5738,
+      "sha256": "2c644dde7f245aba6b37002049e32d3e8f40374b2f88d0da208dffb2d920aa54"
+    },
+    {
+      "path": "audit/SOURCE-COVERAGE.md",
+      "bytes": 8699,
+      "sha256": "2a1741296c2fabb3b3b729bd081ac4fc7e2045b1f2b9d933f31eeea7897d5c6f"
+    },
+    {
+      "path": "audit/UPDATE-ASSESSMENT.md",
+      "bytes": 27212,
+      "sha256": "ba8ae3fcc0b690a89dc2d92cffc3c65f4e003040394210204681e5e2e705d1f3"
+    },
+    {
+      "path": "audit/coverage.py",
+      "bytes": 9475,
+      "sha256": "ef712c83fdd68d21c932d29cc5567da6e001d5b2f3aea8ebcb66f3fbdef811b1"
+    },
+    {
+      "path": "audit/cross-review/findings.json",
+      "bytes": 20081,
+      "sha256": "4289043948830fbbe1a7393476f7dce8731e4d551d62b497ced7e82320f4f725"
+    },
+    {
+      "path": "audit/cross-review/report.md",
+      "bytes": 24250,
+      "sha256": "ce7e35adda3a5942eeb0ef05459cc54cb391fe2840ab7d3d58747154600bbd24"
+    },
+    {
+      "path": "audit/dialogue.json",
+      "bytes": 45361,
+      "sha256": "50786dc656b1201bf82c1b0a979ba7d1bc752138ddca2fde8e0c5e31ec0d4f72"
+    },
+    {
+      "path": "audit/final-verification.json",
+      "bytes": 644,
+      "sha256": "fb0c230ca007a3f3cb4dead40996f80edf060a0a61ea97e369cb5fd2385b551b"
+    },
+    {
+      "path": "audit/final-verify.py",
+      "bytes": 5522,
+      "sha256": "b7d5427ed9ed44ac02789c5c858e8daf2877cf8aade0349167d1267296784f42"
+    },
+    {
+      "path": "audit/math-diagnostics-parent-replay.json",
+      "bytes": 1467,
+      "sha256": "99e503c691f76157760dd4d07631dabc2e960dd1070eaa33c30583f8d5dda9fa"
+    },
+    {
+      "path": "audit/math-review/diagnostics.json",
+      "bytes": 1467,
+      "sha256": "99e503c691f76157760dd4d07631dabc2e960dd1070eaa33c30583f8d5dda9fa"
+    },
+    {
+      "path": "audit/math-review/diagnostics.py",
+      "bytes": 3535,
+      "sha256": "121a24cc0cf156b78cc78b35d19a47025e70a8cb4a274a29d6491028a1c5813d"
+    },
+    {
+      "path": "audit/math-review/findings.json",
+      "bytes": 16658,
+      "sha256": "3fe0a9b7ded4d96e9c245a4d24c313138810f8f4f236a8094adf98269a485bf4"
+    },
+    {
+      "path": "audit/math-review/report.md",
+      "bytes": 24764,
+      "sha256": "c8892dae79d33bbe28858713dc181c836f971fd78f32c5b0cc58fa443183385c"
+    },
+    {
+      "path": "audit/parent-diagnostics.json",
+      "bytes": 6533,
+      "sha256": "fb546d6d2344520effe1af8442063321c35f5b9ec9ee73feb907e2d32f76e7b2"
+    },
+    {
+      "path": "audit/parent-diagnostics.py",
+      "bytes": 7299,
+      "sha256": "538c48e4caa6d3b6153b2c914232ed0b21fac4c25565793a28e64503c0317944"
+    },
+    {
+      "path": "audit/recover.py",
+      "bytes": 4158,
+      "sha256": "dbdec155bd47373ab491f5f9060189d79ffb9e976cea3819f42d2386d29d5b66"
+    },
+    {
+      "path": "audit/review-dispositions.json",
+      "bytes": 12758,
+      "sha256": "830ca16fa503415e4823181ab1041d3b3b79a1c7f3dc6e03e54285990b02489c"
+    },
+    {
+      "path": "audit/source-baseline.json",
+      "bytes": 23505,
+      "sha256": "93a33bdb3ab20575f43bd58d96d25caa6ed6ae106e7d58960179450e12c7ac5c"
+    },
+    {
+      "path": "audit/source-coverage.json",
+      "bytes": 11947,
+      "sha256": "5eaed0b3dffdb6be19bd2c7658afec5837d6dd8bc74838e11294d1ee1e9033dc"
+    },
+    {
+      "path": "audit/source-review/findings.json",
+      "bytes": 21328,
+      "sha256": "596b63784617c654837424ada5591077f19c2c0b955f99843e6629eb90794cae"
+    },
+    {
+      "path": "audit/source-review/report.md",
+      "bytes": 23874,
+      "sha256": "b3522cb34d40693103ea6eaf5f00872a9e8f2b20861e69699102d13e21e74900"
+    },
+    {
+      "path": "audit/visible-source-rows.jsonl",
+      "bytes": 108128,
+      "sha256": "07e0ccc7ef672edfc23d626393f1d4f42f33e3ad89b677991018af6a2d24e657"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/CONJECTURE.md",
+      "bytes": 27241,
+      "sha256": "6989a8c71734b61a1453f36c67860f15f085dc089ffb5ca81022911cf4d8647f"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/DELIVERY.md",
+      "bytes": 10814,
+      "sha256": "5f9c6aa153614a329b41b224b5a10fd49e14fc8056c2613f36a4d71801ec3701"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/MANUSCRIPT.md",
+      "bytes": 31217,
+      "sha256": "d3d6f0734bc485ed43fafd4cb0b0fc0d6f8974439bc0526be0a7e29a0be52ddf"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/MODEL.md",
+      "bytes": 77828,
+      "sha256": "c4a3cce56f849e187c2c7b79d4069fc84604f269721aa89256d59979ecbce257"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/PROOF.md",
+      "bytes": 40185,
+      "sha256": "852527a7f57c4c98f90b902d75460a648467b45bf941a7b99d298d4a2601ebaa"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/README.md",
+      "bytes": 8252,
+      "sha256": "e18f614989593236cef7d2574b129c2d26c717c1420273a1cc3e06e202f2d210"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/REVISION_LEDGER.md",
+      "bytes": 128075,
+      "sha256": "c6e01e6d3adcca4672b938168c218c690c7f87c757b477ef8928c4d34e863076"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/SOURCE_CONTRACT.md",
+      "bytes": 65514,
+      "sha256": "0db982fb85e92666abc30ecab1cf31a72fcdb72de1f18090b79bcc4c9e0afa14"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/check_incorporation.py",
+      "bytes": 13125,
+      "sha256": "27f5a8a0661c92467d2548274fa8fb9d479a997b4ba101b72a00fdd539c8e8d2"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/check_render_math.py",
+      "bytes": 19855,
+      "sha256": "fb324aaaaae48914fcea1771b24bb12ba6b2f316f30120b1f3e42e114fa4064b"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/claims.json",
+      "bytes": 9802,
+      "sha256": "8cffd18c390c0b29283bac8df0c04f65d13bd5f2715c8193f1af7d5b86be322e"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/core-workstream-telemetry.json",
+      "bytes": 1005,
+      "sha256": "bbcca337a4a81b2647e49264946da5d34094268826022325ec5fa89fe6e8a541"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/coupling-workstream-telemetry.json",
+      "bytes": 1472,
+      "sha256": "88574816aa8ee920e0860cfa0fe80e9b15877fc1bab346dffe5eb9ac11e2b4f8"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/coupling.py",
+      "bytes": 8391,
+      "sha256": "a7e31030ccdb076c484ea746687b61750bf60fe16f49a658666209cca15ddd33"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/delivery.json",
+      "bytes": 207620,
+      "sha256": "34915edb015eeb5bee624cea72fcadea6e8f7862d58feb89080b757299fd8f19"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/dependencies.json",
+      "bytes": 666,
+      "sha256": "5636593876711a945eafb78d6e0ef466a366ba572dd7ff222bd5388e62f59b7c"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/finite-math-execution.json",
+      "bytes": 33771,
+      "sha256": "2f7b5ec10057bb5d73398fcd161af9533f3885a3439adea63274f491672eeb3a"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/finite-source-execution.json",
+      "bytes": 2688,
+      "sha256": "316e8669899962923c959efa6797c8660a17d07e476e2db939db41c4cfd49247"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/finite-stage-render-diagnostic.json",
+      "bytes": 2481,
+      "sha256": "5a143329ae4e72d1d1a7c9f4836f3d3da396c5c0db2d4f66b9b1d25dee9c647e"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/founder-clarification-readback.json",
+      "bytes": 2532,
+      "sha256": "304026af9c69ae89e1d88c3c24078f2b21962d1e020e2303f2440fea3c786fa4"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/general-workstream.json",
+      "bytes": 2293,
+      "sha256": "22aa017c6526f86a6ec6abf61bc5d0a0c986b4d21529fa787914a71c61c18cba"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/general_cases.py",
+      "bytes": 3310,
+      "sha256": "384dd14b2a7b44615817bdfd05c4a837c62618634bfbdeb962780bb5ced2e676"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/h34516-math-execution.json",
+      "bytes": 61080,
+      "sha256": "890b30914e1ec331d83cd4bbe6169b84166dc5c81c18de5894609d1be741fadc"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/h34516-source-execution.json",
+      "bytes": 3562,
+      "sha256": "3ab124335d28eaa026efd007bb69c070fcc73a0a195ba150fce09fc0578a90e2"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/height_cases.py",
+      "bytes": 12513,
+      "sha256": "bf5afa5dc4ce6ba78f7a10ef6714c2d3282c526376150fc6b2930744b8dfba14"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/joined-workstream-telemetry.json",
+      "bytes": 997,
+      "sha256": "fdc0eae0430204ecfb0cfc182404f812ddf50296ad3ef28d5178fb1473807048"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/joined.py",
+      "bytes": 4096,
+      "sha256": "cf44ae4891a6c59be94c3fdde23698b82be6a43bbe7a17e608328aed471aae5a"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/local-quality.json",
+      "bytes": 1008,
+      "sha256": "11b6fbeda0543b3f54d935c0cb90e09cf90c0cc127bda9a7e2d68dd80ce7d67a"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/manuscript-primary-readback.json",
+      "bytes": 337,
+      "sha256": "59c09f44550a27c6b21ef3d6d6fe03b48145ae8725ee9a2aa194437a6e39812e"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/manuscript-source-execution.json",
+      "bytes": 7155,
+      "sha256": "34a3a30f4d4a619eb86a55c0796c18b9933f582829dbce281ec6b1fadc82325d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/math-review-execution.json",
+      "bytes": 58742,
+      "sha256": "0f756814c55eb5f5605ce6db42f6c728e3ced0128ff42ee574aa393911e4c7ed"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/measure_packet.py",
+      "bytes": 4271,
+      "sha256": "be6433b6dbbc0087cb7529f3a30e6e3e6f50920e98b3187024227e4b0b8d8ef4"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/model.py",
+      "bytes": 4433,
+      "sha256": "40c91060844ed7262d7c46e76b0da2d40de95a34bdc2274a438e2ac2fa9ff90f"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/oa04-math-execution.json",
+      "bytes": 52264,
+      "sha256": "73c30c2beddcc6e5dcf8a5e8d57d7ec43e8e183e8a6b43e98d453b524fd6d07d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/oa42604-source-execution.json",
+      "bytes": 9171,
+      "sha256": "aafa27316faec94d5a3818f95f1ccdefe4a3fb34826afe2036a6300cf4197c95"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/original-target-baseline.json",
+      "bytes": 4119,
+      "sha256": "3cb1606923a0ed15e5ae3c01fd16e72348833b0919627eba0b18f5b790781ffa"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/original-target-math-execution.json",
+      "bytes": 16407,
+      "sha256": "b21d22208cb21005d913c1b770b0803dc12617cb6b1b580ff24db620a73acfb8"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/original-target-source-execution.json",
+      "bytes": 9535,
+      "sha256": "c0dbfd2738f8587a0d215fef686b2bf2454ec6a0fca70f0f69636782107bb693"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/packet-baseline.json",
+      "bytes": 17140,
+      "sha256": "b2ff79c067cdeb7c5d8f95b13a25603ef65f2f6bb7b673c7028392594bb070c3"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/packet-parser-regression.json",
+      "bytes": 806,
+      "sha256": "27ee5e7eb7337888ab82e46bcc94c005f113be4e27d696d5b65d723ee0c9324f"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/packet-workstream-telemetry.json",
+      "bytes": 611,
+      "sha256": "576de384535540ebf7bb5a52101b17198838d74fee27092cfe0ddca5ebe6ad3e"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/reconciled-parent-primary-readback.json",
+      "bytes": 791,
+      "sha256": "7727d4679f81d6c869d35d373f092f76c3ce167919f5b5ad32a13ad35a196528"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/reconciliation-final-readback.json",
+      "bytes": 47264,
+      "sha256": "f80c9397be3dca4bb7c4d30f0c0bcca31c88bb79fe2f188e16bfc76796efc12a"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/reconciliation-readback.json",
+      "bytes": 47264,
+      "sha256": "b42098c1d114939c7e5cc99117aa8140d0a5612dca405d23a1a2cdfc1bfb7b12"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/reference_cases.py",
+      "bytes": 3369,
+      "sha256": "b517c6f5a2061db4a857af89895c498ca225b45822db6ae73c899549e1ba21c3"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-apex-desktop.png",
+      "bytes": 298147,
+      "sha256": "b5bb34aa44d4b2e34b852b7a7b04e92763e1ce4b2ccde6e3f27d32d22a4f2613"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-apex-mobile.png",
+      "bytes": 118282,
+      "sha256": "ca0f0ca431bd08baed906daa4b9fce887e6a434cc6460b797c49b463e3124c73"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-axiom-allowance-proof.png",
+      "bytes": 270038,
+      "sha256": "7ffc76c41e847a61a077d409dc89cafb267791dd15a299d48dfd27c15720fb74"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-calibration-desktop.png",
+      "bytes": 297176,
+      "sha256": "e7adb12455360ca69593f704b4ff55b5037a49d66fb82f72211d448770238276"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-calibration-mobile.png",
+      "bytes": 117380,
+      "sha256": "09901658fca814f2ecaad47a0f8a817241270c2aa5833e851a30bbc5b5039d95"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-direction-desktop.png",
+      "bytes": 294774,
+      "sha256": "ae50c67b5d71866cff91d4ac4fedca3fd606b1ac2e078731b07b7809ad33e666"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-direction-mobile.png",
+      "bytes": 134415,
+      "sha256": "f3f8aed1f8eaa941aa318234819e9420e6aca9fc6e3cfabb8f27c7cf93f77635"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-energy-desktop.png",
+      "bytes": 340360,
+      "sha256": "1f6a930df930b927abd6944fd108d3941ea05ff7506e459ba1f3cfe19f02e5dc"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-energy-mobile.png",
+      "bytes": 126816,
+      "sha256": "d1f6be1394e20cd48cad4ff7362d4d0c49ae54cba7dedcfc0e922c80b202e546"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-energy-proof-desktop.png",
+      "bytes": 347642,
+      "sha256": "84a9ab323d198562ce65d2e285edf18b2812ba7d9540ff762f4d74760e7d70c8"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-energy-proof-mobile.png",
+      "bytes": 133257,
+      "sha256": "18f69c2af12431ee43c8d7177d20d6a1ede57013f7c7fbfee65001bc76eae754"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-finite-stage.png",
+      "bytes": 275080,
+      "sha256": "e3cd13b378834729734eee962c2a210695aca4f1ac13a558f11301ba402a4249"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-general-proof.png",
+      "bytes": 260000,
+      "sha256": "7dafae1a37718c04db2047b32ed4c0ee0d07103e87d6ac7dd6257e9982e582f3"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-grounding-desktop.png",
+      "bytes": 305702,
+      "sha256": "d1711ebe3f496118aeea1e329ea7b889548fa5816e7f247c5df1681800ea09d1"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-grounding-mobile.png",
+      "bytes": 112387,
+      "sha256": "bcbc8d6b7ce89ff7dd395f4563f0b340782546ff530788176a8d10891f79a130"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-inspection.json",
+      "bytes": 19280,
+      "sha256": "ee94069bd27dc898b859c03ca4fb0af988670a99e01a458c305b4da4546be709"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-math-baseline.json",
+      "bytes": 8347,
+      "sha256": "f161ce419ba77b7dcfff6e0a70d544bd7bede76c9ffa56131b0ba832a97ca371"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-math-regression.json",
+      "bytes": 8085,
+      "sha256": "11bff6b348a052dcbcd6d224fb91b5cc092a47dd72d43156975c732a78376add"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-mobile.png",
+      "bytes": 64942,
+      "sha256": "73517d723cab5916bb26d5cdc21f6e2b9ea0a8de8d3412867876c55e5b7ae9b7"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-notation-diagnostic.png",
+      "bytes": 118836,
+      "sha256": "bdbdecf984d244c5e8a0a504044d6c07dfe6658142c759185301ea52b7b9e300"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-opening.png",
+      "bytes": 215544,
+      "sha256": "0fb1ff84e215dc009298af8c2ac7dfe0e4b06891010df528b6731a6a0159fdac"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-surface-desktop.png",
+      "bytes": 297784,
+      "sha256": "a26d90bcf9ac04ad48848c94554968e1be7a0964161b0b51adad73bce6aed2df"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-surface-mobile.png",
+      "bytes": 126083,
+      "sha256": "8ca1e79ad2e98c0fc09b51cf93c938a4fcea1d6f7ccba9580c3718882ded5cdd"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-t6-desktop-proof.png",
+      "bytes": 299529,
+      "sha256": "76cffabef5a75a87d0733660326925f793cb95512e0314b36e42b43912112ba0"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-t6-desktop-statement.png",
+      "bytes": 291137,
+      "sha256": "29209a758711964091dc0f769764364ec768455b1ea4f8c523c5ba6a0207f113"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-t6-mobile-proof.png",
+      "bytes": 124819,
+      "sha256": "8ab12a7d4de38e6b55ec9b2f7bcf04815d86a570040d1c4f504c36334fc29876"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-t6-mobile-statement.png",
+      "bytes": 118171,
+      "sha256": "aaad280efc07aa58b19ea5ebd9d0f106c4409702a4abb025572b5a7381b2e174"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-temporal-proof.png",
+      "bytes": 309088,
+      "sha256": "600d315cf96baa7b3545ce6700911dd3ecf93bf9cb9a82cc0c32e6cf5b44724a"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render-work-proof.png",
+      "bytes": 298966,
+      "sha256": "f3cac5144a70fad79f9011f8f1a97a86f5439c48acb337a881e02bd862ef8557"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+      "bytes": 16841,
+      "sha256": "01c3dba27f7695f2b458eb2ae42df905bde441b35b3f4eee6aeac2010177f31d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/reproduce.py",
+      "bytes": 9873,
+      "sha256": "affe0446d9abf2d759f2ed6157a97fad0f578bb695ba380ba63a23d50ecde13d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-execution.json",
+      "bytes": 19152,
+      "sha256": "72530ffa60102e972afe35ae94570bd6b422a50366ea61a0ab7651a61f0b52e5"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-math-diagnostics.json",
+      "bytes": 255,
+      "sha256": "3e8630c75ce4bbd3ce4cb19038892fca7263bf7209fcb46550da9367dd127e06"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-math-execution.json",
+      "bytes": 14353,
+      "sha256": "be6c1b249fabd4e87f8311cbee3f8f6dbb513ebe1ee70c3b391088f6c5e0aeb5"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-math-telemetry.json",
+      "bytes": 577,
+      "sha256": "e2949cdf3283c953e034c0f48b8c2c136b0bfe52d91b721d75f914b641bb9776"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-readback.json",
+      "bytes": 9118,
+      "sha256": "cb357f79035aa3dfb2638625d5b105413ce26ec54bc7f879a2b5754e2f5905c1"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-source-continuity.json",
+      "bytes": 1665,
+      "sha256": "e407430cd6c51fcb6b3152ee832e02b792ed473a7f4f1cc35a37fd6bc0e707e8"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-source-edition-execution.json",
+      "bytes": 1490,
+      "sha256": "77185af09a8852a3533228d5a646869e6b1e390f30dd47035bf14093b5ee2891"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-source-render-execution.json",
+      "bytes": 7973,
+      "sha256": "5488b0051e134c9efa01f01044052a6ea133bbe73debb897125097235ce2c289"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/rolling-source-telemetry.json",
+      "bytes": 350,
+      "sha256": "91ab428b6513bf8a8119caf1f682717941bb988303679f45cb5ec76869f829cf"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/sealed_cases.py",
+      "bytes": 9997,
+      "sha256": "6f76bcb51485223f436e0ddbcf79503cf1da75961b2b56db6b17e6df7d05f91e"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/spec.json",
+      "bytes": 6083,
+      "sha256": "d09419f21d04be0f67a5b152099d10bd5e81b7c50c4b7398f835ef4588e88df4"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/surface-workstream.json",
+      "bytes": 2119,
+      "sha256": "bdb591b836873f3aea6759cf45abaf1b80f36894b1ef20dcb4721cbc4618a9bf"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/surface_cases.py",
+      "bytes": 5084,
+      "sha256": "4de7d57e58a80e2cdc73016d5c875a1799be7bb6afe252943c2f7c5d2c2729b7"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/t6-capture-diagnostic.json",
+      "bytes": 9161,
+      "sha256": "ac50e20ca7a914b5f2f9afa9ccdbb40b74b4ac8911f470edd3411717875fcf67"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/temporal-workstream.json",
+      "bytes": 7558,
+      "sha256": "f49bf24a1dbab2c6e6dea299a307db6d418fb1a59bff7a97da3d8aec1fee7652"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py",
+      "bytes": 6852,
+      "sha256": "74baa8adb071f0e63e2faa10afccb706cf682d7f5c2e17d613b8621357f18a4d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/test_model.py",
+      "bytes": 8215,
+      "sha256": "5f37b9ef55551231befa472ca37f84a770947b8b1f916dd4e7b305d36acf1ce8"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-execution.json",
+      "bytes": 10120,
+      "sha256": "3954f9a6e0b0a72bcb78fc82751f6368c2693db39f41e34718c1c77fb7645f48"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-math-diagnostics.json",
+      "bytes": 348,
+      "sha256": "8a201e84be7615254f11baf42e10f77d3dfcfb972151de262da1114c025e1466"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-math-execution.json",
+      "bytes": 10875,
+      "sha256": "8e94cc6dfbadcd5b0f92fdb191b158ed1eda08da5179af82129617aad54a09cc"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-math-telemetry.json",
+      "bytes": 811,
+      "sha256": "771de2ecaf52baa679f07c26dde919a0aa1f33dc1461da2e837d975dc927ed42"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-notation-diagnostic.json",
+      "bytes": 11192,
+      "sha256": "985164914cb95654b35cea51d1a5920c20f465cfe91154ba4b0a218149617b1c"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-overflow-diagnostic.json",
+      "bytes": 13446,
+      "sha256": "ae35e20396a0a32456cafb19c6ce194940edd4b7a979618db489ca09a0cd91fd"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-readback.json",
+      "bytes": 34876,
+      "sha256": "a2952e625bae29e861baef8622a0ae12bd9132e6cbd0621e8922a6be56581788"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-render-diagnostic.json",
+      "bytes": 632,
+      "sha256": "40de22577e9856f7bdd63f276b9fbdd0eca7b98a631319977c630de1b7ffdc3e"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-source-edition-execution.json",
+      "bytes": 1539,
+      "sha256": "331e7c3bf5d7a4307fec809fbc61cf67828365d458d9961db1b332b30bed750c"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-source-render-execution.json",
+      "bytes": 7973,
+      "sha256": "627c412fbbc91abcd846e3ce99d28e5416cbe201b26a71ac513b2c6a470f4647"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/checks/two-lane-source-telemetry.json",
+      "bytes": 547,
+      "sha256": "25a43126bebd00bcc3d1fdc63f006d620e887e4f1259279abfa19c37d8b6e93d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/Cone.lean",
+      "bytes": 17214,
+      "sha256": "cf7e1318c6068ff0c70014ae43dbba02abbe0445791a325fb059b5f36d6a9372"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/Core.lean",
+      "bytes": 11025,
+      "sha256": "53b66d2adf387b679e34b4c7c56d032e0a332f208352a010f2bd55b608d9d21b"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/Dynamics.lean",
+      "bytes": 7943,
+      "sha256": "8601cc66295e78c6ae39cc482e12402d5d419252f6106d891e11e9a95d74a474"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/HeightComposition.lean",
+      "bytes": 13344,
+      "sha256": "6db68ee6c074c95a7d2238f0b243654697b8f9507ce0b022855108b5525f526d"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/Joined.lean",
+      "bytes": 11653,
+      "sha256": "ab5e0acee45d6a1b780eb63409b6a3c7c3f80f50cc9937b339bdaa33eb764c1b"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/Semantics.lean",
+      "bytes": 11659,
+      "sha256": "b4bacf57ee48c7a901fa4ec2119a23468e4c7997f0b67890afb66d55ab43e897"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/applications.md",
+      "bytes": 40720,
+      "sha256": "92d0e3bb34d20b9b5edf0df58fe8e41d50905b380a19d0d06575db61d0e58a9f"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/axiom-allowance.md",
+      "bytes": 10823,
+      "sha256": "05eba46a8d1b78c7a59ac12d56808e85d9098352c6e068633f953a1714e05c96"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/core-workstream.md",
+      "bytes": 10984,
+      "sha256": "d27fad92bf80ffa8e640cb86fa36a54b477da76aa7f3db4a58396d4fa70d3e45"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/coupling.md",
+      "bytes": 25669,
+      "sha256": "a16c89d62276a4714f8715588b46c5125e88cab778aace320d3fee0a77544136"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/general.md",
+      "bytes": 42942,
+      "sha256": "bcc5c35cd31a2e124bc08bed6d34cb410175fbefa835466532219f578b110c33"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/height-composition.md",
+      "bytes": 36540,
+      "sha256": "0a1520d8e3c993890d22fb1e92b87d55023ca1811a096e7635c52f7f1bc77cdc"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/joined.md",
+      "bytes": 25617,
+      "sha256": "118fe13a1a38c492c1a99c590ad089d79e682a2bf4d1a250982b5af6fe7e4a4c"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/lake-manifest.json",
+      "bytes": 2811,
+      "sha256": "8f67b2cf24143ac091cdb425e886c2164b2fc2d6fbccd6db9454b697f9541a67"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/lean-toolchain",
+      "bytes": 25,
+      "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/surface.md",
+      "bytes": 39050,
+      "sha256": "3590a476b20dee80acd8d16ff3c803483ccc160da92287935de39a6d41880486"
+    },
+    {
+      "path": "baseline/docs/research/obelisk-three-layer-reproof/proofs/temporal.md",
+      "bytes": 11929,
+      "sha256": "7c18a5769b4299438b31c9ef94ddc96b9d0ea8fced705e201cc7cc33dd367eb3"
+    },
+    {
+      "path": "replay_diagnostics.py",
+      "bytes": 1852,
+      "sha256": "ad9ede0279a130ebf4ff69ea3154d32ac17f67a39a7b21a40846d135dc0a01ca"
+    },
+    {
+      "path": "sources/SESSION-DIALOGUE.md",
+      "bytes": 247023,
+      "sha256": "f6746a6bd13cbde9d0424bcf0427dd25862b7965bd40afd56e6ae0df2d91d119"
+    },
+    {
+      "path": "sources/all-visible-rows.jsonl",
+      "bytes": 1564740,
+      "sha256": "0854eec0a58e77d66989eb51f29cda752da5953a9981b4f0cf9e3c9a22da7786"
+    },
+    {
+      "path": "sources/events.json",
+      "bytes": 1457547,
+      "sha256": "3ca70cef24faee28ec940d9b520528482cd9146c49490fd180423f54fc42611f"
+    },
+    {
+      "path": "verify_seal.py",
+      "bytes": 5127,
+      "sha256": "2764d3492c71a1079331c5482178f1bdc5442b894f8b56d4d058f551763c8553"
+    }
+  ]
+}

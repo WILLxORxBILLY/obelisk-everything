@@ -1,0 +1,18 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/.github/scripts", "test_check_governance.py"]
+test_committed_edit_without_a_record_still_fails (test_check_governance.GovernanceTests) ... ok
+test_each_approved_file_edited_alone_fails (test_check_governance.GovernanceTests) ... ok
+test_edit_with_a_new_approval_row_passes (test_check_governance.GovernanceTests) ... ok
+test_edit_with_a_new_or_changed_change_record_passes (test_check_governance.GovernanceTests) ... ok
+test_edited_existing_approval_row_alone_fails (test_check_governance.GovernanceTests) ... ok
+test_outside_git_it_is_not_checked (test_check_governance.GovernanceTests) ... ok
+test_unchanged_and_unrelated_edits_pass (test_check_governance.GovernanceTests) ... ok
+test_without_main_the_base_is_heads_first_parent (test_check_governance.GovernanceTests) ... ok
+test_lists_untracked_files_under_theory_and_run_folders_only (test_check_governance.UntrackedWarningTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.848s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

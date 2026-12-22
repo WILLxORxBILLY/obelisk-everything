@@ -1,0 +1,10 @@
+switch chance a = 0.1
+  d=   4: on the two cast points  0.729   middle half  0.271   D(P||uniform) =  0.222 nats   share of max 0.138   entropy H = 1.387 nats   std of landing cell =   1.76 cells
+  d=   8: on the two cast points  0.478   middle half  0.380   D(P||uniform) =  0.159 nats   share of max 0.072   entropy H = 2.039 nats   std of landing cell =   3.11 cells
+  d=  16: on the two cast points  0.206   middle half  0.522   D(P||uniform) =  0.039 nats   share of max 0.014   entropy H = 2.795 nats   std of landing cell =   5.13 cells
+  d=  32: on the two cast points  0.038   middle half  0.681   D(P||uniform) =  0.074 nats   share of max 0.021   entropy H = 3.423 nats   std of landing cell =   7.87 cells
+  d=  64: on the two cast points  0.001   middle half  0.838   D(P||uniform) =  0.313 nats   share of max 0.075   entropy H = 3.861 nats   std of landing cell =  11.58 cells
+  d= 128: on the two cast points  0.000   middle half  0.951   D(P||uniform) =  0.628 nats   share of max 0.129   entropy H = 4.232 nats   std of landing cell =  16.67 cells
+  d= 256: on the two cast points  0.000   middle half  0.994   D(P||uniform) =  0.961 nats   share of max 0.173   entropy H = 4.588 nats   std of landing cell =  23.79 cells
+  d= 512: on the two cast points  0.000   middle half  1.000   D(P||uniform) =  1.301 nats   share of max 0.209   entropy H = 4.939 nats   std of landing cell =  33.79 cells
+check: (1-a)^(d-1) = {4: 0.729, 16: 0.2059, 64: 0.0013}

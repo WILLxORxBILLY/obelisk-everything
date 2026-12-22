@@ -1,0 +1,14 @@
+P=0.1: coupled fixed pts (x, max Re eig) []; outside-alone []
+P=0.2: coupled fixed pts (x, max Re eig) []; outside-alone []
+P=0.25: coupled fixed pts (x, max Re eig) [(0.28, np.float64(0.191)), (0.946, np.float64(-0.103))]; outside-alone []
+P=0.3: coupled fixed pts (x, max Re eig) [(0.208, np.float64(0.235)), (1.418, np.float64(-0.101))]; outside-alone []
+P=0.5: coupled fixed pts (x, max Re eig) [(0.117, np.float64(0.262)), (3.218, np.float64(-0.1))]; outside-alone []
+P=1.0: coupled fixed pts (x, max Re eig) [(0.062, np.float64(0.255)), (7.74, np.float64(-0.1))]; outside-alone []
+P=1.5: coupled fixed pts (x, max Re eig) [(0.043, np.float64(0.246)), (12.277, np.float64(-0.1))]; outside-alone [(0.204, np.float64(1.851)), (0.445, np.float64(0.914))]
+P=2.0: coupled fixed pts (x, max Re eig) [(0.033, np.float64(0.24)), (16.819, np.float64(-0.1))]; outside-alone [(0.122, np.float64(2.009)), (0.744, np.float64(0.074))]
+P=2.5: coupled fixed pts (x, max Re eig) [(0.027, np.float64(0.236)), (21.362, np.float64(-0.1))]; outside-alone [(0.092, np.float64(2.049)), (0.99, np.float64(-0.288))]
+P=3.0: coupled fixed pts (x, max Re eig) [(0.022, np.float64(0.233)), (25.906, np.float64(-0.1))]; outside-alone [(0.074, np.float64(2.066)), (1.224, np.float64(-0.56))]
+[target P=2] x=16.8186 rho=0.9872 S=1.8240; dark S = 20.0; draw g S h = 1.8176; (ka+la)x = 35.3191
+[C3 check] outside gradient S at target 1.824 vs at dark state 20.0: coupling lowers S by 90.9%
+[ignition] seed x0 (rho=0, S=P/delta) ~ 0.0831
+[P8] with P=0, W' <= -0.05 W (each store has its own loss): exponential run-down

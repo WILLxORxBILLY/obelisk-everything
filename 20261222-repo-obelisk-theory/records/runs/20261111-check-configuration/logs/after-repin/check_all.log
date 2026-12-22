@@ -1,0 +1,36 @@
+2026-11-11T21:45:22Z
+core-python/runtime: PASS exit=0 — completed
+core-python/tests: PASS exit=0 — completed
+worlds/dependencies: PASS exit=0 — completed
+worlds/tests: PASS exit=0 — completed
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: PASS exit=0 — completed
+viewer/types: PASS exit=0 — completed
+viewer/build: PASS exit=0 — completed
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/statements: FAIL exit=1 — statement check differs from the pinned snapshot (see log)
+register/citations: PASS exit=0 — completed
+register: theory/CLAIMS.jsonl sha256 2af9624ec660013bca372c52d3850bc9007392c343ed17ca6c65c44ce52e1610 (pinned 1a0eda347efeca6ae34ee2a8aa3f488b753925ca20d8fb27ea91b82595919b30)
+register/check: FAIL exit=1 — stale, and the register sha256 2af9624ec660013bca372c52d3850bc9007392c343ed17ca6c65c44ce52e1610 is not the pinned 1a0eda347efeca6ae34ee2a8aa3f488b753925ca20d8fb27ea91b82595919b30
+register-tests/unittest: FAIL exit=1 — see log
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs: node tests use local node_modules
+docs/render-guards: PASS exit=0 — completed
+docs/render: PASS exit=0 — completed
+context-offline/sdk: PASS exit=0 — completed
+context-offline/tests: PASS exit=0 — completed
+core-python: PASS exit=0
+worlds: PASS exit=0
+viewer: PASS exit=0
+proofs-structure: PASS exit=0
+register: FAIL exit=1
+register-tests: FAIL exit=1
+docs: PASS exit=0
+context-offline: PASS exit=0
+Overall exit=1; evidence: /Users/will/Developer/obelisk/.arkenos/runs/20261111T214522695146-local-checks
+exit=1

@@ -1,0 +1,20 @@
+== Part 1: exact product-Binomial search ==
+   trials=400: max over trials of sup_t E Var / max chi(B-) = 0.9721  at {'N': 5, 'c': 3, 'r': 4, 'X': np.float64(1.0598213077394634), 'sup': 0.00962398361188347, 'jb': np.float64(0.00990000000000001), 'Xr': np.float64(0.26495532693486584)}
+   max of sup_t E Var / (X/r) = 0.7206
+
+== Part 2: exact non-product laws with (NC): SSEP and IW from deterministic starts ==
+   max off-diagonal covariance seen (NC requires <= 0): -8.86e-20
+   max over trials of sup_t E Var(m_t|M) / max chi(B-) = 0.9919
+
+== Part 3: linear decoders, worst monotone response = step function; random NC covariances ==
+   max over random IW-deterministic covariances of max_c err(1{d>=c}) / max chi(B-) = 0.8553
+   heavy top chi = (1, 10), r = 1: err / max chi(B-) = 0.909091  (constant 1 is approached)
+   heavy top chi = (1, 1000), r = 1: err / max chi(B-) = 0.999001  (constant 1 is approached)
+   heavy top chi = (1, 1e+06), r = 1: err / max chi(B-) = 0.999999  (constant 1 is approached)
+
+== Part 4: (NC) is needed: positive correlation below a heavy top ==
+   L=  2: Gaussian E Var(m | block count) = 1, max chi(B-) = 0.5, ratio = 2.00
+   L=  8: Gaussian E Var(m | block count) = 16, max chi(B-) = 2, ratio = 8.00
+   L= 32: Gaussian E Var(m | block count) = 255.9, max chi(B-) = 8, ratio = 31.99
+
+RESULT (reviewer): no violation of (1.1) found

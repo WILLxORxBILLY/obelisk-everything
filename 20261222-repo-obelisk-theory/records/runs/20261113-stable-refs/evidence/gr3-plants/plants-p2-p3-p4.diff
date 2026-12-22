@@ -1,0 +1,51 @@
+diff --git a/theory/claims-bindings.json b/theory/claims-bindings.json
+index 9e4f594f..d0e35cc5 100644
+--- a/theory/claims-bindings.json
++++ b/theory/claims-bindings.json
+@@ -60,6 +60,12 @@
+       "text": "The theory itself does not say how what is expressed at cells changes.",
+       "approval": "W-105",
+       "note": "TC-044 (2026-11-14, W-105; agent-written by an alpha-trion subagent of the head session b7231f99, tracker #219): reworded from \"how cells move\"; the line's tag stays W-050, and the new wording is under W-105."
++    },
++    {
++      "section": "6. Formal claims and their limits",
++      "text": "the framework lacks value.",
++      "approval": "S31",
++      "note": "plant P2"
+     }
+   ],
+   "claim_map": {
+@@ -155,9 +161,9 @@
+       "note": "Proof is registered under its own theorem statement. Proof-status acknowledgment/integration is not adoption into the general theory; see W-015 and reconciliation #hermes 1562095663074779287."
+     },
+     "lipschitz": {
+-      "bound_to": [],
+-      "status": "unapproved",
+-      "note": "No founder-approved carrier states the sharp Lipschitz bound; the row carries the claim's own summary."
++      "bound_to": [
++        "RULES T5"
++      ]
+     },
+     "rel-departure": {
+       "bound_to": [],
+diff --git a/theory/conjectures/C-002-agent-s-reference-may-be-repeating.md b/theory/conjectures/C-002-agent-s-reference-may-be-repeating.md
+index 9bc9aadc..80a2d63b 100644
+--- a/theory/conjectures/C-002-agent-s-reference-may-be-repeating.md
++++ b/theory/conjectures/C-002-agent-s-reference-may-be-repeating.md
+@@ -3,6 +3,7 @@
+ ```text
+ id: C-002
+ status: open
++approval: W-001
+ aliases: [E1]
+ claim-map: []
+ lean: []
+@@ -13,7 +14,7 @@ Pointer record. It cites the original location and does not copy its text.
+ 
+ ## Statement
+ 
+-Extension E1. See the source. Waits on Q1 (TC-001).
++Every agent's reference is a repeating cycle, and the cone has no apex.
+ 
+ ## Source
+ 

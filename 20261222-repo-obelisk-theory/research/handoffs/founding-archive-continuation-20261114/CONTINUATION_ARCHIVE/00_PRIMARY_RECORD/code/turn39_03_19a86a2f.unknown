@@ -1,0 +1,5 @@
+from PIL import Image
+p="/mnt/data/Screenshot 2026-11-14 at 9.24.06\u202fAM.png"
+im=Image.open(p)
+print(im.size)
+display(im.crop((150,110,810,1610)).resize((1320,3000)))

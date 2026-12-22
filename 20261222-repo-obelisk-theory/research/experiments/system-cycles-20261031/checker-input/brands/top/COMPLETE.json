@@ -1,0 +1,34 @@
+{
+  "status": "phase2_complete_provisional_reconciliation",
+  "role": "top",
+  "completed_at_utc": "2026-10-31T08:17:55Z",
+  "working_story_sha256": "c52a27cbb5d527ec36cdf23c7844fd5256dd926855aca95f06064e27c9769044",
+  "story_agreement_status": "agree_with_corrections",
+  "peer_acceptance": "not confirmed; this is the top role's independent reconciliation, not bilateral assent",
+  "named_files": {
+    "REPORT.md": "3d3eb78d7117fa89a0abf13d8e8012e2ebbe068a083048eedb9d0acf88be1651",
+    "MAP.json": "48e38df548d4f4323781232a8ad8e2a68b2c819e9e3a179fcd4738828f5d2aba",
+    "STORY-AGREEMENT.md": "4992f057488fddfff3c5fe5b81abd97e81cfdb0a13118f9ddfc0649ebe4f6eb2",
+    "STORY-AGREEMENT.json": "074902354455e9896cc743a0b5961a4985ced0606c69d57b8aa3a3947ce4f49b",
+    "VALIDATION.json": "158e1b217191ab2d4167ca8e2fd3fb1ffd22952627ea22321c635c3aa77877ee",
+    "VERIFY-RESULT.json": "aa7d0163e070d67b4e4b8d311ec58f97518ffb6061008f2f12390c96b6da2ed4"
+  },
+  "additional_files": ["STORY-SEED.md", "STORY-SEED.json", "PHASE1.json", "citations.json", "build-phase1.py", "build-phase2.py", "verify-phase2.py"],
+  "checks_actually_run": {
+    "working_story_hash": "matched requested SHA-256",
+    "independent_map_correspondence_validator": "pass: 20 moment IDs, 22 cell IDs, 190 coordinate instances, births/exits, geometry domains, band/sector additivity, prior-moment and agreement consistency",
+    "numerical_grid_comparison": "120x360 versus 240x720; no whole-gap direction disagreements; maximum absolute grid difference 0.000012220511890703722; not a rigorous error bound",
+    "rotation_control": "90 degree rotation difference -2.7755575615628914e-17 for selected illustrative configuration",
+    "selected_shape_checks": "M07 sampled middle waist; M14 sampled separated angular lobes; computed using independent scalar code",
+    "citation_ledger": "REPORT.md and STORY-AGREEMENT.md citation ID/URL verification passed, with coverage and unused-source warnings",
+    "historical_scope": "Inspected both seeds, working spine, frozen theory/handover, company and credible reporting sources; no empirical coordinate or activation measurement performed"
+  },
+  "unresolved": [
+    "Counterpart has not confirmed corrections; status does not assert bilateral agreement.",
+    "Cracker Barrel release date conflict: company 19 August 2025, AP 18 August 2025.",
+    "Historical A operativity, cell coordinates, activation, gap and L3 remain unmeasured.",
+    "Customer exits, Jaguar buyer uptake and eventual 2027 production, ordering and deliveries remain unknown as of the cutoff.",
+    "The polar tent is a transparent illustration, not proven equivalent to the current viewer shadow or selected as a theory rule; other drawings and placements can yield other signs.",
+    "M07 and M08 occupy a partly overlapping late-August/fiscal-Q1 window; the precise implementation order within that window is not established."
+  ]
+}

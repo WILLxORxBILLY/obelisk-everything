@@ -1,0 +1,39 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99
+command: ["/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/package/.venv/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/head-b7231f99/package/tests", "test_drawing.py", "test_worlds.py"]
+test_agrees_with_independent_monte_carlo (test_drawing.DrawingRuleTests.test_agrees_with_independent_monte_carlo) ... ok
+test_all_rules_labels_the_hull_as_reference (test_drawing.DrawingRuleTests.test_all_rules_labels_the_hull_as_reference) ... ok
+test_bracket_contains_value (test_drawing.DrawingRuleTests.test_bracket_contains_value) ... ok
+test_empty_state_gives_zero_gap_under_both_rules (test_drawing.DrawingRuleTests.test_empty_state_gives_zero_gap_under_both_rules) ... ok
+test_findings_move_under_all_rules (test_drawing.DrawingRuleTests.test_findings_move_under_all_rules) ... ok
+test_moving_inward_shrinks_both_rules (test_drawing.DrawingRuleTests.test_moving_inward_shrinks_both_rules) ... ok
+test_rejects_non_expression_places (test_drawing.DrawingRuleTests.test_rejects_non_expression_places) ... ok
+test_rotation_about_the_axis_keeps_volumes (test_drawing.DrawingRuleTests.test_rotation_about_the_axis_keeps_volumes) ... ok
+test_sector_agrees_with_independent_monte_carlo (test_drawing.DrawingRuleTests.test_sector_agrees_with_independent_monte_carlo) ... ok
+test_self_check_against_one_cell_closed_forms (test_drawing.DrawingRuleTests.test_self_check_against_one_cell_closed_forms) ... ok
+test_shadow_never_exceeds_hull (test_drawing.DrawingRuleTests.test_shadow_never_exceeds_hull) ... ok
+test_single_expression_hull_equals_shadow (test_drawing.DrawingRuleTests.test_single_expression_hull_equals_shadow) ... ok
+test_surface_place_from_polar_coordinates_is_accepted (test_drawing.DrawingRuleTests.test_surface_place_from_polar_coordinates_is_accepted) ... ok
+test_zero_departure_gives_zero_gap (test_drawing.DrawingRuleTests.test_zero_departure_gives_zero_gap) ... ok
+test_read_cells_window_lists_cells_the_presence_gate_removed (test_worlds.CellReadingTests.test_read_cells_window_lists_cells_the_presence_gate_removed) ... ok
+test_read_cells_window_reports_rules_interior_and_routes (test_worlds.CellReadingTests.test_read_cells_window_reports_rules_interior_and_routes) ... ok
+test_routes_stay_ungated_while_geometry_is_gated (test_worlds.CellReadingTests.test_routes_stay_ungated_while_geometry_is_gated) ... ok
+test_grid_matches_direct_search (test_worlds.MegTests.test_grid_matches_direct_search) ... ok
+test_optimal_and_anti_optimal_decisions (test_worlds.MegTests.test_optimal_and_anti_optimal_decisions) ... ok
+test_reproduces_the_paper_example (test_worlds.MegTests.test_reproduces_the_paper_example) ... ok
+test_both_maps_are_admissible (test_worlds.NormalizationFamilyTests.test_both_maps_are_admissible) ... ok
+test_window_accepts_second_map (test_worlds.NormalizationFamilyTests.test_window_accepts_second_map) ... ok
+test_planted_policy_is_a_distribution_and_noise_flattens_it (test_worlds.PlantedAgentTests.test_planted_policy_is_a_distribution_and_noise_flattens_it) ... ok
+test_planted_signs_are_recovered_by_both_rules (test_worlds.PlantedWorldTests.test_planted_signs_are_recovered_by_both_rules) ... ok
+test_state_law_statuses_follow_planted_flags (test_worlds.PlantedWorldTests.test_state_law_statuses_follow_planted_flags) ... ok
+test_elements_are_labelled_cells_under_a_declared_mapping (test_worlds.SortingWorldTests.test_elements_are_labelled_cells_under_a_declared_mapping) ... ok
+test_immovable_cell_blocks_swaps_but_cells_still_try (test_worlds.SortingWorldTests.test_immovable_cell_blocks_swaps_but_cells_still_try) ... ok
+test_intact_bubble_sorts (test_worlds.SortingWorldTests.test_intact_bubble_sorts) ... ok
+test_sorted_array_wants_nothing (test_worlds.SortingWorldTests.test_sorted_array_wants_nothing) ... ok
+test_wrong_axiom_reads_zero_activation (test_worlds.SortingWorldTests.test_wrong_axiom_reads_zero_activation) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 15.125s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

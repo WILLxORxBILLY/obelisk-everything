@@ -1,0 +1,75 @@
+=== 1. M0 closed form check: 1-rho(t) = (1-rho0) exp(-kappa I t) ===
+rho0=0.0: max |numeric - closed form| = 4.81e-11
+rho0=0.3: max |numeric - closed form| = 4.98e-11
+rho0=0.8: max |numeric - closed form| = 5.33e-11
+
+=== 2. Total absorbed work to harden from rho0 to 1 (M0) equals (1-rho0)/kappa ===
+kappa=0.5 rho0=0.0: absorbed=2.00000000  (1-rho0)/kappa=2.00000000
+kappa=0.5 rho0=0.5: absorbed=1.00000000  (1-rho0)/kappa=1.00000000
+kappa=2.0 rho0=0.0: absorbed=0.50000000  (1-rho0)/kappa=0.50000000
+kappa=2.0 rho0=0.5: absorbed=0.25000000  (1-rho0)/kappa=0.25000000
+
+=== 3. M1 steady state rho*=kI/(kI+lam), relaxation rate kI+lam ===
+I=1.0 lam=0.2: numeric rho(200)=0.83333333  rho*=0.83333333  steady absorbed W*=0.166667 = lam*rho*/kappa=0.166667
+I=0.2 lam=0.2: numeric rho(200)=0.50000000  rho*=0.50000000  steady absorbed W*=0.100000 = lam*rho*/kappa=0.100000
+I=3.0 lam=1.0: numeric rho(200)=0.75000000  rho*=0.75000000  steady absorbed W*=0.750000 = lam*rho*/kappa=0.750000
+
+=== 4. Order and speed at equal flux: rates and times (M1, I=1, lam=0.1) ===
+rho0=0.0: initial drho/dt = 1.0000
+rho0=0.2: initial drho/dt = 0.7800
+rho0=0.5: initial drho/dt = 0.4500
+rho0=0.8: initial drho/dt = 0.1200
+orders preserved at all sample times: True
+gaps shrink monotonically: True
+
+=== 5. Constant-return demand: outside emits I=R/rho (M0, kappa=1, R=0.5) ===
+0.1->0.9: time=2.794449 formula=2.794449; extra emission=0.800000 absorbed=0.800000 delta rho/kappa=0.800000
+0.3->0.9: time=2.691820 formula=2.691820; extra emission=0.600000 absorbed=0.600000 delta rho/kappa=0.600000
+0.5->0.95: time=3.705170 formula=3.705170; extra emission=0.450000 absorbed=0.450000 delta rho/kappa=0.450000
+
+=== 6. Plain saturation vs autocatalysis: shape of rho(t) and rate-vs-state ===
+C1 eps=0.1: inflection at t=2.093 rho=0.4500 (theory (1-eps)/2=0.4500); t(rho=0.5) numeric=2.2591 formula=2.2590
+C1 eps=0.01: inflection at t=4.560 rho=0.4950 (theory (1-eps)/2=0.4950); t(rho=0.5) numeric=4.5792 formula=4.5792
+C1 eps=0.0001: inflection at t=9.209 rho=0.4999 (theory (1-eps)/2=0.5000); t(rho=0.5) numeric=9.2097 formula=9.2096
+M0: rho(t) concave from t=0 (max rate at t=0): True
+rate per unit absorbed work, drho/dW, at rho= [0.  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1. ]
+  M0 : [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+  C1 : [0.01 0.11 0.21 0.31 0.41 0.51 0.61 0.71 0.81 0.91 1.01]
+rate vs state at I=1: M0 [1.  0.9 0.8 0.7 0.6 0.5 0.4 0.3 0.2 0.1 0. ]
+                      C1 [0.01  0.099 0.168 0.217 0.246 0.255 0.244 0.213 0.162 0.091 0.   ]
+
+=== 7. Lag time (C1, rho0=0) to reach rho=0.5 vs eps and I: t = ln((0.5+eps)/(0.5 eps))/(kappa I (1+eps)) ===
+I=0.5: t50 for eps=0.1,0.01,0.001 = [ 4.518   9.1584 13.8057]
+I=1.0: t50 for eps=0.1,0.01,0.001 = [2.259  4.5792 6.9029]
+I=2.0: t50 for eps=0.1,0.01,0.001 = [1.1295 2.2896 3.4514]
+
+=== 8. C1 with loss: single positive steady state (product of roots = -eps < 0) ===
+I=1.0 lam=0.5 eps=0.01: positive roots=[0.509622], slope f'=[np.float64(-0.52924)]
+I=0.3 lam=0.5 eps=0.01: positive roots=[0.014469], slope f'=[np.float64(-0.21168)]
+I=1.0 lam=2.0 eps=0.01: positive roots=[0.009806], slope f'=[np.float64(-1.02961)]
+eps=0 limit: rho=0 is a steady state; rho*=1-lam/(kappa I) exists and is stable iff kappa I > lam
+
+=== 9. Hill-2 (H2) with loss: bistability and hysteresis in I ===
+k=1.0 lam=1.0 eps=0.01: three steady states for I in [3.8400, 5.5950]
+  I=3.0: steady states [0.03202]
+  I=4.5: steady states [0.05566 0.26412 0.68022]
+  I=6.0: steady states [0.79316]
+  sweep up  (I, rho): [(np.float64(1.0), np.float64(0.01)), (np.float64(2.0), np.float64(0.02)), (np.float64(3.0), np.float64(0.032)), (np.float64(4.0), np.float64(0.046)), (np.float64(5.0), np.float64(0.068)), (np.float64(6.0), np.float64(0.793)), (np.float64(7.0), np.float64(0.83)), (np.float64(8.0), np.float64(0.856))]
+  sweep down(I, rho): [(np.float64(8.0), np.float64(0.856)), (np.float64(7.0), np.float64(0.83)), (np.float64(6.0), np.float64(0.793)), (np.float64(5.0), np.float64(0.732)), (np.float64(4.0), np.float64(0.584)), (np.float64(3.0), np.float64(0.032)), (np.float64(2.0), np.float64(0.02)), (np.float64(1.0), np.float64(0.01))]
+
+=== 10. C2 hidden precursor: priming (memory not carried by rho) ===
+after a pulse of length 0.3 at I=1: rho=0.04567, precursor q=0.28646
+unprimed patch (rho=0,q=0): time to rho=0.5 = 1.2947
+same-structure control (rho=0.04567, q=0): time to rho=0.5 = 1.2730
+primed patch, gap   0.0: rho=0.04567 q=0.28646 -> time to rho=0.5 = 0.9947
+primed patch, gap     2: rho=0.04567 q=0.19202 -> time to rho=0.5 = 1.0809
+primed patch, gap     5: rho=0.04567 q=0.10538 -> time to rho=0.5 = 1.1652
+primed patch, gap    10: rho=0.04567 q=0.03877 -> time to rho=0.5 = 1.2328
+primed patch, gap    20: rho=0.04567 q=0.00525 -> time to rho=0.5 = 1.2675
+primed patch, gap    40: rho=0.04567 q=0.00010 -> time to rho=0.5 = 1.2729
+C1 (memoryless) control: response is a function of rho only, so equal rho gives equal time:
+  C1 from rho=0.04567: time to 0.5 = 2.8331 for every gap
+
+=== 11. Confound: plain saturation with an outside that emits more as return grows ===
+rho(t) has an inflection (sigmoid): max rate at t=2.280, rho=0.4950
+but structure per unit absorbed work rho/W_cum at t=5,10,20: [np.float64(1.0), np.float64(1.0), np.float64(1.0)] (constant = kappa = 1)

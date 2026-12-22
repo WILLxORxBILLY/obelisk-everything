@@ -1,0 +1,5 @@
+bash -lc python - <<'PY'
+from PIL import Image,ImageEnhance,ImageFilter
+im=Image.open('/mnt/data/image(1).png');print(im.size)
+im.crop((175,180,570,960)).resize((1580,3120)).save('/mnt/data/obelisk_detail.png')
+PY

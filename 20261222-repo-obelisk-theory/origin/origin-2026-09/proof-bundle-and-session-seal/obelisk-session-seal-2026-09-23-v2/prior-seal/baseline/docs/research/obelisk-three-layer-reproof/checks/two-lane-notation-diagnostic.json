@@ -1,0 +1,196 @@
+{
+  "status": "REJECTED_RENDER_DIAGNOSTIC",
+  "finding": "Literal A* and q* authoring was parsed as Markdown emphasis, losing the distinguishing star. Actual source/visual review rejected this intermediate rendering. Final authoring uses A\u22c6/U_b\u207a and q_ref(t), independently checked in check_render_math.py.",
+  "screenshot_source": "/tmp/obelisk425-two-lane-render-accepted/apex-mobile.png",
+  "retained_screenshot": "checks/render-notation-diagnostic.png",
+  "screenshot_sha256": "bdbdecf984d244c5e8a0a504044d6c07dfe6658142c759185301ea52b7b9e300",
+  "original_browser_evidence": {
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+      "--output-directory",
+      "/tmp/obelisk425-two-lane-render-accepted"
+    ],
+    "playwright_version": "1.61.0",
+    "started_unix": 1790042761.0509691,
+    "html_sha256": "0b6bd14024f24429e48307c84497480a951faa64b47297e374ae9ea19b2948ec",
+    "inspections": [
+      {
+        "name": "opening",
+        "selector": "h1",
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/opening.png",
+        "sha256": "a39509d3d1a5c97a1a711abfe001b74458ce7d9d1578ff8c385862bb282924d2",
+        "visible_text": "Obelisk: three layers, conditional realizations and limits"
+      },
+      {
+        "name": "general-proof",
+        "selector": "#general-g2-full-cone-occupancy-with-arbitrary-finite-prescribed-contacts",
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/general-proof.png",
+        "sha256": "858ab6c832678bd16361a5a39d876edbd87b87dd953c7b2ee55c7b9133198ac6",
+        "visible_text": "G2. Full cone occupancy with arbitrary finite prescribed contacts"
+      },
+      {
+        "name": "work-proof",
+        "selector": "#proof-p8",
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/work-proof.png",
+        "sha256": "fe823e0b66e832e1f944a97df2279091207644c0ece4e970577063e91e94acbb",
+        "visible_text": "P8"
+      },
+      {
+        "name": "finite-stage",
+        "selector": "#model-m14",
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/finite-stage.png",
+        "sha256": "5dccb902e134ea88297162f7f6f494e09a0e44e3a7c93e71cf4ecc9f053ddae3",
+        "visible_text": "M14"
+      },
+      {
+        "name": "temporal-proof",
+        "selector": "#temporal-t3-uniform-current-temporal-realization-in-the-general-finite-family",
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/temporal-proof.png",
+        "sha256": "ab6c763a7c53a528225ccb53c57df16bcfce2ccc9fb8a3366fa1794e9332da3c",
+        "visible_text": "T3. Uniform current temporal realization in the general finite family"
+      },
+      {
+        "name": "axiom-allowance-proof",
+        "selector": "#axiom-allowance",
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/axiom-allowance-proof.png",
+        "sha256": "add3b8e95591e9c97b68d3a31c3a72a80571caee5fea62ca083ae82785020325",
+        "visible_text": "A finite logical candidate connecting local axiom and allowance"
+      }
+    ],
+    "browser": "153.0.8010.53",
+    "integration_desktop": [
+      {
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/surface-desktop.png",
+        "sha256": "8e57574284059fc3be73b8af5c8935744f68aaf68fc980b20ae21d32df0a47d2",
+        "selector": "#surface-s1-surface-carrier-and-arbitrary-finite-compatibility"
+      },
+      {
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/apex-desktop.png",
+        "sha256": "60f5ef491632de950baf2dcaf3361810c5fbdcb7a5aa3bc616c436e70bce170e",
+        "selector": "#surface-s5-apex-membership-and-closure-exact-criteria"
+      },
+      {
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/grounding-desktop.png",
+        "sha256": "715f7a67e035f528b9bb69e7c52dee3ca18049c97e28c2e97309b1d232673cfd",
+        "selector": "#applications-a5-perfect-cone-curved-ground-and-distinct-deviations"
+      }
+    ],
+    "t6_desktop": {
+      "parts": [
+        {
+          "tag": "P",
+          "text": "Theorem T6. Fix duration \u0394>0, constant a>0, \u03c4>0 with \u03c4\u0394 dimensionless, and positive endpoints q0,q1. A continuously controlled path qdot=\u2212\u03c4a u q with |u|\u22641 and instantaneous n=u satisfying (NZ) joins these endpoints if and only if",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "|log(q1/q0)|\u2264\u03c4a\u0394.",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "Proof. Integrate qdot/q to obtain log(q1/q0)=\u2212\u03c4a\u222b_0^\u0394 u(t)dt; the bound on u proves necessity. For sufficiency put m=\u2212log(q1/q0)/(\u03c4a\u0394). If m\u22600 use constant u=m, which is bounded and never zero. If m=0 use u(t)=t/\u0394\u22121/2, whose integral is0, range[-1/2,1/2] and unique zero \u0394/2. Define q by the exponential formula; it has the correct endpoints, positive gap and the claimed derivative/observation. \u220e",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "For any G2-feasible contacting finite family with positive fixed readout, the same reconstruction joins all semantic/population/contact interfaces along these paths. In particular a stationary endpoint step has a nonstationary current-compatible completion, provided \u201cstationary\u201d meant only equal endpoints. The theorem does not repair a requirement that geometry remain constant at all intermediate times. Nor does it preserve an old prescribed all-noncontact/control schedule: its completion uses the declared contacting driver. An I\u22610 sole-channel interval remains obstructed under the same law even when its endpoints agree.",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "Not every old Euler step q1=q0(1\u2212\u03c4a u) embeds in this duration1 bounded-rate family with the same \u03c4,a. At u=1 and0<\u03c4a<1, \u2212log(1\u2212\u03c4a)>\u03c4a: indeed e^{-x}>1\u2212x for x>0, by strict convexity of the exponential, then take logarithms. The endpoint criterion fails. Thus discrete and continuous witnesses remain separate declared application rules; one cannot call an arbitrary finite-step law the sampled solution of the continuous law without checking this sharp condition. This is a mathematical normalization/interface obstruction, not a requested new founder instrument.",
+          "tables": 0
+        }
+      ],
+      "captures": [
+        {
+          "screenshot": "/tmp/obelisk425-two-lane-render-accepted/t6-desktop-statement.png",
+          "sha256": "7a3bde03a774498f94fb6e65c262e1be7edc08892e835200bffac8c3e116ee31"
+        },
+        {
+          "screenshot": "/tmp/obelisk425-two-lane-render-accepted/t6-desktop-proof.png",
+          "sha256": "4711ccab9d9138b27e77af4f7d9036e0288e2b395956275ee43e21da19b59a7a"
+        }
+      ],
+      "both_absolute_bars": true
+    },
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "mathCount": 1,
+      "mainWords": 40174,
+      "headings": 109,
+      "paragraphs": 602,
+      "tableRows": 270,
+      "details": 188
+    },
+    "integration_mobile": [
+      {
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/surface-mobile.png",
+        "sha256": "ecc6b1fc4dc11df828e57cad80a82d1010deed46815e767f7445e2e7aaef69bb",
+        "selector": "#surface-s1-surface-carrier-and-arbitrary-finite-compatibility"
+      },
+      {
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/apex-mobile.png",
+        "sha256": "bdbdecf984d244c5e8a0a504044d6c07dfe6658142c759185301ea52b7b9e300",
+        "selector": "#surface-s5-apex-membership-and-closure-exact-criteria"
+      },
+      {
+        "screenshot": "/tmp/obelisk425-two-lane-render-accepted/grounding-mobile.png",
+        "sha256": "d6b071cc63a51ac689fc210eb3fee62dc759fbfa82078ecb908e52f6d5007f62",
+        "selector": "#applications-a5-perfect-cone-curved-ground-and-distinct-deviations"
+      }
+    ],
+    "t6_mobile": {
+      "parts": [
+        {
+          "tag": "P",
+          "text": "Theorem T6. Fix duration \u0394>0, constant a>0, \u03c4>0 with \u03c4\u0394 dimensionless, and positive endpoints q0,q1. A continuously controlled path qdot=\u2212\u03c4a u q with |u|\u22641 and instantaneous n=u satisfying (NZ) joins these endpoints if and only if",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "|log(q1/q0)|\u2264\u03c4a\u0394.",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "Proof. Integrate qdot/q to obtain log(q1/q0)=\u2212\u03c4a\u222b_0^\u0394 u(t)dt; the bound on u proves necessity. For sufficiency put m=\u2212log(q1/q0)/(\u03c4a\u0394). If m\u22600 use constant u=m, which is bounded and never zero. If m=0 use u(t)=t/\u0394\u22121/2, whose integral is0, range[-1/2,1/2] and unique zero \u0394/2. Define q by the exponential formula; it has the correct endpoints, positive gap and the claimed derivative/observation. \u220e",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "For any G2-feasible contacting finite family with positive fixed readout, the same reconstruction joins all semantic/population/contact interfaces along these paths. In particular a stationary endpoint step has a nonstationary current-compatible completion, provided \u201cstationary\u201d meant only equal endpoints. The theorem does not repair a requirement that geometry remain constant at all intermediate times. Nor does it preserve an old prescribed all-noncontact/control schedule: its completion uses the declared contacting driver. An I\u22610 sole-channel interval remains obstructed under the same law even when its endpoints agree.",
+          "tables": 0
+        },
+        {
+          "tag": "P",
+          "text": "Not every old Euler step q1=q0(1\u2212\u03c4a u) embeds in this duration1 bounded-rate family with the same \u03c4,a. At u=1 and0<\u03c4a<1, \u2212log(1\u2212\u03c4a)>\u03c4a: indeed e^{-x}>1\u2212x for x>0, by strict convexity of the exponential, then take logarithms. The endpoint criterion fails. Thus discrete and continuous witnesses remain separate declared application rules; one cannot call an arbitrary finite-step law the sampled solution of the continuous law without checking this sharp condition. This is a mathematical normalization/interface obstruction, not a requested new founder instrument.",
+          "tables": 0
+        }
+      ],
+      "captures": [
+        {
+          "screenshot": "/tmp/obelisk425-two-lane-render-accepted/t6-mobile-statement.png",
+          "sha256": "d2bf57b1c58c338f7c305db1042fcf11a1720490c74d0788e3bb1bfe062e4657"
+        },
+        {
+          "screenshot": "/tmp/obelisk425-two-lane-render-accepted/t6-mobile-proof.png",
+          "sha256": "09282917b9775322257abfb306860b4a0bef5af21a50c79c3f83e2ba42918910"
+        }
+      ],
+      "both_absolute_bars": true
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "page_errors": [],
+    "remote_requests": [],
+    "overflow_elements": [],
+    "elapsed_seconds": 5.159341812133789,
+    "status": "PASS_BROWSER_RENDER_CHECKS"
+  }
+}

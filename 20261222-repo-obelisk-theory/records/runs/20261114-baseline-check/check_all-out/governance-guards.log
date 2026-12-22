@@ -1,0 +1,21 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/agent-a006b7874ff3c620c
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/agent-a006b7874ff3c620c/.github/scripts", "test_check_governance.py"]
+test_a_deleted_change_record_does_not_count (test_check_governance.GovernanceTests) ... ok
+test_an_edited_approval_row_is_not_a_new_approval (test_check_governance.GovernanceTests) ... ok
+test_any_touched_record_satisfies_it_so_it_is_only_a_reminder (test_check_governance.GovernanceTests) ... ok
+test_committed_edit_without_a_record_still_fails (test_check_governance.GovernanceTests) ... ok
+test_each_approved_file_edited_alone_fails (test_check_governance.GovernanceTests) ... ok
+test_edit_with_a_new_approval_row_passes (test_check_governance.GovernanceTests) ... ok
+test_edit_with_a_new_or_changed_change_record_passes (test_check_governance.GovernanceTests) ... ok
+test_edited_existing_approval_row_alone_fails (test_check_governance.GovernanceTests) ... ok
+test_outside_git_it_is_not_checked (test_check_governance.GovernanceTests) ... ok
+test_unchanged_and_unrelated_edits_pass (test_check_governance.GovernanceTests) ... ok
+test_without_main_the_base_is_heads_first_parent (test_check_governance.GovernanceTests) ... ok
+test_lists_untracked_files_under_theory_and_run_folders_only (test_check_governance.UntrackedWarningTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.961s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

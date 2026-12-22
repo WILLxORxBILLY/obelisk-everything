@@ -1,0 +1,1 @@
+The continuation cites files inside the chat (`turn0file0`, later file cites) and the public fold study https://obelisk-fold-study.[omitted: account handle].chatgpt.site. Those file bytes are not in the share payload. The assistant's quotations and descriptions of them are in the transcript.

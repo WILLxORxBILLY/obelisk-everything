@@ -1,0 +1,141 @@
+[A1] trunk place weights on 2 bands are in ratio 1:6:3 (C-080 T7 volP_two), exact and float: PASS (exact [Fraction(1, 1), Fraction(6, 1), Fraction(3, 1)], float 6.000000000000000:3.000000000000000, tol=1e-14)
+[A2] feed of every band = C-079 item 2 closed form (exact Fractions, n<=12) and model float: PASS (exact True, worst float rel err 2.3e-16, tol=1e-13)
+[A3] per-unit-surface factor is exactly n/2 at the band next to A and 1/2 at the rim (C-079 surf_hearing_A/_rim): PASS (closed form exact True; n=96: c0=48.000000000000, rim=0.500000000000, tol=1e-12)
+[A4] the run record's nine least gains (kappa=lambda=1, two points; RESULTS.md line 86, four decimals) reproduced: PASS (n=1:3.82843; n=2:3.44584; n=3:3.36640; n=4:3.34090; n=6:3.32494; n=8:3.31946; n=12:3.13334; n=16:2.98887; n=24:2.81194; max dev 4.4e-05, tol=5e-5)
+[A4b] the same nine values round to C-079's two-decimal list: PASS (all nine equal at two decimals)
+[A5] n=1: least gain is exactly 1+2sqrt(2 lam/kappa) (C-079 dens_one_sharp): PASS (3.8284271257 vs 3.8284271247, tol=2e-9)
+[A6] records' run log lit_shape.log n=8 gamma=3.33: max 1.9291, min 0.9258, band-0 share 0.8644: PASS (1.9291, 0.9258, 0.8644, tol=6e-5)
+[A7] independent confirmation: two-point least gain on 4 bands, uptake 1, loss 1, to six decimals = 3.340895 (least_gain.log line 5): PASS (module 3.34089497 vs recorded 3.340895, tol=5e-7)
+[B1] two-point least gain on 6,12,24,48,72 bands rounds to the first reported sequence 3.02,2.98,2.70,2.50,2.41: PASS (n=6:3.02362; n=12:2.97828; n=24:2.70249; n=48:2.49895; n=72:2.40780; n=96:2.35331, tol=exact at 2 decimals)
+[B1-NEG] the claim 'the least gain is 2.86 on 12 bands and 2.53 on 48 bands (second report)' is false; counterexample rebuild gives 2.9783 and 2.4990: CONFIRMED
+[B1b] independent confirmations of the two-point values: reviewer's blind rebuild (to 2e-5) and orchestrator's mini rebuild (to 3e-4): PASS (max dev blind 5.3e-06, orchestrator 1.2e-04)
+[B2] every two-point least gain lies in the proved bracket [1+2sqrt(2lam/(kappa n)), 1+2sqrt(2lam/kappa)]: PASS (bracket at 96: [1.2500, 3.4495])
+[B3] proved gathered bound g* <= 2+4sqrt(lam/(kappa n)) holds; slack relative to U-2 falls with n; slack relative to U at 96 bands: PASS (U: 6:3.41421, 12:3.00000, 24:2.70711, 48:2.50000, 72:2.40825, 96:2.35355; (U-g*)/(U-2) 24..96: 0.00653, 0.00209, 0.00109, 0.00070; (U-g*)/U at 96: 1.0e-04)
+[B4] the column sending q=sqrt(2lam/(kappa c0)) on places casting across onto band 0 is a sub-solution at gamma=U(n): PASS (min margin on column n=24,96: 1.83e-05, 7.11e-08, tol=1e-15)
+[B4b] the gathered bound is informative (below the proved upper end 3.4495) exactly from 6 bands on at these parameters: PASS (vacuous for n in [1, 2, 3, 4, 5]; U(5)=3.5492, U(6)=3.4142)
+[B5] two-point least gain keeps falling as the surface is cut finer (6..96), uptake 1, loss 0.75: PASS (n=96: 2.35331)
+[B5-NEG] the claim 'the two-point least gain heads for 2 as the cut is refined, whatever the uptake and loss' is false; counterexample uptake 1, loss 0.1: 1.7596, 1.7565, 1.7563 on 6,24,96 bands (proved upper end 1.8944 < 2); uptake 8, loss 0.09: 1.2585, 1.2576, 1.2575 (upper end 1.3000): CONFIRMED
+[C0] Shadow landing tables: non-negative, every place's weights sum to one; cell quadrature nq=10 vs 20 agree: PASS (max |K10-K20| = 3.7e-07, tol=2e-4)
+[C0b] cell quadrature converges under refinement (nq 20 vs 40 closer than 10 vs 20): PASS (|K20-K40|=6.5e-09)
+[C0d] the module's Shadow tables equal an independently written cell average (own profile formulas, 20x20 points), n=12: PASS (len 3.7e-07, area 1.8e-07, angle 2.5e-07, tol=2e-6)
+[C0c] angle-even profile formula: rays spread evenly in planar angle between the two arms, in the meridian half-plane, land with CDF (2/pi)(atan(2s-1)+pi/4): PASS (max dev 2.1e-06, tol=2e-5 (midpoint rule in angle))
+[C1-len] shadow_len least gain settles under the cell-average convention: differences shrink by about 4 per halving: PASS (g*: 2.949365, 2.943289, 2.941723, 2.941325; ratios 3.88,3.94; Richardson limit 2.94119, tol=ratio in (3.3,4.6))
+[C5-len] shadow_len: extrapolation order pinned: estimated order within 0.25 of 2, and the stated limit agrees with the coarser-triple limit and Aitken's limit: PASS (orders 1.955, 1.980; limit 2.94119, coarser 2.94120, Aitken 2.94119, tol=1e-4)
+[C2-len] shadow_len: least gain in the proved bracket for any conserving landing (every band fed): PASS ([2.6531, 10.7425] contains 2.94133; min feed 5.5e-05)
+[C1-area] shadow_area least gain settles under the cell-average convention: differences shrink by about 4 per halving: PASS (g*: 2.992147, 2.984574, 2.982584, 2.982076; ratios 3.81,3.91; Richardson limit 2.98191, tol=ratio in (3.3,4.6))
+[C5-area] shadow_area: extrapolation order pinned: estimated order within 0.25 of 2, and the stated limit agrees with the coarser-triple limit and Aitken's limit: PASS (orders 1.929, 1.968; limit 2.98191, coarser 2.98192, Aitken 2.98190, tol=1e-4)
+[C2-area] shadow_area: least gain in the proved bracket for any conserving landing (every band fed): PASS ([2.7656, 10.2445] contains 2.98208; min feed 3.8e-06)
+[C1-angle] shadow_angle least gain settles under the cell-average convention: differences shrink by about 4 per halving: PASS (g*: 2.927613, 2.921087, 2.919405, 2.918979; ratios 3.88,3.96; Richardson limit 2.91884, tol=ratio in (3.3,4.6))
+[C5-angle] shadow_angle: extrapolation order pinned: estimated order within 0.25 of 2, and the stated limit agrees with the coarser-triple limit and Aitken's limit: PASS (orders 1.956, 1.984; limit 2.91884, coarser 2.91884, Aitken 2.91884, tol=1e-4)
+[C2-angle] shadow_angle: least gain in the proved bracket for any conserving landing (every band fed): PASS ([2.6709, 11.8866] contains 2.91898; min feed 3.6e-05)
+[C3] at the reported range's two-decimal precision all three limits lie in [2.92, 3.06] (len, area, angle): PASS (len 2.94119 -> 2.94, area 2.98191 -> 2.98, angle 2.91884 -> 2.92)
+[C3b] at four decimals the angle-even limit is 0.0012 below 2.92 (a margin finer than the reported precision; not a refutation); its values on 12 and 24 bands are above 2.92: PASS (2.92 - limit = 0.00116; n=12,24: 2.92761, 2.92109)
+[C4] no profile tried comes near 3.06: the largest limit is more than 0.05 below it: PASS (len 2.9412, area 2.9819, angle 2.9188; gap 0.0781)
+--- convention table: least gain on 12, 24, 48, 96 bands; difference ratios; extrapolated limit
+    centre    angle 2.92657 2.92082 2.91934 2.91896 | ratios 3.87,3.96 | limit (2nd order) 2.91884 | cell-average limit 2.91884
+    centre    area  2.99329 2.98496 2.98269 2.98210 | ratios 3.68,3.84 | limit (2nd order) 2.98191 | cell-average limit 2.98191
+    centre    len   2.94932 2.94332 2.94174 2.94133 | ratios 3.79,3.90 | limit (2nd order) 2.94119 | cell-average limit 2.94119
+    inclusive area  3.03183 3.00854 2.99569 2.98893 | ratios 1.81,1.90 | limit (1st order) 2.98216 | cell-average limit 2.98191
+    inclusive len   2.97359 2.95827 2.95004 2.94571 | ratios 1.86,1.90 | limit (1st order) 2.94139 | cell-average limit 2.94119
+[X1] the convention changes lattice values and convergence order, not the limit: cell centre second order, inclusive bands first order, limits within 1e-4 and 5e-4 of the cell-average limits: PASS (largest lattice difference at 12 bands 0.0397, tol=1e-4 (centre), 5e-4 (inclusive, 1st-order extrapolation))
+[X2] independent confirmations of the Shadow values: reviewer's blind conventions A and B (to 2e-5) and the orchestrator's cell-centre rebuild (to 3e-4): PASS (max dev blind A 5.3e-06, blind B 5.5e-06, orchestrator 1.8e-04)
+--- D table: kind, n, gamma/g*, store argmax (fraction A->rim), max store, store band0, store rim, I argmax, I band0/I max, place of max sending (r,D)
+    two          n= 48 x1.0   store peak 0.010 max 0.889 band0 0.889 rim 0.003 | I peak 0.010 I0/Imax 1.000 | max sending 0.455 at r=0.010,D=0.010 [lit]
+    two          n= 48 x1.01  store peak 0.010 max 0.916 band0 0.916 rim 0.005 | I peak 0.010 I0/Imax 1.000 | max sending 0.603 at r=0.010,D=0.010 [lit]
+    two          n= 48 x1.5   store peak 0.010 max 0.988 band0 0.988 rim 0.597 | I peak 0.010 I0/Imax 1.000 | max sending 2.659 at r=0.010,D=0.010 [lit]
+    two          n= 96 x1.0   store peak 0.005 max 0.919 band0 0.919 rim 0.001 | I peak 0.005 I0/Imax 1.000 | max sending 0.329 at r=0.005,D=0.005 [lit]
+    two          n= 96 x1.01  store peak 0.005 max 0.942 band0 0.942 rim 0.002 | I peak 0.005 I0/Imax 1.000 | max sending 0.459 at r=0.005,D=0.005 [lit]
+    two          n= 96 x1.5   store peak 0.005 max 0.993 band0 0.993 rim 0.563 | I peak 0.005 I0/Imax 1.000 | max sending 2.429 at r=0.005,D=0.005 [lit]
+    shadow_len   n= 48 x1.0   store peak 0.135 max 0.618 band0 0.603 rim 0.015 | I peak 0.135 I0/Imax 0.942 | max sending 1.196 at r=0.094,D=0.094 [lit]
+    shadow_len   n= 48 x1.01  store peak 0.135 max 0.651 band0 0.636 rim 0.022 | I peak 0.135 I0/Imax 0.939 | max sending 1.348 at r=0.115,D=0.115 [lit]
+    shadow_len   n= 48 x1.5   store peak 0.177 max 0.822 band0 0.812 rim 0.132 | I peak 0.177 I0/Imax 0.932 | max sending 3.187 at r=0.156,D=0.156 [lit]
+    shadow_area  n= 48 x1.0   store peak 0.427 max 0.575 band0 0.099 rim 0.027 | I peak 0.427 I0/Imax 0.081 | max sending 1.128 at r=0.385,D=0.385 [lit]
+    shadow_area  n= 48 x1.01  store peak 0.427 max 0.613 band0 0.119 rim 0.036 | I peak 0.427 I0/Imax 0.085 | max sending 1.301 at r=0.406,D=0.406 [lit]
+    shadow_area  n= 48 x1.5   store peak 0.448 max 0.804 band0 0.316 rim 0.163 | I peak 0.448 I0/Imax 0.113 | max sending 3.219 at r=0.427,D=0.427 [lit]
+    shadow_angle n= 48 x1.0   store peak 0.281 max 0.603 band0 0.496 rim 0.009 | I peak 0.281 I0/Imax 0.650 | max sending 1.144 at r=0.240,D=0.240 [lit]
+    shadow_angle n= 48 x1.01  store peak 0.281 max 0.638 band0 0.533 rim 0.013 | I peak 0.281 I0/Imax 0.647 | max sending 1.303 at r=0.240,D=0.240 [lit]
+    shadow_angle n= 48 x1.5   store peak 0.323 max 0.817 band0 0.743 rim 0.093 | I peak 0.323 I0/Imax 0.647 | max sending 3.146 at r=0.302,D=0.302 [lit]
+[D1] two points: the lit state's store and arrivals peak on the band next to A at every level tried: PASS (n=48 store at band0 at the fold 0.889, x1.01 0.916, x1.5 0.988)
+[D2] two points at the fold: band-0 store is near the gathered-state value 1/(1+sqrt(lam/(kappa n))) (0.889 at n=48): PASS (n=48 0.8890 vs 0.8889; n=96 0.9188 vs 0.9188, tol=0.01)
+[D3] Shadow at 1.5 x g*: the store peaks where level sending is counted most thickly per unit of surface (argmax c), cell-average convention: PASS (len: store peak 0.177, argmax c 0.172; area: store peak 0.448, argmax c 0.448; angle: store peak 0.323, argmax c 0.320, tol=one band + 0.005)
+[D4] Shadow (len, angle): the lit state is not gathered at A and the band next to A is not faint (store > 0.1); area-even: band next to A holds a small store: PASS (band0 store x1.01: len 0.636, area 0.119, angle 0.533)
+[D5] length-even, 1.5 x g*, 48 bands: store share nearly level from A to 0.2 of the way (spread under 2% of the crest), unlike area-even (spread over 30%); band next to A against the crest: PASS (len band0 0.8117, crest 0.8222 at 0.177, spread on [0, 0.2] 0.0105; area spread on [0, 0.2] 0.4469 (crest 0.8037), tol=2% / 30% of the crest)
+[D6] area-even, 1.5 x g*: the band next to A empties as the surface is cut finer while the crest stays: PASS (band0 on 12,24,48,96: 0.579, 0.450, 0.316, 0.200; crest 0.8038, 0.8037, 0.8037, 0.8037)
+[D7] near A the lit state depends on the convention: length-even, 1.5 x g*, 48 bands: cell centre band0 0.814 (crest at 0.177); inclusive bands put the crest ON the band next to A (counting factor there near 2, not 1): PASS (centre band0 0.8137 crest 0.8222 at 0.177; inclusive band0 0.8896 crest at 0.010, c0 1.897)
+--- E table: weights, landing, n, top value, second, top-pattern peak, pattern at band next to A, at rim, HS norm
+    slice two          n= 12 top 0.500000 second 0.250000 peak 0.1250 v(A) 1.0000 v(rim) 1.0000 HS 0.96825
+    slice two          n= 24 top 0.500000 second 0.250000 peak 0.1875 v(A) 1.0000 v(rim) 1.0000 HS 1.29904
+    slice two          n= 48 top 0.500000 second 0.250000 peak 0.0312 v(A) 1.0000 v(rim) 1.0000 HS 1.78536
+    slice two          n= 96 top 0.500000 second 0.250000 peak 0.0052 v(A) 1.0000 v(rim) 1.0000 HS 2.48747
+    slice two          n=192 top 0.500000 second 0.250000 peak 0.0078 v(A) 1.0000 v(rim) 1.0000 HS 3.49106
+    slice shadow_flat  n= 12 top 0.129160 second 0.032550 peak 0.5417 v(A) 0.2411 v(rim) 0.2411 HS 0.13455
+    slice shadow_flat  n= 24 top 0.114636 second 0.028745 peak 0.4792 v(A) 0.1256 v(rim) 0.1256 HS 0.11932
+    slice shadow_flat  n= 48 top 0.107819 second 0.026979 peak 0.4896 v(A) 0.0641 v(rim) 0.0641 HS 0.11219
+    slice shadow_flat  n= 96 top 0.104529 second 0.026139 peak 0.4948 v(A) 0.0324 v(rim) 0.0324 HS 0.10875
+    slice shadow_flat  n=192 top 0.102915 second 0.025730 peak 0.4974 v(A) 0.0163 v(rim) 0.0163 HS 0.10707
+    slice shadow_len   n= 12 top 0.597009 second 0.352522 peak 0.5417 v(A) 0.0918 v(rim) 0.0918 HS 0.79070
+    slice shadow_len   n= 24 top 0.600320 second 0.361364 peak 0.4792 v(A) 0.0408 v(rim) 0.0408 HS 0.83421
+    slice shadow_len   n= 48 top 0.601176 second 0.363705 peak 0.5104 v(A) 0.0191 v(rim) 0.0191 HS 0.85946
+    slice shadow_len   n= 96 top 0.601393 second 0.364304 peak 0.4948 v(A) 0.0092 v(rim) 0.0092 HS 0.87339
+    slice shadow_len   n=192 top 0.601447 second 0.364455 peak 0.5026 v(A) 0.0045 v(rim) 0.0045 HS 0.88083
+    slice shadow_area  n= 12 top 0.624894 second 0.366257 peak 0.5417 v(A) 0.0199 v(rim) 0.1199 HS 0.82206
+    slice shadow_area  n= 24 top 0.628836 second 0.376224 peak 0.5625 v(A) 0.0047 v(rim) 0.0543 HS 0.86746
+    slice shadow_area  n= 48 top 0.629861 second 0.378881 peak 0.5729 v(A) 0.0011 v(rim) 0.0256 HS 0.89328
+    slice shadow_area  n= 96 top 0.630120 second 0.379561 peak 0.5677 v(A) 0.0003 v(rim) 0.0124 HS 0.90728
+    slice shadow_area  n=192 top 0.630186 second 0.379733 peak 0.5651 v(A) 0.0001 v(rim) 0.0061 HS 0.91466
+    slice shadow_angle n= 12 top 0.617643 second 0.374683 peak 0.5417 v(A) 0.0615 v(rim) 0.0615 HS 0.82756
+    slice shadow_angle n= 24 top 0.621480 second 0.384894 peak 0.4792 v(A) 0.0246 v(rim) 0.0246 HS 0.87611
+    slice shadow_angle n= 48 top 0.622470 second 0.387590 peak 0.5104 v(A) 0.0109 v(rim) 0.0109 HS 0.90367
+    slice shadow_angle n= 96 top 0.622721 second 0.388277 peak 0.4948 v(A) 0.0051 v(rim) 0.0051 HS 0.91860
+    slice shadow_angle n=192 top 0.622783 second 0.388450 peak 0.5026 v(A) 0.0025 v(rim) 0.0025 HS 0.92645
+    axis  two          n= 12 top 3.046600 second 1.072135 peak 0.0417 v(A) 1.0000 v(rim) 0.0082 HS 3.44527
+    axis  two          n= 24 top 6.022063 second 2.032087 peak 0.0208 v(A) 1.0000 v(rim) 0.0019 HS 6.74664
+    axis  two          n= 48 top 12.010718 second 4.014892 peak 0.0104 v(A) 1.0000 v(rim) 0.0005 HS 13.39192
+    axis  two          n= 96 top 24.005283 second 8.007181 peak 0.0052 v(A) 1.0000 v(rim) 0.0001 HS 26.70934
+    axis  two          n=192 top 48.002623 second 16.003529 peak 0.0026 v(A) 1.0000 v(rim) 0.0000 HS 53.36019
+    axis  shadow_flat  n= 12 top 0.267663 second 0.076403 peak 0.0417 v(A) 1.0000 v(rim) 0.0302 HS 0.28148
+    axis  shadow_flat  n= 24 top 0.230026 second 0.064975 peak 0.0208 v(A) 1.0000 v(rim) 0.0147 HS 0.24225
+    axis  shadow_flat  n= 48 top 0.212058 second 0.057477 peak 0.0104 v(A) 1.0000 v(rim) 0.0075 HS 0.22269
+    axis  shadow_flat  n= 96 top 0.203546 second 0.053647 peak 0.0052 v(A) 1.0000 v(rim) 0.0038 HS 0.21316
+    axis  shadow_flat  n=192 top 0.199462 second 0.051865 peak 0.0026 v(A) 1.0000 v(rim) 0.0019 HS 0.20855
+    axis  shadow_len   n= 12 top 0.897845 second 0.488563 peak 0.1250 v(A) 0.9780 v(rim) 0.0283 HS 1.12751
+    axis  shadow_len   n= 24 top 0.902811 second 0.502224 peak 0.1042 v(A) 0.9609 v(rim) 0.0126 HS 1.17854
+    axis  shadow_len   n= 48 top 0.904074 second 0.505812 peak 0.1146 v(A) 0.9484 v(rim) 0.0059 HS 1.20542
+    axis  shadow_len   n= 96 top 0.904391 second 0.506725 peak 0.1094 v(A) 0.9392 v(rim) 0.0029 HS 1.21902
+    axis  shadow_len   n=192 top 0.904471 second 0.506955 peak 0.1068 v(A) 0.9334 v(rim) 0.0014 HS 1.22575
+    axis  shadow_area  n= 12 top 0.819569 second 0.450755 peak 0.3750 v(A) 0.2408 v(rim) 0.0662 HS 1.03661
+    axis  shadow_area  n= 24 top 0.824521 second 0.462898 peak 0.3958 v(A) 0.1187 v(rim) 0.0299 HS 1.08487
+    axis  shadow_area  n= 48 top 0.825796 second 0.466090 peak 0.4062 v(A) 0.0588 v(rim) 0.0141 HS 1.11052
+    axis  shadow_area  n= 96 top 0.826118 second 0.466904 peak 0.4115 v(A) 0.0292 v(rim) 0.0068 HS 1.12370
+    axis  shadow_area  n=192 top 0.826199 second 0.467109 peak 0.4089 v(A) 0.0146 v(rim) 0.0034 HS 1.13035
+    axis  shadow_angle n= 12 top 0.908677 second 0.509151 peak 0.2917 v(A) 0.7427 v(rim) 0.0227 HS 1.15435
+    axis  shadow_angle n= 24 top 0.913855 second 0.523191 peak 0.2708 v(A) 0.6563 v(rim) 0.0093 HS 1.20813
+    axis  shadow_angle n= 48 top 0.915173 second 0.526824 peak 0.2604 v(A) 0.6090 v(rim) 0.0042 HS 1.23585
+    axis  shadow_angle n= 96 top 0.915505 second 0.527744 peak 0.2656 v(A) 0.5832 v(rim) 0.0020 HS 1.24970
+    axis  shadow_angle n=192 top 0.915588 second 0.527975 peak 0.2630 v(A) 0.5692 v(rim) 0.0010 HS 1.25651
+[E1] flat slice, two points: largest value is exactly 1/2 and the next 1/4 on every lattice (latA_eq: (1/4)I + (1/(4n))J): PASS (n=192: 0.499999999999999, 0.250000000000000, tol=1e-12)
+[E1-NEG] the claim 'the two-point round trip's largest value is not a number that converges as the cut is refined' is false; counterexample in the flat slice it is 1/2 on every lattice (it converges); the claim holds only round the axis: CONFIRMED
+[E2] round the axis, two points: largest value grows like n/4 (unbounded multiplier toward A), pattern on band 0: PASS (top/n: 0.25388, 0.25092, 0.25022, 0.25006, 0.25001, tol=0.01)
+[E2b] round the axis, two points: diagonal of the round trip = c_k/2 + 1/(4n) exactly; top value >= (n^2+1)/(4n): PASS (n=192 top 48.002623 >= 48.001302, tol=1e-12)
+[E3] flat slice, flat profile: top value -> 1/pi^2 at O(1/n), second/top -> 1/4, top pattern -> sin(pi rho), peak -> 1/2: PASS (top 0.102915 vs 0.101321, err ratio 2.01, 1-corr with sin(pi rho) n=96,192: 5.6e-05, 1.4e-05, tol=O(1/n) value, 1-corr shrinking >3x per halving)
+[E4] flat slice, flat profile: lattice round trip -> kernel min(rho,rho')(1-max(rho,rho')) at O(1/n): PASS (max dev n=96 5.18e-03, n=192 2.60e-03, tol=1/n)
+[E5] round the axis, flat profile: top value -> 1/mu1 of the derived Sturm-Liouville problem (O(1/n)); pattern peaks AT A: PASS (1/mu1 = 0.195532; lattice n=192 0.199462; err ratio 2.04, tol=O(1/n))
+[E6] every conserving Shadow round trip: Hilbert-Schmidt norm and top value converge under refinement: PASS (slice/len HS 0.8808 (step ratio 0.53), top 0.601447; slice/area HS 0.9147 (step ratio 0.53), top 0.630186; slice/angle HS 0.9265 (step ratio 0.53), top 0.622783; axis/len HS 1.2258 (step ratio 0.49), top 0.904471; axis/area HS 1.1304 (step ratio 0.50), top 0.826199; axis/angle HS 1.2565 (step ratio 0.49), top 0.915588)
+[E7] round the axis, top pattern at A: len and angle stay well above zero; area-even goes to zero (halves per halving): PASS (len v(A) 0.933 peak 0.107; area v(A) 0.015 peak 0.409; angle v(A) 0.569 peak 0.263)
+[E7-NEG] the claim 'every Shadow top pattern is zero at A (true in the flat slice for every profile)' is false; counterexample round the axis the length-even pattern is 0.933 of its peak on the band next to A, flat profile 1.000: CONFIRMED
+[E8] every conserving landing (rows sum to one): the trunk's shared-out round trip on amounts has column sums one and largest value 1; the non-conserving flat profile does not: PASS (n=12,48, four module landings and two other conventions; flat profile column sums 6.65..8.51, tol=1e-10)
+[E9] every band, 24 and 96 bands: lattice feed with the exact weight of the diagonal half cells = continuum integral of c(rho) rho over the band; the records' weights differ from it by exactly 1/(12 n^3) per band: PASS (len exact-weight rel 4.5e-08, records-weight rel up to 6.7e-03; area exact-weight rel 1.1e-07, records-weight rel up to 3.3e-02; angle exact-weight rel 4.1e-08, records-weight rel up to 9.3e-03; on 24 bands the shortfall is largest on the band next to A: 0.0067 / 0.0327 / 0.0094 of the feed (len / area / angle), pinned to 5e-4, tol=1e-6 (exact weights; the module's cell quadrature); 1e-9 relative on the 1/(12 n^3) term)
+[E9c] closed forms for arrivals per unit of surface equal the direct double integral of the landing density, rho = 0.05, 0.2, 0.5, 0.8: PASS (len rel 1.9e-13, area rel 1.4e-15, angle rel 9.6e-16, tol=1e-9)
+[E10] per unit of surface near A (level sending): len -> 1, angle -> 2/pi, area -> 0 like 2 rho ln(1/rho), flat -> 1/2; two points -> infinity: PASS (len c(1e-5)=1.000055 vs 1.000000; angle c(1e-5)=0.636687 vs 0.636620; area c/(2 rho ln(1/rho)) at 1e-5,1e-6: 1.0267, 1.0222; area c(1e-5)=2.36e-04; two c(1e-5)=25000, tol=2e-4 (len, angle: correction ~ (rho/2)ln(1/rho)); 0.12 (area ratio, correction ~ 1/ln(1/rho)))
+[E10b] the band next to A on the lattice approaches those limits (len, angle bounded; area falls; two points = n/2), cell-average convention: PASS (len 1.0346->1.0135; area 0.2052->0.0705; angle 0.7402->0.6719)
+[E11] W-099 reading 1 (L1 read as distance to A): what lands within radius 1e-3 of A is tiny for every landing (A itself receives nothing): PASS (shadow_len: 5.01e-07, shadow_area: 5.03e-09, shadow_angle: 3.21e-07, two: 2.50e-04)
+[E12] at silence the trunk's linear part is zero (store at zero sends nothing back): J(0)=0, T(eps) = O(eps^2): PASS (ratio should be 10; T(eps)/eps at 1e-4,1e-5: 2.398e-03, 2.400e-04)
+[G1] run from the top (all sending gamma, stores full) ends at the greatest resting state (C-080 T5): PASS (|e(400)-greatest| = 3.8e-14; rtol 1e-8 vs 1e-10 diff 3.2e-14, tol=1e-5)
+[G2] run from silence stays silent: PASS (max 0.0e+00)
+[G3] runs keep order (per-place rates 0.5..2, starts ordered): PASS (min gap e 2.3e-09, stores 2.2e-10, tol=1e-9)
+[G4] below the least gain the run from the top ends silent: PASS (max e(3000) -9.1e-34, tol=1e-3)
+[G5] run with gain varying in time, drive and fixed-seed noise is reproducible and seed-dependent: PASS (seed 3 twice identical; seed 4 differs by 2.4e-02)
+[G6] Shadow (len): run from the top ends at the greatest resting state: PASS (2.0e-13, tol=1e-5)
+[G7] run() with unequal place rates (0.3..2.5) agrees with an independent fixed-step RK4 of the records' law (two points n=6, length-even n=8, stores inside and above one): PASS (worst |difference| per case: 2.7e-11, 7.0e-10, 1.2e-11, 2.5e-09, tol=1e-8)
+runtime 166.4 s
+SUMMARY trunk: 66/66 checks passed

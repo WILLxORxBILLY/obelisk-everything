@@ -1,0 +1,45 @@
+from itertools import combinations
+from collections import Counter
+
+def partitions(n):
+    """Canonical restricted-growth representations of set partitions."""
+    def rec(a, hi):
+        if len(a)==n:
+            yield tuple(a)
+        else:
+            for c in range(hi+2):
+                yield from rec(a+[c], max(hi,c))
+    yield from rec([0],0)
+
+def robust_lumpings(n,k,edges):
+    configs=tuple(combinations(range(n), k))
+    ids={x:i for i,x in enumerate(configs)}
+    sw=[]
+    for i,j in edges:
+        perm=[]
+        for s in configs:
+            r=set(s)
+            if (i in r)!=(j in r): r.symmetric_difference_update({i,j})
+            perm.append(ids[tuple(sorted(r))])
+        sw.append(perm)
+    ok=[]
+    total=0
+    for p in partitions(len(configs)):
+        total+=1
+        if all(p[i]==p[j] or True for i in range(len(p)) for j in []):
+            # consistency of labels under all transpositions
+            if all(all(p[swp[i]]==p[swp[j]] 
+                       for i in range(len(configs)) for j in range(i))
+                   for swp in sw if True
+                  ) if len(set(p)) == 1 else False:
+                pass
+        # optimize check by only pairs grouped
+        pairs=[(i,j) for i in range(len(configs)) for j in range(i) if p[i]==p[j]]
+        if all(all(p[perm[i]]==p[perm[j]] for i,j in pairs) for perm in sw):
+            ok.append(p)
+    return configs, ok,total
+for n,k in [(4,2),(5,2),(4,1)]:
+    configs, ok,total=robust_lumpings(n,k,[(i,i+1) for i in range(n-1)])
+    print(n,k,'configs',len(configs),'partitions scanned',total,'robust count',len(ok), 'sizes',sorted(set(len(set(p)) for p in ok)))
+    if n==4 and k==2:
+        for p in ok:print({c:[configs[i] for i,x in enumerate(p) if x==c] for c in set(p)})

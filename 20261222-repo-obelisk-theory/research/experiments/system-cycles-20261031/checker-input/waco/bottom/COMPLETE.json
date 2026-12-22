@@ -1,0 +1,43 @@
+{
+  "status": "complete_with_unresolved_issues",
+  "phase": 2,
+  "role": "bottom",
+  "completed_at_utc": "2026-10-31T08:15:07Z",
+  "working_story_sha256": "0966c20ad4f211dee2d996de8fd9b96540452620b4fd429c02add8e00cdca85d",
+  "story_agreement_status": "agree_with_corrections",
+  "partner_acceptance": "unknown; this is the bottom worker's review only",
+  "files": [
+    "REPORT.md",
+    "MAP.json",
+    "STORY-AGREEMENT.md",
+    "STORY-AGREEMENT.json",
+    "VALIDATION.json",
+    "build_map.py",
+    "validate_map.py",
+    "STORY-SEED.md",
+    "STORY-SEED.json",
+    "PHASE1.json",
+    "citations.json"
+  ],
+  "checks_actually_run": {
+    "working_story_sha256_verified": true,
+    "both_frozen_seeds_read": true,
+    "agreement_moment_ids_match_working_story": true,
+    "map_build_command": "python build_map.py",
+    "map_validation_command": "python validate_map.py",
+    "map_validation_result": "pass; 11 moments, 22 cells, 242 cell states, 148 positioned coordinates; no errors",
+    "checked": ["stable IDs", "all four angular poles", "finite h/theta/d and Cartesian coordinates", "surface and apex domain", "latest-keyframe hold and status transitions", "conditional survivor and unknown-L1 guards"],
+    "map_sha256": "0d9485873babf7aea800249d5231c9bba5ff8b7008d6f93a1a4b112596392102",
+    "citation_ledger_verification": "REPORT.md and STORY-AGREEMENT.md passed; one registered but unused source [3] warning; evidence-quote gate not run",
+    "fictional_example_arithmetic": "4-3=1; 1/(3+1)=0.25; 0.6*0.25=0.15",
+    "named_files_existed_before_completion_receipt": true
+  },
+  "unresolved": [
+    "The partner has not accepted or rejected these concrete corrections in this worker's view.",
+    "The breadth and historical operativity of candidate A, particularly after the fire, remain unresolved; M09–M10 are conditional or unknown.",
+    "Individual choice, coercion, dissent, enforcement and the continuity of aggregate cells are incompletely evidenced.",
+    "Fire origin, ultimate responsibility and the counterfactual feasibility of peaceful surrender remain contested or unknown.",
+    "All coordinates are illustrative, not calibrated historical measurements; historical L2, gap, L3 and V were not calculated.",
+    "Drawing rule remains open; this bottom-up report does not stand in for the partner's independent top-down shape assessment."
+  ]
+}

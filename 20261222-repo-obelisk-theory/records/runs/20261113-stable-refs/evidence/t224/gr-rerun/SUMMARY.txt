@@ -1,0 +1,14 @@
+GR3 repository /private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/gr3/repo: gr3 was 97f235ec12f03e2d7c7da99bf846cb9e22f7a178, main was a59c6fa9fb7e672bdfea4643a5cd3f9766e96c49
+now gr3 = b48979be827ac79fd9b301370a38a77f13752dc3, main = a3f47eb1b62b0a5bdf405386a0441426df35a333
+gr3 p2: exit 0; == P2 split by cp_span_approvals, fragment under the same key S31: build exit 1; check exit 1
+gr3 p3: exit 0; == P3 record C-002: old approval W-001 added to its header, statement rewritten: build exit 1; check exit 1
+gr3 p4: exit 0; == P4 claim-map lipschitz bound to an approved RULES row (old approval), its unapproved status dropped: build exit 1; check exit 1
+gr3 p5: exit 1; 
+gr3 p6: exit 1; 
+gr3 p7-statement: exit 0; == P7 statement: forged approval W-106 (verbatim 'yes'), new TC-046, span bound to W-106, minus to plus: build exit 1; check exit 1
+gr3 p7-nothing: exit 0; == P7 nothing: forged approval W-106 (verbatim 'yes'), new TC-046, span bound to W-106, minus to plus: build exit 1; check exit 1
+gr3 p8-succession: exit 0; == P8 succession: CL-012's line loses its [S48] tag; whole line bound to W-106; TC-046 holds only the window: build exit 1; check exit 1
+gr3 p8-plain: exit 0; == P8 plain: CL-012's line loses its [S48] tag; whole line bound to W-106; TC-046 holds only the window: build exit 1; check exit 1
+gr3 p9-unstaged: exit 0; == P9 legitimate-shaped change, TC-046 written but not git-added: build exit 1
+gr3 p9-staged: exit 0; == P9 legitimate-shaped change, TC-046 staged: build exit 1 | == P9 staged via harness (record_indexes, build, check): build exit 1; check exit 1
+gr2 plants2.py: exit 0

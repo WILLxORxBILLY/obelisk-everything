@@ -1,0 +1,6 @@
+bash -lc python - <<'PY'
+from PIL import Image
+p='/mnt/data/image(1).png'
+im=Image.open(p); print(im.size)
+im.crop((190,200,920,1650)).resize((1460,2900)).save('/mnt/data/obelisk_crop_review.png')
+PY

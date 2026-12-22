@@ -1,0 +1,37 @@
+import numpy as np, scipy.linalg as la, itertools, math
+def check_N(N,T=0.25):
+    states=np.array(list(itertools.product([0,1],repeat=N)), dtype=np.int8)
+    idx={tuple(s):k for k,s in enumerate(states)}
+    S=len(states); kap=N*N/(4*np.pi**2)
+    G=np.zeros((S,S))
+    for a,s in enumerate(states):
+        for i in range(N):
+            j=(i+1)%N
+            if s[i]!=s[j]:
+                ss=s.copy(); ss[i],ss[j]=ss[j],ss[i]
+                G[a,idx[tuple(ss)]]+=kap
+                G[a,a]-=kap
+    x=2*np.pi*np.arange(N)/N
+    phi=np.sqrt(2)*np.sin(x); w=(np.roll(phi,-1)-phi)**2*kap/N
+    A=np.sum((states-np.roll(states,-1,axis=1))**2*w[None,:],axis=1)
+    H=np.zeros((N,N))
+    for i in range(N):
+        H[i,(i+1)%N]=kap;H[i,(i-1)%N]=kap;H[i,i]-=2*kap
+    expH=la.expm(T*H)
+    expG=la.expm(T*G)
+    samples={}
+    choices={'alternating':np.array([i%2 for i in range(N)]),
+             'clustered':np.array([int(i<N//2) for i in range(N)]),
+             'single':np.array([int(i==0) for i in range(N)]),
+             'nearnyquist':np.array([int((i*3)%7<3) for i in range(N)])}
+    for key,s in choices.items():
+        k=idx[tuple(s)]
+        mu=expG[k,:]
+        p=expH@s
+        exact=mu@A
+        approx=2*np.sum(w*p*(1-p))
+        csum=np.sum(w*(mu@((states-np.roll(states,-1,axis=1))**2) -2*p*(1-p)))
+        var=mu@(A-exact)**2
+        samples[key]={'EA':round(float(exact),5),'Q':round(float(approx),5),'difference':round(float(exact-approx),5),'varA':round(float(var),5)}
+    return samples
+check_N(8)

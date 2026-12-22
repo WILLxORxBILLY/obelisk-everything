@@ -1,0 +1,51 @@
+== A1. Exact equivalence: stirred model with barrier 1  ==  unstirred model with barrier 1-f ==
+f=0.0: max |(u_stirred - f) - v_unstirred| = 0.00e+00; max |sigma difference| = 0.00e+00
+f=0.3: max |(u_stirred - f) - v_unstirred| = 1.45e-15; max |sigma difference| = 0.00e+00
+f=0.6: max |(u_stirred - f) - v_unstirred| = 1.51e-15; max |sigma difference| = 0.00e+00
+
+== A2. Burnability: a front exists iff Lambda/(1-f) >= Gmin(ell)  (p09's condition with the lowered barrier) ==
+Lambda=3, ell=0.1: Gmin=2.0944; unstirred burnable: True; smallest stirring fraction f=u0/u* that makes it burnable: 0.0000
+Lambda=3, ell=0.3: Gmin=3.1492; unstirred burnable: False; smallest stirring fraction f=u0/u* that makes it burnable: 0.0474
+Lambda=3, ell=0.4: Gmin=3.5889; unstirred burnable: False; smallest stirring fraction f=u0/u* that makes it burnable: 0.1641
+Lambda=3, ell=0.5: Gmin=4.0000; unstirred burnable: False; smallest stirring fraction f=u0/u* that makes it burnable: 0.2500
+Lambda=3, ell=1.0: Gmin=5.8284; unstirred burnable: False; smallest stirring fraction f=u0/u* that makes it burnable: 0.4853
+
+== A3. Critical push M*(f) for a concentrated push (box width 1, half-line), Lambda=3 ==
+   check of the scaling law M*(f) = (1-f) * m(Lambda/(1-f)) with m the unit-barrier critical push
+ell=0.1 f=0.0: M*=   1.0000   (1-f)*m(Lambda_eff= 3.00)=   1.0000   local floor (1-f)*width=1.000
+ell=0.1 f=0.2: M*=   0.8008   (1-f)*m(Lambda_eff= 3.75)=   0.8000   local floor (1-f)*width=0.800
+ell=0.1 f=0.4: M*=   0.6006   (1-f)*m(Lambda_eff= 5.00)=   0.6000   local floor (1-f)*width=0.600
+ell=0.1 f=0.6: M*=   0.4004   (1-f)*m(Lambda_eff= 7.50)=   0.4000   local floor (1-f)*width=0.400
+ell=0.1 f=0.8: M*=   0.2002   (1-f)*m(Lambda_eff=15.00)=   0.2000   local floor (1-f)*width=0.200
+ell=0.4 f=0.0: M*=      inf   (1-f)*m(Lambda_eff= 3.00)=      inf   local floor (1-f)*width=1.000
+ell=0.4 f=0.2: M*=   0.8008   (1-f)*m(Lambda_eff= 3.75)=   0.8000   local floor (1-f)*width=0.800
+ell=0.4 f=0.4: M*=   0.6006   (1-f)*m(Lambda_eff= 5.00)=   0.6000   local floor (1-f)*width=0.600
+ell=0.4 f=0.6: M*=   0.4004   (1-f)*m(Lambda_eff= 7.50)=   0.4000   local floor (1-f)*width=0.400
+ell=0.4 f=0.8: M*=   0.2002   (1-f)*m(Lambda_eff=15.00)=   0.2000   local floor (1-f)*width=0.200
+
+== A4. Concentrated versus smeared push of the same amount (ell=0.1, Lambda=3): critical amount vs width ==
+f=0.0: w=0.2:0.853  w=0.5:0.857  w=1:1.000  w=2:2.000  w=4:4.000  w=8:8.000  w=16:16.000   (density floor (1-f)*w)
+f=0.5: w=0.2:0.244  w=0.5:0.250  w=1:0.500  w=2:1.000  w=4:2.000  w=8:4.000  w=16:8.000   (density floor (1-f)*w)
+
+== B1. Smooth barrier (Semenov/Frank-Kamenetskii): x' = delta e^x - x + s ==
+delta=0.1: stirring at which the cold state vanishes s_c = ln(1/delta) - 1 = 1.302585
+  s | x_cold | x_unstable | w*(s)=x_u-x_c | 2 sqrt(2(s_c-s)) | barrier dU | (4 sqrt2/3)(s_c-s)^1.5 | ODE check
+   0.00000 |  0.1118 |  3.5772 |  3.46532 |  3.22811 |  2.926e+00 |  2.803e+00 | ODE threshold  3.46532
+   0.50000 |  0.7017 |  3.3499 |  2.64813 |  2.53391 |  1.392e+00 |  1.356e+00 | ODE threshold  2.64813
+   1.00000 |  1.4093 |  2.9914 |  1.58213 |  1.55585 |  3.170e-01 |  3.139e-01 | ODE threshold  1.58213
+   1.20000 |  1.8127 |  2.7238 |  0.91109 |  0.90591 |  6.217e-02 |  6.196e-02 | ODE threshold  0.91109
+   1.29259 |  2.1578 |  2.4408 |  0.28300 |  0.28284 |  1.886e-03 |  1.886e-03 | ODE threshold  0.28300
+   1.30249 |  2.2884 |  2.3167 |  0.02828 |  0.02828 |  1.886e-06 |  1.886e-06 | ODE threshold  0.02838
+  fitted exponents near the fold (s_c - s from 1e-2 to 1e-6):
+   w* ~ (s_c-s)^0.5000;  dU ~ (s_c-s)^1.5000
+   classic Semenov check: unstirred critical delta = 1/e = 0.367879; s_c(1/e) = 0.00e+00
+
+== C. Composite on one strip (model A, Lambda=3, ell=0.1, rho=0): far place d=64 stirs, near place d=2 pushes ==
+steady background per unit far emission rate: max = 0.30922; far emission rate at which stirring ALONE reaches the barrier: e_f,crit = 3.234
+(for comparison: the far place's peak per-cell arrival share is 0.03264; near place's 0.4500)
+  e_f/e_f,crit | u0 max | critical near burst e_n* | e_n*/e_n*(0)
+   0.00 | 0.0000 |    2.2227 | 1.0000
+   0.25 | 0.2500 |    1.6680 | 0.7504
+   0.50 | 0.5000 |    1.1133 | 0.5009
+   0.75 | 0.7500 |    0.5576 | 0.2509
+   0.90 | 0.9000 |    0.2241 | 0.1008

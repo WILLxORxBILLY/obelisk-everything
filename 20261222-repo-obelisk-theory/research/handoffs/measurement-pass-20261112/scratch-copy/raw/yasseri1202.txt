@@ -1,0 +1,893 @@
+1
+Dynamics of conflicts in Wikipedia
+Taha Yasseri
+1∗
+, Robert Sumi
+1
+, Andr´as Rung
+1
+, Andr´as Kornai
+1,2
+, J´anos Kert´esz
+1
+1 Department of Theoretical Physics, Budapest University of Technology and Economics,
+Budapest, Hungary.
+2 Computer and Automation Research Institute, Hungarian Academy of Sciences,
+Budapest, Hungary.
+∗ E-mail: yasseri@phy.bme.hu
+Abstract
+In this work we study the dynamical features of editorial wars in Wikipedia (WP). Based on our previously
+established algorithm, we build up samples of controversial and peaceful articles and analyze the temporal
+characteristics of the activity in these samples. On short time scales, we show that there is a clear
+correspondence between conflict and burstiness of activity patterns, and that memory effects play an
+important role in controversies. On long time scales, we identify three distinct developmental patterns
+for the overall behavior of the articles. We are able to distinguish cases eventually leading to consensus
+from those cases where a compromise is far from achievable. Finally, we analyze discussion networks and
+conclude that edit wars are mainly fought by few editors only.
+Introduction
+New media such as the internet and the web enable entirely new ways of collaboration, opening unprece-
+dented opportunities for handling tasks of extraordinary size and complexity. Such collaborative schemes
+have already been used to solve challenges in software engineering [1] and mathematics [2]. Understanding
+the laws of internet-based collaborative value production is of great importance.
+Perhaps the most prominent example of such value production is Wikipedia (WP), a free, collab-
+orative, multilingual internet encyclopedia [3]. WP evolves without the supervision of a pre-selected
+expert team, its voluntary editors define the rules and maintain the quality. WP has grown beyond
+other encyclopedias both in size and in use, having unquestionably become the number one reference
+in practice. Although criticism has been continuously expressed concerning its reliability and accuracy,
+arXiv:1202.3643v2 [physics.soc-ph] 2 May 2012
+
+2
+partly because the editorial policy is in favor of consensus over credentials [4], independent studies have
+shown that, as early as in 2005, science articles in WP and Encyclopedia Britannica were of compara-
+ble quality [5]. As every edit and discussion post is saved and available, WP is particularly well suited
+to study internet-based collaborative processes. Indeed, WP has been studied extensively from differ-
+ent aspects including the growth of content and community [6, 7], coverage [8, 9] and evolution of the
+hyperlink networks [10–14], the extraction of semantic networks [15–17], linguistic studies [18–20], user
+reputation [21] and collaboration quality [22, 23], vandalism detection [24–26], and the social aspects of
+the editor community [27–32].
+Usually, different editors constructively extend each other’s text, correct minor errors and mistakes
+until a consensual article emerges – this is the most natural, and by far the most common, way for a
+WP entry to be developed [33]. Good examples include (WP articles will be cited in typewriter font
+throughout the text) Benjamin Franklin, Pumpkin or Helium. As we shall see, in the English WP close
+to 99% of the articles result from this rather smooth, constructive process. However, the development of
+WP articles is not always peaceful and collaborative, there are sometimes heavy fights called edit wars
+between groups representing opposing opinions. Schneider et al. [34] estimated that in the English WP,
+among the highly edited or highly viewed articles (these notions are strongly correlated, see [35]), about
+12% of discussions are devoted to reverts and vandalism, suggesting that the WP development process for
+articles of major interest is highly contentious. The WP community has created a full system of measures
+to resolve conflict situations, including the so called “three revert rule” (see Wikipedia:Edit warring),
+locking articles for non-registered editors, tagging controversial articles, and temporal or final banning
+of malevolent editors. It is against this rich backdrop of explicit rules, explicit or implicit regulations,
+and unwritten conventions that the present paper undertakes to investigate a fundamental part of the
+collaborative value production, how conflicts emerge and get resolved.
+The first order of business is to construct an automated procedure to identify controversial articles.
+For a human reader the simplest way to do so is to go to the discussion (talk) pages of the articles, which
+often show the typical signatures of conflicts as known from social psychology [36]. The length of the
+discussion page could already be considered a good indicator of conflict: the more severe the conflict, the
+longer the talk page is expected to be (this will be shown in detail later). However, this feature is very
+language dependent: while conflicts are indeed fought out in detail on discussion pages in the English
+WP, German editors do not use this vehicle for the same purpose. Moreover, there are WPs, e.g. the
+
+3
+Hungarian one, where discussion pages are always rather sparse, rarely mentioning the actual arguments.
+Clearly the discussion page alone is not an appropriate source to identify conflicts if we aim at a general,
+multi-lingual, culture-independent indicator.
+Conflicts in WP were studied previously both on the article and on the user level. Kittur et al. [37,38]
+and Vuong et al. [39] measured controversiality by counting the “controversial” tag in the history of an
+article, and compared other possible metrics to that. It should be noted, however, that this is at best a
+one-sided measure as highly disputed pages such as Gdansk or Euthanasia in the English WP lack such
+tags, and the situation is even worse in other WPs. In [38], different page metrics like the number of
+reverts, the number of revisions etc. were compared to the tag counts and in [39] the number of deleted
+words between users were counted and a “Mutual Reinforcement Principle” [40] was used to measure
+how controversial a given article is. Clearly, there are several features of an article which correlate with
+its controversiality, making it highly non-trivial to choose an appropriate indicator. Some papers try to
+detect the negative “conflict” links between WP editors in a given article and, based on this, attempt to
+classify editors into groups. The main idea of the method used by Kittur et al. [38] is to relate the severity
+of the conflict between two editors to the number of reverts they carry out on each other’s versions. In a
+more recent study [41, 42], Brandes et al. counted the number of deleted words between editors and used
+this as a measure of controversy.
+There is no question that reverting a part of an article expresses strong disagreement, but sometimes
+this is just related to eliminating vandalized texts, while in other cases it is related to conflict about
+the contents of the article. Here we are interested in the second case and it will be one of our goals to
+distinguish between deeper conflict and mere vandalism. Beyond identifying conflict pages and edit wars,
+we aim at relating different properties of the articles to their level of controversiality. In the Methods
+section we describe the dataset, summarize our conflict identification method, and relate it to other
+measures proposed in the literature. In the main body of the paper we analyze the temporal evolution
+of conflicts both on the micro and the macro timescales and, based on that, we try to categorize them.
+Methods
+To analyze edit wars in WP first we need to be able to detect the articles where significant debates occur.
+For the human viewer of page histories it is evident that an article such as Liancourt Rocks, discussing a
+
+4
+group of small islets claimed by both Korea and Japan, or the article on Homosexuality were the subject
+of major edit wars. Yet articles with a similar number or relative proportion of edits such as Benjamin
+Franklin or Pumpkin were, equally evidently to the human reader, developed peacefully. For our conflict
+detection method (previously reported in [43], [44]), similar to most pattern recognition tasks such as
+speech or character recognition, we take human judgment to be the gold standard or “truth” against
+which machine performance is to be judged. How human judgment is solicited is discussed in Text S1.
+The whole structured dataset and the implementation of the ranking algorithm described below, along
+with the raw results, are available at WikiWarMonitor webpage: http://wwm.phy.bme.hu/.
+Dataset
+Our analysis is based on the January 2010 dump of the English WP [45], which contains all the versions
+of all pages up to that date. The dataset originally contains 3.2 M articles, but we have filtered out all
+short (less than 1,000 characters) and evidently conflict-free (less than 100 edits) articles, leaving a final
+set of around 223 k articles.
+Detecting edit wars
+Our detection method is entirely based on statistical features of edits and is therefore independent of
+language characteristics. This makes possible both inter-cultural comparisons and cross-language checks
+and validation.
+Revert maps
+To detect reverts we calculated the MD5 [46] hash for each revision, and reverts were identified by
+comparing the hash of different revisions. Let . . . , i − 1, i, i + 1, . . . , j − 1, j, j + 1, . . . be stages in the
+history of an article. If the text of revision j coincides with the text of revision i − 1, we considered
+this a revert between the editor of revision j and i respectively. Let us denote by N
+i 
+the total number
+of edits in the given article of that user who edited the revision i. We characterize reverts by pairs
+(N 
+d
+i 
+, N 
+r
+j 
+), where r denotes the editor who makes the revert, and d refers to the reverted editor (self-
+reverts are excluded). Figure 1 represents the revert map of the non-controversial Benjamin Franklin
+and the highly controversial Israel and the apartheid analogy articles. Each mark corresponds to
+one or more reverts. The revert maps already distinguish disputed and non-disputed articles, and we
+
+5
+can improve the results by considering only those cases where two editors revert each other mutually,
+hereafter called mutual reverts. This causes little change in disputed articles (compare the right panels
+of Figure 1 but has great impact on non-disputed articles (compare left panels).
+Controversy measure
+Based on the rank (total edit number within an article) of editors, two main revert types can be dis-
+tinguished: when one or both of the editors have few edits to their credit (these are typically reverts
+of vandalism since vandals do not get a chance to achieve a large edit number, as they get banned by
+experienced users) and when both editors are experienced (created many edits). In order to express this
+distinction numerically, we use the lesser of the coordinates N 
+d 
+and N 
+r
+, so that the total count includes
+vandalism-related reverts as well, but with a much smaller weight. Thus we define our raw measure of
+controversiality as
+M
+R 
+= 
+∑
+(N 
+d
+i 
+,N 
+r
+j 
+)
+min(N 
+d
+i 
+, N 
+r
+j 
+) (1)
+Once we developed our first auto-detection algorithm based on M
+R
+, we iteratively refined the con-
+troversial and the noncontroversial seeds on multiple languages by manually checking pages scoring very
+high or very low. In this process, we improved M
+R 
+in two ways: first, by multiplying with the number of
+editors E who ever reverted mutually (the larger the armies, the larger the war) and define M
+I 
+= E × M
+R
+and second, by censuring the topmost mutually reverting editors (eliminating cases with conflicts between
+two persons only). Our final measure of controversiality M is thus defined by
+M = E × 
+∑
+(N 
+d
+i 
+,N 
+r
+j 
+)<max
+min(N 
+d
+i 
+, N 
+r
+j 
+). (2)
+Evaluation and accuracy
+One conceptually easy (but in practice very labor-intensive) way to validate M is by simply taking samples
+at different M values and counting how many controversial pages are found (see Figure 2), considering
+human judgment as the “truth”. We have checked this measure for six different languages and concluded
+that its overall performance is superior to other measures [44].
+
+6
+Results and Discussion
+Having validated the M -based selection process, we can start analyzing the controversial and peaceful
+articles from a variety of perspectives. We calculated M for all the articles in the sample – a histogram is
+shown in Figure 3. The primary observation here is that the overall population of controversial articles is
+very small compared to the large number of total articles. Out of our sample of 233 k articles, there are
+some 84 k articles with nonzero M , and only about 12 k with M > 10
+3
+. The number of super-controversial
+articles with M > 10
+6 
+is less than 100.
+We mention in passing that the topical distribution of the controversial issues differs significantly
+spatially (across different language editions of WP): for example, soccer-related issues are massively
+controversial in the Spanish WP but not elsewhere. There are flashpoints common to all languages
+and cultures, in particular religious and political topics, but we leave the detailed cross-cultural analysis
+for another occasion [47]. Here we focus on the temporal aspects of conflict (based, unless specifically
+mentioned otherwise, on the English WP), first at the micro-dynamic level (hours, days, and weeks),
+and next on a macro timescale (the lifetime of the article, typically measured in years) to see the overall
+patterns of conflicts.
+Micro-dynamics of conflicts
+Once we have a reliable measure of controversiality, not only can we find and rank controversial issues in
+WPs, but we actually begin to see important phenomena and common characteristics of wars and disputes.
+Here we report our findings on the temporal characteristics of edits on high and low controversiality pages.
+We make use of the fact that in the WP dump a timestamp with one second precision is assigned to each
+edit. One month of activity (the time-line of all edits irrespective of who performed them) on two sample
+articles are depicted in Figure 4.
+West et. al. [48] and Adler et. al. [26] have developed vandalism detection methods based on temporal
+patterns of edits. In both studies the main assumption is that offensive edits are reverted much faster
+than normal edits, and therefore, by considering the time interval between an arbitrary edit and its
+subsequent reverts, one can classify vandalized versions with high precision.
+
+7
+Edit frequency
+Most of the articles are frequently edited. Figure 5 shows the empirical probability density function of
+the average time τ between two successive edits. As already noted in [35] edit frequency also depends
+on the controversiality of a page, and one expects higher edit frequency for more controversial pages.
+However, as Figure 6 makes clear, the correlation is quite weak (correlation coefficient C = −0.03).
+Burstiness
+It is clear that edits are clustered in a way that there are many edits done in a rather short period,
+followed by a rather long period of silence. This feature is known in the literature as burstiness [49, 50],
+and is quantified based on the coefficient of variation by a simple formula as
+B ≡ 
+σ
+τ 
+− m
+τ
+σ
+τ 
++ m
+τ
+(3)
+where m
+τ 
+and σ
+τ 
+denote respectively the mean and standard deviation of the interval τ between successive
+edits. We have calculated B for all the articles in the sample, considering all the edits made on them
+by any user. As it can be seen from Figure 7, overall burstiness of edits correlates rather weakly with
+controversiality (C = 0.05).
+To see the impact of controversiality on burstiness we calculated B for different groups of articles
+separately: Disputed articles (M > 1000), Listed articles coming from the List of controversial
+articles in WP [51], Randomly selected articles, and Featured articles (assumed to be least controversial
+given WPs stringent selection criteria for featuring an article). The histograms in Figure 8(A) show the
+PDF of B in these four classes. As can be seen, the peaks are shifted to the right (higher B) for
+more controversial articles, but not strongly enough to base the detection of controversy on burstiness of
+editorial activity alone. Reverting is a useful tool to restore vandalized articles, but it is also a popular
+weapon in heated debates. Figure 8(B) shows the distribution of B calculated not for all edits, but for
+reverts alone: the shift is now more marked. Finally, we considered an even stronger form of warfare:
+mutual reverts. It is evident that the temporal pattern of mutual reverts provides a better characterization
+of controversiality than that of all edits or all reverts, and the very visible shift observed in Figure 8(C)
+constitutes another, albeit less direct, justification of our decision to make mutual reverts the central
+element in our measure of controversiality.
+
+8
+To gain a better understanding of the microdynamics of edit wars, we selected two samples of 20
+articles each, extracted from a pool of articles with average successive edit time intervals of 10 hours ±5%.
+One sample contains the most controversial articles in the pool with 10
+4 
+< M < 7 × 10
+4
+, whereas the
+other one contains the most peaceful articles with 100 < M < 150. The probability distribution of time
+τ between edits for these samples is shown in Figure 9. Both samples have a rather fat-tailed distribution
+with a shoulder in the distribution (as observed both in the empirical data and the model calculation),
+indicating that a characteristic time, τ ≈ 10
+5 
+seconds (one day), is present in the system. However, only
+the sample consisting of controversial articles displays a clear power-law distribution, P (τ ) ∼ τ 
+−γ 
+,with
+γ = 0.97. All exponents were calculated by applying the Gnuplot implementation [52] of the nonlinear
+least-squares Marquardt-Levenberg algorithm [53] on the log-binned data with an upper cut-off to avoid
+system size effects.
+To fit the data depicted in Figure 9, we used a model based on a queuing mechanism introduced
+in [50] and further developed in [54]. Here we briefly explain its basis and how we use it to model our
+empirical findings. Let us assume that there is a list of L articles and there is only one editor (mean-field
+approximation) who edits at each step once. With probability 1 − P , the editor selects the article to edit
+from the list randomly and with no preference among L choices. With probability P the articles will be
+selected according to a priority x
+i 
+∈ (0, 1) which is assigned randomly to the ith article after each edit
+on it. The key parameters are L, P and the real time t
+p 
+associated to the model time step. Controversial
+articles are fitted well by P close to 1 and small L. Uncontroversial articles fit with large L and smaller
+P , in nice agreement with the real situation, where editors tend to edit a few controversial articles more
+intentionally and many peaceful articles in a more or less uncorrelated manner with no bias and memory.
+To check the validity of the model, we calculated the ratio of the number of controversial articles (with
+M > 1000) to the rest of the articles (M < 1000) to be ∼ 0.052, which is in nice agreement with the
+fitting model parameters, 20/500=0.04.
+Another important characteristic quantity is the autocorrelation function A(T ). To calculate it, first
+we produce a binary series of 0/1 X(t) similar to the one in Figure 4. Then A(T ) is computed simply as
+A(T ) = 
+〈X(t)X(t + T )〉
+t 
+− 〈X(t)〉
+2
+t
+〈X(t)〉
+t 
+− 〈X(t)〉
+2
+t
+(4)
+where 〈.〉
+t 
+stands for the time average over the whole series. A(T ) for the same samples of controversial and
+
+9
+peaceful articles are shown in Figure 10. We calculate the same quantity for a shuffled sequence of events
+as a reference. The shuffled sequence has the same time interval distribution as the original sequence,
+but with a randomized order in the occurrence of events. In both cases, a power-law of A(T ) ∼ T 
+−α
+describes A(T ) very well. Usually it is assumed that slow (power law) decay of the autocorrelation
+function is an indicator for long time memory processes. However, if independent random intervals taken
+from a power law distribution separate the events, the resulting autocorrelation will also show power law
+time dependence [55, 56]. Assuming that the exponent of the independent inter-event time distribution
+is α and the exponent of the decay of the correlation function is γ, we have the relationship α + γ = 2.
+Deviations from this scaling law reflect intrinsic correlations in the events.
+There is another measure which indicates long time correlations between the events even more sensi-
+tively. Take a period to be bursty if the time interval between each pair of successive edits is not larger
+than w, and define E as the number of events in the bursty periods. If events in the time series are
+independent and there is no memory in the system (i.e. in a Poisson process), one can easily show that
+P (E) should have an exponential decay, whereas in the presence of long range memory, the decay is
+in the form of P (E) ∼ E
+−β 
+[56]. In Figure 11, P (E) is shown for samples of highly controversial and
+peaceful articles. In the high controversy sample a well defined slope of -2.83 is observed, while in the
+low controversy sample edits are more independent and P (E) is very close to the one obtained for the
+shuffled sequence. Note that by shuffling the sequence of time intervals, all the correlations are eliminated
+and the resulting sequence should mimic the features of an uncorrelated occurrence of the intervals.
+The same measurements are performed for a sample of users, see Figure S1 in Supporting Information.
+In Table.1, a summary of the scaling exponents for the both article samples and users is reported.
+The simplest explanation of these results is to say that conflicts induce correlations in the editing
+history of articles. This can already be seen in Figure 10, where shuffling influences the decay of the
+autocorrelation functions much more for high-M articles than for low-M ones. For the more sensitive
+measure P (E) the original and the shuffled data are again quite close to each other for the low-M case,
+while a power-law type decay can be observed in the empirical data for high-M articles.
+Overall patterns of conflicts
+Before we can consider the macro-scale evolution of M (during the entire life of the article), we need to
+make an important distinction between endo- and exogenous causes of conflict. Our principal interest is
+
+10
+with endogenous forces, which originate in internal sources of conflict and disagreement, but it cannot be
+denied that in a significant number of cases conflicts are occasioned by some exogenous event, typically
+some recent development related to the real-world subject of the article rather than to its text (see
+Figure12 for some examples).
+Categorization
+In the presence of significant exogenous events one can best follow the increase of M as a function of time
+M (t), but if endogenous edits dominate (as is the case with most science articles and bibliographies of
+persons long dead) it is more natural to trace M as a function of the number of edits on the article M (n)
+because temporal frequency of edits changes from time to time and from article to article, due to many
+different known and unknown causes [57, 58]. Since exogenous factors are completely unpredictable, in
+the following section we try to categorize articles according to M (n).
+Even if we restrict attention to endogenous growth, very different patterns can be observed in the
+evolution of M , depending not just on the current controversiality of a subject (by definition, M never
+decreases except for small truncation effects due to changes in who are the most engaged pair of reverters),
+but also on the micro-dynamics of edit wars. Here we try to recognize some general features based on
+numerical properties of M (n) and its derivative, and categorize the articles accordingly. We applied a
+maximum detection tool to the smoothed derivative curve to locate both the hot periods of wars and the
+‘consensus reached’ situations where the derivative of M (n) is very small or zero. Based on the statistics
+of the war and consensus periods, we categorize articles into three main categories.
+a) Consensus. The common scenario for the cases where at the end consensus is reached is the
+following. Usually growth starts slowly and with an increasing acceleration until it reaches a maximum
+speed of growth. Afterwards, when the hot period of war is passed, the growth rate decreases and
+consensus is reached, where M does not, or only very slightly, increases upon the next edits. We do not
+offer a mathematical model for such growth here, but we note that a Gompertz function M (n) = M
+∞
+e
+be
+cn
+(with M
+∞ 
+being the final value of M , and (b, c < 0) are the displacement parameter and growth rate
+respectively) offers a reasonable fit (R
+2 
+> 0.95) for almost all M (n) in this category (see Figure 13 for
+an example). In general, the Gompertz function fares better than sigmoid because it does not force
+symmetry around the initial and the final asymptote, and the literature such as [59] suggests it is a more
+appropriate model for growth in a confined space. We leave the matter of how controversiality becomes
+
+11
+a consumable resource for future research, but we find it quite plausible that certain articles can become
+so well polished that it becomes extremely hard to pick a fight about them.
+b) Sequence of temporary consensuses. The common feature of the articles in this category is
+sequential appearance of war and peace periods in a quasi-periodic manner. After the first cycle of war
+and consensus as described in (a), internal or external causes initiate another cycle. Exogenous changes
+happen completely randomly, but the endogenous causes may be contributed by a simple mechanism
+such as a constant influx of new editors, who are not satisfied with the previously settled state of the
+article (see Figure 14 for an example).
+We do not have the means to make the required systematic distinction between internal end external
+causes (manual evaluation is too expensive, auto-detection would require too much world knowledge).
+Therefore, we created a limited sample of 44 articles, which are entirely about solid concepts and facts, in
+order to measure the periodicity of endogenous controversies. Figure 15 gives a histogram of the distance
+(number of edits) between two successive war periods. We obtain a mean value of n
+∗ 
+= 1300 ± 90.
+c) Never-ending wars. In the evolution of the articles in this category no permanent, or even
+temporary, consensus gets ever built. Articles describing intrinsically highly controversial/hot topics
+tend to belong in this category.
+We sorted all articles with M
+∞ 
+> 1000 in one of the categories (a-c) and calculated the relative share
+of each category at a given M
+∞
+. The results are shown in Figure 17. Keeping in mind that less than 1%
+of WP pages is controversial (some 12 k out of 3.2 M in the original data set have M ≥ 10
+3
+), we see that
+only a small fraction of these fit the ‘multiple consensuses’ category (b), with the majority fitting rather
+clearly in the two polarly opposed classes (a) and (c). Quite as expected, with the growth of M category
+(a) dies out, since consensus is reached, and only articles in the never-ending war category remain. While
+in earlier research we set the controversiality threshold at M > 10
+3
+, Figure 17 is suggestive that there is
+hope for consensus by natural process as long as M < 10
+6
+, while the remaining subjects are truly ‘bad
+apples’, and it is a credit to the WP community that such cases are kept to a minuscule proportion of
+less than 100 in the entire set of 3.2 M articles.
+Talk pages and conflict resolution
+Talk pages (also known as a discussion pages) in WP are supposed to be pages where editors can discuss
+improvements to an article or other Wikipedia page [60]. Each article could have its own talk page in
+
+12
+addition to user talk pages, which host more personal discussions. In Ref. [34], case studies of talk pages
+of 58 selected articles were reported – the authors concluded that a considerable portion of talk pages are
+dedicated to discussions about removed materials and controversial edits. In the following, we report our
+preliminary results on how well talk pages reflect editorial wars and to what extent they help in resolving
+disputes.
+Talk page length
+Those familiar only with the English WP may come to the conclusion that the length of talk pages
+associated to each article could provide a simple, direct measure of controversiality, especially as the
+whole mechanism of talk pages was invented to channel controversies. As can be seen from Figure 18,
+article length and talk page length are distributed quite differently, with the log-normal providing a very
+good fit for article length (and a reasonable genesis as a multiplicative process with a left barrier, here
+the minimum length of an article, [61]) but not for talk page length, which is no surprise, since there is
+no left barrier for the lengths of the talk pages. (We mention that the total number of edits on an article
+has also been argued to be log-normally distributed [33].)
+As can be seen from Figure 19, the correlation between article and talk page length is not very strong
+(C = 0.26) – the most natural hypothesis is that the discrepancy is caused by the fact that articles
+of the same length can nevertheless have different degrees of controversiality. In the English WP talk
+page length correlates reasonably well (C = 0.54) with M (see Figure 20), yet in other WPs, talk pages
+are used far less: for example, in the Hungarian WP editors solve their conflicts directly on the pages,
+changing and reverting the versions which they do not like, generally without any talk or arguments,
+while in the Spanish WP (which has the longest talk pages after normalization by article length) or the
+Czech WP, the talk pages are generally more cooperative. According to this result, it becomes evident
+that the philosophy of “talk before type” [62] is not truly followed in practice. Depending on culture, talk
+pages can be reflective of the conflicts and edit wars, but they do not act as a dampening mechanism.
+Discussion networks
+We begin by some qualitative observations that emerge from the manual study of the networks of editorial
+interactions such as depicted in Figure21. It appears that the discussions on talk pages are dominated
+by continual back and forth between those editors who hardly change their opinion. In contrast to other
+
+13
+social networks, clusters beyond pairs are rare. Editors joining the discussion at later stages have very
+little chance of becoming one of these high-activity editors. Less active editors tend to address the more
+active ones rather than each other – from studying the text one gets the distinct impression that they
+do not consider the other low activity editors worthy of commenting upon. Also, the less prolific editors
+appear more negative, more fierce, hysterical in tone, sometimes downright irrational. Debates rarely
+conclude on the basis of merit: typically they are ended by outside intervention, sheer exhaustion, or the
+evident numerical dominance of one group.
+Based on these observations we hypothesized that most of the editorial war is carried on by only a
+few editors. To check this, we have looked at the top 5 ratio, r
+5
+(n) defined as M
+5
+(n)/M (n) where M
+5
+is the value of M only considering the contributions of the top 5 pair of editors (ranked by their mutual
+reverts) among all the editor pairs of the article. In Figure 22, values of r
+5 
+calculated from the whole
+sample are visualized as a function of n and M . The color code is corresponding to the average value of
+r
+5 
+for the points located in each cell. Perhaps surprisingly, this number is quite large (> 0.5)) for many
+articles and for long periods of the article’s life, meaning that a large fraction of the whole war is indeed
+caused by a small number of fighting pairs. r
+5 
+becomes smaller than 0.5 only for the articles which are
+already in the controversial region (M > 1000) and were edited many times (n > 10
+4
+). Smaller values
+of r
+5 
+can be observed only in the articles which belong to the category of never-ending wars. In these
+articles, many different editors have fought at different periods of time, and a steady flow of replacement
+armies keeps the article always far from equilibrium.
+In conclusion, we showed that conflicts and editorial wars, although restricted to a limited number of
+articles which can be efficiently located, consume considerable amounts of editorial resources. Moreover,
+we observed that conflicts have their own temporal fingerprint which is rooted in memory effects and the
+correlation between edits by different editors. Finally, we demonstrated that, even in the controversial
+articles, often a consensus can be achieved in a reasonable time, and that those articles which do not
+achieve consensus are driven by an influx of newly arriving editors and external events. We believe that
+these empirical results could serve as the basis of more theoretical agent-centered models which could
+extend beyond the WP development process to other large-scale collective and collaborative problem-
+solving projects.
+
+14
+Acknowledgments
+Financial support from EU’s FP7 FET-Open to ICTeCollective Project No. 238597 and OTKA grant
+No. 82333 are acknowledged. We thank Farzaneh Kaveh and M´arton Mesty´an for helping us perform
+and validate the human judgment experiments and Hoda Sepehri Rad for useful discussions and technical
+remarks on implementation of the ranking algorithm. Comments from an anonymous PLoS ONE reviewer
+led to significant improvements in the presentation and are gratefully acknowledged.
+References
+1. http://www.gnu.org/gnu.
+2. Gowers T, Nielsen M (2009) Massively collaborative mathematics. Nature 461: 879.
+3. http://www.wikipedia.org.
+4. http://en.wikipedia.org/wiki/Wikipedia:Policies_and_guidelines.
+5. Giles J (2005) Internet encyclopaedias go head to head. Nature 438: 900.
+6. Voss J (2005) Measuring wikipedia. International Conference of the International Society for
+Scientometrics and Informetrics : 10th, Stockholm (Sweden), 24-28 July 2005.
+7. Ortega F, Gonzalez Barahona JM (2007) Quantitative analysis of the wikipedia community of
+users. In: Proceedings of the 2007 international symposium on Wikis. New York, NY, USA: ACM,
+WikiSym ’07, pp. 75–86.
+8. Halavais A, Lackaff D (2008) An analysis of topical coverage of wikipedia. Journal of Computer-
+Mediated Communication 13: 429–440.
+9. Kittur A, Chi EH, Suh B (2009) What’s in wikipedia?: mapping topics and conflict using socially
+annotated category structure. In: Proceedings of the 27th international conference on Human
+factors in computing systems. New York, NY, USA: ACM, CHI ’09, pp. 1509–1512.
+10. Buriol L, Castillo C, Donato D, Leonardi S, Millozzi S (2006) Temporal analysis of the wikigraph.
+In: Web Intelligence, 2006. WI 2006. IEEE/WIC/ACM International Conference on. pp. 45 -51.
+
+15
+11. Capocci A, Servedio VDP, Colaiori F, Buriol LS, Donato D, et al. (2006) Preferential attachment
+in the growth of social networks: The internet encyclopedia wikipedia. Phys Rev E 74: 036116.
+12. Zlati´c V, Boˇziˇcevi´c M, 
+ˇ
+Stefanˇci´c H, Domazet M (2006) Wikipedias: Collaborative web-based en-
+cyclopedias as complex networks. Phys Rev E 74: 016115.
+13. Zlati´c V, 
+ˇ
+Stefan˘ci´c H (2011) Model of wikipedia growth based on information exchange via recip-
+rocal arcs. EPL 93: 58005.
+14. Ratkiewicz J, Flammini A, Menczer F (2010) Traffic in social media i: Paths through information
+networks. In: Social Computing (SocialCom), 2010 IEEE Second International Conference on. pp.
+452 -458.
+15. Strube M, Ponzetto SP (2006) Wikirelate! computing semantic relatedness using wikipedia. In:
+proceedings of the 21st national conference on Artificial intelligence. AAAI Press, volume 2, pp.
+1419–1424.
+16. Ponzetto SP, Strube M (2007) Knowledge derived from wikipedia for computing semantic related-
+ness. J Artif Int Res 30: 181–212.
+17. Medelyan O, Milne D, Legg C, Witten IH (2009) Mining meaning from wikipedia. International
+Journal of Human-Computer Studies 67: 716 - 754.
+18. Tyers F, Pienaar J (2008) Extracting bilingual word pairs from wikipedia. In: Proceedings of the
+SALTMIL Workshop at Language Resources and Evaluation Conference. LREC08.
+19. Sharoff SKS, Hartley A (2008) Seeking needles in the web haystack: Finding texts suitable for
+language learners. In: 8th Teaching and Language Corpora Conference. TaLC-8.
+20. Yasseri T, Kornai A, Kert´esz J (2012) A practical approach to language complexity: a wikipedia
+case study. submitted .
+21. Javanmardi S, Lopes C, Baldi P (2010) Modeling user reputation in wikis. Statistical Analysis and
+Data Mining 3: 126–139.
+22. Javanmardi S, Lopes C (2010) Statistical measure of quality in wikipedia. In: Proceedings of the
+First Workshop on Social Media Analytics. New York, NY, USA: ACM, SOMA ’10, pp. 132–138.
+
+16
+23. Kimmons R (2011) Understanding collaboration in wikipedia. First Monday 16.
+24. Potthast M, Stein B, Gerling R (2008) Automatic vandalism detection in wikipedia. In: Proceed-
+ings of the IR research, 30th European conference on Advances in information retrieval. Berlin,
+Heidelberg: Springer-Verlag, ECIR’08, pp. 663–668.
+25. Smets K, Goethals B, Verdonk B (2008) Automatic vandalism detection in wikipedia: towards a
+machine learning approach. In: AAAI Workshop Wikipedia and Artificial Intelligence: an Evolving
+Synergy. Association for the Advancement of Artificial Intelligence, WikiAI08, pp. 43–48.
+26. Adler B, de Alfaro L, Mola-Velasco S, Rosso P, West A (2011) Wikipedia vandalism detection:
+Combining natural language, metadata, and reputation features. In: Gelbukh A, editor, Compu-
+tational Linguistics and Intelligent Text Processing, Springer Berlin / Heidelberg, volume 6609 of
+Lecture Notes in Computer Science. pp. 277-288.
+27. Hu M, Lim EP, Sun A, Lauw HW, Vuong BQ (2007) Measuring article quality in wikipedia: models
+and evaluation. In: Proceedings of the sixteenth ACM conference on Conference on information
+and knowledge management. New York, NY, USA: ACM, CIKM ’07, pp. 243–252.
+28. Leskovec J, Huttenlocher D, Kleinberg J (2010) Governance in social media: A case study of the
+wikipedia promotion process. In: Proceedings of the International Conference on Weblogs and
+Social Media. ICWSM’10.
+29. McDonald DW, Javanmardi S, Zachry M (2011) Finding patterns in behavioral observations by
+automatically labeling forms of wikiwork in barnstars. In: Proceedings of the 7th International
+Symposium on Wikis and Open Collaboration. New York, NY, USA: ACM, WikiSym ’11, pp.
+15–24.
+30. Laniado D, Tasso R, Volkovich Y, Kaltenbrunner A (2011) When the wikipedians talk: Network
+and tree structure of wikipedia discussion pages. In: 5th International AAAI Conference on Weblogs
+and Social Media. ICWSM 2011, pp. 177–184.
+31. Massa P (2011) Social networks of wikipedia. In: Proceedings of the 22nd ACM conference on
+Hypertext and hypermedia. New York, NY, USA: ACM, HT ’11, pp. 221–230.
+
+17
+32. Laniado D, Tasso R (2011) Co-authorship 2.0: patterns of collaboration in wikipedia. In: Proceed-
+ings of the 22nd ACM conference on Hypertext and hypermedia. New York, NY, USA: ACM, HT
+’11, pp. 201–210.
+33. Wilkinson DM, Huberman BA (2007) Assessing the value of cooperation in wikipedia. First Monday
+12.
+34. Schneider J, Passant A, Breslin J (2010) A qualitative and quantitative analysis of how wikipedia
+talk pages are used. In: Proceedings of the WebSci10: Extending the Frontiers of Society, April
+26-27th, 2010, Raleigh, NC: US. pp. 1-7.
+35. Ratkiewicz J, Fortunato S, Flammini A, Menczer F, Vespignani A (2010) Characterizing and
+modeling the dynamics of online popularity. Phys Rev Lett 105: 158701.
+36. Samson K, Nowak A (2010) Linguistic signs of destructive and constructive processes in conflict.
+IACM 23rd Annual Conference Paper .
+37. Suh B, Chi E, Pendleton B, Kittur A (2007) Us vs. them: Understanding social dynamics in
+wikipedia with revert graph visualizations. In: Visual Analytics Science and Technology, 2007.
+VAST 2007. IEEE Symposium on. pp. 163 -170.
+38. Kittur A, Suh B, Pendleton BA, Chi EH (2007) He says, she says: conflict and coordination in
+wikipedia. In: Proceedings of the SIGCHI conference on Human factors in computing systems.
+New York, NY, USA: ACM, CHI ’07, pp. 453–462.
+39. Vuong BQ, Lim EP, Sun A, Le MT, Lauw HW (2008) On ranking controversies in wikipedia:
+models and evaluation. In: Proceedings of the international conference on Web search and web
+data mining. New York, NY, USA: ACM, WSDM ’08, pp. 171–182.
+40. Zha H (2002) Generic summarization and keyphrase extraction using mutual reinforcement prin-
+ciple and sentence clustering. In: Proceedings of the 25th annual international ACM SIGIR con-
+ference on Research and development in information retrieval. New York, NY, USA: ACM, SIGIR
+’02, pp. 113–120.
+41. Brandes U, Lerner J (2008) Visual analysis of controversy in user-generated encyclopedias. Infor-
+mation Visualization 7: 34-48.
+
+18
+42. Brandes U, Kenis P, Lerner J, van Raaij D (2009) Network analysis of collaboration structure in
+wikipedia. In: Proceedings of the 18th international conference on World wide web. New York,
+NY, USA: ACM, WWW ’09, pp. 731–740.
+43. Sumi R, Yasseri T, Rung A, Kornai A, Kert´esz J (2011) Characterization and prediction of
+wikipedia edit wars. In: Proceedings of the ACM WebSci’11, Koblenz, Germany. pp. 1-3.
+44. Sumi R, Yasseri T, Rung A, Kornai A, Kert´esz J (2011) Edit wars in wikipedia. In: Privacy,
+Security, Risk and Trust (PASSAT), 2011 IEEE Third International Conference on and 2011 IEEE
+Third International Confernece on Social Computing (SocialCom). pp. 724-727.
+45. http://dumps.wikimedia.org.
+46. Rivest RL (1992) The md5 message-digest algorithm. Internet Request for Comments : RFC 1321.
+47. Yasseri T, et al (2012) Most controversial topics in wikipedia: a multilingual analysis. In prepara-
+tion .
+48. West AG, Kannan S, Lee I Detecting wikipedia vandalism via spatio-temporal analysis of revision
+metadata. In: Proceedings of the Third European Workshop on System Security. pp. 22-28.
+49. Goh KI, Barab´asi AL (2008) Burstiness and memory in complex systems. EPL 81: 48002.
+50. Barab´asi AL (2005) The origin of bursts and heavy tails in human dynamics. Nature 435: 207–211.
+51. http://en.WP.org/wiki/List_of_controversial_articles.
+52. http://www.gnuplot.info.
+53. Wikipedia (2012). Levenbergmarquardt algorithm — wikipedia, the free encyclope-
+dia. URL http://en.wikipedia.org/w/index.php?title=Levenberg%E2%80%93Marquardt_
+algorithm&oldid=486636602. [Online; accessed 23-April-2012].
+54. V´azquez A, Oliveira JaG, Dezs¨o Z, Goh KI, Kondor I, et al. (2006) Modeling bursts and heavy
+tails in human dynamics. Phys Rev E 73: 036127.
+55. Vajna S, Toth B, J Kert´esz J (2012) To be published .
+
+19
+56. Karsai M, Kaski K, Barab´asi AL, Kert´esz J (2011). Universal features of correlated bursty be-
+haviour, scientific reports (accepted). arXiv:1111.7235.
+57. Ratkiewicz J, Menczer F, Fortunato S, Flammini A, Vespignani A (2010) Traffic in social media ii:
+Modeling bursty popularity. In: Social Computing (SocialCom), 2010 IEEE Second International
+Conference on. pp. 393 -400.
+58. Yasseri T, Sumi R, Kert´esz J (2012) Circadian patterns of wikipedia editorial activity: A demo-
+graphic analysis. PLoS ONE 7: e30091.
+59. Laird AK (1964) Dynamics of tumor growth. Br J Cancer 18: 490–502.
+60. http://en.wikipedia.org/wiki/Help:Using_talk_pages.
+61. Champernowne DG (1973) The distribution of income between persons. Cambridge: Cambridge
+University Press.
+62. Viegas FB, Wattenberg M, Kriss J, van Ham F (2007) Talk before you type: Coordination in
+wikipedia. In: System Sciences, 2007. HICSS 2007. 40th Annual Hawaii International Conference
+on. p. 78.
+
+20
+Figures
+Figure 1. Revert and mutual revert maps of Benjamin Franklin (left) and Israel and the
+apartheid analogy (right). Diagrams in upper row show the map of all reverts, whereas only mutual
+reverts are depicted on the diagrams in the lower row. N 
+r 
+and N 
+d 
+are the number of edits made by the
+reverting and reverted editors respectively. Size of the dots is proportional to the number of reverts by
+the same reverting and reverted pair of editors.
+
+21
+Figure 2. The percentage of true positives in detection of controversial articles compared
+to human judgment at different values of M . A threshold of M ≈ 1000 for controversiality is
+selected according to this diagram.
+Figure 3. Histogram of articles according to their controversiality measure M . There are
+some 84 k articles with M > 10
+0
+, 12 k controversial articles with M > 10
+3
+, and less than 100
+super-controversial articles with M > 10
+6
+Figure 4. Temporal edit patterns of Lady Gaga and Homosexuality during a one month
+period (12/2009). The horizontal axis is time, each vertical line represents a single edit. Despite the
+large differences in average time intervals between successive edits, the bursty editing pattern is
+common to both cases.
+
+22
+Figure 5. PDF of the average time τ
+0 
+between two successive edits of articles measured in
+days. In any two week period most of the articles are edited twice or more.
+Figure 6. Scatter plot of the average time interval between successive edits and the
+controversy measure. Color coding is according to logarithm of the density of points. The
+correlation coefficient C = −0.03.
+
+23
+Figure 7. Scatter plot of burstiness and the controversy measure. Color coding according to
+logarithm of the density of points. The correlation coefficient C = 0.05.
+
+24
+Figure 8. Histogram of burstiness of A) all edits, B) reverts, and C) mutual reverts for
+four classes of articles. High controversy (M > 1000, topmost panels),listed as controversial (2nd
+panels), randomly selected (3rd panels), and featured articles (bottom panels).
+
+25
+Figure 9. PDF of intervals between two successive edits on an article (in seconds) for two
+samples of highly/weakly disputed articles (left/right panel). Each sample contains 20 articles
+and the average τ for all articles is about 10 hours. Circles are empirical data and solid lines are model
+fit, with values L = 20, P = 0.9 and L = 500, P = 0.5 respectively for disputed and non-disputed
+samples. The dashed line in the left panel is the power law with exponent γ = 0.97.
+Figure 10. Autocorrelation function of edits sequences for two samples of highly/weakly
+disputed articles (left/right panel). Circles are for the original sequences, empty squares
+correspond to the shuffled sequences. Dashed lines are power-law fits.
+
+26
+Figure 11. Distribution of E for two samples of highly/weakly disputed articles (left/right
+panel). Circles are for the original sequences, whereas empty squares correspond to the shuffled
+sequences. Dashed lines are exponential fits to the P (E) for shuffled data and solid line in the left panel
+is a power-law with β = 2.83.
+Figure 12. Time evolution of the controversy measure of Michael Jackson. A: Jackson is
+acquitted on all counts after five month trial. B: Jackson makes his first public appearance since the
+trial to accept eight records from the Guinness World Records in London, including Most Successful
+Entertainer of All Time. C: Jackson issues Thriller 25. D: Jackson dies in Los Angeles.
+
+27
+Figure 13. Evolution of controversy measure with number of edits of Jyllands-Posten
+Muhammad cartoons controversy, with Gompertz fit shown in red. The initial rapid growth in
+M tends to saturate, corresponding to the reaching to consensus.
+Figure 14. Evolution of controversy measure with number of edits of of Iran – the insets
+depict focuses of some of the local war periods. M (n) is normalized to the final value M
+∞
+.
+Cycles of peace and war appear consequently, activated by internal and external causes.
+
+28
+Figure 15. Length of peacful periods. Histogram of number of edits between two successive war
+periods for a selected sample of 44 articles which are not driven by external events. The average value
+of n
+∗ 
+is 1300 edits.
+Figure 16. Evolution of controversy measure with number of edits of Anarchism and Barack
+Obama. M (n) is normalized to the final value M
+∞
+. There is no consensus even for a short period and
+editorial wars continue nonstop.
+
+29
+Figure 17. Relative share of each category at different M . Blue: category (a), consensus. Red:
+category (b), multi-consensus. Yellow: Category (c), never-ending war. For the precise definition of
+each category see the main text.
+
+30
+Figure 18. Length distribution of articles and talk pages with log-normals fits. The
+distribution of articles length is better described by a log-normal distribution compared to the talk
+length distribution, which tends to be more like a power-law.
+Figure 19. Scatter plot of talk page vs. article length. Color coding is according to logarithm of
+the density of points. The correlation between the length of the article and the corresponding talk page
+is weak, C = 0.26.
+
+31
+Figure 20. Scatter plot of talk page length vs. M . Color coding is according to logarithm of the
+density of points. There is a rather clear correlation, C = 0.54 between the length of the talk page and
+the controversality of the article.
+Figure 21. Network representation of editors’ interactions in the discussion page of
+Safavid dynasty. Each circle is an editor, red arrows represent comments opposing the target editor,
+T-end green lines represent positive comments (agreeing with the other editor), and yellow lines with
+round end represent neutral comments. Line thickness is proportional to the number of times that the
+same interaction occurs. Data based entirely on subjective assessments (manual review).
+
+32
+Figure 22. Average r
+5 
+= M
+5
+(n)/M (n), color coded for different M ’s and n’s. For a wide range
+of articles and in a long time of their lives r
+5
+, the relative contribution of the top 5 most reverting pair
+of editors, is very close to 1, making clear the important role of the top 5 pairs of fighting editors.
+
+33
+Tables
+Table 1. Scaling exponents for the two samples of controversial and peaceful articles, and
+users.
+α β γ
+Low M articles 0.89 ± 0.02 - -
+High M articles 0.56 ± 0.01 2.83 ± 0.06 0.97 ± 0.01
+Users 0.46 ± 0.01 3.05 ± 0.03 1.44 ± 0.01
+Edit patterns of controversial articles and activity patterns of users show all the expected features of
+bursty correlated processes.
+Supporting Information
+Text S1: Details of classification experiments
+During our work we frequently solicited human judgment on how peaceful or controversial certain pages
+appear to the observer. Rather than relying on the everyday meaning of peaceful versus controversial, we
+have instructed the judges to use several confluent criteria that we list here in no particular order.
+• Rant: truly hysterical behaviour without much content, usually against someone or a group of
+editors
+• Help: asking for outside help or the help of other editors
+• Vote: voting, merging, moving or talking about these
+• Prot: talking about protecting the page
+• Ban: talking about banning somebody
+• Warn: warning about some bad consequences if somebody does something
+• Command: ordering, rather than asking, somebody to do, and especially to not do, something
+• Rev: talking about reverts
+• Irony: ironizing over the others. This could be very rude when it is observed jointly with other
+symptoms like accusation but could be quite sophisticated used by senior editors who are generally
+
+34
+very neutral (not accusing, warning etc.). Same tag used for any form of malicious joking at the
+expense of others
+• Acc: accusing somebody in the talk of POV, not reading comments, not understanding them,
+repeating the same arguments etc.
+• Rep: talk about repeating the same problems or arguments over and over again
+• Comp: complaining about anything, generally about the others’ behavior
+• Emo: using emotion related words in argumentation: e.g. I strongly disagree, are you kidding?
+etc.
+• Formal: using formal naming style: e.g. referring to other user as User Tabib or Mr. Tabib rather
+than the usual Tabib
+• UTCite: citing user talk pages
+• SelfSupp: writing something than adding some new comments immediately
+• Stepwise: answering former comment line by line
+Needless to say, judging many of these criteria is also a highly subjective matter: who is to say whether
+a certain passage is ironic, whether it truly constitutes a warning, or whether it is a rant? Nevertheless,
+human judges showed quite significant correlation with one another (and with the machine-generated
+M score, as seen e.g. in Fig 2). In the body of the paper we reported on experiments that took the
+high-conflict sample from the range 10, 000 < M < 70, 000 and the low-conflict control from the range
+100 < M < 150, i.e. on the average a factor of 280 between the two groups.
+To test how well humans do, we constructed a less sharply separated sample of 30 pages with M ≈ 50
+for low conflict and 30 pages with M ≈ 2, 500 for high conflict, i.e. on the average a factor of 50 between
+the two groups. We had four human judges, instructed in the above criteria, who had to check all 60
+pages given to them in random order. The most peace-leaning judge found 33 instances of controversality,
+the most war-leaning judge found 39 (in accordance with our design of the measure M , which aimed at
+generating fewer false positives than false negatives). Remarkably, the correlation between the most
+lenient and the most strict judge is still r = 0.92, with a κ coefficient of 0.79, at the high end of what
+is generally considered ‘substantial’ agreement. (This is the worst case: the correlation between the
+
+35
+most war-leaning judge and the other two judges is 0.935 and 0.987, Cohen’s κ is 0.82 and 0.96, usually
+considered ‘almost perfect’ agreement.)
+Not only are the opinions of the judges correlated, they show evident graduality: if the most peace-
+leaning judge declares a page controversial, the other three will declare it controversial with probability
+1, 0.9, and 1 respectively, and if the most war-leaning judge declares it peaceful the others will also do
+so with probability 1, 1, and 0.9. The result is a manifestly bimodal distribution, where if we assign one
+point for each vote of controversality, 49 pages receive 0 or 4 points, another 10 receive 1 or 3 points, and
+only 1 page in the entire sample of 60 receives 2 points, truly splitting the judges. Were the judgments
+uncorrelated, we would expect to see the exact opposite picture, with most pages (22.5 out of 60) receiving
+a score of 2, 15-15 receiving 1 and 3, and less than 8 receiving some extreme score.
+Based on this level of interobserver agreement there cannot be any doubt that manual classification
+of WP pages as peaceful vs. controversial can be done quite reliably. This is not to say that the
+process is completely repeatable, but even a lot simpler classification tasks, such as deciding weather a
+character is an l or a 1, or whether a word in some context is a noun or a verb, tend to fall shy of r or
+κ > 0.95. However, we relied on human judgment only to the extent it was necessary to create, calibrate,
+and validate our controversy measure M , all subsequent results use M directly and are therefore fully
+replicable.
+It is perhaps worth pointing out that our primary interest is not with the human concept of con-
+troversality, but rather with the wars themselves. Accordingly, we have not made an all out effort to
+minimize the misclassification rate of M , and there is no doubt that by including more factors (ranging
+from talk page length to the number of times banning somebody is discussed) a much more sensitive
+measure could be developed. However, as M correlates nearly as well with human judgment as the least
+correlated humans correlate with one another, r = 0.80 vs. r = 0.85, there is no reason to believe that a
+more sensitive measure would substantially alter the picture presented here.
+
+36
+Figure S1. Burst statistics for users’ editorial activity. Upper panel: distribution of time
+interval between two successive edits made by a certain user on any article τ . Middle panel: E, the
+number of events in the bursty periods separated by a silence window of w. Lower panel:
+autocorrelation function A(T ) for the editing time train of individual users.

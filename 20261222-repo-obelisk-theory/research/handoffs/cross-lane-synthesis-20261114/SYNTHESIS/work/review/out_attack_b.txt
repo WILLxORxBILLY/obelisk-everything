@@ -1,0 +1,33 @@
+heavy top, r=4: N=40, O={d>=30}, T=0.01, r=4; min diff of y_t in depth 0.0e+00 (order kept)
+   X=50.0000, tau(V)=0.01000, greedy blocks on (tau,chi): [(0, 30), (31, 40)]
+   E int_0^T Var(m_t | block counts) dt = 0.117514
+   E int_0^T Var(m_t | top cut counts) dt = 0.000000
+   claimed bound tau(V) X / r            = 0.125000
+   ratio (block counts) = 0.940   ratio (top cuts) = 0.000
+
+heavy top, r=8: N=40, O={d>=30}, T=0.01, r=8; min diff of y_t in depth 0.0e+00 (order kept)
+   X=37.5000, tau(V)=0.01000, greedy blocks on (tau,chi): [(0, 30), (31, 40)]
+   E int_0^T Var(m_t | block counts) dt = 0.058709
+   E int_0^T Var(m_t | top cut counts) dt = 0.000000
+   claimed bound tau(V) X / r            = 0.046875
+   ratio (block counts) = 1.252   ratio (top cuts) = 0.000
+
+heavy top, r=16: N=40, O={d>=30}, T=0.01, r=16; min diff of y_t in depth 0.0e+00 (order kept)
+   X=33.3333, tau(V)=0.01000, greedy blocks on (tau,chi): [(0, 30), (31, 40)]
+   E int_0^T Var(m_t | block counts) dt = 0.029366
+   E int_0^T Var(m_t | top cut counts) dt = 0.000000
+   claimed bound tau(V) X / r            = 0.020833
+   ratio (block counts) = 1.410   ratio (top cuts) = 0.000
+
+heavy top, r=32: N=40, O={d>=30}, T=0.01, r=32; min diff of y_t in depth 0.0e+00 (order kept)
+   X=31.5789, tau(V)=0.01000, greedy blocks on (tau,chi): [(0, 30), (31, 40)]
+   E int_0^T Var(m_t | block counts) dt = 0.014690
+   E int_0^T Var(m_t | top cut counts) dt = 0.000000
+   claimed bound tau(V) X / r            = 0.009868
+   ratio (block counts) = 1.489   ratio (top cuts) = 0.000
+
+RESULT (reviewer): ratio > 1 means Theorem 1(b) as written (block counts) is violated:
+   r=  4: block counts 0.940   top cuts 0.000
+   r=  8: block counts 1.252   top cuts 0.000
+   r= 16: block counts 1.410   top cuts 0.000
+   r= 32: block counts 1.489   top cuts 0.000

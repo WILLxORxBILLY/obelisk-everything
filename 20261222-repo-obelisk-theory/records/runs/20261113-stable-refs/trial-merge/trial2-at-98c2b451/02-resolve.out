@@ -1,0 +1,250 @@
+took the receiving branch's theory/CLAIMS.jsonl
+took the receiving branch's theory/claims-bindings.json
+took the receiving branch's .github/scripts/research_contract.current-edition.json
+took the receiving branch's .github/scripts/program_scope.json
+took the receiving branch's records/runs/INDEX.md
+.github/scripts/check_all.py: 1 conflicting hunk(s) resolved to this branch's side; the receiving branch's side of each, dropped:
+--- dropped hunk 1 (45 lines)
+# tracker #63: the register lane passes on `claims_register.py check --statements` (exit 0, or exit 1 with exactly
+# this pinned snapshot) plus `check --citations` (exit 0). The three hashes are the ones the statement check prints;
+# they must equal the snapshot pinned in test_claims_register.py (KNOWN_ENTRIES and both map hashes; tracker
+# #57/#61/#68; pinned against 2686827, #72 added 'attraction'; re-pinned under tracker #80, TC-025, 'reach-in-sweep' added; re-pinned under tracker #103 for TC-026 and TC-027: five refused-line hashes and the register file), which test_check_all.py asserts. Re-pin both together, with the change explained.
+REGISTER_SNAPSHOT = dict(
+    # tracker #68 review M1: the committed register file itself (KNOWN_REGISTER_SHA256 in test_claims_register.py).
+    # tracker #105 (TC-028): note fields only; 586b3f8a... -> 18b7851e.... The snapshot below was at first not re-pinned (superseded by the next line): the
+    # statement check reported INCOMPLETE after TC-028 until the head applied register_fix_candidate.py (tracker #105):
+    # register 18b7851e... -> 78381bdc..., maps re-pinned, 59 differences and the same differences hash.
+    # tracker #106 (TC-029, clean edition; register_fix_candidate.py re-keyed CL-005, CL-022, CL-038): register
+    # 78381bdc... -> 3d7386ab..., maps re-pinned, 59 -> 57 differences (records/runs/20261029-clean-edition/).
+    # tracker #107 (TC-030, W-071): note fields on CL-034, CL-035, CL-101, CL-162, CL-163, CL-168, CL-169,
+    # interior-core, exterior-links; register 3d7386ab... -> 1a0eda34...; maps and differences unchanged.
+    # tracker #211 (P3; agent-written by ratchet, 2026-11-13): the builder registers each tagged segment, binds amended
+    # lines and carries forward what the register recorded; the register was resynced to its rebuild (CL-005 and
+    # CL-012 re-keyed, 12 rows added, 20 rows changed in fields not compared). register 7b05900c... -> cf6795d3...;
+    # 38 -> 19 differences, all 'refused'; both maps equal (the register is its rebuild). Pinned with
+    # records/runs/20261113-register-sync/pins.py; RESULTS.md there justifies each row change.
+    # tracker #213 (2026-11-13): TC-043 added 15 rows (CL-229 to CL-238 under W-103 and W-104; C-081 to C-085,
+    # unapproved); 75 rows changed only in carrier line numbers; the 19 refused lines are the same, three
+    # renumbered (CP 112#2, 287, 297#2 -> 114#2, 305, 315#2). Pinned with pins.py; TC-043, "Verification".
+    register_sha256="2dbc2424714b195552623ba2cbaacc6ac1ba922861759f55f5a7b942e204167a",
+    # tracker #106, W-069: CP 98 rejoined line 91's refused block; 57 -> 56 differences.
+    differences=19,
+    # tracker #106, review fixes: the refused lines CP 98, 100, 273, 277 changed text; d0e9235b... -> f84e5056....
+    # tracker #106, W-069: the refused lines CP 35, 77, 91, 100 changed text; f84e5056... -> 8b8ba0e4....
+    # tracker #106, review-w069 finding 2: CP 100 marker narrowed to the old text's scope; 8b8ba0e4... -> e5f6979f....
+    differences_sha256="7b2325bba7cb38da6e7653c964412d0fe4be954e13ff17e83a6fb0b52d98fdb9",
+    committed_map_sha256="1ed2ca682f99753757f5fd2fa84652625448ec3abe5b90899e5c93a11ef38f77",
+    rebuild_map_sha256="1ed2ca682f99753757f5fd2fa84652625448ec3abe5b90899e5c93a11ef38f77",
+)
+# Plain `check` compares the whole rendered register byte for byte. Until tracker #211 (P3) it said "stale" on every
+# run; it passes now. The stale output stays a known state, labelled as such and never a pass of plain check (the
+# text below describes the state before #211); accepted only as this exact output, only while the
+# register file has the pinned sha256 (review M1: any byte of the register, in any field, changes it), and only while
+# the statement snapshot and the citation check above pass in the same run.
+REGISTER_STALE_LINE = "theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build"
+REGISTER_STALE_REASON = ("register stale, accepted because the register file is byte-identical to the pinned sha256 "
+                         "{sha}, the statement snapshot matches and every citation resolves. Since tracker #211 (P3) a "
+                         "rebuild writes the register byte for byte, so at the pin plain check passes and this state "
+                         "means the rebuild has drifted from a pinned register; before #211 the staleness at the pin "
+                         "was hand notes (tc_applied, tc_note) the builder did not write and carrier lines with dated "
+                         "notes, which the builder refuses (tracker #68). build was forbidden until tracker #48 because "
+                         "it would retire the pointer rows H-001 to H-017; it now keeps them as recorded and stops only "
+                         "for a stranded row, and what becomes of those rows is still tracker #48")
+.github/scripts/test_claims_register.py: 1 conflicting hunk(s) resolved to this branch's side; the receiving branch's side of each, dropped:
+--- dropped hunk 1 (107 lines)
+# Snapshot of the differences, first taken at 8b854d3 and re-pinned under tracker #61 (see the
+# re-pin note below; register sha256 d587347a...), explained in
+# records/runs/20261027-register-check/RESULTS.md. Each entry pins the sha256 of the compared
+# content (statement, status, approval key and quote) on both sides, so a further edit to a row or
+# carrier line already in the set changes the snapshot (review F1). The two map hashes pin every
+# row's id, key and compared content, so an id rename or swap, which no rebuild comparison can see,
+# also changes the snapshot (review F2). When the register or a carrier is edited on purpose, this
+# test fails until the snapshot is regenerated from `check --statements` and the change explained.
+# Re-pinned under tracker #61 at HEAD e6eae46 (register sha256 d587347a...4d): dc43f74 (#59) reworded the
+# claim-map summaries of cell-admissibility, never-raises-instances and week-facts, which moved those three
+# rebuild-side hashes and the rebuild map; the committed map and the other 52 entries are unchanged
+# (records/runs/20261027-contract-refresh-2/RESULTS.md).
+# Re-pinned under tracker #68 against ec4d19c (register sha256 d587347a...4d, unchanged): the builder now
+# refuses to mint rows from carrier lines with a dated note or at hand-retired lines. The 27 'added' carrier
+# lines became 'refused' entries with the same rebuild-side hashes; exterior-links, whose statement came from
+# the refused RULES.md line 139, moved from 'statement' to 'gone' plus 'refused'. The committed map and the
+# other entries are unchanged. ec4d19c (#66) added the unapproved claim-map id 'wedges', and 2686827 (#72) 'attraction': one more 'added' each
+# entry and a new rebuild map (records/runs/20261027-register-guard/RESULTS.md).
+# Re-pinned under tracker #80 (TC-025, commit 7bd9dfc; register sha256 102a579c...e9): CL-166 and exterior-links revised by hand
+# (statement and tc_applied; W-040), CL-035 and CL-203 dated addenda (tc_applied only; statements unchanged), dated notes on
+# CURRENT-POSITION 271 and RULES 139 (refused lines, new rebuild-side hashes),
+# and the unapproved claim-map id 'reach-in-sweep' (one more 'added'). records/runs/20261027-drawings-in-play/RESULTS.md.
+# Re-pin candidate, TC-025 errata (tracker #80, review M2): the TC-025 note on CURRENT-POSITION 271 reworded ('a test built
+# on the package now could choose only among three'); one refused-line hash and the differences hash move; register file
+# and both map hashes unchanged.
+# Re-pinned under tracker #103 (TC-026, tracker #101, W-054; TC-027, tracker #102, W-055; applied together): dated notes
+# on CURRENT-POSITION 35, 37, 120, 122 and 271 (refused lines, five new rebuild-side hashes); addenda in tc_applied on
+# CL-012, CL-044, CL-045 (two, as 'addenda'), CL-193, and a new tc_applied on CL-194 (note fields only; register sha256
+# 102a579c... -> 586b3f8a...); both map hashes unchanged; 59 differences. records/runs/20261029-apply-tc026-027/RESULTS.md.
+# At application and after review (tracker #103) the trailing approval tags on CP 35, 37 and 120 were dropped so that each
+# line keeps its approval (S54, W-018, S44); the three refused-line hashes above are the values without the tags.
+# tracker #68 review M1: the committed register file itself, pinned. check_all.py accepts plain check's "stale" as a
+# known state only while the register has this sha256; test_check_all.py asserts the two pins agree.
+# tracker #105 (TC-028): note fields only (tc_applied on CL-180, CL-187, CL-189; addendum on CL-156); register sha256
+# 586b3f8a... -> 18b7851e.... The carriers of those four rows now hold the approved wordings, so the statement check
+# reports INCOMPLETE (four rulings point at ids a rebuild would retire); KNOWN_ENTRIES and both map hashes are NOT
+# re-pinned (superseded by the next note). records/runs/20261029-fifteen-october-wordings/RESULTS.md.
+# tracker #105, head's call after the owner's report: register_fix_candidate.py applied (builder recognises
+# 'Encoding choices:'; the four rows' keys set to the hashes of their current carrier text): register sha256
+# 18b7851e... -> 78381bdc...; committed map 7cb7728a... -> 8289e40e...; rebuild map f9995c4c... -> 46e3d877...;
+# 59 differences with the same differences hash (619261b7...). KNOWN_ENTRIES unchanged.
+# tracker #106 (TC-029, the clean edition of CURRENT-POSITION.md, W-067): the dated notes moved to
+# theory/history/CURRENT-POSITION-superseded.md; register_fix_candidate.py re-keyed CL-005, CL-022 and CL-038 to
+# their lines' current text (key field only): register sha256 78381bdc... -> 3d7386ab...; committed map
+# 8289e40e... -> c22b8420...; rebuild map 46e3d877... -> 63653029...; 59 -> 57 differences
+# (CL-021, CL-039, CL-203 match again; CL-210 is minted at CP 31; refused lines regrouped below).
+# records/runs/20261029-clean-edition/RESULTS.md.
+# tracker #106, review fixes (review.md findings 1, 3, 7): the refused lines CP 98, 100, 273 and 277 changed
+# text, so their four fingerprints in KNOWN_ENTRIES are re-pinned; register file and both maps unchanged.
+# tracker #106, W-069 (the fixed-ray results restored, marked; line 35's scope sentence kept): the refused lines
+# CP 35, 77, 91 and 100 changed text (four fingerprints re-pinned) and CP 98 rejoined line 91's block (its entry
+# removed); 57 -> 56 differences; register file and both maps unchanged.
+# tracker #107 (TC-030, the seven oldest Lean modules updated under W-071): note fields only (tc_applied on CL-034,
+# CL-101, CL-162, CL-163, interior-core; addendum on CL-168, CL-169, exterior-links; CL-035's addendum becomes
+# 'addenda' with the TC-030 note second); register sha256 3d7386ab... -> 1a0eda34...; both maps, KNOWN_ENTRIES and
+# the 56 differences unchanged. records/runs/20261029-lean-cell-era/RESULTS.md.
+# tracker #211 (P3; agent-written by ratchet for the head session b7231f99, 2026-11-13). The builder now registers a
+# CURRENT-POSITION paragraph one tagged segment at a time, each under its own ruling tag; binds a line holding a
+# live row's approved words with one dated amendment inserted to that row; and carries forward what the register
+# recorded that the text no longer shows (hand fields, retired rows, the 17 pointer rows, revised_from, supersedes,
+# plain words, comparison rows). The register was resynced to its rebuild: CL-005 and CL-012 re-keyed, new rows for
+# the tagged sentences, and the field changes listed row by row in records/runs/20261113-register-sync/RESULTS.md.
+# Plain `check` passes; the snapshot below is the refused lines only (no statement, status, approval, gone,
+# returned or added difference). The amended lines that bind to their rows are not differences and are pinned
+# apart (KNOWN_AMENDMENTS), so a reworded amendment still changes a pin. Re-pin all of these, and REGISTER_SNAPSHOT
+# in check_all.py, from records/runs/20261113-register-sync/pins.py after any change to the register or a carrier.
+KNOWN_REGISTER_SHA256 = "2dbc2424714b195552623ba2cbaacc6ac1ba922861759f55f5a7b942e204167a"
+KNOWN_COMMITTED_MAP = "1ed2ca682f99753757f5fd2fa84652625448ec3abe5b90899e5c93a11ef38f77"
+KNOWN_REBUILD_MAP = "1ed2ca682f99753757f5fd2fa84652625448ec3abe5b90899e5c93a11ef38f77"
+KNOWN_ENTRIES = [
+    ('refused', 'exterior-links', '-', 'b50974b93adf7cb56026c5003c7ad2cf54a0c95b8ba4195ac81abe8bf5d1a4e5'),
+    ('refused', 'theory/CURRENT-POSITION.md:114#2', '-', 'f61bf21d2834a4cb1d51242fd2e83f3e944153ebac81aadb93c88d0cf9ee17d4'),
+    ('refused', 'theory/CURRENT-POSITION.md:305', '-', '6484249d7968b242d7696214ecff2d0c4489d5f7e5fe7f63dac5151f242f8cdd'),
+    ('refused', 'theory/CURRENT-POSITION.md:315#2', '-', '3e5675e99109542107772869501e21bf8be57a20148e79b86b2ece209a2648b0'),
+    ('refused', 'theory/CURRENT-POSITION.md:37', '-', '0ada3054aa5771d0be3cb090ff1a096b20dd844346ae2529ec2a40107d3c84fe'),
+    ('refused', 'theory/CURRENT-POSITION.md:37#2', '-', '604ca0a57bbb0a07444dedc779807cc022ee63310522de5b8e6ab8b06a6078f8'),
+    ('refused', 'theory/CURRENT-POSITION.md:39#2', '-', '2beae2318cf3aeea3fd9b681d261f9f1f08416bf7698cf2c7fb18041666f648c'),
+    ('refused', 'theory/formalization/RULES.md:139', '-', 'b50974b93adf7cb56026c5003c7ad2cf54a0c95b8ba4195ac81abe8bf5d1a4e5'),
+    ('refused', 'theory/formalization/RULES.md:143', '-', '3fc083b9798f35aa246a42331d5ec556f98495e2136e6e21fa163ca0e171f6a2'),
+    ('refused', 'theory/formalization/RULES.md:144', '-', '98889ceb5d4e071f1758a96f5a1201069640d3f1a67be1a66a6835e4863e5aa1'),
+    ('refused', 'theory/formalization/RULES.md:145', '-', 'b52c0f12168ee678036f879022309417fafe5aaccff47cdde82886e727927e8d'),
+    ('refused', 'theory/formalization/RULES.md:146', '-', 'db14107f2e34e3a8458176e7a5a826eb1f7b7626ad8750ae4a9e2baf8643a858'),
+    ('refused', 'theory/formalization/RULES.md:147', '-', 'eab840d19d377e2a63ed938d06bb803233c8ba708b686f9b39b6f037ec5f51fe'),
+    ('refused', 'theory/formalization/RULES.md:148', '-', '6543714f468add4079cd43932bd3309d947bbd38f113598d20cdbebd2df19a01'),
+    ('refused', 'theory/formalization/RULES.md:150', '-', '71ee50173e6429d8d7d94f1c8f0b99455b2a56c93d6ae253bacaedae121148d2'),
+    ('refused', 'theory/formalization/RULES.md:162', '-', '2ea72a671712cf1c46f0b0785d1681284f5ef7a9e221b2e559b41f9b6fd75e77'),
+    ('refused', 'theory/formalization/RULES.md:26', '-', '413a113ecb7ca03b331051a55bae59657c9fbf1f73efc1b053b8b98cfd53633e'),
+    ('refused', 'theory/formalization/RULES.md:51', '-', '68a8d135e6bba2651306c929f95c30c79a770e92ce4221a34190b97069644479'),
+    ('refused', 'theory/formalization/RULES.md:52', '-', '9e1ca70e2e5b812107d03f600f5ce95fdf0737c4e1eedfea6cf81120acc9ca2e'),
+]
+KNOWN_ENTRIES = [tuple(e) for e in KNOWN_ENTRIES]
+KNOWN_AMENDMENTS = [
+    ('theory/formalization/RULES.md:131', 'plain', 'CL-161', '308c9412088d8b7b17fe74d5f78021fa1167a6d7de9cdfff1d8649b3f51fa07a'),
+    ('theory/formalization/RULES.md:132', 'plain', 'CL-162', '124c635adfd3763bd7d85a1d2a4edf02cac15611fca15920c751d11181eaa292'),
+    ('theory/formalization/RULES.md:133', 'plain', 'CL-163', 'cc0363c850cbbdeefbaecd777e47ed914d120e3b34d5007bfbbbefe0948bff65'),
+    ('theory/formalization/RULES.md:134', 'plain', 'CL-164', 'f3f3f55292fee7df4633961f63cd81307ddef0f20bf65638feac5366ab3731f0'),
+    ('theory/formalization/RULES.md:158', 'statement', 'CL-178', 'fbe69e54471a232809491cd9bd9b8f090eb077d819bd68717f95deeeb1912d76'),
+    ('theory/formalization/RULES.md:159', 'statement', 'CL-179', '091f850d7e13d8a8156a0e590ed40eae9bab6b0810d93ddfa234a84976888e91'),
+    ('theory/formalization/RULES.md:22', 'plain', 'CL-097', 'dcb70addd3aed2291311c03f15134733d1be5a85e5a5f346ea377088149dbb47'),
+    ('theory/formalization/RULES.md:25', 'plain', 'CL-100', '569ad3de51db0a59db3e00c50ce7f6676f90564878a6f8cd9de4fa159f7a3ae3'),
+    ('theory/formalization/RULES.md:28', 'plain', 'CL-103', '06df5a2033c47999541a074c4ee1e044b94a222a5bcf4ed18b92430eb60d78f1'),
+    ('theory/formalization/RULES.md:29', 'plain', 'CL-104', '24252ace12864ba62793c7b764d30c65378673d2cbd6d3a46ab32c61397213f1'),
+    ('theory/formalization/RULES.md:29', 'statement', 'CL-104', '3083df80b4901ba3215915b32f027b9537bf8dcac84b91ff24129655d175f396'),
+    ('theory/formalization/RULES.md:92', 'plain', 'CL-137', '7c069c3b5f0a5d04e0207f94517c3e309556c96d7113778e9bb44e2a02239455'),
+    ('theory/formalization/RULES.md:95', 'plain', 'CL-140', 'f92458ab6214635147587eba36c28c0f5080d7bd779038350fd9252bd21db370'),
+]
+KNOWN_AMENDMENTS = [tuple(e) for e in KNOWN_AMENDMENTS]
+$ /Library/Developer/CommandLineTools/usr/bin/python3 records/runs/20261113-stable-refs/migrate.py
+changed: unapproved_editorial TH L32 (comparison B7): lines 32-32 -> text
+changed: unapproved_editorial TH L198 (comparison G3, K7): lines 198-198 -> text
+changed: unapproved_editorial TH L284 (comparison E2, K2): lines 284-284 -> text
+changed: unapproved_editorial TH L337-344 (comparison H1, K8): lines 337-344 -> text
+changed: unapproved_editorial TH L356-365 (comparison J4): lines 356-365 -> text
+changed: unapproved_editorial TH L379 (comparison I3): lines 379-379 -> text
+changed: approval_text TH L369 (comparison J5, K14): locations -> text
+changed: claim_map full-cone-versus-bounded-solid: RULES E plain 108 -> RULES "This adds no new primitive. The inside is"
+changed: claim_map exterior-links: RULES E3 note 139 -> RULES "**Condition for every row:** the drawing rule is"
+changed: claim_map h1: CP L79 -> CP §2. What the formal representation contains "no rule on whether the gap reaches zero."
+changed: claim_map cylinder-candidate: RULES A not-axiom 35 -> RULES "any normalization formula, compatibility formula or drawing rule"
+changed: claim_successions CL-011: to_line 37 -> to_text 'an agent is whatever moves cells toward a'
+changed: claim_successions CL-184: to_line 37 -> to_text 'an agent is whatever moves cells toward a'
+changed: claim_successions CL-176: to_line 156 -> to_text '**The circle-segment formula f** (W7) is Lean-proved for'
+changed: bindings description: anchor note added
+changed: research contract: checkedDocuments removed
+changed: research contract: currentEdition referencesSha256, bibliographyCount, bibliographyUrlsSha256, citedCount removed
+changed: research contract: requiredTheoryPhrases added (4)
+changed: research contract: theoryEdits note added
+changed: program_scope.json: sha256 removed from 7 linkBases entries
+changed: program_scope.json: description's pin sentence replaced
+anchors resolve
+$ make pins
+python3 .github/scripts/record_indexes.py
+record indexes complete; nothing written
+python3 .github/scripts/claims_register.py build
+Refused (tracker #68): 18 carrier lines and 1 claim-map rows; no row is minted for them:
+  theory/CURRENT-POSITION.md:37 (carrier, would be approved under S54): its paragraph ends in an untagged note citing W-054, W-050, later than its approval S54: that ruling may govern it
+    succession not applied (target line refused): CL-011, CL-184
+    rulings not re-applied (their row's successor line is refused): W-007 on CL-184, W-008 on CL-011
+    text: an agent is whatever moves cells toward a target pattern and back to it when disturbed, and is not itself a cell. Its reference configuration is an attractor...
+  theory/CURRENT-POSITION.md:37#2 (carrier, would be approved under S40): W- tag: W-054, W-050; untagged tail: text after its paragraph's last ruling tag, with no tag of its own
+    text: Will answered "3" on 2026-10-29, choosing this reading (W-054). The reading put to Will does not mention the clause "to some varying degree, that content is ...
+  theory/CURRENT-POSITION.md:39#2 (carrier, would be approved under S40): W- tag: W-054; untagged tail: text after its paragraph's last ruling tag, with no tag of its own
+    text: Since an agent is not a set of cells (W-054), one agent containing another cannot be read as one set of cells inside another; what it does mean is not yet said.
+  theory/CURRENT-POSITION.md:114#2 (carrier, would be approved under S41): change-record reference: TC-031; W- tag: W-082, W-083; untagged tail: text after its paragraph's last ruling tag, with no tag of its own
+    text: **Note 2026-11-09 (TC-031, W-082):** what i quite literally mean is how strongly the actors (cells agents whatev) across the system recognizes or observes A ...
+  theory/CURRENT-POSITION.md:305 (carrier, would be approved under W-029): dated-note word: withdrawal; change-record reference: TC-020; W- tag: W-054, W-055
+    text: The cell rulings of 2026-10-22 ([TC-020](changes/TC-020-cells-are-the-fundamental-units.md)) settle the unit (the cell), the withdrawal of height and azimuth...
+  theory/CURRENT-POSITION.md:315#2 (carrier, would be approved under S39): W- tag: W-029; untagged tail: text after its paragraph's last ruling tag, with no tag of its own
+    text: Containment of every cell is not settled (W-029).
+  theory/formalization/RULES.md:26 (carrier, would be approved under S52): dated-note word: WITHDRAWN, Formerly; change-record reference: TC-020; W- tag: W-017, W-025, W-024; contains the statement of CL-101, which the register retired by hand
+    text: **WITHDRAWN 2026-10-22 (TC-020, W-017, W-025, W-024).** Formerly `expresses e = c → height (place e) = (ray c).1 ∧ direction (place e) = (ray c).2`
+  theory/formalization/RULES.md:51 (carrier, would be approved under S52): change-record reference: TC-020; W- tag: W-018, W-019; contains the statement of CL-119, which the register retired by hand
+    text: `HasState c s := ∃ e ∈ config (stateAt S s), expresses e = c` **(no referent after TC-020, W-018, W-019: content and expression are not units; kept as the en...
+  theory/formalization/RULES.md:52 (carrier, would be approved under S52): change-record reference: TC-020; W- tag: W-017, W-018; contains the statement of CL-120, which the register retired by hand
+    text: `Applicable c := ∃ p ∈ exterior, height p = (ray c).1 ∧ direction p = (ray c).2`: the content can be placed on a trajectory in A's space **(no referent after...
+  theory/formalization/RULES.md:139 (carrier, would be approved under INTERIOR): change-record reference: TC-020, TC-025; W- tag: W-028, W-021, W-040, W-031
+    text: **Condition for every row:** the drawing rule is dominance-respecting, e.g. the hull or shadow rule, and the same rule is used at both records. The hull, sha...
+  theory/formalization/RULES.md:143 (carrier, would be approved under INTERIOR): change-record reference: TC-020; contains the statement of CL-168, which the register retired by hand
+    text: The gap's two routes: gap falls ⇒ ceased or moved in; gap rises ⇒ appeared or moved out. Hull and shadow qualify; reach does not. **Inapplicable to cells (TC...
+  theory/formalization/RULES.md:144 (carrier, would be approved under INTERIOR): change-record reference: TC-020; contains the statement of CL-169, which the register retired by hand
+    text: The two residuals move strictly opposite only in mixed windows. **Inapplicable to cells (TC-020):** one cell, one move, IRV rises and the hull gap falls, wit...
+  theory/formalization/RULES.md:145 (carrier, would be approved under INTERIOR): contains the statement of CL-170, which the register retired by hand
+    text: Hull or shadow: gap = 0 ⇔ IRV = 0 ⇔ every departure is 0
+  theory/formalization/RULES.md:146 (carrier, would be approved under INTERIOR): contains the statement of CL-171, which the register retired by hand
+    text: Hull or shadow: `vol(S Δ Ī) = gap + IRV`
+  theory/formalization/RULES.md:147 (carrier, would be approved under INTERIOR): contains the statement of CL-172, which the register retired by hand
+    claim-map rows emitted without this binding: h1
+    text: Hull or shadow: H1 ⇔ "IRV is never zero". H1 stays a hypothesis (T17).
+  theory/formalization/RULES.md:148 (carrier, would be approved under INTERIOR): contains the statement of CL-173, which the register retired by hand
+    text: For other admissible drawings the equivalence fails: under the cylinder drawing the gap is 2π/3 while IRV = 0
+  theory/formalization/RULES.md:150 (carrier, would be approved under INTERIOR): contains the statement of CL-167, which the register retired by hand
+    text: **Models** (the results are not vacuous): `model_strict_shrink`, `model_strict_growth`, `model_totalGap_hull`, `model_surface`, `model_H1_hull`.
+  theory/formalization/RULES.md:162 (carrier, would be unapproved): change-record reference: TC-020; W- tag: W-020, W-004
+    text: **Locus note, 2026-10-22 (TC-020, W-020):** A's own level holds no occupant (a point level with A is not a cell of A's space), so the stated locus is empty. ...
+  exterior-links (claim-map, would be approved under INTERIOR): bound to refused line theory/formalization/RULES.md:139 (RULES "**Condition for every row:** the drawing rule is"); bound to refused line theory/formalization/RULES.md:143 (RULES T27); bound to refused line theory/formalization/RULES.md:144 (RULES T28); bound to refused line theory/formalization/RULES.md:145 (RULES T29); bound to refused line theory/formalization/RULES.md:146 (RULES T30); bound to refused line theory/formalization/RULES.md:148 (RULES T32)
+    text: **Condition for every row:** the drawing rule is dominance-respecting, e.g. the hull or shadow rule, and the same rule is used at both records. The hull, sha...
+Amended lines (tracker #211): 13; each row keeps its recorded words and the amendment is not registered:
+  theory/formalization/RULES.md:131 plain of CL-161: **For cells (TC-020):** replaced by tilt dominance, `TiltDom p q := ∃ c > 0, q.1 = c • p.1 ∧ 1 − q.2 ≤ c (1 − p.2)`, same azimuth and larger tilt from A; ray...
+  theory/formalization/RULES.md:132 plain of CL-162: **Inapplicable to cells (TC-020, W-017, W-025):** a cell has one position per moment, so there is no outermost to choose. The Lean theorems stand for `Placem...
+  theory/formalization/RULES.md:133 plain of CL-163: *Note 2026-11-10 (TC-032; agent-written, session `62d1a55c`): "no drawing rule" says this interior law needs none; the drawing rules that had been named are ...
+  theory/formalization/RULES.md:134 plain of CL-164: **For cells this is the ordering that survives (TC-020).**
+  theory/formalization/RULES.md:158 statement of CL-178: For cells (TC-020, W-026): identity is by label at the level of the theory ("same cell" after a turn); the application still declares how it identifies the s...
+  theory/formalization/RULES.md:159 statement of CL-179: ; narrowed for cells to height < 1 by TC-020, W-020
+  theory/formalization/RULES.md:22 plain of CL-097: **Reopened 2026-10-22 (TC-020, W-029):** asked "must the envelope contain every cell?", Will: "Idk yet". Stays as ruled text; not settled; Lean's `StateSpace...
+  theory/formalization/RULES.md:25 plain of CL-100: For cells (TC-020): the cells present at the moment, one position per cell per moment (`Cells.placesAt`, Obelisk/Cells.lean).
+  theory/formalization/RULES.md:28 plain of CL-103: Stands for cells (Q20c P4; TC-020).
+  theory/formalization/RULES.md:29 plain of CL-104: Cells lie on or outside the cone, the place expressions had (S13; G07; carried to cells by W-018); the apex is reserved for A; a point level with A is not an...
+  theory/formalization/RULES.md:29 statement of CL-104: ; **for cells (TC-020, W-018, W-020): and `height (place e) < 1`**, i.e. tilt from A in [45°, 90°)
+  theory/formalization/RULES.md:92 plain of CL-137: *Note 2026-11-11 ([TC-037](../changes/TC-037-no-cylinder.md), W-092; tracker #135):* Will: "No cylinder. No need for it" (W-092), replacing W-088 (TC-033). T...
+  theory/formalization/RULES.md:95 plain of CL-140: For cells the domain is [0,1) (TC-020, W-020); the Lean theorem's [0,1] statement stands as mathematics.
+wrote theory/CLAIMS.jsonl: 375 rows {'approved': 205, 'retired': 51, 'unapproved': 119}; 19 refused entries stay unregistered
+python3 .github/scripts/records_index.py
+wrote /private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/trial/records/runs/INDEX.md (286 lines)
+staged: theory/CLAIMS.jsonl, theory/claims-bindings.json, .github/scripts/research_contract.current-edition.json, .github/scripts/program_scope.json, records/runs/INDEX.md, theory/conjectures/README.md, theory/changes/README.md
+resolved; next: make check, python3 .github/scripts/check_all.py, review the dropped hunks, commit
+resolve exit 0

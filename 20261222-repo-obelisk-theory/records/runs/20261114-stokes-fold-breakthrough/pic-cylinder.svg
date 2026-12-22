@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>A slice through the centre line: the cone in its cylinder, and three ways of laying the outside on a half ball, showing where the interface, the wall and the top face go</title>
+  <rect x="0" y="0" width="1080" height="400" fill="#ffffff"/>
+
+  <!-- Panel 0: the setup. centre x 135, top y 110, one unit = 90 px -->
+  <text x="135" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">The cone in its cylinder</text>
+  <text x="135" y="46" text-anchor="middle" fill="#555">a slice through the centre line</text>
+  <polygon points="135,110 225,110 225,200" fill="#fbf3d9"/>
+  <polygon points="135,110 45,110 45,200" fill="#fbf3d9"/>
+  <polygon points="135,110 225,200 45,200" fill="#e3e8ef"/>
+  <line x1="45" y1="200" x2="225" y2="200" stroke="#888" stroke-width="2"/>
+  <line x1="45" y1="110" x2="225" y2="110" stroke="#1f4e8c" stroke-width="4"/>
+  <line x1="45" y1="110" x2="45" y2="200" stroke="#2e7d32" stroke-width="4"/>
+  <line x1="225" y1="110" x2="225" y2="200" stroke="#2e7d32" stroke-width="4"/>
+  <line x1="135" y1="110" x2="225" y2="200" stroke="#b3261e" stroke-width="4"/>
+  <line x1="135" y1="110" x2="45" y2="200" stroke="#b3261e" stroke-width="4"/>
+  <circle cx="135" cy="110" r="4.5" fill="#222"/>
+  <text x="135" y="100" text-anchor="middle" fill="#1f4e8c">top face</text>
+  <text x="135" y="183" text-anchor="middle" fill="#445">inside</text>
+  <text x="197" y="138" text-anchor="middle" fill="#7a5c00">outside</text>
+  <text x="73" y="138" text-anchor="middle" fill="#7a5c00">outside</text>
+  <text x="34" y="160" text-anchor="end" fill="#2e7d32" transform="rotate(-90 34 160)">wall</text>
+  <text x="135" y="232" text-anchor="middle" fill="#b3261e">red: the interface (slanted side)</text>
+  <text x="135" y="250" text-anchor="middle" fill="#2e7d32">green: the wall</text>
+  <text x="135" y="268" text-anchor="middle" fill="#1f4e8c">blue: the top face</text>
+  <text x="135" y="290" text-anchor="middle" fill="#555">The outside touches the centre line</text>
+  <text x="135" y="306" text-anchor="middle" fill="#555">only at the top point (black).</text>
+
+  <!-- Panel A: keeps depth. hangs from the top face -->
+  <text x="405" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Archimedes' map (keeps depth)</text>
+  <text x="405" y="46" text-anchor="middle" fill="#555">interface: crushed onto the centre line</text>
+  <path d="M 315 110 A 90 90 0 0 0 495 110 Z" fill="#fbf3d9"/>
+  <path d="M 315 110 A 90 90 0 0 0 495 110" fill="none" stroke="#2e7d32" stroke-width="4"/>
+  <line x1="315" y1="110" x2="495" y2="110" stroke="#1f4e8c" stroke-width="4"/>
+  <line x1="405" y1="110" x2="405" y2="200" stroke="#b3261e" stroke-width="5"/>
+  <circle cx="405" cy="110" r="4.5" fill="#222"/>
+  <text x="405" y="232" text-anchor="middle" fill="#222">interface: one point for each depth</text>
+  <text x="405" y="250" text-anchor="middle" fill="#222">the fold can then only land on that line</text>
+  <text x="405" y="268" text-anchor="middle" fill="#b3261e">the hemisphere fold cannot be glued on</text>
+  <text x="405" y="290" text-anchor="middle" fill="#555">continuous; the wall becomes the dome</text>
+
+  <!-- Panel A': keeps depth, inside out -->
+  <text x="675" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Each level turned inside out</text>
+  <text x="675" y="46" text-anchor="middle" fill="#555">interface: the dome; wall: crushed</text>
+  <path d="M 585 110 A 90 90 0 0 0 765 110 Z" fill="#fbf3d9"/>
+  <path d="M 585 110 A 90 90 0 0 0 765 110" fill="none" stroke="#b3261e" stroke-width="5"/>
+  <line x1="585" y1="110" x2="765" y2="110" stroke="#1f4e8c" stroke-width="4"/>
+  <line x1="675" y1="110" x2="675" y2="200" stroke="#2e7d32" stroke-width="4"/>
+  <circle cx="585" cy="110" r="5" fill="#ffffff" stroke="#222" stroke-width="2"/>
+  <circle cx="765" cy="110" r="5" fill="#ffffff" stroke="#222" stroke-width="2"/>
+  <text x="675" y="232" text-anchor="middle" fill="#222">the fold lands on the dome, inside out:</text>
+  <text x="675" y="250" text-anchor="middle" fill="#222">centre line to the rim, base rim to the pole</text>
+  <text x="675" y="268" text-anchor="middle" fill="#b3261e">torn: the top point becomes the whole rim</text>
+  <text x="675" y="290" text-anchor="middle" fill="#555">(open circles: the top point)</text>
+
+  <!-- Panel A'': column to spoke. stands on the base -->
+  <text x="945" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Column to spoke (gives up depth)</text>
+  <text x="945" y="46" text-anchor="middle" fill="#555">interface: the dome; top face: crushed</text>
+  <path d="M 855 200 A 90 90 0 0 1 1035 200 Z" fill="#fbf3d9"/>
+  <path d="M 855 200 A 90 90 0 0 1 1035 200" fill="none" stroke="#b3261e" stroke-width="5"/>
+  <line x1="855" y1="200" x2="1035" y2="200" stroke="#2e7d32" stroke-width="4"/>
+  <line x1="945" y1="110" x2="945" y2="200" stroke="#1f4e8c" stroke-width="4"/>
+  <circle cx="945" cy="110" r="4.5" fill="#222"/>
+  <line x1="945" y1="137.4" x2="1009.7" y2="137.4" stroke="#7a5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="1009.7" cy="137.4" r="4" fill="#b3261e"/>
+  <text x="945" y="232" text-anchor="middle" fill="#222">the fold lands on the dome, right way round:</text>
+  <text x="945" y="250" text-anchor="middle" fill="#222">centre line to the pole, base rim to the rim</text>
+  <text x="945" y="268" text-anchor="middle" fill="#2e7d32">continuous; a common construction exists</text>
+  <text x="945" y="290" text-anchor="middle" fill="#555">(dashed: one column's spoke)</text>
+
+  <text x="540" y="340" text-anchor="middle" fill="#222">The outside is a ring pinched at the top point, not a ball. Laid on a half ball by a map that respects the turns, part of its surface is crushed onto the centre line.</text>
+  <text x="540" y="360" text-anchor="middle" fill="#222">Yellow: where the outside's amounts go (the solid half ball, level to level). The inside's amounts go where the interface goes.</text>
+</svg>

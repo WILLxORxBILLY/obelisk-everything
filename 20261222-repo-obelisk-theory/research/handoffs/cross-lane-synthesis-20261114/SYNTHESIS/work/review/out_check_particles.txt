@@ -1,0 +1,24 @@
+== (A) SSEP duality and negative correlation (7-site path, 3 particles) ==
+  ok   t=0.3: E[eta_t(O)|eta_0] = sum_y eta_0(y) y_t(y) for all 35 starts
+  ok   t=0.3: all pairwise covariances <= 0 from every deterministic start (max -6.91e-07)
+  ok   t=1.0: E[eta_t(O)|eta_0] = sum_y eta_0(y) y_t(y) for all 35 starts
+  ok   t=1.0: all pairwise covariances <= 0 from every deterministic start (max -3.43e-04)
+  ok   t=4.0: E[eta_t(O)|eta_0] = sum_y eta_0(y) y_t(y) for all 35 starts
+  ok   t=4.0: all pairwise covariances <= 0 from every deterministic start (max -1.74e-02)
+
+== (B) exclusion one-point closure iff symmetric rates (3 sites, all configurations) ==
+  ok   symmetric: L(eta_x) affine in eta for all x  ->  True
+  ok   asymmetric: L(eta_x) affine in eta for all x  ->  False
+
+== (C) independent walkers: the order coupling (Monte Carlo) ==
+  ok   order never violated along 1500 coupled samples (violations=0)
+    t      E(Y-Y')^2    E sum|dy| + E(m-m')^2    (MC, 1500 samples)
+     0.5      0.4313        0.5175
+     2.0      0.2213        0.2705
+     5.0      0.1940        0.2167
+    10.0      0.1687        0.2010
+    20.0      0.1653        0.1748
+    40.0      0.0167        0.0209
+  ok   coupling inequality holds within Monte Carlo error at every time
+
+RESULT: ALL PASS

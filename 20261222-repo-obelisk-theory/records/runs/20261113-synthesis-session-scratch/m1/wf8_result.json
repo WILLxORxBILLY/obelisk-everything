@@ -1,0 +1,251 @@
+{
+ "F": {
+  "issues": [
+   {
+    "where": "Section 'What follows exactly', result 1, and the header 'The model, in your words'",
+    "problem": "The central reading, that the two casts are the edges of each place's cone of emittance so that a place lights the whole stretch between its cast points, is compatible with his words but is not stated by any of them. Some of his words point toward it: 'the points in expressionspace are cones which must cast a 90 degree angle' (W-100), 'waves of energy emanating from each pixel can take the relative shape of a conical emittance', and above all his unquoted 11-10 what-if about the region the shadow casts (next issue). Other words point toward two landing points: 'to reach two points on the cone' (W-100), 'so it's literally just that right angle and straight down and straight across setpoints must land on cone?' (cylinder-talk, 2026-11-11T00:19:13Z), 'the lengths of the arms to the cone setpoints', and 'Yes, it adds them' to 'Does the surface add up what arrives by the two arms?' (W-097). Nothing contradicts the reading outright: the point-landing encoding and the p = 1/2 split are recorded as agents' (W-098 binding, FORMAL-STATEMENT C1). But putting it under a heading that says it 'follows exactly' from his words, right after 'in your words', overclaims.",
+    "fix": "Retitle result 1 'One reading of the casts (mine)'. Say in one sentence that his words 'to reach two points on the cone' and 'setpoints must land on cone' fit the files' two-point reading equally well, and that the choice between the two readings is his.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Result 1, 'I read the two casts as the edges of the place's cone of emittance'",
+    "problem": "This is an omission. The draft leaves out the recorded words of his that come closest to its reading. In the cylinder-talk session (2026-11-10T19:10:57Z, recorded in ledger row dec-20261111-cylinder-talk-typed-messages-backfill; his_words.txt misses it because the quote sits in the row's evidence field) he asked: 'what if we consider each cell itself to actually be a cone unto itself? a cone oriented around that right angular triangulation wrt the A cone surface? and the region of the surface that its shadow casts to be the boundaries of its interpretation...'. At 19:19:04Z he asked a follow-up about the shadow's 'aperture'. Both are framed as 'what if' questions, not rulings.",
+    "fix": "Cite that sentence as his own what-if, labelled as a question rather than a ruling, as the basis for the reading in place of 'I read'.",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Result 1, 'If the place sends evenly in every direction inside its cone', and the table in result 2",
+    "problem": "Spreading 'evenly in every direction' is the author's own formal choice, and the bounded numbers in the table depend on it. The author's own geom.py also computes 'even over the lit patch', which gives 0.069 at 0.01 (falling to 0 at A) rather than 0.49, and the draft drops that column. His typed words of 2026-11-13 were 'So you're just making theoretical choices on the fly here? Prove it with math... if it is just vibes'. Only the qualitative result (bounded near A) holds under both spreads.",
+    "fix": "State that the spread over angle is the author's assumption. Give the other spread's column, or say only 'bounded under either even spread', and drop the specific numbers.",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Result 2, 'This is worked in the flat slice through the centre line; in full three dimensions the value near A can only be smaller'",
+    "problem": "geom.py is a hybrid, not a flat slice: places are weighted by distance from the centre line and the surface by ring area, while the rays are fanned only within the slice. Nothing computes the full 3D cone of emittance, so 'can only be smaller' is unproved. W-098 also chose counting all the way round, so the slice is not the theory's count.",
+    "fix": "Replace the sentence with: 'Rays are traced in the flat slice, with places and surface counted round the axis; the full three-dimensional case is not worked.'",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Result 2, 'That removes the blow-up next to A'",
+    "problem": "This is an omission. The blow-up is a premise of the proved results 1 to 3 that he was asked to sign off (W-103). For example, item 2: 'a level sending reaches the band nearest A more thickly per unit of its surface'. The draft quietly undercuts approved text without saying so.",
+    "fix": "Add: 'If you take this reading, items 1 to 3 of the proved results (the threshold range, the non-level resting state, hidden information round the axis) were proved for the two-point landing and would need redoing.'",
+    "severity": "unclear"
+   },
+   {
+    "where": "Result 3, 'You said on 10 November that the surface \"is perhaps the reflection of that projection\"'",
+    "problem": "The quote is correct as a substring, but it is cut out of a tentative remark about labels: '\"charge\" to my mind sounds akin to \"expression\". perhaps in the factspace then it is akin to \"projection\". and the cone surface, as it relates to some concept of agents on the outside, is perhaps the reflection of that projection'. Using it to support an optical mirror is exactly the label-meaning the draft has just promised to leave to him. He also asked, on 2026-11-10T17:27:52Z, 'what part of the theory says that the outside is an exact mirror of the interior?'.",
+    "fix": "Delete that sentence. Cite W-103 item 4 (the proved coordinate swap, 'This gives the inside no meaning') instead.",
+    "severity": "contradicts_him"
+   },
+   {
+    "where": "Result 3, 'What arrives straight down leaves straight out... what bounces off the surface looks, from outside, as if it came from the twin'",
+    "problem": "This adds mirror-like reflection (angle in equals angle out) at the surface. That is a physical law of the author's choosing, not something in his words or in W-103's coordinate swap. The arithmetic is right: down reflects to out, across reflects to up, the twin is (z0, y0), and the volume ratio of 2 holds with depth at most 1.",
+    "fix": "Prefix with 'If the surface reflects like a mirror (my assumption)'.",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Result 4, the table and 'contrast is how many times slower the wave runs inside than outside'",
+    "problem": "These numbers assume a wave equation with a different speed on each side, waves striking straight on, and a logistic-shaped edge. That is a law of motion, which contradicts the draft's own 'with no law of motion added' and 'I have not chosen a law of motion'. The values match edge.py. But 'One wavelength: 0' is under 0.0001%, not exactly zero, and edge width means the 10%-to-90% width in outside wavelengths.",
+    "fix": "Say: 'For an ordinary wave equation with a smooth, logistic-shaped edge, struck straight on (a standard textbook case, not your law)'. Write '<0.0001%' in place of 0. Define the width as 10% to 90%.",
+    "severity": "wrong"
+   },
+   {
+    "where": "Result 4, 'You said today this is how you picture it.'",
+    "problem": "He was replying to the author's sentence ('abrupt change reflects... gradual one lets them in'), and he wrote 'precisely (analagously)'. The draft drops 'analogously' and turns agreement with the author's sentence into his own statement of the model.",
+    "fix": "Change to: 'You said today that this is, analogously, how you picture the boundary.'",
+    "severity": "minor"
+   },
+   {
+    "where": "Result 5, 'structure makes the surface bounce more', 'one resting level... no threshold', 'As I read your words, the inside then needs at least two things at each patch'",
+    "problem": "He said 'absorbed energy is work that then changes the interior structure' (W-095, an open conjecture introduced with 'i think, just broadly speaking... something like'). He never said that structure raises reflection, and a unique resting level needs a relaxation law, which is not stated. 'No threshold' also reads against approved proved item 1 ('The threshold is a range, not a number', W-103), which reaches a threshold with the records' store and gain. 'As I read your words, the inside then needs...' tells him what his words require.",
+    "fix": "Mark both premises as the author's: 'if, as I am assuming, structure makes the surface bounce more, and it settles rather than oscillating'. Note that the records' store-and-gain model does have a threshold range (W-103 item 1). Replace 'As I read your words, the inside then needs' with 'One way to get a threshold would be'.",
+    "severity": "puts_words_in_his_mouth"
+   },
+   {
+    "where": "'The model, in your words': 'Two fields and a surface'",
+    "problem": "'so we're treating the interior and exterior of the A cone as two fields meeting at the surface yes?' is his question checking another assistant's framing (session d4e1903d), not his own statement of the model.",
+    "fix": "Introduce it as 'You asked, checking another session's framing:'.",
+    "severity": "minor"
+   },
+   {
+    "where": "'The model, in your words': 'At the surface'",
+    "problem": "The quote is exact, but it drops his hedge ('i think, just broadly speaking, the \"rule\" would be something like a tie in to the conservation of energy:'), and the approved text holds it as an open conjecture (W-095).",
+    "fix": "Add '(your open conjecture, W-095; you introduced it with \"broadly speaking... something like\")'.",
+    "severity": "minor"
+   },
+   {
+    "where": "'The model, in your words': 'Inside'",
+    "problem": "Two problems. First, 'foundation of energy equivalence' drops his own clause, which bears directly on the cone-of-emittance reading: 'consider that the A cone interior is its foundation of energy equivalence and that it has that in common with any cone-like pattern observed in expressionspace'. Second, 'You also called it an interesting concept that there may be a threshold' misstates him: 'hmmm that is an interesting concept' was his reaction to another assistant's idea, and the threshold phrase was hedged with 'almost like'.",
+    "fix": "Quote the whole clause about cone-like patterns. Change the second sentence to: 'Reacting to another session's idea, you said: \"almost like there is a threshold beyond which factspace becomes combustible\".'",
+    "severity": "unclear"
+   },
+   {
+    "where": "'The model, in your words': 'The reading'",
+    "problem": "His L3 sentence continues 'i don't want to go further than that right now... we should wait to figure out what L3 measures or what it even is. i really don't know', and L3 stays on hold (W-094). Listing it as part of the model without that hold misrepresents it.",
+    "fix": "Add '(you put it on hold: \"i don't want to go further than that right now\")'.",
+    "severity": "minor"
+   },
+   {
+    "where": "'Outside: fixed places, each with a state'",
+    "problem": "He said 'a fixed place' (W-090), but later 'i want to err on the side of caution calling cells \"fixed\". in the physics sense yes we are doing coordinate transformation' (W-101), and 'what the coordinates fundamentally represent is gradients of energy'.",
+    "fix": "Write 'places (fixed in the coordinate sense, W-101)'.",
+    "severity": "minor"
+   },
+   {
+    "where": "'The casts' quote",
+    "problem": "The quote is exact as a substring of approved text (W-100), but it drops 'the points in expressionspace are cones which must', which is the strongest textual support the draft has for its own reading. The W-100 binding also says it is not decided whether the sentence is a law or part of the open conjecture.",
+    "fix": "Quote the full clause: 'the points in expressionspace are cones which must cast a 90 degree angle straight down and straight across to reach two points on the cone'.",
+    "severity": "minor"
+   },
+   {
+    "where": "Opening paragraph, 'I had been steering around your own statements after being told off for auditing, which was the wrong lesson.'",
+    "problem": "This can read as putting the cause on his telling-off, and it is self-commentary he did not ask for.",
+    "fix": "Cut it to: 'And you had described it.'",
+    "severity": "minor"
+   },
+   {
+    "where": "Heading 'What follows exactly' and the claim 'with no law of motion added'",
+    "problem": "Results 3 to 5 each add physics of the author's own: mirror-like reflection, a wave equation with two speeds, and feedback plus settling.",
+    "fix": "Rename the heading 'What follows, and what I assumed to get it', and tag each assumption inline.",
+    "severity": "overclaim"
+   }
+  ],
+  "confirmed": "Every quotation in the draft was checked against his_words.txt, the approved text and the decisions ledger. Each matches character for character as a substring of his own typed words (owner_statement / approved text):\n- 'two fields meeting at the surface yes?' (d4e1903d-l1029)\n- 'magnitude of expression, gradient' (cee128fc-msg-1572; the draft rightly notes his 'these words aren't a ruling')\n- 'the waves of energy emanating from each pixel can take the relative shape of a conical emittance' (d4e1903d-l377)\n- 'cast a 90 degree angle straight down and straight across to reach two points on the cone' (W-100; CURRENT-POSITION line 269)\n- 'whatever energy the cone doesn't reflect...' (W-095)\n- 'foundation of energy equivalence' (d4e1903d-l393)\n- 'a threshold beyond which factspace becomes combustible' (d4e1903d-l1149)\n- the L3 sentence (62d1a55c-msg-3698)\n- 'is perhaps the reflection of that projection' (62d1a55c-msg-3359)\nNone of these is pasted assistant text. The problems are context (questions, hedges, reactions to someone else's idea, L3 on hold), not wording.\n\nThe arithmetic checks out. I re-ran copies of geom.py and edge.py in /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/m1/F/:\n- The stretch is sqrt2 times the departure, and the nearest point is its midpoint.\n- Under an even spread in angle within the slice, the nearest point gets twice what the ends get.\n- The table values in result 2 match (17.679/0.4856, 3.544/0.5724, 0.919/0.7282, 0.401/0.6212, 0.354/0.1262), and the totals are conserved at 1/3.\n- Under mirror-like reflection, down goes to out and across goes to up, and the twin (z0, y0) is inside the cone.\n- The outside within reach has twice the volume of the inside, with depth at most 1.\n- The sharp-edge reflections are 11.1%, 25% and 66.9%, and the graded values match edge.py, which checks its closed formula against direct integration.\n\nThe typed statement 'the arms are geometric reference angles / setpoints, not physical channels' is not in the decisions ledger, his_words.txt, APPROVALS, RULES or CURRENT-POSITION. The draft does not quote it, and it should not unless it can be found in this session's own transcript. His nearest recorded words are 'setpoints must land on cone' and 'the lengths of the arms to the cone setpoints'. Both treat the casts' ends as points on the surface, which leans slightly toward the two-point reading.\n\nW-099 (the surface runs up to A, and A receives nothing) is consistent with result 2.",
+  "missing_from_draft": "Things he has said about the model that the draft leaves out or that point another way:\n\n**The cone and the casts**\n- His own what-ifs on 2026-11-10 (cylinder-talk, 19:10:57Z and 19:19:04Z, ledger row dec-20261111-cylinder-talk-typed-messages-backfill, which his_words.txt does not include): each cell 'a cone unto itself', oriented by the right-angle construction, with 'the region of the surface that its shadow casts' as 'the boundaries of its interpretation'; and the shadow 'must not have a wider aperture than the A cone'. This is the best support for the draft's reading and it is not cited.\n- 'i don't yet want to impose any rule on whether the cast... can't land on \\\"nothing\\\"'. In 3D, a 90-degree cone's rim includes directions out of the slice, which the slice treatment never meets.\n- 'The sides are 45 bc the top is 90'.\n- 'so it's literally just that right angle and straight down and straight across setpoints must land on cone?'\n- The question 'what law is there explicitly on the lengths of the arms to the cone setpoints?'\n- The question 'if this is true, then what are the outer bounds of expressionspace?'\n- 'No cylinder. No need for it' (W-092). The draft does not mention the cylinder, which is fine, but 'within reach' (y <= 1) should not read as a cylinder wall.\n\n**Gradients, waves and energy**\n- 'its all gradients all the time' and 'the projection of setpoints... some latent gradient driving cells inward... a question of symmetry as to which region is relatively departed from the project'.\n- 'what the coordinates fundamentally represent is gradients of energy'.\n- 'the space is lattice coordinates that is characterized by waves of charge or expression'.\n- 'moments of distribution that is distribution of charge throughout space. diffusion being the countervailing force i guess?', and his complaint about forgetting 'deacon and Schr\u00f6dinger on entropy and equilibrium and diffusion'. Diffusion is a countervailing process the draft's results 4 and 5 ignore.\n- A request, made for the viewer and not a ruling, that the light 'dissapate the further away the source'.\n- 'foundation of energy equivalence' shared 'with any cone-like pattern observed in expressionspace', which bears on whether each place's cone has an inside of its own.\n\n**The apex**\n- 'no way to view the system in an unobstructed or non distorted way unless you literally are the apex or you are outside the system itself'.\n- W-099: A receives nothing.\n\n**Approved text the draft does not reconcile**\n- W-097 and W-098 (arrivals 'by the two arms' added, with an even split between the arms) and W-103 items 1 to 3, all built on the two-point landing.\n- W-096: an isotropic medium must not create hidden structure.\n- W-091: the angle test from A has no meaning.\n- W-050: the theory does not say how cells move.\n- His 2026-11-13 complaint that 3D 'height' labelling makes no sense. The draft's 'depth' is fine.\n\n**Rotation**\n- Not treated, which the draft says. His withdrawal of the October answers on turning (W-090 withdraws W-024 to W-026) is relevant context.\n\n**Readings**\n- L3 is on hold (W-094).",
+  "verdict": "Not ready to send as written. Every quotation is accurate and is his own typed wording, but several are shorn of hedges or context: a question checking another session's framing, an open conjecture, a reaction to someone else's idea, L3 on hold, and a remark about labels used to support an optical mirror. The cone-of-emittance reading is compatible with his words, not supported by them. It is backed by 'points in expressionspace are cones', by 'conical emittance' and by his unquoted 11-10 'shadow region' what-if. It is pulled the other way by 'to reach two points on the cone', by 'setpoints must land on cone' and by W-097's 'arrives by the two arms'. Nothing he said contradicts it outright. Results 1 and 2 add the author's choice of spreading evenly in angle, and the 3D claim is unproved. Results 3 to 5 add physics (mirror-like reflection, a wave equation with two speeds, feedback with settling), which contradicts the draft's 'no law of motion added'. Result 5's 'no threshold' needs reconciling with approved item 1 of W-103. The fixes are small: label the reading and every assumption as the author's, restore the hedges, cite his shadow what-if, drop the 'reflection of that projection' support and the unproved 3D sentence, and rename 'What follows exactly'."
+ },
+ "M": {
+  "issues": [
+   {
+    "where": "Result 2, last sentence: \"in full three dimensions the value near A can only be smaller\"",
+    "problem": "Near A this holds: in 3D it is smaller, and it goes to zero. But \"can only be smaller\" is stated as if it held everywhere, and it does not. I traced 10^8 rays (Monte Carlo): each place is a point emitter, the beam is a round cone with its axis halfway between straight down and straight across and a 45-degree half-angle (so both casts sit on its rim), and emission is even per solid angle. Arrivals per unit of surface, 3D against slice: [0,0.005) 0.017 vs 0.455; 0.04-0.06: 0.19 vs 0.57; 0.15-0.25: 0.51 vs 0.73; 0.25-0.55: 0.67 vs 0.73; 0.55-0.65: 0.638 vs 0.619; 0.65-0.9: 0.423 vs 0.402; 0.9-1: 0.114 vs 0.120. So 3D is larger from about s = 0.55 to 0.9. Also 4.3% of what is sent never reaches the surface in 3D. Rays with a sideways component pass beside the centre line and leave. So the totals are no longer equal there.",
+    "fix": "Say: \"In full three dimensions it stays bounded and actually falls to zero at A. Only rays aimed into the slice converge on the centre line. Further out the 3D values differ a little either way, and about 4% of what is sent misses the surface.\" Or drop the 3D sentence until that work is done.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Result 5: \"A threshold needs something more, for example energy held inside... the inside then needs at least two things at each patch\"",
+    "problem": "As mathematics, \"at least two things\" is wrong. One quantity of structure can already have a threshold (two resting levels with a tipping point between them) in either of two cases: (1) structure helps build structure, so the build rate goes up with structure as well as with what is taken in; (2) the rate at which structure decays goes up and then down as structure grows. Held energy that can be released is one way to get a threshold, not the only one. The no-threshold result also has unstated conditions. It needs one quantity per patch; a build rate that rises with what is absorbed and depends on nothing else; a reflected share that never falls as structure grows; a decay that rises steadily from zero; no delay. Without decay, structure just keeps growing until everything bounces. No resting level is reached unless the reflected share reaches 100%.",
+    "fix": "State the conditions: \"if structure also wears away at a rate that grows with it, and nothing else feeds back...\". Change the last sentences to: \"A threshold needs some extra self-reinforcement: structure that helps build more structure, decay that slows once structure is large, or energy held inside that can be released. The last of these would mean two things at each patch.\"",
+    "severity": "wrong"
+   },
+   {
+    "where": "Result 4, the table and \"So one boundary is a filter. Waves much longer than its thickness bounce, and waves shorter than it go in.\"",
+    "problem": "\"Bounce\" overstates it. Waves much longer than the edge reflect only the sharp-edge share. At contrast 2 that is 11%, so most of a long wave still goes in. The change also happens well below one wavelength. For contrast 3 or more, the reflected share is about exp(-18 x edge width / outside wavelength). It is already near 1% at a quarter wavelength, whatever the contrast. The table also treats a wave meeting the boundary head-on. Your casts meet the 45-degree surface at 45 degrees. For a sharp edge at that angle the shares are 20.4%, 37.2% and 75.3%, not 11.1%, 25% and 67%. The smooth-edge formula still holds at that angle, using the head-on parts of the wave numbers.",
+    "fix": "Say: \"Waves much longer than the edge's thickness reflect the full sharp-edge share. Waves longer than about a tenth of it already pass almost entirely.\" Add \"for waves meeting the surface head-on (at the 45-degree angle of the casts the sharp-edge shares are about 20%, 37% and 75%)\".",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Result 3: \"Every outside place has a twin inside the cone... what bounces off the surface looks, from outside, as if it came from the twin\"",
+    "problem": "This is exact only in the flat slice, where the surface is a straight mirror line. In 3D the cone is a curved mirror. Rays with a sideways component do not appear to come from a single point. So in 3D the twin is only a virtual image for rays that stay in the slice.",
+    "fix": "Add \"in the flat slice through the centre line\" to the twin sentence.",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Result 3: \"The outside within reach has exactly twice the volume of the inside.\"",
+    "problem": "This needs an unstated bound: depth between 0 and 1 as well as distance from the centre line up to 1. Without a depth limit the inside within reach is infinite, and the outside is too if heights above A count. With the box 0<=z<=1, y<=1, the volumes are 2*pi/3 and pi/3, so the ratio of 2 is right. Also, in the slice the twin map pairs the two regions one to one with equal areas (1/2 each). So the 2:1 ratio is an effect of revolving around the centre line, not of the twinning.",
+    "fix": "Say \"within reach (distance from the centre line and depth both at most 1)\".",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Result 4 table, \"One wavelength\" column, \"0\"",
+    "problem": "It is not zero. The value is 1.57e-8 (0.0000016%) for every contrast.",
+    "fix": "Write \"under 0.00001%\", or \"about 2 in 100 million\".",
+    "severity": "minor"
+   },
+   {
+    "where": "Results 1 and 2, the cone-of-emittance column",
+    "problem": "There are hidden assumptions. \"Evenly in every direction inside its cone\" means evenly in angle within the flat slice, with each place standing for the ring around the centre line that it sweeps out. The factor 1.41, the midpoint/end ratio of 2 and the table are all for that setting. The outside counted is 0 <= depth < distance <= 1, with nothing above A. The cone-of-emittance values are not monotone: 0.450 at A, highest at about 0.73 near s = 0.2-0.3, then falling. A reader may take \"stays bounded\" to mean flat.",
+    "fix": "Add one clause: \"worked in the flat slice, each place sending evenly in angle within the slice; the outside counted is between A's level and depth 1\".",
+    "severity": "unclear"
+   }
+  ],
+  "confirmed": "I re-derived everything independently: C code, my own Monte Carlo, and numerical integration of the wave equation. I did not read geom.py or edge.py.\n\n(a) A ray at angle theta from straight across lands at radius s = y0 - d cos(theta)/(sin(theta)+cos(theta)). The rays cover s from z0 to y0, a surface length of sqrt(2) d = 1.414 d. Landing density per unit of surface length is (2/pi)(1+sin 2theta)/(sqrt(2) d). That is twice as much at theta = 45 degrees, the foot of the perpendicular and the midpoint (y0+z0)/2, as at the two ends. Correct.\n\n(b) Rule (i), half on each cast point, gives a(s) = E(1+s^2)/(4 sqrt(2) s): 17.68, 3.544, 0.919, 0.401, 0.354. Correct. Rule (ii) needs a double integral, and I did the inner one analytically: A + (s+b)/2 ln(1+A^2/b^2) + (s-b) arctan(A/b), with A = 1-s and b = s-z0. Values: 0.486, 0.573, 0.729, 0.621, 0.127. All five table entries reproduce. The limit at A is sqrt(2)/pi = 0.4502, which I checked down to s = 1e-6. Both rules integrate to the total emission E/3 per 2pi, numerically 0.33333. A third rule, spread evenly over the area of the lit band (radii z0 to y0) in 3D, gives a(s) about sqrt(2) s (ln(1/(2s)) + 1), which goes to 0 at A (0.0695 at s = 0.01). Spreading evenly over the length of the flat stretch instead gives 1/sqrt(2) = 0.707 at A.\n\n(c) The mirror law is right. Straight down becomes straight out, straight across becomes straight up, and a place (y0,z0) has its twin at (z0,y0). The 2:1 volume holds with the depth limit stated in the issues.\n\n(d) The closed form R = [sinh(pi(k2-k1)/alpha) / sinh(pi(k2+k1)/alpha)]^2 matched RK4 integration of the equation to 6 digits in every cell. The table entries reproduce: 11.1, 0.898, 0.0123; 25, 1.095, 0.0125; 66.9, 1.120, 0.0125 (all in %). The description of contrast is right for a wave of fixed frequency: k2/k1 = v_outside/v_inside, the factor by which the wave runs slower (its phase speed) and its wavelength is shorter inside.\n\n(e) Under the conditions stated in the issues, the argument for exactly one resting level is sound. The build rate falls as structure grows and the decay rises, so they cross once. That crossing is stable and moves smoothly as the arriving energy changes.",
+  "missing_from_draft": "The draft does not state the conditions behind Result 5: structure wears away at a rate that rises with it, it is one quantity per patch, the reflected share never falls as structure grows, and there is no delay. Without the wearing away there is no resting level. It also does not say that Result 4 assumes waves meeting the surface head-on, while the casts meet it at 45 degrees. It does not say that Results 1-3 are exact only in the flat slice (each place standing for the ring it sweeps out), or that \"within reach\" also caps depth at 1. It does not say that in 3D about 4% of each place's beam misses the surface entirely. One possible point for Result 5: if structure is a layer at the surface, a layer's reflection rises and falls with its thickness (interference). That would give a threshold with only one quantity.",
+  "verdict": "Every number in the draft reproduces: Result 1, both columns of the Result 2 table, the A-limit of 0.45, the equal totals, the mirror law, the 2:1 volume ratio and the reflection table (apart from \"0\" being 1.6e-8). Four statements need changing before it goes out. The 3D sentence \"can only be smaller\" is true near A, where the 3D value goes to zero. But it fails between about 0.55 and 0.9, and about 4% of each beam misses the surface. Result 5's \"needs at least two things at each patch\" is wrong: one quantity with self-reinforcing build or a non-monotone decay already gives a threshold. Its no-threshold claim also needs the decay condition stated. Result 4 should say the table is for head-on waves (at the casts' 45 degrees the sharp-edge shares are 20%, 37% and 75%). The filter sentence also overstates \"bounce\": long waves reflect only 11-67%, and the change happens at about a tenth of a wavelength. The twin and the volume sentences need \"in the flat slice\" and \"depth at most 1\"."
+ },
+ "A": {
+  "issues": [
+   {
+    "where": "Result 2, first sentence (\"The files put everything a place sends onto its two cast points...\")",
+    "problem": "Those are not just 'the files'. Will accepted them. W-097 is \"Yes, it adds them\". W-098 accepted the even split between the two arms, arrivals per unit of surface, and the surface counted all the way round. W-100 puts his own sentence in the approved text, and it ends \"to reach two points on the cone\". W-103 item 2, a proved result he approved, rests on exactly this thickening (\"a level sending reaches the band nearest A more thickly per unit of its surface\"). So the draft replaces his accepted encoding while presenting it as fixing an agents' artifact.",
+    "fix": "Say: \"The records, with the choices you accepted on 13 November (arrivals that add, an even split between the two arms, per unit of surface, counted all the way round), put everything a place sends onto its two cast points.\" In result 1, say plainly that reading the casts as the edges of a lit stretch is my reading of \"points in expressionspace are cones which must cast a 90 degree angle\", that it departs from \"to reach two points on the cone\", and that it would remove the premise of the proved result that a level sending reaches the band nearest A more thickly.",
+    "severity": "contradicts_him"
+   },
+   {
+    "where": "Result 2, the claimed cause (\"that is what made arrivals per unit of surface grow without limit toward A\")",
+    "problem": "The landing on two points is not the sole cause. The growth comes from the across arm alone, which funnels every place at depth s (an area of about 1 - s^2) onto a ring of circumference about s, combined with counting per unit of surface round the centre line. The down arm's share goes to zero at A. Any one of three single changes removes the growth: (a) spread the across arm's landing; (b) work in the flat slice without round counting, where the records' two-point law gives a constant 1/(2*sqrt2) = 0.354 at every radius; (c) count per band, i.e. per unit length down the surface, instead of per unit area, giving (1+s^2)/(4*sqrt2).",
+    "fix": "\"Arrivals per unit of surface grow toward A because everything at a given depth lands, by the arm straight across, on a ring that shrinks to nothing at A. Spreading that landing over the lit stretch is one of three single changes that remove it. The others are working in the flat slice and counting per band rather than per unit of surface.\"",
+    "severity": "wrong"
+   },
+   {
+    "where": "Result 2 table and \"This is worked in the flat slice ... in full three dimensions the value near A can only be smaller\"",
+    "problem": "The table is not a flat-slice computation. geom.py keeps rays in the slice but weights places by ring circumference and divides by the round surface, which is a hybrid. I checked in genuine 3D (A/cone3d.c: places as points, the beam a right-angle cone in space around the inward-down axis, even per solid angle, exact ray-cone landing, a deterministic irradiance integral cross-checked by 2x10^7 Monte Carlo rays). The values are 0.0067 at s=0.001, 0.051 at 0.01, 0.19 at 0.05, 0.51 at 0.2, 0.64 at 0.6 and 0.12 at 0.95, against the draft's 0.49 / 0.57 / 0.73 / 0.62 / 0.13. Near A the 3D value is ten times smaller and falls to zero, roughly in proportion to distance. The cause is that rays never go up, so a point at depth s is fed only by places shallower than s. Also 4.3% of what is sent in 3D never lands; those rays pass outward below the surface. So \"the total landing on the surface is the same in both columns\" is false in 3D.",
+    "fix": "Replace the cone column with the 3D numbers, or label the table \"rays kept in one slice, places counted round the axis\". Replace the last sentence with: \"In full three dimensions it falls to zero at A, because a point of the surface is fed only by places shallower than it. About 4% of what is sent never reaches the surface.\"",
+    "severity": "wrong"
+   },
+   {
+    "where": "Result 2 \"stay bounded all the way up\" (sub-question iv)",
+    "problem": "The limit at A depends on the beam law, and none of these laws is Will's. Even by angle within the slice gives a finite nonzero limit (sqrt2/pi = 0.45). Even over the lit patch gives zero (0.069 at 0.01). Genuine 3D, even per solid angle, also gives zero. Every cone column also falls toward zero at the rim (0.13 at 0.95, 0.06 in the last 3D band), where the records' law gives 0.354. That is a new artifact of cutting the places off at reach.",
+    "fix": "\"With a cone of emittance the arrival near A no longer grows. Whether it tends to a finite value or to zero depends on how a place spreads what it sends inside its cone, and in three dimensions it tends to zero. It also falls to zero at the rim, because nothing beyond reach sends.\"",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Result 2, emitters beyond reach (sub-question iii)",
+    "problem": "Boundedness depends on there being no places beyond reach. In 3D, with places out to radius Rmax, the cone beam's arrival grows roughly logarithmically with Rmax at every s (at s=0.95: 0.12, 1.39, 2.24, 2.90, 3.47, 4.01 for Rmax = 1, 2, 4, 8, 16, 32), though it still goes to zero at A. The records' two-point law grows like Rmax^2 (0.00-0.05 band: 7.1, 28.3, 113). Places right next to A do no harm in any version.",
+    "fix": "Add: \"This assumes nothing beyond reach sends. If places extend without limit, arrivals grow with their extent under either law, much more slowly with a cone of emittance.\"",
+    "severity": "unsupported"
+   },
+   {
+    "where": "Result 2 versus W-099 (sub-question v)",
+    "problem": "The draft is consistent with W-099, but its word \"blow-up\" implies the records' law was defective near A. Under the records' law the total landing within distance e of A is about e, so nothing lands on A itself in any version. A density that grows like 1/s is integrable and does not conflict with \"the strict vacuum state that nothing lands on or moves into\". The draft must also not present the 3D fall to zero as derived support for W-099.",
+    "fix": "Drop \"blow-up\" and \"removes\". Say: \"Under either law nothing lands on A itself. What changes is how thickly the surface just below A is reached.\"",
+    "severity": "minor"
+   },
+   {
+    "where": "Opening (\"derive what follows exactly, with no law of motion added\") and \"What I have not done\"",
+    "problem": "The draft quietly chooses several laws. (1) Results 1-2: straight-line rays with no loss, places sending evenly by angle within the slice (result 2's table uses this without saying so), the outside lit evenly, and places only within reach. (2) Result 3: mirror-like (specular) reflection. Will's sentence \"perhaps the reflection of that projection\" is about agents and projection, not optics, and in 3D a cone is a curved mirror, so the bounced light does not appear to come from one twin point except within the slice. (3) Result 4: a single-frequency scalar wave equation at normal incidence, a logistic profile of the squared wavenumber, and nothing lost inside. That is a law of motion for the wave, and Will agreed only to the analogy (\"precisely (analagously)\"). (4) Result 5: a first-order rate law for structure with a loss term, a fixed conversion of absorbed energy into structure, arriving energy independent of the surface, and patches that do not interact. That is a law of energy dynamics, the very thing he rebuked (\"your casual in passing attempt to try to just rule on a law of motion or energy dynamics\").",
+    "fix": "Delete \"with no law of motion added\". Label each result with its choice: result 1-2 \"if a place sends in straight lines, evenly by angle (my choice)\"; result 3 \"in the slice, if the surface reflects like a mirror (my choice)\"; result 4 \"for an ordinary wave, as an example of your analogy, not a law of the model\"; result 5 \"under one simple rate law (my choice, not proposed)\". Change \"What I have not done\" to \"The examples above each assume a law; none is proposed.\"",
+    "severity": "wrong"
+   },
+   {
+    "where": "Result 5, \"one resting level of structure and no threshold\"",
+    "problem": "This is true only under narrow conditions, which the draft does not state. Without any loss term, structure grows for ever (dS/dt = (1-R)I > 0) and there is no resting level unless bouncing reaches 100%. The weakest sufficient conditions are: absorbed-into-structure minus loss is strictly decreasing in structure; bouncing does not fall as structure grows; turning absorbed energy into structure does not get easier with structure; loss rises with structure; arriving energy does not depend on what is bounced back (or the places answer with gain at most 1); and the patches are independent. Each failure gives three resting levels (two stable), i.e. a threshold and hysteresis, with no held energy (A/loop.py). (a) Using only result 4's own knobs, structure raises contrast (1+40S) and widens the edge (0.25 S^2 wavelengths). Bouncing then rises to 65% and falls to 1%, and at arriving energy 0.8 there are resting levels 0.30, 0.36 and 0.72. (b) Bouncing rises with structure as the draft assumes, but loss is 0.05S + 4S/(1+S^3), giving 0.46, 2.57 and 5.14 at 2.5. (c) Building is easier where structure already is, giving 0.06, 0.75 and 1.77 at 3. (d) What bounces returns to the outside places, which answer with gain g, so arriving = I0/(1-gR). Absorbed energy then rises with bouncing exactly when g > 1, giving 0.30, 2.27 and 4.58 at I0 = 0.3 with g = 1.8. Case (d) is essentially the records' answer loop, and W-103 item 1 (\"The threshold is a range, not a number\"), a proved result he approved, already gets a threshold from the answer gain. Separately, the premise \"structure makes the surface bounce more\" is not in Will's words. The closest text (\"Regions with strong interior structure reflect energy cleanly\") is an owner_paste written by another assistant (dec-20261111-e13cf057-msg-4582). The draft's own result 4 shows structure that grades the edge makes it bounce less: once the edge is a quarter wavelength wide, bouncing is about 1.1% whatever the contrast.",
+    "fix": "\"If structure only ever makes the surface bounce more, structure is lost faster the more there is, and nothing else feeds back, then there is one resting level and no threshold. A threshold appears if any of these fails: if structure also softens the edge, if building is easier where structure already is, if loss does not rise steadily, or if what bounces goes back to the outside places and they answer strongly enough. That last is the threshold already proved in the records under the answer gain.\" Also say the premise that structure bounces more is not from Will's words.",
+    "severity": "wrong"
+   },
+   {
+    "where": "Result 5, last sentence (\"As I read your words, the inside then needs at least two things at each patch: its structure and its held energy\")",
+    "problem": "This overreaches. Held energy is one route to a threshold, not a requirement (see the four counterexamples). Will's \"combustible\" line was \"almost like\", said in response to an idea put to him, not a requirement. Fixing the number of state variables at each patch is choosing the form of the inside's dynamics, which is his to decide.",
+    "fix": "Delete the sentence, or replace it with: \"Held energy that can be released is one way a threshold could arise; it is not the only one.\"",
+    "severity": "puts_words_in_his_mouth"
+   },
+   {
+    "where": "Result 4 table and text",
+    "problem": "(a) The \"One wavelength\" column shows 0. The values are about 1.6e-8, small but not zero. (b) \"Set by contrast and sharpness\" is misleading. Once the edge is a quarter wavelength wide or more, the share bounced is almost independent of contrast (0.90%, 1.10%, 1.12% for contrast 2, 3, 10), so sharpness alone decides. (c) \"Waves much longer than its thickness bounce\" overstates it: long waves bounce only the sharp-edge share, e.g. 11% at contrast 2. (d) It does not say which wavelength (outside) or how width is measured (10% to 90% of the change). (e) \"You said today this is how you picture it\": he said \"analagously\".",
+    "fix": "Write \"about 0.000002%\" (or \"under a millionth\") instead of 0. Say \"once the edge is wider than about a quarter of a wavelength, its width alone decides, whatever the contrast\". Say \"waves much longer than the edge bounce as much as at a sharp edge\". Name the outside wavelength and the 10-90% width. Say \"for an ordinary wave, as an example of your analogy\".",
+    "severity": "overclaim"
+   },
+   {
+    "where": "Result 3",
+    "problem": "The twin, the fourth corner of the rectangle a place makes with its two landings, is already approved text (W-103 item 4, \"This gives the inside no meaning\"), yet the draft presents it as new. \"Looks, from outside, as if it came from the twin\" holds only in the slice and only with mirror-like reflection. The 2:1 volume statement is a round-the-axis fact placed beside a slice-only map; the twin map keeps area in the slice but not volume round the axis.",
+    "fix": "\"In the flat slice, and if the surface reflects like a mirror, what bounces looks as if it came from the twin, the mirror image already in the proved results you approved on 13 November.\" Drop the volume sentence or say the twin map does not keep volume round the axis.",
+    "severity": "unclear"
+   },
+   {
+    "where": "\"The model, in your words\" bullets",
+    "problem": "(a) The casts bullet quotes a fragment. His full sentence (approved as W-100) is \"there is only the law that the points in expressionspace are cones which must cast a 90 degree angle straight down and straight across to reach two points on the cone\". The omitted parts both support the cone-of-emittance reading (\"points ... are cones\", \"90 degree angle\") and cut against it (\"to reach two points\"); both should be shown. (b) The \"foundation of energy equivalence\" sentence omits its second half, \"and that it has that in common with any cone-like pattern observed in expressionspace\", which ties the inside to the places' cones and bears directly on result 1. (c) \"Two fields\" was his question (\"...yes?\"), not a statement. (d) \"magnitude of expression, gradient\" was said of cells, not outside places as such. That is acceptable given W-093, but worth a word.",
+    "fix": "Quote W-100 in full. Complete the energy-equivalence sentence. Mark the two-fields line as his question.",
+    "severity": "minor"
+   },
+   {
+    "where": "\"Next\" step",
+    "problem": "Partly premature, partly already settled. The 3D check of result 2 should come before this message goes out (the cheapest test that could show it wrong). I have run it, and it changes the table. Where bounced energy lands needs no further work under mirror reflection: the inside is convex, so a ray bounced off its surface never meets the surface again. Whether bounced energy reaches other places, and what they do with it, needs a law of what places do with arrivals. That is a law he has not chosen; the records' shared-out reply (C-079) is a session's reading of W-095, not his.",
+    "fix": "Replace with: \"Next, unless you redirect me: the same treatment in full three dimensions without any choice of how places respond. Under mirror reflection, nothing bounced returns to the surface directly, since the inside is convex. Whether it reaches other places depends on what they do with it, which I will not choose.\"",
+    "severity": "unclear"
+   }
+  ],
+  "confirmed": "These hold. Every quote in the draft appears in his_words.txt under owner_statement rows: d4e1903d l377, l393, l1029, l1133, l1149; 62d1a55c msg-3359, msg-3698; cee128fc msg-1572. The casts quote is in CURRENT-POSITION.md as W-100, though not in his_words.txt.\n\nThe slice geometry checks out. The stretch length is sqrt2 times the departure. With sending even by angle, the middle of the stretch gets exactly twice what either end gets; geom.py's sampling matches the formula. The mirror in z = y sends straight down to straight out and straight across to straight up. Outside-within-reach to inside volume is 1/3 to 1/6 per 2pi, so exactly 2:1. The hybrid totals are conserved (0.3329 against 0.3333). The two-point column (1+s^2)/(4*sqrt2*s) is right.\n\nThe edge table's sharp-edge values (11.1%, 25%, 66.9%) and its quarter- and half-wavelength values match the closed form, and edge.py's direct integration agrees with it.\n\nIn genuine 3D the claim's direction survives. A cone of emittance does stop the growth toward A that the records' law has (3D at s=0.01: 0.051 against 17.7). Under the stated narrow conditions, result 5's single resting level is correct (A/loop.py case 1).\n\nMy scripts: /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/m1/A/cone3d.c (run as ./cone3d Rmax) and /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/m1/A/loop.py.",
+  "missing_from_draft": "1. The draft never says that its reading of the casts departs from choices Will accepted (W-097, W-098, W-100's \\\"to reach two points\\\"), or that it removes the premise of the proved result in W-103 item 2.\n\n2. It never says that W-103 item 1 already gives a threshold, from the answer gain of the outside places, with no new held energy.\n\n3. Result 4 is based on Will's sentence of today, which in the relayed reply reads \\\"precisely (analagously)\\\". The draft should keep his \\\"analogously\\\" and not treat the wave-equation table as a result of his model.\n\n4. Three plain 3D facts are worth stating:\n   - a point of the surface is fed only by places shallower than it, because no beam direction points up;\n   - about 4% of what a right-angle cone of emittance sends never reaches the surface;\n   - with a mirror-like surface, nothing bounced meets the surface again, because the inside is convex.\n\n5. The draft should say that every number assumes places only within reach, and that cutting them off there causes the new fall to zero at the rim.",
+  "verdict": "Not ready to send. Both main claims break, and the framing contradicts itself.\n\nClaim 1 is half right. Spreading the landing does stop the growth toward A. But the growth comes from the arm straight across, combined with counting per unit of surface round the axis, and any one of three changes removes it. The table is a slice and round-axis hybrid, not the flat slice it says it is. In genuine 3D the arrival falls to zero at A, the numbers are about ten times smaller near A, and about 4% of what is sent never lands. Calling the two-point law \\\"the files\\\" hides that Will accepted it (W-097, W-098, W-100), and the change undoes a proved result he approved (W-103 item 2).\n\nClaim 2 holds only under conditions the draft does not state, including a loss term. Thresholds with no held energy follow from the draft's own edge physics, from loss or building that depends on structure, and from the outside answering what bounces, which is the threshold already proved in W-103 item 1. The last sentence about \\\"two things at each patch\\\" puts a requirement in his mouth.\n\nThe draft says it adds no law of motion, yet results 1 to 5 each choose one: straight rays sent evenly by angle, mirror reflection, a scalar wave equation, and a rate law for structure. Each needs a plain label, or the line \\\"no law of motion added\\\" has to go."
+ }
+}

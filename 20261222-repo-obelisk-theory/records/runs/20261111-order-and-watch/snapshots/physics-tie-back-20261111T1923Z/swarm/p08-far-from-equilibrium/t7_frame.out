@@ -1,0 +1,19 @@
+places n = 115, surface points m = 10
+[A] c = 0.5 q1: bounded run = False, F non-increasing = True, final F = -1.3218e+13, |gradF| = 8.73e+06, max u = 1.028e+06
+[A] c = 2.0 q1: bounded run = True, F non-increasing = True, final F = -0.28088, |gradF| = 7.30e-16, max u = 0.03493
+    Jacobian at rest = -Hess F: max |imag eig| = 0.0e+00, max real eig = -7.63 (negative: stable, no rotation)
+    rest state correlates with top overlap mode: corr = 0.960
+[A0] field-free rest: spread max-min = 0.00e+00, value = 0.077727
+[B] geometric supply: total supply 53.8391 = total loss 53.8391
+    sigma(moves) = 1.69379e+00, sigma(reservoirs) = 1.26327e+00, total = 2.95706e+00
+    largest net current between neighbours = 2.3349e-01
+    supply-to-loss ratio s_i/(lam_i pi_i): min 7.9593e-01, max 4.6372e+00
+    cycle affinity on first edge = 0.0535; ln[(s_i/lam_i pi_i)/(s_j/lam_j pi_j)] = 0.0535
+[B0] supply prop. to lam*pi: sigma = 1.11e-29, spread of steady state = 5.55e-16
+[C] tau = 0.0001: max |C_ij - C_ji| = 2.3339e-05; rel. deviation of (C-C^T)/tau from net current = 4.199e-04
+[C] tau = 0.05: max |C_ij - C_ji| = 9.4988e-03; rel. deviation of (C-C^T)/tau from net current = 1.864e-01
+[C] tau = 0.5: max |C_ij - C_ji| = 2.4943e-02; rel. deviation of (C-C^T)/tau from net current = 8.248e-01
+[C0] equilibrium control: max |C_ij - C_ji| at tau=0.5 = 2.57e-16
+[D] rho=0.6, medium removal on: largest real eigenvalue = -5.9456e-01
+[D] rho=1, no removal (lossless loop): largest real eigenvalue = 5.5511e-16
+    stationary spread (max/min) = 1.0000; max |net pair flux| = 8.35e-18 (0: detailed balance, a relaxation)

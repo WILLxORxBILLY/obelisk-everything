@@ -1,0 +1,213 @@
+1. rhs here against the package's patch_rhs, 2000 random points: largest difference 1.60e-14
+
+2. the package's own patch() on its delivered rows, and on the cone run's setting with no budget:
+   kb=0 am=2.0 km=2.0: mean(U,V,s)=[1.0, 1.0, 1.32] swing=[0.0, 0.0, 0.0] period=None eig=[(-2.73+0j), (-19.98+0j), (-19.98+0j)]
+   kb=0 am=2.0 km=6.0: mean(U,V,s)=[0.98, 0.98, 0.78] swing=[0.0, 0.0, 0.0] period=None eig=[(-4.87+0j), (-17.73+0j), (-18.01+0j)]
+   kb=0 am=1.0 km=6.0: mean(U,V,s)=[0.99, 0.87, 0.85] swing=[0.0, 0.0, 0.0] period=None eig=[(-4.56+7.33j), (-4.56-7.33j), (-19.33+0j)]
+   kb=0.3 am=2.0 km=6.0: mean(U,V,s)=[0.01, 0.01, 0.03] swing=[0.0, 0.0, 0.0] period=None eig=[(-1.02+0j), (-19.8+0j), (-20.22+0j)]
+   kb=0.3 am=1.4 km=6.0: mean(U,V,s)=[1.0, 0.34, 1.32] swing=[0.02, 0.9, 0.55] period=1.57 eig=[(9.77+0j), (0.78+0j), (-19.92+0j)]
+   kb=0 am=1.4 km=12.0: mean(U,V,s)=[0.97, 0.44, 0.84] swing=[0.1, 0.76, 0.4] period=0.61 eig=[(3.45+10.98j), (3.45-10.98j), (-18.99+0j)]
+   kb=0 am=1.4 km=6.0: mean(U,V,s)=[0.99, 0.94, 0.81] swing=[0.0, 0.0, 0.0] period=None eig=[(-8.68+3.22j), (-8.68-3.22j), (-18.9+0j)]
+
+3. scan. C lasting cycle | D both casts on, steady (deadlock) | L opposition off (lock-in) | X both off (collapse)
+   O only the opposing cast on | d oscillation still dying down at T = 200 | ? not settled
+
+   budget kb = 0.0; start: package start (0.9, 0.3, 1.5)
+   am \ km   1   2   3   4   6   8  10  12  14  16  20  24  30
+       0.8   D   D   D   D   D   D   D   D   D   D   D   D   L
+       0.9   D   D   D   D   D   C   C   D   D   D   D   D   D
+       1.0   D   D   D   D   D   C   C   C   C   D   D   D   X
+       1.1   D   D   D   D   D   C   C   C   C   C   D   X   X
+       1.2   D   D   D   D   D   C   C   C   C   C   X   X   X
+       1.3   D   D   D   D   D   D   C   C   C   C   X   X   X
+       1.4   D   D   D   D   D   D   C   C   C   X   X   X   X
+       1.5   D   D   D   D   D   D   C   C   C   X   X   X   X
+       1.6   D   D   D   D   D   D   C   C   X   X   X   X   X
+       1.7   D   D   D   D   D   D   C   X   X   X   X   X   X
+       1.8   D   D   D   D   D   D   C   X   X   X   X   X   X
+       1.9   D   D   D   D   D   D   X   X   X   X   X   X   X
+       2.0   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.1   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.2   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.3   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.4   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.5   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.6   D   D   D   D   D   X   X   X   X   X   X   X   X
+
+   budget kb = 0.0; start: built, faint opposition (0.9, 0.01, 1.76)
+   am \ km   1   2   3   4   6   8  10  12  14  16  20  24  30
+       0.8   D   D   D   D   D   D   D   D   D   D   D   D   L
+       0.9   D   D   D   D   D   C   C   D   D   D   D   D   D
+       1.0   D   D   D   D   D   C   C   C   C   D   D   D   X
+       1.1   D   D   D   D   D   C   C   C   C   C   D   X   X
+       1.2   D   D   D   D   D   C   C   C   C   C   X   X   X
+       1.3   D   D   D   D   D   D   C   C   C   C   X   X   X
+       1.4   D   D   D   D   D   D   C   C   C   X   X   X   X
+       1.5   D   D   D   D   D   D   C   C   C   X   X   X   X
+       1.6   D   D   D   D   D   D   C   C   X   X   X   X   X
+       1.7   D   D   D   D   D   D   C   X   X   X   X   X   X
+       1.8   D   D   D   D   D   D   C   X   X   X   X   X   X
+       1.9   D   D   D   D   D   D   X   X   X   X   X   X   X
+       2.0   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.1   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.2   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.3   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.4   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.5   D   D   D   D   D   X   X   X   X   X   X   X   X
+       2.6   D   D   D   D   D   X   X   X   X   X   X   X   X
+
+   budget kb = 0.3; start: package start (0.9, 0.3, 1.5)
+   am \ km   1   2   3   4   6   8  10  12  14  16  20  24  30
+       0.8   L   L   L   L   L   L   L   L   L   L   L   L   L
+       0.9   L   L   L   L   L   L   L   L   L   L   L   L   L
+       1.0   L   L   L   L   L   L   L   L   L   L   L   L   L
+       1.1   L   L   L   L   L   L   L   L   L   L   L   L   L
+       1.2   D   D   D   D   D   D   L   L   L   L   L   L   L
+       1.3   D   D   D   D   D   D   D   D   D   D   D   D   L
+       1.4   D   D   D   D   C   D   D   D   D   D   D   D   D
+       1.5   D   D   D   D   C   C   C   D   D   D   D   D   D
+       1.6   D   D   D   D   C   C   C   C   D   D   D   D   D
+       1.7   D   D   D   D   C   C   C   C   D   D   X   X   X
+       1.8   D   D   D   D   C   C   C   C   X   X   X   X   X
+       1.9   D   D   D   D   C   C   X   X   X   X   X   X   X
+       2.0   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.1   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.2   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.3   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.4   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.5   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.6   D   D   D   D   X   X   X   X   X   X   X   X   X
+
+   budget kb = 0.3; start: built, faint opposition (0.9, 0.01, 1.76)
+   am \ km   1   2   3   4   6   8  10  12  14  16  20  24  30
+       0.8   L   L   L   L   L   L   L   L   L   L   L   L   L
+       0.9   L   L   L   L   L   L   L   L   L   L   L   L   L
+       1.0   L   L   L   L   L   L   L   L   L   L   L   L   L
+       1.1   L   L   L   L   L   L   L   L   L   L   L   L   L
+       1.2   D   D   D   D   D   D   L   L   L   L   L   L   L
+       1.3   D   D   D   D   D   D   D   D   D   D   D   D   L
+       1.4   D   D   D   D   C   D   D   D   D   D   D   D   D
+       1.5   D   D   D   D   C   C   C   D   D   D   D   D   D
+       1.6   D   D   D   D   C   C   C   C   D   D   X   X   X
+       1.7   D   D   D   D   C   C   C   C   D   X   X   X   X
+       1.8   D   D   D   D   C   C   C   C   X   X   X   X   X
+       1.9   D   D   D   D   C   C   X   X   X   X   X   X   X
+       2.0   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.1   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.2   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.3   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.4   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.5   D   D   D   D   X   X   X   X   X   X   X   X   X
+       2.6   D   D   D   D   X   X   X   X   X   X   X   X   X
+
+4. cells called lasting cycles: 96
+   kb=0.0 am=0.9 km=   8 [package start] period  1.597  swing U 0.014 V 0.924 s 0.709  mean U 1.00 V 0.34 s 1.23
+   kb=0.0 am=0.9 km=  10 [package start] period  1.657  swing U 0.023 V 0.900 s 0.732  mean U 1.00 V 0.26 s 1.25
+   kb=0.0 am=1.0 km=   8 [package start] period  1.174  swing U 0.018 V 0.901 s 0.609  mean U 1.00 V 0.44 s 1.10
+   kb=0.0 am=1.0 km=  10 [package start] period  1.078  swing U 0.030 V 0.889 s 0.639  mean U 0.99 V 0.35 s 1.10
+   kb=0.0 am=1.0 km=  12 [package start] period  1.069  swing U 0.042 V 0.855 s 0.651  mean U 0.99 V 0.29 s 1.10
+   kb=0.0 am=1.0 km=  14 [package start] period  1.108  swing U 0.043 V 0.784 s 0.640  mean U 0.99 V 0.24 s 1.11
+   kb=0.0 am=1.1 km=   8 [package start] period  1.010  swing U 0.022 V 0.856 s 0.511  mean U 0.99 V 0.51 s 1.00
+   kb=0.0 am=1.1 km=  10 [package start] period  0.886  swing U 0.038 V 0.865 s 0.557  mean U 0.99 V 0.41 s 1.01
+   kb=0.0 am=1.1 km=  12 [package start] period  0.851  swing U 0.053 V 0.838 s 0.573  mean U 0.99 V 0.34 s 1.01
+   kb=0.0 am=1.1 km=  14 [package start] period  0.846  swing U 0.061 V 0.787 s 0.572  mean U 0.99 V 0.29 s 1.01
+   kb=0.0 am=1.1 km=  16 [package start] period  0.855  swing U 0.046 V 0.683 s 0.540  mean U 0.99 V 0.25 s 1.02
+   kb=0.0 am=1.2 km=   8 [package start] period  0.856  swing U 0.026 V 0.695 s 0.334  mean U 0.99 V 0.62 s 0.89
+   kb=0.0 am=1.2 km=  10 [package start] period  0.777  swing U 0.047 V 0.832 s 0.483  mean U 0.99 V 0.46 s 0.94
+   kb=0.0 am=1.2 km=  12 [package start] period  0.736  swing U 0.066 V 0.814 s 0.506  mean U 0.98 V 0.38 s 0.94
+   kb=0.0 am=1.2 km=  14 [package start] period  0.720  swing U 0.077 V 0.768 s 0.509  mean U 0.98 V 0.32 s 0.94
+   kb=0.0 am=1.2 km=  16 [package start] period  0.714  swing U 0.067 V 0.687 s 0.489  mean U 0.98 V 0.28 s 0.95
+   kb=0.0 am=1.3 km=  10 [package start] period  0.704  swing U 0.057 V 0.788 s 0.412  mean U 0.98 V 0.50 s 0.89
+   kb=0.0 am=1.3 km=  12 [package start] period  0.662  swing U 0.081 V 0.785 s 0.446  mean U 0.98 V 0.41 s 0.89
+   kb=0.0 am=1.3 km=  14 [package start] period  0.643  swing U 0.096 V 0.744 s 0.453  mean U 0.97 V 0.35 s 0.89
+   kb=0.0 am=1.3 km=  16 [package start] period  0.631  swing U 0.087 V 0.670 s 0.437  mean U 0.98 V 0.31 s 0.89
+   kb=0.0 am=1.4 km=  10 [package start] period  0.649  swing U 0.070 V 0.729 s 0.343  mean U 0.97 V 0.54 s 0.84
+   kb=0.0 am=1.4 km=  12 [package start] period  0.611  swing U 0.101 V 0.754 s 0.394  mean U 0.97 V 0.44 s 0.84
+   kb=0.0 am=1.4 km=  14 [package start] period  0.590  swing U 0.120 V 0.719 s 0.404  mean U 0.96 V 0.38 s 0.84
+   kb=0.0 am=1.5 km=  10 [package start] period  0.607  swing U 0.084 V 0.657 s 0.278  mean U 0.97 V 0.57 s 0.79
+   kb=0.0 am=1.5 km=  12 [package start] period  0.576  swing U 0.128 V 0.724 s 0.349  mean U 0.95 V 0.46 s 0.80
+   kb=0.0 am=1.5 km=  14 [package start] period  0.556  swing U 0.153 V 0.696 s 0.363  mean U 0.95 V 0.39 s 0.80
+   kb=0.0 am=1.6 km=  10 [package start] period  0.578  swing U 0.102 V 0.585 s 0.224  mean U 0.95 V 0.60 s 0.75
+   kb=0.0 am=1.6 km=  12 [package start] period  0.555  swing U 0.169 V 0.702 s 0.315  mean U 0.94 V 0.48 s 0.77
+   kb=0.0 am=1.7 km=  10 [package start] period  0.569  swing U 0.133 V 0.550 s 0.196  mean U 0.93 V 0.61 s 0.73
+   kb=0.0 am=1.8 km=  10 [package start] period  0.596  swing U 0.218 V 0.611 s 0.210  mean U 0.89 V 0.60 s 0.71
+   kb=0.0 am=0.9 km=   8 [built, faint ] period  1.597  swing U 0.014 V 0.924 s 0.709  mean U 1.00 V 0.34 s 1.23
+   kb=0.0 am=0.9 km=  10 [built, faint ] period  1.657  swing U 0.023 V 0.900 s 0.732  mean U 1.00 V 0.26 s 1.25
+   kb=0.0 am=1.0 km=   8 [built, faint ] period  1.174  swing U 0.018 V 0.901 s 0.609  mean U 1.00 V 0.44 s 1.10
+   kb=0.0 am=1.0 km=  10 [built, faint ] period  1.078  swing U 0.030 V 0.889 s 0.639  mean U 0.99 V 0.35 s 1.10
+   kb=0.0 am=1.0 km=  12 [built, faint ] period  1.069  swing U 0.042 V 0.855 s 0.651  mean U 0.99 V 0.29 s 1.10
+   kb=0.0 am=1.0 km=  14 [built, faint ] period  1.107  swing U 0.043 V 0.784 s 0.640  mean U 0.99 V 0.24 s 1.11
+   kb=0.0 am=1.1 km=   8 [built, faint ] period  1.010  swing U 0.022 V 0.856 s 0.511  mean U 0.99 V 0.52 s 1.00
+   kb=0.0 am=1.1 km=  10 [built, faint ] period  0.886  swing U 0.038 V 0.865 s 0.557  mean U 0.99 V 0.41 s 1.01
+   kb=0.0 am=1.1 km=  12 [built, faint ] period  0.851  swing U 0.053 V 0.838 s 0.573  mean U 0.99 V 0.34 s 1.01
+   kb=0.0 am=1.1 km=  14 [built, faint ] period  0.846  swing U 0.061 V 0.787 s 0.572  mean U 0.99 V 0.29 s 1.01
+   kb=0.0 am=1.1 km=  16 [built, faint ] period  0.855  swing U 0.046 V 0.683 s 0.540  mean U 0.99 V 0.25 s 1.02
+   kb=0.0 am=1.2 km=   8 [built, faint ] period  0.856  swing U 0.026 V 0.695 s 0.334  mean U 0.99 V 0.62 s 0.89
+   kb=0.0 am=1.2 km=  10 [built, faint ] period  0.777  swing U 0.047 V 0.832 s 0.483  mean U 0.99 V 0.45 s 0.94
+   kb=0.0 am=1.2 km=  12 [built, faint ] period  0.736  swing U 0.066 V 0.814 s 0.506  mean U 0.98 V 0.38 s 0.94
+   kb=0.0 am=1.2 km=  14 [built, faint ] period  0.720  swing U 0.077 V 0.768 s 0.509  mean U 0.98 V 0.33 s 0.94
+   kb=0.0 am=1.2 km=  16 [built, faint ] period  0.714  swing U 0.067 V 0.687 s 0.489  mean U 0.98 V 0.28 s 0.95
+   kb=0.0 am=1.3 km=  10 [built, faint ] period  0.704  swing U 0.057 V 0.788 s 0.412  mean U 0.98 V 0.50 s 0.89
+   kb=0.0 am=1.3 km=  12 [built, faint ] period  0.662  swing U 0.081 V 0.785 s 0.446  mean U 0.98 V 0.41 s 0.89
+   kb=0.0 am=1.3 km=  14 [built, faint ] period  0.642  swing U 0.096 V 0.744 s 0.453  mean U 0.97 V 0.35 s 0.89
+   kb=0.0 am=1.3 km=  16 [built, faint ] period  0.631  swing U 0.087 V 0.670 s 0.437  mean U 0.98 V 0.31 s 0.89
+   kb=0.0 am=1.4 km=  10 [built, faint ] period  0.649  swing U 0.070 V 0.729 s 0.343  mean U 0.97 V 0.54 s 0.84
+   kb=0.0 am=1.4 km=  12 [built, faint ] period  0.611  swing U 0.101 V 0.754 s 0.394  mean U 0.97 V 0.44 s 0.84
+   kb=0.0 am=1.4 km=  14 [built, faint ] period  0.590  swing U 0.120 V 0.719 s 0.404  mean U 0.96 V 0.38 s 0.84
+   kb=0.0 am=1.5 km=  10 [built, faint ] period  0.606  swing U 0.084 V 0.657 s 0.278  mean U 0.97 V 0.57 s 0.79
+   kb=0.0 am=1.5 km=  12 [built, faint ] period  0.576  swing U 0.128 V 0.724 s 0.349  mean U 0.95 V 0.46 s 0.80
+   kb=0.0 am=1.5 km=  14 [built, faint ] period  0.556  swing U 0.153 V 0.696 s 0.363  mean U 0.95 V 0.39 s 0.80
+   kb=0.0 am=1.6 km=  10 [built, faint ] period  0.578  swing U 0.102 V 0.585 s 0.224  mean U 0.95 V 0.60 s 0.75
+   kb=0.0 am=1.6 km=  12 [built, faint ] period  0.555  swing U 0.169 V 0.702 s 0.315  mean U 0.94 V 0.48 s 0.77
+   kb=0.0 am=1.7 km=  10 [built, faint ] period  0.569  swing U 0.133 V 0.550 s 0.196  mean U 0.93 V 0.61 s 0.73
+   kb=0.0 am=1.8 km=  10 [built, faint ] period  0.596  swing U 0.218 V 0.611 s 0.210  mean U 0.89 V 0.60 s 0.71
+   kb=0.3 am=1.4 km=   6 [package start] period  1.574  swing U 0.024 V 0.901 s 0.547  mean U 1.00 V 0.34 s 1.33
+   kb=0.3 am=1.5 km=   6 [package start] period  1.186  swing U 0.032 V 0.882 s 0.482  mean U 0.99 V 0.43 s 1.22
+   kb=0.3 am=1.5 km=   8 [package start] period  1.111  swing U 0.042 V 0.846 s 0.508  mean U 0.99 V 0.32 s 1.22
+   kb=0.3 am=1.5 km=  10 [package start] period  1.160  swing U 0.026 V 0.690 s 0.470  mean U 0.99 V 0.25 s 1.23
+   kb=0.3 am=1.6 km=   6 [package start] period  1.029  swing U 0.044 V 0.847 s 0.418  mean U 0.99 V 0.50 s 1.14
+   kb=0.3 am=1.6 km=   8 [package start] period  0.912  swing U 0.060 V 0.830 s 0.455  mean U 0.99 V 0.38 s 1.14
+   kb=0.3 am=1.6 km=  10 [package start] period  0.892  swing U 0.053 V 0.747 s 0.449  mean U 0.99 V 0.30 s 1.14
+   kb=0.3 am=1.6 km=  12 [package start] period  0.874  swing U 0.008 V 0.404 s 0.289  mean U 1.00 V 0.23 s 1.18
+   kb=0.3 am=1.7 km=   6 [package start] period  0.933  swing U 0.061 V 0.779 s 0.346  mean U 0.98 V 0.57 s 1.07
+   kb=0.3 am=1.7 km=   8 [package start] period  0.804  swing U 0.084 V 0.806 s 0.407  mean U 0.98 V 0.42 s 1.08
+   kb=0.3 am=1.7 km=  10 [package start] period  0.767  swing U 0.079 V 0.738 s 0.408  mean U 0.98 V 0.34 s 1.08
+   kb=0.3 am=1.7 km=  12 [package start] period  0.746  swing U 0.036 V 0.563 s 0.347  mean U 0.99 V 0.28 s 1.09
+   kb=0.3 am=1.8 km=   6 [package start] period  0.840  swing U 0.083 V 0.640 s 0.248  mean U 0.96 V 0.63 s 1.00
+   kb=0.3 am=1.8 km=   8 [package start] period  0.739  swing U 0.122 V 0.777 s 0.365  mean U 0.96 V 0.46 s 1.02
+   kb=0.3 am=1.8 km=  10 [package start] period  0.692  swing U 0.114 V 0.718 s 0.369  mean U 0.97 V 0.37 s 1.02
+   kb=0.3 am=1.8 km=  12 [package start] period  0.661  swing U 0.061 V 0.575 s 0.325  mean U 0.98 V 0.31 s 1.03
+   kb=0.3 am=1.9 km=   6 [package start] period  0.786  swing U 0.119 V 0.511 s 0.179  mean U 0.94 V 0.67 s 0.95
+   kb=0.3 am=1.9 km=   8 [package start] period  0.709  swing U 0.198 V 0.754 s 0.335  mean U 0.93 V 0.48 s 0.97
+   kb=0.3 am=1.4 km=   6 [built, faint ] period  1.574  swing U 0.024 V 0.901 s 0.547  mean U 1.00 V 0.34 s 1.32
+   kb=0.3 am=1.5 km=   6 [built, faint ] period  1.186  swing U 0.032 V 0.882 s 0.482  mean U 0.99 V 0.43 s 1.22
+   kb=0.3 am=1.5 km=   8 [built, faint ] period  1.111  swing U 0.042 V 0.846 s 0.508  mean U 0.99 V 0.32 s 1.22
+   kb=0.3 am=1.5 km=  10 [built, faint ] period  1.160  swing U 0.026 V 0.690 s 0.470  mean U 0.99 V 0.25 s 1.23
+   kb=0.3 am=1.6 km=   6 [built, faint ] period  1.029  swing U 0.044 V 0.847 s 0.418  mean U 0.99 V 0.50 s 1.14
+   kb=0.3 am=1.6 km=   8 [built, faint ] period  0.912  swing U 0.060 V 0.830 s 0.455  mean U 0.99 V 0.38 s 1.14
+   kb=0.3 am=1.6 km=  10 [built, faint ] period  0.892  swing U 0.053 V 0.747 s 0.449  mean U 0.99 V 0.30 s 1.14
+   kb=0.3 am=1.6 km=  12 [built, faint ] period  0.874  swing U 0.008 V 0.404 s 0.289  mean U 1.00 V 0.23 s 1.18
+   kb=0.3 am=1.7 km=   6 [built, faint ] period  0.933  swing U 0.061 V 0.779 s 0.346  mean U 0.98 V 0.57 s 1.07
+   kb=0.3 am=1.7 km=   8 [built, faint ] period  0.804  swing U 0.084 V 0.806 s 0.407  mean U 0.98 V 0.42 s 1.08
+   kb=0.3 am=1.7 km=  10 [built, faint ] period  0.767  swing U 0.079 V 0.738 s 0.408  mean U 0.98 V 0.34 s 1.08
+   kb=0.3 am=1.7 km=  12 [built, faint ] period  0.746  swing U 0.036 V 0.563 s 0.347  mean U 0.99 V 0.28 s 1.09
+   kb=0.3 am=1.8 km=   6 [built, faint ] period  0.840  swing U 0.083 V 0.640 s 0.248  mean U 0.96 V 0.63 s 1.00
+   kb=0.3 am=1.8 km=   8 [built, faint ] period  0.739  swing U 0.122 V 0.777 s 0.365  mean U 0.96 V 0.46 s 1.02
+   kb=0.3 am=1.8 km=  10 [built, faint ] period  0.692  swing U 0.114 V 0.718 s 0.369  mean U 0.97 V 0.37 s 1.02
+   kb=0.3 am=1.8 km=  12 [built, faint ] period  0.661  swing U 0.061 V 0.575 s 0.325  mean U 0.98 V 0.31 s 1.03
+   kb=0.3 am=1.9 km=   6 [built, faint ] period  0.786  swing U 0.119 V 0.511 s 0.179  mean U 0.94 V 0.67 s 0.94
+   kb=0.3 am=1.9 km=   8 [built, faint ] period  0.709  swing U 0.198 V 0.754 s 0.335  mean U 0.93 V 0.48 s 0.97
+
+5. forward Euler at the package's step (5e-4) and at a quarter of it, against the adaptive solver, on 12 no-budget cycle cells:
+   am=0.9 km=   8: adaptive period 1.597 swing s 0.709 | Euler 5e-4 period 1.597 swing s 0.709 | Euler 1.25e-4 period 1.597 swing s 0.709
+   am=1.0 km=   8: adaptive period 1.174 swing s 0.609 | Euler 5e-4 period 1.174 swing s 0.610 | Euler 1.25e-4 period 1.174 swing s 0.609
+   am=1.0 km=  12: adaptive period 1.069 swing s 0.651 | Euler 5e-4 period 1.069 swing s 0.652 | Euler 1.25e-4 period 1.069 swing s 0.651
+   am=1.1 km=   8: adaptive period 1.010 swing s 0.511 | Euler 5e-4 period 1.010 swing s 0.512 | Euler 1.25e-4 period 1.010 swing s 0.511
+   am=1.1 km=  12: adaptive period 0.851 swing s 0.573 | Euler 5e-4 period 0.852 swing s 0.575 | Euler 1.25e-4 period 0.851 swing s 0.574
+   am=1.1 km=  16: adaptive period 0.855 swing s 0.540 | Euler 5e-4 period 0.855 swing s 0.543 | Euler 1.25e-4 period 0.855 swing s 0.541
+   am=1.2 km=  10: adaptive period 0.777 swing s 0.483 | Euler 5e-4 period 0.778 swing s 0.484 | Euler 1.25e-4 period 0.777 swing s 0.483
+   am=1.2 km=  14: adaptive period 0.720 swing s 0.509 | Euler 5e-4 period 0.721 swing s 0.511 | Euler 1.25e-4 period 0.720 swing s 0.509
+   am=1.3 km=  10: adaptive period 0.704 swing s 0.412 | Euler 5e-4 period 0.704 swing s 0.414 | Euler 1.25e-4 period 0.704 swing s 0.412
+   am=1.3 km=  14: adaptive period 0.643 swing s 0.453 | Euler 5e-4 period 0.643 swing s 0.455 | Euler 1.25e-4 period 0.643 swing s 0.453
+   am=1.4 km=  10: adaptive period 0.649 swing s 0.343 | Euler 5e-4 period 0.650 swing s 0.345 | Euler 1.25e-4 period 0.649 swing s 0.343
+   am=1.4 km=  14: adaptive period 0.590 swing s 0.404 | Euler 5e-4 period 0.591 swing s 0.407 | Euler 1.25e-4 period 0.591 swing s 0.405

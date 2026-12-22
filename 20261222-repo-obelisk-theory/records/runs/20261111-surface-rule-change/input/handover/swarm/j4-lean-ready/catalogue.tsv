@@ -1,0 +1,151 @@
+pkg	statement	checker	decision	where	note
+p01	S2 whole-system ledger identity, losses >= 0	confirmed	DRAFTED	J4_07 ledger, losses_nonneg
+p01	S2-form: any split R+A=I, R,A>=0 admissible	confirmed	DRAFTED	J4_07 ledger (hypothesis hsplit only)
+p01	R1a/R1b closed bounded by E(0); supplied linear	confirmed	DRAFTED	J4_07 ceiling_linear
+p01	R1c uniform bound	corrected (losses >= Pbar when E >= E1)	DRAFTED	J4_07 ceiling_uniform	corrected form
+p01	R1d intensities bounded	confirmed	DRAFTED	J4_07 ceiling_uniform (same lemma)
+p01	R1e(i) bargain unbounded above threshold	confirmed (PF part proved by verifier)	READY-NOT-DRAFTED		needs ODE growth estimate along top vector
+p01	R1e(ii) bargain = ledger with rho = kt*Phi/c	confirmed	DRAFTED	J4_07 bargain_eq_ledger
+p01	R1e(iii) conserving coefficients bound the form	corrected (needs k_x <= 1)	DRAFTED	J4_07 bargain_quadratic_le	no spectral theory needed
+p01	T3 cooperative conserving return R < I	corrected (not the bargain's small-I form)	DRAFTED	J4_07 coop_return_lt
+p01	T4 sign(J) = sign(I - Phi) iff rho = 0	corrected (Phi > 0; identification INFERENCE)	DRAFTED	J4_07 pressure_sign_iff
+p01	R2-check single patch root unique, increasing in I	confirmed	DRAFTED	J4_07 patch_root, patch_root_mono
+p01	3(d) solid-angle repair <= 1/2	confirmed	READY-NOT-DRAFTED		needs a measure on directions
+p02	S3a/S3b landings and equal lengths	confirmed (definition of outside corrected)	ALREADY-IN-LEAN + DRAFTED	RightAngleLaw dropMeets_iff, acrossMeets_iff, arms_equal, arm_eq_departure, law_bound; J4_01 landings_on_surf; J4_03 acrossArm_of_acrossMeets
+p02	S3c equal arms only at 45 degrees	confirmed	DRAFTED	J4_01 arms_ratio, arms_equal_iff_45	counterfactual slope only
+p02	S3d lit strip under R-wedge, shortest ray d/sqrt2	confirmed	DRAFTED	J4_01 wedge_hit, wedge_height_mem, wedge_lights_strip, wedge_len_ge
+p02	S3e receiving wedge and area rho(1-rho)	confirmed	DRAFTED	J4_01 mem_strip_iff, receivers_area, receivers_weighted
+p02	S3g mirror swap	confirmed	DRAFTED	J4_01 refl_eq, refl_down, refl_across
+p02	S3f receive-back (i),(iii),(iv)	confirmed	DRAFTED	J4_01 reflected_reaches_iff, own_light_only_at_foot, arm_partners	(ii) sender line inside the proof of (i)
+p02	R14 strips of different directions meet only at A	corrected (places above A; outside Place)	DRAFTED	J4_02 strips_meet_only_at_apex, cells_disjoint
+p02	R13 bridge	confirmed	ALREADY-IN-LEAN + DRAFTED	WedgeLorentz sep_sq_eq_departure, place_sep_sq; J4_03 cast_sep_sq, sep_sq_iff
+p03	S4.1(a) causal past meets surface in the strip	confirmed with wording correction	DRAFTED	J4_01 mem_strip_iff
+p03	S4.1(b) law region is the domain of dependence	corrected (end convention)	READY-NOT-DRAFTED		needs a causal-curve or lattice-path notion
+p03	S4.1(c) nested strips iff triangle containment	confirmed	READY-NOT-DRAFTED		interval inclusion, trivial
+p03	S4.2 d'Alembert	confirmed	DRAFTED (core)	J4_04 rectangle_rule	explicit integral form not drafted
+p03	S4.3 Riemann function J0	confirmed	NOT-READY		Bessel J0
+p03	S4.4(a)-(e) lattice rule	confirmed; (c) corrected	DRAFTED	J4_04 rule_iff, rule_of_sep, mirror_form, strip_form, leapfrog
+p03	S4.5 no-go	corrected (confinement from the law)	DRAFTED	J4_04 timelike_leaves_meridian
+p03	S4.6 mirror map	confirmed	DRAFTED	J4_04 mirror, mirror_invol, mirror_lawReg, mirror_eta
+p03	S4.7 phi_r^2 constant along verticals	confirmed	READY-NOT-DRAFTED		trivial
+p03	S5.1(a) rest frame by a boost	confirmed	READY-NOT-DRAFTED		needs a Lorentz-boost group
+p03	S5.1(b)-(e)	confirmed	DRAFTED	J4_05 mink_two, mink_sum, mink_sum_nonneg, mink_sum_pos_iff, reverse_cs, superadditive, equal_mink_transfer
+p03	S5.3 one place	confirmed	DRAFTED	J4_05 place_spacelike, landing_depths, landing_depths_sq, landings_null
+p03	W12.1, W12.2, W12.4, W12.5, W12.6	confirmed	DRAFTED	J4_05 mink_sum_pos_iff, interior_two_contribs, balanced_on_axis, one_direction, antipodal
+p03	W12.3 equivalence classes	corrected (M <= 1 for the cut cone)	READY-NOT-DRAFTED		needs boosts
+p03	W12-eta flux equality	confirmed under its condition	READY-NOT-DRAFTED		divergence-free currents
+p03	F1, F3 Fourier support	confirmed	NOT-READY		distribution theory
+p03	F2 G(Rv) = eta(v)	confirmed (tau/2 correction)	DRAFTED	J4_04 G_rot_eq_eta
+p03	F4 position-space support of the walk	confirmed	DRAFTED	J4_06 walk_support
+p03	F5 lattice relation core	corrected (folding near pi)	DRAFTED (core)	J4_04 telegraph_core; J4_06 fourier_step_trace_det
+p04	Lemma 1	confirmed	DRAFTED	J4_06 walk_support
+p04	Prop 1 closed form	confirmed	READY-NOT-DRAFTED		run counting
+p04	Cor 1 cast-point share	confirmed	DRAFTED	J4_06 cast_points
+p04	Prop 2 mean	confirmed	DRAFTED	J4_06 mean_index	variance not drafted
+p04	Prop 3 continuum Bessel density	confirmed	NOT-READY		modified Bessel I0, I1
+p04	Prop 4 factorisation	confirmed	DRAFTED	J4_06 walkRem_eq
+p04	Prop 5 (i),(ii),(iii corrected),(iv),(v)	(iii) corrected	DRAFTED	J4_06 walk_mass, imbalance, heading_totals_conserved_iff, step_convex_le, mean_index
+p04	Prop 6 confound	confirmed	DRAFTED	J4_06 confound
+p05	N1 S3 alone cap fraction	confirmed	READY-NOT-DRAFTED		indicator formula
+p05	N2 removal	corrected (angular cells)	READY-NOT-DRAFTED		algebra
+p05	N3 (ii) floor, (iii) mirror symmetry	confirmed	DRAFTED (ii) / READY-NOT-DRAFTED (iii)	J4_06 cast_points
+p05	N4(a) distance step	confirmed	DRAFTED	J4_01 surface_far	full irradiance bound needs a direction measure
+p05	N4(c) homothety (proved by verifier)	verifier PROVED	DRAFTED	J4_01 dil, dil_dep
+p05	N5 bounded arrival theorem	corrected (upper envelope)	DRAFTED	J4_07 arrival_le, admissible_shrinks
+p05	N6(iii) S3 population integral	confirmed	READY-NOT-DRAFTED		volume integral
+p05	N7 both kinds of work	confirmed	DRAFTED	J4_07 arrival_le
+p06	P2 exact uniform lattice	confirmed	DRAFTED	J4_08 cover_count, gridG_mul_tridiag, tridiag_eig, ratio_first_two
+p06	P2 continuum eigenfunctions sin(n pi t)	confirmed	READY-NOT-DRAFTED		integral operator
+p06	S7b(i) Perron positivity	confirmed	NOT-READY		Perron-Frobenius
+p06	S7b(ii) symmetry gives centre 1/2	corrected (if, not only if)	READY-NOT-DRAFTED		involution commuting with M
+p06	S7c nonexistence half	corrected (non-symmetric case)	DRAFTED	J4_08 no_switch	no PF needed
+p06	S7c existence/uniqueness half	corrected	DRAFTED (statement, sketch)	J4_08 switch_on
+p06	T2(i) monotone, bounds	confirmed	DRAFTED (non-strict)	J4_08 loopM_quad, loopM_mono, topValue_mono	strictness needs PF
+p06	T2(ii) passive bound, uniform 1/8	corrected (only-if not proved)	DRAFTED	J4_08 passive_bound, green_colsum
+p06	T2(iii)(a) coupling graph	confirmed	READY-NOT-DRAFTED		support inclusion
+p06	R14	confirmed	DRAFTED	J4_02
+p07	P07-1 surplus equals taken in	confirmed	DRAFTED	J4_07 surplus_eq_taken_in
+p07	P07-2 bookkeeping	confirmed	READY-NOT-DRAFTED		FTC
+p07	P07-3(c) M1 explicit solution	confirmed	DRAFTED	J4_07 m1_solution
+p07	P07-3(d) K1 single root	corrected (0,1])	READY-NOT-DRAFTED		quadratic roots
+p07	P07-3(e) H2 fold window 0<eps<1/27	verifier PROVED	DRAFTED	J4_07 fold_window
+p07	P07-4 order and speed criterion	corrected (signed rate)	READY-NOT-DRAFTED		ODE uniqueness
+p07	P07-5(a) no front for plain laws	confirmed (regularity added)	NOT-READY		Barbalat-type lemma (availability in Mathlib not known)
+p07	P07-5(b) minimum front speed	confirmed	NOT-READY		Sturm comparison
+p07	P07-8 constant-return time and surplus	confirmed	DRAFTED	J4_07 constant_return_time, surplus_eq_taken_in
+p07	P07-9 K1 closed-form time	confirmed	READY-NOT-DRAFTED		partial fractions
+p07	P07-10 confound identity	verifier PROVED	DRAFTED	J4_07 confound_K1
+p07	P07-12 mirror does not return to source	confirmed	DRAFTED	J4_01 refl_down, refl_across, own_light_only_at_foot
+p08	T7-a(i) F falls, no cycle	confirmed	DRAFTED	J4_10 gradient_no_cycle
+p08	T7-a(ii),(iii) convexity, zero Gibbs current	confirmed	READY-NOT-DRAFTED		Hessian, Fokker-Planck algebra
+p08	T7-a(iv) corrected metastable condition T > q - c	verifier PROVED	READY-NOT-DRAFTED		one-variable calculus
+p08	T7-b sigma >= 0	confirmed	READY-NOT-DRAFTED		(x-y) log(x/y) >= 0
+p08	T7-c detailed balance equivalences	confirmed	DRAFTED (one direction)	J4_10 detailed_balance_steady
+p08	T7-d cross-correlation symmetry and slope	confirmed	READY-NOT-DRAFTED		Matrix.exp
+p08	S8-b product-Poisson stationary law	confirmed with wording correction	NOT-READY		generating functions on counts
+p08	R4-a closed loop runs down	confirmed	READY-NOT-DRAFTED		Lyapunov, abstract
+p08	T8 P3 monotone rest	confirmed (reading INFERENCE)	READY-NOT-DRAFTED		trivial
+p09	M1 front existence and speed	confirmed	DRAFTED	J4_10 front_param, front_min
+p09	M2 self-sustainment height	corrected (monotonicity numeric)	EXCLUDED		not fully PROVED
+p09	M3 narrowing drift	confirmed	DRAFTED	J4_10 narrowing
+p09	M3 tip solution I1(z)/z	confirmed	NOT-READY		Bessel I1
+p09	M5 ignition levels	confirmed	DRAFTED	J4_10 semenov_levels	runaway argument not drafted
+p09	C1 mean outflux	confirmed	DRAFTED	J4_10 mean_build_eq
+p09	C2 Jacobian det	confirmed	DRAFTED	J4_10 modelC_det
+p09	C2 cycles (Poincare-Bendixson)	corrected (local only)	NOT-READY		Poincare-Bendixson
+p09	C3 burn-out	confirmed	READY-NOT-DRAFTED		sign near sigma = 0
+p09	C4 height map	confirmed	READY-NOT-DRAFTED		algebra
+p10	Theorem 1 smoothing never raises work	confirmed	DRAFTED	J4_06 jensen_doubly_stochastic
+p10	Theorem 2 walk smears with cast length	confirmed	DRAFTED	J4_06 step_convex_le
+p10	Cor 2.1 cell-only at most ln 2	confirmed	READY-NOT-DRAFTED		Shannon entropy chain rule
+p10	Prop 3 endpoints a = 0, a = 1	confirmed	READY-NOT-DRAFTED
+p10	Prop 4 removal and product forms	confirmed	DRAFTED	J4_06 walkRem_eq
+p10	Prop 5 threshold condition	confirmed	DRAFTED	J4_06 registers_iff
+p10	Theorem 6 (a)-(d) preheating = lowered barrier	confirmed; (e) corrected	NOT-READY		PDE with a latch
+p10	Theorem 7 smooth barrier	confirmed	DRAFTED (Lambert-free)	J4_10 two_zeros_iff	fold asymptotics not drafted
+p11	C1 exact invisible class (elliptic)	corrected (base open)	NOT-READY		Rellich, unique continuation
+p11	C1' rank-nullity bound	confirmed	READY-NOT-DRAFTED
+p11	C2a apex fixed (elliptic)	confirmed	NOT-READY		corner theorem of [EH]
+p11	C2b rim fixed (elliptic)	corrected	NOT-READY		[B] Prop 3.3
+p11	C2c apex unread under the cast	confirmed	DRAFTED	J4_09 apex_unread, pair_read, recover
+p11	C2d readers count and weights	confirmed	DRAFTED (count) / READY-NOT-DRAFTED (weights)	J4_09 readers_card
+p11	C2e separate arrivals force two points	confirmed	READY-NOT-DRAFTED
+p11	C3 fade-rate algebra	corrected (envelope rate)	DRAFTED (core)	J4_06 fourier_step_trace_det
+p12	P1 slice ratio	confirmed	DRAFTED	J4_10 slice_ratio	frustum reading
+p12	P1b smaller region harder runaway	confirmed	NOT-READY		Gelfand sub/supersolutions
+p12	P2 Nagumo front	confirmed	DRAFTED	J4_10 nagumo_algebra
+p12	P3 burning state and stall	confirmed	DRAFTED	J4_10 burning_state_iff, stall_integral
+p12	P4 Sal'nikov Hopf condition	confirmed	DRAFTED	J4_10 salnikov_jac
+p12	P5 Zeldovich	confirmed	DRAFTED	J4_10 zeldovich
+p12	P6 Semenov	confirmed	DRAFTED	J4_10 semenov_tangent, semenov_two_roots
+p12	P-V3 no finite-time runaway (verifier)	verifier PROVED	READY-NOT-DRAFTED
+p13	S2-d arms at 45 degrees, mirror images	confirmed	DRAFTED	J4_01 arms_incidence, refl_eq
+p13	R2-c (H) unique rest	corrected (r continuous)	DRAFTED	J4_07 hardening_unique_rest
+p13	R2-c (S) necessary condition	confirmed	DRAFTED	J4_07 softening_needs
+p13	PRB eq 58 closed form (verifier)	verifier PROVED	READY-NOT-DRAFTED		linear ODE boundary-value problem
+p13	PRB flux form (verifier)	verifier PROVED	DRAFTED	J4_10 prb_flux
+p14	A1 entropy balance	corrected (Markov case)	READY-NOT-DRAFTED		trivial
+p14	A2 gradient flow cannot pulse	corrected (runs may diverge)	DRAFTED	J4_10 gradient_no_cycle
+p14	A4 diffusive transport	confirmed	DRAFTED	J4_10 fick_dissipation
+p14	A5 stored available work	corrected (W - dF_eq)	READY-NOT-DRAFTED		non-equilibrium free energy on finite Markov chains
+p15	C1 P1 q_EA >= m^2	confirmed	DRAFTED	J4_10 qEA_ge_m2
+p15	C2 P8 six-point Q = 0	confirmed	DRAFTED	J4_10 six_point_Q
+p15	C3c P3 Mattis gauge	confirmed	READY-NOT-DRAFTED		finite Boltzmann sums
+p15	C4 P2 V<q^2> sign-blind	confirmed	READY-NOT-DRAFTED		finite probability
+p15	C6 P4 Perron pattern	corrected (one direction)	NOT-READY		Perron-Frobenius
+p15	C6 P5 response along v1	confirmed	DRAFTED	J4_08 response_along	Neumann positivity not drafted
+p15	C6 P6 noise covariance	confirmed	DRAFTED	J4_08 noise_cov
+p15	C6 P7 two-copy overlap	corrected (drive convention)	READY-NOT-DRAFTED
+p16	R12-b diamond inside the cone	corrected (pair fixed in advance)	DRAFTED (geometric half)	J4_09 diamond_in_cone
+p16	finite-n Myrheim-Meyer unbiased related fraction	confirmed	READY-NOT-DRAFTED		linearity of expectation
+p16	R12-c (i) product-order fraction, chain probability	corrected (label)	READY-NOT-DRAFTED		probability
+p16	R12-c (ii) 1+1 = product order	confirmed	DRAFTED	J4_09 lightcone_product
+p16	r(3) = 8/35	confirmed	DRAFTED	J4_10 mm_r3
+p17	P-S3	confirmed	DRAFTED	(as p02)
+p17	P-S4 lattice identity	corrected (whole strip, not two points)	DRAFTED	J4_04 strip_form
+p17	P-S5 sum in drawn cone iff D1 + D2 <= 1	confirmed	DRAFTED	J4_05 sum_in_cone_iff
+p17	P-R13	confirmed	ALREADY-IN-LEAN	WedgeLorentz place_sep_sq
+p17	P-R3 feeding region	confirmed	DRAFTED	J4_01 receivers_area, receivers_weighted
+p17	P-R7 slice ratio	confirmed	DRAFTED	J4_10 slice_ratio
+p17	P-S8 detailed balance of exp-rate chain	corrected (directed drives on cycles)	ALREADY-IN-LEAN (closed half)	DriftDiffusion drift_settled_log_gradient	open-chain current not drafted
+p17	P-R1 linear iteration bound	confirmed	READY-NOT-DRAFTED		spectral radius

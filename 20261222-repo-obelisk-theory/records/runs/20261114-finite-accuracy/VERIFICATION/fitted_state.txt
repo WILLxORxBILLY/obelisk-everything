@@ -1,0 +1,9 @@
+A state that runs by itself, fitted for the worst case (floating point).  Law of table A, two crossing times.
+'projected' is the number of compare_states.py; 'fitted' keeps the projected law and fits the encoding and the
+reading; in brackets its worst error (time grid of four points per 1/R) and the largest real part of its rates.
+
+      N   exact | 5%: projected, fitted (error, largest real part) | 1%: projected, fitted (error, largest real part)
+     16    33 |       11      9 (0.0279, -4e-05)      |       14     12 (0.0097, -3e-05)      |
+     32    65 |       15     12 (0.0358, -1e-04)      |       18     17 (0.0069, -8e-07)      |
+     64   129 |       20     16 (0.0424, -1e-05)      |       25     22 (0.0095, +4e-07)      |
+    128   257 |       28     22 (0.0483, +2e-04)      |        -        -

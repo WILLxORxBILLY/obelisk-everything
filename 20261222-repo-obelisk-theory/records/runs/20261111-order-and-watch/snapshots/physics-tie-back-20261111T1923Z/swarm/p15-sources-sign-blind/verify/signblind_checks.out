@@ -1,0 +1,29 @@
+[A:plain length] places=78  lambda1=18.6405 lambda2=4.7286 ratio=0.254
+   Perron vector min entry=6.289e-03 (all >0: True)
+   second vector has both signs: True
+   corr(second vector, height) = +0.696
+   g*lambda1=0.5    mean total response=    0.0458  largest response eigen=    0.0536  predicted g/(1-g l1)=    0.0536
+   g*lambda1=0.9    mean total response=    0.3561  largest response eigen=    0.4828  predicted g/(1-g l1)=    0.4828
+   g*lambda1=0.99   mean total response=    3.7773  largest response eigen=    5.3110  predicted g/(1-g l1)=    5.3110
+   g*lambda1=0.999  mean total response=   37.9751  largest response eigen=   53.5929  predicted g/(1-g l1)=   53.5929
+   noisy loop g*l1=0.8: rel. error empirical vs sigma^2(I-g^2M^2)^-1 = 0.044
+   stationary variance along mode1=0.0278, mode2=0.0104 (pred 0.0278, 0.0104)
+   drive scale 0.0: mean deviation m=+0.0001, two-copy q=mean(m1*m2)=0.00000, predicted q from steady response=0.00000
+   drive scale 1.0: mean deviation m=+0.0533, two-copy q=mean(m1*m2)=0.00643, predicted q from steady response=0.00648
+[A:area-weighted (1-h)] places=78  lambda1=9.7769 lambda2=2.2841 ratio=0.234
+   Perron vector min entry=3.724e-04 (all >0: True)
+   second vector has both signs: True
+   corr(second vector, height) = +0.648
+   g*lambda1=0.5    mean total response=    0.0856  largest response eigen=    0.1023  predicted g/(1-g l1)=    0.1023
+   g*lambda1=0.9    mean total response=    0.6475  largest response eigen=    0.9205  predicted g/(1-g l1)=    0.9205
+   g*lambda1=0.99   mean total response=    6.8146  largest response eigen=   10.1260  predicted g/(1-g l1)=   10.1260
+   g*lambda1=0.999  mean total response=   68.4543  largest response eigen=  102.1801  predicted g/(1-g l1)=  102.1801
+   noisy loop g*l1=0.8: rel. error empirical vs sigma^2(I-g^2M^2)^-1 = 0.043
+   stationary variance along mode1=0.0278, mode2=0.0104 (pred 0.0278, 0.0104)
+   drive scale 0.0: mean deviation m=-0.0003, two-copy q=mean(m1*m2)=-0.00000, predicted q from steady response=0.00000
+   drive scale 1.0: mean deviation m=+0.0200, two-copy q=mean(m1*m2)=0.00328, predicted q from steady response=0.00331
+[B] ring N=10, ferro J=1, random-sign field |h|=0.4: m=+0.3575  q_EA=0.1923  q_EA>=m^2: True
+[B] V<q^2> over two independent copies = 2.374275;  (1/V) sum_ij <s_i s_j>^2 = 2.374275
+[B] Mattis: ferro m0=0.649312; Mattis overlap with pattern mean(xi_i<s_i>)=0.649312; plain m=+0.259725; m0*mean(xi)=+0.259725
+[B] Mattis q_EA=0.421607 vs ferro q_EA=0.421607;  sum<s_is_j>^2 equal: True
+[B] Mattis zero field beta=1.5: max|<s_i>|=2.78e-16, chi_SG=(1/V)sum<s_is_j>^2=8.5773 (paramagnet-at-infinite-T value 1)

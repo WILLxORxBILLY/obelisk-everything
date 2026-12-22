@@ -1,0 +1,57 @@
+# Cone track checks (tracker #216); seed 20261113
+
+## P. The polarity/catuskoti proposal (review of 783014d6, 01:15Z)
+P1 M0 floor y >= |x| - c0: violations in 100000 samples = 0
+   so the 270-degree ray (x = 0, y < -c0) is unreachable: 'Is neither' cannot have positive departure under M0.
+P2 M1 inverse max error = 2.2e-16
+   tau   -> (-x, y):  max error 0.0e+00
+   kappa -> (x, -y):  max error 5.3e-15
+   R90   -> (-y, x):  max error 4.4e-15
+   'y > 0' agrees with 'al + be > 1' on 20000 of 20000 samples
+P3 max |artanh(2p-1) - logit(p)/2| = 4.4e-16
+   point (0.9, 0.6) under logit: angle 55.46 deg
+   point (0.9, 0.6) under probit: angle 56.18 deg
+   base-rim 'Is' point (x=1, y=0) under logit: (al, be) = (0.67, 0.33)
+   base-rim 'Is' point (x=1, y=0) under artanh: (al, be) = (0.80, 0.20)
+   base-rim 'Is' point (x=1, y=0) under probit: (al, be) = (0.76, 0.24)
+P4 dimension of invariant quadratic forms: under tau = 2, under tau and kappa (four-element group) = 2, with the quarter-turn added (eight-element square group) = 1
+   diag(1,4) invariant under tau and kappa: True; under the quarter-turn: False
+   so the proposal's radiality lemma (four-element group gives one scale) is false as stated; equal scaling needs the square group.
+P5 fixed set of tau = the line x = 0 (shifts of y commute with tau); fixed set of tau and kappa = {(0,0)} only
+P6 rise faster than decay, same for both channels: there upper, back upper, net turns +0.00
+P6 decay faster than rise, same for both channels: there lower, back lower, net turns +0.00
+P6 Isn't-channel fast, Is-channel slow: there upper, back lower, net turns +1.00
+   rise = decay: path passes through the centre (max |y| = 0.0e+00); winding undefined
+   so circulation round the centre needs Is and Isn't to behave differently (reversal asymmetry).
+P7 #194 builder/opposer cycle as a flicker between Is and Is both (14 to 72 degrees): NOT re-run here (needs the #194 package model); transcript only.
+
+## Q. The three-outcome picture (783014d6, 01:42Z to 02:44Z)
+Q1 real tables: max departure over 50000 random states = 3.3e-16 (<= 0 means all in the cone)
+Q2 real pure tables on the surface: max |r - (1 - h)| = 4.4e-16
+Q3 tables with no superposition (diagonal): max |second horizontal coordinate| = 0.0e+00 (the flat triangle)
+Q4 departure = -2 x smallest eigenvalue of the is/isn't block: max error 6.7e-16
+Q5 NEW complex tables with (rho00 - rho11, 2 Re rho01, rho22): max departure over 50000 = -3.7e-09; pure complex tables strictly inside the cone: 5000 of 5000
+   so the round cone is also the shadow of complex tables (dropping Im rho01). Real-only is a property of the
+   encoding (ConeStateSpace uses real matrices), not something the cone's shape forces. Pure complex tables
+   land inside, so a faithful picture with complex phases needs a third horizontal coordinate (2 Im rho01).
+Q6 half-angle 30 deg: pairing x.x' + D.D' of two opposite rim points at depth D = 1 = +0.667
+Q6 half-angle 45 deg: pairing x.x' + D.D' of two opposite rim points at depth D = 1 = +0.000
+Q6 half-angle 60 deg: pairing x.x' + D.D' of two opposite rim points at depth D = 1 = -2.000
+Q6 half-angle 63.43 deg: pairing x.x' + D.D' of two opposite rim points at depth D = 1 = -3.000
+   (the least pairing over the whole cone is min(0, this): the apex pairs to 0 with everything)
+   negative exactly when the half-angle exceeds 45 deg; below 45 deg the dual is wider than the cone (tests outside it).
+   783014d6 said 'at about 63 deg the pairing drops as low as -2.5'; at 63.43 deg (slope 2) the least value is -3 (it is -2.5 at about 61.9 deg).
+Q7 chance of 'is' = (depth + position along A's direction)/2, i.e. half the pairing measured from A with (1, depth 1): max error 1.5e-16
+   this is the pairing that W-091 took out of the theory; W-103 (Head branch) sets W-091 aside for self-duality only.
+
+## M. The 45-degree mirror and the room round the axis (NEW)
+M1 flat-slice areas: both 1/2 (the mirror keeps areas in one slice)
+   room round the axis (weight r): outside part 0.3333 (grid 0.3338), its mirror image inside 0.1667 (grid 0.1669)
+   so the swap r <-> D keeps lengths in one slice but halves the room when the slice is turned round the axis;
+   RESULTS finding 7 reads this (agent-written) as the root of the ring runs' hidden information at 45 deg; the computation here shows only the volumes.
+
+## Q8. Complex three-outcome tables with the third horizontal coordinate (NEW)
+Q8 complex tables, point (rho00-rho11, 2Re rho01, 2Im rho01, rho22): max departure over 50000 = 4.4e-16; pure tables on the surface: max |r - (1-h)| = 5.6e-16; departure = -2 x smallest eigenvalue: max error 1.3e-15
+   trace pairing of random PSD 2x2 complex blocks: least value 4.30e-01 (never negative: the cone lies in its dual)
+   converse: points outside the block cone that pair non-negatively with every cone point tried: 0 of 5000 (sampled, not proved: consistent with the dual lying in the cone, i.e. self-dual)
+   shadow: dropping Im rho01 keeps every complex table in the drawn cone (max departure -6.2e-07); slice: real tables have Im rho01 = 0.0e+00

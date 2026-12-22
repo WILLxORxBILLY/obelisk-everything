@@ -1,0 +1,674 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/agent-a3fb0c1f3c28aa460
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/Users/will/Developer/obelisk/.claude/worktrees/agent-a3fb0c1f3c28aa460/.github/scripts/claims_register.py", "check", "--statements"]
+Claims register statement check (tracker #57). The register is not written.
+register theory/CLAIMS.jsonl: 392 rows, sha256 0c9ecbcdd3469d815985d133cdc7a667cd4f261f933bf033ca475776ca941805
+rebuild /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/obelisk-local-checks-7sojz6zm/claims-register-rebuild-w1xa1meg/CLAIMS.rebuild.jsonl: 0 rows, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (scratch; removed after the check)
+
+Compared per row: statement, status, approval key, approval quote. Not compared: every other field.
+  hand-added field 'tc_applied' (the builder never emits it): 49 rows
+  hand-added field 'tc_note' (the builder never emits it): 61 rows
+  hand-added field 'notes' (the builder never emits it): 0 rows
+Pointer rows, not compared (17 of the 17 listed): H-001, H-002, H-003, H-004, H-005, H-006, H-007, H-008, H-009, H-010, H-011, H-012, H-013, H-014, H-015, H-016, H-017
+  (H-001 to H-017: records outside this repository, kept as pointers (W-102))
+
+Statement differs, same id (0):
+Status differs, same id (0):
+Approval key or quote differs, same id (0):
+In the register, no longer in the carriers or records; a rebuild would retire it (318):
+  CL-001 (approved; no hand note): Obelisk is a formal geometric representation. It represents a local space defined with respect to an operative axiom. The axiom is not a parameter that the m...
+  CL-002 (approved; no hand note): The axiom is deterministic and invariant with respect to the space it defines. If the axiom under operative observation changes, so too does the interior spa...
+  CL-003 (approved; no hand note): L1 concerns whether that axiom is operative with respect to the mapped space. If it is not operative, the model turns it off rather than modifying it to pres...
+  CL-004 (approved; no hand note): an invocation is one use of the model on one A's space over a stretch of moments. It names that A, or none (Absent).
+  CL-005 (approved; hand note: tc_note): it's "cells" and those are the fundamental units.
+  CL-007 (approved; hand note: tc_applied): expressions may sit exactly on the surface, except at the apex, which is A itself and reserved for A.
+  CL-010 (approved; no hand note): The general theory uses moments in order and nothing more; each application chooses continuous or step-by-step. Moments are not a fourth axis.
+  CL-012 (approved; hand note: tc_applied, tc_note): Agents may contain smaller agents.
+  CL-013 (approved; no hand note): The formal mapping concerns coordinates across three axes: - **material/constitutive**; - **local/global**; - **input/output**.
+  CL-014 (approved; no hand note): The input pole does not necessarily lean toward constitutive.
+  CL-015 (approved; no hand note): These are the primitive pairs. Other descriptions remain in their histories with their original status. They are not automatically exact synonyms or addition...
+  CL-017 (approved; no hand note): direction and departure are true scales too. The poles sit a quarter-turn apart: global 0°, output 90°, local 180°, input 270°. This is a placement, not a cl...
+  CL-018 (approved; no hand note): Height is the continuum between materiality and constitutiveness.
+  CL-019 (approved; no hand note): The apex is A.
+  CL-020 (approved; no hand note): Height runs from material at the base toward constitutive at the apex. A is the constitutive end.
+  CL-021 (approved; hand note: tc_applied): height is a true scale from 0 (material end) to 1 (A); equal steps are equal amounts. Where expressions land on it is the application's mapping.
+  CL-023 (approved; no hand note): The formal model and its applications must remain distinguishable. An application may translate the primitive language into its domain's vocabulary. Such tra...
+  CL-025 (approved; no hand note): the cone has unit height, base radius 1 and 45° sides, the same for every A.
+  CL-027 (approved; no hand note): The early account treats the reference surface as theoretical and approachable, rather than a completion that must actually occur. The record does not establ...
+  CL-028 (approved; no hand note): no rule on whether the gap reaches zero. H1 (hypothesis): "the surface is an asymptotic limit."
+  CL-038 (approved; hand note: tc_note): activation is what L2 is measuring.
+  CL-039 (approved; hand note: tc_applied): The earlier approved explanation is: “L2 is how strongly the system takes A as its reference.” Activation is L2's magnitude. High activation can occur withou...
+  CL-040 (approved; no hand note): L2 therefore does not mean correctness or achieved progress. A system can be highly activated with positive, zero, or negative L3. Evidence of activation rem...
+  CL-041 (approved; no hand note): **L2 itself is the system-level scalar.** S19 closes the earlier scalar-versus-pattern question. Detailed activation patterns, distributions, associations, a...
+  CL-042 (approved; no hand note): The definition names no measured population (S28 item 3). Each application declares its measurement, weighting, aggregation, and calibration. Older measureme...
+  CL-043 (approved; no hand note): known L2 lies in [0, 1]; while A is operative, 0 < L2 ≤ 1.
+  CL-044 (approved; hand note: tc_applied): the theory receives L2 as one value per window, or missing, and never computes it.
+  CL-045 (approved; hand note: tc_applied): Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory.
+  CL-046 (approved; no hand note): **L3 is the normalized signed change in residual volume. The governing dynamics are a separate object: the law that drives that change.**
+  CL-047 (approved; no hand note): Formal L3 is bounded to `[-1,1]`. Raw signed change supplies the measurement. An explicit normalization produces L3. No normalization formula, units conventi...
+  CL-048 (approved; no hand note): if the gap has shrunk, L3 is positive. L3(W) = n(gap at t′ − gap at t).
+  CL-049 (approved; no hand note): every normalization gives 0 for no change, rises strictly, and stays in [−1, 1]. No formula is selected.
+  CL-050 (approved; no hand note): The product is: `V = L2 × L3`
+  CL-051 (approved; no hand note): The State Law governs whether a reading is defined. A reading represents state over a window. A single record is an instance, also called a snapshot. It is n...
+  CL-052 (approved; no hand note): a known positive L2 means the window's A is operative. With S28: wherever L2 is known, L1 = 1 exactly when L2 > 0.
+  CL-053 (approved; no hand note): an incompatible pairing (L1 = 1 with known L2 = 0, or L1 = 0 with known L2 > 0) is contradictory data. It gets no verdict and is flagged; this is checked first.
+  CL-054 (approved; no hand note): W = (t′, t] as written. The conditions hold after t′ up to and including t, and the record at t′ supplies only the starting gap.
+  CL-055 (approved; no hand note): L3 is read from what the two records show; record accuracy is each application's measurement matter.
+  CL-056 (approved; no hand note): L3 is read from the record at the start and the record at the end of the window only.
+  CL-057 (approved; no hand note): Let W = (t′, t] be a window. A window lies inside one invocation.
+  CL-058 (approved; no hand note): Reading(W) is defined **if and only if** all four conditions hold: 1. A is fixed over W. 2. L1 = 1 throughout W. 3. L2(W) is known and positive. 4. L3(W) is ...
+  CL-059 (approved; no hand note): If defined: V(W) = L2(W) · L3(W) ∈ [−1, 1], and V(W) = 0 ⇔ L3(W) = 0.
+  CL-060 (approved; no hand note): Otherwise there is no number. The report is: - **Absent:** no A fixed. - **Inoperative:** A fixed; L1 = 0 at some time in W; L2(W) not known to be positive. ...
+  CL-061 (approved; no hand note): Windows are cut at every change of L1, so L1 is constant on every window.
+  CL-062 (approved; no hand note): No reading without a fixed A, L1 = 1, L2 > 0, and a readable change between two records. Known L2 = 0 with L1 = 1 is an incompatible pairing, not a reading.
+  CL-063 (approved; no hand note): Zero net change is a valid reading. With positive L2, a measured V of zero corresponds to L3 of zero. It does not establish that no dynamics occurred. Absenc...
+  CL-064 (approved; no hand note): The product does not specify the law that drives the change. Nor does it replace the geometric representation. Separate quantities need not be causally or st...
+  CL-065 (approved; no hand note): L2, available capacity, supplied work, required work, and change in residual volume are distinct quantities. The same change in residual volume can require d...
+  CL-066 (approved; no hand note): Density describes the energy required to reduce a unit of residual space. This does not by itself select an energy unit, an aggregation rule, or a law that d...
+  CL-067 (approved; no hand note): Geometric residual and hypotheses about its forms remain distinct but linked. The geometry alone does not establish exhaustion, inactivity, shock, or another...
+  CL-068 (approved; no hand note): The earlier blister, boyle, bruise, and bomb discussion proposes forms associated with exhaustion near a boundary, inactivity and atrophy, shock, and catacly...
+  CL-069 (approved; no hand note): Obelisk is a geometry, conditioned on mathematics, about systems and dynamics. Its supplied premises, definitions, added analytical assumptions, proved resul...
+  CL-070 (approved; no hand note): Compatibility is not entailment. A statement can be compatible with A without following from A. Each formal result retains its specified logic, domain, and a...
+  CL-071 (approved; no hand note): Compatibility is not entailment (S31); the geometry supplies no entailment.
+  CL-072 (approved; no hand note): An analytical law added for a particular construction does not become part of the general theory merely because the construction uses it. An unresolved corre...
+  CL-073 (approved; no hand note): This review records meanings and reconciles their scope. It makes no new claim of mathematical proof or empirical validation.
+  CL-074 (approved; no hand note): I approved the formal encoding (RULES.md) in five items: A, space and windows; the State Law as a calculation; the geometry; states and the gap; what is left...
+  CL-076 (approved; no hand note): This origin does not establish that a law from one discipline applies unchanged to every represented system. Each proposed correspondence retains its stated ...
+  CL-077 (approved; hand note: tc_applied): The general framework is not restricted to human or social systems. Gene expression and verbal expression illustrate the intended scope of “expression”; they...
+  CL-078 (approved; no hand note): The earlier whole-universe example remains a scaling discussion with its original qualifications. It does not define Obelisk exclusively as the universe or r...
+  CL-079 (approved; hand note: tc_applied): Empirical work tests which phenomena the formal representation can describe, under a declared mapping. Geometric meaning comes before domain-specific languag...
+  CL-080 (approved; no hand note): Observation, interpretation, coordinate assignment, temporal readings, prediction, and empirical validation test different things. Reliable extraction alone ...
+  CL-081 (approved; no hand note): Each application declares how its quantities are measured. Useful partial evidence must remain distinguishable from a complete mapping or validation. Measure...
+  CL-082 (approved; no hand note): The record also rejects allowing a particular experiment’s locked axiom to become the model’s axiom. A fixed reference for an experiment and the general rule...
+  CL-083 (approved; no hand note): Work changes a shared object or environment, and that change affects subsequent work. Its formal integration and proof remain open.
+  CL-084 (approved; no hand note): Internal motion, directional circulation, and endogenous cycles appear as strong unproved implications in the source. Their mapping remains unresolved.
+  CL-085 (approved; no hand note): The record retains the earlier conscious-receptor and Tenet condition. Whether that condition is required for every application of the general formal model r...
+  CL-087 (approved; no hand note): No formula is selected.
+  CL-089 (approved; no hand note): The separation of geometry and L2/L3 into reading sections does not assert independent mechanisms. Their connecting source passages remain part of the accoun...
+  CL-090 (approved; no hand note): Source coverage has separate limits. Indexing a source does not establish that every statement in it has been interpreted. Unreachable, filtered, counted-onl...
+  CL-091 (approved; no hand note): Open research does not authorize an invented measurement method, assumption, or result merely to finish the record.
+  CL-092 (approved; no hand note): `space a = space b → a = b`
+  CL-093 (approved; no hand note): `axiomOf (space a) = a`
+  CL-094 (approved; no hand note): `start W ∈ invSpan (inv W) ∧ stop W ∈ invSpan (inv W)`, and the span is an interval
+  CL-095 (approved; no hand note): `∀ W, CutOK W`
+  CL-096 (approved; no hand note): `cone ⊆ stateSpace σ`
+  CL-097 (approved; hand note: tc_note): `e ∈ config σ → place e ∈ stateSpace σ`
+  CL-098 (approved; no hand note): `stateSpace σ ⊆ {p : 0 ≤ height p ≤ 1}`
+  CL-099 (approved; no hand note): `vol (stateSpace σ) < ∞`
+  CL-100 (approved; no hand note): `e ∈ config (stateAt S s) → exprMoment e = s`
+  CL-102 (approved; no hand note): `n 0 = 0 ∧ StrictMono n ∧ ∀ x, −1 ≤ n x ≤ 1`, for every admissible `n`
+  CL-103 (approved; no hand note): `compat` strictly decreases in departure, and `departure e = 0 → compat e = 1`
+  CL-104 (approved; hand note: tc_applied): `place e` is on or beyond the reference surface and is not the apex (by type)
+  CL-105 (approved; no hand note): the input pole's relation to height (S40);
+  CL-106 (approved; no hand note): whether the gap reaches zero (G25);
+  CL-107 (approved; no hand note): H1, stigmergy and internal motion (each is used only as a stated hypothesis);
+  CL-108 (approved; hand note: tc_note): any normalization formula, compatibility formula or drawing rule for the state space (§12);
+  CL-109 (approved; no hand note): any driving law (S27);
+  CL-110 (approved; no hand note): any law linking L2 with L3, departure or work (§4, S29, S30).
+  CL-111 (approved; no hand note): `cone := {p : 0 ≤ height p ≤ 1 ∧ axisDist p ≤ 1 − height p}`; `apexPt := (0,0,1)`; `baseDisk := cone ∩ {height = 0}`; `refSurface := {axisDist = 1 − height, ...
+  CL-112 (approved; no hand note): `height`: a true scale [0,1], 0 = material end, 1 = A. `direction`: an angle, global 0°, output 90°, local 180°, input 270°. `departure p := axisDist p − (1 ...
+  CL-113 (approved; no hand note): `residual σ := stateSpace σ \ cone`; `residualVolume σ := vol (stateSpace σ) − vol cone`
+  CL-114 (approved; no hand note): `OpThroughout W := ∃ a, A(W) = some a ∧ ∀ s ∈ (t′, t], L1 a s`. `OffSomewhere W := ∃ a, A(W) = some a ∧ ∃ s ∈ (t′, t], ¬ L1 a s`. `L2Pos W := ∃ x, L2 W = som...
+  CL-115 (approved; no hand note): `ReadingDefined n W := A(W) ≠ none ∧ OpThroughout W ∧ L2Pos W ∧ L3Readable W`
+  CL-116 (approved; no hand note): `Incompatible W := (OpThroughout W ∧ L2 W = some 0) ∨ (OffSomewhere W ∧ L2Pos W)`; `WellFormed W := ¬ Incompatible W`
+  CL-117 (approved; no hand note): `rawChange W := gap in the record at t′ − gap in the record at t` (when both are shown); `L3 n W := n <$> rawChange W`
+  CL-118 (approved; no hand note): `V x y := x * y`
+  CL-121 (approved; no hand note): outcome n ⟨W, wf⟩ := match A(W) with | none => absent -- no A fixed | some a => if OpThroughout W then match L2 W, L3 n W with | some x, some y => reading x ...
+  CL-122 (approved; no hand note): The domain is well-formed windows only; an incompatible window gets no verdict and is flagged as contradictory data
+  CL-123 (approved; no hand note): absent ⇔ no A fixed
+  CL-124 (approved; no hand note): inoperative ⇔ A fixed ∧ L1 = 0 at some moment of W ∧ L2 not known positive
+  CL-125 (approved; no hand note): unsigned ⇔ A fixed ∧ L1 = 1 throughout W ∧ (L2 or L3 missing or unreadable)
+  CL-126 (approved; no hand note): reading ⇔ all four conditions; it carries L2, L3 and V
+  CL-127 (approved; no hand note): Only `reading` carries a number
+  CL-128 (approved; no hand note): For well-formed W, exactly one of reading / absent / inoperative / unsigned holds, and it matches S42's wording clause by clause
+  CL-129 (approved; no hand note): `(outcome n W).number ≠ none ↔ ReadingDefined n W`
+  CL-130 (approved; no hand note): `ReadingDefined → −1 ≤ V ≤ 1`
+  CL-131 (approved; no hand note): `ReadingDefined → (V = 0 ↔ L3 = 0) ∧ (0 < V ↔ 0 < L3) ∧ (V < 0 ↔ L3 < 0)`
+  CL-132 (approved; no hand note): `L3 n W = some 0 ↔ rawChange W = some 0`
+  CL-133 (approved; no hand note): `L3 n W = some y → (0 < y ↔ gap shrank)`
+  CL-134 (approved; no hand note): If A is fixed and L2 is known: `WellFormed W ↔ (L1 = 1 on W ↔ L2 > 0)`
+  CL-135 (approved; no hand note): A is constant on every window
+  CL-136 (approved; no hand note): `residualVolume σ ≥ 0` and `residualVolume σ = vol (residual σ)`
+  CL-137 (approved; hand note: tc_note): `vol cone = π/3`; the cylinder room is `2π/3`; the candidate `n x = x / (2π/3)` satisfies A11 on gaps within the cylinder
+  CL-138 (approved; no hand note): If the records are accurate, `L3 n W = n (true gap at t′ − true gap at t)`
+  CL-139 (approved; no hand note): `departure e₁ < departure e₂ → compat e₁ > compat e₂`
+  CL-140 (approved; hand note: tc_applied): There is a model where input-direction expressions occur at every height
+  CL-141 (approved; no hand note): The axioms have a model, with nonempty windows, a reading, and each of the three reports
+  CL-142 (approved; no hand note): The apex angle is 90° and the slant is √2
+  CL-143 (approved; no hand note): If L1 switches finitely often in each bounded stretch, the cut windows cover every moment
+  CL-144 (approved; no hand note): Every result that uses H1, stigmergy or internal motion states it as a hypothesis
+  CL-145 (approved; hand note: tc_note): Make A the corner of every angle, and measure height and distance from the axis in one unit.
+  CL-146 (approved; hand note: tc_applied): An expression **opposes** a place in the cone when the two directions from A are more than a right angle apart.
+  CL-147 (approved; hand note: tc_applied): The **dual interior** of a state is the part of the cone that no expression of that state opposes: the inside the state accounts for.
+  CL-148 (approved; hand note: tc_note): The rest of the cone is the **interior residual**. Its share ι of the cone's volume runs from 0 to 1.
+  CL-149 (approved; hand note: tc_applied): This adds no new primitive. The inside is fixed by the expressions, through the cone's self-duality.
+  CL-150 (approved; hand note: tc_note): `fromA p := (horizontal position of p, 1 − height p)`
+  CL-151 (approved; hand note: tc_note): `⟨⟨q,p⟩⟩ := ⟨x_q, x_p⟩ + (1 − h_q)(1 − h_p)`
+  CL-152 (approved; hand note: tc_note): `Opp p q :⇔ ⟨⟨q,p⟩⟩ < 0`
+  CL-153 (approved; hand note: tc_note): `I(σ) := {q ∈ cone : ∀ e ∈ config σ, ⟨⟨q, place e⟩⟩ ≥ 0}`
+  CL-154 (approved; hand note: tc_note): `IRV(σ) := vol(cone \ I(σ))`; `ι(σ) := IRV(σ) / (π/3)`
+  CL-155 (approved; hand note: tc_applied): `Cdir(σ)`: the directions at A spanned by the cone and the expression places
+  CL-156 (approved; hand note: tc_applied): Encoding choices: the bookkeeping words appeared, ceased, persists, moved in, moved out and outermost; and "finitely many expressions per state" where a theo...
+  CL-157 (approved; hand note: tc_note): `I(σ) = cone ∩ (Cdir σ)*`; `Cdir` is a closure that respects ray dominance
+  CL-158 (approved; hand note: tc_note): `0 ≤ ι(σ) ≤ 1`
+  CL-159 (approved; hand note: tc_applied): `IRV(σ) = 0 ⇔ every expression of σ has departure 0`
+  CL-160 (approved; hand note: tc_applied): One expression: `ι ≤ ½`, and its carved region depends only on its departure relative to the cone's radius at its height
+  CL-161 (approved; hand note: tc_note): Further out on the same ray opposes everything the nearer place opposes
+  CL-162 (approved; hand note: tc_applied, tc_note): Finite σ, A10: `I(σ) = ⋂ over expressed contents c of I({outermost expression of c})`
+  CL-163 (approved; hand note: tc_applied, tc_note): IRV falls ⇒ some content ceased or moved in; IRV rises ⇒ some content appeared or moved out
+  CL-164 (approved; hand note: tc_note): `places(σ) ⊆ Cdir(σ′) ⇒ IRV(σ) ≤ IRV(σ′)`
+  CL-165 (approved; hand note: tc_applied): An expression on the surface opposes nothing in the cone behind it
+  CL-174 (approved; hand note: tc_note): **ι is never a reading.** It never enters L3, V or the State Law; it is a companion quantity only.
+  CL-175 (approved; hand note: tc_note): **ι is never called compatibility.** It can reverse the departure order across heights.
+  CL-177 (approved; hand note: tc_note): **The meaning of the 45° angles stays OPEN.** `restingInterior_iff` and `mirror_iff` show the 45° cone is its own dual interior only under the ruled pairing,...
+  CL-178 (approved; hand note: tc_note): **Content identity across records** is each application's declaration.
+  CL-179 (approved; hand note: tc_applied): **Unchanged:** A5; the State Law; L1, L2, L3, V; T9; A13 (the apex is reserved for A); S41 (A is only the origin of the pairing; nothing computes A).
+  CL-180 (approved; hand note: tc_applied, tc_note): With the ruled pairing and the pole placement of S49, at A's own level input opposes output and local opposes global: poles half a turn apart are more than a...
+  CL-182 (approved; no hand note): Falsifiability is not the theory's definition of height. Falsifiability is an invocation of the theory, a causal-logical application.
+  CL-183 (approved; no hand note): The local axiom must be distinguished from the mathematical assumptions used to analyze the model. Using an axiom as a local reference does not establish its...
+  CL-185 (approved; no hand note): No particular normalization formula is selected. The definition is not a time derivative and does not divide by elapsed time.
+  CL-186 (approved; hand note: tc_applied): This construction uses the self-duality of the full 45° cone under the stated Euclidean pairing and common unit. The full cone extends from A beyond the base...
+  CL-187 (approved; hand note: tc_applied): The following quantities remain distinct: activation, L2; available capacity; supplied work; required work; change in residual volume.
+  CL-188 (approved; hand note: tc_note): An application must declare, as applicable to the result it seeks: 1. **Scope and reference:** the system represented, its fixed $A$, and evidence about oper...
+  CL-189 (approved; hand note: tc_applied): The formal encoding makes choices such as Euclidean coordinates and measurable regions. Those choices support precise statements and volume calculations.
+  CL-191 (approved; no hand note): The development of Obelisk draws on theoretical physics, thermodynamics, neural systems, collective consciousness, quantum mechanics, system architecture, Ma...
+  CL-192 (approved; no hand note): An instance is a point-in-time observation of state. Observation and estimation are distinct from the state observed: configuration, trace or a target may be...
+  CL-193 (approved; hand note: tc_applied): A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minima...
+  CL-195 (approved; hand note: tc_applied): the residual space is the state space minus the cone. The residual volume is volume(state space) − volume(cone). This geometric state space is the enclosing ...
+  CL-197 (approved; hand note: tc_applied): Open work includes empirical mappings, measurement and calibration, reconstruction of the aggregate expression, governing dynamics and work/energy laws, and ...
+  CL-198 (approved; hand note: tc_applied): The geometric state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume. Its drawing rule...
+  CL-203 (approved; hand note: tc_applied): The power of the trace is settled at one scope: it enters the governing transition law, and nothing else. At fixed endpoints the measurement is a function of...
+  CL-205 (approved; hand note: tc_applied): **The circle-segment formula f** (W7) is Lean-proved for one expression at height below 1 with positive departure; the sharp Lipschitz bound in relative depa...
+  CL-209 (unapproved; no hand note): The approved §2 sentence "No additional modeled interior is required merely because the reference cone has an interior." is to be replaced. The draft (SECTIO...
+  CL-210 (approved; hand note: tc_note): direction around the axis gives the local/global and input/output mix. Distance beyond the cone's surface is the cell's departure.
+  CL-211 (approved; no hand note): The cone and its interior are theoretical reference geometry. The observed aggregate expression is distinct from that reference. The record specifies a right...
+  CL-212 (approved; no hand note): Measure height and horizontal distance in one unit.
+  CL-213 (approved; hand note: tc_note): The meaning of the 45° angles remains open. Each application declares cell identity across records. The outer state space still contains the cone. A remains ...
+  CL-214 (approved; no hand note): Will: "i'm pretty sure that expression is still the word for what sits in the space. "cell" is the unit of space." and "Pixel/voxel sounds good. We don’t hav...
+  CL-216 (approved; no hand note): Will: "cell is "a fixed place"."
+  CL-217 (approved; no hand note): A cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: "In theory, sliding straight out would constit...
+  CL-218 (approved; no hand note): Will: "No cylinder. No need for it"
+  CL-219 (approved; no hand note): Containment of every cell is not settled: asked "must the envelope contain every cell?", Will: "Idk yet". His three earlier approvals of the condition (Q14, ...
+  CL-220 (approved; no hand note): Will: "the angle test from A has no meaning. it does not belong in the theory."
+  CL-221 (approved; no hand note): A reading belongs to its stretch and is never added to another; there is no additivity requirement on readings (Will: "No").
+  CL-223 (approved; no hand note): Asked on 2026-11-13 "Does the surface add up what arrives by the two arms?" (a session's question), Will answered "Yes, it adds them" (the label of a reply b...
+  CL-224 (approved; hand note: tc_note): On 2026-11-13 Will sent a plan written by another assistant, with his line "This is what Gemini suggest I send after we discussed and I condone unless you ha...
+  CL-226 (approved; no hand note): Will, 2026-11-10: "i want to err on the side of caution calling cells "fixed". in the physics sense yes we are doing coordinate transformation which i want t...
+  CL-227 (approved; no hand note): Will, 2026-11-10: "there is only the law that the points in expressionspace are cones which must cast a 90 degree angle straight down and straight across to ...
+  CL-229 (approved; no hand note): On 2026-11-13 Will asked, in a pasted block, that this enter the approved text as his explicit ruling: "Material/constitutive is modal reachability, not is-a...
+  CL-233 (approved; no hand note): 2. **A resting state with sending is not level.** On two bands or more, for every γ > 0, the only resting state in which every place sends the same amount is...
+  CL-235 (approved; no hand note): Items 4 to 6 are in one flat slice through the centre line; apart from the fourth condition of item 5, as said there, nothing in them is proved round the axis.
+  CL-236 (approved; no hand note): 4. **The mirror.** With r the distance from the centre line and D = 1 − h the depth below A, swapping r and D carries the part outside the cone where both ar...
+  CL-239 (approved; hand note: tc_note): On 2026-11-13 Will asked, in a pasted block, for proved results to be put into plain words for his sign-off; the six below are those he named. Each is a Lean...
+  CL-241 (approved; hand note: tc_note): 1. **The threshold is a range, not a number.** If every place answers by the same rule, one of the records' class that never answers more strongly than it he...
+  CL-242 (approved; hand note: tc_note): 3. **Round the axis, hidden information can rise.** On two bands, under one encoding of a medium the same in every direction round the axis (amounts on rings...
+  CL-243 (approved; hand note: tc_note): 5. **Four 45° conditions in one metric.** For a cone of slope k, with depth weighted by c, four conditions are equivalent to each other and to k² = c: the tw...
+  CL-244 (approved; hand note: tc_note): 6. **In one flat slice, hidden information does not rise.** With places on the surface counted as half places and the same non-negative spreading rates down ...
+  CL-245 (approved; no hand note): A cell is located at a point outside the cone with coordinates on the three axes, the same point at every moment at which it is present.
+  CL-246 (approved; no hand note): Will, 2026-11-13 and 2026-11-14, on what the space, the inside, the outside and the boundary are: "there is no more "content". Content is newtonian physics t...
+  CL-247 (approved; no hand note): Will, 2026-10-22: "we're ditching the fixity of the height when measuring the departure ray." (History: said when cells were pictured as travelling; a cell i...
+  CL-248 (approved; no hand note): Will, 2026-11-11: "i think, just broadly speaking, the "rule" would be something like a tie in to the conservation of energy: whatever energy the cone doesn'...
+  CL-249 (approved; no hand note): Asked on 2026-11-13 "does the surface that receives what is cast run all the way up to the point at the top, or stop a little short of it?" (a session's ques...
+  CL-250 (approved; no hand note): Items 1 to 3 are results about one instrument: each place's sending landing wholly where its two arms reach, and a row of stores on the surface that fill and...
+  CL-251 (approved; no hand note): The theory itself does not say how what is expressed at cells changes.
+  aperture (unapproved; hand note: tc_note): For s > 0, roundCone s is self-dual for the Euclidean pairing pair if and only if s = 1. For lam > 0, radius rescaling maps roundCone 1 onto roundCone lam. F...
+  arrangement (unapproved; hand note: tc_note): The joint interior share of two expressions is not determined by their singleton shares. The carved region of a pair is the union of the single carved region...
+  attraction (unapproved; no hand note): Two cells never push apart (research packet #30, T1), for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep)...
+  boundary (unapproved; hand note: tc_note): For a Place at height 1 with positive departure, iotaE {toPoint p} = 1/2. Separately, F tends to 1/2 as relative departure tends to infinity. interior_share_...
+  cell-admissibility (unapproved; no hand note): The never-raises results of never-raises-instances restated over cells, for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minko...
+  cell-rules (unapproved; no hand note): Drawing rules for cells with free azimuth. A union rule cone ∪ ⋃ p ∈ X, W p is a closure operator exactly when W is cone-hereditary (unionRule_isClosure_iff)...
+  cells (unapproved; no hand note): Tilt dominance replaces ray dominance for cells (TiltDom p q := ∃ c > 0, q.1 = c • p.1 ∧ 1 - q.2 ≤ c (1 - p.2); exprInterior_tiltDom, exprInterior_tiltDomina...
+  circle-segment (unapproved; hand note: tc_note): For a single expression with height h < 1 and departure d > 0, a = (1 - h) / ((1 - h) + d), its interior share is (arccos a - a sqrt(1 - a^2)) / pi. This is ...
+  cylinder-candidate (approved; hand note: tc_note): any normalization formula, compatibility formula or drawing rule for the state space (§12);
+  diminishing-returns (unapproved; hand note: tc_note): The interior share iotaE is monotone and submodular on sets of expression points, with iotaE of the empty set equal to 0. Hence the marginal share of adding ...
+  finite-sandwich (unapproved; hand note: tc_note): For every S : Finset Point, every singleton share in S is at most iotaE (↑S : Set Point), and that joint share is at most min 1 (∑ p ∈ S, iotaE {p}). For hS ...
+  full-cone-versus-bounded-solid (approved; hand note: tc_note): The full round cone of slope 1 is self-dual. The dual of its base truncation is the full dual cone, not the truncation. Equality with the truncation returns ...
+  h1 (approved; no hand note): no rule on whether the gap reaches zero. H1 (hypothesis): "the surface is an asymptotic limit."
+  heredity (unapproved; no hand note): Covered cells add nothing, for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep); none is selected and noth...
+  interior-core (approved; hand note: tc_applied): `I(σ) = cone ∩ (Cdir σ)*`; `Cdir` is a closure that respects ray dominance
+  lipschitz (unapproved; hand note: tc_note): For the canonical height-0 interior share F(rho) = iotaE {toPoint (relDepPlace rho)}, with relDepPlace rho at height 0, global direction and axis distance |1...
+  model-nonvacuity (approved; no hand note): The axioms have a model, with nonempty windows, a reading, and each of the three reports
+  never-raises-instances (unapproved; no hand note): Instances of week-facts §7 (#31 T3) for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep); none is selected...
+  normalization (approved; no hand note): `n 0 = 0 ∧ StrictMono n ∧ ∀ x, −1 ≤ n x ≤ 1`, for every admissible `n`
+  reach-in-sweep (unapproved; no hand note): The straight-down cone lies inside the slid cone. W-040 (Will, 2026-10-27, "The four") keeps four drawings in play, the tent (shadowOf), the sector (Sec), th...
+  reference-geometry (approved; no hand note): `space a = space b → a = b`
+  rel-departure (unapproved; hand note: tc_note): For an expression (a Place) at height h < 1 with departure d >= 0 in any direction, its interior share equals F (d / (1 - h)), the canonical height-0 share a...
+  rel-departure-recovery (unapproved; hand note: tc_note): F is strictly increasing on rho >= 0, so equal single-expression interior shares imply equal relative departures d / (1 - h), and at equal heights equal depa...
+  state-law-domain (approved; no hand note): The domain is well-formed windows only; an incompatible window gets no verdict and is flagged as contradictory data
+  state-law-reading (approved; no hand note): For well-formed W, exactly one of reading / absent / inoperative / unsigned holds, and it matches S42's wording clause by clause
+  state-space-expressions (approved; no hand note): `cone ⊆ stateSpace σ`
+  wedges (unapproved; no hand note): Where a cell's drawn region can reach outside the cone, for the three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (swee...
+  week-facts (unapproved; no hand note): Candidate-rule facts about three candidate drawings, the tent (shadowOf), the sector (Sec) and the Minkowski sweep (sweep); none is selected and nothing is a...
+  C-001 (approved; no hand note): H1 (hypothesis): the gap is never zero. This is the formal never-zero form of "the surface is an asymptotic limit". It is not asserted, and it does not encod...
+  C-002 (unapproved; no hand note): Extension E1. See the source. Waits on Q1 (TC-001).
+  C-003 (unapproved; no hand note): Extension E2. See the source.
+  C-004 (unapproved; no hand note): Extension E3. See the source.
+  C-005 (unapproved; no hand note): Extension E4. See the source.
+  C-006 (unapproved; no hand note): Extension E5. See the source.
+  C-007 (unapproved; no hand note): Extension E6. See the source.
+  C-008 (approved; no hand note): E7a, E7c and E7d follow from the rulings and go into the approved Lean project in a separate file marked consequences. E7b and E7e stay open until Lean prove...
+  C-009 (unapproved; no hand note): Extension E8. See the source. Waits on Q3 (TC-003).
+  C-010 (unapproved; no hand note): Stigmergy, retained as an open conjecture. See the source.
+  C-011 (unapproved; no hand note): Strong unproved implications. See the source.
+  C-012 (unapproved; no hand note): Open scope question: is the condition required for every application? See the source.
+  C-013 (unapproved; no hand note): Open: CURRENT-POSITION section 2a selects no interpretation of the interior. Will's working remarks are in the source.
+  C-014 (unapproved; no hand note): See the source: `oversight/research/obelisk/CONJECTURE.md`.
+  C-015 (unapproved; no hand note): See the source: `oversight/research/obelisk/MODEL.md#M22-M30`.
+  C-016 (unapproved; no hand note): See the source: `oversight/research/obelisk/sources/six-lanes-20260924/{ANCHORS.md,DISPOSITION.md}`.
+  C-017 (unapproved; no hand note): See the source: `~/.hermes/cleanup-receipts/a3-20261014/exports/obelisk-reconciliation-20261013T203747Z.zip.tar.zst member `obelisk-reconciliation-20261013T2...
+  C-018 (unapproved; no hand note): See the source: `~/.hermes/cleanup-receipts/a3-20261014/exports/obelisk-reconciliation-handoff-20261013T201000Z.zip.tar.zst member `obelisk-reconciliation-ha...
+  C-019 (unapproved; no hand note): See the source: `oversight/research/obelisk/research-20261012/deep-pass/ (landed by this change from archive member `obelisk-reconciliation-handoff-20261013T...
+  C-020 (unapproved; no hand note): See the source: `oversight/research/obelisk/research-20261012/deep-pass-2/ (landed by this change from archive member `obelisk-reconciliation-handoff-2026101...
+  C-021 (unapproved; no hand note): See the source: `~/.hermes/cleanup-receipts/a3-20261014/exports/obelisk-reconciliation-handoff-20261013T201000Z.zip.tar.zst member `obelisk-reconciliation-ha...
+  C-022 (unapproved; no hand note): See the source: `oversight/research/obelisk/sources/kant-20261012/dialogue/VISIBLE-TURNS.jsonl, row 143548 (hermes:20261012_211927_0b43bc/m143548)`.
+  C-023 (unapproved; no hand note): See the source: `oversight/research/obelisk/sources/kant-20261012/dialogue/VISIBLE-TURNS.jsonl, row 145366 (hermes:20261012_211927_0b43bc/m145366)`.
+  C-024 (unapproved; no hand note): See the source: `oversight/research/obelisk/sources/kant-20261012/dialogue/VISIBLE-TURNS.jsonl, row 145383 (hermes:20261012_211927_0b43bc/m145383)`.
+  C-025 (unapproved; no hand note): See the source: `oversight/ideate/2026-09-08-canon-objects-as-theory-of-the-author.md`.
+  C-026 (unapproved; no hand note): See the source: `oversight/ideate/2026-09-18-obeliscal-semantics-names-and-continuity.md`.
+  C-027 (unapproved; no hand note): See the source: `oversight/ideate/2026-09-18-obeliscal-semantics.md`.
+  C-028 (unapproved; no hand note): See the source: `oversight/ideate/2026-09-23-scaffolding-shape.md`.
+  C-029 (unapproved; no hand note): See the source: `oversight/ideate/2026-09-24-computational-models-and-the-3d-map.md`.
+  C-030 (unapproved; no hand note): See the source: `oversight/ideate/2026-09-30-surface-generation-and-placement.md`.
+  C-031 (unapproved; no hand note): See the source: `oversight/ideate/2026-10-02-relational-geometry.md`.
+  C-032 (unapproved; no hand note): See the source: `oversight/research/final-pass-20261015/ledger.json (carried-theory-topics)`.
+  C-033 (unapproved; no hand note): See the source: `oversight/research/institutional-layer/institutional-voice.md`.
+  C-034 (unapproved; no hand note): See the source: `oversight/research/ex-ante-ontology/retrieval-frontmatter.md`.
+  C-035 (unapproved; no hand note): Conjecture. Let the governing dynamics be a Markov kernel K on states (TC-016 option A: the state is what the next moment depends on), and let config read th...
+  C-036 (unapproved; no hand note): 1. (Definition, from the carriers.) With no new disturbance, the configuration is whatever expressions persist, and the envelope is drawn from them; nothing ...
+  C-037 (unapproved; no hand note): 1. (Definition, application form.) A cell's steady state is a loop: its expression's departure on its fixed ray runs d(t) = d̄ + a·cos φ(t) with phase φ. Thi...
+  C-038 (unapproved; no hand note): 1. (Definition, application form.) The departure field d(θ, h, t) over the cone is a field on a surface in time. It has a spectral description: Fourier modes...
+  C-039 (unapproved; no hand note): 1. (Definition, application form.) For a declared scale σ, the pragmatic surface is the Gaussian time-average of the envelope, R̄_σ(θ, h, t) = (G_σ ∗ R)(θ, h...
+  C-040 (unapproved; no hand note): Places outside the cone hold amounts u_x ≥ 0. The surface is cut into patches; beneath each patch s the inside holds a store σ_s ≥ 0. At every moment:
+  C-041 (unapproved; no hand note): Coordinates in the half-plane of a place's direction: r its distance from the axis, h its height; the surface is r = 1 − h; departure is d = r + h − 1.
+  C-042 (unapproved; no hand note): For a place at departure d, with shares pD and pX sent on the down and across headings:
+  C-043 (unapproved; no hand note): **The cast's two arms are the directions a wave travels along.**
+  C-044 (unapproved; no hand note): Write e for what the places send, T for the round trip (out to the surface, sent back, received), f for anything the inside itself sends out, and g for how a...
+  C-045 (unapproved; no hand note): **Hardening with loss.**
+  C-046 (unapproved; no hand note): 1. **Fixed places cannot be the old moving cells relabelled.** A finite set of places is carried into itself by a step that multiplies every place's departur...
+  C-047 (unapproved; no hand note): 1. **The field is felt everywhere outside.** With a positive kernel and non-negative weights not all zero, the reading is strictly positive at every outside ...
+  C-048 (unapproved; no hand note): 1. **The total is conserved**, for any turning chances, and amounts stay non-negative when the chances lie between 0 and 1. (`total_walk`, `walk_nonneg`) 2. ...
+  C-049 (unapproved; no hand note): **The example, exactly.** With ρ the patch's hardness and e what the place sends:
+  C-050 (unapproved; no hand note): Write the net current from place i to place j at a state v as what passes from i to j minus what passes back.
+  C-051 (unapproved; no hand note): **The loop (sharpens C-044).**
+  C-052 (unapproved; no hand note): 1. **Resting states of the whole are the fixed points of one map on sendings.** A state of the whole, sendings and stores together, is at rest exactly when e...
+  C-053 (unapproved; no hand note): Say the walk has **no memory** when aR(x) + aL(x) = 1 at every place: an amount leaves to the right with chance aL(x) and to the left with chance aR(x), whic...
+  C-054 (unapproved; no hand note): **In one half-plane, arrival per unit of ρ.**
+  C-055 (unapproved; no hand note): **The loop (sharpens C-044, C-051).**
+  C-056 (unapproved; no hand note): One step of size h moves each place's sending toward its answer by h times its rate times the gap, and each store by h times its law's rate. A run is the seq...
+  C-057 (unapproved; no hand note): Name a point of the surface by its distance ρ from the axis (0 at A, 1 at the rim). Write m(ρ) = p²·ρ + (1 − p)²·(1 − ρ).
+  C-058 (unapproved; no hand note): 1. **The cone as a joined system.** With the cast's own tables, the system's return and its map on sendings agree, when every patch sends back the same share...
+  C-059 (unapproved; no hand note): 1. **The round trip round the axis, in closed form.** On the lattice, the round trip seen from the surface is again a part returned to the same band plus a p...
+  C-060 (unapproved; no hand note): A solution is a state of the whole (every place's sending, every store) as a function of time t ≥ 0 whose rate at every time is the law's: each place moves t...
+  C-061 (unapproved; no hand note): Write κ' for the store's uptake constant times the scale, and λ for its loss rate; γ is the gain of the answer γb/(1 + b).
+  C-062 (unapproved; no hand note): "Lit state" means a state of the loop that is not silence and nowhere negative. "The switch" is gain times share sent back times the largest value of the rou...
+  C-063 (unapproved; no hand note): A solution is as in C-060: a state of the whole as a function of time whose rate at every time t ≥ 0 is the law's.
+  C-064 (unapproved; no hand note): "Weighted" means weighted by the places' own weights (area in a flat slice, volume round the axis). The remainder of a lit state is the state minus its weigh...
+  C-065 (unapproved; no hand note): A start "ends at" a state when the solution from it converges to that state; by C-063 there is exactly one solution from each start in the box.
+  C-066 (unapproved; no hand note): 1. **The cone meets the hypotheses, so every start has exactly one run.** The flat-slice cone with stores, at any split, and the cone round the axis under ei...
+  C-067 (unapproved; no hand note): The arrival at a cell is what reaches it, per unit of surface, when every place sends one unit. The largest value is that of the round trip seen from the sur...
+  C-068 (unapproved; no hand note): A place is the pair of cells its two arms land on. Its patch number at cell k is what the patch at k sends back, in the units in which it reaches a place.
+  C-069 (unapproved; no hand note): The down reading of a pattern at a cell is its total over the places whose down cell that is; the across reading, over the places whose across cell that is. ...
+  C-070 (unapproved; no hand note): The feed of a cell is everything that reaches it when every place sends one unit, each place weighted by its weight. "Shared out" means a patch's reply reach...
+  C-071 (unapproved; no hand note): A table is conserving when each of its columns adds to one. A tick is a conserving table applied along the rows together with another applied along the colum...
+  C-072 (unapproved; no hand note): The surface place of cell k is the place whose down cell and across cell are both k. A wall square is a unit square with a corner at a surface place; there i...
+  C-073 (unapproved; no hand note): A round takes a pattern e to the pattern whose value at a place is the answer to c × (the total of e over the places sharing its down cell) × (the total of e...
+  C-074 (unapproved; no hand note): For a cut i, write P(i) for the amount a pattern has on the places with down cell at or beyond i and across cell at or before i, and Q(i) for its amount on t...
+  C-075 (unapproved; no hand note): 1. **Sliding a spread that is not zero loses nothing.** For a profile on finitely many offsets: the map taking weights on positions to the arrivals, each pos...
+  C-076 (unapproved; no hand note): A rest at arrival rate I is a level at which the store neither grows nor shrinks. The rate taken in at a level is the arrival rate times the share not sent b...
+  C-077 (unapproved; no hand note): **The rate (B1).** The share sent back is r(s, I), a function of the store s and the arrival rate I.
+  C-078 (unapproved; no hand note): The family patch and answer of C-068, at an even split in a flat slice on n cells. Patch numbers are written as a profile over the cells; the surface map is ...
+  C-079 (unapproved; no hand note): On a finite set of places with positive weights a and cells k, a medium K (non-negative), the feed of cell k is Σ_x a x · K x k. A reply R k sent back by cel...
+  C-080 (unapproved; no hand note): The trunk is C-052's whole system on C-059's lattice of n bands with an even split, stores counting per unit of surface and the reply shared out (`trunkWith`...
+  C-081 (unapproved; no hand note): 1. **Gibbs and data processing.** For non-negative p and q with q positive wherever p is, the relative entropy of p from q is at least Σp − Σq, so at least z...
+  C-082 (unapproved; no hand note): 1. **The block inequality.** For reals a, b, c: (a + c)² − ((a − c)² + (2b)²) = 4(ac − b²); so ac ≥ b² gives (a − c)² + (2b)² ≤ (a + c)², with equality exact...
+  C-083 (unapproved; no hand note): 1. **The swap on the radius-depth square.** On [0, 1]² the swap is its own inverse and fixes exactly the diagonal r = D; it carries the outside part D ≤ r on...
+  C-084 (unapproved; no hand note): 1. **Rate-form data processing.** For any rates k and positive p and q, with r = p/q, Σᵢ (G p)ᵢ log rᵢ − Σᵢ pᵢ (G q)ᵢ / qᵢ is an exact sum over links of k(j,...
+  C-085 (unapproved; no hand note): **Part (a): the conditions in one metric** (one slice; k > 0, c > 0). 1. **Self-duality, under the pairing from the apex.** The dual of the slope-k cone unde...
+  C-086 (unapproved; no hand note): Bands k = 0..n−1, cut points c = 0..n; place (i, j) is the arrow a → b with a = j, b = i + 1. Flat arrival S_k(e) = Σ_{a ≤ k < b} e(a → b); divergence div_c(...
+  C-087 (unapproved; no hand note): Notation as in C-086; dn_k(e), ac_k(e) the down and across readings of C-069; sq_w the unit squares.
+  C-088 (unapproved; no hand note): 1. **No mixing back by the round trip alone.** For any step e_{t+1} = Φ(K e_t): if K h = 0, the runs from e_0 and e_0 + h agree from t = 1 on; the resting st...
+  C-089 (unapproved; no hand note): c_k = feed_k/area_k is how thickly a level sending is counted per unit of surface on band k.
+  C-090 (unapproved; no hand note): 1. **Closure at equal paces.** If τ_x = τ for every place, then for any gain path and drive path dA/dt = τ(γ(t) Kᵀ(a∘φ(b(A, σ))) − A) and dσ/dt = κ(1 − clamp...
+  C-091 (unapproved; no hand note): 1. **The share (classical; checked).** R = sinh²(πL(k_in − k_out)/2) / sinh²(πL(k_in + k_out)/2), and T = 1 − R. The source proves that a reviewer's Gamma-fu...
+  C-092 (unapproved; no hand note): 1. **One rest (proved).** If R is non-decreasing, there is exactly one rest E*, every run tends to it monotonically, E* is strictly increasing in I, every ru...
+  C-093 (unapproved; no hand note): 1. **Winding empties the axis.** If ψ = f(r, z)e^(imφ) is continuous and single-valued with m ≠ 0, then f(0, z) = 0 for every z. If ψ is C^k near the axis: k...
+  C-094 (unapproved; no hand note): Six numerical findings about this one scratch model, none proved: building the inside so that the share sent back rises (sharpening) settles to one resting s...
+  C-095 (unapproved; no hand note): 
+Retired in the register, present again in the carriers (0):
+In the rebuild, not in the register (0):
+Duplicate ids in the register (0): none
+Refused (tracker #68): 0 carrier lines and 0 claim-map rows; no row is minted for them:
+Amended lines (tracker #211): 0; each row keeps its recorded words and the amendment is not registered:
+Listed pointer rows missing or no longer pointer-shaped (0): none
+
+Fingerprint (sha256 of statement, status, approval key and quote; '-' = no such row):
+  gone C-001 df0ddb2b743c64f35b8a10558aacf4ad0ef77ca03ec85db03782062df538fe97 -
+  gone C-002 d9b0e10f5fe615bdafacee45797c7d5919bb1c69f53cd2d3903a58fc7bac7c79 -
+  gone C-003 1829d878b42efa2ab961a8d00a9b5f193c94b0c1ed14eb321e6f11b17a3487f5 -
+  gone C-004 3727612c8acf91fe2c102c2387958e1df1ad3baaa4c5e5fd386980e4b82dc3a1 -
+  gone C-005 d0c25f55c5539a963be5b54d78fd9a9517155a44b7cb0a501cc3b53ee7cba1ad -
+  gone C-006 587d62c85632e22572f36a3f6f68c320b319dcf59a9d9d1e54e8335228ec32c7 -
+  gone C-007 95e076170dd5ec20052c4902d2bdef54ab3e4a78d13db628759bfd273d5c0827 -
+  gone C-008 9916480074d25d0e73844fb5eabba18a27a0cd46d638b2f578aef1260e29165d -
+  gone C-009 482d94cf90ed360b851192e430ed33590f86df0d76956256a4572a38cdf5657e -
+  gone C-010 70b50996d46ee930c301ba2893181acd03bee8e4e42c560183c3f4fadfac5b43 -
+  gone C-011 c46217f5a6814c2678ada4afa3b742eb1af2d27b18002e164eaafd8cbbfafd1c -
+  gone C-012 955217e604bc4ef85319d2a8802d398cc58f98862a224d0700bf44fee4af8df1 -
+  gone C-013 fdf30e8b68205abc4e3ce82b41df36fe5202e2ba052de14c976dcb89bf2be8b0 -
+  gone C-014 9f8958dcf01da642875b768c87de8b21f8e5b25ca588715d8d068a8b4e3fe501 -
+  gone C-015 1c02c6dcfef12c13dac598397f8a60d199cab037aeb1a5b332f7c01a766ba8de -
+  gone C-016 f5b44e69a9c59cbf6b22a772494ec2a889424434e02c3b3647d2abf25dde6e01 -
+  gone C-017 b7a7d75612b5bffd6e6b9860db8f4fd10df844c0ec094743ff71ce4231cc363d -
+  gone C-018 c2353359cfa7040beedb577e0bd26703f061a87ea92d856b63ef4783a73642fa -
+  gone C-019 77895f5e2ba4e45a7b7e3b0e5fcaf81cc2c07849dab08e0b05b587ea1c7fca8c -
+  gone C-020 cafa6098bdc19a36aac7dd3a2efed66667a3aa59c002b37b449e4473a705cc01 -
+  gone C-021 84a42253f6e0ef6d4a9a480a6b34a2a1be2cde3d32a871756a3c77004fbd5e87 -
+  gone C-022 40875fb8330787e93c68b0e18768f09f76d65e4c1905e4a475fb842f377b89c6 -
+  gone C-023 56d19cb747326b1ffa8e074f0b5a323ab0337e72adc83371bce171f0d529b80e -
+  gone C-024 2294f64b6b95f7b243ac43bb85ffbf65c51685d358e73e9276067c7ba3c9d58a -
+  gone C-025 378758a0cad6c7340c323705d2ab405be3cf5dc433ef9b48bf080ac0291846bf -
+  gone C-026 b2f93de9c3d030feaba35f23ac0b26456478d05908056fa7aec3362e87ce79fd -
+  gone C-027 55041b922cf21b02568231d4ec4a3ca6b50285205249759aedf4ba832689c610 -
+  gone C-028 f18fe7b7fbdac5125779a14499257ccbee611818b71acfd5b3e9b8d1636b4d93 -
+  gone C-029 eb1a47ee4abd0ab5d1da2be6eb989ec7fb7cd9a71912f6df1c1d0b195a8c4c42 -
+  gone C-030 744a77f29c91f28c74cedfb7165b4e8cb78305516240cf475c7b992728eec22d -
+  gone C-031 4db157150f605fe221a6d19728c8a5ba03bfad3fe7eef38c7773faa8cec73ac4 -
+  gone C-032 004b93b0604cf7513a49480ca402b4de9bd6ee9c5b1068b7401c9a3b247514fe -
+  gone C-033 8af3d8a512fc95617a4bc792524d5d9acb096dfefd9cee2e2037f23d8c05adcc -
+  gone C-034 48d23780a81e3d0edb8ca7d8370f4c99b040674051b65cc549ff8a91b819c8bc -
+  gone C-035 e5227f9f12f092a332844f52e0fe5fb1f2df4ea4de7e84f1234c1de4e7309011 -
+  gone C-036 b1cb21c6c42ecbb5fa49a4ddfb8e341e84cea5a6c671d911b26bb94d8f9fd5b6 -
+  gone C-037 4415d3f4a858f7f051dec656f98c818b37163061bdd32f252252be6555368119 -
+  gone C-038 91c6fd14f93ccd1e8dcbd7601cc7aebcf025cb755b0a34af60e1d8f021844cf0 -
+  gone C-039 27afd9a9eb690faf91f1ed1c4cd573765159e508391b700c87ebc19f72348b74 -
+  gone C-040 0f1f7050e52695ac6f7f9bd59afe3a16e662a4b6beafdb6353da9bd12199af8a -
+  gone C-041 a8204b6d3c70f951bde541b758118a4093735b42a8407f6a1a6330c528ddbc30 -
+  gone C-042 e6ed2de73816a4ae371fc86b5a0231f0cc43059e0158a723f3d5054a9d76e625 -
+  gone C-043 fc5c59d37c3329a9feea50a10dc035fca8a24c6ddb50f853a3967b7af9210563 -
+  gone C-044 a9cc964b23970e61a45832a74792832f3b318328ef2929d0b442fef14d3bb4e2 -
+  gone C-045 4e57571dc5c2034fad193ef5d5daa9977e04ac88cb08a0aef4e49c38815471ba -
+  gone C-046 dc3295d72956153550e42a7fc1a56fa4864f4642dbb9744a9eb358ade61b8f1a -
+  gone C-047 c5bceba3e35db5341cf54d3970a4ec262251f8119870642b0f31f2727aa7eb67 -
+  gone C-048 2a6fe639133225abe9bd3ac83e91c3e5ba28beb9a6ce7ddabdccaccf25a974e9 -
+  gone C-049 3b01ac44daab9b5ed0a39a1f137a8cb5dbf16fe69545b873ffd4a468a5335e2d -
+  gone C-050 d250a3f23b51af40555fca91a88e7361ce7eb5fcfb734349a8b1ea9f7d25478d -
+  gone C-051 1ae6a4960d23b5ca3ca536d71ee1aa45b41e6e6c9a289bf530a91673fc3cb8ec -
+  gone C-052 67b38c1228d59c86012de90a30f1705e73591550a4725897666befbf5cbd1ab8 -
+  gone C-053 10eab0febae565dc9d0b11898b027c7ec385c3b947fff68e12e90a649f1a4fb3 -
+  gone C-054 c6dab066b79856c16a89aaa86f3aae2afda1ef24ba2b45a4a3beed94c9c7f56f -
+  gone C-055 0520bcd7345a6ca9f256b663da9d925b163393973d10fb4e1176f82f87dc48d8 -
+  gone C-056 d3bc60c83fbddadd986a11693e95320884b1618927ccd154fd5faa69fb8636fc -
+  gone C-057 d44d8ec14247a4993a79db3e7eacd3418576ad400831edf0bab88352392a9907 -
+  gone C-058 1fa24e65fc511b346ff1ce84821cb751e78712c627bf56fc4f8396939fa38443 -
+  gone C-059 59bd4b17e0d8e7f05e29abe77c9a60fe1ff3fe43143b6fd224b637107d7111da -
+  gone C-060 3e2e0c7337af87f382c8ea1b7f4b69fc49379874c89fb8d58fbb78a79e9fdd23 -
+  gone C-061 e81f7cd34f2ae648586117606acc30e8f47b5e38037c1c46f2d9b2b575efe991 -
+  gone C-062 93b8d83b20be15daf1862aef1b43004a5aca46b84067df6ce81d99ee434a7cc9 -
+  gone C-063 14e4ac7700bbffc2fa1f3ebc2f51acb0e44b837098ccb729ce7481e4d6f5acfd -
+  gone C-064 e75bbf0268650b48b8a7dc1bf19b3ff59aa5f74b94def912c02007f055f30892 -
+  gone C-065 adb4fd11413f93b72f6abac548173be9e43c833a22abcb8b2404ef3797bb8d4f -
+  gone C-066 2efdeec00644e5cf567bc955e87f35dc6e47f7b75fc78be2f78943f2931983ca -
+  gone C-067 f3e5deb96fb8c0d474c9534501bb352408d0a708463b3fe307134efed2f5f0e0 -
+  gone C-068 39509a291d1c2b9871751dbf65cb7760749f74d9e03c4002c91cf4159d2739e4 -
+  gone C-069 9fd1f85b2e6a4e707500fbc1270da4b79fb4613ee1eec4114fb06df140bcd9b5 -
+  gone C-070 a91fa46253c2fe1245de4c63b22b5fcc534a2b792d2257e9231868a6903044e1 -
+  gone C-071 da6d6b725407dc17af37fc34613281f1077cdd80e15b67a6329093a884d44023 -
+  gone C-072 308587dc2985df1198707f46774956689be9de112f8cffb35efa0f7a124d8d1e -
+  gone C-073 48dc543e93464743cca716b269c53d730077a31427a1b5d2f71d01d1ab0a495d -
+  gone C-074 47acc58283ca589a0314be4574b30e09493e8435917f51890c3b38914a2a6858 -
+  gone C-075 faba97a659a06c1f8a57ea4099186835c811500f7cbf990eb2b15f606242109b -
+  gone C-076 e5ec3a1fbdb99d19a98ebf4ed063b08070cf6c2d525bacfaae12b6185af66e19 -
+  gone C-077 e69837f752926c1801a6ed81344a01da9b7b7219a25f7a05c31dba0cb9195a63 -
+  gone C-078 1cd0dfe868fd168ae7a90c01b66073d27601ee2a47f154ef868d7beb99dbd65c -
+  gone C-079 364b4ac19172c5553a07a94a2107b8473ffc1025cdf1eab63e1e181df8748d38 -
+  gone C-080 8c8b3d2553dac76dcbfe64525ac5fabd9c8d8c551cd21970c58f01168fbe08ba -
+  gone C-081 8cbd28da80191d7b65b6571501a0186922d42cfc64e22fb1e702cdbe8936a604 -
+  gone C-082 0515eb40d5384ca4cc739bb54ee901e133170f1e6b196994667865b9263cd787 -
+  gone C-083 775089d0ef860fc61a2a843b8f6c9059aaaac7bbb56d6da607f1beb9809ce2de -
+  gone C-084 b705721f7aede772430377f923de100e210363ec6bf27f9d254c6050bfe1ecae -
+  gone C-085 f0235675cfb5fe91433d47713f1b28075e7e8ffa2a561954ac7e9149966bbdd6 -
+  gone C-086 267ad7106f22f8407e3e86ac2b940b36ee31ee6b6fe83276d56353784dc7f842 -
+  gone C-087 c7560dc1fe069100c7f2cb885bf98e935d42cc7c51b15418e02be5cfcb035634 -
+  gone C-088 37a9aa89fcb6ab1fe1052c6c539e3675765a4143d1b704f46ae86a4214204a32 -
+  gone C-089 a15e0eb7bea7fdd15f557a5c6b8c8999392dd38b4ca79ab7069ea6effa04bf2f -
+  gone C-090 e9119eadd0409d6b1c2c1c42755efbb26893a5c9f150f74f78ddafbac2be86e6 -
+  gone C-091 ca5cfe238dbf7511fb3497f0f931e74c6284984828f7a6311dc2fe17cdb39f08 -
+  gone C-092 f8261805e7d809d2a6a161eb6c07ff7fd701f077d79c3ed34c1f94d94c038ceb -
+  gone C-093 5fc0c0c0a8b838b0bf66144318ea7aceddb6c288aba75636483ecb16db3aff93 -
+  gone C-094 7f2213e1d12bd9b7ffd01053658bc18eb36b64c4c1bb1860bfa1efb6a94dd441 -
+  gone C-095 5fc925a9d636cf30d518af02e8bf90415e8e249cb1809de6d30cb7a397418632 -
+  gone CL-001 f42a79a6f3c71ec2d1e63abbc5e3affa180c30c30908d2a20a0915f3287925c5 -
+  gone CL-002 a297bf8d6f5b88f1a8d1e4494f684c2d0eb27fd89b6732958dba1a8ebbbc9353 -
+  gone CL-003 2ad92a68c2b7ed0c03746553ae9765562dbdc2ed2487a04ce9ab46c88868cc01 -
+  gone CL-004 ef08ccec65e43a157c6400d7d0435a7d5e61eac33a88e6d7dea154285bff4311 -
+  gone CL-005 7c7d9f65c0a07339e6ee1288103d8f495180efbafd555270c1d05e359455cff1 -
+  gone CL-007 0515b3c99d979092668b8a13949d4a1dc9a31ebd38f494bab178491ae72d223a -
+  gone CL-010 a90d9efc61828d06efb97718a363a31a29a76286ba3412463f552e999fa8a896 -
+  gone CL-012 c74f7b83318868ad519c3ce2929f7babba8639cb5f514240b0e344b7c7dfaefd -
+  gone CL-013 4c3c886bd510a458b1c911c16d9d261735b041ad802efdc955374b95d06be9aa -
+  gone CL-014 b0f5d1509dd61b429f0c8f4427842b684b2d44724eccce600967ad661268b3e8 -
+  gone CL-015 fec9ed09f996c865536d6358144726aa51448689816ef7b18e7ea506926fa75e -
+  gone CL-017 1adb019b76ee338ad6eb9f36a3325a548e008c9bfafe68cd578e7aeef70294e1 -
+  gone CL-018 8d60b361ca8908b0cfc27b9d108135e6b632fd7bda508c86187dc12a20e1702c -
+  gone CL-019 db866fbc97f471f925f432cbcc9880f5907d6a5b82934f25544795bb2962e4cf -
+  gone CL-020 aebb6ce600c94a4f869f3425c2bb46bf44926adb02bbef09f09ea7906f7fc74f -
+  gone CL-021 86923d6e297a4010bb4395c0d9e29a4dfa1cb68eefd538b4e4c1c79ee58b5717 -
+  gone CL-023 6704ff47c0120247b35676aa48739fc8b8080cee2a0c6134cfa59956d274f751 -
+  gone CL-025 4ab874a116b3557a7515642f0dd48e7fa7a3bd0da4d10e947f9a68b17b70c409 -
+  gone CL-027 e9195bcc16ea6964c9a2071333ca992a509e30c856abb0c72449b3069e8769c6 -
+  gone CL-028 613477345db83606c7527c63de0ccd788e24418b3439298a2e3ff6bec39ddaa9 -
+  gone CL-038 f18635ad265e7afefcc87396bacba772aa9080f5c841246a5066cd392edfdaad -
+  gone CL-039 151bee10e7223dd3a42ce136d328ced3c0ffde265d92243e83384a75a586a3b8 -
+  gone CL-040 677cada7ca75995ba6abd280f1e78bc670dcd30156175e69cbf6f29fad52027a -
+  gone CL-041 194d14acdf14b75ddb7163ceb5df2c62963679a7bb88ae6c1ec9a9cff1b245c4 -
+  gone CL-042 4b46937f576023780a4315b88f76c6521f23b110f9ed18bfa4370f7be522c7ff -
+  gone CL-043 7487789e99008ea89cee270de20e585f24259912fa5940d663f0098c9dfc0d7a -
+  gone CL-044 6b3d3001cfd2f8a5d77cd0b210eab2f2cb1773b02d79b68c7a8f5a02a6e026f1 -
+  gone CL-045 bed7ed80c24263b47a6d9155ca4eb530a8b667db790554bc40d718252d84b742 -
+  gone CL-046 9fa47244f0dda124637a17f617adc9f8f366ed5b57c223d831197ff96350088d -
+  gone CL-047 86d8cf59f07fe268722ff457a220666086246daca328e4b2e28c4d69c8d27725 -
+  gone CL-048 3e02e410d53276517b0e732cb034e8a9ceba5b6a2ad9fc7805f77f21e15b3a5c -
+  gone CL-049 c24620ef3c6c90a03a97408d84662ba48ed5ccc49a404ce8aaf337cdacbb01e2 -
+  gone CL-050 122ce060bcb7c8237d7947f00abfd794c1b3dc2b4a71224bdaaec666efcc6299 -
+  gone CL-051 34918f6023c8cde9bffb421d3290da81850778200e3bc08844eb53a75f7e0f33 -
+  gone CL-052 24684616620a02a3dfcf596cfc6789461ee739bd0b7370b7e3b560a2ec4eb478 -
+  gone CL-053 ea401ed34c97c87bbae6a5efd6aed47b06c86e43ea3f7093952f287ce82192d5 -
+  gone CL-054 d101faed934beca0e88dc44328fdf351cb34d901e42147e7e32e69b2c5ae8051 -
+  gone CL-055 b0d96d3cb621b48c5645a6d41d1f5669985ed34d34c70bd7c5059e6ae3b63403 -
+  gone CL-056 d632527d5baaa24beabe9a87bf545e0710436d6e3cf76ddf43373709d11a5433 -
+  gone CL-057 c11b3002f0dd48bf204cbd25710d0a8e4ea70c1f9aac7c7faf5adc47f39ec201 -
+  gone CL-058 1c29f04b4abd507ae26871a906547f9796f30826e0c1116bda96a35eff8783b0 -
+  gone CL-059 9729a28d5b490b7d6a059cbe6eb0f61e66eb96c5fbbaf3b68ee4fa7ae1a2a857 -
+  gone CL-060 fba37efb5d02036af71849a21fdaa104611943438c2fffb08346891a1f764639 -
+  gone CL-061 b5a5cb34d252f9b35b35ac573a68ff1c277e51263d0084e2b8bbaf35ae8651fd -
+  gone CL-062 19ac87a5012a48d7c230616be7f3ce2bb368f6d827d41dafa8605bc1bf831cf5 -
+  gone CL-063 d6dbcde36a4988054acdb2d41c2ccb80aaa6521ec76c0cb6314d03783028e7d4 -
+  gone CL-064 8527a640f0b907a17f17e3f98e7d24d3164eb1b821aa3438405db59e7680f311 -
+  gone CL-065 35bf5606ab75ecff453238f8c5137772aeefbb70e6e3686e30aa2c344167ed72 -
+  gone CL-066 60202f2e53613e70f99fd9e71b400fda63887e1aadde264feadf9d4f3ecea58b -
+  gone CL-067 3140a0194dd1a52d9e4d7758b77de6c082a6960ad66cec2cd14a73339d74badc -
+  gone CL-068 65d24b9d9608be47ab59c96b02f3ae83ffb2fa8dd202c01a96d990f66ab0afcf -
+  gone CL-069 506d648be709585fcfb5193c90b8a0045fab03b476573a4fe422b54f3c7f563b -
+  gone CL-070 2e9311416aae7177773525cebad874ac758ee30d67ca19287f729709392b4019 -
+  gone CL-071 0131f484173d9aa43e02ff891ba647be09f6040736f1f1b7404952b540895c59 -
+  gone CL-072 14ec4793dc392245ee269b623ee2547532d1adc6adb28984c09bc1bd4086d27c -
+  gone CL-073 2377aff77cf21bd02cb39ca9a0c9f3f51cae5182cef4daf9c2ad8be3c08f0eb7 -
+  gone CL-074 6fd7115298c12f7aab1bd384bd1d977afe136cf20e3445af0f4af3a6ba55ce8d -
+  gone CL-076 711be1f9e025a3c2be3ccfdca4e0c76e444fae592203128166b3cc5e69395220 -
+  gone CL-077 e3c576aebc4df4d82659a8f29c9978d2e70508390ad0ceca9889691e1d1e2d10 -
+  gone CL-078 54baeaf2adb83ef3c9d71e230a1b796c3daa19637b99774e5c652883ec863edf -
+  gone CL-079 3ab999ee33efa44245eb88d8d772cfc8a7d699d3d66a35675271ac3aa6a8854f -
+  gone CL-080 7c8600a8b0048f6e7d0df58d290c7c09b8c67e3bad36999acd694606a58b99ab -
+  gone CL-081 70e3cf9520ef69427c465f39ed6b979f29ae9295dc855761f5a35d3c752f51f1 -
+  gone CL-082 d00eab372bdbfe28903b5637a3fcb1887c0ff395b51c31f0220041526900d1ac -
+  gone CL-083 15fab929d48535b4f3575300a66d76f77a1013033840543caa4417060d161033 -
+  gone CL-084 9c5b17021610d5bb1af738c6a0aa741f744ffe66a0b4af3a329981bcd7f324db -
+  gone CL-085 d3d42b4d80eebfb473288a2f11952a6abb7b521dc95c3fbb0e79bad67adfd44c -
+  gone CL-087 fa77550a8686f96b23e05af076cc41a23d59ae967d6a86ec09cf4edb4786e12a -
+  gone CL-089 9db5b96dc67d2486c743ae70cedab7eb252156320e8e132bbab36149ae669e16 -
+  gone CL-090 6aadbca3832457f4392345c2fec739f14c83eab3c2c6cfcca664eb1ac885a811 -
+  gone CL-091 1907652d91e630aef1a0cdc7dd8ef1ab8634b064d7c5b927bdf3d1d4e509fc12 -
+  gone CL-092 cb745f6fd75069453e5e310e1f8f2dc93722aaa39580095ad5e5fb0b9c0bab19 -
+  gone CL-093 37ed84cbdbd9db8ddee35d907cdbd370915d1816e3b73656fdfa112642aa8f60 -
+  gone CL-094 a2e4d7ef4081afb44ff946e41cd1ec2a6b3e17163823257fa3d571ab7413c7fa -
+  gone CL-095 e6031da8cccab2653c3080c2999b01249e0e735d8f25f017f02d45a700e3f57a -
+  gone CL-096 241186a665210bad3824ab586269158849e46d15d05949ed723ab606f4973afe -
+  gone CL-097 bf291b012e06555de972023a573d0d5838bdcd1762e40a097dca454535b05f1b -
+  gone CL-098 27c880feb06052adfd967cf0fbe335e09a38d376a8e6bffe8a34929bbfd13086 -
+  gone CL-099 5e5aaec97931a88b9cd36074debfe9118aba6e6bf14b30e181953f34160dbdb7 -
+  gone CL-100 48332dda1549c1b82d8134eeac5af8be1a3dbf9a851129f474f46315b9aff10f -
+  gone CL-102 94e9a252cc841f365b95c810cd33d6815657b71a11c47c67830512e57db4491d -
+  gone CL-103 43e51e6c0465b0c75175a65da74c342e5095518d25b0cfc07d0030d6f5778c95 -
+  gone CL-104 348e73c4833092abd5b8fe14768cb057bc6c52f4a5584c756892a21cba11d150 -
+  gone CL-105 25dbc0209ee89d3e8fc5332e18bca6f008459963188301835204e43064118992 -
+  gone CL-106 4218371e4386945bb6423cfb813606a989568541e39a17566eb43188f6fc29ec -
+  gone CL-107 b0d9cbf3d5b6efeda08e3008cf56cac6f8be3b9c97e0ef878cbf20cfe6a50838 -
+  gone CL-108 dcf8e3a1293301e7ed2023eb2bb451f85d31365650e5854406667dcf1c30ac74 -
+  gone CL-109 9802080356b4801b82d22d5c3f0aa040c59609627b7fb80de9bf6933693e2cf0 -
+  gone CL-110 4eacaf7425aad1e45cf33817adbe9cae7653f04f9d456ac5311f0d91ff6adbae -
+  gone CL-111 cd4bb565c1422ecd7ff8e719f6ec8e7712861768e38477aedd2d206153ea1ffb -
+  gone CL-112 66a58121b6b74cbc2c212bbc793de37f9d60b092bb35e3d115607305a30a801d -
+  gone CL-113 8e6838e87ed2371cafccac1490e00b4167c5f652a7a08e8b2bc0e28be1bff65c -
+  gone CL-114 55cb58429f5abb12ee427438826e488a1b358bb59b6d4ae9749ff9d7a20d5442 -
+  gone CL-115 5d40bcabbe5ccf14153c656f389d3e7bc962c0b3a8f9292d2ae2286a70c75c34 -
+  gone CL-116 888e9d63c610cbf0908b082276a9bc1c09dfe1023a2be56530306686cdfeb128 -
+  gone CL-117 f8b293bd82cb0e0eec6cbbba1dbc16ea7ede19888afcf3da7b8dceb99cfaeb31 -
+  gone CL-118 55635fe4702bf696c4ccbc03f699a4332f17e15fe498bc492589e32997faeabc -
+  gone CL-121 a35af796f8689de276577f9031b805bc84d1a7304cdffe42ee301a00b4f06e42 -
+  gone CL-122 fb5917feb4a224a39a40b15a11898ecf0f6ecdfa7e12216efab5e4700fae6cb8 -
+  gone CL-123 f29431fdcef86b8c117262a19a770569cec0ff0569e32de9a9e47160d3843316 -
+  gone CL-124 3a1413b1e451dfa5ca5bea2892e251825345deb92ae2785778e8fc51bba27098 -
+  gone CL-125 5171cad3f5325ddf5394b8b42c138ca46aced5c16431e06d413dba153469ea0f -
+  gone CL-126 2bd7465f35ca324d79e8cafbd59d3eeee4ca5da5a3068dfc82c34102beae5f78 -
+  gone CL-127 e16acefdd7b35c5c41568926dffcda754611ea3e38b1aa3b64eca15740eb81ca -
+  gone CL-128 15fec691ff4cfec38d31959dd38975b019a84f44eb2968647b949e2466ec496a -
+  gone CL-129 54070935c91029e4612a0a13a6b0d8934e4cd82632b4730e7f628d83175c0672 -
+  gone CL-130 a102a8bc30225a80d0bb2b9409399e80f441b77d2e6cb2782c74479820d24fef -
+  gone CL-131 c10270ac8236dd96bccb7b05ba7c48f889968af4351c39bcd0d2b6c010f98e81 -
+  gone CL-132 622b3c0e9c2fbe2c84ab5ba5d1ed7d40a25664a6f1af94d24c218fcb3ead6e71 -
+  gone CL-133 024321f2e524d618d976f58b46500e090afc0082ea529ffedb9148d54a63f32c -
+  gone CL-134 bb2f0ac05ac9249d84c5a41089f133c021b24a07a8b170a5e0dc899709a94ea9 -
+  gone CL-135 b1ca680e4d338a1fea8294ae27ac080a8a7e44b35cbc026b76af08ce586c3efe -
+  gone CL-136 897ff505ff4137c54a44baeaf9be722a364140e9907188bae1b764038362ae0f -
+  gone CL-137 64070faa7e353c793c89750c958201ea18e4f6935efe46db17f37ad4f8c6bfc3 -
+  gone CL-138 93706734a81c20f53629328a21a80de27660b3b95177d97bac82707e239d5028 -
+  gone CL-139 83752b4540afd89174404bdf8556fa3ca5b4a421fddf8c66ecfc81a7ae0c56ca -
+  gone CL-140 d8ac0718cc2b7ec7edb6a72234a2f4961c1bafcf5de02558380bb22cc586c9a0 -
+  gone CL-141 39f1eda767cb249b14866284065a0159ebd6bc195c9d77858ce79ca5717aad64 -
+  gone CL-142 3086bba99c6ffafffb0bec53edef27582974b52d4651b724d1ffaf347c996ceb -
+  gone CL-143 e0444a558d9e7c221e806a4a95a5129781682efdb80f3a647695d37a43a85cc1 -
+  gone CL-144 e551821a1e0de55209f116561a646971964682346fa1dda94b1376905ed48e57 -
+  gone CL-145 c76d38d1a0e6e6e40ac707ba80fe036f30ff87be2327ef6fbdf4fd267dbcca38 -
+  gone CL-146 6c07fc0714cf82c6aa785bc40bd5313259fea6c81651127798db19d9ec776f14 -
+  gone CL-147 5d436763c8d697908da9c127996f69741a59f6597efe48e725b760d332bb9183 -
+  gone CL-148 63ea7bdf79287e56b78c5665aa091dbc3fb28ad9543a17cb3640dadd2eb48bf7 -
+  gone CL-149 15132fb4f74017fa52e21446fd32d44caa479d4fe73f0bfc476afbce4810c78b -
+  gone CL-150 5ef15a144621b9980c2787130851846215d95c68a6a50e24e27b968161039b2c -
+  gone CL-151 1ccad1bf6b1d1e12bfc9b9303480a1f5f6124609f7ed742dfb36c14645aa350f -
+  gone CL-152 bf9e6fee7afff3233a877b7c4fba16224ef0de7f6a69f40cd80fa648caa43c90 -
+  gone CL-153 9fd9ed32fb88ccff2d8b9dbe8bc1e3fc903fd93558a7f726b47abdacefad1680 -
+  gone CL-154 83b7770dc5a889ea754ce2e64f2561d3ca53ac57ff6bbcfa703046475fa1c8ed -
+  gone CL-155 ce3822def30e163baf30676c1aef0efc047c8a4e0b986be704bae94083547f56 -
+  gone CL-156 9dbb95dee17d86f85b8b8a8138a84cffabb823e949c46f87422af0bb1dc4abb3 -
+  gone CL-157 11e20cdcd29a7e6140d95b812c9bf7834d116ef7a7baedaceea60d9c6906f363 -
+  gone CL-158 4b4f1715ddd97dea4c5fd67fd1c085606756a314e347d25d7e98b5a8bf1d4e89 -
+  gone CL-159 447248cfba8fbf06e4a2944adbf3351ae9d9ff47c1a05f3de2b4281560e5eb95 -
+  gone CL-160 d624d72fdf7aa96cfc5ac0af62ef62087c8b15bfa8f06ac08845b00db5b36ae3 -
+  gone CL-161 a38ad8bad4593f276dda5a7c98a32be6ec02c8bdef8e2c4a2cacd0e1c39132cb -
+  gone CL-162 3e931000cca2314e87bbd636553e314eaf64d4a3f88f1b553c4c2936d1112e7c -
+  gone CL-163 a011379da796856537fc9c9e1df250fbe5460ba7f7b778998890f26507f9fa2b -
+  gone CL-164 e6d7b5c54c25807fbd70f2ec998b2eaa9856bb8de4ae293224634bf2388560c5 -
+  gone CL-165 ad75d9aff71007837cad5c28240221e24f3cc36673c8a282123fad1517ef0d83 -
+  gone CL-174 3db3f7d03b10a8c5832feda7c146ebc71583742d4e7308c99139823af88808c5 -
+  gone CL-175 6d570a78c9f2a7eadca5b762d5f1cdaec3508cd19a6b3205044a8b0dab455b8d -
+  gone CL-177 ebeb99ae1e445536a0b64358657154b4f3c0015cf519a793c2076adb0a1f2275 -
+  gone CL-178 ee2dbe9d66ecee21e2086dfd95260d497a01cb427077e3aaa800fbb5b719748c -
+  gone CL-179 f751c0f1ababbb526fdccc5863d0383a3533a865211ee0af9db9dc03270496f5 -
+  gone CL-180 603d06273707eca796b5996f3f9430b77a89b040220398fa8e10b9dd6f4bf4fd -
+  gone CL-182 6d3f949916ff1b70a7e5fd13d0c1911c8fccccb15fdcccc756db04e4883281e1 -
+  gone CL-183 d83f747d060ea32f624e0a5875576b216d069e81293a143b38fc23eed2f47320 -
+  gone CL-185 4eca48f40f04523c5a54c697fc23ae43d9cdf8eb0da3c19b2ac71f1c9f66b507 -
+  gone CL-186 410b3514cb7a1a361062531096a002b3aaec92cd214c8d62a8e0700f1ff9c633 -
+  gone CL-187 1668c865d8aa8fd41391785c086aa74da922eb69cb4817e4511efaf24ab0e8df -
+  gone CL-188 81d5562835d6fc90651531719f1a80110a812bf921f6ab3f53a21c3e031b7ab9 -
+  gone CL-189 73e08a6cc5a88f1dbb4a6385d46ff42963f08da96af6ff4e10aa5bf6f3f5cc39 -
+  gone CL-191 bb1339e019fc0f69ff14af4f87232fa834ea9f0d9d2864404a5e3694cdaf8c5a -
+  gone CL-192 f8447004a8a5373552d7b81f91f808800c70f7b036e2a84fdc7b67db8fec923c -
+  gone CL-193 aa786fe9edafd23fdbfeaa4c548b6345e195de19b2eb32f69b8e804d1b41669d -
+  gone CL-195 522e9376e3b1d0c12f5a15f0abd6ea0dc96908f66476f6251604949ae2adcc08 -
+  gone CL-197 80cfc3a4039012d5adbf4091e97ce5f6ee2a7da8c75572761748d2d043f1ad1c -
+  gone CL-198 6509f47a7202072509eab3ed84ade28b2cb93d94b6ffddd163c9ba2ba6423e58 -
+  gone CL-203 d13e8c0316bf8e7fe5b98ac8cdf06ab3922497ee77d9660b00791b5ce3ef2542 -
+  gone CL-205 772e6cf3c1d61257b98f45dd1161c4532c9348e8f42b23ce74fd88479fabdc86 -
+  gone CL-209 46f5b7683e4a8a1117cab11baeb1df342e8944666d65f5d82c57e4f6c42f5eee -
+  gone CL-210 901f422d11be21c5bd8aabb2cc90c084bb30a5fbbad326fdf970b9f9141c2886 -
+  gone CL-211 512618b21a4221c4b004fd92563c9db598b11d06232b5c924e5149d868119b1f -
+  gone CL-212 2204addef2f044df09618866d2e75599e09d7f0b1393b011f53185ecd8ca46e0 -
+  gone CL-213 8706f7806f34b3a4f75c0673113d51592cc53b326f44c40759f01aa585806f14 -
+  gone CL-214 e48e6a3578cadedcecc385bc8085dc6d73ff9083e4ee086a8af333aaa84736c5 -
+  gone CL-216 cd929b5f8e532c737304cee4e51d586631d5a3ae5499253e5bc6db090287f352 -
+  gone CL-217 d071bd45e2f731971c057f15647c1c475c00ab2786599f1ed1d5061828622cce -
+  gone CL-218 3f18f06e012df797cf4f7ca869a5009fc5d732ce175ddebbfc44c8320d8b86ab -
+  gone CL-219 463abc2749c357c96d92b040257d1a88f5e8829b017c6beaa744d264fc21af74 -
+  gone CL-220 24564db95574c9b1752ed0d0465ae024ce2de21054eceb3711f9fdba69acd03d -
+build stopped: RULES.md heading not found: E. The interior
+INCOMPLETE: the rebuild reported errors; the comparison above may be partial
+  gone CL-221 e92c17bb39b70a018879bf92c97ad26a68ef09a6f5e4b3369b4228db0f25ae7c -
+  gone CL-223 cb48c7e60265c9290c4b12663b10448dd0ef06e08cc437d2431a1dcc6e441990 -
+  gone CL-224 0f82e221b2ba27555b9a4fc10965612a2bac09f23a2f33dcdb3e392d77ce43fd -
+  gone CL-226 921e3b642ec137c1adb4b43a8b2ed63aca7820f4c0987a86f07e4d132ddd7ff3 -
+  gone CL-227 7fa02f8b02e1ca0562792b707a57ba23880bafc9e770561ed646f213a0d0cbb9 -
+  gone CL-229 bc177d0ee60b42b8d3077d16b87c17531cfc48597f37d08a7909a64093dab3ca -
+  gone CL-233 6a4ae9db0a58c8440325c9b7e7c00698e27489a80797e01d975ad27e5108dc80 -
+  gone CL-235 8c7ec5d5e15d46d4c84592a0d7a5293c525096da1c54760fe58d18533752eaf2 -
+  gone CL-236 2559a2748284b3befc03d6da6a95d62d1935b30f132089f876ba189c92f92022 -
+  gone CL-239 2913cdac52c7eb413c75790428b3cb3dbaff1bc14683c83ec0319d03bef8367a -
+  gone CL-241 8b5d715ce1dd3e65297e2af629e27aa9fd748e52a6544d9626df32bfdf73a784 -
+  gone CL-242 f7983d8ffce5984412108a04b4ea592a764925181dd76b1705dba6ce08a35bed -
+  gone CL-243 1418f81f929199b9f7042ed2c4f8a81bd21133790c226e96acadea391fdb8741 -
+  gone CL-244 9a68e9cd368bbb362c51fced35995777ed44c3a16a0da6ac0fd92e94a8fe95e1 -
+  gone CL-245 aa3e529db85b6dfb7a11aced938b6ca641ef66e3cb6c2f093156c51a4ad7227e -
+  gone CL-246 8f91ac63d567cd382a89eab84ef60b6b879036dee929f5b7876bdee75ec36d7e -
+  gone CL-247 9431dc88540a19f45892284fb7823d44807c0ce3c4044916f5a2fecbfd13d772 -
+  gone CL-248 1d53476a9acf12b4fb947e619dcfa28048078b81774796a156b4653a4590454c -
+  gone CL-249 18ccbd80b06421b3ac3cd17378ecb70d70a006bfe47f65733a4787ea26ab4629 -
+  gone CL-250 619a4452b8a6cebf0d81ca760aad88d95cbf4a87ac723208f33c2f2fe14f95b3 -
+  gone CL-251 3b96cfc78ea6bbb01ff041be8a6e4ddbca53de4b6ca8216ae32c70720defbf90 -
+  gone aperture dd04d5e9655a4a781286047ff1f6fbc38df81ca55b46c30ef290478a63e3ddb0 -
+  gone arrangement 1c3953b564c4bed515dedfdf5ddb25e20d16554ba6047e2df7c176778489f6b0 -
+  gone attraction 18cf38621cc86a00f3e7507161a60bab9583078e94bcd714105793ef9a080004 -
+  gone boundary 4bc5c1f88ef8181b759fef48246ba6f6c972f52a8e618c1e6f10b6aed2a2947a -
+  gone cell-admissibility 710c01731f513a52af7e0f8d376b635f6301164f4192eaaa46699892c5618814 -
+  gone cell-rules a8c578c97cf67324f8e227408a9dda6db17480a032c8272af3530ab034b9b225 -
+  gone cells be1df47240215259300d6d862d6fadded31c15d49ded50fc4838e6a2a8439d4a -
+  gone circle-segment f73ed1e544dd54c62c8744412190efd3403af96166b700ec023973f9a94e862c -
+  gone cylinder-candidate dcf8e3a1293301e7ed2023eb2bb451f85d31365650e5854406667dcf1c30ac74 -
+  gone diminishing-returns b585dfd3381ea41122d17bfac1312dfce66bcdf4b99195a9da1903d7b07abc17 -
+  gone finite-sandwich c33e47178e5312ffd9ddb0a00dbe012c26a19d8a2d36e773f312c241b286698e -
+  gone full-cone-versus-bounded-solid f7157bc8d62627f0e2a3cedf71dfb28d700b13ad80093d8c87b598ec9b51e9ed -
+  gone h1 613477345db83606c7527c63de0ccd788e24418b3439298a2e3ff6bec39ddaa9 -
+  gone heredity 5f31442705bd979f4cca4933ca0c53b6d9e1c63ad117e478e1c0b03fb0c4edc4 -
+  gone interior-core 11e20cdcd29a7e6140d95b812c9bf7834d116ef7a7baedaceea60d9c6906f363 -
+  gone lipschitz b5ab787623f7b652c4c26f97f028bc5394e3a35370714a107d6e9b44fb182035 -
+  gone model-nonvacuity 39f1eda767cb249b14866284065a0159ebd6bc195c9d77858ce79ca5717aad64 -
+  gone never-raises-instances fdbfcbfc4a02c3e48a52446f8766d97c8ee2a63a6eb728908899e8fbb40a086e -
+  gone normalization 94e9a252cc841f365b95c810cd33d6815657b71a11c47c67830512e57db4491d -
+  gone reach-in-sweep 546373cb73a69de70b48665d8bfae691b441d8c9f8a6932a8cd2a44e9b60fa43 -
+  gone reference-geometry cb745f6fd75069453e5e310e1f8f2dc93722aaa39580095ad5e5fb0b9c0bab19 -
+  gone rel-departure d45129895d1602634f50ce9068276e8c94047fffcc36d24147fc5ac4c2ff24d1 -
+  gone rel-departure-recovery 53289ff291def91963bb8374a21255a2367b044a16336f53ef6018b9aac2a2fb -
+  gone state-law-domain fb5917feb4a224a39a40b15a11898ecf0f6ecdfa7e12216efab5e4700fae6cb8 -
+  gone state-law-reading 15fec691ff4cfec38d31959dd38975b019a84f44eb2968647b949e2466ec496a -
+  gone state-space-expressions 241186a665210bad3824ab586269158849e46d15d05949ed723ab606f4973afe -
+  gone wedges 436729366d148ee93209c3c17a78f0785d06b1d6521e9399147632cd619af9e9 -
+  gone week-facts 1a984bbde380922a2bf11d5966b4498916b65ddd8f40c28edc6aa205cc371211 -
+committed map sha256: 0cacc09325b2a0941fac02b49fcaf48ce4b8af5ac9b29343f286b19baf490bb1
+rebuild map sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+differences sha256: 9d409b71a1ad45a3796a4b5b919fe1d4046d1268b0b8f8d34d6ad944cd35d740
+amendments sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+
+Refused entries known: theory/CLAIMS-refused.jsonl at the base, the merge-base of HEAD with main (e65d2d19)
+refused entries: 0; known at the base: 0; reworded under a declaration: 0; new: 0 (known set: theory/CLAIMS-refused.jsonl at the base, the merge-base of HEAD with main (e65d2d19))
+refused entries not known at the base: 0
+register sha256 after: 0c9ecbcdd3469d815985d133cdc7a667cd4f261f933bf033ca475776ca941805 (unchanged)
+
+status: fail; exit_code: 2; reason: the register differs from its rebuild in more than refused lines (see log)

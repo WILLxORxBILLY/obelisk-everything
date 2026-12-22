@@ -1,0 +1,8 @@
+$ /Library/Developer/CommandLineTools/usr/bin/python3 .github/scripts/claims_register.py check
+history rules: compared with the base, the merge-base of HEAD with main (98cc235a)
+refused entries: 20; known: theory/CLAIMS-refused.jsonl as commit 55fe112b added it (the base, the merge-base of HEAD with main (98cc235a), has no such file); new: 1
+theory/CLAIMS.jsonl is stale: run `make pins` (python3 .github/scripts/claims_register.py build)
+theory/CLAIMS-refused.jsonl is stale: run `make pins` (python3 .github/scripts/claims_register.py build)
+NEW REFUSED ENTRY: theory/CURRENT-POSITION.md (1. The reference that makes a mapping meaningful): "A second sentence, written after the tag, with no tag of its own." (untagged tail: text after its paragraph's last ruling tag, with no tag of its own). It is not among the refused entries known at theory/CLAIMS-refused.jsonl as commit 55fe112b added it (the base, the merge-base of HEAD with main (98cc235a), has no such file), so it has no register row and no approval bound to it. A person settles it: tag the sentence with the W- key of the approval that governs it, or bind it in cp_span_approvals in theory/claims-bindings.json. `make pins` does not settle it.
+
+exit 1

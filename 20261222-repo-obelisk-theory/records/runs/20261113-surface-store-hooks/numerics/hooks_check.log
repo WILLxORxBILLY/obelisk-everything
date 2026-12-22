@@ -1,0 +1,42 @@
+(a) k = lam = 1, share of arrivals sent back climbs from 0 at store 35 to 1 at store 45
+  beta = 0
+     I=20: store 20.0, arrivals kept 20.0, taken in 20.0
+     I=40: store 36.0, arrivals kept 36.0, taken in 36.0
+     I=65: store 39.0, arrivals kept 39.0, taken in 39.0
+     I=100: store 40.9, arrivals kept 40.9, taken in 40.9
+     I=180: store 42.6, arrivals kept 42.6, taken in 42.6
+     I=450: store 44.0, arrivals kept 44.0, taken in 44.0
+     I=900: store 44.5, arrivals kept 44.5, taken in 44.5
+  beta = 1/10
+     I=20: store 20.0, arrivals kept 20.0, taken in 20.0
+     I=40: store 36.1, arrivals kept 35.7, taken in 36.1
+     I=65: store 39.4, arrivals kept 36.5, taken in 39.4
+     I=100: store 41.5, arrivals kept 35.0, taken in 41.5
+     I=180: store 43.4, arrivals kept 28.3, taken in 43.4
+     I=450: store 45.0, arrivals kept 0.0, taken in 45.0
+     I=900: store 90.0, arrivals kept 0.0, taken in 90.0
+  beta = 1/4
+     I=20: store 20.0, arrivals kept 20.0, taken in 20.0
+     I=40: store 36.2, arrivals kept 35.0, taken in 36.2
+     I=65: store 40.1, arrivals kept 31.8, taken in 40.1
+     I=100: store 42.6, arrivals kept 23.5, taken in 42.6
+     I=180: store 45.0, arrivals kept 0.0, taken in 45.0
+     I=450: store 112.5, arrivals kept 0.0, taken in 112.5
+     I=900: store 225.0, arrivals kept 0.0, taken in 225.0
+  beta = 1/10: every arrival is sent back from I = 450 on; the store there is 45 and doubles when I doubles
+  beta = 1/4: every arrival is sent back from I = 180 on; the store there is 45 and doubles when I doubles
+  beta = 0: arrivals kept at rest never falls over I = 1..2000 (C-076 item 2)
+(b1) kept = min(I, 60 - s/2), k = lam = 1
+     I=20: store 20, kept at rest 20, share sent back 0.000
+     I=30: store 30, kept at rest 30, share sent back 0.000
+     I=40: store 40, kept at rest 40, share sent back 0.000
+     I=41: store 40, kept at rest 40, share sent back 0.024
+     I=65: store 40, kept at rest 40, share sent back 0.385
+     I=100: store 40, kept at rest 40, share sent back 0.600
+     I=180: store 40, kept at rest 40, share sent back 0.778
+     above I = 40 the kept rate at rest is exactly 40 at every rate: a rise of nothing with something taken in, which no share that depends on the store alone gives (C-076 item 1; for never-falling shares, C-076 item 5)
+     at the instant the rate steps from 65 to 180 with the store at 40: share sent back jumps from 0.385 to 0.778; a continuous share r(s) cannot jump, the store being continuous
+(b2) two kinds; the place hardens for both (each kind's share sent back rises with the store)
+     store 10, mix 20 of kind A and 80 of kind B: A sent back 0.15, B sent back 0.60, pooled 0.510
+     store 20, mix 90 of kind A and 10 of kind B: A sent back 0.25, B sent back 0.70, pooled 0.295
+     each kind is sent back MORE at the fuller store, and the pooled share is LOWER: counted without holding the kind fixed, hardening reads as softening

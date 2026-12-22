@@ -1,0 +1,13 @@
+# Provenance of this folder
+
+Agent-recorded 2026-11-12 by the Claude Code session `58aa4fb9` (a worker session Will opened that day; not lead). Tracker #193.
+
+`TRANSCRIPT.md` is a byte copy of the file Will attached to that session on 2026-11-12 at 20:50Z (`0b010346-TRANSCRIPT-20261110-20261112.md`, 247,536 bytes; hash in `CHECKSUMS.sha256`). It is an export, generated 2026-11-12 14:47:28 CST, of his conversation with a Gemini agent on his MacBook (session `92d163e7-c010-4aeb-b847-30c09a3da5d1`) from 2026-11-10 20:16 to 2026-11-12 14:47 CST: 51 turns. Times in the export are CST as it prints them. His message with the file: "here's the transcript". His word to file it, answering the session's question "Should I file this transcript in the repo as a held source, the way the 10 November thread was, with your typed turns entered in the ledger as statements?": "Yes, file it" (these words are also the label of the reply button the session offered; the session's transcript does not show whether they were typed or clicked).
+
+What is in it: his own typed turns; the Gemini agent's replies; and text he pasted in that he did not write. Only the first kind are his words. The pasted text is: an account of the Ising model (turn 3, after his lead-in); a chat with another Gemini session (turn 17, after his lead-in); the first research report of an outside research agent (turn 23, between his lead-in and his closing line); that agent's progress messages (turns 31 and 33, which contain no typed words of his); and its third report (turn 40, likewise). Turn 9 relays two passages that his lead-in says are from his Claude session. A boolean-only scan found no key-like string in the file.
+
+What it is the source of: the research package "Boundary-Cone Dynamics" (four reports, five scripts, one saved output), which that conversation produced and which Will brought to the session `58aa4fb9` on 2026-11-12 from `~/Downloads/boundary-cone-dynamics-20261112`. The package is not filed here and nothing in this folder adopts it. Its fourth report lists six "owner rulings". Read against this transcript: three are his own words of 2026-11-12 (turns 41 to 44); one is his answer "1. yes, 3d cone surface." (turn 29) to an either/or the agent framed; two (the order of the loop; a formula for activation) are not in his typed turns. The equations attached to all six are the agent's.
+
+Standing: a held source. Not theory, not adopted. His statements in it are recorded in the ledger as statements, not rulings (`research/history/decisions.jsonl`, row `dec-20261110-12-gemini-thread-his-statements`). The copy is not to be edited.
+
+The earlier thread, 2026-11-08 to 2026-11-10, is in `research/handoffs/gemini-thread-20261109/`.

@@ -1,0 +1,16 @@
+python3 -m unittest discover -s tests -p 'test_*.py'
+....F.......................................................................................................
+======================================================================
+FAIL: test_the_repository_index_is_current (test_generated_files.RunIndex)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk/.claude/worktrees/agent-ab1cd2db08566a2bc/tests/test_generated_files.py", line 91, in test_the_repository_index_is_current
+    self.assertEqual(target.read_text(encoding="utf-8"), records_index.build(ROOT),
+AssertionError: '# Ru[5095 chars]| 18.5 MB |\n| logs (`.log`) | 18.1 MB |\n| **[40424 chars]e)\n' != '# Ru[5095 chars]| 18.6 MB |\n| logs (`.log`) | 18.1 MB |\n| **[40424 chars]e)\n'
+Diff is 47116 characters long. Set self.maxDiff to None to see it. : records/runs/INDEX.md is out of date: run `make pins`
+
+----------------------------------------------------------------------
+Ran 108 tests in 7.525s
+
+FAILED (failures=1)
+make: *** [test-tools] Error 1

@@ -1,0 +1,54 @@
+python3 -m unittest discover -s tests -p 'test_*.py'
+cd package && PYTHONPATH="/Users/will/Developer/obelisk/.claude/worktrees/agent-a59e57aa9726d6ed7/package/src" ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+python3 tools/verify_repository.py
+repository: passed: 0 errors, 2036 canonical files, 2027 local links, 65 sources, 4 investigations
+python3 tools/operating_state.py check
+operating-state: check passed (structural checks only)
+python3 .github/scripts/check_governance.py
+Approved-text governance check (tracker #214):
+  base: the merge-base of HEAD with main (fafc38ad; main is local main)
+  PASS: the approved text is unchanged since the base
+python3 -m unittest discover -s .github/scripts -p 'test_check_state_law.py'
+python3 .github/scripts/check_state_law.py
+approved: V = ... -> L2 · L3  [theory/CURRENT-POSITION.md:142]
+approved: V ∈ ... -> [-1, 1]  [theory/CURRENT-POSITION.md:177]
+approved: L3 = ... -> n(gap at t′ - gap at t)  [theory/CURRENT-POSITION.md:136]
+approved: L3 ∈ ... -> [-1,1]  [theory/CURRENT-POSITION.md:134]
+approved: L2 ∈ ... -> (0,1] (written 0 < L2 ≤ 1)  [theory/CURRENT-POSITION.md:124]
+approved: L2 ∈ ... -> [0, 1]  [theory/CURRENT-POSITION.md:124]
+approved: V=0 ⇔ ... -> L3(W)=0  [theory/CURRENT-POSITION.md:177]
+per file: theory/THEORY.md: 7; theory/formalization/RULES.md: 4; theory/formalization/SIGNATURE.md: 5; theory/formalization/SYNTAX.md: 0; theory/formalization/ONTOLOGY.md: 3; theory/formalization/ONTOLOGY.json: 9; theory/formalization/GAPS.md: 12; theory/formalization/LEAN.md: 3; theory/current.md: 7
+carriers: 9; formulas compared: 50; differing: 0
+OK: every State Law formula in the carriers equals the approved text's
+python3 -m unittest discover -s .github/scripts -p 'test_check_baseline.py'
+python3 -m unittest discover -s .github/scripts -p 'test_check_ci_parity.py'
+python3 .github/scripts/check_ci_parity.py
+check_ci_parity: clean against refs/remotes/neworigin/main (whitespace in new commits and the working tree; path separators in package/tests; the workflow files)
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 11.528s
+
+OK
+...............................................................................s...s...............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 259 tests in 44.071s
+
+OK (skipped=2)
+repository: warning: optional external source root not inspected: archive-obelisk-consolidated
+repository: warning: optional external source root not inspected: archive-canonicle-eval-backup
+repository: warning: optional external source root not inspected: archive-offload
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 47.009s
+
+OK
+..........................................................
+----------------------------------------------------------------------
+Ran 58 tests in 1.118s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 1.930s
+
+OK

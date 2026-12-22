@@ -1,0 +1,152 @@
+{
+  "input-checks.json": {
+    "audit_commit": "cd51aacb5e77024c47f73dfbfda75f628c272f03",
+    "hash_inventory_checked": [
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/MODEL.md",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/PROOF.md",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/proofs/joined.md",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/proofs/Joined.lean",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/proofs/Semantics.lean",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/SOURCE_CONTRACT.md",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/OBLIGATIONS.json",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/REPORT.html",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/sources/dialogue.json",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/sources/commitments.json",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/sources/INDEX.json",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/independent-audit/REPORT.md",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/delivery-verification/DELIVERY-RESULT.json",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/.hermes/tmp/obelisk-425-finish-research-steer.md",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/.hermes/tmp/obelisk-425-original-target-audit/issue-425.capture.json",
+        "exists": true,
+        "sha256_matches": true
+      },
+      {
+        "path": "/Users/founder/.hermes/tmp/obelisk-425-original-target-audit/pr-426.capture.json",
+        "exists": true,
+        "sha256_matches": true
+      }
+    ],
+    "failures": []
+  },
+  "final-checks.json": {
+    "at_utc": "2026-09-21T15:39:44.733656+00:00",
+    "changed_obligation_rows": [
+      "metric-poles-choice"
+    ],
+    "source_counts": {
+      "dialogue_rows": 286,
+      "source_commitments": 105
+    },
+    "obligation_status_counts": {
+      "historical": 24,
+      "excluded_with_reason": 10,
+      "counterexample": 7,
+      "empirical_hypothesis": 21,
+      "conditional_theorem": 20,
+      "definition": 54,
+      "research_scope": 3,
+      "authorial_interpretation": 3,
+      "unresolved_mathematical_hypothesis": 3,
+      "application_parameter": 3
+    },
+    "semantic_substitutions": {
+      "remove_L1": "rejected: missing or substituted core variable",
+      "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+      "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+      "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted"
+    },
+    "render": {
+      "status": "PASS_RENDER_SOURCE_AGREEMENT",
+      "chapters": [
+        "MODEL.md",
+        "PROOF.md",
+        "proofs/general.md",
+        "proofs/joined.md",
+        "proofs/coupling.md"
+      ],
+      "anchors": 178,
+      "internal_links": 73,
+      "html_bytes": 330154,
+      "sha256": "77daa5c7d06d4631f7397b0452a4d35f6d449407da9048750eaad4cea28416ef",
+      "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+    },
+    "joined_diagnostic": {
+      "command": [
+        "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+        "-B",
+        "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/joined.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS_EXACT_CONSTRUCTED_EXAMPLES\",\n  \"worlds\": 12,\n  \"cases\": 24,\n  \"examples\": [\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    }\n  ],\n  \"scope\": \"Finite diagnostics; full cells, boundary, metric and work proofs are written J1-J8; central joins also Lean.\"\n}\n",
+      "stderr": ""
+    },
+    "audit_preservation": {
+      "REPORT.md": true,
+      "findings.json": true,
+      "source-hashes.json": true
+    }
+  },
+  "start.json": {
+    "recorded_start_utc": "2026-09-21T15:37:11.946713+00:00",
+    "target_seconds": 600,
+    "diagnostic_cutoff_seconds": 480,
+    "scope": "bounded original-target audit reconciliation and exact final source seal, no mission ceiling"
+  }
+}

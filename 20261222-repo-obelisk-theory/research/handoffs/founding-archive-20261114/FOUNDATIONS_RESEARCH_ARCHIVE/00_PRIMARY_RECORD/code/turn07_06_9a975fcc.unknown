@@ -1,0 +1,1 @@
+bash -lc sed -n '1,85p' /mnt/data/session_verbatim_transcript.md; echo '---END---'; tail -45 /mnt/data/session_verbatim_transcript.md; echo '---CONVERTER---'; sed -n '1,120p' /home/oai/skills/pdfs/scripts/md_to_pdf.py

@@ -1,0 +1,33 @@
+# Planted failures of the roots check, in the working tree, each reverted (tracker #222)
+
+before: exit 0; This check does not compile Lean and does not establish empirical validity.
+
+## a module in two groups (SlideLaw also listed as a candidate in ROOTS.json)
+file: theory/proofs/lean/ROOTS.json; check exit 1; reverted, sha256 unchanged: True
+    Module Obelisk/SlideLaw.lean is in more than one group (ROOTS.json): candidate, history
+    ObeliskCandidates.lean does not import Obelisk.SlideLaw (group candidate in ROOTS.json)
+    ObeliskCandidates.lean is not what ROOTS.json generates (first difference at line 4; python3 .github/scripts/lean_roots.py --write)
+    reproduce.sh is not what ROOTS.json generates (first difference at line 87; python3 .github/scripts/lean_roots.py --write)
+    FAIL: 4 proof-structure error(s)
+
+## a module in no group (SlideLaw removed from ROOTS.json)
+file: theory/proofs/lean/ROOTS.json; check exit 1; reverted, sha256 unchanged: True
+    Module Obelisk/SlideLaw.lean is in no group (ROOTS.json)
+    ObeliskHistory.lean imports Obelisk.SlideLaw, which is not a module of group history in ROOTS.json
+    ObeliskHistory.lean is not what ROOTS.json generates (first difference at line 4; python3 .github/scripts/lean_roots.py --write)
+    reproduce.sh is not what ROOTS.json generates (first difference at line 91; python3 .github/scripts/lean_roots.py --write)
+    FAIL: 4 proof-structure error(s)
+
+## a history module listed in the default root (import Obelisk.Interior added to Obelisk.lean)
+file: theory/proofs/lean/Obelisk.lean; check exit 1; reverted, sha256 unchanged: True
+    Obelisk.lean imports Obelisk.Interior, which ROOTS.json puts in group history, not core
+    Obelisk.lean is not what ROOTS.json generates (first difference at line 42; python3 .github/scripts/lean_roots.py --write)
+    FAIL: 2 proof-structure error(s)
+
+## a root check dropped from reproduce.sh (lake env lean ObeliskHistory.lean)
+file: theory/proofs/reproduce.sh; check exit 1; reverted, sha256 unchanged: True
+    reproduce.sh does not check root ObeliskHistory.lean of group history (a line `lake env lean ObeliskHistory.lean`)
+    reproduce.sh is not what ROOTS.json generates (first difference at line 94; python3 .github/scripts/lean_roots.py --write)
+    FAIL: 2 proof-structure error(s)
+
+after all reverts: exit 0; This check does not compile Lean and does not establish empirical validity.

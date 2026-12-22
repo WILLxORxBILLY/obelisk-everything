@@ -1,0 +1,27 @@
+bash -lc python - <<'PY'
+import numpy as np, scipy.linalg as la, itertools
+from scipy.integrate import simpson
+for N in [6,8]:
+    states=np.array(list(itertools.product([0,1],repeat=N)),dtype=np.int8);idx={tuple(s):k for k,s in enumerate(states)};S=len(states)
+    kap=N*N/(4*np.pi**2);x=2*np.pi*np.arange(N)/N; phi=np.sqrt(2)*np.sin(x);w=(np.roll(phi,-1)-phi)**2*kap/N
+    F=states@phi/np.sqrt(N)
+    G=np.zeros((S,S));H=np.zeros((N,N))
+    for a,s in enumerate(states):
+        for i in range(N):
+            j=(i+1)%N
+            if s[i]!=s[j]:
+                ss=s.copy();ss[i],ss[j]=ss[j],ss[i];G[a,idx[tuple(ss)]]+=kap;G[a,a]-=kap
+    for i in range(N):
+        H[i,(i+1)%N]+=kap;H[i,(i-1)%N]+=kap;H[i,i]-=2*kap
+    lam=N*N/np.pi**2*np.sin(np.pi/N)**2;T=.3; P=la.expm(T*G);samples=np.linspace(0,T,101)
+    print('N',N,'lambda',round(lam,4),'T',T)
+    configs=[('alternating',np.array([i%2 for i in range(N)])),('cluster',np.array([int(i<N//2) for i in range(N)])),('single',np.array([int(i==0) for i in range(N)])),('near-nyq',np.array([int((i//2)%2==0) for i in range(N)]))]
+    for name,xi in configs:
+        pi=P[idx[tuple(xi)],:];fmean=pi@F;vexact=pi@(F-fmean)**2
+        qq=[]
+        for s in samples:
+            p=la.expm(s*H)@xi
+            qq.append(2*np.sum(w*p*(1-p))*np.exp(-2*lam*(T-s)))
+        vgauss=simpson(qq,x=samples)
+        print(name,'actual Var',round(vexact,6),'Gaussian Var',round(vgauss,6),'difference',round(vexact-vgauss,6))
+PY

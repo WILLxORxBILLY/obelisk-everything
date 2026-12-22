@@ -1,0 +1,96 @@
+ok   marked blocks in key order are the listed ones followed by the four new: ['theoryClarification', 'proofStatusCorrection', 'tc020CarrierRefresh', 'tc022CarrierRefresh', 'tc023Refresh', 'tc025Refresh', 'tc026tc027Refresh', 'tc028Refresh', 'tc032Refresh', 'tc034Refresh', 'tc036Refresh', 'tc037Refresh']
+
+== tc032Refresh
+ok   carries every key of tc028Refresh except scope: missing []
+ok   no keys beyond those of tc028Refresh plus a note: ['scope']
+ok   authority says it records hashes only and adopts nothing
+ok   authority cites W-085, which is in theory/APPROVALS.jsonl
+ok   authority cites W-086, which is in theory/APPROVALS.jsonl
+ok   authority cites W-087, which is in theory/APPROVALS.jsonl
+ok   authority cites W-088, which is in theory/APPROVALS.jsonl
+ok   record/change file exists: records/runs/20261110-archive-envelope/RESULTS.md
+ok   record/change file exists: theory/changes/TC-032-archive-tent-and-envelope-measure.md
+ok   record/change file exists: theory/changes/TC-033-cylinder-is-invariant.md
+ok   sourceCommit ce12dcf22607995785521c5a3f7d67e3da3df00d is a commit
+ok   theorySha256.predecessor is the previous block's successor
+ok   section key is a frozen heading: 4. The reference geometry
+ok   predecessorSections['4. The reference geometry'] equals the digest in force before this block
+ok   section key is a frozen heading: 8. The interior accounted for by expressions
+ok   predecessorSections['8. The interior accounted for by expressions'] equals the digest in force before this block
+ok   section key is a frozen heading: 10. What an application must supply
+ok   predecessorSections['10. What an application must supply'] equals the digest in force before this block
+ok   section key is a frozen heading: 11. Results, hypotheses, and open questions
+ok   predecessorSections['11. Results, hypotheses, and open questions'] equals the digest in force before this block
+ok   predecessorSections and sections name the same headings
+ok   theoryMath unchanged across the block and equal to tc028Refresh's (164 tokens), as its note says
+FAIL a THEORY.md with the successor sha256 exists (none found)
+
+== tc034Refresh
+ok   carries every key of tc028Refresh except scope: missing []
+ok   no keys beyond those of tc028Refresh plus a note: ['note']
+ok   authority says it records hashes only and adopts nothing
+ok   authority cites W-089, which is in theory/APPROVALS.jsonl
+ok   record/change file exists: theory/changes/TC-034-nothing-inside-the-cone-withdrawn.md
+ok   record/change file exists: theory/changes/TC-034-nothing-inside-the-cone-withdrawn.md
+ok   sourceCommit ce12dcf22607995785521c5a3f7d67e3da3df00d is a commit
+ok   theorySha256.predecessor is the previous block's successor
+ok   section key is a frozen heading: 1. What the model represents
+ok   predecessorSections['1. What the model represents'] equals the digest in force before this block
+ok   section key is a frozen heading: 4. The reference geometry
+ok   predecessorSections['4. The reference geometry'] equals the digest in force before this block
+ok   predecessorSections and sections name the same headings
+ok   theoryMath unchanged across the block and equal to tc028Refresh's (164 tokens), as its note says
+FAIL a THEORY.md with the successor sha256 exists (none found)
+
+== tc036Refresh
+ok   carries every key of tc028Refresh except scope: missing []
+ok   no keys beyond those of tc028Refresh plus a note: ['note']
+ok   authority says it records hashes only and adopts nothing
+ok   authority cites W-091, which is in theory/APPROVALS.jsonl
+ok   record/change file exists: theory/changes/TC-036-angle-test-from-a-out.md
+ok   record/change file exists: theory/changes/TC-036-angle-test-from-a-out.md
+ok   sourceCommit ce12dcf22607995785521c5a3f7d67e3da3df00d is a commit
+ok   theorySha256.predecessor is the previous block's successor
+ok   section key is a frozen heading: 8. The interior accounted for by expressions
+ok   predecessorSections['8. The interior accounted for by expressions'] equals the digest in force before this block
+ok   section key is a frozen heading: 11. Results, hypotheses, and open questions
+ok   predecessorSections['11. Results, hypotheses, and open questions'] equals the digest in force before this block
+ok   predecessorSections and sections name the same headings
+ok   theoryMath unchanged across the block and equal to tc028Refresh's (164 tokens), as its note says
+ok   a THEORY.md with the successor sha256 exists (6dc5ee2)
+ok   sections['8. The interior accounted for by expressions'] is the digest of that file's section '8. The interior accounted for by cells'
+ok   sections['11. Results, hypotheses, and open questions'] is the digest of that file's section '11. Results, hypotheses, and open questions'
+ok   no other frozen section differs at that file: []
+
+== tc037Refresh
+ok   carries every key of tc028Refresh except scope: missing []
+ok   no keys beyond those of tc028Refresh plus a note: ['note']
+ok   authority says it records hashes only and adopts nothing
+ok   authority cites W-092, which is in theory/APPROVALS.jsonl
+ok   record/change file exists: theory/changes/TC-037-no-cylinder.md
+ok   record/change file exists: theory/changes/TC-037-no-cylinder.md
+ok   sourceCommit 6dc5ee2 is a commit
+ok   theorySha256.predecessor is the previous block's successor
+ok   section key is a frozen heading: 4. The reference geometry
+ok   predecessorSections['4. The reference geometry'] equals the digest in force before this block
+ok   predecessorSections and sections name the same headings
+ok   theoryMath unchanged across the block and equal to tc028Refresh's (164 tokens), as its note says
+ok   a THEORY.md with the successor sha256 exists (de2e8b1)
+ok   sections['4. The reference geometry'] is the digest of that file's section '4. The reference geometry'
+ok   no other frozen section differs at that file: []
+
+== the newest block binds the working tree
+ok   theory/THEORY.md sha256 equals tc037Refresh.theorySha256.successor
+
+2 failure(s)
+
+== comparison: is each block's whole-file successor a committed THEORY.md? (appended by the same run)
+tc022CarrierRefresh: 35e9bce
+tc023Refresh: 298ef8a
+tc025Refresh: 7bd9dfc
+tc026tc027Refresh: 9785475
+tc028Refresh: 7b4f926
+tc032Refresh: not in any commit
+tc034Refresh: not in any commit
+tc036Refresh: 6dc5ee2
+tc037Refresh: de2e8b1

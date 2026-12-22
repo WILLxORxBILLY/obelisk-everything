@@ -1,0 +1,64 @@
+--- a/theory/CURRENT-POSITION.md
++++ b/theory/CURRENT-POSITION.md
+@@ -62,7 +62,7 @@
+ 
+ The formal model and its applications must remain distinguishable. An application may translate the primitive language into its domain's vocabulary. Such translations do not narrow the general model. “Which phenomena?” is the empirical question. It is not answered merely by choosing a helpful domain vocabulary. [C03, C17]
+ 
+-The cone and its interior are theoretical reference geometry. The observed aggregate expression is distinct from that reference. The record specifies a right-cone reference and distinguishes it from later enclosing or diagnostic shapes. The interior is not modelled independently; its accounted part is fixed by the expressions through the self-duality of the reference cone. [C05]
++The cone and its interior are theoretical reference geometry. The observed aggregate expression is distinct from that reference. The record specifies a right-cone reference and distinguishes it from later enclosing or diagnostic shapes. The interior is not modelled independently. [C05]
+ 
+ - the cone has unit height, base radius 1 and 45° sides, the same for every A. [S49]
+ 
+@@ -74,35 +74,35 @@
+ 
+ - no rule on whether the gap reaches zero. H1 (hypothesis): "the surface is an asymptotic limit." [S50]
+ 
+-## 2a. The interior accounted from expressions
+ 
+-This section incorporates the interior result adopted in the Claude research session on October 12. The adoption covers the core and the conditional outside links. It does not select a drawing rule. The occupant is the cell (TC-020); "expression" below is the adoption's own wording and reads "cell" except where a bullet is marked inapplicable to cells. The source binding is in [SOURCE-MAP.json](current-source/SOURCE-MAP.json). The unchanged formal statements are in [RULES.md, section E](formalization/RULES.md#e-the-interior-accounted-from-outside-g32-g33-ruled-not-ratified).
+ 
+-Measure height and horizontal distance in one unit. For a place p = (x_p, h_p), its coordinates measured from A are (x_p, 1 − h_p). The pairing is:
++Will: "the angle test from A has no meaning. it does not belong in the theory." [W-091]
+ 
+-`⟨⟨q,p⟩⟩ = ⟨x_q,x_p⟩ + (1 − h_q)(1 − h_p)`.
++Measure height and horizontal distance in one unit.
+ 
+-An expression opposes a place when this pairing is negative. This means that the directions from A are more than a right angle apart. At a right angle the pairing is zero; the places do not oppose.
+ 
+-For the configuration of state σ, its dual interior is:
+ 
+-`I(σ) = {q ∈ cone : for every expression e in config(σ), ⟨⟨q,place(e)⟩⟩ ≥ 0}`.
+ 
+-The interior residual is `cone \ I(σ)`. Its volume is `IRV(σ)`. Its share of the cone is `ι(σ) = IRV(σ)/(π/3)`, in `[0,1]`. This construction does not give the interior independent contents or an independent drawing rule.
+ 
+-The adopted core includes these results under their formal conditions:
+ 
+-- The interior residual is zero exactly when every expression has zero departure.
+-- One expression carves at most half the cone.
+-- Greater departure on the same ray opposes at least every place opposed at the smaller departure. For cells (TC-020) the ordering that holds is tilt dominance, at the same azimuth a larger tilt from A opposes everything a smaller tilt opposes (`exprInterior_tiltDom`, Obelisk/Cells.lean); same-height, further-out is its special case.
+-- Fixed-ray encoding, inapplicable to cells (TC-020, W-017): For a finite state with fixed content rays, only each content's outermost expression affects the interior.
+-- Fixed-ray encoding, inapplicable to cells (TC-020, W-017): A rise in interior residual requires some content to appear or move out. A fall requires some content to cease or move in. These are necessary conditions, not sufficient conditions for a strict change. The Lean theorems stand for the fixed-ray encoding.
+-- The direction-closure certificate orders interior residual without selecting an outside drawing rule.
++
+ 
+-The interior share is never a reading. It does not enter L3, V or the State Law. It is not called compatibility. The circle-segment formula is proved for one expression at height below 1 with positive departure, and its sharp Lipschitz bound in relative departure ρ ≥ 0 is proved. Adoption into the general theory remains separate and unruled. The meaning of the 45° angles remains open. Each application declares cell identity across records. The outer state space still contains the cone. A remains the apex and is not computed from the expressions. The circle-segment formula's domain, height below 1, is the whole cell domain (W-020). [W-020]
+ 
+-The earlier no-interior wording and the competing independent-interior proposal remain history. The adopted result supersedes them at this scope. Resource and reality interpretations retain their source status; this section selects no application interpretation.
+ 
++
++
++
++
++
++
++
++
++
++
++The interior share is never a reading. It does not enter L3, V or the State Law. It is not called compatibility. The meaning of the 45° angles remains open. Each application declares cell identity across records. The outer state space still contains the cone. A remains the apex and is not computed from the expressions.
++
++The earlier no-interior wording and the competing independent-interior proposal remain history. Resource and reality interpretations retain their source status; this section selects no application interpretation.
++
+ ## 3. Activation is not result
+ 
+ Will: "activation is what L2 is measuring." and "L2 is a degree": a system of identical cells at activation x has L2 = x whatever their number. Whether a cell with activation 0 is present in the configuration is open (D13). [W-019; W-027]

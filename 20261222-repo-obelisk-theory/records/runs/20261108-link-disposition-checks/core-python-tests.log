@@ -1,0 +1,62 @@
+cwd: /Users/will/Developer/obelisk
+command: ["/Users/will/Developer/obelisk/package/.venv/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/package/tests", "test_cli.py", "test_geometry.py", "test_window.py", "test_installed.py"]
+test_contradictory_input_writes_no_verdict (test_cli.WindowCommandTests.test_contradictory_input_writes_no_verdict) ... ok
+test_fixture_file_writes_a_reading (test_cli.WindowCommandTests.test_fixture_file_writes_a_reading) ... ok
+test_help_states_that_the_command_does_not_measure_text (test_cli.WindowCommandTests.test_help_states_that_the_command_does_not_measure_text) ... ok
+test_invalid_input_exits_without_a_result_file (test_cli.WindowCommandTests.test_invalid_input_exits_without_a_result_file) ... ok
+test_no_arguments_still_show_help (test_cli.WindowCommandTests.test_no_arguments_still_show_help) ... ok
+test_prose_input_is_rejected_without_a_result_file (test_cli.WindowCommandTests.test_prose_input_is_rejected_without_a_result_file) ... ok
+test_unknown_command_is_still_rejected (test_cli.WindowCommandTests.test_unknown_command_is_still_rejected) ... ok
+test_cone_volume_is_one_third_pi (test_geometry.GeometryTests.test_cone_volume_is_one_third_pi) ... ok
+test_departure_on_and_off_the_surface (test_geometry.GeometryTests.test_departure_on_and_off_the_surface) ... ok
+test_expression_positions_exclude_the_apex_and_the_interior (test_geometry.GeometryTests.test_expression_positions_exclude_the_apex_and_the_interior) ... ok
+test_exterior_gap_subtracts_the_cone_volume (test_geometry.GeometryTests.test_exterior_gap_subtracts_the_cone_volume) ... ok
+test_invalid_geometry_is_rejected (test_geometry.GeometryTests.test_invalid_geometry_is_rejected) ... ok
+test_module_does_not_offer_a_point_volume (test_geometry.GeometryTests.test_module_does_not_offer_a_point_volume) ... ok
+test_opposition_requires_a_cone_point_and_an_expression (test_geometry.GeometryTests.test_opposition_requires_a_cone_point_and_an_expression) ... ok
+test_pairing_and_opposition (test_geometry.GeometryTests.test_pairing_and_opposition) ... ok
+test_absent_allows_missing_activation (test_window.WindowAssessmentTests.test_absent_allows_missing_activation) ... ok
+test_absent_does_not_use_positive_activation_as_a_reading (test_window.WindowAssessmentTests.test_absent_does_not_use_positive_activation_as_a_reading) ... ok
+test_absent_when_no_axiom_is_fixed (test_window.WindowAssessmentTests.test_absent_when_no_axiom_is_fixed) ... ok
+test_disagreement_between_gap_and_state_volume_is_invalid (test_window.WindowAssessmentTests.test_disagreement_between_gap_and_state_volume_is_invalid) ... ok
+test_documented_synthetic_fixture_is_a_positive_reading (test_window.WindowAssessmentTests.test_documented_synthetic_fixture_is_a_positive_reading) ... ok
+test_inoperative_when_activation_is_missing (test_window.WindowAssessmentTests.test_inoperative_when_activation_is_missing) ... ok
+test_inoperative_with_positive_activation_has_no_verdict (test_window.WindowAssessmentTests.test_inoperative_with_positive_activation_has_no_verdict) ... ok
+test_known_activation_may_be_one (test_window.WindowAssessmentTests.test_known_activation_may_be_one) ... ok
+test_known_zero_activation_with_inoperative_axiom_is_not_a_numeric_zero (test_window.WindowAssessmentTests.test_known_zero_activation_with_inoperative_axiom_is_not_a_numeric_zero) ... ok
+test_l1_without_an_axiom_is_invalid (test_window.WindowAssessmentTests.test_l1_without_an_axiom_is_invalid) ... ok
+test_missing_gap_stays_missing (test_window.WindowAssessmentTests.test_missing_gap_stays_missing) ... ok
+test_missing_l1_is_not_zero (test_window.WindowAssessmentTests.test_missing_l1_is_not_zero) ... ok
+test_multiple_structural_errors_are_reported_together (test_window.WindowAssessmentTests.test_multiple_structural_errors_are_reported_together) ... ok
+test_nonfinite_and_out_of_range_values_are_invalid (test_window.WindowAssessmentTests.test_nonfinite_and_out_of_range_values_are_invalid) ... ok
+test_normalization_text_must_be_declared_by_the_caller (test_window.WindowAssessmentTests.test_normalization_text_must_be_declared_by_the_caller) ... ok
+test_numeric_zero_is_a_reading (test_window.WindowAssessmentTests.test_numeric_zero_is_a_reading) ... ok
+test_omitted_gap_is_not_coerced_to_zero (test_window.WindowAssessmentTests.test_omitted_gap_is_not_coerced_to_zero) ... ok
+test_operative_with_known_zero_activation_has_no_verdict (test_window.WindowAssessmentTests.test_operative_with_known_zero_activation_has_no_verdict) ... ok
+test_point_coordinates_are_not_a_window_input (test_window.WindowAssessmentTests.test_point_coordinates_are_not_a_window_input) ... ok
+test_prose_and_corpus_fields_are_not_window_inputs (test_window.WindowAssessmentTests.test_prose_and_corpus_fields_are_not_window_inputs) ... ok
+test_reading_quantities_stay_distinct (test_window.WindowAssessmentTests.test_reading_quantities_stay_distinct) ... ok
+test_reading_without_normalization_is_invalid (test_window.WindowAssessmentTests.test_reading_without_normalization_is_invalid) ... ok
+test_result_records_assumptions_and_does_not_name_a_drawing_rule (test_window.WindowAssessmentTests.test_result_records_assumptions_and_does_not_name_a_drawing_rule) ... ok
+test_scale_changes_l3_and_stays_inside_bounds (test_window.WindowAssessmentTests.test_scale_changes_l3_and_stays_inside_bounds) ... ok
+test_state_volume_uses_the_cone_formula (test_window.WindowAssessmentTests.test_state_volume_uses_the_cone_formula) ... ok
+test_supplied_zero_gap_is_evidence (test_window.WindowAssessmentTests.test_supplied_zero_gap_is_evidence) ... ok
+test_unknown_normalization_is_not_replaced (test_window.WindowAssessmentTests.test_unknown_normalization_is_not_replaced) ... ok
+test_unsigned_when_activation_evidence_is_missing (test_window.WindowAssessmentTests.test_unsigned_when_activation_evidence_is_missing) ... ok
+test_console_and_module_versions_match_metadata (test_installed.InstalledPackageTests.test_console_and_module_versions_match_metadata) ... ok
+test_module_help_explains_current_scope (test_installed.InstalledPackageTests.test_module_help_explains_current_scope) ... ok
+test_no_arguments_shows_help (test_installed.InstalledPackageTests.test_no_arguments_shows_help) ... ok
+test_package_has_no_runtime_dependencies (test_installed.InstalledPackageTests.test_package_has_no_runtime_dependencies) ... ok
+test_python_interface_reports_version_and_help (test_installed.InstalledPackageTests.test_python_interface_reports_version_and_help) ... ok
+test_unknown_application_is_rejected (test_installed.InstalledPackageTests.test_unknown_application_is_rejected) ... ok
+test_console_example_writes_a_synthetic_reading (test_installed.InstalledWindowTests.test_console_example_writes_a_synthetic_reading) ... ok
+test_contradictory_input_writes_no_verdict (test_installed.InstalledWindowTests.test_contradictory_input_writes_no_verdict) ... ok
+test_invalid_input_exits_without_a_result (test_installed.InstalledWindowTests.test_invalid_input_exits_without_a_result) ... ok
+test_python_interface_calculates_a_supplied_window (test_installed.InstalledWindowTests.test_python_interface_calculates_a_supplied_window) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 0.358s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

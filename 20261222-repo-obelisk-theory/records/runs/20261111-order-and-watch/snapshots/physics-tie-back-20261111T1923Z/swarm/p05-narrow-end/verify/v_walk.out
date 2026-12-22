@@ -1,0 +1,20 @@
+== (1) brief S6(b) numbers, a = 0.1 ==
+n=  4 exact-enumeration: ends 0.7290  middle-half 0.2710
+n= 16 exact-enumeration: ends 0.2059  middle-half 0.5217
+n=  4 Monte Carlo 2e6: ends 0.7295  middle-half 0.2705  closed form ends (1-a)^(n-1)=0.7290
+n= 16 Monte Carlo 2e6: ends 0.2055  middle-half 0.5220  closed form ends (1-a)^(n-1)=0.2059
+n= 64 Monte Carlo 2e6: ends 0.0013  middle-half 0.8378  closed form ends (1-a)^(n-1)=0.0013
+
+== (2) cap fraction, place at h, departure d, N=200, a=0.05, eps=0.1 (Monte Carlo 1e6) ==
+h=1.0: 1.00000  0.51419  0.29304  0.08294  0.01027  0.00230
+h=0.95: 0.51830  0.25561  0.12200  0.02570  0.00225  0.00041
+d=0.5 h=1 eps=0.2: 0.33497
+d=0.5 h=1 eps=0.05: 0.02577
+d=0.5 h=1 eps=0.01: 0.00559
+d=0.5 h=1 eps=0.005: 0.00430
+
+== (3) population near A, continuum telegraph walk, places uniform per volume, r <= R=1 ==
+per unit surface arrival (brief measure) at depth D below A; split atom (never switched) / smeared
+lam= 10.0: smeared per-area at D~0.03: 0.289; atom per-area x D (should be ~ 1/(2 lam^2)=0.00500): 0.00476; crossover depth ~ 0.0282; 1/lam=0.1000, 1/lam^2=0.01000
+lam= 20.0: smeared per-area at D~0.03: 0.184; atom per-area x D (should be ~ 1/(2 lam^2)=0.00125): 0.00129; crossover depth ~ 0.0141; 1/lam=0.0500, 1/lam^2=0.00250
+lam= 40.0: smeared per-area at D~0.03: 0.140; atom per-area x D (should be ~ 1/(2 lam^2)=0.00031): 0.00032; crossover depth ~ 0.0056; 1/lam=0.0250, 1/lam^2=0.00063

@@ -1,0 +1,61 @@
+== Theorem 2: binary delays, chi = 1/4 on start cells (Bernoulli 1/2); X = 2^m / 4 ==
+  ok   bits Gram = 2^(m-2)(I+J) (m=8, by direct computation)
+  ok   no total order keeps every y_(t_i) monotone (bit 0 and bit 1 disagree on cells 1, 2)
+  ok   m=4: slots sharp (S within 1e-6 of the identity, s=20000)
+  ok   m=8: slots sharp (S within 1e-6 of the identity, s=20000)
+  ok   m=16: slots sharp (S within 1e-6 of the identity, s=20000)
+  ok   m=24: slots sharp (S within 1e-6 of the identity, s=20000)
+  ok   m=32: slots sharp (S within 1e-6 of the identity, s=20000)
+    m    r   LB/X (any r linear stats)   1/r (Theorem 1's value if order held)
+     4    1   0.1875                     1.0000
+     4    2   0.1250                     0.5000
+     4    3   0.0625                     0.3333
+     8    1   0.2188                     1.0000
+     8    2   0.1875                     0.5000
+     8    4   0.1250                     0.2500
+     8    6   0.0625                     0.1667
+    16    1   0.2344                     1.0000
+    16    4   0.1875                     0.2500
+    16    8   0.1250                     0.1250
+    16   12   0.0625                     0.0833
+    24    1   0.2396                     1.0000
+    24    6   0.1875                     0.1667   <-- exceeds 1/r
+    24   12   0.1250                     0.0833   <-- exceeds 1/r
+    24   18   0.0625                     0.0556   <-- exceeds 1/r
+    32    1   0.2422                     1.0000
+    32    8   0.1875                     0.1250   <-- exceeds 1/r
+    32   16   0.1250                     0.0625   <-- exceeds 1/r
+    32   24   0.0625                     0.0417   <-- exceeds 1/r
+   least r with LB/X <= 1/16: {4: 3, 8: 6, 16: 12, 24: 18, 32: 24}   (under order, r = 16 always suffices)
+  ok   Theorem 2: least r grows linearly in m (r(32) >= 8 r(4))
+  ok   Theorem 2: at m=32, r=16, LB/X > 1/16 >= X/r-value  (would contradict Theorem 1 if order held)
+
+== Theorem 3: sharp front. Pure transport toward the surface, each depth crossed in s substeps at rate s ==
+   (s = 1 is the plain lattice chain of rate 1; s -> infinity is the deterministic front)
+  ok   s=1 r=1: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=1 r=2: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=1 r=4: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=1 r=8: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=1 r=16: lower bound (any r linear stats) <= upper bound X/r
+   s=    1: r: LB/X | 1/(pi^2(r+1/2)) | 1/r :  1: 0.0716 | 0.0675 | 1.000; 2: 0.0286 | 0.0405 | 0.500; 4: 0.0080 | 0.0225 | 0.250; 8: 0.0011 | 0.0119 | 0.125; 16: 0.0000 | 0.0061 | 0.062
+  ok   s=16 r=1: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=16 r=2: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=16 r=4: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=16 r=8: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=16 r=16: lower bound (any r linear stats) <= upper bound X/r
+   s=   16: r: LB/X | 1/(pi^2(r+1/2)) | 1/r :  1: 0.0887 | 0.0675 | 1.000; 2: 0.0436 | 0.0405 | 0.500; 4: 0.0193 | 0.0225 | 0.250; 8: 0.0073 | 0.0119 | 0.125; 16: 0.0020 | 0.0061 | 0.062
+  ok   s=256 r=1: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=256 r=2: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=256 r=4: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=256 r=8: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=256 r=16: lower bound (any r linear stats) <= upper bound X/r
+   s=  256: r: LB/X | 1/(pi^2(r+1/2)) | 1/r :  1: 0.0935 | 0.0675 | 1.000; 2: 0.0483 | 0.0405 | 0.500; 4: 0.0237 | 0.0225 | 0.250; 8: 0.0111 | 0.0119 | 0.125; 16: 0.0048 | 0.0061 | 0.062
+  ok   s=4096 r=1: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=4096 r=2: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=4096 r=4: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=4096 r=8: lower bound (any r linear stats) <= upper bound X/r
+  ok   s=4096 r=16: lower bound (any r linear stats) <= upper bound X/r
+   s= 4096: r: LB/X | 1/(pi^2(r+1/2)) | 1/r :  1: 0.0948 | 0.0675 | 1.000; 2: 0.0495 | 0.0405 | 0.500; 4: 0.0249 | 0.0225 | 0.250; 8: 0.0123 | 0.0119 | 0.125; 16: 0.0059 | 0.0061 | 0.062
+  ok   Theorem 3: deterministic-front limit, LB/X >= 0.9/(pi^2 (r+1/2)) for r <= 16 (rate 1/r attained)
+
+RESULT: ALL PASS

@@ -1,0 +1,50 @@
+{
+  "status": "candidate",
+  "adopts": false,
+  "orthogonal": {
+    "dMeanJ_dJ12": 0.333333333379926,
+    "dC_dJ12": 0.0,
+    "dMeanJ_dtheta12": 0.0,
+    "dC_dtheta12": -0.19866884082286873,
+    "sin_Phi": -0.19866933079506116,
+    "highJ_highC": [
+      3.0,
+      1.9991351502732795
+    ],
+    "highJ_lowC": [
+      3.0,
+      0.0
+    ]
+  },
+  "agent_flow": {
+    "euler_l2_err_vs_exact": 0.0039639621528012705,
+    "sqdist0": 5.24,
+    "sqdist_t": 0.3141852368784799,
+    "l2_0": 2.2891046284519194,
+    "l2_t": 0.5605222893681213,
+    "disturbance_sqdist0": 3.2000000000000006,
+    "disturbance_sqdist_t": 0.19186884694869002,
+    "exact_decay": "e^{-t}",
+    "positions_are_not_state": true
+  },
+  "spatial_hysteresis": {
+    "spinodal_field": 0.3849001794597505,
+    "above_coupled": -1.7571727924529863,
+    "above_kappa0": -1.754080014539907,
+    "above_uniform_kappa0": -1.7912893908263177,
+    "above_walls_at_end": 0,
+    "above_walls_kappa0": 0,
+    "sub_coupled_T240": -0.263318864041253,
+    "sub_kappa0": -0.0014609363578836439,
+    "sub_uniform": -0.0018891358404910926,
+    "sub_walls_at_end": 2,
+    "sub_coupled_T960": 0.03428905660031047
+  },
+  "failures": [],
+  "limits": [
+    "Cross derivatives vanish because mean J depends only on J and C only on the phases. That is not a test of W-082.",
+    "W-055: L2 is given from outside and is not computed from cells. A coupling defined on cells would be that computation. W-082 also excludes effort, resources, and capacity as activation by themselves.",
+    "W-054 still says an agent moves cells. The fixed-site field flow is one open reading, not a decision of what that verb means.",
+    "Above the spinodal the Allen-Cahn loop survives at kappa 0. It is on-site bistability. The sub-spinodal area changes when the sweep is slowed, so it is not claimed as stable interface memory."
+  ]
+}

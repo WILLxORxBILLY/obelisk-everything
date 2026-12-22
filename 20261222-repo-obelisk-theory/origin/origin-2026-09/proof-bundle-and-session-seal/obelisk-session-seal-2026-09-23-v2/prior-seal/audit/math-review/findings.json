@@ -1,0 +1,376 @@
+{
+  "audit": {
+    "baseline_commit": "12e1cf1ef69c6425c73822f74916d4f636f1ec9a",
+    "mode": "read_only",
+    "source": "/Users/founder/.hermes/tmp/obelisk-155232187-audit/DIALOGUE.md",
+    "founder_messages_checked": 22,
+    "canonical_changes": false,
+    "verdict": "substantial_exterior_state_and_constitutive_delta; core_product_and_restricted_theorems_preserved"
+  },
+  "findings": [
+    {
+      "id": "MATH-01",
+      "title": "General S9 geometry already admits full 3D lopsided radial graphs",
+      "classification": "covered_with_scope_limit",
+      "severity": "medium",
+      "status": "preserve_and_clarify",
+      "source_messages": [
+        {
+          "message_id": "1552316897171865671",
+          "lines": "DIALOGUE.md:564-578"
+        },
+        {
+          "message_id": "1552318593213923370",
+          "lines": "DIALOGUE.md:592-613"
+        }
+      ],
+      "evidence": [
+        "proofs/surface.md:108-120",
+        "MODEL.md:240-244",
+        "proofs/height-composition.md:145-169",
+        "diagnostics.json:D2_equal_volume_distinct_shape"
+      ],
+      "finding": "R(theta,h) and angular weights already permit non-axisymmetric lopsided scaffolds. Equal installed volume does not identify their shape. H10 is not exhaustive and excludes exact interior flush patches at finite times.",
+      "required_change": "State full angular dependence prominently; preserve S9; restrict H10 to its strictly nonflush logistic subclass; do not flatten geometry to height or an average."
+    },
+    {
+      "id": "MATH-02",
+      "title": "Literal affine profile conflicts with shared endpoints and positive gap",
+      "classification": "conditional_incompatibility",
+      "severity": "high",
+      "status": "do_not_install_affine_definition",
+      "source_messages": [
+        {
+          "message_id": "1552310075253596161",
+          "lines": "DIALOGUE.md:498-510"
+        },
+        {
+          "message_id": "1552311301018222605",
+          "lines": "DIALOGUE.md:512-522"
+        }
+      ],
+      "evidence": [
+        "proofs/surface.md:108-122",
+        "MODEL.md:240-244",
+        "diagnostics.json:D1_affine_shared_endpoints"
+      ],
+      "finding": "If linearity means R(h)=alpha+beta*h, R(0)=1 and R(1)=0 force R=1-h and zero exterior gap. The founder's word therefore cannot be silently formalized as an affine radial graph if a distinct scaffold remains.",
+      "required_change": "Leave profile alignment typed but unselected; require a future pairing and comparison rule for lower-versus-upper shrinkage."
+    },
+    {
+      "id": "MATH-03",
+      "title": "Symmetry, smoothness, linearity and shape evenness are distinct",
+      "classification": "missing_definitions_and_bridge",
+      "severity": "high",
+      "status": "open_hypothesis",
+      "source_messages": [
+        {
+          "message_id": "1552314420061806613",
+          "lines": "DIALOGUE.md:524-536"
+        },
+        {
+          "message_id": "1552315694018986015",
+          "lines": "DIALOGUE.md:538-550"
+        },
+        {
+          "message_id": "1552316180952256524",
+          "lines": "DIALOGUE.md:552-562"
+        }
+      ],
+      "evidence": [
+        "proofs/surface.md:108-120",
+        "proofs/surface.md:160-162",
+        "diagnostics.json:D2_equal_volume_distinct_shape"
+      ],
+      "finding": "S9 assumes continuity only. It supplies no differentiability, curvature, symmetry, jaggedness, linearity or stability functional. Smooth lopsided, smooth axisymmetric nonlinear and continuous nonsmooth profiles are all possible. Uneven progress is not itself destabilizing.",
+      "required_change": "Represent these as separate predicates and keep stability as a separately observed outcome; do not replace geometric evenness by equal marginal returns or choose an unapproved norm."
+    },
+    {
+      "id": "MATH-04",
+      "title": "Fixed envelope area is not the existing installed-volume observable",
+      "classification": "missing_typed_observable",
+      "severity": "high",
+      "status": "open_bridge",
+      "source_messages": [
+        {
+          "message_id": "1552309041219371040",
+          "lines": "DIALOGUE.md:486-496"
+        }
+      ],
+      "evidence": [
+        "proofs/surface.md:112-118",
+        "MODEL.md:234-242",
+        "proofs/coupling.md:110-116",
+        "diagnostics.json:D2_equal_volume_distinct_shape"
+      ],
+      "finding": "Current G is three-dimensional exterior volume. The founder's fixed total 'area of envelope space' has no declared locus or measure. Surface area and volume are mathematically different; fixed G still allows different lopsidedness.",
+      "required_change": "Introduce a separate A_env only after choosing lateral/total/cross-sectional scope; treat fixed-area as a comparison condition unless conservation is separately adopted; retain G unchanged."
+    },
+    {
+      "id": "MATH-05",
+      "title": "Per-capita activation does not yet map to total effort or production",
+      "classification": "missing_constitutive_bridge",
+      "severity": "critical",
+      "status": "open_bridge",
+      "source_messages": [
+        {
+          "message_id": "1552300577885523991",
+          "lines": "DIALOGUE.md:394-404"
+        },
+        {
+          "message_id": "1552301971845943307",
+          "lines": "DIALOGUE.md:406-416"
+        }
+      ],
+      "evidence": [
+        "MODEL.md:18-32",
+        "MODEL.md:234-238",
+        "proofs/height-composition.md:157-169",
+        "diagnostics.json:D3_h10_population_count_nonidentification"
+      ],
+      "finding": "L2 remains activation rather than expenditure. The new source makes it per-capita in a qualified sense and says larger groups supply more total input, but does not calibrate E=N*a. H10 has no population-count term and cannot express that scaling as written.",
+      "required_change": "Add group population/capacity, per-capita activation, total mobilized effort and productive output as separate types; impose only source-supported monotonicity after all-else-equal conditions are declared; rederive any motion observer without double-counting activation."
+    },
+    {
+      "id": "MATH-06",
+      "title": "C3 allocation theorem is valid but points opposite to the new effort premise",
+      "classification": "restricted_theorem_not_current_mechanism",
+      "severity": "high",
+      "status": "preserve_restrict",
+      "source_messages": [
+        {
+          "message_id": "1552301971845943307",
+          "lines": "DIALOGUE.md:406-416"
+        }
+      ],
+      "evidence": [
+        "proofs/coupling.md:39-66",
+        "PROOF.md:61-71",
+        "diagnostics.json:D4_c3_auxiliary_effort_direction"
+      ],
+      "finding": "C3 assumes e_i=E_i*theta_i*(1-a_i), so its supplied effort decreases with a_i. The affine theorem remains correct under that added law, but combining it with a strict increasing-effort premise for the same variable is impossible.",
+      "required_change": "Keep C3 as conditional historical algebra/countermodel; do not cite it as the clarified activation-to-effort law."
+    },
+    {
+      "id": "MATH-07",
+      "title": "Overlapping group work and group-specific continuous cost fields are not composed",
+      "classification": "missing_constitutive_bridge",
+      "severity": "critical",
+      "status": "open_bridge",
+      "source_messages": [
+        {
+          "message_id": "1552301971845943307",
+          "lines": "DIALOGUE.md:406-416"
+        },
+        {
+          "message_id": "1552303515903201402",
+          "lines": "DIALOGUE.md:418-428"
+        }
+      ],
+      "evidence": [
+        "MODEL.md:34-42",
+        "MODEL.md:91-108",
+        "MODEL.md:234-238",
+        "proofs/coupling.md:68-80",
+        "proofs/coupling.md:110-124"
+      ],
+      "finding": "The model retains costs, resources, contact and disjoint regional accounting, but lacks a group-by-region accessibility relation, group-specific marginal cost field, allocation rule and overlap interaction/conversion law. C7 accounting cannot manufacture these.",
+      "required_change": "Add the typed group x region interface and leave interaction, aggregation and production functions application-specific; reuse C7 only after overlap has been converted into declared local net rates."
+    },
+    {
+      "id": "MATH-08",
+      "title": "Asymmetric last-mile diminishing returns are strengthened as a hypothesis, not numerically closed",
+      "classification": "hypothesis_status_delta",
+      "severity": "high",
+      "status": "represent_without_calibration",
+      "source_messages": [
+        {
+          "message_id": "1552299865068019712",
+          "lines": "DIALOGUE.md:382-390"
+        },
+        {
+          "message_id": "1552321075491246155",
+          "lines": "DIALOGUE.md:638-656"
+        }
+      ],
+      "evidence": [
+        "MODEL.md:91-101",
+        "proofs/coupling.md:82-92",
+        "PROOF.md:81-91"
+      ],
+      "finding": "The source now expressly carries closer-to-cone rising effort per progress and asymmetric regional returns. It still supplies no metric, exponent, integrability rule or arrival theorem. C5 correctly proves that pointwise divergence alone does not imply infinite work or nonattainment.",
+      "required_change": "Raise the prose from merely tentative to a founder hypothesis while retaining unselected local discrepancy/cost law and all C5 limitations."
+    },
+    {
+      "id": "MATH-09",
+      "title": "Semantic efficient frontier and progress-work frontier have different domains",
+      "classification": "compatible_scopes",
+      "severity": "high",
+      "status": "preserve_with_qualification",
+      "source_messages": [
+        {
+          "message_id": "1552299865068019712",
+          "lines": "DIALOGUE.md:382-390"
+        }
+      ],
+      "evidence": [
+        "sources/l3-closure/ORIGINAL-DIALOGUE.md:1937-1962",
+        "proofs/surface.md:124-138",
+        "proofs/applications.md:151-159",
+        "MODEL.md:246-252"
+      ],
+      "finding": "The new 'not the efficient frontier itself' statement concerns effort per scaffold shrinkage. A13/CE concerns semantic expressions optimizing author effort, salience and clarity. They are not contradictory unless their objective classes are conflated.",
+      "required_change": "Keep S10/A13 at semantic-expression scope; explicitly prohibit transfer to progress-work efficiency; qualify any bare 'the cone is the efficient frontier' wording."
+    },
+    {
+      "id": "MATH-10",
+      "title": "Shape-to-stability and mobilization thresholds remain unproved constitutive links",
+      "classification": "missing_constitutive_bridge",
+      "severity": "critical",
+      "status": "open_hypothesis",
+      "source_messages": [
+        {
+          "message_id": "1552311301018222605",
+          "lines": "DIALOGUE.md:512-522"
+        },
+        {
+          "message_id": "1552316180952256524",
+          "lines": "DIALOGUE.md:552-562"
+        },
+        {
+          "message_id": "1552318593213923370",
+          "lines": "DIALOGUE.md:592-613"
+        },
+        {
+          "message_id": "1552320257060769993",
+          "lines": "DIALOGUE.md:615-636"
+        },
+        {
+          "message_id": "1552321075491246155",
+          "lines": "DIALOGUE.md:638-656"
+        }
+      ],
+      "evidence": [
+        "MODEL.md:234-252",
+        "proofs/coupling.md:110-124",
+        "proofs/surface.md:160-162"
+      ],
+      "finding": "The discussion supplies a proposed chain from lopsided available work, group-specific returns and workforce distribution to mobilization/stability. Current mathematics supplies accounting and independence examples, not a stability theorem or prospective 'no longer thwartable' threshold.",
+      "required_change": "Represent the causal chain and threshold inputs without choosing a stability functional, organizing/suppression equation or cost exponent; keep capacity distinct from actual progress and resulting shape."
+    },
+    {
+      "id": "MATH-11",
+      "title": "Population collapse is outside H10's fixed-positive population domain",
+      "classification": "theorem_domain_gap",
+      "severity": "critical",
+      "status": "extend_state_and_restrict_theorem",
+      "source_messages": [
+        {
+          "message_id": "1552320257060769993",
+          "lines": "DIALOGUE.md:615-636"
+        }
+      ],
+      "evidence": [
+        "proofs/height-composition.md:145-175",
+        "proofs/height-composition.md:104-116",
+        "MODEL.md:18-32"
+      ],
+      "finding": "The founder permits positive/larger gap with collapse of people/resources and therefore productive capacity. H10 fixes a finite participant set and continuous positive activation, while H7 treats empty populations statically. No theorem covers a transition to population extinction/depletion.",
+      "required_change": "Add time-varying population/capacity to application state; allow productive feasibility to collapse independently of gap; scope H10 to intervals satisfying its fixed nonempty positive-readout premises; use inoperative reporting at an empty receptor boundary."
+    },
+    {
+      "id": "MATH-12",
+      "title": "No interior subsystem is required by the new exterior mechanics",
+      "classification": "preserved_scope_boundary",
+      "severity": "medium",
+      "status": "preserve",
+      "source_messages": [
+        {
+          "message_id": "1552316897171865671",
+          "lines": "DIALOGUE.md:564-578"
+        },
+        {
+          "message_id": "1552321871070896189",
+          "lines": "DIALOGUE.md:658-662"
+        }
+      ],
+      "evidence": [
+        "MODEL.md:246-260",
+        "proofs/surface.md:124-148",
+        "proofs/height-composition.md:145-175"
+      ],
+      "finding": "The requested full 3D treatment concerns the observed exterior scaffold, participants, costs and regional work. The theoretical cone interior may retain static explanatory semantics without an evolving interior state or interior-to-L3 law.",
+      "required_change": "Do not revive the withdrawn interior-model obligation while extending exterior shape and application state."
+    }
+  ],
+  "proof_reuse": [
+    {
+      "result": "P1-P4",
+      "disposition": "reuse",
+      "scope": "product algebra, tags, information loss, compatibility"
+    },
+    {
+      "result": "P5/S2/H4 homothety",
+      "disposition": "historical_only",
+      "scope": "valid old enclosure; no transfer to cylinder/shared endpoints"
+    },
+    {
+      "result": "S9",
+      "disposition": "reuse_core_geometry",
+      "scope": "continuous angular radial graphs, common rim/apex, cylinder, volume, flush limit"
+    },
+    {
+      "result": "H10/T8",
+      "disposition": "reuse_restricted",
+      "scope": "strictly nonflush logistic profile and its observer/endpoints; not population-collapse or exhaustive shape law"
+    },
+    {
+      "result": "C2",
+      "disposition": "reuse",
+      "scope": "V magnitude does not entail geometric acceleration"
+    },
+    {
+      "result": "C3",
+      "disposition": "reuse_conditional_detach_mechanism",
+      "scope": "affine theorem under old 1-a allocation; not new activation-effort bridge"
+    },
+    {
+      "result": "C4/P3",
+      "disposition": "reuse",
+      "scope": "association and scalar-insufficiency results"
+    },
+    {
+      "result": "C5-C6/P7-P8",
+      "disposition": "reuse",
+      "scope": "last-mile integrability, nonattainment and incompatible conjunction limits"
+    },
+    {
+      "result": "C7/A10",
+      "disposition": "reuse_accounting",
+      "scope": "declared local net rates, maintenance and opportunity; not overlapping group production"
+    },
+    {
+      "result": "C8",
+      "disposition": "reuse_semantic_measure_only",
+      "scope": "finite reference measure; not physical envelope area"
+    },
+    {
+      "result": "S10/A13",
+      "disposition": "reuse_semantic_frontier_only",
+      "scope": "finite nondominance and conditional semantic placement; not shrinkage efficiency"
+    }
+  ],
+  "diagnostics": {
+    "label": "synthetic diagnostics, not proofs or empirical tests of Obelisk",
+    "script": "/Users/founder/.hermes/tmp/obelisk-155232187-audit/math-review/diagnostics.py",
+    "results": "/Users/founder/.hermes/tmp/obelisk-155232187-audit/math-review/diagnostics.json",
+    "interpreter": "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+    "exit_code": 0,
+    "exact_checks": [
+      "affine shared-endpoint profile collapses to cone",
+      "equal installed volume for smooth axisymmetric and lopsided profiles",
+      "H10 output unchanged by synthetic N because N is absent",
+      "C3 auxiliary effort decreases with activation"
+    ]
+  }
+}

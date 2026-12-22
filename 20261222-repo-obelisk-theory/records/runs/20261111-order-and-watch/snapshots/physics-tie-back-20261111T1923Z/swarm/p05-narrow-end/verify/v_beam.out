@@ -1,0 +1,43 @@
+== A. cap (depth 0.1) fraction, place at h = 0.97, r = 0.03 + d; surface integration ==
+   (beam.py values in brackets)
+beta=0.05 d= 0.5: 0.44821  [0.44813]  rel diff +0.017%
+beta=0.05 d= 1.0: 0.27933  [0.27920]  rel diff +0.047%
+beta=0.05 d= 2.0: 0.15586  [0.15505]  rel diff +0.524%
+beta=0.05 d= 4.0: 0.04030  [0.04028]  rel diff +0.046%
+beta=0.10 d= 0.2: 0.48744  [0.48759]  rel diff -0.030%
+beta=0.10 d= 0.5: 0.27447  [0.27468]  rel diff -0.078%
+beta=0.10 d= 1.0: 0.15975  [0.15990]  rel diff -0.096%
+beta=0.10 d= 2.0: 0.04083  [0.04098]  rel diff -0.355%
+beta=0.10 d= 4.0: 0.01008  [0.01005]  rel diff +0.308%
+beta=0.20 d= 0.1: 0.45491  [0.45521]  rel diff -0.067%
+beta=0.20 d= 0.2: 0.30060  [0.30065]  rel diff -0.016%
+beta=0.20 d= 0.5: 0.16785  [0.16779]  rel diff +0.036%
+beta=0.20 d= 1.0: 0.04198  [0.04145]  rel diff +1.288%
+beta=0.20 d= 2.0: 0.01023  [0.01026]  rel diff -0.251%
+beta=0.20 d= 4.0: 0.00253  [0.00260]  rel diff -2.825%
+
+== B. iso-return: departure d* landing R = 0.01 on the band of thickness 0.02 at the place's height h, beta = 0.1; root-found ==
+h=0.50: d*=5.3522  l*=d*+(1-h)=5.8522  overspill pred (Omega)=5.6442  ratio 1.037
+h=0.70: d*=4.1953  l*=d*+(1-h)=4.4953  overspill pred (Omega)=4.3720  ratio 1.028
+h=0.80: d*=3.4514  l*=d*+(1-h)=3.6514  overspill pred (Omega)=3.5697  ratio 1.023
+h=0.90: d*=2.4649  l*=d*+(1-h)=2.5649  overspill pred (Omega)=2.5242  ratio 1.016
+h=0.95: d*=1.7557  l*=d*+(1-h)=1.8057  overspill pred (Omega)=1.7849  ratio 1.012
+h=0.98: d*=1.1188  l*=d*+(1-h)=1.1388  overspill pred (Omega)=1.1288  ratio 1.009
+log-log slope of l* against 1-h: 0.5084;  of d* against 1-h: 0.4866
+slope over the four lowest heights only (1-h = 0.5..0.1): 0.5124
+
+== C. peak arrival per unit TRUE area at the near point s0 = (1-h, 0, h), analytic ==
+d=1.0: (1/2) cos45 /(Omega d^2) = 11.2633
+d=3.0: (1/2) cos45 /(Omega d^2) = 1.2515
+
+== D. crossover: departure at which the ACROSS arm stops landing whole (hit fraction of that arm = 0.9), against 1 - h, for beta = 0.05 and 0.1 ==
+beta=0.05: 1-h=0.20  d_cross=3.3125  d_cross*beta/(1-h)=0.828
+beta=0.05: 1-h=0.10  d_cross=1.6563  d_cross*beta/(1-h)=0.828
+beta=0.05: 1-h=0.05  d_cross=0.8281  d_cross*beta/(1-h)=0.828
+beta=0.05: 1-h=0.02  d_cross=0.3309  d_cross*beta/(1-h)=0.827
+  log-log slope of d_cross against 1-h: 1.000
+beta=0.1: 1-h=0.20  d_cross=1.5573  d_cross*beta/(1-h)=0.779
+beta=0.1: 1-h=0.10  d_cross=0.7786  d_cross*beta/(1-h)=0.779
+beta=0.1: 1-h=0.05  d_cross=0.3892  d_cross*beta/(1-h)=0.778
+beta=0.1: 1-h=0.02  d_cross=0.1557  d_cross*beta/(1-h)=0.779
+  log-log slope of d_cross against 1-h: 1.000

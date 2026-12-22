@@ -1,0 +1,22 @@
+--- a/theory/CURRENT-POSITION.md
++++ b/theory/CURRENT-POSITION.md
+@@ -20,15 +20,15 @@
+ 
+ ## 2. What the formal representation contains
+ 
+-Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units." The cell is the one unit; expression and content are no longer units. [W-018]
++Will: "i'm pretty sure that expression is still the word for what sits in the space. "cell" is the unit of space." and "Pixel/voxel sounds good. We don’t have to strike cell altogether… just needs to be understood that cell is essentially the fixed canvas right?" Asked "Which do you mean: each cell is one fixed spot, the same as a pixel or voxel, or "cell" is the whole canvas?" (the session's question), Will: "1st". [W-093] Will: "expression shouldn't be considered a unit we'll just ditch expression altogether. content goes too. it's "cells" and those are the fundamental units." The cell is the one unit; expression and content are no longer units. [W-018]
+ 
+-A cell is both what persists and what is placed; it is located at a point outside the cone with coordinates on the three axes, one point per moment at which it is present. [W-018] Will: "cell is "a fixed place"." [W-090]
++A cell is located at a point outside the cone with coordinates on the three axes, one point per moment at which it is present. [W-018] Will: "cell is "a fixed place"." [W-090]
+ 
+-- cells may sit exactly on the surface, except at the apex, which is A itself and reserved for A. [S49] A cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: "In theory, sliding straight out would constitute another A altogether", clarified "Wait I thought you meant level with A"). The cell domain is height < 1. This is an exclusion from the occupant domain, not a relation from an occupant to an Axiom. [W-020]
++- expressions may sit exactly on the surface, except at the apex, which is A itself and reserved for A. [S49] A cell is never level with A: an off-axis point at height 1 is not an occupant of A's space (Will, 2026-10-22: "In theory, sliding straight out would constitute another A altogether", clarified "Wait I thought you meant level with A"). The cell domain is height < 1. This is an exclusion from the occupant domain, not a relation from an occupant to an Axiom. [W-020]
+ 
+ An instance is a point-in-time observation of state. Observation and estimation are distinct from the state observed: configuration, trace or a target may be directly observed, indirectly estimated or incompletely known under an application's declared evidence and measurement rules. An inferred quantity is not thereby unmeasurable, and a forecast is not an observed endpoint. [S25–S26; S54]
+ 
+-A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minimal causal-state representation. Configuration (the cells present at the moment, each at its position) and trace (what earlier moments leave behind) are named, readable parts, not an exhaustive definition; the remainder is marked unknown. A target or response variable affecting subsequent behavior belongs in the specified state or an explicitly conditioned application input; being outside a chosen trace component does not put it outside the full state. These roles need not be independent or disjoint. Agents, L1 and L2 are not part of a configuration. Whether agents persist across moments is empirical. [S47; S54]
++A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing. This requires predictive sufficiency, not a minimal causal-state representation. Configuration (the expressions present at the moment, each at its position) and trace (what earlier moments leave behind) are named, readable parts, not an exhaustive definition; the remainder is marked unknown. A target or response variable affecting subsequent behavior belongs in the specified state or an explicitly conditioned application input; being outside a chosen trace component does not put it outside the full state. These roles need not be independent or disjoint. Agents, L1 and L2 are not part of a configuration. Whether agents persist across moments is empirical. [S47; S54]
+ 
+ The general theory uses moments in order and nothing more; each application chooses continuous or step-by-step. Moments are not a fourth axis. [S46]
+ 

@@ -1,0 +1,13 @@
+1. m^2 = 2 E1 E2 (1 - cos alpha): max error over 1e4 random pairs = 1.3e-15
+2. pattern formula, 2000 random patterns of 2-8 members: max error = 1.4e-14 ; six members all in one direction: G(total) = 1.8e-15
+3. M(K1+K2) >= M(K1)+M(K2) on 2e4 random future causal pairs: violations = 0
+4. interior point = sum of two surface points (energies E/2 each): max error = 5.0e-16
+5. boost of a random interior point onto A's axis: max |boosted - (M,0,0)| = 1.5e-15 ; boost preserves G: max error = 1.1e-14
+6. ring of 2 equal contributions (E=0.3 each): total = [0.6 0.  0. ] ; M = 0.600000 = E_total
+6. ring of 3 equal contributions (E=0.3 each): total = [ 0.9 -0.   0. ] ; M = 0.900000 = E_total
+6. ring of 7 equal contributions (E=0.3 each): total = [2.1 0.  0. ] ; M = 2.100000 = E_total
+6. ring of 64 equal contributions (E=0.3 each): total = [19.2 -0.   0. ] ; M = 19.200000 = E_total
+7. 5000 random places: space-like = 5000 / 5000; E_down - E_across = d: max err 1.1e-16; s^2 = E_down^2 - E_across^2 = d(d+2D): max err 3.3e-16; a place's two landings sum to a null vector (asserted)
+8. q = p1 - p3 for equal-mass states (2e4 samples): max G(q) = -6.86e-05 (<= 0 means space-like/null)
+9. G(R45 v) = eta(v) = 2 v_r v_h on 1000 random vectors: max error = 3.1e-15
+   G of the down arm direction (v_r,v_h)=(0,-1): 1.0 (time-like); G of the across arm (-1,0): -1.0 (space-like); eta of both: 0 (null)

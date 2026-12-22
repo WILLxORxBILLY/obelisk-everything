@@ -1,0 +1,19 @@
+== slice loss rate: Bessel vs surface-to-volume law (D=0.01, beta=0.0707) ==
+R= 1.00  Bi=  9.998  lam_Bessel=  0.0475  lam_2sqrt2beta/R=  0.2000
+R= 0.80  Bi=  7.999  lam_Bessel=  0.0708  lam_2sqrt2beta/R=  0.2500
+R= 0.60  Bi=  5.999  lam_Bessel=  0.1166  lam_2sqrt2beta/R=  0.3333
+R= 0.40  Bi=  3.999  lam_Bessel=  0.2275  lam_2sqrt2beta/R=  0.4999
+R= 0.20  Bi=  2.000  lam_Bessel=  0.6395  lam_2sqrt2beta/R=  0.9998
+R= 0.10  Bi=  1.000  lam_Bessel=  1.5768  lam_2sqrt2beta/R=  1.9997
+R= 0.05  Bi=  0.500  lam_Bessel=  3.5397  lam_2sqrt2beta/R=  3.9994
+monotone decreasing in R and unbounded as R->0 (Bessel): True 1999.1982114859352
+
+== predicted quench heights for the simulated parameter sets ==
+set A: D=0.01 k=1.0 Lambda=4.0 beta=0.0707: h_q(Bessel)=0.762002479887129  h_q(well-mixed)=0.6000604045608886  closed well-mixed 1-4sqrt2 beta/(k(sqrtL-1)^2)=0.6001
+set B: D=0.1 k=1.0 Lambda=4.0 beta=0.0707: h_q(Bessel)=0.6344353951107993  h_q(well-mixed)=0.6000604045608886  closed well-mixed 1-4sqrt2 beta/(k(sqrtL-1)^2)=0.6001
+set C: D=0.01 k=1.0 Lambda=4.0 beta=0.03: h_q(Bessel)=0.8539846575866542  h_q(well-mixed)=0.830294372515224  closed well-mixed 1-4sqrt2 beta/(k(sqrtL-1)^2)=0.8303
+set D: D=0.01 k=1.0 Lambda=9.0 beta=0.0707: h_q(Bessel)=0.9178983499398459  h_q(well-mixed)=0.9000151011402221  closed well-mixed 1-4sqrt2 beta/(k(sqrtL-1)^2)=0.9000
+
+== near-quench 1D speeds (Lambda=3) for front1d's last check ==
+ell=0.9*ell_q: predicted fast speed 0.9317
+ell=0.97*ell_q: predicted fast speed 0.8397

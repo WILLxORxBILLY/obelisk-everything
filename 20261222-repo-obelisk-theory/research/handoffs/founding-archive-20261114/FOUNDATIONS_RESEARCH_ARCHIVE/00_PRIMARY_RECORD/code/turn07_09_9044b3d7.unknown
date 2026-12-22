@@ -1,0 +1,1 @@
+bash -lc nl -ba /mnt/data/session_verbatim_transcript.md | sed -n '188,230p;265,290p'; grep -nE '^\\\[|^\\\]|\$|\\frac|\\sum|\\underbrace' /mnt/data/session_verbatim_transcript.md

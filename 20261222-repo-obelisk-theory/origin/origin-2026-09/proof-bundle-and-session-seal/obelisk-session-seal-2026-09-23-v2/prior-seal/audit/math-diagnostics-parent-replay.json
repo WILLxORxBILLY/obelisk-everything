@@ -1,0 +1,44 @@
+{
+  "D1_affine_shared_endpoints": {
+    "conclusion": "Affine-in-height plus R(0)=1 and R(1)=0 forces R=1-h and zero exterior volume.",
+    "gap_integrand": "0",
+    "profile": "1 - h",
+    "solution": {
+      "alpha": "1",
+      "beta": "-1"
+    }
+  },
+  "D2_equal_volume_distinct_shape": {
+    "axis_profile": "h*(1 - h)/2 - h + 1",
+    "axis_volume": "11*pi/120",
+    "conclusion": "Installed exterior volume does not identify rotational symmetry or full 3D shape.",
+    "difference": "0",
+    "lopsided_coefficient_max": "-9/4 + sqrt(574)/8",
+    "lopsided_coefficient_min": "-11/4 + sqrt(574)/8",
+    "lopsided_profile": "h*(1 - h)*(cos(theta)/4 - 5/2 + sqrt(574)/8) - h + 1",
+    "lopsided_volume": "11*pi/120"
+  },
+  "D3_h10_population_count_nonidentification": {
+    "A_total_one_channel": "pi/20",
+    "Gprime": "-pi/40",
+    "Gprime_for_each_N": [
+      "-pi/40",
+      "-pi/40"
+    ],
+    "N_values_compared": [
+      10,
+      1000
+    ],
+    "conclusion": "With all displayed H10 inputs fixed, changing group size alone changes nothing because N is absent."
+  },
+  "D4_c3_auxiliary_effort_direction": {
+    "a_high": "3/4",
+    "a_low": "1/4",
+    "conclusion": "This historical auxiliary rule runs opposite to a monotone activation-to-total-effort premise.",
+    "difference_high_minus_low": "-1/2",
+    "e_high": "1/4",
+    "e_low": "3/4",
+    "rule": "e=E*theta*(1-a), with E=theta=1"
+  },
+  "label": "synthetic_diagnostics_not_proofs_of_the_theory"
+}

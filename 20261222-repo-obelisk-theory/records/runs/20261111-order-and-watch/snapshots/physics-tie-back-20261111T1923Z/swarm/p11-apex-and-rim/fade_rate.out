@@ -1,0 +1,75 @@
+1. removal: |chi_d(xi)| exp(gamma d) for gamma=0.1, a=0 (sharp two-point cast), d=10:
+   xi=0.000: sharp-cast factor 1.0000 (no fade with d at all, only the fixed two-point pattern); with removal x exp(-1) = 0.3679
+   xi=0.500: sharp-cast factor 0.8011 (no fade with d at all, only the fixed two-point pattern); with removal x exp(-1) = 0.2947
+   xi=1.000: sharp-cast factor 0.2837 (no fade with d at all, only the fixed two-point pattern); with removal x exp(-1) = 0.1044
+   xi=2.000: sharp-cast factor 0.8391 (no fade with d at all, only the fixed two-point pattern); with removal x exp(-1) = 0.3087
+   xi=3.142: sharp-cast factor 1.0000 (no fade with d at all, only the fixed two-point pattern); with removal x exp(-1) = 0.3679
+   => under removal every fineness fades at the same rate gamma; the two-point factor |cos(xi d/2)| does not decay with d
+
+2. smearing: fade rate three ways: (i) closed form, (ii) eigenvalue modulus of the 2x2 step matrix
+   M = [[z(1-a), z a], [a, 1-a]], z = exp(-i xi), (iii) slope of windowed maxima of |chi_d| (beats removed),
+   windows chosen so that |chi| stays far above double-precision floor
+  a=0.05: cutoff xi_c=0.1053 rad/cell (wavelength 59.7 cells); plateau rate -ln(1-2a)/2 = 0.05268; cast-point (atom) rate -ln(1-a) = 0.05129
+     xi= 0.0200 (wavelength   314.2): formula 0.00096  eigen 0.00096  measured 0.00096 (d 300->600)  coarse approx 0.00095
+     xi= 0.0500 (wavelength   125.7): formula 0.00632  eigen 0.00632  measured 0.00632 (d 300->600)  coarse approx 0.00594
+     xi= 0.1000 (wavelength    62.8): formula 0.03616  eigen 0.03616  measured 0.03615 (d 165->331)  coarse approx 0.02375
+     xi= 0.2000 (wavelength    31.4): formula 0.05268  eigen 0.05268  measured 0.05212 (d 113->227)  coarse approx 0.09500
+     xi= 0.0948 (wavelength    66.3): formula 0.02972  eigen 0.02972  measured 0.02972 (d 201->403)  coarse approx 0.02134
+     xi= 0.1158 (wavelength    54.2): formula 0.05268  eigen 0.05268  measured 0.04594 (d 113->227)  coarse approx 0.03187
+     xi= 0.5000 (wavelength    12.6): formula 0.05268  eigen 0.05268  measured 0.05342 (d 113->227)  coarse approx 0.59375
+     xi= 1.0000 (wavelength     6.3): formula 0.05268  eigen 0.05268  measured 0.05253 (d 113->227)  coarse approx 2.37500
+     xi= 2.0000 (wavelength     3.1): formula 0.05268  eigen 0.05268  measured 0.05395 (d 113->227)  coarse approx 9.50000
+     xi= 3.1416 (wavelength     2.0): formula 0.05268  eigen 0.05268  measured 0.05268 (d 113->227)  coarse approx 23.44031
+  a=0.1: cutoff xi_c=0.2227 rad/cell (wavelength 28.2 cells); plateau rate -ln(1-2a)/2 = 0.11157; cast-point (atom) rate -ln(1-a) = 0.10536
+     xi= 0.0200 (wavelength   314.2): formula 0.00045  eigen 0.00045  measured 0.00045 (d 300->600)  coarse approx 0.00045
+     xi= 0.0500 (wavelength   125.7): formula 0.00285  eigen 0.00285  measured 0.00285 (d 300->600)  coarse approx 0.00281
+     xi= 0.1000 (wavelength    62.8): formula 0.01188  eigen 0.01188  measured 0.01188 (d 300->600)  coarse approx 0.01125
+     xi= 0.2000 (wavelength    31.4): formula 0.06251  eigen 0.06251  measured 0.06251 (d 95->191)  coarse approx 0.04500
+     xi= 0.2004 (wavelength    31.4): formula 0.06294  eigen 0.06294  measured 0.06294 (d 95->190)  coarse approx 0.04519
+     xi= 0.2450 (wavelength    25.7): formula 0.11157  eigen 0.11157  measured 0.09629 (d 53->107)  coarse approx 0.06750
+     xi= 0.5000 (wavelength    12.6): formula 0.11157  eigen 0.11157  measured 0.11575 (d 53->107)  coarse approx 0.28125
+     xi= 1.0000 (wavelength     6.3): formula 0.11157  eigen 0.11157  measured 0.11404 (d 53->107)  coarse approx 1.12500
+     xi= 2.0000 (wavelength     3.1): formula 0.11157  eigen 0.11157  measured 0.10956 (d 53->107)  coarse approx 4.50000
+     xi= 3.1416 (wavelength     2.0): formula 0.11157  eigen 0.11157  measured 0.11157 (d 53->107)  coarse approx 11.10330
+  a=0.2: cutoff xi_c=0.5054 rad/cell (wavelength 12.4 cells); plateau rate -ln(1-2a)/2 = 0.25541; cast-point (atom) rate -ln(1-a) = 0.22314
+     xi= 0.0200 (wavelength   314.2): formula 0.00020  eigen 0.00020  measured 0.00020 (d 300->600)  coarse approx 0.00020
+     xi= 0.0500 (wavelength   125.7): formula 0.00125  eigen 0.00125  measured 0.00125 (d 300->600)  coarse approx 0.00125
+     xi= 0.1000 (wavelength    62.8): formula 0.00505  eigen 0.00505  measured 0.00505 (d 300->600)  coarse approx 0.00500
+     xi= 0.2000 (wavelength    31.4): formula 0.02085  eigen 0.02085  measured 0.02085 (d 287->575)  coarse approx 0.02000
+     xi= 0.4548 (wavelength    13.8): formula 0.14408  eigen 0.14408  measured 0.14408 (d 41->83)  coarse approx 0.10343
+     xi= 0.5559 (wavelength    11.3): formula 0.25541  eigen 0.25541  measured 0.21093 (d 23->46)  coarse approx 0.15451
+     xi= 0.5000 (wavelength    12.6): formula 0.21831  eigen 0.21831  measured 0.21491 (d 27->54)  coarse approx 0.12500
+     xi= 1.0000 (wavelength     6.3): formula 0.25541  eigen 0.25541  measured 0.26766 (d 23->46)  coarse approx 0.50000
+     xi= 2.0000 (wavelength     3.1): formula 0.25541  eigen 0.25541  measured 0.27200 (d 23->46)  coarse approx 2.00000
+     xi= 3.1416 (wavelength     2.0): formula 0.25541  eigen 0.25541  measured 0.24431 (d 23->46)  coarse approx 4.93480
+
+3. transfer factor |chi_d| table, a=0.1, versus cast length d (rows) and wavelength in cells (columns)
+      d         4         8        16        32        64       128
+      1  7.07e-01  9.24e-01  9.81e-01  9.95e-01  9.99e-01  1.00e+00
+      2  1.00e-01  7.36e-01  9.31e-01  9.83e-01  9.96e-01  9.99e-01
+      4  6.38e-01  2.18e-01  7.73e-01  9.41e-01  9.85e-01  9.96e-01
+      8  4.07e-01  3.92e-01  3.79e-01  8.22e-01  9.54e-01  9.88e-01
+     16  1.65e-01  1.51e-01  8.37e-02  5.66e-01  8.78e-01  9.69e-01
+     32  2.70e-02  2.11e-02  4.18e-03  2.33e-01  7.33e-01  9.27e-01
+     64  6.95e-04  2.56e-04  9.00e-04  3.58e-02  5.08e-01  8.49e-01
+    128  3.87e-07  4.02e-07  2.05e-07  8.23e-04  2.45e-01  7.13e-01
+   Laplace half-space reference exp(-2 pi d / lambda) at d=8:  3.49e-06  1.87e-03  4.32e-02  2.08e-01  4.56e-01  6.75e-01
+
+4. finest resolvable wavelength at cast length d (|chi_d| >= 0.1), a=0.1 vs Laplace (exp(-2 pi d/lambda) >= 0.1)
+   d=   2: smearing finest wavelength     2.00 cells (sqrt(d) scale:   1.41);  Laplace     5.46 cells
+   d=   4: smearing finest wavelength     2.00 cells (sqrt(d) scale:   2.00);  Laplace    10.92 cells
+   d=   8: smearing finest wavelength     2.00 cells (sqrt(d) scale:   2.83);  Laplace    21.83 cells
+   d=  16: smearing finest wavelength     2.00 cells (sqrt(d) scale:   4.00);  Laplace    43.66 cells
+   d=  32: smearing finest wavelength    27.25 cells (sqrt(d) scale:   5.66);  Laplace    87.32 cells
+   d=  64: smearing finest wavelength    37.00 cells (sqrt(d) scale:   8.00);  Laplace   174.64 cells
+   d= 128: smearing finest wavelength    51.00 cells (sqrt(d) scale:  11.31);  Laplace   349.28 cells
+   d= 256: smearing finest wavelength    71.25 cells (sqrt(d) scale:  16.00);  Laplace   698.56 cells
+
+5. continuum check: per-unit-length rate with eps -> 0, beta = 2 per unit length, q in rad per unit height
+   q=  0.5: continuum 0.01569; lattice eps=0.01 0.01537, eps=0.001 0.01565
+   q=  1.0: continuum 0.06351; lattice eps=0.01 0.06220, eps=0.001 0.06338
+   q=  2.0: continuum 0.26795; lattice eps=0.01 0.26179, eps=0.001 0.26733
+   q=  3.0: continuum 0.67712; lattice eps=0.01 0.65698, eps=0.001 0.67508
+   q=  4.0: continuum 2.00000; lattice eps=0.01 1.63424, eps=0.001 1.87731
+   q=  6.0: continuum 2.00000; lattice eps=0.01 2.04110, eps=0.001 2.00401
+   q= 10.0: continuum 2.00000; lattice eps=0.01 2.04110, eps=0.001 2.00401

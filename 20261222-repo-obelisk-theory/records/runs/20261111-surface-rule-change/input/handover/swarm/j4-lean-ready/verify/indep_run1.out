@@ -1,0 +1,30 @@
+PASS  walk cast share d=4  MC=0.72932 exact=0.72900 brief=0.729
+PASS  walk cast share d=16  MC=0.20625 exact=0.20589 brief=0.2059
+PASS  walk cast share d=64  MC=0.00127 exact=0.00131 brief=0.0013
+PASS  walk lands in strip [0,d]  min=0 max=16
+PASS  mean_index (pD = 1/2)  MC=7.9944 formula=8.0000
+PASS  mean_index (pD = 0.8)  MC=9.4552 formula=9.4578
+PASS  276 places  276
+PASS  ratio second/first top value (place-level eigen)  0.251074
+PASS  G = min(N+1-max) and G T = (N+1) I  
+PASS  bargain_quadratic_le with S empty, c=-1 (expect the stated inequality to FAIL)  lhs=0.0 rhs=-1.0
+PASS  bargain top eigenvalue <= c (random, S nonempty)  max(lam-c)=-4.183e-02
+PASS  fold_window (root count over eps grid)  
+PASS  semenov_two_roots (sign changes)  
+PASS  two_zeros_iff (sign changes)  
+PASS  mm_r3 = 8/35  gamma=0.228571 MC=0.2288
+PASS  surface_far (min over surface - d^2/2 >= 0)  worst margin=-2.22e-16
+PASS  no_switch (only rest state when beta*lam<1; iteration)  
+PASS  readers_card (enumeration, top row kept) and apex_unread  
+PASS  green_colsum / stall_integral / fick_dissipation / constant_return_time (quad)  
+PASS  front_param / front_min  
+PASS  nagumo front solves the ODE (finite differences)  
+PASS  patch_root closed form / hardening_unique_rest (one root)  
+FAIL  pressure_sign_iff (grid search for a disagreeing I)  
+PASS  heading_totals_conserved_iff  
+PASS  mirror_lawReg  
+PASS  receivers_area t(1-t) (MC)  
+INFO  catalogue: 150 rows {'DRAFTED': 89, 'READY-NOT-DRAFTED': 41, 'ALREADY-IN-LEAN': 4, 'NOT-READY': 15, 'EXCLUDED': 1}
+INFO  drafts: theorems 134, defs 34, sorry tokens 113, sorry proof lines 111
+
+25 PASS, 1 FAIL

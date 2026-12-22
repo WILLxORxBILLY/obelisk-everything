@@ -1,0 +1,20 @@
+S7c: N=23 uniform lam1=60.985468 -> predicted onset beta*=0.016397
+  g=tanh             beta=0.950/lam1 final |e|=2.386e-14 min e=-8.37e-15
+  g=tanh             beta=0.995/lam1 final |e|=2.820e-10 min e=2.86e-13
+  g=tanh             beta=1.005/lam1 final |e|=1.380e+00 min e=1.39e-03
+  g=tanh             beta=1.050/lam1 final |e|=4.225e+00 min e=4.44e-03
+  g=tanh             beta=1.500/lam1 final |e|=1.043e+01 min e=1.51e-02
+  g=y/(1+y) on y>=0  beta=0.950/lam1 final |e|=2.241e-13 min e=0.00e+00
+  g=y/(1+y) on y>=0  beta=0.995/lam1 final |e|=8.556e-11 min e=8.59e-14
+  g=y/(1+y) on y>=0  beta=1.005/lam1 final |e|=5.862e-02 min e=5.92e-05
+  g=y/(1+y) on y>=0  beta=1.050/lam1 final |e|=5.631e-01 min e=5.93e-04
+  g=y/(1+y) on y>=0  beta=1.500/lam1 final |e|=4.075e+00 min e=6.02e-03
+  f=1e-3, beta=0.3/lam1: |e|=2.174e-02 (positive, no threshold)
+
+T2(i): 300 random pairs rho<=rho' (all 5 weightings, N=20): eigenvalue order violations=0, strictness failures=0
+T2(ii) n=60 uniform: mirror lam1=383.3845; best rank-one passive/mirror=1.2331; best of 200 random stochastic B/mirror=0.8686; column-sum bound/mirror=1.2331; pi^2/8=1.2337
+  local return rho=0.5 gamma=0.5: ratio=0.7500
+  local return rho=0.5 gamma=1.5: ratio=1.2500
+  two directions rhoA=0.6 rhoB=0.6 cross=0.0: lam1=0.08520 lam2=0.08520 share A=1.000 same sign=False
+  two directions rhoA=0.6 rhoB=0.6 cross=0.3: lam1=0.08520 lam2=0.07242 share A=0.500 same sign=True
+  two directions rhoA=0.7 rhoB=0.6 cross=0.3: lam1=0.08879 lam2=0.07574 share A=0.676 same sign=True

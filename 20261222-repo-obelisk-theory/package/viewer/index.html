@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Obelisk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"></head>
+<body>
+<three-d-stage name="obelisk"></three-d-stage>
+<div id="hud">
+  <details class="sec" id="intro"><summary>About Obelisk</summary><p>Obelisk is a formal geometric picture of one local space, defined by an operative axiom, A: the reference that makes the mapping mean anything. A sits at the apex of a fixed reference cone (unit height, radius 1, 45° sides, the same for every A). The model never chooses A, never adjusts it to fit the data and never computes it. If A changes, the space itself changes, and if A is not in force, the model switches it off (L1 = 0) rather than bending it. Whatever the system is, people, cells, a swarm or a geyser, it shows up as cells, the theory’s unit since TC-020 (2026-10-22): labelled points on or outside the cone, never inside it, never at the apex and never level with A. Height runs from material (0) to constitutive (1, A). Direction around the axis gives the mix of local/global and input/output, with the poles a quarter-turn apart. Distance beyond the surface is departure, which measures compatibility: zero departure is full compatibility. A cell’s height and direction may differ between moments; a cell that turns is the same cell, and motion along a ray from A is measured change. Most scenarios here still hold each point at one height and direction, a viewer choice; the Cells tab moves them freely. The visible configuration is the set of cells at their positions at a moment. Under the later state/configuration decision, configuration and trace are parts of state, not an exhaustive definition. This viewer does not yet model that fuller state or trace. The space it fills around the cone, minus the cone, is the residual, the gap between what is happening and A; how that space is drawn is not yet selected (shadow and sector are the two candidates computed here; Minkowski and fin are also open; the convex hull is not a candidate).</p><p>Over a window between two records, Obelisk reads three things. L1: is A operative? L2: how strongly the system takes A as its reference (activation), supplied by each application as one value per window and never computed by the theory. L3: the signed change in the residual, positive when the gap shrank. When all of these are known, the reading is V = L2 · L3. Otherwise the State Law gives no number, only Absent, Inoperative or Unsigned. The runs here illustrate selected dynamics, not independent tests of hypotheses: activation is not result, so a system can be fully engaged while the gap widens. The surface may be an asymptotic limit that the gap approaches but never reaches (H1, which the theory leaves open). Agents are patterns that return to a reference state when disturbed, and some disturbances break them. Cells more than a right angle apart, seen from A, oppose each other. A measured zero, missing evidence and a switched-off A are three different answers. Every placement, rate and evidence series is an application choice, labelled as one.</p></details>
+  <div id="tabs"></div>
+  <div id="title"></div>
+  <div class="abtabs" id="abtabs"></div>
+  <div id="abtext"></div>
+  <div id="ctl"></div>
+  <div id="ctl2"></div>
+  <div id="stat"><div id="st-win"></div><div id="st-mom"></div>
+    <div class="rows" id="st-rows"></div><div class="chips" id="st-chips"><div class="chip"><b>L1</b><span id="st-L1"></span></div><div class="chip"><b>L2</b><span id="st-L2"></span></div><div class="chip"><b>L3</b><span id="st-L3"></span></div><div class="chip"><b>V</b><span id="st-V"></span></div></div>
+    <div id="st-status"></div></div>
+  <details class="sec" open><summary>Readout</summary><div id="read"></div></details>
+  <details class="sec" open><summary>Legend</summary><div id="legend"></div></details>
+  <details class="sec" open><summary>Series</summary><canvas id="plot" width="300" height="90"></canvas><canvas id="agents" width="300" height="70"></canvas></details>
+  <div class="foot">Illustrative runs. Laws are the sources’ unselected examples, not selected model laws.</div>
+  <div class="foot"><a href="./flow.html">Where cells go</a>: trajectories and the landing map under tent (default selection for testing), sector and sweep. The law of motion there is a declared synthetic law for test worlds only (W-030).</div>
+  <div id="exports"></div>
+</div>
+
+<script type="module" src="./src/app.js"></script></body></html>

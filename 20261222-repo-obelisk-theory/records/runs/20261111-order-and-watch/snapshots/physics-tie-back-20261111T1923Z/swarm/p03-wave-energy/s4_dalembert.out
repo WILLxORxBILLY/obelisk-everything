@@ -1,0 +1,13 @@
+1. lattice rule phi(i+1,j+1)-phi(i+1,j)-phi(i,j+1)+phi(i,j) on F(i)+G(j): max |.| = 0
+   converse: field built by the rule minus (psi(i,0)+psi(0,j)-psi(0,0)): max |.| = 0
+2. mirror identity phi(p)+phi(p*) = phi(down)+phi(across) on all 861 lattice places of the law region: failures = 0
+3. one-sided discrete d'Alembert from the strip on diagonals N, N+1: failures = 0
+4. CFL=1 leapfrog stencil in (tau=i+j, xi=j-i) coordinates is the same four points: identity by relabelling
+5. continuum d'Alembert on 200 random places; interval endpoints = cast points (asserted); max |formula - phi| = 8.88e-16
+6. domain of dependence of the surface vs law region (i<=N, j<=N) on 6400 points: mismatches = 0
+7. Riemann function J0(m sqrt(ab)) for phi_rh + m^2/4 phi = 0: max residual (FD, eps=1e-4) = 1.33e-08
+   discrete tachyonic rule (c=0.05), same data: value at (24,24) = 2404.0953
+   discrete massive rule (c=0.05), unit data on both arms: value at (24,24) = -0.6752 (c=0 would give 1.0000)
+8. interaction statistic (rms mixed diff / rms second diff): wave field = 3.965e-16 ; wave + noise 0.01 = 0.061 ; diffusion field, same boundary = 0.646
+9. mirror p -> p*: points where [p in law region with r>=0] differs from [p* in cone section with h*<=1]: 0 of 200000
+   eta(v) = -0.385663  eta(dp*(v)) = -0.385663 ; future (v_r,v_h>=0) maps to past (both <= 0)

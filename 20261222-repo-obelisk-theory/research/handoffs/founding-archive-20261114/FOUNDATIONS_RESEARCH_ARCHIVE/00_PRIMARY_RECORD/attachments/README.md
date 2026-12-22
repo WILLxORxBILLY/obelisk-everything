@@ -1,0 +1,1 @@
+The share payload contains no user-uploaded file bytes. The `@PDF` turn is a request to render the transcript, not an uploaded PDF. Sandbox files ChatGPT linked (`sandbox:/mnt/data/...`) were not included in the public share.

@@ -1,0 +1,67 @@
+taus: [0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
+Quarter A (share above 2/5, sending below 1/2): fate string over increasing tau; claim: S...SL...L (switch at most once, S to L)
+  (0.45, 0.05): SSSSSSSSS
+  (0.45, 0.15): SSSSSSSSS
+  (0.45, 0.3): SSSSSSSSL
+  (0.45, 0.45): SSSSSLLLL
+  (0.6, 0.05): SSSSSSSLL
+  (0.6, 0.15): SSSSSSLLL
+  (0.6, 0.3): SSSSSLLLL
+  (0.6, 0.45): SSSLLLLLL
+  (0.75, 0.05): SSSSSSLLL
+  (0.75, 0.15): SSSSSSLLL
+  (0.75, 0.3): SSSSLLLLL
+  (0.75, 0.45): SSLLLLLLL
+  (0.9, 0.05): SSSSSSLLL
+  (0.9, 0.15): SSSSSLLLL
+  (0.9, 0.3): SSSSLLLLL
+  (0.9, 0.45): SSLLLLLLL
+  (1.0, 0.05): SSSSSSLLL
+  (1.0, 0.15): SSSSSLLLL
+  (1.0, 0.3): SSSSLLLLL
+  (1.0, 0.45): SSLLLLLLL
+Quarter A monotone in tau on this grid: True
+Quarter B (share below 2/5, sending above 1/2): claim: L...LS...S as tau increases
+  (0.0, 0.55): LLSSSSSSS
+  (0.0, 0.8): LLLLSSSSS
+  (0.0, 1.2): LLLLLLSSS
+  (0.0, 2.0): LLLLLLSSS
+  (0.0, 3.0): LLLLLLLSS
+  (0.1, 0.55): LLSSSSSSS
+  (0.1, 0.8): LLLLLSSSS
+  (0.1, 1.2): LLLLLLSSS
+  (0.1, 2.0): LLLLLLLSS
+  (0.1, 3.0): LLLLLLLLS
+  (0.2, 0.55): LLLSSSSSS
+  (0.2, 0.8): LLLLLLSSS
+  (0.2, 1.2): LLLLLLLSS
+  (0.2, 2.0): LLLLLLLLS
+  (0.2, 3.0): LLLLLLLLS
+  (0.3, 0.55): LLLLSSSSS
+  (0.3, 0.8): LLLLLLLSS
+  (0.3, 1.2): LLLLLLLLS
+  (0.3, 2.0): LLLLLLLLL
+  (0.3, 3.0): LLLLLLLLL
+  (0.38, 0.55): LLLLLLSSS
+  (0.38, 0.8): LLLLLLLLL
+  (0.38, 1.2): LLLLLLLLL
+  (0.38, 2.0): LLLLLLLLL
+  (0.38, 3.0): LLLLLLLLL
+Quarter B monotone in tau on this grid: True
+Slow place (tau = 0.01): fate of starts on a grid; claim: decided by sending alone (lit iff e0 > 1/2)
+  share 0.05: sendings 0.3,0.45,0.55,0.7 -> SSLL
+  share 0.3: sendings 0.3,0.45,0.55,0.7 -> SSLL
+  share 0.6: sendings 0.3,0.45,0.55,0.7 -> SSLL
+  share 0.95: sendings 0.3,0.45,0.55,0.7 -> SSLL
+  mismatches with 'lit iff sending > 1/2': 0
+Fast place (tau = 100): claim: decided by store alone (lit iff rho0 > 2/5, for e0 > 0)
+  sending 0.1: shares 0.3,0.37,0.43,0.6 -> SSLL
+  sending 0.4: shares 0.3,0.37,0.43,0.6 -> SSLL
+  sending 0.8: shares 0.3,0.37,0.43,0.6 -> SSLL
+  sending 2.5: shares 0.3,0.37,0.43,0.6 -> SLLL
+  mismatches with 'lit iff share > 2/5': 1
+The one mismatch above, (share 0.37, sending 2.5), at faster rates:
+  tau=100.0: L
+  tau=300.0: S
+  tau=1000.0: S
+  tau=3000.0: S

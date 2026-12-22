@@ -1,0 +1,38 @@
+{
+  "status": "phase2_complete_top_role_provisional",
+  "phase1": "complete",
+  "phase2": "complete for the top role; no claim of partner signoff",
+  "agreement_status": "agree_with_corrections",
+  "working_story_sha256": "3655ef9d02c27029dabbc4df0b08c328fa6f05dd003ac373ac1676f232fb1014",
+  "files": [
+    "STORY-SEED.md",
+    "STORY-SEED.json",
+    "PHASE1.json",
+    "REPORT.md",
+    "MAP.json",
+    "STORY-AGREEMENT.md",
+    "STORY-AGREEMENT.json",
+    "CONDITIONAL-GEOMETRY.md",
+    "build_conditional_map.py",
+    "validate_conditional_map.py",
+    "VALIDATION-TOP.json",
+    "COMPLETE.json"
+  ],
+  "checks_actually_run": [
+    "Read both seeds and the complete provisional working story; SHA-256 matches the requested digest.",
+    "Ran build_conditional_map.py: 12 moments, 18 labeled cell identities, 189 present-cell records, computed height-band and sector gaps and whole directions for an explicit illustrative sector-column diagnostic.",
+    "Ran validate_conditional_map.py: pass; checked every present-cell domain, projection, sector and band, moment identity, story digest, prior pointers, M04 no-change and M09 lifecycle and competing-band example.",
+    "Independently checked the analytic sector-column integral by midpoint quadrature (6000 samples per occupied band-sector): maximum absolute error 7.95e-10; tested 90-degree rotation symmetry (maximum difference 1.12e-16).",
+    "Compared all 12 rounded report whole-gap values to MAP.json and validated the required STORY-AGREEMENT.json keys and moment schema."
+  ],
+  "limits": [
+    "Fiction and coordinates are stipulated, not historical or empirical measurements.",
+    "The sector-column diagnostic is an explicitly specified application-only drawing, not an implemented or selected theory candidate; tent/shadow and other candidate outputs were not computed.",
+    "No normalization, L3, V, empirical activation instrument or proof of theory was supplied."
+  ],
+  "unresolved": [
+    "Partner acceptance of the corrections and reconciliation of independent placements and cell lifecycles.",
+    "Whether a categorical rejection of congregational accountability at M08 is placeable relative to the narrower candidate A; a broader A would require a separate invocation.",
+    "The particular gap signs depend on stipulated placements and the illustrative drawing, and may differ under other defensible choices."
+  ]
+}

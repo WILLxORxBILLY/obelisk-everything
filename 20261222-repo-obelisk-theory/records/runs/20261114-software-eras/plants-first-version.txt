@@ -1,0 +1,65 @@
+Plants on package/ERAS.json and the sources, each reverted after its run.
+
+== PLANT: meg.py removed from ERAS.json (module missing)
+   exit code 1  (caught)
+   FAIL: test_every_module_is_listed_exactly_once (tests.test_eras.ErasTests.test_every_module_is_listed_exactly_once)
+   AssertionError: Lists differ: ['package/src/obelisk/meg.py'] != []
+   last line: FAILED (failures=1)
+== PLANT: window.py listed a second time, in history
+   exit code 1  (caught)
+   FAIL: test_each_entry_has_its_words (tests.test_eras.ErasTests.test_each_entry_has_its_words)
+   AssertionError: None is not true : history: package/src/obelisk/window.py is history and names no ruling
+   FAIL: test_each_python_module_opens_with_its_groups_label (tests.test_eras.ErasTests.test_each_python_module_opens_with_its_groups_label)
+   AssertionError: False is not true : history: package/src/obelisk/window.py: the label in ERAS.json does not open with 'ERA: history.'
+   last line: FAILED (failures=3)
+== PLANT: a listed path that does not exist (normalise.py)
+   exit code 1  (caught)
+   ERROR: test_each_python_module_opens_with_its_groups_label (tests.test_eras.ErasTests.test_each_python_module_opens_with_its_groups_label)
+   FAIL: test_every_listed_path_exists (tests.test_eras.ErasTests.test_every_listed_path_exists)
+   AssertionError: False is not true : current: package/src/obelisk/normalise.py does not exist
+   FAIL: test_every_module_is_listed_exactly_once (tests.test_eras.ErasTests.test_every_module_is_listed_exactly_once)
+   last line: FAILED (failures=2, errors=1)
+== PLANT: history entry (flow.py) with no ruling
+   exit code 1  (caught)
+   FAIL: test_each_entry_has_its_words (tests.test_eras.ErasTests.test_each_entry_has_its_words)
+   AssertionError: [] is not true : history: package/src/obelisk/flow.py is history and names no ruling
+   last line: FAILED (failures=1)
+== PLANT: history entry (regions.py) naming a ruling that is not in APPROVALS (W-9999)
+   exit code 1  (caught)
+   FAIL: test_each_entry_has_its_words (tests.test_eras.ErasTests.test_each_entry_has_its_words)
+   AssertionError: 'W-9999' not found in {'W-073', 'W-028', 'S44', 'W-076', 'S13', 'S26', 'W-053', 'W-054', 'W-055', 'W-072', 'W-031-input', 'W-058-input', 'W-010', 'W-067', 'W-061', 'W-042', 'W-004', 'W-084', 'S42', 'W-065', 'W-081', 'W-083', 'S34', 'W-074', 'W-016', 'W-044', 'W-048-input', 'W-069-not
+   FAIL: test_each_python_module_opens_with_its_groups_label (tests.test_eras.ErasTests.test_each_python_module_opens_with_its_groups_label)
+   AssertionError: 'W-9999' not found in 'ERA: history. Not the current model; kept runnable and tested as software. Rests on a picture a later ruling ended: the tent, sector and sweep drawings, with the tent as the default for testing, which W-085 and W-086 archived, and the reach from A, a measure al
+   last line: FAILED (failures=2)
+== PLANT: cells.py moved to current while its docstring says history
+   exit code 1  (caught)
+   FAIL: test_each_entry_has_its_words (tests.test_eras.ErasTests.test_each_entry_has_its_words)
+   AssertionError: '' is not true : current: package/src/obelisk/cells.py does not say which lines of the approved text
+   FAIL: test_each_python_module_opens_with_its_groups_label (tests.test_eras.ErasTests.test_each_python_module_opens_with_its_groups_label)
+   AssertionError: False is not true : current: package/src/obelisk/cells.py: the label in ERAS.json does not open with 'ERA: current.'
+   last line: FAILED (failures=2)
+== PLANT: window.py docstring: label paragraph deleted
+   exit code 1  (caught)
+   FAIL: test_each_python_module_opens_with_its_groups_label (tests.test_eras.ErasTests.test_each_python_module_opens_with_its_groups_label)
+   AssertionError: False is not true : current: package/src/obelisk/window.py: the module docstring does not open with its label
+   last line: FAILED (failures=1)
+== PLANT: window.py docstring opens 'ERA: history.' while ERAS.json says current
+   exit code 1  (caught)
+   FAIL: test_each_python_module_opens_with_its_groups_label (tests.test_eras.ErasTests.test_each_python_module_opens_with_its_groups_label)
+   AssertionError: False is not true : current: package/src/obelisk/window.py: the module docstring does not open with its label
+   last line: FAILED (failures=1)
+== PLANT: a new module zz_unlisted.py under package/src/obelisk
+   exit code 1  (caught)
+   FAIL: test_every_module_is_listed_exactly_once (tests.test_eras.ErasTests.test_every_module_is_listed_exactly_once)
+   AssertionError: Lists differ: ['package/src/obelisk/zz_unlisted.py'] != []
+   last line: FAILED (failures=1)
+== PLANT: package/src/README.md without its label
+   exit code 1  (caught)
+   FAIL: test_readmes_carry_the_label (tests.test_eras.ErasTests.test_readmes_carry_the_label)
+   AssertionError: False is not true : package/src/README.md does not open with the era label
+   last line: FAILED (failures=1)
+
+After the plants, the test on the restored tree:
+== PLANT: restored tree (expected: not a failure)
+   exit code 0  (NOT CAUGHT)
+   last line: OK

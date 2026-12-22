@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "exact_models": 14,
+  "binary_mask_reconstruction_and_optimal_design_ranks": 14,
+  "exact_generating_function_checks": 168,
+  "partial_control_ranks": [
+    {
+      "n": 2,
+      "unknown_edges": 1,
+      "good_rank": 1,
+      "zero_coordinate_rank": null
+    },
+    {
+      "n": 3,
+      "unknown_edges": 3,
+      "good_rank": 3,
+      "zero_coordinate_rank": 2
+    },
+    {
+      "n": 4,
+      "unknown_edges": 6,
+      "good_rank": 6,
+      "zero_coordinate_rank": 5
+    },
+    {
+      "n": 5,
+      "unknown_edges": 10,
+      "good_rank": 10,
+      "zero_coordinate_rank": 9
+    },
+    {
+      "n": 6,
+      "unknown_edges": 15,
+      "good_rank": 15,
+      "zero_coordinate_rank": 14
+    },
+    {
+      "n": 7,
+      "unknown_edges": 21,
+      "good_rank": 21,
+      "zero_coordinate_rank": 20
+    },
+    {
+      "n": 8,
+      "unknown_edges": 28,
+      "good_rank": 28,
+      "zero_coordinate_rank": 27
+    },
+    {
+      "n": 9,
+      "unknown_edges": 36,
+      "good_rank": 36,
+      "zero_coordinate_rank": 35
+    }
+  ],
+  "singular_fiber_cases": 5,
+  "simulation": {
+    "seed": 65112026,
+    "windows_per_mask": 400000,
+    "results": [
+      {
+        "mask": [
+          0.75,
+          0.25,
+          0.75,
+          0.25
+        ],
+        "mean": 4.9985475,
+        "excess_variance": 2.8611675395313476,
+        "expected_excess": 2.875,
+        "empty_frequency": 0.0287375,
+        "log_empty_frequency": -3.5495523888928373,
+        "expected_log_empty": -3.5625
+      },
+      {
+        "mask": [
+          0.75,
+          0.25,
+          0.25,
+          0.75
+        ],
+        "mean": 4.9932325,
+        "excess_variance": 2.1153919725049315,
+        "expected_excess": 2.125,
+        "empty_frequency": 0.01946,
+        "log_empty_frequency": -3.939394202224278,
+        "expected_log_empty": -3.9375
+      }
+    ],
+    "observed_contrast": 0.7457755670264161,
+    "expected_contrast": 0.75,
+    "binary_log_probability_contrast": 0.3898418133314405,
+    "expected_binary_log_probability_contrast": 0.375
+  }
+}

@@ -1,0 +1,13 @@
+Mixed starts at three rates (share, sending) -> fate; number of changes in the sign pattern of the two rates
+ tau=0.2: (0.9, 0.1): silent, 1; (0.9, 0.3): silent, 1; (0.6, 0.45): silent, 1; (0.1, 0.9): lit, 1; (0.1, 2.5): lit, 1; (0.3, 0.6): lit, 1; (0.05, 0.55): silent, 1
+ tau=1.0: (0.9, 0.1): silent, 1; (0.9, 0.3): lit, 1; (0.6, 0.45): lit, 1; (0.1, 0.9): lit, 1; (0.1, 2.5): lit, 1; (0.3, 0.6): lit, 1; (0.05, 0.55): silent, 1
+ tau=5.0: (0.9, 0.1): lit, 1; (0.9, 0.3): lit, 1; (0.6, 0.45): lit, 1; (0.1, 0.9): silent, 1; (0.1, 2.5): lit, 1; (0.3, 0.6): silent, 1; (0.05, 0.55): silent, 1
+An increasing path inside one mixed quarter (share above 2/5, sending below 1/2): P(s) = (0.6 + 0.3 s, 0.05 + 0.44 s)
+ tau=0.2: fates SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSLLLLLL; one switch at s=0.8721389036; the run from the switching start is at (0.4000, 0.5000) at time 25 (middle state 0.4, 0.5)
+ tau=1.0: fates SSSSSSSSSSSSSSSSSSSSSSLLLLLLLLLLLLLLLLLLL; one switch at s=0.5355349397; the run from the switching start is at (0.4000, 0.5000) at time 25 (middle state 0.4, 0.5)
+ tau=5.0: fates SSSSSLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL; one switch at s=0.1083759794; the run from the switching start is at (0.4000, 0.5000) at time 25 (middle state 0.4, 0.5)
+The other mixed quarter (share below 2/5, sending above 1/2): Q(s) = (0.02 + 0.36 s, 0.52 + 2.4 s)
+ tau=0.2: fates SLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+ tau=1.0: fates SSSSSLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+ tau=5.0: fates SSSSSSSSSSSSSSSLLLLLLLLLLLLLLLLLLLLLLLLLL
+ tau=25.0: fates SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSLLLLLLLLLLL

@@ -1,0 +1,453 @@
+{
+ "store": {
+  "40": {
+   "kept:raises|bounced:no effect|old:uninformative": 7,
+   "kept:raises|bounced:lowers|old:uninformative": 2,
+   "kept:raises|bounced:uninformative|old:uninformative": 3
+  },
+  "100": {
+   "kept:raises|bounced:lowers|old:uninformative": 7,
+   "kept:raises|bounced:no effect|old:uninformative": 5
+  },
+  "200": {
+   "kept:raises|bounced:lowers|old:uninformative": 5,
+   "kept:raises|bounced:lowers|old:no effect": 4,
+   "kept:raises|bounced:no effect|old:uninformative": 3
+  },
+  "parser_agreement": 0.9987881764496703,
+  "example": [
+   [
+    40,
+    {
+     "articles": 40,
+     "arrivals": 10160,
+     "sent_back": 1710,
+     "kept": {
+      "odds_ratio": 1.6282899155347188,
+      "lo": 1.3854282819574042,
+      "hi": 1.9009904270398406
+     },
+     "bounced": {
+      "odds_ratio": 0.9398026257027216,
+      "lo": 0.8048288817551997,
+      "hi": 1.0989480678939598
+     },
+     "old": {
+      "odds_ratio": 0.8369461418901182,
+      "lo": 0.5559873949042077,
+      "hi": 1.3376476895334506
+     }
+    }
+   ],
+   [
+    100,
+    {
+     "articles": 99,
+     "arrivals": 27467,
+     "sent_back": 5004,
+     "kept": {
+      "odds_ratio": 1.4643984162099029,
+      "lo": 1.3464166729330374,
+      "hi": 1.6130535351119515
+     },
+     "bounced": {
+      "odds_ratio": 0.8957892562634675,
+      "lo": 0.8227945133372512,
+      "hi": 0.9816373381501526
+     },
+     "old": {
+      "odds_ratio": 1.0977935229154951,
+      "lo": 0.8026979647933586,
+      "hi": 1.4671266408011843
+     }
+    }
+   ],
+   [
+    200,
+    {
+     "articles": 198,
+     "arrivals": 51110,
+     "sent_back": 9254,
+     "kept": {
+      "odds_ratio": 1.4914068491794594,
+      "lo": 1.4091716180501297,
+      "hi": 1.595226864471892
+     },
+     "bounced": {
+      "odds_ratio": 0.8736460478595058,
+      "lo": 0.8230145502456095,
+      "hi": 0.9257558725395924
+     },
+     "old": {
+      "odds_ratio": 1.2265465201489905,
+      "lo": 0.9930385378406797,
+      "hi": 1.503049387315728
+     }
+    }
+   ]
+  ]
+ },
+ "watch": {
+  "40": {
+   "kept:raises|bounced:raises|old:uninformative": 12
+  },
+  "100": {
+   "kept:raises|bounced:raises|old:uninformative": 12
+  },
+  "200": {
+   "kept:raises|bounced:raises|old:no effect": 5,
+   "kept:raises|bounced:raises|old:uninformative": 6,
+   "kept:raises|bounced:raises|old:lowers": 1
+  },
+  "parser_agreement": 0.998930839446878,
+  "example": [
+   [
+    40,
+    {
+     "articles": 40,
+     "arrivals": 11369,
+     "sent_back": 2932,
+     "kept": {
+      "odds_ratio": 1.5229485038340458,
+      "lo": 1.3768028741018228,
+      "hi": 1.6943718950630708
+     },
+     "bounced": {
+      "odds_ratio": 1.378652329663216,
+      "lo": 1.213616785077241,
+      "hi": 1.528682810843071
+     },
+     "old": {
+      "odds_ratio": 1.3950764116261947,
+      "lo": 0.9886895610781519,
+      "hi": 2.194684405889996
+     }
+    }
+   ],
+   [
+    100,
+    {
+     "articles": 100,
+     "arrivals": 24155,
+     "sent_back": 6223,
+     "kept": {
+      "odds_ratio": 1.4522973275336044,
+      "lo": 1.3425212580836945,
+      "hi": 1.5832750312236377
+     },
+     "bounced": {
+      "odds_ratio": 1.366212683721493,
+      "lo": 1.2623949222543775,
+      "hi": 1.483723387630258
+     },
+     "old": {
+      "odds_ratio": 1.2125939597853301,
+      "lo": 0.9306560662579729,
+      "hi": 1.61791277942776
+     }
+    }
+   ],
+   [
+    200,
+    {
+     "articles": 200,
+     "arrivals": 47551,
+     "sent_back": 12030,
+     "kept": {
+      "odds_ratio": 1.4421161496806312,
+      "lo": 1.3654075014689233,
+      "hi": 1.526433301895745
+     },
+     "bounced": {
+      "odds_ratio": 1.3386731653156125,
+      "lo": 1.2577359526721184,
+      "hi": 1.4162169003449263
+     },
+     "old": {
+      "odds_ratio": 0.9687209382603907,
+      "lo": 0.805309796129572,
+      "hi": 1.17295079700385
+     }
+    }
+   ]
+  ]
+ },
+ "memory": {
+  "40": {
+   "kept:raises|bounced:no effect|old:uninformative": 5,
+   "kept:raises|bounced:uninformative|old:uninformative": 1,
+   "kept:uninformative|bounced:no effect|old:uninformative": 1,
+   "kept:raises|bounced:lowers|old:uninformative": 5
+  },
+  "100": {
+   "kept:raises|bounced:lowers|old:uninformative": 10,
+   "kept:raises|bounced:no effect|old:uninformative": 2
+  },
+  "200": {
+   "kept:raises|bounced:lowers|old:uninformative": 9,
+   "kept:raises|bounced:lowers|old:no effect": 3
+  },
+  "parser_agreement": 0.9988693994663967,
+  "example": [
+   [
+    40,
+    {
+     "articles": 40,
+     "arrivals": 9246,
+     "sent_back": 2840,
+     "kept": {
+      "odds_ratio": 1.3016578192597381,
+      "lo": 1.1685408687999155,
+      "hi": 1.4702082780462673
+     },
+     "bounced": {
+      "odds_ratio": 0.9784771749975023,
+      "lo": 0.8799919154881898,
+      "hi": 1.0938227494607664
+     },
+     "old": {
+      "odds_ratio": 0.91310045702208,
+      "lo": 0.7256305363059122,
+      "hi": 1.2655534287182622
+     }
+    }
+   ],
+   [
+    100,
+    {
+     "articles": 100,
+     "arrivals": 24958,
+     "sent_back": 6975,
+     "kept": {
+      "odds_ratio": 1.2908573852956657,
+      "lo": 1.2024747230006674,
+      "hi": 1.3958697392617894
+     },
+     "bounced": {
+      "odds_ratio": 0.9144444784874046,
+      "lo": 0.8471971950228446,
+      "hi": 0.9934232788928866
+     },
+     "old": {
+      "odds_ratio": 1.0692239535973367,
+      "lo": 0.8651157123067488,
+      "hi": 1.3151308624117528
+     }
+    }
+   ],
+   [
+    200,
+    {
+     "articles": 200,
+     "arrivals": 47993,
+     "sent_back": 13396,
+     "kept": {
+      "odds_ratio": 1.2417895681949982,
+      "lo": 1.180745485723056,
+      "hi": 1.3162488139059492
+     },
+     "bounced": {
+      "odds_ratio": 0.8912725241677733,
+      "lo": 0.8410947596512424,
+      "hi": 0.9388299678853441
+     },
+     "old": {
+      "odds_ratio": 1.0831286108666198,
+      "lo": 0.9084450732708136,
+      "hi": 1.3164916939652829
+     }
+    }
+   ]
+  ]
+ },
+ "soften": {
+  "40": {
+   "kept:uninformative|bounced:uninformative|old:raises": 2,
+   "kept:uninformative|bounced:uninformative|old:uninformative": 5,
+   "kept:uninformative|bounced:lowers|old:uninformative": 4,
+   "kept:lowers|bounced:uninformative|old:uninformative": 1
+  },
+  "100": {
+   "kept:uninformative|bounced:lowers|old:uninformative": 4,
+   "kept:no effect|bounced:lowers|old:uninformative": 1,
+   "kept:uninformative|bounced:uninformative|old:uninformative": 5,
+   "kept:lowers|bounced:lowers|old:uninformative": 1,
+   "kept:lowers|bounced:uninformative|old:uninformative": 1
+  },
+  "200": {
+   "kept:no effect|bounced:lowers|old:raises": 1,
+   "kept:no effect|bounced:lowers|old:uninformative": 5,
+   "kept:no effect|bounced:uninformative|old:uninformative": 2,
+   "kept:lowers|bounced:lowers|old:uninformative": 1,
+   "kept:uninformative|bounced:uninformative|old:uninformative": 2,
+   "kept:lowers|bounced:uninformative|old:uninformative": 1
+  },
+  "parser_agreement": 0.9983423531281909,
+  "example": [
+   [
+    40,
+    {
+     "articles": 40,
+     "arrivals": 11158,
+     "sent_back": 273,
+     "kept": {
+      "odds_ratio": 1.244629006086199,
+      "lo": 0.8742389629278347,
+      "hi": 1.714877115905986
+     },
+     "bounced": {
+      "odds_ratio": 0.8491020568078997,
+      "lo": 0.5876561899315597,
+      "hi": 1.1364982897708718
+     },
+     "old": {
+      "odds_ratio": 4.196939312671158,
+      "lo": 1.1069559295651328,
+      "hi": 30.601107817132156
+     }
+    }
+   ],
+   [
+    100,
+    {
+     "articles": 100,
+     "arrivals": 26403,
+     "sent_back": 721,
+     "kept": {
+      "odds_ratio": 0.9871982051615711,
+      "lo": 0.7721069021157934,
+      "hi": 1.2462112946093544
+     },
+     "bounced": {
+      "odds_ratio": 0.8323478883157772,
+      "lo": 0.6944252325377334,
+      "hi": 0.9798606214345421
+     },
+     "old": {
+      "odds_ratio": 2.127043272558679,
+      "lo": 0.9607121906611843,
+      "hi": 6.470251454379815
+     }
+    }
+   ],
+   [
+    200,
+    {
+     "articles": 200,
+     "arrivals": 54424,
+     "sent_back": 1327,
+     "kept": {
+      "odds_ratio": 1.0199704983240812,
+      "lo": 0.8869541664955931,
+      "hi": 1.213280528899058
+     },
+     "bounced": {
+      "odds_ratio": 0.7896811262217637,
+      "lo": 0.6608017777547655,
+      "hi": 0.9165183901053917
+     },
+     "old": {
+      "odds_ratio": 1.6664573551435646,
+      "lo": 1.033257729751407,
+      "hi": 2.7717390828401336
+     }
+    }
+   ]
+  ]
+ },
+ "none": {
+  "40": {
+   "kept:raises|bounced:lowers|old:uninformative": 3,
+   "kept:uninformative|bounced:lowers|old:uninformative": 3,
+   "kept:uninformative|bounced:uninformative|old:uninformative": 3,
+   "kept:raises|bounced:uninformative|old:lowers": 1,
+   "kept:raises|bounced:uninformative|old:uninformative": 2
+  },
+  "100": {
+   "kept:raises|bounced:lowers|old:uninformative": 7,
+   "kept:raises|bounced:no effect|old:raises": 1,
+   "kept:raises|bounced:uninformative|old:uninformative": 2,
+   "kept:raises|bounced:no effect|old:uninformative": 1,
+   "kept:no effect|bounced:lowers|old:uninformative": 1
+  },
+  "200": {
+   "kept:raises|bounced:lowers|old:uninformative": 7,
+   "kept:raises|bounced:lowers|old:raises": 1,
+   "kept:raises|bounced:lowers|old:lowers": 1,
+   "kept:raises|bounced:no effect|old:uninformative": 2,
+   "kept:no effect|bounced:lowers|old:uninformative": 1
+  },
+  "parser_agreement": 0.9985207254773211,
+  "example": [
+   [
+    40,
+    {
+     "articles": 40,
+     "arrivals": 9354,
+     "sent_back": 694,
+     "kept": {
+      "odds_ratio": 1.2770759157787526,
+      "lo": 1.0814403089633648,
+      "hi": 1.5181071044064551
+     },
+     "bounced": {
+      "odds_ratio": 0.8349045284606058,
+      "lo": 0.6781377249004841,
+      "hi": 0.995149388850457
+     },
+     "old": {
+      "odds_ratio": 0.8724550831642648,
+      "lo": 0.456988284132037,
+      "hi": 1.654387426374268
+     }
+    }
+   ],
+   [
+    100,
+    {
+     "articles": 100,
+     "arrivals": 26352,
+     "sent_back": 1907,
+     "kept": {
+      "odds_ratio": 1.1896175478113529,
+      "lo": 1.0682152481739873,
+      "hi": 1.303856725368141
+     },
+     "bounced": {
+      "odds_ratio": 0.8313559909435093,
+      "lo": 0.7365505884714305,
+      "hi": 0.9135290453428334
+     },
+     "old": {
+      "odds_ratio": 0.9572058495200434,
+      "lo": 0.6857790569129447,
+      "hi": 1.3959295198622301
+     }
+    }
+   ],
+   [
+    200,
+    {
+     "articles": 200,
+     "arrivals": 54779,
+     "sent_back": 3712,
+     "kept": {
+      "odds_ratio": 1.1869223481105984,
+      "lo": 1.0989495452321456,
+      "hi": 1.2824532702952465
+     },
+     "bounced": {
+      "odds_ratio": 0.823480986472256,
+      "lo": 0.7656638714084358,
+      "hi": 0.903012080407825
+     },
+     "old": {
+      "odds_ratio": 1.0558430904909921,
+      "lo": 0.8026481284076641,
+      "hi": 1.4543007043459413
+     }
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+== K1. Tick 1 on the lattice ==
+  tick size 0.01: squares in the logarithm at the wall = -(what the removed links would have carried in) / (amount there), worst relative gap 1.0e-01; largest anywhere deeper 5.2e-04
+  tick size 0.001: squares in the logarithm at the wall = -(what the removed links would have carried in) / (amount there), worst relative gap 1.1e-02; largest anywhere deeper 5.6e-06
+  tick size 0.0001: squares in the logarithm at the wall = -(what the removed links would have carried in) / (amount there), worst relative gap 1.1e-03; largest anywhere deeper 5.7e-08
+== K2. The sheet the wall lays down ==
+  N=320, both sets of links moved at once, no field. Sum of the squares in the logarithm along a line straight out from the wall, x 2N,
+  against the formula (1/2)(slope of ln u along the down point - slope along the across point), taken on the wall.
+  The lattice sum falls short by an amount that halves each time the number of ticks is quadrupled; 'limit' removes that.
+  smooth: ln u = 0.8 sin(3b) + 0.6 cos(2a) + 0.5a
+     s=0.3: 8 ticks +0.629, 32 ticks +0.735, 128 ticks +0.786, limit +0.838; formula +0.835; spread at 128 ticks 6.2 cells (formula 6.4)
+     s=0.5: 8 ticks +0.259, 32 ticks +0.303, 128 ticks +0.324, limit +0.346; formula +0.340; spread at 128 ticks 6.2 cells (formula 6.4)
+     s=0.7: 8 ticks -0.195, 32 ticks -0.228, 128 ticks -0.244, limit -0.259; formula -0.265; spread at 128 ticks 6.2 cells (formula 6.4)
+  the plain-product reply to an even pattern: u = b (1 - a)
+     s=0.3: 8 ticks +1.785, 32 ticks +2.085, 128 ticks +2.233, limit +2.380; formula +2.381; spread at 128 ticks 6.1 cells (formula 6.4)
+     s=0.5: 8 ticks +1.496, 32 ticks +1.748, 128 ticks +1.872, limit +1.997; formula +2.000; spread at 128 ticks 6.1 cells (formula 6.4)
+     s=0.7: 8 ticks +1.774, 32 ticks +2.073, 128 ticks +2.220, limit +2.366; formula +2.381; spread at 128 ticks 6.1 cells (formula 6.4)
+== K3. The cone's region as a folded square ==
+  surface places as half cells, field = one profile used twice: region = square folded on its diagonal, worst gap 3.1e-15;
+     the added arrivals (even split, as in entry 1) follow a one-line law of their own: worst gap 1.4e-14
+  surface places as whole cells (the lattice of entries 1 to 3), same field: added arrivals against that law, worst gap 2.88e-01
+  half cells, field with two different profiles: worst gap 6.74e+00
+== K4. The plain-product reply ==
+  one number: G = gain x share^2 x N^2 / 4.   N, gain, share | G | smallest even start that lights | start x G
+      12,  1.00, 0.6 |    12.96 | 0.16359 | 2.120
+      24,  1.00, 0.6 |    51.84 | 0.04180 | 2.167
+      48,  1.00, 0.6 |   207.36 | 0.01065 | 2.209
+      96,  1.00, 0.6 |   829.44 | 0.00269 | 2.232
+      24,  4.00, 0.3 |    51.84 | 0.04180 | 2.167
+      24,  2.00, 0.6 |   103.68 | 0.02088 | 2.165
+      48,  0.25, 0.6 |    51.84 | 0.04267 | 2.212
+      48,  1.00, 0.3 |    51.84 | 0.04267 | 2.212
+  N=48, start 2 percent above the smallest that lights: round trip at which each place passes one half
+     far corner (stretch = whole surface): 8
+     surface, middle: 9
+     surface, quarter way: 9
+     surface, apex end: 25
+     surface, base end: 25
+     half-way out, middle: 8
+  first reply to an even pattern at a place = (places above its down point) x (places out from its across point) = N^2 x b (1 - a) = N^2 x radius x height;
+     on the surface at radius p that is N^2 x p (1 - p)
+== K5. The continuum number behind the kick ==
+  Before anything saturates, the reply to a pattern F(b) F(1 - a) is the same form with F(b) -> F(b) x (total of F from 1 - b to 1).
+  An even start c either dies or runs away; the dividing value of c, on finer and finer grids:
+     grid 500: 2.2552
+     grid 2000: 2.2552
+     grid 8000: 2.2552
+== K6. Reciprocity on the lattice, exactly ==
+  pattern u = dn x (N - ac + 1) (the plain-product reply to an even pattern), no field, both sets of links at once.
+  rate at which squares in the logarithm appear at the wall square with corner [k,k], per unit tick, against (N+1)/(k(N-k+1)); deeper squares against 0
+     N=6: wall rate matches True; deeper squares zero True; (wall rate) x (reply at that surface place) = N + 1 at every k: True
+     N=12: wall rate matches True; deeper squares zero True; (wall rate) x (reply at that surface place) = N + 1 at every k: True
+     N=48: wall rate matches True; deeper squares zero True; (wall rate) x (reply at that surface place) = N + 1 at every k: True

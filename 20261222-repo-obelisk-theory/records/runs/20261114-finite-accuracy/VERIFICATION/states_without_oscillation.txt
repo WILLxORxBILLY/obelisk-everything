@@ -1,0 +1,9 @@
+States without oscillation (floating point).  Law of table A (toward 2, away 1), two crossing times, accuracy per unit amount.
+'exact' is the least exact state, 2N + 1 numbers.  The calibrated coarser board is given with (K, g, its error).
+
+      N   exact | calibrated coarser board 5%          | 1%                                 | weighted projection 5% (largest imaginary part of its rates, error)
+     16    33 |   23 (2, 1.6, 0.0438)           (70%) |   31 (4, 1.1, 0.0084)           (94%) | 21 (0e+00, 0.031)
+     32    65 |   39 (6, 2.0, 0.0491)           (60%) |   57 (8, 1.2, 0.0097)           (88%) | 39 (0e+00, 0.032)
+     64   129 |   71 (6, 2.0, 0.0491)           (55%) |  111 (8, 1.2, 0.0097)           (86%) | not run
+    128   257 |  123 (16, 2.5, 0.0491)          (48%) |  209 (24, 1.3, 0.0089)          (81%) | not run
+    256   513 |  215 (24, 2.8, 0.0493)          (42%) |    -                                  | not run

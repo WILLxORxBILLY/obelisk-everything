@@ -1,0 +1,20 @@
+== b5c S40's APPROVALS row: verbatim replaced, no change record
+  $ build -> exit 1
+    APPROVAL CHANGED SINCE THE BASE: S40's row in theory/APPROVALS.jsonl differs from the base in verbatim: a row at the base is never edited; record a correction as a new row (as W-054-tc corrects W-054), or restore it (`git checkout <base> -- theory/APPROVALS.jsonl` and re-add the new rows).
+    BUILD STOPPED: 1 rows of theory/APPROVALS.jsonl at the base are changed or gone; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+  $ check -> exit 1
+    history rules: compared with the base, the merge-base of HEAD with main (6cc2c06c; main is local main), HEAD; rows live in a register committed since the base: read
+    approved claims new since the base without a licence: 0
+    approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 30; spent (at the base): 0
+    APPROVAL CHANGED SINCE THE BASE: S40's row in theory/APPROVALS.jsonl differs from the base in verbatim: a row at the base is never edited; record a correction as a new row (as W-054-tc corrects W-054), or restore it (`git checkout <base> -- theory/APPROVALS.jsonl` and re-add the new rows).
+  $ check --statements -> exit 6
+    Statement differs, same id (0):
+    Status differs, same id (0):
+    Approval key or quote differs, same id (9):
+    approved claims new since the base without a licence, or left without a declared retirement: 1
+    APPROVAL CHANGED SINCE THE BASE: S40's row in theory/APPROVALS.jsonl differs from the base in verbatim: a row at the base is never edited; record a correction as a new row (as W-054-tc corrects W-054), or restore it (`git checkout <base> -- theory/APPROVALS.jsonl` and re-add the new rows).
+    RULE BROKEN: 1 lines above name approved claims that are new since the base without a licence, or that left it without a declared retirement
+  governance: changes/TC-046-history-out-of-the-active-pages.md, theory/changes/TC-047-formal-pages-state-the-current-model.md
+  new approval keys in theory/APPROVALS.jsonl in that range: none
+  PASS (a reminder only): a change record or a new approval came with the approved-text change. This does not show that it fits the edit or names it, and any record touched since the base satisfies it; that is for review
+

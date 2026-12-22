@@ -1,0 +1,9 @@
+JOIN 3 WITHOUT LOSS, the pull split by link direction. n=6, lattice out to radius 30 (1065 places).
+   case                                              | share of the start inside distance 1 at t =      | mean departure inside at t =     | at t = 20: share on surface places, share at the place nearest A, stores min..max
+                                                     |   0.25    1.0     5.0     20.0                  |  0.25    1.0     5.0     20.0    |
+   no pull                                           |  0.3506  0.1241  0.0297  0.0080                 |  0.3657  0.3664  0.3670  0.3671  |  0.0010   0.0000   0.026..0.138   total kept 1.000000  (4s)
+   both directions, up to 5x, start 50               |  0.4472  0.1815  0.0446  0.0103                 |  0.0795  0.0879  0.1186  0.2494  |  0.0026   0.0001   0.214..0.586   total kept 1.000000  (13s)
+   both directions, up to 41x, start 50              |  0.4215  0.1672  0.0420  0.0113                 |  0.0100  0.0114  0.0171  0.0522  |  0.0085   0.0003   0.212..0.455   total kept 1.000000  (71s)
+   across (radius) links only, up to 5x, start 0.5   |  0.4309  0.1377  0.0301  0.0080                 |  0.3310  0.3632  0.3668  0.3671  |  0.0010   0.0000   0.003..0.016   total kept 1.000000  (77s)
+   across (radius) links only, up to 5x, start 5     |  0.8288  0.7580  0.4443  0.0110                 |  0.1472  0.1477  0.1600  0.3654  |  0.0014   0.0000   0.035..0.182   total kept 1.000000  (82s)
+   across (radius) links only, up to 5x, start 50    |  0.8892  0.8685  0.7321  0.4443                 |  0.1340  0.1336  0.1338  0.1349  |  0.1882   0.0998   0.288..0.997   total kept 1.000000  (88s)

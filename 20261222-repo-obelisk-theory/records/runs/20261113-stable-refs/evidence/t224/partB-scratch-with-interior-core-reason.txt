@@ -1,0 +1,58 @@
+branch 'main' set up to track 'origin/main'.
+interior-core binding now: {"reason": "TC-046 (2026-11-14, tracker #224): the rows it was bound to (RULES T18, T20 to T25) left RULES.md with section E, retired under W-091 (\"the angle test from A has no meaning. it does not belong in the theory.\"); they are kept verbatim in theory/history/RULES-section-E-archived-20261114.
+$ claims_register.py build -> exit 0
+  wrote theory/CLAIMS.jsonl: 392 rows {'approved': 174, 'retired': 90, 'unapproved': 128}; 6 refused entries stay unregistered; 32 rows retired under a declaration
+  wrote theory/CLAIMS-refused.jsonl: 6 refused entries, by their words
+$ claims_register.py build -> exit 0
+  wrote theory/CLAIMS.jsonl: 392 rows {'approved': 174, 'retired': 90, 'unapproved': 128}; 6 refused entries stay unregistered; 32 rows retired under a declaration
+  wrote theory/CLAIMS-refused.jsonl: 6 refused entries, by their words
+second make pins changes nothing: True
+$ claims_register.py check -> exit 0
+  history rules: compared with the base, the merge-base of HEAD with main (e65d2d19), HEAD; rows live in a register committed since the base: read
+  approved claims new since the base without a licence: 0
+  approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 32; spent (at the base): 0
+  refused entries: 6; known at the base: 6; reworded under a declaration: 0; new: 0 (known set: theory/CLAIMS-refused.jsonl at the base, the merge-base of HEAD with main (e65d2d19))
+  PASS: claims register current: 392 rows {'approved': 174, 'retired': 90, 'unapproved': 128}
+$ claims_register.py check --citations -> exit 0
+  PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+$ claims_register.py check --statements -> exit 1
+  refused entries: 6; known at the base: 6; reworded under a declaration: 0; new: 0 (known set: theory/CLAIMS-refused.jsonl at the base, the merge-base of HEAD with main (e65d2d19))
+  approved claims new since the base without a licence, or left without a declared retirement: 0
+  refused entries not known at the base: 0
+  FAIL: 6 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 6 refused)
+counts before: 392 {'approved': 206, 'retired': 57, 'unapproved': 129}
+counts after:  392 {'approved': 174, 'retired': 90, 'unapproved': 128}
+rows other than the declared ones that changed: ['CL-102', 'CL-103', 'CL-104', 'CL-105', 'CL-106', 'CL-107', 'CL-108', 'CL-109', 'CL-110', 'CL-111', 'CL-112', 'CL-113', 'CL-114', 'CL-115', 'CL-116', 'CL-117', 'CL-118', 'CL-121', 'CL-122', 'CL-123', 'CL-124', 'CL-125', 'CL-126', 'CL-127', 'CL-128', 'CL-129', 'CL-130', 'CL-131', 'CL-132', 'CL-133', 'CL-134', 'CL-135', 'CL-136', 'CL-138', 'CL-139', 'CL-140', 'CL-141', 'CL-142', 'CL-143', 'CL-144', 'CL-182', 'CL-183', 'CL-185', 'CL-187', 'CL-189', 'CL-209', 'cylinder-candidate', 'full-cone-versus-bounded-solid', 'model-nonvacuity', 'normalization', 'state-law-domain', 'state-law-reading']
+   CL-137 retired W-092 theory/history/RULES-notes-20261114.md
+   CL-145 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-146 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-147 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-148 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-149 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-150 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-151 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-152 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-153 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-154 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-155 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-156 retired W-090 theory/history/RULES-section-E-archived-20261114.md
+   CL-157 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-158 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-159 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-160 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-161 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-162 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-163 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-164 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-165 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-174 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-175 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-177 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-178 retired W-105 theory/history/RULES-section-E-archived-20261114.md
+   CL-179 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-180 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   CL-186 retired W-091 theory/history/THEORY-section-8-archived-20261114.md
+   CL-188 retired W-105 theory/history/THEORY-history-notes-20261114.md
+   CL-205 retired W-091 theory/history/RULES-section-E-archived-20261114.md
+   interior-core retired W-091 theory/history/RULES-section-E-archived-20261114.md
+one in full: {"approval": {"basis": "formal encoding: target theorem", "carrier": {"line": 96, "path": "theory/formalization/RULES.md"}, "date": "2026-10-12T00:37:42.368688+00:00", "key": "S52", "quote": "I approved the formal encoding (RULES.md) in five items: A, space and windows; the State Law as a calculation; the geometry; states and the gap; what is left out and the encoding choices.", "quote_match": "approval-sentence", "source": {"attachment": "/Users/founder/.hermes/composer-pastes/pasted_content_2026-10-12_00-37-41-537_417e77.txt", "attachment_character_range": [7258, 7632], "attachment_sha256": "91dc27f2eba0ba10a9f36dc3b997727ca0a87ed3f21c4623e9a564a69f990849", "message_uid": "df556036c56b494c8b635e09529a11e7", "platform": "Hermes desktop", "row": 137167, "session": "20261010_193414_91c09d"}}, "carriers": [{"lines": [96, 96], "path": "theory/formalization/RULES.md", "section": "RULES T10"}], "claim_map": ["cylinder-candidate"], "id": "CL-137", "key": "dcd5be2d8d24cc2c", "kind": "carrier", "note": "archived by TC-046 (Will, 2026-11-11, W-092); its words are kept in theory/history/RULES-notes-20261114.md; the id stays reserved", "plain": "History. This row read \"Will's cylinder candidate works.\" There is no cylinder: Will, \"No cylinder. No need for it\" ([TC-037](../changes/TC-037-no-cylinder.md), W-092), replacing W-088 (TC-033). So the cylinder is not a rule or normalization of the model, and no normalization built on it is a candidate; no formula is selected (S45). The volumes and the Lean theorem stand as mathematics.", "retirement_moved_to": "theory/history/RULES-notes-20261114.md", "retirement_reason": "RULES T10 states the cylinder room and a normalisation built on it: \"No cylinder. No need for it\" (W-092). The volumes stay as mathematics.", "retirement_ruling": "W-092", "retirement_tc": "TC-046", "source_keys": ["G10", "G11"], "statement": "`vol cone = π/3`; the cylinder room is `2π/3`; the candidate `n x = x / (2π/3)` satisfies A11 on gaps within the cylinder", "status": "retired", "supersedes": [], "tc_note": {"authority": {"approvals": ["W-092"], "tc": "TC-037"}, "date": "2026-11-11", "effect": "carrier noted by TC-037; row unchanged", "tc": "TC-037", "text": "Will, 2026-11-11: \"No cylinder. No need for it\" (W-092), replacing W-088 (TC-033). The cylinder is no longer part of the model. theory/formalization/RULES.md line 92 (T10) keeps its words, with a dated TC-037 note added in its plain column on the same line; the volumes stand as mathematics. Whether the candidate normalization built on the cylinder (cylinderNorm, G11) stays a candidate is not decided by W-092's words; it was never adopted. Statement, status, approval and key are unchanged in this step: the row is not retired or re-keyed here (note by the Claude Code session 62d1a55c, agent-written; tracker #135)."}}

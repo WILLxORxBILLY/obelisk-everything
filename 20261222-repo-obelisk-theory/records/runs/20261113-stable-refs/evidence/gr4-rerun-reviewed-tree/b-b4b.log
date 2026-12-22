@@ -1,0 +1,13 @@
+== b4b hand edit: CL-043 approval key S44 -> S40 in the register only
+  $ check -> exit 1
+    history rules: compared with the base, the merge-base of HEAD with main (6cc2c06c; main is local main), HEAD; rows live in a register committed since the base: read
+    approved claims new since the base without a licence: 1
+    approved claims left since the base without a declared retirement: 1; retirements declared since the base and accepted: 30; spent (at the base): 0
+    APPROVED WORDS WITHOUT A NEW APPROVAL: CL-043, theory/CURRENT-POSITION.md (3. Activation is not result): these words under S40 were not approved at the base: "known L2 lies in [0, 1]; while A is operative, 0 < L2 ≤ 1.". Missing: S40 is in theory/APPROVALS.jsonl at the base: an approval already on main licenses nothing further (these words under this approval are a claim that was not approved at the base). The same words are approved at the base as CL-043, under another approval or on another row: re-keying or re-binding them is a new claim. approved words changed or appeared without a new appr
+    APPROVED ROW LEFT WITHOUT A DECLARED RETIREMENT: CL-043, theory/CURRENT-POSITION.md (3. Activation is not result): "known L2 lies in [0, 1]; while A is operative, 0 < L2 ≤ 1." is approved at the base under S44 and now holds other words or another approval, and that claim has no licence (see the APPROVED WORDS WITHOUT A NEW APPROVAL: line naming it): say which ruling ended it and where its words are kept, or restore the line (declare it in retirements in theory/claims-bindings.json: id, ruling, tc, moved_to, reason; or name it as the predecessor of a new, licensed row in claim_successions).
+  $ check --statements -> exit 1
+    Statement differs, same id (0):
+    Status differs, same id (0):
+    Approval key or quote differs, same id (1):
+    approved claims new since the base without a licence, or left without a declared retirement: 0
+    FAIL: 7 differences (0 statement, 0 status, 1 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 6 refused)

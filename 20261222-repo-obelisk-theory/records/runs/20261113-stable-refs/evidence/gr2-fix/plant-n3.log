@@ -1,0 +1,18 @@
+## N3, nothing else changed
+$ claims_register.py build  -> exit 1
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-252, theory/formalization/RULES.md (RULES T31): "Hull or shadow: H1 ⇔ "IRV is never zero". H1 stays proved (T17)." is approved under INTERIOR, which is in theory/APPROVALS.jsonl at the base (an approval already on main licenses nothing further): approved words changed or appeared without a new approval; record his approval and a change record, or restore the words.
+  BUILD STOPPED: 1 approved rows of the rebuild are new since the base without a new approval and change record; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  approved rows new since the base without a new approval and change record: 1
+  refused entries: 18; known at the base: 18; reworded under a declaration: 0; new: 0 (known set: theory/CLAIMS-refused.jsonl at the base, the merge-base of HEAD with origin/main (719ba0a4))
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-252 (in the rebuild), theory/formalization/RULES.md (RULES T31): "Hull or shadow: H1 ⇔ "IRV is never zero". H1 stays proved (T17)." is approved under INTERIOR, which is in theory/APPROVALS.jsonl at the base (an approval already on main licenses nothing further): approved words changed or appeared without a new approval; record his approval and a change record, or restore the words.
+
+## N3, with a newline appended to TC-044
+$ claims_register.py build  -> exit 1
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-252, theory/formalization/RULES.md (RULES T31): "Hull or shadow: H1 ⇔ "IRV is never zero". H1 stays proved (T17)." is approved under INTERIOR, which is in theory/APPROVALS.jsonl at the base (an approval already on main licenses nothing further): approved words changed or appeared without a new approval; record his approval and a change record, or restore the words.
+  BUILD STOPPED: 1 approved rows of the rebuild are new since the base without a new approval and change record; theory/CLAIMS.jsonl and theory/CLAIMS-refused.jsonl not written
+$ claims_register.py check  -> exit 1
+  approved rows new since the base without a new approval and change record: 1
+  refused entries: 18; known at the base: 18; reworded under a declaration: 0; new: 0 (known set: theory/CLAIMS-refused.jsonl at the base, the merge-base of HEAD with origin/main (719ba0a4))
+  APPROVED WORDS WITHOUT A NEW APPROVAL: CL-252 (in the rebuild), theory/formalization/RULES.md (RULES T31): "Hull or shadow: H1 ⇔ "IRV is never zero". H1 stays proved (T17)." is approved under INTERIOR, which is in theory/APPROVALS.jsonl at the base (an approval already on main licenses nothing further): approved words changed or appeared without a new approval; record his approval and a change record, or restore the words.
+

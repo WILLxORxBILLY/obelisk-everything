@@ -1,0 +1,44 @@
+PASS  J4_01 wedge_hit/wedge_height_mem/wedge_lights_strip/wedge_len_ge  worst=2.71e-16
+PASS  J4_01 receivers_weighted integral; max at 1-1/sqrt3  worst=1.11e-16
+PASS  J4_01 refl_eq  worst=1.11e-15
+PASS  J4_01 own_light_only_at_foot / reflected_reaches_iff
+PASS  J4_01 arm_partners / dil_dep
+PASS  J4_01 arms_ratio / arms_equal_iff_45
+PASS  J4_01 surface_far (eucSq - d^2/2 >= 0)  worst=5.23e-05
+PASS  J4_02 strips_meet_only_at_apex / landings_mem
+PASS  J4_03 cast_sep_sq / sep_sq_iff  worst=2.22e-16
+PASS  J4_04 rule_of_sep / rule_iff / mirror_form / strip_form
+PASS  J4_04 mirror_lawReg / G_rot_eq_eta
+PASS  J4_04 rectangle_rule (instances)
+PASS  J4_05 mink_two / sum_in_cone_iff  worst=4.66e-15
+PASS  J4_05 mink_sum / mink_sum_nonneg / mink_sum_pos_iff  worst=7.35e-15
+PASS  J4_05 reverse_cs / superadditive / equal_mink_transfer
+PASS  J4_05 place_spacelike / landing_depths / landings_null
+PASS  J4_05 interior_two_contribs / antipodal / one_direction  worst=3.33e-16
+PASS  J4_06 walk_mass / cast_points / walk_ends_zero / imbalance / mean_index  worst=1.42e-14
+PASS  J4_06 cast_points reproduces 0.729 / 0.2059 / 0.0013 (a = 0.1)
+PASS  J4_06 step_convex_le (x^2, x log x, (x-b)+) / heading_totals_conserved_iff
+PASS  J4_06 jensen_doubly_stochastic
+PASS  J4_06 confound / fourier_step_trace_det
+PASS  J4_07 ledger / losses_nonneg  worst=3.55e-15
+PASS  J4_07 bargain_eq_ledger / bargain_quadratic_le  worst=2.66e-15
+PASS  J4_07 coop_return_lt / patch_root / pressure_sign_iff
+PASS  J4_07 fold_window / constant_return_time / m1_solution / confound_K1
+PASS  J4_08 loopM_quad / loopM_mono / topValue_mono
+PASS  J4_08 no_switch (v.g(Me) < v.e for every nonzero e >= 0 when beta*lam <= 1)
+PASS  J4_08 passive_bound (Perron value <= max column sum of WG)
+PASS  J4_08 green_colsum  worst=2.78e-17
+      ratio at N = 23: 0.251074
+PASS  J4_08 gridG_mul_tridiag / tridiag_eig / cover_count / ratio_first_two (0.251074 at N=23)
+PASS  J4_08 response_along / noise_cov
+PASS  J4_09 apex_unread / pair_read / readers_card / recovery rank
+PASS  J4_09 diamond_in_cone / lightcone_product
+PASS  J4_10 semenov_tangent / semenov_two_roots / zeldovich
+PASS  J4_10 nagumo_algebra (and full ODE residual)
+PASS  J4_10 burning_state_iff / stall_integral
+PASS  J4_10 front_param / front_min (and c_q)
+PASS  J4_10 narrowing / modelC_det / semenov_levels
+PASS  J4_10 fick_dissipation
+PASS  J4_10 detailed_balance_steady / qEA_ge_m2 / mm_r3 / slice_ratio / prb_flux
+
+41 checks, 41 PASS, 0 FAIL

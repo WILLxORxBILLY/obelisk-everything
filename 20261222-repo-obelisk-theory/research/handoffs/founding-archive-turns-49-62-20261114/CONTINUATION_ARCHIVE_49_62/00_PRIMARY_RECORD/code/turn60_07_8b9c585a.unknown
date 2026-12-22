@@ -1,0 +1,5 @@
+bash -lc python - <<'PY'
+from PIL import Image
+im=Image.open('/mnt/data/Screenshot 2026-11-14 at 4.28.131fPM.png')
+print(im.size)
+PY

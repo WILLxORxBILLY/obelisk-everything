@@ -1,0 +1,72 @@
+Sharp cast: proof check that every surface point has exactly N readers
+  N=4: readers per surface point min=4 max=4 (expected 4); rank=5 of 5
+  N=10: readers per surface point min=10 max=10 (expected 10); rank=11 of 11
+  N=40: readers per surface point min=40 max=40 (expected 40); rank=41 of 41
+-- sharp: N=20, places=210, surface points=21, rank=21, cond=1.451e+00
+   readers  apex=20, rim=20, middle=20, min=20, max=20
+   weight   apex=10.0000, rim=10.0000, middle=10.0000, quarter=10.0000
+   recovery std (unit noise per reading) apex=0.4531, rim=0.4531, middle=0.4531
+-- removal gamma=0.1/cell: N=20, places=210, surface points=21, rank=21, cond=1.900e+00
+   readers  apex=20, rim=20, middle=20, min=20, max=20
+   weight   apex=4.1108, rim=4.1108, middle=6.0104, quarter=5.5640
+   recovery std (unit noise per reading) apex=0.9747, rim=0.9747, middle=0.7302
+-- smearing a=0.1: N=20, places=210, surface points=21, rank=21, cond=3.534e+00
+   readers  apex=20, rim=20, middle=120, min=20, max=120
+   weight   apex=4.3921, rim=4.3921, middle=13.4161, quarter=10.9973
+   recovery std (unit noise per reading) apex=0.9643, rim=0.9643, middle=0.7172
+-- both a=0.1, gamma=0.1: N=20, places=210, surface points=21, rank=21, cond=3.073e+00
+   readers  apex=20, rim=20, middle=120, min=20, max=120
+   weight   apex=2.3969, rim=2.3969, middle=6.8852, quarter=5.9010
+   recovery std (unit noise per reading) apex=1.4300, rim=1.4300, middle=1.0065
+-- sharp: N=40, places=820, surface points=41, rank=41, cond=1.432e+00
+   readers  apex=40, rim=40, middle=40, min=40, max=40
+   weight   apex=20.0000, rim=20.0000, middle=20.0000, quarter=20.0000
+   recovery std (unit noise per reading) apex=0.3182, rim=0.3182, middle=0.3182
+-- removal gamma=0.1/cell: N=40, places=820, surface points=41, rank=41, cond=2.042e+00
+   readers  apex=40, rim=40, middle=40, min=40, max=40
+   weight   apex=4.6671, rim=4.6671, middle=8.2215, quarter=7.5227
+   recovery std (unit noise per reading) apex=0.9651, rim=0.9651, middle=0.6825
+-- smearing a=0.1: N=40, places=820, surface points=41, rank=41, cond=5.172e+00
+   readers  apex=40, rim=40, middle=440, min=40, max=440
+   weight   apex=4.9261, rim=4.9261, middle=29.2409, quarter=22.0587
+   recovery std (unit noise per reading) apex=0.9578, rim=0.9578, middle=0.6762
+-- both a=0.1, gamma=0.1: N=40, places=820, surface points=41, rank=41, cond=3.297e+00
+   readers  apex=40, rim=40, middle=440, min=40, max=440
+   weight   apex=2.4363, rim=2.4363, middle=8.8911, quarter=7.9366
+   recovery std (unit noise per reading) apex=1.4298, rim=1.4298, middle=0.9974
+-- sharp: N=80, places=3240, surface points=81, rank=81, cond=1.423e+00
+   readers  apex=80, rim=80, middle=80, min=80, max=80
+   weight   apex=40.0000, rim=40.0000, middle=40.0000, quarter=40.0000
+   recovery std (unit noise per reading) apex=0.2243, rim=0.2243, middle=0.2243
+-- removal gamma=0.1/cell: N=80, places=3240, surface points=81, rank=81, cond=2.104e+00
+   readers  apex=80, rim=80, middle=80, min=80, max=80
+   weight   apex=4.7526, rim=4.7526, middle=9.3342, quarter=8.8531
+   recovery std (unit noise per reading) apex=0.9649, rim=0.9649, middle=0.6760
+-- smearing a=0.1: N=80, places=3240, surface points=81, rank=81, cond=7.645e+00
+   readers  apex=80, rim=80, middle=1680, min=80, max=1680
+   weight   apex=4.9989, rim=4.9989, middle=63.1520, quarter=43.4749
+   recovery std (unit noise per reading) apex=0.9578, rim=0.9578, middle=0.6712
+-- both a=0.1, gamma=0.1: N=80, places=3240, surface points=81, rank=81, cond=3.363e+00
+   readers  apex=80, rim=80, middle=1680, min=80, max=1680
+   weight   apex=2.4370, rim=2.4370, middle=9.4775, quarter=9.1739
+   recovery std (unit noise per reading) apex=1.4298, rim=1.4298, middle=0.9973
+
+Visibility profile (total weight received per surface height), N=40
+  sharp           20.00  20.00  20.00  20.00  20.00  20.00  20.00  20.00  20.00  20.00  20.00   (m = 0,4,...,40; m=0 rim, m=40 apex)
+  removal g=0.1    4.67   6.19   7.18   7.79   8.12   8.22   8.12   7.79   7.18   6.19   4.67   (m = 0,4,...,40; m=0 rim, m=40 apex)
+  smear a=0.1      4.93  12.45  19.17  24.54  28.03  29.24  28.03  24.54  19.17  12.45   4.93   (m = 0,4,...,40; m=0 rim, m=40 apex)
+  smear a=0.3      1.67   9.67  17.63  25.27  31.37  33.80  31.37  25.27  17.63   9.67   1.67   (m = 0,4,...,40; m=0 rim, m=40 apex)
+
+Large-N behaviour of apex weight under smearing (should stay bounded ~ 1/(2a) + O(1)); middle grows
+  N=20: apex weight 4.3921, rim weight 4.3921, middle weight 13.4161; 1/(2a) = 5
+  N=40: apex weight 4.9261, rim weight 4.9261, middle weight 29.2409; 1/(2a) = 5
+  N=80: apex weight 4.9989, rim weight 4.9989, middle weight 63.1520; 1/(2a) = 5
+  N=160: apex weight 5.0000, rim weight 5.0000, middle weight 134.4123; 1/(2a) = 5
+
+Approved domain: places have height < 1 (CURRENT-POSITION.md line 27). Drop the top row j = N.
+  sharp          N=20: apex readers=0, rim readers=19, rank=20 of 21; apex value recoverable: False (residual 1.00e+00); rim value recoverable: True
+  sharp          N=40: apex readers=0, rim readers=39, rank=40 of 41; apex value recoverable: False (residual 1.00e+00); rim value recoverable: True
+  removal g=0.1  N=20: apex readers=0, rim readers=19, rank=20 of 21; apex value recoverable: False (residual 1.00e+00); rim value recoverable: True
+  removal g=0.1  N=40: apex readers=0, rim readers=39, rank=40 of 41; apex value recoverable: False (residual 1.00e+00); rim value recoverable: True
+  smear a=0.1    N=20: apex readers=0, rim readers=19, rank=20 of 21; apex value recoverable: False (residual 1.00e+00); rim value recoverable: True
+  smear a=0.1    N=40: apex readers=0, rim readers=39, rank=40 of 41; apex value recoverable: False (residual 1.00e+00); rim value recoverable: True

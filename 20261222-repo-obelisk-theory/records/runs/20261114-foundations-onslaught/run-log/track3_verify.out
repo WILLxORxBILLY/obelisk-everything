@@ -1,0 +1,144 @@
+============================== track3_partA_binding.py ==============================
+[V1-DER-n2] Derrick scaling E(lam)=lam^(2-n)T+lam^(-n)U for the scaled test profile in 2 dimensions, by direct quadrature: PASS (max rel dev 2.04e-16 over lam in {0.5,0.8,1.3,2}, T=1.641482 U=0.907233, tol=1e-9)
+[V1-DER-n3] Derrick scaling E(lam)=lam^(2-n)T+lam^(-n)U for the scaled test profile in 3 dimensions, by direct quadrature: PASS (max rel dev 1.32e-16 over lam in {0.5,0.8,1.3,2}, T=3.578730 U=1.334750, tol=1e-9)
+[V1-DER-2ND] at a Derrick-stationary point in n>=3, E''(1)=2(2-n)T<0 (exact arithmetic, n=3..7): PASS (exact)
+[V1-REL] 2D outgoing free wave: r|H_m(kr)|^2 tends to 2/(pi k) (so the integral of |u|^2 r dr grows linearly, not L2): PASS (max rel dev 6.93e-06 at r=400,800, m=0,1,2, tol=2e-3 (O(1/r) correction))
+[V2-RES] cubic-quintic profiles (m=0,1,2; beta=0.05,0.10,0.15,0.17) satisfy the radial ODE by an independent centred-difference residual, second order: PASS (max rel residual 6.04e-06 (h=0.02), 1.59e-06 (h=0.01), ratio 3.80; tol 2e-5 and ratio in (3,5))
+[V2-CORE] core law: d ln R/d ln r equals |m| + 2 c2 r^2 + O(r^4) (Frobenius, c2 from the series); the remainder shrinks like r^4: PASS (max |dev| 2.47e-08 at r=0.05, 1.54e-09 at r=0.025 (ratio 16.0, r^4 predicts 16); tol: <1e-4 and ratio >8)
+[V2-TAIL] tail: R(r)/K_m(sqrt(beta) r) is constant beyond the core (relative spread): PASS (max rel spread 8.94e-07, tol 1e-4 (nonlinear correction ~R^2<1e-6 relative, plus integrator))
+[V2-POH] Pohozaev (Derrick) identity int(beta R^2 - R^4/2 + R^6/3) = 0 holds for every state: the conserved-norm term beta*N is what lets the state exist: PASS (max |P|/(beta N) 2.92e-07, tol 1e-6)
+[V2-NEH] Nehari identity int(R'^2 + m^2R^2/r^2 + beta R^2 - R^4 + R^6) = 0 for every state: PASS (max rel 6.11e-07, tol 1e-6)
+    N(beta) table: m=0 b=0.05 N=15.0623; m=0 b=0.10 N=23.7404; m=0 b=0.15 N=86.0010; m=0 b=0.17 N=368.0085; m=1 b=0.05 N=58.7156; m=1 b=0.10 N=80.5096; m=1 b=0.15 N=179.1343; m=1 b=0.17 N=560.7284; m=2 b=0.05 N=108.7948; m=2 b=0.10 N=148.2576; m=2 b=0.15 N=321.6954; m=2 b=0.17 N=942.9337
+[V2-NSLOPE] dN/dbeta > 0 for m=0,1,2 at beta=0.05,0.10,0.15 (Vakhitov-Kolokolov sign; not sufficient for stability against splitting): PASS (m=0 b=0.05 N=15.0623 dN/db=96.14; m=0 b=0.10 N=23.7404 dN/db=315.55; m=0 b=0.15 N=86.0010 dN/db=4182.16; m=1 b=0.05 N=58.7156 dN/db=278.72; m=1 b=0.10 N=80.5096 dN/db=694.19; m=1 b=0.15 N=179.1343 dN/db=5823.64; m=2 b=0.05 N=108.7948 dN/db=507.90; m=2 b=0.10 N=148.2576 dN/db=1249.25; m=2 b=0.15 N=321.6954 dN/db=10031.20)
+    cubic m=0: N(beta=1)=11.70088 N(beta=0.25)=11.70089
+    cubic m=1: N(beta=1)=48.29835 N(beta=0.25)=48.29835
+[V2-CUBIC-SCALE] pure cubic: N does not depend on beta and R_b(r)=sqrt(b)R_1(sqrt(b)r) (critical case; the family is marginal): PASS (rel dN 9.80e-07, profile dev 3.30e-12, tol 1e-6)
+[V2-EVO-CONV] split-step energy error falls like dt^2 (m=1, beta=0.05, t<=20): PASS (max |dH/H| 6.09e-07 (dt=0.04), 9.61e-08 (dt=0.02), 2.40e-08 (dt=0.01); ratio of the finer pair 4.00, expected 4 (coarsest pair 6.34, pre-asymptotic))
+[V2-EVO-STAT] unperturbed m=1, beta=0.16 state keeps |psi| fixed for t<=50: PASS (max change of |psi| / max|psi| = 1.67e-04, tol 5e-3)
+    CQ m=1 beta=0.05 seed 1: asymmetry at end 0.768, max 0.768, final t=150; peak |psi| ratio 1.791; |dN| 1.2e-12 |dH| 3.8e-05
+    CQ m=1 beta=0.05 seed 2: asymmetry at end 0.769, max 0.769, final t=150; peak |psi| ratio 1.785; |dN| 1.2e-12 |dH| 3.8e-05
+    CQ m=1 beta=0.16 seed 1: asymmetry at end 0.011, max 0.014, final t=250; peak |psi| ratio 0.986; |dN| 2.0e-12 |dH| 3.5e-06
+    CQ m=1 beta=0.16 seed 2: asymmetry at end 0.009, max 0.015, final t=250; peak |psi| ratio 0.987; |dN| 2.0e-12 |dH| 4.9e-06
+    CQ m=0 beta=0.05 seed 1: asymmetry at end 0.016, max 0.016, final t=250; peak |psi| ratio 0.974; |dN| 2.1e-12 |dH| 5.2e-05
+[V2-EVO-NORM] norm conserved in every cubic-quintic run: PASS (max |dN/N| 2.1e-12, tol 1e-10)
+[V2-EVO-ENERGY] energy conserved in every cubic-quintic run: PASS (max |dH/H| 5.2e-05, tol 1e-4 (dt=0.04, O(dt^2)))
+[V2-EVO-m1-LOW] m=1 at beta=0.05 breaks up (asymmetry of the density grows past 0.5), same outcome for two noise seeds: PASS (final asymmetries [np.float64(0.768), np.float64(0.769)] (start ~0.02))
+[V2-EVO-m1-HIGH] m=1 at beta=0.16 survives (asymmetry stays below 0.05 to t=250), two seeds: PASS (max asymmetries [np.float64(0.014), np.float64(0.015)])
+[V2-EVO-m0-LOW] m=0 at beta=0.05 (no winding) survives the same perturbation to t=250: PASS (max asymmetry [np.float64(0.016)])
+[V2-NEG-WIND] the claim 'winding stabilises a self-bound core' is false; counterexample: at beta=0.05 the wound (m=1) state breaks up while the unwound (m=0) state with the same nonlinearity and perturbation survives: CONFIRMED (m=1 final asym 0.768 vs m=0 max asym 0.016)
+[V2-NEG-CUBIC] winding alone (pure cubic, no saturation) does not hold a core together: the perturbed m=1 state collapses (peak grows past 4x before t=20): CONFIRMED (peak ratio 5.27 at t=4.00, asym 0.41)
+[V2-NEG-CUBIC-SCALE] pure cubic m=1 also collapses at beta=0.25, and the collapse time times beta agrees with the beta=0.5 run within a factor 2 (time scale 1/beta, not a fixed few units): CONFIRMED (beta=0.5: peak x5.27 at t=4.00 (t*beta=2.00); beta=0.25: peak x4.37 at t=8.00 (t*beta=2.00))
+[V2-NEG-TOWNES] pure cubic m=0 is knife-edge: 2% more amplitude collapses, 2% less spreads away: CONFIRMED (x1.02: peak ratio 5.00 at t=7.00; x0.98: peak ratio 0.180 at t=30)
+[V3-NEG-C1] the claim 'C^1 with winding m vanishes like r^|m|' is false as stated; counterexample (x+iy)^3/r: gradient -> 0 linearly (C^1), winding 3, |psi|/r^3 = 1/r unbounded: CONFIRMED (max|grad| 3.606e-02 at r=1e-2, 3.606e-03 at r=1e-3 (ratio 10.000); |psi|/r^3 at r=1e-3 = 1000; winding 3.000000)
+[V3-NEG-C1-SHARP] C^1 with winding 3 does not force even r^2: r^1.1 e^(3i phi) is C^1 (gradient -> 0 like r^0.1, matching the exact size), |psi|/r^2 unbounded; C^1 forces only o(r) for |m| >= 2: CONFIRMED (max|grad| 2.0161, 1.6014, 1.2721 at r=1e-2,1e-3,1e-4 (exact 2.0161, 1.6014, 1.2721); |psi|/r^2 at r=1e-4 = 3981; winding 3.000000)
+[V3-TOPO-LEMMA] a polynomial of degree < m has zero e^(i m phi) coefficient on a circle (step in the proof that C^|m| fields with winding m are O(r^|m|)); degree m does not: PASS (max rel coeff, degree<m: 7.8e-17; min coeff with (x+iy)^m added: 0.240)
+    nu table, first version's regions (in = inside the cone; out = FULL COMPLEMENT, theta > 45 deg from the downward axis, including above A): in D m=0: 2.547899; in D m=1: 4.405329; in D m=2: 6.138763; in N m=0: nu=0 (P=1); in N m=1: 2.000000; in N m=2: 3.633239; out D m=0: 0.463099; out D m=1: 1.245077; out D m=2: 2.136567; out N m=0: nu=0 (P=1); out N m=1: 0.857168; out N m=2: 1.874254
+[V3-NU-AGREE] lowest exponent nu by angular ODE shooting equals the root of scipy's Legendre function P_nu^m (inside; full complement): PASS (max |diff| 1.0e-10, tol 1e-8)
+    nu table, records' outside part 0<=D<=r (theta 45..90 deg), condition on the surface x condition on the plane through A: m=0 DD: 3.462023; m=0 DN: 1.430475; m=0 ND: 1.695330; m=0 NN: 0.000000; m=1 DD: 3.611785; m=1 DN: 1.695330; m=1 ND: 2.000000; m=1 NN: 0.721788; m=2 DD: 4.030841; m=2 DN: 2.344749; m=2 ND: 2.743149; m=2 NN: 1.775613
+[V3-NU-SL] every tabulated lowest exponent (inside 6, full complement 6, records' outside part 12, including the three nu=0 cases) equals the lowest eigenvalue of a finite-difference Sturm-Liouville solve of the angular problem: PASS (max |table - SL(n=4000)| 1.2e-07, |SL(2000) - SL(4000)| 3.7e-07, tol 1e-5)
+[V3-NU-N0] m=0 with zero slope on every boundary through A (inside; full complement; records' outside part with a zero-slope plane): the lowest angular eigenvalue is 0 and its eigenfunction is constant (a level field): PASS (lowest eigenvalues ['-6.4e-09', '-1.8e-10', '-6.9e-09'], eigenvector spread 3.4e-11)
+[V3-EMPTY-IFF] lowest mode: nu = 0 (field level, not empty, at A) exactly when m = 0 and every boundary through A has zero slope; nu > 0 (A empty) in every other case of all 24 (records' regions and full complement): PASS (smallest nonzero lowest exponent 0.4631)
+[V3-EMPTY-NOWIND] the first version's list 'A is empty only with winding or a zero-value cone surface' is too narrow: records' outside part, m=0, zero-slope surface, zero-value plane through A gives nu > 0: CONFIRMED (nu = 1.695330 (shooting), 1.695330 (SL))
+[V3-NU-EXACT] nu = 2 exactly with angular function sin(theta)cos(theta): inside, zero slope, m=1; and records' outside part, m=1, zero-slope surface, zero-value plane: PASS (nu=2.000000000000, 2.000000000000)
+[V3-NU-ID] derivative identity (dP/dtheta of an m=0 solution solves the m=1 equation): second m=0 zero-slope exponent = m=1 zero-value exponent (inside, full complement, records' outside part with zero-slope plane -> m=1 zero value on both); m=0 surf N plane D = m=1 surf D plane N: PASS (4.40532918 vs 4.40532918; 1.24507709 vs 1.24507709; 3.61178463 vs 3.61178463; 1.69533019 vs 1.69533019)
+[V3-EMPTY-MODE] a field chosen without the level angular part also empties A: the second m=0 zero-slope angular mode has nu > 0 (inside, full complement, records' outside part): CONFIRMED (nu = 4.405329, 1.245077, 3.611785)
+    FD n=160 in D m=0: k^2=36.9196 nu_fit=2.5706 nu=2.5479 u(A)=0.000
+    FD n=160 in D m=1: k^2=62.2823 nu_fit=4.4325 nu=4.4053 u(A)=0.000
+    FD n=160 in D m=2: k^2=90.0632 nu_fit=6.1746 nu=6.1388 u(A)=0.000
+    FD n=160 in N m=0: k^2=7.6872 nu_fit=0.0170 nu=0.0000 u(A)=1.000
+    FD n=160 in N m=1: k^2=23.7361 nu_fit=2.0178 nu=2.0000 u(A)=0.000
+    FD n=160 in N m=2: k^2=40.8431 nu_fit=3.6519 nu=3.6332 u(A)=0.000
+    FD n=160 fullcomp D m=0: k^2=11.7701 nu_fit=0.4638 nu=0.4631 u(A)=0.000
+    FD n=160 fullcomp D m=1: k^2=19.5875 nu_fit=1.2430 nu=1.2451 u(A)=0.000
+    FD n=160 fullcomp D m=2: k^2=30.7645 nu_fit=2.1355 nu=2.1366 u(A)=0.000
+    FD n=160 fullcomp N m=0: k^2=8.3524 nu_fit=0.0004 nu=0.0000 u(A)=1.000
+    FD n=160 fullcomp N m=1: k^2=15.8614 nu_fit=0.8601 nu=0.8572 u(A)=0.000
+    FD n=160 fullcomp N m=2: k^2=27.0330 nu_fit=1.8760 nu=1.8743 u(A)=0.000
+    FD n=160 rec-out m=0 surf D plane D: k^2=48.7541 nu_fit=3.4616 nu=3.4620 u(A)=0.000
+    FD n=160 rec-out m=0 surf D plane N: k^2=23.8318 nu_fit=1.4317 nu=1.4305 u(A)=0.000
+    FD n=160 rec-out m=0 surf N plane D: k^2=21.9148 nu_fit=1.6923 nu=1.6953 u(A)=0.000
+    FD n=160 rec-out m=0 surf N plane N: k^2=8.5077 nu_fit=0.0007 nu=0.0000 u(A)=1.000
+    FD n=160 rec-out m=1 surf D plane D: k^2=51.0940 nu_fit=3.6126 nu=3.6118 u(A)=0.000
+    FD n=160 rec-out m=1 surf D plane N: k^2=27.0990 nu_fit=1.6978 nu=1.6953 u(A)=0.000
+    FD n=160 rec-out m=1 surf N plane D: k^2=25.1115 nu_fit=2.0009 nu=2.0000 u(A)=0.000
+    FD n=160 rec-out m=1 surf N plane N: k^2=14.6362 nu_fit=0.7269 nu=0.7218 u(A)=0.000
+    FD n=160 rec-out m=2 surf D plane D: k^2=57.8991 nu_fit=4.0336 nu=4.0308 u(A)=0.000
+    FD n=160 rec-out m=2 surf D plane N: k^2=35.8366 nu_fit=2.3484 nu=2.3447 u(A)=0.000
+    FD n=160 rec-out m=2 surf N plane D: k^2=33.6755 nu_fit=2.7476 nu=2.7431 u(A)=0.000
+    FD n=160 rec-out m=2 surf N plane N: k^2=25.7940 nu_fit=1.7800 nu=1.7756 u(A)=0.000
+[V3-FD-EXP] 2D finite-difference modes in the (r,D) half-plane (inside with flat base; full complement with box) show density ~ R^(2 nu) near A with the tabulated nu: PASS (max |nu_fit - nu| 0.0602 (h=1/80), 0.0359 (h=1/160); tol 0.04 and decreasing)
+[V3-FD-EXP-REC] 2D finite-difference modes in the records' outside part 0<=D<=r<=1 (wall r=1, plane condition as stated) show density ~ R^(2 nu) near A with the tabulated nu: PASS (max |nu_fit - nu| 0.0089 (h=1/80), 0.0051 (h=1/160); tol 0.04 and decreasing)
+[V3-NEG-GEOM] the claim 'the cone geometry forces the field to vanish at A' is false; counterexample: m=0, zero slope on every boundary through A, lowest mode (inside; full complement; records' outside part): CONFIRMED (u(A)/max|u| = 1.0000 (inside), 0.9998 (full complement), 1.0000 (records' outside part) at h=1/160)
+[V3-EMPTY-NOWIND-FD] records' outside part, m=0, zero-slope surface, zero-value plane: the computed lowest mode is zero at A (A empty with no winding and no zero-value surface): CONFIRMED (A lies on the zero-value plane, u(A)=0.0; fitted nu 1.6923 vs 1.6953)
+    cap closure (spherical cap at slant sqrt2 with zero value; an alternative closure, not the records' region): fraction of the way from A to the rim at which the surface quantity peaks: in D m=0: 0.508; in D m=1: 0.644; in D m=2: 0.708; in N m=0: 0.000; in N m=1: 0.580; in N m=2: 0.676; fullcomp D m=0: 0.000; fullcomp D m=1: 0.237; fullcomp D m=2: 0.455; fullcomp N m=0: 0.000; fullcomp N m=1: 0.438; fullcomp N m=2: 0.569; rec-out m=0 surf D plane D: 0.589; rec-out m=0 surf D plane N: 0.306; rec-out m=0 surf N plane D: 0.552; rec-out m=0 surf N plane N: 0.000; rec-out m=1 surf D plane D: 0.599; rec-out m=1 surf D plane N: 0.376; rec-out m=1 surf N plane D: 0.580; rec-out m=1 surf N plane N: 0.410; rec-out m=2 surf D plane D: 0.624; rec-out m=2 surf D plane N: 0.484; rec-out m=2 surf N plane D: 0.632; rec-out m=2 surf N plane N: 0.560
+[V4-CAP-ROOT] cap-closure peak positions by dense sampling agree with the root of the derivative (36 cases): PASS (max diff 1.2e-06 of the slant, tol 1e-5)
+[V4-CAP-INDEP] cap-closure peak positions agree with an independent computation from the field u(R,theta) itself (36 cases): PASS (max |diff| 2.4e-06 of the slant, tol 1e-4)
+    finite-difference closures (h=1/240; flat base inside, r=1 wall for the records' outside part, box for the full complement): in D m=0: 0.386; in D m=1: 0.512; in D m=2: 0.579; in N m=0: 0.000; in N m=1: 0.494; in N m=2: 0.591; fullcomp D m=0: 0.000; fullcomp D m=1: 0.158; fullcomp D m=2: 0.325; fullcomp N m=0: 0.000; fullcomp N m=1: 0.351; fullcomp N m=2: 0.475; rec-out m=0 surf D plane D: 0.460; rec-out m=0 surf D plane N: 0.225; rec-out m=0 surf N plane D: 0.460; rec-out m=0 surf N plane N: 0.000; rec-out m=1 surf D plane D: 0.468; rec-out m=1 surf D plane N: 0.277; rec-out m=1 surf N plane D: 0.486; rec-out m=1 surf N plane N: 0.325; rec-out m=2 surf D plane D: 0.491; rec-out m=2 surf D plane N: 0.362; rec-out m=2 surf N plane D: 0.536; rec-out m=2 surf N plane N: 0.463
+[V4-FLAT-CONV] finite-difference peak positions (parabolic refinement) converge: change h=1/80->1/160 and 1/160->1/240: PASS (max change 0.0036 then 0.0012, tol 0.01 and not growing)
+[V4-REC-INDEP] records' outside part, records' closures: the 12 finite-difference peak positions agree with an independent computation by particular solutions (reference values from the recheck): PASS (max |diff| 0.0020 of the slant, tol 0.003 (the grid refinement above changes these positions by about 0.001 to 0.002 at this spacing))
+[V4-NEG-N0] with m=0 and zero slope on every boundary through A the surface quantity peaks AT A, not mid-cone (cap and finite-difference closures; inside, full complement, records' outside part): CONFIRMED (cap ['0.0e+00', '0.0e+00', '0.0e+00']; FD ['0.000', '0.000', '0.000'])
+[V4-WALL-FORMULA] [formula consistency, not physics] small-argument power of J_(nu+1/2)^2/x^3 is 2nu-2 (full complement, zero value, m=0): PASS (nu=0.4631, log-slope -1.0738 vs 2nu-2=-1.0738)
+[V4-WALL-EXP] zero-value surface, m=0: the wall slope squared computed from the 2D finite-difference mode grows toward A like R^(2nu-2) in the full complement (nu<1) but tends to 0 in the records' outside part (nu>1), while the field itself vanishes at A in all three: PASS (fullcomp D m=0: fitted -1.072 vs 2nu-2 = -1.074; rec-out m=0 surf D plane N: fitted 0.867 vs 2nu-2 = 0.861; rec-out m=0 surf D plane D: fitted 4.915 vs 2nu-2 = 4.924; h=1/240, tol 0.05)
+    in the reported Shadow band [1/3, 1/2], records' regions (inside 6 + records' outside part 12): records' closures (flat base, wall r=1): 9 of 18 ['in D m=0', 'in N m=1', 'rec-out m=0 surf D plane D', 'rec-out m=0 surf N plane D', 'rec-out m=1 surf D plane D', 'rec-out m=1 surf N plane D', 'rec-out m=2 surf D plane D', 'rec-out m=2 surf D plane N', 'rec-out m=2 surf N plane N']; cap closure: 3 of 18 ['rec-out m=1 surf D plane N', 'rec-out m=1 surf N plane N', 'rec-out m=2 surf D plane N']
+    first version's regions (inside + full complement, 12 each closure, labelled 'full complement, not the records' outside part'): box/flat 4 of 12, cap 2 of 12; total 6 of 24
+    resolution-sensitive cases (membership changes between h=1/160 and 1/240, or within 0.01 of a band edge): [('in N m=1', np.float64(0.4939)), ('rec-out m=1 surf N plane N', np.float64(0.3253)), ('rec-out m=2 surf D plane D', np.float64(0.4908)), ('fullcomp D m=2', np.float64(0.3249))]
+[V4-SPREAD] on the records' regions the peak position depends on case, plane condition and closure: across the 36 cases it ranges over more than 0.5 of the slant: PASS (range 0.000 to 0.708; 12 of 36 in [1/3,1/2] (9 records' closures, 3 cap))
+    V5 m=0 V=3: beta^2 from matching [6.863238], from radial FD [np.float64(6.86329)]
+    V5 m=0 V=6: beta^2 from matching [32.777251, 15.509643], from radial FD [np.float64(32.777416), np.float64(15.510843)]
+    V5 m=1 V=3: beta^2 from matching [2.606653], from radial FD [np.float64(2.606724)]
+    V5 m=1 V=6: beta^2 from matching [26.377026, 3.957708], from radial FD [np.float64(26.377413), np.float64(3.958943)]
+    V5 m=2 V=3: beta^2 from matching [], from radial FD []
+    V5 m=2 V=6: beta^2 from matching [18.144444], from radial FD [np.float64(18.14506)]
+[V5-CHAR-FD] guided-mode condition p J_m'(p)/J_m(p) = q K_m'(q)/K_m(q) agrees with a direct radial eigenvalue computation (m=0,1,2; V=3,6), second-order FD: PASS (max rel diff in beta^2: 1.25e-03 (N=3000), 3.12e-04 (N=6000), ratio 4.00 (expect 4); after Richardson extrapolation 8.48e-08, tol 2e-5)
+[V5-CUTOFF] cutoff V_c(m) is the first zero of J_(m-1): m=1 -> 2.4048, m=2 -> 3.8317: PASS (found 2.4048, 3.8317; tol 2e-3 (root-scan resolution near q->0))
+[V5-m0] m=0 is guided at every V>0 (no cutoff) but its decay rate q ~ 2exp(1/4-gamma)exp(-2/V^2) -> 0 (relative error falling, below 0.5% at V=0.5) and its share in the core -> 0: it spreads without bound toward A: PASS (V=1.0 q=2.024e-01 pred=1.951e-01 rel err 3.70e-02 core fraction 1.72e-01; V=0.7 q=2.448e-02 pred=2.434e-02 rel err 5.97e-03 core fraction 1.00e-02; V=0.5 q=4.850e-04 pred=4.837e-04 rel err 2.65e-03 core fraction 1.51e-05)
+runtime 211.7 s
+SUMMARY Track 3 Part A: 48/48 checks passed
+runner: track3_partA_binding.py exit code 0
+============================== track3_partB_rotation.py ==============================
+[Z1-BC-a] closed-form |R_m|^2 (Wronskian) equals |R_m|^2 from the direct complex solve, 4000 random (m<=5, omega, Omega, beta, a): PASS (max rel diff 4.76e-13, tol=1e-9)
+[Z1-BC-b] sign(|R_m|^2 - 1) from the direct solve = sign(m Omega - omega) for omega > 0, same points where | |R|^2 - 1 | > 1e-10: PASS (3942/3942 agree; 58 points with | |R|^2-1 | < 1e-10 left out (small omega a, high m))
+[Z1-BC-b2] cancellation-free form |R|^2-1 = -(8g/(pi x))/|H1'+i g H1|^2 matches the direct solve (where |R|^2-1 > 1e-6) and its sign is sign(m Omega - omega) at all 3000 points: PASS (max rel diff 5.2e-10, tol=1e-8)
+[Z1-BC-c] energy-flux identity 1-|R|^2 = (pi a beta/2)(omega - m Omega)|psi(a)|^2 (lab-frame power into the body), points with |1-|R|^2| > 1e-6: PASS (max rel diff 4.81e-10, tol=1e-8)
+[Z1-BC-d] at omega = m Omega exactly, |R_m|^2 = 1 (m=1,2,3, Omega=1.3, beta=1): PASS (|R|^2-1 = ['-2.2e-16', '0.0e+00', '-2.2e-16'], tol=1e-12)
+[Z1-BC-e] m = 0: |R_0|^2 < 1 for every omega > 0 and every Omega (Omega drops out): PASS (max |R_0|^2 = 0.5594 over 120 points)
+[Z1-BC-f] |H^(1)_m(x)|^2 strictly decreasing on (0.02,30), m=0..6 (Nicholson; so H1' + i g H1 != 0 and |R_m| is finite at every real omega > 0): PASS (20000-point grid each m)
+[Z1-BC-NEG] the boundary condition U'(a) = +i beta (omega - m Omega) U(a) is absorbing under exp(i(m phi - omega t)) is false: at Omega = 0 it gives |R|^2 > 1 (it emits); the absorbing sign is -i: CONFIRMED (min |R|^2 at Omega=0 with +i = 1.0116 over m=0,1,2, omega=0.5,1.5,3)
+[Z1-BC-NEG-UNB] with beta=1 and '+i', the reflected share at rest grows without bound with frequency (about 16 x^2): ill-posed, not merely emitting: CONFIRMED (|R_1|^2 at x = 1, 10, 100, 1000: 7.49, 1.56e+03, 1.6e+05, 1.6e+07)
+[Z1-L-a] damped layer, frequency domain: 1-|R|^2 = (pi/2)(omega - m Omega) * integral sigma |U|^2 r dr (ODE shooting, 25 cases): PASS (max rel diff 1.02e-08, tol=1e-4 (trapezoid on 4001 pts))
+[Z1-L-b] damped layer: sign(|R|^2-1) = sign(m Omega - omega) for m=0,1,2 on both sides of threshold: PASS (m0 Om3.0 w3.0:0.553; m1 Om1.5 w3.0:0.762; m1 Om6.0 w3.0:1.721; m2 Om0.75 w3.0:0.835; m2 Om3.0 w3.0:1.428)
+[Z1-TD-a] time-domain damped layer, m=2 Omega=3 (amplifying): per-frequency |out/in|^2 at r=25 matches |R(omega)|^2 from ODE shooting, omega in [2.75,3.25]: PASS (max rel err 6.07e-05 at h=0.02, tol=1e-2; |out/in|^2=1.4285 vs |R|^2=1.4285 at omega=3)
+[Z1-TD-b] convergence of Z1-TD-a under refinement h=0.04 -> 0.02 (second-order scheme: error should fall by about 4): PASS (err h=0.04 2.67e-04, h=0.02 6.07e-05, ratio 4.41, need > 2.5)
+[Z1-TD-m0-Om3.0] wave packet energy out/in, m=0, Omega=3.0, omega0=3: absorbing (m Omega < omega0); equals the spectrally weighted |R|^2; per-frequency ratio matches: PASS (E_out/E_in=0.5509, weighted |R|^2=0.5511, probe-flux ratio=0.5509, per-freq err 4.3e-04, tol=1e-2)
+[Z1-TD-m1-Om1.5] wave packet energy out/in, m=1, Omega=1.5, omega0=3: absorbing (m Omega < omega0); equals the spectrally weighted |R|^2; per-frequency ratio matches: PASS (E_out/E_in=0.7586, weighted |R|^2=0.7587, probe-flux ratio=0.7586, per-freq err 1.8e-04, tol=1e-2)
+[Z1-TD-m1-Om6.0] wave packet energy out/in, m=1, Omega=6.0, omega0=3: amplifying (m Omega > omega0); equals the spectrally weighted |R|^2; per-frequency ratio matches: PASS (E_out/E_in=1.7147, weighted |R|^2=1.7143, probe-flux ratio=1.7147, per-freq err 2.7e-04, tol=1e-2)
+[Z1-TD-m2-Om0.75] wave packet energy out/in, m=2, Omega=0.75, omega0=3: absorbing (m Omega < omega0); equals the spectrally weighted |R|^2; per-frequency ratio matches: PASS (E_out/E_in=0.8313, weighted |R|^2=0.8313, probe-flux ratio=0.8313, per-freq err 4.2e-05, tol=1e-2)
+[Z1-TD-m2-Om3.0] wave packet energy out/in, m=2, Omega=3.0, omega0=3: amplifying (m Omega > omega0); equals the spectrally weighted |R|^2; per-frequency ratio matches: PASS (E_out/E_in=1.4270, weighted |R|^2=1.4269, probe-flux ratio=1.4270, per-freq err 6.1e-05, tol=1e-2)
+[Z2-TD-a] budget dE = Omega dL - (heat in the body's frame) over the whole run, 5 runs, h=0.02: PASS (max |residual|/E_in = 3.25e-04, tol=2e-3)
+[Z2-TD-b] budget residual converges under refinement (m=2, Omega=3): PASS (h=0.04 -7.80e-04, h=0.02 -1.96e-04)
+[Z2-TD-c] angular momentum / energy of the incoming packet = m * <1/omega> (energy-weighted), about m/omega0; zero for m = 0: PASS (m0: L/E=0.0000 pred 0.0000; m1: L/E=0.3325 pred 0.3324; m1: L/E=0.3325 pred 0.3324; m2: L/E=0.6650 pred 0.6647; m2: L/E=0.6650 pred 0.6647, tol=1e-2)
+[Z2-TD-d] in amplifying runs the body still heats in its own frame (integral Q > 0) while the lab-frame power into the body is negative (the wave gains); in absorbing runs the lab-frame power is positive: PASS (m0 Om3.0: heat 0.449, lab 0.449; m1 Om1.5: heat 0.122, lab 0.241; m1 Om6.0: heat 0.713, lab -0.715; m2 Om0.75: heat 0.085, lab 0.169; m2 Om3.0: heat 0.422, lab -0.427 (in units of E_in))
+[Z1-TD-c] time windows separate: probe signal at the split time is small relative to its peak: PASS (max edge/peak 1.3e-07)
+(elapsed 30 s)
+[Z3-a] Omega = 0 (body at rest), m=0,1,2, eta=0.2: every cavity frequency found has Im omega < 0: PASS (largest Im omega = -0.0551)
+[Z3-b] m = 0: the cavity frequencies do not depend on Omega (top root at Omega=0 and Omega=5): PASS (0.734468-0.175705j vs 0.734468-0.175705j)
+[Z3-c-m1] onset for m=1, eta=0.2: at the critical rotation the growing cavity frequency is real, lies below m Omega_c, and there |R_m| |rho_b| = 1 with the phase of R_m rho_b a multiple of 2 pi: PASS (Omega_c=1.138059, omega_c=0.838200, m Omega_c=1.1381, |R|=1.5020, |rho|=0.6658, |R rho|-1=5.8e-13, phase=4.2e-14)
+[Z3-c-m2] onset for m=2, eta=0.2: at the critical rotation the growing cavity frequency is real, lies below m Omega_c, and there |R_m| |rho_b| = 1 with the phase of R_m rho_b a multiple of 2 pi: PASS (Omega_c=1.063860, omega_c=1.614401, m Omega_c=2.1277, |R|=1.5107, |rho|=0.6619, |R rho|-1=-6.1e-13, phase=-6.5e-15)
+[Z3-d] time-domain cavity (m=1, Omega=1.25 Omega_c): growth rate equals Im omega of the top root of the characteristic equation: PASS (Im omega=0.02154, td h=0.04 0.02149, h=0.02 0.02153, rel err 2.5e-04, tol=2e-2)
+[Z3-d-conv] growth-rate error falls under refinement h=0.04 -> 0.02: PASS (rel err 1.92e-03 -> 2.54e-04)
+[Z3-e] time domain, m=1: decays at 0.95 Omega_c and grows at 1.05 Omega_c (onset seen without the characteristic equation): PASS (rates -0.00548 (root -0.00542), 0.00502 (root 0.00506))
+[Z3-f] m=1: the onset rotation falls as the reflector returns more (eta = 0.5, 0.2, 0.1, 0.05); onset surface speed Omega_c a compared with the wave speed 1 (the slow-rotation reading of 'its own frame' needs it well below 1): PASS (Omega_c a = 2.2531, 1.1381, 0.9763, 0.6945 (a = 1): above the wave speed for eta >= 0.2, below it for eta <= 0.1)
+[Z3-g] ONE run, a free rotor of finite inertia with nothing driving its spin (I=50, m=1, start 1.3 Omega_c, small seed; a driven rotation was not studied): the wave grows, the rotor spins down, the wave energy peaks when the rotation passes Omega_c, then decays; the rotation ends between omega_c and Omega_c; no lasting lit state in this one run: PASS (Omega: 1.4795 -> 0.9468 (omega_c=0.8382, Omega_c=1.1381); Omega at the energy peak / Omega_c - 1 = 3.7e-03 (tol 2e-2); E: start 5.93e-04, peak 3.95e+00 at t=342, end 4.05e-09; largest rise of Omega in a record step 1.8e-07)
+(elapsed 41 s)
+[Z4-a] near A (disc radius -> 0): |R_m|^2 - 1 -> -2 pi g x (m=0), -8 pi g x^(2m+1)/((m!)^2 4^m) (m>=1), x = omega a, g = beta(1 - m Omega/omega): PASS (m0: rel err 3.2e-03 (x=1e-3), 3.1e-05 (x=1e-5), correction/(-pi x) = 1.000; m1: rel err 2.8e-05 (x=1e-2), 2.5e-06 (x=1e-3); m2: rel err 6.2e-04 (x=1e-2), 6.2e-06 (x=1e-3); m3: rel err 7.2e-04 (x=1e-2), 7.2e-06 (x=1e-3), tol: m>=1 1e-2 and falling; m=0 1e-3 at x=1e-5 and correction -pi x within 10%)
+[Z4-b] stack of discs (corollary of Z1.3), Omega the same at every height: by the direct solve, a mode (m, omega) is amplified at every height or at none (sign fixed by m Omega - omega), 300 heights, 4 modes: PASS (1182 resolved heights agree; 18 with | |R|^2-1 | < 1e-10 (near A, high m) not resolvable in double precision)
+[Z4-c] slow turning: the largest gain over omega < m Omega tends to 8 pi beta (m V - x*) x*^(2m)/((m!)^2 4^m), x* = 2 m^2 V/(2m+1), V = Omega a (so it grows like V^(2m+1)); for m=1 that is (8 pi/27) beta V^3: PASS (m1: rel err 9.7e-03 (Omega a=0.1), 1.3e-03 (Omega a=0.03); m2: rel err 2.2e-04 (Omega a=0.1), 3.4e-05 (Omega a=0.03); tol=1e-2 and falling; for comparison m=1 gains at V=1, 2: 1.059, 7.705)
+[Z5-OP] the rotation operator: (d/dt + Omega d/dphi) on a winding-m mode equals the factor -i(omega - m Omega) used throughout (m = 1, 2, 3, 5): PASS (max rel dev 1.1e-09, tol 1e-7)
+[Z5-a] [identity] the ring average of a field keeps exactly its m = 0 part, and the average of Omega d/dphi round a ring is zero (linear in the field): PASS (max |avg d/dphi| = 3.9e-16)
+[Z5-NEG] [identity of the model code] the m = 0 (level round the axis) part of the field reflects the same at Omega = 0 and Omega = 7 and below one: CONFIRMED (|R_0| = [0.952, 0.8515, 0.7435])
+[Z5-RING] the first version's step 'counting round the axis keeps only the level part, so rotation cannot act on counts made round the axis' fails for non-negative amounts: the ring total of psi^2 of a winding-1 pattern decays with the body at rest and grows above onset, at the rate of the top cavity frequency: CONFIRMED (rate at Omega=0: -0.05592 (Im omega -0.05514); at 1.25 Omega_c: +0.02149 (Im omega +0.02154); tol 2% relative)
+(runtime 43.1 s)
+SUMMARY Track 3 Part B: 39/39 checks passed
+runner: track3_partB_rotation.py exit code 0
+runner: total runtime 255.8 s
+SUMMARY Track 3: 87/87 checks passed

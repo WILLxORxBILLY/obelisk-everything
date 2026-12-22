@@ -1,0 +1,28 @@
+places P = 276, surface cells S = 23
+medium budget k_x: min 1.000000 max 1.000000 (lossless)
+T symmetric: max|T - T^T| = 1.39e-17 ; max|T - K diag(rho/kt) K^T| = 1.39e-17
+lossless mirror: column sums min 1.000000000000 max 1.000000000000 ; spectral radius 1.000000000000
+lossless mirror: lambda2/lambda1 = 0.73613
+p06 uniform M (unnormalised): lambda1 = 1402.6658 (cells) ratio = 0.25107
+
+switch-on place gain g* = 1/radius (>= 1 means places must emit more than they get back)
+  rho = 1, gamma = 0           radius 1.000000   g* 1.0000
+  rho = 0.5                    radius 0.500000   g* 2.0000
+  rho = t (soft near base)     radius 0.684650   g* 1.4606
+  rho = 1 - t (soft near A)    radius 0.684650   g* 1.4606
+  rho = 1, gamma = 1           radius 0.754891   g* 1.3247
+  rho = 1, gamma = 3           radius 0.605716   g* 1.6509
+
+passive interior return (columns of Gamma sum to 1): radius never above 1
+  300 random passive interiors, lossless medium: largest radius 1.000000000000
+  all taken in, all returned at half height: radius 1.000000 (p06's pi^2/8 drop is an unnormalised-weighting effect)
+  active return 1.5x everywhere (store-paid): radius 1.500000 -> g* 0.6667 < 1
+  g/g* = 0.9: total emission after 400 rounds 2.7600e+01
+  g/g* = 1.1: total emission after 400 rounds 1.0949e+19
+  (g > 1 means each place sends out more than it received: the excess is a supply, p01 R1b bounds its growth by E(0) + P t)
+
+approved domain (h < 1): drop the 23 places with j = N
+  places kept 253; surface cells lit 22 of 23 (top cell, next to A, lit by no place: p11 C2c)
+  p06 uniform weighting without the top row: lambda2/lambda1 = 0.25117 (with it 0.25107)
+  conserving mirror without the top row: radius 1.000000000000, lambda2/lambda1 = 0.73550
+  overlap graph connected without the top row: True

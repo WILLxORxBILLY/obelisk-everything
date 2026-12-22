@@ -1,0 +1,38 @@
+Checks removed or loosened (tracker #214), each with why it caught nothing real:
+
+1. check_all REGISTER_SNAPSHOT: register file sha256, difference count, differences sha256, committed and rebuild map
+   sha256. Re-pinned by hand by the same editor after every approved edit (#63 .. #211). What it caught that was real:
+   nothing recorded; every re-pin note is a deliberate edit. Replaced by: plain check must pass (register == rebuild);
+   statement check passes only with refused-line differences (known state, counted); citations must pass.
+2. test_claims_register KNOWN_REGISTER_SHA256, KNOWN_COMMITTED_MAP, KNOWN_REBUILD_MAP, KNOWN_ENTRIES, KNOWN_AMENDMENTS
+   (same pins, same history). Tests now compute baselines (fixture copy vs repository, planted change vs unplanted copy).
+3. check_all known state "plain check stale accepted at pinned sha" -> plain check must pass; stale fails and names
+   `make pins`. (Stricter.)
+4. Statement check's refused lines: before, the exact set (labels with line numbers, text hashes) was pinned; now any
+   number of refused lines is a KNOWN state, counted and listed. Loosened: a new refused line does not fail check_all.
+   Still caught: a refused line that would retire a live row stops `build` (BUILD STOPPED), so `make pins` and the
+   plain check fail.
+5. Amendments pin (KNOWN_AMENDMENTS): gone. Amended lines are still listed every run; a test checks each binds to a live
+   row whose compared content is unchanged.
+6. Forged retired row / id swap / id rename in CLAIMS.jsonl: no check fails (before: the register sha256 and committed
+   map pins, re-pinned by the same editor). Visible in the git diff and in the committed map sha256 the statement
+   check prints.
+7. research contract checkedDocuments (count 355, sha256, byTopFolder, atCommit): removed. The checked set is its
+   definition; every checked document must render and its links resolve (unchanged).
+8. THEORY.md section digests, whole-file sha256, math token count and hash (per-change refresh blocks, bindsTheoryText
+   rule): removed. Replaced by: every frozen section heading present (or renamed via tc020 headings), 4 required
+   sentences present (requiredTheoryPhrases, the ones the tests already named), math renders (KaTeX strict).
+   Loosened: rewording any other THEORY.md sentence or formula passes (e.g. "no verdict" -> "Unsigned", or
+   V(W)=L2(W)\,L3(W) -> L2(W)+L3(W), both formerly test cases).
+9. Current bibliography referencesSha256, bibliographyCount (101), URL hash, citedCount (99): removed. Kept: frozen
+   contract sha256, frozen prefix 1..83 URL hash, ids consecutive from 1 with none missing/repeated, citation coverage
+   = ids minus retrievalOnly. Loosened: editing title or URL of an entry > 83, or other REFERENCES.md text, passes.
+10. program_scope.json linkBases sha256 (7 pins): removed; every link in a listed file must still resolve.
+11. test_research.mjs: bibliography count 101, THEORY math count 164, linkBases count 7: removed.
+12. check_docs / check_research link targets: untracked files are no longer valid targets (stricter); untracked
+    documents are no longer checked (looser for drafts, which is the point).
+13. verify_repository: untracked files in canonical areas are not scanned when git can say what it tracks (looser for
+    untracked drafts: links, secrets in untracked files not scanned).
+14. claims_register line-numbered bindings: refused ("CP L77", to_line, editorial lines) - stricter.
+15. design/THEORY-TEXT-COMPARISON.md CP line matching: no longer computed (its output was always overridden by
+    carry_forward for CURRENT-POSITION rows); dead helpers removed.

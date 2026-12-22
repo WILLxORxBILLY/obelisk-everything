@@ -1,0 +1,8 @@
+$ /Library/Developer/CommandLineTools/usr/bin/python3 .github/scripts/claims_register.py check
+history rules: compared with the base, the merge-base of HEAD with main (98cc235a), HEAD; rows live in a register committed since the base: read
+refused entries: 19; known: theory/CLAIMS-refused.jsonl as commit 55fe112b added it (the base, the merge-base of HEAD with main (98cc235a), has no such file); new: 0
+REGISTER HISTORY: CL-002's statement differs from its statement at the base, the merge-base of HEAD with main (98cc235a) (a CL- id keeps its statement unless the row carries revised_from naming the words it replaced): {+Obelisk is a formal geometric representation. It represents a local space defined with respect to an operative axiom.+} The axiom is [-deterministic and invariant with respect to the space it defines. If the axiom under operative obser...
+REGISTER HISTORY: CL-001's statement differs from its statement at the base, the merge-base of HEAD with main (98cc235a) (a CL- id keeps its statement unless the row carries revised_from naming the words it replaced): [-Obelisk-] {+The axiom+} is [-a formal geometric representation. It represents a local space defined-] {+deterministic and invariant+} with respect to {+the space it defines. If the axiom under operative observation changes, so too does...
+These rows of theory/CLAIMS.jsonl are source data the builder carries forward, so `make pins` cannot repair them. Restore the file from HEAD (`git checkout HEAD -- theory/CLAIMS.jsonl`), then run `make pins`. Where HEAD itself holds the edit (a rule broken against the base by a committed row, or a row committed only as retired), restoring keeps it: put those rows right by hand as the lines above say.
+
+exit 1

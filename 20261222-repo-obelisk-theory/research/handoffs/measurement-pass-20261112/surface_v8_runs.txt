@@ -1,0 +1,117 @@
+[A-null-200] world=none cfg={'base': -3.0} articles=200 runs=20 | reader agrees with the planted fate on 0.9949 | eligible arrivals per article 242.5, sent back by ordinary editors per article 7.6
+   kept share against reference: mean 1.020, range 0.90 to 1.23; raises 1, lowers 0, no effect 14, uninformative 5 of 20
+   activity: mean 0.996, range 0.91 to 1.10; raises 0, lowers 0 of 20
+   per article: sessions_arrival 570.9, sessions_undo 136.0, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.3, arrivals_withdrawn 0.1, arrivals_collateral 6.0, arrivals_made_in_several_saves 0.5
+[A-null-400] world=none cfg={'base': -3.0} articles=400 runs=20 | reader agrees with the planted fate on 0.9950 | eligible arrivals per article 242.0, sent back by ordinary editors per article 7.8
+   kept share against reference: mean 0.994, range 0.92 to 1.05; raises 0, lowers 0, no effect 20, uninformative 0 of 20
+   activity: mean 0.998, range 0.90 to 1.10; raises 0, lowers 0 of 20
+   per article: sessions_arrival 568.4, sessions_undo 135.9, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.2, arrivals_withdrawn 0.1, arrivals_collateral 6.0, arrivals_made_in_several_saves 0.5
+[A-store-400] world=store cfg={'base': -3.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9955 | eligible arrivals per article 242.8, sent back by ordinary editors per article 22.6
+   kept share against reference: mean 1.237, range 1.17 to 1.28; raises 12, lowers 0, no effect 0, uninformative 0 of 12
+   activity: mean 1.172, range 1.13 to 1.22; raises 8, lowers 0 of 12
+   per article: sessions_arrival 572.7, sessions_undo 192.6, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.9, arrivals_withdrawn 0.1, arrivals_collateral 5.1, arrivals_made_in_several_saves 0.6
+[A-soften-400] world=soften cfg={'base': -3.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9948 | eligible arrivals per article 242.7, sent back by ordinary editors per article 2.4
+   kept share against reference: mean 0.875, range 0.70 to 1.05; raises 0, lowers 2, no effect 0, uninformative 10 of 12
+   activity: mean 0.836, range 0.73 to 0.94; raises 0, lowers 9 of 12
+   per article: sessions_arrival 570.2, sessions_undo 116.7, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.0, arrivals_withdrawn 0.1, arrivals_collateral 6.1, arrivals_made_in_several_saves 0.4
+[A-watch-400] world=watch cfg={'base': -3.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9961 | eligible arrivals per article 240.0, sent back by ordinary editors per article 31.2
+   kept share against reference: mean 1.002, range 0.96 to 1.05; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 1.412, range 1.35 to 1.48; raises 12, lowers 0 of 12
+   per article: sessions_arrival 565.0, sessions_undo 223.4, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 5.1, arrivals_withdrawn 0.1, arrivals_collateral 4.5, arrivals_made_in_several_saves 0.6
+[A-memory-400] world=memory cfg={'base': -3.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9958 | eligible arrivals per article 240.4, sent back by ordinary editors per article 34.8
+   kept share against reference: mean 1.053, range 1.02 to 1.08; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 1.009, range 0.96 to 1.06; raises 0, lowers 0 of 12
+   per article: sessions_arrival 568.2, sessions_undo 232.3, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 5.5, arrivals_withdrawn 0.1, arrivals_collateral 4.5, arrivals_made_in_several_saves 0.7
+[B-null-drift] world=none cfg={'base': -3.0, 'comp': 'drift'} articles=400 runs=12 | reader agrees with the planted fate on 0.9950 | eligible arrivals per article 243.7, sent back by ordinary editors per article 8.0
+   kept share against reference: mean 1.019, range 0.95 to 1.08; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 1.005, range 0.97 to 1.12; raises 0, lowers 0 of 12
+   per article: sessions_arrival 573.6, sessions_undo 138.4, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.2, arrivals_withdrawn 0.1, arrivals_collateral 6.0, arrivals_made_in_several_saves 0.5
+[B-null-editors] world=none cfg={'base': -3.0, 'comp': 'editors'} articles=400 runs=12 | reader agrees with the planted fate on 0.9951 | eligible arrivals per article 242.9, sent back by ordinary editors per article 10.7
+   kept share against reference: mean 1.042, range 0.97 to 1.11; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 1.009, range 0.95 to 1.09; raises 0, lowers 0 of 12
+   per article: sessions_arrival 572.1, sessions_undo 143.1, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.2, arrivals_withdrawn 0.1, arrivals_collateral 5.7, arrivals_made_in_several_saves 0.8
+[B-null-wars] world=none cfg={'base': -3.0, 'comp': 'wars'} articles=400 runs=12 | reader agrees with the planted fate on 0.9950 | eligible arrivals per article 244.1, sent back by ordinary editors per article 10.6
+   kept share against reference: mean 1.013, range 0.94 to 1.17; raises 1, lowers 0, no effect 11, uninformative 0 of 12
+   activity: mean 1.003, range 0.96 to 1.09; raises 0, lowers 0 of 12
+   per article: sessions_arrival 573.9, sessions_undo 150.8, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 8.9, arrivals_withdrawn 0.1, arrivals_collateral 5.9, arrivals_made_in_several_saves 0.5
+[B-null-oldrev] world=none cfg={'base': -3.0, 'comp': 'oldrev'} articles=400 runs=12 | reader agrees with the planted fate on 0.9693 | eligible arrivals per article 248.6, sent back by ordinary editors per article 7.8
+   kept share against reference: mean 1.036, range 0.95 to 1.18; raises 1, lowers 0, no effect 11, uninformative 0 of 12
+   activity: mean 1.010, range 0.97 to 1.10; raises 0, lowers 0 of 12
+   per article: sessions_arrival 586.8, sessions_undo 140.3, sessions_selfundo 0.1, sessions_restore 2.7, arrivals_contested 4.5, arrivals_withdrawn 0.2, arrivals_collateral 7.4, arrivals_made_in_several_saves 0.6
+[B-null-hidbots] world=none cfg={'base': -3.0, 'comp': 'hidbots'} articles=400 runs=12 | reader agrees with the planted fate on 0.9959 | eligible arrivals per article 288.1, sent back by ordinary editors per article 7.0
+   kept share against reference: mean 1.072, range 0.95 to 1.16; raises 1, lowers 0, no effect 9, uninformative 2 of 12
+   activity: mean 0.998, range 0.93 to 1.12; raises 0, lowers 0 of 12
+   per article: sessions_arrival 577.9, sessions_undo 117.1, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 3.4, arrivals_withdrawn 0.1, arrivals_collateral 4.8, arrivals_made_in_several_saves 0.6
+[B-null-waves] world=none cfg={'base': -3.0, 'comp': 'waves'} articles=400 runs=12 | reader agrees with the planted fate on 0.9925 | eligible arrivals per article 216.7, sent back by ordinary editors per article 6.9
+   kept share against reference: mean 1.050, range 0.92 to 1.16; raises 1, lowers 0, no effect 11, uninformative 0 of 12
+   activity: mean 0.997, range 0.93 to 1.08; raises 0, lowers 0 of 12
+   per article: sessions_arrival 559.0, sessions_undo 163.4, sessions_selfundo 0.2, sessions_restore 0.0, arrivals_contested 9.7, arrivals_withdrawn 0.1, arrivals_collateral 7.6, arrivals_made_in_several_saves 0.3
+[B-null-split] world=none cfg={'base': -3.0, 'comp': 'split'} articles=400 runs=12 | reader agrees with the planted fate on 0.9949 | eligible arrivals per article 239.9, sent back by ordinary editors per article 7.5
+   kept share against reference: mean 1.022, range 0.94 to 1.17; raises 1, lowers 0, no effect 10, uninformative 1 of 12
+   activity: mean 1.001, range 0.93 to 1.11; raises 0, lowers 0 of 12
+   per article: sessions_arrival 565.1, sessions_undo 134.8, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.1, arrivals_withdrawn 0.1, arrivals_collateral 5.8, arrivals_made_in_several_saves 179.2, word_histories_cut_short 0.1
+[B-null-messy] world=none cfg={'base': -3.0, 'comp': 'messy'} articles=400 runs=12 | reader agrees with the planted fate on 0.9807 | eligible arrivals per article 237.0, sent back by ordinary editors per article 5.5
+   kept share against reference: mean 1.029, range 0.92 to 1.14; raises 0, lowers 0, no effect 9, uninformative 3 of 12
+   activity: mean 1.025, range 0.95 to 1.16; raises 1, lowers 0 of 12
+   per article: sessions_arrival 573.7, sessions_undo 134.0, sessions_selfundo 9.1, sessions_restore 2.4, arrivals_contested 4.2, arrivals_withdrawn 8.9, arrivals_collateral 5.9, arrivals_made_in_several_saves 0.5
+[B-null-drift,editors,wars,oldrev,hidbots,waves,split,messy] world=none cfg={'base': -3.0, 'comp': 'drift,editors,wars,oldrev,hidbots,waves,split,messy'} articles=400 runs=12 | reader agrees with the planted fate on 0.9462 | eligible arrivals per article 261.8, sent back by ordinary editors per article 9.0
+   kept share against reference: mean 1.054, range 0.97 to 1.12; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 0.992, range 0.92 to 1.06; raises 0, lowers 0 of 12
+   per article: sessions_arrival 584.3, sessions_undo 160.2, sessions_selfundo 7.0, sessions_restore 5.3, arrivals_contested 12.7, arrivals_withdrawn 6.9, arrivals_collateral 7.1, arrivals_made_in_several_saves 146.6, word_histories_cut_short 0.1
+[B-null-oldrev-with-fingerprint] world=none cfg={'base': -3.0, 'comp': 'oldrev', 'ident': 1.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9693 | eligible arrivals per article 248.6, sent back by ordinary editors per article 7.8
+   kept share against reference: mean 1.036, range 0.94 to 1.17; raises 1, lowers 0, no effect 11, uninformative 0 of 12
+   activity: mean 1.011, range 0.97 to 1.10; raises 0, lowers 0 of 12
+   per article: sessions_arrival 586.5, sessions_undo 140.3, sessions_selfundo 0.1, sessions_restore 3.0, arrivals_contested 4.5, arrivals_withdrawn 0.2, arrivals_collateral 7.4, arrivals_made_in_several_saves 0.5
+[C-store-all] world=store cfg={'base': -3.0, 'comp': 'drift,editors,wars,oldrev,hidbots,waves,split,messy'} articles=400 runs=12 | reader agrees with the planted fate on 0.9237 | eligible arrivals per article 258.1, sent back by ordinary editors per article 16.9
+   kept share against reference: mean 1.152, range 1.11 to 1.23; raises 6, lowers 0, no effect 6, uninformative 0 of 12
+   activity: mean 1.070, range 1.03 to 1.12; raises 0, lowers 0 of 12
+   per article: sessions_arrival 574.0, sessions_undo 192.9, sessions_selfundo 6.1, sessions_restore 8.5, arrivals_contested 12.6, arrivals_withdrawn 6.0, arrivals_collateral 5.9, arrivals_made_in_several_saves 143.9, word_histories_cut_short 0.1
+[C-soften-all] world=soften cfg={'base': -3.0, 'comp': 'drift,editors,wars,oldrev,hidbots,waves,split,messy'} articles=400 runs=12 | reader agrees with the planted fate on 0.9568 | eligible arrivals per article 256.0, sent back by ordinary editors per article 4.9
+   kept share against reference: mean 0.972, range 0.83 to 1.06; raises 0, lowers 1, no effect 10, uninformative 1 of 12
+   activity: mean 0.936, range 0.79 to 1.00; raises 0, lowers 2 of 12
+   per article: sessions_arrival 570.3, sessions_undo 139.7, sessions_selfundo 7.2, sessions_restore 3.6, arrivals_contested 11.9, arrivals_withdrawn 7.1, arrivals_collateral 7.0, arrivals_made_in_several_saves 143.2, word_histories_cut_short 0.0
+[C-watch-all] world=watch cfg={'base': -3.0, 'comp': 'drift,editors,wars,oldrev,hidbots,waves,split,messy'} articles=400 runs=12 | reader agrees with the planted fate on 0.9090 | eligible arrivals per article 258.8, sent back by ordinary editors per article 22.2
+   kept share against reference: mean 1.023, range 0.97 to 1.07; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 1.258, range 1.18 to 1.29; raises 12, lowers 0 of 12
+   per article: sessions_arrival 576.1, sessions_undo 218.4, sessions_selfundo 5.7, sessions_restore 10.9, arrivals_contested 12.9, arrivals_withdrawn 5.6, arrivals_collateral 5.2, arrivals_made_in_several_saves 144.5, word_histories_cut_short 0.1
+[D-none-halflife10] world=none cfg={'base': -3.0, 'hl': 10.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9950 | eligible arrivals per article 242.9, sent back by ordinary editors per article 7.5
+   kept share against reference: mean 1.047, range 0.99 to 1.10; raises 0, lowers 0, no effect 12, uninformative 0 of 12
+   activity: mean 1.018, range 0.95 to 1.08; raises 0, lowers 0 of 12
+   per article: sessions_arrival 571.1, sessions_undo 135.9, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.2, arrivals_withdrawn 0.1, arrivals_collateral 5.9, arrivals_made_in_several_saves 0.5
+[D-none-halflife90] world=none cfg={'base': -3.0, 'hl': 90.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9950 | eligible arrivals per article 242.9, sent back by ordinary editors per article 7.5
+   kept share against reference: mean 1.046, range 0.94 to 1.16; raises 1, lowers 0, no effect 9, uninformative 2 of 12
+   activity: mean 1.034, range 0.98 to 1.09; raises 0, lowers 0 of 12
+   per article: sessions_arrival 571.1, sessions_undo 135.9, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.2, arrivals_withdrawn 0.1, arrivals_collateral 5.9, arrivals_made_in_several_saves 0.5
+[D-store-halflife10] world=store cfg={'base': -3.0, 'hl': 10.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9955 | eligible arrivals per article 240.6, sent back by ordinary editors per article 22.5
+   kept share against reference: mean 1.174, range 1.14 to 1.24; raises 9, lowers 0, no effect 3, uninformative 0 of 12
+   activity: mean 1.163, range 1.12 to 1.22; raises 9, lowers 0 of 12
+   per article: sessions_arrival 569.0, sessions_undo 191.8, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.9, arrivals_withdrawn 0.1, arrivals_collateral 5.1, arrivals_made_in_several_saves 0.6
+[D-store-halflife90] world=store cfg={'base': -3.0, 'hl': 90.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9955 | eligible arrivals per article 240.6, sent back by ordinary editors per article 22.5
+   kept share against reference: mean 1.241, range 1.14 to 1.33; raises 11, lowers 0, no effect 1, uninformative 0 of 12
+   activity: mean 1.148, range 1.10 to 1.19; raises 6, lowers 0 of 12
+   per article: sessions_arrival 569.0, sessions_undo 191.8, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 4.9, arrivals_withdrawn 0.1, arrivals_collateral 5.1, arrivals_made_in_several_saves 0.6
+[D-soften-halflife10] world=soften cfg={'base': -3.0, 'hl': 10.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9949 | eligible arrivals per article 241.5, sent back by ordinary editors per article 2.4
+   kept share against reference: mean 0.917, range 0.83 to 1.08; raises 0, lowers 3, no effect 2, uninformative 7 of 12
+   activity: mean 0.837, range 0.71 to 0.93; raises 0, lowers 9 of 12
+   per article: sessions_arrival 566.3, sessions_undo 115.5, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 3.9, arrivals_withdrawn 0.1, arrivals_collateral 6.1, arrivals_made_in_several_saves 0.4
+[D-soften-halflife90] world=soften cfg={'base': -3.0, 'hl': 90.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9949 | eligible arrivals per article 241.5, sent back by ordinary editors per article 2.4
+   kept share against reference: mean 0.919, range 0.82 to 1.07; raises 0, lowers 1, no effect 0, uninformative 11 of 12
+   activity: mean 0.871, range 0.80 to 1.00; raises 0, lowers 4 of 12
+   per article: sessions_arrival 566.3, sessions_undo 115.5, sessions_selfundo 0.1, sessions_restore 0.0, arrivals_contested 3.9, arrivals_withdrawn 0.1, arrivals_collateral 6.1, arrivals_made_in_several_saves 0.4
+[D-none-window24] world=none cfg={'base': -3.0, 'window': 24.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9956 | eligible arrivals per article 248.3, sent back by ordinary editors per article 7.5
+   kept share against reference: mean 1.038, range 0.97 to 1.14; raises 0, lowers 0, no effect 9, uninformative 3 of 12
+   activity: mean 1.015, range 0.98 to 1.07; raises 0, lowers 0 of 12
+   per article: sessions_arrival 572.5, sessions_undo 133.5, sessions_selfundo 0.1, sessions_restore 1.0, arrivals_contested 2.0, arrivals_withdrawn 0.1, arrivals_collateral 4.8, arrivals_made_in_several_saves 0.5
+[D-none-window96] world=none cfg={'base': -3.0, 'window': 96.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9873 | eligible arrivals per article 233.4, sent back by ordinary editors per article 7.4
+   kept share against reference: mean 1.056, range 0.97 to 1.16; raises 1, lowers 0, no effect 10, uninformative 1 of 12
+   activity: mean 1.028, range 0.98 to 1.10; raises 0, lowers 0 of 12
+   per article: sessions_arrival 569.0, sessions_undo 138.0, sessions_selfundo 0.2, arrivals_contested 8.8, arrivals_withdrawn 0.2, arrivals_collateral 8.1, arrivals_made_in_several_saves 0.5
+[D-store-window24] world=store cfg={'base': -3.0, 'window': 24.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9951 | eligible arrivals per article 246.3, sent back by ordinary editors per article 22.7
+   kept share against reference: mean 1.237, range 1.16 to 1.29; raises 12, lowers 0, no effect 0, uninformative 0 of 12
+   activity: mean 1.163, range 1.12 to 1.21; raises 8, lowers 0 of 12
+   per article: sessions_arrival 570.6, sessions_undo 189.0, sessions_selfundo 0.1, sessions_restore 1.3, arrivals_contested 2.5, arrivals_withdrawn 0.1, arrivals_collateral 4.2, arrivals_made_in_several_saves 0.7
+[D-store-window96] world=store cfg={'base': -3.0, 'window': 96.0} articles=400 runs=12 | reader agrees with the planted fate on 0.9885 | eligible arrivals per article 230.6, sent back by ordinary editors per article 21.6
+   kept share against reference: mean 1.254, range 1.19 to 1.32; raises 12, lowers 0, no effect 0, uninformative 0 of 12
+   activity: mean 1.170, range 1.12 to 1.22; raises 8, lowers 0 of 12
+   per article: sessions_arrival 566.8, sessions_undo 194.0, sessions_selfundo 0.2, arrivals_contested 9.9, arrivals_withdrawn 0.1, arrivals_collateral 6.8, arrivals_made_in_several_saves 0.6
+CHAIN DONE

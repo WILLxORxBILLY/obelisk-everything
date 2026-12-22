@@ -1,0 +1,24 @@
+== R1. The density law does not fix each column (correction to section 8)
+PASS R1a four systems whose columns differ (rates, hidden cell count, weights): identical folded-density laws | largest transfer-function difference 6.7e-16
+PASS R1b ... whose path statistics differ (three-time laws) | smallest three-time difference from the first system 3.2e-03; CMIs 4.359e-03, 4.359e-03, 3.616e-03, 3.734e-03
+PASS R1c what they share: the sum of the two columns' visible-cell return transforms (not each column's) | sums agree to 4.4e-16; single columns differ by at least 1.23e-01
+== R2. Instantaneous versus eventual visibility (correction to section 3.1)
+PASS R2 a rearrangement away from the side: zero folded rate now, non-zero folded change later | now 4.4e-16; later up to 1.23e-02
+== R3. The restated lattice obstruction (correction to Theorem 1.2)
+PASS R3a no side cell links to its outer column, and every cell can reach its column's side cell | violations 0
+PASS R3b column motion only toward the base: the base-cell lift is preserved, so the restriction is needed | |GR - R Gbar| 0.0e+00
+PASS R3b column motion none: the base-cell lift is preserved, so the restriction is needed | |GR - R Gbar| 0.0e+00
+PASS R3c symmetric column exchange: 2000 random non-negative lifts, none preserved | smallest defect 0.414
+== R4. The first-order coefficients, re-derived from the exact slow generator (correction to 4.3)
+PASS R4a four-cell cone, symmetric step: kv * (first-order flux change) / base flux -> -0.50 | -0.5000
+PASS R4a four-cell cone, antisymmetric step: kv * (first-order flux change) / base flux -> +0.00 | +0.0000
+PASS R4b off-axis links: kv * (first-order change) / base flux = -(2N - 1)/(6N), N = 2..4 | worst deviation 9.3e-08
+== R5. Theorem 3 needs the lift by the column equilibria of A (correction to section 6)
+PASS R5 non-reversible columns: the slow-law formula is second order with A's equilibria, first order without | residual slopes -2.01 (A's lift), -0.98 (stationary lift)
+== R6. The density-level 'second-order memory' is all initial slip (correction to section 6)
+PASS R6 slipped start: 12 fast times on, the gap is below e^-11 of the slip (it decays at the fast rate); the slip itself ~ 1/kv^2 | slip sizes 2.9e-03, 1.5e-04, 8.9e-06; gaps after transient 1.7e-08, 8.6e-10, 5.1e-11
+== R7. Longer observation windows (correction to check H4)
+PASS R7 fast mixing: two-step windows give the one-step value; slow mixing: they give more | kv = 64: 5.7014e-12 vs 5.7014e-12; kv = 0.4, h = 0.25: 6.619e-03 vs 1.810e-02
+== R8. The drift's sign (wording correction): Fick-Jacobs drift points toward longer columns
+PASS R8 from a flat folded density, mass moves toward the axis (longer columns); p ~ column length is stationary | centre gain +0.030, rim -0.045
+ALL PASS

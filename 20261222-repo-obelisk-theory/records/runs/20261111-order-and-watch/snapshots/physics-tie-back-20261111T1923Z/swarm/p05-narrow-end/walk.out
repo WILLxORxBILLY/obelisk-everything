@@ -1,0 +1,25 @@
+== check of brief S6(b) numbers, a = 0.1 ==
+d=  4: at the two cast points 0.7290; middle half 0.2710; (1-a)^(d-1) = 0.7290
+d= 16: at the two cast points 0.2059; middle half 0.5217; (1-a)^(d-1) = 0.2059
+d= 64: at the two cast points 0.0013; middle half 0.8378; (1-a)^(d-1) = 0.0013
+
+== fraction landing within depth eps=0.1 of A; N=200, a=0.05 (rate 10.0/unit) ==
+place height h = 1 (level with A) and h = 0.95; departures d
+     d     h=1.00     h=0.95   atom e^-lam d /2   wide end (mirror of h=1)
+  0.02    1.00000    1.00000            0.42869                    1.00000
+  0.05    1.00000    1.00000            0.31512                    1.00000
+  0.10    1.00000    0.51744            0.18868                    1.00000
+  0.20    0.51349    0.25552            0.06764                    0.51349
+  0.30    0.29300    0.12197            0.02425                    0.29300
+  0.50    0.08346    0.02588            0.00312                    0.08346
+  0.80    0.01033    0.00225            0.00014                    0.01033
+  1.00    0.00235    0.00042            0.00002                    0.00235
+
+== dependence on the cap depth eps at fixed departure d = 0.5, place at h = 1 ==
+eps= 0.200: fraction 0.33472
+eps= 0.100: fraction 0.08346
+eps= 0.050: fraction 0.02588
+eps= 0.020: fraction 0.00908
+eps= 0.010: fraction 0.00566
+eps= 0.005: fraction 0.00429
+(the floor as eps->0 is the across-arm atom, (1/2)(1-a)^(n-1) = 0.00312)

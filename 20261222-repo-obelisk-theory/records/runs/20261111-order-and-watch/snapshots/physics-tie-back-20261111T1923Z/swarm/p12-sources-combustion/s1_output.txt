@@ -1,0 +1,21 @@
+== Semenov ==
+delta=0.200000: stable theta=0.25917 (slope -3.7041), threshold theta=2.54264 (slope +7.7132)
+delta=0.300000: stable theta=0.48940 (slope -1.7020), threshold theta=1.78134 (slope +2.6045)
+delta=0.350000: stable theta=0.71664 (slope -0.8096), threshold theta=1.34972 (slope +0.9992)
+delta=0.367878: stable theta=0.99767 (slope -0.0063), threshold theta=1.00233 (slope +0.0063)
+critical delta = 1/e = 0.36787944117144233  critical theta = 1
+ignition time for delta-dc = [1.e-03 1.e-04 1.e-05] : [ 30.29489646  98.01898479 312.35471371]  log-log slope = -0.5066 (expected -0.5)
+square-root law prediction sqrt(2 pi^2 dc^3/(d-dc)): [ 31.34896072  99.13411815 313.48960719]
+== Frank-Kamenetskii ==
+slab: delta_c = 0.878458 at theta_max = 1.18684
+cylinder: delta_c = 2.000000 at theta_max = 1.38629
+sphere: delta_c = 3.321992 at theta_max = 1.60746
+slab closed form max: 0.8784576797812556 at 1.1868425
+cylinder exact: delta_c = 2, theta_max = ln 4 = 1.3862943611198906
+== Preheating: delta at fixed barrier E as ambient T0 rises ==
+beta_ref=20.0, T0 raised by 2%: delta multiplies by 1.423; barrier E unchanged
+beta_ref=20.0, T0 raised by 5%: delta multiplies by 2.351; barrier E unchanged
+beta_ref=20.0, T0 raised by 10%: delta multiplies by 5.091; barrier E unchanged
+beta_ref=40.0, T0 raised by 2%: delta multiplies by 2.106; barrier E unchanged
+beta_ref=40.0, T0 raised by 5%: delta multiplies by 6.093; barrier E unchanged
+beta_ref=40.0, T0 raised by 10%: delta multiplies by 31.367; barrier E unchanged

@@ -1,0 +1,362 @@
+{
+  "status": "candidate",
+  "adopts": false,
+  "sufficiency": {
+    "future_image_gap": 0.0,
+    "lags": 12,
+    "bad_update_gap": 0.7091023155302929,
+    "volume_weighted_kernel_norm": 0.012208831047874963,
+    "class": "unweighted round trip"
+  },
+  "pitchfork_D": [
+    {
+      "gamma": -0.5,
+      "susceptibility": 0.03639892724503969,
+      "D_sigmoid": 0.000590580927609772
+    },
+    {
+      "gamma": 0.0,
+      "susceptibility": 0.053219155291315504,
+      "D_sigmoid": 0.0005001143994852465
+    },
+    {
+      "gamma": 0.2,
+      "susceptibility": 0.05723342121920702,
+      "D_sigmoid": 0.00048153337119011063
+    },
+    {
+      "gamma": 0.4,
+      "susceptibility": 0.06968681423931906,
+      "D_sigmoid": 0.0004427844449920002
+    },
+    {
+      "gamma": 0.7,
+      "susceptibility": 0.0895092407437315,
+      "D_sigmoid": 0.00037776681190074165
+    },
+    {
+      "gamma": 0.85,
+      "susceptibility": 0.11885104463185249,
+      "D_sigmoid": 0.0003386399878087108
+    },
+    {
+      "gamma": 1.0,
+      "susceptibility": 0.1473501678452576,
+      "D_sigmoid": 0.0002680890322684202
+    },
+    {
+      "gamma": 1.15,
+      "susceptibility": 0.17338761419101897,
+      "D_sigmoid": 0.00024087345269197682
+    },
+    {
+      "gamma": 1.4,
+      "susceptibility": 0.2306246238892868,
+      "D_sigmoid": 0.00010567958307091494
+    },
+    {
+      "gamma": 2.0,
+      "susceptibility": 0.03656140685927258,
+      "D_sigmoid": 1.00089572870055e-06
+    },
+    {
+      "peak_susceptibility_gamma": 1.4,
+      "peak_D_sigmoid_gamma": -0.5,
+      "stationary_variance": [
+        {
+          "gamma": -0.5,
+          "stationary_var_about_0": 0.03805231872251771
+        },
+        {
+          "gamma": 0.0,
+          "stationary_var_about_0": 0.0533098916050819
+        },
+        {
+          "gamma": 0.2,
+          "stationary_var_about_0": 0.06299379185939077
+        },
+        {
+          "gamma": 0.4,
+          "stationary_var_about_0": 0.07631531860696839
+        },
+        {
+          "gamma": 0.7,
+          "stationary_var_about_0": 0.10802186316876047
+        },
+        {
+          "gamma": 0.85,
+          "stationary_var_about_0": 0.13279055741805743
+        },
+        {
+          "gamma": 1.0,
+          "stationary_var_about_0": 0.1672960791201436
+        },
+        {
+          "gamma": 1.15,
+          "stationary_var_about_0": 0.21595855350010792
+        },
+        {
+          "gamma": 1.4,
+          "stationary_var_about_0": 0.34401292775552833
+        },
+        {
+          "gamma": 2.0,
+          "stationary_var_about_0": 0.9195454045488924
+        }
+      ],
+      "subcritical_ou_variance": [
+        {
+          "gamma": 0.4,
+          "ou_var": 0.10208333333333332
+        },
+        {
+          "gamma": 0.7,
+          "ou_var": 0.2041666666666666
+        },
+        {
+          "gamma": 0.85,
+          "ou_var": 0.4083333333333332
+        }
+      ],
+      "reading": "D_sigmoid peaks below threshold; unconditional variance is not a spike pinned at \u03b3=1 on this noise level"
+    }
+  ],
+  "spectral": {
+    "n": 6,
+    "lambda_max_SST": 3.9763416172370545,
+    "linear_gamma_c": 0.25148744656774386
+  },
+  "least_gain_floats": [
+    {
+      "n": 4,
+      "kind": "twopoint",
+      "least_gain": 3.3409057617187505,
+      "lo": 3.3408935546875003,
+      "undecided_steps": 0,
+      "status": "lit",
+      "share_peak_band": 0,
+      "share_peak_fraction": 0.125,
+      "sending_peak_band": 0,
+      "sending_peak_fraction": 0.125,
+      "sending_by_down_band": [
+        1.6780120471071824,
+        1.2284012974575411,
+        1.0555651597032327,
+        0.9813118992902268
+      ],
+      "shares": [
+        0.7334493742475914,
+        0.43795347493329767,
+        0.3517190915106675,
+        0.3291543899118231
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "shadow",
+      "least_gain": 3.3065673828125006,
+      "lo": 3.3065551757812504,
+      "undecided_steps": 0,
+      "status": "lit",
+      "share_peak_band": 0,
+      "share_peak_fraction": 0.125,
+      "sending_peak_band": 0,
+      "sending_peak_fraction": 0.125,
+      "sending_by_down_band": [
+        1.426784687876093,
+        1.3408924030826224,
+        1.1607577312624766,
+        0.831192761242988
+      ],
+      "shares": [
+        0.59098090541923,
+        0.5461050598605885,
+        0.4412442396766683,
+        0.20821920120287207
+      ]
+    },
+    {
+      "n": 6,
+      "kind": "twopoint",
+      "least_gain": 3.324951171875,
+      "lo": 3.32493896484375,
+      "undecided_steps": 1,
+      "status": "lit",
+      "share_peak_band": 0,
+      "share_peak_fraction": 0.08333333333333333,
+      "sending_peak_band": 0,
+      "sending_peak_fraction": 0.08333333333333333,
+      "sending_by_down_band": [
+        1.8095616143839346,
+        1.4230790198064498,
+        1.1981339611416044,
+        1.0789818774417863,
+        1.0108385973323615,
+        0.9700211254786066
+      ],
+      "shares": [
+        0.8147147586031308,
+        0.5441813327215658,
+        0.41374707109409614,
+        0.35835496592519067,
+        0.3348726087125404,
+        0.3266041164537934
+      ]
+    },
+    {
+      "n": 6,
+      "kind": "shadow",
+      "least_gain": 3.2714111328125006,
+      "lo": 3.2713989257812504,
+      "undecided_steps": 0,
+      "status": "lit",
+      "share_peak_band": 0,
+      "share_peak_fraction": 0.08333333333333333,
+      "sending_peak_band": 0,
+      "sending_peak_fraction": 0.08333333333333333,
+      "sending_by_down_band": [
+        1.4265008320642043,
+        1.377341228454403,
+        1.3126546560628167,
+        1.1981870228446794,
+        1.0057099147839792,
+        0.7461013464826695
+      ],
+      "shares": [
+        0.6004392646811247,
+        0.5688722155545544,
+        0.5393755806085222,
+        0.46899455582841426,
+        0.33659868259063025,
+        0.1403861724099187
+      ]
+    },
+    {
+      "n": 8,
+      "kind": "twopoint",
+      "least_gain": 3.31947021484375,
+      "lo": 3.3194580078125,
+      "undecided_steps": 0,
+      "status": "lit",
+      "share_peak_band": 0,
+      "share_peak_fraction": 0.0625,
+      "sending_peak_band": 0,
+      "sending_peak_fraction": 0.0625,
+      "sending_by_down_band": [
+        1.8768111231527003,
+        1.5645934774027466,
+        1.3313875551700214,
+        1.1858903317814915,
+        1.0944679396155723,
+        1.034394334724445,
+        0.9936371759288479,
+        0.9656312060644959
+      ],
+      "shares": [
+        0.8584001663212879,
+        0.6272359963818533,
+        0.48139022741795806,
+        0.40342574081446075,
+        0.3624301338925938,
+        0.34073753669648543,
+        0.3298807424251389,
+        0.32560731224689565
+      ]
+    },
+    {
+      "n": 8,
+      "kind": "shadow",
+      "least_gain": 3.2555786132812505,
+      "lo": 3.2555664062500003,
+      "undecided_steps": 0,
+      "status": "lit",
+      "share_peak_band": 0,
+      "share_peak_fraction": 0.0625,
+      "sending_peak_band": 0,
+      "sending_peak_fraction": 0.0625,
+      "sending_by_down_band": [
+        1.425082757622694,
+        1.3829050534388587,
+        1.3500079011851698,
+        1.2994090267185374,
+        1.2167568947632965,
+        1.0890477926296758,
+        0.9082741835394522,
+        0.702297442886842
+      ],
+      "shares": [
+        0.6047995631934004,
+        0.572021213609642,
+        0.5626994327356112,
+        0.535758164307052,
+        0.48287019776947004,
+        0.39414288275293863,
+        0.2607666256102227,
+        0.1030444047591381
+      ]
+    }
+  ],
+  "large_n_probes": [
+    {
+      "n": 16,
+      "kind": "twopoint",
+      "gamma": 2.95,
+      "status": "dark",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 16,
+      "kind": "twopoint",
+      "gamma": 3.0,
+      "status": "lit",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 12,
+      "kind": "shadow",
+      "gamma": 3.15,
+      "status": "dark",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 12,
+      "kind": "shadow",
+      "gamma": 3.25,
+      "status": "lit",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 16,
+      "kind": "shadow",
+      "gamma": 3.15,
+      "status": "dark",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 16,
+      "kind": "shadow",
+      "gamma": 3.25,
+      "status": "lit",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 24,
+      "kind": "shadow",
+      "gamma": 3.2,
+      "status": "dark",
+      "sending_peak_band": 0
+    },
+    {
+      "n": 24,
+      "kind": "shadow",
+      "gamma": 3.3,
+      "status": "lit",
+      "sending_peak_band": 0
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "Pitchfork D(t) is the normal form, not a derivation of the other session's 2.92-3.06.",
+    "least_gain_floats reimplements that session's store/reply scan with a different landing weight. Floats, not a proof. The n<=8 table cannot by itself rule out 2.95; the two-point family enters that range at larger n."
+  ]
+}

@@ -1,0 +1,23 @@
+  merge rc 0  Automatic merge went well; stopped before committing as requested
+
+  [e4 open merge of main (=#224 tip) into a branch cut at 6cc2c06c] $ check -> exit 0
+      history rules: compared with the base, MERGE_HEAD (e34d4aee), the commit being merged, which main holds (a merge is in progress), HEAD, MERGE_HEAD; rows live in a register committed since the base: read
+      approved claims new since the base without a licence: 0
+      approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 0; spent (at the base): 30
+      PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+  [e4 open merge of main (=#224 tip) into a branch cut at 6cc2c06c] $ check --statements -> exit 1
+      approved claims new since the base without a licence, or left without a declared retirement: 0
+  [e4 after the merge commit] $ check -> exit 0
+      history rules: compared with the base, the merge-base of HEAD with main (e34d4aee; main is local main), HEAD; rows live in a register committed since the base: read
+      approved claims new since the base without a licence: 0
+      approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 0; spent (at the base): 30
+      PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+  [e4 after the merge commit] $ check --statements -> exit 1
+      approved claims new since the base without a licence, or left without a declared retirement: 0
+  [e5 on main itself (main = #224 tip, HEAD = main)] $ check -> exit 0
+      history rules: compared with the base, the merge-base of HEAD with main (e34d4aee; main is local main); rows live in a register committed since the base: read
+      approved claims new since the base without a licence: 0
+      approved claims left since the base without a declared retirement: 0; retirements declared since the base and accepted: 0; spent (at the base): 30
+      PASS: claims register current: 392 rows {'approved': 176, 'retired': 88, 'unapproved': 128}
+  [e5 on main itself (main = #224 tip, HEAD = main)] $ check --statements -> exit 1
+      approved claims new since the base without a licence, or left without a declared retirement: 0

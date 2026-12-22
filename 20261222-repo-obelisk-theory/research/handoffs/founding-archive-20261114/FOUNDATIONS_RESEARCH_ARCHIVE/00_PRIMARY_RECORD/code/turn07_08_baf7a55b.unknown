@@ -1,0 +1,1 @@
+bash -lc python /home/oai/skills/pdfs/scripts/md_to_pdf.py /mnt/data/session_verbatim_transcript.md -o /mnt/data/session_verbatim_transcript.pdf --extra=--highlight-style=tango && pdfinfo /mnt/data/session_verbatim_transcript.pdf | head -18

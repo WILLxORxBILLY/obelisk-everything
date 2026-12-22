@@ -1,0 +1,39 @@
+cwd: /Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c
+command: ["/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/tools/context/.venv/bin/python", "-I", "-B", "-c", "\nimport os, pathlib, sys\n# The existing tests inject fake keys and MockTransport. Fail closed if they regress.\nprotected = pathlib.Path(sys.argv[1]).resolve()\ndef offline(event, args):\n    if event in ('socket.connect', 'socket.getaddrinfo', 'socket.sendto', 'urllib.Request'):\n        raise RuntimeError('Live network forbidden in Context offline lane')\n    if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):\n        path = pathlib.Path(os.fsdecode(args[0])).resolve()\n        if path.parent == protected and path.name.startswith('.env'):\n            raise RuntimeError('Real Context credential files forbidden in offline lane')\nsys.addaudithook(offline)\ndel sys.argv[1]\n\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/tools/context", "/Users/will/Developer/obelisk/.claude/worktrees/agent-afb4abc02c05ad82c/tools/context/tests", "test_context_tools.py"]
+test_cli_all_commands_write_expected_outputs (test_context_tools.RepoAndCLITests) ... ok
+test_cli_caller_example_and_invalid_file (test_context_tools.RepoAndCLITests) ... ok
+test_cli_scrape_failed_output_saves_metadata_and_exit_three (test_context_tools.RepoAndCLITests) ... ok
+test_dry_run_and_help_all_entry_points (test_context_tools.RepoAndCLITests) ... ok
+test_private_invalid_redirect_or_oversized_repo_stops_context (test_context_tools.RepoAndCLITests) ... ok
+test_public_repo_verification_and_scope (test_context_tools.RepoAndCLITests) ... ok
+test_renderer_xss_safe_links_and_nulls (test_context_tools.RepoAndCLITests) ... ok
+test_answers_serialization_modes_and_usage (test_context_tools.SDKTests) ... ok
+test_api_host_override_ignored (test_context_tools.SDKTests) ... ok
+test_credit_metadata_unknown_zero_body_and_conflict (test_context_tools.SDKTests) ... ok
+test_fresh_scrape_serialization (test_context_tools.SDKTests) ... ok
+test_http_errors_are_safe_and_not_retried (test_context_tools.SDKTests) ... ok
+test_malformed_answers (test_context_tools.SDKTests) ... ok
+test_no_secret_in_cli_errors_even_invalid_arguments (test_context_tools.SDKTests) ... ok
+test_partial_missing_null_and_empty_answers (test_context_tools.SDKTests) ... ok
+test_response_key_redaction (test_context_tools.SDKTests) ... ok
+test_scrape_empty_partial_failed_and_malformed (test_context_tools.SDKTests) ... ok
+test_sdk_debug_logs_do_not_leak (test_context_tools.SDKTests) ... ok
+test_transport_errors_not_retried (test_context_tools.SDKTests) ... ok
+test_all_explicit_task_and_example_urls_are_checked (test_context_tools.ValidationTests) ... ok
+test_custom_headers_and_secret_task_no_network (test_context_tools.ValidationTests) ... ok
+test_dns_private_or_mixed_rejected (test_context_tools.ValidationTests) ... ok
+test_invalid_budgets_and_explicit_mode (test_context_tools.ValidationTests) ... ok
+test_key_file_permissions_and_nonexecution (test_context_tools.ValidationTests) ... ok
+test_no_network_for_missing_gates_all_commands (test_context_tools.ValidationTests) ... ok
+test_output_collision_before_network (test_context_tools.ValidationTests) ... ok
+test_output_safety (test_context_tools.ValidationTests) ... ok
+test_public_url_rejections (test_context_tools.ValidationTests) ... ok
+test_repo_url (test_context_tools.ValidationTests) ... ok
+test_task_and_shape_limits (test_context_tools.ValidationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.442s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

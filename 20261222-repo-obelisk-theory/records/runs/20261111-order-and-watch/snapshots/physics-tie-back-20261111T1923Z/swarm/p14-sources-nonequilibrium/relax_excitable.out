@@ -1,0 +1,35 @@
+(1) excitable, I=0.0: rest v=-1.1994 w=-0.6243
+    kick 0.20: peak v = -0.999   final v = -1.1994
+    kick 0.40: peak v = -0.799   final v = -1.1994
+    kick 0.50: peak v = -0.670   final v = -1.1994
+    kick 0.60: peak v = +1.714   final v = -1.1994
+    kick 0.80: peak v = +1.771   final v = -1.1994
+    kick 1.20: peak v = +1.809   final v = -1.1994
+(3) onset scan: amplitude of v after transients
+    I=0.00: amplitude 0.000
+    I=0.20: amplitude 0.000
+    I=0.35: amplitude 3.777
+    I=0.40: amplitude 3.801
+    I=0.60: amplitude 3.834
+    I=0.80: amplitude 3.844
+    I=1.00: amplitude 3.843
+    I=1.20: amplitude 3.829
+    I=1.40: amplitude 3.777
+    I=0.30: rest-state eigenvalue real parts [-0.0253 -0.0253]
+    I=0.33: rest-state eigenvalue real parts [-0.001 -0.001]
+    I=0.34: rest-state eigenvalue real parts [0.0071 0.0071]
+    I=0.35: rest-state eigenvalue real parts [0.0153 0.0153]
+    first scanned I with sustained oscillation: 0.35
+(2) oscillatory, I=0.5: period 39.47; share of time with |dv/dt|>0.5: 0.107 (sudden jumps)
+(4) van der Pol period
+    mu=  1: period    6.663   (3-2ln2)mu =    1.614
+    mu=  3: period    8.859   (3-2ln2)mu =    4.841
+    mu= 10: period   19.078   (3-2ln2)mu =   16.137
+    mu= 30: period   50.544   (3-2ln2)mu =   48.411
+(5) gradient check: fast law alone (w fixed) from 5 starts, G never increases
+    start -2.5 -> settles at v=-1.6797  G fell from +0.3802 to -0.5794
+    start -0.7 -> settles at v=-1.6797  G fell from -0.1550 to -0.5794
+    start +0.0 -> settles at v=+1.7800  G fell from +0.0000 to -0.9256
+    start +0.4 -> settles at v=+1.7800  G fell from -0.1179 to -0.9256
+    start +2.5 -> settles at v=+1.7800  G fell from -0.1198 to -0.9256
+    G monotone non-increasing in every run: True

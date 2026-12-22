@@ -1,0 +1,24 @@
+{
+  "revision": 2,
+  "controls": 16,
+  "changed_controls": [
+    "CTL-PAN-07",
+    "CTL-PAN-11"
+  ],
+  "v1_sha256": "d0b79362e9e4bc68a7e56a4563846fa443eb327afc791df18e34d4dd1c5e5ab6",
+  "v2_sha256": "4084263a925e488f20ae77fab6b1fc2ec5ab278953b59f5cd42fb61802a4aa44",
+  "pass_threshold": 14,
+  "synthetic_strategy": "Oracle-correct other fields, always Q2=no. This is not observed reader behavior.",
+  "v1_correct_items": 15,
+  "v1_strategy_passes": true,
+  "v2_correct_items": 13,
+  "v2_strategy_passes": false,
+  "q2_positive_classes": [
+    "certificates of deposit",
+    "bankers' acceptances",
+    "commercial paper"
+  ],
+  "actual_reader_results": null,
+  "PAN_reader_requests": 0,
+  "PAN_reader_cost_usd": "0.00"
+}

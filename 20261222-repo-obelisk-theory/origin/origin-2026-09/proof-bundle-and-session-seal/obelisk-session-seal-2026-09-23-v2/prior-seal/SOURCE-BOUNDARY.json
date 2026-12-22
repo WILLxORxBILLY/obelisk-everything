@@ -1,0 +1,37 @@
+{
+  "source_session": "20260921_131342_013a66d7",
+  "source_profile": "default",
+  "first_row": 34670,
+  "cutoff_row": 40567,
+  "cutoff_message": "1552330536163217409",
+  "sealed_at": "2026-09-23T14:52:47.671581+00:00",
+  "counts": {
+    "source_rows": 328,
+    "distinct_events": 311,
+    "categories": {
+      "founder_message": 112,
+      "other_visible_record": 4,
+      "synthetic_compaction": 22,
+      "assistant_visible": 156,
+      "synthetic_notice": 17
+    },
+    "roles": {
+      "user": 169,
+      "assistant": 159
+    },
+    "audit_source_founder_messages": 22,
+    "audit_review_findings": 36,
+    "baseline_files": 121,
+    "copied_audit_files": 24,
+    "copy_records": 145,
+    "redactions": 0
+  },
+  "selection": "All nonempty visible user/assistant content in this retained session through the original seal request, regardless of active/compacted flags. Separate exact logical duplicates by role/content/timestamp/tool-payload hash. No claim to recover unavailable transient tool stream tokens.",
+  "scope_limits": [
+    "Earlier parent sessions are not duplicated; their sources remain referenced by this session and accepted research package.",
+    "Snapshot baseline contains the121 audit-bound files, not an entire runnable repository or dependency environment.",
+    "Tool content is preserved only through selected audit artifacts and source references, not every tool response.",
+    "Historical instructions and superseded definitions in transcripts are not current authority.",
+    "This is a local same-machine preservation copy, not an off-device backup."
+  ]
+}

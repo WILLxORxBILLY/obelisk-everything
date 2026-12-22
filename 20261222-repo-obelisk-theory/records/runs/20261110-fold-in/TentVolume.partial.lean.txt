@@ -1,0 +1,667 @@
+-- fold-in 2026-11-10 (no tracker issue; lead session 346801cb)
+import Obelisk.CellRules
+import Obelisk.Wedges
+import Obelisk.NeverRaisesInstances
+
+/-!
+# The exact tent volume of one elevated cell
+
+Proof status only. ADDED: `elevPt`, `shearL`, `iceOut`, `levelT`, `levelR`, `cotForm`. Nothing
+here is a Will ruling, adopts a definition, or selects a drawing rule.
+-/
+
+namespace Obelisk.TentVolume
+
+open MeasureTheory Real Obelisk Obelisk.Interior
+
+noncomputable section
+
+/-! ## 1. Tools -/
+
+/-- ADDED: the shear-and-squash linear map `(y, z) ↦ (y + z • v, h * z)`. It sends the cone from A
+over a base set `B` to the cone from `(v, h)` over the same base set. -/
+def shearL (v : Plane) (h : ℝ) : Point →ₗ[ℝ] Point :=
+  (LinearMap.fst ℝ Plane ℝ + (LinearMap.snd ℝ Plane ℝ).smulRight v).prod (h • LinearMap.snd ℝ Plane ℝ)
+
+lemma shearL_apply (v : Plane) (h : ℝ) (x : Point) : shearL v h x = (x.1 + x.2 • v, h * x.2) := by
+  simp [shearL]
+
+/-- A basis of `Point` adapted to the product. -/
+def bPoint : Module.Basis (Fin 2 ⊕ Unit) ℝ Point :=
+  (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.prod (Module.Basis.singleton Unit ℝ)
+
+lemma det_shearL (v : Plane) (h : ℝ) : LinearMap.det (shearL v h) = h := by
+  rw [← LinearMap.det_toMatrix bPoint]
+  have : LinearMap.toMatrix bPoint bPoint (shearL v h) =
+      Matrix.fromBlocks (1 : Matrix (Fin 2) (Fin 2) ℝ) (Matrix.of fun i (_ : Unit) => v.ofLp i) 0
+        (Matrix.of fun (_ : Unit) (_ : Unit) => h) := by
+    ext i j
+    rcases i with i | i <;> rcases j with j | j <;>
+      simp [LinearMap.toMatrix_apply, bPoint, shearL_apply, Matrix.one_apply]
+  rw [this, Matrix.det_fromBlocks_zero₂₁]
+  simp [Matrix.det_unique]
+
+/-- The shear multiplies every volume by `h ≥ 0` (no measurability needed). -/
+lemma volume_shearL_image (v : Plane) {h : ℝ} (hh : 0 ≤ h) (S : Set Point) :
+    volume (shearL v h '' S) = ENNReal.ofReal h * volume S := by
+  rw [Measure.addHaar_image_linearMap, det_shearL, abs_of_nonneg hh]
+
+/-- A convex combination of three points of a convex set lies in it. -/
+lemma convex_mem3 {C : Set Point} (hC : Convex ℝ C) {u v w : Point} (hu : u ∈ C) (hv : v ∈ C)
+    (hw : w ∈ C) {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (habc : a + b + c = 1) :
+    a • u + b • v + c • w ∈ C := by
+  by_cases hab : a + b = 0
+  · have ha0 : a = 0 := by linarith
+    have hb0 : b = 0 := by linarith
+    have hc1 : c = 1 := by linarith
+    subst ha0 hb0 hc1
+    simpa using hw
+  · have hs : 0 < a + b := lt_of_le_of_ne (by positivity) (Ne.symm hab)
+    have h1 : (a / (a + b)) • u + (b / (a + b)) • v ∈ C :=
+      hC hu hv (div_nonneg ha hs.le) (div_nonneg hb hs.le) (by field_simp)
+    have h2 := hC h1 hw hs.le hc (by linarith)
+    convert h2 using 1
+    rw [smul_add, smul_smul, smul_smul, mul_div_cancel₀ _ hab, mul_div_cancel₀ _ hab]
+
+/-! ## 2. The configuration -/
+
+variable {R t : ℝ}
+
+/-- ADDED: the part of the planar ice-cream region strictly outside the unit disc. -/
+def iceOut (R : ℝ) : Set Plane := iceCream R \ Metric.closedBall (0 : Plane) 1
+
+lemma closedBall_subset_iceCream (R : ℝ) : Metric.closedBall (0 : Plane) 1 ⊆ iceCream R :=
+  fun _ hy => subset_convexHull ℝ _ (Or.inl hy)
+
+lemma Re0_mem_iceCream (R : ℝ) : R • e0 ∈ iceCream R := subset_convexHull ℝ _ (Or.inr rfl)
+
+/-- A point of the ice cream outside the unit disc lies in the angle `|y₁| ≤ √(R²−1)·y₀`, so
+`‖g‖ ≤ R · g₀`. -/
+lemma norm_le_of_mem_iceOut (hR : 1 < R) {g : Plane} (hg : g ∈ iceOut R) :
+    ‖g‖ ≤ R * g.ofLp 0 := by
+  obtain ⟨hgI, hgB⟩ := hg
+  rw [iceCream_eq hR] at hgI
+  have hgB' : ¬ ‖g‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_zero_right] using hgB
+  rcases (mem_iceCreamSet_iff hR g).1 hgI with ⟨-, h⟩ | ⟨hx, h⟩
+  · exact absurd h hgB'
+  · have hR0 : 0 < R := by linarith
+    have hs := sqrt_R_pos hR
+    have hs2 := sqrt_R_sq hR
+    set s := Real.sqrt (R ^ 2 - 1)
+    have hx' : 1 ≤ R * g.ofLp 0 := by
+      have := mul_lt_mul_of_pos_left hx hR0
+      rw [mul_one_div_cancel hR0.ne'] at this; linarith
+    have hx0 : 0 < g.ofLp 0 := lt_trans (by positivity) hx
+    -- s |g₁| ≤ R − g₀ ≤ s² g₀
+    have h1 : s * |g.ofLp 1| ≤ s * (s * g.ofLp 0) := by
+      have : R - g.ofLp 0 ≤ s ^ 2 * g.ofLp 0 := by rw [hs2]; nlinarith
+      nlinarith
+    have h2 : |g.ofLp 1| ≤ s * g.ofLp 0 := le_of_mul_le_mul_left h1 hs
+    have h3 : g.ofLp 1 ^ 2 ≤ (R ^ 2 - 1) * g.ofLp 0 ^ 2 := by
+      rw [← sq_abs, ← hs2, ← mul_pow]
+      exact pow_le_pow_left₀ (abs_nonneg _) h2 2
+    have hn := norm_sq_ofLp g
+    have : ‖g‖ ^ 2 ≤ (R * g.ofLp 0) ^ 2 := by rw [hn]; nlinarith
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 this
+
+/-! ## 3. The decomposition: base tent = elevated tent ∪ a cone from the cell over the ice cream's
+outer part, meeting only at the cell -/
+
+lemma pt_fst : (towardA t (basePt R)).1 = t • (R • e0) := rfl
+
+lemma pt_snd : (towardA t (basePt R)).2 = 1 - t := by simp [towardA, basePt]
+
+lemma pt_mem_Tq (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    towardA t (basePt R) ∈ convexHull ℝ ({basePt R} ∪ cone) := by
+  have hP : basePt R ∈ ({basePt R} ∪ cone : Set Point) := Or.inl rfl
+  have hA : apexPt ∈ ({basePt R} ∪ cone : Set Point) := Or.inr apex_mem_cone
+  have := segment_subset_convexHull hP hA ⟨t, 1 - t, ht0, by linarith, by ring, rfl⟩
+  convert this using 1
+  apply Prod.ext
+  · show t • (basePt R).1 = t • (basePt R).1 + (1 - t) • (0 : Plane); simp
+  · show 1 - t * (1 - (basePt R).2) = t * (basePt R).2 + (1 - t) * 1; ring
+
+lemma shadowOf_subset_Tq (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    shadowOf (towardA t (basePt R)) ⊆ convexHull ℝ ({basePt R} ∪ cone) :=
+  convexHull_min (Set.union_subset (Set.singleton_subset_iff.2 (pt_mem_Tq ht0 ht1))
+    (fun _ hx => subset_convexHull ℝ _ (Or.inr hx))) (convex_convexHull ℝ _)
+
+lemma base_mem_Tq {g : Plane} (hg : g ∈ iceCream R) :
+    ((g, 0) : Point) ∈ convexHull ℝ ({basePt R} ∪ cone) := by
+  rw [hull_basePt_eq (R := R)]
+  exact ⟨le_refl _, zero_le_one, g, hg, by simp⟩
+
+lemma base_mem_cone {d : Plane} (hd : ‖d‖ ≤ 1) : ((d, 0) : Point) ∈ cone :=
+  ⟨le_refl _, zero_le_one, by simpa using hd⟩
+
+/-- ADDED (proof device): the cone from the elevated cell `towardA t (basePt R)` over the part of
+the ice cream outside the unit disc. -/
+def outerCone (R t : ℝ) : Set Point := shearL (t • (R • e0)) (1 - t) '' coneOver (iceOut R)
+
+lemma shearL_coneOver_pt {g : Plane} {w : Point} (hw : w.1 = (1 - w.2) • g) :
+    shearL (t • (R • e0)) (1 - t) w =
+      (1 - w.2) • ((g, 0) : Point) + w.2 • towardA t (basePt R) := by
+  rw [shearL_apply]
+  apply Prod.ext
+  · simp [hw, pt_fst]
+  · simp [pt_snd]; ring
+
+lemma outerCone_subset_Tq (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    outerCone R t ⊆ convexHull ℝ ({basePt R} ∪ cone) := by
+  rintro _ ⟨w, ⟨h0, h1, g, hg, hwg⟩, rfl⟩
+  rw [shearL_coneOver_pt hwg]
+  exact (convex_convexHull ℝ _) (base_mem_Tq hg.1) (pt_mem_Tq ht0 ht1) (by linarith) h0
+    (by ring)
+
+lemma Tq_subset (ht0 : 0 < t) (ht1 : t < 1) :
+    convexHull ℝ ({basePt R} ∪ cone) ⊆ shadowOf (towardA t (basePt R)) ∪ outerCone R t := by
+  intro x hx
+  rw [hull_basePt_eq (R := R)] at hx
+  obtain ⟨h0, h1, y, hy, hxy⟩ := hx
+  have hy' : y ∈ convexJoin ℝ {R • e0} (Metric.closedBall (0 : Plane) 1) := by
+    unfold iceCream at hy
+    rwa [Set.union_singleton, convexHull_insert ⟨0, Metric.mem_closedBall_self zero_le_one⟩,
+      (convex_closedBall (0 : Plane) 1).convexHull_eq] at hy
+  obtain ⟨a, ha, d, hd, hseg⟩ := mem_convexJoin.1 hy'
+  obtain ⟨μ, ν, hμ, hν, hμν, rfl⟩ := hseg
+  rw [Set.mem_singleton_iff] at ha
+  subst ha
+  have hd' : ‖d‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_zero_right] using hd
+  set z := x.2 with hz_def
+  set p := towardA t (basePt R) with hp_def
+  have hpT : p ∈ shadowOf p := subset_convexHull ℝ _ (Or.inl rfl)
+  have hdT : ((d, 0) : Point) ∈ shadowOf p := subset_convexHull ℝ _ (Or.inr (base_mem_cone hd'))
+  have hAT : apexPt ∈ shadowOf p := subset_convexHull ℝ _ (Or.inr apex_mem_cone)
+  have h1t : 0 < 1 - t := by linarith
+  by_cases hcase : (1 - z) * μ * (1 - t) ≤ z * t
+  · left
+    have ha0 : 0 ≤ z - (1 - z) * μ * (1 - t) / t :=
+      sub_nonneg.2 ((div_le_iff₀ ht0).2 hcase)
+    have hm := convex_mem3 (convex_convexHull ℝ _) hAT hpT hdT
+      (a := z - (1 - z) * μ * (1 - t) / t) (b := (1 - z) * μ / t) (c := (1 - z) * ν) ha0
+      (div_nonneg (mul_nonneg (by linarith) hμ) ht0.le) (mul_nonneg (by linarith) hν)
+      (by rw [show ν = 1 - μ by linarith]; field_simp; ring)
+    show x ∈ convexHull ℝ ({p} ∪ cone)
+    convert hm using 1
+    apply Prod.ext
+    · show x.1 = _
+      rw [hxy]
+      simp only [apexPt, Prod.fst_add, Prod.smul_fst, smul_zero, zero_add, hp_def, pt_fst]
+      rw [smul_smul ((1 - z) * μ / t) t, show (1 - z) * μ / t * t = (1 - z) * μ by field_simp]
+      module
+    · show z = _
+      simp only [apexPt, Prod.snd_add, Prod.smul_snd, smul_eq_mul, hp_def, pt_snd]
+      field_simp
+      ring
+  · push Not at hcase
+    set l := z / (1 - t) with hl_def
+    have hz1 : z < 1 - t := by
+      have : (1 - z) * μ * (1 - t) ≤ (1 - z) * (1 - t) := by
+        have := mul_nonneg (sub_nonneg.2 h1) h1t.le
+        nlinarith
+      nlinarith
+    have hl0 : 0 ≤ l := div_nonneg h0 h1t.le
+    have hl1 : l < 1 := (div_lt_one h1t).2 hz1
+    have hlz : z = l * (1 - t) := by rw [hl_def]; field_simp
+    have h1l : 0 < 1 - l := by linarith
+    set c1 := (1 - z) * ν / (1 - l) with hc1_def
+    set c2 := ((1 - z) * μ - l * t) / (1 - l) with hc2_def
+    have hc1 : 0 ≤ c1 := div_nonneg (mul_nonneg (by linarith) hν) h1l.le
+    have hc2 : 0 ≤ c2 := by
+      apply div_nonneg _ h1l.le
+      have : l * t * (1 - t) = z * t := by rw [hlz]; ring
+      nlinarith
+    have hsum : c1 + c2 = 1 := by
+      rw [hc1_def, hc2_def, ← add_div, div_eq_one_iff_eq h1l.ne']
+      rw [hlz]; linear_combination (1 - l * (1 - t)) * hμν
+    set g := c1 • d + c2 • (R • e0) with hg_def
+    have hg : g ∈ iceCream R :=
+      (convex_convexHull ℝ _) (closedBall_subset_iceCream R hd) (Re0_mem_iceCream R) hc1 hc2 hsum
+    have hx_eq : x = l • p + (1 - l) • ((g, 0) : Point) := by
+      apply Prod.ext
+      · show x.1 = _
+        rw [hxy]
+        simp only [Prod.fst_add, Prod.smul_fst, hp_def, pt_fst, hg_def]
+        have e1 : (1 - l) * c1 = (1 - z) * ν := by rw [hc1_def]; field_simp
+        have e2 : (1 - l) * c2 = (1 - z) * μ - l * t := by rw [hc2_def]; field_simp
+        rw [smul_add (1 - l) (c1 • d), smul_smul (1 - l) c1, smul_smul (1 - l) c2, e1, e2]
+        module
+      · show z = _
+        simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, hp_def, pt_snd]
+        rw [hlz]; ring
+    by_cases hgn : ‖g‖ ≤ 1
+    · left
+      rw [hx_eq]
+      exact (convex_convexHull ℝ _) hpT
+        (subset_convexHull ℝ _ (Or.inr (base_mem_cone hgn))) hl0 h1l.le (by ring)
+    · right
+      refine ⟨((1 - l) • g, l), ⟨hl0, hl1.le, g, ⟨hg, ?_⟩, rfl⟩, ?_⟩
+      · simpa [Metric.mem_closedBall, dist_zero_right] using hgn
+      · rw [shearL_coneOver_pt (g := g) rfl, hx_eq]
+        simp only
+        rw [add_comm]
+
+lemma inter_subset (hR : 1 < R) (ht0 : 0 < t) (ht1 : t < 1) :
+    shadowOf (towardA t (basePt R)) ∩ outerCone R t ⊆ {towardA t (basePt R)} := by
+  rintro x ⟨hxT, w, ⟨h0, h1, g, hg, hwg⟩, rfl⟩
+  have hgR := norm_le_of_mem_iceOut hR hg
+  have hg1 : 1 < ‖g‖ := by
+    have := hg.2
+    simpa [Metric.mem_closedBall, dist_zero_right] using this
+  have h1t : 0 < 1 - t := by linarith
+  set k := (1 - t) * ‖g‖
+  set H : Set Point :=
+    {u | (1 - t) * inner ℝ u.1 g + (‖g‖ - t * R * g.ofLp 0) * u.2 ≤ k} with hH
+  have hHc : Convex ℝ H := by
+    intro u hu v hv a b ha hb hab
+    simp only [hH, Set.mem_ofPred_eq, Prod.fst_add, Prod.smul_fst, Prod.snd_add, Prod.smul_snd,
+      smul_eq_mul] at hu hv ⊢
+    rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
+    have hk : a * k + b * k = k := by rw [← add_mul, hab, one_mul]
+    nlinarith [mul_le_mul_of_nonneg_left hu ha, mul_le_mul_of_nonneg_left hv hb]
+  have hpe : inner ℝ (t • (R • e0)) g = t * (R * g.ofLp 0) := by
+    rw [real_inner_smul_left, real_inner_smul_left, real_inner_comm, inner_e0]
+  have hTH : shadowOf (towardA t (basePt R)) ⊆ H := by
+    apply convexHull_min _ hHc
+    rintro u (hu | ⟨hu0, hu1, hux⟩)
+    · rw [Set.mem_singleton_iff] at hu
+      subst hu
+      simp only [hH, Set.mem_ofPred_eq, pt_fst, pt_snd, hpe]
+      nlinarith
+    · simp only [hH, Set.mem_ofPred_eq]
+      have hi := real_inner_le_norm u.1 g
+      have hi2 : inner ℝ u.1 g ≤ (1 - u.2) * ‖g‖ :=
+        hi.trans (mul_le_mul_of_nonneg_right hux (norm_nonneg g))
+      nlinarith [mul_le_mul_of_nonneg_left hi2 h1t.le, mul_nonneg hu0 (mul_nonneg ht0.le
+        (sub_nonneg.2 hgR))]
+  have hxH := hTH hxT
+  simp only [hH, Set.mem_ofPred_eq, shearL_apply] at hxH
+  rw [inner_add_left, real_inner_smul_left, hpe, hwg, real_inner_smul_left,
+    real_inner_self_eq_norm_sq] at hxH
+  -- (1 - t) * ((1 - z)‖g‖² + z ‖g‖) ≤ (1 - t) ‖g‖ forces z = 1
+  have hz : w.2 = 1 := by
+    have h2 : (1 - w.2) * ‖g‖ ^ 2 + w.2 * ‖g‖ ≤ ‖g‖ := by
+      have : (1 - t) * ((1 - w.2) * ‖g‖ ^ 2 + w.2 * ‖g‖) ≤ (1 - t) * ‖g‖ := by nlinarith
+      exact le_of_mul_le_mul_left this h1t
+    have h3 : (1 - w.2) * (‖g‖ * (‖g‖ - 1)) ≤ 0 := by nlinarith
+    have h4 : 0 < ‖g‖ * (‖g‖ - 1) := by nlinarith
+    have : 1 - w.2 ≤ 0 := by
+      by_contra hc
+      push Not at hc
+      nlinarith [mul_pos hc h4]
+    linarith
+  rw [Set.mem_singleton_iff, shearL_coneOver_pt hwg, hz]
+  simp
+
+/-! ## 4. Volumes -/
+
+lemma volume_singleton_point (x : Point) : volume ({x} : Set Point) = 0 := by
+  rw [Measure.volume_eq_prod]; exact measure_singleton x
+
+lemma volume_Tq (hR : 1 < R) :
+    volume (convexHull ℝ ({basePt R} ∪ cone)) =
+      ENNReal.ofReal ((π + Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R)) / 3) := by
+  have harea : 0 ≤ π + Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R) := by
+    have := Real.arccos_le_pi (1 / R)
+    have := Real.sqrt_nonneg (R ^ 2 - 1)
+    linarith
+  rw [hull_basePt_eq (R := R), volume_coneOver _ (isCompact_iceCream hR), volume_iceCream hR,
+    ENNReal.toReal_ofReal harea]
+
+/-- The cone from A over the ice cream is the cone together with the cone from A over the ice
+cream's outer part; the two meet only at A. -/
+lemma volume_coneOver_iceOut (hR : 1 < R) :
+    volume (coneOver (iceOut R)) =
+      ENNReal.ofReal ((Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R)) / 3) := by
+  have hU : coneOver (iceCream R) = cone ∪ coneOver (iceOut R) := by
+    apply Set.Subset.antisymm
+    · rintro x ⟨h0, h1, y, hy, hxy⟩
+      by_cases hyn : ‖y‖ ≤ 1
+      · left
+        refine ⟨h0, h1, ?_⟩
+        rw [hxy, norm_smul, Real.norm_of_nonneg (by linarith)]
+        nlinarith
+      · right
+        exact ⟨h0, h1, y, ⟨hy, by simpa [Metric.mem_closedBall, dist_zero_right] using hyn⟩, hxy⟩
+    · rintro x (hx | ⟨h0, h1, y, hy, hxy⟩)
+      · have := subset_convexHull ℝ ({basePt R} ∪ cone) (Or.inr hx)
+        rwa [hull_basePt_eq (R := R)] at this
+      · exact ⟨h0, h1, y, hy.1, hxy⟩
+  have hI : cone ∩ coneOver (iceOut R) ⊆ {apexPt} := by
+    rintro x ⟨⟨h0, h1, hx⟩, -, -, g, hg, hxg⟩
+    have hg1 : 1 < ‖g‖ := by
+      have := hg.2
+      simpa [Metric.mem_closedBall, dist_zero_right] using this
+    rw [hxg, norm_smul, Real.norm_of_nonneg (by linarith)] at hx
+    have hz : x.2 = 1 := by nlinarith
+    rw [Set.mem_singleton_iff]
+    apply Prod.ext
+    · rw [hxg, hz, sub_self, zero_smul]; rfl
+    · rw [hz]; rfl
+  have hadd := measure_union_add_inter₀' (μ := volume)
+    cone_isClosed.measurableSet.nullMeasurableSet (coneOver (iceOut R))
+  rw [← hU, measure_mono_null hI (volume_singleton_point apexPt), add_zero, volume_coneOver _
+    (isCompact_iceCream hR), volume_iceCream hR, volume_cone] at hadd
+  have harea : 0 ≤ π + Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R) := by
+    have := Real.arccos_le_pi (1 / R)
+    have := Real.sqrt_nonneg (R ^ 2 - 1)
+    linarith
+  rw [ENNReal.toReal_ofReal harea] at hadd
+  have hX : volume (coneOver (iceOut R)) ≠ ⊤ := by
+    intro h; rw [h, add_top] at hadd; exact ENNReal.ofReal_ne_top hadd
+  have hr := congrArg ENNReal.toReal hadd
+  rw [ENNReal.toReal_add ENNReal.ofReal_ne_top hX, ENNReal.toReal_ofReal (by positivity),
+    ENNReal.toReal_ofReal (by positivity)] at hr
+  rw [← ENNReal.ofReal_toReal hX]
+  congr 1
+  linarith
+
+/-- **The tent of one elevated cell, exactly** (T1). The cell `towardA t (basePt R)`: on the ray
+from A through the base-plane point at distance `R > 1` from the axis, at depth `t ∈ (0, 1]` below
+A (so at height `1 − t` and axis distance `t·R`). Its tent `convexHull ({p} ∪ cone)` has volume
+`π/3 + t·E(R)/3`, `E(R) = √(R² − 1) − arccos(1/R)`.
+
+Proof: the base tent of `basePt R` is the elevated tent together with the cone from `p` over the
+part of the base ice cream outside the unit disc, the two meeting only at `p`
+(`Tq_subset`, `inter_subset`); that cone is a shear of the cone from A over the same base, with
+determinant `1 − t`, so its volume is `(1 − t)·E(R)/3`. -/
+theorem volume_shadowOf_towardA (hR : 1 < R) (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    volume (shadowOf (towardA t (basePt R))) = ENNReal.ofReal (π / 3 + t * Eform R / 3) := by
+  rcases eq_or_lt_of_le ht1 with rfl | ht1'
+  · rw [show towardA 1 (basePt R) = basePt R from towardA_one _]
+    unfold shadowOf
+    rw [volume_Tq hR]
+    congr 1
+    unfold Eform
+    ring
+  · set p := towardA t (basePt R) with hp_def
+    have hU : convexHull ℝ ({basePt R} ∪ cone) = shadowOf p ∪ outerCone R t :=
+      Set.Subset.antisymm (Tq_subset ht0 ht1')
+        (Set.union_subset (shadowOf_subset_Tq ht0.le ht1) (outerCone_subset_Tq ht0.le ht1))
+    have hadd := measure_union_add_inter₀' (μ := volume)
+      ((convex_convexHull ℝ ({p} ∪ cone)).nullMeasurableSet volume) (outerCone R t)
+    change volume (shadowOf p ∪ outerCone R t) + volume (shadowOf p ∩ outerCone R t) =
+      volume (shadowOf p) + volume (outerCone R t) at hadd
+    rw [← hU, measure_mono_null (inter_subset hR ht0 ht1') (volume_singleton_point p), add_zero,
+      volume_Tq hR, outerCone, volume_shearL_image _ (by linarith : (0 : ℝ) ≤ 1 - t),
+      volume_coneOver_iceOut hR] at hadd
+    have hV : volume (shadowOf p) ≠ ⊤ := by
+      intro h; rw [h, top_add] at hadd; exact ENNReal.ofReal_ne_top hadd
+    have hE : 0 ≤ Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R) := by
+      have := mul_Eform_nonneg (r := R) (t := 1) one_pos hR
+      simpa [Eform] using this
+    have harea : 0 ≤ (π + Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R)) / 3 := by
+      have := Real.pi_pos; linarith
+    have hr := congrArg ENNReal.toReal hadd
+    rw [ENNReal.toReal_add hV (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top),
+      ENNReal.toReal_mul, ENNReal.toReal_ofReal harea, ENNReal.toReal_ofReal (by linarith),
+      ENNReal.toReal_ofReal (by positivity)] at hr
+    rw [← ENNReal.ofReal_toReal hV]
+    congr 1
+    unfold Eform
+    linarith
+
+/-- T1 as a gap: the one-cell tent gap of `towardA t (basePt R)` is `t·E(R)/3`. -/
+theorem tent_gap_towardA (hR : 1 < R) (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    unionGap shadowOf {towardA t (basePt R)} = t * Eform R / 3 := by
+  have hc : cone ⊆ shadowOf (towardA t (basePt R)) := fun x hx => subset_convexHull ℝ _ (Or.inr hx)
+  unfold unionGap
+  rw [unionRule_singleton, Set.union_eq_right.2 hc, volume_shadowOf_towardA hR ht0 ht1,
+    ENNReal.toReal_ofReal]
+  · ring
+  · have := mul_Eform_nonneg (r := R) (t := 1) one_pos hR
+    rw [one_mul, div_one] at this
+    have := Real.pi_pos
+    positivity
+
+/-- The same value for the hull drawing (one cell: the hull rule and the tent agree), closing the
+gap left open in `CellRules.lean` §5 (`hull_gap_towardA_bracket` is now an equality case). -/
+theorem hull_gap_towardA_exact (hR : 1 < R) (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    gapOf (convexHull ℝ) {towardA t (basePt R)} =
+      t * (Real.sqrt (R ^ 2 - 1) - Real.arccos (1 / R)) / 3 := by
+  have hc : cone ⊆ shadowOf (towardA t (basePt R)) := fun x hx => subset_convexHull ℝ _ (Or.inr hx)
+  have h := tent_gap_towardA hR ht0 ht1
+  unfold unionGap at h
+  rw [unionRule_singleton, Set.union_eq_right.2 hc] at h
+  unfold gapOf drawn
+  exact h
+
+/-! ## 5. In axis distance and depth -/
+
+/-- ADDED: the cell at axis distance `r` along `e0` and depth `t` below A (height `1 − t`). -/
+def elevPt (r t : ℝ) : Point := (r • e0, 1 - t)
+
+lemma elevPt_eq {r : ℝ} (ht : 0 < t) : elevPt r t = towardA t (basePt (r / t)) := by
+  apply Prod.ext
+  · show r • e0 = t • ((r / t) • e0)
+    rw [smul_smul, mul_div_cancel₀ _ ht.ne']
+  · show 1 - t = 1 - t * (1 - 0); ring
+
+/-- **T1 in axis distance and depth.** A cell at axis distance `r` and height `1 − t`, with
+`0 < t ≤ 1` and `t < r` (strictly outside the cone), has one-cell tent gap
+`(√(r² − t²) − t·arccos(t/r))/3 = t·E(r/t)/3`. -/
+theorem tent_gap_elevPt {r : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) (htr : t < r) :
+    unionGap shadowOf {elevPt r t} = (Real.sqrt (r ^ 2 - t ^ 2) - t * Real.arccos (t / r)) / 3 := by
+  rw [elevPt_eq ht0, tent_gap_towardA ((one_lt_div ht0).2 htr) ht0 ht1, mul_Eform ht0]
+
+/-- The library's formula-only tent expression `t·E(r/t)/3` (`NeverRaisesInstances.lean` §8) is
+the true one-cell tent gap. -/
+theorem tent_gap_elevPt_Eform {r : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) (htr : t < r) :
+    unionGap shadowOf {elevPt r t} = t * Eform (r / t) / 3 := by
+  rw [elevPt_eq ht0, tent_gap_towardA ((one_lt_div ht0).2 htr) ht0 ht1]
+
+/-! ## 6. Monotonicity (T2) -/
+
+lemma hasDerivAt_Eform (hR : 1 < R) : HasDerivAt Eform (Real.sqrt (R ^ 2 - 1) / R) R := by
+  have hR0 : 0 < R := by linarith
+  have hpos : 0 < R ^ 2 - 1 := by nlinarith
+  have h1 : HasDerivAt (fun s => s ^ 2 - 1) (2 * R) R := by
+    simpa using (hasDerivAt_pow 2 R).sub_const 1
+  have h2 := h1.sqrt hpos.ne'
+  have hq : 1 / R < 1 := (div_lt_one hR0).2 hR
+  have hq' : -1 < 1 / R := by have : 0 < 1 / R := by positivity
+                              linarith
+  have h3 : HasDerivAt (fun s : ℝ => 1 / s) (-(R ^ 2)⁻¹) R := by
+    simpa [one_div] using hasDerivAt_inv hR0.ne'
+  have h4 := (hasDerivAt_arccos hq'.ne' hq.ne).comp R h3
+  have h5 := h2.sub h4
+  convert h5 using 1
+  · funext s; simp [Eform, Function.comp]
+  · have e : Real.sqrt (1 - (1 / R) ^ 2) = Real.sqrt (R ^ 2 - 1) / R := by
+      have := sqrt_one_sub_div_sq (r := R) (t := 1) hR0
+      simpa using this
+    simp only [Function.comp_apply]
+    rw [e]
+    have hs : 0 < Real.sqrt (R ^ 2 - 1) := Real.sqrt_pos.2 hpos
+    have hs2 : Real.sqrt (R ^ 2 - 1) ^ 2 = R ^ 2 - 1 := Real.sq_sqrt hpos.le
+    field_simp
+    linear_combination (-(R ^ 2) + 1) * hs2
+
+lemma continuousOn_Eform : ContinuousOn Eform (Set.Ici 1) := by
+  unfold Eform
+  apply ContinuousOn.sub (Continuous.continuousOn (by fun_prop))
+  apply Real.continuous_arccos.comp_continuousOn
+  exact continuousOn_const.div continuousOn_id
+    (fun x hx => ne_of_gt (lt_of_lt_of_le one_pos (Set.mem_Ici.1 hx)))
+
+/-- `E(R) = √(R² − 1) − arccos(1/R)` is strictly increasing on `[1, ∞)` (derivative `√(R²−1)/R`). -/
+theorem Eform_strictMonoOn : StrictMonoOn Eform (Set.Ici 1) := by
+  apply strictMonoOn_of_deriv_pos (convex_Ici 1) continuousOn_Eform
+  intro x hx
+  rw [interior_Ici] at hx
+  have hx' : 1 < x := hx
+  rw [(hasDerivAt_Eform hx').deriv]
+  have : 0 < x ^ 2 - 1 := by nlinarith
+  have := Real.sqrt_pos.2 this
+  have : 0 < x := by linarith
+  positivity
+
+theorem Eform_pos (hR : 1 < R) : 0 < Eform R := by
+  have h1 : Eform 1 = 0 := by simp [Eform]
+  have := Eform_strictMonoOn (Set.mem_Ici.2 le_rfl) (Set.mem_Ici.2 hR.le) hR
+  rwa [h1] at this
+
+/-- **T2(a): at fixed height, farther from the axis means a strictly larger tent gap.** -/
+theorem tent_gap_strictMono_axis {r₁ r₂ : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) (h1 : t < r₁)
+    (h12 : r₁ < r₂) :
+    unionGap shadowOf {elevPt r₁ t} < unionGap shadowOf {elevPt r₂ t} := by
+  rw [tent_gap_elevPt_Eform ht0 ht1 h1, tent_gap_elevPt_Eform ht0 ht1 (h1.trans h12)]
+  have ha : 1 ≤ r₁ / t := ((one_lt_div ht0).2 h1).le
+  have hb : 1 ≤ r₂ / t := ((one_lt_div ht0).2 (h1.trans h12)).le
+  have := Eform_strictMonoOn ha hb (div_lt_div_of_pos_right h12 ht0)
+  have := mul_lt_mul_of_pos_left this ht0
+  linarith
+
+/-- **T2(b): along a ray from A the tent gap is proportional to depth**: the cell at depth `t` on
+the ray through `basePt R` has `t` times the gap of `basePt R`. -/
+theorem tent_gap_ray (hR : 1 < R) (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    unionGap shadowOf {towardA t (basePt R)} = t * unionGap shadowOf {basePt R} := by
+  rw [tent_gap_towardA hR ht0 ht1]
+  have := tent_gap_towardA hR one_pos le_rfl
+  rw [towardA_one] at this
+  rw [this]; ring
+
+/-- T2(b), strict: moving a cell toward A along its ray strictly lowers its tent gap. -/
+theorem tent_gap_strictMono_ray {t₁ t₂ : ℝ} (hR : 1 < R) (h0 : 0 < t₁) (h12 : t₁ < t₂)
+    (h2 : t₂ ≤ 1) :
+    unionGap shadowOf {towardA t₁ (basePt R)} < unionGap shadowOf {towardA t₂ (basePt R)} := by
+  rw [tent_gap_towardA hR h0 (h12.le.trans h2), tent_gap_towardA hR (h0.trans h12) h2]
+  have := mul_lt_mul_of_pos_right h12 (Eform_pos hR)
+  linarith
+
+/-- T2(b'), the library's direction: at fixed axis distance `r`, lowering the cell (larger depth
+`t`) strictly lowers its tent gap. -/
+theorem tent_gap_strictAnti_depth {r t₁ t₂ : ℝ} (h0 : 0 < t₁) (h12 : t₁ < t₂) (h2 : t₂ ≤ 1)
+    (h2r : t₂ < r) :
+    unionGap shadowOf {elevPt r t₂} < unionGap shadowOf {elevPt r t₁} := by
+  rw [tent_gap_elevPt_Eform (h0.trans h12) h2 h2r, tent_gap_elevPt_Eform h0 (h12.le.trans h2)
+    (h12.trans h2r)]
+  have hanti : StrictAntiOn (fun s => s * Eform (r / s)) (Set.Ioo 0 r) := by
+    apply strictAntiOn_of_deriv_neg (convex_Ioo 0 r)
+    · intro x hx
+      exact (hasDerivAt_mul_Eform hx.1 hx.2).continuousAt.continuousWithinAt
+    · intro x hx
+      rw [interior_Ioo] at hx
+      rw [(hasDerivAt_mul_Eform hx.1 hx.2).deriv]
+      have : 0 < Real.arccos (x / r) :=
+        Real.arccos_pos.2 ((div_lt_one (hx.1.trans hx.2)).2 hx.2)
+      linarith
+  have := hanti ⟨h0, h12.trans h2r⟩ ⟨h0.trans h12, h2r⟩ h12
+  simp only at this
+  linarith
+
+/-! ### T2(c): the level family `r² − t² = σ²` -/
+
+/-- ADDED: depth and axis distance on the level family with `√(r² − t²) = σ` and departure
+`r − t = d`. -/
+def levelT (σ d : ℝ) : ℝ := (σ ^ 2 - d ^ 2) / (2 * d)
+
+def levelR (σ d : ℝ) : ℝ := (σ ^ 2 + d ^ 2) / (2 * d)
+
+/-- ADDED: `θ · cot θ`. -/
+def cotForm (θ : ℝ) : ℝ := θ * Real.cos θ / Real.sin θ
+
+theorem cotForm_strictAntiOn : StrictAntiOn cotForm (Set.Ioo 0 (π / 2)) := by
+  have hd : ∀ θ ∈ Set.Ioo 0 (π / 2), HasDerivAt cotForm
+      (((1 * Real.cos θ + θ * -Real.sin θ) * Real.sin θ - θ * Real.cos θ * Real.cos θ) /
+        Real.sin θ ^ 2) θ := by
+    intro θ hθ
+    have hs : Real.sin θ ≠ 0 :=
+      (Real.sin_pos_of_pos_of_lt_pi hθ.1 (by linarith [hθ.2, Real.pi_pos])).ne'
+    exact ((hasDerivAt_id θ).mul (Real.hasDerivAt_cos θ)).div (Real.hasDerivAt_sin θ) hs
+  apply strictAntiOn_of_deriv_neg (convex_Ioo 0 (π / 2))
+  · intro x hx; exact (hd x hx).continuousAt.continuousWithinAt
+  · intro θ hθ
+    rw [interior_Ioo] at hθ
+    rw [(hd θ hθ).deriv]
+    have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ.1 (by linarith [hθ.2, Real.pi_pos])
+    have hc : Real.cos θ ≤ 1 := Real.cos_le_one θ
+    have hsl : Real.sin θ < θ := Real.sin_lt hθ.1
+    have hpy := Real.sin_sq_add_cos_sq θ
+    apply div_neg_of_neg_of_pos _ (by positivity)
+    nlinarith [mul_le_mul_of_nonneg_left hc hs.le]
+
+section level
+
+variable {σ d : ℝ}
+
+lemma levelT_pos (hd : 0 < d) (hdσ : d < σ) : 0 < levelT σ d := by
+  unfold levelT; apply div_pos _ (by linarith); nlinarith
+
+lemma levelR_sub (hd : 0 < d) : levelR σ d - levelT σ d = d := by
+  unfold levelR levelT; field_simp; ring
+
+lemma levelR_sq_sub (hd : 0 < d) : levelR σ d ^ 2 - levelT σ d ^ 2 = σ ^ 2 := by
+  unfold levelR levelT; field_simp; ring
+
+lemma levelT_div (hd : 0 < d) (hσ : 0 < σ) :
+    levelT σ d / levelR σ d = (σ ^ 2 - d ^ 2) / (σ ^ 2 + d ^ 2) := by
+  unfold levelR levelT
+  have : 0 < σ ^ 2 + d ^ 2 := by positivity
+  field_simp
+
+lemma levelT_strictAnti {d₁ d₂ : ℝ} (h0 : 0 < d₁) (h12 : d₁ < d₂) :
+    levelT σ d₂ < levelT σ d₁ := by
+  unfold levelT
+  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
+  nlinarith [sq_nonneg σ, mul_pos h0 (h0.trans h12)]
+
+/-- On the level family the tent gap is `σ·(1 − θ·cot θ)/3` with `θ = arccos(t/r)`. -/
+lemma level_t_arccos (hσ : 0 < σ) (hd : 0 < d) (hdσ : d < σ) :
+    levelT σ d * Real.arccos (levelT σ d / levelR σ d) =
+      σ * cotForm (Real.arccos ((σ ^ 2 - d ^ 2) / (σ ^ 2 + d ^ 2))) := by
+  rw [levelT_div hd hσ]
+  set c := (σ ^ 2 - d ^ 2) / (σ ^ 2 + d ^ 2) with hc
+  have hD : 0 < σ ^ 2 + d ^ 2 := by positivity
+  have hc0 : 0 < c := div_pos (by nlinarith) hD
+  have hc1 : c < 1 := (div_lt_one hD).2 (by nlinarith)
+  have hsq : Real.sqrt (1 - c ^ 2) = 2 * σ * d / (σ ^ 2 + d ^ 2) := by
+    rw [show 1 - c ^ 2 = (2 * σ * d / (σ ^ 2 + d ^ 2)) ^ 2 by rw [hc]; field_simp; ring]
+    exact Real.sqrt_sq (by positivity)
+  unfold cotForm
+  rw [Real.cos_arccos (by linarith) hc1.le, Real.sin_arccos, hsq]
+  unfold levelT
+  rw [hc]
+  field_simp
+
+/-- **T2(c): on the level family `√(r² − t²) = σ`, shrinking the departure `d = r − t` strictly
+lowers the one-cell tent gap**, throughout the range where the cell is in the slab
+(`0 < d₁ < d₂ < σ` and depth `levelT σ d₁ ≤ 1`, i.e. `d₁ ≥ √(1 + σ²) − 1`). -/
+theorem level_tent_gap_strictMono {d₁ d₂ : ℝ} (hσ : 0 < σ) (h0 : 0 < d₁) (h12 : d₁ < d₂)
+    (h2 : d₂ < σ) (ht : levelT σ d₁ ≤ 1) :
+    unionGap shadowOf {elevPt (levelR σ d₁) (levelT σ d₁)} <
+      unionGap shadowOf {elevPt (levelR σ d₂) (levelT σ d₂)} := by
+  have h0' : 0 < d₂ := h0.trans h12
+  have ht2 : levelT σ d₂ ≤ 1 := (levelT_strictAnti h0 h12).le.trans ht
+  have hr : ∀ d, 0 < d → d < σ → levelT σ d < levelR σ d := fun d hd _ => by
+    have := levelR_sub (σ := σ) hd; linarith
+  rw [tent_gap_elevPt (levelT_pos h0 (h12.trans h2)) ht (hr d₁ h0 (h12.trans h2)),
+    tent_gap_elevPt (levelT_pos h0' h2) ht2 (hr d₂ h0' h2),
+    levelR_sq_sub h0, levelR_sq_sub h0', Real.sqrt_sq hσ.le,
+    level_t_arccos hσ h0 (h12.trans h2), level_t_arccos hσ h0' h2]
+  -- θ increases with d, θ·cot θ decreases with θ
+  set c₁ := (σ ^ 2 - d₁ ^ 2) / (σ ^ 2 + d₁ ^ 2)
+  set c₂ := (σ ^ 2 - d₂ ^ 2) / (σ ^ 2 + d₂ ^ 2)
+  have hD1 : 0 < σ ^ 2 + d₁ ^ 2 := by positivity
+  have hD2 : 0 < σ ^ 2 + d₂ ^ 2 := by positivity
+  have hc2 : 0 < c₂ := div_pos (by nlinarith) hD2
+  have hc1 : c₁ < 1 := (div_lt_one hD1).2 (by nlinarith)
+  have h21 : c₂ < c₁ := by
+    rw [div_lt_div_iff₀ hD2 hD1]
+    nlinarith [mul_pos (mul_pos hσ hσ) (mul_pos (h0.trans h12) (h0.trans h12)),
+      mul_pos (mul_pos hσ hσ) (sub_pos.2 h12), mul_pos (mul_pos hσ hσ) (add_pos h0 h0')]
+  have hθ : Real.arccos c₁ < Real.arccos c₂ :=
+    Real.strictAntiOn_arccos ⟨by linarith, by linarith⟩ ⟨by linarith, hc1.le⟩ h21
+  have hθ1 : Real.arccos c₁ ∈ Set.Ioo 0 (π / 2) :=
+    ⟨Real.arccos_pos.2 hc1, Real.arccos_lt_pi_div_two.2 (hc2.trans h21)⟩
+  have hθ2 : Real.arccos c₂ ∈ Set.Ioo 0 (π / 2) :=
+    ⟨Real.arccos_pos.2 (h21.trans hc1), Real.arccos_lt_pi_div_two.2 hc2⟩
+  have := cotForm_strictAntiOn hθ1 hθ2 hθ
+  have := mul_lt_mul_of_pos_left this hσ
+  linarith
+
+end level
+
+end
+
+end Obelisk.TentVolume

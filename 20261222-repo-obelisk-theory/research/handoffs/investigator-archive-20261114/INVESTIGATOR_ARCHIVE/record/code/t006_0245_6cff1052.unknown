@@ -1,0 +1,7 @@
+import numpy as np, math
+a=.2
+for t in [.01,.05,.1,.25, .5,1]:
+ def V(k):
+  return .25-a*a/2*math.exp(-2*t)-a*a*(math.exp(-2*t)-math.exp(-2*k*k*t))/(2*(k*k-1))
+ v3,v4=V(3),V(4)
+ print(t, v3,v4,v4-v3, math.exp(-v4/2)-math.exp(-v3/2))

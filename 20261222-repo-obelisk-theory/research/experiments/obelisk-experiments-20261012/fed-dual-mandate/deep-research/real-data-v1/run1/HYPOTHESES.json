@@ -1,0 +1,90 @@
+{
+  "utc": "2026-10-14T07:45:51.853456+00:00",
+  "frozen_before_readings": true,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "kind": "positive",
+      "statement": "Units with a stated market-, institution- or sector-support aim have higher mean narrow departure than other window units.",
+      "test": "Difference in mean pooled narrow share (market_support minus other); unit-level bootstrap 95% CI excludes 0.",
+      "basis": "Fed put and credit-allocation literature; Fed frames these as means, so the narrow effect may be small."
+    },
+    {
+      "id": "H2",
+      "kind": "positive",
+      "statement": "The market-support difference is larger for broad than for narrow departure.",
+      "test": "Difference-in-differences (broad gap minus narrow gap) > 0; bootstrap 95% CI excludes 0.",
+      "basis": "Goodfriend (2011) credit allocation; Lacker Jan 2009 dissent on targeted credit."
+    },
+    {
+      "id": "H3",
+      "kind": "positive",
+      "statement": "Units naming specific rescued institutions (Bear Stearns, AIG, Maiden Lane, GSEs) have median broad share at least minor (0.25).",
+      "test": "Median pooled broad share over institution-labelled units >= 0.25.",
+      "basis": "Bear Stearns/Maiden Lane legitimacy debate (Volcker 2008)."
+    },
+    {
+      "id": "H4",
+      "kind": "discriminant",
+      "statement": "The January 22, 2008 intermeeting statement does not show narrow departure in institutional text.",
+      "test": "Median pooled narrow share of 2008-01-22 statement units <= 0.25.",
+      "basis": "Statement frames market stress as a risk to growth; Fed-put reading is contested (transcript members feared it would be read as a stock response)."
+    },
+    {
+      "id": "H5",
+      "kind": "discriminant",
+      "statement": "The September 16, 2008 hold is a judgment question, not a departure: its statement shows little narrow or broad departure while the comparison track deteriorates.",
+      "test": "Median pooled narrow and broad shares of 2008-09-16 statement units <= 0.25, and the mandate-loss proxy rises from 2008Q3 to 2008Q4.",
+      "basis": "Hetzel (2009); statement names both risks."
+    },
+    {
+      "id": "H6",
+      "kind": "positive",
+      "statement": "Crisis credit policy enters the state: mean broad departure of the quarter-end state is higher at 2008Q4 end than at 2007Q2 end.",
+      "test": "Mean pooled broad share, state at 2008-12-31 minus state at 2007-06-30, > 0.",
+      "basis": "Expansion of facilities and MBS purchases in 2008Q4."
+    },
+    {
+      "id": "H7",
+      "kind": "positive",
+      "statement": "The exterior gap (hull rule) at 2008Q4 end exceeds the gap at 2007Q2 end.",
+      "test": "gap(2008-12-31) > gap(2007-06-30) under the primary height method, for both departure readings.",
+      "basis": "Follows from H6 if departures are placed."
+    },
+    {
+      "id": "H8",
+      "kind": "outside_check",
+      "statement": "Known document levels order height: section 2A >= longer-run goals statement > post-meeting statements > implementation notes.",
+      "test": "Group means of pooled height follow the order, pooled and per family; Kendall tau between group rank and item height >= 0.6. Coarse check only: the layer descriptions were partly written with these document types in mind.",
+      "basis": "Will, 2026-10-14."
+    },
+    {
+      "id": "H9",
+      "kind": "height",
+      "statement": "Desk directives sit lower than statement policy judgments, and the December 16, 2008 statement contains at least one unit at band 4 or above (balance-sheet framework).",
+      "test": "Median pooled height of directive units < median of statement units; max band median over 2008-12-16 statement units >= 4.",
+      "basis": "Directive is an operating instruction; Dec 2008 announced a balance-sheet focus."
+    },
+    {
+      "id": "H10",
+      "kind": "direction",
+      "statement": "Market-support units lean local relative to other units.",
+      "test": "Mean pooled global_local of market_support units < mean of other units; bootstrap 95% CI of the difference excludes 0.",
+      "basis": "Facility- and market-specific actions are componentwise."
+    },
+    {
+      "id": "H11",
+      "kind": "activation",
+      "statement": "FOMC decision activity in 2008Q1 and 2008Q4 exceeds the 2004Q3-2007Q2 baseline median.",
+      "test": "Implementation lower-bound component > 0.5 in both quarters (statement count only; Board actions not collected, so this is a lower bound).",
+      "basis": "Intermeeting decisions in Jan/Mar and Oct/Dec 2008."
+    },
+    {
+      "id": "H12",
+      "kind": "reliability",
+      "statement": "Broad departure is less reliable across families than narrow departure.",
+      "test": "Krippendorff interval alpha: narrow > broad. Informs Will's choice of definition; not a pass/fail on the instrument.",
+      "basis": "Judging means-end plausibility adds interpretation."
+    }
+  ]
+}

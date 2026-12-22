@@ -1,0 +1,1129 @@
+{
+ "rebuilds": [
+  {
+   "name": "A",
+   "res": {
+    "values": [
+     {
+      "key": "A_nopull_n6_t50",
+      "value": 0.12322,
+      "how": "Heun RK2, dt_m=0.021 (frac 0.1); lattice to y=4 + depth-averaged far field to y=1e6"
+     },
+     {
+      "key": "A_nopull_n6_St_late",
+      "value": 0.16544,
+      "how": "S*t at t=3000; Heun dt_m=0.17; far field to 1e5 (asymptote core count/2=0.16551)"
+     },
+     {
+      "key": "A_across_c6_n6_S1",
+      "value": 0.870548,
+      "how": "Heun, dt_m=0.10 with start ramp; lattice to y=8 + far field to 1e5"
+     },
+     {
+      "key": "A_across_c6_n6_S5",
+      "value": 0.733204,
+      "how": "same run"
+     },
+     {
+      "key": "A_across_c6_n6_S20",
+      "value": 0.444799,
+      "how": "same run"
+     },
+     {
+      "key": "A_across_c6_n6_S100",
+      "value": 0.01245,
+      "how": "same run; varies 0.012450-0.012458 with far-field/dt choice"
+     },
+     {
+      "key": "A_across_c6_n6_t50",
+      "value": 16.2044,
+      "how": "same run, linear interpolation between steps"
+     },
+     {
+      "key": "A_across_c6_n6_t10",
+      "value": 68.847,
+      "how": "same run"
+     },
+     {
+      "key": "A_across_c6_n6_St_late",
+      "value": 0.16685,
+      "how": "S*t at t=3000 (0.16592 at t=10000); same run"
+     },
+     {
+      "key": "A_across_c6_n12_S1",
+      "value": 0.959001,
+      "how": "n=12 Heun dt_m=0.135; lattice to y=8 + far field to 1e5; plain lattice R=50 agrees"
+     },
+     {
+      "key": "A_across_c6_n12_S5",
+      "value": 0.941999,
+      "how": "same run"
+     },
+     {
+      "key": "A_across_c6_n12_S20",
+      "value": 0.876501,
+      "how": "same run"
+     },
+     {
+      "key": "A_across_c6_n12_t50",
+      "value": 149.61,
+      "how": "same run (t10=368.5)"
+     },
+     {
+      "key": "A_bal_c6_n6_t50",
+      "value": 0.19832,
+      "how": "Heun dt_m=0.017-0.069, far field; refined agree to 1e-5"
+     },
+     {
+      "key": "A_bal_c6_n6_S5",
+      "value": 0.044619,
+      "how": "same"
+     },
+     {
+      "key": "A_bal_c6_n12_t50",
+      "value": 0.2767,
+      "how": "n=12 Heun dt_m=0.025-0.10, far field"
+     },
+     {
+      "key": "A_bal_c6_n12_S5",
+      "value": 0.061239,
+      "how": "same"
+     },
+     {
+      "key": "A_across_th10_n6_S20",
+      "value": 0.985627,
+      "how": "Heun dt_m=0.0198 (and 0.0099), lattice y<=8 + far field to 1e5/1e6"
+     },
+     {
+      "key": "A_across_th10_n6_S100",
+      "value": 0.962608,
+      "how": "same"
+     },
+     {
+      "key": "A_across_th10_n6_t50",
+      "value": 2448.4,
+      "how": "same; 2448.47 vs 2448.32 across dt/far-field variants (t10 about 4469)"
+     },
+     {
+      "key": "A_across_th10_n6_E5_t50",
+      "value": 133.39,
+      "how": "Heun dt_m=0.0198; far field; plain lattice R=170 gives 133.386"
+     },
+     {
+      "key": "A_across_th10_n6_E5_St_late",
+      "value": 0.17371,
+      "how": "S*t at t=3000 (0.16786 at t=10000); same run"
+     }
+    ],
+    "method": "I wrote my own C solver from SPEC sections 1 to 5, Join 3 as written. It has the full lattice (i,j) with the given shares, P/Q radius rates and depth rates, and both kinds of pull. The across move (i+1,j)->(i,j) with i+1<n has its rate multiplied by 1+theta_a g(b(source)). The down move from a core place has its rate multiplied by 1+theta_d g(b(source)). Settings: mu=0, gamma=4, kappa=36/n^2, lambda=27/n^2, theta=c/n, even arms w=1/2. Arrivals, stores and replies follow section 2: sent_k = r_k arr_k omega_k / reach_k, b is the arm-weighted sum of sent, g = 4b/(1+b). Time integration is Heun (RK2) in m with t=m/n^2. Each store step uses the exact exponential solution with arr frozen (arr averaged in the corrector), so the store law is unconditionally stable. Stores start at 0 and their equilibrium is below 1, so r=sigma always. Each run starts with a geometric step-size ramp (from 1e-4 of the maximum step, growing 2% per step) so the fast early filling of the stores is resolved. Without the ramp the error was first order (0.2% in S(1)); with it, results agree to about 1e-7 under dt halving. Far field: the plain lattice runs out to radius I0/n (4, 8 or 16). Beyond that, the exterior is replaced by depth-averaged radial cells whose widths grow geometrically (ratio 1.03 or 1.01) out to y=1e5 or 1e6, with a reflecting outer edge. Each far cell's flux is y_face*(density difference)/(distance between centres)/n^2. This matches the lattice exactly for uniform cells. The lattice columns hand over to the first far cell with the lattice rates P(I0-1) and Q(I0-1)*F0/n.",
+    "self_checks": "Time step: halving dt_m 3 times on across c6 n6 changed S(1), S(5), S(20) and t50 by less than 1e-7 relative. Other cases were run at 2 or more step sizes; for example, th10 E50 t50 was 2448.47 at dt_m=0.0198 and 2448.32 at 0.0099 with a different far field. Far field: I tried I0/n = 4, 8 and 16, ratio 1.03 or 1.01, and outer radius 1e5 or 1e6. All key numbers agree to at least 1e-4 relative; the worst case is S100 for across c6 n6 (0.012450 vs 0.012458). Plain large lattice with no far-field reduction, over the time spans where it is affordable: no pull to t=50 with R=120; th10 E5 to t=200 with R=170 (t50 133.386 vs 133.390, S(100) agrees to 1e-5); across c6 n12 to t=50 with R=50 (agrees to 1e-7). Amount is conserved: U/U0 = 1.0000000000 throughout. Analytic check: at late times S*t should approach (core count)/2 = 0.33102/2 = 0.16551 at n=6. No pull gives 0.16544 at t=3000; across c6 gives 0.16592 at t=10000; th10 E5 gives 0.16611 at t=40000; th10 E50 gives 0.1765 at t=40000. Since mu=0 and the exterior is open, every run ends silent with S ~ 0.1655/t. There is no bound state: as the density falls, g(b) goes to 0 and so does the pull. At theta=10 about 81% of U_core sits at i<n/6 (the cell next to A) while lit.",
+    "caveats": "t50 and t10 are linear interpolations between time steps of 0.0002 to 0.005 in t, which is negligible next to the step-size checks above. The \"late\" S*t values have not yet reached their limit and still depend on the chosen t, which is stated in each \"how\". The th10 E50 run is just past its drop at t=5000 (S*t=0.81) and its S*t was 0.1765 at t=40000; it was not asked for. Mesh dependence is large: across c6 gives t50=16.2 at n=6 but 149.6 at n=12, while balanced c6 gives 0.198 and 0.277. The far-field reduction depth-averages beyond radius 4 to 16. It was validated against plain lattices only up to t=50 to 200; for longer times it rests on the agreement between different handover radii and ratios. No reading of the theory is implied."
+   },
+   "cmp": [
+    {
+     "key": "A_nopull_n6_t50",
+     "claim": 0.12323,
+     "checker": 0.12322,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.004
+    },
+    {
+     "key": "A_nopull_n6_St_late",
+     "claim": 0.166,
+     "checker": 0.16544,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.02
+    },
+    {
+     "key": "A_across_c6_n6_S1",
+     "claim": 0.87055,
+     "checker": 0.870548,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.002
+    },
+    {
+     "key": "A_across_c6_n6_S5",
+     "claim": 0.73321,
+     "checker": 0.733204,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.002
+    },
+    {
+     "key": "A_across_c6_n6_S20",
+     "claim": 0.44487,
+     "checker": 0.444799,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.003
+    },
+    {
+     "key": "A_across_c6_n6_S100",
+     "claim": 0.012619,
+     "checker": 0.01245,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.05
+    },
+    {
+     "key": "A_across_c6_n6_t50",
+     "claim": 16.21,
+     "checker": 16.2044,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "A_across_c6_n6_t10",
+     "claim": 68.88,
+     "checker": 68.847,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "A_across_c6_n6_St_late",
+     "claim": 0.167,
+     "checker": 0.16685,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.03
+    },
+    {
+     "key": "A_across_c6_n12_S1",
+     "claim": 0.959,
+     "checker": 0.959001,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.002
+    },
+    {
+     "key": "A_across_c6_n12_S5",
+     "claim": 0.942,
+     "checker": 0.941999,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.002
+    },
+    {
+     "key": "A_across_c6_n12_S20",
+     "claim": 0.87652,
+     "checker": 0.876501,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.003
+    },
+    {
+     "key": "A_across_c6_n12_t50",
+     "claim": 149.7,
+     "checker": 149.61,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "A_bal_c6_n6_t50",
+     "claim": 0.19833,
+     "checker": 0.19832,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "A_bal_c6_n6_S5",
+     "claim": 0.04463,
+     "checker": 0.044619,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.001
+    },
+    {
+     "key": "A_bal_c6_n12_t50",
+     "claim": 0.2767,
+     "checker": 0.2767,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "A_bal_c6_n12_S5",
+     "claim": 0.06125,
+     "checker": 0.061239,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.001
+    },
+    {
+     "key": "A_across_th10_n6_S20",
+     "claim": 0.98563,
+     "checker": 0.985627,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.001
+    },
+    {
+     "key": "A_across_th10_n6_S100",
+     "claim": 0.96262,
+     "checker": 0.962608,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.002
+    },
+    {
+     "key": "A_across_th10_n6_t50",
+     "claim": 2449.8,
+     "checker": 2448.4,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.015
+    },
+    {
+     "key": "A_across_th10_n6_E5_t50",
+     "claim": 133.43,
+     "checker": 133.39,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.015
+    },
+    {
+     "key": "A_across_th10_n6_E5_St_late",
+     "claim": 0.167,
+     "checker": 0.17371,
+     "status": "MISMATCH",
+     "kind": "rel",
+     "tol": 0.04
+    }
+   ],
+   "adjud": {
+    "findings": [
+     {
+      "key": "A_across_th10_n6_E5_St_late",
+      "who_is_right": "both_within_method_error",
+      "correct_value": 0.1737,
+      "cause": "There is no computational disagreement. The two values are the same slowly falling quantity, S*t, read at different times. When the author's j3 is rerun with the long3.py settings (8% far field out to 2e4, implicit backward Euler with Richardson, tol 1e-3), S*t comes out at 0.1743 at t=2819, 0.1735 at t=3173, 0.1681 at t=1.0e4, 0.1673 at t=1.58e4, 0.1665 at t=3.2e4 and 0.1660 at t=1e6. The checker's code gives 0.17371 at t=3000, 0.1679 at t=1e4, 0.1667 at t=2e4 and 0.1661 at t=4e4. So the two codes agree to about 1e-3 relative when compared at the same t. Their t50 and t10 also agree (133.43 and 279.88 from the author, 133.39 and 279.80 from the checker). The author's 0.167 matches long3's 'S*t at end' for a run with tend=2e4: its last log-spaced output falls at t=1.58e4 and gives 0.1673. The author did not state that t. The checker's 0.1737 is at its stated t=3000. Both meet the 't >= 3000' condition. The value has not reached its limit, which is about (core count)/2 = 0.1655 at n=6, so the key must be quoted together with its t. At t=3000 the value is 0.1737, and this rerun of the author's code confirms it. A small side point: if the author's run had used tend=3000, long3's last output would fall at t=2830, which is below 3000, but 0.167 does not come from that case."
+     }
+    ],
+    "summary": "The one mismatched key, A_across_th10_n6_E5_St_late, comes from reading S*t at two different times. It is not a disagreement between the codes. S*t is still falling slowly toward its limit, about 0.1655 = (core count)/2 at n=6. The author's 0.167 is S*t at about t=1.6e4, which is the last output of long3 for a run ending at t=2e4; the author did not state the time. The checker's 0.17371 is at its stated t=3000. I reran the author's j3, and both codes agree to about 1e-3 relative at matching times: 0.1743 at t=2819 and 0.1735 at t=3173 from the author, against 0.17371 at t=3000 from the checker. Their t50 and t10 values also agree (133.4 and 279.8). The value at t=3000 is 0.1737. The key should always be reported with its t. Files are in /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/v6/A_adj/: NOTE.txt, auth_E5_default.txt and long3_E5.txt."
+   }
+  },
+  {
+   "name": "B",
+   "res": {
+    "values": [
+     {
+      "key": "B_fit_across_c6_n6_t50",
+      "value": 559.15,
+      "how": "C code, Heun for u with BDF2 for stores, initial layer at dm/64; dm=0.074,0.037,0.018 give 559.132/559.146/559.151; 2D lattice to y=4, then geometric radial cells (q=1.03) out to R=4000"
+     },
+     {
+      "key": "B_fit_across_c6_n12_t50",
+      "value": 628.99,
+      "how": "same scheme, dm=0.095 gives 628.9946 and dm=0.048 gives 628.9954; far field from y=4 (q=1.03, R=10000); with 2D out to y=8 and q=1.015 it is 628.950"
+     },
+     {
+      "key": "B_fit_across_c6_n12_St_late",
+      "value": 0.17196,
+      "how": "same n=12 run at t=20000 (R=10000); S*t was 0.1762 at t=11755 and 0.1725 at t=18367, still falling slowly toward the G=0 lattice value 0.16638"
+     },
+     {
+      "key": "B_fit_across_c6_n12_E500_t50",
+      "value": 8707.1,
+      "how": "E0=500, dm=0.095 gives 8707.12 and dm=0.048 gives 8707.15; far field from y=4, R=30000 (dm check run used R=10000)"
+     },
+     {
+      "key": "B_fit_bal_c6_n12_t50",
+      "value": 0.7222,
+      "how": "dm=0.076 gives 0.722203 and dm=0.038 gives 0.722204; far field from y=4, R=4000"
+     },
+     {
+      "key": "B_fit_bal_c6_n24_t50",
+      "value": 0.5765,
+      "how": "dm=0.097 gives 0.576504 and dm=0.049 gives 0.576505; 2D to y=4, R=4000"
+     },
+     {
+      "key": "B_fit_tilt21_n12_t50",
+      "value": 82.842,
+      "how": "c_a=6, c_d=3; dm=0.086 gives 82.84205 and dm=0.043 gives 82.84214; far field from y=4, R=4000"
+     },
+     {
+      "key": "B_on_across_G6_n12_St",
+      "value": 1.3654,
+      "how": "t to infinity from a fit L+(A ln t+B)/t to the run at t=3048 to 10921 (raw S*t 1.3737 at t=3048, 1.3679 at t=12000); dm=0.095, R=20000; matches lattice quasi-static value 1.36522"
+     },
+     {
+      "key": "B_on_across_G6_n24_St",
+      "value": 1.5466,
+      "how": "same fit to the run at t=1764 to 4389 (raw S*t 1.5573 at t=3048, 1.5543 at t=4389); dm=0.097, R=20000; matches lattice quasi-static value 1.54627"
+     },
+     {
+      "key": "B_theory_St_G6",
+      "value": 1.75199,
+      "how": "closed form (2e^G - G^2 - 2G - 2)/(2G^3) at G=6"
+     }
+    ],
+    "method": "Model built from SPEC alone, in C (files in /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/v6/B/, final code j3d.c). Lattice, shares, counts, P/Q radius rates, depth rates, landing weights (even split), arrivals, reach, stores, sent, b, g = 4b/(1+b) follow SPEC sections 1 to 3. Join 3 uses the fitted factors on across links (inner link with i+1<n; inward move favoured) and down links (i<n). p is theta times the mean of g at the two ends. In the always-on variant g is the constant gamma. Section 4 scaling: kappa=36/n^2, lambda=27/n^2, mu=0, theta=c/n. The exterior is a 2D lattice out to radius 4, followed by depth-averaged radial cells. Cell widths start at 1/n and grow geometrically (factor 1.03) out to R = 4000 to 30000 (and 40000 at n=6). The coupling is the exact lattice link conductance (i+1)/n^3 and R/(centre spacing)/n^2. The outer edge is closed, and mass is conserved to 1e-10. Time stepping: Heun for u. Stores use BDF2, which is L-stable; the store equation has the stiff rate kappa*arr + lambda, about 150 per m at the start. The first 3 units of m use dm/64 to resolve the initial store layer. Without that, t50 converged only to first order, about 0.3 per halving. t50 is interpolated linearly between steps.\n\nPART 1 (one link, equal base rates r; favoured f, opposite o).\n(a) Net drift f - o. As written: r(1+p) - r = r*p. Fitted: r[p/(1-e^-p) - p/(e^p-1)] = r*p exactly. They agree.\n(b) Ratio f/o. As written: 1+p. Fitted: e^p. They agree to first order and differ at O(p^2), e.g. p=1 gives 2 vs 2.718. Fitted gives the exact stationary density ratio of a uniform drift across one cell; as written underestimates it.\n(c) Half sum. As written: r(1+p/2), so it adds an O(p) spreading. Fitted: r(p/2)coth(p/2) = r(1 + p^2/12 + ...), only O(p^2). They differ at first order.\nIn t units with theta=c/n, p = c*g/n. Both give drift speed c*g per unit t (hop length 1/n times rate n^2 times p). Effective diffusion is 1 + c*g/(2n) as written and 1 + (c*g)^2/(12n^2) fitted. One more O(1/n) difference: as written takes g at the source, fitted takes the two-end mean. So it is fair to call them two consistent discretisations (upwind-like vs Scharfetter-Gummel/exponential fitting) of the same drift c*g with diffusion 1. Both converge to the same continuum limit as n grows: as written with O(1/n) error, fitted with O(1/n^2) in the rates. At fixed theta (not scaled with n), or at large p (theta*gamma of order 1 or more), they are different models.\n\nPART 3. At late times the exterior slab behaves as 2D diffusion with volume y dy, so the density near y=1 is U/(2t)(1+o(1)). The core is in quasi-static zero-flux balance with the edge: J = -grad(rho) - G*rho*e_y = 0 gives rho(y) = rho(1) e^{G(1-y)}, continuous at y=1 and with no flow through any wall. So S*t -> (1/2) * integral over 0..1 of y*y*e^{G(1-y)} dy = (2e^G - G^2 - 2G - 2)/(2G^3). At G=0 this is 1/6; at G=6 it is 756.8576/432 = 1.751985. The lattice analogue with fitted rates is (1/2) * sum over core of a(x) e^{G(n-1-i)/n}: 1.36522 (n=12), 1.54627 (n=24), 1.64587 (n=48), 1.69809 (n=96), approaching 1.75199 at O(1/n). The simulated always-on plateaus reproduce the n=12 and n=24 values.\n\nObservations. Across-only c_a=6 (n=6, n=12) is a transient trap: the core holds about 0.6 to 0.9 of the start for hundreds of t, then collapses near t of about 1000 to 1500. After that S*t falls back toward the G=0 lattice value 1/6 - 1/(24n^2), because the pull, which goes as u^2, dies away. E0=500 holds longer (t50 = 8707) but also collapses (S=0.027 at t=18367). Balanced pull empties the core within t of about 1. t50 for across-only rises with n (559 to 629), while the balanced t50 falls (0.722 to 0.577).",
+    "self_checks": "Base flows: u proportional to a is stationary on every link (checked analytically). Total mass is conserved to 1e-10 in every run. Far field: n=6, c_a=6 to t=200, reduced model (2D to y=4, then radial cells) vs a plain 2D lattice to y=100: S agrees to 2e-6 at all times. n=6 t50 with q=1.015 is 557.75 vs 557.79 at q=1.03 (older scheme). n=12 t50 with 2D out to y=8 and q=1.015 is 628.950 vs 628.995. Time step: every t50 was repeated with dm halved. Final scheme changes: n=6 0.019 (then 0.005 more at a quarter), n=12 0.0008, E500 0.03, balanced n=12 and n=24 under 1e-6, tilt 1e-4. An earlier version without the resolved initial store layer converged only to first order (n=6: 556.36, 557.79, 558.50, 558.85). It was found by this check and replaced, and all reported runs use the corrected code. Linear (always-on) runs are dm-independent to 8 digits. The always-on plateaus were extrapolated with L+(A ln t+B)/t from two different point triples for n=12 (1.36543 and 1.36544). The extrapolations agree with the independently computed lattice quasi-static values (1.36522, 1.54627) to 2e-4.",
+    "caveats": "B_fit_across_c6_n12_St_late is not a converged limit. S*t is still falling slowly (0.1762 at t=11755, 0.1720 at t=20000) toward about 0.1664, so the number depends on the t chosen. I report t=20000. The always-on values are fitted t to infinity limits; raw S*t at t of about 3000 is 1.3737 (n=12) and 1.5573 (n=24), so S*t has nearly but not fully levelled off by t=3000 (slow ln t / t approach). The n=24 always-on run was stopped at t=4389. The theory value assumes the late density near y=1 is U/(2t) (2D far field with D=1) and quasi-static equilibrium in the core; this is supported numerically by the lattice match, not proved rigorously. The as-written variant was analysed (Part 1) but not simulated. Other unrelated processes were running on the machine; this did not affect the results."
+   },
+   "cmp": [
+    {
+     "key": "B_fit_across_c6_n6_t50",
+     "claim": 559.35,
+     "checker": 559.15,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "B_fit_across_c6_n12_t50",
+     "claim": 629.2,
+     "checker": 628.99,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "B_fit_across_c6_n12_St_late",
+     "claim": 0.168,
+     "checker": 0.17196,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.04
+    },
+    {
+     "key": "B_fit_across_c6_n12_E500_t50",
+     "claim": 8711,
+     "checker": 8707.1,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.015
+    },
+    {
+     "key": "B_fit_bal_c6_n12_t50",
+     "claim": 0.72224,
+     "checker": 0.7222,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "B_fit_bal_c6_n24_t50",
+     "claim": 0.5765,
+     "checker": 0.5765,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "B_fit_tilt21_n12_t50",
+     "claim": 82.86,
+     "checker": 82.842,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "B_on_across_G6_n12_St",
+     "claim": 1.378,
+     "checker": 1.3654,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.015
+    },
+    {
+     "key": "B_on_across_G6_n24_St",
+     "claim": 1.561,
+     "checker": 1.5466,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.015
+    },
+    {
+     "key": "B_theory_St_G6",
+     "claim": 1.752,
+     "checker": 1.75199,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.002
+    }
+   ],
+   "adjud": null
+  },
+  {
+   "name": "C",
+   "res": {
+    "values": [
+     {
+      "key": "C_fold_n6",
+      "value": 3.754964,
+      "how": "rest eqs reduced to n-dim fixed point in sent; continuation in sum(sent), golden-section min of gamma; Rmax 6 (=9 identical)"
+     },
+     {
+      "key": "C_fold_n12",
+      "value": 3.751418,
+      "how": "same; Rmax 6 and 9 identical to 1e-8"
+     },
+     {
+      "key": "C_fold_n24",
+      "value": 3.750673,
+      "how": "same; Rmax 6 and 8 identical to 1e-8"
+     },
+     {
+      "key": "C_lit12_n12_U",
+      "value": 6.6489493,
+      "how": "Newton rest state gamma=12; Rmax 6/9/12 agree to 1e-8; matches RK4 run from top state"
+     },
+     {
+      "key": "C_lit12_n12_Uc",
+      "value": 2.7749728,
+      "how": "same lit state, Rmax 6"
+     },
+     {
+      "key": "C_lit12_n12_Mc",
+      "value": 0.36856356,
+      "how": "same lit state, Rmax 6"
+     },
+     {
+      "key": "C_lit12_n12_M",
+      "value": 0.7878733,
+      "how": "same lit state, Rmax 12 (Rmax 6 gives 0.787815: far tail of d*u)"
+     },
+     {
+      "key": "C_lit12_n12_Lam_t",
+      "value": 15.495906,
+      "how": "face flow per unit m * n^2, Rmax 6"
+     },
+     {
+      "key": "C_mid12_n6_U",
+      "value": 0.027662914,
+      "how": "lower branch solution at gamma=12, Newton to 1e-15 residual, Rmax 6"
+     },
+     {
+      "key": "C_mid12_n12_U",
+      "value": 0.019937231,
+      "how": "same, n=12, Rmax 6"
+     },
+     {
+      "key": "C_mid12_n24_U",
+      "value": 0.016846564,
+      "how": "same, n=24, Rmax 6 (=Rmax 9)"
+     },
+     {
+      "key": "C_mid4_n12_U",
+      "value": 0.36233679,
+      "how": "lower branch at gamma=4, n=12, Rmax 6 (=Rmax 9)"
+     },
+     {
+      "key": "C_true_fold_n6",
+      "value": 3.742302,
+      "how": "fold with true share, Rmax 6"
+     },
+     {
+      "key": "C_true_fold_n12",
+      "value": 3.748234,
+      "how": "fold with true share, Rmax 6"
+     },
+     {
+      "key": "C_split_down_fold_n12",
+      "value": 3.892215,
+      "how": "fold with landing (1,0), Rmax 6"
+     },
+     {
+      "key": "C_split_across_fold_n12",
+      "value": 2.820205,
+      "how": "fold with landing (0,1), Rmax 6"
+     },
+     {
+      "key": "C_mu1_fold_n12",
+      "value": 3.366366,
+      "how": "fold mu_t=1, Rmax 12 (=Rmax 18 to 1e-8)"
+     },
+     {
+      "key": "C_mu16_fold_n12",
+      "value": 4.953875,
+      "how": "fold mu_t=16, Rmax 6 (=Rmax 9)"
+     },
+     {
+      "key": "C_start12_n6",
+      "value": 0.15945,
+      "how": "RK4 in m (C), dm=0.05 to t=20 and dm=0.025 to t=40 agree; bisection bracket [0.159429,0.159472]; Rmax 6"
+     },
+     {
+      "key": "C_start12_n12",
+      "value": 0.12498,
+      "how": "same; bracket [0.124968,0.125002]; Rmax 6"
+     }
+    ],
+    "method": "I built Join 1 from scratch from SPEC sections 1 to 5 and solved it two independent ways. Rest states (Python): at rest each store is sigma_k = kappa arr_k/(lambda + kappa arr_k), which is below 1, so the clamp never acts. Once the sent values s_k (n numbers) are fixed, the u equation is linear: A u = -tau a g(b(s)) on the core, with A = netFlow - mu - tau[core]. I solved it with a banded LU; A is column diagonally dominant, so no pivoting is needed. Using n transposed solves (A^T Y = landing matrix) gives S_k = sum M u as a function of s. That leaves an n-dimensional fixed point, s_k = r(S_k/omega_k) S_k/reach_k, which I solved by Newton with the analytic Jacobian. For the least gain I continued the branch in P = sum(s), with gamma as an unknown, and took the minimum of gamma(P) by golden section in log P (tolerance 1e-6). I took the middle and lit states at a fixed gamma as the lower and upper roots along that branch. Dynamics (C, -O2): full Join 1 including the clamped store law, classical RK4 in m. I used it to check the lit state from the top state, for the least even start (stores empty, bisection on E0 to a 5e-4 relative bracket; lit if U_core > 1 at the end, silent if U_core < 1e-5), and for the nudge test. The outer edge is at Rmax*n radius bands; there is no far-field reduction, only the hard reflecting edge.",
+    "self_checks": "Budgets at rest hold to every printed digit. Lit state, gamma=12, n=12: made = tau*sum a g = 0.87843624 per unit m, and tau*U_core + mu*U = 0.87843624; Lambda per unit m = 0.10761046 = mu*(U - U_core) = 0.10761046. Middle state, n=12: made 0.0030703417 against 0.0030703417; Lambda 2.7419757e-4 against 2.7419757e-4. The same holds at n=6 and n=24 and at gamma=4.\nNewton residuals are 1e-15 or smaller.\nThe time-stepped lit state from the top state (u = gamma a, stores 1) reaches U = 6.6489493, U_core = 2.7749728 at n=12 with dm 0.2 and 0.1, the same as Newton. At n=6 it matches Newton (6.5156244) with dm=0.1. With dm=0.2 at n=6 it settled on a spurious state with a store above 1: the store equation is stiff (kappa*arr*dm above the RK4 limit), so I used dm 0.05 or less for every run that counts.\nLeast start: dm=0.05 to t=20 and dm=0.025 to t=40 give identical brackets at n=6 and n=12. Rmax=9 at n=12 gives the same bracket.\nOuter radius: the folds, U, U_core, M_core and Lambda agree to 1e-8 between Rmax 6 and 9 (and 6 against 12 at n=6 and n=12; mu_t=1 at Rmax 12 against 18). Only the whole-lattice M moves, by about 6e-5, from Rmax 6 to 9, so I report M at Rmax 12; 9 against 12 differ by 2e-7.\nNudge test at gamma=12, n=12 and n=6, stores started at the middle state's rest values. Unnudged, the middle state holds U_core at 0.010066 (n=12) and 0.014068 (n=6) through t=10. u up 3% (stores unchanged, or also up 3%): it goes lit, U_core 2.775 (n=12) and 2.7737 (n=6) by t of about 1 to 2. u down 3% (stores unchanged, or also down 3%): it decays to silence, U_core about 1e-6 by t=1 and 1e-23 by t=10. So the middle state is confirmed as the unstable separator.",
+    "caveats": "I computed every requested key; none is left out.\n- Least start is given to about 0.03% (bisection bracket), well inside the 1% asked.\n- The folds are the minimum of gamma along a branch parametrised by sum(sent). They assume one lit/middle branch, which the scans showed: one minimum, with gamma rising on both sides.\n- U and M include the exterior. U is unaffected by the outer edge to 1e-8. M has a slowly converging far tail, which is why I report it at Rmax 12.\n- The outer edge is a reflecting edge at Rmax; I tested its distance rather than replacing it with a far-field condition.\n- An early nudge run had a file-length mismatch (a state saved at Rmax 9 was read on an Rmax 6 lattice). I found it, regenerated the states with lattice-specific file names, and all the nudge results reported here come from the corrected runs. The least-start and lit checks were not affected.\n- Files are in /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/v6/C/ (j1.py, fold.py, states.py, run.c, dyn.py, bis.py, nudge.py)."
+   },
+   "cmp": [
+    {
+     "key": "C_fold_n6",
+     "claim": 3.754964,
+     "checker": 3.754964,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0002
+    },
+    {
+     "key": "C_fold_n12",
+     "claim": 3.751418,
+     "checker": 3.751418,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0002
+    },
+    {
+     "key": "C_fold_n24",
+     "claim": 3.750673,
+     "checker": 3.750673,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0002
+    },
+    {
+     "key": "C_lit12_n12_U",
+     "claim": 6.64895,
+     "checker": 6.6489493,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_lit12_n12_Uc",
+     "claim": 2.77497,
+     "checker": 2.7749728,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_lit12_n12_Mc",
+     "claim": 0.368564,
+     "checker": 0.36856356,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_lit12_n12_M",
+     "claim": 0.787815,
+     "checker": 0.7878733,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_lit12_n12_Lam_t",
+     "claim": 15.4959,
+     "checker": 15.495906,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_mid12_n6_U",
+     "claim": 0.0276629,
+     "checker": 0.027662914,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "C_mid12_n12_U",
+     "claim": 0.0199372,
+     "checker": 0.019937231,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "C_mid12_n24_U",
+     "claim": 0.0168466,
+     "checker": 0.016846564,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "C_mid4_n12_U",
+     "claim": 0.362337,
+     "checker": 0.36233679,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "C_true_fold_n6",
+     "claim": 3.742302,
+     "checker": 3.742302,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0002
+    },
+    {
+     "key": "C_true_fold_n12",
+     "claim": 3.748234,
+     "checker": 3.748234,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0002
+    },
+    {
+     "key": "C_split_down_fold_n12",
+     "claim": 3.892215,
+     "checker": 3.892215,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_split_across_fold_n12",
+     "claim": 2.820205,
+     "checker": 2.820205,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_mu1_fold_n12",
+     "claim": 3.366366,
+     "checker": 3.366366,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_mu16_fold_n12",
+     "claim": 4.953875,
+     "checker": 4.953875,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0003
+    },
+    {
+     "key": "C_start12_n6",
+     "claim": 0.1595,
+     "checker": 0.15945,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.02
+    },
+    {
+     "key": "C_start12_n12",
+     "claim": 0.1251,
+     "checker": 0.12498,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.02
+    }
+   ],
+   "adjud": null
+  },
+  {
+   "name": "D",
+   "res": {
+    "values": [
+     {
+      "key": "D_fold_n6",
+      "value": 8.56688,
+      "how": "Newton on rest eqs, continuation in U with gamma free, golden-section min of gamma(U); Rmax=6 (=10 agrees to 1e-8)"
+     },
+     {
+      "key": "D_fold_n12",
+      "value": 8.62371,
+      "how": "same; Rmax=8 (Rmax=6 agrees to 1e-8)"
+     },
+     {
+      "key": "D_fold_n24",
+      "value": 8.63811,
+      "how": "same; Rmax=6"
+     },
+     {
+      "key": "D_lit12_n12_U",
+      "value": 23.51008,
+      "how": "Newton rest state from time-stepped top state, gamma=12, Rmax=8"
+     },
+     {
+      "key": "D_lit12_n12_Uc",
+      "value": 10.67018,
+      "how": "same lit state, Rmax=8"
+     },
+     {
+      "key": "D_lit12_n12_Mc",
+      "value": 0.370327,
+      "how": "same lit state, Rmax=8"
+     },
+     {
+      "key": "D_lit12_n12_M",
+      "value": 0.76857,
+      "how": "same lit state, Rmax=8 (Rmax=6 gives 0.76852)"
+     },
+     {
+      "key": "D_lit12_n12_Lam_t",
+      "value": 51.3596,
+      "how": "face flow at i=n-1|n times n^2, Rmax=8"
+     },
+     {
+      "key": "D_lit12_n12_take_t",
+      "value": 10.0935,
+      "how": "sum_k (1-r_k) alpha u(k,k) times n^2, Rmax=8"
+     },
+     {
+      "key": "D_lit12_n12_made_t",
+      "value": 104.1339,
+      "how": "sum core tau a g(b) times n^2, Rmax=8"
+     },
+     {
+      "key": "D_mid12_n6_U",
+      "value": 2.81538,
+      "how": "continuation in U on middle branch + bisection to gamma=12, Newton polish; Rmax=6"
+     },
+     {
+      "key": "D_mid12_n12_U",
+      "value": 2.8723,
+      "how": "same, Rmax=8"
+     },
+     {
+      "key": "D_mid12_n24_U",
+      "value": 2.88719,
+      "how": "same, Rmax=6"
+     },
+     {
+      "key": "D_true_fold_n6",
+      "value": 8.11613,
+      "how": "true share variant, fold by continuation + golden section, Rmax=6"
+     },
+     {
+      "key": "D_true_fold_n12",
+      "value": 8.39338,
+      "how": "same, Rmax=6"
+     },
+     {
+      "key": "D_true_fold_n24",
+      "value": 8.52221,
+      "how": "same, Rmax=6"
+     },
+     {
+      "key": "D_alpha4_fold_n12",
+      "value": 3.76933,
+      "how": "alpha6=4, fold by continuation + golden section, Rmax=6"
+     },
+     {
+      "key": "D_split_down_fold_n12",
+      "value": 10.80525,
+      "how": "landing split (1,0), Rmax=6"
+     },
+     {
+      "key": "D_split_across_fold_n12",
+      "value": 11.55232,
+      "how": "landing split (0,1), Rmax=6"
+     },
+     {
+      "key": "D_mu1_fold_n12",
+      "value": 4.93992,
+      "how": "mu_t=1, Rmax=12 and 18 agree to 1e-9"
+     },
+     {
+      "key": "D_mu16_fold_n12",
+      "value": 19.5812,
+      "how": "mu_t=16, branch started from lit state at gamma=40, Rmax=6"
+     },
+     {
+      "key": "D_start12_n6",
+      "value": 6.294,
+      "how": "RK4 dt=0.1 per m, T=30 t, bisection on E0 to 1e-4 rel (dt=0.05,T=60 gives same bracket [6.2939,6.2946]); Rmax=6"
+     },
+     {
+      "key": "D_start12_n12",
+      "value": 6.408,
+      "how": "RK4 dt=0.1 per m, T=30 t, bisection, bracket [6.4081,6.4087]; Rmax=6"
+     }
+    ],
+    "method": "Wrote my own C code (/private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/v6/D/j2.c) from SPEC sections 1-5 only: full lattice with places (i,j), 0<=j<=min(i,n-1), out to radius Rmax (I = n*Rmax bands, closed outer edge), the link rates P/share, Q/share, 1/share, and the repaired Join 2 with the section 4 scaling. At rest the store law gives r_k = kappa*arr_k/(lambda + kappa*arr_k) (always < 1), so the rest equations are algebraic in u alone. I solved them with Newton using the analytic Jacobian and a banded LU with partial pivoting; the reply couples a core row to surface places (i,i) and (j,j), which gives a lower bandwidth of about n(n+1)/2. The lit state at gamma=12 comes from time-stepping the top state (RK4) and then polishing with Newton. The branch is traced by continuation in the total U, with gamma as an unknown (bordered Newton). gamma(U) has a single minimum, which is the fold (least gain); I refined it by golden section to 1e-7 relative in U. The middle state at gamma=12 comes from bisecting in U on the small-U side of the fold until gamma(U) = 12, then polishing with Newton at fixed gamma. The least start comes from bisecting the even-start density E0 (stores 0), using full RK4 runs to t=30 and classifying the end state as lit or silent. Most variants were started from gamma=12. The mu_t=16 variant was started from gamma=40 because its fold lies above 12.",
+    "self_checks": "Budget at rest: made = taking + mu*U and Lambda = mu*(U - U_core) both hold to relative 1e-14 to 1e-13 in every lit and middle state, at every n and in every variant. For the n=12 lit state, made_t = 104.134 and take_t + mu_t*U = 10.094 + 4*23.510 = 104.134. Lambda_t = 51.360 = 4*(23.510 - 10.670). Rest residual |F|/|u| is about 1e-16.\n\nBound U <= tau*gamma*(core count)/mu: n=12, gamma=12 gives a bound of 35.9375. The lit state has U/bound = 0.654 and the middle state 0.080, so the bound holds; n=6 and n=24 are similar (0.659 and 0.653).\n\nNudge test: I scaled u of the middle state by 1 +/- 3% and kept the stores at the middle state's rest values. At n=6, 12 and 24, and in every variant, the -3% run decays to silence (U_core of about 1e-54 by t=30; about 4e-16 for mu_t=1, which decays slowly). The +3% run goes to the lit state found by Newton (n=12: U_core = 10.67018). So the middle state is unstable and separates silence from the lit state.\n\nOuter radius: n=6 at Rmax 6 and 10 gives the same fold to 1e-8 and U to 1e-9. n=12 at Rmax 6 and 8 gives the same fold to 1e-8; M differs by 5e-5 relative, so I report M from Rmax=8, where outer/U is 4e-7. For mu_t=1, Rmax 12 and 18 agree to 1e-9 on the fold.\n\nTime step: least start at n=6 with dt=0.1 and T=30 gives the same bisection bracket as dt=0.05 and T=60. Newton stops at |F| < 1e-13|u|. The golden-section fold minimum agrees with the coarse continuation-grid minimum to about 3e-4 (that grid uses 3% U steps), and the refined value is converged to well below 2e-4.",
+    "caveats": "1. I assume each variant's branch has a single fold, meaning gamma(U) has one minimum. That is true along the continuation I traced, which ran from the lit state at gamma0 down through the middle branch, but I did not search for other, disconnected branches.\n2. For the nudge test only u was scaled by 3%; the stores were left at the middle state's rest values.\n3. The least-start values come from bisection to about 1e-4 relative, at Rmax=6, with stores starting at 0. They are well within the 1% asked.\n4. The time stepper uses r = min(1, max(0, sigma)) as written in the SPEC.\n5. I did not compute the n=12 least start with a smaller dt; only n=6 was checked that way. Per unit m the rates at n=12 are of the same size, so the step should be equally safe.\n6. M depends weakly on the outer radius, about 5e-5 relative between Rmax 6 and 8 at n=12; the M value reported uses Rmax=8."
+   },
+   "cmp": [
+    {
+     "key": "D_fold_n6",
+     "claim": 8.566882,
+     "checker": 8.56688,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_fold_n12",
+     "claim": 8.623714,
+     "checker": 8.62371,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_fold_n24",
+     "claim": 8.638108,
+     "checker": 8.63811,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_lit12_n12_U",
+     "claim": 23.5101,
+     "checker": 23.51008,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_lit12_n12_Uc",
+     "claim": 10.6702,
+     "checker": 10.67018,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_lit12_n12_Mc",
+     "claim": 0.370327,
+     "checker": 0.370327,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_lit12_n12_M",
+     "claim": 0.768519,
+     "checker": 0.76857,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_lit12_n12_Lam_t",
+     "claim": 51.3596,
+     "checker": 51.3596,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_lit12_n12_take_t",
+     "claim": 10.0935,
+     "checker": 10.0935,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_lit12_n12_made_t",
+     "claim": 104.134,
+     "checker": 104.1339,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.0003
+    },
+    {
+     "key": "D_mid12_n6_U",
+     "claim": 2.81538,
+     "checker": 2.81538,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "D_mid12_n12_U",
+     "claim": 2.8723,
+     "checker": 2.8723,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "D_mid12_n24_U",
+     "claim": 2.88719,
+     "checker": 2.88719,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.01
+    },
+    {
+     "key": "D_true_fold_n6",
+     "claim": 8.116131,
+     "checker": 8.11613,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_true_fold_n12",
+     "claim": 8.393385,
+     "checker": 8.39338,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_true_fold_n24",
+     "claim": 8.522207,
+     "checker": 8.52221,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_alpha4_fold_n12",
+     "claim": 3.769329,
+     "checker": 3.76933,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0004
+    },
+    {
+     "key": "D_split_down_fold_n12",
+     "claim": 10.805246,
+     "checker": 10.80525,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0006
+    },
+    {
+     "key": "D_split_across_fold_n12",
+     "claim": 11.552318,
+     "checker": 11.55232,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0006
+    },
+    {
+     "key": "D_mu1_fold_n12",
+     "claim": 4.939916,
+     "checker": 4.93992,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.0005
+    },
+    {
+     "key": "D_mu16_fold_n12",
+     "claim": 19.581154,
+     "checker": 19.5812,
+     "status": "match",
+     "kind": "abs",
+     "tol": 0.001
+    },
+    {
+     "key": "D_start12_n6",
+     "claim": 6.3,
+     "checker": 6.294,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.02
+    },
+    {
+     "key": "D_start12_n12",
+     "claim": 6.414,
+     "checker": 6.408,
+     "status": "match",
+     "kind": "rel",
+     "tol": 0.02
+    }
+   ],
+   "adjud": null
+  }
+ ],
+ "e1": {
+  "verdicts": [
+   {
+    "id": "J1",
+    "verdict": "holds",
+    "reason": "The derivation checks out. Drift speed is G and D = 1 per unit t. The core is the cone z <= y with measure y^2 dy, so the core weight is the integral from 0 to 1 of y^2 e^{G(1-y)} dy, which equals the stated V_B (1/3 at G = 0). The exterior is a slab of depth 1 with 2-D radial spreading, which gives a core-face density of U/(2t) per 2*pi, so S*t -> V_B/2. On the lattice, the fitted always-on pull gives a ratio of e^{G/n} across each of the n-1 pulled links. That predicts S*t of 1.068, 1.365, 1.546, 1.646 and 1.698 at n = 6, 12, 24, 48 and 96, approaching 1.752 at first order.",
+    "evidence": "Reran gconst=4, c_a=1.5, fitted, to t ~ 9e5. Late S*t is 1.0707 (n=6), 1.3689 (n=12) and 1.5502 (n=24), all just above the lattice-equilibrium values and still falling slowly. With no pull, n=12 gives 0.1668. Tighter tolerance and a larger or finer far field changed late S*t by at most 0.4%."
+   },
+   {
+    "id": "J2",
+    "verdict": "fails",
+    "reason": "The argument from the equations holds. Freeze the rates at any candidate rest state: the chain is irreducible and equals the base 2-D walk outside a finite set, so it is recurrent. Its invariant measure is unique up to a factor and cannot be summed, so no rest state with a finite positive total exists, whatever the pull. The numerical claim fails, though. Within the SPEC there are runs that show no sign of emptying by t ~ 1e6, so 'every run finally obeys S*t -> 1/6 by t ~ 9e5' is false. Those runs are coarse grids at the top drift level, where the fitted pull gives each link a ratio of e^{p} with p = c*gamma/n = 40 at n = 6 and 20 at n = 12. Amount sits in single-cell wells: the cell next to A for across only, the surface cells for balanced. Their escape time is longer than the run.",
+    "evidence": "Fitted, across only, drift level 240, start 50, stores empty: S = 0.9978 at t = 9.6e5 (n=6) and S = 0.9984 at t = 9e5 (n=12). Also held with stores full and with start 5000 at n=12 (S = 0.999). Fitted, balanced, level 240, n=12: S = 0.996 at 9.4e5, with only 2.2% of the inside amount near the centre line. The n=6 hold is unchanged at tol=1e-5, the n=12 hold is unchanged with R2=8 and far edge 4e4, and rk4 matches the implicit stepper to 4 digits at t = 1, 10, 100. Lifetime is not monotone in n: across only at level 240 has t50 = 7180 (n=24) and 12772 (n=48); balanced at level 240 has t50 = 2189 (n=24). Level 240 as written empties (t50 = 4692 at n=12, 6653 at n=24; S*t about 0.168 at 9e5). Level 24 runs all go to about 1/6.",
+    "correction": "Suggested wording: 'No rest state with a finite total exists for any setting (recurrence argument). In every run at drift level 120 or below, and in every n >= 24 run, S*t finally approaches 1/6. On the n = 6 and n = 12 grids at drift level 240 with the fitted rule (across only and balanced), single-cell wells with ratio e^{240/n} per link hold more than 99.6% beyond t = 1e6. That is a grid artifact whose continuum lifetime is not established.'"
+   },
+   {
+    "id": "J3",
+    "verdict": "holds",
+    "reason": "I reproduced the figures exactly and extended them. Fitted: 559, 629, 652, 663 (n=36) and 670 (n=48). An a + b/n fit to n = 36 and 48 gives about 690. As written: 16.2, 150, 378 and 525 (n=48), and an a + b/n fit to n = 24 and 48 gives about 672, so both rules plausibly share a limit near 690. The one-cell ratios are right: 1 + p for the rule as written and e^{p} for the fitted rule. The n = 6 as-written value understates the limit by a factor of 40 to 43.",
+    "evidence": "New runs: fitted n=36 t50 = 663.4; as written n=48 t50 = 525.1. tol=1e-4 and R2=8 with stretch 1.04 both reproduce the n=12 fitted value of 629.0 to 629.2."
+   },
+   {
+    "id": "J4",
+    "verdict": "holds_with_correction",
+    "reason": "The limits are plausible: the fitted values 0.577 and 0.581 at n = 24 and 48 give a factor of about 4.8 over no pull at level 24, and about 2.7 to 2.9 at level 6. Two points need fixing. First, 'the grid of 6 understated it' is false for the fitted rule at level 24: the fitted n = 6 value of 2.19 overstates the limit about fourfold, because surface-cell wells form when p = 4 per link. Second, the as-written sequence at level 24 (0.198, 0.277, 0.369, 0.461) rises by 0.079, 0.092, 0.092, so it has not started to converge by n = 48. Its agreement with the fitted limit is assumed, not shown. 'Never holds' rests on the J2 argument, and at level 240 a coarse grid does hold (see J2).",
+    "evidence": "bal48.txt matches: level 24 at n=48 gives 0.4605 (as written) and 0.5809 (fitted); level 6 gives 0.3078 and 0.3286; no pull gives 0.121. I could not run n=96: it was too slow here.",
+    "correction": "Suggested wording: 'With the drift speed fixed, the fitted rule converges to a balanced delay of about 0.58 at level 24, about 4.8 times no pull, and about 2.8 times no pull at level 6. The rule as written approaches from below but is not yet converged at n = 48. At n = 6 the rule as written understates the delay, and the fitted rule overstates it at level 24 (2.19).'"
+   },
+   {
+    "id": "J5",
+    "verdict": "holds_with_correction",
+    "reason": "The numbers reproduce exactly: 0.226, 33.66, 629.2, 8711 and 99696. The loss in the plateau is about 0.01 units of amount per unit t whatever the start: 0.012 (start 50), 0.0098 (start 500), and 0.0101 falling to 0.0086 (start 5000). The mechanism is supported. At comparable times the density just outside the core is 0.041 (start 50) against 0.047 (start 5000), and the core-edge density is about 0.05 in both, despite a 100-fold difference in start. The edge of the charged zone, where the stores are near 0.5, sits at a density of about 2 to 3.5 in both cases. Correction: the time to half grows somewhat more than in proportion to the start (x13.8 and x11.4 per tenfold, not x10), because the drain rate falls slowly, as 2-D drainage does. The threshold that sets the edge is the stores' charging balance (kappa*arr against lambda) rather than the reply's own b ~ 1.",
+    "evidence": "Runs at n=12, fitted, across only, level 24, with band profiles: at t = 282 (start 50) and t = 898 (start 5000), the stores fall from 1 to 0.03 across the core, and the exterior density just outside is 0.041 and 0.047.",
+    "correction": "Change 'in proportion' to 'slightly faster than in proportion (x11 to x14 per tenfold), since the drain rate falls slowly'. Change 'the reply's own threshold' to 'the density at which the stores stop charging'."
+   },
+   {
+    "id": "J6",
+    "verdict": "holds_with_correction",
+    "reason": "The numbers match curves_n24_fitted.json at t = 5.6: share near the centre line 0.47%, 2.8%, 22.8%, 48.8%, 66.2% and 76.1%, with t50 of 0.121, 0.577, 12.1, 85.1, 232.9 and 652.0. The inside-count share of 0.456% is right, and y < 1/6 inside the cone does mean near A. 'Holding and piling up at A are the same thing' is an overclaim. The evidence is a monotone correlation within one tilt family at level 24, and a counterexample within the SPEC breaks it as a general identity: fitted, balanced, level 240, n=12 holds S = 0.996 to t = 9.4e5 with only 2.2% of the amount near the centre line (the amount sits in surface-cell wells).",
+    "correction": "Suggested wording: 'At drift level 24 (fitted, n = 24), across the tilt family, the longer the hold, the larger the share of amount within 1/6 of the centre line. The across arm holds by piling amount toward A.' Drop 'the same thing'."
+   }
+  ],
+  "other_problems": "1. The far field and the implicit stepper do not bias the long times; I tested both. Tolerance 1e-4 and 1e-5 give identical results. R2=8 with stretch 1.04, and far edges of 4e4 and 1e5, move t50 by less than 0.03% and late S*t by at most 0.4% (no pull, n=12: 0.1668 becomes 0.1674 at 9e5, a slow approach from above). rk4 and the implicit stepper agree to 4 digits at t = 1, 10, 100 in a level-240 run.\n2. The real bias is the grid, not the stepper. At fixed drift level the per-link exponent p = c*gamma/n is large on coarse grids: 4 at level 24 with n = 6, and 20 to 40 at level 240 with n = 12 and 6. The fitted rule then builds single-cell wells (the cell next to A for across only, the surface cells for balanced) whose lifetime grows like e^{p}. That produces the fitted n = 6 balanced outlier at level 24 (2.19) and the apparent holds beyond 1e6 at level 240. Lifetime at level 240 is not monotone in n (7180 at n = 24, 12772 at n = 48), so the continuum hold time at level 240 is not established. This is the user's point about piling into the cell next to A and 2*pi*y -> 0 near A; any level-240 result needs n of 48 or more and a check that the pile is resolved. At level 24 the pile is resolved: the near-axis share is 0.78, 0.76, 0.76 at n = 12, 24, 48.\n3. Even at level 24, about 78% of the inside amount on the n = 12 grid sits in the two bands next to the axis (0.35 and 0.43 of the amount). The holds in J3 and J5 therefore depend on a narrow pile near A, which bears on W-099.\n4. The as-written convergence in J3 and J4 was only extrapolated (a + b/n). Nothing was run beyond n = 48, so the shared-limit statements are plausible but not shown.\n5. As the user's instruction asks, none of this supports adopting a tilt: the across-only hold is a slow drain set by the edge density, not a bound state."
+ },
+ "e2": {
+  "verdicts": [
+   {
+    "id": "K1",
+    "verdict": "holds",
+    "reason": "Reran nothing new beyond reading r1_file/r2_file/r1_file96/r2_file96, which match every quoted number. Diff ratios: Join 1 4.1, 4.1; Join 2 3.95, 4.02, 4.03, so second order. Richardson limits: 3.75044 and 8.64287. The time stepper j3 reproduces the n=12 lit states to 8 digits, so the rest solver agrees with an independent code.",
+    "evidence": "Join 2 diffs 0.05683, 0.01439, 0.00358, 0.00089. Join 1 diffs 1.74e-4, 4.2e-5."
+   },
+   {
+    "id": "K2",
+    "verdict": "holds_with_correction",
+    "reason": "All numbers match. The proposed reason is confirmed by the direct test. Two corrections. (a) A three-point fit of the true-share values for n=12, 24, 48 (L + a h + b h^2) gives a limit of 8.6431. The 'about 8.645' comes from a two-point first-order extrapolation, which overestimates. (b) The per-band relative change in taking is (1/(6(i+1/2))) = h/(6y). At any fixed y that is O(h), so the error is first order along the whole surface, not only 'near A'. In absolute terms each band contributes the same amount, about 1/(6n^2) of the surface measure, so the O(h) shift comes from the entire surface.",
+    "evidence": "v6/E2/k2.py. With the true share and alpha_k rescaled by (1/2)/share, the least gain is 8.545051, 8.618200, 8.636726, 8.641343 (n=6..48). Diff ratios are 3.95 and 4.01, so second order returns, limit 8.6429, the same as the file share. Converse test: file share with alpha_k scaled by share/(1/2) gives 8.139897, 8.399135, 8.523616, 8.583994, which reproduces the true-share 8.116131, 8.393385, 8.522207, 8.583646 to 3e-4 at n=48. So the first-order error is almost entirely the change in taking and arrival per unit of surface density.",
+    "correction": "True share, Join 2: first order, limit about 8.643 (three-point fit), equal to the file-share limit 8.6429. The first-order error is the relative change h/(6y) in surface taking at each surface band, which is first order at every point of the surface. Rescaling alpha per surface cell by (1/2)/share restores second order (8.5451, 8.6182, 8.6367, 8.6413)."
+   },
+   {
+    "id": "K3",
+    "verdict": "holds",
+    "reason": "I tried to find a further rest state with damped Newton on the reduced band equations. I used 200 to 300 starts per case: random log-uniform amplitudes, starts confined to 3 bands anywhere, starts confined near A, starts confined near the rim, and lognormal perturbations of the middle state. Cases: Join 1 at n=12 gains 4 and 12, n=6 gain 12; Join 2 at n=12 gains 12 and 24, n=6 gain 12. Every converged root was the known middle or lit state; nothing else appeared. For Join 1, W is positive, so any nonzero state has all bands positive, and no partially silent rest states exist. I reran dyn_check (n=12, Join 1 gain 12, Join 2 gain 24). Nudges of 1.03 and 0.97 go lit and silent respectively. Lit times 2, times 0.6, and the top state all return to the same state to 8 digits. Limits: searched only at n<=12 and at the listed gains. 'Every gain above the least gain' is inferred from the branch, which was followed only up to gain about 3 times the top gain.",
+    "evidence": "v6/E2/k3.py, k3_a..f.txt (e.g. Join 1 n=12 g=12: amps 0.0100661 x48, 2.77497 x39). v6/E2/dyn1.txt, dyn2.txt."
+   },
+   {
+    "id": "K4",
+    "verdict": "holds_with_correction",
+    "reason": "The numbers match: least starts in ls_*.txt; r0 = 0.2758, 0.3954, 0.5443, 0.6960 and 0.8185 at n=96. The 1/s claim checks from the SPEC formulas. At uniform density E, across-arm arrivals at band k are (1/2) sum_{i>k} a(i,k)/omega_k, which is about E(1-y^2)/(4y). The down arm gives about E y/2, so arrivals grow like 1/y. sent_k divides by reach_k, which removes the 1/y from the reply, but r_k = kap arr/(kap arr+lam) saturates for y below about (kap/lam)E/4 = E/3. In Join 2, r_k = E/(E+9), independent of y, so it has no such growth. The middle state does converge, slowly and at about first order. U diffs have ratios 2.5, 2.6, 3.1, limit about 0.015. At fixed y the density and the store level also converge: density at y=0.0625 is 0.155, 0.127, 0.113, 0.107 (ratio about 2); r at y=0.125 is 0.224, 0.140, 0.126, 0.116. r0 rising toward 1 is not a sign of non-convergence. It is expected because the innermost band centre 1/(2n) moves toward A, where arrivals diverge. Wording overclaim: the faint state does not 'live on the bands nearest A'. Places with i<n/6 hold only 1.7% of U_core; the density is peaked toward A, about 3 times its value at y=0.5, and spread over the whole core. The saturated stores near A feed back, through the across arm, to the whole top layer of the core. The resolution condition is roughly a cell smaller than about one third of the local density near A (about 0.1 here), not 'the state's own density'.",
+    "evidence": "v6/E2/k4.py, k4_1.txt, k4_2.txt. Join 2 middle-state profiles converge at second order (r about 0.333 to 0.359, flat in y).",
+    "correction": "In Join 1 the across arm collects a whole horizontal layer onto a ring of size about y, so arrivals per unit surface go like E(1-y^2)/(4y). The stores of bands with y below about E/3 saturate at any density E. Through the across arm those bands reply to the whole top layer of the core, which supports a faint middle state whose density peaks toward A but which is spread over the core (1.7% of U_core lies within i<n/6). The middle state converges at about first order (U to about 0.015 at gain 12). r0 tending to 1 reflects the innermost band moving toward A, not a lack of convergence. Least gains and lit states are unaffected."
+   },
+   {
+    "id": "K5",
+    "verdict": "holds",
+    "reason": "My own Richardson extrapolation from n=24, 48, 96 gives Join 1 U 6.6978, Uc 2.7748, Mc 0.36995, M 0.78963, face flow 15.692, made 126.683. Join 2 gives U 23.4979, Uc 10.6308, Mc 0.37142, M 0.76917, face flow 51.4685, taking 10.0801, made 104.072. All agree with the quoted values. The budgets hold to 1e-13 at n=96 and are checked by hand (e.g. 36*2.77478 + 4*6.69696 = 126.68). The bare count is the integral of y(y-z) over the integral of y^2, which is 3/8. Grid values are 0.36713 (n=6), 0.37304 (n=12), 0.37497 (n=96). Mc is off by 1.3% (Join 1) and 1.0% (Join 2). The exterior band densities satisfy exactly the same 1D radial recurrence in both joins, so the ratios are identical on every grid (tail_len identical). K0(2)/K0(4) gives 0.4305, matching 0.430704. One precision point: the K0(2y) form holds for the depth-summed band density, and 2 = sqrt(mu_t).",
+    "evidence": "r1_file*.txt, r2_file*.txt; v6/E2/k6.py for bare-count Mc."
+   },
+   {
+    "id": "K6",
+    "verdict": "holds_with_correction",
+    "reason": "All the least gains match c_*.txt (alpha6 4 and 12: 3.775617 and 2.545065 at n=48; splits at n=24: J1 3.894140/2.817916, J2 10.830484/11.596354; mu: J1 3.364231/4.958243, J2 4.944000/19.632723 at n=24). The ordering claims hold. The outer-radius claim is too strong as worded. It was tested only at n=12. At mu_t=4 the least gain and U are unchanged to 7 digits, but M changes in the 4th digit (J1 0.7878 to 0.7879; J2 0.7685 to 0.7686). At mu_t=1, which the loss sensitivity uses, Rmax=6 is not far enough. M at the fold moves 1.4% (J1 1.4141, 1.4331, 1.4342 for Rmax 6, 9, 12), and the Join 2 least gain moves 1.7e-4 (4.93974 to 4.93992); the quoted 4-digit gains are unaffected. The reading that loss is Join 2's only bulk sink is plausible but was not tested by any run.",
+    "evidence": "v6/E2/k6.py output; c_rmax.txt.",
+    "correction": "Outer radius 6 against 9 (n=12, mu_t=4) leaves least gains and U unchanged to 7 digits and M to about 1e-4. At mu_t=1, Rmax=6 shifts M by about 1.4% and the least gains in the 5th digit, so mu_t=1 values of M need a larger outer radius."
+   }
+  ],
+  "other_problems": "1. The time-stepper cross-check (dyn_check, least_start) was run only at n<=24, and the dynamic stability tests only at n=12. Nothing checks stability for the slowly converging Join 1 middle state at fine grids. 2. In K4 the least-start sequence for Join 1 (0.160, 0.125, 0.106; diff ratio about 1.85) is also only first order and not converged; no limit should be quoted from it. 3. In dyn_check and least_start, 'silent' is a floor test (U_core/acore < 1e-6), and 'lit' uses relative tolerances of 1e-3 and 2e-3. That is adequate for the 3% nudges but is not a proof of decay or of instability; the middle state's instability is inferred from one up and one down nudge, not from an eigenvalue. 4. The mu_t=1 entries in c_mu.txt that involve M or U outside the core are affected by the outer edge at radius 6 (see K6). 5. K2's statement 'limit about 8.645' should be 8.643, and 'first order near A' should be 'first order along the whole surface' (see K2). All my files are in /private/tmp/claude-501/-Users-will-Developer-obelisk/6594689d-5c8a-40be-a9cc-7d0156db8cfa/scratchpad/v6/E2/."
+ }
+}

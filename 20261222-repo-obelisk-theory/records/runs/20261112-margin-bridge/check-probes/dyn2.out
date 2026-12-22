@@ -1,0 +1,21 @@
+D1. q 0.2, gains below 8: is there a lit state?
+   gain 7.0: no lit state
+   gain 7.5: lit 0 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 0  | 8 end cells wiped: . . . . . . 0 0 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 0
+   gain 7.75: lit 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6  | 8 end cells wiped: . . . . . . 0 1 6 6 6 7 7 7 7 7 7 7 7 7 7 6 6 6
+   gain 7.9: lit 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6  | 8 end cells wiped: . . . . . . 0 1 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+D2. q 0.2 gain 8: do the front, the 2-cell hole and the end-cell loss persist over a much longer release?
+   front: extra 30000 -> max share change 2.22e-16
+   2-cell hole: after 3000 6 7 7 7 7 7 7 7 7 7 1 1 7 7 7 7 7 7 7 7 7 7 7 6; change over further 30000 3.33e-16; distance from lit 4.08e+00
+   end cell 0: after 3000 1 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6; change over further 30000 3.33e-16; distance from lit 3.52e+00
+   interior cell 12: after 3000 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6; change over further 30000 4.44e-16; distance from lit 3.55e-15
+D3. part c thresholds with longer hold / release, and tighter tolerance
+   cell 8 hold 400 release 2000: least lasting intensity 0.2187
+   cell 8 hold 2000 release 2000: least lasting intensity 0.2179
+   cell 8 hold 400 release 8000: least lasting intensity 0.2187
+   cell 23 hold 400 release 2000: least lasting intensity 0.1450
+   cell 23 hold 2000 release 2000: least lasting intensity 0.1442
+   cell 23 hold 400 release 8000: least lasting intensity 0.1450
+   cell 10 at 400 hold 400 release 2000: largest lasting share change 2.22e-16 (undone at 1e-2; undone at 1e-4)
+   cell 10 at 400 hold 2000 release 8000: largest lasting share change 2.22e-16 (undone at 1e-2; undone at 1e-4)
+   cell 14 at 400 hold 400 release 2000: largest lasting share change 2.22e-16 (undone at 1e-2; undone at 1e-4)
+   cell 14 at 400 hold 2000 release 8000: largest lasting share change 2.22e-16 (undone at 1e-2; undone at 1e-4)

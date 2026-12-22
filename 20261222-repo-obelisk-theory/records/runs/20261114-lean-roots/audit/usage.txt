@@ -1,0 +1,107 @@
+USES Obelisk.SurfaceBook : 
+USES Obelisk.SurfaceLoop : Obelisk.SurfaceBook
+USES Obelisk.Geometry : 
+USES Obelisk.StateLaw : 
+USES Obelisk.Residual : Obelisk.Geometry
+USES Obelisk.Interior : Obelisk.Geometry Obelisk.Residual Obelisk.StateLaw
+USES Obelisk.CircleSegment : Obelisk.Geometry Obelisk.Interior
+USES Obelisk.Lipschitz : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior
+USES Obelisk.RelDeparture : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz
+USES Obelisk.Arrangement : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.RelDeparture
+USES Obelisk.DiminishingReturns : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.RelDeparture
+USES Obelisk.RelDepartureRecovery : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.RelDeparture
+USES Obelisk.Cells : Obelisk.Arrangement Obelisk.CircleSegment Obelisk.DiminishingReturns Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.RelDeparture Obelisk.RelDepartureRecovery Obelisk.Residual
+USES Obelisk.CellRules : Obelisk.Cells Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.RelDeparture Obelisk.RelDepartureRecovery Obelisk.Residual
+USES Obelisk.WeekFacts : Obelisk.CellRules Obelisk.Geometry Obelisk.Interior
+USES Obelisk.NeverRaisesInstances : Obelisk.CellRules Obelisk.Geometry Obelisk.Interior Obelisk.WeekFacts
+USES Obelisk.Wedges : Obelisk.CellRules Obelisk.Geometry Obelisk.Interior Obelisk.NeverRaisesInstances Obelisk.WeekFacts
+USES Obelisk.Attraction : Obelisk.CellRules Obelisk.Geometry Obelisk.Interior Obelisk.NeverRaisesInstances Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.Heredity : Obelisk.CellRules Obelisk.Geometry Obelisk.Interior Obelisk.NeverRaisesInstances Obelisk.WeekFacts
+USES Obelisk.MoveKinds : Obelisk.Attraction Obelisk.CellRules Obelisk.Cells Obelisk.CircleSegment Obelisk.Geometry Obelisk.Heredity Obelisk.Interior Obelisk.Lipschitz Obelisk.NeverRaisesInstances Obelisk.RelDeparture Obelisk.RelDepartureRecovery Obelisk.Residual Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.Expressionspace : Obelisk.Attraction Obelisk.CellRules Obelisk.Cells Obelisk.Geometry Obelisk.Heredity Obelisk.Interior Obelisk.MoveKinds Obelisk.NeverRaisesInstances Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.RightAngleLaw : Obelisk.Expressionspace Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds
+USES Obelisk.WedgeLorentz : Obelisk.Geometry Obelisk.Interior Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.CastGeometry : Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.RightAngleLaw
+USES Obelisk.InteriorStore : 
+USES Obelisk.MediumWalk : 
+USES Obelisk.ArrivalProfile : Obelisk.Geometry Obelisk.InteriorStore Obelisk.MediumWalk Obelisk.RightAngleLaw
+USES Obelisk.ConeSwitch : Obelisk.ArrivalProfile Obelisk.SurfaceLoop
+USES Obelisk.RoundTheAxis : Obelisk.ArrivalProfile Obelisk.ConeSwitch Obelisk.SurfaceLoop
+USES Obelisk.CheckLoopSwitch : Obelisk.SurfaceLoop
+USES Obelisk.ConeLitState : Obelisk.ArrivalProfile Obelisk.CheckLoopSwitch Obelisk.ConeSwitch Obelisk.RoundTheAxis Obelisk.SurfaceLoop
+USES Obelisk.AnyMedium : Obelisk.ArrivalProfile Obelisk.ConeLitState Obelisk.ConeSwitch Obelisk.RoundTheAxis Obelisk.SurfaceLoop
+USES Obelisk.Aperture : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz
+USES Obelisk.StoreRestRise : Obelisk.InteriorStore
+USES Obelisk.ArrivalShare : Obelisk.InteriorStore Obelisk.StoreRestRise
+USES Obelisk.DriftDiffusion : 
+USES Obelisk.DriftDiffusionConvergence : Obelisk.DriftDiffusion
+USES Obelisk.BalancedOrDriven : Obelisk.DriftDiffusion Obelisk.DriftDiffusionConvergence
+USES Obelisk.WaveOnLattice : 
+USES Obelisk.DepartureMeasures : Obelisk.Expressionspace Obelisk.Geometry Obelisk.MoveKinds
+USES Obelisk.Core : 
+USES Obelisk.SlideLaw : Obelisk.CellRules Obelisk.Cells Obelisk.Core Obelisk.Geometry Obelisk.Heredity Obelisk.Interior Obelisk.MoveKinds Obelisk.NeverRaisesInstances Obelisk.StateLaw Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.CandidateLawFacts : 
+USES Obelisk.GatedSlide : Obelisk.CandidateLawFacts Obelisk.CellRules Obelisk.Cells Obelisk.Core Obelisk.Geometry Obelisk.Heredity Obelisk.Interior Obelisk.MoveKinds Obelisk.NeverRaisesInstances Obelisk.SlideLaw Obelisk.StateLaw Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.StaleFactspace : Obelisk.Cells Obelisk.Geometry
+USES Obelisk.VersionCandidates : Obelisk.CellRules Obelisk.Cells Obelisk.Core Obelisk.Geometry Obelisk.Heredity Obelisk.Interior Obelisk.MoveKinds Obelisk.NeverRaisesInstances Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.VersionReadings2 : Obelisk.CellRules Obelisk.Cells Obelisk.Core Obelisk.Geometry Obelisk.Heredity Obelisk.Interior Obelisk.MoveKinds Obelisk.NeverRaisesInstances Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.VersionCandidates Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.CylinderModel : Obelisk.CandidateLawFacts Obelisk.Cells Obelisk.Core Obelisk.DepartureMeasures Obelisk.Expressionspace Obelisk.GatedSlide Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.VersionCandidates Obelisk.VersionReadings2
+USES Obelisk.InsideToOutside : Obelisk.Cells Obelisk.Core Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace
+USES Obelisk.ContentLink : Obelisk.Cells Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.Geometry Obelisk.InsideToOutside Obelisk.Interior Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace
+USES Obelisk.FactSaturation : Obelisk.Expressionspace Obelisk.Geometry Obelisk.InsideToOutside Obelisk.Interior
+USES Obelisk.PersuasionCoupling : Obelisk.CandidateLawFacts Obelisk.Cells Obelisk.Core Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.GatedSlide Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.VersionReadings2
+USES Obelisk.OutsideComplexity : Obelisk.CandidateLawFacts Obelisk.Cells Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.PersuasionCoupling Obelisk.StaleFactspace
+USES Obelisk.SignalNoise : Obelisk.CandidateLawFacts Obelisk.Cells Obelisk.Core Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.GatedSlide Obelisk.Geometry Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace
+USES Obelisk.InsideInfluence : Obelisk.Cells Obelisk.Core Obelisk.CylinderModel Obelisk.DepartureMeasures Obelisk.Expressionspace Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.VersionCandidates
+USES Obelisk.FixedCells : Obelisk.CandidateLawFacts Obelisk.Cells Obelisk.ContentLink Obelisk.Core Obelisk.CylinderModel Obelisk.DepartureMeasures Obelisk.DiminishingReturns Obelisk.Expressionspace Obelisk.FactSaturation Obelisk.GatedSlide Obelisk.Geometry Obelisk.InsideInfluence Obelisk.InsideToOutside Obelisk.Interior Obelisk.MoveKinds Obelisk.PersuasionCoupling Obelisk.SignalNoise Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.VersionCandidates
+USES Obelisk.ConeField : Obelisk.Cells Obelisk.ContentLink Obelisk.Core Obelisk.CylinderModel Obelisk.DepartureMeasures Obelisk.Expressionspace Obelisk.FixedCells Obelisk.Geometry Obelisk.InsideInfluence Obelisk.Interior Obelisk.MoveKinds Obelisk.SlideLaw Obelisk.StaleFactspace Obelisk.VersionCandidates
+USES Obelisk.TwoPartState : Obelisk.ConeField Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.FixedCells Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.StaleFactspace
+USES Obelisk.PixelNodes : Obelisk.ConeField Obelisk.FixedCells Obelisk.Geometry Obelisk.Interior Obelisk.TwoPartState
+USES Obelisk.PlaceLattice : Obelisk.ConeField Obelisk.DepartureMeasures Obelisk.FixedCells Obelisk.Geometry Obelisk.InsideInfluence Obelisk.Interior Obelisk.MoveKinds Obelisk.RightAngleLaw Obelisk.SlideLaw
+USES Obelisk.LatticeDynamics : Obelisk.ConeField Obelisk.DriftDiffusion Obelisk.DriftDiffusionConvergence Obelisk.FixedCells Obelisk.Geometry Obelisk.Interior Obelisk.PlaceLattice Obelisk.TwoPartState
+USES Obelisk.FieldReadings : Obelisk.ConeField Obelisk.DriftDiffusion Obelisk.Geometry Obelisk.Interior Obelisk.LatticeDynamics Obelisk.PlaceLattice Obelisk.TwoPartState
+USES Obelisk.CoupledMemory : Obelisk.InteriorStore
+USES Obelisk.RecordSharpenings : Obelisk.BalancedOrDriven Obelisk.CoupledMemory Obelisk.DriftDiffusion Obelisk.InteriorStore Obelisk.SurfaceLoop
+USES Obelisk.CheckWavesInsideCone : Obelisk.ConeField Obelisk.DriftDiffusion Obelisk.FieldReadings Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.PlaceLattice Obelisk.RecordSharpenings Obelisk.SurfaceBook Obelisk.TwoPartState Obelisk.WaveOnLattice
+USES Obelisk.LandingKernel : Obelisk.AnyMedium Obelisk.CheckWavesInsideCone Obelisk.ConeSwitch
+USES Obelisk.RectangleSplit : Obelisk.BalancedOrDriven Obelisk.ConeSwitch Obelisk.DriftDiffusion Obelisk.DriftDiffusionConvergence Obelisk.LandingKernel
+USES Obelisk.WholeSystem : Obelisk.ArrivalProfile Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.SurfaceBook
+USES Obelisk.WholeSystemRuns : Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.WholeSystem
+USES Obelisk.ConeWithStores : Obelisk.ArrivalProfile Obelisk.ConeSwitch Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.SurfaceLoop Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.StoresRoundTheAxis : Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.LandingKernel Obelisk.RoundTheAxis Obelisk.SurfaceLoop Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.ConeFolds : Obelisk.ArrivalProfile Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.StoresRoundTheAxis Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.TheWall : Obelisk.ConeFolds Obelisk.ConeSwitch Obelisk.DriftDiffusion Obelisk.LandingKernel Obelisk.RectangleSplit Obelisk.WaveOnLattice
+USES Obelisk.ArrowRate : Obelisk.ConeFolds Obelisk.ConeSwitch Obelisk.DriftDiffusion Obelisk.RectangleSplit Obelisk.TheWall
+USES Obelisk.Boundary : Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.RelDeparture
+USES Obelisk.CellAdmissibility : Obelisk.CellRules Obelisk.Cells Obelisk.Geometry Obelisk.Interior Obelisk.NeverRaisesInstances Obelisk.WeekFacts
+USES Obelisk.CheckBalancedLoops : Obelisk.BalancedOrDriven Obelisk.DriftDiffusion Obelisk.DriftDiffusionConvergence Obelisk.RecordSharpenings
+USES Obelisk.CheckRoundTrip : Obelisk.CastGeometry Obelisk.CoupledMemory Obelisk.Geometry Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.RightAngleLaw Obelisk.SurfaceLoop Obelisk.WholeSystem
+USES Obelisk.CheckStoreMemoryMedium : Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.MediumWalk Obelisk.RecordSharpenings
+USES Obelisk.ConeDynamics : Obelisk.CellRules Obelisk.CircleSegment Obelisk.Geometry Obelisk.Interior Obelisk.NeverRaisesInstances Obelisk.Wedges
+USES Obelisk.WholeSystemFlow : Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.WholeSystemExistence : Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.WholeSystem Obelisk.WholeSystemFlow Obelisk.WholeSystemRuns
+USES Obelisk.MemoryDivide : Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.WholeSystem Obelisk.WholeSystemExistence Obelisk.WholeSystemFlow Obelisk.WholeSystemRuns
+USES Obelisk.ConeFlow : Obelisk.ArrivalProfile Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.MemoryDivide Obelisk.RecordSharpenings Obelisk.RoundTheAxis Obelisk.StoresRoundTheAxis Obelisk.WholeSystem Obelisk.WholeSystemExistence Obelisk.WholeSystemFlow Obelisk.WholeSystemRuns
+USES Obelisk.ConeMirror : Obelisk.CastGeometry Obelisk.ConeFolds Obelisk.ConeSwitch Obelisk.DriftDiffusion Obelisk.Geometry Obelisk.RectangleSplit Obelisk.RightAngleLaw Obelisk.TheWall
+USES Obelisk.ConeStateSpace : Obelisk.Geometry
+USES Obelisk.Consequences : Obelisk.Geometry Obelisk.Interior Obelisk.Residual Obelisk.RightAngleLaw
+USES Obelisk.Coverage : Obelisk.StateLaw
+USES Obelisk.FieldWave : 
+USES Obelisk.FiniteSandwich : Obelisk.DiminishingReturns Obelisk.Geometry Obelisk.Interior
+USES Obelisk.FoldCondition : Obelisk.ConeFolds Obelisk.ConeSwitch Obelisk.DriftDiffusion Obelisk.LandingKernel Obelisk.RectangleSplit Obelisk.TheWall
+USES Obelisk.OutAndBack : Obelisk.CheckWavesInsideCone Obelisk.ConeSwitch Obelisk.LandingKernel Obelisk.RectangleSplit
+USES Obelisk.HiddenInformation : Obelisk.ConeFolds Obelisk.ConeSwitch Obelisk.DriftDiffusion Obelisk.LandingKernel Obelisk.OutAndBack Obelisk.RectangleSplit Obelisk.TheWall
+USES Obelisk.InteriorDynamics : Obelisk.ConeField Obelisk.CylinderModel Obelisk.Expressionspace Obelisk.FixedCells Obelisk.Geometry Obelisk.Interior Obelisk.MoveKinds Obelisk.StaleFactspace Obelisk.TwoPartState
+USES Obelisk.KeepsTime : Obelisk.ConeSwitch Obelisk.LandingKernel Obelisk.MediumWalk
+USES Obelisk.LevelMotionFacts : Obelisk.CellRules Obelisk.Cells Obelisk.CircleSegment Obelisk.ConeDynamics Obelisk.Geometry Obelisk.Interior Obelisk.Lipschitz Obelisk.NeverRaisesInstances Obelisk.RelDeparture Obelisk.RelDepartureRecovery Obelisk.Wedges Obelisk.WeekFacts
+USES Obelisk.LitPatchRests : Obelisk.ConeFolds Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.StoresRoundTheAxis Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.MarginFacts : Obelisk.CoupledMemory Obelisk.InteriorStore
+USES Obelisk.Model : Obelisk.StateLaw
+USES Obelisk.ProductReply : Obelisk.ConeSwitch Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.LandingKernel Obelisk.WholeSystem
+USES Obelisk.ReachInSweep : Obelisk.CellRules Obelisk.Cells Obelisk.Geometry Obelisk.Interior Obelisk.WeekFacts
+USES Obelisk.ReplyCount : Obelisk.AnyMedium Obelisk.ConeLitState Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.RoundTheAxis Obelisk.SurfaceLoop Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.ReplyConservation : Obelisk.AnyMedium Obelisk.ConeLitState Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.ReplyCount Obelisk.RoundTheAxis Obelisk.SurfaceLoop Obelisk.WholeSystem Obelisk.WholeSystemRuns
+USES Obelisk.ShadowKernel : 
+USES Obelisk.ShapeNearSwitch : Obelisk.CheckLoopSwitch Obelisk.ConeLitState Obelisk.ConeSwitch Obelisk.LandingKernel Obelisk.RoundTheAxis Obelisk.SurfaceLoop
+USES Obelisk.Trunk : Obelisk.AnyMedium Obelisk.ConeLitState Obelisk.ConeSwitch Obelisk.ConeWithStores Obelisk.CoupledMemory Obelisk.DriftDiffusion Obelisk.InteriorStore Obelisk.RecordSharpenings Obelisk.ReplyConservation Obelisk.ReplyCount Obelisk.RoundTheAxis Obelisk.StoresRoundTheAxis Obelisk.SurfaceLoop Obelisk.WholeSystem Obelisk.WholeSystemExistence Obelisk.WholeSystemFlow Obelisk.WholeSystemRuns
+USES Obelisk.WaveToFlow : Obelisk.DriftDiffusion Obelisk.DriftDiffusionConvergence Obelisk.FieldWave

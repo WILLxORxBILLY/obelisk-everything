@@ -1,0 +1,3680 @@
+{
+  "system": "Two separate proposed brand-identity systems, Cracker Barrel and Jaguar, not a combined space. IDs M00–M19 are global reconciliation keys; lane_id C00–C09 and J00–J09 are lane-local keys, not cell IDs.",
+  "candidate_A": {
+    "Cracker Barrel": "A durable, recognizable country-hospitality experience must remain commercially viable as it is delivered and renewed; tentative reference, not a company claim or founder-approved axiom.",
+    "Jaguar": "Distinctive Jaguar motoring identity must be recreated and delivered as a viable luxury automotive offering; tentative reference, not identical to management's particular electric strategy or founder-approved."
+  },
+  "boundary": {
+    "Cracker Barrel": "US restaurant-and-retail brand practice, including management, employees, actual and prospective guests, suppliers, investors and public interpreters insofar as they shape this brand's identity and provision. Input: labor, supplies, feedback, capital and customer demand; output: hospitality, meals, retail goods and brand signals. Local means particular restaurant, encounter or community; global means chain-wide rule or identity.",
+    "Jaguar": "Jaguar brand and its producing/consuming network within JLR: design, engineering, manufacturing, retail, existing and targeted customers, suppliers, investors and relevant public interpreters. Input: capital, skills, components, energy, demand and feedback; output: vehicles, service and identity. Local means particular production, retail or ownership setting; global means brand-wide strategy and standards."
+  },
+  "invocations": [
+    {
+      "id": "C",
+      "moments": [
+        "M00",
+        "M09"
+      ],
+      "A_fixed_assumption": true,
+      "L1": "unknown historically"
+    },
+    {
+      "id": "J",
+      "moments": [
+        "M10",
+        "M19"
+      ],
+      "A_fixed_assumption": true,
+      "L1": "unknown historically"
+    }
+  ],
+  "working_story_sha256": "c52a27cbb5d527ec36cdf23c7844fd5256dd926855aca95f06064e27c9769044",
+  "drawing": {
+    "name": "illustrative polar hard-max tent diagnostic",
+    "status": "application stipulation; not proven the viewer shadow or adopted drawing",
+    "formula": "R(h,theta)=1-h+max_i d_i max(0,1-|h-h_i|/.24) max(0,1-angular_distance(theta,theta_i)/55deg); integrate .5*(R^2-(1-h)^2) dh dtheta",
+    "quadrature": "midpoints; 120x360 compared to 240x720",
+    "vertical_bands": {
+      "lower": "[0,1/3)",
+      "middle": "[1/3,2/3)",
+      "upper": "[2/3,1]"
+    },
+    "sectors": "within 45 degrees of global 0, output 90, local 180, input 270",
+    "no_hull_bridge": true
+  },
+  "cells": [
+    {
+      "id": "CB01",
+      "meaning": "Chain-wide country-hospitality norm; norm"
+    },
+    {
+      "id": "CB02",
+      "meaning": "Renewal-for-viability strategic claim; norm"
+    },
+    {
+      "id": "CB03",
+      "meaning": "Management brand decision process; institution"
+    },
+    {
+      "id": "CB04",
+      "meaning": "Legacy logo practice, including old-timer symbol; output practice"
+    },
+    {
+      "id": "CB05",
+      "meaning": "Simplified logo proposal and deployment; output practice; absent until introduced, exits on withdrawal subject to actual deployment evidence"
+    },
+    {
+      "id": "CB06",
+      "meaning": "Restaurant food preparation and menu delivery; material practice"
+    },
+    {
+      "id": "CB07",
+      "meaning": "Restaurant interiors, porch and tangible hospitality setting; material practice"
+    },
+    {
+      "id": "CB08",
+      "meaning": "Incumbent guest heritage-expectation claims; norm, not every guest"
+    },
+    {
+      "id": "CB09",
+      "meaning": "Customer and employee feedback channel; institutional input practice"
+    },
+    {
+      "id": "CB10",
+      "meaning": "Capital and operational provisioning for changes; resource practice"
+    },
+    {
+      "id": "JG01",
+      "meaning": "Brand-wide Jaguar distinctive-motoring norm; norm"
+    },
+    {
+      "id": "JG02",
+      "meaning": "Management's all-electric luxury repositioning; strategic norm"
+    },
+    {
+      "id": "JG03",
+      "meaning": "Design governance and heritage interpretation; institution"
+    },
+    {
+      "id": "JG04",
+      "meaning": "Inherited ownership, maintenance and service; material practice"
+    },
+    {
+      "id": "JG05",
+      "meaning": "Incumbent-owner continuity expectations; norm, not all owners"
+    },
+    {
+      "id": "JG06",
+      "meaning": "New visual identity and campaign output; output practice"
+    },
+    {
+      "id": "JG07",
+      "meaning": "Type 00 concept design and demonstration; material practice, born at concept reveal"
+    },
+    {
+      "id": "JG08",
+      "meaning": "Production-vehicle engineering and UK industrial preparation; material/resource practice"
+    },
+    {
+      "id": "JG09",
+      "meaning": "Luxury retail and prospective-client recruitment; institution/practice"
+    },
+    {
+      "id": "JG10",
+      "meaning": "Investment and supplier capability allocation; resource practice"
+    },
+    {
+      "id": "JG11",
+      "meaning": "Type 01 revealed production-intent vehicle artifact; born M17; not a customer delivery"
+    },
+    {
+      "id": "JG12",
+      "meaning": "Public critic heritage interpretation as a constitutive claim, not all critics; born M14 in this selected representation"
+    }
+  ],
+  "moments": [
+    {
+      "id": "M00",
+      "lane_id": "C00",
+      "title": "Country hospitality in routine",
+      "date_or_stage": "Before 2024, baseline",
+      "prior_moment": null,
+      "story": "Dining, retail, staff and familiar symbols maintain the existing brand contract; routine is not evidence that all guests have identical views. Staff provision, familiar rooms, the retail offering and recurring customers materially maintain the country-hospitality claim without requiring every participant to agree on its meaning.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [],
+        "present_cells": [
+          "CB01",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.68,
+          "theta_degrees": 320,
+          "d": 0.11,
+          "x": 0.32939911,
+          "z": -0.27639867
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.45,
+          "theta_degrees": 55,
+          "d": 0.14,
+          "x": 0.39576774,
+          "z": 0.56521491
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.16,
+          "theta_degrees": 145,
+          "d": 0.16,
+          "x": -0.81915204,
+          "z": 0.57357644
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.23,
+          "theta_degrees": 175,
+          "d": 0.18,
+          "x": -0.94638496,
+          "z": 0.08279796
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.69,
+          "theta_degrees": 195,
+          "d": 0.18,
+          "x": -0.47330365,
+          "z": -0.12682133
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.43,
+          "theta_degrees": 245,
+          "d": 0.12,
+          "x": -0.2916066,
+          "z": -0.62535237
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.22,
+          "theta_degrees": 285,
+          "d": 0.16,
+          "x": 0.2432899,
+          "z": -0.90797028
+        }
+      ],
+      "angular_redistribution": {
+        "global": "baseline",
+        "output": "baseline",
+        "local": "baseline",
+        "input": "baseline"
+      },
+      "upper_gap_tendency": "baseline",
+      "middle_gap_tendency": "baseline",
+      "lower_gap_tendency": "baseline",
+      "band_gap_volumes": {
+        "lower": 0.07454976749635188,
+        "middle": 0.04468738168018673,
+        "upper": 0.014470358650878817
+      },
+      "sector_gap_volumes": {
+        "global": 0.01781309690036228,
+        "output": 0.022499043267130724,
+        "local": 0.05278035407460391,
+        "input": 0.04061501358532052
+      },
+      "illustrative_total_gap": 0.13370750782741744,
+      "illustrative_gap_change": null,
+      "whole_gap_expectation": "baseline",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "Different unobserved baseline positions or cell populations change the entire starting profile.",
+      "shape_and_semantic_interpretation": "Routine is represented by separate high chain promise, mid logo and lower food and rooms. The baseline has no prior comparison.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.0037101683195351837,
+          "output": 0.011636097493366452,
+          "local": 0.03436426499479255,
+          "input": 0.024839236688657697
+        },
+        "middle": {
+          "global": 0.008365973436290402,
+          "output": 0.010761791743842892,
+          "local": 0.01203435267669843,
+          "input": 0.013525263823355008
+        },
+        "upper": {
+          "global": 0.0057369551445366936,
+          "output": 0.00010115402992138194,
+          "local": 0.006381736403112927,
+          "input": 0.002250513073307814
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "baseline",
+          "output": "baseline",
+          "local": "baseline",
+          "input": "baseline"
+        },
+        "middle": {
+          "global": "baseline",
+          "output": "baseline",
+          "local": "baseline",
+          "input": "baseline"
+        },
+        "upper": {
+          "global": "baseline",
+          "output": "baseline",
+          "local": "baseline",
+          "input": "baseline"
+        }
+      }
+    },
+    {
+      "id": "M01",
+      "lane_id": "C01",
+      "title": "Management diagnoses erosion",
+      "date_or_stage": "2023–2024",
+      "prior_moment": "M00",
+      "story": "New leadership and investors confront weakened traffic and research reporting deficits in food, value and convenience. Management interprets weaker traffic and perceived deficits in food, value and convenience as a reason to reinvest in relevance; this diagnosis is not a customer census.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "CB02"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB02",
+          "CB09",
+          "CB10"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.68,
+          "theta_degrees": 320,
+          "d": 0.11,
+          "x": 0.32939911,
+          "z": -0.27639867
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.45,
+          "theta_degrees": 55,
+          "d": 0.14,
+          "x": 0.39576774,
+          "z": 0.56521491
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.16,
+          "theta_degrees": 145,
+          "d": 0.16,
+          "x": -0.81915204,
+          "z": 0.57357644
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.23,
+          "theta_degrees": 175,
+          "d": 0.18,
+          "x": -0.94638496,
+          "z": 0.08279796
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.69,
+          "theta_degrees": 195,
+          "d": 0.18,
+          "x": -0.47330365,
+          "z": -0.12682133
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.48,
+          "theta_degrees": 265,
+          "d": 0.17,
+          "x": -0.06013746,
+          "z": -0.68737434
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.25,
+          "theta_degrees": 300,
+          "d": 0.21,
+          "x": 0.48,
+          "z": -0.83138439
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "approximately unchanged",
+        "local": "down",
+        "input": "up"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.07946281297767402,
+        "middle": 0.052914876968380264,
+        "upper": 0.017847499415659336
+      },
+      "sector_gap_volumes": {
+        "global": 0.027266150134066157,
+        "output": 0.022499043267130724,
+        "local": 0.05176189007827614,
+        "input": 0.0486981058822406
+      },
+      "illustrative_total_gap": 0.1502251893617136,
+      "illustrative_gap_change": 0.01651768153429617,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If the viability claim were already represented or resources stayed nearer the cone, the rise could disappear.",
+      "shape_and_semantic_interpretation": "Management turns feedback and viability into a chain-wide renewal rule and provision allocation. Staff and guests are not themselves moving upward as individuals.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.009322068232291984,
+          "output": 0.011636097493366452,
+          "local": 0.03428729266137083,
+          "input": 0.02421735459064476
+        },
+        "middle": {
+          "global": 0.00977847924336157,
+          "output": 0.010761791743842892,
+          "local": 0.011092861013792383,
+          "input": 0.021281744967383415
+        },
+        "upper": {
+          "global": 0.008165602658412603,
+          "output": 0.00010115402992138194,
+          "local": 0.006381736403112927,
+          "input": 0.003199006324212423
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "approximately unchanged",
+          "local": "down",
+          "input": "down"
+        },
+        "middle": {
+          "global": "up",
+          "output": "approximately unchanged",
+          "local": "down",
+          "input": "up"
+        },
+        "upper": {
+          "global": "up",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "up"
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "lane_id": "C02",
+      "title": "Modernization in practice",
+      "date_or_stage": "2024–mid-2025",
+      "prior_moment": "M01",
+      "story": "Leadership changes menu and begins remodeling while trying to retain incumbent hospitality and attract guests. Menu and remodel interventions translate a chain-wide renewal program into local meals, labor and space, while guest experiences feed back into the next decision.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB06",
+          "CB07",
+          "CB10"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.68,
+          "theta_degrees": 320,
+          "d": 0.11,
+          "x": 0.32939911,
+          "z": -0.27639867
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.45,
+          "theta_degrees": 55,
+          "d": 0.14,
+          "x": 0.39576774,
+          "z": 0.56521491
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 125,
+          "d": 0.18,
+          "x": -0.57357644,
+          "z": 0.81915204
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.26,
+          "theta_degrees": 150,
+          "d": 0.25,
+          "x": -0.85736515,
+          "z": 0.495
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.69,
+          "theta_degrees": 195,
+          "d": 0.18,
+          "x": -0.47330365,
+          "z": -0.12682133
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.48,
+          "theta_degrees": 265,
+          "d": 0.17,
+          "x": -0.06013746,
+          "z": -0.68737434
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.24,
+          "x": 0.49,
+          "z": -0.8487049
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "up",
+        "local": "down",
+        "input": "up"
+      },
+      "upper_gap_tendency": "approximately unchanged",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.08936409397008252,
+        "middle": 0.05874122056082504,
+        "upper": 0.017847499415659336
+      },
+      "sector_gap_volumes": {
+        "global": 0.02858626072889877,
+        "output": 0.03688725321238333,
+        "local": 0.04855444177518064,
+        "input": 0.05192485823010415
+      },
+      "illustrative_total_gap": 0.16595281394656686,
+      "illustrative_gap_change": 0.015727624584853245,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If retained fixtures compensate for remodeling, local expansion could be smaller or reverse.",
+      "shape_and_semantic_interpretation": "Renewal instructions alter local rooms and food: the stipulated local/output mixture shifts toward output, increasing that sector while the local sector narrows. Guest experience may feed back into future decisions.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.010166183340149926,
+          "output": 0.02410598939994164,
+          "local": 0.02851828210786373,
+          "input": 0.02657363912212721
+        },
+        "middle": {
+          "global": 0.010254474730336242,
+          "output": 0.012680109782520304,
+          "local": 0.013654423264203979,
+          "input": 0.022152212783764516
+        },
+        "upper": {
+          "global": 0.008165602658412603,
+          "output": 0.00010115402992138194,
+          "local": 0.006381736403112927,
+          "input": 0.003199006324212423
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "up",
+          "local": "down",
+          "input": "up"
+        },
+        "middle": {
+          "global": "up",
+          "output": "up",
+          "local": "up",
+          "input": "up"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "lane_id": "C03",
+      "title": "Simplified mark announced",
+      "date_or_stage": "18–19 August 2025",
+      "prior_moment": "M02",
+      "story": "The fall campaign introduced a simplified logo and refreshed menu/brand identity. The company dates its release 19 August; AP describes it as released 18 August; the discrepancy is unresolved.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "CB05"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB03",
+          "CB05"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB05",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.72,
+          "theta_degrees": 15,
+          "d": 0.18,
+          "x": 0.44432588,
+          "z": 0.11905676
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.45,
+          "theta_degrees": 55,
+          "d": 0.14,
+          "x": 0.39576774,
+          "z": 0.56521491
+        },
+        {
+          "cell_id": "CB05",
+          "h": 0.48,
+          "theta_degrees": 65,
+          "d": 0.3,
+          "x": 0.34654697,
+          "z": 0.74317239
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 125,
+          "d": 0.18,
+          "x": -0.57357644,
+          "z": 0.81915204
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.26,
+          "theta_degrees": 150,
+          "d": 0.25,
+          "x": -0.85736515,
+          "z": 0.495
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.69,
+          "theta_degrees": 195,
+          "d": 0.18,
+          "x": -0.47330365,
+          "z": -0.12682133
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.48,
+          "theta_degrees": 265,
+          "d": 0.17,
+          "x": -0.06013746,
+          "z": -0.68737434
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.24,
+          "x": 0.49,
+          "z": -0.8487049
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "up",
+        "local": "approximately unchanged",
+        "input": "down"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.09024533683919755,
+        "middle": 0.0801268085867694,
+        "upper": 0.02179163630540214
+      },
+      "sector_gap_volumes": {
+        "global": 0.03536885418737708,
+        "output": 0.05701796053837785,
+        "local": 0.04855444177518064,
+        "input": 0.05122252523043354
+      },
+      "illustrative_total_gap": 0.1921637817313691,
+      "illustrative_gap_change": 0.026210967784802253,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If the mark is close to the declared A or overlaps existing output support, whole-gap rise can vanish.",
+      "shape_and_semantic_interpretation": "The simplified output mark is introduced while the older figure remains represented in other uses; this creates a new output lobe rather than a new A.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.010203921681403315,
+          "output": 0.02494949392780329,
+          "local": 0.02851828210786373,
+          "input": 0.02657363912212721
+        },
+        "middle": {
+          "global": 0.013770798130794465,
+          "output": 0.031014546981775852,
+          "local": 0.013654423264203979,
+          "input": 0.0216870402099951
+        },
+        "upper": {
+          "global": 0.011394134375179294,
+          "output": 0.0010539196287986943,
+          "local": 0.006381736403112927,
+          "input": 0.0029618458983112265
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "middle": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "down"
+        },
+        "upper": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "down"
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "lane_id": "C04",
+      "title": "Guests and public object",
+      "date_or_stage": "19–24 August 2025",
+      "prior_moment": "M03",
+      "story": "Critics read the new logo as a loss of heritage; some political voices amplify the dispute. Critics are heterogeneous, not a census of customers. Some critics defend heritage, others object to appearance; public and political amplification must not be mistaken for a representative guest sample.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB08",
+          "CB09"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB05",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.72,
+          "theta_degrees": 15,
+          "d": 0.18,
+          "x": 0.44432588,
+          "z": 0.11905676
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.45,
+          "theta_degrees": 55,
+          "d": 0.14,
+          "x": 0.39576774,
+          "z": 0.56521491
+        },
+        {
+          "cell_id": "CB05",
+          "h": 0.48,
+          "theta_degrees": 65,
+          "d": 0.3,
+          "x": 0.34654697,
+          "z": 0.74317239
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 125,
+          "d": 0.18,
+          "x": -0.57357644,
+          "z": 0.81915204
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.26,
+          "theta_degrees": 150,
+          "d": 0.25,
+          "x": -0.85736515,
+          "z": 0.495
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.8,
+          "theta_degrees": 150,
+          "d": 0.34,
+          "x": -0.46765372,
+          "z": 0.27
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.53,
+          "theta_degrees": 240,
+          "d": 0.26,
+          "x": -0.365,
+          "z": -0.63219854
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.24,
+          "x": 0.49,
+          "z": -0.8487049
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "up",
+        "local": "up",
+        "input": "up"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "down",
+      "band_gap_volumes": {
+        "lower": 0.0900807568436664,
+        "middle": 0.0883991939193079,
+        "upper": 0.03465745993246112
+      },
+      "sector_gap_volumes": {
+        "global": 0.03535420937302069,
+        "output": 0.06209357775631723,
+        "local": 0.05902789678036248,
+        "input": 0.05666172678573501
+      },
+      "illustrative_total_gap": 0.21313741069543543,
+      "illustrative_gap_change": 0.02097362896406632,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If critics are already represented by CB08 or place closer to A, upper expansion can be smaller.",
+      "shape_and_semantic_interpretation": "Guest and public heritage claims become competing constitutive interpretations, and feedback rises toward global rule-making. Loudness does not cause the stipulated d.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.010203921681403315,
+          "output": 0.02494949392780329,
+          "local": 0.028580688660606826,
+          "input": 0.026346652573852963
+        },
+        "middle": {
+          "global": 0.01375615331643808,
+          "output": 0.031657359152133746,
+          "local": 0.016068900713842628,
+          "input": 0.02691678073689344
+        },
+        "upper": {
+          "global": 0.011394134375179294,
+          "output": 0.005486724676380196,
+          "local": 0.014378307405913025,
+          "input": 0.0033982934749886015
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "up",
+          "input": "down"
+        },
+        "middle": {
+          "global": "down",
+          "output": "up",
+          "local": "up",
+          "input": "up"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "up",
+          "local": "up",
+          "input": "up"
+        }
+      }
+    },
+    {
+      "id": "M05",
+      "lane_id": "C05",
+      "title": "Assurance without initial reversal",
+      "date_or_stage": "25 August 2025",
+      "prior_moment": "M04",
+      "story": "The company acknowledges communication shortcomings and affirms familiar furnishings, experience and heritage while the controversy continues. The old figure was said to remain on menus, signs and store uses, while management initially attempted reassurance without withdrawing the new logo.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB03",
+          "CB08",
+          "CB09"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB05",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.73,
+          "theta_degrees": 340,
+          "d": 0.15,
+          "x": 0.3946709,
+          "z": -0.14364846
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.45,
+          "theta_degrees": 55,
+          "d": 0.14,
+          "x": 0.39576774,
+          "z": 0.56521491
+        },
+        {
+          "cell_id": "CB05",
+          "h": 0.48,
+          "theta_degrees": 65,
+          "d": 0.3,
+          "x": 0.34654697,
+          "z": 0.74317239
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 125,
+          "d": 0.18,
+          "x": -0.57357644,
+          "z": 0.81915204
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.26,
+          "theta_degrees": 150,
+          "d": 0.25,
+          "x": -0.85736515,
+          "z": 0.495
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.78,
+          "theta_degrees": 160,
+          "d": 0.29,
+          "x": -0.47924324,
+          "z": 0.17443027
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.53,
+          "theta_degrees": 260,
+          "d": 0.18,
+          "x": -0.11287132,
+          "z": -0.64012504
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.24,
+          "x": 0.49,
+          "z": -0.8487049
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "down",
+        "local": "down",
+        "input": "down"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "down",
+      "band_gap_volumes": {
+        "lower": 0.08982144207485715,
+        "middle": 0.07755906615091582,
+        "upper": 0.027495939470242654
+      },
+      "sector_gap_volumes": {
+        "global": 0.031641235728799844,
+        "output": 0.0589199390137697,
+        "local": 0.052865895841278376,
+        "input": 0.05144937711216771
+      },
+      "illustrative_total_gap": 0.19487644769601564,
+      "illustrative_gap_change": -0.01826096299941979,
+      "whole_gap_expectation": "down",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If assurance fails to align with practice, feedback or heritage cells could expand instead.",
+      "shape_and_semantic_interpretation": "Management tries to make material continuity legible while still retaining the proposed mark; feedback and guest-claim placements shift rather than all cells spinning.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.010203921681403315,
+          "output": 0.02494949392780329,
+          "local": 0.02847152323311079,
+          "input": 0.026196503232539758
+        },
+        "middle": {
+          "global": 0.012748297791779249,
+          "output": 0.03148501404318352,
+          "local": 0.011129118094363209,
+          "input": 0.02219663622158985
+        },
+        "upper": {
+          "global": 0.008689016255617287,
+          "output": 0.002485431042782888,
+          "local": 0.013265254513804378,
+          "input": 0.0030562376580381017
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "down",
+          "input": "down"
+        },
+        "middle": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "down"
+        },
+        "upper": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "down"
+        }
+      }
+    },
+    {
+      "id": "M06",
+      "lane_id": "C06",
+      "title": "Logo reversal",
+      "date_or_stage": "26 August 2025",
+      "prior_moment": "M05",
+      "story": "The company says the new logo is going away and the old-timer remains; President Trump had also intervened. Management announced that the new mark would go and the Old Timer remain; a specific output decision changed, not necessarily the entire plan or operative A.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [
+          "CB05"
+        ],
+        "changed_cells": [
+          "CB03",
+          "CB04",
+          "CB05",
+          "CB08"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.71,
+          "theta_degrees": 350,
+          "d": 0.12,
+          "x": 0.40377118,
+          "z": -0.07119575
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.48,
+          "theta_degrees": 60,
+          "d": 0.1,
+          "x": 0.31,
+          "z": 0.53693575
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 125,
+          "d": 0.18,
+          "x": -0.57357644,
+          "z": 0.81915204
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.26,
+          "theta_degrees": 150,
+          "d": 0.25,
+          "x": -0.85736515,
+          "z": 0.495
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.77,
+          "theta_degrees": 170,
+          "d": 0.24,
+          "x": -0.46285964,
+          "z": 0.08161464
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.53,
+          "theta_degrees": 260,
+          "d": 0.18,
+          "x": -0.11287132,
+          "z": -0.64012504
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.24,
+          "x": 0.49,
+          "z": -0.8487049
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "down",
+        "local": "down",
+        "input": "down"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "down",
+      "band_gap_volumes": {
+        "lower": 0.08731024453798489,
+        "middle": 0.052493248195884634,
+        "upper": 0.02391517808320069
+      },
+      "sector_gap_volumes": {
+        "global": 0.026610248035435567,
+        "output": 0.03467083173942059,
+        "local": 0.05101073301589741,
+        "input": 0.05142685802631664
+      },
+      "illustrative_total_gap": 0.1637186708170702,
+      "illustrative_gap_change": -0.031157776878945442,
+      "whole_gap_expectation": "down",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If a fresh local or upper protrusion outweighs the removed logo, the whole gap could rise despite local output narrowing.",
+      "shape_and_semantic_interpretation": "The company withdraws the simplified-mark practice and retains the old figure; the selected output lobe contracts while the interiors and food continue separately.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.009463077280348823,
+          "output": 0.02317914079198551,
+          "local": 0.02847152323311079,
+          "input": 0.026196503232539758
+        },
+        "middle": {
+          "global": 0.008500138357145175,
+          "output": 0.010615350882407497,
+          "local": 0.01120364182059318,
+          "input": 0.022174117135738785
+        },
+        "upper": {
+          "global": 0.008647032397941571,
+          "output": 0.0008763400650275869,
+          "local": 0.011335567962193434,
+          "input": 0.0030562376580381017
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "down",
+          "output": "down",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "middle": {
+          "global": "down",
+          "output": "down",
+          "local": "up",
+          "input": "down"
+        },
+        "upper": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M07",
+      "lane_id": "C07",
+      "title": "Reinforcement and mixed adjustment",
+      "date_or_stage": "late August 2025",
+      "prior_moment": "M06",
+      "story": "Public response and company messaging reinforce the familiar mark while broader restaurant renewal remains a distinct question. The restored mark is distinguishable from menu, interior and capital trajectories; do not infer that every aspect of modernization ceased at the reversal.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB06",
+          "CB07",
+          "CB09"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.78,
+          "theta_degrees": 330,
+          "d": 0.18,
+          "x": 0.34641016,
+          "z": -0.2
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.71,
+          "theta_degrees": 350,
+          "d": 0.12,
+          "x": 0.40377118,
+          "z": -0.07119575
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.48,
+          "theta_degrees": 60,
+          "d": 0.1,
+          "x": 0.31,
+          "z": 0.53693575
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 130,
+          "d": 0.16,
+          "x": -0.62993186,
+          "z": 0.75072355
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.25,
+          "theta_degrees": 160,
+          "d": 0.27,
+          "x": -0.95848647,
+          "z": 0.34886055
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.77,
+          "theta_degrees": 170,
+          "d": 0.24,
+          "x": -0.46285964,
+          "z": 0.08161464
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.48,
+          "theta_degrees": 255,
+          "d": 0.15,
+          "x": -0.17340876,
+          "z": -0.6471703
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.24,
+          "x": 0.49,
+          "z": -0.8487049
+        }
+      ],
+      "angular_redistribution": {
+        "global": "approximately unchanged",
+        "output": "down",
+        "local": "up",
+        "input": "down"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.09101993870607997,
+        "middle": 0.04989506935273854,
+        "upper": 0.023180161857591086
+      },
+      "sector_gap_volumes": {
+        "global": 0.026610248035435567,
+        "output": 0.028476513099170087,
+        "local": 0.060582626684306584,
+        "input": 0.04842578209749734
+      },
+      "illustrative_total_gap": 0.1640951699164096,
+      "illustrative_gap_change": 0.0003764990993394002,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If premises align rather than diverge, the local band need not widen.",
+      "shape_and_semantic_interpretation": "Restored familiar symbolism coexists with still-contested material premises; a local-band widening can offset an output-sector narrowing.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.009463077280348823,
+          "output": 0.017867328545963984,
+          "local": 0.03701261705419447,
+          "input": 0.026676915825572675
+        },
+        "middle": {
+          "global": 0.008500138357145175,
+          "output": 0.009732844488178518,
+          "local": 0.012249821297688228,
+          "input": 0.019412265209726623
+        },
+        "upper": {
+          "global": 0.008647032397941571,
+          "output": 0.0008763400650275869,
+          "local": 0.011320188332423892,
+          "input": 0.0023366010621980377
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "approximately unchanged",
+          "output": "down",
+          "local": "up",
+          "input": "up"
+        },
+        "middle": {
+          "global": "approximately unchanged",
+          "output": "down",
+          "local": "up",
+          "input": "down"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "down",
+          "input": "down"
+        }
+      }
+    },
+    {
+      "id": "M08",
+      "lane_id": "C08",
+      "title": "Continued operation",
+      "date_or_stage": "Fiscal 2026 first quarter",
+      "prior_moment": "M07",
+      "story": "The company later reported returning to its former logo and discontinuing modern test-store remodels in the first quarter of fiscal 2026. This does not imply all broader modernization ended.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB02",
+          "CB07",
+          "CB10"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.75,
+          "theta_degrees": 350,
+          "d": 0.15,
+          "x": 0.3939231,
+          "z": -0.06945927
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.71,
+          "theta_degrees": 350,
+          "d": 0.12,
+          "x": 0.40377118,
+          "z": -0.07119575
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.48,
+          "theta_degrees": 60,
+          "d": 0.1,
+          "x": 0.31,
+          "z": 0.53693575
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 130,
+          "d": 0.16,
+          "x": -0.62993186,
+          "z": 0.75072355
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.24,
+          "theta_degrees": 170,
+          "d": 0.16,
+          "x": -0.90602313,
+          "z": 0.15975632
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.77,
+          "theta_degrees": 170,
+          "d": 0.24,
+          "x": -0.46285964,
+          "z": 0.08161464
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.48,
+          "theta_degrees": 255,
+          "d": 0.15,
+          "x": -0.17340876,
+          "z": -0.6471703
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.24,
+          "theta_degrees": 285,
+          "d": 0.2,
+          "x": 0.24846628,
+          "z": -0.92728879
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "down",
+        "local": "down",
+        "input": "down"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "down",
+      "band_gap_volumes": {
+        "lower": 0.0763403091276307,
+        "middle": 0.0421536208155512,
+        "upper": 0.020049778925254856
+      },
+      "sector_gap_volumes": {
+        "global": 0.01733848674775289,
+        "output": 0.027639831583575396,
+        "local": 0.04686435749437731,
+        "input": 0.046701033042731155
+      },
+      "illustrative_total_gap": 0.13854370886843675,
+      "illustrative_gap_change": -0.025551461047972845,
+      "whole_gap_expectation": "down",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If discontinued tests left unresolved guest or capital departures elsewhere, total gap could rise despite local contraction.",
+      "shape_and_semantic_interpretation": "The 10-K records discontinuation of modern test-store remodels in fiscal Q1 2026; the selected local-premises protrusion contracts, not every store or modernization cell.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.0034781526616318053,
+          "output": 0.017603588168444685,
+          "local": 0.026692815426260223,
+          "input": 0.028565752871293988
+        },
+        "middle": {
+          "global": 0.006653831620018391,
+          "output": 0.009159903350103122,
+          "local": 0.0088513537356932,
+          "input": 0.017488532109736485
+        },
+        "upper": {
+          "global": 0.007206502466102694,
+          "output": 0.0008763400650275869,
+          "local": 0.011320188332423892,
+          "input": 0.0006467480617006826
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "up"
+        },
+        "middle": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "down"
+        },
+        "upper": {
+          "global": "down",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "down"
+        }
+      }
+    },
+    {
+      "id": "M09",
+      "lane_id": "C09",
+      "title": "Bounded aftermath",
+      "date_or_stage": "August–September 2026; business consequences remain open",
+      "prior_moment": "M08",
+      "story": "The decision episode closed but operations, food/experience priorities and viability continued. David Deno became CEO effective 10 August 2026; the cause of this transition is not inferred. The company reported 655 stores operating on 11 September 2026.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "CB03",
+          "CB08",
+          "CB10"
+        ],
+        "present_cells": [
+          "CB01",
+          "CB02",
+          "CB03",
+          "CB04",
+          "CB06",
+          "CB07",
+          "CB08",
+          "CB09",
+          "CB10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "CB01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.12,
+          "x": 0.29,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB02",
+          "h": 0.75,
+          "theta_degrees": 350,
+          "d": 0.15,
+          "x": 0.3939231,
+          "z": -0.06945927
+        },
+        {
+          "cell_id": "CB03",
+          "h": 0.68,
+          "theta_degrees": 330,
+          "d": 0.14,
+          "x": 0.39837169,
+          "z": -0.23
+        },
+        {
+          "cell_id": "CB04",
+          "h": 0.48,
+          "theta_degrees": 60,
+          "d": 0.1,
+          "x": 0.31,
+          "z": 0.53693575
+        },
+        {
+          "cell_id": "CB06",
+          "h": 0.18,
+          "theta_degrees": 130,
+          "d": 0.16,
+          "x": -0.62993186,
+          "z": 0.75072355
+        },
+        {
+          "cell_id": "CB07",
+          "h": 0.24,
+          "theta_degrees": 170,
+          "d": 0.16,
+          "x": -0.90602313,
+          "z": 0.15975632
+        },
+        {
+          "cell_id": "CB08",
+          "h": 0.72,
+          "theta_degrees": 180,
+          "d": 0.2,
+          "x": -0.48,
+          "z": 0.0
+        },
+        {
+          "cell_id": "CB09",
+          "h": 0.48,
+          "theta_degrees": 255,
+          "d": 0.15,
+          "x": -0.17340876,
+          "z": -0.6471703
+        },
+        {
+          "cell_id": "CB10",
+          "h": 0.23,
+          "theta_degrees": 290,
+          "d": 0.22,
+          "x": 0.33859994,
+          "z": -0.93029569
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "down",
+        "local": "down",
+        "input": "up"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.08108208439844408,
+        "middle": 0.046873508128956895,
+        "upper": 0.01838755829175235
+      },
+      "sector_gap_volumes": {
+        "global": 0.02178529271094868,
+        "output": 0.026947531370074995,
+        "local": 0.0463604381443086,
+        "input": 0.051249888593821076
+      },
+      "illustrative_total_gap": 0.14634315081915333,
+      "illustrative_gap_change": 0.007799441950716579,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "A different CEO, continued stress or an unmodeled consumer split could yield a different endpoint.",
+      "shape_and_semantic_interpretation": "Continued service and later managerial transition preserve material and institutional residue; staffing, performance and resources can differ from baseline.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.005546660335772181,
+          "output": 0.017603588168444685,
+          "local": 0.026692815426260223,
+          "input": 0.031239020467966998
+        },
+        "middle": {
+          "global": 0.008480948069984916,
+          "output": 0.009021356021659108,
+          "local": 0.010966644019591389,
+          "input": 0.018404560017721477
+        },
+        "upper": {
+          "global": 0.007757684305191581,
+          "output": 0.00032258717997119815,
+          "local": 0.00870097869845698,
+          "input": 0.0016063081081325926
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "up"
+        },
+        "middle": {
+          "global": "up",
+          "output": "down",
+          "local": "up",
+          "input": "up"
+        },
+        "upper": {
+          "global": "up",
+          "output": "down",
+          "local": "down",
+          "input": "up"
+        }
+      }
+    },
+    {
+      "id": "M10",
+      "lane_id": "J00",
+      "title": "Established marque and ownership",
+      "date_or_stage": "before 2021, baseline",
+      "prior_moment": null,
+      "story": "Jaguar's inherited design, car production, dealers and owners provide the existing identity and material reference. Existing owners and service practices continue to matter independently of later aspirational clients and brand-level claims.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [],
+        "present_cells": [
+          "JG01",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.69,
+          "theta_degrees": 25,
+          "d": 0.15,
+          "x": 0.41690158,
+          "z": 0.1944044
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.18,
+          "theta_degrees": 180,
+          "d": 0.17,
+          "x": -0.99,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.72,
+          "theta_degrees": 195,
+          "d": 0.19,
+          "x": -0.45398514,
+          "z": -0.12164495
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.22,
+          "theta_degrees": 285,
+          "d": 0.17,
+          "x": 0.24587809,
+          "z": -0.91762953
+        }
+      ],
+      "angular_redistribution": {
+        "global": "baseline",
+        "output": "baseline",
+        "local": "baseline",
+        "input": "baseline"
+      },
+      "upper_gap_tendency": "baseline",
+      "middle_gap_tendency": "baseline",
+      "lower_gap_tendency": "baseline",
+      "band_gap_volumes": {
+        "lower": 0.05899124583673519,
+        "middle": 0.017062368207407794,
+        "upper": 0.017304024337364436
+      },
+      "sector_gap_volumes": {
+        "global": 0.01588323634878438,
+        "output": 0.0028371929926103334,
+        "local": 0.0440574910422574,
+        "input": 0.030579717997855305
+      },
+      "illustrative_total_gap": 0.09335763838150742,
+      "illustrative_gap_change": null,
+      "whole_gap_expectation": "baseline",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "Different legacy-service and heritage placements change the starting geometry.",
+      "shape_and_semantic_interpretation": "Established cars, service and heritage claims form a baseline with differentiated owner-local and chain-wide sectors; no prior gap is asserted.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.0028542444119632458,
+          "output": 0.00048759109223234795,
+          "local": 0.029696793207300926,
+          "input": 0.02595261712523867
+        },
+        "middle": {
+          "global": 0.00535336655752952,
+          "output": 0.0012380467225018648,
+          "local": 0.006719661917982652,
+          "input": 0.0037512930093937563
+        },
+        "upper": {
+          "global": 0.007675625379291615,
+          "output": 0.0011115551778761205,
+          "local": 0.007641035916973827,
+          "input": 0.0008758078632228753
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "baseline",
+          "output": "baseline",
+          "local": "baseline",
+          "input": "baseline"
+        },
+        "middle": {
+          "global": "baseline",
+          "output": "baseline",
+          "local": "baseline",
+          "input": "baseline"
+        },
+        "upper": {
+          "global": "baseline",
+          "output": "baseline",
+          "local": "baseline",
+          "input": "baseline"
+        }
+      }
+    },
+    {
+      "id": "M11",
+      "lane_id": "J01",
+      "title": "Electric strategic turn",
+      "date_or_stage": "2021 onward",
+      "prior_moment": "M10",
+      "story": "JLR sets out a new strategic direction that will make Jaguar all-electric; managerial claim is not identical to the proposed A. Management presents the all-electric pivot as a future for the marque; this strategy is a cell rather than the apex itself.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "JG02",
+          "JG08",
+          "JG09"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG02",
+          "JG08",
+          "JG09",
+          "JG10"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG08",
+          "JG09",
+          "JG10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.69,
+          "theta_degrees": 25,
+          "d": 0.15,
+          "x": 0.41690158,
+          "z": 0.1944044
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.18,
+          "theta_degrees": 180,
+          "d": 0.17,
+          "x": -0.99,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.72,
+          "theta_degrees": 195,
+          "d": 0.19,
+          "x": -0.45398514,
+          "z": -0.12164495
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.28,
+          "theta_degrees": 300,
+          "d": 0.21,
+          "x": 0.465,
+          "z": -0.80540363
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.5,
+          "theta_degrees": 60,
+          "d": 0.16,
+          "x": 0.33,
+          "z": 0.57157677
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.25,
+          "theta_degrees": 300,
+          "d": 0.22,
+          "x": 0.485,
+          "z": -0.84004464
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "up",
+        "local": "approximately unchanged",
+        "input": "up"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.06623250176221504,
+        "middle": 0.039107219423232184,
+        "upper": 0.023792361452090217
+      },
+      "sector_gap_volumes": {
+        "global": 0.03181493371347016,
+        "output": 0.0160326975704821,
+        "local": 0.0440574910422574,
+        "input": 0.03722696031132777
+      },
+      "illustrative_total_gap": 0.12913208263753745,
+      "illustrative_gap_change": 0.03577444425603003,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If electric luxury is judged as fully compatible and absorbed by existing upper support, no large expansion follows.",
+      "shape_and_semantic_interpretation": "Electric luxury becomes a new upper strategic claim; input capital, engineering and possible client recruitment move in distinct directions.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.009240327523713315,
+          "output": 0.001376974469096711,
+          "local": 0.029696793207300926,
+          "input": 0.025918406562104084
+        },
+        "middle": {
+          "global": 0.010982097282841373,
+          "output": 0.013397689867071298,
+          "local": 0.006719661917982652,
+          "input": 0.008007770355336861
+        },
+        "upper": {
+          "global": 0.011592508906915471,
+          "output": 0.001258033234314094,
+          "local": 0.007641035916973827,
+          "input": 0.0033007833938868292
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "down"
+        },
+        "middle": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "up"
+        },
+        "upper": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "up"
+        }
+      }
+    },
+    {
+      "id": "M12",
+      "lane_id": "J02",
+      "title": "Repositioning and transition",
+      "date_or_stage": "2024, before campaign",
+      "prior_moment": "M11",
+      "story": "Management pursued a higher-end electric future and described an intentional firebreak in new-car sales; do not extend the timing to every market or infer owner exits.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG04",
+          "JG08",
+          "JG09"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG08",
+          "JG09",
+          "JG10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.69,
+          "theta_degrees": 25,
+          "d": 0.15,
+          "x": 0.41690158,
+          "z": 0.1944044
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 190,
+          "d": 0.2,
+          "x": -0.99465583,
+          "z": -0.17538466
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.72,
+          "theta_degrees": 195,
+          "d": 0.19,
+          "x": -0.45398514,
+          "z": -0.12164495
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.31,
+          "theta_degrees": 315,
+          "d": 0.27,
+          "x": 0.67882251,
+          "z": -0.67882251
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.52,
+          "theta_degrees": 45,
+          "d": 0.22,
+          "x": 0.49497475,
+          "z": 0.49497475
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.25,
+          "theta_degrees": 300,
+          "d": 0.22,
+          "x": 0.485,
+          "z": -0.84004464
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "down",
+        "local": "up",
+        "input": "up"
+      },
+      "upper_gap_tendency": "approximately unchanged",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.07871592047652429,
+        "middle": 0.05190533290959384,
+        "upper": 0.023790558654766238
+      },
+      "sector_gap_volumes": {
+        "global": 0.05011458096766883,
+        "output": 0.014043886274571095,
+        "local": 0.048647865480524584,
+        "input": 0.04160547931811985
+      },
+      "illustrative_total_gap": 0.15441181204088436,
+      "illustrative_gap_change": 0.025279729403346912,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If owner service grows or supply costs dominate, lower/input expansion may dominate; no inferred departure count.",
+      "shape_and_semantic_interpretation": "The 2024 firebreak narrows availability in the story while engineering provision and existing-owner service occupy separate cells; no mass exit is assumed.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.016310377110385972,
+          "output": 0.00043499121576848974,
+          "local": 0.03361686455683938,
+          "input": 0.028353687593530446
+        },
+        "middle": {
+          "global": 0.022211694950367393,
+          "output": 0.012352664621812493,
+          "local": 0.00738996500671138,
+          "input": 0.00995100833070258
+        },
+        "upper": {
+          "global": 0.011592508906915471,
+          "output": 0.0012562304369901128,
+          "local": 0.007641035916973827,
+          "input": 0.0033007833938868292
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "down",
+          "local": "up",
+          "input": "up"
+        },
+        "middle": {
+          "global": "up",
+          "output": "down",
+          "local": "up",
+          "input": "up"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M13",
+      "lane_id": "J03",
+      "title": "Reimagined identity",
+      "date_or_stage": "19 November 2024",
+      "prior_moment": "M12",
+      "story": "Jaguar announces a new visual identity and creative philosophy, framing it as a recovery of originality. The new identity makes a design philosophy visible ahead of customer delivery and invokes originality as continuity with heritage.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "JG06"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG03",
+          "JG06"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG08",
+          "JG09",
+          "JG10"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.77,
+          "theta_degrees": 35,
+          "d": 0.21,
+          "x": 0.3604269,
+          "z": 0.25237363
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 190,
+          "d": 0.2,
+          "x": -0.99465583,
+          "z": -0.17538466
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.72,
+          "theta_degrees": 195,
+          "d": 0.19,
+          "x": -0.45398514,
+          "z": -0.12164495
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.49,
+          "theta_degrees": 70,
+          "d": 0.31,
+          "x": 0.28045652,
+          "z": 0.77054795
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.31,
+          "theta_degrees": 315,
+          "d": 0.27,
+          "x": 0.67882251,
+          "z": -0.67882251
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.52,
+          "theta_degrees": 45,
+          "d": 0.22,
+          "x": 0.49497475,
+          "z": 0.49497475
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.25,
+          "theta_degrees": 300,
+          "d": 0.22,
+          "x": 0.485,
+          "z": -0.84004464
+        }
+      ],
+      "angular_redistribution": {
+        "global": "up",
+        "output": "up",
+        "local": "approximately unchanged",
+        "input": "approximately unchanged"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.08108262462172086,
+        "middle": 0.07146979024281308,
+        "upper": 0.028014520216408146
+      },
+      "sector_gap_volumes": {
+        "global": 0.05147262394636957,
+        "output": 0.03884096633592809,
+        "local": 0.048647865480524584,
+        "input": 0.04160547931811985
+      },
+      "illustrative_total_gap": 0.1805669350809421,
+      "illustrative_gap_change": 0.026155123040057737,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If visual output is near A or overlaps existing supports, the campaign may not widen whole gap.",
+      "shape_and_semantic_interpretation": "The design elite articulates originality publicly and a campaign output appears before customer delivery; this creates an upper-to-middle shear.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.01647238387446839,
+          "output": 0.0026396885968826495,
+          "local": 0.03361686455683938,
+          "input": 0.028353687593530446
+        },
+        "middle": {
+          "global": 0.02150635980539968,
+          "output": 0.03262245709999945,
+          "local": 0.00738996500671138,
+          "input": 0.00995100833070258
+        },
+        "upper": {
+          "global": 0.013493880266501494,
+          "output": 0.0035788206390459944,
+          "local": 0.007641035916973827,
+          "input": 0.0033007833938868292
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "middle": {
+          "global": "down",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "upper": {
+          "global": "up",
+          "output": "up",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M14",
+      "lane_id": "J04",
+      "title": "Public argument",
+      "date_or_stage": "late November 2024",
+      "prior_moment": "M13",
+      "story": "The campaign attracts criticism and defense over what Jaguar should mean; how representative either side is remains unknown. Critics and defenders contest what the marque ought to mean; neither their audience share nor system-level activation is established.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "JG12"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG05",
+          "JG12"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG08",
+          "JG09",
+          "JG10",
+          "JG12"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.77,
+          "theta_degrees": 35,
+          "d": 0.21,
+          "x": 0.3604269,
+          "z": 0.25237363
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 190,
+          "d": 0.2,
+          "x": -0.99465583,
+          "z": -0.17538466
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.77,
+          "theta_degrees": 165,
+          "d": 0.28,
+          "x": -0.49262217,
+          "z": 0.13199771
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.49,
+          "theta_degrees": 70,
+          "d": 0.31,
+          "x": 0.28045652,
+          "z": 0.77054795
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.31,
+          "theta_degrees": 315,
+          "d": 0.27,
+          "x": 0.67882251,
+          "z": -0.67882251
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.52,
+          "theta_degrees": 45,
+          "d": 0.22,
+          "x": 0.49497475,
+          "z": 0.49497475
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.25,
+          "theta_degrees": 300,
+          "d": 0.22,
+          "x": 0.485,
+          "z": -0.84004464
+        },
+        {
+          "cell_id": "JG12",
+          "h": 0.78,
+          "theta_degrees": 150,
+          "d": 0.32,
+          "x": -0.46765372,
+          "z": 0.27
+        }
+      ],
+      "angular_redistribution": {
+        "global": "approximately unchanged",
+        "output": "up",
+        "local": "up",
+        "input": "down"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "approximately unchanged",
+      "band_gap_volumes": {
+        "lower": 0.08108262462172086,
+        "middle": 0.07091060503661384,
+        "upper": 0.03991602365711742
+      },
+      "sector_gap_volumes": {
+        "global": 0.05147262394636957,
+        "output": 0.04371961125897722,
+        "local": 0.05646443760659782,
+        "input": 0.04025258050350753
+      },
+      "illustrative_total_gap": 0.19190925331545214,
+      "illustrative_gap_change": 0.01134231823451004,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If the critic claim is already represented or non-placeable under a narrower A, the lobe or entire invocation changes.",
+      "shape_and_semantic_interpretation": "An explicit rival heritage claim is born in the illustrative vocabulary, while continuing-owner expectations remain separate. Both can refer to A without an activation reading.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.01647238387446839,
+          "output": 0.0026396885968826495,
+          "local": 0.03361686455683938,
+          "input": 0.028353687593530446
+        },
+        "middle": {
+          "global": 0.02150635980539968,
+          "output": 0.033389826834115476,
+          "local": 0.006624826346104451,
+          "input": 0.009389592050994237
+        },
+        "upper": {
+          "global": 0.013493880266501494,
+          "output": 0.007690095827979096,
+          "local": 0.016222746703653985,
+          "input": 0.0025093008589828466
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "middle": {
+          "global": "approximately unchanged",
+          "output": "up",
+          "local": "down",
+          "input": "down"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "up",
+          "local": "up",
+          "input": "down"
+        }
+      }
+    },
+    {
+      "id": "M15",
+      "lane_id": "J05",
+      "title": "Type 00 design concept",
+      "date_or_stage": "2–3 December 2024",
+      "prior_moment": "M14",
+      "story": "The Type 00 concept is unveiled in Miami; the company presents it as a material preview, not a production car. The company presented Type 00 as a design concept and explicitly not a sale offer or final production specification.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "JG07"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG03",
+          "JG06",
+          "JG07"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG07",
+          "JG08",
+          "JG09",
+          "JG10",
+          "JG12"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.74,
+          "theta_degrees": 30,
+          "d": 0.18,
+          "x": 0.38105118,
+          "z": 0.22
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 190,
+          "d": 0.2,
+          "x": -0.99465583,
+          "z": -0.17538466
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.77,
+          "theta_degrees": 165,
+          "d": 0.28,
+          "x": -0.49262217,
+          "z": 0.13199771
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.48,
+          "theta_degrees": 75,
+          "d": 0.26,
+          "x": 0.20187886,
+          "z": 0.75342214
+        },
+        {
+          "cell_id": "JG07",
+          "h": 0.31,
+          "theta_degrees": 95,
+          "d": 0.23,
+          "x": -0.08018328,
+          "z": 0.91649912
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.31,
+          "theta_degrees": 315,
+          "d": 0.27,
+          "x": 0.67882251,
+          "z": -0.67882251
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.52,
+          "theta_degrees": 45,
+          "d": 0.22,
+          "x": 0.49497475,
+          "z": 0.49497475
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.25,
+          "theta_degrees": 300,
+          "d": 0.22,
+          "x": 0.485,
+          "z": -0.84004464
+        },
+        {
+          "cell_id": "JG12",
+          "h": 0.78,
+          "theta_degrees": 150,
+          "d": 0.32,
+          "x": -0.46765372,
+          "z": 0.27
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "up",
+        "local": "up",
+        "input": "approximately unchanged"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "up",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.10338028557987694,
+        "middle": 0.07203284618120095,
+        "upper": 0.03790873790803341
+      },
+      "sector_gap_volumes": {
+        "global": 0.05091377813801105,
+        "output": 0.06480960467294013,
+        "local": 0.05734590635465259,
+        "input": 0.04025258050350753
+      },
+      "illustrative_total_gap": 0.2133218696691113,
+      "illustrative_gap_change": 0.021412616353659153,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If the concept increases incompatibility or causes a rival lobe, whole gap can rise rather than fall.",
+      "shape_and_semantic_interpretation": "Type 00 concept birth puts an embodied design into the output sector; the symbolic campaign adjusts while this is still not a production vehicle.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.016470784181631566,
+          "output": 0.024473715977952143,
+          "local": 0.03408209782676279,
+          "input": 0.028353687593530446
+        },
+        "middle": {
+          "global": 0.02171537157929805,
+          "output": 0.033886820726672845,
+          "local": 0.007041061824235819,
+          "input": 0.009389592050994237
+        },
+        "upper": {
+          "global": 0.01272762237708143,
+          "output": 0.006449067968315146,
+          "local": 0.016222746703653985,
+          "input": 0.0025093008589828466
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "approximately unchanged",
+          "output": "up",
+          "local": "up",
+          "input": "approximately unchanged"
+        },
+        "middle": {
+          "global": "up",
+          "output": "up",
+          "local": "up",
+          "input": "approximately unchanged"
+        },
+        "upper": {
+          "global": "down",
+          "output": "down",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M16",
+      "lane_id": "J06",
+      "title": "Engineering and commercial wait",
+      "date_or_stage": "2025–2026",
+      "prior_moment": "M15",
+      "story": "The planned production vehicle and commercial transition remain in development; the 2024 statement's late-2025 reveal projection is not an achieved event. Engineering, supply and legacy service have different timescales; a previously projected late-2025 reveal was a plan, not an achieved event.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG04",
+          "JG08",
+          "JG10"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG07",
+          "JG08",
+          "JG09",
+          "JG10",
+          "JG12"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.74,
+          "theta_degrees": 30,
+          "d": 0.18,
+          "x": 0.38105118,
+          "z": 0.22
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 185,
+          "d": 0.19,
+          "x": -0.9961947,
+          "z": -0.08715574
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.77,
+          "theta_degrees": 165,
+          "d": 0.28,
+          "x": -0.49262217,
+          "z": 0.13199771
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.48,
+          "theta_degrees": 75,
+          "d": 0.26,
+          "x": 0.20187886,
+          "z": 0.75342214
+        },
+        {
+          "cell_id": "JG07",
+          "h": 0.31,
+          "theta_degrees": 95,
+          "d": 0.23,
+          "x": -0.08018328,
+          "z": 0.91649912
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.28,
+          "theta_degrees": 310,
+          "d": 0.24,
+          "x": 0.61707611,
+          "z": -0.73540267
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.52,
+          "theta_degrees": 45,
+          "d": 0.22,
+          "x": 0.49497475,
+          "z": 0.49497475
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.24,
+          "theta_degrees": 290,
+          "d": 0.26,
+          "x": 0.34886055,
+          "z": -0.95848647
+        },
+        {
+          "cell_id": "JG12",
+          "h": 0.78,
+          "theta_degrees": 150,
+          "d": 0.32,
+          "x": -0.46765372,
+          "z": 0.27
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "up",
+        "local": "down",
+        "input": "up"
+      },
+      "upper_gap_tendency": "approximately unchanged",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.10970520679823986,
+        "middle": 0.067677643103667,
+        "upper": 0.03790873790803341
+      },
+      "sector_gap_volumes": {
+        "global": 0.044862323236626145,
+        "output": 0.0648320125943736,
+        "local": 0.056087391655434714,
+        "input": 0.04950986032350583
+      },
+      "illustrative_total_gap": 0.21529158780994026,
+      "illustrative_gap_change": 0.001969718140828969,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If provision improves and input placements approach the cone, input bulging can instead contract.",
+      "shape_and_semantic_interpretation": "Engineering and investment proceed while legacy service persists; input-sector expansion coexists with narrower global and local sectors.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.013951911707488046,
+          "output": 0.024496123899385613,
+          "local": 0.03292345384784713,
+          "input": 0.03833371734351908
+        },
+        "middle": {
+          "global": 0.018182789152056664,
+          "output": 0.033886820726672845,
+          "local": 0.006941191103933595,
+          "input": 0.008666842121003906
+        },
+        "upper": {
+          "global": 0.01272762237708143,
+          "output": 0.006449067968315146,
+          "local": 0.016222746703653985,
+          "input": 0.0025093008589828466
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "down",
+          "output": "up",
+          "local": "down",
+          "input": "up"
+        },
+        "middle": {
+          "global": "down",
+          "output": "approximately unchanged",
+          "local": "down",
+          "input": "down"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M17",
+      "lane_id": "J07",
+      "title": "Type 01 revealed",
+      "date_or_stage": "6 October 2026 New York / 7 October UK release",
+      "prior_moment": "M16",
+      "story": "Jaguar unveiled the Type 01 electric four-door GT on 6 October in New York; JLR dated its announcement 7 October. Production, orders and first deliveries were planned for 2027, not yet completed.",
+      "population_placement_changes": {
+        "births_in_representation": [
+          "JG11"
+        ],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG06",
+          "JG07",
+          "JG08",
+          "JG11"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG07",
+          "JG08",
+          "JG09",
+          "JG10",
+          "JG11",
+          "JG12"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.74,
+          "theta_degrees": 30,
+          "d": 0.18,
+          "x": 0.38105118,
+          "z": 0.22
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 185,
+          "d": 0.19,
+          "x": -0.9961947,
+          "z": -0.08715574
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.77,
+          "theta_degrees": 165,
+          "d": 0.28,
+          "x": -0.49262217,
+          "z": 0.13199771
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.48,
+          "theta_degrees": 70,
+          "d": 0.2,
+          "x": 0.2462545,
+          "z": 0.67657869
+        },
+        {
+          "cell_id": "JG07",
+          "h": 0.31,
+          "theta_degrees": 95,
+          "d": 0.18,
+          "x": -0.0758255,
+          "z": 0.86668939
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.2,
+          "x": 0.47,
+          "z": -0.81406388
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.52,
+          "theta_degrees": 45,
+          "d": 0.22,
+          "x": 0.49497475,
+          "z": 0.49497475
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.24,
+          "theta_degrees": 290,
+          "d": 0.26,
+          "x": 0.34886055,
+          "z": -0.95848647
+        },
+        {
+          "cell_id": "JG11",
+          "h": 0.3,
+          "theta_degrees": 85,
+          "d": 0.18,
+          "x": 0.07669705,
+          "z": 0.87665133
+        },
+        {
+          "cell_id": "JG12",
+          "h": 0.78,
+          "theta_degrees": 150,
+          "d": 0.32,
+          "x": -0.46765372,
+          "z": 0.27
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "down",
+        "local": "down",
+        "input": "down"
+      },
+      "upper_gap_tendency": "down",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "down",
+      "band_gap_volumes": {
+        "lower": 0.10130440358842067,
+        "middle": 0.05643148059724809,
+        "upper": 0.03785545725769004
+      },
+      "sector_gap_volumes": {
+        "global": 0.03739570546374239,
+        "output": 0.05547613299496315,
+        "local": 0.05588269397705736,
+        "input": 0.046836809007595896
+      },
+      "illustrative_total_gap": 0.19559134144335877,
+      "illustrative_gap_change": -0.019700246366581492,
+      "whole_gap_expectation": "down",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If revealed product conflicts with older expectations, or resource strains grow, the whole gap could expand.",
+      "shape_and_semantic_interpretation": "Type 01 reveal creates a distinct production-intent vehicle cell and brings design and engineering placements closer under the illustrative A; no delivery is assumed.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.008903367717776544,
+          "output": 0.022555681907178233,
+          "local": 0.032819355044616624,
+          "input": 0.03702599891884928
+        },
+        "middle": {
+          "global": 0.015764715368884418,
+          "output": 0.02652466376981313,
+          "local": 0.006840592228786756,
+          "input": 0.007301509229763773
+        },
+        "upper": {
+          "global": 0.01272762237708143,
+          "output": 0.006395787317971778,
+          "local": 0.016222746703653985,
+          "input": 0.0025093008589828466
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "down"
+        },
+        "middle": {
+          "global": "down",
+          "output": "down",
+          "local": "down",
+          "input": "down"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "down",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    },
+    {
+      "id": "M18",
+      "lane_id": "J08",
+      "title": "Industrial and audience translation",
+      "date_or_stage": "October 2026",
+      "prior_moment": "M17",
+      "story": "JLR reported retraining, an intended UK production footprint, a £130,000 starting price and new-client aspirations; future production and client acceptance remain unproved.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [
+          "JG05",
+          "JG09",
+          "JG10"
+        ],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG07",
+          "JG08",
+          "JG09",
+          "JG10",
+          "JG11",
+          "JG12"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.74,
+          "theta_degrees": 30,
+          "d": 0.18,
+          "x": 0.38105118,
+          "z": 0.22
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 185,
+          "d": 0.19,
+          "x": -0.9961947,
+          "z": -0.08715574
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.75,
+          "theta_degrees": 175,
+          "d": 0.25,
+          "x": -0.49809735,
+          "z": 0.04357787
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.48,
+          "theta_degrees": 70,
+          "d": 0.2,
+          "x": 0.2462545,
+          "z": 0.67657869
+        },
+        {
+          "cell_id": "JG07",
+          "h": 0.31,
+          "theta_degrees": 95,
+          "d": 0.18,
+          "x": -0.0758255,
+          "z": 0.86668939
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.2,
+          "x": 0.47,
+          "z": -0.81406388
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.49,
+          "theta_degrees": 70,
+          "d": 0.26,
+          "x": 0.26335551,
+          "z": 0.72356332
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.23,
+          "theta_degrees": 280,
+          "d": 0.23,
+          "x": 0.17364818,
+          "z": -0.98480775
+        },
+        {
+          "cell_id": "JG11",
+          "h": 0.3,
+          "theta_degrees": 85,
+          "d": 0.18,
+          "x": 0.07669705,
+          "z": 0.87665133
+        },
+        {
+          "cell_id": "JG12",
+          "h": 0.78,
+          "theta_degrees": 150,
+          "d": 0.32,
+          "x": -0.46765372,
+          "z": 0.27
+        }
+      ],
+      "angular_redistribution": {
+        "global": "down",
+        "output": "up",
+        "local": "up",
+        "input": "up"
+      },
+      "upper_gap_tendency": "up",
+      "middle_gap_tendency": "down",
+      "lower_gap_tendency": "up",
+      "band_gap_volumes": {
+        "lower": 0.1024826874911387,
+        "middle": 0.05530456715053758,
+        "upper": 0.03911775908690927
+      },
+      "sector_gap_volumes": {
+        "global": 0.030458607226132774,
+        "output": 0.05961252729613985,
+        "local": 0.058336258377407336,
+        "input": 0.048497620828905595
+      },
+      "illustrative_total_gap": 0.19690501372858554,
+      "illustrative_gap_change": 0.0013136722852267746,
+      "whole_gap_expectation": "up",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If client recruitment succeeds without a new rift, the modeled output bump can contract.",
+      "shape_and_semantic_interpretation": "Potential-client recruitment and UK resource translation continue; price and skill requirements shape access without identifying d with wealth.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.008505924398796997,
+          "output": 0.022556219745864685,
+          "local": 0.032819355044616624,
+          "input": 0.038601188301860385
+        },
+        "middle": {
+          "global": 0.009225060450254348,
+          "output": 0.03057207749340622,
+          "local": 0.008161277834823871,
+          "input": 0.0073461513720531404
+        },
+        "upper": {
+          "global": 0.01272762237708143,
+          "output": 0.006484230056868937,
+          "local": 0.01735562549796684,
+          "input": 0.002550281154992067
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "down",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "up"
+        },
+        "middle": {
+          "global": "down",
+          "output": "up",
+          "local": "up",
+          "input": "up"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "up",
+          "local": "up",
+          "input": "up"
+        }
+      }
+    },
+    {
+      "id": "M19",
+      "lane_id": "J09",
+      "title": "Open commercial endpoint",
+      "date_or_stage": "As of 31 October 2026",
+      "prior_moment": "M18",
+      "story": "The strategy persisted through reveal, not a Cracker Barrel-style reversal. Production, orders, deliveries and audience acceptance remained unresolved; BBC reports that Jaguar and the campaign agency parted ways, without establishing their motive.",
+      "population_placement_changes": {
+        "births_in_representation": [],
+        "exits_in_representation": [],
+        "changed_cells": [],
+        "present_cells": [
+          "JG01",
+          "JG02",
+          "JG03",
+          "JG04",
+          "JG05",
+          "JG06",
+          "JG07",
+          "JG08",
+          "JG09",
+          "JG10",
+          "JG11",
+          "JG12"
+        ]
+      },
+      "placements_h_theta_d_x_z": [
+        {
+          "cell_id": "JG01",
+          "h": 0.83,
+          "theta_degrees": 0,
+          "d": 0.14,
+          "x": 0.31,
+          "z": 0.0
+        },
+        {
+          "cell_id": "JG02",
+          "h": 0.8,
+          "theta_degrees": 330,
+          "d": 0.21,
+          "x": 0.35507042,
+          "z": -0.205
+        },
+        {
+          "cell_id": "JG03",
+          "h": 0.74,
+          "theta_degrees": 30,
+          "d": 0.18,
+          "x": 0.38105118,
+          "z": 0.22
+        },
+        {
+          "cell_id": "JG04",
+          "h": 0.19,
+          "theta_degrees": 185,
+          "d": 0.19,
+          "x": -0.9961947,
+          "z": -0.08715574
+        },
+        {
+          "cell_id": "JG05",
+          "h": 0.75,
+          "theta_degrees": 175,
+          "d": 0.25,
+          "x": -0.49809735,
+          "z": 0.04357787
+        },
+        {
+          "cell_id": "JG06",
+          "h": 0.48,
+          "theta_degrees": 70,
+          "d": 0.2,
+          "x": 0.2462545,
+          "z": 0.67657869
+        },
+        {
+          "cell_id": "JG07",
+          "h": 0.31,
+          "theta_degrees": 95,
+          "d": 0.18,
+          "x": -0.0758255,
+          "z": 0.86668939
+        },
+        {
+          "cell_id": "JG08",
+          "h": 0.26,
+          "theta_degrees": 300,
+          "d": 0.2,
+          "x": 0.47,
+          "z": -0.81406388
+        },
+        {
+          "cell_id": "JG09",
+          "h": 0.49,
+          "theta_degrees": 70,
+          "d": 0.26,
+          "x": 0.26335551,
+          "z": 0.72356332
+        },
+        {
+          "cell_id": "JG10",
+          "h": 0.23,
+          "theta_degrees": 280,
+          "d": 0.23,
+          "x": 0.17364818,
+          "z": -0.98480775
+        },
+        {
+          "cell_id": "JG11",
+          "h": 0.3,
+          "theta_degrees": 85,
+          "d": 0.18,
+          "x": 0.07669705,
+          "z": 0.87665133
+        },
+        {
+          "cell_id": "JG12",
+          "h": 0.78,
+          "theta_degrees": 150,
+          "d": 0.32,
+          "x": -0.46765372,
+          "z": 0.27
+        }
+      ],
+      "angular_redistribution": {
+        "global": "approximately unchanged",
+        "output": "approximately unchanged",
+        "local": "approximately unchanged",
+        "input": "approximately unchanged"
+      },
+      "upper_gap_tendency": "approximately unchanged",
+      "middle_gap_tendency": "approximately unchanged",
+      "lower_gap_tendency": "approximately unchanged",
+      "band_gap_volumes": {
+        "lower": 0.1024826874911387,
+        "middle": 0.05530456715053758,
+        "upper": 0.03911775908690927
+      },
+      "sector_gap_volumes": {
+        "global": 0.030458607226132774,
+        "output": 0.05961252729613985,
+        "local": 0.058336258377407336,
+        "input": 0.048497620828905595
+      },
+      "illustrative_total_gap": 0.19690501372858554,
+      "illustrative_gap_change": 0.0,
+      "whole_gap_expectation": "same",
+      "condition": "Stipulated placements and polar tent diagnostic with hard max, common quadrature grid and fixed A; not observed historical volume.",
+      "rival_possibility": "If later orders, service, finance or delivery diverge from assumptions, either sign is possible.",
+      "shape_and_semantic_interpretation": "Open commercial endpoint: carry the M18 illustrative configuration forward without inventing a new event; same gap is a scenario assumption, not a prediction of historical stasis.",
+      "evidential_status": "Historical events sourced in REPORT; coordinate placements and resulting morphology are illustrative judgments, not measurements.",
+      "historical_whole_gap_expectation": "underdetermined: no historical coordinate measurement or selected drawing",
+      "historical_L2": null,
+      "historical_L3": null,
+      "band_sector_gap_volumes": {
+        "lower": {
+          "global": 0.008505924398796997,
+          "output": 0.022556219745864685,
+          "local": 0.032819355044616624,
+          "input": 0.038601188301860385
+        },
+        "middle": {
+          "global": 0.009225060450254348,
+          "output": 0.03057207749340622,
+          "local": 0.008161277834823871,
+          "input": 0.0073461513720531404
+        },
+        "upper": {
+          "global": 0.01272762237708143,
+          "output": 0.006484230056868937,
+          "local": 0.01735562549796684,
+          "input": 0.002550281154992067
+        }
+      },
+      "band_sector_tendencies": {
+        "lower": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "middle": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        },
+        "upper": {
+          "global": "approximately unchanged",
+          "output": "approximately unchanged",
+          "local": "approximately unchanged",
+          "input": "approximately unchanged"
+        }
+      }
+    }
+  ],
+  "unresolved": [
+    "Other worker has not accepted these proposed corrections; this is this role’s reconciliation, not bilateral agreement.",
+    "M03 18 versus 19 August press-release dating remains a source discrepancy.",
+    "M07 late August overlaps the M08 fiscal-Q1 period; the exact timing of remodel discontinuation within that window is not established.",
+    "Historical A operativity, actual placements, activation, gap and L3 are not measured.",
+    "Individual customer exits, product uptake, precise sales firebreak geography and completion of all 2027 plans remain unknown.",
+    "The polar tent diagnostic is a chosen illustrative drawing, not proven equivalent to the current viewer shadow or a selected theory rule."
+  ]
+}

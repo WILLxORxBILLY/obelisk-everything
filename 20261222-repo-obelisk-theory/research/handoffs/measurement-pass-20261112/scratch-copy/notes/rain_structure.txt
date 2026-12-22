@@ -1,0 +1,41 @@
+columns: ['Site ID', 'Condition', 'Plot number', 'Year', 'Month ', 'Day ', 'Run', 'Time', 'Precipitation', 'Run-on', 'Runoff', 'Sediment concentration', 'Sediment discharge', 'Velocity max', 'Velocity mean']
+rows: 18688 | columns per row: [(15, 18688)]
+first two data rows: ['ER2', ' N', '1', '2013', '7', '30', 'DRY', '0', '74', '0', '0'] ['ER2', ' N', '1', '2013', '7', '30', 'DRY', '6.33', '74', '0', '0']
+experiments (site, plot, date): 277 | sites: 26 | site-plots: 142
+condition values: [('N', 12313), ('B', 6375)]
+run labels (rows): [('WET', 13099), ('DRY', 3908), ('WET2', 1680), ('', 1)]
+runs per experiment: [(('DRY', 'WET'), 179), (('DRY', 'WET', 'WET2'), 74), (('WET',), 11), (('WET', 'WET2'), 8), (('DRY',), 4), (('',), 1)]
+years: [('', 1), ('2002', 5), ('2003', 23), ('2004', 28), ('2005', 29), ('2006', 29), ('2007', 28), ('2008', 19), ('2009', 27), ('2010', 24), ('2011', 16), ('2012', 12), ('2013', 36)]
+missing values by column: {'Time': 6, 'Precipitation': 1, 'Run-on': 1, 'Runoff': 1}
+values that are not numbers: [(('Run-on', 'rate2'), 320), (('Run-on', 'rate1'), 319), (('Run-on', 'rate3'), 316), (('Run-on', 'rate5'), 206), (('Run-on', 'rate4'), 188), (('Run-on', 'rate6'), 27)]
+runs by kind and water source: {('DRY', 'rain only'): 257, ('WET', 'rain only'): 217, ('WET', 'run-on used'): 55, ('WET2', 'run-on used'): 10, ('WET2', 'rain only'): 72, ('', 'rain only'): 1}
+  DRY: readings per run median 15 (min 2, max 71); last reading time median 46.33 min; first reading time median 0.0 min
+  WET: readings per run median 45 (min 21, max 101); last reading time median 62.25 min; first reading time median 0.0 min
+  WET2: readings per run median 16 (min 5, max 89); last reading time median 21.33 min; first reading time median 0.0 min
+  : readings per run median 0 (min 0, max 0); last reading time median None min; first reading time median None min
+minutes between consecutive readings: median 1.00, quarter 0.90, three quarters 2.00, nine tenths 3.66; share of gaps over 3 minutes 0.11
+precipitation rates recorded (rounded mm/h: rows): [(0, 4749), (25, 336), (26, 31), (51, 574), (52, 62), (57, 25), (60, 446), (61, 1202), (62, 540), (64, 1256), (65, 1227), (70, 71), (74, 442), (76, 259), (80, 21), (89, 16), (94, 125), (95, 64), (97, 264), (100, 85), (102, 800), (104, 254), (107, 225), (114, 14), (115, 121), (118, 60), (119, 127), (120, 125), (122, 9), (123, 105), (126, 268), (127, 313), (129, 431), (131, 456), (147, 14), (149, 215), (152, 432), (153, 460), (155, 60), (157, 49), (158, 60), (160, 427), (167, 126), (170, 50), (172, 49), (173, 109), (174, 62), (175, 337), (176, 154), (178, 339), (180, 248), (181, 393)]
+runs with a repeated time value: 6 of 612
+dry runs: (first rate, number of steps): [((61, 1), 56), ((64, 1), 48), ((65, 1), 47), ((74, 1), 35), ((60, 1), 31), ((62, 1), 25), ((65, 2), 3), ((57, 1), 2), ((64, 2), 2), ((74, 2), 1), ((60, 2), 1), ((61, 2), 1), ((62, 2), 1), ((65, 3), 1)]
+dry runs: minutes of rain (rounded): [(40, 92), (35, 37), (25, 26), (0, 20), (45, 20), (30, 13), (42, 11), (43, 7), (44, 5), (36, 3)]
+dry runs: readings in the last 5 minutes of rain (4 = four or more): [(1, 100), (2, 131), (3, 17), (4, 9)] | in the 5 minutes before that: [(0, 44), (1, 176), (2, 28), (3, 5), (4, 4)]
+rain-only wet runs: number of steps: [(3, 5), (4, 33), (5, 136), (6, 39), (7, 2), (8, 1), (10, 1)] | {'always upward': 200, 'not always upward': 17} | highest rate (nearest 10): [(100, 1), (150, 2), (160, 35), (170, 27), (180, 152)]
+dry and wet first rates: {'wet first rate within 10% of dry rate': 186, 'differs by more than 10%': 16}
+commonest wet-run rate sequences (rounded to 5):
+    45 (65, 100, 130, 160, 180)
+    25 (65, 75, 100, 125, 150, 180)
+    24 (60, 105, 125, 155, 180)
+    22 (65, 100, 125, 150, 180)
+    13 (75, 95, 120, 160)
+    13 (60, 105, 130, 150, 175)
+    8 (60, 95, 120, 150, 175)
+    8 (60, 95, 115, 155, 175)
+    7 (70, 95, 120, 150, 175)
+    6 (60, 95, 120, 165)
+    4 (95, 115, 165)
+    4 (60, 95, 115, 165)
+wet-run step lengths, minutes: median 8.5, quarter 6.0, three quarters 12.0; share under 5 minutes 0.08
+dry runs, minutes between readings with runoff recorded: median 2.0, quarter 1.0, three quarters 5.0
+wet runs, the same: median 1.0, quarter 1.0, three quarters 2.0
+dry runs with at least two readings in the last window AND two in the window before: {'5 min': '32 of 257', '7.5 min': '139 of 257', '10 min': '180 of 257'}
+dry runs, readings in the first 15 minutes: median 6, quarter 5, three quarters 9

@@ -1,0 +1,13 @@
+product-form weightings: continuum Nystrom (panels 50, 100, 200)
+uniform    lam1=0.10132126 lam2/lam1 = 0.2500096, 0.2500024, 0.2500006   lam3/lam1=0.1111118
+area       lam1=0.05275306 lam2/lam1 = 0.2315055, 0.2314970, 0.2314949   lam3/lam1=0.1001814
+atten      lam1=0.01323668 lam2/lam1 = 0.4670949, 0.4670802, 0.4670765   lam3/lam1=0.2545872
+ringplace  lam1=0.08091836 lam2/lam1 = 0.2160154, 0.2160090, 0.2160074   lam3/lam1=0.0935335
+uniform exact: lam1=1/pi^2=0.10132118 ratio=0.25
+
+footprint: piecewise-constant Galerkin on the continuum kernel
+n=  200 lam1=0.6014525 lam2/lam1=0.6059904 lam3/lam1=0.4380996
+n=  400 lam1=0.6014624 lam2/lam1=0.6060198 lam3/lam1=0.4381557
+n=  800 lam1=0.6014649 lam2/lam1=0.6060272 lam3/lam1=0.4381698
+n= 1600 lam1=0.6014656 lam2/lam1=0.6060290 lam3/lam1=0.4381733
+Richardson (assume O(1/n)): 0.606031 ; (assume O(1/n^2)): 0.606030

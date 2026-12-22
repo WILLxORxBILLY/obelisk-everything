@@ -1,0 +1,123 @@
+cd package && PYTHONPATH="/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/src" ../package/.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+....................F..........................................................sFF.sFF..............F..F...................................................................F...............................................F...............F..F.F..................
+======================================================================
+FAIL: test_fixture_file_writes_a_reading (test_cli.WindowCommandTests.test_fixture_file_writes_a_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_cli.py", line 58, in test_fixture_file_writes_a_reading
+    self.assertGreater(result["v"], 0)
+AssertionError: 0.0 not greater than 0
+
+======================================================================
+FAIL: test_asymptotic_speed_law_never_lands (test_flow_world.FlowWorldTests.test_asymptotic_speed_law_never_lands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 79, in test_asymptotic_speed_law_never_lands
+    self.check_world(world)
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 52, in check_world
+    self.assertGreater(mine["l3"], 0.0)
+AssertionError: 0.0 not greater than 0.0
+
+======================================================================
+FAIL: test_every_drawing_can_drive (test_flow_world.FlowWorldTests.test_every_drawing_can_drive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 75, in test_every_drawing_can_drive
+    self.check_world(apart(drawing=d))
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 52, in check_world
+    self.assertGreater(mine["l3"], 0.0)
+AssertionError: 0.0 not greater than 0.0
+
+======================================================================
+FAIL: test_read_drawings_window_reports_all_three_tent_first (test_flow_world.FlowWorldTests.test_read_drawings_window_reports_all_three_tent_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 98, in test_read_drawings_window_reports_all_three_tent_first
+    self.assertGreater(out["rules"][d]["state_law"]["signed_unit_fraction"]["l3"], 0.0)
+AssertionError: 0.0 not greater than 0.0
+
+======================================================================
+FAIL: test_tent_driven_world_reads_end_to_end (test_flow_world.FlowWorldTests.test_tent_driven_world_reads_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 63, in test_tent_driven_world_reads_end_to_end
+    self.check_world(world)
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_flow_world.py", line 52, in check_world
+    self.assertGreater(mine["l3"], 0.0)
+AssertionError: 0.0 not greater than 0.0
+
+======================================================================
+FAIL: test_console_example_writes_a_synthetic_reading (test_installed.InstalledWindowTests.test_console_example_writes_a_synthetic_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_installed.py", line 116, in test_console_example_writes_a_synthetic_reading
+    self.assertGreater(payload["v"], 0)
+AssertionError: 0.0 not greater than 0
+
+======================================================================
+FAIL: test_python_interface_calculates_a_supplied_window (test_installed.InstalledWindowTests.test_python_interface_calculates_a_supplied_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_installed.py", line 159, in test_python_interface_calculates_a_supplied_window
+    self.assertGreater(result["v"], 0)
+AssertionError: 0.0 not greater than 0
+
+======================================================================
+FAIL: test_f6_state_law_outcome (test_rival_scoring.F3BandTests.test_f6_state_law_outcome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_rival_scoring.py", line 75, in test_f6_state_law_outcome
+    self.assertEqual(SC.f6_check(gaps)["fail"], [])
+AssertionError: Lists differ: [{'drawing': 'tent', 'window': 0, 'status'[481 chars]0.0}] != []
+
+First list contains 8 additional elements.
+First extra element 0:
+{'drawing': 'tent', 'window': 0, 'status': 'reading', 'v': 0.0}
+
++ []
+- [{'drawing': 'tent', 'status': 'reading', 'v': 0.0, 'window': 0},
+-  {'drawing': 'tent', 'status': 'reading', 'v': 0.0, 'window': 2},
+-  {'drawing': 'tent', 'status': 'reading', 'v': 0.0, 'window': 3},
+-  {'drawing': 'tent', 'status': 'reading', 'v': 0.0, 'window': 4},
+-  {'drawing': 'sector', 'status': 'reading', 'v': 0.0, 'window': 0},
+-  {'drawing': 'sector', 'status': 'reading', 'v': 0.0, 'window': 1},
+-  {'drawing': 'sector', 'status': 'reading', 'v': 0.0, 'window': 3},
+-  {'drawing': 'sector', 'status': 'reading', 'v': 0.0, 'window': 4}]
+
+======================================================================
+FAIL: test_documented_synthetic_fixture_is_a_positive_reading (test_window.WindowAssessmentTests.test_documented_synthetic_fixture_is_a_positive_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_window.py", line 95, in test_documented_synthetic_fixture_is_a_positive_reading
+    self.assertTrue(math.isclose(result["l3"], l3))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_reading_quantities_stay_distinct (test_window.WindowAssessmentTests.test_reading_quantities_stay_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_window.py", line 109, in test_reading_quantities_stay_distinct
+    self.assertGreater(result["l3"], 0)
+AssertionError: 0.0 not greater than 0
+
+======================================================================
+FAIL: test_scale_changes_l3_and_stays_inside_bounds (test_window.WindowAssessmentTests.test_scale_changes_l3_and_stays_inside_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_window.py", line 269, in test_scale_changes_l3_and_stays_inside_bounds
+    self.assertGreater(narrow["l3"], wide["l3"])
+AssertionError: 0.0 not greater than 0.0
+
+======================================================================
+FAIL: test_supplied_zero_gap_is_evidence (test_window.WindowAssessmentTests.test_supplied_zero_gap_is_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-will-Developer-obelisk/b7231f99-3b1b-42bc-9c17-de59801065a9/scratchpad/venvdemo/new/package/tests/test_window.py", line 130, in test_supplied_zero_gap_is_evidence
+    self.assertLess(result["l3"], 0)
+AssertionError: 0.0 not less than 0
+
+----------------------------------------------------------------------
+Ran 259 tests in 65.698s
+
+FAILED (failures=12, skipped=2)
+make: *** [test-package] Error 1

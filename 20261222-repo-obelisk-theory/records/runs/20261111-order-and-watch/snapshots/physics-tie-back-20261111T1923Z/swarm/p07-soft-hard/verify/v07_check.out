@@ -1,0 +1,77 @@
+=== V1. M0 total absorbed work (RK4, augmented state) ===
+kappa=0.5 rho0=0.0 I=1.3: absorbed=2.00000000 (1-rho0)/kappa=2.00000000
+kappa=2.0 rho0=0.5 I=1.3: absorbed=0.25000000 (1-rho0)/kappa=0.25000000
+kappa=1.0 rho0=0.2 I=50.0: absorbed=0.80000000 (1-rho0)/kappa=0.80000000
+
+=== V2. M1 rest state and W* ===
+I=1.0 lam=0.2: rho(200)=0.83333333 rho*=0.83333333 W*=0.166667 lam rho*=0.166667
+I=0.2 lam=0.2: rho(200)=0.50000000 rho*=0.50000000 W*=0.100000 lam rho*=0.100000
+I=3.0 lam=1.0: rho(200)=0.75000000 rho*=0.75000000 W*=0.750000 lam rho*=0.750000
+
+=== V3. P07-4 caveat: under M1 a patch above rho* moves down ===
+rho=0.5: drho/dt=+0.4500 (rho*=0.9091)
+rho=0.95: drho/dt=-0.0450 (rho*=0.9091)
+rho=0.99: drho/dt=-0.0890 (rho*=0.9091)
+
+=== V4. K1 closed-form time and inflection; K1 with lam=0 rest state ===
+eps=0.1: RK4 t50=2.2590 formula=2.2590 inflection (1-eps)/2=0.45
+eps=0.01: RK4 t50=4.5792 formula=4.5792 inflection (1-eps)/2=0.495
+eps=0.0001: RK4 t50=9.2096 formula=9.2096 inflection (1-eps)/2=0.49995
+I=1.0 lam=0.5: positive root 0.509622
+I=0.3 lam=0.5: positive root 0.014469
+I=1.0 lam=2.0: positive root 0.009806
+I=1.0 lam=0.0: positive root 1.000000
+
+=== V5. H2 fold points from 2r^3 - r^2 + eps = 0, and Maxwell stall flux ===
+cubic roots in (0,1): [0.113781 0.478128] -> fold fluxes [np.float64(5.5953), np.float64(3.8397)]
+bistability requires eps < 1/27 = 0.03704
+equal-area stall flux I_stall = 4.1284; integral at I=4.0: -0.00560, at 4.5: +0.01897
+
+=== V6. Fisher (K1, eps=0) front speed by the mass method, implicit diffusion ===
+D=1.0 I=1.0 lam=0.0: speed 1.9916, 2 sqrt(D(kI-lam)) 2.0000
+D=0.25 I=1.0 lam=0.0: speed 1.0030, 2 sqrt(D(kI-lam)) 1.0000
+D=1.0 I=0.25 lam=0.0: speed 0.9717, 2 sqrt(D(kI-lam)) 1.0000
+D=1.0 I=1.0 lam=0.5: speed 1.3967, 2 sqrt(D(kI-lam)) 1.4142
+
+=== V7. H2 front: speed sign around the stall flux ===
+I=3.9: rest states [0.0447 0.411  0.5443]; front speed (mass method) -0.3249
+I=4.0: rest states [0.0463 0.3693 0.5843]; front speed (mass method) -0.1524
+I=4.1: rest states [0.048  0.3404 0.6116]; front speed (mass method) -0.0302
+I=4.5: rest states [0.0557 0.2641 0.6802]; front speed (mass method) +0.3105
+I=5.0: rest states [0.0683 0.2    0.7317]; front speed (mass method) +0.6304
+I=5.5: rest states [0.0932 0.14   0.7669]; front speed (mass method) +0.9592
+
+=== V8. gap test with the implicit solver ===
+F: rho just left of cut 1.000, right of cut 0.000e+00, at x=150 0.000e+00
+M1: rho just left of cut 1.000, right of cut 1.000e+00, at x=150 1.000e+00
+
+=== V9. seeded K1 arrival far away equals isolated lag ===
+eps=0.01: isolated lag formula 4.579, RK4 4.579, front reach c*lag 9.2
+eps=0.0001: isolated lag formula 9.210, RK4 9.210, front reach c*lag 18.4
+
+=== V10. two-cast walk: exact counting and Monte Carlo (a=0.1) ===
+n=4: exact cast 0.7290 MC 0.7288; middle half exact 0.2710 MC 0.2712; sum 1.000000; centre 1/share/sqrt(n) 5.495 (limit 3.760)
+n=16: exact cast 0.2059 MC 0.2059; middle half exact 0.5217 MC 0.5210; sum 1.000000; centre 1/share/sqrt(n) 4.098 (limit 3.760)
+n=64: exact cast 0.0013 MC 0.0013; middle half exact 0.8378 MC 0.8379; sum 1.000000; centre 1/share/sqrt(n) 3.830 (limit 3.760)
+
+=== V11. confound is exactly K1: (1-r)(I0+beta r) = beta (1-r)(I0/beta + r) ===
+max diff of rho(t) on [0,20]: 0.0
+K1 inflection (1-eps)/2 with eps=I0/beta: 0.495
+
+=== V12. constant-return demand, RK4 ===
+0.1->0.9: t 2.794449 formula 2.794449
+0.5->0.95: t 3.705170 formula 3.705170
+
+=== V13. K2 priming, RK4 ===
+after pulse: rho=0.04567 q=0.28646; unprimed t50 1.2947; control 1.2730
+gap 0: t50 0.9947
+gap 5: t50 1.1652
+gap 20: t50 1.2675
+
+=== V14. geometry: area per unit height, pseudo-front speed, mirror ===
+h=0.0: area/height 8.8858 vs 2 pi sqrt2 (1-h) 8.8858
+h=0.5: area/height 4.4429 vs 2 pi sqrt2 (1-h) 4.4429
+h=0.9: area/height 0.8886 vs 2 pi sqrt2 (1-h) 0.8886
+pseudo-front speed kappa c0/(sqrt2 ln2) = 1.0201
+reflect [ 0 -1] -> [ 1.00000000e+00 -2.22044605e-16]
+reflect [-1  0] -> [-2.22044605e-16  1.00000000e+00]

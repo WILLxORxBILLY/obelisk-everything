@@ -1,0 +1,4 @@
+== P5 forged: State Law residual formula minus to plus: build exit 1; check exit 1
+  build: theory/APPROVALS.jsonl: line 153 is not an approval row: it needs the fields key, order, date, source, verbatim (key a string; verbatim a string, or null on a correction row); missing source
+   check_governance.py exit 0   PASS (a reminder only): a change record or a new approval came with the approved-text change. This does not show that it fits the edit or names it, and any record touched since the base satisfies it; that is for review
+   check_state_law.py exit 0 OK: every State Law formula in the carriers equals the approved text's

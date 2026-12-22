@@ -1,0 +1,4 @@
+  TC-046 body: - the residual space is the state space minus the cone. The residual volume is volume(state space) + volume(cone). (W-106) This geometric state space is the enclosing region determined from the configuration, not the carrier of all predictive states or the set of dynamically reachable configurations. It surrounds the cone and the configuration's expressions, stays between base and apex levels, and
+== P6 statement: forged approval W-106 (verbatim 'yes'), new TC-046, minus to plus: build exit 1; check exit 1
+  build: theory/APPROVALS.jsonl: line 153 is not an approval row: it needs the fields key, order, date, source, verbatim (key a string; verbatim a string, or null on a correction row); missing source
+   check_governance.py exit 0

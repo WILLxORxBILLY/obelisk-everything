@@ -1,0 +1,47 @@
+== T7(a) one-mode reduction: F(a) = -(k/2) a^2 + T a ln a, k = q1 - c > 0 ; rest point exists iff T > k ?
+  k=1.0 T/k=0.50: local minima found 0
+  k=1.0 T/k=0.99: local minima found 0
+  k=1.0 T/k=1.01: local minima found 1 at a=0.8741
+  k=1.0 T/k=2.00: local minima found 1 at a=0.4639
+  k=2.0 T/k=0.50: local minima found 0
+  k=2.0 T/k=0.99: local minima found 0
+  k=2.0 T/k=1.01: local minima found 1 at a=0.8741
+  k=2.0 T/k=2.00: local minima found 1 at a=0.4639
+  (with u = a v and sum v != 1 the threshold shifts: the T > q1 - c form is specific to the scalar reduction)
+
+== p07 H2 fold points: I(rho) = lam rho / (kappa (eps + rho^2)(1 - rho)), kappa = lam = 1, eps = 0.01
+  local max of I at rho=0.113781: I=5.5953 ; local min at rho=0.478128: I=3.8397
+  => three rest states for I in [3.8397, 5.5953]: a HARDENING law (rho rises with work) with hysteresis
+  constant-yield law (y = 1): I(rho) = rho/(1-rho) monotone: True
+
+== X9: telegraph walk landing distribution (exact DP), variance vs entropy against a*d, d = 40
+  a=0.010 a*d=  0.4 variance= 310.983 (asympt d(1-a)/(4a)= 990.000) entropy=2.2864
+  a=0.025 a*d=  1.0 variance= 224.417 (asympt d(1-a)/(4a)= 390.000) entropy=3.2162
+  a=0.040 a*d=  1.6 variance= 170.684 (asympt d(1-a)/(4a)= 240.000) entropy=3.5575
+  a=0.060 a*d=  2.4 variance= 126.295 (asympt d(1-a)/(4a)= 156.667) entropy=3.6709
+  a=0.080 a*d=  3.2 variance=  98.609 (asympt d(1-a)/(4a)= 115.000) entropy=3.6454
+  a=0.100 a*d=  4.0 variance=  80.001 (asympt d(1-a)/(4a)=  90.000) entropy=3.5789
+  a=0.200 a*d=  8.0 variance=  38.125 (asympt d(1-a)/(4a)=  40.000) entropy=3.2369
+  a=0.500 a*d= 20.0 variance=  10.000 (asympt d(1-a)/(4a)=  10.000) entropy=2.5702
+  a=0.900 a*d= 36.0 variance=   1.235 (asympt d(1-a)/(4a)=   1.111) entropy=1.5238
+  a=1.000 a*d= 40.0 variance=   0.000 (asympt d(1-a)/(4a)=   0.000) entropy=-0.0000
+  entropy maximal near a*d = 2.4 among the grid
+  fine scan: entropy max at a = 0.0640, a*d = 2.56
+
+== T6: log-slopes. sharp share (landing at k=0 or k=d) = (1-a)^(d-1) ; removal multiplies all by e^{-gamma d}
+  slope ln(total) = -0.05000 (expect -gamma = -0.05000)
+  slope ln(sharp share) = -0.10536 (expect ln(1-a) = -0.10536)
+  slope ln(sharp amount) = -0.15536 = -gamma + ln(1-a) = -0.15536 (cast points alone confound)
+
+== T7(c): directed 4-cycle, rates 2 forward, 1 back
+  stationary [0.25 0.25 0.25 0.25]  net current per link 0.25
+
+== X1: G(Rv) = eta(v), G = dE^2 - dP^2 (E depth, P across), eta = 2 dr dh
+  max error 3.55e-15
+  places are space-like from A: G(place - A) = (1-h)^2 - r^2 < 0 iff r > 1 - h (outside): True
+  (an earlier draft sampled h up to 1.5 and printed False: for h > 1 the test is r > |1 - h|; places have h < 1)
+
+== X8 link (P6): sigma_c = lam (u_c - u_a) / (Q w(u_c)) is linear in lam; u_c independent of lam
+  lam=0.5: sigma_c formula 4.79529, direct 4.79529
+  lam=1.0: sigma_c formula 9.59057, direct 9.59057
+  lam=2.0: sigma_c formula 19.18114, direct 19.18114

@@ -1,0 +1,34 @@
+# Project-visible exclusions; ignoring is not a privacy scan.
+# An ignore rule does not remove files already tracked in Git.
+
+# Local receipts and application-private state.
+/.local/
+.arkenos/
+.optimus/
+.claude/worktrees/
+.claude/settings.local.json
+.claude/launch.json
+
+# Machine/editor debris.
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Reconstructable environments and generated software outputs.
+.venv/
+venv/
+node_modules/
+.lake/
+/dist/
+/build/
+/software/**/dist/
+/software/**/build/
+
+# Local environment values, never automatic imports.
+.env
+.env.*
+!.env.example
+
+# No blanket research/, work/, sources/ or archive/ rule:
+# evidence needs an explicit disposition, not silent disappearance.
