@@ -37,6 +37,10 @@ It indexes v7 proofs and gives a loop (036-039): what is forced; what is supplie
 - Reader: viability filter before cost, and an admission test (051-052).
 - Latest (12-21): the dossier makes each expression a sealed AI session and cuts 32 words to 31 (056, 059). That design is not built (057).
 
+## Speaker labels (a plain record; nothing was weighed by it)
+
+Marked as the author's statement: D1 and D2 line 3; D3, D4, D6 and D7 line 3 with the block or table that follows; D5 lines 3-7. Marked as author amendments: D3 line 19, D4 line 11, D5 line 9 with its table, D6 line 27. Also marked: F14 "Terminology (author)" (line 12) and F22 "Open (author)" (line 8). Other F items carry no line marker; the spec README calls each `text.md` the author's text. Notes are the "Reading", "Settles", "Open (raised by)", "Laws", "Verified", "Consequences", "Notes" and "Determinism" parts. In the claims, notes are `ai`; marked or unmarked statements and CANON are `unclear`; one quoted correction in the dossier is `billy-typed`.
+
 ## Contradictions
 
 - D5's note says constants are available (O5.1). F4 and F9 call that an extra assumption (015). The reader says never implicit.
