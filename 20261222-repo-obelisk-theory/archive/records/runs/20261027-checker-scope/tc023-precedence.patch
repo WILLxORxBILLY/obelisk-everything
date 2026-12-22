@@ -1,0 +1,67 @@
+diff --git a/.github/scripts/check_research.mjs b/.github/scripts/check_research.mjs
+index c1c8da1..7d255c3 100644
+--- a/.github/scripts/check_research.mjs
++++ b/.github/scripts/check_research.mjs
+@@ -124,9 +124,12 @@ export function checkCoverage(documents) {
+   // The newest successor (tracker #37, after 21b654b) takes precedence; it may also name a
+   // section's current heading where the carrier text renamed it.
+   const refresh = currentContract.tc020CarrierRefresh;
+-  // TC-022 (35e9bce; tracker #40, recorded under #41) re-pins section digests and the theory math only; it takes
+-  // precedence over tc020CarrierRefresh for those two and changes no heading or phrase.
+-  const tc022 = currentContract.tc022CarrierRefresh;
++  // Section digests and the theory math come from the newest block that carries a value: the last block in the
++  // contract's key order (blocks are appended in order). For the blocks up to tc022CarrierRefresh this is the same
++  // chain as before (tc022, tc020, proofStatusCorrection, theoryClarification, frozen); a later refresh such as
++  // tc023Refresh then needs only a new block (tracker #41, for TC-023 / #47). Headings and phrases stay tc020's.
++  const blocks = Object.values(currentContract).filter((block) => block && typeof block === 'object');
++  const newest = (pick) => blocks.map(pick).filter((value) => value !== undefined && value !== null && value !== '').at(-1);
+   // A heading map may only rename: each target is an existing heading, and no two frozen
+   // sections resolve to the same current section (tracker #37 review finding 2).
+   const frozenHeadings = Object.keys(contract.theorySections);
+@@ -144,9 +147,7 @@ export function checkCoverage(documents) {
+   for (const target of new Set(targets.filter((target, i) => targets.indexOf(target) !== i)))
+     errors.push(`Contract refresh: heading target used twice: ${target}`);
+   for (const [heading, digest] of Object.entries(contract.theorySections)) {
+-    const selectedDigest = tc022?.sections?.[heading] || refresh?.sections?.[heading]
+-      || currentContract.proofStatusCorrection?.sections?.[heading]
+-      || currentContract.theoryClarification?.sections?.[heading] || digest;
++    const selectedDigest = newest((block) => block.sections?.[heading]) || digest;
+     const currentHeading = refresh?.headings?.[heading] ?? heading;
+     if (!sections.has(currentHeading) || hash(sections.get(currentHeading)) !== selectedDigest)
+       errors.push(`Theory section changed: ${heading}`);
+@@ -157,7 +158,7 @@ export function checkCoverage(documents) {
+   const wholeFile = Object.entries(currentContract).filter(([, block]) => block?.theorySha256?.successor).at(-1);
+   if (wholeFile && hash(theory) !== wholeFile[1].theorySha256.successor)
+     errors.push(`Theory file changed: THEORY.md sha256 differs from ${wholeFile[0]}.theorySha256.successor`);
+-  const theoryMath = tc022?.theoryMath?.successor ?? refresh?.theoryMath?.successor ?? contract.theoryMath;
++  const theoryMath = newest((block) => block.theoryMath?.successor) ?? contract.theoryMath;
+   try {
+     const {math} = renderDocument(theory);
+     if (math.length !== theoryMath.count || hash(JSON.stringify(math)) !== theoryMath.sha256)
+diff --git a/.github/scripts/test_research.mjs b/.github/scripts/test_research.mjs
+index 08220fc..d23e7c5 100644
+--- a/.github/scripts/test_research.mjs
++++ b/.github/scripts/test_research.mjs
+@@ -56,16 +56,19 @@ test('the checked set is exactly its definition; link targets do not expand it (
+ test('THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2)', async () => {
+   const {checkCoverage} = await checker();
+   const docs = readingDocuments();
+-  const contract = scriptsJson('research_contract.current-edition.json');
++  // The newest block that carries a whole-file hash, as the checker selects it; no block is named here, so the
++  // next refresh needs no test edit.
++  const [newestName, newestBlock] = Object.entries(scriptsJson('research_contract.current-edition.json'))
++    .filter(([, block]) => block?.theorySha256?.successor).at(-1);
+   assert.equal(createHash('sha256').update(docs['theory/THEORY.md']).digest('hex'),
+-    contract.tc022CarrierRefresh.theorySha256.successor);
++    newestBlock.theorySha256.successor);
+   // The reviewer's edit: above the first section, so no section digest and no formula covers it.
+   const before = 'This is an editorial explanation, not approval of new definitions.';
+   assert.ok(docs['theory/THEORY.md'].indexOf(before) < docs['theory/THEORY.md'].indexOf('\n## '));
+   const changed = {...docs, 'theory/THEORY.md':
+     docs['theory/THEORY.md'].replace(before, 'This is the approved statement of the definitions.')};
+   assert.deepEqual(checkCoverage(changed),
+-    ['Theory file changed: THEORY.md sha256 differs from tc022CarrierRefresh.theorySha256.successor']);
++    [`Theory file changed: THEORY.md sha256 differs from ${newestName}.theorySha256.successor`]);
+ });
+ 
+ test('scope paths stay inside this repository (tracker #41)', () => {

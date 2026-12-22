@@ -1,0 +1,18 @@
+# tracker #41: pytest package/tests  on /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-after (HEAD 0ddb202 + checker-scope.patch; package/ untouched), 2026-10-27T16:36:12Z, Python 3.14.8
+# cmd: PYTHONPATH=package/src ~/.venvs/obelisk/bin/python -m pytest package/tests -q -p no:cacheprovider 
+ImportError while importing test module '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-after/package/tests/repository/test_retained_obelisk_integrity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+package/tests/repository/test_retained_obelisk_integrity.py:13: in <module>
+    from obelisk_record_view import PROGRAM_PARTS, record_view, strip_program_pointer
+package/tests/repository/obelisk_record_view.py:30: in <module>
+    from oversight.tools.relocation import RECORD, current_path
+E   ModuleNotFoundError: No module named 'oversight'
+=========================== short test summary info ============================
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.81s
+# exit 2

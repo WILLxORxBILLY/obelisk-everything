@@ -1,0 +1,24 @@
+# tracker #41: installed package versions vs our pins and the lockfiles. 2026-10-27T16:29:29Z; node v26.12.0; read-only, nothing copied or modified
+# folder: /Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+9a8c1f51f26dc9edb03f630fdf6a431dd51d1083a9aca689a5cc3604dd0c3dd3  /Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules/../package.json
+376ced43c3a2ca09eaca17f5c3e5604d8e6a2f4c9789e88f4299367c3affb387  /Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules/../package-lock.json
+9d01ad51e8da6e95650ebe87deec2a9df294607a887608174bfc031f35422850  /Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules/.package-lock.json
+9a8c1f51f26dc9edb03f630fdf6a431dd51d1083a9aca689a5cc3604dd0c3dd3  /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/package.json
+376ced43c3a2ca09eaca17f5c3e5604d8e6a2f4c9789e88f4299367c3affb387  /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/package-lock.json
+# cmp ours vs theirs:
+package.json byte-identical
+package-lock.json byte-identical
+lockfileVersion 3 | root dependencies in lock: {'github-slugger': '2.0.0', 'katex': '0.19.0', 'markdown-it': '15.0.2'}
+package                      our pin  lock     .package-lock  installed package.json verdict
+argparse                     -        3.0.2    3.0.2          argparse@3.0.2         OK
+commander                    -        15.0.0   15.0.0         commander@15.0.0       OK
+entities                     -        8.1.0    8.1.0          entities@8.1.0         OK
+github-slugger               2.0.0    2.0.0    2.0.0          github-slugger@2.0.0   OK
+katex                        0.19.0   0.19.0   0.19.0         katex@0.19.0           OK
+linkify-it                   -        6.1.0    6.1.0          linkify-it@6.1.0       OK
+markdown-it                  15.0.2   15.0.2   15.0.2         markdown-it@15.0.2     OK
+mdurl                        -        2.1.0    2.1.0          mdurl@2.1.0            OK
+punycode.js                  -        2.3.1    2.3.1          punycode.js@2.3.1      OK
+uc.micro                     -        3.0.0    3.0.0          uc.micro@3.0.0         OK
+installed folders not in the lock: none
+note: integrity strings were compared between package-lock.json and node_modules/.package-lock.json; the installed files were not re-hashed against the registry tarballs (no download).

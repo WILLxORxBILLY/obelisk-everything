@@ -1,0 +1,331 @@
+diff --git a/.github/scripts/check_research.mjs b/.github/scripts/check_research.mjs
+index 7533514..9556f89 100644
+--- a/.github/scripts/check_research.mjs
++++ b/.github/scripts/check_research.mjs
+@@ -33,10 +33,10 @@ export function checkLinks(documents, files = Object.keys(documents), targets =
+       try {
+         const [rawPath, fragment] = link.split('#');
+         const decoded = decodeURIComponent(rawPath.split('?')[0]);
+-        // A sibling document can spell an internal target as ../obelisk/theory/...
+-        // while Git lists that same target as theory/.... Use one root-relative key.
++        // One root-relative key. A target that leaves this repository keeps its leading ../ and so
++        // matches no listed file (tracker #41: the canonicle layout's ../obelisk/ alias is gone).
+         const joined = decoded ? posix.join(posix.dirname(name), decoded) : name;
+-        let destination = posix.relative('obelisk', posix.join('obelisk', joined)) || '.';
++        let destination = posix.normalize(joined);
+         if (!known.has(destination)) destination = targets.get(`${name}\0${decoded}`) ?? destination;
+         const directory = destination.replace(/\/$/, '');
+         const isDirectory = directory === '.' || files.some((file) => file.startsWith(directory + '/'));
+@@ -56,23 +56,11 @@ export function checkLinks(documents, files = Object.keys(documents), targets =
+ }
+ 
+ 
+-export function relocatedTargets(documents) {
+-  const requests = [];
+-  for (const [name, text] of Object.entries(documents)) {
+-    let links;
+-    try { links = renderDocument(text).links; }
+-    catch { continue; } // checkLinks reports rendering errors; do not suppress them there.
+-    for (const link of links) {
+-      const rawPath = link.split('#')[0].split('?')[0];
+-      requests.push([name, decodeURIComponent(rawPath)]);
+-    }
+-  }
+-  const python = process.env.OBELISK_CHECK_PYTHON || 'python3';
+-  const result = execFileSync(python,
+-    [fileURLToPath(new URL('./research_link_targets.py', import.meta.url))],
+-    {input: JSON.stringify(requests), encoding: 'utf8'});
+-  return new Map(JSON.parse(result).map(([name, target, destination]) =>
+-    [`${name}\0${target}`, destination]));
++// This repository has no relocation table. The canonicle one (oversight/records/, read by
++// research_link_targets.py from outside this repository) is not part of it, so no link is relocated
++// and every link must resolve directly (tracker #41). checkLinks still honours an explicit map.
++export function relocatedTargets(_documents) {
++  return new Map();
+ }
+ 
+ const frozenContractBytes = readFileSync(new URL('./research_contract.json', import.meta.url));
+@@ -286,6 +274,10 @@ if (process.argv[1] && resolve(process.argv[1]) === modulePath) {
+     const tracked = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'})
+       .split('\0').filter(Boolean);
+     const scope = JSON.parse(readFileSync(new URL('./program_scope.json', import.meta.url), 'utf8'));
++    // The checks are scoped to this repository (tracker #41): a scope path that leaves it is an error.
++    for (const prefix of [...scope.external, ...scope.excluded, ...scope.included])
++      if (posix.isAbsolute(prefix) || posix.normalize(prefix).split('/')[0] === '..')
++        throw new Error(`program_scope.json path outside this repository: ${prefix}`);
+     const external = scope.external.flatMap((prefix) =>
+       execFileSync('git', ['ls-files', '-z', '--', prefix], {cwd: root, encoding: 'utf8'})
+         .split('\0').filter(Boolean).map((name) => posix.normalize(name)));
+@@ -311,8 +303,17 @@ if (process.argv[1] && resolve(process.argv[1]) === modulePath) {
+     const errors = [...checkCoverage(documents), ...checkLinks(documents, knownFiles, relocatedTargets(documents))];
+     const math = Object.fromEntries(contract.readingFiles.map((name) =>
+       [name, renderDocument(documents[name]).math.length]));
++    // The pinned set (definition: checkedDocuments in research_contract.current-edition.json, tracker #41):
++    // every checked document except Markdown inside a run folder, which is checked but not pinned.
++    const runRecordPattern = currentContract.checkedDocuments?.runRecordPattern;
++    if (typeof runRecordPattern !== 'string') errors.push('Contract: checkedDocuments.runRecordPattern missing');
++    const runRecord = new RegExp(runRecordPattern ?? '^records/runs/[^/]+/');
++    const checked = Object.keys(documents).sort();
++    const pinned = checked.filter((name) => !runRecord.test(name));
+     console.log(JSON.stringify({status: errors.length ? 'FAIL' : 'PASS', errors,
+-      documents: Object.keys(documents).length, math,
++      documents: checked.length,
++      pinnedDocuments: {count: pinned.length, sha256: hash(pinned.map((name) => `${name}\n`).join(''))},
++      runRecordDocuments: checked.length - pinned.length, math,
+       bibliographySources: currentContract.currentEdition.bibliographyCount,
+       frozenBibliographySources: contract.bibliographyCount,
+       citedSources: currentContract.currentEdition.citedCount,
+diff --git a/.github/scripts/claims_register.py b/.github/scripts/claims_register.py
+index 2562f73..697150b 100644
+--- a/.github/scripts/claims_register.py
++++ b/.github/scripts/claims_register.py
+@@ -13,15 +13,15 @@ Inputs (all tracked in the repository):
+ - theory/claims-bindings.json       Hermes bindings: section approvals, claim-map ids, extras
+ - THEORY-TEXT-COMPARISON.md         CP line to THEORY.md line matches (locations only)
+ - theory/proofs/claim-map.json      proof claim ids
+-- record folders (../experiments/register/hypotheses/, ../experiments/register/lessons/, theory/conjectures/,
+-  theory/changes/, experiments/<subject>/<yyyymmdd>-run-NN/,
+-  experiments/register/applications/<app>/instruments/, and the same kinds under
+-  experiments/runs/canonicle/; experiment runs that moved to the Canonicle cluster are read
+-  from the subject homes ../canonicle/research/{corpus,semantic-extraction}/experiments/,
+-  Will #hermes 1560252313673797723)
++- record folders inside this repository: theory/conjectures/ (C-) and theory/changes/ (TC-).
++  The canonicle layout also read hypotheses (H-), lessons (L-), instruments (I-) and experiment
++  runs (E-) from its sibling ../experiments/ home; that home is not part of this repository, so
++  those folders are no longer listed (tracker #41, 2026-10-27). No H-, L-, I- or E- record exists
++  here; a C- or TC- header that links to one fails as an unresolved link.
+ 
+-Paths are relative to oversight/obelisk/ (oversight restructure, Will #hermes
+-1560230370564120599; before it, the program was oversight/research/obelisk/program/).
++Paths are relative to the repository root. (In canonicle they were relative to oversight/obelisk/,
++Will #hermes 1560230370564120599. The 'approvals' command still reads SOURCE_AUDIT_PATH from the
++canonicle layout; 'check' and 'build' do not read it.)
+ 
+ Commands:
+   python3 .github/scripts/claims_register.py check   # CI: fail on a stale register or bad records
+@@ -104,19 +104,14 @@ RECORD_TYPES = {
+         "links": ["from", "touches"],
+     },
+ }
+-# The first folder of each kind holds its README index.
++# The first folder of each kind holds its README index. Only folders inside this repository
++# (tracker #41): the canonicle sibling home ../experiments/ (H-, L-, I-, E-) is not part of it.
+ RECORD_FOLDERS = {
+-    "H": ("../experiments/register/hypotheses",),
+     "C": ("theory/conjectures",),
+-    "L": ("../experiments/register/lessons",),
+     "TC": ("theory/changes",),
+ }
+-APPLICATION_FOLDERS = ("../experiments/register/applications",)
+-EXPERIMENT_FOLDERS = (
+-    # All experiments of both programs, grouped by kind (Will #hermes 1561122414270877767).
+-    "../experiments/runs",
+-    "../experiments/runs/canonicle",
+-)
++APPLICATION_FOLDERS: tuple[str, ...] = ()
++EXPERIMENT_FOLDERS: tuple[str, ...] = ()
+ 
+ 
+ # ---------------------------------------------------------------- utilities
+diff --git a/.github/scripts/program_scope.json b/.github/scripts/program_scope.json
+index 0380496..e2a9ef8 100644
+--- a/.github/scripts/program_scope.json
++++ b/.github/scripts/program_scope.json
+@@ -1,22 +1,12 @@
+ {
+-  "description": "Paths under oversight/obelisk/ that program checks read but do not lint (sealed approval carriers and sources), and 'external' folders outside oversight/obelisk/ whose Markdown the program checks: the shared experiments home (all experiments, grouped by kind, Will #hermes 1561122414270877767) and the Obelisk source audit in records/obelisk/. Frozen runs under ../experiments/runs/ keep their bytes.",
++  "description": "Paths in this repository that program checks read but do not lint (sealed approval carriers and sources). 'external' would list Markdown outside the repository root to check as well; it is empty because the checks are scoped to this repository, and check_research.mjs rejects any scope path that leaves it (tracker #41, 2026-10-27). The canonicle layout's sibling experiments home (../experiments/) and record folders (../records/) are not part of this repository.",
+   "excluded": [
+     "theory/CURRENT-POSITION.md",
+     "theory/formalization/",
+     "theory/sources/",
+     "theory/current-source/",
+-    "package/tests/repository/",
+-    "../experiments/runs/canonicle/from-obelisk-records/",
+-    "../experiments/runs/canonicle/obelisk-coordinate-reader-harness/"
++    "package/tests/repository/"
+   ],
+   "included": [],
+-  "external": [
+-    "../experiments/README.md",
+-    "../experiments/register/",
+-    "../experiments/guide/",
+-    "../experiments/runs/",
+-    "../experiments/exploratory/",
+-    "../records/obelisk/source-audit/",
+-    "../records/findings/audits/2026-10-20-obelisk-reconciliation/"
+-  ]
++  "external": []
+ }
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 73d1a34..9bd2748 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -120,5 +120,27 @@
+       "note": "Head's choice (tracker #37, 2026-10-26). Both replacements pin the current CONNECTED-RESEARCH.md text, not a ruling; each is copied exactly from the committed text and occurs there once. 'mean need not be an admissible cell position' is from the sentence 21b654b wrote under TC-020. 'A theory-level agent remains attractor-based' is wording 21b654b kept from before the ruling: TC-020 left what an agent is open (D4, Will: \"Unsure\"), and pinning the phrase adopts nothing. The other 52 required phrases are present unchanged."
+     },
+     "scope": "Section digests keyed by the frozen research_contract.json headings, looked up under 'headings' where 21b654b renamed a section; sections 2, 6, 7 and 9 unchanged. Math tokens taken from THEORY.md as committed at 21b654b (unchanged since). Read by check_research.mjs through the changes recorded in records/runs/20261026-research-contract/proposed-check_research.patch and hardening-check_research.patch (tracker #37); the hardening requires each headings target to be an existing, distinct heading and each replacement to be non-empty and occur exactly once."
++  },
++  "checkedDocuments": {
++    "authority": "tracker #41, 2026-10-27: the research checker is scoped to this repository; administrative only, it binds no theory text and adopts nothing",
++    "record": "records/runs/20261027-checker-scope/RESULTS.md",
++    "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the five reading files, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
++    "runRecordPattern": "^records/runs/[^/]+/",
++    "atCommit": "0ddb202ae15e74bfe585a7b35a7f1c639e9f612f",
++    "count": 108,
++    "sha256": "6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341",
++    "byTopFolder": {
++      "theory": 85,
++      ".claude": 6,
++      "design": 5,
++      "package": 4,
++      ".github": 2,
++      "records": 2,
++      "CLAUDE.md": 1,
++      "LICENSE.md": 1,
++      "README.md": 1,
++      "tools": 1
++    },
++    "note": "At atCommit the checker also renders and link-checks 137 run-folder Markdown files (245 checked in all); those numbers are reported as runRecordDocuments and documents and are not pinned."
+   }
+ }
+diff --git a/.github/scripts/test_research.mjs b/.github/scripts/test_research.mjs
+index 8a97b16..61a28d5 100644
+--- a/.github/scripts/test_research.mjs
++++ b/.github/scripts/test_research.mjs
+@@ -3,21 +3,57 @@ import assert from 'node:assert/strict';
+ import {existsSync, readFileSync} from 'node:fs';
+ import test from 'node:test';
+ import './test_proof_status_correction.mjs';
+-import {execFileSync} from 'node:child_process';
++import {execFileSync, spawnSync} from 'node:child_process';
++import {createHash} from 'node:crypto';
+ import {fileURLToPath} from 'node:url';
+ 
+-test('CLI checks the real reading set and reports its counts', () => {
+-  const stdout = execFileSync(process.execPath,
++const scriptsJson = (name) => JSON.parse(readFileSync(new URL(`./${name}`, import.meta.url), 'utf8'));
++
++function runCli() {
++  const run = spawnSync(process.execPath,
+     [fileURLToPath(new URL('./check_research.mjs', import.meta.url))], {encoding: 'utf8'});
+-  assert.ok(stdout.trim(), 'CLI verification receipt is missing');
+-  const result = JSON.parse(stdout);
++  assert.ok(run.stdout.trim(), `CLI verification receipt is missing: ${run.stderr}`);
++  return {result: JSON.parse(run.stdout), exit: run.status};
++}
++
++test('CLI checks the real reading set and reports its counts', () => {
++  const {result, exit} = runCli();
++  assert.deepEqual(result.errors, []);
+   assert.equal(result.status, 'PASS');
+-  assert.equal(result.documents, 201, 'repository link targets must not expand the checked reading set');
++  assert.equal(exit, 0);
++  // The documents pin is a defined set (tracker #41): checkedDocuments in the current-edition contract.
++  const pin = scriptsJson('research_contract.current-edition.json').checkedDocuments;
++  assert.deepEqual(result.pinnedDocuments, {count: pin.count, sha256: pin.sha256},
++    'the pinned document set changed; re-pin checkedDocuments if the change is intended');
++  assert.equal(result.documents, result.pinnedDocuments.count + result.runRecordDocuments);
+   assert.equal(result.bibliographySources, 101);
+   assert.equal(result.frozenBibliographySources, 83);
+   assert.equal(result.math['theory/THEORY.md'], 163);
+ });
+ 
++test('the checked set is exactly its definition; link targets do not expand it (tracker #41)', () => {
++  const {result} = runCli();
++  const root = fileURLToPath(new URL('../../', import.meta.url));
++  const scope = scriptsJson('program_scope.json');
++  const pattern = new RegExp(scriptsJson('research_contract.current-edition.json').checkedDocuments.runRecordPattern);
++  const listed = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean);
++  const checked = [...new Set(listed)].filter((name) => name.endsWith('.md')
++    && (scope.included.some((p) => name.startsWith(p)) || !scope.excluded.some((p) => name === p || name.startsWith(p))))
++    .sort();
++  const pinned = checked.filter((name) => !pattern.test(name));
++  assert.equal(result.documents, checked.length);
++  assert.deepEqual(result.pinnedDocuments, {count: pinned.length,
++    sha256: createHash('sha256').update(pinned.map((name) => `${name}\n`).join('')).digest('hex')});
++  assert.ok(pinned.every((name) => !name.startsWith('records/runs/') || name === 'records/runs/README.md'));
++});
++
++test('scope paths stay inside this repository (tracker #41)', () => {
++  const scope = scriptsJson('program_scope.json');
++  assert.deepEqual(scope.external, []);
++  for (const prefix of [...scope.external, ...scope.excluded, ...scope.included])
++    assert.ok(!prefix.startsWith('/') && !prefix.split('/').includes('..'), prefix);
++});
++
+ 
+ async function checker() {
+   assert.ok(existsSync(new URL('./check_research.mjs', import.meta.url)),
+@@ -69,19 +105,15 @@ test('listed repository targets are not additional checked documents', async ()
+     'selected target still validates its mathematics');
+ });
+ 
+-test('external documents resolve links back into the Obelisk root', async () => {
++test('a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41)', async () => {
+   const {checkLinks} = await checker();
+-  const docs = {
+-    '../experiments/README.md': '[Theory](../obelisk/theory/THEORY.md#state-law)',
+-    'theory/THEORY.md': '# State Law\n',
+-  };
++  const docs = {'README.md': '[Theory](theory/THEORY.md#state-law)', 'theory/THEORY.md': '# State Law\n'};
+   assert.deepEqual(checkLinks(docs), []);
+-  assert.ok(checkLinks({...docs,
+-    '../experiments/README.md': '[Missing](../obelisk/theory/ABSENT.md)',
+-  }).length > 0);
+-  assert.ok(checkLinks({...docs,
+-    '../experiments/README.md': '[Missing](../obelisk/theory/THEORY.md#absent)',
+-  }).length > 0);
++  for (const link of ['../obelisk/theory/THEORY.md#state-law', '../experiments/README.md',
++    'theory/../../obelisk/theory/THEORY.md']) {
++    assert.ok(checkLinks({...docs, 'README.md': `[Out](${link})`}).length > 0, link);
++  }
++  assert.ok(checkLinks({...docs, 'README.md': '[Missing](theory/THEORY.md#absent)'}).length > 0);
+ });
+ 
+ test('external directories require listed children and validate README fragments', async () => {
+@@ -102,35 +134,26 @@ test('external directories require listed children and validate README fragments
+   assert.ok(checkLinks({...withReadme, [name]: '[Bad](prompts/#absent)'}, listed).length > 0);
+ });
+ 
+-test('sealed links use declared relocation targets and still validate headings', async () => {
++test('no relocation table in this repository: sealed links must resolve directly (tracker #41)', async () => {
+   const {checkLinks, relocatedTargets} = await checker();
+   assert.equal(typeof relocatedTargets, 'function');
+   const docs = {
+     'theory/changes/README.md': '[Design](../../PROGRAM-DESIGN.md#42-identifiers)',
+     'design/PROGRAM-DESIGN.md': '# 4.2 Identifiers\n',
+   };
+-  const targets = relocatedTargets(docs);
++  assert.equal(relocatedTargets(docs).size, 0);
++  assert.ok(checkLinks(docs, Object.keys(docs), relocatedTargets(docs)).length > 0,
++    'a link that only a relocation could resolve fails');
++  assert.deepEqual(checkLinks({...docs, 'theory/changes/README.md':
++    '[Design](../../design/PROGRAM-DESIGN.md#42-identifiers)'}, Object.keys(docs), relocatedTargets(docs)), []);
++  // checkLinks still honours an explicit map, and still validates the mapped target.
++  const targets = new Map([['theory/changes/README.md\0../../PROGRAM-DESIGN.md', 'design/PROGRAM-DESIGN.md']]);
+   assert.deepEqual(checkLinks(docs, Object.keys(docs), targets), []);
+   assert.ok(checkLinks(docs, ['theory/changes/README.md'], targets).length > 0,
+-    'a relocation must not admit an unlisted target');
+-  assert.equal(relocatedTargets({
+-    'design/README.md': '[Not sealed](../../PROGRAM-DESIGN.md)',
+-  }).size, 0);
++    'a mapping must not admit an unlisted target');
+   assert.ok(checkLinks({...docs,
+     'theory/changes/README.md': '[Missing](../../PROGRAM-DESIGN.md#not-a-heading)',
+   }, Object.keys(docs), targets).length > 0);
+-  const missing = {'theory/changes/README.md': '[Missing](../../MISSING-DESIGN.md)'};
+-  assert.ok(checkLinks(missing, Object.keys(docs), relocatedTargets(missing)).length > 0);
+-});
+-
+-test('consolidated planned subjects retain unique working anchors', async () => {
+-  const {renderDocument} = await checker();
+-  const text = readFileSync(new URL('../../../experiments/runs/PLANNED.md', import.meta.url), 'utf8');
+-  const {anchors} = renderDocument(text);
+-  for (const name of ['collective-dynamics', 'l3-data', 'semantic-mapping', 'testing', 'data']) {
+-    assert.equal(anchors.filter((anchor) => anchor === name).length, 1, name);
+-  }
+-  assert.equal(new Set(anchors).size, anchors.length, 'duplicate consolidated anchor');
+ });
+ 
+ test('coverage rejects omissions, source changes, and core-theory changes', async () => {

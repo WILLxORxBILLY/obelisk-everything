@@ -1,0 +1,22 @@
+A1  lone cell from (2, 0, 0.6), tent: positions and gap at time t under activation x, against unit activation at x t
+    x = 0.5: largest position difference over five times 0.00e+00; gap at t=1 under x 0.32504 vs unit at t=0.5: 0.32504; landing time 10.0924 vs 5.0462/x = 10.0924
+    x = 0.25: largest position difference over five times 0.00e+00; gap at t=1 under x 0.39479 vs unit at t=0.25: 0.39479; landing time 20.1849 vs 5.0462/x = 20.1849
+
+A2  two cells (2,0,0.6) and 60 deg round, common activation x, tent
+    t = 0.4: largest position difference vs unit activation at 0.2: 0.00e+00; gaps 0.76884 vs 0.76884
+    t = 0.8: largest position difference vs unit activation at 0.4: 0.00e+00; gaps 0.67524 vs 0.67524
+
+A3  unequal activations: a at 1.0, b at 0.5 (same pair); compare b's path with b's path under common 0.5 and common 1.0
+    t = 0.4: b under mixed vs common-0.5 at t: 5.52e-04; vs common-1.0 at t/2: 5.52e-04 (path differs from both: the neighbour's speed changes b's route)
+    t = 0.8: b under mixed vs common-0.5 at t: 2.25e-03; vs common-1.0 at t/2: 2.25e-03 (path differs from both: the neighbour's speed changes b's route)
+
+A4  the product: raw change over a window of length T at common activation x, tent, lone cell from (2,0,0.6)
+    T      x=1.0      x=0.5      x=0.25     ratio(0.5)/1  ratio(0.25)/1   (ratios -> x for short windows)
+    0.05   0.01564    0.00785    0.00393    0.502         0.251
+    0.20   0.06113    0.03104    0.01564    0.508         0.256
+    0.50   0.14556    0.07582    0.03865    0.521         0.266
+    1.00   0.26562    0.14556    0.07582    0.548         0.285
+    with L2 = x and any normalization n rising in the raw change, V = x * n(change(xT)) rises with x faster than x itself: x enters twice
+
+
+[exited with code 0]

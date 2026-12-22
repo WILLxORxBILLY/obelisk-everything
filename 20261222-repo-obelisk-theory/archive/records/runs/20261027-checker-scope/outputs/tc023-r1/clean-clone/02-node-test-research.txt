@@ -1,0 +1,29 @@
+# tracker #41, TC-023 recheck R1 fix, clean clone (HEAD fe284ce + tc023-r1.patch): node --test test_research.mjs
+# 2026-10-27T17:34:15Z; checkout /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-r1; HEAD fe284cec9bb4162d78e5bcd6b7ae8301b1c16136; git status --short:  M .github/scripts/check_research.mjs  M .github/scripts/research_contract.current-edition.json  M .github/scripts/test_research.mjs 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-r1): node --test .github/scripts/test_research.mjs
+✔ proof-status successor is accepted without permitting adoption or reversion (46.519542ms)
+✔ CLI checks the real reading set and reports its counts (479.861875ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (625.146833ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (11.911625ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (10.23725ms)
+✔ scope paths stay inside this repository (tracker #41) (0.305209ms)
+✔ links check rendered targets, headings, escapes, and duplicates (4.572125ms)
+✔ listed repository targets are not additional checked documents (0.42825ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.286541ms)
+✔ external directories require listed children and validate README fragments (0.364875ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.265458ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (87.536542ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.172292ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.456334ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.224125ms)
+✔ render inline and display math; reject an invalid command (0.283125ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1364.031375
+# exit 0

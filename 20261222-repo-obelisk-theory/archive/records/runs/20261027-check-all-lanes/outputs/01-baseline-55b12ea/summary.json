@@ -1,0 +1,273 @@
+{
+  "exit_code": 1,
+  "lanes": {
+    "core-python": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "worlds": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "viewer": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "proofs-structure": {
+      "status": "pass",
+      "exit_code": 0
+    },
+    "register": {
+      "status": "fail",
+      "exit_code": 1
+    },
+    "docs": {
+      "status": "unavailable",
+      "exit_code": 2
+    },
+    "context-offline": {
+      "status": "unavailable",
+      "exit_code": 2
+    }
+  },
+  "checks": [
+    {
+      "lane": "core-python",
+      "check": "runtime",
+      "status": "unavailable",
+      "exit_code": 2,
+      "reason": "see log",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport hashlib, importlib.metadata as m, importlib.util, pathlib, sys\nprint(sys.version)\nmissing = []\nif sys.version_info < (3, 12): missing.append('Python >=3.12 required')\ntry: print('obelisk', m.version('obelisk'))\nexcept m.PackageNotFoundError: missing.append('Obelisk is not installed in this interpreter')\nif missing:\n    print('; '.join(missing)); sys.exit(2)\nspec = importlib.util.find_spec('obelisk')\nif spec is None: print('Obelisk module unavailable'); sys.exit(2)\ninstalled = pathlib.Path(spec.origin).parent\nsource = pathlib.Path(sys.argv[1])\nfor p in source.rglob('*.py'):\n    target = installed / p.relative_to(source)\n    if not target.is_file() or hashlib.sha256(p.read_bytes()).digest() != hashlib.sha256(target.read_bytes()).digest():\n        print('Installed source differs from checkout:', p.relative_to(source)); sys.exit(2)\nimport obelisk\nprint('Installed Python source matches checkout:', installed)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk"
+      ],
+      "log": "core-python-runtime.log"
+    },
+    {
+      "lane": "core-python",
+      "check": "tests",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "worlds",
+      "check": "dependencies",
+      "status": "unavailable",
+      "exit_code": 2,
+      "reason": "see log",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport importlib.metadata as m, importlib.util, re, sys\nfor name, low, high in [('numpy', (2, 0), (3, 0)), ('scipy', (1, 14), (2, 0))]:\n    if importlib.util.find_spec(name) is None:\n        print('Missing [worlds] dependency:', name); sys.exit(2)\n    version = m.version(name)\n    parts = tuple(int(x) for x in re.match(r'^(\\d+)\\.(\\d+)', version).groups())\n    if not low <= parts < high:\n        print('Unsupported [worlds] dependency:', name, version); sys.exit(2)\n    print(name, version)\nimport numpy, scipy\n"
+      ],
+      "log": "worlds-dependencies.log"
+    },
+    {
+      "lane": "worlds",
+      "check": "tests",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "viewer",
+      "check": "node",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "-e",
+        "console.log(process.version); process.exit(Number(process.versions.node.split('.')[0]) >= 22 ? 0 : 2)"
+      ],
+      "log": "viewer-node.log"
+    },
+    {
+      "lane": "viewer",
+      "check": "auditor",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/viewer/tests",
+        "test_*.py"
+      ],
+      "log": "viewer-auditor.log"
+    },
+    {
+      "lane": "viewer",
+      "check": "entry",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/opt/homebrew/bin/node",
+        "--test",
+        "tests/entry.test.mjs"
+      ],
+      "log": "viewer-entry.log"
+    },
+    {
+      "lane": "viewer",
+      "check": "reading",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "viewer",
+      "check": "build",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "missing local Node dependencies; no install attempted (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "proofs-structure",
+      "check": "check",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/check_proofs.py"
+      ],
+      "log": "proofs-structure-check.log"
+    },
+    {
+      "lane": "proofs-structure",
+      "check": "guards",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts",
+        "test_check_proofs.py",
+        "test_package_workflow.py",
+        "test_check_all.py"
+      ],
+      "log": "proofs-structure-guards.log"
+    },
+    {
+      "lane": "register",
+      "check": "check",
+      "status": "fail",
+      "exit_code": 1,
+      "reason": "see log",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/claims_register.py",
+        "check"
+      ],
+      "log": "register-check.log"
+    },
+    {
+      "lane": "docs",
+      "check": "guards",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts",
+        "test_check_docs.py"
+      ],
+      "log": "docs-guards.log"
+    },
+    {
+      "lane": "docs",
+      "check": "scope",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport json, pathlib, shutil, subprocess, sys\nif shutil.which('git') is None:\n    print('Git is required for document enumeration'); sys.exit(2)\nroot = pathlib.Path(sys.argv[1]).resolve()\ngit_root = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], cwd=root, text=True).strip()).resolve()\nscope = json.loads((root / '.github/scripts/program_scope.json').read_text())\nmissing = []\nfor prefix in scope['external']:\n    path = (root / prefix).resolve()\n    if not path.is_relative_to(git_root):\n        missing.append(prefix + ': external document scope outside this Git worktree')\n    elif not path.exists():\n        missing.append(prefix + ': missing external document input')\nprint('\\n'.join(missing) if missing else 'Full document scope is available')\nsys.exit(2 if missing else 0)\n",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468"
+      ],
+      "log": "docs-scope.log"
+    },
+    {
+      "lane": "docs",
+      "check": "links",
+      "status": "pass",
+      "exit_code": 0,
+      "reason": "completed",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-B",
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/check_docs.py"
+      ],
+      "log": "docs-links.log"
+    },
+    {
+      "lane": "docs",
+      "check": "render",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "missing local Markdown/KaTeX Node dependencies; no install attempted (not executed)",
+      "command": null,
+      "log": null
+    },
+    {
+      "lane": "context-offline",
+      "check": "sdk",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "[Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/tools/context/.venv/bin/python'",
+      "command": [
+        "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/tools/context/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport importlib.util, sys\nmissing = []\nfor name in ('context.dev', 'httpx'):\n    try: found = importlib.util.find_spec(name)\n    except ModuleNotFoundError: found = None\n    if found is None: missing.append(name)\nprint('Missing SDK dependencies:', missing)\nsys.exit(2 if missing else 0)\n"
+      ],
+      "log": "context-offline-sdk.log"
+    },
+    {
+      "lane": "context-offline",
+      "check": "tests",
+      "status": "unavailable",
+      "exit_code": null,
+      "reason": "prerequisite not ready (see probe logs) (not executed)",
+      "command": null,
+      "log": null
+    }
+  ]
+}

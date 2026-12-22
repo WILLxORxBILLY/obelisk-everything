@@ -1,0 +1,132 @@
+anchors77 (tracker #77) mode closed; HEAD 33c82f90a5483fafd4b69c7cddf36902f723211b; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/an77-empty
+  predictions.md sha256 f8d4e6446294a1f42bc6a3519807f70652805130047661ad336c7f9468eca7b4
+  predictions last committed: NOT COMMITTED
+  interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob 999067de7f90eee36c5fcf244da09cc233d3a7c9
+  stand_start copied from records/runs/20261027-shared-bias/shared73.py blob 7856356a7b8cef132394fd3eb536ecdd60d8565a
+  uncommitted in the run folder: ?? records/runs/20261027-anchors/
+G-s stand_start copy vs #73 plan-output (plan73, 300 stands): h ['0.4460', '0.6205', '0.7935'] d ['0.3096', '0.7435', '1.1852'] -> PASS
+G-c sigma = 0: worst |rho-1|, |e| over main affine cells 3.77e-14; m1 worst |rho - f| 4.13e-14 -> PASS
+placements: 2000 first looks (rm64, D); mean h 0.6233, mean d 0.7206; d q10/50/90 0.2903/0.7206/1.1503; h q10/50/90 0.4501/0.6209/0.8035
+Sxx wide m2: d 0.7200 h 0.3200
+Sxx wide m3: d 0.7200 h 0.3200
+Sxx wide m5: d 0.9000 h 0.4000
+Sxx narrow m2: d 0.0800 h 0.0800
+Sxx narrow m3: d 0.0800 h 0.0800
+Sxx narrow m5: d 0.1000 h 0.1000
+closed-form P95|rho-1| (first order), G readers; f = 0.9 / 1.0 / 1.1; k = 3, 5, 10
+  G0.01 wide   m2: k3 0.0249/0.0240/0.0234  k5 0.0193/0.0186/0.0181  k10 0.0136/0.0132/0.0128   k needed for 3% at f=0.9: 2.1 (calls 4)
+  G0.01 wide   m3: k3 0.0249/0.0240/0.0234  k5 0.0193/0.0186/0.0181  k10 0.0136/0.0132/0.0128   k needed for 3% at f=0.9: 2.1 (calls 6)
+  G0.01 wide   m5: k3 0.0223/0.0215/0.0209  k5 0.0172/0.0167/0.0162  k10 0.0122/0.0118/0.0115   k needed for 3% at f=0.9: 1.7 (calls 8)
+  G0.01 narrow m2: k3 0.0598/0.0566/0.0541  k5 0.0463/0.0438/0.0419  k10 0.0328/0.0310/0.0296   k needed for 3% at f=0.9: 11.9 (calls 24)
+  G0.01 narrow m3: k3 0.0598/0.0566/0.0541  k5 0.0463/0.0438/0.0419  k10 0.0328/0.0310/0.0296   k needed for 3% at f=0.9: 11.9 (calls 36)
+  G0.01 narrow m5: k3 0.0535/0.0506/0.0484  k5 0.0414/0.0392/0.0375  k10 0.0293/0.0277/0.0265   k needed for 3% at f=0.9: 9.5 (calls 48)
+  G0.03 wide   m2: k3 0.0747/0.0721/0.0702  k5 0.0578/0.0559/0.0544  k10 0.0409/0.0395/0.0384   k needed for 3% at f=0.9: 18.6 (calls 37)
+  G0.03 wide   m3: k3 0.0747/0.0721/0.0702  k5 0.0578/0.0559/0.0544  k10 0.0409/0.0395/0.0384   k needed for 3% at f=0.9: 18.6 (calls 56)
+  G0.03 wide   m5: k3 0.0668/0.0645/0.0628  k5 0.0517/0.0500/0.0486  k10 0.0366/0.0353/0.0344   k needed for 3% at f=0.9: 14.9 (calls 74)
+  G0.03 narrow m2: k3 0.1794/0.1697/0.1622  k5 0.1390/0.1315/0.1256  k10 0.0983/0.0930/0.0888   k needed for 3% at f=0.9: 107.3 (calls 215)
+  G0.03 narrow m3: k3 0.1794/0.1697/0.1622  k5 0.1390/0.1315/0.1256  k10 0.0983/0.0930/0.0888   k needed for 3% at f=0.9: 107.3 (calls 322)
+  G0.03 narrow m5: k3 0.1605/0.1518/0.1451  k5 0.1243/0.1176/0.1124  k10 0.0879/0.0832/0.0795   k needed for 3% at f=0.9: 85.8 (calls 429)
+  G0.05 wide   m2: k3 0.1245/0.1202/0.1170  k5 0.0964/0.0931/0.0906  k10 0.0682/0.0658/0.0641   k needed for 3% at f=0.9: 51.6 (calls 103)
+  G0.05 wide   m3: k3 0.1245/0.1202/0.1170  k5 0.0964/0.0931/0.0906  k10 0.0682/0.0658/0.0641   k needed for 3% at f=0.9: 51.6 (calls 155)
+  G0.05 wide   m5: k3 0.1113/0.1075/0.1046  k5 0.0862/0.0833/0.0810  k10 0.0610/0.0589/0.0573   k needed for 3% at f=0.9: 41.3 (calls 207)
+  G0.05 narrow m2: k3 0.2990/0.2829/0.2703  k5 0.2316/0.2191/0.2094  k10 0.1638/0.1550/0.1481   k needed for 3% at f=0.9: 298.1 (calls 596)
+  G0.05 narrow m3: k3 0.2990/0.2829/0.2703  k5 0.2316/0.2191/0.2094  k10 0.1638/0.1550/0.1481   k needed for 3% at f=0.9: 298.1 (calls 894)
+  G0.05 narrow m5: k3 0.2675/0.2530/0.2418  k5 0.2072/0.1960/0.1873  k10 0.1465/0.1386/0.1324   k needed for 3% at f=0.9: 238.5 (calls 1192)
+  G0.1 wide   m2: k3 0.2489/0.2404/0.2339  k5 0.1928/0.1862/0.1812  k10 0.1364/0.1317/0.1281   k needed for 3% at f=0.9: 206.6 (calls 413)
+  G0.1 wide   m3: k3 0.2489/0.2404/0.2339  k5 0.1928/0.1862/0.1812  k10 0.1364/0.1317/0.1281   k needed for 3% at f=0.9: 206.6 (calls 620)
+  G0.1 wide   m5: k3 0.2227/0.2150/0.2092  k5 0.1725/0.1666/0.1621  k10 0.1220/0.1178/0.1146   k needed for 3% at f=0.9: 165.3 (calls 826)
+  G0.1 narrow m2: k3 0.5981/0.5658/0.5407  k5 0.4633/0.4383/0.4188  k10 0.3276/0.3099/0.2962   k needed for 3% at f=0.9: 1192.3 (calls 2385)
+  G0.1 narrow m3: k3 0.5981/0.5658/0.5407  k5 0.4633/0.4383/0.4188  k10 0.3276/0.3099/0.2962   k needed for 3% at f=0.9: 1192.3 (calls 3577)
+  G0.1 narrow m5: k3 0.5349/0.5061/0.4836  k5 0.4144/0.3920/0.3746  k10 0.2930/0.2772/0.2649   k needed for 3% at f=0.9: 953.8 (calls 4769)
+closed-form sd of the residual shift at the stands' mean placement (departure, f = 0.9; height)
+  G0.01 wide   m2: k3 d 0.0046 h 0.0043  k5 d 0.0036 h 0.0033  k10 d 0.0025 h 0.0023
+  G0.01 wide   m3: k3 d 0.0038 h 0.0036  k5 d 0.0030 h 0.0028  k10 d 0.0021 h 0.0020
+  G0.01 wide   m5: k3 d 0.0030 h 0.0028  k5 d 0.0023 h 0.0022  k10 d 0.0016 h 0.0015
+  G0.01 narrow m2: k3 d 0.0126 h 0.0041  k5 d 0.0098 h 0.0032  k10 d 0.0069 h 0.0023
+  G0.01 narrow m3: k3 d 0.0124 h 0.0034  k5 d 0.0096 h 0.0026  k10 d 0.0068 h 0.0018
+  G0.01 narrow m5: k3 d 0.0109 h 0.0026  k5 d 0.0085 h 0.0020  k10 d 0.0060 h 0.0014
+  G0.03 wide   m2: k3 d 0.0139 h 0.0128  k5 d 0.0108 h 0.0099  k10 d 0.0076 h 0.0070
+  G0.03 wide   m3: k3 d 0.0114 h 0.0107  k5 d 0.0089 h 0.0083  k10 d 0.0063 h 0.0059
+  G0.03 wide   m5: k3 d 0.0089 h 0.0084  k5 d 0.0069 h 0.0065  k10 d 0.0049 h 0.0046
+  G0.03 narrow m2: k3 d 0.0379 h 0.0123  k5 d 0.0294 h 0.0096  k10 d 0.0208 h 0.0068
+  G0.03 narrow m3: k3 d 0.0371 h 0.0101  k5 d 0.0288 h 0.0078  k10 d 0.0203 h 0.0055
+  G0.03 narrow m5: k3 d 0.0328 h 0.0078  k5 d 0.0254 h 0.0061  k10 d 0.0180 h 0.0043
+  G0.05 wide   m2: k3 d 0.0231 h 0.0214  k5 d 0.0179 h 0.0165  k10 d 0.0127 h 0.0117
+  G0.05 wide   m3: k3 d 0.0191 h 0.0178  k5 d 0.0148 h 0.0138  k10 d 0.0104 h 0.0098
+  G0.05 wide   m5: k3 d 0.0149 h 0.0141  k5 d 0.0116 h 0.0109  k10 d 0.0082 h 0.0077
+  G0.05 narrow m2: k3 d 0.0632 h 0.0205  k5 d 0.0490 h 0.0159  k10 d 0.0346 h 0.0113
+  G0.05 narrow m3: k3 d 0.0619 h 0.0168  k5 d 0.0479 h 0.0130  k10 d 0.0339 h 0.0092
+  G0.05 narrow m5: k3 d 0.0547 h 0.0131  k5 d 0.0424 h 0.0101  k10 d 0.0300 h 0.0072
+  G0.1 wide   m2: k3 d 0.0463 h 0.0427  k5 d 0.0358 h 0.0331  k10 d 0.0253 h 0.0234
+  G0.1 wide   m3: k3 d 0.0381 h 0.0356  k5 d 0.0295 h 0.0276  k10 d 0.0209 h 0.0195
+  G0.1 wide   m5: k3 d 0.0298 h 0.0282  k5 d 0.0231 h 0.0218  k10 d 0.0163 h 0.0154
+  G0.1 narrow m2: k3 d 0.1265 h 0.0411  k5 d 0.0980 h 0.0318  k10 d 0.0693 h 0.0225
+  G0.1 narrow m3: k3 d 0.1237 h 0.0337  k5 d 0.0959 h 0.0261  k10 d 0.0678 h 0.0184
+  G0.1 narrow m5: k3 d 0.1094 h 0.0262  k5 d 0.0848 h 0.0203  k10 d 0.0599 h 0.0143
+m1 (the 1787 anchor alone), sigma = 0: e_d = (f - 1) * mean d  [S1/S2]; S3/S4 the same
+  S1: rho 0.9; e_d -0.0721
+  S2: rho 1.1; e_d +0.0721
+  S3: rho 0.9; e_d -0.0721
+  S4: rho 1.1; e_d +0.0721
+I readers: rho from expected reads (first moment), per jitter, layout, m, distortion S0..S4
+  I0.5 wide    m2: 0.9931 0.9944 0.9920 0.9818 1.0230
+  I0.5 wide    m3: 0.9931 0.9944 0.9920 0.9818 1.0230
+  I0.5 wide    m5: 0.9945 0.9956 0.9935 0.9853 1.0184
+  I0.5 narrow  m2: 1.0413 1.0458 1.0377 1.0056 1.1446
+  I0.5 narrow  m3: 1.0413 1.0458 1.0377 1.0056 1.1446
+  I0.5 narrow  m5: 1.0329 1.0365 1.0301 1.0046 1.1141
+  I0.5 wideoff m2: 0.9986 0.9995 0.9980 0.9967 1.0088
+  I0.5 wideoff m3: 0.9986 0.9995 0.9980 0.9967 1.0088
+  I0.5 wideoff m5: 0.9992 0.9998 0.9987 0.9977 1.0071
+  I0.1 wide    m2: 1.0000 0.9819 1.0153 1.0385 1.0197
+  I0.1 wide    m3: 1.0000 0.9819 1.0153 1.0385 1.0197
+  I0.1 wide    m5: 1.0000 0.9993 1.0006 1.0107 1.0320
+  I0.1 narrow  m2: 1.0000 0.9372 1.0580 1.0763 1.1000
+  I0.1 narrow  m3: 1.0000 0.9372 1.0580 1.0763 1.1000
+  I0.1 narrow  m5: 1.0000 0.9317 1.0638 1.0689 1.0712
+  I0.1 wideoff m2: 1.0000 1.0096 0.9923 0.9820 1.0152
+  I0.1 wideoff m3: 1.0000 1.0096 0.9923 0.9820 1.0152
+  I0.1 wideoff m5: 1.0279 1.0246 1.0306 1.0269 1.0286
+I readers: per-read sd in steps, sqrt(j^2 + 1/12): j 0.5: 0.577 steps = 0.0577 cone, j 0.1: 0.306 steps = 0.0306 cone
+C1 at sigma = 0, wide: mean rho, rho at d = 0.05/0.2/0.75, share of stands outside 3%, lack-of-fit deviations
+  m2: mean rho 1.0175; ref 0.8733 0.9583 1.0295; out3 0.523; deviations +0.0000 +0.0000
+  m3: mean rho 1.0175; ref 0.8733 0.9583 1.0295; out3 0.523; deviations +0.0060 -0.0120 +0.0060
+  m5: mean rho 1.0135; ref 0.8698 0.9545 1.0255; out3 0.096; deviations +0.0121 -0.0102 -0.0083 -0.0010 +0.0075
+slope-test power, departure, exact noncentral t (two-sided 1%), |b - 1| = 0.1 (S1-S4, and C5 at 1/1.1)
+  G0.01 wide   m2: k3 1.000 k5 1.000 k10 1.000
+  G0.01 wide   m3: k3 1.000 k5 1.000 k10 1.000
+  G0.01 wide   m5: k3 1.000 k5 1.000 k10 1.000
+  G0.01 narrow m2: k3 0.634 k5 0.990 k10 1.000
+  G0.01 narrow m3: k3 0.868 k5 0.998 k10 1.000
+  G0.01 narrow m5: k3 0.985 k5 1.000 k10 1.000
+  G0.03 wide   m2: k3 0.634 k5 0.990 k10 1.000
+  G0.03 wide   m3: k3 0.868 k5 0.998 k10 1.000
+  G0.03 wide   m5: k3 0.985 k5 1.000 k10 1.000
+  G0.03 narrow m2: k3 0.067 k5 0.189 k10 0.552
+  G0.03 narrow m3: k3 0.098 k5 0.233 k10 0.590
+  G0.03 narrow m5: k3 0.165 k5 0.349 k10 0.739
+  G0.05 wide   m2: k3 0.235 k5 0.666 k10 0.988
+  G0.05 wide   m3: k3 0.379 k5 0.766 k10 0.993
+  G0.05 wide   m5: k3 0.614 k5 0.912 k10 0.999
+  G0.05 narrow m2: k3 0.028 k5 0.061 k10 0.172
+  G0.05 narrow m3: k3 0.036 k5 0.072 k10 0.186
+  G0.05 narrow m5: k3 0.054 k5 0.104 k10 0.260
+  G0.1 wide   m2: k3 0.055 k5 0.148 k10 0.445
+  G0.1 wide   m3: k3 0.078 k5 0.181 k10 0.480
+  G0.1 wide   m5: k3 0.129 k5 0.272 k10 0.626
+  G0.1 narrow m2: k3 0.014 k5 0.021 k10 0.040
+  G0.1 narrow m3: k3 0.016 k5 0.023 k10 0.042
+  G0.1 narrow m5: k3 0.019 k5 0.028 k10 0.054
+C1 lack-of-fit power, departure, exact noncentral F (1%), wide
+  G0.01 m3: k3 0.248 k5 0.604 k10 0.964
+  G0.01 m5: k3 0.315 k5 0.746 k10 0.995
+  G0.05 m3: k3 0.016 k5 0.024 k10 0.045
+  G0.05 m5: k3 0.015 k5 0.022 k10 0.043
+C5 slope-test power: as above with |b - 1| = 1 - 1/1.1 = 0.0909 and the slope's SE on the declared places
+  G0.01 m2: k3 1.000 k5 1.000 k10 1.000
+  G0.01 m3: k3 1.000 k5 1.000 k10 1.000
+  G0.01 m5: k3 1.000 k5 1.000 k10 1.000
+  G0.05 m2: k3 0.235 k5 0.666 k10 0.988
+  G0.05 m3: k3 0.379 k5 0.766 k10 0.993
+  G0.05 m5: k3 0.614 k5 0.912 k10 0.999
+wall 5.9 s

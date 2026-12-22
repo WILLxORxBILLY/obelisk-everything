@@ -1,0 +1,28 @@
+# tracker #41, TC-023 refresh, clean clone (HEAD b995937 + tc023-refresh.patch): node --test test_research.mjs
+# 2026-10-27T17:26:43Z; checkout /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-tc023; HEAD b9959371f9b6ec68f875ee6db218eaf28f44a7e9; git status --short:  M .github/scripts/check_research.mjs  M .github/scripts/research_contract.current-edition.json  M .github/scripts/test_research.mjs 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-tc023): node --test .github/scripts/test_research.mjs
+✔ proof-status successor is accepted without permitting adoption or reversion (45.624708ms)
+✔ CLI checks the real reading set and reports its counts (816.554167ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (931.024542ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (12.147ms)
+✔ scope paths stay inside this repository (tracker #41) (0.410708ms)
+✔ links check rendered targets, headings, escapes, and duplicates (5.120625ms)
+✔ listed repository targets are not additional checked documents (1.911666ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.883042ms)
+✔ external directories require listed children and validate README fragments (1.107625ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.898167ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (106.786833ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.472333ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.552208ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.278625ms)
+✔ render inline and display math; reject an invalid command (0.366334ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2054.37375
+# exit 0

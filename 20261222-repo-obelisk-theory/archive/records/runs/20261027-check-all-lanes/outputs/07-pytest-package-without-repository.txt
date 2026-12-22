@@ -1,0 +1,30 @@
+...........................................................s. [ 33%]
+.....s................F........................................ [ 67%]
+...................................................... [ 96%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 181 passed, 2 skipped, 38 subtests passed in 53.72s
+exit=1

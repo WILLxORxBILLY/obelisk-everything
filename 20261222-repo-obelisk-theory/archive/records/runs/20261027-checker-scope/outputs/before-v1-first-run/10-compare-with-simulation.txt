@@ -1,0 +1,11 @@
+# tracker #41: compare_with_simulation.mjs on the BEFORE clone (HEAD 0ddb202), 2026-10-27T16:30:00Z, node v26.12.0
+# 1. checkCoverage errors: simulation (#37 simulation-output.txt) vs real checker (05-negative-controls.txt)
+{"case":"control","simulation":0,"real":0,"sameErrorSet":true,"sameOrder":true,"onlyInSimulation":[],"onlyInReal":[]}
+{"case":"NEGATIVE CONTROL 1","simulation":20,"real":20,"sameErrorSet":true,"sameOrder":true,"onlyInSimulation":[],"onlyInReal":[]}
+{"case":"NEGATIVE CONTROL 2 = adversarial (a)","simulation":1,"real":1,"sameErrorSet":true,"sameOrder":true,"onlyInSimulation":[],"onlyInReal":[]}
+{"case":"NEGATIVE CONTROL 3 = adversarial (b)","simulation":2,"real":2,"sameErrorSet":true,"sameOrder":true,"onlyInSimulation":[],"onlyInReal":[]}
+{"case":"NEGATIVE CONTROL 4 = adversarial (c)","simulation":1,"real":1,"sameErrorSet":true,"sameOrder":true,"onlyInSimulation":[],"onlyInReal":[]}
+# 2. math tokens: real renderDocument vs #37 theory-math-tokens.json / theory-display-flags.json
+{"rev":"21b654b^","realCount":134,"simCount":134,"realSha256":"8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d","tokenMismatchIndexes":[],"displayFlagMismatchIndexes":[],"displayTokens":15,"katexRenderedAll":true}
+{"rev":"HEAD","realCount":163,"simCount":163,"realSha256":"6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388","tokenMismatchIndexes":[],"displayFlagMismatchIndexes":[],"displayTokens":15,"katexRenderedAll":true}
+# exit 0

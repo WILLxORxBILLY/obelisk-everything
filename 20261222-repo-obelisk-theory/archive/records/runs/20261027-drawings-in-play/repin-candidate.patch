@@ -1,0 +1,90 @@
+--- a/.github/scripts/test_claims_register.py
++++ b/.github/scripts/test_claims_register.py
+@@ -384,11 +384,14 @@
+ # the refused RULES.md line 139, moved from 'statement' to 'gone' plus 'refused'. The committed map and the
+ # other entries are unchanged. ec4d19c (#66) added the unapproved claim-map id 'wedges', and 2686827 (#72) 'attraction': one more 'added' each
+ # entry and a new rebuild map (records/runs/20261027-register-guard/RESULTS.md).
++# Re-pin candidate under tracker #80 (TC-025; register sha256 102a579c...e9): CL-166 and exterior-links revised by hand, CL-035 and CL-203 addenda
++# (statement and tc_applied; W-040), dated notes on CURRENT-POSITION 271 and RULES 139 (refused lines, new rebuild-side hashes),
++# and the unapproved claim-map id 'reach-in-sweep' (one more 'added'). records/runs/20261027-drawings-in-play/RESULTS.md.
+ # tracker #68 review M1: the committed register file itself, pinned. check_all.py accepts plain check's "stale" as a
+ # known state only while the register has this sha256; test_check_all.py asserts the two pins agree.
+-KNOWN_REGISTER_SHA256 = "d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d"
+-KNOWN_COMMITTED_MAP = "9697453c4f3509be15750d005cd9761e4ee34bc84aa2f4bfc7fb95089cc7b546"
+-KNOWN_REBUILD_MAP = "b182391f8e36a05cc4dd7b7ba11f53df5dd2d8af30a1a4b0b0473b2f2737c543"
++KNOWN_REGISTER_SHA256 = "102a579c1829ef4852227b57ff12a21855b7bf90f66216e486b72bd6c9e340e9"
++KNOWN_COMMITTED_MAP = "7cb7728a0ffe8eeb30f5610e0bcf4156dacb16ad0ac03186a05f55fd43a39b88"
++KNOWN_REBUILD_MAP = "f9995c4c79a8b697bc0d1d0ba1315632f64081031f257d9d0971b6cd94bb8be5"
+ KNOWN_ENTRIES = [
+     ('added', 'cell-admissibility', '-', '710c01731f513a52af7e0f8d376b635f6301164f4192eaaa46699892c5618814'),
+     ('added', 'cell-rules', '-', 'a8c578c97cf67324f8e227408a9dda6db17480a032c8272af3530ab034b9b225'),
+@@ -408,7 +411,7 @@
+     ('gone', 'CL-035', 'e8645d5f0b9ad2dac1aa1961f11a99925361e46d24ffdc87c80f0562f4674c48', '608bdad3389aec01272041e2fb9d937ff53be6c2b0272dd24a7cfbdce5d8da68'),
+     ('gone', 'CL-039', '151bee10e7223dd3a42ce136d328ced3c0ffde265d92243e83384a75a586a3b8', 'cd2063700e6d4ff50b8ac8e28b759263640ae7f38d982ee4ae2a7d2b7e342f6e'),
+     ('gone', 'CL-104', '348e73c4833092abd5b8fe14768cb057bc6c52f4a5584c756892a21cba11d150', '0f1236612f90cefe0526b8128d703d9e0018d49e405824dd9945d8cb47c6fb30'),
+-    ('gone', 'CL-166', 'ab746c3ccce878218783dc0d524915fe6914a7be756e6a587560ed5868c12134', '0c598f36bb506f0922978d57efa9a3086cd1e1ee442ce1e399ce7fc26baba981'),
++    ('gone', 'CL-166', 'e00564ef0d8e45305df2c64aaec695c120f113ee5eb5a330e80dc496b27e6b97', '0bb5dadb62cc32368c33291010dbebc4f7b434219ff4c6cde0fd40fd6469eae7'),
+     ('gone', 'CL-168', 'ed33c24291c92fa84212a1cc4704bc31a5ddd44a60735411e83c366aa09e0657', 'ae7e05e1b4a9fadff3fb9d6bca32c1d433355458937f217c6d9b7527707d10a7'),
+     ('gone', 'CL-169', 'b43c7aa8412ec67317b84b436c967d753b36887644af87f6e669476970e1f9ae', '4346721929438ed8cbf5d8c5ef7efcf05da7d3ea67e288654e8db54e9d958a13'),
+     ('gone', 'CL-178', 'ee2dbe9d66ecee21e2086dfd95260d497a01cb427077e3aaa800fbb5b719748c', '0af94f049e42763fc641120331f0f93627ec8cf6817cea8eacf9e5305ccb30d0'),
+@@ -419,8 +422,8 @@
+     ('gone', 'CL-198', '6509f47a7202072509eab3ed84ade28b2cb93d94b6ffddd163c9ba2ba6423e58', '9f38d71add5de462d8fd6190f36a2904b45a41beb48f7fda26f76f64fcfd9c57'),
+     ('gone', 'CL-203', '95a5a22d5e8ff8b317622ac373f93a7b4b97cbc72431bf1ceb76cfc05b99cd29', '7940c297160cd46f52a793b927f47cd96afd96ddfcc05e8fa772441fc728c896'),
+     ('gone', 'CL-208', '11ebca494dc88570de00784bb2a98e9ecc3174eb18a574c47fa44b873827e252', '9affb02b4245e30ec497ae9b2569635cf91423b902b5b45fb840af3845301a90'),
+-    ('gone', 'exterior-links', 'ab746c3ccce878218783dc0d524915fe6914a7be756e6a587560ed5868c12134', '0c598f36bb506f0922978d57efa9a3086cd1e1ee442ce1e399ce7fc26baba981'),
+-    ('refused', 'exterior-links', '-', '33f99f3deccbce1074a17e2be3d3c905c56580adbb020c061d69c769f2d1a11e'),
++    ('gone', 'exterior-links', 'e00564ef0d8e45305df2c64aaec695c120f113ee5eb5a330e80dc496b27e6b97', '0bb5dadb62cc32368c33291010dbebc4f7b434219ff4c6cde0fd40fd6469eae7'),
++    ('refused', 'exterior-links', '-', 'b50974b93adf7cb56026c5003c7ad2cf54a0c95b8ba4195ac81abe8bf5d1a4e5'),
+     ('refused', 'theory/CURRENT-POSITION.md:100', '-', '5ee0097f37eb2f98853c840b821aab198a42d5452c2ba964073b1dd50729c135'),
+     ('refused', 'theory/CURRENT-POSITION.md:102', '-', '4ce0be6efc3680b3f897628ab7e94f7a8a3f3e05a7f5540cff6a749da817b369'),
+     ('refused', 'theory/CURRENT-POSITION.md:110', '-', 'cc5740adc30642fa447d4a2bc1a1f8090dac095be6da327e92e4103a3848a3b4'),
+@@ -428,7 +431,7 @@
+     ('refused', 'theory/CURRENT-POSITION.md:122', '-', 'a563077bbc9d6294deed275ea28bb11353824c66f6e49d8418201f3d1d3b6ba1'),
+     ('refused', 'theory/CURRENT-POSITION.md:25', '-', 'b9e8def1e5491528a99e2655c156f459293d02e0714991f68bca564f51a2906b'),
+     ('refused', 'theory/CURRENT-POSITION.md:27', '-', '6a21416b7411491414d50b6cf202009bdb5be370aa1aae1258098566e6182f14'),
+-    ('refused', 'theory/CURRENT-POSITION.md:271', '-', 'a8522310b7ea088ae2d209aaced33bb68fdeb2b6b71ec957dd5d73f7fad76faa'),
++    ('refused', 'theory/CURRENT-POSITION.md:271', '-', '57d002a6ad0dd5e315d10ed4bb79f5f6f1c28a87f11df10f71821bc7c3a74f68'),
+     ('refused', 'theory/CURRENT-POSITION.md:275', '-', '559fe2113c87473f10c09d6d0ff5f5ce00330f95d18a8ec5f1ac0172183cd8e9'),
+     ('refused', 'theory/CURRENT-POSITION.md:31', '-', '520c62477d317cb364d15d356d618906e1837ba2ae2857e9e88af36aa2626206'),
+     ('refused', 'theory/CURRENT-POSITION.md:35', '-', 'd47faf2ce2fe3ffd2fad276078e935f7c395911da74af52ad60019277f8b9380'),
+@@ -438,7 +441,7 @@
+     ('refused', 'theory/CURRENT-POSITION.md:69', '-', '8f3460fbfe684f6f1788bc0e436e268fde97e0c4a426c861e58e65d04afcb171'),
+     ('refused', 'theory/CURRENT-POSITION.md:77', '-', '7ee52f8d2cea91fb0c96839c22e4328ed71b70a9ab676eaa86d22fd41b87b23d'),
+     ('refused', 'theory/CURRENT-POSITION.md:91', '-', '7e74e7d6447b71e650534a949d05c7708c4c828ecdb6257f669c60b55d78d891'),
+-    ('refused', 'theory/formalization/RULES.md:139', '-', '33f99f3deccbce1074a17e2be3d3c905c56580adbb020c061d69c769f2d1a11e'),
++    ('refused', 'theory/formalization/RULES.md:139', '-', 'b50974b93adf7cb56026c5003c7ad2cf54a0c95b8ba4195ac81abe8bf5d1a4e5'),
+     ('refused', 'theory/formalization/RULES.md:143', '-', '3fc083b9798f35aa246a42331d5ec556f98495e2136e6e21fa163ca0e171f6a2'),
+     ('refused', 'theory/formalization/RULES.md:144', '-', '98889ceb5d4e071f1758a96f5a1201069640d3f1a67be1a66a6835e4863e5aa1'),
+     ('refused', 'theory/formalization/RULES.md:158', '-', '8576601de5eb7c39d412a8f05535e5a05d677425bb2c08e2cf932d47448a3f24'),
+@@ -448,6 +451,7 @@
+     ('refused', 'theory/formalization/RULES.md:29', '-', 'c9eba315ddaae20c44822e102a7f07ea6ef7fdf8c74e7ddcdcd5f712bd437a81'),
+     ('refused', 'theory/formalization/RULES.md:51', '-', '68a8d135e6bba2651306c929f95c30c79a770e92ce4221a34190b97069644479'),
+     ('refused', 'theory/formalization/RULES.md:52', '-', '9e1ca70e2e5b812107d03f600f5ce95fdf0737c4e1eedfea6cf81120acc9ca2e'),
++    ('added', 'reach-in-sweep', '-', '546373cb73a69de70b48665d8bfae691b441d8c9f8a6932a8cd2a44e9b60fa43'),
+ ]
+ KNOWN_ENTRIES = [tuple(e) for e in KNOWN_ENTRIES]
+ IN_REPO_RECORD_TREES = ["theory/conjectures", "theory/changes"]
+@@ -531,10 +535,10 @@
+         self.assertEqual(carrier, REFUSED_LINES)
+         self.assertEqual({k for k, e in refused.items() if e["kind"] == "claim-map"}, {"exterior-links"})
+         old = {r["id"]: r for r in committed}
+-        # Only the eight unapproved claim-map ids (seven at ec4d19c, plus attraction at 2686827) are new; no CL row is minted.
++        # Only the nine unapproved claim-map ids (seven at ec4d19c, attraction at 2686827, reach-in-sweep under #80) are new; no CL row is minted.
+         minted = [r for r in rebuilt if r["id"] not in old]
+         self.assertEqual(sorted(r["id"] for r in minted), sorted(["cells", "cell-rules", "week-facts", "heredity",
+-                         "never-raises-instances", "cell-admissibility", "wedges", "attraction"]))
++                         "never-raises-instances", "cell-admissibility", "wedges", "attraction", "reach-in-sweep"]))
+         self.assertEqual({r["kind"] for r in minted}, {"claim-map"})
+         self.assertEqual([r["id"] for r in rebuilt if r["id"].startswith("CL-") and r["id"] not in old], [])
+         # No rebuilt row carries a refused text. (Line 102 is split into spans: CL-206 and CL-207 stay live
+--- a/.github/scripts/check_all.py
++++ b/.github/scripts/check_all.py
+@@ -71,7 +71,7 @@
+ # #57/#61/#68; pinned against 2686827, #72 added 'attraction'), which test_check_all.py asserts. Re-pin both together, with the change explained.
+ REGISTER_SNAPSHOT = dict(
+     # tracker #68 review M1: the committed register file itself (KNOWN_REGISTER_SHA256 in test_claims_register.py).
+-    register_sha256="d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d",
++    register_sha256="102a579c1829ef4852227b57ff12a21855b7bf90f66216e486b72bd6c9e340e9",
+     differences=58,
+     differences_sha256="7e48488265793427bf8a01059a0f275917fe2c0e8dc8dd0551d1fe3c255624dc",
+     committed_map_sha256="9697453c4f3509be15750d005cd9761e4ee34bc84aa2f4bfc7fb95089cc7b546",

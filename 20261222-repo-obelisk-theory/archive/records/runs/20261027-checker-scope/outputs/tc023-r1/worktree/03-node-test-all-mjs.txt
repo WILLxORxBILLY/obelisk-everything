@@ -1,0 +1,31 @@
+# tracker #41, TC-023 recheck R1 fix, in the shared worktree (HEAD fe284ce + uncommitted diff): node --test on every test_*.mjs (as check_all.py's render-guards)
+# 2026-10-27T17:33:57Z; checkout /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468; HEAD fe284cec9bb4162d78e5bcd6b7ae8301b1c16136; git status --short:  M .github/scripts/check_research.mjs  M .github/scripts/research_contract.current-edition.json  M .github/scripts/test_research.mjs  M records/runs/20261027-checker-scope/cli_negative_controls.mjs  M records/runs/20261027-checker-scope/real_negative_controls.mjs ?? records/runs/20261027-checker-scope/adversarial-empty-replacement-r1.json ?? records/runs/20261027-checker-scope/adversarial-heading-alias-r1.json ?? records/runs/20261027-checker-scope/adversarial-unpinned-alias-r1.json ?? records/runs/20261027-checker-scope/make_adversarial_contracts_rebase.py ?? records/runs/20261027-checker-scope/outputs/tc023-r1/ ?? records/runs/20261027-checker-scope/tc023-r1.patch ?? records/runs/20261027-flow-test-v5/ ?? records/runs/20261027-ident-test-v5/ ?? records/runs/20261027-real-motion-scope/review-probe-drift-v3.py 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468): sh -c node --test .github/scripts/test_*.mjs
+✔ proof-status successor is accepted without permitting adoption or reversion (153.623917ms)
+✔ proof-status successor is accepted without permitting adoption or reversion (117.277292ms)
+✔ CLI checks the real reading set and reports its counts (871.802584ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (876.063792ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (11.570459ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (9.093542ms)
+✔ scope paths stay inside this repository (tracker #41) (0.414042ms)
+✔ links check rendered targets, headings, escapes, and duplicates (3.190292ms)
+✔ listed repository targets are not additional checked documents (1.264667ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.758542ms)
+✔ external directories require listed children and validate README fragments (0.932291ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.345ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (110.981917ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.259625ms)
+✔ unpaired dollar prices render as text without accepting broken math (1.281792ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.973083ms)
+✔ render inline and display math; reject an invalid command (4.758833ms)
+✔ approved state clarification is accepted but its removal is rejected (163.99425ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2230.692583
+# exit 0

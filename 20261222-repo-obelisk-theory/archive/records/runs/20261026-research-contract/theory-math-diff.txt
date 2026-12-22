@@ -1,0 +1,11 @@
+# tracker #37: output of python3 -I dump_math_tokens.py <repo root>, 2026-10-27T00:30:25Z
+21b654b^: 134 tokens, sha256(JSON.stringify) 8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d
+HEAD: 163 tokens, sha256(JSON.stringify) 6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388
+insert: before[2:2] []  ->  after[2:6] ['A', 'A', 'L2', 'L2']
+insert: before[9:9] []  ->  after[13:16] ['A', 'A', 'A']
+insert: before[33:33] []  ->  after[40:46] ['h<1', '1', 'A', 'A', 'A', 'A']
+insert: before[44:44] []  ->  after[57:62] ['L2', 'L2', 'x', 'L2=x', 'L2']
+insert: before[112:112] []  ->  after[130:134] ['A', 'A', 'L3', 'L3']
+replace: before[113:114] ['I(\\sigma)=\\{q\\in C:\\ B(q,\\operatorname{place}(e))\\geq0\n\\text{ for every expression }e\\text{ in }\\sigma\\}.']  ->  after[135:136] ['I(\\sigma)=\\{q\\in C:\\ B(q,\\operatorname{place}(e))\\geq0\n\\text{ for every cell }c\\text{ in }\\sigma\\}.']
+insert: before[117:117] []  ->  after[139:142] ['A', '(3,0,0)', '(0.05,0,0.99)']
+replace: before[122:123] ['g(\\sigma)=0\\quad\\Longleftrightarrow\\quad IRV(\\sigma)=0\n\\quad\\Longleftrightarrow\\quad \\text{every expression has zero departure}.']  ->  after[147:152] ['(3,0,0)\\to(0.05,0,0.99)', 'L3', 'A', 'L3', 'g(\\sigma)=0\\quad\\Longleftrightarrow\\quad IRV(\\sigma)=0\n\\quad\\Longleftrightarrow\\quad \\text{every cell has zero departure}.']

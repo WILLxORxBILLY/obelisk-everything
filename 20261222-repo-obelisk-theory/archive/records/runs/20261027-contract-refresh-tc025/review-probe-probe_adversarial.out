@@ -1,0 +1,28 @@
+## control
+CLI PASS [] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+test_research exit 0, failing: []
+## A: tc025Refresh removed
+CLI FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+test_research exit 1, failing: ['✖ proof-status successor is accepted without permitting adoption or reversion (25.812375ms)', '✖ CLI checks the real reading set and reports its counts (581.808833ms)', '✖ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (1.009917ms)', '✖ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (0.575209ms)', '✖ coverage rejects omissions, source changes, and core-theory changes (7.756375ms)', '✖ failing tests:', '✖ proof-status successor is accepted without permitting adoption or reversion (25.812375ms)', '✖ CLI checks the real reading set and reports its counts (581.808833ms)', '✖ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (1.009917ms)', '✖ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (0.575209ms)', '✖ coverage rejects omissions, source changes, and core-theory changes (7.756375ms)']
+## B: tc025Refresh moved before tc023Refresh (key order)
+CLI FAIL ['Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## C: section 8 keyed by the current heading, not the frozen key
+CLI FAIL ['Theory section changed: 8. The interior accounted for by expressions'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## D: bindsTheoryText key deleted
+CLI FAIL ['Contract: tc025Refresh carries theory values but is not marked bindsTheoryText', 'Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## E: one word added to the THEORY.md preamble
+CLI FAIL ['Theory file changed: THEORY.md sha256 differs from tc025Refresh.theorySha256.successor'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## F: one sentence added to section 7 (outside TC-025)
+CLI FAIL ['Theory section changed: 7. The State Law', 'Theory file changed: THEORY.md sha256 differs from tc025Refresh.theorySha256.successor'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## G: formula added AND both digests forged to match (only the math pin left)
+CLI FAIL ['Original theory mathematics changed'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## H: theory digest planted in checkedDocuments
+CLI FAIL ['Contract: checkedDocuments carries theory values but is not marked bindsTheoryText'] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+## I: a new program document under theory/ (staged), contract unchanged
+CLI PASS [] pin={'count': 113, 'sha256': '436bf076bf35a3e06fdfbba5812c5d35a2c51416875b312b4358ab709d9e885d'}
+test_research exit 1, failing: ['✖ CLI checks the real reading set and reports its counts (595.242208ms)', '✖ failing tests:', '✖ CLI checks the real reading set and reports its counts (595.242208ms)']
+## J: tc025Refresh dropped from the test list only
+CLI PASS [] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}
+test_research exit 1, failing: ['✖ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (0.82725ms)', '✖ failing tests:', '✖ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (0.82725ms)']
+## K: tc025Refresh gains a section digest under a heading the frozen contract lacks
+CLI PASS [] pin={'count': 112, 'sha256': 'b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9'}

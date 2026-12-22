@@ -1,0 +1,4 @@
+cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+command: ["/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/tools/context/.venv/bin/python", "-I", "-B", "-c", "\nimport importlib.util, sys\nmissing = []\nfor name in ('context.dev', 'httpx'):\n    try: found = importlib.util.find_spec(name)\n    except ModuleNotFoundError: found = None\n    if found is None: missing.append(name)\nprint('Missing SDK dependencies:', missing)\nsys.exit(2 if missing else 0)\n"]
+
+status: unavailable; exit_code: None; reason: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/tools/context/.venv/bin/python'

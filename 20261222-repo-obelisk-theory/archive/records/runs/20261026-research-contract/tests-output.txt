@@ -1,0 +1,77 @@
+# tracker #37: 2026-10-27T00:29:29Z HEAD 4139367f1618a701ac292f27fcf39803eff40379; working tree also holds other sessions' uncommitted package/ edits (git status below); tracker #37 touched no package file
+ M .github/scripts/research_contract.current-edition.json
+ M records/runs/20261023-where-cells-go/PACKET.md
+ M records/runs/20261026-carrier-integration/RESULTS.md
+ M records/runs/20261026-software-housekeeping/review.md
+ M theory/CLAIMS.jsonl
+ M theory/changes/README.md
+ M theory/changes/TC-021-register-rows-follow-cell-and-hull-rulings.md
+ M theory/formalization/LEAN.md
+?? records/runs/20261026-carrier-integration/errata-applied.md
+?? records/runs/20261026-carrier-integration/register-check-after-errata.txt
+?? records/runs/20261026-carrier-integration/simbuild-output.txt
+?? records/runs/20261026-carrier-integration/simbuild.py
+?? records/runs/20261026-research-contract/
+# command: PYTHONPATH=package/src ~/.venvs/obelisk/bin/python -m pytest package/tests -q -p no:cacheprovider
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/repository/test_retained_obelisk_integrity.py _____
+ImportError while importing test module '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/tests/repository/test_retained_obelisk_integrity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+package/tests/repository/test_retained_obelisk_integrity.py:13: in <module>
+    from obelisk_record_view import PROGRAM_PARTS, record_view, strip_program_pointer
+package/tests/repository/obelisk_record_view.py:30: in <module>
+    from oversight.tools.relocation import RECORD, current_path
+E   ModuleNotFoundError: No module named 'oversight'
+=========================== short test summary info ============================
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.38s
+# exit 2
+
+# second run, 2026-10-27T00:29:36Z: same command with --ignore=package/tests/repository (the collection error above is the 'oversight' module, absent in this checkout)
+...........................................................s. [ 33%]
+.....s................F........................................ [ 67%]
+...................................................... [ 96%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 181 passed, 2 skipped, 38 subtests passed in 36.20s
+# exit 1
+
+# third run (after the head's follow-up: patch applied, test pins updated, contract replacements set), 2026-10-27T00:33:32Z, HEAD dcc2ac1488213943105bba80c13a708a012d680e: same command with --ignore=package/tests/repository
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 181 passed, 2 skipped, 38 subtests passed in 36.41s
+# exit 1
+
+# fourth run (after the review errata), 2026-10-27T00:49:14Z, HEAD 6c4b9b9ea682b70b5be586a8df9ed475d47a9977: same command with --ignore=package/tests/repository
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 181 passed, 2 skipped, 38 subtests passed in 36.67s

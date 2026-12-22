@@ -1,0 +1,33 @@
+{
+ "micro_us": {
+  "tan_minus_angle": {
+   "R<1.1": 0.9490145999999997,
+   "R>=1.1": 0.1490124999999995
+  },
+  "tent_solid_angle": {
+   "R<1.1": 0.9617270999999996,
+   "R>=1.1": 0.2388937500000021
+  },
+  "gap_one_cell tent": {
+   "R<1.1": 1.0789083499999992,
+   "R>=1.1": 0.31081249999999894
+  },
+  "gap_one_cell sector": {
+   "R<1.1": 1.1607812500000008,
+   "R>=1.1": 302.6044896
+  },
+  "gap_one_cell sweep": {
+   "R<1.1": 1.1588229000000894,
+   "R>=1.1": 0.3805249999999205
+  }
+ },
+ "end_to_end_cpu_s": {
+  "C7 one_cell_landing, 54 starts, tent": 0.4199920000000006,
+  "ident D generating side, seeds 0-49 (world + landing record), tent": 0.4149400000000014,
+  "ident decision side, lik.predict_landing, D seeds 0-49, tent": 0.08632900000000276,
+  "C7 one_cell_landing, 54 starts, sweep": 0.5076290000000014,
+  "ident D generating side, seeds 0-49 (world + landing record), sweep": 0.49425899999999956,
+  "ident decision side, lik.predict_landing, D seeds 0-49, sweep": 0.0990019999999987,
+  "C7 one_cell_landing, 54 starts, sector": 138.62465300000002
+ }
+}

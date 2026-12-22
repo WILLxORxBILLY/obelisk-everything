@@ -1,0 +1,23 @@
+# tracker #41: attempt 1, NODE_PATH only. 2026-10-27T16:22:13Z, HEAD 0ddb202ae15e74bfe585a7b35a7f1c639e9f612f, node v26.12.0
+# cmd: NODE_PATH=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules node .github/scripts/check_research.mjs
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'markdown-it' imported from /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/check_research.mjs
+Did you mean to import "markdown-it/dist/markdown-it.cjs.js"?
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:343:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:752:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:772:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:810:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:651:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.12.0
+# exit 1

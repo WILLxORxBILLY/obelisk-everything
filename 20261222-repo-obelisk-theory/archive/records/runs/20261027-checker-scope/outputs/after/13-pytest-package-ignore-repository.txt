@@ -1,0 +1,18 @@
+# tracker #41: pytest package/tests --ignore=package/tests/repository on /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-after (HEAD 0ddb202 + checker-scope.patch; package/ untouched), 2026-10-27T16:36:13Z, Python 3.14.8
+# cmd: PYTHONPATH=package/src ~/.venvs/obelisk/bin/python -m pytest package/tests -q -p no:cacheprovider --ignore=package/tests/repository
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+1 failed, 181 passed, 2 skipped, 38 subtests passed in 75.82s (0:01:15)
+# exit 1

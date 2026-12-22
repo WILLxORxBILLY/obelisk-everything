@@ -1,0 +1,32 @@
+--- a/.github/scripts/test_claims_register.py
++++ b/.github/scripts/test_claims_register.py
+@@ -388,6 +388,9 @@
+ # (statement and tc_applied; W-040), CL-035 and CL-203 dated addenda (tc_applied only; statements unchanged), dated notes on
+ # CURRENT-POSITION 271 and RULES 139 (refused lines, new rebuild-side hashes),
+ # and the unapproved claim-map id 'reach-in-sweep' (one more 'added'). records/runs/20261027-drawings-in-play/RESULTS.md.
++# Re-pin candidate, TC-025 errata (tracker #80, review M2): the TC-025 note on CURRENT-POSITION 271 reworded ('a test built
++# on the package now could choose only among three'); one refused-line hash and the differences hash move; register file
++# and both map hashes unchanged.
+ # tracker #68 review M1: the committed register file itself, pinned. check_all.py accepts plain check's "stale" as a
+ # known state only while the register has this sha256; test_check_all.py asserts the two pins agree.
+ KNOWN_REGISTER_SHA256 = "102a579c1829ef4852227b57ff12a21855b7bf90f66216e486b72bd6c9e340e9"
+@@ -432,7 +435,7 @@
+     ('refused', 'theory/CURRENT-POSITION.md:122', '-', 'a563077bbc9d6294deed275ea28bb11353824c66f6e49d8418201f3d1d3b6ba1'),
+     ('refused', 'theory/CURRENT-POSITION.md:25', '-', 'b9e8def1e5491528a99e2655c156f459293d02e0714991f68bca564f51a2906b'),
+     ('refused', 'theory/CURRENT-POSITION.md:27', '-', '6a21416b7411491414d50b6cf202009bdb5be370aa1aae1258098566e6182f14'),
+-    ('refused', 'theory/CURRENT-POSITION.md:271', '-', '57d002a6ad0dd5e315d10ed4bb79f5f6f1c28a87f11df10f71821bc7c3a74f68'),
++    ('refused', 'theory/CURRENT-POSITION.md:271', '-', '1f204e1e81ac386f9cd9d5f67066834ec5b9e9deeb45b3e50026c8a1f0384b23'),
+     ('refused', 'theory/CURRENT-POSITION.md:275', '-', '559fe2113c87473f10c09d6d0ff5f5ce00330f95d18a8ec5f1ac0172183cd8e9'),
+     ('refused', 'theory/CURRENT-POSITION.md:31', '-', '520c62477d317cb364d15d356d618906e1837ba2ae2857e9e88af36aa2626206'),
+     ('refused', 'theory/CURRENT-POSITION.md:35', '-', 'd47faf2ce2fe3ffd2fad276078e935f7c395911da74af52ad60019277f8b9380'),
+--- a/.github/scripts/check_all.py
++++ b/.github/scripts/check_all.py
+@@ -73,7 +73,7 @@
+     # tracker #68 review M1: the committed register file itself (KNOWN_REGISTER_SHA256 in test_claims_register.py).
+     register_sha256="102a579c1829ef4852227b57ff12a21855b7bf90f66216e486b72bd6c9e340e9",
+     differences=59,
+-    differences_sha256="be409d6f2c63d02adc256d0a63c064e114d8943f0969556373f43c324ce6309d",
++    differences_sha256="cf97c22468d51d0da28c1b6388ccdf77591192f6d33055728624948c29128f26",
+     committed_map_sha256="7cb7728a0ffe8eeb30f5610e0bcf4156dacb16ad0ac03186a05f55fd43a39b88",
+     rebuild_map_sha256="f9995c4c79a8b697bc0d1d0ba1315632f64081031f257d9d0971b6cd94bb8be5",
+ )

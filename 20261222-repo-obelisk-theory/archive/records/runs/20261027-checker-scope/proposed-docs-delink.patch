@@ -1,0 +1,81 @@
+diff --git a/README.md b/README.md
+index ba39885..97d5a9d 100644
+--- a/README.md
++++ b/README.md
+@@ -95,10 +95,10 @@ Identifiers are `<prefix>-NNN` and are never reused.
+ | Theory statement | carrier claim, `CL-NNN`; proof claim id | approval carriers above; [theory/proofs/claim-map.json](theory/proofs/claim-map.json) | yes |
+ | Conjecture | `C-` | [theory/conjectures/](theory/conjectures/README.md) | yes |
+ | Theory-change proposal | `TC-` | [theory/changes/](theory/changes/README.md) | no; the carrier changes when Will rules |
+-| Hypothesis | `H-` | [experiments/register/hypotheses/ — external](../experiments/register/hypotheses/README.md) | yes |
+-| Experiment | `E-` | [experiments/runs/ — external](../experiments/README.md)`<subject>/<yyyymmdd>-run-NN/`; Canonicle use case under `experiments/runs/canonicle/`; runs that moved to the Canonicle cluster under its subject homes `../canonicle/research/corpus/experiments/` and `../canonicle/research/semantic-extraction/experiments/` | no |
+-| Lesson | `L-` | [experiments/register/lessons/ — external](../experiments/register/lessons/README.md) (index); records under `experiments/register/lessons/` | no |
+-| Instrument | `I-` | `experiments/register/applications/<app>/instruments/` ([applications — external](../experiments/register/applications/README.md)) | no |
++| Hypothesis | `H-` | experiments/register/hypotheses/ — external (canonicle `oversight/experiments/register/hypotheses/README.md`, not in this repository) | yes |
++| Experiment | `E-` | experiments/runs/ — external (canonicle `oversight/experiments/README.md`, not in this repository)`<subject>/<yyyymmdd>-run-NN/`; Canonicle use case under `experiments/runs/canonicle/`; runs that moved to the Canonicle cluster under its subject homes `../canonicle/research/corpus/experiments/` and `../canonicle/research/semantic-extraction/experiments/` | no |
++| Lesson | `L-` | experiments/register/lessons/ — external (canonicle `oversight/experiments/register/lessons/README.md`, not in this repository) (index); records under `experiments/register/lessons/` | no |
++| Instrument | `I-` | `experiments/register/applications/<app>/instruments/` (applications — external (canonicle `oversight/experiments/register/applications/README.md`, not in this repository)) | no |
+ | Proof | Lean declarations | [theory/proofs/](theory/proofs/README.md); `theory/proofs/lean/` is the only live Lean copy | via proof claim ids |
+ 
+ Each folder README has the index table and a template from
+@@ -129,7 +129,7 @@ from both distribution types on macOS, Windows, and Linux, using Python 3.12,
+ checks establish package behavior for the explicit-window command. They do
+ not establish an empirical mapping.
+ 
+-See the [installation and verification guide — external](../experiments/guide/INSTALL.md). Do not run
++See the installation and verification guide — external (canonicle `oversight/experiments/guide/INSTALL.md`, not in this repository). Do not run
+ `pip install obelisk` against a public package index: this project has not
+ published a PyPI package or claimed that name.
+ 
+@@ -147,11 +147,11 @@ proof that its future implementation or scientific claims are complete.
+ - [Historical theory checkpoint](theory/README.md): the exact paused folder discussion.
+ - [Proofs](theory/proofs/README.md): mathematical evidence and reproduction.
+ - [Source code](package/src/README.md): shared software implementation responsibilities.
+-- [Applications — external](../experiments/register/applications/README.md): runnable domain-specific uses.
+-- [Usage — external](../experiments/guide/USAGE.md): the explicit-window command, its input, and its results.
++- Applications — external (canonicle `oversight/experiments/register/applications/README.md`, not in this repository): runnable domain-specific uses.
++- Usage — external (canonicle `oversight/experiments/guide/USAGE.md`, not in this repository): the explicit-window command, its input, and its results.
+ - [Tests](package/tests/README.md): checks of specified software behavior.
+-- [Experiments — external](../experiments/README.md): investigations and their evidence.
+-- [Documentation — external](../experiments/guide/DOCUMENTATION.md): installation, usage, interfaces, and extension guidance.
++- Experiments — external (canonicle `oversight/experiments/README.md`, not in this repository): investigations and their evidence.
++- Documentation — external (canonicle `oversight/experiments/guide/DOCUMENTATION.md`, not in this repository): installation, usage, interfaces, and extension guidance.
+ - [GitHub automation](.github/README.md): current checks and future verification responsibilities.
+ 
+ The "add it to obelisk" intake is retired (Will, #hermes [1560259066691850242](https://discord.com/channels/1544765860248555600/1544765940355567696/1560259066691850242)). Items Will
+diff --git a/design/PROGRAM-DESIGN-SOURCES.md b/design/PROGRAM-DESIGN-SOURCES.md
+index 94d06cd..9b00bb1 100644
+--- a/design/PROGRAM-DESIGN-SOURCES.md
++++ b/design/PROGRAM-DESIGN-SOURCES.md
+@@ -25,7 +25,7 @@ All paths are at `origin/main` `45d302bb` unless a local path is given. Founder
+ | Current theory text (retained record) | `oversight/obelisk/theory/CURRENT-POSITION.md` | Baseline, comparison |
+ | Theory checkpoint "Nothing decided" | [`theory/README.md`](../theory/README.md), Will [1559399916306956361](https://discord.com/channels/1544765860248555600/1544765940355567696/1559399916306956361) | Status of the folder design |
+ | Accepted architecture and dependency rules | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Section 7.2 |
+-| Experiments and applications responsibilities | [`experiments/README.md`](../../experiments/README.md), [`experiments/register/applications/README.md`](../../experiments/register/applications/README.md) | Sections 4, 7 |
++| Experiments and applications responsibilities | `experiments/README.md` (canonicle `oversight/experiments/README.md`, not in this repository), `experiments/register/applications/README.md` (canonicle `oversight/experiments/register/applications/README.md`, not in this repository) | Sections 4, 7 |
+ | Research integration note | [`theory/RESEARCH-INTEGRATION.md`](../theory/RESEARCH-INTEGRATION.md) | Self-duality clarification (comparison K2) |
+ | Claim map and proofs | [`theory/proofs/CLAIM-MAP.md`](../theory/proofs/CLAIM-MAP.md), [`theory/proofs/claim-map.json`](../theory/proofs/claim-map.json) | Conjecture links, section 2 |
+ | Formalization status and approved rules | `oversight/obelisk/theory/formalization/STATUS.md`, `formalization/RULES.md` | Baseline; comparison K2, K15 |
+diff --git a/package/src/README.md b/package/src/README.md
+index a758c26..2cf924a 100644
+--- a/package/src/README.md
++++ b/package/src/README.md
+@@ -42,6 +42,6 @@ world (W2) and the reading chain that routes every reading through
+ `window.assess`. These are instruments and worlds an application declares,
+ not theory. See the
+ [license scope](../../LICENSE.md) for original software code and the
+-[usage guide](../../../experiments/guide/USAGE.md) for inputs, outcomes, and limits.
++usage guide (canonicle `oversight/experiments/guide/USAGE.md`, not in this repository) for inputs, outcomes, and limits.
+ 
+ See [architecture](../../design/ARCHITECTURE.md).
+diff --git a/theory/RECONCILIATION-20261020.md b/theory/RECONCILIATION-20261020.md
+index 5788f78..3c22047 100644
+--- a/theory/RECONCILIATION-20261020.md
++++ b/theory/RECONCILIATION-20261020.md
+@@ -109,6 +109,6 @@ This edition corrects descriptions and status, registers completed evidence and
+ 
+ The executable checks are `claims_register.py check`, `check_proofs.py`, the documentation/research checks and their tests. Lean reproduction is `PATH="$HOME/.elan/bin:$PATH" sh theory/proofs/reproduce.sh` from the Obelisk root; draft elaboration commands are in [LEAN.md](formalization/LEAN.md). Receipts for this local reconciliation are retained at `~/.hermes/head/obelisk-reconciliation-20261020/`; no historical receipt is claimed to cover changed bytes.
+ 
+-Publication remains separate. PR 228 is an earlier safety snapshot, not a current coherent merge target. The [edition-binding review — external historical source-workspace path](../../records/findings/audits/2026-10-20-obelisk-reconciliation/REVIEW.md) restores exact original members and binds the reconciled live successors without changing historical manifests or weakening membership checks. This repairs the inherited local integrity failures; it is not a merge or new scientific acceptance. The local wiki successor is checked against the reconciled register; PR 230 itself is unchanged. The viewer worktree and parked China material remain separate. No commits, pushes, merges, new research or application release are authorized by this document.
++Publication remains separate. PR 228 is an earlier safety snapshot, not a current coherent merge target. The edition-binding review — external historical source-workspace path (canonicle `oversight/records/findings/audits/2026-10-20-obelisk-reconciliation/REVIEW.md`, not in this repository) restores exact original members and binds the reconciled live successors without changing historical manifests or weakening membership checks. This repairs the inherited local integrity failures; it is not a merge or new scientific acceptance. The local wiki successor is checked against the reconciled register; PR 230 itself is unchanged. The viewer worktree and parked China material remain separate. No commits, pushes, merges, new research or application release are authorized by this document.
+ 
+ The remaining research interfaces are explicit: empirical placement/L2 measurement, general target/trace mechanisms, composed controller-process dynamics, recursive competence/agency, axis-semantics bridges, the standalone finite sandwich and configuration stability, and the archived top-pair integration. They do not prevent recording the completed work accurately. Finishing this bounded reconciliation is not a claim that every historical source or prior obligation has been exhaustively adjudicated.

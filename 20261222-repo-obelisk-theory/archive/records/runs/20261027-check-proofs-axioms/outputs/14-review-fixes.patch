@@ -1,0 +1,138 @@
+diff --git a/.github/scripts/check_proofs.py b/.github/scripts/check_proofs.py
+index 1cbf8c1..5249e4f 100644
+--- a/.github/scripts/check_proofs.py
++++ b/.github/scripts/check_proofs.py
+@@ -71,11 +71,26 @@ SECTION_RE = re.compile(r"^(?:noncomputable\s+)?section\b")
+ END_RE = re.compile(r"^end\b")
+ OPEN_RE = re.compile(r"^open\s+(?!scoped\b)(.+)$", re.MULTILINE)
+ 
+-# Axiom-report coverage (tracker #70). A module Obelisk/X.lean "has a check file" when
+-# check/XAxioms.lean exists. Every declaration the claim map lists for such a module needs a
+-# `#print axioms` line in that file, and every `#print axioms` line there must name a declaration
+-# of the module itself. The entries below are the gaps that already existed at 1904238; they are
+-# pinned so the list can only shrink: an entry that is no longer needed is itself an error.
++# Axiom-report coverage (tracker #70). The report of module Obelisk/X.lean is check/XAxioms.lean.
++# Every declaration the claim map lists for a covered module needs a `#print axioms` line in its
++# report, and every `#print axioms` line there must name a declaration of the module itself.
++# Print lines for declarations the claim map does not list are a convention, not a check: they can
++# be dropped or duplicated without failing.
++#
++# Covered modules: the 18 that had a report at 1904238. A covered module whose report disappears
++# fails; a module with a report that is not on this list fails until it is added here. A test pins
++# this list to contain the 18, so it can only grow.
++AXIOM_REPORT_MODULES = frozenset({
++    "Obelisk/Aperture.lean", "Obelisk/Arrangement.lean", "Obelisk/Boundary.lean",
++    "Obelisk/CellAdmissibility.lean", "Obelisk/CellRules.lean", "Obelisk/Cells.lean",
++    "Obelisk/CircleSegment.lean", "Obelisk/Consequences.lean", "Obelisk/DiminishingReturns.lean",
++    "Obelisk/FiniteSandwich.lean", "Obelisk/Heredity.lean", "Obelisk/Interior.lean",
++    "Obelisk/Lipschitz.lean", "Obelisk/NeverRaisesInstances.lean", "Obelisk/RelDeparture.lean",
++    "Obelisk/RelDepartureRecovery.lean", "Obelisk/Wedges.lean", "Obelisk/WeekFacts.lean",
++})
++# Exceptions: the 21 gaps that already existed at 1904238. An entry that is no longer needed is an
++# error here. A test fixes the exceptions at 21 entries, all from that baseline, so a new entry
++# cannot be slipped in alongside a deleted print line; closing a gap means editing that test too.
+ # Interior's report (check/InteriorAxioms.lean) is a hash-pinned preserved upstream file, so its
+ # gaps cannot be closed there. The others are in added report files the theory owner may extend.
+ AXIOM_REPORT_UNPRINTED = {
+@@ -222,11 +237,25 @@ def axiom_report_errors(lean_root: Path, claim_map: dict) -> list[str]:
+                 names.append(item.get("name", ""))
+     reports_seen: set[str] = set()
+     modules_seen: set[str] = set()
+-    for module in sorted((lean_root / "Obelisk").glob("*.lean")) if (lean_root / "Obelisk").is_dir() else []:
+-        relative = f"Obelisk/{module.name}"
++    on_disk = {
++        f"Obelisk/{module.name}"
++        for module in ((lean_root / "Obelisk").glob("*.lean") if (lean_root / "Obelisk").is_dir() else [])
++    }
++    for relative in sorted(AXIOM_REPORT_MODULES | on_disk):
++        module = lean_root / relative
+         report_relative = f"check/{module.stem}Axioms.lean"
+         report = lean_root / report_relative
++        if relative not in AXIOM_REPORT_MODULES:
++            if report.is_file():
++                errors.append(
++                    f"Axiom report {report_relative} is not covered: add {relative} to AXIOM_REPORT_MODULES in check_proofs.py"
++                )
++            continue
++        if not module.is_file():
++            errors.append(f"Covered module {relative} is missing (AXIOM_REPORT_MODULES in check_proofs.py)")
++            continue
+         if not report.is_file():
++            errors.append(f"Axiom report missing for covered module {relative}: {report_relative}")
+             continue
+         reports_seen.add(report_relative)
+         modules_seen.add(relative)
+diff --git a/.github/scripts/test_check_proofs.py b/.github/scripts/test_check_proofs.py
+index 59ea46c..e164cf2 100644
+--- a/.github/scripts/test_check_proofs.py
++++ b/.github/scripts/test_check_proofs.py
+@@ -8,6 +8,9 @@ import tempfile
+ import unittest
+ from pathlib import Path
+ 
++import check_proofs
++from unittest import mock
++
+ from check_proofs import check_project, placeholder_findings, qualified_declarations
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+@@ -307,6 +310,59 @@ class AxiomReportCoverageTests(unittest.TestCase):
+                 ["Stale axiom-report gap in check_proofs.py: Obelisk/Aperture.lean:apertureA is now printed"],
+             )
+ 
++    # The state at 1904238, against which the pinned lists are fixed (review F1, F2).
++    BASELINE_MODULES = frozenset({
++        "Obelisk/Aperture.lean", "Obelisk/Arrangement.lean", "Obelisk/Boundary.lean",
++        "Obelisk/CellAdmissibility.lean", "Obelisk/CellRules.lean", "Obelisk/Cells.lean",
++        "Obelisk/CircleSegment.lean", "Obelisk/Consequences.lean", "Obelisk/DiminishingReturns.lean",
++        "Obelisk/FiniteSandwich.lean", "Obelisk/Heredity.lean", "Obelisk/Interior.lean",
++        "Obelisk/Lipschitz.lean", "Obelisk/NeverRaisesInstances.lean", "Obelisk/RelDeparture.lean",
++        "Obelisk/RelDepartureRecovery.lean", "Obelisk/Wedges.lean", "Obelisk/WeekFacts.lean",
++    })
++    BASELINE_EXCEPTIONS = frozenset(
++        {("Obelisk/Aperture.lean", "apertureA")}
++        | {("Obelisk/CircleSegment.lean", n) for n in ("segA", "baseCap", "volume_baseCap")}
++        | {("Obelisk/Interior.lean", n) for n in (
++            "pair", "fromA", "Opp", "exprInterior", "irv", "iota", "roundCone", "trunc",
++            "dual_roundCone_one", "selfDual_iff", "dual_trunc", "dual")}
++        | {("Obelisk/Lipschitz.lean", n) for n in ("relDepPlace", "F", "L")}
++        | {("Obelisk/RelDeparture.lean", "segA_eq_aOf")}
++        | {("check/ConsequencesAxioms.lean", "Obelisk.volume_room")}
++    )
++
++    def test_covered_modules_can_only_grow(self):
++        self.assertEqual(len(self.BASELINE_MODULES), 18)
++        self.assertLessEqual(self.BASELINE_MODULES, check_proofs.AXIOM_REPORT_MODULES)
++
++    def test_exceptions_are_fixed_at_the_baseline_21(self):
++        pinned = {(module, name) for module, names in check_proofs.AXIOM_REPORT_UNPRINTED.items() for name in names}
++        pinned |= {(report, name) for report, names in check_proofs.AXIOM_REPORT_FOREIGN.items() for name in names}
++        self.assertEqual(len(pinned), 21)
++        self.assertLessEqual(pinned, self.BASELINE_EXCEPTIONS)
++
++    def test_covered_module_losing_its_report_fails(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            snapshot(root)
++            self.report(root, "Wedges").unlink()
++            path = root / "theory" / "proofs" / "claim-map.json"
++            claim_map = json.loads(path.read_text(encoding="utf-8"))
++            claim_map["lean_files"].remove("check/WedgesAxioms.lean")
++            del claim_map["added_files"]["check/WedgesAxioms.lean"]
++            path.write_text(json.dumps(claim_map), encoding="utf-8")
++            self.assertEqual(
++                check_project(root),
++                ["Axiom report missing for covered module Obelisk/Wedges.lean: check/WedgesAxioms.lean"],
++            )
++
++    def test_report_of_an_unlisted_module_fails(self):
++        reduced = check_proofs.AXIOM_REPORT_MODULES - {"Obelisk/Wedges.lean"}
++        with mock.patch.object(check_proofs, "AXIOM_REPORT_MODULES", reduced):
++            self.assertEqual(
++                check_project(ROOT),
++                ["Axiom report check/WedgesAxioms.lean is not covered: add Obelisk/Wedges.lean to AXIOM_REPORT_MODULES in check_proofs.py"],
++            )
++
+     def test_removed_foreign_line_must_leave_the_pinned_list(self):
+         with tempfile.TemporaryDirectory() as directory:
+             root = Path(directory)

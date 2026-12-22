@@ -1,0 +1,13 @@
+# tracker #37: output of python3 -I selftest_render_math.py, 2026-10-27T00:30:25Z
+PASS price in prose is text
+PASS Cost: $12.50. is text
+PASS $0.002$ is one math token
+PASS '$x' throws Unclosed inline math
+PASS '$2 + 2' throws Unclosed inline math
+PASS '$2x' throws Unclosed inline math
+PASS '$2^3' throws Unclosed inline math
+PASS '$2 \\times x' throws Unclosed inline math
+PASS $$ unclosed throws Unclosed display math
+PASS code span, fence and escaped dollar are not math
+PASS inline + display gives 2 tokens
+not runnable here: KaTeX html classes; "$\notARealCommand{x}$" rejected by KaTeX

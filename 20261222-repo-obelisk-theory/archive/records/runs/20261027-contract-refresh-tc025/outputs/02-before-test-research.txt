@@ -1,0 +1,120 @@
+# tracker #83: before, worktree, test_research.mjs
+Wed Oct 28 04:26:00 UTC 2026
+✖ proof-status successor is accepted without permitting adoption or reversion (21.698833ms)
+✖ CLI checks the real reading set and reports its counts (650.658375ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (677.325375ms)
+✖ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (1.035708ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (13.618542ms)
+✔ scope paths stay inside this repository (tracker #41) (0.338458ms)
+✔ links check rendered targets, headings, escapes, and duplicates (4.362167ms)
+✔ listed repository targets are not additional checked documents (0.497417ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.367292ms)
+✔ external directories require listed children and validate README fragments (0.399417ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.336792ms)
+✖ coverage rejects omissions, source changes, and core-theory changes (6.516792ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.560458ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.453167ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.227334ms)
+✔ render inline and display math; reject an invalid command (0.286958ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 12
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1492.21925
+
+✖ failing tests:
+
+test at .github/scripts/test_proof_status_correction.mjs:7:1
+✖ proof-status successor is accepted without permitting adoption or reversion (21.698833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Theory section changed: 8. The interior accounted for by expressions',
+  +   'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_proof_status_correction.mjs:10:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at .github/scripts/test_research.mjs:19:1
+✖ CLI checks the real reading set and reports its counts (650.658375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Theory section changed: 8. The interior accounted for by expressions',
+  +   'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at .github/scripts/test_research.mjs:56:1
+✖ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (1.035708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '4ae95d90ec6fbe54fdd61deb17bd53d5092fe02d378923f7b41ab3244cf744c4'
+  - '9f8f964ff57026aaf0999012d0b47dd2dcffc3db0dbab38a25a98159b7aa652e'
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs:63:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '4ae95d90ec6fbe54fdd61deb17bd53d5092fe02d378923f7b41ab3244cf744c4',
+    expected: '9f8f964ff57026aaf0999012d0b47dd2dcffc3db0dbab38a25a98159b7aa652e',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .github/scripts/test_research.mjs:207:1
+✖ coverage rejects omissions, source changes, and core-theory changes (6.516792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Theory section changed: 8. The interior accounted for by expressions',
+  +   'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs:211:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit 1

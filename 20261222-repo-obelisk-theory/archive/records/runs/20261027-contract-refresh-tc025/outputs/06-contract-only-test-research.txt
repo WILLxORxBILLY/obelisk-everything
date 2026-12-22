@@ -1,0 +1,58 @@
+# tracker #83: after the contract edit only (test_research.mjs not edited), worktree
+Wed Oct 28 04:27:25 UTC 2026
+✔ proof-status successor is accepted without permitting adoption or reversion (47.215334ms)
+✔ CLI checks the real reading set and reports its counts (632.862625ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (664.6275ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (10.656208ms)
+✖ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (0.903541ms)
+✔ scope paths stay inside this repository (tracker #41) (0.120708ms)
+✔ links check rendered targets, headings, escapes, and duplicates (3.925ms)
+✔ listed repository targets are not additional checked documents (0.698834ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.638375ms)
+✔ external directories require listed children and validate README fragments (0.941542ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.676167ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (90.006334ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.329042ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.835ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.466417ms)
+✔ render inline and display math; reject an invalid command (0.553708ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1564.366834
+
+✖ failing tests:
+
+test at .github/scripts/test_research.mjs:74:1
+✖ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (0.903541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'theoryClarification',
+      'proofStatusCorrection',
+      'tc020CarrierRefresh',
+      'tc022CarrierRefresh',
+      'tc023Refresh',
+  +   'tc025Refresh'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/.github/scripts/test_research.mjs:82:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'theoryClarification', 'proofStatusCorrection', 'tc020CarrierRefresh', 'tc022CarrierRefresh', 'tc023Refresh', 'tc025Refresh' ],
+    expected: [ 'theoryClarification', 'proofStatusCorrection', 'tc020CarrierRefresh', 'tc022CarrierRefresh', 'tc023Refresh' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit 1

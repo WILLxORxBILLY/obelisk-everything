@@ -1,0 +1,167 @@
+diff --git a/.github/scripts/check_research.mjs b/.github/scripts/check_research.mjs
+index 9556f89..cc77c9f 100644
+--- a/.github/scripts/check_research.mjs
++++ b/.github/scripts/check_research.mjs
+@@ -124,6 +124,9 @@ export function checkCoverage(documents) {
+   // The newest successor (tracker #37, after 21b654b) takes precedence; it may also name a
+   // section's current heading where the carrier text renamed it.
+   const refresh = currentContract.tc020CarrierRefresh;
++  // TC-022 (35e9bce; tracker #40, recorded under #41) re-pins section digests and the theory math only; it takes
++  // precedence over tc020CarrierRefresh for those two and changes no heading or phrase.
++  const tc022 = currentContract.tc022CarrierRefresh;
+   // A heading map may only rename: each target is an existing heading, and no two frozen
+   // sections resolve to the same current section (tracker #37 review finding 2).
+   const frozenHeadings = Object.keys(contract.theorySections);
+@@ -141,14 +144,14 @@ export function checkCoverage(documents) {
+   for (const target of new Set(targets.filter((target, i) => targets.indexOf(target) !== i)))
+     errors.push(`Contract refresh: heading target used twice: ${target}`);
+   for (const [heading, digest] of Object.entries(contract.theorySections)) {
+-    const selectedDigest = refresh?.sections?.[heading]
++    const selectedDigest = tc022?.sections?.[heading] || refresh?.sections?.[heading]
+       || currentContract.proofStatusCorrection?.sections?.[heading]
+       || currentContract.theoryClarification?.sections?.[heading] || digest;
+     const currentHeading = refresh?.headings?.[heading] ?? heading;
+     if (!sections.has(currentHeading) || hash(sections.get(currentHeading)) !== selectedDigest)
+       errors.push(`Theory section changed: ${heading}`);
+   }
+-  const theoryMath = refresh?.theoryMath?.successor ?? contract.theoryMath;
++  const theoryMath = tc022?.theoryMath?.successor ?? refresh?.theoryMath?.successor ?? contract.theoryMath;
+   try {
+     const {math} = renderDocument(theory);
+     if (math.length !== theoryMath.count || hash(JSON.stringify(math)) !== theoryMath.sha256)
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 9bd2748..2eecc73 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -126,11 +126,11 @@
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+     "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the five reading files, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
+     "runRecordPattern": "^records/runs/[^/]+/",
+-    "atCommit": "0ddb202ae15e74bfe585a7b35a7f1c639e9f612f",
+-    "count": 108,
+-    "sha256": "6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341",
++    "atCommit": "9f7f9b87e1f525e0361b6dbaf986fa69bb2797b7",
++    "count": 109,
++    "sha256": "de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1",
+     "byTopFolder": {
+-      "theory": 85,
++      "theory": 86,
+       ".claude": 6,
+       "design": 5,
+       "package": 4,
+@@ -141,6 +141,33 @@
+       "README.md": 1,
+       "tools": 1
+     },
+-    "note": "At atCommit the checker also renders and link-checks 137 run-folder Markdown files (245 checked in all); those numbers are reported as runRecordDocuments and documents and are not pinned."
++    "note": "At atCommit the checker also renders and link-checks 148 run-folder Markdown files (257 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Re-pinned under tracker #41 from 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341): the one added pinned path is theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce), a change record outside the run folders, so it counts."
++  },
++  "tc022CarrierRefresh": {
++    "authority": "head session, tracker #40 (contract refresh recorded under tracker #41), 2026-10-27: refresh after 35e9bce (TC-022, THEORY.md section 8 place(e) -> place(c) under TC-020); no theory text changed by this block, and it adopts nothing",
++    "record": "records/runs/20261027-checker-scope/RESULTS.md",
++    "change": "theory/changes/TC-022-theory-place-symbol-and-register-notes.md",
++    "sourceCommit": "35e9bcee39769d7011c730db2f965bacff8e11b1",
++    "theorySha256": {
++      "predecessor": "c1d9b5e41c7cd7de040916ec5381a147dd2ee44f4d7822a124e11d7247e43f48",
++      "successor": "8450c6ba5907aa5c80d3ab17f5305ccc7b81dffb294ea674da3c98976d909f9b"
++    },
++    "predecessorSections": {
++      "8. The interior accounted for by expressions": "dc139f2cf989af935fd818bd6c3bd42e20d9bedba40b0e7e153bbbb037826aaa"
++    },
++    "sections": {
++      "8. The interior accounted for by expressions": "84e693facebd179d4d217168c09c24093f7a7616b40635e27fa3743cdf93c88f"
++    },
++    "theoryMath": {
++      "predecessor": {
++        "count": 163,
++        "sha256": "6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388"
++      },
++      "successor": {
++        "count": 163,
++        "sha256": "f07584ca673aea98af9691a75de04e5944eb90992294b0d5357826e7dd08a8e6"
++      }
++    },
++    "scope": "Hashes and math only. One section digest, keyed by the frozen research_contract.json heading (looked up under tc020CarrierRefresh.headings, current heading '8. The interior accounted for by cells'), and the theory-math sha256: one display token (index 135, THEORY.md line 273) changed from place(e) to place(c); the count stays 163. No heading, required phrase, bibliography or other section changes. Read by check_research.mjs ahead of tc020CarrierRefresh for sections and theoryMath."
+   }
+ }
+diff --git a/README.md b/README.md
+index ba39885..97d5a9d 100644
+--- a/README.md
++++ b/README.md
+@@ -95,10 +95,10 @@ Identifiers are `<prefix>-NNN` and are never reused.
+ | Theory statement | carrier claim, `CL-NNN`; proof claim id | approval carriers above; [theory/proofs/claim-map.json](theory/proofs/claim-map.json) | yes |
+ | Conjecture | `C-` | [theory/conjectures/](theory/conjectures/README.md) | yes |
+ | Theory-change proposal | `TC-` | [theory/changes/](theory/changes/README.md) | no; the carrier changes when Will rules |
+-| Hypothesis | `H-` | [experiments/register/hypotheses/ — external](../experiments/register/hypotheses/README.md) | yes |
+-| Experiment | `E-` | [experiments/runs/ — external](../experiments/README.md)`<subject>/<yyyymmdd>-run-NN/`; Canonicle use case under `experiments/runs/canonicle/`; runs that moved to the Canonicle cluster under its subject homes `../canonicle/research/corpus/experiments/` and `../canonicle/research/semantic-extraction/experiments/` | no |
+-| Lesson | `L-` | [experiments/register/lessons/ — external](../experiments/register/lessons/README.md) (index); records under `experiments/register/lessons/` | no |
+-| Instrument | `I-` | `experiments/register/applications/<app>/instruments/` ([applications — external](../experiments/register/applications/README.md)) | no |
++| Hypothesis | `H-` | experiments/register/hypotheses/ — external (canonicle `oversight/experiments/register/hypotheses/README.md`, not in this repository) | yes |
++| Experiment | `E-` | experiments/runs/ — external (canonicle `oversight/experiments/README.md`, not in this repository)`<subject>/<yyyymmdd>-run-NN/`; Canonicle use case under `experiments/runs/canonicle/`; runs that moved to the Canonicle cluster under its subject homes `../canonicle/research/corpus/experiments/` and `../canonicle/research/semantic-extraction/experiments/` | no |
++| Lesson | `L-` | experiments/register/lessons/ — external (canonicle `oversight/experiments/register/lessons/README.md`, not in this repository) (index); records under `experiments/register/lessons/` | no |
++| Instrument | `I-` | `experiments/register/applications/<app>/instruments/` (applications — external (canonicle `oversight/experiments/register/applications/README.md`, not in this repository)) | no |
+ | Proof | Lean declarations | [theory/proofs/](theory/proofs/README.md); `theory/proofs/lean/` is the only live Lean copy | via proof claim ids |
+ 
+ Each folder README has the index table and a template from
+@@ -129,7 +129,7 @@ from both distribution types on macOS, Windows, and Linux, using Python 3.12,
+ checks establish package behavior for the explicit-window command. They do
+ not establish an empirical mapping.
+ 
+-See the [installation and verification guide — external](../experiments/guide/INSTALL.md). Do not run
++See the installation and verification guide — external (canonicle `oversight/experiments/guide/INSTALL.md`, not in this repository). Do not run
+ `pip install obelisk` against a public package index: this project has not
+ published a PyPI package or claimed that name.
+ 
+@@ -147,11 +147,11 @@ proof that its future implementation or scientific claims are complete.
+ - [Historical theory checkpoint](theory/README.md): the exact paused folder discussion.
+ - [Proofs](theory/proofs/README.md): mathematical evidence and reproduction.
+ - [Source code](package/src/README.md): shared software implementation responsibilities.
+-- [Applications — external](../experiments/register/applications/README.md): runnable domain-specific uses.
+-- [Usage — external](../experiments/guide/USAGE.md): the explicit-window command, its input, and its results.
++- Applications — external (canonicle `oversight/experiments/register/applications/README.md`, not in this repository): runnable domain-specific uses.
++- Usage — external (canonicle `oversight/experiments/guide/USAGE.md`, not in this repository): the explicit-window command, its input, and its results.
+ - [Tests](package/tests/README.md): checks of specified software behavior.
+-- [Experiments — external](../experiments/README.md): investigations and their evidence.
+-- [Documentation — external](../experiments/guide/DOCUMENTATION.md): installation, usage, interfaces, and extension guidance.
++- Experiments — external (canonicle `oversight/experiments/README.md`, not in this repository): investigations and their evidence.
++- Documentation — external (canonicle `oversight/experiments/guide/DOCUMENTATION.md`, not in this repository): installation, usage, interfaces, and extension guidance.
+ - [GitHub automation](.github/README.md): current checks and future verification responsibilities.
+ 
+ The "add it to obelisk" intake is retired (Will, #hermes [1560259066691850242](https://discord.com/channels/1544765860248555600/1544765940355567696/1560259066691850242)). Items Will
+diff --git a/design/PROGRAM-DESIGN-SOURCES.md b/design/PROGRAM-DESIGN-SOURCES.md
+index 94d06cd..9b00bb1 100644
+--- a/design/PROGRAM-DESIGN-SOURCES.md
++++ b/design/PROGRAM-DESIGN-SOURCES.md
+@@ -25,7 +25,7 @@ All paths are at `origin/main` `45d302bb` unless a local path is given. Founder
+ | Current theory text (retained record) | `oversight/obelisk/theory/CURRENT-POSITION.md` | Baseline, comparison |
+ | Theory checkpoint "Nothing decided" | [`theory/README.md`](../theory/README.md), Will [1559399916306956361](https://discord.com/channels/1544765860248555600/1544765940355567696/1559399916306956361) | Status of the folder design |
+ | Accepted architecture and dependency rules | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Section 7.2 |
+-| Experiments and applications responsibilities | [`experiments/README.md`](../../experiments/README.md), [`experiments/register/applications/README.md`](../../experiments/register/applications/README.md) | Sections 4, 7 |
++| Experiments and applications responsibilities | `experiments/README.md` (canonicle `oversight/experiments/README.md`, not in this repository), `experiments/register/applications/README.md` (canonicle `oversight/experiments/register/applications/README.md`, not in this repository) | Sections 4, 7 |
+ | Research integration note | [`theory/RESEARCH-INTEGRATION.md`](../theory/RESEARCH-INTEGRATION.md) | Self-duality clarification (comparison K2) |
+ | Claim map and proofs | [`theory/proofs/CLAIM-MAP.md`](../theory/proofs/CLAIM-MAP.md), [`theory/proofs/claim-map.json`](../theory/proofs/claim-map.json) | Conjecture links, section 2 |
+ | Formalization status and approved rules | `oversight/obelisk/theory/formalization/STATUS.md`, `formalization/RULES.md` | Baseline; comparison K2, K15 |
+diff --git a/package/src/README.md b/package/src/README.md
+index a758c26..2cf924a 100644
+--- a/package/src/README.md
++++ b/package/src/README.md
+@@ -42,6 +42,6 @@ world (W2) and the reading chain that routes every reading through
+ `window.assess`. These are instruments and worlds an application declares,
+ not theory. See the
+ [license scope](../../LICENSE.md) for original software code and the
+-[usage guide](../../../experiments/guide/USAGE.md) for inputs, outcomes, and limits.
++usage guide (canonicle `oversight/experiments/guide/USAGE.md`, not in this repository) for inputs, outcomes, and limits.
+ 
+ See [architecture](../../design/ARCHITECTURE.md).
+diff --git a/theory/RECONCILIATION-20261020.md b/theory/RECONCILIATION-20261020.md
+index 5788f78..3c22047 100644
+--- a/theory/RECONCILIATION-20261020.md
++++ b/theory/RECONCILIATION-20261020.md
+@@ -109,6 +109,6 @@ This edition corrects descriptions and status, registers completed evidence and
+ 
+ The executable checks are `claims_register.py check`, `check_proofs.py`, the documentation/research checks and their tests. Lean reproduction is `PATH="$HOME/.elan/bin:$PATH" sh theory/proofs/reproduce.sh` from the Obelisk root; draft elaboration commands are in [LEAN.md](formalization/LEAN.md). Receipts for this local reconciliation are retained at `~/.hermes/head/obelisk-reconciliation-20261020/`; no historical receipt is claimed to cover changed bytes.
+ 
+-Publication remains separate. PR 228 is an earlier safety snapshot, not a current coherent merge target. The [edition-binding review — external historical source-workspace path](../../records/findings/audits/2026-10-20-obelisk-reconciliation/REVIEW.md) restores exact original members and binds the reconciled live successors without changing historical manifests or weakening membership checks. This repairs the inherited local integrity failures; it is not a merge or new scientific acceptance. The local wiki successor is checked against the reconciled register; PR 230 itself is unchanged. The viewer worktree and parked China material remain separate. No commits, pushes, merges, new research or application release are authorized by this document.
++Publication remains separate. PR 228 is an earlier safety snapshot, not a current coherent merge target. The edition-binding review — external historical source-workspace path (canonicle `oversight/records/findings/audits/2026-10-20-obelisk-reconciliation/REVIEW.md`, not in this repository) restores exact original members and binds the reconciled live successors without changing historical manifests or weakening membership checks. This repairs the inherited local integrity failures; it is not a merge or new scientific acceptance. The local wiki successor is checked against the reconciled register; PR 230 itself is unchanged. The viewer worktree and parked China material remain separate. No commits, pushes, merges, new research or application release are authorized by this document.
+ 
+ The remaining research interfaces are explicit: empirical placement/L2 measurement, general target/trace mechanisms, composed controller-process dynamics, recursive competence/agency, axis-semantics bridges, the standalone finite sandwich and configuration stability, and the archived top-pair integration. They do not prevent recording the completed work accurately. Finishing this bounded reconciliation is not a claim that every historical source or prior obligation has been exhaustively adjudicated.

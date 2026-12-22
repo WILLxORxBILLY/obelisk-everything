@@ -1,0 +1,116 @@
+diff --git a/.github/scripts/LOCAL_CHECKS.md b/.github/scripts/LOCAL_CHECKS.md
+index 7fa1c47..cb41be2 100644
+--- a/.github/scripts/LOCAL_CHECKS.md
++++ b/.github/scripts/LOCAL_CHECKS.md
+@@ -6,9 +6,9 @@ Run one offline check from the repository root; GitHub is not required:
+ python3 .github/scripts/check_all.py
+ ```
+ 
+-The checker itself uses only the standard library (Python 3.9+). It never installs dependencies, downloads a toolchain, calls Context, or rebuilds the claims register. It prints each check's status and raw exit code, followed by seven lane statuses. A missing executable or a command deliberately not run has raw exit `null` (`None` in console output), not a fabricated process exit.
++The checker itself uses only the standard library (Python 3.9+). It never installs dependencies, downloads a toolchain, calls Context, or rebuilds the claims register. It prints each check's status and raw exit code, followed by eight lane statuses. A missing executable or a command deliberately not run has raw exit `null` (`None` in console output), not a fabricated process exit.
+ 
+-Overall and lane exits are **0 = pass**, **1 = failure**, **2 = unavailable**. Any failure takes precedence over unavailable coverage. A zero-test or skipped-test suite is not accepted as a pass. Missing prerequisites are not an assertion about whether the software would work after provisioning.
++Overall and lane exits are **0 = pass**, **1 = failure**, **2 = unavailable**. Any failure takes precedence over unavailable coverage. A zero-test or skipped-test suite is not accepted as a pass. Missing prerequisites are not an assertion about whether the software would work after provisioning. A check the command deliberately does not run because an optional input is absent (for now, the Node rendering tests) prints a `SKIP:` line, is recorded as unavailable, is listed under `skipped` in `summary.json`, and the console summary ends with `SKIPPED (not run, not a pass): ...`; a skip is never a pass.
+ 
+ Every invocation creates a new `.arkenos/runs/<timestamp>-local-checks/` containing `config.json`, append-only `events.jsonl`, command logs and `summary.json`. Use `--output NEW_DIRECTORY` to choose another location; an existing directory is rejected rather than overwritten. `--timeout SECONDS` bounds each command (default 180); a timeout is a failure. Interrupted runs retain their completed events/logs and should not be read as complete without a summary.
+ 
+@@ -23,7 +23,8 @@ Each lane has a bounded meaning; partial success is visible in the individual lo
+ | `viewer` | Python export-auditor unit test; Node >=22 entry test; reading parity using the package interpreter; TypeScript check and Vite build if local dependencies exist. Build output goes into the run directory. No browser/server or export generation. |
+ | `proofs-structure` | Preserved-source/claim-map checker, proof-checker unit tests, workflow-path and orchestration guards. **Not a Lean compile or theorem reproduction.** |
+ | `register` | Runs the existing `claims_register.py check` unchanged. Only the exact known missing sibling hypothesis/lesson index diagnostics (plus their stale-register diagnostic) are marked **unavailable/external**. Unexpected errors remain failures. The raw checker exit is preserved. **Never run `build` to make this lane green in an incomplete checkout.** |
+-| `docs` | Documentation-checker unit tests, then the existing file-link and research-rendering checks when their full scope is available. The inherited scope requires sibling documents inside a shared parent Git worktree; a standalone checkout reports unavailable/external rather than crashing on an out-of-worktree Git pathspec. Rendering also requires Node and local Markdown/KaTeX dependencies. No checker or scope definition is weakened. |
++| `register-tests` | Runs every test in `test_claims_register.py`, including the statement snapshot pinned under tracker #57/#61, with the checker's own interpreter (tracker #62). It passes only if every non-passing test is one of the pre-existing outcomes listed in `check_all.py` (`REGISTER_TESTS`), each matched by its exact exception text: two known failures (stale register; the `cells` claim-map id) and seventeen fixture errors accepted only while `../experiments/register` is absent. Any other failure, error, skip or failing subtest fails the lane, and the three tests that assert the pinned values must run and pass by name, so renaming or deleting one fails the lane. A known failure that starts passing is noted in the log. Never runs `build`. |
++| `docs` | Documentation-checker unit tests, then the existing file-link and research-rendering checks when their full scope is available. The inherited scope requires sibling documents inside a shared parent Git worktree; a standalone checkout reports unavailable/external rather than crashing on an out-of-worktree Git pathspec. Rendering (`render-guards`: all `test_*.mjs`, including the research documents pin; `render`: `check_research.mjs`) also requires Node and the Markdown/KaTeX dependencies, either local or through `OBELISK_NODE_MODULES` (below); without them both are skipped. No checker or scope definition is weakened. |
+ | `context-offline` | Existing isolated SDK interpreter and `tools/context/tests/test_context_tools.py`. Uses the real SDK with the suite's mocked HTTP transports and fake keys. An audit hook rejects live socket/DNS attempts and opening the real Context `.env*` files. |
+ 
+ The source-only historical `package/tests/repository/` integration fixtures, clean distribution builds/installs, full browser/export acceptance, and Lean compilation are outside this command's scope. They require separately provisioned runtimes or external inputs. Hosted package/proof workflows remain optional, more expensive wrappers; running this command is not a claim that those builds passed.
+@@ -39,6 +40,13 @@ python3 .github/scripts/check_all.py \
+   --node /path/to/existing/node
+ ```
+ 
++**Node rendering dependencies from outside the checkout (tracker #62).** If `.github/scripts/node_modules` holds every dependency in `.github/scripts/package.json`, it is used as before. Otherwise set `OBELISK_NODE_MODULES` to an absolute, already-installed `node_modules` folder that holds them; the two rendering commands (and only those) then run with that variable and `NODE_OPTIONS=--import <file URL of records/runs/20261027-checker-scope/resolve_external_modules.mjs>`, tracker #41's resolve hook, which maps only `markdown-it`, `katex` and `github-slugger` to that folder. Nothing is copied or installed, and each command's log records the added variables. With neither, or with a variable that is relative, lacks a dependency or finds no hook file, both checks are skipped (see above):
++
++```sh
++OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules \
++  python3 .github/scripts/check_all.py
++```
++
+ Children receive a minimal environment, an empty temporary home and no inherited credential or Python import-path variables. The existing package installation must match the checkout; an old installation is unavailable, not an authoritative test of current source.
+ 
+ The small orchestration regression suite can also be run directly:
+diff --git a/.github/scripts/check_all.py b/.github/scripts/check_all.py
+index 49395fe..4e231cb 100644
+--- a/.github/scripts/check_all.py
++++ b/.github/scripts/check_all.py
+@@ -47,9 +47,14 @@ REGISTER_TESTS = dict(
+         "test_section_without_approval_binding_fails", "test_session_ruling_on_unknown_id_fails",
+         "test_session_rulings_approve_reject_revise", "test_unknown_explicit_rules_approval_is_rejected",
+         "test_unmatched_cp_span_fails_without_rewriting_register")],
+-    # The pin enforcement this lane exists for: these classes must run and pass in full.
++    # The #57 statement-snapshot classes must each run at least one test (any non-pass is already unexpected).
+     required_classes=["test_claims_register.StatementCheckRepositoryTests",
+                       "test_claims_register.StatementCheckFixtureTests"],
++    # The pin enforcement this lane exists for (#62 review F1): the tests that assert the pinned KNOWN_ENTRIES and
++    # map hashes must each run and pass by name, so renaming or deleting one fails the lane rather than shrinking it.
++    required_tests=["test_claims_register.StatementCheckRepositoryTests.test_current_repository_matches_the_pinned_snapshot",
++                    "test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register",
++                    "test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_snapshot"],
+ )
+ # tracker #62: the research render tests may use an already-installed node_modules outside this checkout,
+ # through #41's resolve hook (records/runs/20261027-checker-scope/RESULTS.md). Nothing is copied or installed.
+@@ -174,6 +179,9 @@ for cls in config['required_classes']:
+     ran = [n for n in outcomes if n.rsplit('.', 1)[0] == cls]
+     if not ran:
+         unexpected.append((cls, 'missing', 'required class ran no tests'))
++for name in config.get('required_tests', []):  # a non-pass outcome is already unexpected above
++    if name not in outcomes:
++        unexpected.append((name, 'missing', 'required pin test did not run'))
+ missing = sorted(set(config['known_failures']) - set(outcomes)) + sorted(set(config['known_external_errors']) - set(outcomes))
+ passed = sum(1 for kind, _ in outcomes.values() if kind == 'pass')
+ print(f'register tests: {len(outcomes)} run, {passed} passed, {len(known)} known failures, '
+diff --git a/.github/scripts/test_check_all.py b/.github/scripts/test_check_all.py
+index aab49b8..44d54ea 100644
+--- a/.github/scripts/test_check_all.py
++++ b/.github/scripts/test_check_all.py
+@@ -136,7 +136,7 @@ class LocalCheckTests(unittest.TestCase):
+         self.assertIn("outside this Git worktree", (self.base / outside["log"]).read_text())
+ 
+     # tracker #62: the register-tests lane accepts only pinned outcomes, each with its exact text.
+-    def write_register_fixture(self, snap="pass", known="known", extra_skip=False):
++    def write_register_fixture(self, snap="pass", known="known", extra_skip=False, renamed=False):
+         folder = self.base / "repo/.github/scripts"
+         folder.mkdir(parents=True, exist_ok=True)
+         tree = folder.resolve().parents[1] / "../absent-tree"
+@@ -150,14 +150,15 @@ class LocalCheckTests(unittest.TestCase):
+             f" def setUp(self): raise FileNotFoundError(2, 'No such file or directory', {str(tree)!r})\n"
+             " def test_ext(self): pass\n"
+             "class Snap(unittest.TestCase):\n"
+-            f" def test_snap(self): {body}\n"
++            f" def {'snap_renamed' if renamed else 'test_snap'}(self): {body}\n"
++            + (" def test_other(self): pass\n" if renamed else "")
+             + (" @unittest.skip('prerequisite')\n def test_skipped(self): pass\n" if extra_skip else ""))
+         return folder, tree
+ 
+     def run_register(self, name, folder, **change):
+         config = dict(known_failures={"test_fixreg.Repo.test_known": "AssertionError: False is not true : known"},
+                       external_tree="../absent-tree", known_external_errors=["test_fixreg.Ext.test_ext"],
+-                      required_classes=["test_fixreg.Snap"])
++                      required_classes=["test_fixreg.Snap"], required_tests=["test_fixreg.Snap.test_snap"])
+         config.update(change)
+         row = self.runner.run("fixture", name, [sys.executable, "-I", "-B", "-c", checks.REGISTER_SUITE,
+                               folder, "test_fixreg.py", json.dumps(config)])
+@@ -176,6 +177,14 @@ class LocalCheckTests(unittest.TestCase):
+         status, log = self.run_register("reg-subtest", folder)
+         self.assertEqual(status, "fail", log)
+         self.assertIn("UNEXPECTED: failure test_fixreg.Snap.test_snap (case=1)", log)
++        # #62 review F1: a pin test renamed away (its class still runs another test) fails the lane.
++        self.write_register_fixture(renamed=True)
++        status, log = self.run_register("reg-pin-renamed", folder)
++        self.assertEqual(status, "fail", log)
++        self.assertIn("UNEXPECTED: missing test_fixreg.Snap.test_snap -- 'required pin test did not run'", log)
++        # The class still ran a test, so the class-level guard alone would have let this pass.
++        self.assertNotIn("UNEXPECTED: missing test_fixreg.Snap --", log)
++        self.assertIn("test_other (test_fixreg.Snap) ... ok", log)
+         self.write_register_fixture(extra_skip=True)
+         self.assertEqual(self.run_register("reg-skip", folder)[0], "fail")
+         self.write_register_fixture()

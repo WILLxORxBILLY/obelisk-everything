@@ -1,0 +1,37 @@
+2026-10-26T23:55:44Z
+18:55  up 47 days, 22:27, 3 users, load averages: 4.04 4.03 2.93
+obelisk.polar from /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261026-software-housekeeping/../../../package/src/obelisk/polar.py | python 3.9.6
+== generating side: generate_flow_world + landing record, D seeds 0-49, tent
+         4422889 function calls (4422879 primitive calls) in 0.817 seconds
+
+   Ordered by: internal time
+   List reduced from 153 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    33448    0.083    0.000    0.533    0.000 flow.py:195(gradient)
+   123660    0.068    0.000    0.076    0.000 polar.py:370(tan_minus_angle)
+    33988    0.049    0.000    0.072    0.000 dataclasses.py:1236(replace)
+    66872    0.045    0.000    0.108    0.000 regions.py:182(_covered_flags)
+    33424    0.042    0.000    0.078    0.000 regions.py:232(components)
+    33448    0.038    0.000    0.585    0.000 flow.py:251(velocity)
+      300    0.037    0.000    0.816    0.003 flow.py:338(run)
+   133546    0.035    0.000    0.131    0.000 regions.py:279(gap_one_cell)
+
+
+== decision side: lik.predict_landing (exact gradients), D seeds 0-49, tent
+         718607 function calls in 0.134 seconds
+
+   Ordered by: internal time
+   List reduced from 24 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    77392    0.046    0.000    0.050    0.000 polar.py:370(tan_minus_angle)
+    85120    0.018    0.000    0.078    0.000 regions.py:279(gap_one_cell)
+    21280    0.014    0.000    0.100    0.000 lik.py:51(exact_grad)
+    10640    0.007    0.000    0.124    0.000 lik.py:210(_full_step)
+       50    0.007    0.000    0.134    0.003 lik.py:230(flow)
+    95910    0.007    0.000    0.007    0.000 {built-in method builtins.max}
+    77392    0.007    0.000    0.057    0.000 regions.py:260(_e_fun)
+    10640    0.006    0.000    0.061    0.000 lik.py:195(_bounded)
+
+

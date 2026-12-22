@@ -1,0 +1,78 @@
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 43098ce..68c63b9 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -129,11 +129,11 @@
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+     "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the four readingFiles of research_contract.json, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
+     "runRecordPattern": "^records/runs/[^/]+/",
+-    "atCommit": "e6eae462d78b3fee1eb2bafa5b215cb73f3247b3",
+-    "count": 111,
+-    "sha256": "7bb73aee12abc42b97e5a2a5c210bcc92e3bf3a48af8fbae8c833c8fd0781aa7",
++    "atCommit": "0a7d9fec3e41764685a2ed8d1cfe3d4d9ec2a4d6",
++    "count": 112,
++    "sha256": "b6d1f40886558a16501e2a06462661b046720963f4afc7857a8c9e727696d1c9",
+     "byTopFolder": {
+-      "theory": 88,
++      "theory": 89,
+       ".claude": 6,
+       "design": 5,
+       "package": 4,
+@@ -144,7 +144,7 @@
+       "README.md": 1,
+       "tools": 1
+     },
+-    "note": "At atCommit the checker also renders and link-checks 202 run-folder Markdown files (313 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7 (c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce), adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a); 111 at e6eae46 (tracker #61, for TC-024 / #60), adding theory/changes/TC-024-register-notes-for-amended-carrier-lines.md (ebfede1); THEORY.md unchanged, so no theory block. Each added path is a change record outside the run folders, so it counts."
++    "note": "At atCommit the checker also renders and link-checks 285 run-folder Markdown files (397 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7 (c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce), adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a); 111 at e6eae46 (tracker #61, for TC-024 / #60), adding theory/changes/TC-024-register-notes-for-amended-carrier-lines.md (ebfede1); THEORY.md unchanged, so no theory block; 112 at 0a7d9fe (tracker #83, for TC-025 / #80), adding theory/changes/TC-025-the-four-drawings-stay-in-play.md (7bd9dfc); THEORY.md changed there too, so the theory values are in tc025Refresh. Each added path is a change record outside the run folders, so it counts."
+   },
+   "tc022CarrierRefresh": {
+     "bindsTheoryText": true,
+@@ -201,5 +201,33 @@
+       }
+     },
+     "scope": "Hashes and math only. One section digest, keyed by the frozen research_contract.json heading (looked up under tc020CarrierRefresh.headings, current heading '3. Cells, state, and observation'); the whole-file sha256; and the theory math: one inline token '$A$' inserted at index 18 by the qualification on THEORY.md line 49, every other token unchanged in order, so the count goes from 163 to 164. No heading, required phrase, bibliography or other section changes. check_research.mjs reads it as the newest block (last in this file's key order) for section 3's digest, the theory math and the whole-file hash; theorySha256.successor is enforced and the predecessor fields are documentary."
++  },
++  "tc025Refresh": {
++    "bindsTheoryText": true,
++    "authority": "head session, tracker #80 (contract refresh recorded under tracker #83), 2026-10-27: refresh after 7bd9dfc (TC-025, Will's W-040 'The four': THEORY.md line 316 dated note on which drawings stay in play); no theory text changed by this block, and it adopts nothing",
++    "record": "records/runs/20261027-contract-refresh-tc025/RESULTS.md",
++    "change": "theory/changes/TC-025-the-four-drawings-stay-in-play.md",
++    "sourceCommit": "7bd9dfc3375642458defacc2f6909d119d453c32",
++    "theorySha256": {
++      "predecessor": "9f8f964ff57026aaf0999012d0b47dd2dcffc3db0dbab38a25a98159b7aa652e",
++      "successor": "4ae95d90ec6fbe54fdd61deb17bd53d5092fe02d378923f7b41ab3244cf744c4"
++    },
++    "predecessorSections": {
++      "8. The interior accounted for by expressions": "84e693facebd179d4d217168c09c24093f7a7616b40635e27fa3743cdf93c88f"
++    },
++    "sections": {
++      "8. The interior accounted for by expressions": "74509552789dfcae88b59b259a7b1b52879efcf0dbf63d6f89ff092ba1754c67"
++    },
++    "theoryMath": {
++      "predecessor": {
++        "count": 164,
++        "sha256": "4476eb858cd22c73948cbc1a8b62721916567772406842c7cc1d75807f3ac03e"
++      },
++      "successor": {
++        "count": 164,
++        "sha256": "4476eb858cd22c73948cbc1a8b62721916567772406842c7cc1d75807f3ac03e"
++      }
++    },
++    "scope": "Hashes only. One section digest, keyed by the frozen research_contract.json heading (looked up under tc020CarrierRefresh.headings, current heading '8. The interior accounted for by cells'), and the whole-file sha256: TC-025 appended one dated note to the paragraph on THEORY.md line 316 and wrote no formula, so the theory math is unchanged (164 tokens, the same list in the same order; theoryMath repeats tc023Refresh's value and moves nothing). No heading, required phrase, bibliography or other section changes. check_research.mjs reads it as the newest block (last in this file's key order) for section 8's digest and the whole-file hash; theorySha256.successor is enforced and the predecessor fields are documentary."
+   }
+ }
+diff --git a/.github/scripts/test_research.mjs b/.github/scripts/test_research.mjs
+index c0a533f..f875d84 100644
+--- a/.github/scripts/test_research.mjs
++++ b/.github/scripts/test_research.mjs
+@@ -74,8 +74,9 @@ test('THEORY.md is pinned whole: a preamble edit fails (tracker #41, review find
+ test('only the listed refresh blocks may carry theory values (tracker #41, recheck R1)', async () => {
+   const contract = scriptsJson('research_contract.current-edition.json');
+   // A new refresh block is added to this list on purpose, together with its "bindsTheoryText": true marker.
++  // tc025Refresh: tracker #83, for TC-025 / #80.
+   const refreshBlocks = ['theoryClarification', 'proofStatusCorrection', 'tc020CarrierRefresh', 'tc022CarrierRefresh',
+-    'tc023Refresh'];
++    'tc023Refresh', 'tc025Refresh'];
+   const marked = Object.entries(contract).filter(([, block]) => block?.bindsTheoryText === true).map(([name]) => name);
+   const carrying = Object.entries(contract).filter(([, block]) => block && typeof block === 'object'
+     && ['sections', 'theoryMath', 'theorySha256'].some((key) => Object.hasOwn(block, key))).map(([name]) => name);

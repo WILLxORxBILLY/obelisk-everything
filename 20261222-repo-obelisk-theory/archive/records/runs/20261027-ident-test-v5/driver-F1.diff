@@ -1,0 +1,117 @@
+diff --git a/records/runs/20261027-ident-test-v5/run_ident.py b/records/runs/20261027-ident-test-v5/run_ident.py
+index 1eb9fc6..d98d3a5 100644
+--- a/records/runs/20261027-ident-test-v5/run_ident.py
++++ b/records/runs/20261027-ident-test-v5/run_ident.py
+@@ -6,7 +6,9 @@ v5 run record: records/runs/20261027-ident-test-v5/ (tracker #45). A copy of the
+ (§17.1); check_gate's blob comparison implementing rule G5 (§17.3: the three-file table, nothing else);
+ after J0 the cache's git hash-object logged and the run stopped if it is not CACHE_BLOB (§17.3, G5
+ lapsed); the §17.3 selftests; this version label. v5 is PREPARED, NOT IN FORCE; v4 governs until
+-Will's word (§17).
++Will's word (§17). After the run (which used this file at blob 1eb9fc602783, commit dc4e889), review F1
++(review.md here) bound G5 to the v5 pins in code: V5_PINS and G5_TABLE, G5 off unless PINS == V5_PINS,
++`check` prints "gate: FAIL" on a gate failure, and a selftest for a re-pinned driver.
+ 
+ v4 run record: records/runs/20261025-ident-test-v4/ (tracker #29, second attempt). A copy of the v3 run's
+ driver (records/runs/20261025-ident-test/run_ident.py, which STOPPED at F1) with only v4's pin of lik.py
+@@ -75,9 +77,17 @@ sys.path.insert(0, PROTO)
+ PINS = {"regions.py": "6fff659ebe70", "flow.py": "e95d53385ea6", "polar.py": "d218bc27c520",
+         "window.py": "7b034de22895", "normalize.py": "df955819509d", "cells.py": "d38ca69ad3b9",
+         "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "f2e499c779e5", "worlds/reading.py": "47b0e0d817c6"}
+-# §17.3 rule G5: for exactly these three files the gate run's recorded blob may be this v4 blob instead
+-# of the v5 pin. No other file, and no other id (polar.py 2cfb7bebe382 included), is accepted.
+-G5_ACCEPT = {"flow.py": "694ee7f4f492", "polar.py": "18dc8c661cb8", "worlds/flow_world.py": "cb0d33e1a421"}
++# §17.1 the v5 pin set, frozen. G5 is bound to it (§17.3, "Bound to v5, no chaining"): if PINS is not
++# exactly this set (for example a copied, re-pinned driver), G5 is off and the gate requires every
++# recorded blob to equal PINS. Do not edit these constants when re-pinning; review F1, tracker #45.
++V5_PINS = {"regions.py": "6fff659ebe70", "flow.py": "e95d53385ea6", "polar.py": "d218bc27c520",
++           "window.py": "7b034de22895", "normalize.py": "df955819509d", "cells.py": "d38ca69ad3b9",
++           "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "f2e499c779e5", "worlds/reading.py": "47b0e0d817c6"}
++# §17.3 rule G5, the table as frozen: file -> (v5 pin, accepted recorded v4 blob). For exactly these three
++# files, and only while the driver's pins are V5_PINS, the gate run's recorded blob may be the v4 blob.
++# No other file, and no other id (polar.py 2cfb7bebe382 included), is accepted.
++G5_TABLE = {"flow.py": ("e95d53385ea6", "694ee7f4f492"), "polar.py": ("d218bc27c520", "18dc8c661cb8"),
++            "worlds/flow_world.py": ("f2e499c779e5", "cb0d33e1a421")}
+ # §17.2, §17.3: the sector cache's git hash-object after J0; any other value means G5 has lapsed.
+ CACHE_BLOB = "5ec09901ab5199ccddd8946c2c515a40c839dfb9"
+ SIDE_PINS = {os.path.join(PROTO, "lik.py"): "c94086e7cf8a", os.path.join(PROTO, "build_cache.py"): "9f6ead3aa121",
+@@ -160,10 +170,19 @@ GATE_ROWS = [("C0", d) for d in DRW] + [("C1", f"{d}/lone-only") for d in DRW] +
+     [("C7(a)", "sector >= tent"), ("C7(a)", "tent >= sweep")]
+ 
+ 
+-def check_gate(gate_dir: str = GATE_DIR) -> tuple[list[str], list]:
++def g5_accepted(pins: dict) -> dict:
++    """§17.3: the extra recorded blob G5 accepts per file; empty (G5 off) unless pins are exactly V5_PINS."""
++    if pins != V5_PINS:
++        return {}
++    return {name: v4 for name, (v5, v4) in G5_TABLE.items() if pins.get(name) == v5}
++
++
++def check_gate(gate_dir: str = GATE_DIR, pins: dict | None = None) -> tuple[list[str], list]:
+     """§10: every listed flow-protocol row PASS in the flow rerun's criteria.json, and its pinned blobs = §2.5,
+-    read under rule G5 (§17.3): each recorded blob equals the v5 pin, or, for the three files of
+-    G5_ACCEPT only, that table's v4 blob."""
++    read under rule G5 (§17.3): each recorded blob equals the pin, or, only while the pins are exactly
++    V5_PINS and only for the three files of G5_TABLE, that table's v4 blob."""
++    pins = PINS if pins is None else pins
++    accept = g5_accepted(pins)
+     bad, rows = [], []
+     path = os.path.join(gate_dir, "criteria.json")
+     if not os.path.exists(path):
+@@ -181,10 +200,11 @@ def check_gate(gate_dir: str = GATE_DIR) -> tuple[list[str], list]:
+         recorded = json.loads(line[line.index("{"):line.index("}") + 1])
+     except ValueError:
+         recorded = {}
+-    for name, pin in PINS.items():
+-        accepted = {pin} | ({G5_ACCEPT[name]} if name in G5_ACCEPT else set())
++    for name, pin in pins.items():
++        accepted = {pin} | ({accept[name]} if name in accept else set())
+         if recorded.get(name) not in accepted:
+-            bad.append(f"gate run's pinned {name} is {recorded.get(name)}, not {' or '.join(sorted(accepted))} (G5)")
++            bad.append(f"gate run's pinned {name} is {recorded.get(name)}, not {' or '.join(sorted(accepted))} "
++                       + ("(G5)" if accept else "(G5 off: the driver's pins are not the v5 set)"))
+     return bad, rows
+ 
+ 
+@@ -918,7 +938,7 @@ def main(argv):
+         bad = check_pins() + check_interpreter() + check_resolution()
+         gbad, rows = check_gate()
+         print("check:", "OK" if not bad else "; ".join(bad))
+-        print("gate:", "OK" if not gbad else "; ".join(gbad))
++        print("gate:", "OK" if not gbad else "FAIL: " + "; ".join(gbad))
+         return 0 if not (bad or gbad) else 1
+     if cmd == "run":
+         import lik  # noqa: F401
+@@ -1000,7 +1020,32 @@ def selftest() -> int:
+                                       ("worlds/flow_world.py", "cb0d33e1a421", "f2e499c779e5", False)):
+         gbad = _gate_with(name, old, new)
+         print(f"G5: gate run recorded {name} {new} ->", gbad or "OK")
+-        ok &= (gbad == [f"gate run's pinned {name} is {new}, not {' or '.join(sorted({PINS[name]} | ({G5_ACCEPT[name]} if name in G5_ACCEPT else set())))} (G5)"]) if want_fail else not gbad
++        acc = g5_accepted(PINS)
++        ok &= (gbad == [f"gate run's pinned {name} is {new}, not {' or '.join(sorted({PINS[name]} | ({acc[name]} if name in acc else set())))} (G5)"]) if want_fail else not gbad
++    # review F1: G5 is bound to the v5 pins. A driver whose pins are not exactly V5_PINS (one v5 pin changed,
++    # as a copied, re-pinned driver would be) gets no G5 exception: the real gate record then fails on the
++    # three G5 files, and `check` prints "gate: FAIL".
++    print("G5 with the v5 pins ->", g5_accepted(V5_PINS)); ok &= g5_accepted(V5_PINS) == {n: v4 for n, (v5, v4) in G5_TABLE.items()}
++    for name, new in (("worlds/flow_world.py", "f2e499c779e6"), ("flow.py", "0123456789ab"), ("regions.py", "6fff659ebe71")):
++        repinned = dict(V5_PINS, **{name: new})
++        gbad, _ = check_gate(GATE_DIR, repinned)
++        print(f"G5 with {name} re-pinned to {new}: G5 {g5_accepted(repinned) or 'off'} -> gate", gbad)
++        ok &= g5_accepted(repinned) == {} and len(gbad) >= 3 and all("G5 off" in b for b in gbad) \
++            and {b.split()[3] for b in gbad} >= set(G5_TABLE)
++    import contextlib
++    import io
++    saved = dict(PINS)
++    PINS["worlds/flow_world.py"] = "f2e499c779e6"   # the reviewer's adversarial case, in-process
++    try:
++        buf = io.StringIO()
++        with contextlib.redirect_stdout(buf):
++            rc = main(["check"])
++    finally:
++        PINS.clear()
++        PINS.update(saved)
++    text = buf.getvalue()
++    print("check with worlds/flow_world.py re-pinned ->", rc, text.strip().replace("\n", " | ")[:300])
++    ok &= rc == 1 and "\ngate: FAIL" in "\n" + text and PINS == V5_PINS
+     # §17.3 the cache-hash stop: check_cache on a file of another hash, and a run whose J0 builds one
+     other = os.path.join(tmp, "other_cache.json")
+     open(other, "w").write("not the sector grid")

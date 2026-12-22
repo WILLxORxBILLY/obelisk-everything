@@ -1,0 +1,17 @@
+# tracker #83: negative controls, clean clone of 3cbf925 + patch (second version of the script)
+Wed Oct 28 04:34:22 UTC 2026
+## control: patch as applied
+PASS []
+## section 8 digest altered by one hex digit
+FAIL ['Theory section changed: 8. The interior accounted for by expressions']
+## whole-file sha256 altered by one hex digit
+FAIL ['Theory file changed: THEORY.md sha256 differs from tc025Refresh.theorySha256.successor']
+## bindsTheoryText removed (false): the block must not be read
+FAIL ['Contract: tc025Refresh carries theory values but is not marked bindsTheoryText', 'Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor']
+## contract unedited, the TC-025 note on line 316 altered
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc025Refresh.theorySha256.successor']
+## a formula inserted into the TC-025 note
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc025Refresh.theorySha256.successor', 'Original theory mathematics changed']
+ M .github/scripts/research_contract.current-edition.json
+ M .github/scripts/test_research.mjs
+clone diff == patch after the controls

@@ -1,0 +1,10 @@
+wrong blob id -> ['flow.py: blob e95d53385ea6 != pinned 000000000000']
+run with a wrong pin -> exit 2 ['REFUSED: the run does not start (§2.6): flow.py: blob e95d53385ea6 != pinned 000000000000']
+orchestrator statuses: {'selftest-ok': 'DONE', 'selftest-raise': 'FAIL', 'selftest-sleep': 'INCOMPLETE', 'selftest-okdep': 'FAIL', 'selftest-okafter': 'INCOMPLETE'}
+CPU cap 4 s: {'selftest-burn': ('INCOMPLETE', 'cpu cap'), 'selftest-ok': ('INCOMPLETE', 'not started (cpu cap)'), 'selftest-later': ('INCOMPLETE', 'not started (cpu cap)')} totals {'wall': 4.233582019805908, 'cpu': 4.103449, 'capped': 'cpu cap'}
+wall cap 3 s: {'selftest-sleep': ('INCOMPLETE', 'wall cap')}
+evaluator with a raising C2-tent job: FAIL INCOMPLETE overall no
+evaluator with empty C2 rows: FAIL ; with C9 stopped at t = 3 by max_steps: FAIL
+evaluator with a C9 run whose step bound was exhausted: FAIL
+SELFTEST PASS (scratch: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/flowtest-selftest-i20g7eli /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/flowtest-selftest-cap-nk_y26k_ /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/flowtest-selftest-wall-smldohn0 )
+exit 0

@@ -1,0 +1,170 @@
+diff --git a/.github/scripts/check_proofs.py b/.github/scripts/check_proofs.py
+index 5249e4f..f01fd57 100644
+--- a/.github/scripts/check_proofs.py
++++ b/.github/scripts/check_proofs.py
+@@ -88,25 +88,22 @@ AXIOM_REPORT_MODULES = frozenset({
+     "Obelisk/Lipschitz.lean", "Obelisk/NeverRaisesInstances.lean", "Obelisk/RelDeparture.lean",
+     "Obelisk/RelDepartureRecovery.lean", "Obelisk/Wedges.lean", "Obelisk/WeekFacts.lean",
+ })
+-# Exceptions: the 21 gaps that already existed at 1904238. An entry that is no longer needed is an
+-# error here. A test fixes the exceptions at 21 entries, all from that baseline, so a new entry
+-# cannot be slipped in alongside a deleted print line; closing a gap means editing that test too.
++# Exceptions: the 12 Interior gaps that remain of the 21 that existed at 1904238. An entry that is
++# no longer needed is an error here. A test fixes the exceptions at these 12, so a new entry cannot
++# be slipped in alongside a deleted print line; closing a gap means editing that test too.
+ # Interior's report (check/InteriorAxioms.lean) is a hash-pinned preserved upstream file, so its
+-# gaps cannot be closed there. The others are in added report files the theory owner may extend.
++# gaps cannot be closed there. The 8 gaps in added reports (Aperture, CircleSegment, Lipschitz,
++# RelDeparture) were closed by adding print lines (tracker #71).
+ AXIOM_REPORT_UNPRINTED = {
+-    "Obelisk/Aperture.lean": frozenset({"apertureA"}),
+-    "Obelisk/CircleSegment.lean": frozenset({"segA", "baseCap", "volume_baseCap"}),
+     "Obelisk/Interior.lean": frozenset({
+         "pair", "fromA", "Opp", "exprInterior", "irv", "iota", "roundCone", "trunc",
+         "dual_roundCone_one", "selfDual_iff", "dual_trunc", "dual",
+     }),
+-    "Obelisk/Lipschitz.lean": frozenset({"relDepPlace", "F", "L"}),
+-    "Obelisk/RelDeparture.lean": frozenset({"segA_eq_aOf"}),
+-}
+-# Report lines that name a declaration of another module (fully qualified as printed).
+-AXIOM_REPORT_FOREIGN = {
+-    "check/ConsequencesAxioms.lean": frozenset({"Obelisk.volume_room"}),
+ }
++# Report lines that name a declaration of another module (fully qualified as printed). Empty since
++# tracker #71 removed Obelisk.volume_room (declared in Geometry) from check/ConsequencesAxioms.lean;
++# it is printed in check/Axioms.lean.
++AXIOM_REPORT_FOREIGN: dict = {}
+ 
+ 
+ def sha256(path: Path) -> str:
+diff --git a/.github/scripts/test_check_proofs.py b/.github/scripts/test_check_proofs.py
+index e164cf2..1b69fce 100644
+--- a/.github/scripts/test_check_proofs.py
++++ b/.github/scripts/test_check_proofs.py
+@@ -300,17 +300,18 @@ class AxiomReportCoverageTests(unittest.TestCase):
+             )
+ 
+     def test_closed_gap_must_leave_the_pinned_list(self):
+-        with tempfile.TemporaryDirectory() as directory:
+-            root = Path(directory)
+-            snapshot(root)
+-            report = self.report(root, "Aperture")
+-            report.write_text(report.read_text(encoding="utf-8") + "#print axioms Obelisk.Interior.apertureA\n", encoding="utf-8")
++        # Tracker #71 printed apertureA; an exception left behind for it must be reported stale.
++        unprinted = dict(check_proofs.AXIOM_REPORT_UNPRINTED)
++        unprinted["Obelisk/Aperture.lean"] = frozenset({"apertureA"})
++        with mock.patch.object(check_proofs, "AXIOM_REPORT_UNPRINTED", unprinted):
+             self.assertEqual(
+-                check_project(root),
++                check_project(ROOT),
+                 ["Stale axiom-report gap in check_proofs.py: Obelisk/Aperture.lean:apertureA is now printed"],
+             )
+ 
+-    # The state at 1904238, against which the pinned lists are fixed (review F1, F2).
++    # The covered modules at 1904238 (review F1). The exceptions were the 21 gaps at 1904238
++    # (review F2); tracker #71 closed the 8 in added reports and the one foreign line, leaving the
++    # 12 Interior gaps in the hash-pinned preserved report.
+     BASELINE_MODULES = frozenset({
+         "Obelisk/Aperture.lean", "Obelisk/Arrangement.lean", "Obelisk/Boundary.lean",
+         "Obelisk/CellAdmissibility.lean", "Obelisk/CellRules.lean", "Obelisk/Cells.lean",
+@@ -320,24 +321,19 @@ class AxiomReportCoverageTests(unittest.TestCase):
+         "Obelisk/RelDepartureRecovery.lean", "Obelisk/Wedges.lean", "Obelisk/WeekFacts.lean",
+     })
+     BASELINE_EXCEPTIONS = frozenset(
+-        {("Obelisk/Aperture.lean", "apertureA")}
+-        | {("Obelisk/CircleSegment.lean", n) for n in ("segA", "baseCap", "volume_baseCap")}
+-        | {("Obelisk/Interior.lean", n) for n in (
++        {("Obelisk/Interior.lean", n) for n in (
+             "pair", "fromA", "Opp", "exprInterior", "irv", "iota", "roundCone", "trunc",
+             "dual_roundCone_one", "selfDual_iff", "dual_trunc", "dual")}
+-        | {("Obelisk/Lipschitz.lean", n) for n in ("relDepPlace", "F", "L")}
+-        | {("Obelisk/RelDeparture.lean", "segA_eq_aOf")}
+-        | {("check/ConsequencesAxioms.lean", "Obelisk.volume_room")}
+     )
+ 
+     def test_covered_modules_can_only_grow(self):
+         self.assertEqual(len(self.BASELINE_MODULES), 18)
+         self.assertLessEqual(self.BASELINE_MODULES, check_proofs.AXIOM_REPORT_MODULES)
+ 
+-    def test_exceptions_are_fixed_at_the_baseline_21(self):
++    def test_exceptions_are_fixed_at_the_12_interior_gaps(self):
+         pinned = {(module, name) for module, names in check_proofs.AXIOM_REPORT_UNPRINTED.items() for name in names}
+         pinned |= {(report, name) for report, names in check_proofs.AXIOM_REPORT_FOREIGN.items() for name in names}
+-        self.assertEqual(len(pinned), 21)
++        self.assertEqual(len(pinned), 12)
+         self.assertLessEqual(pinned, self.BASELINE_EXCEPTIONS)
+ 
+     def test_covered_module_losing_its_report_fails(self):
+@@ -364,14 +360,12 @@ class AxiomReportCoverageTests(unittest.TestCase):
+             )
+ 
+     def test_removed_foreign_line_must_leave_the_pinned_list(self):
+-        with tempfile.TemporaryDirectory() as directory:
+-            root = Path(directory)
+-            snapshot(root)
+-            report = self.report(root, "Consequences")
+-            text = report.read_text(encoding="utf-8")
+-            report.write_text(text.replace("#print axioms Obelisk.volume_room\n", ""), encoding="utf-8")
++        # Tracker #71 removed this line from the Consequences report; an exception left behind for
++        # it must be reported stale.
++        foreign = {"check/ConsequencesAxioms.lean": frozenset({"Obelisk.volume_room"})}
++        with mock.patch.object(check_proofs, "AXIOM_REPORT_FOREIGN", foreign):
+             self.assertEqual(
+-                check_project(root),
++                check_project(ROOT),
+                 ["Stale foreign axiom-report line in check_proofs.py: check/ConsequencesAxioms.lean no longer prints Obelisk.volume_room"],
+             )
+ 
+diff --git a/theory/proofs/lean/check/ApertureAxioms.lean b/theory/proofs/lean/check/ApertureAxioms.lean
+index db2040b..253eee2 100644
+--- a/theory/proofs/lean/check/ApertureAxioms.lean
++++ b/theory/proofs/lean/check/ApertureAxioms.lean
+@@ -6,3 +6,4 @@ import Obelisk.Aperture
+ #print axioms Obelisk.Interior.apertureA_eq_aOf
+ #print axioms Obelisk.Interior.selfDual_cone_rescaled
+ #print axioms Obelisk.Interior.interior_share_aperture
++#print axioms Obelisk.Interior.apertureA
+diff --git a/theory/proofs/lean/check/CircleSegmentAxioms.lean b/theory/proofs/lean/check/CircleSegmentAxioms.lean
+index b2b1a1b..491dfd0 100644
+--- a/theory/proofs/lean/check/CircleSegmentAxioms.lean
++++ b/theory/proofs/lean/check/CircleSegmentAxioms.lean
+@@ -6,3 +6,6 @@ import Obelisk.CircleSegment
+ #print axioms Obelisk.Interior.volume_coneOver
+ #print axioms Obelisk.Interior.carvedClosed_eq_coneOver
+ #print axioms Obelisk.Interior.interior_share_single
++#print axioms Obelisk.Interior.segA
++#print axioms Obelisk.Interior.baseCap
++#print axioms Obelisk.Interior.volume_baseCap
+diff --git a/theory/proofs/lean/check/ConsequencesAxioms.lean b/theory/proofs/lean/check/ConsequencesAxioms.lean
+index e554901..7696b13 100644
+--- a/theory/proofs/lean/check/ConsequencesAxioms.lean
++++ b/theory/proofs/lean/check/ConsequencesAxioms.lean
+@@ -7,7 +7,7 @@ import Obelisk.Consequences
+ #print axioms Obelisk.Consequences.room_slice
+ #print axioms Obelisk.Consequences.room_slice_eq_hemisphere_slice
+ #print axioms Obelisk.Consequences.room_slice_volume
+-#print axioms Obelisk.volume_room
++-- Obelisk.volume_room (declared in Geometry, used by E7c) is printed in check/Axioms.lean (tracker #71).
+ #print axioms Obelisk.Consequences.cone_iff_roundCone_one
+ #print axioms Obelisk.Consequences.dual_roundCone_slope
+ #print axioms Obelisk.Consequences.roundCone_one_selfDual
+diff --git a/theory/proofs/lean/check/LipschitzAxioms.lean b/theory/proofs/lean/check/LipschitzAxioms.lean
+index e2c5697..2fe10f0 100644
+--- a/theory/proofs/lean/check/LipschitzAxioms.lean
++++ b/theory/proofs/lean/check/LipschitzAxioms.lean
+@@ -5,3 +5,6 @@ import Obelisk.Lipschitz
+ #print axioms Obelisk.Interior.interior_share_lipschitz
+ #print axioms Obelisk.Interior.interior_share_lipschitz_optimal
+ #print axioms Obelisk.Interior.interior_share_zero
++#print axioms Obelisk.Interior.relDepPlace
++#print axioms Obelisk.Interior.F
++#print axioms Obelisk.Interior.L
+diff --git a/theory/proofs/lean/check/RelDepartureAxioms.lean b/theory/proofs/lean/check/RelDepartureAxioms.lean
+index 1e9b689..c521652 100644
+--- a/theory/proofs/lean/check/RelDepartureAxioms.lean
++++ b/theory/proofs/lean/check/RelDepartureAxioms.lean
+@@ -5,3 +5,4 @@ import Obelisk.RelDeparture
+ #print axioms Obelisk.Interior.toPoint_in_cone_of_departure_zero
+ #print axioms Obelisk.Interior.iotaE_eq_zero_of_departure_zero
+ #print axioms Obelisk.Interior.interior_share_relDep
++#print axioms Obelisk.Interior.segA_eq_aOf

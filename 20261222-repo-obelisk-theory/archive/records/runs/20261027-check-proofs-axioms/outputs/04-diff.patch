@@ -1,0 +1,305 @@
+diff --git a/.github/scripts/check_proofs.py b/.github/scripts/check_proofs.py
+index 9c1b41c..1cbf8c1 100644
+--- a/.github/scripts/check_proofs.py
++++ b/.github/scripts/check_proofs.py
+@@ -65,6 +65,33 @@ DECL_RE = re.compile(
+ IMPORT_RE = re.compile(r"^import\s+([A-Za-z0-9_.]+)", re.MULTILINE)
+ AXIOM_RE = re.compile(r"^\s*axiom\s+[A-Za-z_]", re.MULTILINE)
+ PLACEHOLDER_RE = re.compile(r"\b(sorry|admit)\b")
++PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+(\S+)", re.MULTILINE)
++NAMESPACE_RE = re.compile(r"^namespace\s+(\S+)")
++SECTION_RE = re.compile(r"^(?:noncomputable\s+)?section\b")
++END_RE = re.compile(r"^end\b")
++OPEN_RE = re.compile(r"^open\s+(?!scoped\b)(.+)$", re.MULTILINE)
++
++# Axiom-report coverage (tracker #70). A module Obelisk/X.lean "has a check file" when
++# check/XAxioms.lean exists. Every declaration the claim map lists for such a module needs a
++# `#print axioms` line in that file, and every `#print axioms` line there must name a declaration
++# of the module itself. The entries below are the gaps that already existed at 1904238; they are
++# pinned so the list can only shrink: an entry that is no longer needed is itself an error.
++# Interior's report (check/InteriorAxioms.lean) is a hash-pinned preserved upstream file, so its
++# gaps cannot be closed there. The others are in added report files the theory owner may extend.
++AXIOM_REPORT_UNPRINTED = {
++    "Obelisk/Aperture.lean": frozenset({"apertureA"}),
++    "Obelisk/CircleSegment.lean": frozenset({"segA", "baseCap", "volume_baseCap"}),
++    "Obelisk/Interior.lean": frozenset({
++        "pair", "fromA", "Opp", "exprInterior", "irv", "iota", "roundCone", "trunc",
++        "dual_roundCone_one", "selfDual_iff", "dual_trunc", "dual",
++    }),
++    "Obelisk/Lipschitz.lean": frozenset({"relDepPlace", "F", "L"}),
++    "Obelisk/RelDeparture.lean": frozenset({"segA_eq_aOf"}),
++}
++# Report lines that name a declaration of another module (fully qualified as printed).
++AXIOM_REPORT_FOREIGN = {
++    "check/ConsequencesAxioms.lean": frozenset({"Obelisk.volume_room"}),
++}
+ 
+ 
+ def sha256(path: Path) -> str:
+@@ -131,6 +158,114 @@ def manifest_target(root: Path, key: str) -> Path:
+     return root / "theory" / "proofs" / "upstream" / key
+ 
+ 
++def qualified_declarations(text: str) -> dict[str, tuple[str, str]]:
++    """Map each top-level declaration's namespace-qualified name to (written name, kind).
++
++    Tracks unindented `namespace`, `section` and `end` lines in comment-stripped text; a
++    `_root_.` prefix drops the enclosing namespaces. Uses the same declaration pattern as the
++    inventory, so it sees the same declarations.
++    """
++    stack: list[list[str]] = []
++    found: dict[str, tuple[str, str]] = {}
++    for line in strip_lean_comments(text).splitlines():
++        namespace = NAMESPACE_RE.match(line)
++        if namespace:
++            stack.append(namespace.group(1).split("."))
++            continue
++        if SECTION_RE.match(line):
++            stack.append([])
++            continue
++        if END_RE.match(line):
++            if stack:
++                stack.pop()
++            continue
++        match = DECL_RE.match(line)
++        if not match:
++            continue
++        kind, name = match.group(1), match.group(2)
++        if name.startswith("_root_."):
++            qualified = name[len("_root_."):]
++        else:
++            qualified = ".".join([part for frame in stack for part in frame] + [name])
++        found[qualified] = (name, kind)
++    return found
++
++
++def printed_axiom_names(text: str) -> tuple[list[str], list[str]]:
++    """Return the names on `#print axioms` lines and the namespaces the report opens."""
++    stripped = strip_lean_comments(text)
++    opened = [name for line in OPEN_RE.findall(stripped) for name in line.split()]
++    names = []
++    for name in PRINT_AXIOMS_RE.findall(stripped):
++        names.append(name[len("_root_."):] if name.startswith("_root_.") else name)
++    return names, opened
++
++
++def resolve_printed(name: str, opened: list[str], qualified: dict[str, tuple[str, str]]) -> str | None:
++    if name in qualified:
++        return name
++    for namespace in opened:
++        candidate = f"{namespace}.{name}"
++        if candidate in qualified:
++            return candidate
++    return None
++
++
++def axiom_report_errors(lean_root: Path, claim_map: dict) -> list[str]:
++    """Check each module's axiom report against the claim map and the module (tracker #70)."""
++    errors: list[str] = []
++    listed: dict[str, list[str]] = {}
++    for claim in claim_map.get("claims", []):
++        for item in claim.get("declarations", []):
++            names = listed.setdefault(item.get("file", ""), [])
++            if item.get("name", "") not in names:
++                names.append(item.get("name", ""))
++    reports_seen: set[str] = set()
++    modules_seen: set[str] = set()
++    for module in sorted((lean_root / "Obelisk").glob("*.lean")) if (lean_root / "Obelisk").is_dir() else []:
++        relative = f"Obelisk/{module.name}"
++        report_relative = f"check/{module.stem}Axioms.lean"
++        report = lean_root / report_relative
++        if not report.is_file():
++            continue
++        reports_seen.add(report_relative)
++        modules_seen.add(relative)
++        qualified = qualified_declarations(module.read_text(encoding="utf-8"))
++        printed, opened = printed_axiom_names(report.read_text(encoding="utf-8"))
++        covered = set()
++        for name in printed:
++            resolved = resolve_printed(name, opened, qualified)
++            if resolved is None:
++                if name not in AXIOM_REPORT_FOREIGN.get(report_relative, frozenset()):
++                    errors.append(f"Axiom report {report_relative} prints a name not declared in {relative}: {name}")
++                continue
++            covered.add(resolved)
++        allowed_gaps = AXIOM_REPORT_UNPRINTED.get(relative, frozenset())
++        for name in listed.get(relative, []):
++            targets = [full for full, (written, _kind) in qualified.items() if written == name]
++            unprinted = [full for full in targets if full not in covered]
++            if not targets:
++                continue  # the existing "Missing declaration" check reports this
++            if unprinted and name not in allowed_gaps:
++                errors.append(
++                    f"Axiom report {report_relative} omits #print axioms for {relative}:{name} ({', '.join(unprinted)})"
++                )
++            if not unprinted and name in allowed_gaps:
++                errors.append(f"Stale axiom-report gap in check_proofs.py: {relative}:{name} is now printed")
++        for name in sorted(allowed_gaps - set(listed.get(relative, []))):
++            errors.append(f"Stale axiom-report gap in check_proofs.py: {relative}:{name} is not listed in the claim map")
++        for name in sorted(AXIOM_REPORT_FOREIGN.get(report_relative, frozenset())):
++            if name not in printed:
++                errors.append(f"Stale foreign axiom-report line in check_proofs.py: {report_relative} no longer prints {name}")
++            elif resolve_printed(name, opened, qualified) is not None:
++                errors.append(f"Stale foreign axiom-report line in check_proofs.py: {name} is declared in {relative}")
++    for relative in sorted(set(AXIOM_REPORT_UNPRINTED) - modules_seen):
++        errors.append(f"Stale axiom-report gap in check_proofs.py: {relative} has no axiom report")
++    for report_relative in sorted(set(AXIOM_REPORT_FOREIGN) - reports_seen):
++        errors.append(f"Stale foreign axiom-report line in check_proofs.py: {report_relative} is not a module report")
++    return errors
++
++
+ def check_project(root: Path) -> list[str]:
+     errors: list[str] = []
+     root = root.resolve()
+@@ -321,6 +456,7 @@ def check_project(root: Path) -> list[str]:
+             errors.append(f"REPRODUCTION.md does not disclose: {phrase}")
+     if "proofs/README.md" not in (root / "theory" / "PROOFS.md").read_text(encoding="utf-8"):
+         errors.append("theory/PROOFS.md does not link to the proofs entrypoint")
++    errors.extend(axiom_report_errors(lean_root, claim_map))
+     return errors
+ 
+ 
+diff --git a/.github/scripts/test_check_proofs.py b/.github/scripts/test_check_proofs.py
+index 82727fe..59ea46c 100644
+--- a/.github/scripts/test_check_proofs.py
++++ b/.github/scripts/test_check_proofs.py
+@@ -8,7 +8,7 @@ import tempfile
+ import unittest
+ from pathlib import Path
+ 
+-from check_proofs import check_project, placeholder_findings
++from check_proofs import check_project, placeholder_findings, qualified_declarations
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ 
+@@ -195,5 +195,130 @@ class ProofStructureTests(unittest.TestCase):
+             self.assertIn("Incomplete proof placeholder in Obelisk/Consequences.lean", errors)
+ 
+ 
++class AxiomReportCoverageTests(unittest.TestCase):
++    """tracker #70: each module's axiom report covers its claim-map declarations and nothing foreign."""
++
++    @staticmethod
++    def report(root: Path, stem: str) -> Path:
++        return root / "theory" / "proofs" / "lean" / "check" / f"{stem}Axioms.lean"
++
++    def test_head_reports_pass(self):
++        self.assertEqual([e for e in check_project(ROOT) if "xiom report" in e or "axiom-report" in e], [])
++
++    def test_qualified_names_follow_namespaces(self):
++        text = (
++            "namespace A.B\n"
++            "noncomputable section\n"
++            "theorem one : True := trivial\n"
++            "namespace C\n"
++            "def two : Nat := 2\n"
++            "end C\n"
++            "-- theorem commented : True := trivial\n"
++            "theorem _root_.three : True := trivial\n"
++            "end\n"
++            "end A.B\n"
++            "lemma four : True := trivial\n"
++        )
++        self.assertEqual(
++            qualified_declarations(text),
++            {
++                "A.B.one": ("one", "theorem"),
++                "A.B.C.two": ("two", "def"),
++                "three": ("_root_.three", "theorem"),
++                "four": ("four", "lemma"),
++            },
++        )
++
++    def test_deleted_print_line_fails_with_its_name(self):
++        cases = {
++            "Heredity": "Obelisk/Heredity.lean",
++            "CellAdmissibility": "Obelisk/CellAdmissibility.lean",
++            "Wedges": "Obelisk/Wedges.lean",
++            "NeverRaisesInstances": "Obelisk/NeverRaisesInstances.lean",
++            "WeekFacts": "Obelisk/WeekFacts.lean",
++        }
++        claim_map = json.loads((ROOT / "theory" / "proofs" / "claim-map.json").read_text(encoding="utf-8"))
++        for stem, module in cases.items():
++            with self.subTest(module=module), tempfile.TemporaryDirectory() as directory:
++                root = Path(directory)
++                snapshot(root)
++                name = next(
++                    item["name"]
++                    for claim in claim_map["claims"]
++                    for item in claim.get("declarations", [])
++                    if item["file"] == module
++                )
++                report = self.report(root, stem)
++                lines = report.read_text(encoding="utf-8").splitlines(keepends=True)
++                kept = [line for line in lines if not line.rstrip().endswith(f".{name}") or not line.startswith("#print axioms")]
++                self.assertEqual(len(lines) - len(kept), 1)
++                report.write_text("".join(kept), encoding="utf-8")
++                errors = check_project(root)
++                self.assertEqual(
++                    errors,
++                    [e for e in errors if e.startswith(f"Axiom report check/{stem}Axioms.lean omits #print axioms for {module}:{name} ")],
++                )
++                self.assertEqual(len(errors), 1, errors)
++
++    def test_commented_out_print_line_fails(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            snapshot(root)
++            report = self.report(root, "Wedges")
++            text = report.read_text(encoding="utf-8")
++            line = "#print axioms Obelisk.Interior.tanHalf\n"
++            self.assertIn(line, text)
++            report.write_text(text.replace(line, "-- " + line), encoding="utf-8")
++            self.assertIn(
++                "Axiom report check/WedgesAxioms.lean omits #print axioms for Obelisk/Wedges.lean:tanHalf (Obelisk.Interior.tanHalf)",
++                check_project(root),
++            )
++
++    def test_stray_print_line_fails_with_its_name(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            snapshot(root)
++            report = self.report(root, "Wedges")
++            report.write_text(report.read_text(encoding="utf-8") + "#print axioms Obelisk.Interior.no_such_wedge\n", encoding="utf-8")
++            self.assertEqual(
++                check_project(root),
++                ["Axiom report check/WedgesAxioms.lean prints a name not declared in Obelisk/Wedges.lean: Obelisk.Interior.no_such_wedge"],
++            )
++
++    def test_print_line_from_another_module_fails(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            snapshot(root)
++            report = self.report(root, "Heredity")
++            report.write_text(report.read_text(encoding="utf-8") + "#print axioms Obelisk.Interior.interior_share_single\n", encoding="utf-8")
++            self.assertEqual(
++                check_project(root),
++                ["Axiom report check/HeredityAxioms.lean prints a name not declared in Obelisk/Heredity.lean: Obelisk.Interior.interior_share_single"],
++            )
++
++    def test_closed_gap_must_leave_the_pinned_list(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            snapshot(root)
++            report = self.report(root, "Aperture")
++            report.write_text(report.read_text(encoding="utf-8") + "#print axioms Obelisk.Interior.apertureA\n", encoding="utf-8")
++            self.assertEqual(
++                check_project(root),
++                ["Stale axiom-report gap in check_proofs.py: Obelisk/Aperture.lean:apertureA is now printed"],
++            )
++
++    def test_removed_foreign_line_must_leave_the_pinned_list(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            snapshot(root)
++            report = self.report(root, "Consequences")
++            text = report.read_text(encoding="utf-8")
++            report.write_text(text.replace("#print axioms Obelisk.volume_room\n", ""), encoding="utf-8")
++            self.assertEqual(
++                check_project(root),
++                ["Stale foreign axiom-report line in check_proofs.py: check/ConsequencesAxioms.lean no longer prints Obelisk.volume_room"],
++            )
++
++
+ if __name__ == "__main__":
+     unittest.main()

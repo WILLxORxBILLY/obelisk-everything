@@ -1,0 +1,38 @@
+# tracker #62 case stale-pin 2026-10-27T20:58:51Z; clone of /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468 at 8524a515c09c057a77fd7fb1f89939a2087fe0cc; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# git status --short in clone:
+ M .github/scripts/check_all.py
+ M .github/scripts/research_contract.current-edition.json
+ M .github/scripts/test_check_all.py
+# CLAIMS.jsonl in clone: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d
+core-python/runtime: UNAVAILABLE exit=2 — see log
+core-python/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+worlds/dependencies: UNAVAILABLE exit=2 — see log
+worlds/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/check: FAIL exit=1 — see log
+register-tests/unittest: PASS exit=0 — completed
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs: node tests use OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+docs/render-guards: FAIL exit=1 — see log
+docs/render: PASS exit=0 — completed
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/check-all-lanes/stale-pin/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: UNAVAILABLE exit=2
+worlds: UNAVAILABLE exit=2
+viewer: UNAVAILABLE exit=2
+proofs-structure: PASS exit=0
+register: FAIL exit=1
+register-tests: PASS exit=0
+docs: FAIL exit=1
+context-offline: UNAVAILABLE exit=2
+Overall exit=1; evidence: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-check-all-lanes/outputs/04-stale-pin
+exit=1
+# CLAIMS.jsonl in clone after: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d

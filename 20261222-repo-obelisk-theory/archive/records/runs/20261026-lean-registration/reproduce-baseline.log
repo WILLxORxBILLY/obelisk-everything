@@ -1,0 +1,2614 @@
+lean: Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+lake: Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+package-tree: present before this command
+mathlib rev: 5ed2965256430c3649e86755f9576b54eca72435
+olean-cache: lake exe cache get reuses prebuilt oleans for the pinned Mathlib revision. This is not a cold compile of Mathlib.
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+✔ [1/5] Built Cache.Cli (226ms)
+✔ [2/5] Built Cache.Lean (252ms)
+✔ [7/42] Built Cache.Env (271ms)
+✔ [8/42] Built Cache.Cli:c.o (317ms)
+✔ [9/42] Built Cache.Lean:c.o (321ms)
+✔ [10/42] Built Cache.Env:c.o (108ms)
+✔ [11/42] Built Cache.Infra (305ms)
+✔ [12/42] Built Cache.Infra:c.o (123ms)
+✔ [13/42] Built Cache.IO (927ms)
+✔ [14/42] Built Batteries.Tactic.OpenPrivate:c.o (858ms)
+✔ [15/42] Built Cache.Hashing (478ms)
+✔ [16/42] Built Cache.IO:c.o (635ms)
+✔ [17/42] Built Cache.Hashing:c.o (185ms)
+✔ [18/42] Built Cache.Requests (815ms)
+✔ [19/42] Built Cache.Marker (332ms)
+✔ [20/42] Built Cache.Marker:c.o (57ms)
+✔ [21/42] Built Cache.Upload.Dest (391ms)
+✔ [22/42] Built Cache.Query (432ms)
+✔ [23/42] Built Cache.Upload.Dest:c.o (78ms)
+✔ [24/42] Built Cache.Query:c.o (156ms)
+✔ [25/42] Built Cache.Requests:c.o (1.1s)
+✔ [26/42] Built Cache.Upload.Curl (422ms)
+✔ [27/42] Built Cache.Upload.Rclone (431ms)
+✔ [28/42] Built Cache.Warning (451ms)
+✔ [29/42] Built Cache.Upload.Curl:c.o (109ms)
+✔ [30/42] Built Cache.Upload.Rclone:c.o (93ms)
+✔ [31/42] Built Cache.Warning:c.o (126ms)
+✔ [32/42] Built Cache.Upload.Azure (384ms)
+✔ [33/42] Built Cache.Upload.S3 (422ms)
+✔ [34/42] Built Cache.Upload.Azure:c.o (66ms)
+✔ [35/42] Built Cache.Upload.S3:c.o (133ms)
+✔ [36/42] Built Cache.Upload.Defs (360ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (65ms)
+✔ [38/42] Built Cache.Upload (321ms)
+✔ [39/42] Built Cache.Upload:c.o (55ms)
+✔ [40/42] Built Cache.Main (564ms)
+✔ [41/42] Built Cache.Main:c.o (374ms)
+✔ [42/42] Built cache:exe (1.1s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 8716 already-cached file(s) (192 already decompressed)
+No files to download
+Decompressed 8716 already-cached file(s)
+Completed successfully in 17007 ms!
+project-build: compiling Obelisk from proofs/lean
+✔ [8924/8932] Built Obelisk.Core (35s)
+✔ [8925/8932] Built Obelisk.Geometry (35s)
+✔ [8926/8932] Built Obelisk.StateLaw (35s)
+✔ [8927/8932] Built Obelisk.Coverage (4.3s)
+✔ [8928/8932] Built Obelisk.Residual (4.5s)
+✔ [8929/8932] Built Obelisk.Model (4.6s)
+⚠ [8930/8932] Built Obelisk.Interior (5.8s)
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+✔ [8931/8932] Built Obelisk (3.1s)
+Build completed successfully (8932 jobs).
+axiom-report: check/Axioms.lean
+'Obelisk.WindowData.exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WindowData.number_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WindowData.reading_props_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WindowData.L3_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WindowData.L3_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WindowData.wellFormed_iff_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.WindowData.L3_of_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Spaces.space_injective' does not depend on any axioms
+'Obelisk.Configurations.stateless_of_unexpressed' does not depend on any axioms
+'Obelisk.Placement.same_content_place_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.CompatFn.more_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.input_at_every_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.volume_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.volume_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.volume_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.StateSpace.residualVolume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.StateSpace.residualVolume_le_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.cylinderNorm_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.change_within_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.model_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.model_inoperative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.model_unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.model_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.apex_right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.window_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Place.not_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom-report: check/InteriorAxioms.lean
+'Obelisk.Interior.opp_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.restingInterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mirror_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_eq_dualIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.dualIn_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.dualIn_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_eq_iInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iota_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_eq_IRV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irvVol_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_residual_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_towardA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_eq_iUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_single_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_rayDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_eq_of_outerLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exists_outermost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.outermost_place_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_outermost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_outermost_iInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cdir_union_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cdir_domResp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_le_of_outerLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_two_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_growth_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_domResp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadow_domResp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reach_not_domResp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.two_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.growth_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.two_routes_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.residuals_oppose_needs_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.growth_only_no_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shrink_only_no_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadow_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.zero_sets_agree_hull_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.zero_sets_agree_shadow_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.zero_sets_agree_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.zero_sets_agree_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.totalGap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.totalGap_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.totalGap_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadow_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hullSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.totalGap_hull_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.totalGap_shadow_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.H1_iff_interior_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.H1_iff_interior_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.H1_interior_of_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.H1_not_imp_exprReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cyl_iota_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.model_strict_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.model_strict_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.model_totalGap_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.model_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.model_H1_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added consequences module (not imported by the preserved Obelisk.lean)
+⚠ [8927/8928] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+✔ [8928/8928] Built Obelisk.Consequences (3.7s)
+Build completed successfully (8928 jobs).
+axiom-report: check/ConsequencesAxioms.lean
+'Obelisk.Consequences.symmDiff_cone_eq_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.residualVolume_eq_symmDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.gap_change_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.room_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.room_slice_eq_hemisphere_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.room_slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.volume_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.cone_iff_roundCone_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.dual_roundCone_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.roundCone_one_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Consequences.selfDual_only_slope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added single-expression circle-segment module
+⚠ [8927/8928] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8928] Built Obelisk.CircleSegment (6.3s)
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Build completed successfully (8928 jobs).
+axiom-report: check/CircleSegmentAxioms.lean
+'Obelisk.Interior.volume_cap_e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_coneOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carvedClosed_eq_coneOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added sharp-Lipschitz module
+⚠ [8927/8929] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8929] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8929/8929] Built Obelisk.Lipschitz (4.1s)
+Build completed successfully (8929 jobs).
+axiom-report: check/LipschitzAxioms.lean
+'Obelisk.Interior.interior_share_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_lipschitz_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added relative-departure module
+⚠ [8927/8930] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8930] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8930/8930] Built Obelisk.RelDeparture (3.4s)
+Build completed successfully (8930 jobs).
+axiom-report: check/RelDepartureAxioms.lean
+'Obelisk.Interior.toPoint_in_cone_of_departure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_eq_zero_of_departure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_relDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added aperture module
+⚠ [8927/8930] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8930] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8930/8930] Built Obelisk.Aperture (3.5s)
+Build completed successfully (8930 jobs).
+axiom-report: check/ApertureAxioms.lean
+'Obelisk.Interior.aperture_selfDual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.apertureA_eq_aOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.selfDual_cone_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_aperture' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added joint-share arrangement module
+⚠ [8927/8931] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8931] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8931/8931] Built Obelisk.Arrangement (3.7s)
+Build completed successfully (8931 jobs).
+axiom-report: check/ArrangementAxioms.lean
+'Obelisk.Interior.carved_union_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_subset_of_same_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_pair_same_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_pair_same_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_disjoint_of_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_pair_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_pair_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_single_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.arrangement_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exists_pair_indistinguishable_by_singleton_share' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Obelisk.Interior.no_joint_share_from_singleton_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added diminishing-returns module
+⚠ [8927/8931] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8931] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8931/8931] Built Obelisk.DiminishingReturns (3.5s)
+Build completed successfully (8931 jobs).
+axiom-report: check/DiminishingReturnsAxioms.lean
+'Obelisk.Interior.exprInterior_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_inter_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_measurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_carved_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_carved_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_marginal_antitone_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_antitone_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_marginal_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_le_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_eq_zero_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_single_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_le_relDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.placesOf_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.placesOf_union_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_placesOf_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_placesOf_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_placesOf_marginal_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_placesOf_marginal_le_relDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_marginal_antitone_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added finite-sandwich declaration
+⚠ [8927/8932] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8932] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8932/8932] Built Obelisk.FiniteSandwich (3.5s)
+Build completed successfully (8932 jobs).
+axiom-report: check/FiniteSandwichAxioms.lean
+'Obelisk.Interior.iotaE_finset_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_finset_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_finset_sandwich_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added relative-departure recovery module
+⚠ [8927/8931] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8931] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8931/8931] Built Obelisk.RelDepartureRecovery (3.3s)
+Build completed successfully (8931 jobs).
+axiom-report: check/RelDepartureRecoveryAxioms.lean
+Obelisk.Interior.strictMonoOn_F : StrictMonoOn Obelisk.Interior.F (Set.Ici 0)
+Obelisk.Interior.injOn_F : Set.InjOn Obelisk.Interior.F (Set.Ici 0)
+Obelisk.Interior.relDeparture_eq_of_interior_share_eq (p q : Obelisk.Place) (hp : p.Outside) (hq : q.Outside)
+  (hph : p.height < 1) (hqh : q.height < 1) (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)
+  (hshare : Obelisk.Interior.iotaE {Obelisk.Interior.toPoint p} = Obelisk.Interior.iotaE {Obelisk.Interior.toPoint q}) :
+  p.departure / (1 - p.height) = q.departure / (1 - q.height)
+Obelisk.Interior.departure_eq_of_height_eq_of_interior_share_eq (p q : Obelisk.Place) (hp : p.Outside) (hq : q.Outside)
+  (hph : p.height < 1) (hqh : q.height < 1) (hpd : 0 ≤ p.departure) (hqd : 0 ≤ q.departure)
+  (hheight : p.height = q.height)
+  (hshare : Obelisk.Interior.iotaE {Obelisk.Interior.toPoint p} = Obelisk.Interior.iotaE {Obelisk.Interior.toPoint q}) :
+  p.departure = q.departure
+'Obelisk.Interior.strictMonoOn_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.injOn_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.relDeparture_eq_of_interior_share_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.departure_eq_of_height_eq_of_interior_share_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+project-build: compiling the added boundary module
+⚠ [8927/8931] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8931] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8931/8931] Built Obelisk.Boundary (3.7s)
+Build completed successfully (8931 jobs).
+axiom-report: check/BoundaryAxioms.lean
+'Obelisk.Interior.plane_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carved_top_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaE_top_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Outside_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.F_tendsto_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.relDep_formula_degenerate_at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.interior_share_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added cell module (TC-020)
+⚠ [8927/8934] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8934] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8934/8934] Built Obelisk.Cells (24s)
+warning: Obelisk/Cells.lean:79:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Cells.lean:172:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Cells.lean:211:41: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Cells.lean:225:41: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Cells.lean:365:35: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Obelisk/Cells.lean:602:4: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+warning: Obelisk/Cells.lean:606:10: `Set.diff_self_inter` has been deprecated: Use `Set.sdiff_self_inter` instead
+warning: Obelisk/Cells.lean:606:31: `MeasureTheory.measure_diff_null` has been deprecated: Use `MeasureTheory.measure_sdiff_null` instead
+warning: Obelisk/Cells.lean:610:70: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+Build completed successfully (8934 jobs).
+axiom-report: check/CellsAxioms.lean
+'Obelisk.Interior.TiltDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.TiltDominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.tiltDom_of_rayDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.pair_tiltDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_tiltDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInterior_tiltDominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.placesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.placesOfAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.departure_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.slab_placesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.below_top_placesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.placesAt_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.placesAt_subset_cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.iotaE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.irv_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.irv_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.share_single_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.share_single_eq_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.irv_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.irv_le_of_tiltDominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.gap_eq_zero_iff_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.gap_eq_zero_iff_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.zero_sets_agree_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.zero_sets_agree_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.gap_nonneg_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.gap_pos_iff_irv_pos_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.totalGap_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.totalGap_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.H1_iff_interior_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.iotaE_mono_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.iotaE_submodular_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.iotaE_marginal_le_relDep_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.Ceased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.Appeared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.Persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.DrewIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.DrewOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.tanTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.TiltRose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.TiltFell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.Turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.GrowthEventDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.ShrinkEventDep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.GrowthEventTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.ShrinkEventTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_lt_of_iotaE_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_slices_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.coneTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_coneTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_coneTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.obliqueCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_obliqueCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellP_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellP'_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellP_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellP'_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.share_cellP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.share_cellP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.share_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_cellP'_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_cellP'_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.obliqueCone_subset_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.obliqueCone_inter_cone_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.obliqueCone_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_cellP_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cell_move_share_rises_hull_gap_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_placesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_share_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_share_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_irv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_irv_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_not_appeared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_not_ceased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_drewIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_not_drewOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_tiltRose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_not_tiltFell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_gap_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cell_departure_bookkeeping_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cell_tilt_bookkeeping_fails_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cell_residuals_oppose_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.turnModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.turnModel_placesAt_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.turnModel_placesAt_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.turnModel_irv_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.turnModel_turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cell_turn_raises_irv' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling the added cell drawing-rule module
+⚠ [8927/8935] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8935] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8934/8935] Replayed Obelisk.Cells
+warning: Obelisk/Cells.lean:79:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Cells.lean:172:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Cells.lean:211:41: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Cells.lean:225:41: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Cells.lean:365:35: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Obelisk/Cells.lean:602:4: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+warning: Obelisk/Cells.lean:606:10: `Set.diff_self_inter` has been deprecated: Use `Set.sdiff_self_inter` instead
+warning: Obelisk/Cells.lean:606:31: `MeasureTheory.measure_diff_null` has been deprecated: Use `MeasureTheory.measure_sdiff_null` instead
+warning: Obelisk/Cells.lean:610:70: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+✔ [8935/8935] Built Obelisk.CellRules (27s)
+Build completed successfully (8935 jobs).
+axiom-report: check/CellRulesAxioms.lean
+'Obelisk.Interior.unionRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.ConeHereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.IsClosureRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_unionRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionRule_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionRule_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionRule_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionRule_isClosure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.coneHereditary_of_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hereditary_off_cone_of_isClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exists_closure_not_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exists_hereditary_not_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionCl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionCl_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.drawn_unionCl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_coneHereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.drawn_shadow_eq_unionRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.distA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.distA_le_distA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.norm_fst_le_distA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.snd_le_one_of_accepts_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cone_subset_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_Cdir_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cdir_singleton_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cdir_singleton_subset_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cdir_eq_biInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.isClosed_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_cone_of_mem_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_Sec_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_subset_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_subset_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_ballA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.isClosed_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.secW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.secW_of_mem_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.secW_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.secW_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.secW_coneHereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sectorCl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.drawn_sector_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_drawn_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_volume_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sectorSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sectorSpace_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sectorSpace_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowSpace_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.ADom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.aDom_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.aDom_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.aDom_of_rayDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.aDom_of_tiltDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_mono_of_aDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_Sec_of_aDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.aDom_iff_mem_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.aDom_towardA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.TurnedIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.TurnedOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.ADrewIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.ADrewOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.aDrewIn_of_turnedIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.aDrewOut_of_turnedOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.pt_mem_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.placesAt_subset_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.shadowSpaceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.shadowSpaceAt_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.sectorSpaceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.sectorSpaceAt_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.sector_encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.sector_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.sector_two_routes_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.sector_growth_routes_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.irv_le_of_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.interior_two_routes_cell_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.interior_growth_routes_cell_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.residuals_oppose_needs_mixed_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.residuals_oppose_needs_mixed_cell'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cells.mixed_move_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cone_distA_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_subset_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.toPoint_cellP_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.toPoint_cellP'_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.toPoint_mem_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_gap_cellP_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.nearApex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_nearApex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_cellP'_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_gap_cellP'_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_sector_gap_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.moveModel_mixed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Cdir_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.dirOnly_const_on_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cdirMonotone_const_on_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cdirMonotone_not_strictly_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irv_cdirMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iceCream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iceCreamSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sqrt_R_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sqrt_R_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.disc_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iceCreamSet_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.ofLp_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_iceCreamSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iceCream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_iceCreamSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.icL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.icR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iceCreamSet_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.integral_sqrt_to_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_iceCreamSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_iceCream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.isCompact_iceCream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.basePt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.dirVec_globalDir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.toPoint_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_coneOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_basePt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_basePt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadow_gap_basePt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.towardA_eq_homothety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.finrank_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.isAddHaarMeasure_volume_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_towardA_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.towardA_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.towardA_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.distSq_towardA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.towardA_mem_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.not_mem_cone_towardA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.towardA_mem_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_towardA_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_single_drawn_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_gap_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_gap_towardA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_distSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_subset_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_subset_Cdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sector_gap_towardA_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_towardA_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_cellP_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellQ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellQ_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.cellQ'_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.toPoint_cellQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_cellQ'_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.hull_gap_cellQ_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-build: compiling this week's candidate-rule facts (tracker #23)
+⚠ [8927/8936] Replayed Obelisk.Interior
+warning: Obelisk/Interior.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:199:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:193:8: Unused tactic linter: `change ((1 / (1 + q.2)) • q).2 ≤ 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Obelisk/Interior.lean:299:46: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:418:18: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:433:55: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:576:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:665:42: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:695:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:758:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:778:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:791:13: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: Obelisk/Interior.lean:795:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:807:16: `Set.diff_subset_diff_right` has been deprecated: Use `Set.sdiff_subset_sdiff_right` instead
+warning: Obelisk/Interior.lean:828:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:881:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:994:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1280:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1430:14: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1444:10: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+warning: Obelisk/Interior.lean:1539:43: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Interior.lean:1720:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+⚠ [8928/8936] Replayed Obelisk.CircleSegment
+warning: Obelisk/CircleSegment.lean:65:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:68:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:71:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Obelisk/CircleSegment.lean:350:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Obelisk/CircleSegment.lean:517:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8934/8936] Replayed Obelisk.Cells
+warning: Obelisk/Cells.lean:79:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Cells.lean:172:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Cells.lean:211:41: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Cells.lean:225:41: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: Obelisk/Cells.lean:365:35: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Obelisk/Cells.lean:602:4: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+warning: Obelisk/Cells.lean:606:10: `Set.diff_self_inter` has been deprecated: Use `Set.sdiff_self_inter` instead
+warning: Obelisk/Cells.lean:606:31: `MeasureTheory.measure_diff_null` has been deprecated: Use `MeasureTheory.measure_sdiff_null` instead
+warning: Obelisk/Cells.lean:610:70: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+✔ [8936/8936] Built Obelisk.WeekFacts (10s)
+Build completed successfully (8936 jobs).
+axiom-report: check/WeekFactsAxioms.lean
+'Obelisk.Interior.vcone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.towardA_eq_lineMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_vcone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.convex_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.apex_mem_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.apex_mem_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_sweep_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.distA_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.apex_mem_shadowOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.apex_mem_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_shadowOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_unionRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_unionRule_shadowOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_unionRule_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_unionRule_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_drawn_shadowCl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.starConvex_drawn_sectorCl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.iotaL_eq_iotaE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_ray_of_starConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.mem_sweep_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sweep_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sweep_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.unionRule_insert_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.straightDown_of_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.sweep_straightDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_sweep_straightDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.Sec_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.ball_not_subset_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.rim_mem_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_not_subset_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.shadowOf_subset_Sec_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.not_convex_cone_union_Sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.lpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reflectA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reflectPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.lpair_eq_pair_reflectA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.fromA_reflectPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reflectPt_reflectPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reflectPt_mem_cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInteriorL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.exprInteriorL_eq_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.carvedL_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irvL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reflectLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.reflectLin_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.det_reflectLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.volume_preimage_reflectPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Interior.irvL_eq_irv' depends on axioms: [propext, Classical.choice, Quot.sound]
+sh theory/proofs/reproduce.sh  188.78s user 187.70s system 124% cpu 5:03.59 total
+exit=0

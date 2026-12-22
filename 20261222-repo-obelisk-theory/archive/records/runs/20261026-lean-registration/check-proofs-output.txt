@@ -1,0 +1,18 @@
+== working tree (worktree root), 2026-10-27T00:15:08Z
+PASS: preserved Lean sources, claim map, imports, and proof placeholders
+This check does not compile Lean and does not establish empirical validity.
+rc=0
+
+== clean git archive of parent 1ea4291 (before tracker #33)
+Unlisted Lean files: Obelisk/WeekFacts.lean, check/WeekFactsAxioms.lean
+Lean files on disk do not match the preserved manifest and the added files
+No inventory entry: Obelisk/WeekFacts.lean
+No inventory entry: check/WeekFactsAxioms.lean
+Obelisk.lean does not import WeekFacts
+FAIL: 5 proof-structure error(s)
+rc=1
+
+== clean git archive of HEAD 2212968 with this errata's five theory/proofs files overlaid
+PASS: preserved Lean sources, claim map, imports, and proof placeholders
+This check does not compile Lean and does not establish empirical validity.
+rc=0

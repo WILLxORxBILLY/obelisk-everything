@@ -1,0 +1,13 @@
+lean: Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+lake: Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+package-tree: absent; lake will fetch the revisions in lake-manifest.json
+olean-cache: lake exe cache get reuses prebuilt oleans for the pinned Mathlib revision. This is not a cold compile of Mathlib.
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '5ed2965256430c3649e86755f9576b54eca72435'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: stderr:
+Cloning into '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/theory/proofs/lean/.lake/packages/plausible'...
+fatal: unable to access 'https://github.com/leanprover-community/plausible/': Recv failure: Operation timed out
+error: external command 'git' exited with code 128
+sh theory/proofs/reproduce.sh  33.95s user 8.17s system 39% cpu 1:45.62 total
+exit=1

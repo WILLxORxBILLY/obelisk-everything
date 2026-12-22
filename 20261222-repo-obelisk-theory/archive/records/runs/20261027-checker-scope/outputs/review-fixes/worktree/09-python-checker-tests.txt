@@ -1,0 +1,219 @@
+# tracker #41, REVIEW FIXES, in the shared worktree (HEAD 45138ca + uncommitted diff; other sessions' edits present): python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+# 2026-10-27T16:55:45Z; checkout /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468; HEAD 45138cabe75c4abfdfc29d7ca06c274ea506c610; git status --short:  M .github/scripts/check_research.mjs  M .github/scripts/claims_register.py  M .github/scripts/research_contract.current-edition.json  M .github/scripts/test_research.mjs  M README.md  M records/runs/20261027-checker-scope/cli_negative_controls.mjs  M records/runs/20261027-checker-scope/real_negative_controls.mjs ?? records/runs/20261027-checker-scope/outputs/review-fixes/ ?? records/runs/20261027-checker-scope/review-fixes.patch ?? records/runs/20261027-flow-test-v5/ ?? records/runs/20261027-ident-test-v5/ 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468): python3 -m unittest discover -s .github/scripts -p test_*.py
+.......................................EEEEEEEEEEEEEEEEE....F.F......F........
+======================================================================
+ERROR: test_build_is_deterministic (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_changed_carrier_makes_register_stale (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_changed_claim_gets_new_id_and_old_id_retires (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_claim_map_id_without_binding_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_cp_proof_status_span_uses_w015_only_for_both_sentences (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_cp_span_carrier_drift_and_duplicate_match_fail_closed (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_fixture_copy_passes (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_invalid_cp_span_bindings_fail_closed (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_line_only_ref_to_split_cp_block_is_rejected (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_missing_header_field_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_quote_must_be_verbatim (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_record_header_index_links_and_reuse (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_section_without_approval_binding_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_session_ruling_on_unknown_id_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_session_rulings_approve_reject_revise (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_unknown_explicit_rules_approval_is_rejected (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+ERROR: test_unmatched_cp_span_fails_without_rewriting_register (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/../experiments/register'
+
+======================================================================
+FAIL: test_committed_register_is_current (test_claims_register.RepositoryRegisterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 62, in test_committed_register_is_current
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+
+
+======================================================================
+FAIL: test_every_claim_map_id_has_a_row_or_a_reason (test_claims_register.RepositoryRegisterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 82, in test_every_claim_map_id_has_a_row_or_a_reason
+    self.assertTrue(claim["id"] in ids or "reason" in bindings["claim_map"][claim["id"]], claim["id"])
+AssertionError: False is not true : cells
+
+======================================================================
+FAIL: test_only_the_verbatim_transcription_is_exempt (test_preserved_source_whitespace.PreservedSourceWhitespaceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_preserved_source_whitespace.py", line 21, in test_only_the_verbatim_transcription_is_exempt
+    self.assertEqual(
+AssertionError: Lists differ: ['ove[115 chars]: unspecified', 'oversight/experiments/explora[47 chars]ied'] != ['ove[115 chars]: unset', 'oversight/experiments/exploratory/a[41 chars]ied']
+
+First differing element 0:
+'over[65 chars]sonal-note-20261019/transcription.txt: whitespace: unspecified'
+'over[65 chars]sonal-note-20261019/transcription.txt: whitespace: unset'
+
+  ['oversight/experiments/exploratory/agentic-os/sources/meridian-von-personal-note-20261019/transcription.txt: '
+-  'whitespace: unspecified',
+?                  - ^^^^^^
+
++  'whitespace: unset',
+?                   ^
+
+   'oversight/experiments/exploratory/agentic-os/README.md: whitespace: '
+   'unspecified']
+
+----------------------------------------------------------------------
+Ran 78 tests in 7.781s
+
+FAILED (failures=3, errors=17)
+# exit 1

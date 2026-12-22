@@ -1,0 +1,5 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/check-all-lanes/control
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport importlib.metadata as m, importlib.util, re, sys\nfor name, low, high in [('numpy', (2, 0), (3, 0)), ('scipy', (1, 14), (2, 0))]:\n    if importlib.util.find_spec(name) is None:\n        print('Missing [worlds] dependency:', name); sys.exit(2)\n    version = m.version(name)\n    parts = tuple(int(x) for x in re.match(r'^(\\d+)\\.(\\d+)', version).groups())\n    if not low <= parts < high:\n        print('Unsupported [worlds] dependency:', name, version); sys.exit(2)\n    print(name, version)\nimport numpy, scipy\n"]
+Missing [worlds] dependency: numpy
+
+status: unavailable; exit_code: 2; reason: see log

@@ -1,0 +1,307 @@
+.........................................FFF......F.......FsF [ 33%]
+FF...s................F.............................FFFF....... [ 67%]
+.........F..F..F...................................... [ 96%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+__________________ LabelTests.test_status_strings_state_w030 ___________________
+
+self = <test_flow.LabelTests testMethod=test_status_strings_state_w030>
+
+    def test_status_strings_state_w030(self):
+>       self.assertEqual(F.LAW_STATUS, self.W030_LAW_STATUS)
+E       AssertionError: 'a de[16 chars] law under test (not ruled by Will; not a truth about systems)' != 'a de[16 chars] law for test worlds only (Will, W-030, 2026-1[124 chars]ault'
+E       - a declared synthetic law under test (not ruled by Will; not a truth about systems)
+E       + a declared synthetic law for test worlds only (Will, W-030, 2026-10-24); not a claim about real systems; the speed law and whether activation enters are unmade choices; activation off by default
+
+package/tests/test_flow.py:70: AssertionError
+_______________ LabelTests.test_the_law_is_declared_not_claimed ________________
+
+self = <test_flow.LabelTests testMethod=test_the_law_is_declared_not_claimed>
+
+    def test_the_law_is_declared_not_claimed(self):
+>       self.assertIn("declared synthetic law for test worlds only", F.LAW_STATUS)
+E       AssertionError: 'declared synthetic law for test worlds only' not found in 'a declared synthetic law under test (not ruled by Will; not a truth about systems)'
+
+package/tests/test_flow.py:106: AssertionError
+______________ LabelTests.test_viewer_echoes_the_same_law_status _______________
+
+self = <test_flow.LabelTests testMethod=test_viewer_echoes_the_same_law_status>
+
+    def test_viewer_echoes_the_same_law_status(self):
+        # package/viewer/src/flow.js reports the law with its own copy of the string (skipped without the viewer).
+        flow_js = Path(__file__).resolve().parents[1] / "viewer" / "src" / "flow.js"
+        if not flow_js.is_file():
+            self.skipTest("viewer not present")
+        match = re.search(r"export const LAW_STATUS = '([^']*)';", flow_js.read_text(encoding="utf-8"))
+        self.assertIsNotNone(match)
+>       self.assertEqual(match.group(1), F.LAW_STATUS)
+E       AssertionError: 'a de[16 chars] law for test worlds only (Will, W-030, 2026-1[124 chars]ault' != 'a de[16 chars] law under test (not ruled by Will; not a truth about systems)'
+E       - a declared synthetic law for test worlds only (Will, W-030, 2026-10-24); not a claim about real systems; the speed law and whether activation enters are unmade choices; activation off by default
+E       + a declared synthetic law under test (not ruled by Will; not a truth about systems)
+
+package/tests/test_flow.py:103: AssertionError
+_______ FiniteTimeTests.test_activation_as_speed_factor_scales_time_only _______
+
+self = <test_flow.FiniteTimeTests testMethod=test_activation_as_speed_factor_scales_time_only>
+
+    def test_activation_as_speed_factor_scales_time_only(self):
+        # The declared alternative, a choice Will has not made (W-030); an analytic consequence
+        # of dt scaling with 1/speed, checked here as software, not as evidence.
+        s = F.FlowSetting(activation="speed_factor")
+>       self.assertIn("a declared choice Will has not made", F.ACTIVATION_STATUS["speed_factor"])
+E       AssertionError: 'a declared choice Will has not made' not found in 'activation as a speed factor: an assumption not accepted by Will (PLAN §4)'
+
+package/tests/test_flow.py:222: AssertionError
+_______________ TwoCellTests.test_reported_gap_is_the_flows_gap ________________
+
+self = <test_flow.TwoCellTests testMethod=test_reported_gap_is_the_flows_gap>
+
+    def test_reported_gap_is_the_flows_gap(self):
+        # Tracker #26: regions.drawing_rule (the gap every reading reports) integrated all cells at
+        # once, putting every wedge group's heights into every group's z cuts, while flow.drawn_gap
+        # adds the groups (closed form for a lone cell); on this two-group start the tent differed by
+        # 5.7e-9. Now one decomposition: they agree to rounding, under every drawing.
+        from obelisk.geometry import Place
+        two_groups = [Place(0.956838605252642, -0.15897455334578237, 0.6449031513831783),     # flow_world seed 3
+                      Place(-0.3516932791063952, 0.5112210834201167, 0.42948798665791593),
+                      Place(-0.9968663901823266, -1.2459293082739762, 0.5054489324710134)]
+        self.assertEqual(R.components(two_groups), [[0, 2], [1]])
+        one_group = [Place(1.2, 0.0, 0.5), Place(1.0, 0.5, 0.7), Place(0.6, 1.0, 0.3)]
+        covered = [Place(3.0, 0.0, 0.9), Place(2.0, 0.0, 0.6)]
+        for cells in (two_groups, one_group, covered):
+            for d in R.DRAWINGS:
+                rule = R.drawing_rule(cells, d)
+>               self.assertLess(abs(rule.gap - F.drawn_gap(cells, F.FlowSetting(drawing=d))), 1e-12, d)
+E               AssertionError: 5.710462436248065e-09 not less than 1e-12 : tent
+
+package/tests/test_flow.py:304: AssertionError
+__ TrackerTwentyEightTests.test_covered_cell_near_the_edge_has_zero_gradient ___
+
+self = <test_flow.TrackerTwentyEightTests testMethod=test_covered_cell_near_the_edge_has_zero_gradient>
+
+    def test_covered_cell_near_the_edge_has_zero_gradient(self):
+        # p inside o's tent by less than the 1e-4 difference step: the central difference used to
+        # straddle the edge and hand p part of its own pull (C10).
+        o = F.FlowCell("o", 3.0, 0.0, 0.9)
+        lo, hi = 1.0, 3.0   # outermost x at height 0.6 still covered by o's tent, by bisection
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            if R.member(F.FlowCell("p", mid, 0.0, 0.6).place(), o.place(), "tent"):
+                lo = mid
+            else:
+                hi = mid
+        p = F.FlowCell("p", lo - 1e-6, 0.0, 0.6)   # the v3 package gave (-3.7e-7, 0, ...) here
+        self.assertTrue(R.member(p.place(), o.place(), "tent"))
+>       self.assertEqual(F.gradient([o, p], F.FlowSetting(drawing="tent"))[1], (0.0, 0.0, 0.0))
+E       AssertionError: Tuples differ: (0.0, 0.0, -3.7009284524815365e-07) != (0.0, 0.0, 0.0)
+E       
+E       First differing element 2:
+E       -3.7009284524815365e-07
+E       0.0
+E       
+E       - (0.0, 0.0, -3.7009284524815365e-07)
+E       + (0.0, 0.0, 0.0)
+
+package/tests/test_flow.py:341: AssertionError
+____ TrackerTwentyEightTests.test_every_moving_cell_respects_the_step_reach ____
+
+self = <test_flow.TrackerTwentyEightTests testMethod=test_every_moving_cell_respects_the_step_reach>
+
+    def test_every_moving_cell_respects_the_step_reach(self):
+        # A cell still at the start of a step but pulled at its midpoint moved up to 1.3 max_step
+        # (C10). Development pair, not a protocol start: o (2.6, 0, 0.85) tucks p (1.8, 0, 0.55).
+        s = F.FlowSetting(drawing="sector", max_step=0.01)
+        out = F.run([F.FlowCell("o", 2.6, 0.0, 0.85), F.FlowCell("p", 1.8, 0.0, 0.55)], s, max_time=0.4)
+        worst = 0.0
+        for label, rows in out.trajectory.items():
+            for a, b in zip(rows, rows[1:]):
+                if out.landed[label] is not None and b[0] >= out.landed[label]:
+                    continue
+                reach = min(s.max_step, max(s.surface_fraction * a[4], s.land_tol))
+                worst = max(worst, math.dist(a[1:4], b[1:4]) / reach)
+>       self.assertLessEqual(worst, 1.0 + 1e-9)
+E       AssertionError: 1.2982405699080235 not less than or equal to 1.000000001
+
+package/tests/test_flow.py:355: AssertionError
+___ TrackerTwentyEightTests.test_landed_sector_cell_reads_zero_in_both_paths ___
+
+self = <test_flow.TrackerTwentyEightTests testMethod=test_landed_sector_cell_reads_zero_in_both_paths>
+
+    def test_landed_sector_cell_reads_zero_in_both_paths(self):
+        # A landed cell left at departure ~1e-16 (R = 1 + 4.4e-16): the sector closed form gave
+        # -2.36e-9 in flow.drawn_gap while the reading clamped to 0 (R5).
+        from obelisk.geometry import Place
+        h = 0.358536
+        for e in (0.0, 4.4e-16, 1e-14, 1e-10):
+            cells = [Place((1.0 - h) * (1.0 + e), 0.0, h)]
+            for d in R.DRAWINGS:
+                g = F.drawn_gap(cells, F.FlowSetting(drawing=d))
+                # All three one-cell forms are summed as series near R = 1 and are >= 0 (the tent and
+                # sweep's E(R) cancelled too, to -1.2e-16 at R = 1 + 1e-10).
+>               self.assertGreaterEqual(g, 0.0, (d, e))
+E               AssertionError: -2.3571948843582927e-09 not greater than or equal to 0.0 : ('sector', 4.4e-16)
+
+package/tests/test_flow.py:324: AssertionError
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+_ NearSurfaceSolidAngleTests.test_omega_is_non_negative_and_follows_its_leading_term _
+
+self = <test_polar.NearSurfaceSolidAngleTests testMethod=test_omega_is_non_negative_and_follows_its_leading_term>
+
+    def test_omega_is_non_negative_and_follows_its_leading_term(self):
+        for e in (4.4e-16, 1e-14, 1e-12, 1e-10, 1e-8, 1e-6):
+            big_r = 1.0 + e
+            u = (big_r - 1.0) * (big_r + 1.0)
+            omega = polar.tent_solid_angle(big_r)
+>           self.assertGreaterEqual(omega, 0.0, e)
+E           AssertionError: -9.472287842982041e-09 not greater than or equal to 0.0 : 4.4e-16
+
+package/tests/test_polar.py:191: AssertionError
+___ NearSurfaceSolidAngleTests.test_omega_is_unchanged_away_from_the_surface ___
+
+self = <test_polar.NearSurfaceSolidAngleTests testMethod=test_omega_is_unchanged_away_from_the_surface>
+
+    def test_omega_is_unchanged_away_from_the_surface(self):
+        # Above OMEGA_STABLE_BELOW the original expression is used, bit for bit; just below it the
+        # two forms agree to the original's accuracy there (relative 1.6e-13 at R = 1.1).
+        def original(big_r):
+            return (math.sqrt(2.0) * math.acos(1.0 / big_r)
+                    + 2.0 * math.asin(math.sqrt(1.0 + big_r * big_r) / (math.sqrt(2.0) * big_r)) - math.pi)
+        for big_r in (1.1, 1.5, 2.0, 5.0, 40.0):
+            self.assertEqual(polar.tent_solid_angle(big_r), original(big_r))
+>       below = polar.OMEGA_STABLE_BELOW * (1.0 - 1e-12)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'obelisk.polar' has no attribute 'OMEGA_STABLE_BELOW'
+
+package/tests/test_polar.py:203: AttributeError
+________ NearSurfaceSeriesSpeedupTests.test_coefficients_are_the_series ________
+
+self = <test_polar.NearSurfaceSeriesSpeedupTests testMethod=test_coefficients_are_the_series>
+
+    def test_coefficients_are_the_series(self):
+>       self.assertEqual(len(polar._E_HORNER), polar._E_TERMS)
+                             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'obelisk.polar' has no attribute '_E_HORNER'
+
+package/tests/test_polar.py:246: AttributeError
+______ NearSurfaceSeriesSpeedupTests.test_series_values_are_bit_identical ______
+
+self = <test_polar.NearSurfaceSeriesSpeedupTests testMethod=test_series_values_are_bit_identical>
+
+    def test_series_values_are_bit_identical(self):
+        points = [1.0 + 0.1 * k / 4000 for k in range(1, 4000)]
+        points += [1.0 + 10.0 ** (-16.0 + 15.0 * k / 300) for k in range(300)]
+>       points.append(polar.OMEGA_STABLE_BELOW * (1.0 - 1e-15))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'obelisk.polar' has no attribute 'OMEGA_STABLE_BELOW'
+
+package/tests/test_polar.py:239: AttributeError
+____________ ReachTests.test_cell_hovering_above_the_floor_is_cheap ____________
+
+self = <test_regions.ReachTests testMethod=test_cell_hovering_above_the_floor_is_cheap>
+
+    def test_cell_hovering_above_the_floor_is_cheap(self):
+        # Tracker #26: a cell at height ~1e-4 gives sections at heights z << h that barely leave the
+        # cone's disc; their branches tied with the disc to rounding and the theta splitter recursed
+        # on the noise (126 994 pieces here, 9 s; 40-146 s per tent volume in a flow world). The
+        # value is unchanged (the same digits as before the fix) and the pieces are few.
+        a = math.radians(60)
+        cells = [Place(0.95, 0.0, 0.45), Place(1.1 * math.cos(a), 1.1 * math.sin(a), 1.14e-4)]
+        self.assertEqual(R.components(cells), [[0, 1]])
+        calls = [0]
+        piece = R._piece
+    
+        def counting(*args):
+            calls[0] += 1
+            return piece(*args)
+    
+        R._piece = counting
+        try:
+            gap = R.section_gap_estimate(cells, "tent", with_error=False)[0]
+        finally:
+            R._piece = piece
+        self.assertAlmostEqual(gap, 0.092449253701172407, delta=1e-12)
+>       self.assertLess(calls[0], 5000)
+E       AssertionError: 126994 not less than 5000
+
+package/tests/test_regions.py:243: AssertionError
+_________________ ReachTests.test_rounding_ties_are_not_split __________________
+
+self = <test_regions.ReachTests testMethod=test_rounding_ties_are_not_split>
+
+    def test_rounding_ties_are_not_split(self):
+        # On a nearly degenerate slice the area no longer depends on the probe count (before the
+        # fix, 8 and 32 probes differed by 3.5e-14 from splitting on noise). Real crossings are
+        # covered by the union-by-angle and #17 tests above, which are unchanged.
+        cells = [Place(0.6493508874160115, -0.1081008176580267, 0.44681069478588287),
+                 Place(-0.6688470591740531, -0.8361593765160353, 0.00011434401194914128)]
+        secs = R.sections_at(cells, 3.7838476026231873e-07, "tent")
+        self.assertEqual(len(secs), 2)
+        coarse = R.slice_excess(secs, probes=8)
+        fine = R.slice_excess(secs)
+>       self.assertAlmostEqual(coarse, fine, delta=1e-15)
+E       AssertionError: 0.00011402922340679319 != 0.00011402922344484328 within 1e-15 delta (3.8050088795905934e-14 difference)
+
+package/tests/test_regions.py:255: AssertionError
+____ NearPointSectionTests.test_near_equal_heights_are_cheap_and_continuous ____
+
+self = <test_regions.NearPointSectionTests testMethod=test_near_equal_heights_are_cheap_and_continuous>
+
+    def test_near_equal_heights_are_cheap_and_continuous(self):
+        a = math.radians(35.4)
+        h = 0.0751139037705
+        pair = [Place(1.1684414663, 0.0, h), Place(1.1684414658 * math.cos(a), 1.1684414658 * math.sin(a), h + 7.8e-11)]
+        calls = [0]
+        piece = R._piece
+    
+        def counting(*args):
+            calls[0] += 1
+            return piece(*args)
+    
+        R._piece = counting
+        try:
+            gap = R.section_gap_estimate(pair, "tent", with_error=False)[0]
+        finally:
+            R._piece = piece
+>       self.assertLess(calls[0], 5000)
+E       AssertionError: 412806 not less than 5000
+
+package/tests/test_regions.py:279: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/test_flow.py::LabelTests::test_status_strings_state_w030
+FAILED package/tests/test_flow.py::LabelTests::test_the_law_is_declared_not_claimed
+FAILED package/tests/test_flow.py::LabelTests::test_viewer_echoes_the_same_law_status
+FAILED package/tests/test_flow.py::FiniteTimeTests::test_activation_as_speed_factor_scales_time_only
+FAILED package/tests/test_flow.py::TwoCellTests::test_reported_gap_is_the_flows_gap
+FAILED package/tests/test_flow.py::TrackerTwentyEightTests::test_covered_cell_near_the_edge_has_zero_gradient
+FAILED package/tests/test_flow.py::TrackerTwentyEightTests::test_every_moving_cell_respects_the_step_reach
+FAILED package/tests/test_flow.py::TrackerTwentyEightTests::test_landed_sector_cell_reads_zero_in_both_paths
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+FAILED package/tests/test_polar.py::NearSurfaceSolidAngleTests::test_omega_is_non_negative_and_follows_its_leading_term
+FAILED package/tests/test_polar.py::NearSurfaceSolidAngleTests::test_omega_is_unchanged_away_from_the_surface
+FAILED package/tests/test_polar.py::NearSurfaceSeriesSpeedupTests::test_coefficients_are_the_series
+FAILED package/tests/test_polar.py::NearSurfaceSeriesSpeedupTests::test_series_values_are_bit_identical
+FAILED package/tests/test_regions.py::ReachTests::test_cell_hovering_above_the_floor_is_cheap
+FAILED package/tests/test_regions.py::ReachTests::test_rounding_ties_are_not_split
+FAILED package/tests/test_regions.py::NearPointSectionTests::test_near_equal_heights_are_cheap_and_continuous
+16 failed, 166 passed, 2 skipped, 38 subtests passed in 210.00s (0:03:29)
+exit 1

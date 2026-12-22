@@ -1,0 +1,7 @@
+cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011
+command: ["/Users/agent/.venvs/obelisk/bin/python", "-I", "-B", "-c", "\nimport hashlib, importlib.metadata as m, importlib.util, pathlib, sys\nprint(sys.version)\nmissing = []\nif sys.version_info < (3, 12): missing.append('Python >=3.12 required')\ntry: print('obelisk', m.version('obelisk'))\nexcept m.PackageNotFoundError: missing.append('Obelisk is not installed in this interpreter')\nif missing:\n    print('; '.join(missing)); sys.exit(2)\nspec = importlib.util.find_spec('obelisk')\nif spec is None: print('Obelisk module unavailable'); sys.exit(2)\ninstalled = pathlib.Path(spec.origin).parent\nsource = pathlib.Path(sys.argv[1])\nfor p in source.rglob('*.py'):\n    target = installed / p.relative_to(source)\n    if not target.is_file() or hashlib.sha256(p.read_bytes()).digest() != hashlib.sha256(target.read_bytes()).digest():\n        print('Installed source differs from checkout:', p.relative_to(source)); sys.exit(2)\nimport obelisk\nprint('Installed Python source matches checkout:', installed)\n", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/package/src/obelisk"]
+3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]
+obelisk 0.1.0.dev0
+Installed source differs from checkout: polar.py
+
+status: unavailable; exit_code: 2; reason: see log

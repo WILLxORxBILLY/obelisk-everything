@@ -1,0 +1,32 @@
+## old script, deleted line in check/WedgesAxioms.lean
+7d6
+< #print axioms Obelisk.Interior.tanHalf
+$ python3 -I .github/scripts/check_proofs.py
+PASS: preserved Lean sources, claim map, imports, and proof placeholders
+This check does not compile Lean and does not establish empirical validity.
+exit 0
+
+## old script, stray line in check/WedgesAxioms.lean
+65a66
+> #print axioms Obelisk.Interior.no_such_wedge
+$ python3 -I .github/scripts/check_proofs.py
+PASS: preserved Lean sources, claim map, imports, and proof placeholders
+This check does not compile Lean and does not establish empirical validity.
+exit 0
+
+## new script, deleted line in check/WedgesAxioms.lean
+7d6
+< #print axioms Obelisk.Interior.tanHalf
+$ python3 -I .github/scripts/check_proofs.py
+Axiom report check/WedgesAxioms.lean omits #print axioms for Obelisk/Wedges.lean:tanHalf (Obelisk.Interior.tanHalf)
+FAIL: 1 proof-structure error(s)
+exit 1
+
+## new script, stray line in check/WedgesAxioms.lean
+65a66
+> #print axioms Obelisk.Interior.no_such_wedge
+$ python3 -I .github/scripts/check_proofs.py
+Axiom report check/WedgesAxioms.lean prints a name not declared in Obelisk/Wedges.lean: Obelisk.Interior.no_such_wedge
+FAIL: 1 proof-structure error(s)
+exit 1
+

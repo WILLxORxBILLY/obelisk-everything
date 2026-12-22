@@ -1,0 +1,53 @@
+# tracker #41, TC-023 refresh, in the shared worktree (HEAD 9dc19f7 + uncommitted diff): node --test on every test_*.mjs (as check_all.py's render-guards)
+# 2026-10-27T17:24:34Z; checkout /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468; HEAD 9dc19f715443061c751f55faa12f2a5e85ed16c7; git status --short:  M .github/scripts/check_research.mjs  M .github/scripts/research_contract.current-edition.json  M .github/scripts/test_research.mjs  M records/runs/20261022-ratification-reader/probes.jsonl  M records/runs/20261027-checker-scope/cli_negative_controls.mjs  M records/runs/20261027-checker-scope/real_negative_controls.mjs ?? records/runs/20261022-ratification-reader/probe-sources-20261027-v35.json ?? records/runs/20261022-ratification-reader/v35-ordering-sim-output.txt ?? records/runs/20261022-ratification-reader/v35-ordering-sim.py ?? records/runs/20261027-checker-scope/adversarial-empty-replacement-tc023.json ?? records/runs/20261027-checker-scope/adversarial-heading-alias-tc023.json ?? records/runs/20261027-checker-scope/adversarial-unpinned-alias-tc023.json ?? records/runs/20261027-checker-scope/compute_tc023_values.mjs ?? records/runs/20261027-checker-scope/outputs/tc023/ ?? records/runs/20261027-checker-scope/tc023-precedence.patch ?? records/runs/20261027-checker-scope/tc023-refresh.patch ?? records/runs/20261027-flow-test-v5/ ?? records/runs/20261027-ident-test-v5/ ?? records/runs/20261027-real-motion-scope/review-probe-drift-v3.py 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468): sh -c node --test .github/scripts/test_*.mjs
+✔ proof-status successor is accepted without permitting adoption or reversion (162.009792ms)
+✔ proof-status successor is accepted without permitting adoption or reversion (167.694125ms)
+✖ CLI checks the real reading set and reports its counts (958.879875ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (1119.147167ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (13.095208ms)
+✔ scope paths stay inside this repository (tracker #41) (0.283ms)
+✔ links check rendered targets, headings, escapes, and duplicates (3.633375ms)
+✔ listed repository targets are not additional checked documents (0.954084ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.330875ms)
+✔ external directories require listed children and validate README fragments (1.360583ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.90525ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (101.882875ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.236875ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.509042ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.258333ms)
+✔ render inline and display math; reject an invalid command (0.301625ms)
+✔ approved state clarification is accepted but its removal is rejected (243.130834ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2545.409416
+
+✖ failing tests:
+
+test at .github/scripts/test_research.mjs:19:1
+✖ CLI checks the real reading set and reports its counts (958.879875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  164 !== 163
+  
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_research.mjs:31:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 164,
+    expected: 163,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+# exit 1

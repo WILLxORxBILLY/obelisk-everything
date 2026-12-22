@@ -1,0 +1,118 @@
+diff --git a/.github/scripts/check_research.mjs b/.github/scripts/check_research.mjs
+index cc77c9f..c1c8da1 100644
+--- a/.github/scripts/check_research.mjs
++++ b/.github/scripts/check_research.mjs
+@@ -151,6 +151,12 @@ export function checkCoverage(documents) {
+     if (!sections.has(currentHeading) || hash(sections.get(currentHeading)) !== selectedDigest)
+       errors.push(`Theory section changed: ${heading}`);
+   }
++  // The whole THEORY.md file, preamble included (no section digest covers text above the first '## '):
++  // the newest block that records theorySha256 pins it. Newest = the last such block in the contract's key
++  // order; refresh blocks are appended in order (tracker #41, review finding 2).
++  const wholeFile = Object.entries(currentContract).filter(([, block]) => block?.theorySha256?.successor).at(-1);
++  if (wholeFile && hash(theory) !== wholeFile[1].theorySha256.successor)
++    errors.push(`Theory file changed: THEORY.md sha256 differs from ${wholeFile[0]}.theorySha256.successor`);
+   const theoryMath = tc022?.theoryMath?.successor ?? refresh?.theoryMath?.successor ?? contract.theoryMath;
+   try {
+     const {math} = renderDocument(theory);
+diff --git a/.github/scripts/claims_register.py b/.github/scripts/claims_register.py
+index 697150b..b1f5533 100644
+--- a/.github/scripts/claims_register.py
++++ b/.github/scripts/claims_register.py
+@@ -16,8 +16,11 @@ Inputs (all tracked in the repository):
+ - record folders inside this repository: theory/conjectures/ (C-) and theory/changes/ (TC-).
+   The canonicle layout also read hypotheses (H-), lessons (L-), instruments (I-) and experiment
+   runs (E-) from its sibling ../experiments/ home; that home is not part of this repository, so
+-  those folders are no longer listed (tracker #41, 2026-10-27). No H-, L-, I- or E- record exists
+-  here; a C- or TC- header that links to one fails as an unresolved link.
++  those folders are no longer listed (tracker #41, 2026-10-27). No H-, L-, I- or E- record file exists
++  here; a C- or TC- header that links to one fails as an unresolved link. The register itself still
++  holds 17 rows, H-001 to H-017, whose source paths are canonicle's ../experiments/register/hypotheses/;
++  a rebuild would retire them. Keeping them as external references or retiring them is Will's decision
++  (records/runs/20261027-checker-scope/RESULTS.md); until then, do not run build for that reason.
+ 
+ Paths are relative to the repository root. (In canonicle they were relative to oversight/obelisk/,
+ Will #hermes 1560230370564120599. The 'approvals' command still reads SOURCE_AUDIT_PATH from the
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 2eecc73..4b3c4e4 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -124,7 +124,7 @@
+   "checkedDocuments": {
+     "authority": "tracker #41, 2026-10-27: the research checker is scoped to this repository; administrative only, it binds no theory text and adopts nothing",
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+-    "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the five reading files, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
++    "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the four readingFiles of research_contract.json, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
+     "runRecordPattern": "^records/runs/[^/]+/",
+     "atCommit": "9f7f9b87e1f525e0361b6dbaf986fa69bb2797b7",
+     "count": 109,
+@@ -168,6 +168,6 @@
+         "sha256": "f07584ca673aea98af9691a75de04e5944eb90992294b0d5357826e7dd08a8e6"
+       }
+     },
+-    "scope": "Hashes and math only. One section digest, keyed by the frozen research_contract.json heading (looked up under tc020CarrierRefresh.headings, current heading '8. The interior accounted for by cells'), and the theory-math sha256: one display token (index 135, THEORY.md line 273) changed from place(e) to place(c); the count stays 163. No heading, required phrase, bibliography or other section changes. Read by check_research.mjs ahead of tc020CarrierRefresh for sections and theoryMath."
++    "scope": "Hashes and math only. One section digest, keyed by the frozen research_contract.json heading (looked up under tc020CarrierRefresh.headings, current heading '8. The interior accounted for by cells'), and the theory-math sha256: one display token (index 135, THEORY.md line 273) changed from place(e) to place(c); the count stays 163. No heading, required phrase, bibliography or other section changes. Read by check_research.mjs ahead of tc020CarrierRefresh for sections and theoryMath. theorySha256.successor is enforced: check_research.mjs compares the whole THEORY.md file with the theorySha256.successor of the newest block that records one (the last in this file's key order), so text above the first section is pinned too (tracker #41, review finding 2). The predecessor fields are documentary and are not read."
+   }
+ }
+diff --git a/.github/scripts/test_research.mjs b/.github/scripts/test_research.mjs
+index 61a28d5..08220fc 100644
+--- a/.github/scripts/test_research.mjs
++++ b/.github/scripts/test_research.mjs
+@@ -35,16 +35,37 @@ test('the checked set is exactly its definition; link targets do not expand it (
+   const {result} = runCli();
+   const root = fileURLToPath(new URL('../../', import.meta.url));
+   const scope = scriptsJson('program_scope.json');
+-  const pattern = new RegExp(scriptsJson('research_contract.current-edition.json').checkedDocuments.runRecordPattern);
+   const listed = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean);
+   const checked = [...new Set(listed)].filter((name) => name.endsWith('.md')
+     && (scope.included.some((p) => name.startsWith(p)) || !scope.excluded.some((p) => name === p || name.startsWith(p))))
+     .sort();
+-  const pinned = checked.filter((name) => !pattern.test(name));
++  // The definition, written out without the contract's pattern (review finding 3): the pinned set is the checked
++  // set minus the files inside a records/runs/<folder>/ run folder, and nothing else.
++  const inRunFolder = (name) => name.startsWith('records/runs/') && name.split('/').length > 3;
++  const pinned = checked.filter((name) => !inRunFolder(name));
+   assert.equal(result.documents, checked.length);
++  assert.equal(result.runRecordDocuments, checked.filter(inRunFolder).length);
+   assert.deepEqual(result.pinnedDocuments, {count: pinned.length,
+-    sha256: createHash('sha256').update(pinned.map((name) => `${name}\n`).join('')).digest('hex')});
+-  assert.ok(pinned.every((name) => !name.startsWith('records/runs/') || name === 'records/runs/README.md'));
++    sha256: createHash('sha256').update(pinned.map((name) => `${name}\n`).join('')).digest('hex')},
++    'the pinned set must be the checked set minus run-folder files, nothing more and nothing less');
++  // The contract's machine pattern must agree with that definition on every checked path.
++  const pattern = new RegExp(scriptsJson('research_contract.current-edition.json').checkedDocuments.runRecordPattern);
++  for (const name of checked) assert.equal(pattern.test(name), inRunFolder(name), name);
++});
++
++test('THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2)', async () => {
++  const {checkCoverage} = await checker();
++  const docs = readingDocuments();
++  const contract = scriptsJson('research_contract.current-edition.json');
++  assert.equal(createHash('sha256').update(docs['theory/THEORY.md']).digest('hex'),
++    contract.tc022CarrierRefresh.theorySha256.successor);
++  // The reviewer's edit: above the first section, so no section digest and no formula covers it.
++  const before = 'This is an editorial explanation, not approval of new definitions.';
++  assert.ok(docs['theory/THEORY.md'].indexOf(before) < docs['theory/THEORY.md'].indexOf('\n## '));
++  const changed = {...docs, 'theory/THEORY.md':
++    docs['theory/THEORY.md'].replace(before, 'This is the approved statement of the definitions.')};
++  assert.deepEqual(checkCoverage(changed),
++    ['Theory file changed: THEORY.md sha256 differs from tc022CarrierRefresh.theorySha256.successor']);
+ });
+ 
+ test('scope paths stay inside this repository (tracker #41)', () => {
+diff --git a/README.md b/README.md
+index 97d5a9d..07a53b6 100644
+--- a/README.md
++++ b/README.md
+@@ -96,9 +96,9 @@ Identifiers are `<prefix>-NNN` and are never reused.
+ | Conjecture | `C-` | [theory/conjectures/](theory/conjectures/README.md) | yes |
+ | Theory-change proposal | `TC-` | [theory/changes/](theory/changes/README.md) | no; the carrier changes when Will rules |
+ | Hypothesis | `H-` | experiments/register/hypotheses/ — external (canonicle `oversight/experiments/register/hypotheses/README.md`, not in this repository) | yes |
+-| Experiment | `E-` | experiments/runs/ — external (canonicle `oversight/experiments/README.md`, not in this repository)`<subject>/<yyyymmdd>-run-NN/`; Canonicle use case under `experiments/runs/canonicle/`; runs that moved to the Canonicle cluster under its subject homes `../canonicle/research/corpus/experiments/` and `../canonicle/research/semantic-extraction/experiments/` | no |
++| Experiment | `E-` | experiments/runs/`<subject>/<yyyymmdd>-run-NN/` — external (canonicle `oversight/experiments/README.md`, not in this repository); Canonicle use case under `experiments/runs/canonicle/`; runs that moved to the Canonicle cluster under its subject homes `../canonicle/research/corpus/experiments/` and `../canonicle/research/semantic-extraction/experiments/` | no |
+ | Lesson | `L-` | experiments/register/lessons/ — external (canonicle `oversight/experiments/register/lessons/README.md`, not in this repository) (index); records under `experiments/register/lessons/` | no |
+-| Instrument | `I-` | `experiments/register/applications/<app>/instruments/` (applications — external (canonicle `oversight/experiments/register/applications/README.md`, not in this repository)) | no |
++| Instrument | `I-` | `experiments/register/applications/<app>/instruments/` (applications — external: canonicle `oversight/experiments/register/applications/README.md`, not in this repository) | no |
+ | Proof | Lean declarations | [theory/proofs/](theory/proofs/README.md); `theory/proofs/lean/` is the only live Lean copy | via proof claim ids |
+ 
+ Each folder README has the index table and a template from

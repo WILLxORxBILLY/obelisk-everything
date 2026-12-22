@@ -1,0 +1,44 @@
+probe C: one window (0.25 law time), cell A at azimuth 0 beside an equal neighbour at azimuth D
+
+A: h 0.60 r 1.20 departure 0.80; wedge half-width 70.5 deg (interacts with an equal cell within 141.1 deg); smallest distance between the three drawings' lone ends 0.0540
+  D  45 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0314 (0.58 of sep); sector 0.0273 (0.50 of sep); sweep 0.0378 (0.70 of sep)
+  D  75 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0130 (0.24 of sep); sector 0.0102 (0.19 of sep); sweep 0.0108 (0.20 of sep)
+  D 105 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0032 (0.06 of sep); sector 0.0023 (0.04 of sep); sweep 0.0016 (0.03 of sep)
+  D 135 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0000 (0.00 of sep); sector 0.0000 (0.00 of sep); sweep 0.0000 (0.00 of sep)
+
+A: h 0.50 r 0.90 departure 0.40; wedge half-width 56.3 deg (interacts with an equal cell within 112.5 deg); smallest distance between the three drawings' lone ends 0.0424
+  D  45 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0182 (0.43 of sep); sector 0.0099 (0.23 of sep); sweep 0.0177 (0.42 of sep)
+  D  75 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0044 (0.10 of sep); sector 0.0024 (0.06 of sep); sweep 0.0025 (0.06 of sep)
+  D 105 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0000 (0.00 of sep); sector 0.0000 (0.00 of sep); sweep 0.0000 (0.00 of sep)
+  D 135 deg  one wedge group: False  A's end moved by the neighbour: tent 0.0000 (0.00 of sep); sector 0.0000 (0.00 of sep); sweep 0.0000 (0.00 of sep)
+
+A: h 0.75 r 0.45 departure 0.20; wedge half-width 56.3 deg (interacts with an equal cell within 112.5 deg); smallest distance between the three drawings' lone ends 0.0507
+  D  45 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0172 (0.34 of sep); sector 0.0027 (0.05 of sep); sweep 0.0099 (0.19 of sep)
+  D  75 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0035 (0.07 of sep); sector 0.0007 (0.01 of sep); sweep 0.0013 (0.03 of sep)
+  D 105 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0000 (0.00 of sep); sector 0.0000 (0.00 of sep); sweep 0.0000 (0.00 of sep)
+  D 135 deg  one wedge group: False  A's end moved by the neighbour: tent 0.0000 (0.00 of sep); sector 0.0000 (0.00 of sep); sweep 0.0000 (0.00 of sep)
+
+A: h 0.45 r 1.50 departure 0.95; wedge half-width 68.5 deg (interacts with an equal cell within 137.0 deg); smallest distance between the three drawings' lone ends 0.0571
+  D  45 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0275 (0.48 of sep); sector 0.0348 (0.61 of sep); sweep 0.0297 (0.52 of sep)
+  D  75 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0105 (0.18 of sep); sector 0.0115 (0.20 of sep); sweep 0.0088 (0.15 of sep)
+  D 105 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0022 (0.04 of sep); sector 0.0020 (0.03 of sep); sweep 0.0013 (0.02 of sep)
+  D 135 deg  one wedge group: True   A's end moved by the neighbour: tent 0.0000 (0.00 of sep); sector 0.0000 (0.00 of sep); sweep 0.0000 (0.00 of sep)
+
+Coverage: A at each start; neighbour B farther out (departure 1.5) at A's height, azimuth D; is A covered (frozen)?
+  A h 0.60 r 1.20, B r 1.90 at D  0: {'tent': True, 'sector': True, 'sweep': True}
+  A h 0.60 r 1.20, B r 1.90 at D 15: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.60 r 1.20, B r 1.90 at D 30: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.60 r 1.20, B r 1.90 at D 45: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.50 r 0.90, B r 2.00 at D  0: {'tent': True, 'sector': True, 'sweep': True}
+  A h 0.50 r 0.90, B r 2.00 at D 15: {'tent': True, 'sector': True, 'sweep': True}
+  A h 0.50 r 0.90, B r 2.00 at D 30: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.50 r 0.90, B r 2.00 at D 45: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.75 r 0.45, B r 1.75 at D  0: {'tent': True, 'sector': True, 'sweep': True}
+  A h 0.75 r 0.45, B r 1.75 at D 15: {'tent': True, 'sector': True, 'sweep': True}
+  A h 0.75 r 0.45, B r 1.75 at D 30: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.75 r 0.45, B r 1.75 at D 45: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.45 r 1.50, B r 2.05 at D  0: {'tent': True, 'sector': True, 'sweep': True}
+  A h 0.45 r 1.50, B r 2.05 at D 15: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.45 r 1.50, B r 2.05 at D 30: {'tent': False, 'sector': False, 'sweep': False}
+  A h 0.45 r 1.50, B r 2.05 at D 45: {'tent': False, 'sector': False, 'sweep': False}
+/usr/bin/python3 probe_neighbour.py  934.99s user 7.94s system 340% cpu 4:36.76 total

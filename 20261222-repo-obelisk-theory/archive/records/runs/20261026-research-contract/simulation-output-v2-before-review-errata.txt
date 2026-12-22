@@ -1,0 +1,184 @@
+# tracker #37: simulate_research_check.py outputs. Generated 2026-10-27T00:33:23Z; HEAD dcc2ac1488213943105bba80c13a708a012d680e.
+# The node script check_research.mjs was NOT run (node_modules not installed). Simulated parts only.
+# control: 21b654b^ (before the TC-020 carrier edits), committed contract, as-is semantics
+{
+  "source": "21b654b^",
+  "contractFile": "21b654b^:.github/scripts/research_contract.current-edition.json",
+  "semantics": "as-is",
+  "status": "PASS (simulated parts only)",
+  "errors": [],
+  "theoryMath": {
+    "count": 134,
+    "sha256": "8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d",
+    "contractCount": 134,
+    "contractSha256": "8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d"
+  },
+  "mathTokensPerReadingFile (no KaTeX)": {
+    "theory/THEORY.md": 134,
+    "theory/CONNECTED-RESEARCH.md": 15,
+    "theory/REFERENCES.md": 0,
+    "theory/RESEARCH-INTEGRATION.md": 0
+  },
+  "bibliographySources": 85,
+  "contractCount": 85,
+  "citedInCompanion": 83,
+  "contractCitedCount": 83,
+  "notes": [
+    "Original theory mathematics: token list simulated (count and sha256); KaTeX strict rendering NOT simulated",
+    "checkLinks, heading anchors and KaTeX rendering: not simulated"
+  ]
+}
+# exit 0
+# BEFORE: committed tree HEAD, committed contract, as-is semantics (the checker as committed at HEAD, before the patch)
+{
+  "source": "HEAD",
+  "contractFile": "HEAD:.github/scripts/research_contract.current-edition.json",
+  "semantics": "as-is",
+  "status": "FAIL",
+  "errors": [
+    "Theory section changed: 1. What the model represents",
+    "Theory section changed: 3. Content, expression, state, and observation",
+    "Theory section changed: 4. The reference geometry",
+    "Theory section changed: 5. Activation: L2",
+    "Theory section changed: 8. The interior accounted for by expressions",
+    "Theory section changed: 10. What an application must supply",
+    "Theory section changed: 11. Results, hypotheses, and open questions",
+    "Original theory mathematics changed",
+    "Missing scoped content: attractor-based cluster of content",
+    "Missing scoped content: mean need not be an admissible expression position"
+  ],
+  "theoryMath": {
+    "count": 163,
+    "sha256": "6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388",
+    "contractCount": 134,
+    "contractSha256": "8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d"
+  },
+  "mathTokensPerReadingFile (no KaTeX)": {
+    "theory/THEORY.md": 163,
+    "theory/CONNECTED-RESEARCH.md": 15,
+    "theory/REFERENCES.md": 15,
+    "theory/RESEARCH-INTEGRATION.md": 0
+  },
+  "bibliographySources": 101,
+  "contractCount": 101,
+  "citedInCompanion": 99,
+  "contractCitedCount": 99,
+  "notes": [
+    "Original theory mathematics: token list simulated (count and sha256); KaTeX strict rendering NOT simulated",
+    "checkLinks, heading anchors and KaTeX rendering: not simulated"
+  ]
+}
+# exit 0
+# AFTER, pre-patch checker: committed theory at HEAD + edited contract, HEAD checker semantics (new block ignored)
+{
+  "source": "HEAD",
+  "contractFile": "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/research_contract.current-edition.json",
+  "semantics": "as-is",
+  "status": "FAIL",
+  "errors": [
+    "Theory section changed: 1. What the model represents",
+    "Theory section changed: 3. Content, expression, state, and observation",
+    "Theory section changed: 4. The reference geometry",
+    "Theory section changed: 5. Activation: L2",
+    "Theory section changed: 8. The interior accounted for by expressions",
+    "Theory section changed: 10. What an application must supply",
+    "Theory section changed: 11. Results, hypotheses, and open questions",
+    "Original theory mathematics changed",
+    "Missing scoped content: attractor-based cluster of content",
+    "Missing scoped content: mean need not be an admissible expression position"
+  ],
+  "theoryMath": {
+    "count": 163,
+    "sha256": "6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388",
+    "contractCount": 134,
+    "contractSha256": "8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d"
+  },
+  "mathTokensPerReadingFile (no KaTeX)": {
+    "theory/THEORY.md": 163,
+    "theory/CONNECTED-RESEARCH.md": 15,
+    "theory/REFERENCES.md": 15,
+    "theory/RESEARCH-INTEGRATION.md": 0
+  },
+  "bibliographySources": 101,
+  "contractCount": 101,
+  "citedInCompanion": 99,
+  "contractCitedCount": 99,
+  "notes": [
+    "Original theory mathematics: token list simulated (count and sha256); KaTeX strict rendering NOT simulated",
+    "checkLinks, heading anchors and KaTeX rendering: not simulated"
+  ]
+}
+# exit 0
+# AFTER, finished tree: committed theory at HEAD + edited contract, semantics of the patched check_research.mjs (proposed-check_research.patch, applied on this branch)
+{
+  "source": "HEAD",
+  "contractFile": "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/research_contract.current-edition.json",
+  "semantics": "refresh",
+  "status": "PASS (simulated parts only)",
+  "errors": [],
+  "theoryMath": {
+    "count": 163,
+    "sha256": "6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388",
+    "contractCount": 163,
+    "contractSha256": "6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388"
+  },
+  "mathTokensPerReadingFile (no KaTeX)": {
+    "theory/THEORY.md": 163,
+    "theory/CONNECTED-RESEARCH.md": 15,
+    "theory/REFERENCES.md": 15,
+    "theory/RESEARCH-INTEGRATION.md": 0
+  },
+  "bibliographySources": 101,
+  "contractCount": 101,
+  "citedInCompanion": 99,
+  "contractCitedCount": 99,
+  "notes": [
+    "Original theory mathematics: token list simulated (count and sha256); KaTeX strict rendering NOT simulated",
+    "checkLinks, heading anchors and KaTeX rendering: not simulated"
+  ]
+}
+# exit 0
+# NEGATIVE CONTROL: 21b654b^ theory + edited contract, refresh semantics (pre-TC-020 text, and the old phrases, must now fail)
+{
+  "source": "21b654b^",
+  "contractFile": "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/research_contract.current-edition.json",
+  "semantics": "refresh",
+  "status": "FAIL",
+  "errors": [
+    "Theory section changed: 1. What the model represents",
+    "Theory section changed: 3. Content, expression, state, and observation",
+    "Theory section changed: 4. The reference geometry",
+    "Theory section changed: 5. Activation: L2",
+    "Theory section changed: 8. The interior accounted for by expressions",
+    "Theory section changed: 10. What an application must supply",
+    "Theory section changed: 11. Results, hypotheses, and open questions",
+    "Original theory mathematics changed",
+    "Missing scoped content: A theory-level agent remains attractor-based",
+    "Missing scoped content: mean need not be an admissible cell position",
+    "Current bibliography source changed",
+    "Bibliography IDs missing, duplicated, or unknown",
+    "Current bibliography URLs changed",
+    "Companion citation coverage changed"
+  ],
+  "theoryMath": {
+    "count": 134,
+    "sha256": "8f3b92a4be43e5c80e726014f261cb3e20169b59aa2893833dd123357915167d",
+    "contractCount": 163,
+    "contractSha256": "6792afe9c4cf2b2b496980d327740dd4e3a3b44c6d80224faf3c396b884b9388"
+  },
+  "mathTokensPerReadingFile (no KaTeX)": {
+    "theory/THEORY.md": 134,
+    "theory/CONNECTED-RESEARCH.md": 15,
+    "theory/REFERENCES.md": 0,
+    "theory/RESEARCH-INTEGRATION.md": 0
+  },
+  "bibliographySources": 85,
+  "contractCount": 101,
+  "citedInCompanion": 83,
+  "contractCitedCount": 99,
+  "notes": [
+    "Original theory mathematics: token list simulated (count and sha256); KaTeX strict rendering NOT simulated",
+    "checkLinks, heading anchors and KaTeX rendering: not simulated"
+  ]
+}
+# exit 0

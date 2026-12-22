@@ -1,0 +1,27 @@
+core-python/runtime: UNAVAILABLE exit=2 — see log
+core-python/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+worlds/dependencies: UNAVAILABLE exit=2 — see log
+worlds/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/check: FAIL exit=1 — see log
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs/render: UNAVAILABLE exit=None — missing local Markdown/KaTeX Node dependencies; no install attempted (not executed)
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: UNAVAILABLE exit=2
+worlds: UNAVAILABLE exit=2
+viewer: UNAVAILABLE exit=2
+proofs-structure: PASS exit=0
+register: FAIL exit=1
+docs: UNAVAILABLE exit=2
+context-offline: UNAVAILABLE exit=2
+Overall exit=1; evidence: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-check-all-lanes/outputs/01-baseline-55b12ea
+python3 .github/scripts/check_all.py --output   5.69s user 1.31s system 83% cpu 8.351 total

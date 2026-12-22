@@ -1,0 +1,93 @@
+== report.json: 26376 leaves compared (25973 non-text), 18 on run-metadata paths
+   NUMBER: 0
+   STRUCTURE: 0
+   TEXT: 0
+   EXPECTED: 18
+      /cpu/children_reaped: v4 7278.989358 v5 6721.125177
+      /cpu/parent: v4 89.114574 v5 123.76886599999999
+      /cpu/total_core_hours: v4 2.046695536666667 v5 1.901359456388889
+      /cpu/workers[0]/cpu_jobs_and_idle: v4 1389.611885 v5 1267.309046
+      /cpu/workers[0]/cpu_whole: v4 1389.612936 v5 1267.31019
+      /cpu/workers[1]/cpu_jobs_and_idle: v4 1390.796852 v5 1276.0423839999999
+      /cpu/workers[1]/cpu_whole: v4 1390.797747 v5 1276.0433
+      /cpu/workers[2]/cpu_jobs_and_idle: v4 1392.299627 v5 1277.80102
+      /cpu/workers[2]/cpu_whole: v4 1392.3005480000002 v5 1277.801857
+      /cpu/workers[3]/cpu_jobs_and_idle: v4 1385.347323 v5 1282.470724
+      /cpu/workers[3]/cpu_whole: v4 1385.348354 v5 1282.471626
+      /cpu/workers[4]/cpu_jobs_and_idle: v4 1397.478815 v5 1288.810248
+      /cpu/workers[4]/cpu_whole: v4 1397.479687 v5 1288.811281
+      /job_wall_max/look: v4 12.049806118011475 v5 7.8237433433532715
+      /job_wall_max/null: v4 10.173058986663818 v5 6.615354776382446
+      /job_wall_max/score: v4 23.17135500907898 v5 31.702283143997192
+      /job_wall_max/truth: v4 13.355876922607422 v5 36.66973400115967
+      /outcome/wall: v4 1549.5098328590393 v5 2311.344311952591
+   EXPECTED grouped (all 18):
+      field 'children_reaped': 1 leaves in 1 file(s)
+      field 'cpu_jobs_and_idle': 5 leaves in 1 file(s)
+      field 'cpu_whole': 5 leaves in 1 file(s)
+      field 'look': 1 leaves in 1 file(s)
+      field 'null': 1 leaves in 1 file(s)
+      field 'parent': 1 leaves in 1 file(s)
+      field 'score': 1 leaves in 1 file(s)
+      field 'total_core_hours': 1 leaves in 1 file(s)
+      field 'truth': 1 leaves in 1 file(s)
+      field 'wall': 1 leaves in 1 file(s)
+== state.json.gz: 31378 leaves compared (24480 non-text), 3926 on run-metadata paths
+   NUMBER: 0
+   STRUCTURE: 0
+   TEXT: 0
+   EXPECTED: 3926
+      /cpu_children_reaped: v4 7278.989358 v5 6721.125177
+      /cpu_parent: v4 89.114574 v5 123.76886599999999
+      /outcome/wall: v4 1549.5098328590393 v5 2311.344311952591
+      /salt: v4 '7011ade3fce10ef35c2daa07f02567c5' v5 'c19b5e53fd1a25d17ec8a7c08636c9ce'
+      /status/look-G-0-0.001/cpu: v4 2.0545770000001085 v5 1.2882489999999507
+      /status/look-G-0-0.001/wall: v4 2.061768054962158 v5 1.3019959926605225
+      /status/look-G-0-0.003/cpu: v4 2.065955000000031 v5 1.3854440000000068
+      /status/look-G-0-0.003/wall: v4 2.0734550952911377 v5 1.4034669399261475
+      /status/look-G-0-0.01/cpu: v4 2.4133600000000115 v5 1.6590260000000399
+      /status/look-G-0-0.01/wall: v4 2.454625129699707 v5 1.6948778629302979
+      /status/look-G-0-0.03/cpu: v4 2.9624300000000403 v5 2.0602989999999863
+      /status/look-G-0-0.03/wall: v4 2.976522922515869 v5 2.0933821201324463
+      /status/look-G-0-0.05/cpu: v4 2.5474239999998645 v5 1.6705979999999272
+      /status/look-G-0-0.05/wall: v4 2.5572381019592285 v5 1.6913180351257324
+      /status/look-G-0-0.1/cpu: v4 1.4992420000000948 v5 1.081241000000091
+      /status/look-G-0-0.1/wall: v4 1.5048699378967285 v5 1.088597059249878
+      /status/look-G-1-0.001/cpu: v4 0.9061260000000857 v5 1.0630189999999402
+      /status/look-G-1-0.001/wall: v4 0.9088559150695801 v5 1.0742058753967285
+      /status/look-G-1-0.003/cpu: v4 0.8919209999999111 v5 1.0151129999999284
+      /status/look-G-1-0.003/wall: v4 0.894636869430542 v5 1.0253880023956299
+      /status/look-G-1-0.01/cpu: v4 0.8837049999999635 v5 1.1249860000000353
+      /status/look-G-1-0.01/wall: v4 0.9248578548431396 v5 1.140509843826294
+      /status/look-G-1-0.03/cpu: v4 0.9962429999998221 v5 1.1446869999999763
+      /status/look-G-1-0.03/wall: v4 1.0013878345489502 v5 1.1597859859466553
+      /status/look-G-1-0.05/cpu: v4 1.0965929999999844 v5 1.114022999999861
+      /status/look-G-1-0.05/wall: v4 1.1007311344146729 v5 1.1321120262145996
+      /status/look-G-1-0.1/cpu: v4 1.3466189999999187 v5 1.2034969999999703
+      /status/look-G-1-0.1/wall: v4 1.3510081768035889 v5 1.217560052871704
+      /status/look-G-10-0.001/cpu: v4 7.855515999999852 v5 4.568589999999858
+      /status/look-G-10-0.001/wall: v4 7.8843090534210205 v5 4.846908092498779
+      ... 3896 more
+   EXPECTED grouped (all 3926):
+      field 'cpu': 1956 leaves in 1 file(s)
+      field 'cpu_children_reaped': 1 leaves in 1 file(s)
+      field 'cpu_jobs_and_idle': 5 leaves in 1 file(s)
+      field 'cpu_parent': 1 leaves in 1 file(s)
+      field 'cpu_whole': 5 leaves in 1 file(s)
+      field 'salt': 1 leaves in 1 file(s)
+      field 'wall': 1957 leaves in 1 file(s)
+== out/: v4 1956 files, v5 1956 files, same names: True
+== out/*.json.gz (all jobs, trials re-keyed by (truth, draw)): 21110661 leaves compared (10951599 non-text), 0 on run-metadata paths
+   NUMBER: 0
+   STRUCTURE: 0
+   TEXT: 0
+   EXPECTED: 0
+== report.md: 2 differing lines
+   line 3:
+  v4: Outcome: **COMPLETE** ; wall 1550 s; CPU 2.05 core-h; jobs {'total': 1956, 'by_status': {'DONE': 1956, 'FAIL': 0, 'INCOMPLETE': 0}}
+  v5: Outcome: **COMPLETE** ; wall 2311 s; CPU 1.90 core-h; jobs {'total': 1956, 'by_status': {'DONE': 1956, 'FAIL': 0, 'INCOMPLETE': 0}}
+   line 401:
+  v4: Longest job wall per kind (s): {'truth': 13.355876922607422, 'score': 23.17135500907898, 'look': 12.049806118011475, 'null': 10.173058986663818}
+  v5: Longest job wall per kind (s): {'truth': 36.66973400115967, 'score': 31.702283143997192, 'look': 7.8237433433532715, 'null': 6.615354776382446}
+RESULT: no number or structure difference
+exit 0

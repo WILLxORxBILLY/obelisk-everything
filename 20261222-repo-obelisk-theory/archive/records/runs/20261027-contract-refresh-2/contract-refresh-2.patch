@@ -1,0 +1,64 @@
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 5f731fb..43098ce 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -129,11 +129,11 @@
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+     "definition": "The pinned document set is every Markdown file the research checker renders and link-checks, except Markdown inside a run folder. Checked: each path that 'git ls-files' lists at the checked commit, plus the four readingFiles of research_contract.json, that ends in .md and does not start with a program_scope.json 'excluded' prefix (an 'included' prefix re-admits it). Not pinned: a checked path that matches runRecordPattern, i.e. a file inside a records/runs/<folder>/ run folder; records/runs/README.md itself is pinned. Run-folder Markdown is still rendered and link-checked, but it is not counted, because a run folder is added with every deliverable. count is the number of pinned paths; sha256 is the sha256 of the pinned paths sorted in JavaScript's default string order, each followed by one newline. check_research.mjs reports both as pinnedDocuments; test_research.mjs compares them with the values here. Adding, removing or renaming a program document outside the run folders changes them and needs a re-pin here.",
+     "runRecordPattern": "^records/runs/[^/]+/",
+-    "atCommit": "9dc19f715443061c751f55faa12f2a5e85ed16c7",
+-    "count": 110,
+-    "sha256": "c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce",
++    "atCommit": "e6eae462d78b3fee1eb2bafa5b215cb73f3247b3",
++    "count": 111,
++    "sha256": "7bb73aee12abc42b97e5a2a5c210bcc92e3bf3a48af8fbae8c833c8fd0781aa7",
+     "byTopFolder": {
+-      "theory": 87,
++      "theory": 88,
+       ".claude": 6,
+       "design": 5,
+       "package": 4,
+@@ -144,7 +144,7 @@
+       "README.md": 1,
+       "tools": 1
+     },
+-    "note": "At atCommit the checker also renders and link-checks 159 run-folder Markdown files (269 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7, adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a). Each added path is a change record outside the run folders, so it counts."
++    "note": "At atCommit the checker also renders and link-checks 202 run-folder Markdown files (313 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7 (c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce), adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a); 111 at e6eae46 (tracker #61, for TC-024 / #60), adding theory/changes/TC-024-register-notes-for-amended-carrier-lines.md (ebfede1); THEORY.md unchanged, so no theory block. Each added path is a change record outside the run folders, so it counts."
+   },
+   "tc022CarrierRefresh": {
+     "bindsTheoryText": true,
+diff --git a/.github/scripts/test_claims_register.py b/.github/scripts/test_claims_register.py
+index a689d3e..2a82bd0 100644
+--- a/.github/scripts/test_claims_register.py
++++ b/.github/scripts/test_claims_register.py
+@@ -373,14 +373,18 @@ class ParserTests(unittest.TestCase):
+ # row's id, key and compared content, so an id rename or swap, which no rebuild comparison can see,
+ # also changes the snapshot (review F2). When the register or a carrier is edited on purpose, this
+ # test fails until the snapshot is regenerated from `check --statements` and the change explained.
++# Re-pinned under tracker #61 at HEAD e6eae46 (register sha256 d587347a...4d): dc43f74 (#59) reworded the
++# claim-map summaries of cell-admissibility, never-raises-instances and week-facts, which moved those three
++# rebuild-side hashes and the rebuild map; the committed map and the other 52 entries are unchanged
++# (records/runs/20261027-contract-refresh-2/RESULTS.md).
+ KNOWN_COMMITTED_MAP = "9697453c4f3509be15750d005cd9761e4ee34bc84aa2f4bfc7fb95089cc7b546"
+-KNOWN_REBUILD_MAP = "9252b00e8f9f34ac5043a394a62cd15037a973dbe718bc30f4be88676bd3bde1"
++KNOWN_REBUILD_MAP = "af4d7e39395cc7c8e2c4b70334a90e3e377ff33bc192629f6b7495c8487de50b"
+ KNOWN_ENTRIES = [
+-    ("added", "cell-admissibility", "-", "9bc315d7f73b6aecfe7aa3853d8378bfd11ac15e3dbfdd6e3945eb9bfc985d54"),
++    ("added", "cell-admissibility", "-", "710c01731f513a52af7e0f8d376b635f6301164f4192eaaa46699892c5618814"),
+     ("added", "cell-rules", "-", "a8c578c97cf67324f8e227408a9dda6db17480a032c8272af3530ab034b9b225"),
+     ("added", "cells", "-", "be1df47240215259300d6d862d6fadded31c15d49ded50fc4838e6a2a8439d4a"),
+     ("added", "heredity", "-", "5f31442705bd979f4cca4933ca0c53b6d9e1c63ad117e478e1c0b03fb0c4edc4"),
+-    ("added", "never-raises-instances", "-", "0948a6c3be4a49cc351789dcdd82131deedd466bdd68840603d400f1e5db30fb"),
++    ("added", "never-raises-instances", "-", "fdbfcbfc4a02c3e48a52446f8766d97c8ee2a63a6eb728908899e8fbb40a086e"),
+     ("added", "theory/CURRENT-POSITION.md:100", "-", "5ee0097f37eb2f98853c840b821aab198a42d5452c2ba964073b1dd50729c135"),
+     ("added", "theory/CURRENT-POSITION.md:102", "-", "4ce0be6efc3680b3f897628ab7e94f7a8a3f3e05a7f5540cff6a749da817b369"),
+     ("added", "theory/CURRENT-POSITION.md:110", "-", "cc5740adc30642fa447d4a2bc1a1f8090dac095be6da327e92e4103a3848a3b4"),
+@@ -408,7 +412,7 @@ KNOWN_ENTRIES = [
+     ("added", "theory/formalization/RULES.md:29", "-", "c9eba315ddaae20c44822e102a7f07ea6ef7fdf8c74e7ddcdcd5f712bd437a81"),
+     ("added", "theory/formalization/RULES.md:51", "-", "68a8d135e6bba2651306c929f95c30c79a770e92ce4221a34190b97069644479"),
+     ("added", "theory/formalization/RULES.md:52", "-", "9e1ca70e2e5b812107d03f600f5ce95fdf0737c4e1eedfea6cf81120acc9ca2e"),
+-    ("added", "week-facts", "-", "a4a1326b0541c57d815cfe38cd295acc6f73bdec5fe17ec241e813436e43e37d"),
++    ("added", "week-facts", "-", "1a984bbde380922a2bf11d5966b4498916b65ddd8f40c28edc6aa205cc371211"),
+     ("approval", "CL-206", "df37bb0302e85bd36eab3f71d7e72725bf6e0095add30851cdb8a7909d5545d1", "565c4cf68ca89e9dd32871ce0c05cee112bd1233512ad77d7382420d831fd7e2"),
+     ("gone", "CL-007", "0515b3c99d979092668b8a13949d4a1dc9a31ebd38f494bab178491ae72d223a", "6e0495a3f69bf101d57a1b16677a18faf0f3dd9f00a38459db89fbabda61156b"),
+     ("gone", "CL-012", "c74f7b83318868ad519c3ce2929f7babba8639cb5f514240b0e344b7c7dfaefd", "9c95e705a1bf1716dface6e52984e3a3e0a822c6c53422a1dafa63168e4544c6"),

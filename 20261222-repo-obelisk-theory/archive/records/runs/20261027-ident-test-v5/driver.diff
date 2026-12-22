@@ -1,0 +1,133 @@
+--- ../20261025-ident-test-v4/run_ident.py	2026-10-26 15:30:10
++++ run_ident.py	2026-10-27 11:25:19
+@@ -1,7 +1,14 @@
+ # SPDX-License-Identifier: MIT
+-"""Driver for the frozen protocol records/runs/20261024-ident-protocol/PROTOCOL.md (v4, tracker #27).
++"""Driver for the frozen protocol records/runs/20261024-ident-protocol/PROTOCOL.md (v5, tracker #27).
+ 
+-Run record: records/runs/20261025-ident-test-v4/ (tracker #29, second attempt). A copy of the v3 run's
++v5 run record: records/runs/20261027-ident-test-v5/ (tracker #45). A copy of the v4 run's driver
++(records/runs/20261025-ident-test-v4/run_ident.py) with only what PROTOCOL §17 requires: the v5 pins
++(§17.1); check_gate's blob comparison implementing rule G5 (§17.3: the three-file table, nothing else);
++after J0 the cache's git hash-object logged and the run stopped if it is not CACHE_BLOB (§17.3, G5
++lapsed); the §17.3 selftests; this version label. v5 is PREPARED, NOT IN FORCE; v4 governs until
++Will's word (§17).
++
++v4 run record: records/runs/20261025-ident-test-v4/ (tracker #29, second attempt). A copy of the v3 run's
+ driver (records/runs/20261025-ident-test/run_ident.py, which STOPPED at F1) with only v4's pin of lik.py
+ (the route arm's new stopping rule, PROTOCOL §16) and the wall cap reduced by the v3 attempt's 157 s
+ (the lead: "the v3 attempt's 157 s count against Will's two hours"). Written by ratchet against the protocol;
+@@ -65,9 +72,14 @@
+ sys.path.insert(0, PROTO)
+ 
+ # ---- §2.5, §13 pins -----------------------------------------------------------------------
+-PINS = {"regions.py": "6fff659ebe70", "flow.py": "694ee7f4f492", "polar.py": "18dc8c661cb8",
++PINS = {"regions.py": "6fff659ebe70", "flow.py": "e95d53385ea6", "polar.py": "d218bc27c520",
+         "window.py": "7b034de22895", "normalize.py": "df955819509d", "cells.py": "d38ca69ad3b9",
+-        "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "cb0d33e1a421", "worlds/reading.py": "47b0e0d817c6"}
++        "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "f2e499c779e5", "worlds/reading.py": "47b0e0d817c6"}
++# §17.3 rule G5: for exactly these three files the gate run's recorded blob may be this v4 blob instead
++# of the v5 pin. No other file, and no other id (polar.py 2cfb7bebe382 included), is accepted.
++G5_ACCEPT = {"flow.py": "694ee7f4f492", "polar.py": "18dc8c661cb8", "worlds/flow_world.py": "cb0d33e1a421"}
++# §17.2, §17.3: the sector cache's git hash-object after J0; any other value means G5 has lapsed.
++CACHE_BLOB = "5ec09901ab5199ccddd8946c2c515a40c839dfb9"
+ SIDE_PINS = {os.path.join(PROTO, "lik.py"): "c94086e7cf8a", os.path.join(PROTO, "build_cache.py"): "9f6ead3aa121",
+              LOADER: "c7c55fb3b956"}
+ INTERPRETER, PY_VERSION = "/usr/bin/python3", (3, 9, 6)
+@@ -149,7 +161,9 @@
+ 
+ 
+ def check_gate(gate_dir: str = GATE_DIR) -> tuple[list[str], list]:
+-    """§10: every listed flow-protocol row PASS in the flow rerun's criteria.json, and its pinned blobs = §2.5."""
++    """§10: every listed flow-protocol row PASS in the flow rerun's criteria.json, and its pinned blobs = §2.5,
++    read under rule G5 (§17.3): each recorded blob equals the v5 pin, or, for the three files of
++    G5_ACCEPT only, that table's v4 blob."""
+     bad, rows = [], []
+     path = os.path.join(gate_dir, "criteria.json")
+     if not os.path.exists(path):
+@@ -163,10 +177,21 @@
+             bad.append(f"gate row {key}: {v}")
+     log = open(os.path.join(gate_dir, "run.log")).read()
+     line = next((l for l in log.splitlines() if "CHECK pinned blobs" in l), "")
++    try:
++        recorded = json.loads(line[line.index("{"):line.index("}") + 1])
++    except ValueError:
++        recorded = {}
+     for name, pin in PINS.items():
+-        if f'"{name}": "{pin}"' not in line:
+-            bad.append(f"gate run's pinned {name} is not {pin}")
++        accepted = {pin} | ({G5_ACCEPT[name]} if name in G5_ACCEPT else set())
++        if recorded.get(name) not in accepted:
++            bad.append(f"gate run's pinned {name} is {recorded.get(name)}, not {' or '.join(sorted(accepted))} (G5)")
+     return bad, rows
++
++
++def check_cache(cache_path: str, expected: str = CACHE_BLOB) -> str | None:
++    """§17.3: None if the cache's git hash-object is `expected`; otherwise the reason G5 has lapsed."""
++    got = blob_id(cache_path)
++    return None if got == expected else f"G5 lapsed: cache blob {got} != {expected}"
+ 
+ 
+ # ---- statistics: exact Clopper-Pearson via the regularized incomplete beta --------------------
+@@ -704,6 +729,10 @@
+         if pb.exitcode != 0:
+             return self.finish("STOPPED", "grid build failed")
+         self.log(f"J0 grid built in {time.time() - t0:.1f} s wall; cache blob {blob_id(cache_path)[:12]}")
++        lapsed = check_cache(cache_path)   # §17.3: the detector; on a mismatch no scoring job starts
++        self.log(f"J0 cache git hash-object {blob_id(cache_path)}; required {CACHE_BLOB}: {'MISMATCH' if lapsed else 'equal'}")
++        if lapsed:
++            return self.finish("STOPPED", lapsed)
+         cache = lik.SectorCache.load(cache_path)
+         nodes = list(cache.node_points())
+         pick = random.Random("ident27-V1").sample(range(len(nodes)), min(200, len(nodes)))
+@@ -952,6 +981,50 @@
+     print("gate with C3 sector FAIL ->", gbad); ok &= gbad == ["gate row ('C3', 'sector'): FAIL"]
+     gbad, _ = check_gate()
+     print("real gate ->", gbad or "OK"); ok &= not gbad
++    # §17.3 G5: the gate's blob check, on copies of the real gate run's run.log with one recorded id changed
++    real_log = open(os.path.join(GATE_DIR, "run.log")).read()
++
++    def _gate_with(name, old, new):
++        d = tempfile.mkdtemp(prefix="ident-selftest-g5-")
++        json.dump(json.load(open(os.path.join(GATE_DIR, "criteria.json"))), open(os.path.join(d, "criteria.json"), "w"))
++        assert f'"{name}": "{old}"' in real_log
++        open(os.path.join(d, "run.log"), "w").write(real_log.replace(f'"{name}": "{old}"', f'"{name}": "{new}"'))
++        return check_gate(d)[0]
++    for name, old, new, want_fail in (("polar.py", "18dc8c661cb8", "2cfb7bebe382", True),
++                                      ("flow.py", "694ee7f4f492", "000000000000", True),
++                                      ("flow.py", "694ee7f4f492", "2cfb7bebe382", True),
++                                      ("worlds/flow_world.py", "cb0d33e1a421", "000000000000", True),
++                                      ("regions.py", "6fff659ebe70", "000000000000", True),
++                                      ("flow.py", "694ee7f4f492", "e95d53385ea6", False),
++                                      ("polar.py", "18dc8c661cb8", "d218bc27c520", False),
++                                      ("worlds/flow_world.py", "cb0d33e1a421", "f2e499c779e5", False)):
++        gbad = _gate_with(name, old, new)
++        print(f"G5: gate run recorded {name} {new} ->", gbad or "OK")
++        ok &= (gbad == [f"gate run's pinned {name} is {new}, not {' or '.join(sorted({PINS[name]} | ({G5_ACCEPT[name]} if name in G5_ACCEPT else set())))} (G5)"]) if want_fail else not gbad
++    # §17.3 the cache-hash stop: check_cache on a file of another hash, and a run whose J0 builds one
++    other = os.path.join(tmp, "other_cache.json")
++    open(other, "w").write("not the sector grid")
++    msg = check_cache(other)
++    print("cache of another hash ->", msg); ok &= bool(msg) and msg.startswith("G5 lapsed")
++    print("cache of the required hash ->", check_cache(other, blob_id(other)) or "OK"); ok &= check_cache(other, blob_id(other)) is None
++    import build_cache
++    orig_build = build_cache.build
++
++    class _Other:
++        def dump(self, path):
++            open(path, "w").write("not the sector grid")
++    build_cache.build = lambda *a: (_Other(), 0, 0, 0.0)
++    try:
++        rdir = tempfile.mkdtemp(prefix="ident-selftest-cache-")
++        R = Run(rdir)
++        got = R.go()
++    finally:
++        build_cache.build = orig_build
++    rlog = open(os.path.join(rdir, "run.log")).read()
++    print("run whose J0 cache has another hash ->", got, R.outcome["reason"], "; out/ files:", os.listdir(R.out),
++          "; PHASE lines:", rlog.count("PHASE"))
++    ok &= got == "STOPPED" and R.outcome["reason"].startswith("G5 lapsed") and not os.listdir(R.out) \
++        and "PHASE" not in rlog and "MISMATCH" in rlog
+     # S1 counts (§7.3): sigma 0.003 stop iff >= 26; sigma 0.01 stop iff <= 152 or >= 819 (n = 14,400)
+     c1 = [k for k in range(0, 60) if s1_stops(k, 14400, 0.0005)]
+     c2lo = max(k for k in range(0, 400) if s1_stops(k, 14400, 0.02598))

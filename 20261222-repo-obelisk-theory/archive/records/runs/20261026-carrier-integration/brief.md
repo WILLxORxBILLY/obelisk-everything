@@ -1,0 +1,18 @@
+# Brief: carrier integration (tracker #38)
+
+From the lead (the Obelisk head session) to alpha-trion, 2026-10-26. Reviewer: starscream. Copied verbatim.
+
+---
+
+tracker #38. Lead: the Obelisk head session. Work only inside /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468 (never the main checkout). Do NOT run git commit, checkout, stash, rebase or clean; the head commits. Do not build Lean. Touch only: theory/CLAIMS.jsonl, theory/CURRENT-POSITION.md, theory/formalization/RULES.md (only if a listed item requires it), a new theory/changes/TC-0NN-*.md record (next free number; follow the format of theory/changes/TC-020-cells-are-the-fundamental-units.md), records/runs/20261023-where-cells-go/PACKET.md (append-only later-result note), and records/runs/20261026-carrier-integration/ (brief.md with this brief, RESULTS.md). Do NOT touch theory/proofs/claim-map.json or CLAIM-MAP.md (under review for #33) or theory/REFERENCES.md / CONNECTED-RESEARCH.md (under errata for #35); list any change those files would need in RESULTS.md instead.
+
+Read first: CLAUDE.md (principle 3: keep apart what Will agreed, what research found, what carriers say, what Lean checked; carriers may lag rulings and the stale encoding must not be presented as the decision); theory/changes/ (the change protocol and TC-020); theory/APPROVALS.jsonl (TC-020's rulings of 2026-10-22, W-028, W-030, W-031); records/runs/20261026-pictures-for-will/EVIDENCE.md flags X3, X5, D1, G3 and review.md finding 12; records/runs/20261026-research-packet-review/ (D1 on #31's H1 phrase); theory/CLAIMS.jsonl rows CL-012 and CL-166; theory/CURRENT-POSITION.md.
+
+Task: integrate into the carriers only rulings already on record, nothing more.
+(1) CL-012 says the theory names no smallest unit; TC-020 (Will, 2026-10-22) made cells the fundamental units. Propose and apply the minimal edit to CL-012 (and any CURRENT-POSITION line that says the same) under a TC record naming TC-020 as the authority.
+(2) CL-166 names the hull and the reach as candidate drawings; W-028 ("no i don't believe so": the hull's bridge is not gap) dropped the hull as a candidate and the 2026-10-22 field is tent (shadow), sector, Minkowski sweep, fin; the reach was found not dominance-respecting (claim-map exterior-links row, status conditional). Apply the minimal edit to CL-166 under the same or a second TC record naming W-028; note the claim-map row change needed for the head.
+(3) The carriers list four candidate drawings (fin included); work since 2026-10-23 uses three because no software exists for the fin. No ruling drops the fin: change nothing in the carriers; write one sentence in RESULTS.md stating this so the head can say it to Will.
+(4) #20 (records/runs/20261023-where-cells-go/PACKET.md) says H1 "is incompatible with this candidate law under gradient speed"; W-030's scope says the declared law says nothing about H1, and the research-packet review's D1 removed the same phrase from #31. Append a dated later-result note to #20 (append-only, same style as the existing later-result notes there) saying so, and change no carrier.
+For each item in RESULTS.md give: the ruling (verbatim, key, date), the carrier line before and after, why the edit is the minimal one, and what you did NOT change. Nothing new is claimed; nothing is adopted beyond the rulings cited. If an item turns out not to be warranted by a ruling on record, do not edit and say why.
+
+Report: first line "tracker #38", a few lines per item, then "STATUS: done | done, not run: <what> | blocked: <on what>", then files changed (no commits).

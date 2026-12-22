@@ -1,0 +1,101 @@
+# tracker #41, BEFORE (HEAD 0ddb202, committed scripts): real_check_harness.mjs (CLI main block, deviations recorded)
+# 2026-10-27T16:29:01Z; checkout /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before; HEAD 0ddb202ae15e74bfe585a7b35a7f1c639e9f612f; git status --short: 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before): node /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/real_check_harness.mjs /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 38, in <module>
+    print(json.dumps(resolve_targets(json.load(sys.stdin))))
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 19, in resolve_targets
+    from oversight.records.checks.tools.relocation import link_target
+ModuleNotFoundError: No module named 'oversight'
+{
+  "status": "FAIL",
+  "deviations": [
+    {
+      "skippedExternal": "../experiments/README.md",
+      "gitExit": 128,
+      "stderr": "fatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "skippedExternal": "../experiments/register/",
+      "gitExit": 128,
+      "stderr": "fatal: ../experiments/register/: '../experiments/register/' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "skippedExternal": "../experiments/guide/",
+      "gitExit": 128,
+      "stderr": "fatal: ../experiments/guide/: '../experiments/guide/' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "skippedExternal": "../experiments/runs/",
+      "gitExit": 128,
+      "stderr": "fatal: ../experiments/runs/: '../experiments/runs/' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "skippedExternal": "../experiments/exploratory/",
+      "gitExit": 128,
+      "stderr": "fatal: ../experiments/exploratory/: '../experiments/exploratory/' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "skippedExternal": "../records/obelisk/source-audit/",
+      "gitExit": 128,
+      "stderr": "fatal: ../records/obelisk/source-audit/: '../records/obelisk/source-audit/' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "skippedExternal": "../records/findings/audits/2026-10-20-obelisk-reconciliation/",
+      "gitExit": 128,
+      "stderr": "fatal: ../records/findings/audits/2026-10-20-obelisk-reconciliation/: '../records/findings/audits/2026-10-20-obelisk-reconciliation/' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'"
+    },
+    {
+      "relocatedTargets": "threw; empty map used",
+      "error": "Command failed: python3 /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py",
+      "stderrTail": "ModuleNotFoundError: No module named 'oversight'"
+    }
+  ],
+  "documents": 245,
+  "documentsByTop": {
+    ".claude": 6,
+    ".github": 2,
+    "CLAUDE.md": 1,
+    "LICENSE.md": 1,
+    "README.md": 1,
+    "design": 5,
+    "package": 4,
+    "records": 1,
+    "records/runs": 138,
+    "theory": 85,
+    "tools": 1
+  },
+  "math": {
+    "theory/THEORY.md": 163,
+    "theory/CONNECTED-RESEARCH.md": 15,
+    "theory/REFERENCES.md": 15,
+    "theory/RESEARCH-INTEGRATION.md": 0
+  },
+  "mathSpansAllDocuments": 415,
+  "coverageErrors": [],
+  "linkErrorCount": 13,
+  "linkErrorsByTop": {
+    "README.md": 9,
+    "design": 2,
+    "package": 1,
+    "theory": 1
+  },
+  "renderFailures": {},
+  "linkErrors": [
+    "README.md: missing or outside target ../experiments/register/hypotheses/README.md",
+    "README.md: missing or outside target ../experiments/README.md",
+    "README.md: missing or outside target ../experiments/register/lessons/README.md",
+    "README.md: missing or outside target ../experiments/register/applications/README.md",
+    "README.md: missing or outside target ../experiments/guide/INSTALL.md",
+    "README.md: missing or outside target ../experiments/register/applications/README.md",
+    "README.md: missing or outside target ../experiments/guide/USAGE.md",
+    "README.md: missing or outside target ../experiments/README.md",
+    "README.md: missing or outside target ../experiments/guide/DOCUMENTATION.md",
+    "design/PROGRAM-DESIGN-SOURCES.md: missing or outside target ../../experiments/README.md",
+    "design/PROGRAM-DESIGN-SOURCES.md: missing or outside target ../../experiments/register/applications/README.md",
+    "package/src/README.md: missing or outside target ../../../experiments/guide/USAGE.md",
+    "theory/RECONCILIATION-20261020.md: missing or outside target ../../records/findings/audits/2026-10-20-obelisk-reconciliation/REVIEW.md"
+  ]
+}
+# exit 0

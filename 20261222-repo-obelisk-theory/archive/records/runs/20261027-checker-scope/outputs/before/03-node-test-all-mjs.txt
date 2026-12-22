@@ -1,0 +1,101 @@
+# tracker #41, BEFORE (HEAD 0ddb202, committed scripts): node --test on every test_*.mjs (as check_all.py's render-guards)
+# 2026-10-27T16:34:59Z; checkout /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before; HEAD 0ddb202ae15e74bfe585a7b35a7f1c639e9f612f; git status --short: 
+# node v26.12.0; python3 Python 3.9.6; NODE_OPTIONS=--import /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-checker-scope/resolve_external_modules.mjs; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# cmd (cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before): sh -c node --test .github/scripts/test_*.mjs
+✔ proof-status successor is accepted without permitting adoption or reversion (64.518333ms)
+fatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'
+{"status":"FAIL","errors":["Command failed: git ls-files -z -- ../experiments/README.md\nfatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'\n"]}
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 38, in <module>
+    print(json.dumps(resolve_targets(json.load(sys.stdin))))
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 19, in resolve_targets
+    from oversight.records.checks.tools.relocation import link_target
+ModuleNotFoundError: No module named 'oversight'
+✔ proof-status successor is accepted without permitting adoption or reversion (47.2825ms)
+✖ CLI checks the real reading set and reports its counts (122.648417ms)
+✔ links check rendered targets, headings, escapes, and duplicates (2.886292ms)
+✔ listed repository targets are not additional checked documents (0.498459ms)
+✔ external documents resolve links back into the Obelisk root (0.285875ms)
+✔ external directories require listed children and validate README fragments (0.775917ms)
+✖ sealed links use declared relocation targets and still validate headings (35.96475ms)
+✖ consolidated planned subjects retain unique working anchors (0.294042ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (66.813542ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.387416ms)
+✔ unpaired dollar prices render as text without accepting broken math (1.23375ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.555291ms)
+✔ render inline and display math; reject an invalid command (0.645291ms)
+✔ approved state clarification is accepted but its removal is rejected (72.021583ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 12
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 419.147625
+
+✖ failing tests:
+
+test at .github/scripts/test_research.mjs:9:1
+✖ CLI checks the real reading set and reports its counts (122.648417ms)
+  Error: Command failed: /opt/homebrew/Cellar/node/26.12.0/bin/node /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/check_research.mjs
+  fatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'
+  {"status":"FAIL","errors":["Command failed: git ls-files -z -- ../experiments/README.md\nfatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'\n"]}
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at TestContext.<anonymous> (file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/test_research.mjs:10:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `fatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'\n{"status":"FAIL","errors":["Command failed: git ls-files -z -- ../experiments/README.md\\nfatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'\\n"]}\n` ],
+    pid: 52332,
+    stdout: '',
+    stderr: `fatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'\n{"status":"FAIL","errors":["Command failed: git ls-files -z -- ../experiments/README.md\\nfatal: ../experiments/README.md: '../experiments/README.md' is outside repository at '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before'\\n"]}\n`
+  }
+
+test at .github/scripts/test_research.mjs:105:1
+✖ sealed links use declared relocation targets and still validate headings (35.96475ms)
+  Error: Command failed: python3 /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py
+  Traceback (most recent call last):
+    File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 38, in <module>
+      print(json.dumps(resolve_targets(json.load(sys.stdin))))
+    File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 19, in resolve_targets
+      from oversight.records.checks.tools.relocation import link_target
+  ModuleNotFoundError: No module named 'oversight'
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at relocatedTargets (file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/check_research.mjs:71:18)
+      at TestContext.<anonymous> (file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/test_research.mjs:112:19)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `Traceback (most recent call last):\n  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 38, in <module>\n    print(json.dumps(resolve_targets(json.load(sys.stdin))))\n  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 19, in resolve_targets\n    from oversight.records.checks.tools.relocation import link_target\nModuleNotFoundError: No module named 'oversight'\n` ],
+    pid: 52344,
+    stdout: '',
+    stderr: `Traceback (most recent call last):\n  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 38, in <module>\n    print(json.dumps(resolve_targets(json.load(sys.stdin))))\n  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/research_link_targets.py", line 19, in resolve_targets\n    from oversight.records.checks.tools.relocation import link_target\nModuleNotFoundError: No module named 'oversight'\n`
+  }
+
+test at .github/scripts/test_research.mjs:126:1
+✖ consolidated planned subjects retain unique working anchors (0.294042ms)
+  Error: ENOENT: no such file or directory, open '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/experiments/runs/PLANNED.md'
+      at readFileSync (node:fs:624:20)
+      at TestContext.<anonymous> (file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clone-before/.github/scripts/test_research.mjs:128:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/experiments/runs/PLANNED.md'
+  }
+# exit 1

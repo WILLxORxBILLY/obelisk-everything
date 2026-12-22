@@ -1,0 +1,24 @@
+# tracker #83: negative controls, clean clone of 3cbf925 + patch
+Wed Oct 28 04:34:07 UTC 2026
+## control: patch as applied
+PASS []
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'tc025Refresh'
+## section 8 digest altered by one hex digit
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor']
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'tc025Refresh'
+## whole-file sha256 altered by one hex digit
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor']
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'tc025Refresh'
+## bindsTheoryText removed (false): the block must not be read
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor']
+## contract unedited, the TC-025 note on line 316 altered
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor']
+## a formula inserted into the TC-025 note
+FAIL ['Theory section changed: 8. The interior accounted for by expressions', 'Theory file changed: THEORY.md sha256 differs from tc023Refresh.theorySha256.successor', 'Original theory mathematics changed']
+ M .github/scripts/test_research.mjs

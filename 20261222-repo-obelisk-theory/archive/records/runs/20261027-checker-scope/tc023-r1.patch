@@ -1,0 +1,134 @@
+diff --git a/.github/scripts/check_research.mjs b/.github/scripts/check_research.mjs
+index 7d255c3..8b45de5 100644
+--- a/.github/scripts/check_research.mjs
++++ b/.github/scripts/check_research.mjs
+@@ -108,7 +108,8 @@ function checkBibliographySuccessor(references, companion) {
+   return errors;
+ }
+ 
+-export function checkCoverage(documents) {
++// `edition` defaults to the committed current-edition contract; tests may pass an edited copy (tracker #41, recheck R1).
++export function checkCoverage(documents, edition = currentContract) {
+   const errors = [];
+   for (const name of [...contract.readingFiles, 'theory/README.md']) {
+     if (typeof documents[name] !== 'string') errors.push(`Missing reading document: ${name}`);
+@@ -123,12 +124,19 @@ export function checkCoverage(documents) {
+     .map((match) => [match[1], match[0].trim()]));
+   // The newest successor (tracker #37, after 21b654b) takes precedence; it may also name a
+   // section's current heading where the carrier text renamed it.
+-  const refresh = currentContract.tc020CarrierRefresh;
++  const refresh = edition.tc020CarrierRefresh;
+   // Section digests and the theory math come from the newest block that carries a value: the last block in the
+   // contract's key order (blocks are appended in order). For the blocks up to tc022CarrierRefresh this is the same
+   // chain as before (tc022, tc020, proofStatusCorrection, theoryClarification, frozen); a later refresh such as
+   // tc023Refresh then needs only a new block (tracker #41, for TC-023 / #47). Headings and phrases stay tc020's.
+-  const blocks = Object.values(currentContract).filter((block) => block && typeof block === 'object');
++  // Only refresh blocks marked "bindsTheoryText": true may supply these values (tracker #41, recheck R1): a digest put in
++  // any other block (for example the documents pin, which binds no theory text) is not read, and is reported.
++  const isTheoryValueBlock = (block) => block && typeof block === 'object' && block.bindsTheoryText === true;
++  for (const [name, block] of Object.entries(edition))
++    if (block && typeof block === 'object' && !isTheoryValueBlock(block)
++        && ['sections', 'theoryMath', 'theorySha256'].some((key) => Object.hasOwn(block, key)))
++      errors.push(`Contract: ${name} carries theory values but is not marked bindsTheoryText`);
++  const blocks = Object.values(edition).filter(isTheoryValueBlock);
+   const newest = (pick) => blocks.map(pick).filter((value) => value !== undefined && value !== null && value !== '').at(-1);
+   // A heading map may only rename: each target is an existing heading, and no two frozen
+   // sections resolve to the same current section (tracker #37 review finding 2).
+@@ -155,7 +163,8 @@ export function checkCoverage(documents) {
+   // The whole THEORY.md file, preamble included (no section digest covers text above the first '## '):
+   // the newest block that records theorySha256 pins it. Newest = the last such block in the contract's key
+   // order; refresh blocks are appended in order (tracker #41, review finding 2).
+-  const wholeFile = Object.entries(currentContract).filter(([, block]) => block?.theorySha256?.successor).at(-1);
++  const wholeFile = Object.entries(edition)
++    .filter(([, block]) => isTheoryValueBlock(block) && block.theorySha256?.successor).at(-1);
+   if (wholeFile && hash(theory) !== wholeFile[1].theorySha256.successor)
+     errors.push(`Theory file changed: THEORY.md sha256 differs from ${wholeFile[0]}.theorySha256.successor`);
+   const theoryMath = newest((block) => block.theoryMath?.successor) ?? contract.theoryMath;
+diff --git a/.github/scripts/research_contract.current-edition.json b/.github/scripts/research_contract.current-edition.json
+index 8939263..5f731fb 100644
+--- a/.github/scripts/research_contract.current-edition.json
++++ b/.github/scripts/research_contract.current-edition.json
+@@ -30,6 +30,7 @@
+     "citationSetMustEqualCurrentIdsMinusRetrievalOnly": true
+   },
+   "theoryClarification": {
++    "bindsTheoryText": true,
+     "authority": "Will, Hermes CLI 20261019_093033_7f655f/m231573; S54; bounded state/reference/observation clarification only",
+     "record": "theory/changes/TC-017-state-reference-observation-clarification.md",
+     "sections": {
+@@ -39,6 +40,7 @@
+     "math": "unchanged predecessor math tokens; no equation adoption"
+   },
+   "proofStatusCorrection": {
++    "bindsTheoryText": true,
+     "authority": "Will #deep-research 1561967899755684011 (W-015); reconciliation #hermes 1562095663074779287. Proof status only, no adoption or equation change.",
+     "predecessorSections": {
+       "11. Results, hypotheses, and open questions": "88ce13e3f9a4f77783e702b41e64f40025967eb57466aa4d962fafd18c19255d"
+@@ -73,6 +75,7 @@
+     "scope": "Entries 86-101 (nLab scan prior art, retained for context, not adopted) appended; one dated Reading limits line and one amended Reading limits sentence; one citing paragraph in CONNECTED-RESEARCH.md section 11. Entries 1-85 and their URLs unchanged."
+   },
+   "tc020CarrierRefresh": {
++    "bindsTheoryText": true,
+     "authority": "head session, tracker #37, 2026-10-26: refresh after 21b654b (TC-020 carrier text, Will's rulings of 2026-10-22); no theory text changed",
+     "record": "records/runs/20261026-research-contract/RESULTS.md",
+     "sourceCommit": "21b654b83ae4ec2e5f3e7080d442bd0999e0c540",
+@@ -144,6 +147,7 @@
+     "note": "At atCommit the checker also renders and link-checks 159 run-folder Markdown files (269 checked in all); those are reported as runRecordDocuments and documents and are not pinned. Pin history (tracker #41): 108 at 0ddb202 (sha256 6ab9dbc7457d518974b9ed2da40db6456891c01822953b52d4ab01c5eeefe341); 109 at 9f7f9b8 (de14882477f7329f38bd2e69813e8fc75bf218bce6b4f237a89f33ce534877d1), adding theory/changes/TC-022-theory-place-symbol-and-register-notes.md (35e9bce); 110 at 9dc19f7, adding theory/changes/TC-023-expression-outside-quotation-and-register-notes.md (298ef8a). Each added path is a change record outside the run folders, so it counts."
+   },
+   "tc022CarrierRefresh": {
++    "bindsTheoryText": true,
+     "authority": "head session, tracker #40 (contract refresh recorded under tracker #41), 2026-10-27: refresh after 35e9bce (TC-022, THEORY.md section 8 place(e) -> place(c) under TC-020); no theory text changed by this block, and it adopts nothing",
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+     "change": "theory/changes/TC-022-theory-place-symbol-and-register-notes.md",
+@@ -171,6 +175,7 @@
+     "scope": "Hashes and math only. One section digest, keyed by the frozen research_contract.json heading (looked up under tc020CarrierRefresh.headings, current heading '8. The interior accounted for by cells'), and the theory-math sha256: one display token (index 135, THEORY.md line 273) changed from place(e) to place(c); the count stays 163. No heading, required phrase, bibliography or other section changes. Read by check_research.mjs ahead of tc020CarrierRefresh for sections and theoryMath. theorySha256.successor is enforced: check_research.mjs compares the whole THEORY.md file with the theorySha256.successor of the newest block that records one (the last in this file's key order), so text above the first section is pinned too (tracker #41, review finding 2). The predecessor fields are documentary and are not read."
+   },
+   "tc023Refresh": {
++    "bindsTheoryText": true,
+     "authority": "head session, tracker #47 (contract refresh recorded under tracker #41), 2026-10-27: refresh after 298ef8a (TC-023, THEORY.md line 49 dated qualification of the 'expression' sentence); no theory text changed by this block, and it adopts nothing",
+     "record": "records/runs/20261027-checker-scope/RESULTS.md",
+     "change": "theory/changes/TC-023-expression-outside-quotation-and-register-notes.md",
+diff --git a/.github/scripts/test_research.mjs b/.github/scripts/test_research.mjs
+index 41207a2..c0a533f 100644
+--- a/.github/scripts/test_research.mjs
++++ b/.github/scripts/test_research.mjs
+@@ -59,7 +59,7 @@ test('THEORY.md is pinned whole: a preamble edit fails (tracker #41, review find
+   // The newest block that carries a whole-file hash, as the checker selects it; no block is named here, so the
+   // next refresh needs no test edit.
+   const [newestName, newestBlock] = Object.entries(scriptsJson('research_contract.current-edition.json'))
+-    .filter(([, block]) => block?.theorySha256?.successor).at(-1);
++    .filter(([, block]) => block?.bindsTheoryText === true && block.theorySha256?.successor).at(-1);
+   assert.equal(createHash('sha256').update(docs['theory/THEORY.md']).digest('hex'),
+     newestBlock.theorySha256.successor);
+   // The reviewer's edit: above the first section, so no section digest and no formula covers it.
+@@ -71,6 +71,30 @@ test('THEORY.md is pinned whole: a preamble edit fails (tracker #41, review find
+     [`Theory file changed: THEORY.md sha256 differs from ${newestName}.theorySha256.successor`]);
+ });
+ 
++test('only the listed refresh blocks may carry theory values (tracker #41, recheck R1)', async () => {
++  const contract = scriptsJson('research_contract.current-edition.json');
++  // A new refresh block is added to this list on purpose, together with its "bindsTheoryText": true marker.
++  const refreshBlocks = ['theoryClarification', 'proofStatusCorrection', 'tc020CarrierRefresh', 'tc022CarrierRefresh',
++    'tc023Refresh'];
++  const marked = Object.entries(contract).filter(([, block]) => block?.bindsTheoryText === true).map(([name]) => name);
++  const carrying = Object.entries(contract).filter(([, block]) => block && typeof block === 'object'
++    && ['sections', 'theoryMath', 'theorySha256'].some((key) => Object.hasOwn(block, key))).map(([name]) => name);
++  assert.deepEqual(marked, refreshBlocks);
++  assert.deepEqual(carrying, refreshBlocks);
++  // The recheck's planted digest: section 5 edited, its new digest put in the documents-pin block. The checker must
++  // not read it, so the section check fails (the whole-file pin fails too).
++  const {checkCoverage} = await checker();
++  const docs = readingDocuments();
++  const edited = docs['theory/THEORY.md'].replace('## 5. Activation: L2\n', '## 5. Activation: L2\n\nInserted.\n');
++  const section5 = [...edited.matchAll(/^## (.+)\n[\s\S]*?(?=^## |$(?![\s\S]))/gm)]
++    .find((match) => match[1] === '5. Activation: L2')[0].trim();
++  const planted = structuredClone(contract);
++  planted.checkedDocuments.sections = {'5. Activation: L2': createHash('sha256').update(section5).digest('hex')};
++  const errors = checkCoverage({...docs, 'theory/THEORY.md': edited}, planted);
++  assert.ok(errors.includes('Theory section changed: 5. Activation: L2'), errors.join('; '));
++  assert.ok(errors.includes('Contract: checkedDocuments carries theory values but is not marked bindsTheoryText'));
++});
++
+ test('scope paths stay inside this repository (tracker #41)', () => {
+   const scope = scriptsJson('program_scope.json');
+   assert.deepEqual(scope.external, []);

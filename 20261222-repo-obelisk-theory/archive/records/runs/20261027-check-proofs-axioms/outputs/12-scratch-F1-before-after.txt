@@ -1,0 +1,12 @@
+## d108184 script; check/WedgesAxioms.lean deleted and its two claim-map entries (lean_files, added_files) removed
+$ python3 -I .github/scripts/check_proofs.py
+PASS: preserved Lean sources, claim map, imports, and proof placeholders
+This check does not compile Lean and does not establish empirical validity.
+exit 0
+
+## new script; check/WedgesAxioms.lean deleted and its two claim-map entries (lean_files, added_files) removed
+$ python3 -I .github/scripts/check_proofs.py
+Axiom report missing for covered module Obelisk/Wedges.lean: check/WedgesAxioms.lean
+FAIL: 1 proof-structure error(s)
+exit 1
+

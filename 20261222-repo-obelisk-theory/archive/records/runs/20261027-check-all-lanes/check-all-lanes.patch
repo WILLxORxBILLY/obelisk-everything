@@ -1,0 +1,329 @@
+diff --git a/.github/scripts/check_all.py b/.github/scripts/check_all.py
+index 9ab3098..49395fe 100644
+--- a/.github/scripts/check_all.py
++++ b/.github/scripts/check_all.py
+@@ -25,6 +25,39 @@ HERE = ROOT / ".github/scripts"
+ EXTERNAL_INDEXES = ("../experiments/register/hypotheses/README.md",
+                     "../experiments/register/lessons/README.md")
+ 
++# tracker #62: the register-tests lane runs every test in test_claims_register.py (including #57's
++# statement-snapshot tests, re-pinned under #61). These named outcomes are the pre-existing ones at
++# 55b12ea; each is accepted only with its exact exception text, anything else fails the lane.
++REGISTER_TESTS = dict(
++    known_failures={
++        "test_claims_register.RepositoryRegisterTests.test_committed_register_is_current":
++            "AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build\n",
++        "test_claims_register.RepositoryRegisterTests.test_every_claim_map_id_has_a_row_or_a_reason":
++            "AssertionError: False is not true : cells",
++    },
++    # Accepted only while ../experiments/register is absent, and only as FileNotFoundError for that path.
++    external_tree="../experiments/register",
++    known_external_errors=["test_claims_register.FixtureTests." + name for name in (
++        "test_build_is_deterministic", "test_changed_carrier_makes_register_stale",
++        "test_changed_claim_gets_new_id_and_old_id_retires", "test_claim_map_id_without_binding_fails",
++        "test_cp_proof_status_span_uses_w015_only_for_both_sentences",
++        "test_cp_span_carrier_drift_and_duplicate_match_fail_closed", "test_fixture_copy_passes",
++        "test_invalid_cp_span_bindings_fail_closed", "test_line_only_ref_to_split_cp_block_is_rejected",
++        "test_missing_header_field_fails", "test_quote_must_be_verbatim", "test_record_header_index_links_and_reuse",
++        "test_section_without_approval_binding_fails", "test_session_ruling_on_unknown_id_fails",
++        "test_session_rulings_approve_reject_revise", "test_unknown_explicit_rules_approval_is_rejected",
++        "test_unmatched_cp_span_fails_without_rewriting_register")],
++    # The pin enforcement this lane exists for: these classes must run and pass in full.
++    required_classes=["test_claims_register.StatementCheckRepositoryTests",
++                      "test_claims_register.StatementCheckFixtureTests"],
++)
++# tracker #62: the research render tests may use an already-installed node_modules outside this checkout,
++# through #41's resolve hook (records/runs/20261027-checker-scope/RESULTS.md). Nothing is copied or installed.
++NODE_MODULES_VARIABLE = "OBELISK_NODE_MODULES"
++NODE_MODULES_HOOK = ROOT / "records/runs/20261027-checker-scope/resolve_external_modules.mjs"
++NODE_SKIP = ("SKIP: node tests (set OBELISK_NODE_MODULES="
++             "/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules)")
++
+ # Real installed metadata and source, not a fabricated version or PYTHONPATH shim.
+ PACKAGE_PROBE = r'''
+ import hashlib, importlib.metadata as m, importlib.util, pathlib, sys
+@@ -94,6 +127,63 @@ def offline(event, args):
+ sys.addaudithook(offline)
+ del sys.argv[1]
+ '''+TEST_SUITE
++REGISTER_SUITE = r'''
++import json, pathlib, sys, unittest
++folder, pattern, config = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
++suite = unittest.defaultTestLoader.discover(folder, pattern=pattern)
++outcomes = {}
++class Result(unittest.TextTestResult):
++    def addSuccess(self, test):
++        super().addSuccess(test); outcomes[test.id()] = ('pass', None)
++    def addFailure(self, test, err):
++        super().addFailure(test, err); outcomes[test.id()] = ('failure', f'{err[0].__name__}: {err[1]}')
++    def addError(self, test, err):
++        super().addError(test, err); outcomes[test.id()] = ('error', f'{err[0].__name__}: {err[1]}')
++    def addSkip(self, test, reason):
++        super().addSkip(test, reason); outcomes[test.id()] = ('skip', reason)
++    def addExpectedFailure(self, test, err):
++        super().addExpectedFailure(test, err); outcomes[test.id()] = ('expected-failure', None)
++    def addUnexpectedSuccess(self, test):
++        super().addUnexpectedSuccess(test); outcomes[test.id()] = ('unexpected-success', None)
++    def addSubTest(self, test, subtest, err):
++        # A failing subtest suppresses its parent's addSuccess; record it under its own id (never a known name).
++        super().addSubTest(test, subtest, err)
++        if err is not None:
++            kind = 'failure' if issubclass(err[0], test.failureException) else 'error'
++            outcomes[subtest.id()] = (kind, f'{err[0].__name__}: {err[1]}')
++result = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(suite)
++counted = sum(1 for kind, _ in outcomes.values() if kind in ('failure', 'error'))
++if counted != len(result.failures) + len(result.errors):
++    print('UNEXPECTED: failures and errors not all attributed:', counted, len(result.failures), len(result.errors))
++    sys.exit(1)
++tree = (pathlib.Path(folder).resolve().parents[1] / config['external_tree'])
++tree_absent = not tree.exists()
++external_text = 'FileNotFoundError: ' + str(FileNotFoundError(2, 'No such file or directory', str(tree)))
++known, external, unexpected, recovered = [], [], [], []
++for name, (kind, text) in sorted(outcomes.items()):
++    if kind == 'pass':
++        if name in config['known_failures'] or name in config['known_external_errors']:
++            recovered.append(name)
++    elif kind == 'failure' and config['known_failures'].get(name) == text:
++        known.append(name)
++    elif kind == 'error' and tree_absent and name in config['known_external_errors'] and text == external_text:
++        external.append(name)
++    else:
++        unexpected.append((name, kind, text))
++for cls in config['required_classes']:
++    ran = [n for n in outcomes if n.rsplit('.', 1)[0] == cls]
++    if not ran:
++        unexpected.append((cls, 'missing', 'required class ran no tests'))
++missing = sorted(set(config['known_failures']) - set(outcomes)) + sorted(set(config['known_external_errors']) - set(outcomes))
++passed = sum(1 for kind, _ in outcomes.values() if kind == 'pass')
++print(f'register tests: {len(outcomes)} run, {passed} passed, {len(known)} known failures, '
++      f'{len(external)} known external errors ({config["external_tree"]} absent: {tree_absent}), '
++      f'{len(unexpected)} unexpected')
++for name in recovered: print('NOTE: known failure now passes:', name)
++for name in missing: print('NOTE: known failure no longer exists:', name)
++for name, kind, text in unexpected: print('UNEXPECTED:', kind, name, '--', repr(text))
++sys.exit(0 if passed and not unexpected else 1)
++'''
+ DOCS_PROBE = r'''
+ import json, pathlib, shutil, subprocess, sys
+ if shutil.which('git') is None:
+@@ -118,6 +208,26 @@ def status_code(statuses):
+     return 1 if "fail" in statuses else 2 if "unavailable" in statuses else 0
+ 
+ 
++def node_test_environment(environment, dependencies, here=HERE, external=None, hook=NODE_MODULES_HOOK):
++    """tracker #62: (environment, source) for the render tests, or (None, reason) when they are skipped.
++
++    Local node_modules wins and runs with the environment unchanged, as before. Otherwise an absolute
++    OBELISK_NODE_MODULES holding every dependency runs them through #41's resolve hook.
++    """
++    if all((here / "node_modules" / p / "package.json").is_file() for p in dependencies):
++        return environment, "local node_modules"
++    if not external:
++        return None, NODE_SKIP
++    folder = Path(external)
++    absent = [p for p in dependencies if not (folder / p / "package.json").is_file()]
++    if not folder.is_absolute() or absent or not hook.is_file():
++        problem = ("not an absolute path" if not folder.is_absolute() else
++                   f"missing {absent}" if absent else f"resolve hook missing: {hook}")
++        return None, f"SKIP: node tests ({NODE_MODULES_VARIABLE}={external}: {problem})"
++    return dict(environment, **{NODE_MODULES_VARIABLE: str(folder),
++                                "NODE_OPTIONS": "--import " + hook.as_uri()}), f"{NODE_MODULES_VARIABLE}={folder}"
++
++
+ def register_external(code, text, root=ROOT):
+     """Recognize only the known external-closure diagnostic, never arbitrary errors."""
+     missing = [p for p in EXTERNAL_INDEXES if not (root / p).is_file()]
+@@ -131,6 +241,7 @@ class Runner:
+     def __init__(self, output, timeout, environment):
+         self.output, self.timeout, self.environment = output, timeout, environment
+         self.rows = []
++        self.skipped = []
+ 
+     def record(self, lane, name, status, code, reason, command=None, log=None):
+         row = dict(lane=lane, check=name, status=status, exit_code=code,
+@@ -145,14 +256,22 @@ class Runner:
+     def unavailable(self, lane, name, reason):
+         return self.record(lane, name, "unavailable", None, reason + " (not executed)")
+ 
+-    def run(self, lane, name, command, cwd=ROOT, probe=False, register=False):
++    def skip(self, lane, name, reason):
++        """A check deliberately not run: unavailable (never green) and listed as skipped in the summary."""
++        self.skipped.append(f"{lane}/{name}")
++        return self.unavailable(lane, name, reason)
++
++    def run(self, lane, name, command, cwd=ROOT, probe=False, register=False, env=None):
+         command = [str(x) for x in command]
+         log = self.output / f"{lane}-{name}.log"
+         header = f"cwd: {cwd}\ncommand: {json.dumps(command)}\n"
++        if env is not None:
++            added = {k: v for k, v in env.items() if self.environment.get(k) != v}
++            header += f"environment additions: {json.dumps(added, sort_keys=True)}\n"
+         log.write_text(header, encoding="utf-8")
+         try:
+             with log.open("a", encoding="utf-8") as stream:
+-                result = subprocess.run(command, cwd=cwd, env=self.environment, stdout=stream,
++                result = subprocess.run(command, cwd=cwd, env=self.environment if env is None else env, stdout=stream,
+                                         stderr=subprocess.STDOUT, timeout=self.timeout, check=False)
+             code = result.returncode
+             status = "pass" if code == 0 else "unavailable" if probe and code == 2 else "fail"
+@@ -183,10 +302,12 @@ class Runner:
+             code = status_code([r["status"] for r in rows])
+             result[lane] = dict(status={0: "pass", 1: "fail", 2: "unavailable"}[code], exit_code=code)
+         code = status_code([r["status"] for r in result.values()])
+-        summary = dict(exit_code=code, lanes=result, checks=self.rows)
++        summary = dict(exit_code=code, lanes=result, checks=self.rows, skipped=self.skipped)
+         (self.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+         for lane, row in result.items():
+             print(f"{lane}: {row['status'].upper()} exit={row['exit_code']}", flush=True)
++        if self.skipped:
++            print(f"SKIPPED (not run, not a pass): {', '.join(self.skipped)}", flush=True)
+         print(f"Overall exit={code}; evidence: {self.output}", flush=True)
+         return code
+ 
+@@ -244,17 +365,24 @@ def main(argv=None):
+         r.run("proofs-structure", "check", py + [HERE / "check_proofs.py"])
+         r.run("proofs-structure", "guards", py + ["-c", TEST_SUITE, HERE, "test_check_proofs.py", "test_package_workflow.py", "test_check_all.py"])
+         r.run("register", "check", py + [HERE / "claims_register.py", "check"], register=True)
++        # tracker #62: the register's own tests, including the #57 statement snapshot. Never runs build.
++        r.run("register-tests", "unittest", py + ["-c", REGISTER_SUITE, HERE, "test_claims_register.py",
++              json.dumps(REGISTER_TESTS)])
+ 
+         r.run("docs", "guards", py + ["-c", TEST_SUITE, HERE, "test_check_docs.py"])
+         docs_scope = r.run("docs", "scope", py + ["-c", DOCS_PROBE, ROOT], probe=True)
+         r.gated("docs", "links", py + [HERE / "check_docs.py"], [docs_scope])
+         dependencies = json.loads((HERE / "package.json").read_text(encoding="utf-8"))["dependencies"]
+-        if all((HERE / "node_modules" / p / "package.json").is_file() for p in dependencies):
++        node_env, node_source = node_test_environment(env, dependencies, external=os.environ.get(NODE_MODULES_VARIABLE))
++        if node_env is not None:
++            print(f"docs: node tests use {node_source}", flush=True)
+             js_tests = sorted(HERE.glob("test_*.mjs"))
+-            r.gated("docs", "render-guards", [node, "--test", *js_tests], [node_probe])
+-            r.gated("docs", "render", [node, HERE / "check_research.mjs"], [node_probe, docs_scope])
++            r.gated("docs", "render-guards", [node, "--test", *js_tests], [node_probe], env=node_env)
++            r.gated("docs", "render", [node, HERE / "check_research.mjs"], [node_probe, docs_scope], env=node_env)
+         else:
+-            r.unavailable("docs", "render", "missing local Markdown/KaTeX Node dependencies; no install attempted")
++            print(node_source, flush=True)
++            r.skip("docs", "render-guards", node_source + "; no install attempted")
++            r.skip("docs", "render", node_source + "; no install attempted")
+ 
+         context_root = ROOT / "tools/context"
+         if (context_root / "tests/test_context_tools.py").is_file():
+diff --git a/.github/scripts/test_check_all.py b/.github/scripts/test_check_all.py
+index 6e1f04a..aab49b8 100644
+--- a/.github/scripts/test_check_all.py
++++ b/.github/scripts/test_check_all.py
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: MIT
+-"""Offline regression tests for status semantics, logs, and safety boundaries."""
++"""Offline regression tests for status semantics, logs, and safety boundaries (register/node lanes: tracker #62)."""
+ import contextlib
+ import io
+ import json
+@@ -135,6 +135,106 @@ class LocalCheckTests(unittest.TestCase):
+         self.assertEqual(outside["status"], "unavailable")
+         self.assertIn("outside this Git worktree", (self.base / outside["log"]).read_text())
+ 
++    # tracker #62: the register-tests lane accepts only pinned outcomes, each with its exact text.
++    def write_register_fixture(self, snap="pass", known="known", extra_skip=False):
++        folder = self.base / "repo/.github/scripts"
++        folder.mkdir(parents=True, exist_ok=True)
++        tree = folder.resolve().parents[1] / "../absent-tree"
++        body = {"pass": "pass", "fail": "self.fail('new defect')",
++                "subtest": "\n  with self.subTest(case=1): self.fail('hidden')"}[snap]
++        (folder / "test_fixreg.py").write_text(
++            "import unittest\n"
++            "class Repo(unittest.TestCase):\n"
++            f" def test_known(self): self.assertTrue(False, {known!r})\n"
++            "class Ext(unittest.TestCase):\n"
++            f" def setUp(self): raise FileNotFoundError(2, 'No such file or directory', {str(tree)!r})\n"
++            " def test_ext(self): pass\n"
++            "class Snap(unittest.TestCase):\n"
++            f" def test_snap(self): {body}\n"
++            + (" @unittest.skip('prerequisite')\n def test_skipped(self): pass\n" if extra_skip else ""))
++        return folder, tree
++
++    def run_register(self, name, folder, **change):
++        config = dict(known_failures={"test_fixreg.Repo.test_known": "AssertionError: False is not true : known"},
++                      external_tree="../absent-tree", known_external_errors=["test_fixreg.Ext.test_ext"],
++                      required_classes=["test_fixreg.Snap"])
++        config.update(change)
++        row = self.runner.run("fixture", name, [sys.executable, "-I", "-B", "-c", checks.REGISTER_SUITE,
++                              folder, "test_fixreg.py", json.dumps(config)])
++        return row["status"], (self.base / row["log"]).read_text()
++
++    def test_register_suite_accepts_only_pinned_outcomes(self):
++        folder, tree = self.write_register_fixture()
++        status, log = self.run_register("reg-pinned", folder)
++        self.assertEqual(status, "pass", log)
++        self.assertIn("3 run, 1 passed, 1 known failures, 1 known external errors", log)
++        self.write_register_fixture(known="reworded")
++        self.assertEqual(self.run_register("reg-message-changed", folder)[0], "fail")
++        self.write_register_fixture(snap="fail")
++        self.assertEqual(self.run_register("reg-new-failure", folder)[0], "fail")
++        self.write_register_fixture(snap="subtest")
++        status, log = self.run_register("reg-subtest", folder)
++        self.assertEqual(status, "fail", log)
++        self.assertIn("UNEXPECTED: failure test_fixreg.Snap.test_snap (case=1)", log)
++        self.write_register_fixture(extra_skip=True)
++        self.assertEqual(self.run_register("reg-skip", folder)[0], "fail")
++        self.write_register_fixture()
++        status, log = self.run_register("reg-class-missing", folder, required_classes=["test_fixreg.Gone"])
++        self.assertEqual(status, "fail")
++        self.assertIn("required class ran no tests", log)
++        self.assertEqual(self.run_register("reg-not-listed", folder, known_external_errors=[])[0], "fail")
++        tree.mkdir(parents=True)  # the external tree exists: its absence can no longer excuse the error
++        self.assertEqual(self.run_register("reg-tree-present", folder)[0], "fail")
++        tree.rmdir()
++        status, log = self.run_register("reg-recovered", folder, known_failures={
++            "test_fixreg.Repo.test_known": "AssertionError: False is not true : known",
++            "test_fixreg.Snap.test_snap": "AssertionError: old"})
++        self.assertEqual(status, "pass", log)
++        self.assertIn("NOTE: known failure now passes: test_fixreg.Snap.test_snap", log)
++
++    def test_node_environment_local_external_and_skip(self):
++        dependencies = {"markdown-it": "1", "katex": "1"}
++        here, external, hook = self.base / "here", self.base / "external/node_modules", self.base / "hook.mjs"
++        def make(folder):
++            for name in dependencies:
++                (folder / name).mkdir(parents=True, exist_ok=True)
++                (folder / name / "package.json").write_text("{}")
++        base = {"PATH": "/fixture"}
++        decide = lambda value, hook=hook: checks.node_test_environment(base, dependencies, here, value, hook)
++        self.assertEqual(decide(None), (None, checks.NODE_SKIP))
++        self.assertTrue(checks.NODE_SKIP.startswith("SKIP: node tests (set OBELISK_NODE_MODULES="))
++        env, reason = decide(str(external))
++        self.assertIsNone(env)
++        self.assertIn("missing", reason)
++        make(external)
++        self.assertIn("resolve hook missing", decide(str(external))[1])
++        hook.write_text("")
++        self.assertIn("not an absolute path", decide("external/node_modules")[1])
++        env, source = decide(str(external))
++        self.assertEqual(env, dict(base, OBELISK_NODE_MODULES=str(external), NODE_OPTIONS="--import " + hook.as_uri()))
++        self.assertEqual(source, f"OBELISK_NODE_MODULES={external}")
++        make(here / "node_modules")  # local dependencies keep the old behaviour: environment unchanged
++        self.assertEqual(decide(str(external)), (base, "local node_modules"))
++        self.assertTrue(checks.NODE_MODULES_HOOK.is_file(), checks.NODE_MODULES_HOOK)
++
++    def test_skip_is_unavailable_and_listed_in_summary(self):
++        self.assertEqual(self.run_code("ok", "pass")["status"], "pass")
++        row = self.runner.skip("fixture", "node", checks.NODE_SKIP)
++        self.assertEqual((row["status"], row["exit_code"]), ("unavailable", None))
++        self.assertEqual(self.runner.summary(), 2)
++        summary = json.loads((self.base / "summary.json").read_text())
++        self.assertEqual(summary["skipped"], ["fixture/node"])
++        self.assertIn("SKIPPED (not run, not a pass): fixture/node", self.output.getvalue())
++        self.assertIn(checks.NODE_SKIP, self.output.getvalue())
++
++    def test_run_with_environment_records_additions(self):
++        row = self.runner.run("fixture", "env", [sys.executable, "-I", "-B", "-c",
++                              "import os; print(os.environ['NODE_OPTIONS'])"],
++                              env=dict(self.environment, NODE_OPTIONS="--import fixture"))
++        log = (self.base / row["log"]).read_text()
++        self.assertEqual(row["status"], "pass", log)
++        self.assertIn('environment additions: {"NODE_OPTIONS": "--import fixture"}', log)
++
+     def test_timeout_must_be_finite_and_positive(self):
+         for value in ("0", "-1", "nan", "inf"):
+             with self.subTest(value=value), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:

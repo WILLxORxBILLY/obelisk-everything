@@ -1,0 +1,27 @@
+# tracker #83: clean clone + patch, test_research.mjs
+Wed Oct 28 04:29:31 UTC 2026
+✔ proof-status successor is accepted without permitting adoption or reversion (41.621792ms)
+✔ CLI checks the real reading set and reports its counts (608.444459ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (621.813792ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (8.542166ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (10.571625ms)
+✔ scope paths stay inside this repository (tracker #41) (0.1425ms)
+✔ links check rendered targets, headings, escapes, and duplicates (3.621792ms)
+✔ listed repository targets are not additional checked documents (0.691375ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.60425ms)
+✔ external directories require listed children and validate README fragments (0.699083ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.567458ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (80.355708ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.182834ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.462917ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.2225ms)
+✔ render inline and display math; reject an invalid command (0.284458ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1467.754292
+exit 0

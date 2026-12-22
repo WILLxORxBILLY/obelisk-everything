@@ -1,0 +1,29 @@
+check77 (tracker #77) on /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-anchors/results77.json; interpretable True; status {"C arms": "complete: 72 cells in 17.9 s", "m1": "complete: 90 cells in 2.6 s", "main G": "complete: 360 cells in 85.9 s", "main I": "complete: 270 cells in 67.4 s"}
+P0 gates: held (2 of 2 checks pass)
+P1 precision of G readers: held (1080 of 1080 checks pass)
+P2 the centre does not matter (G): held (1920 of 1920 checks pass)
+P3 under 3% cells (G): held (72 of 72 checks pass) measured under-3% cells: [(0.01, 'narrow', 5, 10), (0.01, 'wide', 2, 3), (0.01, 'wide', 2, 5), (0.01, 'wide', 2, 10), (0.01, 'wide', 3, 3), (0.01, 'wide', 3, 5), (0.01, 'wide', 3, 10), (0.01, 'wide', 5, 3), (0.01, 'wide', 5, 5), (0.01, 'wide', 5, 10)]
+P4 step readers: MISSED (689 of 695 checks pass) I under-3% cells: []; narrow >= wide in 87/90
+   - I0.1 S4 wide m5: P95 k10 0.0410 < 0.8 x k3 0.0532
+   - I0.1 S3 narrow m5: P95 k10 0.1392 < 0.8 x k3 0.2273
+   - I0.1 S1 wideoff m5: P95 k10 0.0713 < 0.8 x k3 0.1110
+   - I0.1 S2 wideoff m5: P95 k10 0.0759 < 0.8 x k3 0.1160
+   - I0.1 S3 wideoff m5: P95 k10 0.0703 < 0.8 x k3 0.1048
+   - I0.1 S4 wideoff m5: P95 k10 0.0743 < 0.8 x k3 0.1048
+P5 the 1787 anchor alone: held (270 of 270 checks pass)
+P6 curved squeeze: MISSED (63 of 72 checks pass)
+   - C1 G0.01 m2 k3: out3 0.435 vs zero-noise 0.523
+   - C1 G0.01 m2 k5: out3 0.430 vs zero-noise 0.523
+   - C1 G0.01 m2 k10: out3 0.435 vs zero-noise 0.523
+   - C1 G0.01 m3 k3: out3 0.436 vs zero-noise 0.523
+   - C1 G0.01 m3 k5: out3 0.434 vs zero-noise 0.523
+   - C1 G0.01 m3 k10: out3 0.432 vs zero-noise 0.523
+   - C1 G0.01 m5 k3: out3 0.345 vs zero-noise 0.096
+   - C1 G0.01 m5 k5: out3 0.320 vs zero-noise 0.096
+   - C1 G0.01 m5 k10: out3 0.293 vs zero-noise 0.096
+P7 bias shared with the anchors: held (162 of 162 checks pass)
+P8 what the anchors show: held (504 of 504 checks pass)
+P9 leftover shift (G, S1): held (264 of 264 checks pass)
+P10 runtime: MISSED (1 of 2 checks pass)
+   - wall 174 s outside 3-12 min
+SUMMARY P0 gates held; P1 precision of G readers held; P2 the centre does not matter (G) held; P3 under 3% cells (G) held; P4 step readers MISSED; P5 the 1787 anchor alone held; P6 curved squeeze MISSED; P7 bias shared with the anchors held; P8 what the anchors show held; P9 leftover shift (G, S1) held; P10 runtime MISSED

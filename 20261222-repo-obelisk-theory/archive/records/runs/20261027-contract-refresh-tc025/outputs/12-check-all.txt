@@ -1,0 +1,38 @@
+# tracker #83: after, check_all.py (system python3 runs the checker; --python is the shared venv; NODE_OPTIONS unset, OBELISK_NODE_MODULES set)
+Wed Oct 28 04:28:17 UTC 2026
+0a7d9fec3e41764685a2ed8d1cfe3d4d9ec2a4d6
+core-python/runtime: UNAVAILABLE exit=2 — see log
+core-python/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+worlds/dependencies: PASS exit=0 — completed
+worlds/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/statements: FAIL exit=1 — statement check differs from the pinned snapshot (see log)
+register/citations: PASS exit=0 — completed
+register: theory/CLAIMS.jsonl sha256 102a579c1829ef4852227b57ff12a21855b7bf90f66216e486b72bd6c9e340e9 (pinned 102a579c1829ef4852227b57ff12a21855b7bf90f66216e486b72bd6c9e340e9)
+register/check: FAIL exit=1 — stale, and the statement snapshot or the citation check did not pass
+register-tests/unittest: FAIL exit=1 — see log
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs: node tests use OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+docs/render-guards: PASS exit=0 — completed
+docs/render: PASS exit=0 — completed
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: UNAVAILABLE exit=2
+worlds: UNAVAILABLE exit=2
+viewer: UNAVAILABLE exit=2
+proofs-structure: PASS exit=0
+register: FAIL exit=1
+register-tests: FAIL exit=1
+docs: PASS exit=0
+context-offline: UNAVAILABLE exit=2
+Overall exit=1; evidence: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-2-a53011/records/runs/20261027-contract-refresh-tc025/outputs/12-check-all-run
+exit 1
+Wed Oct 28 04:28:44 UTC 2026

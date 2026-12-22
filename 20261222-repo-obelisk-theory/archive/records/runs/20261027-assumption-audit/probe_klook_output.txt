@@ -1,0 +1,14 @@
+probe B: 19 informative grid starts [0, 1, 2, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 22, 23, 24], 8 groups per start and truth
+ sigma    k decisions | sum-first  mean-first
+  0.01    1      456 |     14.9%     14.9%
+  0.01   16      456 |      6.8%      5.7%
+  0.01  100      456 |      5.7%      0.9%
+  0.03    1      456 |     30.9%     30.9%
+  0.03   16      456 |     14.7%     12.5%
+  0.03  100      456 |     14.5%      7.0%
+  0.10    1      456 |     50.7%     50.7%
+  0.10   16      456 |     36.4%     30.9%
+  0.10  100      456 |     34.6%     13.8%
+
+#29 reported (sum-first, 800 draws per start, its keys): 0.01: k1 15.4%, k16 6.0%, k100 4.6%; 0.03: k1 31.6%, k16 15.1%, k100 14.5%; 0.1: k1 51.7%, k16 34.4%, k100 33.1%
+/usr/bin/python3 probe_klook.py   196.25s user 76.78s system 269% cpu 1:41.48 total

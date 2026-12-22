@@ -1,0 +1,46 @@
+diff --git a/.github/scripts/check_research.mjs b/.github/scripts/check_research.mjs
+index ebdc3b2..7533514 100644
+--- a/.github/scripts/check_research.mjs
++++ b/.github/scripts/check_research.mjs
+@@ -136,6 +136,22 @@ export function checkCoverage(documents) {
+   // The newest successor (tracker #37, after 21b654b) takes precedence; it may also name a
+   // section's current heading where the carrier text renamed it.
+   const refresh = currentContract.tc020CarrierRefresh;
++  // A heading map may only rename: each target is an existing heading, and no two frozen
++  // sections resolve to the same current section (tracker #37 review finding 2).
++  const frozenHeadings = Object.keys(contract.theorySections);
++  for (const [heading, target] of Object.entries(refresh?.headings ?? {})) {
++    if (!Object.hasOwn(contract.theorySections, heading))
++      errors.push(`Contract refresh: heading not in the frozen contract: ${heading}`);
++    if (typeof target !== 'string' || !sections.has(target))
++      errors.push(`Contract refresh: heading target missing: ${heading} -> ${target}`);
++    // A renamed section's old heading must be gone, so a frozen section cannot be mapped onto
++    // another existing (unpinned) section while its own text stays (tracker #37 recheck finding A).
++    if (target !== heading && sections.has(heading))
++      errors.push(`Contract refresh: renamed heading still present: ${heading}`);
++  }
++  const targets = frozenHeadings.map((heading) => refresh?.headings?.[heading] ?? heading);
++  for (const target of new Set(targets.filter((target, i) => targets.indexOf(target) !== i)))
++    errors.push(`Contract refresh: heading target used twice: ${target}`);
+   for (const [heading, digest] of Object.entries(contract.theorySections)) {
+     const selectedDigest = refresh?.sections?.[heading]
+       || currentContract.proofStatusCorrection?.sections?.[heading]
+@@ -152,6 +168,18 @@ export function checkCoverage(documents) {
+   } catch (error) { errors.push(`Theory math: ${error.message}`); }
+   const headings = [...companion.matchAll(/^#{2,3} (.+)$/gm)].map((match) => match[1]);
+   if (!equal(headings, contract.companionHeadings)) errors.push('Companion heading coverage changed');
++  // A replacement phrase must be non-empty and occur exactly once (tracker #37 review finding 2).
++  for (const [frozenConcept, replacement] of Object.entries(refresh?.requiredConcepts?.replacements ?? {})) {
++    if (!contract.requiredConcepts.includes(frozenConcept))
++      errors.push(`Contract refresh: replacement for a phrase not in the frozen contract: ${frozenConcept}`);
++    if (typeof replacement !== 'string' || replacement.length === 0)
++      errors.push(`Contract refresh: empty replacement for: ${frozenConcept}`);
++    else {
++      const count = companion.split(replacement).length - 1;
++      if (count !== 1)
++        errors.push(`Contract refresh: replacement must occur exactly once (found ${count}): ${replacement}`);
++    }
++  }
+   for (const frozenConcept of contract.requiredConcepts) {
+     const concept = refresh?.requiredConcepts?.replacements?.[frozenConcept] ?? frozenConcept;
+     if (!companion.includes(concept)) errors.push(`Missing scoped content: ${concept}`);

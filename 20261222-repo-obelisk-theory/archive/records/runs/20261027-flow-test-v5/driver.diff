@@ -1,0 +1,33 @@
+--- ../20261025-flow-test-rerun/run_protocol.py	2026-10-26 14:44:16
++++ run_protocol.py	2026-10-27 11:23:39
+@@ -1,7 +1,12 @@
+ # SPDX-License-Identifier: MIT
+-"""Driver for the frozen protocol records/runs/20261024-flow-protocol/PROTOCOL.md (v4, tracker #24).
++"""Driver for the frozen protocol records/runs/20261024-flow-protocol/PROTOCOL.md (v5, tracker #24).
+ 
+-Run record: records/runs/20261025-flow-test-rerun/ (tracker #28, stage 2). A copy of the v3 driver
++v5 run record: records/runs/20261027-flow-test-v5/ (tracker #45). A copy of the v4 rerun's driver
++(records/runs/20261025-flow-test-rerun/run_protocol.py) with only what PROTOCOL §13 requires: the v5
++pins (flow.py e95d53385ea6, polar.py d218bc27c520, worlds/flow_world.py f2e499c779e5) and this
++version label. v5 is PREPARED, NOT IN FORCE; v4 governs until Will's word (§13).
++
++v4 run record: records/runs/20261025-flow-test-rerun/ (tracker #28, stage 2). A copy of the v3 driver
+ (records/runs/20261024-flow-test/run_protocol.py, tracker #26) with the changes PROTOCOL §12.2 lists:
+ the v4 pins; the §12.1 carry check (C0, C11-tent, C11-sector recomputed first and compared with
+ v3's JSON); FlowRun.bound_exhausted read for every run (worlds through a wrapper around
+@@ -61,12 +66,12 @@
+ SRC = os.path.join(ROOT, "package", "src")
+ PKG = os.path.join(SRC, "obelisk")
+ 
+-# ---- §2.6 frozen software and interpreter --------------------------------------------
++# ---- §2.6 frozen software and interpreter (v5 pins, §13.1) ------------------------
+ 
+ PINS = {
+-    "regions.py": "6fff659ebe70", "flow.py": "694ee7f4f492", "polar.py": "18dc8c661cb8",
++    "regions.py": "6fff659ebe70", "flow.py": "e95d53385ea6", "polar.py": "d218bc27c520",
+     "window.py": "7b034de22895", "normalize.py": "df955819509d", "cells.py": "d38ca69ad3b9",
+-    "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "cb0d33e1a421",
++    "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "f2e499c779e5",
+     "worlds/reading.py": "47b0e0d817c6",
+ }
+ INTERPRETER = "/usr/bin/python3"
