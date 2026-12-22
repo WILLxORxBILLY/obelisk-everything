@@ -1,0 +1,19 @@
+model Local { case [c0,c1,c2,c3,c4,c5,c6,c7,c8] }
+read knownA = [0,0,0,1,1,1,1,1,1]
+read knownB = [0,1,1,0,1,1,0,1,1]
+read canA = [0,0,0,1,1,0,1,0,1]
+read canB = [0,1,1,0,1,0,0,0,1]
+read freshA = [0,0,0,1,0,0,1,0,0]
+read freshB = [0,1,1,0,0,0,0,0,0]
+read unequal = other(knownA,knownB)
+read onlyA = change(knownA,unequal)
+read onlyB = change(knownB,unequal)
+read unit = [1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(onlyA,freshA),0)
+prove force(unit,1,other(onlyB,freshB),0)
+prove force(unit,1,other(other(canA,canB),unequal),0)
+prove force(unequal,1,other(canA,knownA),0)
+prove covers([knownA,knownB],[freshA,freshB])
+refute covers(knownA,freshA)
+refute covers(knownB,freshA)
+refute covers([knownA,knownB],canA)

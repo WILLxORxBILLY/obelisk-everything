@@ -1,0 +1,23 @@
+<section id="encounter">
+<div class="eyebrow">Interactive / 6,075 checked inputs</div>
+<h2>What does the next agent retain?</h2>
+<p>Choose the receiver’s possible tables and two offers. The selector ranks the available offers using only the key and price. This private test view also shows each hidden reply. Every result below comes from the matching Rust and Lean traces.</p>
+<div class="actions presets">
+<button id="sym">Anonymous tie</button><button id="priority">Public priority</button><button id="contradiction">Contradiction</button><button id="known">Repeated answer</button><button id="cost">Information vs. price</button>
+</div>
+<div class="filters">
+<label>First offer<select id="offerA"></select></label><label>Second offer<select id="offerB"></select></label>
+<label>Choice rule<select id="policy"><option>Abstain on ties</option><option>First wins ties</option><option>Second wins ties</option><option>Request first</option><option>Request second</option></select></label>
+</div>
+<p class="field">Possible tables before the encounter · Select at least one</p>
+<div id="prior" class="worlds"></div>
+<div class="meeting" aria-live="polite">
+<div id="scores"></div><h3 id="decision"></h3><div id="explain"></div>
+<div class="field">Possible tables after the encounter</div>
+<div id="post" class="worlds"></div>
+<div class="readout"><code id="wire"></code><span id="which"></span></div>
+</div>
+<div class="actions"><button id="again">Use this result as the next input →</button><button id="startOver">Reset</button></div>
+<p class="by">The four tables show answers at keys 0 and 1, in that order. Each step is a separate lookup in the checked domain. The controls run locally and never commit a live interaction. <a href="Encounter.rs">Rust</a> · <a href="Encounter.lean">Lean</a> · <a href="conformance.json">Receipt</a></p>
+</section>
+

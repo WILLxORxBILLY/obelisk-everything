@@ -1,0 +1,16 @@
+<section id="explore">
+<div class="eyebrow">Interactive / source to program</div>
+<h2>Inspect the translation register</h2>
+<p>Each row starts with a captured passage. Select a row to inspect its interpretation, program and receipt. The formal run comparison uses exact source bytes. A missing match here leaves open what other evidence may exist.</p>
+<div class="flow" aria-label="Snapshot relationship counts">
+<div><strong>394</strong>source spans</div><i>→</i><div><strong>407</strong>entries</div><i>→</i><div><strong>224</strong>programs</div><i>→</i><div><strong>0</strong>formal run matches</div>
+</div>
+<div class="filters">
+<label>Find a claim or file<input id="term" type="search" placeholder="e.g. permission, change, force"></label>
+<label>Topic<select id="lane"><option value="">All topics</option></select></label>
+<label>Evidence<select id="state"><option value="">All entries</option><option value="scoped">Scoped test</option><option value="partial">Partial test</option><option value="none">No program</option><option value="hermes">Hermes · 9 entries, 6 files</option></select></label>
+</div>
+<div class="actions"><span id="found" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button><button id="reset">Reset</button></div>
+<div class="eviewer"><div id="rows"></div><div id="detail" aria-live="polite"></div></div>
+<p class="by">This view preserves the registry’s status vocabulary. “Scoped test” combines checked or verified entries with programs. Refuting a claim can be a passing test.</p>
+</section>

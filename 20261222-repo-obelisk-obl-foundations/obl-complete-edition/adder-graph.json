@@ -1,0 +1,732 @@
+{
+  "objects": [
+    {
+      "id": "source",
+      "kind": "program",
+      "path": "Adder.obl",
+      "digest": "aa6faf7ddab8a08cdf731b7a73b13ad99c5889838445930f735794a7165078d1"
+    },
+    {
+      "id": "contract",
+      "kind": "formulation",
+      "inputs": [
+        "a",
+        "b",
+        "c"
+      ],
+      "outputs": [
+        "sum",
+        "carry"
+      ],
+      "cost": "number of distinct product nodes reachable from selected outputs",
+      "E": "equal bits on all eight rows"
+    },
+    {
+      "id": "record",
+      "kind": "native",
+      "digest": "d58f391380020c9611f0d6728dbe31c7427f5d788079282d4cd7c8dd79d03511"
+    },
+    {
+      "id": "theory",
+      "kind": "formalization",
+      "path": "Adder.lean",
+      "digest": "1df98444241bcdf98c80ab28c825e20f688230cec5324ddc0bc4d86d9b425f31"
+    },
+    {
+      "id": "check",
+      "kind": "LeanCheck",
+      "log": "5d6ac61343d9f4821f570b37d4f2eda9b8d34c4483273d1aba53e9ecc2fabbc2"
+    },
+    {
+      "id": "a",
+      "kind": "input",
+      "line": 4
+    },
+    {
+      "id": "b",
+      "kind": "input",
+      "line": 5
+    },
+    {
+      "id": "c",
+      "kind": "input",
+      "line": 6
+    },
+    {
+      "id": "u",
+      "kind": "other",
+      "line": 7
+    },
+    {
+      "id": "sum",
+      "kind": "other",
+      "line": 8
+    },
+    {
+      "id": "direct.left",
+      "kind": "change",
+      "line": 9
+    },
+    {
+      "id": "direct.right",
+      "kind": "change",
+      "line": 9
+    },
+    {
+      "id": "direct",
+      "kind": "other",
+      "line": 9
+    },
+    {
+      "id": "v",
+      "kind": "other",
+      "line": 10
+    },
+    {
+      "id": "carry.right",
+      "kind": "change",
+      "line": 11
+    },
+    {
+      "id": "carry",
+      "kind": "other",
+      "line": 11
+    },
+    {
+      "id": "unit",
+      "kind": "test column",
+      "line": 12
+    },
+    {
+      "id": "expectCarry",
+      "kind": "test column",
+      "line": 13
+    },
+    {
+      "id": "expectSum",
+      "kind": "test column",
+      "line": 14
+    },
+    {
+      "id": "j0",
+      "kind": "test",
+      "source": "prove force(unit,1,other(sum,expectSum),0)",
+      "line": 15,
+      "result": {
+        "evidence": {
+          "least_witness": 0,
+          "status": "forced",
+          "value": false
+        },
+        "goal": "force(fibre=1, domain=8)",
+        "head": "force",
+        "index": 0,
+        "mode": "prove",
+        "satisfied": true,
+        "verdict": "proved"
+      }
+    },
+    {
+      "id": "j1",
+      "kind": "test",
+      "source": "prove force(unit,1,other(direct,expectCarry),0)",
+      "line": 16,
+      "result": {
+        "evidence": {
+          "least_witness": 0,
+          "status": "forced",
+          "value": false
+        },
+        "goal": "force(fibre=1, domain=8)",
+        "head": "force",
+        "index": 1,
+        "mode": "prove",
+        "satisfied": true,
+        "verdict": "proved"
+      }
+    },
+    {
+      "id": "j2",
+      "kind": "test",
+      "source": "prove force(unit,1,other(carry,expectCarry),0)",
+      "line": 17,
+      "result": {
+        "evidence": {
+          "least_witness": 0,
+          "status": "forced",
+          "value": false
+        },
+        "goal": "force(fibre=1, domain=8)",
+        "head": "force",
+        "index": 2,
+        "mode": "prove",
+        "satisfied": true,
+        "verdict": "proved"
+      }
+    },
+    {
+      "id": "j3",
+      "kind": "test",
+      "source": "refute covers(sum,carry)",
+      "line": 18,
+      "result": {
+        "evidence": {
+          "answers": [
+            0,
+            1
+          ],
+          "collision": [
+            0,
+            3
+          ],
+          "shared_record": 0,
+          "status": "collision",
+          "supplement_labels": 2
+        },
+        "goal": "covers(domain=8)",
+        "head": "covers",
+        "index": 3,
+        "mode": "refute",
+        "satisfied": true,
+        "verdict": "refuted"
+      }
+    },
+    {
+      "id": "j4",
+      "kind": "test",
+      "source": "prove covers([sum,carry],direct)",
+      "line": 19,
+      "result": {
+        "evidence": {
+          "attained_classes": 4,
+          "decoder": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "status": "determined"
+        },
+        "goal": "covers(domain=8)",
+        "head": "covers",
+        "index": 4,
+        "mode": "prove",
+        "satisfied": true,
+        "verdict": "proved"
+      }
+    },
+    {
+      "id": "j5",
+      "kind": "test",
+      "source": "refute covers([sum,carry],a)",
+      "line": 20,
+      "result": {
+        "evidence": {
+          "answers": [
+            0,
+            1
+          ],
+          "collision": [
+            1,
+            4
+          ],
+          "shared_record": 1,
+          "status": "collision",
+          "supplement_labels": 2
+        },
+        "goal": "covers(domain=8)",
+        "head": "covers",
+        "index": 5,
+        "mode": "refute",
+        "satisfied": true,
+        "verdict": "refuted"
+      }
+    },
+    {
+      "id": "j6",
+      "kind": "test",
+      "source": "refute build([a,b,c],[sum,carry],0)",
+      "line": 21,
+      "result": {
+        "evidence": {
+          "cancellation_subset": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reason": "cancellation_obstruction"
+        },
+        "goal": "build(|V|=3, |T|=2, budget=0)",
+        "head": "build",
+        "index": 6,
+        "mode": "refute",
+        "satisfied": true,
+        "verdict": "refuted"
+      }
+    },
+    {
+      "id": "j7",
+      "kind": "test",
+      "source": "prove build([a,b,c],[sum,carry],1)",
+      "line": 22,
+      "result": {
+        "evidence": {
+          "budget": 1,
+          "gates_used": 1,
+          "status": "synthesized"
+        },
+        "goal": "build(|V|=3, |T|=2, budget=1)",
+        "head": "build",
+        "index": 7,
+        "mode": "prove",
+        "satisfied": true,
+        "verdict": "proved"
+      }
+    },
+    {
+      "id": "rewrite",
+      "kind": "proposal",
+      "ratified": false
+    },
+    {
+      "id": "later",
+      "kind": "new obligation",
+      "status": "blocked from output pair alone"
+    }
+  ],
+  "slots": [
+    {
+      "application": "contract",
+      "position": 0,
+      "role": "origin",
+      "target": "source"
+    },
+    {
+      "application": "record",
+      "position": 0,
+      "role": "source",
+      "target": "source"
+    },
+    {
+      "application": "check",
+      "position": 0,
+      "role": "subject",
+      "target": "theory"
+    },
+    {
+      "application": "a",
+      "position": 0,
+      "role": "declared by",
+      "target": "source"
+    },
+    {
+      "application": "b",
+      "position": 0,
+      "role": "declared by",
+      "target": "source"
+    },
+    {
+      "application": "c",
+      "position": 0,
+      "role": "declared by",
+      "target": "source"
+    },
+    {
+      "application": "u",
+      "position": 0,
+      "role": "left",
+      "target": "a"
+    },
+    {
+      "application": "u",
+      "position": 1,
+      "role": "right",
+      "target": "b"
+    },
+    {
+      "application": "sum",
+      "position": 0,
+      "role": "left",
+      "target": "u"
+    },
+    {
+      "application": "sum",
+      "position": 1,
+      "role": "right",
+      "target": "c"
+    },
+    {
+      "application": "direct.left",
+      "position": 0,
+      "role": "left",
+      "target": "a"
+    },
+    {
+      "application": "direct.left",
+      "position": 1,
+      "role": "right",
+      "target": "b"
+    },
+    {
+      "application": "direct.right",
+      "position": 0,
+      "role": "left",
+      "target": "u"
+    },
+    {
+      "application": "direct.right",
+      "position": 1,
+      "role": "right",
+      "target": "c"
+    },
+    {
+      "application": "direct",
+      "position": 0,
+      "role": "left",
+      "target": "direct.left"
+    },
+    {
+      "application": "direct",
+      "position": 1,
+      "role": "right",
+      "target": "direct.right"
+    },
+    {
+      "application": "v",
+      "position": 0,
+      "role": "left",
+      "target": "a"
+    },
+    {
+      "application": "v",
+      "position": 1,
+      "role": "right",
+      "target": "c"
+    },
+    {
+      "application": "carry.right",
+      "position": 0,
+      "role": "left",
+      "target": "u"
+    },
+    {
+      "application": "carry.right",
+      "position": 1,
+      "role": "right",
+      "target": "v"
+    },
+    {
+      "application": "carry",
+      "position": 0,
+      "role": "left",
+      "target": "a"
+    },
+    {
+      "application": "carry",
+      "position": 1,
+      "role": "right",
+      "target": "carry.right"
+    },
+    {
+      "application": "unit",
+      "position": 0,
+      "role": "declared by",
+      "target": "source"
+    },
+    {
+      "application": "expectCarry",
+      "position": 0,
+      "role": "declared by",
+      "target": "source"
+    },
+    {
+      "application": "expectSum",
+      "position": 0,
+      "role": "declared by",
+      "target": "source"
+    },
+    {
+      "application": "j0",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j0",
+      "position": 1,
+      "role": "reference",
+      "target": "unit"
+    },
+    {
+      "application": "j0",
+      "position": 2,
+      "role": "reference",
+      "target": "sum"
+    },
+    {
+      "application": "j0",
+      "position": 3,
+      "role": "reference",
+      "target": "expectSum"
+    },
+    {
+      "application": "j1",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j1",
+      "position": 1,
+      "role": "reference",
+      "target": "unit"
+    },
+    {
+      "application": "j1",
+      "position": 2,
+      "role": "reference",
+      "target": "direct"
+    },
+    {
+      "application": "j1",
+      "position": 3,
+      "role": "reference",
+      "target": "expectCarry"
+    },
+    {
+      "application": "j2",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j2",
+      "position": 1,
+      "role": "reference",
+      "target": "unit"
+    },
+    {
+      "application": "j2",
+      "position": 2,
+      "role": "reference",
+      "target": "carry"
+    },
+    {
+      "application": "j2",
+      "position": 3,
+      "role": "reference",
+      "target": "expectCarry"
+    },
+    {
+      "application": "j3",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j3",
+      "position": 1,
+      "role": "reference",
+      "target": "sum"
+    },
+    {
+      "application": "j3",
+      "position": 2,
+      "role": "reference",
+      "target": "carry"
+    },
+    {
+      "application": "j4",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j4",
+      "position": 1,
+      "role": "reference",
+      "target": "sum"
+    },
+    {
+      "application": "j4",
+      "position": 2,
+      "role": "reference",
+      "target": "carry"
+    },
+    {
+      "application": "j4",
+      "position": 3,
+      "role": "reference",
+      "target": "direct"
+    },
+    {
+      "application": "j5",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j5",
+      "position": 1,
+      "role": "reference",
+      "target": "sum"
+    },
+    {
+      "application": "j5",
+      "position": 2,
+      "role": "reference",
+      "target": "carry"
+    },
+    {
+      "application": "j5",
+      "position": 3,
+      "role": "reference",
+      "target": "a"
+    },
+    {
+      "application": "j6",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j6",
+      "position": 1,
+      "role": "reference",
+      "target": "a"
+    },
+    {
+      "application": "j6",
+      "position": 2,
+      "role": "reference",
+      "target": "b"
+    },
+    {
+      "application": "j6",
+      "position": 3,
+      "role": "reference",
+      "target": "c"
+    },
+    {
+      "application": "j6",
+      "position": 4,
+      "role": "reference",
+      "target": "sum"
+    },
+    {
+      "application": "j6",
+      "position": 5,
+      "role": "reference",
+      "target": "carry"
+    },
+    {
+      "application": "j7",
+      "position": 0,
+      "role": "receipt",
+      "target": "record"
+    },
+    {
+      "application": "j7",
+      "position": 1,
+      "role": "reference",
+      "target": "a"
+    },
+    {
+      "application": "j7",
+      "position": 2,
+      "role": "reference",
+      "target": "b"
+    },
+    {
+      "application": "j7",
+      "position": 3,
+      "role": "reference",
+      "target": "c"
+    },
+    {
+      "application": "j7",
+      "position": 4,
+      "role": "reference",
+      "target": "sum"
+    },
+    {
+      "application": "j7",
+      "position": 5,
+      "role": "reference",
+      "target": "carry"
+    },
+    {
+      "application": "rewrite",
+      "position": 0,
+      "role": "scope",
+      "target": "contract"
+    },
+    {
+      "application": "rewrite",
+      "position": 1,
+      "role": "original",
+      "target": "direct"
+    },
+    {
+      "application": "rewrite",
+      "position": 2,
+      "role": "optimized",
+      "target": "carry"
+    },
+    {
+      "application": "rewrite",
+      "position": 3,
+      "role": "sum",
+      "target": "sum"
+    },
+    {
+      "application": "rewrite",
+      "position": 4,
+      "role": "formal support",
+      "target": "check"
+    },
+    {
+      "application": "rewrite",
+      "position": 5,
+      "role": "budget zero",
+      "target": "j6"
+    },
+    {
+      "application": "rewrite",
+      "position": 6,
+      "role": "budget one",
+      "target": "j7"
+    },
+    {
+      "application": "later",
+      "position": 0,
+      "role": "prior",
+      "target": "contract"
+    },
+    {
+      "application": "later",
+      "position": 1,
+      "role": "ask",
+      "target": "a"
+    },
+    {
+      "application": "later",
+      "position": 2,
+      "role": "obstruction",
+      "target": "j5"
+    }
+  ]
+}

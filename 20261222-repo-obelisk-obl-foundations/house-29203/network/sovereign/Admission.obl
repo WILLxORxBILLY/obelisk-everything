@@ -1,0 +1,19 @@
+# All combinations of authorization, shared port, a forced signal, and receiver agreement.
+model Admission {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15]
+}
+read allowed = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read shared = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read forced = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read accepts = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read send = change(change(allowed,shared),forced)
+read commit = change(send,accepts)
+prove covers([allowed,shared,forced,accepts],commit)
+refute covers([allowed,shared,forced],commit)
+refute covers([allowed,forced,accepts],commit)
+refute covers([shared,forced,accepts],commit)
+refute covers([allowed,shared,accepts],commit)
+prove force(commit,1,shared,1)
+prove force(commit,1,accepts,1)
+prove force(commit,1,forced,1)
+prove force(commit,1,allowed,1)

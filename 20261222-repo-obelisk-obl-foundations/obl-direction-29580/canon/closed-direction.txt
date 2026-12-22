@@ -1,0 +1,13 @@
+ 25  Shared ports to force projective structure  (OPEN.md:3928)
+     Shared-port incidence alone does not force the projective structure. Any bijection of directions induces a bijection of pairs that keeps which pairs share a port. Witness (`Forms.VonStaudt.incidence_not_enough`): exchanging `[2 : 1]` and `[3 : 1]` breaks the harmonic quadruple `(∞, 1; 0, 2)`; over the reals, `x ↦ x³` is a continuous witness. What holds instead: keeping harmonic quadruples forces it (`von_staudt`).
+
+ 58  A near-one-bit average bounding the worst direction  (OPEN.md:4089)
+     An average entropy gain close to one bit does not bound the worst-case recovery. Witness: `A = P(Q₊ − Q₋)P = diag(1, 0, …, 0)` on a code of rank `r` gains `1 − 1/r` bits (`0.9999` at `r = 10⁴`), yet its optimal recovery error stays `(1 − 1/√2)/2 ≈ 0.146`. What holds: exact one bit on a faithful state is exact (`P Q± P = ½ P`).
+
+ 66  The 2π from antilinear or order data  (OPEN.md:4150)
+     The antilinear half fixes nothing. `J = swap ∘ K` satisfies `J² = 1`, `Jψ_p = ψ_p` and `JΔJ = Δ⁻¹` for every Schmidt odds `p`, so `J` and the `iπ` normalisation exist at every temperature. Finster's time-direction functional vanishes at `f = 2n`, so at `n = 1` his Lagrangian supplies no orientation either. What is true: the period is fixed only by positivity of the null generator (half-plane holomorphy; Borchers, CMP 143 (1992) 315).
+
+ 67  An entropic arrow orienting time  (OPEN.md:4155)
+     Coarse entropy does not orient the generator. Take a permutation `T` and a start `P` that is flat on each block of the reading. Then for every integer `k`, positive or negative, `S_coarse(T^k P) ≥ S_fine(T^k P) = S_fine(P) = S_coarse(P)`. So the coarse arrow points away from the preparation time in both directions. Wolfram's and Friston's arrows also vanish for block-permuting readings and for flows with no circulation. What is true: an orientation is a sign datum, `±J₋` (`DualityOrientation`), fixed by positive energy (`NullEnergy.one_sign`).
+
+closed: 4 of 80 closed routes hold all of: direction

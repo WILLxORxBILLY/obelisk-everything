@@ -1,0 +1,22 @@
+.ex{max-width:1230px;margin:1.3rem auto;line-height:1.55;color:#263f3c;overflow-wrap:anywhere}
+.ex h2{font:normal clamp(24px,3vw,36px)/1.12 Georgia,serif;margin:.7em 0}
+.ex h3{font-size:19px;line-height:1.25;margin:.5em 0}
+.ex section,.ex article{padding:clamp(12px,2vw,22px);border:1px solid #cddad4;background:#fffefa;border-radius:9px;margin:12px 0;min-width:0}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.exread{grid-template-columns:minmax(220px,32%) minmax(0,1fr)}
+.exbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:.7em 0}
+.ex button,.ex input,.ex select{font-size:14px;padding:7px 11px;border:1px solid #b4c9c0;border-radius:6px;color:#193d38;background:#f6faf7;max-width:100%;white-space:normal}
+.ex button:hover,.ex button[aria-pressed=true],.ex button[data-op=split],.ex #exgo{background:#15594e;color:white}
+.ex small,.ex label{font-size:12px;color:#546d69}
+.ex summary{cursor:pointer;color:#145043;padding:8px 0;overflow-wrap:anywhere}
+.ex details{border-top:1px solid #d6e1dc;margin-top:10px}
+.ex pre{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,monospace}
+.ex svg{max-width:100%;max-height:310px;display:block;margin:auto}
+#exlist{max-height:62vh;overflow:auto;padding:4px}
+#exlist button{text-align:left;display:block;width:100%;border:none;border-bottom:1px solid #d7e2dc;border-radius:0;overflow-wrap:anywhere}
+#exlist button:hover small{color:inherit}
+#signview{background:#eaf2ed;padding:1em;margin:12px 0}
+@media(max-width:760px){.exgrid{display:block}#exlist{max-height:180px}.exbar>*{min-width:0;max-width:100%}}
+.seed #sgframe{width:100%;accent-color:#196653}.seed .sgword{font:15px/1.55 ui-monospace,monospace;word-break:break-all;letter-spacing:1px;margin:10px 0;padding:8px;background:#eff4ef}.seed mark{background:#ffd28a;color:#452804;outline:1px solid #a7691b}.seed svg{width:100%}
+.seed #sgdepth{width:100%;accent-color:#156352}
+#wgspace svg{height:154px}#wgcanvas{cursor:crosshair}.seed label{display:inline-block;margin:6px}

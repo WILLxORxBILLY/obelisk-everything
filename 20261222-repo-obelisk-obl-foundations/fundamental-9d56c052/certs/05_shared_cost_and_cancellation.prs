@@ -1,0 +1,194 @@
+// Obelisk Clockless QDI Dual-Rail Production Rule Set (.prs) — model SharedCostAndComplexity
+// Ontology: (0,0)=spacer (no state), (1,0)=true differential, (0,1)=false differential; (1,1)=forbidden
+
+// --- QDI DUAL-RAIL BLOCK j3 (outputs: ["j3_w7"]) ---
+j3_w0.f -> j3_w2.t+
+~j3_w0.f -> j3_w2.t-
+j3_w0.t -> j3_w2.f+
+~j3_w0.t -> j3_w2.f-
+j3_w1.f -> j3_w3.t+
+~j3_w1.f -> j3_w3.t-
+j3_w1.t -> j3_w3.f+
+~j3_w1.t -> j3_w3.f-
+j3_w2.t & j3_w3.t -> j3_w4.t+
+~j3_w2.t & ~j3_w3.t -> j3_w4.t-
+(j3_w2.f & j3_w3.t) | (j3_w2.f & j3_w3.f) | (j3_w2.t & j3_w3.f) -> j3_w4.f+
+~j3_w2.t & ~j3_w2.f & ~j3_w3.t & ~j3_w3.f -> j3_w4.f-
+(j3_w0.t & j3_w1.f) | (j3_w0.f & j3_w1.t) -> j3_w5.t+
+~j3_w0.t & ~j3_w0.f & ~j3_w1.t & ~j3_w1.f -> j3_w5.t-
+(j3_w0.t & j3_w1.t) | (j3_w0.f & j3_w1.f) -> j3_w5.f+
+~j3_w0.t & ~j3_w0.f & ~j3_w1.t & ~j3_w1.f -> j3_w5.f-
+(j3_w5.t & j3_w4.f) | (j3_w5.f & j3_w4.t) -> j3_w6.t+
+~j3_w5.t & ~j3_w5.f & ~j3_w4.t & ~j3_w4.f -> j3_w6.t-
+(j3_w5.t & j3_w4.t) | (j3_w5.f & j3_w4.f) -> j3_w6.f+
+~j3_w5.t & ~j3_w5.f & ~j3_w4.t & ~j3_w4.f -> j3_w6.f-
+j3_w6.f -> j3_w7.t+
+~j3_w6.f -> j3_w7.t-
+j3_w6.t -> j3_w7.f+
+~j3_w6.t -> j3_w7.f-
+
+// --- QDI DUAL-RAIL BLOCK j4 (outputs: ["j4_w8"]) ---
+j4_w0.f -> j4_w3.t+
+~j4_w0.f -> j4_w3.t-
+j4_w0.t -> j4_w3.f+
+~j4_w0.t -> j4_w3.f-
+j4_w1.f -> j4_w4.t+
+~j4_w1.f -> j4_w4.t-
+j4_w1.t -> j4_w4.f+
+~j4_w1.t -> j4_w4.f-
+j4_w3.t & j4_w4.t -> j4_w5.t+
+~j4_w3.t & ~j4_w4.t -> j4_w5.t-
+(j4_w3.f & j4_w4.t) | (j4_w3.f & j4_w4.f) | (j4_w3.t & j4_w4.f) -> j4_w5.f+
+~j4_w3.t & ~j4_w3.f & ~j4_w4.t & ~j4_w4.f -> j4_w5.f-
+(j4_w0.t & j4_w1.f) | (j4_w0.f & j4_w1.t) -> j4_w6.t+
+~j4_w0.t & ~j4_w0.f & ~j4_w1.t & ~j4_w1.f -> j4_w6.t-
+(j4_w0.t & j4_w1.t) | (j4_w0.f & j4_w1.f) -> j4_w6.f+
+~j4_w0.t & ~j4_w0.f & ~j4_w1.t & ~j4_w1.f -> j4_w6.f-
+(j4_w6.t & j4_w5.f) | (j4_w6.f & j4_w5.t) -> j4_w7.t+
+~j4_w6.t & ~j4_w6.f & ~j4_w5.t & ~j4_w5.f -> j4_w7.t-
+(j4_w6.t & j4_w5.t) | (j4_w6.f & j4_w5.f) -> j4_w7.f+
+~j4_w6.t & ~j4_w6.f & ~j4_w5.t & ~j4_w5.f -> j4_w7.f-
+j4_w7.f -> j4_w8.t+
+~j4_w7.f -> j4_w8.t-
+j4_w7.t -> j4_w8.f+
+~j4_w7.t -> j4_w8.f-
+
+// --- QDI DUAL-RAIL BLOCK j5 (outputs: ["j5_w8"]) ---
+j5_w0.f -> j5_w3.t+
+~j5_w0.f -> j5_w3.t-
+j5_w0.t -> j5_w3.f+
+~j5_w0.t -> j5_w3.f-
+j5_w2.f -> j5_w4.t+
+~j5_w2.f -> j5_w4.t-
+j5_w2.t -> j5_w4.f+
+~j5_w2.t -> j5_w4.f-
+j5_w3.t & j5_w4.t -> j5_w5.t+
+~j5_w3.t & ~j5_w4.t -> j5_w5.t-
+(j5_w3.f & j5_w4.t) | (j5_w3.f & j5_w4.f) | (j5_w3.t & j5_w4.f) -> j5_w5.f+
+~j5_w3.t & ~j5_w3.f & ~j5_w4.t & ~j5_w4.f -> j5_w5.f-
+(j5_w0.t & j5_w2.f) | (j5_w0.f & j5_w2.t) -> j5_w6.t+
+~j5_w0.t & ~j5_w0.f & ~j5_w2.t & ~j5_w2.f -> j5_w6.t-
+(j5_w0.t & j5_w2.t) | (j5_w0.f & j5_w2.f) -> j5_w6.f+
+~j5_w0.t & ~j5_w0.f & ~j5_w2.t & ~j5_w2.f -> j5_w6.f-
+(j5_w6.t & j5_w5.f) | (j5_w6.f & j5_w5.t) -> j5_w7.t+
+~j5_w6.t & ~j5_w6.f & ~j5_w5.t & ~j5_w5.f -> j5_w7.t-
+(j5_w6.t & j5_w5.t) | (j5_w6.f & j5_w5.f) -> j5_w7.f+
+~j5_w6.t & ~j5_w6.f & ~j5_w5.t & ~j5_w5.f -> j5_w7.f-
+j5_w7.f -> j5_w8.t+
+~j5_w7.f -> j5_w8.t-
+j5_w7.t -> j5_w8.f+
+~j5_w7.t -> j5_w8.f-
+
+// --- QDI DUAL-RAIL BLOCK j7 (outputs: ["j7_w11", "j7_w14"]) ---
+j7_w0.f -> j7_w3.t+
+~j7_w0.f -> j7_w3.t-
+j7_w0.t -> j7_w3.f+
+~j7_w0.t -> j7_w3.f-
+j7_w1.f -> j7_w4.t+
+~j7_w1.f -> j7_w4.t-
+j7_w1.t -> j7_w4.f+
+~j7_w1.t -> j7_w4.f-
+j7_w3.t & j7_w4.t -> j7_w5.t+
+~j7_w3.t & ~j7_w4.t -> j7_w5.t-
+(j7_w3.f & j7_w4.t) | (j7_w3.f & j7_w4.f) | (j7_w3.t & j7_w4.f) -> j7_w5.f+
+~j7_w3.t & ~j7_w3.f & ~j7_w4.t & ~j7_w4.f -> j7_w5.f-
+j7_w0.f -> j7_w6.t+
+~j7_w0.f -> j7_w6.t-
+j7_w0.t -> j7_w6.f+
+~j7_w0.t -> j7_w6.f-
+j7_w2.f -> j7_w7.t+
+~j7_w2.f -> j7_w7.t-
+j7_w2.t -> j7_w7.f+
+~j7_w2.t -> j7_w7.f-
+j7_w6.t & j7_w7.t -> j7_w8.t+
+~j7_w6.t & ~j7_w7.t -> j7_w8.t-
+(j7_w6.f & j7_w7.t) | (j7_w6.f & j7_w7.f) | (j7_w6.t & j7_w7.f) -> j7_w8.f+
+~j7_w6.t & ~j7_w6.f & ~j7_w7.t & ~j7_w7.f -> j7_w8.f-
+(j7_w0.t & j7_w1.f) | (j7_w0.f & j7_w1.t) -> j7_w9.t+
+~j7_w0.t & ~j7_w0.f & ~j7_w1.t & ~j7_w1.f -> j7_w9.t-
+(j7_w0.t & j7_w1.t) | (j7_w0.f & j7_w1.f) -> j7_w9.f+
+~j7_w0.t & ~j7_w0.f & ~j7_w1.t & ~j7_w1.f -> j7_w9.f-
+(j7_w9.t & j7_w5.f) | (j7_w9.f & j7_w5.t) -> j7_w10.t+
+~j7_w9.t & ~j7_w9.f & ~j7_w5.t & ~j7_w5.f -> j7_w10.t-
+(j7_w9.t & j7_w5.t) | (j7_w9.f & j7_w5.f) -> j7_w10.f+
+~j7_w9.t & ~j7_w9.f & ~j7_w5.t & ~j7_w5.f -> j7_w10.f-
+j7_w10.f -> j7_w11.t+
+~j7_w10.f -> j7_w11.t-
+j7_w10.t -> j7_w11.f+
+~j7_w10.t -> j7_w11.f-
+(j7_w0.t & j7_w2.f) | (j7_w0.f & j7_w2.t) -> j7_w12.t+
+~j7_w0.t & ~j7_w0.f & ~j7_w2.t & ~j7_w2.f -> j7_w12.t-
+(j7_w0.t & j7_w2.t) | (j7_w0.f & j7_w2.f) -> j7_w12.f+
+~j7_w0.t & ~j7_w0.f & ~j7_w2.t & ~j7_w2.f -> j7_w12.f-
+(j7_w12.t & j7_w8.f) | (j7_w12.f & j7_w8.t) -> j7_w13.t+
+~j7_w12.t & ~j7_w12.f & ~j7_w8.t & ~j7_w8.f -> j7_w13.t-
+(j7_w12.t & j7_w8.t) | (j7_w12.f & j7_w8.f) -> j7_w13.f+
+~j7_w12.t & ~j7_w12.f & ~j7_w8.t & ~j7_w8.f -> j7_w13.f-
+j7_w13.f -> j7_w14.t+
+~j7_w13.f -> j7_w14.t-
+j7_w13.t -> j7_w14.f+
+~j7_w13.t -> j7_w14.f-
+
+// --- QDI DUAL-RAIL BLOCK j8_panel (outputs: ["j8_panel_w3", "j8_panel_w4", "j8_panel_w5"]) ---
+j8_panel_w0.f -> j8_panel_w3.t+
+~j8_panel_w0.f -> j8_panel_w3.t-
+j8_panel_w0.t -> j8_panel_w3.f+
+~j8_panel_w0.t -> j8_panel_w3.f-
+j8_panel_w1.f -> j8_panel_w4.t+
+~j8_panel_w1.f -> j8_panel_w4.t-
+j8_panel_w1.t -> j8_panel_w4.f+
+~j8_panel_w1.t -> j8_panel_w4.f-
+j8_panel_w2.f -> j8_panel_w5.t+
+~j8_panel_w2.f -> j8_panel_w5.t-
+j8_panel_w2.t -> j8_panel_w5.f+
+~j8_panel_w2.t -> j8_panel_w5.f-
+
+// --- QDI DUAL-RAIL BLOCK j10_panel (outputs: ["j10_panel_w14"]) ---
+j10_panel_w0.f -> j10_panel_w3.t+
+~j10_panel_w0.f -> j10_panel_w3.t-
+j10_panel_w0.t -> j10_panel_w3.f+
+~j10_panel_w0.t -> j10_panel_w3.f-
+j10_panel_w1.f -> j10_panel_w4.t+
+~j10_panel_w1.f -> j10_panel_w4.t-
+j10_panel_w1.t -> j10_panel_w4.f+
+~j10_panel_w1.t -> j10_panel_w4.f-
+j10_panel_w3.t & j10_panel_w4.t -> j10_panel_w5.t+
+~j10_panel_w3.t & ~j10_panel_w4.t -> j10_panel_w5.t-
+(j10_panel_w3.f & j10_panel_w4.t) | (j10_panel_w3.f & j10_panel_w4.f) | (j10_panel_w3.t & j10_panel_w4.f) -> j10_panel_w5.f+
+~j10_panel_w3.t & ~j10_panel_w3.f & ~j10_panel_w4.t & ~j10_panel_w4.f -> j10_panel_w5.f-
+(j10_panel_w0.t & j10_panel_w1.f) | (j10_panel_w0.f & j10_panel_w1.t) -> j10_panel_w6.t+
+~j10_panel_w0.t & ~j10_panel_w0.f & ~j10_panel_w1.t & ~j10_panel_w1.f -> j10_panel_w6.t-
+(j10_panel_w0.t & j10_panel_w1.t) | (j10_panel_w0.f & j10_panel_w1.f) -> j10_panel_w6.f+
+~j10_panel_w0.t & ~j10_panel_w0.f & ~j10_panel_w1.t & ~j10_panel_w1.f -> j10_panel_w6.f-
+(j10_panel_w6.t & j10_panel_w5.f) | (j10_panel_w6.f & j10_panel_w5.t) -> j10_panel_w7.t+
+~j10_panel_w6.t & ~j10_panel_w6.f & ~j10_panel_w5.t & ~j10_panel_w5.f -> j10_panel_w7.t-
+(j10_panel_w6.t & j10_panel_w5.t) | (j10_panel_w6.f & j10_panel_w5.f) -> j10_panel_w7.f+
+~j10_panel_w6.t & ~j10_panel_w6.f & ~j10_panel_w5.t & ~j10_panel_w5.f -> j10_panel_w7.f-
+j10_panel_w2.f -> j10_panel_w8.t+
+~j10_panel_w2.f -> j10_panel_w8.t-
+j10_panel_w2.t -> j10_panel_w8.f+
+~j10_panel_w2.t -> j10_panel_w8.f-
+j10_panel_w7.t & j10_panel_w8.t -> j10_panel_w9.t+
+~j10_panel_w7.t & ~j10_panel_w8.t -> j10_panel_w9.t-
+(j10_panel_w7.f & j10_panel_w8.t) | (j10_panel_w7.f & j10_panel_w8.f) | (j10_panel_w7.t & j10_panel_w8.f) -> j10_panel_w9.f+
+~j10_panel_w7.t & ~j10_panel_w7.f & ~j10_panel_w8.t & ~j10_panel_w8.f -> j10_panel_w9.f-
+(j10_panel_w0.t & j10_panel_w1.f) | (j10_panel_w0.f & j10_panel_w1.t) -> j10_panel_w10.t+
+~j10_panel_w0.t & ~j10_panel_w0.f & ~j10_panel_w1.t & ~j10_panel_w1.f -> j10_panel_w10.t-
+(j10_panel_w0.t & j10_panel_w1.t) | (j10_panel_w0.f & j10_panel_w1.f) -> j10_panel_w10.f+
+~j10_panel_w0.t & ~j10_panel_w0.f & ~j10_panel_w1.t & ~j10_panel_w1.f -> j10_panel_w10.f-
+(j10_panel_w10.t & j10_panel_w2.f) | (j10_panel_w10.f & j10_panel_w2.t) -> j10_panel_w11.t+
+~j10_panel_w10.t & ~j10_panel_w10.f & ~j10_panel_w2.t & ~j10_panel_w2.f -> j10_panel_w11.t-
+(j10_panel_w10.t & j10_panel_w2.t) | (j10_panel_w10.f & j10_panel_w2.f) -> j10_panel_w11.f+
+~j10_panel_w10.t & ~j10_panel_w10.f & ~j10_panel_w2.t & ~j10_panel_w2.f -> j10_panel_w11.f-
+(j10_panel_w11.t & j10_panel_w5.f) | (j10_panel_w11.f & j10_panel_w5.t) -> j10_panel_w12.t+
+~j10_panel_w11.t & ~j10_panel_w11.f & ~j10_panel_w5.t & ~j10_panel_w5.f -> j10_panel_w12.t-
+(j10_panel_w11.t & j10_panel_w5.t) | (j10_panel_w11.f & j10_panel_w5.f) -> j10_panel_w12.f+
+~j10_panel_w11.t & ~j10_panel_w11.f & ~j10_panel_w5.t & ~j10_panel_w5.f -> j10_panel_w12.f-
+(j10_panel_w12.t & j10_panel_w9.f) | (j10_panel_w12.f & j10_panel_w9.t) -> j10_panel_w13.t+
+~j10_panel_w12.t & ~j10_panel_w12.f & ~j10_panel_w9.t & ~j10_panel_w9.f -> j10_panel_w13.t-
+(j10_panel_w12.t & j10_panel_w9.t) | (j10_panel_w12.f & j10_panel_w9.f) -> j10_panel_w13.f+
+~j10_panel_w12.t & ~j10_panel_w12.f & ~j10_panel_w9.t & ~j10_panel_w9.f -> j10_panel_w13.f-
+j10_panel_w13.f -> j10_panel_w14.t+
+~j10_panel_w13.f -> j10_panel_w14.t-
+j10_panel_w13.t -> j10_panel_w14.f+
+~j10_panel_w13.t -> j10_panel_w14.f-

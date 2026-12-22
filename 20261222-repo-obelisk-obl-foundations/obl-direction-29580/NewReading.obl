@@ -1,0 +1,9 @@
+model NewReading { case [c0,c1] }
+read prior = [1,1]
+read key = [0,1]
+read sender = [0,1]
+read message = [1,0]
+prove force(prior,1,sender,"free")
+refute covers(prior,sender)
+prove covers(key,sender)
+prove derive([key],sender)

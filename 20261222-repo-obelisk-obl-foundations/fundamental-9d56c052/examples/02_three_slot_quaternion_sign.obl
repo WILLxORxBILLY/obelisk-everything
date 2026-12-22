@@ -1,0 +1,31 @@
+# 02: Zero-record 3-slot Q8 braid passage & confluent signed operator words (i^p X^x Z^z)
+model ThreeSlotQuaternion {
+  port [a, b]
+  case [id_run, p2_run]
+  compare = [[0, 1], [1, 0]]
+}
+
+c = other(a, b)
+
+# Functional 3-slot factor passage P^2 = (L R R)(L R R) maps [a, a, b] -> [c, c, b] with zero archival 'keep'
+reg_id = [a, a, b]
+reg_p2 = braid(reg_id, [0, 1, 1, 0, 1, 1])
+
+# Live boundary end 'a' directly separates identity (0) from central sign P^2 = -I (1)
+sign_on_id = compare(a, reg_id)
+sign_on_p2 = compare(a, reg_p2)
+
+# Confluent 1-cell signed word reduction & Kramers-Wannier dual / inverse enactment
+word w_j       = word("X", "Z")
+word w_minus_j = word("Z", "X")
+word w_j2      = enact(w_j, w_j)
+word w_dual    = enact(w_j, "dual")
+word w_unit    = enact(w_j, enact(w_j, "inv"))
+j2_sign        = enact(w_j2, "sign")
+
+read internal_only = [0, 0]
+read with_live_end = [sign_on_id, sign_on_p2]
+read sign_target   = [0, 1]
+
+refute covers(internal_only, sign_target)
+prove covers(with_live_end, sign_target)

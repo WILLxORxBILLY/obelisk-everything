@@ -1,0 +1,26 @@
+# Obelisk Sovereign Stabilizer & Pauli-Frame Schedule — model ThreeSlotQuaternion
+# BRAID_BLOCK reg_p2 qubits=0..2 steps=6
+SWAP 0 1
+CX 1 2
+SWAP 1 2
+CX 1 2
+SWAP 1 2
+CX 0 1
+SWAP 0 1
+CX 1 2
+SWAP 1 2
+CX 1 2
+SWAP 1 2
+# SIGNED_WORD w_j qubits=3..3 phase=i^0
+Z 3
+X 3
+# SIGNED_WORD w_minus_j qubits=4..4 phase=i^2
+Z 4
+X 4
+# SIGNED_WORD w_j2 qubits=5..5 phase=i^2
+# SIGNED_WORD w_dual qubits=6..6 phase=i^2
+H 6
+Z 6
+X 6
+H 6
+# SIGNED_WORD w_unit qubits=7..7 phase=i^0

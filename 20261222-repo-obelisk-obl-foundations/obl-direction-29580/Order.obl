@@ -1,0 +1,25 @@
+model Order {
+  port [a,x]
+  compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+c = other(x,a)
+p = [a,x]
+once = braid(a,x)
+twice = braid(p,[0,0])
+third = braid(p,[0,0,0])
+f = turn(a,turn(x,x))
+g = turn(x,turn(a,x))
+case products = [f,g]
+read test = compare(a,products)
+case lefts = [turn(a,x),x]
+case rights = [a,turn(x,a)]
+read left_a = compare(a,lefts)
+read left_x = compare(x,lefts)
+read right_a = compare(a,rights)
+read right_x = compare(x,rights)
+prove force(left_a,1,right_a,"free")
+prove force(right_x,1,other(left_x,right_a),1)
+prove force(right_x,1,change(left_x,right_a),0)
+refute covers([left_a,right_x],right_a)
+prove covers(left_x,right_a)

@@ -1,0 +1,34 @@
+model Signed {
+ case [q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15]
+}
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read ab = other(a,b)
+read ac = other(a,c)
+read ad = other(a,d)
+read relative = [ab,ac,ad]
+read future = [0,1,2,3,4,5,6,7,7,6,5,4,3,2,1,0]
+prove covers(relative,future)
+prove covers(future,relative)
+refute covers(ab,future)
+refute covers([ab,ac],future)
+refute covers([ab,ad],future)
+read next0 = [0,1,2,3,0,1,2,3,3,2,1,0,3,2,1,0]
+prove covers(relative,next0)
+read next1 = [0,1,0,1,6,7,6,7,7,6,7,6,1,0,1,0]
+prove covers(relative,next1)
+read next2 = [0,1,5,4,4,5,1,0,0,1,5,4,4,5,1,0]
+prove covers(relative,next2)
+read next3 = [2,1,2,1,6,5,6,5,5,6,5,6,1,2,1,2]
+prove covers(relative,next3)
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read stable = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+read odd = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read good = change(other(unit,ab),other(unit,other(b,c)))
+read fits = change(good,change(other(unit,other(ac,odd)),other(c,d)))
+read delta = other(stable,fits)
+prove force(unit,1,delta,0)
+refute covers(ab,stable)
+prove force(stable,1,ab,0)

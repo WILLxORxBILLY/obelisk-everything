@@ -1,0 +1,35 @@
+# 01: Witnessed 2-end otherness -> 4 profiles, active line, local turns, covers, and 4-valued force
+model TwoItems {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+
+# Active 2-end state across distinct boundary ends a != b (1-end collapse line(a, a) is statically rejected)
+line span_ab = line(a, b)
+
+# Two leaf occurrences of 'a', one boundary port, neutral profile 00 (no port representative)
+q_neutral   = other(a, a)
+q_a         = other(a, q_neutral)
+q_b         = other(b, q_neutral)
+# Generated fourth charge profile 11 (no single-port representative in {a, b})
+q_both      = other(a, b)
+q_prod      = produce(a, b)
+q_prod_self = produce(a, a)
+
+pair_ab   = compare(a, b)
+pair_a_ab = compare(a, q_both)
+pair_b_ab = compare(b, q_both)
+pair_self = compare(q_both, q_both)
+
+# Static comparison leaves local turn schedule open: T_b(T_a(a)) = a+b != b = T_a(T_b(a))
+order_ab = turn(b, turn(a, a))
+order_ba = turn(a, turn(b, a))
+
+read read_a      = a
+read silent_read = q_neutral
+read which_item  = [bit(0), bit(1)]
+
+prove covers(read_a, which_item)
+refute covers(silent_read, which_item)
+prove force(read_a, 1, which_item, 1)
+refute force(silent_read, 0, which_item)

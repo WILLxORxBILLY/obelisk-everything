@@ -1,0 +1,3134 @@
+[
+ {
+  "path": "Encounter.obl",
+  "digest": "6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2",
+  "receipt": null,
+  "n": 8,
+  "firstLine": 5,
+  "claims": [
+   {
+    "line": 15,
+    "source": "refute covers(currentGap,rose)",
+    "projection": "f96b871370c8418a6753f33a0913349773cf0b4d700ec3144b3409760fc201f6",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j0",
+    "witness": {
+     "pair": [
+      0,
+      4
+     ],
+     "same": [
+      2
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 16,
+    "source": "prove covers([currentGap,previousGap],rose)",
+    "projection": "44a780b9e31b1196645087704be45f9a1aba171d40e19f67cbf84ff484877044",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        3
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 17,
+    "source": "prove covers(rose,priorSide)",
+    "projection": "75ca7eeea9b66d2610024379b656707ee6a9fb02469a48f26917ee6f87f38bce",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 18,
+    "source": "refute covers([currentGap,authorized,previousGap],accepted)",
+    "projection": "17e2e8be0236cf837f3dea78f193d997ad582cc9cd87d5262a82d75d41fd84cf",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j3",
+    "witness": {
+     "pair": [
+      2,
+      3
+     ],
+     "same": [
+      2,
+      1,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 19,
+    "source": "prove covers([authorized,invoked],accepted)",
+    "projection": "b1b38e0de6314d2838699083636657fc3d00300c357306b5775705abe3fd8580",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j4",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 20,
+    "source": "prove force(accepted,1,correct,1)",
+    "projection": "a95f96c0ff5626927b157b08a6e63adb8fc2c7c27126397ab66331f34145fbf8",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j5",
+    "witness": {
+     "support": 2,
+     "requested": 2,
+     "first": {
+      "1": 3
+     }
+    }
+   },
+   {
+    "line": 21,
+    "source": "prove force(lost,1,rose,\"free\")",
+    "projection": "4347f6f31f5c9efd44f1bf7b74a14d3db60528538128b494383e6ab3cb185718",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j6",
+    "witness": {
+     "support": 3,
+     "requested": 3,
+     "first": {
+      "1": 0,
+      "0": 4
+     }
+    }
+   },
+   {
+    "line": 22,
+    "source": "refute covers(received,accepted)",
+    "projection": "63dfc1ed2ab302d3477fc8487851c8d6523dceb77b752d3a179cdb395800cd04",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j7",
+    "witness": {
+     "pair": [
+      0,
+      7
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 23,
+    "source": "refute covers([received,accepted],rose)",
+    "projection": "e9a4f69ff88ca24c8e4f9baff0708aafc40d9125fdba9dff8de5bd7b5b60eba3",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j8",
+    "witness": {
+     "pair": [
+      0,
+      4
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 24,
+    "source": "refute covers([currentGap,rose],accepted)",
+    "projection": "23c66d36c8e59b72878e80239aceb6de67c1514cf2619870762920d120eb3bc5",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j9",
+    "witness": {
+     "pair": [
+      0,
+      3
+     ],
+     "same": [
+      2,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 25,
+    "source": "prove covers([rose,accepted],received)",
+    "projection": "a01481416bafc72bd088fa0d4c29ca5e58da57ee1a8f9f1c618d523f74b2b9c8",
+    "declaration": "S6cb46b07e288ae0cdbf3d9112f9a4732d31a4ddb7c46044b60d5e68bf8d968a2.j10",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "Commands.obl",
+  "digest": "2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4",
+  "receipt": "74ecb864ca5c2c6ed29ae4c382e00084d10246373fb408f022fb2247406e1d42",
+  "n": 64,
+  "firstLine": 31,
+  "claims": [
+   {
+    "line": 14,
+    "source": "prove covers([window,label],raw)",
+    "projection": "cff56029c2e3a11c3f5e857e93f08950ba855e3ed7fc3f0639ccb1cae2d94354",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        6
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        14,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        4
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        6
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        3
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        4
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        6
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        12,
+        1
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        12,
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        12,
+        4
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        12,
+        6
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        6
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        10,
+        1
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        10,
+        2
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        10,
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        10,
+        6
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        6,
+        3
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        6,
+        5
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        8,
+        1
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        8,
+        3
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        8,
+        5
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        8,
+        6
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        8,
+        0
+       ],
+       [
+        8
+       ]
+      ],
+      [
+       [
+        8,
+        2
+       ],
+       [
+        8
+       ]
+      ],
+      [
+       [
+        8,
+        4
+       ],
+       [
+        8
+       ]
+      ],
+      [
+       [
+        8,
+        7
+       ],
+       [
+        8
+       ]
+      ],
+      [
+       [
+        6,
+        1
+       ],
+       [
+        9
+       ]
+      ],
+      [
+       [
+        6,
+        2
+       ],
+       [
+        9
+       ]
+      ],
+      [
+       [
+        6,
+        4
+       ],
+       [
+        9
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ],
+       [
+        9
+       ]
+      ],
+      [
+       [
+        10,
+        0
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        10,
+        3
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        10,
+        4
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        10,
+        7
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        1
+       ],
+       [
+        11
+       ]
+      ],
+      [
+       [
+        4,
+        3
+       ],
+       [
+        11
+       ]
+      ],
+      [
+       [
+        4,
+        4
+       ],
+       [
+        11
+       ]
+      ],
+      [
+       [
+        4,
+        7
+       ],
+       [
+        11
+       ]
+      ],
+      [
+       [
+        12,
+        0
+       ],
+       [
+        12
+       ]
+      ],
+      [
+       [
+        12,
+        2
+       ],
+       [
+        12
+       ]
+      ],
+      [
+       [
+        12,
+        5
+       ],
+       [
+        12
+       ]
+      ],
+      [
+       [
+        12,
+        7
+       ],
+       [
+        12
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        13
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        13
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ],
+       [
+        13
+       ]
+      ],
+      [
+       [
+        2,
+        7
+       ],
+       [
+        13
+       ]
+      ],
+      [
+       [
+        14,
+        0
+       ],
+       [
+        14
+       ]
+      ],
+      [
+       [
+        14,
+        3
+       ],
+       [
+        14
+       ]
+      ],
+      [
+       [
+        14,
+        5
+       ],
+       [
+        14
+       ]
+      ],
+      [
+       [
+        14,
+        7
+       ],
+       [
+        14
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        15
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        15
+       ]
+      ],
+      [
+       [
+        0,
+        5
+       ],
+       [
+        15
+       ]
+      ],
+      [
+       [
+        0,
+        7
+       ],
+       [
+        15
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 15,
+    "source": "refute covers(label,raw)",
+    "projection": "83d18f1cdb7fadd77569215f9ecc1ffed7227a901f492d2e0063de35d000cbf8",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j1",
+    "witness": {
+     "pair": [
+      0,
+      8
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 16,
+    "source": "refute covers(window,ask)",
+    "projection": "f80b41a38e1df01acfb7e8dcc2dc9c3c3db0bc268972e5353e2ab2c1ec3eedcc",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j2",
+    "witness": {
+     "pair": [
+      0,
+      60
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 17,
+    "source": "prove covers([window,label],ask)",
+    "projection": "d4deec6b9ee08e6108185357356af9c3bbd16baef1accf74453ef2fa8059f714",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        6
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        14,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        4
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        6
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        4
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        6
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        12,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        12,
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        12,
+        4
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        12,
+        6
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        6
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        10,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        10,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        10,
+        5
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        10,
+        6
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        5
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        8,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        8,
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        8,
+        5
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        8,
+        6
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        8,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        8,
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        8,
+        4
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        8,
+        7
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        4
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        10,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        10,
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        10,
+        4
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        10,
+        7
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        4
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        7
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        12,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        12,
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        12,
+        5
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        12,
+        7
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        7
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        14,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        14,
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        14,
+        5
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        14,
+        7
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        5
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        7
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 18,
+    "source": "refute covers(raw,label)",
+    "projection": "ce80c205f04bd8fe047405434e08b832eba2868d554fe23761f72ec6bcbabc34",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j4",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 19,
+    "source": "prove covers(label,sw0)",
+    "projection": "3f6f125e7077b2f4e8ef78e5f89cbdfb2b67af54e713039858590c93d78e5c8b",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j5",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 20,
+    "source": "prove covers(sw0,label)",
+    "projection": "71b47dd18b2d56b7af8dd06e48692e56eb4473a06e930529f2a715789a63751a",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j6",
+    "witness": {
+     "decoder": [
+      [
+       [
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 21,
+    "source": "prove covers(label,sw1)",
+    "projection": "8716a4b29154c6bc7e1e8537b7f863eda366c2de7afcb3f93b849de6cf1bf162",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j7",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 22,
+    "source": "prove covers(sw1,label)",
+    "projection": "149f09d0ce1bdf9d422540820f1d204f59672928fa8423268b11daf22fbbbeba",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j8",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 23,
+    "source": "prove covers(label,sw2)",
+    "projection": "4a471af0a0c92aad0f38ad3a0d1b6601def08cff845823f2723ebcbb67a4d910",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j9",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        5
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 24,
+    "source": "prove covers(sw2,label)",
+    "projection": "614c7cf2b70fb81b8055a250b1a2e53fe7aca94ea71cfe7a75684b8c751d26d8",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j10",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 25,
+    "source": "prove covers(label,fl0)",
+    "projection": "acba4a84df054046cff7d697acafa1655e17680e81f9790d5495bb25753ce0b9",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j11",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 26,
+    "source": "prove covers(fl0,label)",
+    "projection": "d58509dbda74847374734b9edb8072f96bd64bf3015643eb171f3b6a21cba848",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j12",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 27,
+    "source": "prove covers(label,fl1)",
+    "projection": "2dd5bba6bb36dd13f1c9151fad49d16ae5c446cd2946d3e422b0c08b5e7abdc2",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j13",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 28,
+    "source": "prove covers(fl1,label)",
+    "projection": "948a81403f8343fa6e525d98788b41ceb9dbc56e7a4bfa0f538e1d5c62e4d4a2",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j14",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 29,
+    "source": "prove covers(label,fl2)",
+    "projection": "2a3fbf441382a8f1b01329bbeb4e4258e215efeee5739cca38eb3a7dc36e4dfa",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j15",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 30,
+    "source": "prove covers(fl2,label)",
+    "projection": "449b78f3d0c96bd97bedfaa18f6efe1c7dc491a2b146724250b0a34f165c2070",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j16",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 31,
+    "source": "prove covers(label,fl3)",
+    "projection": "0970ce0162ab9cbb705ed5472a4f98fdf577430f969f64a600103baf47a9b866",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j17",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        6
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 32,
+    "source": "prove covers(fl3,label)",
+    "projection": "63ad6e88e9484073ea17c05e2460069251c5797fc78feb286c935d4d7e48f1ef",
+    "declaration": "S2629c7ecd3f6e80ebb088d06b3bd5cabe7b29ab51733a4693425f978dead9dc4.j18",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "Contrast.obl",
+  "digest": "9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d",
+  "receipt": "4419e7699adc517876150eab4400118c1640f9289ee3774536108a04fe5619fe",
+  "n": 32,
+  "firstLine": 87,
+  "claims": [
+   {
+    "line": 9,
+    "source": "prove force(one,1,fixed,1)",
+    "projection": "95f041a2ba615631342ddddb34acd35d1ab594c3cb218054cf2dffd2885121ec",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j0",
+    "witness": {
+     "support": 2,
+     "requested": 2,
+     "first": {
+      "1": 0
+     }
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove force(axis,1,slope,0)",
+    "projection": "cde15f5f097bae687cfcfa38c319f216d9b4ed0230ffaddd424fef13a2e95dfe",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j1",
+    "witness": {
+     "support": 1,
+     "requested": 1,
+     "first": {
+      "0": 1
+     }
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove force(axis,0,slope,1)",
+    "projection": "11f1a8d031d07bbfa12096361b996d454986e472363da4b6fead6c71d5607db1",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j2",
+    "witness": {
+     "support": 2,
+     "requested": 2,
+     "first": {
+      "1": 0
+     }
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove force(bond,1,slope,\"free\")",
+    "projection": "c74dc7dc69044506b72408009730fe2b2e384db104aa607372a84ca6edd77fe3",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j3",
+    "witness": {
+     "support": 3,
+     "requested": 3,
+     "first": {
+      "1": 2,
+      "0": 3
+     }
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove force(bond,2,slope,\"infeasible\")",
+    "projection": "236ac3b27e48b066ccc22ccea42ef99f2bdd294863a12d1869f8e10beb8d7207",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j4",
+    "witness": {
+     "support": 0,
+     "requested": 0,
+     "first": {}
+    }
+   },
+   {
+    "line": 14,
+    "source": "refute covers(field,want)",
+    "projection": "52cd7e7fe20fc1cca86fdbd4ee36bf1ebb8be14dae722674d5cf41e8a3c148a3",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j5",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 15,
+    "source": "refute covers([field,bond],want)",
+    "projection": "641815bf45479cac72f36a6950bc6fe8e0b10c25548533f0b0c2a451c2f57ef4",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j6",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 16,
+    "source": "refute covers([field,axis],want)",
+    "projection": "05e5209dc5b45320780ae09390aca5b7d429d54abb542fc94721b566f45fe60d",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j7",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 17,
+    "source": "prove covers([bond,axis],want)",
+    "projection": "f5647d4da459fb4bb039d5f71caf10eacbfd895391d5cdbfc7770d1f4ea9a453",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j8",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 18,
+    "source": "prove covers(want,[bond,axis])",
+    "projection": "cadc5e9636d748c7959e357ba35787c635791aec72a65c5bd8e50bec72602aa1",
+    "declaration": "S9713cf495aad756b7446c8aa7b999db9713c8b755c72f4cde95efe77c71a3c6d.j9",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "SeamProjection.txt",
+  "digest": "68facab7eb21f03e17281c1ff0f6d60b376cac7a6bb3a268c01e281e97d9aac6",
+  "receipt": null,
+  "n": 2,
+  "firstLine": 109,
+  "claims": [
+   {
+    "line": 179,
+    "source": "refute covers(erased,required)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "S68facab7eb21f03e17281c1ff0f6d60b376cac7a6bb3a268c01e281e97d9aac6.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 180,
+    "source": "prove covers(signbits,required)",
+    "projection": "428ba23babd501dac2d7f81a6d846c13cae8d59a282dd39e05180d8365b02a95",
+    "declaration": "S68facab7eb21f03e17281c1ff0f6d60b376cac7a6bb3a268c01e281e97d9aac6.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 181,
+    "source": "prove force(signbits,0,required,0)",
+    "projection": "ef0255870c327680146c777a901fda9697a5683eef84e4ce029c63dc240002ea",
+    "declaration": "S68facab7eb21f03e17281c1ff0f6d60b376cac7a6bb3a268c01e281e97d9aac6.j2",
+    "witness": {
+     "support": 1,
+     "requested": 1,
+     "first": {
+      "0": 0
+     }
+    }
+   },
+   {
+    "line": 182,
+    "source": "prove force(signbits,1,required,1)",
+    "projection": "36f9ad01e2b1c13b7e2090b9e63a2b251f9ec73b53d21ea3e292880a984ab446",
+    "declaration": "S68facab7eb21f03e17281c1ff0f6d60b376cac7a6bb3a268c01e281e97d9aac6.j3",
+    "witness": {
+     "support": 2,
+     "requested": 2,
+     "first": {
+      "1": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "Sectors.obl",
+  "digest": "8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d",
+  "receipt": "d2008b39a771c9d7bf7d7dbb52e23e8643e4f9e17b7bb925a6fc0533f4565d3f",
+  "n": 32,
+  "firstLine": 118,
+  "claims": [
+   {
+    "line": 6,
+    "source": "prove covers(weight,hops)",
+    "projection": "6ee21dd39f2ec5c8a0bf086bf7b80a05859b93ab13ce92a1f84c17c0a0fc0665",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 7,
+    "source": "prove covers(hops,weight)",
+    "projection": "6ee21dd39f2ec5c8a0bf086bf7b80a05859b93ab13ce92a1f84c17c0a0fc0665",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        5
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(joint,flat)",
+    "projection": "a91f91cfc64aeb126ac32a66ee97679d2a117330d4cdc03a361c09644d1ab1a1",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers(flat,joint)",
+    "projection": "a91f91cfc64aeb126ac32a66ee97679d2a117330d4cdc03a361c09644d1ab1a1",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers(joint,weight)",
+    "projection": "da1da40b372eee2125632a3c1c9222c18c99b594495eabfca068bfb5ebcdf839",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j4",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove force(hops,3,odd,1)",
+    "projection": "b3e7d5c4d2d21d1d70fb482fa8bd286a0c1e972173c8df190abcae9c1c54fec9",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j5",
+    "witness": {
+     "support": 2,
+     "requested": 2,
+     "first": {
+      "1": 7
+     }
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove force(joint,0,odd,\"free\")",
+    "projection": "ab0934c2ab84fa25b29cbb28a577c1dca799996a5d66dc9dbf5fdc3458bb5bc3",
+    "declaration": "S8f04689de5992b07153a89b88c612549d1548854307ba144c4a4e04b2c42db6d.j6",
+    "witness": {
+     "support": 3,
+     "requested": 3,
+     "first": {
+      "0": 0,
+      "1": 1
+     }
+    }
+   }
+  ]
+ }
+]

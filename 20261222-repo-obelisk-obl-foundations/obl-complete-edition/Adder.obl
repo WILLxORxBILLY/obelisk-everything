@@ -1,0 +1,22 @@
+model Adder {
+    case [fff, fft, ftf, ftt, tff, tft, ttf, ttt]
+}
+read a = [0,0,0,0,1,1,1,1]
+read b = [0,0,1,1,0,0,1,1]
+read c = [0,1,0,1,0,1,0,1]
+read u = other(a,b)
+read sum = other(u,c)
+read direct = other(change(a,b),change(u,c))
+read v = other(a,c)
+read carry = other(a,change(u,v))
+read unit = [1,1,1,1,1,1,1,1]
+read expectCarry = [0,0,0,1,0,1,1,1]
+read expectSum = [0,1,1,0,1,0,0,1]
+prove force(unit,1,other(sum,expectSum),0)
+prove force(unit,1,other(direct,expectCarry),0)
+prove force(unit,1,other(carry,expectCarry),0)
+refute covers(sum,carry)
+prove covers([sum,carry],direct)
+refute covers([sum,carry],a)
+refute build([a,b,c],[sum,carry],0)
+prove build([a,b,c],[sum,carry],1)

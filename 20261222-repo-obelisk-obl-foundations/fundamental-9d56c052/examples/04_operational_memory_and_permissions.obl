@@ -1,0 +1,54 @@
+# 04: Endogenous substrate quotients (reversible symplectic turn vs dissipative produce & Borel compose refusal) + Force Logic derive
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+
+# Active generated profile configurations on the 4-charge plane of {A, B}
+q0   = other(A, A)
+q_ab = other(A, B)
+case profiles = [q0, A, B, q_ab]
+
+# Endogenous comparison readings across active profile configurations
+read r_a    = compare(A, profiles)
+read r_b    = compare(B, profiles)
+read v_both = change(r_a, r_b)
+
+# Symplectic turn(A) synthesizes a 3-class reversible quotient, while dissipative produce(A) has a backward collision (q0, A -> q0)
+q_turn_a = compile(profiles, v_both, [turn(A)])
+q_prod_a = compile(profiles, r_b, [produce(A)])
+
+prove covers(r_a, r_a)
+prove compile(profiles, v_both, [turn(A)], 3)
+refute reuse(profiles, v_both, [turn(A)])
+prove reuse(profiles, q_turn_a, [turn(A)])
+
+# Qubit / reversible lattice lowering requires two-sided congruence E <= W <= F (zero_record_reversible_iff)
+refute reversible(profiles, q_prod_a, r_b, [produce(A)])
+prove reversible(profiles, q_turn_a, v_both, [turn(A)])
+
+# Endogenous refusal visibility from NoIdleState Borel 1-end collapse under compose(e_cs):
+# e_ac o e_cs -> e_as (enabled), e_bc o e_cs -> e_bs (enabled), whereas e_sc o e_cs collapses outer ends S == S (refused!)
+line e_ac = line(A, C)
+line e_bc = line(B, C)
+line e_sc = line(S, C)
+line e_as = line(A, S)
+line e_bs = line(B, S)
+line e_cs = line(C, S)
+case lines = [e_ac, e_bc, e_sc, e_as, e_bs]
+
+read touches_c = compare(C, lines)
+read touches_s = compare(S, lines)
+read c_and_s   = [touches_c, touches_s]
+
+refute reuse(lines, touches_c, [compose(e_cs)])
+prove reuse(lines, c_and_s, [compose(e_cs)])
+
+# Force-Logic perpendicular twins, empty-fibre infeasibility, and constructive Formula synthesis
+f_folded = branch(0, read(1), bit(0))
+
+prove perp([r_a, r_b])
+refute perp([r_a])
+prove derive([r_a, r_b], v_both)
+refute derive([r_a], r_b)
+prove force(r_a, 9, r_b, "infeasible")

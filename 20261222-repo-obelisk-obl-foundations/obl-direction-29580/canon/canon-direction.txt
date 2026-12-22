@@ -1,0 +1,38 @@
+CANON.md
+  No matching guide line.
+
+Guarded modules and signatures
+WALL.md:16614  Obelisk.Distinctions  (29 theorems)  Obelisk.Distinctions.exchIs_is, Obelisk.Distinctions.exchIs_isNot, Obelisk.Distinctions.exchIs_both
+WALL.md:16491  Obelisk.ExteriorField  (17 theorems)  Obelisk.ExteriorField.bracket_swap, Obelisk.ExteriorField.bracket_self, Obelisk.ExteriorField.three_term
+WALL.md:1976  Obelisk.Readings.CellRadical  (24 theorems)  Obelisk.Readings.CellPermanent.sumTo_congr, Obelisk.Readings.CellPermanent.sumTo_mul, Obelisk.Readings.CellPermanent.sum_le
+WALL.md:4157  Obelisk.Readings.FortyFive  (43 theorems)  Obelisk.FortyFive.direction_cosines
+WALL.md:3538  Obelisk.Readings.InteriorGradients  (8 theorems)  Obelisk.InteriorGradient.interface_directional_contact
+WALL.md:16821  Obelisk.SharedPorts  (16 theorems)  Obelisk.SharedPorts.resultant_symm, Obelisk.SharedPorts.cross_swap, Obelisk.SharedPorts.cross_self
+WALL.md:125900  ObeliskV6.Analysis.Games.CalibratedBound  (11 theorems)  ObeliskV6.Analysis.DetectorTransfer.Seed.directions
+WALL.md:88923  ObeliskV6.Analysis.Information.BoostTemperature  (12 theorems)  ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction, ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction
+WALL.md:94052  ObeliskV6.Analysis.Memory.GramHalf  (8 theorems)  ObeliskV6.Analysis.Memory.GramHalf.vertex_direction
+WALL.md:130215  ObeliskV6.Analysis.Propagation.Confinement  (2 theorems)  Otherness.Memory.noNewDirection
+WALL.md:99128  ObeliskV6.Analysis.Substrate.OperationalChart  (4 theorems)  Obelisk.Substrate.ptChart_cast, Obelisk.Substrate.realChart_residual, Obelisk.Substrate.prepare_meridianSlice
+WALL.md:85025  ObeliskV6.Analysis.Substrate.PairingHalfTurn  (11 theorems)  Obelisk.Substrate.pairRotation_ising_eq_conj, Obelisk.Substrate.mul_pairRotation_ising, Obelisk.Substrate.pairRotation_ising_chanOne
+WALL.md:85696  ObeliskV6.Analysis.Substrate.PairingInvariants  (50 theorems)  Obelisk.Substrate.pairingField_eq, Obelisk.Substrate.pairingField_det, Obelisk.Substrate.pairingField_trace
+WALL.md:84851  ObeliskV6.Analysis.Substrate.PrimitivesBridge  (21 theorems)  Obelisk.Substrate.eq_trace_smul_add_horizontal, Obelisk.Substrate.mul_decomp, Obelisk.Substrate.trace_mul_eq_metric
+WALL.md:85021  ObeliskV6.Analysis.Substrate.PrimitivesBridge  (0 theorems)
+WALL.md:45985  ObeliskV6.Bridges.FoldCone  (9 theorems)  ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior
+WALL.md:42380  ObeliskV6.Bridges.Games.GHZ  (10 theorems)  ObeliskV6.Bridges.Games.GHZ.fixed_direction
+WALL.md:80121  ObeliskV6.Bridges.OverlapRelay  (60 theorems)  ObeliskV6.Bridges.LiveRelay.During.base, ObeliskV6.Bridges.LiveRelay.During.clean, ObeliskV6.Bridges.LiveRelay.During.readStep
+WALL.md:31695  ObeliskV6.Forms.DiagonalPairs  (19 theorems)  ObeliskV6.Forms.DiagonalPairs.J_directions_not_agents
+
+Closed routes and recorded counterexamples
+ 25  Shared ports to force projective structure  (OPEN.md:3928)
+     Shared-port incidence alone does not force the projective structure. Any bijection of directions induces a bijection of pairs that keeps which pairs share a port. Witness (`Forms.VonStaudt.incidence_not_enough`): exchanging `[2 : 1]` and `[3 : 1]` breaks the harmonic quadruple `(∞, 1; 0, 2)`; over the reals, `x ↦ x³` is a continuous witness. What holds instead: keeping harmonic quadruples forces it (`von_staudt`).
+
+ 58  A near-one-bit average bounding the worst direction  (OPEN.md:4089)
+     An average entropy gain close to one bit does not bound the worst-case recovery. Witness: `A = P(Q₊ − Q₋)P = diag(1, 0, …, 0)` on a code of rank `r` gains `1 − 1/r` bits (`0.9999` at `r = 10⁴`), yet its optimal recovery error stays `(1 − 1/√2)/2 ≈ 0.146`. What holds: exact one bit on a faithful state is exact (`P Q± P = ½ P`).
+
+ 66  The 2π from antilinear or order data  (OPEN.md:4150)
+     The antilinear half fixes nothing. `J = swap ∘ K` satisfies `J² = 1`, `Jψ_p = ψ_p` and `JΔJ = Δ⁻¹` for every Schmidt odds `p`, so `J` and the `iπ` normalisation exist at every temperature. Finster's time-direction functional vanishes at `f = 2n`, so at `n = 1` his Lagrangian supplies no orientation either. What is true: the period is fixed only by positivity of the null generator (half-plane holomorphy; Borchers, CMP 143 (1992) 315).
+
+ 67  An entropic arrow orienting time  (OPEN.md:4155)
+     Coarse entropy does not orient the generator. Take a permutation `T` and a start `P` that is flat on each block of the reading. Then for every integer `k`, positive or negative, `S_coarse(T^k P) ≥ S_fine(T^k P) = S_fine(P) = S_coarse(P)`. So the coarse arrow points away from the preparation time in both directions. Wolfram's and Friston's arrows also vanish for block-permuting readings and for flows with no circulation. What is true: an orientation is a sign datum, `±J₋` (`DualityOrientation`), fixed by positive energy (`NullEnergy.one_sign`).
+
+closed: 4 of 80 closed routes hold all of: direction

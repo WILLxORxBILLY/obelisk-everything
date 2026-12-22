@@ -1,0 +1,8043 @@
+[
+ {
+  "path": "100.obl",
+  "digest": "29c49829a9d482115f5f15304edcaf6b4746e7c16318019206b1aa044aeb04bc",
+  "receipt": "07ce30e8ef5b1097142049c73d7ecfa8f9e460ef50e7404d6f83e3f3db23b63d",
+  "n": 3,
+  "firstLine": 5,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(label,eligible)",
+    "projection": "62c6b876b24248f5af11ab458b7220457fa08d287ce9bf2983dc1fbf7e46214c",
+    "declaration": "U100S29c49829a9d482115f5f15304edcaf6b4746e7c16318019206b1aa044aeb04bc.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers([label,grid],eligible)",
+    "projection": "f0bbc542b11b83e09314b8a7fb404341270ce3a1dd6b7610e0310c5c6d6b89dd",
+    "declaration": "U100S29c49829a9d482115f5f15304edcaf6b4746e7c16318019206b1aa044aeb04bc.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      1,
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([label,grid,observations],eligible)",
+    "projection": "562e348ef6496d01aa71c8774984a0f4ff14c1049f96e764ccf2c89d062f1213",
+    "declaration": "U100S29c49829a9d482115f5f15304edcaf6b4746e7c16318019206b1aa044aeb04bc.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "101.obl",
+  "digest": "84e450fb84dd4f694d891fe260b5ef480fb9b8407cf3640f466d82225803f622",
+  "receipt": "725e77458c82b539a5e13f68a354b0ab2dbda20a7a26617b85f55c2722b0cc7f",
+  "n": 2,
+  "firstLine": 14,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(midpoint,later)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U101S84e450fb84dd4f694d891fe260b5ef480fb9b8407cf3640f466d82225803f622.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "102.obl",
+  "digest": "69c9883da2f11976ccbd6501b23391f6e0c74f07abce7999070ead5b2d7572c7",
+  "receipt": "49c7b8b1c744fc57b02ddaf89a4d76908b74b269fb695927c587b14cee85f35b",
+  "n": 2,
+  "firstLine": 19,
+  "claims": [
+   {
+    "line": 12,
+    "source": "refute covers(coupling,exceeds)",
+    "projection": "df2c8f9249d2fb1b71acd1c9eaafc746bec222cfeee444737113c55880dfe7ae",
+    "declaration": "U102S69c9883da2f11976ccbd6501b23391f6e0c74f07abce7999070ead5b2d7572c7.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove covers([coupling,hamiltonian],exceeds)",
+    "projection": "986aef9ba2d605da80994bc86fb6a52ff77095e05d4667d7e0ef1a87fec72100",
+    "declaration": "U102S69c9883da2f11976ccbd6501b23391f6e0c74f07abce7999070ead5b2d7572c7.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "prove covers(defect,exceeds)",
+    "projection": "166d1f76abd4662bb509a8776dfe3638f0306f266bb14816873c4fb7be5e4b99",
+    "declaration": "U102S69c9883da2f11976ccbd6501b23391f6e0c74f07abce7999070ead5b2d7572c7.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        242206969
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        247054500
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "103.obl",
+  "digest": "babce5b7a7cfb2fa16213c3ca94e934bb3302206dba5700dacb8e9d5ef72fb9e",
+  "receipt": "f2d110e291e38ae2097a5360607f0ef1daa76aabde6ed2fee54f19b70fffb585",
+  "n": 3,
+  "firstLine": 55,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(energy,removable)",
+    "projection": "5aa1ca19080dc0b4a80e4543dceaac49d949f4783249648783270eab214ca329",
+    "declaration": "U103Sbabce5b7a7cfb2fa16213c3ca94e934bb3302206dba5700dacb8e9d5ef72fb9e.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers(grampositive,removable)",
+    "projection": "cd4651815b4836ae94088bec7ee8cd5a79bb1a5dbb16ca149cefd7ecba6b3566",
+    "declaration": "U103Sbabce5b7a7cfb2fa16213c3ca94e934bb3302206dba5700dacb8e9d5ef72fb9e.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "104.obl",
+  "digest": "eb3a29da09be29c9decf8fe7f321d054706ebecbcfa30d9de7b504779f4c1a5b",
+  "receipt": "bbf28aba3797baaea772947d6e4ae95dd49a275db096cecde93793c63dcf8234",
+  "n": 2,
+  "firstLine": 62,
+  "claims": [
+   {
+    "line": 6,
+    "source": "refute covers(certificateflag,scheduleadherence)",
+    "projection": "b418f1c36ed3d0447b7a0f10a33017c3880d599517099cea6bec73000676431c",
+    "declaration": "U104Seb3a29da09be29c9decf8fe7f321d054706ebecbcfa30d9de7b504779f4c1a5b.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "105.obl",
+  "digest": "90362b7e28e3d6e79af6776e9f8361cc195091d8d9e47f810cff8291f5a9c597",
+  "receipt": "092dbd88b762db6958c136b5e092b4f569df28ed6472d969aa6d58ea728ba271",
+  "n": 4,
+  "firstLine": 67,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(ShortTrace,ScheduleBranch)",
+    "projection": "8cb8cca45cefb24ef4b974e5781fb96d0d9a5c06703d185367bded6a5629ced4",
+    "declaration": "U105S90362b7e28e3d6e79af6776e9f8361cc195091d8d9e47f810cff8291f5a9c597.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([ShortTrace,FirstObservation,SecondObservation],ScheduleBranch)",
+    "projection": "fa0ad590a49ddb8c0226c377e3a98f55833a51b96f1cee60e46ce49ef23cc779",
+    "declaration": "U105S90362b7e28e3d6e79af6776e9f8361cc195091d8d9e47f810cff8291f5a9c597.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "106.obl",
+  "digest": "294351c7dbe99455db8af0115d6044092d38197f18d53df345c5a33923ba01f8",
+  "receipt": "875a045d539467bf8cf7eb92344e7346bf12c4220eb0a660ce61a6c46c27b37d",
+  "n": 2,
+  "firstLine": 76,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(exceedsquarter,exceedssharp)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U106S294351c7dbe99455db8af0115d6044092d38197f18d53df345c5a33923ba01f8.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(exceedssharp,exceedsquarter)",
+    "projection": "695c6ad968157e519ddcf17e7b3c62d62f1024468098e91b41f5a524a16827d7",
+    "declaration": "U106S294351c7dbe99455db8af0115d6044092d38197f18d53df345c5a33923ba01f8.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "107.obl",
+  "digest": "e053efb95d705930ef7b7389f8ae26c4b7f62d78cef9bb0c7b8a90da4b8af195",
+  "receipt": "b5c541fc058b7e02864ab9e716f446f4c8d6506be6f8f1258e4dbe8b36041d76",
+  "n": 3,
+  "firstLine": 82,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(patch,target)",
+    "projection": "4cdd204e52c16ed0eefdde6ab953b749a76447d687b28e0c86168ce1651989dc",
+    "declaration": "U107Se053efb95d705930ef7b7389f8ae26c4b7f62d78cef9bb0c7b8a90da4b8af195.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([patch,detail],target)",
+    "projection": "5670011890dad338f4fdd56baf387bc8f1a8e8fd86e52bc3033a3b21b1a52b60",
+    "declaration": "U107Se053efb95d705930ef7b7389f8ae26c4b7f62d78cef9bb0c7b8a90da4b8af195.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "108.obl",
+  "digest": "8e19a998bb582840b6698279bd34292ad83271a36c8d5476dcdd2fd2240b1d4d",
+  "receipt": "85e29109b4af906763f83330e8a2d0ab98bddd3c5e48b39a62fc25252c90ea01",
+  "n": 6,
+  "firstLine": 89,
+  "claims": [
+   {
+    "line": 8,
+    "source": "prove covers(shots,rank)",
+    "projection": "8ed02f7e1d074c30f7b6df498639dbaa4fa861099d5cb1c897e7ac4731e70ae6",
+    "declaration": "U108S8e19a998bb582840b6698279bd34292ad83271a36c8d5476dcdd2fd2240b1d4d.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        123
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        124
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        128
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers(shots,risk)",
+    "projection": "f7b5346760fe8ebed236aff5a02286e0a8b0427634ebc81353c3f581461be9f0",
+    "declaration": "U108S8e19a998bb582840b6698279bd34292ad83271a36c8d5476dcdd2fd2240b1d4d.j1",
+    "witness": {
+     "pair": [
+      0,
+      3
+     ],
+     "same": [
+      123
+     ],
+     "answers": [
+      [
+       2
+      ],
+      [
+       5
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([shots,setting],risk)",
+    "projection": "b858ff7ade9fde709c123b7106a16946ac6daa7e2b6efa6b7d442243cbe3ccea",
+    "declaration": "U108S8e19a998bb582840b6698279bd34292ad83271a36c8d5476dcdd2fd2240b1d4d.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        123,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        124,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        128,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        123,
+        1
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        124,
+        1
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        128,
+        1
+       ],
+       [
+        4
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "109.obl",
+  "digest": "df092f0455861b54e4c3e119d4b8e7235e7f3add2defa8ef31029a01f53a5e77",
+  "receipt": "2c1407a32f51ba5d74dc31dfb5b8da92173922fbe3b9c5ab3bd0ca9ea86276d1",
+  "n": 2,
+  "firstLine": 108,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(ratiobound,floorbound)",
+    "projection": "b418f1c36ed3d0447b7a0f10a33017c3880d599517099cea6bec73000676431c",
+    "declaration": "U109Sdf092f0455861b54e4c3e119d4b8e7235e7f3add2defa8ef31029a01f53a5e77.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "110.obl",
+  "digest": "64e51e33cd3bd48ebb4ec0a450bf6a2995112604de2f442d83d823ee58517db3",
+  "receipt": "c3d941e6913954d6bf90be3db51a065e838bd3e19ebe55f2df37414302e81fb8",
+  "n": 2,
+  "firstLine": 113,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([trace,weighted],direction)",
+    "projection": "f4afc47a310ea4ed18eda3cab3deb5a36235f14799d9d3a906fd567512a60204",
+    "declaration": "U110S64e51e33cd3bd48ebb4ec0a450bf6a2995112604de2f442d83d823ee58517db3.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      32,
+      8
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       32
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "111.obl",
+  "digest": "08b97f8229ba51304d06fec97c15bd0d47f275f7913ee014304520b4fd576dff",
+  "receipt": "1f6dd9838bad4b5299a6f6d57e3f033a1a08d374073a22e83fb627004fc7ec5a",
+  "n": 3,
+  "firstLine": 132,
+  "claims": [
+   {
+    "line": 7,
+    "source": "prove covers([powerfirst,powersecond],powerdifference)",
+    "projection": "ee22ae1993478d62a18efd9866be69598fa07a191e5184a4b23986faac5982b3",
+    "declaration": "U111S08b97f8229ba51304d06fec97c15bd0d47f275f7913ee014304520b4fd576dff.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "refute covers(powerdifference,powersum)",
+    "projection": "a56e4071e736d80aa04951f2712bf4df2e509baed936a74ea6cf3badf1b71978",
+    "declaration": "U111S08b97f8229ba51304d06fec97c15bd0d47f275f7913ee014304520b4fd576dff.j1",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       3
+      ],
+      [
+       5
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "112.obl",
+  "digest": "6fa82eee03341a101ef10fa283e719d4513808cfa65cc2f088ad55fc832ebbac",
+  "receipt": "0448b0144af775960764087cb3299bb00fbef6db4ab9aab68a40720c4ed99460",
+  "n": 2,
+  "firstLine": 146,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(barcode,target)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U112S6fa82eee03341a101ef10fa283e719d4513808cfa65cc2f088ad55fc832ebbac.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([barcode,phase],target)",
+    "projection": "6cd8aab16cf89ba312feea69a68931350673816f949550cc9a72cc1c9c5a699d",
+    "declaration": "U112S6fa82eee03341a101ef10fa283e719d4513808cfa65cc2f088ad55fc832ebbac.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "113.obl",
+  "digest": "fb349d2f83bc66c54dce6c06a55c5743295272df84572047d6e7100a27041375",
+  "receipt": "17dae16b2263c4ae378225a71e62386e81a0ea5b511f373b21aecfdb39e16299",
+  "n": 2,
+  "firstLine": 153,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(beatsgeography,cutwins)",
+    "projection": "df2c8f9249d2fb1b71acd1c9eaafc746bec222cfeee444737113c55880dfe7ae",
+    "declaration": "U113Sfb349d2f83bc66c54dce6c06a55c5743295272df84572047d6e7100a27041375.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([beatsgeography,intactwins],cutwins)",
+    "projection": "7e4f74148c7f5a85a369cd581efc70c22e27dca6a3b1f6fb8ada43faa3bfeb08",
+    "declaration": "U113Sfb349d2f83bc66c54dce6c06a55c5743295272df84572047d6e7100a27041375.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "114.obl",
+  "digest": "ec88810c744653ae3b0fa56712a34d7d880707acef4e46e49b76690d891799c7",
+  "receipt": "bb5ab1c7e2ccffc26b61ae28bf78c1043a84596f21d25e04bf866042bdc44f88",
+  "n": 3,
+  "firstLine": 160,
+  "claims": [
+   {
+    "line": 11,
+    "source": "refute covers(pooled,patches)",
+    "projection": "638c9ed672e2b63362b6612e1b9fc716d17729efbb1cf9d3be2fba3e5ed6c870",
+    "declaration": "U114Sec88810c744653ae3b0fa56712a34d7d880707acef4e46e49b76690d891799c7.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "refute covers([pooled,sectorzero],patches)",
+    "projection": "2bf640ad79356a65feccb7c67c836cab8a34327de476272b67b7c27e58a908b3",
+    "declaration": "U114Sec88810c744653ae3b0fa56712a34d7d880707acef4e46e49b76690d891799c7.j1",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove covers([pooled,sectorzero,sectorone],patches)",
+    "projection": "874dd0dbe5a29d5ab887b24e101bf84e55efec177737c5ff9b136fa048c40fc2",
+    "declaration": "U114Sec88810c744653ae3b0fa56712a34d7d880707acef4e46e49b76690d891799c7.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "115.obl",
+  "digest": "b6321ec2ceaab05022e4e04da8c29b3a6822814787e82527c92b3a125540cad6",
+  "receipt": "a724188a0b4c645616abcf0ade05f890e275564db2d7fe1325653341a5e8d1f0",
+  "n": 2,
+  "firstLine": 170,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([currentmeans,nextinput],negativeb)",
+    "projection": "991753682542bd6737a821ab0a1be191b53d564193a6bb5fd59deb00742dd621",
+    "declaration": "U115Sb6321ec2ceaab05022e4e04da8c29b3a6822814787e82527c92b3a125540cad6.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([currentmeans,nextinput,priorunion],negativeb)",
+    "projection": "28a0e6c410682eebd17063910c645c5eadabada7d21f6decc23fd00efce737a0",
+    "declaration": "U115Sb6321ec2ceaab05022e4e04da8c29b3a6822814787e82527c92b3a125540cad6.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "116.obl",
+  "digest": "7d3da20d171b22e8961ea31240c58af2e971142fa36849928d55b88b1cfef1ad",
+  "receipt": "c2369bd2e90cebb5a7476c4917d2e6bd0bd8126d25d96fa84136cc90f37e259b",
+  "n": 8,
+  "firstLine": 178,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([first,second],world)",
+    "projection": "f09e64544ce11dce0ac66a2bffe331110be9c867e770dc802e7f7534e25674dd",
+    "declaration": "U116S7d3da20d171b22e8961ea31240c58af2e971142fa36849928d55b88b1cfef1ad.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers([first,third],world)",
+    "projection": "c685793159ea7cc3762fbfe286cf5eb4295a2c328006e8090e58a8290e0de557",
+    "declaration": "U116S7d3da20d171b22e8961ea31240c58af2e971142fa36849928d55b88b1cfef1ad.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "refute covers([second,third],world)",
+    "projection": "8c7396ab29ff562c1dc668fc3ddf6fb5694872c66f0fb6bf41b137b5975dc67e",
+    "declaration": "U116S7d3da20d171b22e8961ea31240c58af2e971142fa36849928d55b88b1cfef1ad.j2",
+    "witness": {
+     "pair": [
+      0,
+      4
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers([first,second,third],world)",
+    "projection": "cad0130178227d1a77de4a4ff7a28f769ad818ee9352c5812477b83012ff2568",
+    "declaration": "U116S7d3da20d171b22e8961ea31240c58af2e971142fa36849928d55b88b1cfef1ad.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "117.obl",
+  "digest": "c73f1ad040118c9f95ef5b09f9ce23e63e18e7df51406ec91a4f7b5f9e74fab8",
+  "receipt": "a8a26cce507c9dfdc7ce7999b9f73935368891cf31d3b56e0f232cb68161e6d8",
+  "n": 8,
+  "firstLine": 188,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers([first,second],odd)",
+    "projection": "f09e64544ce11dce0ac66a2bffe331110be9c867e770dc802e7f7534e25674dd",
+    "declaration": "U117Sc73f1ad040118c9f95ef5b09f9ce23e63e18e7df51406ec91a4f7b5f9e74fab8.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "refute covers([first,third],odd)",
+    "projection": "c685793159ea7cc3762fbfe286cf5eb4295a2c328006e8090e58a8290e0de557",
+    "declaration": "U117Sc73f1ad040118c9f95ef5b09f9ce23e63e18e7df51406ec91a4f7b5f9e74fab8.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers([second,third],odd)",
+    "projection": "8c7396ab29ff562c1dc668fc3ddf6fb5694872c66f0fb6bf41b137b5975dc67e",
+    "declaration": "U117Sc73f1ad040118c9f95ef5b09f9ce23e63e18e7df51406ec91a4f7b5f9e74fab8.j2",
+    "witness": {
+     "pair": [
+      0,
+      4
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([first,second,third],odd)",
+    "projection": "cad0130178227d1a77de4a4ff7a28f769ad818ee9352c5812477b83012ff2568",
+    "declaration": "U117Sc73f1ad040118c9f95ef5b09f9ce23e63e18e7df51406ec91a4f7b5f9e74fab8.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "118.obl",
+  "digest": "27d6fea1081467f1fe74fe54df42b7c9a98f49ec3ec6a4ae01d905dca0acc3b4",
+  "receipt": "2cac741a66733a526993927712a0e9b1d365a1f6ab6e5eb78d132e1c8653eb76",
+  "n": 3,
+  "firstLine": 198,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(path,accepted)",
+    "projection": "5aa1ca19080dc0b4a80e4543dceaac49d949f4783249648783270eab214ca329",
+    "declaration": "U118S27d6fea1081467f1fe74fe54df42b7c9a98f49ec3ec6a4ae01d905dca0acc3b4.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "refute covers([path,requiredVersion],accepted)",
+    "projection": "e8a92f67c1d1d211b8d9303617a8a95542d0c42edee827247a60938a08324125",
+    "declaration": "U118S27d6fea1081467f1fe74fe54df42b7c9a98f49ec3ec6a4ae01d905dca0acc3b4.j1",
+    "witness": {
+     "pair": [
+      1,
+      2
+     ],
+     "same": [
+      0,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([path,requiredVersion,suppliedVersion],accepted)",
+    "projection": "d3a9c2cd4f2ccc2823dc138c3edfb12040d8b42de3bde5b4f422518f5c2c3d3d",
+    "declaration": "U118S27d6fea1081467f1fe74fe54df42b7c9a98f49ec3ec6a4ae01d905dca0acc3b4.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "119.obl",
+  "digest": "26af85ddd84f4a43f0040a168b7d40d26a294f0d9ae68d5aff0ad10ef799ba94",
+  "receipt": "eacc8534166f10e0947ec5283e4f8d51fad378f0f02399114fce129df3266516",
+  "n": 3,
+  "firstLine": 207,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(intended,outsiders)",
+    "projection": "70e70bdd978ed197340f517cdcb47b4d6647b25b326ed69cbea40561aa9c7263",
+    "declaration": "U119S26af85ddd84f4a43f0040a168b7d40d26a294f0d9ae68d5aff0ad10ef799ba94.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([intended,outsiders],accesspattern)",
+    "projection": "bc905fbac56a9dfd537c49a7aa6691ffac1d1feb1225995a71e7e6961de0876b",
+    "declaration": "U119S26af85ddd84f4a43f0040a168b7d40d26a294f0d9ae68d5aff0ad10ef799ba94.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "120.obl",
+  "digest": "7cb7a0404b9465a7c601296dbaa08713266e2a507e29b1b600a90f87671646b5",
+  "receipt": "60af6ee421095a76f5f9325a52f737e145a28c93ed2ab462f2b3526813a9ddee",
+  "n": 4,
+  "firstLine": 215,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(radial,label)",
+    "projection": "d2a6c2e782c611e09bdcd2180f629ffb0b8115b1aa7bd6d1d2a8d1678ce931eb",
+    "declaration": "U120S7cb7a0404b9465a7c601296dbaa08713266e2a507e29b1b600a90f87671646b5.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "refute covers(vertical,label)",
+    "projection": "afe81003f4e66e318ed3ab862ca8c2b396a58e2456bb7cc4057ca60551ea9ee2",
+    "declaration": "U120S7cb7a0404b9465a7c601296dbaa08713266e2a507e29b1b600a90f87671646b5.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([radial,vertical],label)",
+    "projection": "1ef7acb56a1cbfc341c6673e26032e96a34c7b06326a12927541565c9f31d488",
+    "declaration": "U120S7cb7a0404b9465a7c601296dbaa08713266e2a507e29b1b600a90f87671646b5.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "121.obl",
+  "digest": "a464e9cc50b49c0028e6054b534ccb2d05e2e10faeb35bb85c32530598dc2795",
+  "receipt": "ebe910123b1028f4dd7091c8e1265c512b721077116560dfab4d9f986b5a3c75",
+  "n": 2,
+  "firstLine": 223,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(degree,largest)",
+    "projection": "b26a13e8c0aac3b6be5b2c042b4f322625e95bad8d5fa352c0c64723d8e12675",
+    "declaration": "U121Sa464e9cc50b49c0028e6054b534ccb2d05e2e10faeb35bb85c32530598dc2795.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      2
+     ],
+     "answers": [
+      [
+       8
+      ],
+      [
+       4
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([degree,joined],largest)",
+    "projection": "6c0a2333847e0202f5ad0bbb1adb11150b79238dd0c888212b2a98de47571b75",
+    "declaration": "U121Sa464e9cc50b49c0028e6054b534ccb2d05e2e10faeb35bb85c32530598dc2795.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        8
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "122.obl",
+  "digest": "c4a83e3a92c34b38dd26a6002a383c80272132a8be78ea2b6c25964380e01b69",
+  "receipt": "00a158b32453112441b27d8eb338f33987aa615befe7d5f807f607d216cd08e8",
+  "n": 4,
+  "firstLine": 234,
+  "claims": [
+   {
+    "line": 6,
+    "source": "refute covers(angleshuffle,meanshare)",
+    "projection": "bdbd69d350e9bea5a7186bf9b33dcb45328c302e5907c8abb13ef4adb8457fe2",
+    "declaration": "U122Sc4a83e3a92c34b38dd26a6002a383c80272132a8be78ea2b6c25964380e01b69.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       91207
+      ],
+      [
+       101230
+      ]
+     ]
+    }
+   },
+   {
+    "line": 7,
+    "source": "refute covers(radiusshuffle,meanshare)",
+    "projection": "9dded2bfb71bc051e15ffbe676151327b9683c20fc18721ab04bc03bd5990f12",
+    "declaration": "U122Sc4a83e3a92c34b38dd26a6002a383c80272132a8be78ea2b6c25964380e01b69.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       91207
+      ],
+      [
+       89100
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([angleshuffle,radiusshuffle],meanshare)",
+    "projection": "9c5c013b2ef4c15e4965a6b1945ea95e354f10278d97b15e2c24bdfe7475c622",
+    "declaration": "U122Sc4a83e3a92c34b38dd26a6002a383c80272132a8be78ea2b6c25964380e01b69.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        91207
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        101230
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        89100
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        89512
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "123.obl",
+  "digest": "d0de67dc62e39a0fcaf0ff5d19497ca67536deea58180ba83db5b085e6c0de97",
+  "receipt": "8fa52238d79260a7e4c72798e6ebcd8a253a1bdeed415bc06b656f7041ca3e7f",
+  "n": 2,
+  "firstLine": 258,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([firstdiag,seconddiag],releaseclass)",
+    "projection": "b060f3c653a98264126335ce27813f961ec93c4c092e6bd06ce4f7b940bd560c",
+    "declaration": "U123Sd0de67dc62e39a0fcaf0ff5d19497ca67536deea58180ba83db5b085e6c0de97.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      45,
+      45
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers(crossentry,releaseclass)",
+    "projection": "489d3860d57caf3833d08c06727b91524b10bf772f7c96cf07732578a4544cef",
+    "declaration": "U123Sd0de67dc62e39a0fcaf0ff5d19497ca67536deea58180ba83db5b085e6c0de97.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        40
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "124.obl",
+  "digest": "0023457545a885218425ae689b5c0a8376756e9d873c7aabd5b4175327ba7533",
+  "receipt": "40b0bcf34f0f01f45488af3f67ffa895c0d7c08017a74383acc6fc4e2872edcc",
+  "n": 2,
+  "firstLine": 281,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(barcode,target)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U124S0023457545a885218425ae689b5c0a8376756e9d873c7aabd5b4175327ba7533.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([barcode,phase],target)",
+    "projection": "6cd8aab16cf89ba312feea69a68931350673816f949550cc9a72cc1c9c5a699d",
+    "declaration": "U124S0023457545a885218425ae689b5c0a8376756e9d873c7aabd5b4175327ba7533.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "125.obl",
+  "digest": "95854df7475cd5a03ef8e076f4b0e2600528a846fc71599576237568410d9ba1",
+  "receipt": "db5df2c11b22dc0a3e6d2a6d134c7d1929ef8216c84ec5290600c1b8270c145c",
+  "n": 4,
+  "firstLine": 288,
+  "claims": [
+   {
+    "line": 8,
+    "source": "prove covers(source,answer)",
+    "projection": "9fc9b145f595145bc9d126a5da4b2a05084d09f423bc98db3bb55c445a30566a",
+    "declaration": "U125S95854df7475cd5a03ef8e076f4b0e2600528a846fc71599576237568410d9ba1.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers(destination,answer)",
+    "projection": "bfdd501d0e499963b3c1c6393e5573ecfea56a38bc7ed63a05c21d7d9b3ad770",
+    "declaration": "U125S95854df7475cd5a03ef8e076f4b0e2600528a846fc71599576237568410d9ba1.j1",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([destination,source],answer)",
+    "projection": "78b59f39813583db0b86c70d55395d6cc04fd71634cf8d1a92d9932f7d3d4c1e",
+    "declaration": "U125S95854df7475cd5a03ef8e076f4b0e2600528a846fc71599576237568410d9ba1.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "126.obl",
+  "digest": "7fe388a52b27dddddc34a98b6d3162d2387d034dc4f967e6e4881bc0d4e5b2f6",
+  "receipt": "2a8423845c00f05a00b440f3617dc94220901972ef97b6d43e820ff9a6ec9cba",
+  "n": 2,
+  "firstLine": 296,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers([configuration,gap],response)",
+    "projection": "2617aeb2f15c82aab47d20472dd71b6ab927b4dace6ff3c8eb1c195e46ac89ae",
+    "declaration": "U126S7fe388a52b27dddddc34a98b6d3162d2387d034dc4f967e6e4881bc0d4e5b2f6.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([configuration,gap,trace],response)",
+    "projection": "cd9e4f3a0e8ab1b112fef7f1b267083c27091d1b87f7575040cc0b43e859934c",
+    "declaration": "U126S7fe388a52b27dddddc34a98b6d3162d2387d034dc4f967e6e4881bc0d4e5b2f6.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "127.obl",
+  "digest": "fde6c9abc98c17745c6fd31237edc1502664fea747cbfbddca845b42f851f47e",
+  "receipt": "ec64424c9c0f414df5e5fe968cc186c2ff8aabb8543410354e7b5256d637dab6",
+  "n": 3,
+  "firstLine": 304,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers([activation,organization],successor)",
+    "projection": "bd4724f5eb6b6a83f540931fcc2d64fce062ba9242631028cd826f15e06ea3ee",
+    "declaration": "U127Sfde6c9abc98c17745c6fd31237edc1502664fea747cbfbddca845b42f851f47e.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([activation,organization,trace],successor)",
+    "projection": "d47d39850c51bdfa9b88a580336306d9eff2145d183b95840d4ddeda7dbc9241",
+    "declaration": "U127Sfde6c9abc98c17745c6fd31237edc1502664fea747cbfbddca845b42f851f47e.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "128.obl",
+  "digest": "70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce",
+  "receipt": "42d0513d00c46e7583206401e5842d56712c43511f967848407c0ee580f30410",
+  "n": 6,
+  "firstLine": 312,
+  "claims": [
+   {
+    "line": 11,
+    "source": "prove covers(view,answer)",
+    "projection": "fb43a96322b8cc23ec4cd351dc8e987dabbee360f24ed2cce3b4de6dfdc161ad",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers(view,nextanswer)",
+    "projection": "edebd6166c96d1e89b102806e49ac14ff4e91edbad5634380cf3ab2990567645",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "refute covers(view,nextview)",
+    "projection": "3a10c01445bc9ed147700fefa1599a82ef716744229df7c378c65a19a1322e76",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j2",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "refute covers(view,lateranswer)",
+    "projection": "27067e379f35d5d2465894685ede607e2a5c7ecda13e391b30721ccdc4fd9432",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j3",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 15,
+    "source": "prove covers([view,extra],nextview)",
+    "projection": "61c07bd411e24adb40f3a7a0f6ce993539b58fcbae6a520b650c20d8bbe8a616",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j4",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 16,
+    "source": "prove covers([view,extra],nextextra)",
+    "projection": "02f92eb63efa5e61c620944b9842c428bd409f83370515dba7d98a317dc24f65",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j5",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 17,
+    "source": "prove covers([view,extra],lateranswer)",
+    "projection": "7ae7ff607900cfb65fe13b5373a4aa7ba3c23e8c30022a821857a2681161fc33",
+    "declaration": "U128S70770518175df96eab71ed3b3985823f29d4c635b0edd5443099336c627120ce.j6",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "129.obl",
+  "digest": "df95f36b0c68b3768c11fc42428af7ff9714ccec55dadf88dc923055a43bb785",
+  "receipt": "9789b7b94a1fc159f7ff8b876a1ff8ab3f1ff469c5770e81d241cbc95d741449",
+  "n": 8,
+  "firstLine": 330,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([first,second],parity)",
+    "projection": "f09e64544ce11dce0ac66a2bffe331110be9c867e770dc802e7f7534e25674dd",
+    "declaration": "U129Sdf95f36b0c68b3768c11fc42428af7ff9714ccec55dadf88dc923055a43bb785.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers([first,third],parity)",
+    "projection": "c685793159ea7cc3762fbfe286cf5eb4295a2c328006e8090e58a8290e0de557",
+    "declaration": "U129Sdf95f36b0c68b3768c11fc42428af7ff9714ccec55dadf88dc923055a43bb785.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "refute covers([second,third],parity)",
+    "projection": "8c7396ab29ff562c1dc668fc3ddf6fb5694872c66f0fb6bf41b137b5975dc67e",
+    "declaration": "U129Sdf95f36b0c68b3768c11fc42428af7ff9714ccec55dadf88dc923055a43bb785.j2",
+    "witness": {
+     "pair": [
+      0,
+      4
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers([first,second,third],parity)",
+    "projection": "cad0130178227d1a77de4a4ff7a28f769ad818ee9352c5812477b83012ff2568",
+    "declaration": "U129Sdf95f36b0c68b3768c11fc42428af7ff9714ccec55dadf88dc923055a43bb785.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "130.obl",
+  "digest": "799f88beed369baff55da731a009939514aa1a222402363016297b0f154a4664",
+  "receipt": "2c337ca5515aaf159aa718959968636a6b3e1b53f87b7af597afcc96ce3549ed",
+  "n": 3,
+  "firstLine": 340,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(folded,locationId)",
+    "projection": "6eaaa8a5b46de7bced4d1ef78a4c28eeef908b5f5d34d0befe48af006f791a0d",
+    "declaration": "U130S799f88beed369baff55da731a009939514aa1a222402363016297b0f154a4664.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([folded,branchBit],locationId)",
+    "projection": "7727dd3fb639ac6db393af729d823141679251512a3becc60dbc8e483f99efc0",
+    "declaration": "U130S799f88beed369baff55da731a009939514aa1a222402363016297b0f154a4664.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "131.obl",
+  "digest": "cb5b1e73174a402be91c7e7f8ee2070723d95952f7de8c661bc6b46556dab615",
+  "receipt": "2a770cda81e70aafbc914a835184a8f20823e9b61099c544655ff86b28bf81a6",
+  "n": 4,
+  "firstLine": 348,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(first,relation)",
+    "projection": "157c94068b10fd901ed00dcceeaf4a7fb72bef88958051956d3d368fc519dcef",
+    "declaration": "U131Scb5b1e73174a402be91c7e7f8ee2070723d95952f7de8c661bc6b46556dab615.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "refute covers(relation,second)",
+    "projection": "19453850f16a5fdcddeeb9108738fac96bf0149447e1e5d6f058459b0bb68364",
+    "declaration": "U131Scb5b1e73174a402be91c7e7f8ee2070723d95952f7de8c661bc6b46556dab615.j1",
+    "witness": {
+     "pair": [
+      0,
+      3
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([first,relation],second)",
+    "projection": "8395fa6dbecf193dae7232490bf4e382a3ea1d2909b2355febb1733c875e4f94",
+    "declaration": "U131Scb5b1e73174a402be91c7e7f8ee2070723d95952f7de8c661bc6b46556dab615.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "132.obl",
+  "digest": "186ecca6554935308768d0f8e77f6aa6ac5d04026840201171a16678aa50aaf2",
+  "receipt": "154200ba3f739fbd511fe7a100efb81ffe5e4b3a1564cb6b9b3df2956379aac6",
+  "n": 4,
+  "firstLine": 356,
+  "claims": [
+   {
+    "line": 7,
+    "source": "prove covers(first,first)",
+    "projection": "d37919399539b293e5dbe63d5cf081e5e2d6a9d00631708a7b74184b186b6e73",
+    "declaration": "U132S186ecca6554935308768d0f8e77f6aa6ac5d04026840201171a16678aa50aaf2.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(second,second)",
+    "projection": "9fc9b145f595145bc9d126a5da4b2a05084d09f423bc98db3bb55c445a30566a",
+    "declaration": "U132S186ecca6554935308768d0f8e77f6aa6ac5d04026840201171a16678aa50aaf2.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers(first,joint)",
+    "projection": "3667629bb00f616bf9f0498d748e8a0eed720ca4b077f0274cbeff7143dc16e6",
+    "declaration": "U132S186ecca6554935308768d0f8e77f6aa6ac5d04026840201171a16678aa50aaf2.j2",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers(second,joint)",
+    "projection": "4c42e40d3f5d24ed51b659a396e1c80d4c7a9025c49b18181ddba756a6e2664f",
+    "declaration": "U132S186ecca6554935308768d0f8e77f6aa6ac5d04026840201171a16678aa50aaf2.j3",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([first,second],joint)",
+    "projection": "daf9385582dd5533f3e1858069dd80ea56fcf5a66817026073210427949cf8b7",
+    "declaration": "U132S186ecca6554935308768d0f8e77f6aa6ac5d04026840201171a16678aa50aaf2.j4",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "134.obl",
+  "digest": "68f78bb6f2744f5d73549c685e8176c59ed00f2ff608a3229cba9dd5fd13f161",
+  "receipt": "f8bbabd301804dd01a51a6a4ed936bb675b6e3be7a49568cb9d39cb50a731766",
+  "n": 3,
+  "firstLine": 367,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([marginalx,marginaly],relation)",
+    "projection": "19df847f148799f96380a472cddda89c6ed03db48331fd98d7b3fb2503ddc05f",
+    "declaration": "U134S68f78bb6f2744f5d73549c685e8176c59ed00f2ff608a3229cba9dd5fd13f161.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([marginalx,marginaly,jointagreement],relation)",
+    "projection": "202bdbf165e7fcf7d2588c683fe76c8fdbcc434af527bb39a896ee12e0692c90",
+    "declaration": "U134S68f78bb6f2744f5d73549c685e8176c59ed00f2ff608a3229cba9dd5fd13f161.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "135.obl",
+  "digest": "f8d20dd2811bc087defe1fedfbba58fbac97a9945f763bde4ba246076f8aa917",
+  "receipt": "ba8314759d33fdcb7150726159660dfcfb0b3adae812c6c2fea4b00ac070dc80",
+  "n": 2,
+  "firstLine": 377,
+  "claims": [
+   {
+    "line": 12,
+    "source": "refute covers([foldedstart,foldedmiddle,foldedend,endbranch],crossings)",
+    "projection": "7da1ae2197e92e23eeac46464213172e44d9d101b719faf91295076f6b7a19c3",
+    "declaration": "U135Sf8d20dd2811bc087defe1fedfbba58fbac97a9945f763bde4ba246076f8aa917.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove covers(middlebranch,crossings)",
+    "projection": "c437f13ceb616be0f8a8a117ef9ce48ef34f7c8d39b7b44bb5e31e4065787da8",
+    "declaration": "U135Sf8d20dd2811bc087defe1fedfbba58fbac97a9945f763bde4ba246076f8aa917.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "137.obl",
+  "digest": "c981d62d6a51fdde48890bd9c809acedf33a122a24ea05e789dfe5893519bf3e",
+  "receipt": "2100a17200a7edb99500641066eb7d6b50f066025b4e9f859161ffc7db997a83",
+  "n": 4,
+  "firstLine": 388,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(folded,address)",
+    "projection": "3667629bb00f616bf9f0498d748e8a0eed720ca4b077f0274cbeff7143dc16e6",
+    "declaration": "U137Sc981d62d6a51fdde48890bd9c809acedf33a122a24ea05e789dfe5893519bf3e.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([folded,branchRead],address)",
+    "projection": "daf9385582dd5533f3e1858069dd80ea56fcf5a66817026073210427949cf8b7",
+    "declaration": "U137Sc981d62d6a51fdde48890bd9c809acedf33a122a24ea05e789dfe5893519bf3e.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "138.obl",
+  "digest": "eb87398f3a97443d858d445dbad90c8ecc284ad1830359556e4edb51d912f435",
+  "receipt": "b7b190412abbb0945722f624b7b6c972a059a717c31086be850d7f56f81f8d28",
+  "n": 2,
+  "firstLine": 396,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(folded,branchRead)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U138Seb87398f3a97443d858d445dbad90c8ecc284ad1830359556e4edb51d912f435.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([folded,bisector],branchRead)",
+    "projection": "aa41c941b579f71662a6f8d9cfa0d02aac238b050ccea3450635433ee039d934",
+    "declaration": "U138Seb87398f3a97443d858d445dbad90c8ecc284ad1830359556e4edb51d912f435.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "139.obl",
+  "digest": "24d2295057dd63c35908591cff82a71d40988ff29bb90f4c86f77f0c9f8c8148",
+  "receipt": "d0a5b82b13dfcb7eaef98681cf02adf5f118c65a3636b77fc1dd3e8cce8554ed",
+  "n": 16,
+  "firstLine": 404,
+  "claims": [
+   {
+    "line": 9,
+    "source": "prove covers([leftparity,rightparity],relation)",
+    "projection": "1f443776ee4e3f5e5637eb6a6fc8630a997c0beea5f41caafb139d1730866084",
+    "declaration": "U139S24d2295057dd63c35908591cff82a71d40988ff29bb90f4c86f77f0c9f8c8148.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers([leftand,rightand],relation)",
+    "projection": "4c3d3e830c30a82632d155a3934493b9e771b45209b5030794b1ec966e9146a4",
+    "declaration": "U139S24d2295057dd63c35908591cff82a71d40988ff29bb90f4c86f77f0c9f8c8148.j1",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "140.obl",
+  "digest": "1b5252f84748b4a4a3a21a24381ac9cae01fd7c5370cc645745467cfc969151f",
+  "receipt": "95c53f35338fcb4413bd236ab9718bb231a927d189244968fc6da56449cfb832",
+  "n": 4,
+  "firstLine": 413,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(present,future)",
+    "projection": "d2a6c2e782c611e09bdcd2180f629ffb0b8115b1aa7bd6d1d2a8d1678ce931eb",
+    "declaration": "U140S1b5252f84748b4a4a3a21a24381ac9cae01fd7c5370cc645745467cfc969151f.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([present,hidden],future)",
+    "projection": "1ef7acb56a1cbfc341c6673e26032e96a34c7b06326a12927541565c9f31d488",
+    "declaration": "U140S1b5252f84748b4a4a3a21a24381ac9cae01fd7c5370cc645745467cfc969151f.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "141.obl",
+  "digest": "9f0e31bfb20eb09c9988dbc151e2017506bbeee6a7e145e151b62bff3c556929",
+  "receipt": "d448e5ecae03f409c4f85d28ddb1201ad22f7da9a1533eab3299975280452c5b",
+  "n": 4,
+  "firstLine": 420,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(firstbit,thirdbit)",
+    "projection": "d2a6c2e782c611e09bdcd2180f629ffb0b8115b1aa7bd6d1d2a8d1678ce931eb",
+    "declaration": "U141S9f0e31bfb20eb09c9988dbc151e2017506bbeee6a7e145e151b62bff3c556929.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "refute covers(secondbit,thirdbit)",
+    "projection": "afe81003f4e66e318ed3ab862ca8c2b396a58e2456bb7cc4057ca60551ea9ee2",
+    "declaration": "U141S9f0e31bfb20eb09c9988dbc151e2017506bbeee6a7e145e151b62bff3c556929.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([firstbit,secondbit],thirdbit)",
+    "projection": "1ef7acb56a1cbfc341c6673e26032e96a34c7b06326a12927541565c9f31d488",
+    "declaration": "U141S9f0e31bfb20eb09c9988dbc151e2017506bbeee6a7e145e151b62bff3c556929.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "142.obl",
+  "digest": "aa351e33e01ca6cf0792365ce15162b47cb69c4ea8c7051fe6face5a5b66baae",
+  "receipt": "9e153dd5e138d694acfd959d3a6517ae9387ce9b3e12dbda96898b23668e9960",
+  "n": 2,
+  "firstLine": 428,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([first,second],slope)",
+    "projection": "2617aeb2f15c82aab47d20472dd71b6ab927b4dace6ff3c8eb1c195e46ac89ae",
+    "declaration": "U142Saa351e33e01ca6cf0792365ce15162b47cb69c4ea8c7051fe6face5a5b66baae.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([first,second,basin],slope)",
+    "projection": "cd9e4f3a0e8ab1b112fef7f1b267083c27091d1b87f7575040cc0b43e859934c",
+    "declaration": "U142Saa351e33e01ca6cf0792365ce15162b47cb69c4ea8c7051fe6face5a5b66baae.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "143.obl",
+  "digest": "693fdb792e5681f81a7f7c486d82d4a93ece4c92526cff8c646fb4c64aaddbc9",
+  "receipt": "116f7b7844db0c8953ae858588490e83af74a756e777e9d859083aeba1276685",
+  "n": 4,
+  "firstLine": 436,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([first,second],path)",
+    "projection": "06dcd53afacb9e3c6bf64fc6bcc9bfe46196955d37314b438b7b4be8630a8b4b",
+    "declaration": "U143S693fdb792e5681f81a7f7c486d82d4a93ece4c92526cff8c646fb4c64aaddbc9.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      2
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([first,second,initial],path)",
+    "projection": "43ebb810484909f505bd6897ade00dff76c2122e33c603707d7c19f341ab4618",
+    "declaration": "U143S693fdb792e5681f81a7f7c486d82d4a93ece4c92526cff8c646fb4c64aaddbc9.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        2,
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        5
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        3,
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        1,
+        2
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "144.obl",
+  "digest": "a00280210d93b13dcf433cc5d0d24c4424e94879f9d57a7c367ab63c2ccc5ed2",
+  "receipt": "ea708d44f8e689306272360b36be87e101e4dea56a74435af4b9e07803f0cc6f",
+  "n": 2,
+  "firstLine": 449,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers(passive,oddsclass)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U144Sa00280210d93b13dcf433cc5d0d24c4424e94879f9d57a7c367ab63c2ccc5ed2.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([passive,positivecontrast],oddsclass)",
+    "projection": "6cd8aab16cf89ba312feea69a68931350673816f949550cc9a72cc1c9c5a699d",
+    "declaration": "U144Sa00280210d93b13dcf433cc5d0d24c4424e94879f9d57a7c367ab63c2ccc5ed2.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "145.obl",
+  "digest": "5061f3be17b3b276d4d866bc34d5d4bb8db4f81c7e2a4e263947342ea29bbf08",
+  "receipt": "71cef3b72aacafc0296f55b0870878e6995ee4128d42ae8b9a58762c6ac7de99",
+  "n": 3,
+  "firstLine": 456,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers(returned,increased)",
+    "projection": "4e73516cf8659caa5a49667c72748d724d7f52959a0abbd81468564e2a152ec7",
+    "declaration": "U145S5061f3be17b3b276d4d866bc34d5d4bb8db4f81c7e2a4e263947342ea29bbf08.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers(crossed,increased)",
+    "projection": "fdb926cde64455fcce938deb11aabbdd72001e7a05086f68c9767ff9534abe2a",
+    "declaration": "U145S5061f3be17b3b276d4d866bc34d5d4bb8db4f81c7e2a4e263947342ea29bbf08.j1",
+    "witness": {
+     "pair": [
+      1,
+      2
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([crossed,cleared],increased)",
+    "projection": "39fe184cda4a9b2398aac3e2e77808c52ae2bc4b8bcbb2ab872da86f00ac4f5e",
+    "declaration": "U145S5061f3be17b3b276d4d866bc34d5d4bb8db4f81c7e2a4e263947342ea29bbf08.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "146.obl",
+  "digest": "86d750dd97f9fabf16734d313e7a0cb642c7e165a022c1df1e670268fa36e017",
+  "receipt": "db66f9ef2277f58a78e8fa36cf08ef2e2f092d04de1db05d1437b725af84583d",
+  "n": 8,
+  "firstLine": 465,
+  "claims": [
+   {
+    "line": 10,
+    "source": "refute covers([route,left],answer)",
+    "projection": "fea6400dc676987f4faf790a449574b215c5591a8dd43dc6fecdbb7f5f64c7bf",
+    "declaration": "U146S86d750dd97f9fabf16734d313e7a0cb642c7e165a022c1df1e670268fa36e017.j0",
+    "witness": {
+     "pair": [
+      4,
+      5
+     ],
+     "same": [
+      1,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "refute covers([route,right],answer)",
+    "projection": "8c73936eb07c7923432adf6b347ce80b7280edff379730e4560ddc3b262e60c6",
+    "declaration": "U146S86d750dd97f9fabf16734d313e7a0cb642c7e165a022c1df1e670268fa36e017.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "refute covers([left,right],answer)",
+    "projection": "fd9dc5fa170a90c34bf07888f3939b3ab2be29751e03f5f63e74c921c30985b9",
+    "declaration": "U146S86d750dd97f9fabf16734d313e7a0cb642c7e165a022c1df1e670268fa36e017.j2",
+    "witness": {
+     "pair": [
+      1,
+      5
+     ],
+     "same": [
+      0,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove covers([route,left,right],answer)",
+    "projection": "92fb0174441cf4b4ae2267a77db1e35a21ddb8ca4cfadd97ce8726dd78010a23",
+    "declaration": "U146S86d750dd97f9fabf16734d313e7a0cb642c7e165a022c1df1e670268fa36e017.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "147.obl",
+  "digest": "3a54358f67ba94fab80f89ac3b63d696281edade48d937d6285938f0fd47e3a0",
+  "receipt": "adfd7f8f6b5cd9d4ba51ad1b569f2eb867a5a43c95b3f634e271401d31c5827f",
+  "n": 4,
+  "firstLine": 475,
+  "claims": [
+   {
+    "line": 9,
+    "source": "prove covers(fold,drift)",
+    "projection": "d37919399539b293e5dbe63d5cf081e5e2d6a9d00631708a7b74184b186b6e73",
+    "declaration": "U147S3a54358f67ba94fab80f89ac3b63d696281edade48d937d6285938f0fd47e3a0.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers(fold,law)",
+    "projection": "3667629bb00f616bf9f0498d748e8a0eed720ca4b077f0274cbeff7143dc16e6",
+    "declaration": "U147S3a54358f67ba94fab80f89ac3b63d696281edade48d937d6285938f0fd47e3a0.j1",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([fold,mobility],law)",
+    "projection": "daf9385582dd5533f3e1858069dd80ea56fcf5a66817026073210427949cf8b7",
+    "declaration": "U147S3a54358f67ba94fab80f89ac3b63d696281edade48d937d6285938f0fd47e3a0.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "148.obl",
+  "digest": "7fa88a431f33ec951bb5db47ce9f39bbd6d7c2388681da0161644f9fb88ced25",
+  "receipt": "8ccff516c343b744a46bebc6617b8b19d3d6c8bc6a6e9b131fb0dd68de8c876f",
+  "n": 4,
+  "firstLine": 485,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(endpoint,sheet)",
+    "projection": "bfdd501d0e499963b3c1c6393e5573ecfea56a38bc7ed63a05c21d7d9b3ad770",
+    "declaration": "U148S7fa88a431f33ec951bb5db47ce9f39bbd6d7c2388681da0161644f9fb88ced25.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(source,sheet)",
+    "projection": "6a97601ad7d1b7d6c8b7afabf1031613b5a797156dd122c15b40f7645b4dcf78",
+    "declaration": "U148S7fa88a431f33ec951bb5db47ce9f39bbd6d7c2388681da0161644f9fb88ced25.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "149.obl",
+  "digest": "c38ca69b0e74a2e56c7ffe665b864d58c6788cece5e59a15808329b79b915768",
+  "receipt": "7edab7d0e7d1397f5e12cb930dcf85af45a28ffa047f9d41575f299cf8990174",
+  "n": 2,
+  "firstLine": 493,
+  "claims": [
+   {
+    "line": 6,
+    "source": "refute covers(loader,selected)",
+    "projection": "df2c8f9249d2fb1b71acd1c9eaafc746bec222cfeee444737113c55880dfe7ae",
+    "declaration": "U149Sc38ca69b0e74a2e56c7ffe665b864d58c6788cece5e59a15808329b79b915768.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "150.obl",
+  "digest": "724d09d82889fc5af1d61096254a18ba4e1d71e58b8ee831f6e3f9ae442e720d",
+  "receipt": "aef6af0358d03ec5f0716c5506a4427586248a5184683432a0192158d3d1fcc8",
+  "n": 4,
+  "firstLine": 498,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(listprice,patientbill)",
+    "projection": "96d8e326494f2ca77921b2bd412bd452a58aff3afccbf78243d70f8d3008266d",
+    "declaration": "U150S724d09d82889fc5af1d61096254a18ba4e1d71e58b8ee831f6e3f9ae442e720d.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      100
+     ],
+     "answers": [
+      [
+       10
+      ],
+      [
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([listprice,plancode],patientbill)",
+    "projection": "9161586734441dafe3a018fa1769a6a9519ba9a878ea92cf8af65b60c7692570",
+    "declaration": "U150S724d09d82889fc5af1d61096254a18ba4e1d71e58b8ee831f6e3f9ae442e720d.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        100,
+        0
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        100,
+        1
+       ],
+       [
+        20
+       ]
+      ],
+      [
+       [
+        200,
+        0
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        200,
+        1
+       ],
+       [
+        40
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "62.obl",
+  "digest": "63bd3f3ec3cd9788c6883c7b95dbec9f09455c036f72898c13205ce3a389691f",
+  "receipt": "c9a8569798fcc74fd64e732e5d1694a0bd7dd5da8fd655b7da2f4c00ff7cacb7",
+  "n": 8,
+  "firstLine": 517,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([first,second],relation)",
+    "projection": "3c116e13fc1ff7cb647e38ff3ad3f1d8fd099002537914c203010f48c770ca55",
+    "declaration": "U62S63bd3f3ec3cd9788c6883c7b95dbec9f09455c036f72898c13205ce3a389691f.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([first,second,third],relation)",
+    "projection": "4231fe5e2863f4f6e875c931bd737443318a2739592fd392b357d6f18a6ad25b",
+    "declaration": "U62S63bd3f3ec3cd9788c6883c7b95dbec9f09455c036f72898c13205ce3a389691f.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "63.obl",
+  "digest": "a0a9c944909730398e2a8c370dc4e7a15b8f6d3ef0d6d849c9fcf0619e3b9fa6",
+  "receipt": "e4ad191423921dd3cf19b67d7694f17b2f11a89476981e0666f271a67bdaddf5",
+  "n": 2,
+  "firstLine": 525,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(ordinary,partner)",
+    "projection": "9ae568df2829a32b886cba4d7b1b954db9220f1807dd1787c6f14bd9c81b4b36",
+    "declaration": "U63Sa0a9c944909730398e2a8c370dc4e7a15b8f6d3ef0d6d849c9fcf0619e3b9fa6.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      8
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([ordinary,evenramond],partner)",
+    "projection": "3b44909ddd22fd1e870eab9cb1bacc9ae5fa436fa6f12286e73f5eb68b4c6180",
+    "declaration": "U63Sa0a9c944909730398e2a8c370dc4e7a15b8f6d3ef0d6d849c9fcf0619e3b9fa6.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        8,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        8,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "64.obl",
+  "digest": "2b8efb0e99f01bfcb80eb1291d2190694805d9eba7844ac9a4571f546ccbd5d3",
+  "receipt": "d7614a60989d4a7248eaee7be36e003ea5366d7d6af0fe683a9ead8f5902cf24",
+  "n": 2,
+  "firstLine": 535,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(diagonal,outercompatible)",
+    "projection": "9f267dca158d0b9356c7a639c0bc5895be444c643df15995b973f6037c059f5b",
+    "declaration": "U64S2b8efb0e99f01bfcb80eb1291d2190694805d9eba7844ac9a4571f546ccbd5d3.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([diagonal,outerderivative],outercompatible)",
+    "projection": "d9db472f47674491058992e2bca268de7278914c5d1722264f61dec0f43369f5",
+    "declaration": "U64S2b8efb0e99f01bfcb80eb1291d2190694805d9eba7844ac9a4571f546ccbd5d3.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "65.obl",
+  "digest": "953f6ed612cdf92fbb2b7a7f01b8a8ff009395d0da763ab63aee98f32cc86da3",
+  "receipt": "17523b92a85f050b6cf7cf0f06359c79976a9556f619f3569a88b95a99da7ab8",
+  "n": 2,
+  "firstLine": 543,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(endpoint,field)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U65S953f6ed612cdf92fbb2b7a7f01b8a8ff009395d0da763ab63aee98f32cc86da3.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(role,field)",
+    "projection": "428ba23babd501dac2d7f81a6d846c13cae8d59a282dd39e05180d8365b02a95",
+    "declaration": "U65S953f6ed612cdf92fbb2b7a7f01b8a8ff009395d0da763ab63aee98f32cc86da3.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "66.obl",
+  "digest": "4ac78ddfc526c36f9ea3c83453a57afb8895508e6ae6fa3eff21ac3626ae2e82",
+  "receipt": "7841e8e6fc6aa3354320709de00a01f30312caac8f061bcb8f0dd694ec282154",
+  "n": 2,
+  "firstLine": 550,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(schedule,map)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U66S4ac78ddfc526c36f9ea3c83453a57afb8895508e6ae6fa3eff21ac3626ae2e82.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([schedule,comparison],map)",
+    "projection": "6cd8aab16cf89ba312feea69a68931350673816f949550cc9a72cc1c9c5a699d",
+    "declaration": "U66S4ac78ddfc526c36f9ea3c83453a57afb8895508e6ae6fa3eff21ac3626ae2e82.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "68.obl",
+  "digest": "58609a340c7490df99b83d35b37e467800ef68dd9a58921cbe7ea4409ce447a8",
+  "receipt": "578e1e7e67dafcb8f4d7f08ab733956c488750c497cbbb058aa4ac5740329352",
+  "n": 2,
+  "firstLine": 557,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(pairs,defect)",
+    "projection": "e1305e5e1a2e168f03d779b62027d5522e618c660682f5b43b7b7c6e57a55086",
+    "declaration": "U68S58609a340c7490df99b83d35b37e467800ef68dd9a58921cbe7ea4409ce447a8.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       2
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([pairs,common],defect)",
+    "projection": "575e993332bff828a120000935700474d26820b7f4c4ea601207444b8ff34861",
+    "declaration": "U68S58609a340c7490df99b83d35b37e467800ef68dd9a58921cbe7ea4409ce447a8.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "69.obl",
+  "digest": "00067a2c0daabda3259d4324a7c79f5b89431be87a6c468ee255952015aa996a",
+  "receipt": "46c688a9b8468ddd61789cd01125535e882c530625dca34beabd384164e1549d",
+  "n": 4,
+  "firstLine": 565,
+  "claims": [
+   {
+    "line": 12,
+    "source": "refute covers(xInside,squareInside)",
+    "projection": "85e9d576d494095a801e84563712de680c7dfcc39a63aec065b14db2d977387a",
+    "declaration": "U69S00067a2c0daabda3259d4324a7c79f5b89431be87a6c468ee255952015aa996a.j0",
+    "witness": {
+     "pair": [
+      0,
+      3
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "refute covers(yInside,squareInside)",
+    "projection": "43ef3341858655eee3c9de48e9137781ebf5be0d64fc97763be4a47e97be2fe9",
+    "declaration": "U69S00067a2c0daabda3259d4324a7c79f5b89431be87a6c468ee255952015aa996a.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "prove covers([xInside,yInside],squareInside)",
+    "projection": "fd83b9fb5a4dacb8869d2f94e2eac9cc72bcec8d62bcb019bb7c1d3f489e7aea",
+    "declaration": "U69S00067a2c0daabda3259d4324a7c79f5b89431be87a6c468ee255952015aa996a.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "70.obl",
+  "digest": "7617b224c373ab01a9b8ea59c669ab7da81be9cae2e4ffade34412825397a944",
+  "receipt": "3f38becd2468d2b65dba82c32b1f9469825b34d03a32f27482c64418b129f540",
+  "n": 4,
+  "firstLine": 573,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([xview,zview],yproduct)",
+    "projection": "fc99414d661f88c2df776c4126c859ef600f61aaef11ef2175f1d77cedf91334",
+    "declaration": "U70S7617b224c373ab01a9b8ea59c669ab7da81be9cae2e4ffade34412825397a944.j0",
+    "witness": {
+     "pair": [
+      2,
+      3
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       2
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([xview,zview,yproduct],yproduct)",
+    "projection": "6dbdaaf191c3484d7c57f2a16c5cf4891e4dc173ea1abaa876bf3395a3e77198",
+    "declaration": "U70S7617b224c373ab01a9b8ea59c669ab7da81be9cae2e4ffade34412825397a944.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        2
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "71.obl",
+  "digest": "7ab21e3d173b4b467c37b4cfb55d0fb50c308ebf887f4e3673c6471f97451f63",
+  "receipt": "17466f1433ed0e56cf40fd1b1e851960281428db1b2e65627367dfe8714963f8",
+  "n": 3,
+  "firstLine": 581,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([lens,ordinaryfetch],silentneed)",
+    "projection": "f1ace87e95ad7d567d044b785b7420da85e99fef23fc3a05b9cd2aed4565f7a1",
+    "declaration": "U71S7ab21e3d173b4b467c37b4cfb55d0fb50c308ebf887f4e3673c6471f97451f63.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([lens,ordinaryfetch,verifieduse],silentneed)",
+    "projection": "bfa6cf3b52cad52cfb50c38ec5e4f62befbad96f20861d542ba4e70b5e9d0da9",
+    "declaration": "U71S7ab21e3d173b4b467c37b4cfb55d0fb50c308ebf887f4e3673c6471f97451f63.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "72.obl",
+  "digest": "952ce11910cec1134dcc8fd51be706dd2731b3d20d145be46aec885cb1ebdc07",
+  "receipt": "20662d00a55e6bdbd757e9ec4cebe089e2855111db4194e1c1b482489f262d8d",
+  "n": 6,
+  "firstLine": 589,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(angle,family)",
+    "projection": "7dc2c1dc9b6ee7e8fa63664b4c02407fe64328fcdb3062fc9d94349f0c2ecf80",
+    "declaration": "U72S952ce11910cec1134dcc8fd51be706dd2731b3d20d145be46aec885cb1ebdc07.j0",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      30
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(invariant,family)",
+    "projection": "4a5d0139330aea3745a53d65182e5747ad4f5734b09a09eb5399716a8310054f",
+    "declaration": "U72S952ce11910cec1134dcc8fd51be706dd2731b3d20d145be46aec885cb1ebdc07.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        80
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        45
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        60
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "73.obl",
+  "digest": "787c9eede84cf9d5a36127314c12d778f4c43a5bae653ecc55a1384cd037b6ec",
+  "receipt": "423fa47803ec4da33c2d05609f3efa6223f5a531e25844f8863373e03ae27c6e",
+  "n": 2,
+  "firstLine": 608,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([coherent,marginal],mixture)",
+    "projection": "951ba36025400751044793247a29fc036137e4ccb80069c808a51a08a67c6cb4",
+    "declaration": "U73S787c9eede84cf9d5a36127314c12d778f4c43a5bae653ecc55a1384cd037b6ec.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      25
+     ],
+     "answers": [
+      [
+       337
+      ],
+      [
+       81
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([coherent,marginal,correlation],mixture)",
+    "projection": "e2f1e037cd557285aecb4b8a8cc25373395dc80909fa77742c151bc406255e09",
+    "declaration": "U73S787c9eede84cf9d5a36127314c12d778f4c43a5bae653ecc55a1384cd037b6ec.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        25,
+        1
+       ],
+       [
+        337
+       ]
+      ],
+      [
+       [
+        1,
+        25,
+        0
+       ],
+       [
+        81
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "74.obl",
+  "digest": "fe861e6e586837dd2cb0b2daa835298a7f8f7b77597960b225f450c4d0a4aebe",
+  "receipt": "3a66bee832b0db4f1969625a71f6aea2a473cec1ce1c8e7f457decb216d1d406",
+  "n": 3,
+  "firstLine": 628,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers(sectorone,angle)",
+    "projection": "2767a0ffd866ed1914a2adb31e936198453ae789a16cea0df385e61cefa4dac8",
+    "declaration": "U74Sfe861e6e586837dd2cb0b2daa835298a7f8f7b77597960b225f450c4d0a4aebe.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1143400
+     ],
+     "answers": [
+      [
+       40
+      ],
+      [
+       45
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([sectorone,sectortwo],angle)",
+    "projection": "dc2792a5ada805bc4a3131c811f704e7b43ae05ed07d93ce6e9f463a7e7b5267",
+    "declaration": "U74Sfe861e6e586837dd2cb0b2daa835298a7f8f7b77597960b225f450c4d0a4aebe.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1143400,
+        2047594
+       ],
+       [
+        40
+       ]
+      ],
+      [
+       [
+        1143400,
+        2056131
+       ],
+       [
+        45
+       ]
+      ],
+      [
+       [
+        1143400,
+        2065055
+       ],
+       [
+        50
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "75.obl",
+  "digest": "ddefef7083b0cd4b6f4b7b1da2fad5c0aeb92562bdb518bfc1e2dae7d4e3f515",
+  "receipt": "848d0dd39cd14c51363198e2c8d91a471bdd96c9923bc745e28c380f68b33dc7",
+  "n": 2,
+  "firstLine": 680,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(isolated,fixture)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U75Sddefef7083b0cd4b6f4b7b1da2fad5c0aeb92562bdb518bfc1e2dae7d4e3f515.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers(cross,fixture)",
+    "projection": "428ba23babd501dac2d7f81a6d846c13cae8d59a282dd39e05180d8365b02a95",
+    "declaration": "U75Sddefef7083b0cd4b6f4b7b1da2fad5c0aeb92562bdb518bfc1e2dae7d4e3f515.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "76.obl",
+  "digest": "2f53a9728fe35cf6fb945d48f08a42cb5736a2187ac05eae8b9bc1f9f16d793c",
+  "receipt": "55f7219f999d66ab4d7aceb4f7eec3571a5b924657b63aa7952d1552cfe3c946",
+  "n": 2,
+  "firstLine": 687,
+  "claims": [
+   {
+    "line": 10,
+    "source": "refute covers([cutone,cuttwo,cutthree],preparation)",
+    "projection": "350617a881a83cf93cac2ccf8b228e90c286f539944d6c7086fd96ce08cff1a5",
+    "declaration": "U76S2f53a9728fe35cf6fb945d48f08a42cb5736a2187ac05eae8b9bc1f9f16d793c.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      2,
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([cutone,cuttwo,cutthree,bothmiddle],preparation)",
+    "projection": "303b9e843e20841ff8d4cb2a76494121f6f3b5539c254fca194d0dcd02535711",
+    "declaration": "U76S2f53a9728fe35cf6fb945d48f08a42cb5736a2187ac05eae8b9bc1f9f16d793c.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        2,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        1,
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "77.obl",
+  "digest": "9601f3bace54ada83f357b9f665e03843ee0e25f8c0ff80fd62408d70daa8890",
+  "receipt": "555a8040051899f112df3f5d0a92f76f0839b90ff6eb159ed5e1fc87dab56290",
+  "n": 2,
+  "firstLine": 698,
+  "claims": [
+   {
+    "line": 14,
+    "source": "refute covers([rowone,rowtwo,rowthree,colone,coltwo,colthree],massonetwo)",
+    "projection": "aea37f5fd2ce2fd416165b13ad0e0361a6956ffb0b5a86563f5c7ae224fbc73d",
+    "declaration": "U77S9601f3bace54ada83f357b9f665e03843ee0e25f8c0ff80fd62408d70daa8890.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 15,
+    "source": "prove covers([rowone,rowtwo,rowthree,colone,coltwo,colthree,interiorband],massonetwo)",
+    "projection": "8982de6ddb2611da4b6cbab74fba8f91d1603e3d456f18a3f96adf1aca198249",
+    "declaration": "U77S9601f3bace54ada83f357b9f665e03843ee0e25f8c0ff80fd62408d70daa8890.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "78.obl",
+  "digest": "86c85314928f33127b432f3e48499f875c63077cf2222618c586427f43773d40",
+  "receipt": "c4fea6c178c2f7b5289d499fb682340077f7984881a29fb42641a67b5b503f92",
+  "n": 3,
+  "firstLine": 710,
+  "claims": [
+   {
+    "line": 13,
+    "source": "refute covers([firstself,secondself,firstcross,secondcross],connected)",
+    "projection": "26d04a415982fc65492dc805472e284384ed1142792e7071488d8e24fa1ba16b",
+    "declaration": "U78S86c85314928f33127b432f3e48499f875c63077cf2222618c586427f43773d40.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      20,
+      20,
+      12,
+      12
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "prove covers([firstself,secondself,firstcross,secondcross],highcontrast)",
+    "projection": "5b5bec6f228ec8ad234385e0e78ebdc816f884709aed401fa9d8da9b334764f5",
+    "declaration": "U78S86c85314928f33127b432f3e48499f875c63077cf2222618c586427f43773d40.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        20,
+        20,
+        12,
+        12
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        17,
+        17,
+        15,
+        15
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "79.obl",
+  "digest": "4c2268b01bb10d16038e7a5ab931532103b545bf1b68f1ffab6aade2e22c2b68",
+  "receipt": "a38135a8a83e30a5fce7b6a6029be62b6840f7a3f1faa2a337bb0f22c90b4220",
+  "n": 4,
+  "firstLine": 734,
+  "claims": [
+   {
+    "line": 8,
+    "source": "prove covers(above,heatpath)",
+    "projection": "175a21aa283d7634f4ad73f9fb4fb80e16b045674ec305daf5e2e5ce21b49f48",
+    "declaration": "U79S4c2268b01bb10d16038e7a5ab931532103b545bf1b68f1ffab6aade2e22c2b68.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers(above,host)",
+    "projection": "6816dc8fc971fa5ac719482ce3ec8c2565254dee01ce0730f7698cc827e656b4",
+    "declaration": "U79S4c2268b01bb10d16038e7a5ab931532103b545bf1b68f1ffab6aade2e22c2b68.j1",
+    "witness": {
+     "pair": [
+      1,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "80.obl",
+  "digest": "6edcc2ef763e803016983fc9a8734ca1f566eea3957b09aa25714a299deded94",
+  "receipt": "e10875401123f0e0db7a3a5a74ad4f43291ac9b6dd08ba97f1303e4c2f9b7833",
+  "n": 2,
+  "firstLine": 742,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(keyword,meaning)",
+    "projection": "df2c8f9249d2fb1b71acd1c9eaafc746bec222cfeee444737113c55880dfe7ae",
+    "declaration": "U80S6edcc2ef763e803016983fc9a8734ca1f566eea3957b09aa25714a299deded94.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([keyword,domain],meaning)",
+    "projection": "986aef9ba2d605da80994bc86fb6a52ff77095e05d4667d7e0ef1a87fec72100",
+    "declaration": "U80S6edcc2ef763e803016983fc9a8734ca1f566eea3957b09aa25714a299deded94.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "81.obl",
+  "digest": "3c00210f4d48f40899b31bb96c721db7684f9a588c0a96dffcb606c31c08dcd7",
+  "receipt": "23ace94003c39e88107b50c69f544673d3c15102b1968eb9ff14f2ed24197a85",
+  "n": 2,
+  "firstLine": 749,
+  "claims": [
+   {
+    "line": 6,
+    "source": "refute covers(record,capValue)",
+    "projection": "9f267dca158d0b9356c7a639c0bc5895be444c643df15995b973f6037c059f5b",
+    "declaration": "U81S3c00210f4d48f40899b31bb96c721db7684f9a588c0a96dffcb606c31c08dcd7.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "82.obl",
+  "digest": "419c6cc5ffe71a6c8062db45ce62514e614bc6b6711c2ef1d76d7073bc435c22",
+  "receipt": "f400f7ba3385cb92607d04a585499636730de7295e485c1e32f7601648af49f9",
+  "n": 2,
+  "firstLine": 754,
+  "claims": [
+   {
+    "line": 11,
+    "source": "refute covers([maskedoff,openoff,openon],placement)",
+    "projection": "b2ddae752cfa6fdcc76cc126a79f7bb62b568c161a4884ebabdfa9e0ec0d864b",
+    "declaration": "U82S419c6cc5ffe71a6c8062db45ce62514e614bc6b6711c2ef1d76d7073bc435c22.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      320,
+      1600,
+      965
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers([maskedoff,openoff,openon,maskedon],placement)",
+    "projection": "7d154aa51591cedfa9c140901add628da960b7cc915588f5fc16bad0f542d79c",
+    "declaration": "U82S419c6cc5ffe71a6c8062db45ce62514e614bc6b6711c2ef1d76d7073bc435c22.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        320,
+        1600,
+        965,
+        245
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        320,
+        1600,
+        965,
+        193
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "83.obl",
+  "digest": "852c799068e297c94c56d4dcf8a80d2ee653d27f11bbf61fc05db3e9485385a9",
+  "receipt": "2f9449ba83cbd73da5ab2ca26aaa6ff4ff6a0c96ca5dafa89380179470d6d799",
+  "n": 2,
+  "firstLine": 797,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers([ordinary,switched],traversed)",
+    "projection": "aa020d1da01502808212cb1991df3e063a4b2656afd668df44588370940cbd8b",
+    "declaration": "U83S852c799068e297c94c56d4dcf8a80d2ee653d27f11bbf61fc05db3e9485385a9.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      4,
+      3
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "84.obl",
+  "digest": "ac083a579cf72290f9302dae9eea70bc577aeee29e4dfe792dc82588ff2b6e5d",
+  "receipt": "4d3799c4f2c701ff480a8120081554def5a1da7e278f5932ac6cbd48741d1c81",
+  "n": 10,
+  "firstLine": 806,
+  "claims": [
+   {
+    "line": 11,
+    "source": "prove covers(PairChange,TripleChange)",
+    "projection": "2597bf024ba7e8aff380fba787c5c1b65778f40ce44cc5152e28b24eb0b0f6db",
+    "declaration": "U84Sac083a579cf72290f9302dae9eea70bc577aeee29e4dfe792dc82588ff2b6e5d.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers(TripleChange,PairChange)",
+    "projection": "f8ce8dcf7d8ca535a31820ee54ddf9202eec3d529acdc263d6d9d340a1d941a9",
+    "declaration": "U84Sac083a579cf72290f9302dae9eea70bc577aeee29e4dfe792dc82588ff2b6e5d.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "refute covers(PairChange,Button)",
+    "projection": "d5509cdd5bdb2b3020340de59e0dd431bb1996ebd081dd585a273c97655aab62",
+    "declaration": "U84Sac083a579cf72290f9302dae9eea70bc577aeee29e4dfe792dc82588ff2b6e5d.j2",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "prove covers(Button,PairChange)",
+    "projection": "2ba55ab8cc6531097a2f5ff151f7b715577ddcb6e7dd6991cf775d12797f753a",
+    "declaration": "U84Sac083a579cf72290f9302dae9eea70bc577aeee29e4dfe792dc82588ff2b6e5d.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        8
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        9
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        10
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 15,
+    "source": "prove covers(Button,TripleChange)",
+    "projection": "1ca085ec66c2f0de58fc071d06cf758faec945585f77b7bb2232a5313217228c",
+    "declaration": "U84Sac083a579cf72290f9302dae9eea70bc577aeee29e4dfe792dc82588ff2b6e5d.j4",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        2
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        4
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        5
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        6
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        7
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        8
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        9
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        10
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "85.obl",
+  "digest": "c0ecd8836ca94df1457a574eff3267d5134294dbe113cb7e55fee42fc138cdf8",
+  "receipt": "9989fe33efc1877782d9c57d92d87734aaff4564a2417b4af4cf6d09fed20a1d",
+  "n": 4,
+  "firstLine": 819,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([initial,selectedAct],next)",
+    "projection": "0aa59e4e66b8bb85ca0eb95e9200de02d5e67788590a4b8b4315b43269bfd70a",
+    "declaration": "U85Sc0ecd8836ca94df1457a574eff3267d5134294dbe113cb7e55fee42fc138cdf8.j0",
+    "witness": {
+     "pair": [
+      1,
+      3
+     ],
+     "same": [
+      1,
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers([initial,shared],next)",
+    "projection": "3649fe68c125bb7bf497649c6436ff2cc0a500fcc8d3b3f4b51d8fc7a0ee1285",
+    "declaration": "U85Sc0ecd8836ca94df1457a574eff3267d5134294dbe113cb7e55fee42fc138cdf8.j1",
+    "witness": {
+     "pair": [
+      2,
+      3
+     ],
+     "same": [
+      1,
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([initial,selectedAct,shared],next)",
+    "projection": "31bed2401a88375cc81d9199429e25a7d29b3b3b0d3d839d347fac28e8d5d339",
+    "declaration": "U85Sc0ecd8836ca94df1457a574eff3267d5134294dbe113cb7e55fee42fc138cdf8.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "86.obl",
+  "digest": "afc40ba5983e182f1a82d27dd8dc7123fe2de2655bf4ba4cc4b9a6f117c224d1",
+  "receipt": "8649e828c437e48f630644cf4ef3f1c4a04242d8a607fb4b0962625e5651d18b",
+  "n": 3,
+  "firstLine": 828,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(printed,contract)",
+    "projection": "6eaaa8a5b46de7bced4d1ef78a4c28eeef908b5f5d34d0befe48af006f791a0d",
+    "declaration": "U86Safc40ba5983e182f1a82d27dd8dc7123fe2de2655bf4ba4cc4b9a6f117c224d1.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([printed,instanceargument],contract)",
+    "projection": "7727dd3fb639ac6db393af729d823141679251512a3becc60dbc8e483f99efc0",
+    "declaration": "U86Safc40ba5983e182f1a82d27dd8dc7123fe2de2655bf4ba4cc4b9a6f117c224d1.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "87.obl",
+  "digest": "4b992b81f0bc8681d069009e1ec67718e7e5f431e3c3511770943562f501b8ea",
+  "receipt": "db8e00e3a226bb0fdda07bcbc235431e9d4941fadf15dead6768528f19025a43",
+  "n": 2,
+  "firstLine": 836,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(openpool,inward)",
+    "projection": "0b0a7a3823fc2564e6da20b631ea055cb4d7e20fcf7afd332387bf0bafeb859e",
+    "declaration": "U87S4b992b81f0bc8681d069009e1ec67718e7e5f431e3c3511770943562f501b8ea.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      4
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([openpool,orderedleft],inward)",
+    "projection": "0de437fac52e8d95e8b54d02ea0a845c9360cdb05fbd6587d1f8d8bdc126bcd4",
+    "declaration": "U87S4b992b81f0bc8681d069009e1ec67718e7e5f431e3c3511770943562f501b8ea.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        4,
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers(sealedpool,inward)",
+    "projection": "b11c29aa84541357442c4517c404110ba67d9f4fe9a56717337a113c661278eb",
+    "declaration": "U87S4b992b81f0bc8681d069009e1ec67718e7e5f431e3c3511770943562f501b8ea.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        3
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "88.obl",
+  "digest": "077a7169268e9560e7821d3e9712fa00b7c211b0d7fd06b8f06bc6727faefb4f",
+  "receipt": "891027ea734c29fc8abeb2769cb71c1a07db6f99a35fe08352271457b6a2db38",
+  "n": 2,
+  "firstLine": 850,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(shellnow,shelllater)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U88S077a7169268e9560e7821d3e9712fa00b7c211b0d7fd06b8f06bc6727faefb4f.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([shellnow,site],shelllater)",
+    "projection": "6cd8aab16cf89ba312feea69a68931350673816f949550cc9a72cc1c9c5a699d",
+    "declaration": "U88S077a7169268e9560e7821d3e9712fa00b7c211b0d7fd06b8f06bc6727faefb4f.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "89.obl",
+  "digest": "4dbdad9b5af0b0149008fb935ef852328d77e0bd751aee54d1fef626c550d035",
+  "receipt": "d9c7b930da75033c088432bfd5e01e5c1f43bbff5af8b20e3d27bb5cb905da93",
+  "n": 2,
+  "firstLine": 857,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([gram,stiffness],angular)",
+    "projection": "87aebbf659d69b7408ce698770f69292a4a5983c0ac55a2488de0578e39b19e6",
+    "declaration": "U89S4dbdad9b5af0b0149008fb935ef852328d77e0bd751aee54d1fef626c550d035.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       3375
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers([gram,stiffness],slabsupport)",
+    "projection": "2617aeb2f15c82aab47d20472dd71b6ab927b4dace6ff3c8eb1c195e46ac89ae",
+    "declaration": "U89S4dbdad9b5af0b0149008fb935ef852328d77e0bd751aee54d1fef626c550d035.j1",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "90.obl",
+  "digest": "7948924ccacb8a8152531d9f34973de2d5dfc8814737f6f57cd3f49ebb7fd489",
+  "receipt": "93630c972640e25e69e71c77232f5b0e4912974c211cbfc04148fb2ab19885f0",
+  "n": 4,
+  "firstLine": 876,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers(energy,slope)",
+    "projection": "9406afe0bb14b8cdeb532cfb271986266aa291928a482d0de18bffdaf12234b0",
+    "declaration": "U90S7948924ccacb8a8152531d9f34973de2d5dfc8814737f6f57cd3f49ebb7fd489.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "refute covers(material,slope)",
+    "projection": "afe81003f4e66e318ed3ab862ca8c2b396a58e2456bb7cc4057ca60551ea9ee2",
+    "declaration": "U90S7948924ccacb8a8152531d9f34973de2d5dfc8814737f6f57cd3f49ebb7fd489.j1",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([energy,material],slope)",
+    "projection": "c2aee460fb17f7b7355cde8c31f04a336dadafdf2e2dfb477e166d73274ac5b6",
+    "declaration": "U90S7948924ccacb8a8152531d9f34973de2d5dfc8814737f6f57cd3f49ebb7fd489.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "91.obl",
+  "digest": "403e082ffc39e965c38c6b940595372e6392047dbc9b8e00b5b2cbdf0b92954e",
+  "receipt": "aff76c637cff67f17c10dd968af1f68e6ab394060ef2dad1bba3c9018816bce1",
+  "n": 2,
+  "firstLine": 885,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(derivativeOrder,positiveSecond)",
+    "projection": "6d7b52ed0dbac7d942dc072c5867d1a2514aef0467747758e291fc7d915f574f",
+    "declaration": "U91S403e082ffc39e965c38c6b940595372e6392047dbc9b8e00b5b2cbdf0b92954e.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      2
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([derivativeOrder,exactArea],positiveSecond)",
+    "projection": "58c03c8546a7d27714d5976f9804250d565e6f7bce27e0cabcd197fe42da39f4",
+    "declaration": "U91S403e082ffc39e965c38c6b940595372e6392047dbc9b8e00b5b2cbdf0b92954e.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        2,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "92.obl",
+  "digest": "2f8bc5661f322510005a8ab6f17d9a28383e9e8805b9f63920472a09f0dde4e0",
+  "receipt": "2ba780a93c377199981d8d84bc6b58b13d860974f9604306d9fde071995b6278",
+  "n": 2,
+  "firstLine": 893,
+  "claims": [
+   {
+    "line": 11,
+    "source": "refute covers([pooledOne,pooledThree,pooledFive,pooledSeven],product)",
+    "projection": "82d15bfba41094bceba538ca8716a229c0e8def09f01a78a7e4cab491dc013c1",
+    "declaration": "U92S2f8bc5661f322510005a8ab6f17d9a28383e9e8805b9f63920472a09f0dde4e0.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "answers": [
+      [
+       13
+      ],
+      [
+       11
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "93.obl",
+  "digest": "89c39677241531d95ab4120e2d32cbfa72f375068ed4c6325f1903aeb1d9373f",
+  "receipt": "4d1a90fb98c8f9996a751d20616d8ff12047717bc54163f4bcd9c3e5e68469cf",
+  "n": 2,
+  "firstLine": 904,
+  "claims": [
+   {
+    "line": 11,
+    "source": "refute covers([radial,depth,flat],pairing)",
+    "projection": "43cc7407d0fa71e2c48a877117a2e22a3a079b41c6e07bc3fed719736a59c60f",
+    "declaration": "U93S89c39677241531d95ab4120e2d32cbfa72f375068ed4c6325f1903aeb1d9373f.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers(ring,pairing)",
+    "projection": "428ba23babd501dac2d7f81a6d846c13cae8d59a282dd39e05180d8365b02a95",
+    "declaration": "U93S89c39677241531d95ab4120e2d32cbfa72f375068ed4c6325f1903aeb1d9373f.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "94.obl",
+  "digest": "897836c50f1bc9186241b2fd339ba79640f891605f595a21b752672c219fcf7b",
+  "receipt": "01066741ce6ff057bb535ee004a498606abebf60b4cd637f65e732f95f3f151d",
+  "n": 2,
+  "firstLine": 913,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(footprint,host)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U94S897836c50f1bc9186241b2fd339ba79640f891605f595a21b752672c219fcf7b.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([footprint,bulk],host)",
+    "projection": "893a0ca8587692073878d6f91f088140e0e3c115ab0bc4d8291914659859dd8e",
+    "declaration": "U94S897836c50f1bc9186241b2fd339ba79640f891605f595a21b752672c219fcf7b.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "95.obl",
+  "digest": "847dbc5e687a3bd40f3d3399c5fe231a655c24b078738454bc8001800b131d51",
+  "receipt": "a53125c901dd81169d62da954151f376dc516b671c0b09042e0ce8d748d3ec62",
+  "n": 4,
+  "firstLine": 920,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers(compact,host)",
+    "projection": "a2324ce0a507f0df489798146272db7d9a596cb991e62c37b7155e2e5667ff30",
+    "declaration": "U95S847dbc5e687a3bd40f3d3399c5fe231a655c24b078738454bc8001800b131d51.j0",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([compact,bulkprob],host)",
+    "projection": "32264c43f611f877b74560bedb5fcb286aa23882e2f097198324e7dba25f4e90",
+    "declaration": "U95S847dbc5e687a3bd40f3d3399c5fe231a655c24b078738454bc8001800b131d51.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "96.obl",
+  "digest": "e771c71a52cfcf905159395772ebebea5c10f1407818ce2dd77bd9fbcfafd9c6",
+  "receipt": "21e1b02596fa0cec9db24594e35551385e359344c6495aac53e7e84f2d78a032",
+  "n": 2,
+  "firstLine": 927,
+  "claims": [
+   {
+    "line": 13,
+    "source": "refute covers([radialfirst,radialsecond,radialthird,verticalfirst,verticalsecond,verticalthird],diagonal)",
+    "projection": "4715759b52cab339737ebf8a780a0b986e54371d04949f933520319374f15f62",
+    "declaration": "U96Se771c71a52cfcf905159395772ebebea5c10f1407818ce2dd77bd9fbcfafd9c6.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "prove covers([radialfirst,radialsecond,radialthird,verticalfirst,verticalsecond,verticalthird,pairtwotwo],diagonal)",
+    "projection": "a04451abbd33014ac1aa8ecfa252e41d05fbdb92872b0b5a99503c93b46c4b53",
+    "declaration": "U96Se771c71a52cfcf905159395772ebebea5c10f1407818ce2dd77bd9fbcfafd9c6.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "97.obl",
+  "digest": "f604bba54a6c934f2c0d720217d6547fb4be07d1365e2f79ede07557a60fd702",
+  "receipt": "17b118f707d2bf72ab4eb7fbb1d164e8b42d90115e10fafc44ff37941db1aef0",
+  "n": 4,
+  "firstLine": 939,
+  "claims": [
+   {
+    "line": 5,
+    "source": "refute covers(location,excited)",
+    "projection": "bfdd501d0e499963b3c1c6393e5573ecfea56a38bc7ed63a05c21d7d9b3ad770",
+    "declaration": "U97Sf604bba54a6c934f2c0d720217d6547fb4be07d1365e2f79ede07557a60fd702.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "98.obl",
+  "digest": "275aacecf0443c2b50b69e3292ae8abd7fd84f60a29018dcb49a256b8e292269",
+  "receipt": "0f2f2076fc2b2dd62050e36e6e03a02444150dd21adbcac15a4c3b8cfbb5ff6c",
+  "n": 2,
+  "firstLine": 944,
+  "claims": [
+   {
+    "line": 7,
+    "source": "refute covers(preparation,secondreading)",
+    "projection": "de870c7e63c19cdd8a6ae8d068c36c4d7979c321813934f97da5e67ca3aaf863",
+    "declaration": "U98S275aacecf0443c2b50b69e3292ae8abd7fd84f60a29018dcb49a256b8e292269.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 8,
+    "source": "prove covers([preparation,prioraction],secondreading)",
+    "projection": "6cd8aab16cf89ba312feea69a68931350673816f949550cc9a72cc1c9c5a699d",
+    "declaration": "U98S275aacecf0443c2b50b69e3292ae8abd7fd84f60a29018dcb49a256b8e292269.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "99.obl",
+  "digest": "627836239e1429142a8deb56e6508ff992596158951326ba921e64ef1c56f6e2",
+  "receipt": "45306b362f0181a17147644769520de565b982e54a6c777e9cbb1cb699994a6d",
+  "n": 2,
+  "firstLine": 951,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(meannumber,paircount)",
+    "projection": "df2c8f9249d2fb1b71acd1c9eaafc746bec222cfeee444737113c55880dfe7ae",
+    "declaration": "U99S627836239e1429142a8deb56e6508ff992596158951326ba921e64ef1c56f6e2.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([meannumber,paircount],preparation)",
+    "projection": "986aef9ba2d605da80994bc86fb6a52ff77095e05d4667d7e0ef1a87fec72100",
+    "declaration": "U99S627836239e1429142a8deb56e6508ff992596158951326ba921e64ef1c56f6e2.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "H1.obl",
+  "digest": "c65579e755ba8d5ff37c6545c6b72eeaa441a22fd9c10a7a8dcb13e835c562fb",
+  "receipt": "390453b66863068fff863c7404713f2ee3c22cccdf12c5b7f72c15a854e9dfe7",
+  "n": 3,
+  "firstLine": 958,
+  "claims": [
+   {
+    "line": 11,
+    "source": "refute covers(squareBit,valueCode)",
+    "projection": "08634d03e42720d0c2a7d6d6e4e4b306b3599101ce8b48c58311cb30a7fbf360",
+    "declaration": "Sc65579e755ba8d5ff37c6545c6b72eeaa441a22fd9c10a7a8dcb13e835c562fb.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       2
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "prove covers([squareBit,signbit],valueCode)",
+    "projection": "163976028fd244062a890c69724ffdc96774106deeb8a6f0de45ae31b8557456",
+    "declaration": "Sc65579e755ba8d5ff37c6545c6b72eeaa441a22fd9c10a7a8dcb13e835c562fb.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove covers([positiveSector,negativeSector],oddBit)",
+    "projection": "bf7cd16cc6888cd78fe95a63d8cacc3e8d797d2837164badbb1637affb79341f",
+    "declaration": "Sc65579e755ba8d5ff37c6545c6b72eeaa441a22fd9c10a7a8dcb13e835c562fb.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "refute covers(signbit,oddBit)",
+    "projection": "ae7449e46822f77df1a8ee484b778f18fce6dedd66e79dfad2a0fa4f9c46e81b",
+    "declaration": "Sc65579e755ba8d5ff37c6545c6b72eeaa441a22fd9c10a7a8dcb13e835c562fb.j3",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "H2.obl",
+  "digest": "ce30b75d0225f440a239fe94b12448fd9cd9280cfac0d2ed9d441ce53a90f78d",
+  "receipt": "be824fff553668efecd184c3591c12d74d7d92130e836c39c5c365c0edffe9aa",
+  "n": 2,
+  "firstLine": 972,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(boundary,allowed)",
+    "projection": "9f267dca158d0b9356c7a639c0bc5895be444c643df15995b973f6037c059f5b",
+    "declaration": "Sce30b75d0225f440a239fe94b12448fd9cd9280cfac0d2ed9d441ce53a90f78d.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([boundary,firstsite],allowed)",
+    "projection": "0425653e33d3edfedb8456caa715390964796b4bbf214a1555f0eec0739117fc",
+    "declaration": "Sce30b75d0225f440a239fe94b12448fd9cd9280cfac0d2ed9d441ce53a90f78d.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "H3.obl",
+  "digest": "ef285dd87a8f0d92820ad8dd7e9fc8694f613942736c0f51046803120b9fedd9",
+  "receipt": "efa287958d2ac1338697deb40d8b0998ec94fd43829572a43c57e7006f0703a3",
+  "n": 16,
+  "firstLine": 979,
+  "claims": [
+   {
+    "line": 10,
+    "source": "refute covers([top,right,bottom,left],profile)",
+    "projection": "17436bd29c068226ffe5ed10a437404c40c658a484fcdc04e970d7f017f3afb2",
+    "declaration": "Sef285dd87a8f0d92820ad8dd7e9fc8694f613942736c0f51046803120b9fedd9.j0",
+    "witness": {
+     "pair": [
+      5,
+      10
+     ],
+     "same": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "answers": [
+      [
+       5
+      ],
+      [
+       10
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "prove covers([top,right,bottom,left,seed],profile)",
+    "projection": "bdd074d98875a6a063e76d0bbe5f34de3c08dd25f70dd93e8370ce6723cd4f67",
+    "declaration": "Sef285dd87a8f0d92820ad8dd7e9fc8694f613942736c0f51046803120b9fedd9.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1,
+        2,
+        1,
+        0
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        4
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       [
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        1,
+        0,
+        0
+       ],
+       [
+        6
+       ]
+      ],
+      [
+       [
+        1,
+        2,
+        2,
+        1,
+        0
+       ],
+       [
+        7
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        8
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1,
+        2,
+        1
+       ],
+       [
+        9
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       [
+        10
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        2,
+        2,
+        1
+       ],
+       [
+        11
+       ]
+      ],
+      [
+       [
+        2,
+        1,
+        0,
+        1,
+        1
+       ],
+       [
+        12
+       ]
+      ],
+      [
+       [
+        2,
+        1,
+        1,
+        2,
+        1
+       ],
+       [
+        13
+       ]
+      ],
+      [
+       [
+        2,
+        2,
+        1,
+        1,
+        1
+       ],
+       [
+        14
+       ]
+      ],
+      [
+       [
+        2,
+        2,
+        2,
+        2,
+        1
+       ],
+       [
+        15
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "H4.obl",
+  "digest": "ebf83535a55b91a689bd000c9ceb9cd7e644e9fefd8cbee823364cb13daa306e",
+  "receipt": "74ebe80c120c673c945c1476f89a91e65f805616c06882620fa58d144bbffe65",
+  "n": 4,
+  "firstLine": 996,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(unsigned,signed)",
+    "projection": "3667629bb00f616bf9f0498d748e8a0eed720ca4b077f0274cbeff7143dc16e6",
+    "declaration": "Sebf83535a55b91a689bd000c9ceb9cd7e644e9fefd8cbee823364cb13daa306e.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "refute covers([unsigned,identity],signed)",
+    "projection": "8e04f5b237ed180d6951766e8a62c0e046d53cebf2eeab87067845ad491a7199",
+    "declaration": "Sebf83535a55b91a689bd000c9ceb9cd7e644e9fefd8cbee823364cb13daa306e.j1",
+    "witness": {
+     "pair": [
+      2,
+      3
+     ],
+     "same": [
+      1,
+      0
+     ],
+     "answers": [
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([unsigned,phase],signed)",
+    "projection": "daf9385582dd5533f3e1858069dd80ea56fcf5a66817026073210427949cf8b7",
+    "declaration": "Sebf83535a55b91a689bd000c9ceb9cd7e644e9fefd8cbee823364cb13daa306e.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L279.obl",
+  "digest": "56db32826f9335322079372b34406eb413faef71bacc80f9848a155c9d26811d",
+  "receipt": "77717234279d75936a122126782010966e4463c4bb0289c898e08ed8d8726598",
+  "n": 4,
+  "firstLine": 1006,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(secondaxis,value)",
+    "projection": "c6e6cced9420a0c7f04786a783ac6eb937eb1173b9a9f7aaae3fcf0f790ed887",
+    "declaration": "S56db32826f9335322079372b34406eb413faef71bacc80f9848a155c9d26811d.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([firstaxis,secondaxis],value)",
+    "projection": "91ba2dcc53201a0dfac9020d5ea9c7c3a31ee50f380ec5b8b7ae3c89ef5b6031",
+    "declaration": "S56db32826f9335322079372b34406eb413faef71bacc80f9848a155c9d26811d.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L280.obl",
+  "digest": "0cf8e5123c2a40766189972f67f88c6e50cc079b62d9946a7d49ca24ae392ad2",
+  "receipt": "7d559e3f82e93f30851fb229e1c10b00ad5ebd377a276e6b8c83e7dc1117bf5e",
+  "n": 4,
+  "firstLine": 1014,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(joint,onrim)",
+    "projection": "6f7d829db5bfcf2df8c03cfc2fcfdc827e3dd35c51367fcb89f3207e204d4092",
+    "declaration": "S0cf8e5123c2a40766189972f67f88c6e50cc079b62d9946a7d49ca24ae392ad2.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([joint,radial],onrim)",
+    "projection": "e6135b4e79aba31bb9a8e1b2587acff57a970b6a6760c84cd28eea291d5d93e5",
+    "declaration": "S0cf8e5123c2a40766189972f67f88c6e50cc079b62d9946a7d49ca24ae392ad2.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L281.obl",
+  "digest": "84b1ea6823bb1d5e0741fe9e0604b14342f440ab3728760b3cf350c051a0d982",
+  "receipt": "4574c00b4d16412509aa8694ba185effd25887b4add4c966aacc905e0c5e2f8a",
+  "n": 4,
+  "firstLine": 1021,
+  "claims": [
+   {
+    "line": 6,
+    "source": "refute covers(orbit,meanpositive)",
+    "projection": "69bc06fb0998d966426954e1517ab94d4d8c5b7a59739d990ee9c4fc683e30df",
+    "declaration": "S84b1ea6823bb1d5e0741fe9e0604b14342f440ab3728760b3cf350c051a0d982.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L282.obl",
+  "digest": "a5dafc80e82825c9ae94efcb4d911c0220bf54709979d3eba6f9cd6c215be920",
+  "receipt": "ff0126578596d0236f5c5e18cc24ea79230fcdf530bc8465a7b22b0f61cc8850",
+  "n": 3,
+  "firstLine": 1026,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers(squareddiameter,equality)",
+    "projection": "5869e8a5f97956db317ecb07177fd8d7e40ab16cb821bcb80478f8f454c48abc",
+    "declaration": "Sa5dafc80e82825c9ae94efcb4d911c0220bf54709979d3eba6f9cd6c215be920.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      8
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers(fullgap,equality)",
+    "projection": "886e12708793a993bd2bc84dd399f28d9d86a23e92a928332508ce0c793542d2",
+    "declaration": "Sa5dafc80e82825c9ae94efcb4d911c0220bf54709979d3eba6f9cd6c215be920.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L283.obl",
+  "digest": "84bb6d962871f0b6edeca14d3671b45f7aefdda5f8b62b36132775570bc34a37",
+  "receipt": "670f89681b02fb23ed814076da2aef4767271e4e993e47ffb3f9af3162dfe1ed",
+  "n": 4,
+  "firstLine": 1036,
+  "claims": [
+   {
+    "line": 12,
+    "source": "prove covers(pooled,flat)",
+    "projection": "e09e30839928cc300c2616d16ca74c5f72b8a312544315b7800323229c571813",
+    "declaration": "S84bb6d962871f0b6edeca14d3671b45f7aefdda5f8b62b36132775570bc34a37.j0",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0
+       ],
+       [
+        3
+       ]
+      ],
+      [
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "refute covers([pooled,flat],contrast)",
+    "projection": "fd2290d0a5f01d844130662fa3f3905ec81f0f85f33f8aaa3ccab4dfc3758167",
+    "declaration": "S84bb6d962871f0b6edeca14d3671b45f7aefdda5f8b62b36132775570bc34a37.j1",
+    "witness": {
+     "pair": [
+      0,
+      3
+     ],
+     "same": [
+      0,
+      3
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       3
+      ]
+     ]
+    }
+   },
+   {
+    "line": 14,
+    "source": "prove covers([pooled,unequal],contrast)",
+    "projection": "812a62adf1af63bb9a24933f149f04d812c1a9b7707a21cbda0eb5eb5086b439",
+    "declaration": "S84bb6d962871f0b6edeca14d3671b45f7aefdda5f8b62b36132775570bc34a37.j2",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L284.obl",
+  "digest": "0d033a1c10f8901720b65bdbe5a2951e47da34ed339cc48e61d17a5f8883dd75",
+  "receipt": "5a2c2c5bbc99f16e684adf4f0f6d573beb67824d6d5caeb079211d725a1c7e88",
+  "n": 5,
+  "firstLine": 1049,
+  "claims": [
+   {
+    "line": 10,
+    "source": "refute covers(exactclause,assertsa)",
+    "projection": "1ddc9b76b747f408bdbef962ccbc974fd22494e1103ea670fbd73d09f5784f80",
+    "declaration": "S0d033a1c10f8901720b65bdbe5a2951e47da34ed339cc48e61d17a5f8883dd75.j0",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 11,
+    "source": "refute covers(authorasserts,assertsa)",
+    "projection": "dd5380eb68196924b769e77a4bbf98442ac792c2f982521c1f2ab38b1febf4c9",
+    "declaration": "S0d033a1c10f8901720b65bdbe5a2951e47da34ed339cc48e61d17a5f8883dd75.j1",
+    "witness": {
+     "pair": [
+      0,
+      4
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 12,
+    "source": "refute covers(fullclaim,assertsa)",
+    "projection": "8ce9c6dc689b00e8422d5b19b1da3953f9fb8e1065bebc30b5daa7583bdd5995",
+    "declaration": "S0d033a1c10f8901720b65bdbe5a2951e47da34ed339cc48e61d17a5f8883dd75.j2",
+    "witness": {
+     "pair": [
+      0,
+      2
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       1
+      ],
+      [
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "line": 13,
+    "source": "prove covers([authorasserts,fullclaim],assertsa)",
+    "projection": "e2e45cee5d5e4193e1a5b49d6515ade6bdc9cef28e9eb3e79b1f213908615096",
+    "declaration": "S0d033a1c10f8901720b65bdbe5a2951e47da34ed339cc48e61d17a5f8883dd75.j3",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L285.obl",
+  "digest": "a73306edb2d70f64bd099af9d7771b43a21e495c70568fab0dda7832ba8b708d",
+  "receipt": "402139a2aa0933851b8e6e6f7c9b048e8b8bea4c8dd9fbd1922902abc44f119f",
+  "n": 3,
+  "firstLine": 1059,
+  "claims": [
+   {
+    "line": 8,
+    "source": "refute covers([poolednow,pooledlater],hasmode)",
+    "projection": "93a54ecf0cb8b44ac600ff969a5d442fd527ad7afb8753cd5bbb1a995437a878",
+    "declaration": "Sa73306edb2d70f64bd099af9d7771b43a21e495c70568fab0dda7832ba8b708d.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      0,
+      0
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 9,
+    "source": "prove covers([poolednow,pooledlater,sheetcontrast],hasmode)",
+    "projection": "c7a9bc4fb23cd9908ed2570de047f4234f6d18ac972e9af3ed6d860f639db3ef",
+    "declaration": "Sa73306edb2d70f64bd099af9d7771b43a21e495c70568fab0dda7832ba8b708d.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0,
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L286.obl",
+  "digest": "8c06ec979d2b1172eee71485964807c51c28c6e4fced96543dbf64d5dddd34bd",
+  "receipt": "74a7a7eb915cdd8b2f7d8552d91f928acfd62e1b36bde869dca01ecd870491bd",
+  "n": 3,
+  "firstLine": 1067,
+  "claims": [
+   {
+    "line": 6,
+    "source": "refute covers(qgain,rgain)",
+    "projection": "d81c06e37d6591274f22a8e325afc4904675f0dac2138563e9577fe5f3f9cec1",
+    "declaration": "S8c06ec979d2b1172eee71485964807c51c28c6e4fced96543dbf64d5dddd34bd.j0",
+    "witness": {
+     "pair": [
+      1,
+      2
+     ],
+     "same": [
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "L287.obl",
+  "digest": "b2dc01e9bac71112dc11aa01c2f826800346fd6adad222175fec3ee508e3f583",
+  "receipt": "ff493317aa262777f27a96a850d6e697763b9d85732147ec8ea5d0c55116fe93",
+  "n": 2,
+  "firstLine": 1072,
+  "claims": [
+   {
+    "line": 9,
+    "source": "refute covers([pooled,later],origin)",
+    "projection": "941f2e9f7909769aaacae132a04e7bf5cee13e97e270de50279cb42d84106925",
+    "declaration": "Sb2dc01e9bac71112dc11aa01c2f826800346fd6adad222175fec3ee508e3f583.j0",
+    "witness": {
+     "pair": [
+      0,
+      1
+     ],
+     "same": [
+      1,
+      1
+     ],
+     "answers": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "line": 10,
+    "source": "prove covers([pooled,exteriorindicator],origin)",
+    "projection": "7e4f74148c7f5a85a369cd581efc70c22e27dca6a3b1f6fb8ada43faa3bfeb08",
+    "declaration": "Sb2dc01e9bac71112dc11aa01c2f826800346fd6adad222175fec3ee508e3f583.j1",
+    "witness": {
+     "decoder": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ }
+]

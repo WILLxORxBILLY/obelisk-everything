@@ -1,0 +1,11 @@
+model GraphTest {
+ port [A,B,C,D]
+ compare([[A,D],[B,C],[B,D]])
+}
+g = compare
+t03 = turn(A,D,compare)
+t12 = turn(B,C,compare)
+t13 = turn(B,D,compare)
+t21 = turn(C,B,compare)
+t30 = turn(D,A,compare)
+t31 = turn(D,B,compare)

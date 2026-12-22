@@ -1,0 +1,13 @@
+model Requests { case [c0,c1,c2,c3] }
+read prior = [1,1,1,1]
+read key = [0,1,2,2]
+read sender = [0,1,0,1]
+read message = [1,0,1,1]
+prove force(prior,1,sender,"free")
+refute covers(prior,sender)
+refute covers([prior,key],sender)
+refute covers([prior,key,message],sender)
+prove force(key,0,sender,0)
+prove force(key,1,sender,1)
+prove force(key,2,sender,"free")
+prove force(key,3,sender,"infeasible")

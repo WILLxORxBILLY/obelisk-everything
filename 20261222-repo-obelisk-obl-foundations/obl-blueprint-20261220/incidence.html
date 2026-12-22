@@ -1,0 +1,18 @@
+<section id="proofs">
+<div class="eyebrow">Interactive / archived formal evidence</div>
+<h2>Follow a judgment into Lean</h2>
+<p>These 124 programs belong to the formal collection. Pick a source, then a judgment and a declaration. Each connection has its own evidence record. The controls show which artifacts would need review if a source changed. A declaration can have several origins.</p>
+<div class="filters">
+<label>Program and source digest<select id="unit"></select></label>
+<div class="actions"><button id="returnSample">Return</button><button id="manySample">Several targets</button><button id="twoSample">Shared target</button></div>
+</div>
+<div id="traceBody">
+<div id="sourceInfo"></div>
+<div id="proofNet">
+<div><div class="field">01 &nbsp; Source judgment</div><div id="commands"></div></div>
+<div><div class="field">02 &nbsp; Generated declaration</div><div id="conclusions"></div></div>
+</div>
+<div id="edgeInfo" aria-live="polite"></div>
+</div>
+<p class="by">A connection identifies a saved declaration for a source command. The stored check status belongs to the archived unit. An independent argument is still needed to show that the emitted proposition captures the full request.</p>
+</section>

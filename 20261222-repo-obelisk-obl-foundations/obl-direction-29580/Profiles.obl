@@ -1,0 +1,25 @@
+model Profiles {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+line ab = line(a,b)
+q_a = other(a,other(b,b))
+q_b = other(b,other(a,a))
+q_both = other(a,b)
+first = turn(a,b)
+second = turn(b,a)
+a_first = compare(a,first)
+b_first = compare(b,first)
+a_second = compare(a,second)
+b_second = compare(b,second)
+case slot = [first,q_b]
+read x = compare(a,slot)
+read y = compare(b,slot)
+prove force(x,1,y,"free")
+refute covers(x,y)
+case turned = [first,second]
+read u = compare(a,turned)
+read v = compare(b,turned)
+prove force(u,1,v,1)
+prove force(v,1,u,1)
+prove covers(u,v)

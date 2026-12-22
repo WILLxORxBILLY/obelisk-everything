@@ -1,0 +1,17 @@
+model WhichQuestion {
+  case [u,v,w,z]
+}
+read unit = [1,1,1,1]
+read known = other(unit,unit)
+read first = [0,0,1,1]
+read second = [0,1,0,1]
+read target = change(first,second)
+read direct = [0,0,0,1]
+read opposite = other(direct,unit)
+refute covers(known,target)
+refute covers([known,first],target)
+refute covers([known,second],target)
+prove covers([known,direct],target)
+prove covers([known,opposite],target)
+prove covers([known,first,second],target)
+prove covers([known,target],opposite)

@@ -1,0 +1,19 @@
+# Obelisk Sovereign Stabilizer & Pauli-Frame Schedule — model StarAndSharedPorts
+# LINE_QUBIT 0 e_ac ends=(0,2)
+# LINE_QUBIT 1 e_cb ends=(2,1)
+# LINE_QUBIT 2 e_ca ends=(2,0)
+# LINE_QUBIT 3 e_cs ends=(2,3)
+# LINE_QUBIT 4 e_ba ends=(1,0)
+# LINE_QUBIT 5 e_ab ends=(0,1)
+# SIGNED_WORD w_left qubits=6..7 phase=i^0
+X 6
+# SIGNED_WORD w_mid qubits=8..9 phase=i^0
+Z 8
+X 9
+# SIGNED_WORD w_right qubits=10..11 phase=i^0
+Z 11
+# SIGNED_WORD w_enacted qubits=12..13 phase=i^0
+Z 12
+X 12
+Z 13
+X 13

@@ -1,0 +1,32 @@
+# Obelisk Sovereign Stabilizer & Pauli-Frame Schedule — model SharedCostAndComplexity
+
+# NON_STABILIZER_TOFFOLI_BLOCK j3 qubits=0..5 paid_ccx=1
+
+# NON_STABILIZER_TOFFOLI_BLOCK j4 qubits=6..12 paid_ccx=1
+
+# NON_STABILIZER_TOFFOLI_BLOCK j5 qubits=13..19 paid_ccx=1
+
+# NON_STABILIZER_TOFFOLI_BLOCK j7 qubits=20..28 paid_ccx=2
+
+# STABILIZER_CIRCUIT_BLOCK j8_panel qubits=29..36 paid_ccx=0
+X 34
+CX 29 34
+X 35
+CX 30 35
+X 36
+CX 31 36
+# PAULI_FRAME_DECODER j8 panel_width=3 table={0: 1, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+M 34
+# DETECTOR_REF 1
+DETECTOR rec[-1]
+M 35
+# DETECTOR_REF 1
+DETECTOR rec[-1]
+M 36
+# DETECTOR_REF 1
+DETECTOR rec[-1]
+OBSERVABLE_INCLUDE(0) rec[-1]
+
+# NON_STABILIZER_TOFFOLI_BLOCK j10_panel qubits=37..44 paid_ccx=2
+# PAULI_FRAME_DECODER j10 panel_width=1 table={0: 1, 1: 0}
+# NON_STABILIZER_TOFFOLI_DECODER j10: omitted Stim M/DETECTOR (paid_ccx=2 > 0 lowered in OpenQASM 3.0)

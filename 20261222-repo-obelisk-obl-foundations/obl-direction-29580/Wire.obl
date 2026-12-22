@@ -1,0 +1,12 @@
+model Wire {
+ port [A=[1,0],B=[0,1],C=[1,1]]
+ compare([[A,B],[B,C]])
+}
+line ab = line(A,B)
+line ba = line(B,A)
+line bc = line(B,C)
+line cb = line(C,B)
+prove compose(ab,bc)
+refute compose(bc,ab)
+prove compose(cb,ba)
+refute compose(ba,cb)

@@ -1,0 +1,118 @@
+{
+  "artifacts": {
+    "capture.db": "5b1acfe8665b1e602bdbdcaafce54cd8175532f4685a358f1d394ab5d7f6743c",
+    "formal/contract/Link.obl": "41ea3ddc014ca799f4189e7ba89096b3dc92368ec27499b0228680157e170a0f",
+    "formal/contract/Record.obl": "36e5dcf190de544b970c2803643186d0a4f503b18faf33aa9269b7f3cc3a5cc6",
+    "formal/proofs.db": "b6fc134d9d2227dd0d27f7fee297e9f9ea7ae4ba5226486d2e778055c9702c40",
+    "graph.json": "1d12c8e2549fd45b428e3cdcd88512ed5b536d1042ff48b77e109e939229364f",
+    "meaning/obligations/result.json": "7f5af222f90181a9de535b1232adc36502e54acaba437178cbe2f952fa4cbc43",
+    "meaning/registry.json": "ad451a988ffb402c24627931eeb45f00a741204b3cd4ff59ee720ad8ce64cc72"
+  },
+  "audit_rows": {
+    "('receipt values', True, True)": 7813,
+    "('source expressions', True, False)": 1,
+    "('source expressions', True, True)": 3212
+  },
+  "cross": {
+    "checked no program": 13,
+    "checked with program": 61,
+    "partial no program": 28,
+    "partial with program": 39,
+    "unsupported no program": 19,
+    "verified with program": 247
+  },
+  "edge_types": {
+    "dependency": 26,
+    "import": 2931,
+    "limit": 70,
+    "obl": 95581,
+    "open": 59,
+    "order": 38164,
+    "reading": 1629,
+    "source": 132945
+  },
+  "edges": 271405,
+  "entries": 407,
+  "formal": {
+    "aligned": 684,
+    "all_run_statuses": {
+      "certificate parameter mismatch": 3,
+      "checked · binder renamed": 2,
+      "compiler emitted": 363,
+      "failed": 1,
+      "kernel checked": 122,
+      "mismatch": 1,
+      "runtime only": 79
+    },
+    "distinct_judgments": 660,
+    "distinct_targets": 679,
+    "links": 12011,
+    "source_units": 124,
+    "status": {
+      "checked · binder renamed": 2,
+      "kernel checked": 682
+    }
+  },
+  "judgment_lines": 3936,
+  "map_aligned": 0,
+  "nodes": 95581,
+  "programs": 224,
+  "registry_programs_found_by_full_digest_in_formal_runs": [],
+  "snapshot": "2026-12-20T13:40:50.241Z",
+  "streams": {
+    "formal": {
+      "alias": 159080,
+      "arc": 693961,
+      "contains": 239031,
+      "execution": 571,
+      "item": 239031,
+      "location": 159080,
+      "scope": 44,
+      "unit": 10467
+    },
+    "network": {
+      "KW export": 2881,
+      "additions": 128,
+      "banks": 256,
+      "capture": 37784,
+      "field": 3,
+      "instruments": 2,
+      "node": 95581,
+      "obligations": 256,
+      "panel": 4,
+      "pointer": 263,
+      "quotient": 3,
+      "relation": 271405,
+      "version": 32877
+    }
+  },
+  "unique_spans": 394,
+  "unsatisfied": [
+    [
+      "/Users/will/Developer/obelisk-v6-wt/c76-fusion-2cat/obelisk-gauging-reduction/obl-composition/reject.obl",
+      [
+        0,
+        11,
+        "covers: joint → Boolean",
+        "source expressions",
+        6,
+        true,
+        false,
+        "973343a2dd95d383bfa1332b8ee4a46408cece026b98d6369c4633b4153c9ca7",
+        {
+          "answers": [
+            0,
+            1
+          ],
+          "collision": [
+            0,
+            3
+          ],
+          "shared_record": 0,
+          "status": "collision",
+          "supplement_labels": 2
+        }
+      ]
+    ]
+  ]
+}
