@@ -1,8 +1,10 @@
 # Inventory of the Obelisk collection
 
-Agent-written, 2026-12-22. Nothing collected was moved, renamed, merged or deleted. No script from the collected material was run and no proof was rechecked.
+Agent-written, 2026-12-22. The collection was sorted into topic folders after this inventory was made. Nothing collected was deleted, merged or changed. Places named below are the old ones; `where-things-moved.csv` gives the new ones. No script from the collected material was run and no proof was rechecked.
 
-- `PROPOSED-LAYOUT.md`: the layout for Billy to react to
+- `where-things-moved.csv`: all 800 moves, old place and new place
+- `PROPOSED-LAYOUT.md`: the layout as it was proposed
+- `original-checksums/`: the checksum lists that came with the collection. The paths in them are the old ones.
 - `items.csv`: 1,062 rows, one per folder, study or zip, with topic, date, size and overlap
 - `exact-duplicates.csv`: every group of files with identical content
 - `tools/`: the scripts that made the lists, so they can be run again when more material arrives

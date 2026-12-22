@@ -5,3 +5,5 @@ Run in this order, from a scratch folder outside the repo (`S`) that contains a 
 3. `python3 -I S/scripts/build.py S OUTPUT_FOLDER` writes `items.csv` and `exact-duplicates.csv`
 
 They only read the collected files.
+
+`plan.py` worked out the 2026-12-22 moves. These scripts expect the layout from before the sorting.

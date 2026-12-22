@@ -1,6 +1,6 @@
 # Proposed layout
 
-Agent-written, 2026-12-22. A proposal only. Nothing has been moved. Billy decides what goes where.
+Agent-written, 2026-12-22. Billy said to go ahead, and the files were sorted this way on 2026-12-22. See `START-HERE.md`.
 
 | Folder | What goes in it |
 |---|---|
@@ -19,9 +19,3 @@ How it would work:
 - Nothing is deleted. Exact copies stay, and a list says which one to open.
 - Each folder gets a one-page note: what is here, the newest item, and what is missing.
 - v3, v4 and v5 were last changed in December but contain November work. They are in `6-older` because v6 and v7 came after them.
-
-## Where this stands
-
-Another Claude session passed on that Billy picked sorting by topic. The moves are worked out but have not been made. They are waiting for Billy's yes in this session.
-
-`planned-moves.csv` lists all 800 moves: where each folder or file is now, and where it would go. Every file keeps its contents. The studies are grouped by their names and titles, not by a full reading. The loose working folders `tmp` and `output` could not be placed by topic, so they would go in `3-studies/not-placed`.
