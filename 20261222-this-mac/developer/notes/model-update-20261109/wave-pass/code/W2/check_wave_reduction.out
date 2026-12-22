@@ -1,0 +1,24 @@
+1D transform identity, numerical quadrature vs closed form
+  k= 0.0 s=       0.3: quad=0.836820+0.000000j closed=0.836820 |diff|=4.3e-12
+  k= 0.0 s=    (1+2j): quad=0.373938-0.294618j closed=0.373938-0.294618j |diff|=2.3e-11
+  k= 0.0 s=(0.5-1.5j): quad=0.489607+0.360277j closed=0.489607+0.360277j |diff|=1.1e-11
+  k= 0.5 s=       0.3: quad=0.645763-0.000000j closed=0.645763 |diff|=4.8e-13
+  k= 0.5 s=    (1+2j): quad=0.388758-0.252764j closed=0.388758-0.252764j |diff|=2.3e-11
+  k= 0.5 s=(0.5-1.5j): quad=0.506640+0.272124j closed=0.506640+0.272124j |diff|=1.1e-11
+  k= 1.7 s=       0.3: quad=0.189318-0.000000j closed=0.189318 |diff|=4.0e-11
+  k= 1.7 s=    (1+2j): quad=0.287199+0.011479j closed=0.287199+0.011479j |diff|=7.6e-11
+  k= 1.7 s=(0.5-1.5j): quad=0.257602-0.054388j closed=0.257602-0.054388j |diff|=5.8e-11
+  k= 4.0 s=       0.3: quad=0.041977+0.000000j closed=0.041977 |diff|=2.4e-10
+  k= 4.0 s=    (1+2j): quad=0.064350+0.036475j closed=0.064350+0.036475j |diff|=4.2e-10
+  k= 4.0 s=(0.5-1.5j): quad=0.050400-0.030339j closed=0.050400-0.030339j |diff|=3.3e-10
+  worst difference 4.2e-10
+2D transform identity (real A): 2 pi * int J0(kr) e^{-A r} r dr / (2 pi) vs A/(A^2+k^2)^{3/2}
+  A=0.8 k=0.0: quad=1.562500 closed=1.562500
+  A=0.8 k=0.7: quad=0.665997 closed=0.665997
+  A=0.8 k=2.0: quad=0.080041 closed=0.080041
+  A=1.5 k=0.0: quad=0.444444 closed=0.444444
+  A=1.5 k=0.7: quad=0.330724 closed=0.330724
+  A=1.5 k=2.0: quad=0.096000 closed=0.096000
+Characteristic speeds (principal symbol)
+  1D exact equation: v = 2.0
+  2D long-wavelength equation: sqrt(3/2) v = 2.4495  (ratio 1.2247)

@@ -1,0 +1,145 @@
+{
+ "by_config": {
+  "0": {
+   "config": {
+    "k": 10,
+    "flat": 1
+   },
+   "scores": {
+    "blm": {
+     "L3_lomo_crps": 17.850738729166668,
+     "B1_crps": 18.813121502314814,
+     "ratio_to_B1": 0.94884513061643
+    },
+    "gun": {
+     "L3_lomo_crps": 15.074086798611113,
+     "B1_crps": 12.596734662037038,
+     "ratio_to_B1": 1.196666215732884
+    },
+    "abortion": {
+     "L3_lomo_crps": 29.335769988425927,
+     "B1_crps": 30.951863125000003,
+     "ratio_to_B1": 0.9477868866876467
+    },
+    "immigration": {
+     "L3_lomo_crps": 287.26816197453707,
+     "B1_crps": 4.070238868055555,
+     "ratio_to_B1": 70.57771577710169
+    },
+    "israel_palestine": {
+     "L3_lomo_crps": 109.9007738125,
+     "B1_crps": 39.4912473287037,
+     "ratio_to_B1": 2.782914727857179
+    }
+   },
+   "mean_ratio_to_B1": 15.290785747599164
+  },
+  "1": {
+   "config": {
+    "k": 10,
+    "flat": 0
+   },
+   "scores": {
+    "blm": {
+     "L3_lomo_crps": 17.375190032407406,
+     "B1_crps": 18.84825549074074,
+     "ratio_to_B1": 0.921846058429281
+    },
+    "gun": {
+     "L3_lomo_crps": 14.57036900462963,
+     "B1_crps": 12.604627490740743,
+     "ratio_to_B1": 1.1559539554289013
+    },
+    "abortion": {
+     "L3_lomo_crps": 29.374403333333337,
+     "B1_crps": 30.88990208796297,
+     "ratio_to_B1": 0.9509386999572205
+    },
+    "immigration": {
+     "L3_lomo_crps": 211.68847899074075,
+     "B1_crps": 4.070606877314814,
+     "ratio_to_B1": 52.00415696501293
+    },
+    "israel_palestine": {
+     "L3_lomo_crps": 108.7268228449074,
+     "B1_crps": 39.52065749537037,
+     "ratio_to_B1": 2.751139017807185
+    }
+   },
+   "mean_ratio_to_B1": 11.556806939327103
+  },
+  "2": {
+   "config": {
+    "k": 25,
+    "flat": 1
+   },
+   "scores": {
+    "blm": {
+     "L3_lomo_crps": 17.770076870370367,
+     "B1_crps": 18.826983543981484,
+     "ratio_to_B1": 0.9438621343062159
+    },
+    "gun": {
+     "L3_lomo_crps": 15.090571078703706,
+     "B1_crps": 12.608062726851854,
+     "ratio_to_B1": 1.1968984772390736
+    },
+    "abortion": {
+     "L3_lomo_crps": 29.370916585648146,
+     "B1_crps": 30.913389009259255,
+     "ratio_to_B1": 0.9501034188406485
+    },
+    "immigration": {
+     "L3_lomo_crps": 311.45023443287033,
+     "B1_crps": 4.081191844907408,
+     "ratio_to_B1": 76.3135491465573
+    },
+    "israel_palestine": {
+     "L3_lomo_crps": 110.43776406481481,
+     "B1_crps": 39.28046685416667,
+     "ratio_to_B1": 2.8115186225975353
+    }
+   },
+   "mean_ratio_to_B1": 16.443186359908157
+  },
+  "3": {
+   "config": {
+    "k": 25,
+    "flat": 0
+   },
+   "scores": {
+    "blm": {
+     "L3_lomo_crps": 17.18631928240741,
+     "B1_crps": 18.855641803240744,
+     "ratio_to_B1": 0.911468273620555
+    },
+    "gun": {
+     "L3_lomo_crps": 14.514716997685186,
+     "B1_crps": 12.622010976851849,
+     "ratio_to_B1": 1.1499528105548686
+    },
+    "abortion": {
+     "L3_lomo_crps": 29.39546475,
+     "B1_crps": 30.97739378472222,
+     "ratio_to_B1": 0.9489327912568805
+    },
+    "immigration": {
+     "L3_lomo_crps": 245.9907633449074,
+     "B1_crps": 4.071699300925927,
+     "ratio_to_B1": 60.41476670169818
+    },
+    "israel_palestine": {
+     "L3_lomo_crps": 109.30547032175927,
+     "B1_crps": 39.42927594444445,
+     "ratio_to_B1": 2.7721906553843354
+    }
+   },
+   "mean_ratio_to_B1": 13.239462246502962
+  }
+ },
+ "chosen": {
+  "k": 10,
+  "flat": 0
+ },
+ "rule": "mean over development movements of the leave-one-movement-out L3 CRPS divided by stays-put CRPS (a scale-free mean development score)"
+}

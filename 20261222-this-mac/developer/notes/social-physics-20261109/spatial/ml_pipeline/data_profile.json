@@ -1,0 +1,131 @@
+{
+  "schema_version": "1",
+  "created": "2026-11-09",
+  "shape": {
+    "n_rows": 2345,
+    "n_cols": 8,
+    "memory_mb": 0.27,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "events",
+    "task": "regression",
+    "n_classes": null,
+    "class_balance": null,
+    "minority_frac": null
+  },
+  "columns": {
+    "week": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 469,
+      "unique_frac": 0.2,
+      "start": "2017-01-02",
+      "end": "2025-12-22"
+    },
+    "movement": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 5,
+      "unique_frac": 0.0021,
+      "n_levels": 5,
+      "top": {
+        "blm": 0.2,
+        "gun": 0.2,
+        "abortion": 0.2,
+        "immigration": 0.2,
+        "israel_palestine": 0.2
+      }
+    },
+    "events": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 235,
+      "unique_frac": 0.1002,
+      "min": 0.0,
+      "median": 7.0,
+      "max": 4527.0,
+      "skew": 18.8112,
+      "outlier_frac": 0.1676
+    },
+    "opposing": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 63,
+      "unique_frac": 0.0269,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 615.0,
+      "skew": 22.8513,
+      "outlier_frac": 0.1441
+    },
+    "active_counties": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 165,
+      "unique_frac": 0.0704,
+      "min": 0.0,
+      "median": 6.0,
+      "max": 1100.0,
+      "skew": 9.5498,
+      "outlier_frac": 0.1194
+    },
+    "standing_orgs": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 147,
+      "unique_frac": 0.0627,
+      "min": 0.0,
+      "median": 4.0,
+      "max": 515.0,
+      "skew": 5.061,
+      "outlier_frac": 0.1842
+    },
+    "other_issue_events": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 866,
+      "unique_frac": 0.3693,
+      "min": 25.0,
+      "median": 440.0,
+      "max": 4679.0,
+      "skew": 4.3094,
+      "outlier_frac": 0.0286
+    },
+    "omnibus_events": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 176,
+      "unique_frac": 0.0751,
+      "min": 0.0,
+      "median": 50.0,
+      "max": 2694.0,
+      "skew": 8.0254,
+      "outlier_frac": 0.0512
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [],
+  "datetime_columns": [
+    "week"
+  ],
+  "time_col": "week",
+  "group_col": "movement",
+  "entity_candidates": [],
+  "leakage_suspects": [],
+  "traits": {
+    "n_rows": 2345,
+    "n_features": 7,
+    "task": "regression",
+    "minority_frac": null,
+    "has_datetime": true,
+    "has_groups": true,
+    "small_data": true,
+    "imbalanced": false,
+    "high_card_categoricals": []
+  }
+}

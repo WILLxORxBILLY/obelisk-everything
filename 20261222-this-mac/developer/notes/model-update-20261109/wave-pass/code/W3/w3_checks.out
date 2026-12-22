@@ -1,0 +1,25 @@
+C1 classical sufficiency: 200 random quantum models (d=2..5, real or complex); largest |classical - quantum| over all sequences = 5.55e-17; largest interference term reproduced = 0.482
+C2a QQ in projective models (real amplitudes, mixed states): max |QQ residual| = 4.4e-16; largest order effect = 0.665
+C2a QQ in projective models (complex amplitudes, mixed states): max |QQ residual| = 3.3e-16; largest order effect = 0.604
+C2b classical consistency-pull model (no amplitudes): max |QQ residual| = 2.2e-16; largest order effect = 1.039
+C2c classical anchoring with question-specific strength: median |QQ residual| = 0.131 (QQ is a real constraint, but not one only amplitudes meet)
+C3 real embedding: 100 random complex models with evolution between three measurements; max |P_complex - P_real(2d)| = 3.3e-16
+C4a CbD rank-2 criterion on the Gallup race pair: Delta_C = -0.406 (paper: -0.406; > 0 would be contextual)
+C4b QQ over 72 question pairs (DZK supplement S1, Rose-Jackson excluded): sum chi2 = 76.04, df = 72, p = 0.350; Rose-Jackson alone chi2 = 25.4164 (df 1), p = 4.6e-07; pairs with p < .05: 3 of 72
+C4c Basieva et al. 2019 exp 5 Directions: Delta = 1.244, D = 2 - Delta = 0.756 (paper: 0.758)
+C4c Basieva et al. 2019 exp 6 Colored figures: Delta = 2.984, D = 2 - Delta = -0.984 (paper: -0.984)
+C4d Note: these rank-4 systems reach s_odd = 4 (PR-box value). For consistently connected systems the quantum maximum is 2*sqrt(2) = 2.828, so the size of these correlations is not a Hilbert-space signature; it is set by the instruction that forbids answer pairs.
+C5 mean-field social laser, threshold Dc = kappa*gamma2/(g^2 N) = 1.000
+   D0/Dc=0.5: |a|^2=3.539e-59 (phase 0) vs 3.539e-59 (phase 1.234), inversion -> 0.500
+   D0/Dc=0.9: |a|^2=1.742e-17 (phase 0) vs 1.742e-17 (phase 1.234), inversion -> 0.900
+   D0/Dc=1.1: |a|^2=2.112 (phase 0) vs 2.112 (phase 1.234), inversion -> 1.061
+   D0/Dc=1.5: |a|^2=25 (phase 0) vs 25 (phase 1.234), inversion -> 1.000
+   D0/Dc=2.0: |a|^2=50 (phase 0) vs 50 (phase 1.234), inversion -> 1.000
+C6 complex layer with split ReLU equals a real layer of twice the width with tied blocks [[A,-B],[B,A]]: max difference over 200 random layers = 3.6e-15
+C7a pure amplitudes over 3 channels: I2 = [-3.809, -2.634, 4.032], I3 = -3.6e-15; closure: cos(theta_02) = 0.9665, predicted one of [-0.0705, 0.9665]
+C7b classical density over the same channels, closing a channel disturbs nothing: I2 = 0.0e+00
+C7c Leggett-Garg K3 = C12 + C23 - C13: classical non-invasive bound 1; qubit maximum 1.5000 at angle 1.0472 (pi/3 = 1.0472)
+C8 three-site ring, hopping phase 0.000: max over t<=4 of |P(0->1) - P(1->0)| = 0.0000; start at 0, max |P(cell 1) - P(cell 2)| = 0.0000
+C8 three-site ring, hopping phase 1.571: max over t<=4 of |P(0->1) - P(1->0)| = 0.9997; start at 0, max |P(cell 1) - P(cell 2)| = 0.9997
+C8 four-site ring, flux per bond 0.393: start at 0, max |P(cell 1) - P(cell 3)| = 0.0e+00
+C8 four-site ring, flux per bond 0.785: start at 0, max |P(cell 1) - P(cell 3)| = 0.0e+00

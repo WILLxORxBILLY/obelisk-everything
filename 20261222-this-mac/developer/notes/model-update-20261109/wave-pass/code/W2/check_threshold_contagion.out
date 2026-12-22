@@ -1,0 +1,28 @@
+Lattice 61x61 (Moore, 8 neighbours) vs random 8-regular graph, n=3721
+ threshold 1 (simple contagion), no recovery
+   lattice, 1x1 seed: lit after 5/10/20/30 steps = [121, 441, 1681, 3721]
+   lattice, 2x2 seed: lit after 5/10/20/30 steps = [144, 484, 1764, 3721]
+   lattice, 3x3 seed: lit after 5/10/20/30 steps = [169, 529, 1849, 3721]
+   random graph, seed one node: lit after 5/10/20/30 steps = [3714, 3721, 3721, 3721]
+   random graph, seed node+its 8 neighbours: lit after 5/10/20/30 steps = [3721, 3721, 3721, 3721]
+ threshold 3 (complex contagion), no recovery
+   lattice, 1x1 seed: lit after 5/10/20/30 steps = [1, 1, 1, 1]
+   lattice, 2x2 seed: lit after 5/10/20/30 steps = [4, 4, 4, 4]
+   lattice, 3x3 seed: lit after 5/10/20/30 steps = [49, 121, 369, 749]
+   random graph, seed one node: lit after 5/10/20/30 steps = [1, 1, 1, 1]
+   random graph, seed node+its 8 neighbours: lit after 5/10/20/30 steps = [9, 9, 9, 9]
+ lattice, thr=3, 3x3 seed: Chebyshev radius of the lit set at steps 1..10: [2, 2, 3, 3, 4, 4, 5, 5, 6, 6]
+ with recovery (refractory R=5): a ring-shaped pulse travels out, the centre recovers
+   lattice thr=3: lit counts at steps 1..12 = [4, 0]; dies out at step 2
+   lattice thr=1: lit counts at steps 1..12 = [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96]; dies out at step 31
+ complex contagion with a lit period E (cells imitate for E steps, then tire for R=5):
+   lattice thr=3, E=1, 3x3 seed: lit counts at steps 5,10,15,20 = [0, 0, 0, 0]; lasts 2 steps
+   lattice thr=3, E=1, 5x5 seed: lit counts at steps 5,10,15,20 = [0, 0, 0, 0]; lasts 3 steps
+   lattice thr=3, E=2, 3x3 seed: lit counts at steps 5,10,15,20 = [0, 0, 0, 0]; lasts 5 steps
+   lattice thr=3, E=2, 5x5 seed: lit counts at steps 5,10,15,20 = [4, 0, 0, 0]; lasts 6 steps
+   lattice thr=3, E=3, 3x3 seed: lit counts at steps 5,10,15,20 = [28, 48, 68, 88]; lasts 60 steps
+   lattice thr=3, E=3, 5x5 seed: lit counts at steps 5,10,15,20 = [40, 60, 80, 100]; lasts 60 steps
+   random graph thr=3, E=3, seed node+8 neighbours: lasts 3 steps, max lit 9
+ room growing outward vs flat, threshold 2, seed = all of ring 3, no recovery:
+   funnel (ring k has 8*2^k cells): lit cells per ring 0..6 = [8, 16, 32, 64, 0, 0, 0]
+   flat cylinder (8 cells per ring): lit cells per ring 0..6 = [0, 0, 0, 8, 0, 0, 0]

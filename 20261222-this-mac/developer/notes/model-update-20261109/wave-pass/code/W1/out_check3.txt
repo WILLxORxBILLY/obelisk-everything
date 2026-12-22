@@ -1,0 +1,16 @@
+(a) free walk, theta=0.20, Gaussian width 4: width at t = 0, 100, 200, 300
+    4.0  45.6  90.7  135.9
+(b) fraction within 10 sites of the centre at t = 100, 200, 300: uniform coin vs mass kink
+    uniform: 0.1034  0.0512  0.0337
+    kink:    0.4710  0.4706  0.4709
+(c) self-trapping, scalar (Gross-Neveu / Soler-type) nonlinearity theta_x = theta0 - g*2Re(conj(R_x) L_x),
+    theta0=0.20, Gaussian width 5, total weight 1: fraction within 10 sites of the start, and rms width
+    g=0.0  kept at t=100,300,600: 0.171  0.056  0.028 ; width: 39.7  117.8  226.5
+    g=1.0  kept at t=100,300,600: 0.383  0.447  0.438 ; width: 25.9  59.6  106.5
+    g=2.0  kept at t=100,300,600: 0.811  0.757  0.779 ; width: 19.4  54.4  92.1
+(c2) a moving cluster: same, with momentum k0=0.05 per site. Weight within 10 sites of the moving
+     peak, and the peak position, at t=100,300,600
+    g=0.0  x=42 kept=0.207 | x=143 kept=0.070 | x=333 kept=0.036
+    g=2.0  x=23 kept=0.791 | x=71 kept=0.746 | x=141 kept=0.774
+(d) nonlinear walk from one site, g=10: amplitude outside |x-c0|<=t and |norm-1| over 200 steps
+    outside: 0.0e+00   norm: 2.0e-15

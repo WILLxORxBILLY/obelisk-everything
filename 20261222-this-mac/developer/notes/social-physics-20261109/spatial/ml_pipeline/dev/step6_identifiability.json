@@ -1,0 +1,109 @@
+{
+ "by_movement": {
+  "blm": {
+   "log_phi": {
+    "coverage": 0.88,
+    "runs": 50
+   },
+   "a1": {
+    "coverage": 0.9,
+    "runs": 50
+   },
+   "rho_A": {
+    "coverage": 0.96,
+    "runs": 50
+   },
+   "rho_A_true": 0.2268766706970437
+  },
+  "gun": {
+   "log_phi": {
+    "coverage": 0.96,
+    "runs": 50
+   },
+   "a1": {
+    "coverage": 1.0,
+    "runs": 50
+   },
+   "rho_A": {
+    "coverage": 0.88,
+    "runs": 50
+   },
+   "rho_A_true": 0.2268766706970437
+  },
+  "abortion": {
+   "log_phi": {
+    "coverage": 0.94,
+    "runs": 50
+   },
+   "a1": {
+    "coverage": 0.96,
+    "runs": 50
+   },
+   "rho_A": {
+    "coverage": 0.96,
+    "runs": 50
+   },
+   "rho_A_true": 0.2268766706970437
+  },
+  "immigration": {
+   "log_phi": {
+    "coverage": 1.0,
+    "runs": 50
+   },
+   "a1": {
+    "coverage": 0.9,
+    "runs": 50
+   },
+   "rho_A": {
+    "coverage": 0.9,
+    "runs": 50
+   },
+   "rho_A_true": 0.2268766706970437
+  },
+  "israel_palestine": {
+   "log_phi": {
+    "coverage": 1.0,
+    "runs": 50
+   },
+   "a1": {
+    "coverage": 0.9,
+    "runs": 50
+   },
+   "rho_A": {
+    "coverage": 0.88,
+    "runs": 50
+   },
+   "rho_A_true": 0.2268766706970437
+  }
+ },
+ "summary": {
+  "log_phi": {
+   "mean_coverage": 0.9559999999999998,
+   "identifiable_in": [
+    "gun",
+    "abortion",
+    "immigration",
+    "israel_palestine"
+   ]
+  },
+  "a1": {
+   "mean_coverage": 0.932,
+   "identifiable_in": [
+    "blm",
+    "gun",
+    "abortion",
+    "immigration",
+    "israel_palestine"
+   ]
+  },
+  "rho_A": {
+   "mean_coverage": 0.916,
+   "identifiable_in": [
+    "blm",
+    "abortion",
+    "immigration"
+   ]
+  }
+ },
+ "rule": "identifiable if the true value lies in the 95% interval in at least 90% of runs"
+}

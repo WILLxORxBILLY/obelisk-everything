@@ -1,0 +1,85 @@
+13:21:09 config {'k': 10, 'flat': 1} blm L3 converged True
+13:23:15 config {'k': 10, 'flat': 1} gun L3 converged True
+13:24:08 config {'k': 10, 'flat': 1} abortion L3 converged True
+13:25:30 config {'k': 10, 'flat': 1} immigration L3 converged True
+13:27:10 config {'k': 10, 'flat': 1} israel_palestine L3 converged True
+13:33:55 config {'k': 10, 'flat': 1} blm LOMO ratio to stays-put 0.949
+13:37:15 config {'k': 10, 'flat': 1} gun LOMO ratio to stays-put 1.197
+13:41:39 config {'k': 10, 'flat': 1} abortion LOMO ratio to stays-put 0.948
+13:46:52 config {'k': 10, 'flat': 1} immigration LOMO ratio to stays-put 70.578
+13:49:06 config {'k': 10, 'flat': 1} israel_palestine LOMO ratio to stays-put 2.783
+13:49:38 config {'k': 10, 'flat': 0} blm L3 converged True
+13:50:35 config {'k': 10, 'flat': 0} gun L3 converged True
+13:51:16 config {'k': 10, 'flat': 0} abortion L3 converged True
+13:52:02 config {'k': 10, 'flat': 0} immigration L3 converged True
+13:52:44 config {'k': 10, 'flat': 0} israel_palestine L3 converged True
+13:56:25 config {'k': 10, 'flat': 0} blm LOMO ratio to stays-put 0.922
+14:00:08 config {'k': 10, 'flat': 0} gun LOMO ratio to stays-put 1.156
+14:03:48 config {'k': 10, 'flat': 0} abortion LOMO ratio to stays-put 0.951
+14:08:28 config {'k': 10, 'flat': 0} immigration LOMO ratio to stays-put 52.004
+14:11:37 config {'k': 10, 'flat': 0} israel_palestine LOMO ratio to stays-put 2.751
+14:12:12 config {'k': 25, 'flat': 1} blm L3 converged True
+14:14:53 config {'k': 25, 'flat': 1} gun L3 converged True
+14:16:10 config {'k': 25, 'flat': 1} abortion L3 converged True
+14:16:54 config {'k': 25, 'flat': 1} immigration L3 converged True
+14:17:53 config {'k': 25, 'flat': 1} israel_palestine L3 converged True
+14:22:45 config {'k': 25, 'flat': 1} blm LOMO ratio to stays-put 0.944
+14:26:53 config {'k': 25, 'flat': 1} gun LOMO ratio to stays-put 1.197
+14:32:34 config {'k': 25, 'flat': 1} abortion LOMO ratio to stays-put 0.95
+14:41:43 config {'k': 25, 'flat': 1} immigration LOMO ratio to stays-put 76.314
+14:47:27 config {'k': 25, 'flat': 1} israel_palestine LOMO ratio to stays-put 2.812
+14:48:23 config {'k': 25, 'flat': 0} blm L3 converged True
+14:49:57 config {'k': 25, 'flat': 0} gun L3 converged True
+14:51:05 config {'k': 25, 'flat': 0} abortion L3 converged True
+14:51:48 config {'k': 25, 'flat': 0} immigration L3 converged True
+14:52:44 config {'k': 25, 'flat': 0} israel_palestine L3 converged True
+14:59:59 config {'k': 25, 'flat': 0} blm LOMO ratio to stays-put 0.911
+15:06:51 config {'k': 25, 'flat': 0} gun LOMO ratio to stays-put 1.15
+15:10:43 config {'k': 25, 'flat': 0} abortion LOMO ratio to stays-put 0.949
+15:14:57 config {'k': 25, 'flat': 0} immigration LOMO ratio to stays-put 60.415
+15:18:21 config {'k': 25, 'flat': 0} israel_palestine LOMO ratio to stays-put 2.772
+15:18:21 chosen configuration {'k': 10, 'flat': 0}
+15:18:46 final fits blm {'B3': True, 'L1': True, 'L2': True, 'L3': True}
+15:19:28 final fits gun {'B3': True, 'L1': True, 'L2': True, 'L3': True}
+15:19:53 final fits abortion {'B3': True, 'L1': True, 'L2': True, 'L3': True}
+15:20:14 final fits immigration {'B3': True, 'L1': True, 'L2': True, 'L3': True}
+15:20:42 final fits israel_palestine {'B3': True, 'L1': True, 'L2': True, 'L3': True}
+15:32:20 dev scores blm {'B1': 18.84, 'B2': 18.51, 'B3': 28.64, 'L1': 28.9, 'L2': 24.75, 'L3': 17.32} rho_A 0.536
+15:41:25 dev scores gun {'B1': 12.61, 'B2': 14.79, 'B3': 13.11, 'L1': 14.43, 'L2': 14.43, 'L3': 15.79} rho_A 0.111
+/Users/wrm/Developer/billy/notes/social-physics-20261109/spatial/ml_pipeline/04_model.py:123: RuntimeWarning: overflow encountered in exp
+  v = np.exp(-rho * dat.L)
+/Users/wrm/Developer/billy/notes/social-physics-20261109/spatial/ml_pipeline/04_model.py:124: RuntimeWarning: invalid value encountered in divide
+  w = v / v.sum(1, keepdims=True)
+/Users/wrm/Developer/boyd-jeff/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+15:57:31 dev scores abortion {'B1': 30.92, 'B2': 30.71, 'B3': 27.66, 'L1': 29.47, 'L2': 29.47, 'L3': 29.55} rho_A 0.047
+16:16:26 dev scores immigration {'B1': 4.07, 'B2': 4.7, 'B3': 8.09, 'L1': 8.92, 'L2': 8.52, 'L3': 211.22} rho_A 0.277
+/Users/wrm/Developer/billy/notes/social-physics-20261109/spatial/ml_pipeline/06_dev.py:160: RuntimeWarning: covariance is not symmetric positive-semidefinite.
+  draws = rng.multivariate_normal(f['theta'], np.array(f['cov']), size=200)
+16:26:29 dev scores israel_palestine {'B1': 39.44, 'B2': 106.4, 'B3': 126.41, 'L1': 119.06, 'L2': 119.07, 'L3': 116.92} rho_A 0.58
+16:28:24 identifiability blm 10 {'log_phi': np.float64(1.0), 'a1': np.float64(0.8), 'rho_A': np.float64(1.0)}
+16:32:41 identifiability blm 20 {'log_phi': np.float64(0.95), 'a1': np.float64(0.9), 'rho_A': np.float64(0.9)}
+16:35:45 identifiability blm 30 {'log_phi': np.float64(0.93), 'a1': np.float64(0.9), 'rho_A': np.float64(0.93)}
+16:38:17 identifiability blm 40 {'log_phi': np.float64(0.88), 'a1': np.float64(0.9), 'rho_A': np.float64(0.95)}
+16:41:02 identifiability blm 50 {'log_phi': np.float64(0.88), 'a1': np.float64(0.9), 'rho_A': np.float64(0.96)}
+16:43:34 identifiability gun 10 {'log_phi': np.float64(1.0), 'a1': np.float64(1.0), 'rho_A': np.float64(0.9)}
+16:46:59 identifiability gun 20 {'log_phi': np.float64(0.95), 'a1': np.float64(1.0), 'rho_A': np.float64(0.9)}
+16:50:04 identifiability gun 30 {'log_phi': np.float64(0.93), 'a1': np.float64(1.0), 'rho_A': np.float64(0.87)}
+16:52:52 identifiability gun 40 {'log_phi': np.float64(0.95), 'a1': np.float64(1.0), 'rho_A': np.float64(0.9)}
+16:56:09 identifiability gun 50 {'log_phi': np.float64(0.96), 'a1': np.float64(1.0), 'rho_A': np.float64(0.88)}
+16:59:15 identifiability abortion 10 {'log_phi': np.float64(1.0), 'a1': np.float64(0.9), 'rho_A': np.float64(1.0)}
+17:03:08 identifiability abortion 20 {'log_phi': np.float64(0.95), 'a1': np.float64(0.95), 'rho_A': np.float64(1.0)}
+17:08:08 identifiability abortion 30 {'log_phi': np.float64(0.93), 'a1': np.float64(0.97), 'rho_A': np.float64(1.0)}
+17:12:32 identifiability abortion 40 {'log_phi': np.float64(0.95), 'a1': np.float64(0.95), 'rho_A': np.float64(0.98)}
+17:17:16 identifiability abortion 50 {'log_phi': np.float64(0.94), 'a1': np.float64(0.96), 'rho_A': np.float64(0.96)}
+17:19:04 identifiability immigration 10 {'log_phi': np.float64(1.0), 'a1': np.float64(0.8), 'rho_A': np.float64(0.9)}
+17:21:09 identifiability immigration 20 {'log_phi': np.float64(1.0), 'a1': np.float64(0.85), 'rho_A': np.float64(0.9)}
+17:22:57 identifiability immigration 30 {'log_phi': np.float64(1.0), 'a1': np.float64(0.83), 'rho_A': np.float64(0.93)}
+17:24:51 identifiability immigration 40 {'log_phi': np.float64(1.0), 'a1': np.float64(0.88), 'rho_A': np.float64(0.95)}
+17:27:00 identifiability immigration 50 {'log_phi': np.float64(1.0), 'a1': np.float64(0.9), 'rho_A': np.float64(0.9)}
+17:33:26 identifiability israel_palestine 10 {'log_phi': np.float64(1.0), 'a1': np.float64(0.7), 'rho_A': np.float64(0.7)}
+17:38:04 identifiability israel_palestine 20 {'log_phi': np.float64(1.0), 'a1': np.float64(0.8), 'rho_A': np.float64(0.75)}
+17:40:16 identifiability israel_palestine 30 {'log_phi': np.float64(1.0), 'a1': np.float64(0.87), 'rho_A': np.float64(0.8)}
+17:42:53 identifiability israel_palestine 40 {'log_phi': np.float64(1.0), 'a1': np.float64(0.9), 'rho_A': np.float64(0.85)}
+17:45:16 identifiability israel_palestine 50 {'log_phi': np.float64(1.0), 'a1': np.float64(0.9), 'rho_A': np.float64(0.88)}
+17:45:16 development stage complete

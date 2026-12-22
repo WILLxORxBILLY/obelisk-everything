@@ -1,0 +1,21 @@
+1. Largest ring that can meld into one unit (eigenratio mu_max/mu_min < 3):
+   N=3: eigenratio 1.000  sync window for eps: 0.3333 < eps < 1.0000  -> possible
+   N=4: eigenratio 2.000  sync window for eps: 0.5000 < eps < 0.7500  -> possible
+   N=5: eigenratio 2.618  sync window for eps: 0.7236 < eps < 0.8292  -> possible
+   N=6: eigenratio 4.000  sync window for eps: 1.0000 < eps < 0.7500  -> impossible
+   N=7: eigenratio 5.049  sync window for eps: 1.3280 < eps < 0.7891  -> impossible
+   N=8: eigenratio 6.828  sync window for eps: 1.7071 < eps < 0.7500  -> impossible
+   N=9: eigenratio 8.291  sync window for eps: 2.1372 < eps < 0.7733  -> impossible
+   (x-coupled Rossler, beta = 37.85 from Barahona & Pecora 2002: nearest-neighbour ring melds up to n = 19)
+2. Simulation from a 1e-3 scatter round a common state, 400 moments:
+   N=5, eps=0.78: spread after 400 moments = 0.00e+00
+   N=6, eps=0.7: spread after 400 moments = 5.64e-01
+   N=6, eps=0.8: spread after 400 moments = 4.16e-02
+   N=4, eps=0.6: spread after 400 moments = 0.00e+00
+3. Ownership wiped: in a melded ring of 5 (eps=0.78), nudge cell 1 or cell 3 by 1e-12.
+   moment  0: |nudged - unnudged| = 1.00e-12   |nudged at 1 - nudged at 3| = 1.00e-12   ratio 1.00e+00
+   moment  5: |nudged - unnudged| = 2.17e-11   |nudged at 1 - nudged at 3| = 1.53e-12   ratio 7.06e-02
+   moment 10: |nudged - unnudged| = 9.45e-10   |nudged at 1 - nudged at 3| = 1.66e-12   ratio 1.76e-03
+   moment 20: |nudged - unnudged| = 1.16e-06   |nudged at 1 - nudged at 3| = 8.23e-13   ratio 7.07e-07
+   moment 30: |nudged - unnudged| = 8.57e-04   |nudged at 1 - nudged at 3| = 2.56e-13   ratio 2.99e-10
+   predicted ratio per moment: max_k |1 - eps mu_k| = 0.461

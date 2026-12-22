@@ -1,0 +1,127 @@
+A done
+B-slow done
+B-fast done
+{
+ "A_control": {
+  "off_mean": 163.615,
+  "RMST": 123.19
+ },
+ "B-slow": {
+  "off_mean": {
+   "A": 163.615,
+   "B-slow": 91.935
+  },
+  "off_diff_interval": [
+   -97.27000000000001,
+   -47.19999999999999
+  ],
+  "multiplied": {
+   "A": 0.635,
+   "B-slow": 0.345
+  },
+  "RMST": {
+   "A": 123.19,
+   "B-slow": 196.62
+  },
+  "RMST_diff_interval": [
+   48.265000000000015,
+   98.23
+  ],
+  "median_D": 290.0,
+  "alive_at_300": {
+   "A": 0.35,
+   "B-slow": 0.645
+  },
+  "Q": {
+   "A": 221.0,
+   "B-slow": 272.595
+  },
+  "E1_pass": true,
+  "E2_pass": true,
+  "E3": {
+   "went_dark": {
+    "A": 102,
+    "B-slow": 39
+   },
+   "dark_moments_stepped": {
+    "A": 14364,
+    "B-slow": 5013
+   },
+   "firings_after_dark": {
+    "A": 0,
+    "B-slow": 0
+   },
+   "off_cut_mean": {
+    "A": 163.615,
+    "B-slow": 91.935
+   },
+   "off_cut_diff_interval": [
+    -97.18499999999999,
+    -45.36
+   ],
+   "E1_cut_pass": true
+  }
+ },
+ "B-fast": {
+  "off_mean": {
+   "A": 163.615,
+   "B-fast": 33.585
+  },
+  "off_diff_interval": [
+   -152.17000000000002,
+   -107.16
+  ],
+  "multiplied": {
+   "A": 0.635,
+   "B-fast": 0.125
+  },
+  "RMST": {
+   "A": 123.19,
+   "B-fast": 253.465
+  },
+  "RMST_diff_interval": [
+   108.695,
+   150.945
+  ],
+  "median_D": 290.0,
+  "alive_at_300": {
+   "A": 0.35,
+   "B-fast": 0.835
+  },
+  "Q": {
+   "A": 221.0,
+   "B-fast": 292.76
+  },
+  "E1_pass": true,
+  "E2_pass": true,
+  "E3": {
+   "went_dark": {
+    "A": 102,
+    "B-fast": 13
+   },
+   "dark_moments_stepped": {
+    "A": 14364,
+    "B-fast": 1294
+   },
+   "firings_after_dark": {
+    "A": 0,
+    "B-fast": 0
+   },
+   "off_cut_mean": {
+    "A": 163.615,
+    "B-fast": 33.585
+   },
+   "off_cut_diff_interval": [
+    -153.795,
+    -108.49000000000001
+   ],
+   "E1_cut_pass": true
+  }
+ },
+ "C0_A_runs_differing_from_check_2": 0,
+ "C1_runs_differing_from_bridge": {
+  "B-slow": 0,
+  "B-fast": 0
+ }
+}
+exit 0

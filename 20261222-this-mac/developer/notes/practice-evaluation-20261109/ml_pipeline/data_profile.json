@@ -1,0 +1,120 @@
+{
+  "schema_version": "1",
+  "created": "2026-11-09",
+  "shape": {
+    "n_rows": 10955,
+    "n_cols": 7,
+    "memory_mb": 1.15,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "M",
+    "task": "regression",
+    "n_classes": null,
+    "class_balance": null,
+    "minority_frac": null
+  },
+  "columns": {
+    "date": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 2191,
+      "unique_frac": 0.2,
+      "start": "2017-01-01",
+      "end": "2022-12-31"
+    },
+    "M": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 128,
+      "unique_frac": 0.0117,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 4537.0,
+      "skew": 59.8512,
+      "outlier_frac": 0.1233
+    },
+    "K": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 0.0028,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 605.0,
+      "skew": 86.8406,
+      "outlier_frac": 0.0
+    },
+    "Trig": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 2,
+      "unique_frac": 0.0002,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "skew": 12.9701,
+      "outlier_frac": 0.0
+    },
+    "Inst": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 3,
+      "unique_frac": 0.0003,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2.0,
+      "skew": 12.261,
+      "outlier_frac": 0.0
+    },
+    "Trig_all": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 3,
+      "unique_frac": 0.0003,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2.0,
+      "skew": 8.8651,
+      "outlier_frac": 0.0
+    },
+    "movement": {
+      "kind": "categorical",
+      "missing_frac": 0.0,
+      "n_unique": 5,
+      "unique_frac": 0.0005,
+      "n_levels": 5,
+      "top": {
+        "blm": 0.2,
+        "gun": 0.2,
+        "abortion": 0.2,
+        "immigration": 0.2,
+        "israel_palestine": 0.2
+      }
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [],
+  "datetime_columns": [
+    "date"
+  ],
+  "time_col": "date",
+  "group_col": "movement",
+  "entity_candidates": [],
+  "leakage_suspects": [],
+  "traits": {
+    "n_rows": 10955,
+    "n_features": 6,
+    "task": "regression",
+    "minority_frac": null,
+    "has_datetime": true,
+    "has_groups": true,
+    "small_data": false,
+    "imbalanced": false,
+    "high_card_categoricals": []
+  }
+}

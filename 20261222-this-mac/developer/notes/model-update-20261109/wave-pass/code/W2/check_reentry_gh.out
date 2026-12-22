@@ -1,0 +1,32 @@
+1. Ring, one pulse, refractory length R=6 (cell busy for R+1=7 steps after firing)
+   n= 4: sustained=False  periods seen=[]
+   n= 5: sustained=False  periods seen=[]
+   n= 6: sustained=False  periods seen=[]
+   n= 7: sustained=False  periods seen=[]
+   n= 8: sustained=True  periods seen=[8]
+   n= 9: sustained=True  periods seen=[9]
+   n=10: sustained=True  periods seen=[10]
+   n=11: sustained=True  periods seen=[11]
+   n=12: sustained=True  periods seen=[12]
+2. Ring of n=30, m equally spaced pulses (each gap must be at least R+2)
+   m=1: sustained=True periods at a cell=[30]
+   m=2: sustained=True periods at a cell=[15]
+   m=3: sustained=True periods at a cell=[10]
+   m=4: sustained=True periods at a cell=[30]
+   m=5: sustained=False periods at a cell=[]
+3. Square annulus 41x41 with an h x h hole; a broken front from the hole to the edge
+   h= 1: hugging-loop length   8, sustained=True, period at hole edge=[8]
+   h= 3: hugging-loop length  16, sustained=True, period at hole edge=[16]
+   h= 5: hugging-loop length  24, sustained=True, period at hole edge=[24]
+   h= 7: hugging-loop length  32, sustained=True, period at hole edge=[32]
+   h= 9: hugging-loop length  40, sustained=True, period at hole edge=[40]
+   h=13: hugging-loop length  56, sustained=True, period at hole edge=[56]
+4. A funnel: ring k has n0*2^k cells (room doubling outward), parent-child links between rings
+   waist n0= 4 (outer ring 64 cells): sustained=False, period at waist=[], period at outer ring=[]
+   waist n0= 8 (outer ring 128 cells): sustained=True, period at waist=[8], period at outer ring=[8]
+   waist n0=12 (outer ring 192 cells): sustained=True, period at waist=[8], period at outer ring=[8]
+3b. Same annulus with a longer refractory time, R=12 (wavelength R+2=14)
+   h= 1: hugging-loop length   8, sustained=True, period at hole edge=[14]
+   h= 3: hugging-loop length  16, sustained=True, period at hole edge=[16]
+   h= 5: hugging-loop length  24, sustained=True, period at hole edge=[24]
+   h= 9: hugging-loop length  40, sustained=True, period at hole edge=[40]

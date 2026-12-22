@@ -1,0 +1,84 @@
+{
+  "schema_version": "1",
+  "created": "2026-11-09",
+  "shape": {
+    "n_rows": 469,
+    "n_cols": 4,
+    "memory_mb": 0.02,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "protest_log",
+    "task": "regression",
+    "n_classes": null,
+    "class_balance": null,
+    "minority_frac": null
+  },
+  "columns": {
+    "week": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 469,
+      "unique_frac": 1.0,
+      "start": "2017-01-02",
+      "end": "2025-12-22"
+    },
+    "protest_log": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 149,
+      "unique_frac": 0.3177,
+      "min": 0.6931,
+      "median": 4.0604,
+      "max": 8.1859,
+      "skew": -0.106,
+      "outlier_frac": 0.0021
+    },
+    "attention_log": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 50,
+      "unique_frac": 0.1066,
+      "min": 0.0,
+      "median": 0.5021,
+      "max": 4.6151,
+      "skew": 2.9339,
+      "outlier_frac": 0.064
+    },
+    "ngo_log": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 282,
+      "unique_frac": 0.6013,
+      "min": 1.3863,
+      "median": 5.6276,
+      "max": 7.2903,
+      "skew": -0.4012,
+      "outlier_frac": 0.0
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [],
+  "datetime_columns": [
+    "week"
+  ],
+  "time_col": "week",
+  "group_col": null,
+  "entity_candidates": [],
+  "leakage_suspects": [],
+  "traits": {
+    "n_rows": 469,
+    "n_features": 3,
+    "task": "regression",
+    "minority_frac": null,
+    "has_datetime": true,
+    "has_groups": false,
+    "small_data": true,
+    "imbalanced": false,
+    "high_card_categoricals": []
+  }
+}

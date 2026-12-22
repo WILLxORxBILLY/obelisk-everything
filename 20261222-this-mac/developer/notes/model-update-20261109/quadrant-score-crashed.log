@@ -1,0 +1,23 @@
+6000 done
+6001 done
+6002 done
+6003 done
+6004 done
+6005 done
+6006 done
+6007 done
+Traceback (most recent call last):
+  File "/Users/wrm/Developer/billy/notes/model-update-20261109/py/check_quadrant_score.py", line 62, in <module>
+    main()
+  File "/Users/wrm/Developer/billy/notes/model-update-20261109/py/check_quadrant_score.py", line 46, in main
+    _, sc = particle_filter(rec, th, N=128, seed=k)
+  File "/Users/wrm/Developer/billy/notes/model-update-20261109/py/quadrant_inference.py", line 92, in particle_filter
+    new_all = [sum(dep(s - dd, j) for j, dd in NEAR[i]) for i in range(N_CELLS)]
+  File "/Users/wrm/Developer/billy/notes/model-update-20261109/py/quadrant_inference.py", line 92, in <listcomp>
+    new_all = [sum(dep(s - dd, j) for j, dd in NEAR[i]) for i in range(N_CELLS)]
+  File "/Users/wrm/Developer/billy/notes/model-update-20261109/py/quadrant_inference.py", line 92, in <genexpr>
+    new_all = [sum(dep(s - dd, j) for j, dd in NEAR[i]) for i in range(N_CELLS)]
+  File "/Users/wrm/Developer/billy/notes/model-update-20261109/py/quadrant_inference.py", line 91, in <lambda>
+    dep = lambda u, j: (M[u][j] + K[u][j]) if u >= 0 else 0
+IndexError: list index out of range
+exit 1

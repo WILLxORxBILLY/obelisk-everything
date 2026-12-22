@@ -1,0 +1,25 @@
+(a) N=64. Largest site-probability difference from Phi=0 while t < N/2, and first step any differs by >1e-9:
+    Phi=0.5000: max diff before = 1.17e-15, first differing step = 33
+    Phi=1.0000: max diff before = 6.66e-16, first differing step = 33
+    Phi=1.5708: max diff before = 6.66e-16, first differing step = 33
+    Phi=2.0000: max diff before = 7.77e-16, first differing step = 33
+    Phi=3.1416: max diff before = 4.44e-16, first differing step = 34
+(b) q=1: max diff Phi vs Phi+2pi = 4.05e-15;  q=2: Phi vs Phi+pi = 1.09e-14;  q=1: Phi vs Phi+pi = 0.144 (not a period)
+    probability at the antipode site N/2, averaged over steps 200..400, against Phi:
+      Phi=0.000  p_antipode=0.01928
+      Phi=0.785  p_antipode=0.01601
+      Phi=1.571  p_antipode=0.01536
+      Phi=2.356  p_antipode=0.01579
+      Phi=3.142  p_antipode=0.01195
+      Phi=6.283  p_antipode=0.01928
+(c) dot model (position read each step): max diff between Phi=0 and Phi=1.3 over 200 steps = 4.96e-16
+(d) spectrum Phi=0.3 vs 0.3+2pi identical as sets: True
+    split of the n=+-3 pair at Phi=0.3: 6.415e-03 (zero at Phi=0)
+(e) time-averaged net circulation J (steps 1..400) against Phi:
+      Phi=+0.000  <J>=+0.00000
+      Phi=+0.500  <J>=+0.00006
+      Phi=+1.000  <J>=+0.00002
+      Phi=+1.571  <J>=+0.00014
+      Phi=+2.500  <J>=+0.00004
+      Phi=+3.142  <J>=-0.00000
+      Phi=-1.000  <J>=-0.00002
