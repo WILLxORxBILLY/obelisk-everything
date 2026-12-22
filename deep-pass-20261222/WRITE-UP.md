@@ -1,8 +1,8 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 4, 2026-12-22. Readers are still working through the older folders, so this can change. `COVERAGE.csv` shows what has been read. `NOT-READ.md` lists what each reader skipped.
+Agent-written. Version 5, 2026-12-22. Readers are still working through the older folders, so this can change. `COVERAGE.csv` shows what has been read. `NOT-READ.md` lists what each reader skipped.
 
-A script checked every quote here word for word against its file. Times are UTC, from the saved session files where they exist. "Proved" means that the source says it is proved. No proof and no program was run again.
+A script checked every quote here word for word against its file. The words read from the notebook photo are the one exception. Times are UTC, from the saved session files where they exist. "Proved" means that the source says it is proved. No proof and no program was run again.
 
 ## In short
 
@@ -62,6 +62,31 @@ No other list of steps found so far disagrees. The name is sometimes used for so
 | `.obl` | Dec 18 to 20 | Turns the test into a language. A question is built from `input`, `other` (do the two differ?) and `change` (are both true?). One judgement stands outside it: `recover(record, query)` (Q18). A larger 32-word version runs for finite tables (`reports/A-obl-001.md`). |
 | `.obl`, Dec 21 | Dec 21 | Makes each expression one AI session with a private context, and cuts the 32 words to 31 (Q19). It is not built yet (Q20). |
 
+## Where the parts came from
+
+Most of this is from before Dec 11. Billy said to take everything from before about Thanksgiving (Nov 26) with a huge grain of salt. The table shows only when a part first shows up in the files read so far. It does not show that the older form is right.
+
+| Part | First found | What the text says | Source |
+|---|---|---|---|
+| Compare, then loop | Sept 22 | Billy: "put the different arguments in question next to each other and assess them relatively, algorithmically loop through that process" | Q54 |
+| Charge | Oct 19 | Billy: "if there's a charge in the latent space maybe that's a catalyst." | Q55 |
+| Is, isn't, both, neither | Nov 12, 22:12 | Billy: "here it is. Nagarjuna Is Isn’t Is both Is neither" | Q56 |
+| Same now, different later | Nov 14 | A maths study: two cases "that become indistinguishable under the proposed reduced description but have demonstrably different future fluctuation laws" | Q59 |
+| Things that are not A | Nov 16 or 17 | Billy: "the only real approach at the outset is to deterministically define a discrete set of "things" that are not A" | Q57 |
+| Finding the way by exclusion | Nov 17 | A note to an agent: "Founder asks whether algorithm is better characterized as an anti-signal walk" | Q58 |
+| Same now, different later, in Obelisk | Dec 4 | "same configuration can hide different futures" | Q60 |
+| Compete and compose | Dec 8 | Two expressions with the same two ends "compete". Two that chain through a middle one "compose". | Q61 |
+| The four answers as two pairs | Dec 9 | "Four states in two opposed pairs: is and is not; is both and is neither." | Q62 |
+| Charge and otherness | Dec 12, 02:12 | "it is just charge and otherness" | Q10 |
+| binary × sign | Dec 12, 07:55 | "the axiom is the algebra. y = binary x sign" | Q51 |
+| The test, compiled | Dec 13 | Core is built | Q47 to Q49 |
+
+Three readings made here, from the table:
+
+- **The test.** Its shape, two cases that look the same now but differ later, shows up first in a maths study (Q59). It is in the Obelisk record by Dec 4 (Q60), and the glossary states it as the test on Dec 12 (Q1).
+- **Otherness.** It has an older line: the four answers (Q56), the things that are not A (Q57), and the question of finding the way by exclusion (Q58). The notebook page below is in the same line.
+- **Language.** It turned around. In September: "language is a convention to communicate meaning, it isn't the meaning itself." (Q63). On Dec 20: "The language is the logic is the math is the meaning is the memory" (Q30).
+
 ## The notebook page
 
 Under "Model Calls" the page says: "X is. List Y and Z that aren't. X is not. List Y and Z that are." It puts a thing beside what it is not. The first answer about the page (Dec 20, 02:32) makes the same link: "You're trying to obtain the identity of something through its relationships to alternatives." (Q43, Q44). That answer was hidden in the session copy. Its text is in the saved session file. A second answer, 16 minutes later, said the first had overstated how far the drawings were ahead of the mathematics (`S-sessions-048-009`). The page itself has no date. The second answer says the drawing was shown to another tool on Dec 9 (Q21).
@@ -73,12 +98,12 @@ Under "Model Calls" the page says: "X is. List Y and Z that aren't. X is not. Li
 3. **How much comes from otherness alone.** Many sessions asked, round after round, whether charge or otherness alone forces something. Most rounds needed something added, and the test says exactly what (for example reports `S-sessions-026`, `033`, `035`, `038`, `046`). The final summary of one of them says time, gravity and full quantum mechanics are not established this way (Q26).
 4. **Two `.obl` designs, both dated Dec 21.** One is the 31-word session language. The other is a language that finds the smallest state you must keep (Q27). Nothing read so far says which one wins.
 5. **Is, isn't, both, neither against forced true, forced false, free, impossible.** Some text treats these as the same four things (`B-recovery-exports-002-007`). The Dec 21 text says that a translation must be chosen first (Q28).
-6. **How old the idea is.** The older folders are being read now. One Nov 17 note asks if the algorithm is an "anti-signal walk" that finds its way by exclusion (`J-extra-055-005`). That is a lead, not a finding.
+6. **How old the idea is.** See "Where the parts came from". The readers of the oldest folders have not all finished, so an earlier date can still turn up.
 
 ## The leads from the first session
 
 - **Notebook page:** found and read from the photo, `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/WholePicture/Notebook.jpg`. The cone, the orbit, "Model Calls" and "This is top down" are all on it. The first answer about it was hidden in the session copy, and is now recovered (Q43).
-- **"STRIP AWAY THE SUPPLIED ...":** found in session `01a29078`. That run ends on ".obl. Ground everything in .obl." (Q29). The line "The language is the logic is the math is the meaning is the memory" is in the other session, `01a29203` (Q30).
+- **"STRIP AWAY THE SUPPLIED ...":** found in session `01a29078`. That run ends on ".obl. Ground everything in .obl." (Q29). The line "The language is the logic is the math is the meaning is the memory" is in the other session, `01a29203` (Q30). It came after the AI had tied every record to an `.obl` file. The AI then noted: "I treated `.obl` as a label on the record." It read the line as saying that "the expression itself has to carry the operation, its meaning and what survives for the next operation" (Q64).
 - **The 32-word test:** most likely the demand to list the 32 words with their definitions (Q31). It is in 16 of the 150 saved session files. The full list is in `reports/A-obl-000.md`.
 - **The Dec 8 message:** found in the original print of that conversation (Q14).
 - **`CANON.md` and `obelisk-core`:** both are the algorithm. Core runs the test, and `CANON.md` is the loop around it. Core was built on Dec 13 (Q47 to Q49). Neither is the origin, because the test was already proved in v5.
@@ -147,13 +172,25 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q51 | 2026-12-12 07:55 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/40` | 742 (40.2.1317) |
 | Q52 | 2026-12-13 18:40 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6728 |
 | Q53 | 2026-12-13 17:25 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5189 |
+| Q54 | 2026-09-22 | `6-older/20261222-repo-obelisk-theory/theory/sources/l3-closure/ORIGINAL-DIALOGUE.md` | 2011 |
+| Q55 | 2026-10-19 | `6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/OBELISK-WHAT-IT-IS.md` | 128 |
+| Q56 | 2026-11-12 22:12 UTC | `6-older/20261222-repo-obelisk-theory/research/handoffs/gemini-polarity-20261112/TRANSCRIPT.md` | 21 |
+| Q57 | 2026-11-16 or 17 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/GrandRead/history/133` | 1663 (133.1.1533) |
+| Q58 | 2026-11-17 | `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-results-20261220/studies.csv` | 6991 |
+| Q59 | 2026-11-14 | `6-older/20261222-repo-obelisk-theory/research/handoffs/investigator-archive-20261114/INVESTIGATOR_ARCHIVE/record/transcript_verbatim.md` | 6724 |
+| Q60 | 2026-12-04 | `6-older/20261222-repo-obelisk-v5/reviews/2026-12-04/carryover/8-v2-v4.md` | 23 |
+| Q61 | 2026-12-08 | `6-older/20261222-repo-obelisk-v4/context/03-research/sources/retired-2026-12-08-gameplan/obelisk_v4_master_gameplan.md` | 34 |
+| Q62 | 2026-12-09 | `6-older/20261222-repo-obelisk-v4/context/03-research/sources/claude-theory-chat-2026-12-09/03-number-free-reduction-and-break-tests.md` | 56 |
+| Q63 | 2026-09-18 | `6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/S2-meaning.md` | 31 |
+| Q64 | 2026-12-20 13:33 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6321 (5.1.17083) |
 
 ## What has not been read, and what is missing
 
 - **Reading packs:** `COVERAGE.csv` lists every pack and whether it has been read. `PACK-CONTENTS.csv` says which file is in which pack. `NOT-READ.md` gives what each reader skipped or only skimmed.
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
 - **Hidden session messages:** 567 requests and answers that were marked `[withheld]` in the session copies were recovered from the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. 327 are still hidden, because their sessions have no saved file here.
-- **Left out of the packs:** progress notes inside the 150 saved sessions, exact repeats, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
+- **Session text found later:** 105 requests and answers that are only in the longer session copies (`GrandRead/history`) were packed and read (pack `M-gap-000`). So were 14,363 progress notes that the AI wrote while it worked and that hold text found nowhere else (packs `N-notes`). Another session found the first of these two gaps.
+- **Left out of the packs:** exact repeats, progress notes with no new text, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
 - **One quote failed the check:** `F-outside-012-028`. It is not used.
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
 - **Not in this repo:** v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder where the D1 to F22 list was written.
