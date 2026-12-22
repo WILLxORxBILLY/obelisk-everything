@@ -1,0 +1,112 @@
+{
+  "key": "K1-facts",
+  "checked": 15,
+  "holds": 4,
+  "overstated": 6,
+  "wrong": 0,
+  "missing_context": 5,
+  "findings": [
+    {
+      "claim": "A1 (facts): four questions in CANON.md, six steps in one AI answer of Dec 18, other lists in the Dec 21 and 22 dossiers; the step lists differ.",
+      "verdict": "holds",
+      "why": "I opened all six sources. The words and dates match. The six-step answer is an AI final answer at 19:23:38 UTC on Dec 18. Three dossier files carry the date Dec 21 and one Dec 22. The four lists I opened are not the same list. Cone3D is close to CANON.md. The other three are not.",
+      "evidence": "CANON.md line 17: \"Every result must answer four questions in order.\" | Grand150/src/28 line 10704: \"The entire algorithm follows.\" (same text in session file 01a2677b...js, row line 815, 2026-12-18T19:23:38.558Z) | Cone3D 01_SESSION_CHRONICLE_AND_REASONING_ARC.md line 3: \"4-Step Obelisk Algorithm\" | quadratic MASTER_DOSSIER.md line 5: \"Split -> Map -> Force -> Check -> Repair\" | 24-cell 01_MONOLITHIC_HUMAN_AND_AI_DOSSIER.md line 41: \"formulate a sharp structural conjecture\" | fourth-moment CONCEPT_GLOSSARY.md line 14: \"Iterative research/verification architecture\""
+    },
+    {
+      "claim": "A1 (headline): in the newest texts the name is on a test, with steps around it.",
+      "verdict": "missing-context",
+      "why": "Two things are left out. First, CANON.md does not call its four questions the algorithm. Only its title has the word. The questions sit under another heading. The Cone3D dossier is the text that puts the name on them. Second, two of the newest definitions do not state the test at all. The fourth-moment glossary (Dec 21) and the 24-cell dossier (Dec 22) use the name for a research routine: guess, check with exact numbers, write it in Lean. So 'a test with steps around it' does not cover every newest text.",
+      "evidence": "CANON.md line 1: \"# Obelisk proof and algorithm index\"; line 15: \"## Assumption stripping and collision loop\" | fourth-moment CONCEPT_GLOSSARY.md line 14: \"Iterative research/verification architecture combining exact symmetry/quotient reduction\" | 24-cell dossier line 41: \"formulate a sharp structural conjecture, probe it with 100% zero-float exact rational/algebraic arithmetic\"",
+      "fix": "In most of the newest texts the name is on a test with steps around it. CANON.md itself does not call its four questions the algorithm. Two dossiers of Dec 21 and 22 use the name for a research routine and do not state the test."
+    },
+    {
+      "claim": "A2: the name is on the starting algebra, \"binary x sign\" (Dec 12 and 13).",
+      "verdict": "overstated",
+      "why": "The Dec 12 message calls the algebra the axiom. It does not use the word algorithm. On Dec 13 the messages say the algorithm must be compiled from the axiom. That makes the algebra the starting point, not the algorithm. Also, the AI asked which of three statements was 'the singular axiom'. The reply refused to choose. The AI then picked binary x sign. And the dates are too narrow: user-side messages still say 'binary x sign starting point' on Dec 17.",
+      "evidence": "session 01a267ee...js row line 1317, 2026-12-12T07:55:42Z: \"the axiom is the algebra. y = binary x sign\" | session 01a26fb9...js line 5189, 17:25:45Z: \"And by that I mean the core logic. The singular axiom from which it has all propagated.\" | line 5254, 17:26:39Z (AI): \"Which statement do you mean by the singular axiom?\" | line 5303, 17:27:28Z: \"DONT MAKE ME ANSWER A QUESTION\" | line 6373, 18:07:23Z: \"compile the actual Obelisk algorithm from binary × sign in its entirety\" | line 8754, 2026-12-17T16:33:45Z: \"from the same binary × sign starting point\"",
+      "fix": "On Dec 12 a user-typed message calls binary x sign the axiom. On Dec 13 the messages say the algorithm is to be compiled from that axiom. The AI, not the user, picked binary x sign out of three candidates. The phrase is still in use on Dec 17."
+    },
+    {
+      "claim": "A3 (facts): on Dec 13 at 19:10 UTC a user message says \"THE FUCKING ALGORITHM IS THAT PROCEDURE.\" It answers the AI's \"one procedure that reads both outcomes\".",
+      "verdict": "holds",
+      "why": "The time is 19:10:15 UTC. The words are exact. The AI sentence is in the answer just before, at 19:07:34. In that answer the two outcomes are: the switch can be true (the formula can be satisfied), or the switch is forced false (it cannot). The AI calls this 'the same force procedure' in the next sentence.",
+      "evidence": "session 01a26fb9...js line 7461, 2026-12-13T19:10:15.664Z: \"THE FUCKING ALGORITHM IS THAT PROCEDURE.\" | line 7452, 19:07:34Z (AI): \"The complexity question is about **one procedure that reads both outcomes**. If the same force procedure always reads the switch in polynomial time, that one procedure proves \\(P=NP\\).\""
+    },
+    {
+      "claim": "A3 (what is left out): the name is on one procedure that reads whether an answer is forced.",
+      "verdict": "missing-context",
+      "why": "Four things are left out, and they change how the line reads. (1) The exchange is an argument about whether P vs NP is solved. The user side says so four times from 18:46. The AI says no each time. (2) The same message goes on to call it the algorithm that solves P vs NP. So 'that procedure' is a procedure that decides whether a formula can be satisfied. In the AI's sentence it is a fast procedure that does not exist yet. (3) At 19:23 the AI reports two force procedures, not one, built into Core. It says neither resolves P vs NP and both take exponential steps on one family. (4) At 20:00 a user message asks 'did you fuck up my algorithm?'. At 20:10 the AI hands back the first Core build, which has no force procedure. Also left out, and it supports the link: on Dec 17 and 18 the same session has 45 user-side messages with 'full native Obelisk force logic', then 25 with 'full native Obelisk algorithm' in the same sentence frame.",
+      "evidence": "same session | line 6900, 18:46:26Z: \"So we’ve solved the p vs np problem\" | line 7461, 19:10:15Z: \"COMPILE AND COMPOSE THE SOURCE CODE FOR THE ALGORITHM THAT SOLVES P VS NP IN A SANDBOX NOW\" | line 7862, 19:23:08Z (AI): \"Both decide individual instances exactly within their work limits. Neither resolves \\(P\\) vs. \\(NP\\).\" | line 8334, 20:00:12Z: \"did you fuck up my algorithm?\" | line 8451, 20:10:44Z (AI): \"This is a byte-for-byte copy of the pre-extension archive\" | line 9149, 2026-12-17T18:02:10Z: \"Use the full native Obelisk force logic\" | line 18060, 2026-12-18T03:34:36Z: \"Use the full native Obelisk algorithm\" (counts by script: 45 and 25 user rows)",
+      "fix": "On Dec 13 at 19:10, in an argument about whether P vs NP was solved, a user message says the algorithm is the procedure that reads the force switch, and calls it the algorithm that solves P vs NP. The AI then built two such procedures into Core and reported that neither is fast enough. An hour later it handed back the first build without them. On Dec 17 and 18, messages in the same session use 'force logic' and 'algorithm' in the same place."
+    },
+    {
+      "claim": "A4: the name is on all the machinery (Dec 13, for some hours).",
+      "verdict": "overstated",
+      "why": "The quote is right. Two limits are not. (1) The words 'quantum, memory, composition and dynamics machinery' come from the AI answer 50 seconds before. That answer set 'the algorithm itself' (the test) apart from 'the broader machinery'. The reply says package the algorithm 'in its entirety' and 'include' the machinery. That can mean the machinery is part of it, or that it goes in the package too. (2) 'For some hours' implies it ended at 18:05. What ended was Python scripts being counted. The next request still says 'in its entirety'. The Core built from it still has quantum, dynamics and memory operations. On Dec 18 the messages say 'the full native Obelisk algorithm'.",
+      "evidence": "session 01a26fb9...js line 146, 14:08:04Z (AI): \"The algorithm itself is remarkably compact.\" and \"The broader quantum, memory, composition and dynamics machinery lives in separate modules.\" | line 155, 14:08:54Z: \"include the quantum, memory, composition and dynamics machinery\" | line 6361, 18:05:45Z: \"when python became part of the algorithm\" | line 6364 (AI): \"Python never became part of the mathematical algorithm.\" | line 6373, 18:07:23Z: \"in its entirety\" | Core 1.0.0 Compiler.swift lines 36 to 39: operations \"quantum\", \"dynamics\"",
+      "fix": "On Dec 13 from 14:08 the user side asked for the algorithm 'in its entirety', with the quantum, memory, composition and dynamics machinery included. The wording for the machinery came from the AI's answer just before. At 18:05 the user side rejected Python scripts as part of the algorithm. 'In its entirety' was not taken back."
+    },
+    {
+      "claim": "A5: the name is on the cone procedures (September to November), with the notebook page.",
+      "verdict": "overstated",
+      "why": "Three problems. (1) I opened the photo. The page has no date and the word 'algorithm' is not on it. It shows a cone, a four-way circle and two 'Model Calls' lines. It reached the record on Dec 20. (2) The Nov 17 message is not about the cone. It is about a quantum encoded representation, in a talk about using an LLM as the answerer in a loop. (3) In the evidence index I found no record before Dec 11 with the phrase 'Obelisk algorithm'. The early messages speak of an algorithm still to be made. The index does not hold every file.",
+      "evidence": "WholePicture/Notebook.jpg (whole page read): \"Model Calls:\", \"LLM bottom up approach\", \"This is top down\"; no date on the page; no date string found in the file header | GrandRead/history/129 line 368: \"can i throw an llm into be the answerer?\"; line 396: \"i want to create a quantum encoded representation. that's the whole fucking point of the algorithm\" | founder-message-locators.jsonl line 3035, 2026-10-21: \"Essentially what obelisk is becoming is an algorithm as well eh\" | obelisk-v3 process-part1.md line 1415, 2026-11-17: \"it's really actually on me to come up with a good algorithm for the geometry\"",
+      "fix": "Before December the record speaks of 'an algorithm' for the cone work, still to be made. The fixed name 'the Obelisk algorithm' was not found before Dec 11. The notebook page has no date and does not use the word. The Nov 17 message is about a quantum encoded representation with an LLM as answerer, not about the cone."
+    },
+    {
+      "claim": "B1: Core is a Swift program. Its first version has a fixed menu of 14 operations, and the test is one of them. The caller orders the steps.",
+      "verdict": "missing-context",
+      "why": "True of the first version. I counted 14 names in the table and read collision, protection and closePartition. The request lists the steps and they run in that order. Left out: two later builds are in the collection. The 12-file build has 18 operations. Three of the new ones are the force procedures that the Dec 13 line asked for. CANON.md tells agents to use that 12-file build first and calls the 9-file build an older baseline. By the latest-first rule, the 18-operation build is the one to describe.",
+      "evidence": "Obelisk-Core-1.0.0-arm64.zip!obelisk-core/Sources/Compiler.swift lines 19 to 50 (14 entries); line 32: \"Compile a finite decoder or return a collision. Optional probes give minimum repair.\" | Finite.swift lines 20, 156, 195 | Obelisk-Core-Curvature-arm64.zip!.../Compiler.swift: adds \"force_compile\", \"force_graph\", \"phase_fold\", \"group_curvature\" | ForceGraph.swift line 78: result[\"forced\"] = .bool(separating == nil) | CANON.md line 67: \"Use the full native engine first. The 12 Swift files include ForceGraph, GroupCurvature and PhaseFold.\"; line 69: \"The older nine-source /Users/will/Developer/obelisk-core-frozen baseline is for reproducing pinned historical requests.\"",
+      "fix": "Core is a Swift program. The first build has 14 fixed operations and the test is one. The later 12-file build has 18. It adds two procedures that read whether an answer is forced. CANON.md says to use that later build first. In every build the caller orders the steps."
+    },
+    {
+      "claim": "B2: obelisk-local is a Python package with 84 tools. One is the test.",
+      "verdict": "missing-context",
+      "why": "84 is right. I counted the registered names by script, without loading the package. The tool named recovery is the test. Two things are left out. (1) More than one tool runs the test. Six other modules call the same function. One tool, analyze, is described in the code as 'Integrated Obelisk'. It runs the test, the repair and the closure in one call. (2) One minute after this 84-tool release, a user-side message asks when Python became part of the algorithm. The AI agrees it is not. CANON.md later says to use the 84 tools 'alongside' the native engine.",
+      "evidence": "obelisk-local/src/obelisk_local/registry.py lines 35 to 66 (26 modules, 84 names, none repeated) | recovery.py line 127: \"Test if retained records determine targets.\" | analysis.py line 103: \"Integrated Obelisk. One target per state.\" | callers of recover(): analysis.py 43 and 45, duality.py 108, model.py 159, orthogonal.py 23, quantum.py 174, source_adapters.py 29 | session 01a26fb9...js line 6350, 18:04:42Z (AI): \"84 callable tools\"; line 6361, 18:05:45Z: \"when python became part of the algorithm\" | CANON.md line 67: \"Use the 84-tool obelisk-local suite alongside it.\"",
+      "fix": "obelisk-local is a Python package with 84 tools. One tool is the plain test, and several others run the same test inside. A user-side message of Dec 13, one minute after its release, does not accept Python as part of the algorithm."
+    },
+    {
+      "claim": "B3: the .obl tool is written in Rust. Its words for the test are covers and force. It rejects recover.",
+      "verdict": "holds",
+      "why": "All three points match the code. Two details are worth adding. The rejection text says recover was 'unified under' covers and force. And a third word, switch, is the Dec 13 force procedure itself: it reads whether a formula can be satisfied. The tool lists covers, force and switch under one heading, 'Force-Logic Judgments'.",
+      "evidence": "fundamental-9d56c052/rust/src/ast.rs line 214: \"retired v8 token 'recover': unified under 'covers(W, q)' and 'force(W, w, q)' in the 32-word dictionary\" | dictionary.rs line 209: \"Tests forall i<j, W(i)==W(j) => q(i)==q(j)\"; line 219: \"Infeasible | ForcedFalse(i_0) | ForcedTrue(j_0) | Free(i_0, j_0)\"; line 229: \"returns ForcedFalse(0) iff UNSAT(F), or Free(0, least_sat_mask) iff SAT(F)\"; line 207: \"IV. Force-Logic Judgments\""
+    },
+    {
+      "claim": "B4 (first sentence): no program works through the six steps by itself.",
+      "verdict": "overstated",
+      "why": "No program does all six. But three code paths repeat steps, and the sentence hides that. (1) The Rust tool's encode has a loop. It makes new columns itself, runs the test, and stops at the lowest cost that passes. That is steps 3 to 5, repeated. (2) Core's finite refines the record under the supplied actions until nothing changes, then tests again. That is step 6. (3) obelisk-local's analyze runs the test, the repair, the closure and a second test in one call. Also, obelisk-local's finite_model builds every allowed case from rules the caller states. What no program does: decide what is allowed and what is seen (steps 1 and 2), or choose what to test next.",
+      "evidence": "rust/src/dictionary.rs line 1405: \"for cost in 0..=max_budget {\"; line 300: \"Computes J_w(f) = min { k : exists Q of width <= w with Build(k,V,Q) and Covers(Q,f) }\"; engine.rs line 2749 calls it | Core Finite.swift lines 197 to 201: \"while true {\" ... \"if next == ids { return ids }\"; line 236: \"target\": try decode(ids) | obelisk-local analysis.py line 73: output[\"from_all_contexts\"] = audit(m[\"classes\"]) | model.py line 1: \"Enumerate a bounded, declarative finite model and apply exact recovery.\"",
+      "fix": "No program does all six steps. Three come close on a table the caller gives: they find the collision, find the smallest repair, close under composition and test again. One of them makes the new distinctions itself. None decides what is allowed, what is seen, or what to test next."
+    },
+    {
+      "claim": "B4 (second sentence): none answers \"what is supplied\" or \"the next irreducible reduction\".",
+      "verdict": "overstated",
+      "why": "The second half holds. I searched all three code bases and found no output of that kind. The first half is too strong. CANON.md's question 2 asks for the two cases with the same record and different targets. Every test program returns exactly that pair. Several outputs also carry a fixed note that the rows or models are supplied. What no program does is name the choices behind a given result.",
+      "evidence": "CANON.md line 20: \"For each failed implication give admissible x and y with the same record and different targets.\" | obelisk-local recovery.py line 79: \"scope\": \"supplied rows only\"; line 88: \"collision\": first | core.py line 84: \"Quantum bins and the transition model are supplied assumptions.\" | Core Finite.swift line 213: return .object([\"collision\": .ints(pair)]) | search for \"irreducible\" and \"next\" in the three sources: only paging fields and unrelated polynomial checks",
+      "fix": "No program names the choices a result rests on, and none gives the next reduction. The test does return the colliding pair that question 2 asks for, and some outputs carry a fixed note that the rows are supplied."
+    },
+    {
+      "claim": "C1 (counts): of 113 statements, 71 hold, 38 needed rewording and 4 were wrong.",
+      "verdict": "holds",
+      "why": "I recounted the six W files by script. 113 statements: 71 holds, 38 reword, 4 wrong. The four wrong ones are W3 no. 9, W4 no. 16, W5 no. 18 and W6 no. 24.",
+      "evidence": "bw/d/verify/W1-in-short.json to W6-leads-missing.json, field \"verdict\": holds 12+6+6+11+15+21, reword 7+3+5+7+10+6, wrong 0+0+1+1+1+1"
+    },
+    {
+      "claim": "C1 (the four wrong verdicts): 4 were wrong; the main error was the statement that no other list of steps disagrees.",
+      "verdict": "overstated",
+      "why": "Three verdicts are fair and one is too strong. Fair: 'No other list of steps found so far disagrees' (I saw four lists that differ). Fair: the 31-word design dated Dec 21 (its text is in a session answer of Dec 19, 23:04 UTC; Dec 21 is the packaging date). Fair in substance: '327 are still hidden' (I counted 894 hidden user and answer messages in one copy and 414 of them readable in the fuller copy; I did not redo the exact 192 and 135 split). Too strong: 'Two .obl designs, both dated Dec 21'. Both dossiers do carry that date. The fault is that one design goes back to Dec 10. That is a rewording, not an error. Calling the step-list statement the main error is fair.",
+      "evidence": "WRITE-UP.md lines 52, 63, 74, 155 | session file 01a285a9...js, row line 10595, 2026-12-19T23:04:43Z: \"This changes how I understand the entire system\" (Grand150/src/13 line 9551: \"An expression is an AI session, that's it.\") | expression dossier 00_README_AND_MASTER_INDEX.md line 3: \"packaged 2026-12-21\" | session c_0b90 dossier line 5: \"Turns 1–10, December 10–21, 2026\" | synthesis file line 3: \"Compiled: December 10, 2026\" | script count on Grand150/src against GrandRead/history: U and A withheld 894, readable 414",
+      "fix": "Of 113 statements, 71 hold, 38 needed rewording and 4 were marked wrong. Three of the four are plain errors. The fourth gives a true date that hides an older design."
+    },
+    {
+      "claim": "Part A, first line: the name is on five things. The record does not say that they are one.",
+      "verdict": "missing-context",
+      "why": "For the test (A1) and the force procedure (A3) the record does say they belong together, in three places I read. The message puts this under 'my reading' only. (1) The Rust tool rejects recover with the words 'unified under covers and force'. (2) The same tool lists covers, force and switch under one heading. (3) On Dec 18 a user message says to use the Obelisk algorithm, and the AI answers with the force procedures and the test together. This does not join the algebra, the machinery or the cone work. It joins two of the five.",
+      "evidence": "rust/src/ast.rs line 214: \"unified under 'covers(W, q)' and 'force(W, w, q)'\" | dictionary.rs lines 207, 217, 227: \"IV. Force-Logic Judgments\" | session 01a26fb9...js line 17034, 2026-12-18T01:59:09Z: \"USE THE FUCKING OBELISK ALGORITHM WHEN ALL ELSE FAILS\"; line 17037, 01:59:20Z (AI): \"I’ll run the eight-input obstruction through Obelisk’s native force graph, phase fold and recovery operations.\"",
+      "fix": "The name is on five things. The newest code and one Dec 18 exchange put two of them together: the test and the force procedure. The record does not say that the other three are the same thing."
+    }
+  ],
+  "bottom_line": "The facts hold: every quote, time and count I checked matches its source, and the code facts are right for the versions named. The framing is weaker. The single most important correction is A3 with B1. The Dec 13 line was said in an argument about whether P vs NP was solved. \"That procedure\" is the one that reads the force switch. The AI then built two such procedures into Core, found both too slow, and an hour later handed back the first build without them. The later Core has 18 operations, not 14, and the newest text says to use it. B4 is too strong: three programs repeat steps in part."
+}

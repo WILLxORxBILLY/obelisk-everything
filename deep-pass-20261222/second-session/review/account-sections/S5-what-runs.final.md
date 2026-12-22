@@ -17,7 +17,7 @@ Three programs test any table the caller supplies: `obelisk-lang`, Core and obel
 
 - The D7 text, a grammar note of Dec 19, names `recover(record, query)` [X-code-obl-011]. The Rust parser rejects it: "retired v8 token 'recover'" [X-code-obl-017].
 - "One test, run in a loop" is the first session's wording. A CANON.md heading says "collision loop" [W1-s01-e3]. Step 6 says "Repeat after composition." [W1-s02-e1]. Core leaves any repeat to the caller [X-code-core-022].
-- "Every result must answer four questions in order." [X-code-v7-004] That is a rule for written results. No function prints all four [X-code-obl-062]. No program answers "What is supplied?" or "What is the next irreducible reduction?" [W1-s10-e2, X-code-core-024, X-code-local-066].
+- "Every result must answer four questions in order." [X-code-v7-004] That is a rule for written results. No function prints all four [X-code-obl-062]. No program names the choices that a result rests on, and none gives the next reduction [W1-s10-e2, X-code-core-024, X-code-local-066]. The test does give the pair that question 2 asks for: "For each failed implication give admissible x and y with the same record and different targets." [K-093, X-code-core-016]
 
 **Known only from documents**
 
@@ -35,3 +35,12 @@ Three programs test any table the caller supplies: `obelisk-lang`, Core and obel
 - A Python script also reads a subset of `.obl` [X-code-obl-001]. `encode` returns a least-cost set of columns that settles the answer [X-code-obl-023].
 - Core: nothing refuted, six claims weakened. Later builds ship a Lean theorem named `supplied`, about graph colouring [X-code-core-024].
 - No refuter checked the older engines or the outside `.obl` files.
+
+**What the second check added** (three more checkers; files `review/are-you-sure/`)
+
+- Three code paths do a part of the cycle on a given table. The `.obl` tool tries new columns at a rising cost until the test passes [K-083]. The test in Core splits record classes until nothing changes [X-code-core-020]. One obelisk-local tool runs the test, the repair and the closure in one call: "Integrated Obelisk. One target per state." [K-085]
+- Some code makes the cases itself. One obelisk-local tool builds every case from the variables that the caller declares: "Enumerate a bounded, declarative finite model and apply exact recovery." [K-086] The force procedure of the later Core build looks for the opposing case itself [K-087, X-code-core-023].
+- No program decides what is allowed, what is seen, or what to test next. The guides give that job to the AI that calls the tool: "Encode these as data." [K-088] "If the original question is open-ended, propose a finite test and explain what it covers." [K-089]
+- Core has three builds. The first has 14 operations. The later ones have 17 and 18 [X-code-core-038, X-code-core-046]. `CANON.md` says to use the later build first [K-021]. It calls the first "The older nine-source" baseline [K-022].
+- The small grammar is not text only. A Lean file of 24 lines defines `input`, `other` and `change` [K-090] and ties them to the recovery theorem [K-091]. The first session found it. Nobody compiled it here.
+- In the `.obl` tool, `covers` and `force` are two functions that make the same check at two scopes [K-080, K-081]. A third word, `switch`, takes a formula in clauses [K-082]. The code does not compute one from the other (a checker's reading).

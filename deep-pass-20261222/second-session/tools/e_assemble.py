@@ -1,11 +1,12 @@
 # Join the top section and the revised sections, check every citation, add the sources table, write the account.
 import os, re, subprocess, sys, shutil, glob
 S = '/tmp/claude-0/s/359679107335/scratchpad'; R = '/home/user/obelisk-everything/deep-pass-20261222/second-session'
-order = ['S0-top', 'S1-now', 'S2-december-core', 'S4-in-use', 'S5-what-runs', 'S3-before', 'S6-open-missing', 'S7-changes']
+order = ['S0-top', 'S1b-overnight', 'S1-now', 'S2-december-core', 'S4-in-use', 'S5-what-runs', 'S3-before', 'S6-open-missing', 'S7-changes']
 parts = []
 for k in order:
     p = f'{S}/bw/d/drafts/{k}.final.md'
     if not os.path.exists(p): p = f'{S}/bw/d/drafts/{k}.md'; print('NOTE: using', os.path.basename(p))
+    if not os.path.exists(p): print('NOTE: no section', k); continue
     parts.append(open(p, encoding='utf8').read().strip())
 body = '\n\n'.join(parts) + '\n'
 tmp = f'{S}/bw/d/ACCOUNT-body.md'; open(tmp, 'w', encoding='utf8').write(body)

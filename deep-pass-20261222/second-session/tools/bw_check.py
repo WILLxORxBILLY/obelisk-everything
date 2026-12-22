@@ -35,6 +35,12 @@ def views(label):
     else:
         raw = open(p, encoding='utf8', errors='replace').read(); v.append(raw)
         out = []
+        m = re.match(r'^\s*(?:(?:const|var|let)\s+)?[\w.$]+\s*(?:=|\()\s*', raw[:200])      # a .js data file: name( ... ) or name = ...
+        if m and not raw.lstrip()[:1] in '[{':
+            inner = raw[m.end():].rstrip().rstrip(';').rstrip()
+            if inner.endswith(')'): inner = inner[:-1]
+            try: strings(json.loads(inner), out)
+            except Exception: pass
         try: strings(json.loads(raw), out)
         except Exception:
             for ln in raw.split('\n'):

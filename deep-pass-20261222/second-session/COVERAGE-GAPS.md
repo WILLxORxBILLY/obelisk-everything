@@ -87,3 +87,13 @@ The numbers above were measured against the first 388 packs. The first session h
 - Still in no pack of the first session, by its own pack list at commit `96ba1cf1`: program code (`.py`, `.rs`, `.swift`) and `.obl` files. Its write-up says it read no image except the notebook page.
 
 This session read those parts: see `code-and-dropped-text/` and `typed-messages/17-images.md`.
+
+## Update, 2026-12-22 23:55 UTC: the live Google Drive
+
+All numbers above are about the repo. Until 22:50 UTC neither the measurements nor the account were checked against the live Drive folder.
+
+- The repo copy of the Drive folder is complete for its date: 5,806 of the 5,807 files in `20261222-drive-obelisk.sha256` are in this session's scan by checksum. The last one is an older version of the recovery zip.
+- Seven files reached the live folder at 22:53 UTC and are not in the repo. `drive-live-20261222/` lists them and holds what readers found in them.
+- The recovery now counts 121 open gaps in the overnight sessions. The repo copy says 177 of 891.
+- The newest material is the set of overnight sessions of 2026-12-21, rebuilt from phone recordings. The 99 source reports of that set were read again in full by this session, with the question of what they say the algorithm is.
+

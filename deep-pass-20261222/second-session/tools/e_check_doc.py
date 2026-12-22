@@ -34,6 +34,6 @@ if '--sources' in sys.argv:
             e = E.get(i)
             if not e: o.write(f'| `{i}` | not found | | | |\n'); continue
             q = ws(e.get('quote'))[:200].replace('|', '\\|')
-            o.write(f"| `{i}` | {(e.get('time') or e.get('date') or 'date unknown')[:16]} | {e.get('speaker') or ''} | `{e.get('file')}` : {e.get('line')} | {q} |\n")
+            o.write(f"| `{i}` | {(lambda w: w[:16] if re.match(r'\d{4}-\d\d-\d\d(T|$)', w) else w[:64])(str(e.get('time') or e.get('date') or 'date unknown'))} | {e.get('speaker') or ''} | `{e.get('file')}` : {e.get('line')} | {q} |\n")
     print('sources table written:', out)
 sys.exit(1 if (missing or bad) else 0)

@@ -8,7 +8,9 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 | File | What it is |
 |---|---|
-| `ALGORITHM-LATEST-FIRST.md` | What the record says the Obelisk algorithm is, newest first, with a source for every statement |
+| `ALGORITHM-LATEST-FIRST.md` | What the record says the Obelisk algorithm is, newest first, with a source for every statement. Version 2: corrected after a second check |
+| `review/are-you-sure/` | The second check. Billy asked "You sure?". Three more agents tried to disprove the summary and version 1 of the account. No wrong quote or date. Ten statements overstated, twelve short of context, one wrong. |
+| `drive-live-20261222/` | The first check against the live Google Drive folder. Seven files are there and not in the repo. What is in them, and what they change |
 | `review/write-up-check/` | A statement-by-statement check of the first session's write-up (version 4). Of 113 statements, 71 hold, 38 need rewording and 4 are wrong. |
 | `review/STEP-LISTS.md` | Every list of steps for the algorithm found in the first session's reader claims (242), newest first |
 | `code-and-dropped-text/reports/` | What the programs and the `.obl` files do: Core, obelisk-local, the `.obl` tool, v6, v7, older engines |
@@ -18,7 +20,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 
 - For this effort the latest material counts as the "greatest". Material from before about 2026-11-26 is taken with a huge grain of salt.
 - Who wrote a text is recorded as a plain fact. It carries no weight either way. (Billy, 2026-12-22: "IT DOES NOT MATTER WHETHER I WROTE IT OR NOT. THERE IS NO RULE AROUND BILLY QUOTES".)
-- Every quote was checked word for word against its source file by a script before it was used.
+- Every quote was checked word for word against its source file by a script before it was used. A later check of all cited quotes found two that were not in the file their record named (another copy of the session has the words). Version 2 of the account cites the right copy.
 - Nobody ran any program or proof from the collection. Code was read.
 
 ## What was done, and how each part was checked
@@ -26,6 +28,8 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 | Part | Folder | Work | Check |
 |---|---|---|---|
 | The account | `ALGORITHM-LATEST-FIRST.md`, `review/account-sections/` | Seven sections by seven writers, and a top part by the orchestrating agent | A second agent fact-checked each section sentence by sentence. A third applied the corrections. A script checked every id and quote. The top part had the script check only. |
+| The second check | `review/are-you-sure/` | Three agents tried to disprove the account's top part and this session's summary, each from the source files | 78 new evidence quotes, all script-checked. The corrections are in version 2 of the account. |
+| The live Drive | `drive-live-20261222/` | The live folder was listed and seven new files were downloaded to a scratch folder. Four readers read the 583 KB of text that the repo does not have. | 140 quotes script-checked. Each file inside was compared with the repo by checksum. |
 | Check of the first write-up | `review/write-up-check/` | Six agents tried to refute it from the original files | 388 evidence quotes, all script-checked |
 | Sweep of reader claims | `review/sweep/`, `review/STEP-LISTS.md`, `review/ACCOUNTS-BY-KIND.md` | Ten agents went through 3,924 of the first session's 18,370 claims and pulled out 1,958 accounts of the algorithm | Each row points to a real claim id. The rows were not checked a second time. |
 | Code and `.obl` files | `code-and-dropped-text/` | Seven readers. Five more agents tried to refute the readings of Core, obelisk-local, v6, v7 and the `.obl` tool. | 653 quotes script-checked. The two other readings (`.obl` files elsewhere, older engines) had no second agent. |
@@ -39,5 +43,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 ## Limits
 
 - The first session had 341 of 477 packs read when this session copied its claims (commit `96ba1cf1`). Later claims are not in the sweep.
+- Until 2026-12-22, 22:50 UTC this session worked from the copy of the Drive folder in the repo and not from the live Drive. The live folder has been checked once since then.
+- Version 1 of the account stated some points too flatly. See the part "What the second check changed" of the account.
 - The account is checked against the claims and files that are cited. It can still be wrong where a reader chose badly what to report.
 - The screen-recording frames, most Lean proof bodies, the binaries and the raw data files were not read by anyone.
