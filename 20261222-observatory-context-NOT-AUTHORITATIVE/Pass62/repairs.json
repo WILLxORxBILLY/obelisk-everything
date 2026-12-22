@@ -1,0 +1,4885 @@
+[
+ {
+  "n": 1,
+  "goal": "refute covers(compatibility,repeatedOccurrence)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "compatibility"
+  ],
+  "targetColumns": [
+   "repeatedOccurrence"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "path": "repairs/1.obl",
+  "source": "fce3177d781f4066765fc072ea5ac9c7a613909211a939e7a14542fbe91de276",
+  "receipt": "813e06df3622a08dbeaee8fcb298b193e22403a374b1ad4d4be6b1e36724924d",
+  "checks": 10
+ },
+ {
+  "n": 2,
+  "goal": "refute covers([firstAdjacent,secondAdjacent],firstThenSecond)",
+  "classes": 4,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstAdjacent",
+   "secondAdjacent"
+  ],
+  "targetColumns": [
+   "firstThenSecond"
+  ],
+  "records": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/2.obl",
+  "source": "e8267c4bc37fcd2e10d5c520354dc98ba5bf511af187147504e5420d1b66ab61",
+  "receipt": "fb53539cbd9f69c4fc8b2ca9cd168ab2e7edc9c25f638bb93cc29309d9a03903",
+  "checks": 8
+ },
+ {
+  "n": 3,
+  "goal": "refute covers(world,current)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "world"
+  ],
+  "targetColumns": [
+   "current"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "path": "repairs/3.obl",
+  "source": "9b245bb027096169f153b39be9d9c2e0ec5dcf3eb86372af729e82723dcb9d49",
+  "receipt": "e5a0d24da89fbde0f854f35698f0e0fd2fde6e010bcb5648ca5d1fd9e2b0ee01",
+  "checks": 8
+ },
+ {
+  "n": 4,
+  "goal": "refute covers(pooled,participantOne)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "pooled"
+  ],
+  "targetColumns": [
+   "participantOne"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/4.obl",
+  "source": "ea996935a9a11be9f07056a5caaca3c5bea771a627996e3d7b4b32899b4e0a34",
+  "receipt": "13accda4b45c35b69e71a5d5c1851fbe7856b7bf650e3bf6bc8b399582b0f16c",
+  "checks": 10
+ },
+ {
+  "n": 5,
+  "goal": "refute covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour],lowCountBit)",
+  "classes": 6,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "atMostZero",
+   "atMostOne",
+   "atMostTwo",
+   "atMostThree",
+   "atMostFour"
+  ],
+  "targetColumns": [
+   "lowCountBit"
+  ],
+  "records": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/5.obl",
+  "source": "b4f8ddd9e03aaf778ce06d4631621bb697034a5460503c1abfc7a929f6906b02",
+  "receipt": "2943d04127d77bbfa0bfb8f3544a59725e0441333530375a91bb1af824724718",
+  "checks": 10
+ },
+ {
+  "n": 6,
+  "goal": "refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],incidenceAfterFour)",
+  "classes": 5,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "incidenceNow",
+   "incidenceAfterOne",
+   "incidenceAfterTwo",
+   "incidenceAfterThree"
+  ],
+  "targetColumns": [
+   "incidenceAfterFour"
+  ],
+  "records": [
+   [
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "path": "repairs/6.obl",
+  "source": "d09a4c73d40ea0fed5b81d81797adc6b548c54bbf0a2d9d4bcc44ed03787dced",
+  "receipt": "4ccd14460e0f3f8a6384f1f1b6fb6eb85107f2e3ed0d24e28c9904be38fe5a22",
+  "checks": 7
+ },
+ {
+  "n": 7,
+  "goal": "refute covers([XY,XZ,XQ,YZ,YQ,ZQ],[ZQ,YZ,toZ,toQ,toX])",
+  "classes": 6,
+  "targets": 5,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "XY",
+   "XZ",
+   "XQ",
+   "YZ",
+   "YQ",
+   "ZQ"
+  ],
+  "targetColumns": [
+   "ZQ",
+   "YZ",
+   "toZ",
+   "toQ",
+   "toX"
+  ],
+  "records": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "path": "repairs/7.obl",
+  "source": "76959ed3ddfb9da79ab19f42e896feae8e26a5347a11bf1c62d18c9de9cddb6d",
+  "receipt": "6f012e70d51c7943cf5630b1a1f2e5e50afc445f1bc216cc6c95dfb55fcda2f9",
+  "checks": 7
+ },
+ {
+  "n": 8,
+  "goal": "refute covers([contact,otherParent],admitted)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "contact",
+   "otherParent"
+  ],
+  "targetColumns": [
+   "admitted"
+  ],
+  "records": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/8.obl",
+  "source": "33d30ff9cbc760d72fad0a34d1a75e6ae37b54a05c7c1a4d0240e082cf4e4af6",
+  "receipt": "75a1865ade081892f3c0dfb6cd7c9efbb8e5cf1ebc758cbde4ea61c6e3d86966",
+  "checks": 6
+ },
+ {
+  "n": 9,
+  "goal": "refute covers(lowMismatch,bothLossesMatch)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "lowMismatch"
+  ],
+  "targetColumns": [
+   "bothLossesMatch"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/9.obl",
+  "source": "91322122fdd5c23dd1a7a107c16e0e50b74a84ee918504ca75896a48f96dfdcd",
+  "receipt": "5b0d42fa28a0d17ae7efe28fe593f1efbdfcee9e5121b484fd2be29fdc868b82",
+  "checks": 10
+ },
+ {
+  "n": 10,
+  "goal": "refute covers(verdicts,support)",
+  "classes": 3,
+  "targets": 4,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "visible",
+   "safe"
+  ],
+  "targetColumns": [
+   "visible",
+   "route",
+   "leak"
+  ],
+  "records": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "path": "repairs/10.obl",
+  "source": "b9b0999ea8c3a2fb727aaff0a8b66556886c734400893e618cab482ced26d539",
+  "receipt": "fbd91565ea0169b60ff760de2f0b53b57a938369f403d58cfa5d89387d76c053",
+  "checks": 8
+ },
+ {
+  "n": 11,
+  "goal": "refute covers([nextA,nextB],hadActivePast)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "nextA",
+   "nextB"
+  ],
+  "targetColumns": [
+   "hadActivePast"
+  ],
+  "records": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/11.obl",
+  "source": "7bb1b5dae68b7177be8239949aaf09c6ebcb71d0427c6ba22b29c8acfc8e4cf6",
+  "receipt": "c77170a4240a01d6ce539a635f6fb58a912bc6834dfe6071f1e50f33e86632bc",
+  "checks": 8
+ },
+ {
+  "n": 12,
+  "goal": "refute covers([referenceLink,dataBit],firingRecord)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "referenceLink",
+   "dataBit"
+  ],
+  "targetColumns": [
+   "firingRecord"
+  ],
+  "records": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/12.obl",
+  "source": "6ced9f9f1ae6d93afe4bcbacdf0346715a54991113ceb5c4e609e9820bff07af",
+  "receipt": "73f0a168cfc241c490bcb059530611070719fb8ab0fda9392c7a34db65ed4158",
+  "checks": 8
+ },
+ {
+  "n": 13,
+  "goal": "refute covers(centralEdge,negativeReturn)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "centralEdge"
+  ],
+  "targetColumns": [
+   "negativeReturn"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "path": "repairs/13.obl",
+  "source": "f4a6d2bdd5ae342009ba9b7d5775d4c1af5ac2bc7c3619bab2317dec9d144b7a",
+  "receipt": "30535bdb0424cba5efbed2b034b35ef7ac38451519a52caca05b5841d18de6e1",
+  "checks": 8
+ },
+ {
+  "n": 14,
+  "goal": "refute covers([siteZero,nextBoundary],laterBoundary)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "siteZero",
+   "nextBoundary"
+  ],
+  "targetColumns": [
+   "laterBoundary"
+  ],
+  "records": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/14.obl",
+  "source": "8b1e378fce1dd8b8b703f37a1f96be8274a683c4a53f9569c5f6ad7f96658dab",
+  "receipt": "3b72bc95cd0176c6c5a2abbb7fd854bf2d5d28ea267ee18a76d2845daab4d618",
+  "checks": 7
+ },
+ {
+  "n": 15,
+  "goal": "refute covers(turnForOddB,recovery)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "turnForOddB"
+  ],
+  "targetColumns": [
+   "recovery"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/15.obl",
+  "source": "4547fdbc3c198464aebfdc6088de0378a9b4c2cffeb68511c6fc86fbd82c00fa",
+  "receipt": "410b16624ca1df58fc0490aeb16776d5ffb4beff381b50dde1ad406eb948738e",
+  "checks": 10
+ },
+ {
+  "n": 16,
+  "goal": "refute covers(legalRead,drawOneOptimal)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "legalRead"
+  ],
+  "targetColumns": [
+   "drawOneOptimal"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "path": "repairs/16.obl",
+  "source": "ca3a8493a500b9e32f3c446286a76e765b954bcb36bdd8e801ead13ae8a9234b",
+  "receipt": "38764530cc4597ff1f25320de5043be60148be1802d4561ad56dba60ffbdaa1c",
+  "checks": 15
+ },
+ {
+  "n": 17,
+  "goal": "refute covers([tile15,tile18],persistence)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "tile15",
+   "tile18"
+  ],
+  "targetColumns": [
+   "persistence"
+  ],
+  "records": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/17.obl",
+  "source": "31633fb2fa2f1ac8ed74938514a1f56c36ebd82c52328addcef9dafaf41e9560",
+  "receipt": "1e55b1ed0b47e65b717f1ab49eb3aa9c5d2facbf8c20fa0ffa954f700156f1c0",
+  "checks": 6
+ },
+ {
+  "n": 18,
+  "goal": "refute covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven],meridianTwoQ)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "radialDepthOne",
+   "radialDepthThree",
+   "verticalDepthFive",
+   "verticalDepthSeven"
+  ],
+  "targetColumns": [
+   "meridianTwoQ"
+  ],
+  "records": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/18.obl",
+  "source": "b6fdf195ef6263c93966fac4c9911b8235aaf510ee9a1fd3b7f0c31082fdc54d",
+  "receipt": "6eaed040ef73b1cba1ac90ec659c1f8e7d32d216facea92afaa02c0be6278123",
+  "checks": 10
+ },
+ {
+  "n": 19,
+  "goal": "refute covers([pooledKnown,pooledOne],aliceKnows)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "pooledKnown",
+   "pooledOne"
+  ],
+  "targetColumns": [
+   "aliceKnows"
+  ],
+  "records": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  "path": "repairs/19.obl",
+  "source": "d0b01db9b1bbb11798053904ace259d053fc2000d20331eebf681af8b924c36d",
+  "receipt": "3053985ca13bbb28c8a7eedd8ad5c85d545d907453e8c0f5202f28f1d4fd0e1e",
+  "checks": 10
+ },
+ {
+  "n": 20,
+  "goal": "refute covers(reversedSource,responseFlips)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "reversedSource"
+  ],
+  "targetColumns": [
+   "responseFlips"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/20.obl",
+  "source": "5b30346d183372547dee623107f4de4a7f5bcd647cead52e6c333784e64ee2eb",
+  "receipt": "32562dd933cf841ad073fc333fd721737e18395f83d99302444106bbbf4f3009",
+  "checks": 7
+ },
+ {
+  "n": 21,
+  "goal": "refute covers(firstDetector,parityFrequency)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstDetector"
+  ],
+  "targetColumns": [
+   "parityFrequency"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/21.obl",
+  "source": "33e3ab106d0b30e1e903beaaeba76a9af7a3f1274df1ca9977e1e57b984c0f71",
+  "receipt": "2fdab6e4aee34ee56cf31cfe1973ab3abe75d9ca6a098ed10ee85a23f5786360",
+  "checks": 8
+ },
+ {
+  "n": 22,
+  "goal": "refute covers(input,constantTwice)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "input"
+  ],
+  "targetColumns": [
+   "constantTwice"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/22.obl",
+  "source": "52636c5cb773135a9464fb2c049c90d9a469a8abae8d35c0e317a8d837e66308",
+  "receipt": "bfac75d1d2802be32f1c13c7c7b3a8d219f4d21deae22b10641641806a3c4a57",
+  "checks": 9
+ },
+ {
+  "n": 23,
+  "goal": "refute covers([firstDisplay,secondDisplay,thirdDisplay],firingParity)",
+  "classes": 8,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstDisplay",
+   "secondDisplay",
+   "thirdDisplay"
+  ],
+  "targetColumns": [
+   "firingParity"
+  ],
+  "records": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/23.obl",
+  "source": "893e9530cc5a9bdb52e341a47787da378fb2f69598ef23be4a5235a79036583d",
+  "receipt": "a0ba7b4e0e3f7838262888eff2dd0f6495e5ef952010ca3a0fde15c726651001",
+  "checks": 11
+ },
+ {
+  "n": 24,
+  "goal": "refute covers(presentNinths,nextNinths)",
+  "classes": 1,
+  "targets": 3,
+  "q": 3,
+  "width": 2,
+  "recordColumns": [
+   "presentNinths"
+  ],
+  "targetColumns": [
+   "nextNinths"
+  ],
+  "records": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    9
+   ],
+   [
+    5
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   2
+  ],
+  "path": "repairs/24.obl",
+  "source": "b7079c32ac46e1db2dbef7e69c7dcc60c85e63e8c0f4f664c1515833b4aa17d3",
+  "receipt": "382ed74c3ca5e676627868a4384c06eaccaf6d983495519abc37baa067af2dd0",
+  "checks": 8
+ },
+ {
+  "n": 25,
+  "goal": "refute covers(siteFour,siteSix)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "siteFour"
+  ],
+  "targetColumns": [
+   "siteSix"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/25.obl",
+  "source": "c370ed87842babb1e694708cfb6cd97e74303b45032b9b3f01dd8264d6c504a7",
+  "receipt": "a7603464cefe43995c14f78a35d70b71b6499bd3b40d3a299cadbd3fcde2c693",
+  "checks": 9
+ },
+ {
+  "n": 26,
+  "goal": "refute covers(literalProfile,intrinsicAnswer)",
+  "classes": 1,
+  "targets": 16,
+  "q": 16,
+  "width": 4,
+  "recordColumns": [
+   "literalProfile"
+  ],
+  "targetColumns": [
+   "intrinsicAnswer"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    7
+   ],
+   [
+    23
+   ],
+   [
+    39
+   ],
+   [
+    55
+   ],
+   [
+    71
+   ],
+   [
+    87
+   ],
+   [
+    103
+   ],
+   [
+    119
+   ],
+   [
+    135
+   ],
+   [
+    151
+   ],
+   [
+    167
+   ],
+   [
+    183
+   ],
+   [
+    199
+   ],
+   [
+    215
+   ],
+   [
+    231
+   ],
+   [
+    247
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "path": "repairs/26.obl",
+  "source": "415d202b79d48109b95ca5720631310aa05b2f529015edb0c4ad1636972ef619",
+  "receipt": "23ed3d8a88b5acad83d959df913536f75f6df0b405529880b7bfa635a0f47346",
+  "checks": 12
+ },
+ {
+  "n": 27,
+  "goal": "refute covers(sourceIsHubA,movesUnderTurn)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "sourceIsHubA"
+  ],
+  "targetColumns": [
+   "movesUnderTurn"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/27.obl",
+  "source": "095ad86c0334376d939dbe276867b72f518e9c51d84299a5b8fb44e537d663be",
+  "receipt": "eb5faa9814c732e0a04b5486d27b1152b3ba37bd8fec33bb3aebbac4ce62dcc0",
+  "checks": 8
+ },
+ {
+  "n": 28,
+  "goal": "refute covers([contractAccess,transposeAccess],bulk)",
+  "classes": 4,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "contractAccess",
+   "transposeAccess"
+  ],
+  "targetColumns": [
+   "bulk"
+  ],
+  "records": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/28.obl",
+  "source": "8a9c0d67cc2987edff76a95926a57c44747bc498bdc3556b1d5b60ac51a1ef07",
+  "receipt": "bcc7cee90e252b6c81bb84770f8314ff1af98e5cbfa1f6b8e289cb62c27c4a2a",
+  "checks": 8
+ },
+ {
+  "n": 29,
+  "goal": "refute covers(graphAndTotals,countLow)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "graphAndTotals"
+  ],
+  "targetColumns": [
+   "countLow"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "path": "repairs/29.obl",
+  "source": "fb2bef435596187ec402a53c092a5394f8c107a28a1cac1197f9e12d04ddc77d",
+  "receipt": "0160b08ed2d821cb3a76d881170dc32a391e1b8dcd8a3840732712c96908c430",
+  "checks": 8
+ },
+ {
+  "n": 30,
+  "goal": "refute covers(oldReturns,sourceAC)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "oldReturns"
+  ],
+  "targetColumns": [
+   "sourceAC"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/30.obl",
+  "source": "a741b594be7823213cf5addf9b09642e69307a49122bc8c2151a99e56a395a9f",
+  "receipt": "0175ef8c0d44c6a630e463a6a865d80fd80e6bc3ff52ab29f614352db7da48d8",
+  "checks": 8
+ },
+ {
+  "n": 31,
+  "goal": "refute covers(againstA,actualAB)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "againstA"
+  ],
+  "targetColumns": [
+   "actualAB"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "path": "repairs/31.obl",
+  "source": "eb1ee79aa5d62224fe1ac489ec4c008f9dda2c617fd865d4724143b1df56e411",
+  "receipt": "ca02ec10956b96a5b92c2e76b9a16ef35581141ffe7cf4fd44b6ac9eb49c0ac6",
+  "checks": 7
+ },
+ {
+  "n": 32,
+  "goal": "refute covers(leftReceipt,previouslyDifferent)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "leftReceipt"
+  ],
+  "targetColumns": [
+   "previouslyDifferent"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/32.obl",
+  "source": "6fd9e4de5634baaa20f4b3a955582274bb2fc0c181bfda528606f80415ded0fc",
+  "receipt": "b63dd16ad1aaa344365f192ccba9ba9d3a9017c66340e5789be95adf19d02b20",
+  "checks": 10
+ },
+ {
+  "n": 33,
+  "goal": "refute covers([againstA,againstB,againstC],futureDifference)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "againstA",
+   "againstB",
+   "againstC"
+  ],
+  "targetColumns": [
+   "futureDifference"
+  ],
+  "records": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/33.obl",
+  "source": "c99222426dffeeb725ae840e12c2c5fcffa96c7dd2a0f20550a62317e68dc5ae",
+  "receipt": "b0967b03d44e1804a3dba82c64b7b0e3d13bf48be67eb3971d2f26f14fcf81ce",
+  "checks": 6
+ },
+ {
+  "n": 34,
+  "goal": "refute covers(rivalEndpoint, quaternionSign)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "rivalEndpoint"
+  ],
+  "targetColumns": [
+   "quaternionSign"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/34.obl",
+  "source": "02b661ce27c74f686393af8f74073f85c7d36ebca26b631feeffcf13e8b73707",
+  "receipt": "61e4d834e93d63ebc8541d2185f23b105326d21ef7309fc6eac7d9401c140a85",
+  "checks": 7
+ },
+ {
+  "n": 35,
+  "goal": "refute covers(firstComparison,handedness)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstComparison"
+  ],
+  "targetColumns": [
+   "handedness"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/35.obl",
+  "source": "c673baf695b08ecc88f34520faf8cfd6c73dfcb6a2153fbfd61186dcbd63fa8c",
+  "receipt": "81db9b24d413c7b6aee9aa2c98b55627f7dc0f0d6fbd3c0380f9feba5d3e1df9",
+  "checks": 13
+ },
+ {
+  "n": 36,
+  "goal": "refute covers(firstReturn,unanimous)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstReturn"
+  ],
+  "targetColumns": [
+   "unanimous"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/36.obl",
+  "source": "21be07a2640482b678c58ae0e5a62bf7c4a858c7b5e5953f46b22ef3e1c32a1c",
+  "receipt": "fc0f64d964ffed23ded6535c0a6287035d21ea198446869747510e643e2ca75f",
+  "checks": 7
+ },
+ {
+  "n": 37,
+  "goal": "refute covers(bProductive,bc)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "bProductive"
+  ],
+  "targetColumns": [
+   "bc"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/37.obl",
+  "source": "0c058b72afe1eae2a97b16b39af0ce902f58688b9586c36ef05961c64dc2bb38",
+  "receipt": "67e04d43e841186b245ab8dd98c925c9ab52a01db6ed8e759756481e83a7d1f3",
+  "checks": 11
+ },
+ {
+  "n": 38,
+  "goal": "refute covers(noRecord,moved)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "noRecord"
+  ],
+  "targetColumns": [
+   "moved"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/38.obl",
+  "source": "beb2799030b0bc9dc5c473d8726aba3699f7c6358bafe964132af1ecf6b3d170",
+  "receipt": "b6cded0cfc63416b23397bd0a09e92c81d11994ec32051d3c6f31b90c2b12859",
+  "checks": 9
+ },
+ {
+  "n": 39,
+  "goal": "refute covers([xd,xy,rdBefore,ryBefore,hdBefore,hyBefore],sustained)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "xd",
+   "xy",
+   "rdBefore",
+   "ryBefore",
+   "hdBefore",
+   "hyBefore"
+  ],
+  "targetColumns": [
+   "sustained"
+  ],
+  "records": [
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/39.obl",
+  "source": "41a802514c91a64ff73c4052e8dfaf39145ee2b02334292560ef718df8e6a3bb",
+  "receipt": "069d8cb24bd52fe2ea5186f578bf372090975bb2fb74dc590665410e97ba5658",
+  "checks": 8
+ },
+ {
+  "n": 40,
+  "goal": "refute covers(retainedProbe,missingLinkACAB)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "retainedProbe"
+  ],
+  "targetColumns": [
+   "missingLinkACAB"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "path": "repairs/40.obl",
+  "source": "c3c7879607ab6374baa425a122e111f76654cf80cd481fa55788f50043933d47",
+  "receipt": "51fee16048113d29fd73748860634e8ba0a3d0cfe34d61237e71d62e721665e5",
+  "checks": 7
+ },
+ {
+  "n": 41,
+  "goal": "refute covers(positiveRecord,positiveEncounterGenerates)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "positiveRecord"
+  ],
+  "targetColumns": [
+   "positiveEncounterGenerates"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/41.obl",
+  "source": "2f81ee6e7638bf74d65647f1c784204084ca2487e447c9f450248844a04d1c83",
+  "receipt": "6d95483384337257643c23fd2fc34e7fa85e0d75dc952863b803979810d88b66",
+  "checks": 7
+ },
+ {
+  "n": 42,
+  "goal": "refute covers([leftDistinct,rightDistinct,outerDistinct],returnedToSeed)",
+  "classes": 4,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "leftDistinct",
+   "rightDistinct",
+   "outerDistinct"
+  ],
+  "targetColumns": [
+   "returnedToSeed"
+  ],
+  "records": [
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "path": "repairs/42.obl",
+  "source": "64c0327b81635edc4f63f5612b99dfa0113de6d595c40c33dc2706fddcab142a",
+  "receipt": "1717b334122cdaff2bd200efd9d40553d884637b83e2636ac584035678810ba9",
+  "checks": 7
+ },
+ {
+  "n": 43,
+  "goal": "refute covers([edge02,edge09],switchSide)",
+  "classes": 4,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "edge02",
+   "edge09"
+  ],
+  "targetColumns": [
+   "switchSide"
+  ],
+  "records": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/43.obl",
+  "source": "6843d7352e8c9c903a38e3de661abb44b2329f929fca4df7d07ba7afb92143ff",
+  "receipt": "c36ffa93294a56638da850191beaaf5ee4fd32326b48a876c30fa0833f2fb7c5",
+  "checks": 10
+ },
+ {
+  "n": 44,
+  "goal": "refute covers(start,next)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "start"
+  ],
+  "targetColumns": [
+   "next"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/44.obl",
+  "source": "faae73ad8b4b3177dcf6d5c772a61b5b474544cdf794b1392cb2f32d6f13781c",
+  "receipt": "1628b5931ab6ab69111a39642156f3c4e3684ffae5e9d8ae1df36fdb6916bb3a",
+  "checks": 6
+ },
+ {
+  "n": 45,
+  "goal": "refute covers(selectedU,selectedSound)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "selectedU"
+  ],
+  "targetColumns": [
+   "selectedSound"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/45.obl",
+  "source": "fc1529a903723a666ebc905735a275c9f0aeea90a6848a707f0892ad89ce88e1",
+  "receipt": "571783786752db114c22eec330ba5656f6059df654fe0c364620a2f95381ed50",
+  "checks": 11
+ },
+ {
+  "n": 46,
+  "goal": "refute covers([firstCharge,secondCharge,successorWitness],changed)",
+  "classes": 6,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstCharge",
+   "secondCharge",
+   "successorWitness"
+  ],
+  "targetColumns": [
+   "changed"
+  ],
+  "records": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/46.obl",
+  "source": "9d94ad8debb0296985128bf4072fdcac5c5bd4cf0d463fcde32b21ffe69b34d2",
+  "receipt": "9d1301fb1cf38856beb4b8e78c5bb9a00994447d4ef93cf4977a3706b8a88434",
+  "checks": 7
+ },
+ {
+  "n": 47,
+  "goal": "refute covers(crossX,nativeExchange)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "crossX"
+  ],
+  "targetColumns": [
+   "nativeExchange"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/47.obl",
+  "source": "c7101f30c8d3e74d78e908d32b32ec03f04f97ab44034998b452496431fa8dd6",
+  "receipt": "6fd6d7bfc05a06efa355e9e250f7a8775e1be2bbe13c83b5e194fbd207642e91",
+  "checks": 7
+ },
+ {
+  "n": 48,
+  "goal": "refute covers(carrier_after,required_comparison)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "carrier_after"
+  ],
+  "targetColumns": [
+   "required_comparison"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/48.obl",
+  "source": "7c2fea6e95ab7ebcfe469392d1078fc71fdbb0402c97f1dd743e610c20ae746c",
+  "receipt": "fe5007ed447ba7a807d03a859e42d5705eb5b0da3ab8b56825755c7b554c1246",
+  "checks": 8
+ },
+ {
+  "n": 49,
+  "goal": "refute covers(rightGate,lossWithinTwo)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "rightGate"
+  ],
+  "targetColumns": [
+   "lossWithinTwo"
+  ],
+  "records": [
+   [
+    48
+   ],
+   [
+    441
+   ],
+   [
+    41
+   ],
+   [
+    441
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/49.obl",
+  "source": "0090056ec965829844732d53e9ad5b110422fcca654346ef38515eeb2838c12d",
+  "receipt": "c5bb36a86eaa5422d596441bec9e6d544796f36f02c3b414833926e87fc034bc",
+  "checks": 11
+ },
+ {
+  "n": 50,
+  "goal": "refute covers(distinction,moved_reading)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "distinction"
+  ],
+  "targetColumns": [
+   "moved_reading"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/50.obl",
+  "source": "00e87bfe6108d6c1732b80e4c7dfd04ccd369fe983823ca70d4bb393553ea17b",
+  "receipt": "9f42ad45e49f2c9c14854c4a2f2f6fe0dc9ba46490f43d3ac8b35b556b94f209",
+  "checks": 9
+ },
+ {
+  "n": 51,
+  "goal": "refute covers(atThirty,fullReversal)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "atThirty"
+  ],
+  "targetColumns": [
+   "fullReversal"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "path": "repairs/51.obl",
+  "source": "23e184fc73ef717c69754b0d71ca5c802b201e7830bdaa434a2bff0db8f595be",
+  "receipt": "0fce6e93aea6cdb2577a8084b98131e58d3c1ec8c19934ae91f8e90e9affc535",
+  "checks": 9
+ },
+ {
+  "n": 52,
+  "goal": "refute covers(spacingThree,isTargetC)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "spacingThree"
+  ],
+  "targetColumns": [
+   "isTargetC"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/52.obl",
+  "source": "5573ad4f8a832e4dd7db8fd0ea380aa7cb1614cac8da49d41f0bb0b3d5e73924",
+  "receipt": "84aa811afbe1b541875de63db0ff62cb5b483f4a9cc9cbb0e5ebe99bbcb4c4e1",
+  "checks": 9
+ },
+ {
+  "n": 53,
+  "goal": "refute covers([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB],emittedFirstPair)",
+  "classes": 3,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "emittedFirstIsB",
+   "emittedSecondIsB",
+   "pendingA",
+   "pendingB"
+  ],
+  "targetColumns": [
+   "emittedFirstPair"
+  ],
+  "records": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/53.obl",
+  "source": "acd3910e0cbe1b6a3200ae8df10c33ac0bd68a726267b2ee08d76fff478f6ff0",
+  "receipt": "d8f205bc02730b231295c37b3ce326cc3efbef7683f8ee3184b70c53c20d6c0f",
+  "checks": 9
+ },
+ {
+  "n": 54,
+  "goal": "refute covers(repeatRecord,lostSignal)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "repeatRecord"
+  ],
+  "targetColumns": [
+   "lostSignal"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "path": "repairs/54.obl",
+  "source": "fbcde6989df7a73e7aacabb8455487ff5f4d0451e487f871353c07bf058e0135",
+  "receipt": "34253110931e4c4e65442ce0014e277ff9b802a1a082006672ff7419928febb9",
+  "checks": 7
+ },
+ {
+  "n": 55,
+  "goal": "refute covers(entry,role)",
+  "classes": 3,
+  "targets": 3,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "entry"
+  ],
+  "targetColumns": [
+   "role"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    69
+   ],
+   [
+    133
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "path": "repairs/55.obl",
+  "source": "2e50d8d92b04cf03b0aa7ef5237837044b10c672aebef3faa1bf9515e0654381",
+  "receipt": "fb5edfa7dd78770dbaf574179b7f56a968742ce32ff45c66bd46f02f8cc4e870",
+  "checks": 7
+ },
+ {
+  "n": 56,
+  "goal": "refute covers(sharedTitle,sourceSession)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "sharedTitle"
+  ],
+  "targetColumns": [
+   "sourceSession"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answers": [
+   [
+    56
+   ],
+   [
+    56
+   ],
+   [
+    56
+   ],
+   [
+    56
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "path": "repairs/56.obl",
+  "source": "f73dc617537917471a05ee09beb2140a33b5255665029ab4b48d71b0c7b4ab4c",
+  "receipt": "4ef6b5f3b4aa01b34fc7e71698832d7bee5b59e1c8996e320ee481d6c0cc90f3",
+  "checks": 8
+ },
+ {
+  "n": 57,
+  "goal": "refute covers(nowPositive,afterALeftPositive)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "nowPositive"
+  ],
+  "targetColumns": [
+   "afterALeftPositive"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  "path": "repairs/57.obl",
+  "source": "68ac77b8e1f9491fbac293be6cfaa46126efa1f197c647503b23df945aabd1cd",
+  "receipt": "c59ab99a3280694894ff836b2dfeee313f97c74349304aed8df817bf1263c2cc",
+  "checks": 11
+ },
+ {
+  "n": 58,
+  "goal": "refute covers(probe12,probe15)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "probe12"
+  ],
+  "targetColumns": [
+   "probe15"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "path": "repairs/58.obl",
+  "source": "50e0c58e44026a51f2e5ab90ee32bf32390b96302b78fffdd1a0f8c9f5d44975",
+  "receipt": "2f2829b9e7e6753d2f8b91848346357ba3e03ebc6687edc6de787afdd3a23944",
+  "checks": 9
+ },
+ {
+  "n": 59,
+  "goal": "refute covers(pooledAnswer,firstCanAnswer)",
+  "classes": 1,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "pooledAnswer"
+  ],
+  "targetColumns": [
+   "firstCanAnswer"
+  ],
+  "records": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0
+  ],
+  "path": "repairs/59.obl",
+  "source": "eefcbc2a45626ed8a2ed8121343a395a9a07af906db23d62324e919b7361a808",
+  "receipt": "6755c3b1fde266744cf7866bfb2f22048e1db21432bae88077bc40d79df03ba0",
+  "checks": 8
+ },
+ {
+  "n": 60,
+  "goal": "refute covers(publicReport,continuation)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "publicReport"
+  ],
+  "targetColumns": [
+   "continuation"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "path": "repairs/60.obl",
+  "source": "1bf855f819dc1bf93682ad116268bc2fa5a76f30349c873e4bd5161df67e06b3",
+  "receipt": "1076ca92ce168eb4dc5f81be976e842afa6a3b2ee37c381cc84bce61b4d1568e",
+  "checks": 7
+ },
+ {
+  "n": 61,
+  "goal": "refute covers(calibration,production)",
+  "classes": 2,
+  "targets": 2,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "calibration"
+  ],
+  "targetColumns": [
+   "production"
+  ],
+  "records": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answers": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "answerCodes": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "path": "repairs/61.obl",
+  "source": "136a1545d8dbeedb749b08b982f7f7ce44bed99d97953d5ea1cf1188934ae027",
+  "receipt": "79f08a3325b6003a702bb0956b7e72d16f2775895662977ded099439cfba621e",
+  "checks": 11
+ },
+ {
+  "n": 62,
+  "goal": "refute covers([firstEndpoint,secondEndpoint],pairedCoincidence)",
+  "classes": 5,
+  "targets": 3,
+  "q": 2,
+  "width": 1,
+  "recordColumns": [
+   "firstEndpoint",
+   "secondEndpoint"
+  ],
+  "targetColumns": [
+   "pairedCoincidence"
+  ],
+  "records": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "answers": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "answerCodes": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "path": "repairs/62.obl",
+  "source": "66a6e9c541fff84996a428d6b00e86a5ff854a876f3863eb5ad6adb3660350b3",
+  "receipt": "ccbb04b027574c555c29a065ae2def502135fc666facaf014354df8ad2ecc73f",
+  "checks": 8
+ }
+]

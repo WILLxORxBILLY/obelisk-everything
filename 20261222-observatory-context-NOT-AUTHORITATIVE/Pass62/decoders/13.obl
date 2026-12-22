@@ -1,0 +1,21 @@
+# Same central edge, two available noncentral directions on each side.
+model SignedFourLetterReturn { case [bothFirst,leftFirstRightSecond,leftSecondRightFirst,bothSecond] }
+read centralEdge = [1,1,1,1]
+read leftArmDirection = [0,0,1,1]
+read rightArmDirection = [0,1,0,1]
+read negativeReturn = [0,1,1,0]
+read anticommutesAcrossArms = other(leftArmDirection,rightArmDirection)
+refute covers(centralEdge,negativeReturn)
+refute covers([centralEdge,leftArmDirection],negativeReturn)
+refute covers([centralEdge,rightArmDirection],negativeReturn)
+prove covers([centralEdge,anticommutesAcrossArms],negativeReturn)
+prove covers(negativeReturn,anticommutesAcrossArms)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,1,0]
+prove covers([centralEdge,extraBit0],negativeReturn)
+prove covers([centralEdge,negativeReturn],extraBit0)
+refute covers(centralEdge,negativeReturn)
+read allCases = [1,1,1,1]
+decoder0 = derive([centralEdge,extraBit0],negativeReturn)
+read prediction0 = other(other(allCases,allCases), change(centralEdge, other(extraBit0, other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,negativeReturn),0)

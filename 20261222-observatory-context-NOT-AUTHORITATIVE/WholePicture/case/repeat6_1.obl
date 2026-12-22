@@ -1,0 +1,45 @@
+model Possibilities {
+ case [f0,f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15]
+}
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read p1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read p2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read p3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read m0 = unit
+f0p0 = force(m0,1,p0)
+f0p1 = force(m0,1,p1)
+f0p2 = force(m0,1,p2)
+f0p3 = force(m0,1,p3)
+read row0 = other(p0,p1)
+read row1 = other(p2,p3)
+read col0 = other(p0,p2)
+read col1 = other(p1,p3)
+read rowsOK = change(row0,row1)
+read colsOK = change(col0,col1)
+read checks = change(rowsOK,colsOK)
+read parity = other(row0,row1)
+read m1 = change(m0,checks)
+f1p0 = force(m1,1,p0)
+f1p1 = force(m1,1,p1)
+f1p2 = force(m1,1,p2)
+f1p3 = force(m1,1,p3)
+read proposal2p1 = p1
+check2 = force(m1,1,proposal2p1)
+read m2 = m1
+f2p0 = force(m2,1,p0)
+f2p1 = force(m2,1,p1)
+f2p2 = force(m2,1,p2)
+f2p3 = force(m2,1,p3)
+read receive3p1 = p1
+read m3 = change(m2,receive3p1)
+f3p0 = force(m3,1,p0)
+f3p1 = force(m3,1,p1)
+f3p2 = force(m3,1,p2)
+f3p3 = force(m3,1,p3)
+read receive4p1 = p1
+read m4 = change(m3,receive4p1)
+f4p0 = force(m4,1,p0)
+f4p1 = force(m4,1,p1)
+f4p2 = force(m4,1,p2)
+f4p3 = force(m4,1,p3)

@@ -1,0 +1,20 @@
+model History { case [aa,ab,ba,bb] }
+read world = [0,0,0,0]
+read unit = [1,1,1,1]
+read first = [0,0,1,1]
+read second = [0,1,0,1]
+read u0 = [0,0,0,0]
+read v0 = [0,0,0,0]
+read u1 = other(v0,change(first,other(u0,v0)))
+read v1 = other(u0,change(first,other(unit,v0)))
+read u2 = other(v1,change(second,other(u1,v1)))
+read v2 = other(u1,change(second,other(unit,v1)))
+read current = other(unit,other(u2,v2))
+read u3 = other(v2,change(unit,other(u2,v2)))
+read v3 = other(u2,change(unit,other(unit,v2)))
+read next = other(unit,other(u3,v3))
+prove force(unit,1,other(current,[1,0,0,1]),0)
+prove force(unit,1,other(next,[0,1,0,0]),0)
+refute covers(world,current)
+refute covers(current,next)
+prove covers([u2,v2],next)

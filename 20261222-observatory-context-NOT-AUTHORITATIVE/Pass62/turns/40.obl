@@ -1,0 +1,30 @@
+model Inquiry { case [t01a26d68u1,t01a26d68u2,t01a26d68u3,t01a26d68u4,t01a26d68u5,t01a26d68u6,t01a26d68u7,t01a26d68u8,t01a26d68u9,t01a26d68u10,t01a26d68u11,t01a26d68u12,t01a26d68u13,t01a26d68u14,t01a26d68u15,t01a26d68u16,t01a26d68u17,t01a26d68u18,t01a26d68u19,t01a26d68u20,t01a26d68u21,t01a26d68u22,t01a26d68u23,t01a26d68u24,t01a26d68u25,t01a26d68u26,t01a26d68u27,t01a26d68u28,t01a26d68u29,t01a26d68u30,t01a26d68u31,t01a26d68u32,t01a26d68u33,t01a26d68u34,t01a26d68u35,t01a26d68u36,t01a26d68u37,t01a26d68u38,t01a26d68u39,t01a26d68u40,t01a26d68u41,t01a26d68u42,t01a26d68u43,t01a26d68u44,t01a26d68u45,t01a26d68u46,t01a26d68u47,t01a26d68u48,t01a26d68u49,t01a26d68u50] }
+read user = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read final = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read hidden = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptRevision = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseRevision = [0,1,1,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,0,0,0,1,1,0,1,1,1,1,1,1,0,0,0,1,1,1,1,0,1,1,1]
+read promptClaim = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseClaim = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptTest = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseTest = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptLimitation = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0]
+read responseLimitation = [1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read visible = other(one,hidden)
+read paired = change(user,final)
+read completePair = change(visible,paired)
+read unlinked = change(responseClaim,other(one,responseExpression))
+read revisit = change(responseRevision,responseClaim)
+read unqualified = change(responseTest,other(one,responseLimitation))
+prove covers(responseClaim,unlinked)
+refute covers(responseTest,unqualified)
+refute covers(responseRevision,revisit)
+prove covers(final,completePair)
+refute covers(promptClaim,responseClaim)
+prove covers(responseExpression,responseTest)
+prove covers([responseClaim,responseExpression],unlinked)
+prove covers([responseTest,responseLimitation],unqualified)
+prove covers([responseRevision,responseClaim],revisit)

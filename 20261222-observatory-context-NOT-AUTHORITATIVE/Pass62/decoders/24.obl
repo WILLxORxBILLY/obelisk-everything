@@ -1,0 +1,36 @@
+model ExchangeOrbitMemory { case [forward,reverse,mixture] }
+read presentNinths = [6,6,6]
+read nextNinths = [1,9,5]
+read nextAboveHalf = [0,1,1]
+read nextAboveThreeQuarters = [0,1,0]
+refute covers(presentNinths,nextNinths)
+refute covers([presentNinths,nextAboveHalf],nextNinths)
+refute covers([presentNinths,nextAboveThreeQuarters],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters],nextNinths)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0]
+read extraBit1 = [0,0,1]
+prove covers([presentNinths,extraBit0,extraBit1],nextNinths)
+prove covers([presentNinths,nextNinths],[extraBit0,extraBit1])
+refute covers([presentNinths,extraBit1],nextNinths)
+refute covers([presentNinths,extraBit0],nextNinths)
+read entryReading0b0 = [0,0,0]
+read entryReading0b1 = [1,1,1]
+read entryReading0b2 = [1,1,1]
+read answerReading0b0 = [1,1,1]
+read answerReading0b1 = [0,0,0]
+read answerReading0b2 = [0,0,1]
+read answerReading0b3 = [0,1,0]
+read allCases = [1,1,1]
+decoder0 = derive([entryReading0b0,entryReading0b1,entryReading0b2,extraBit0,extraBit1],answerReading0b0)
+decoder1 = derive([entryReading0b0,entryReading0b1,entryReading0b2,extraBit0,extraBit1],answerReading0b1)
+decoder2 = derive([entryReading0b0,entryReading0b1,entryReading0b2,extraBit0,extraBit1],answerReading0b2)
+decoder3 = derive([entryReading0b0,entryReading0b1,entryReading0b2,extraBit0,extraBit1],answerReading0b3)
+read prediction0 = other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(allCases, change(extraBit0, other(other(allCases, extraBit1), allCases))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(allCases, change(extraBit0, other(other(allCases, extraBit1), allCases))), other(allCases,allCases)))), other(allCases,allCases)))))))
+prove force(allCases,1,other(prediction0,answerReading0b0),0)
+read prediction1 = other(allCases,allCases)
+prove force(allCases,1,other(prediction1,answerReading0b1),0)
+read prediction2 = other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(extraBit1, change(extraBit0, other(other(allCases,allCases), extraBit1))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(extraBit1, change(extraBit0, other(other(allCases,allCases), extraBit1))), other(allCases,allCases)))), other(allCases,allCases)))))))
+prove force(allCases,1,other(prediction2,answerReading0b2),0)
+read prediction3 = other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(other(allCases,allCases), change(extraBit0, other(other(allCases, extraBit1), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(other(allCases,allCases), change(extraBit0, other(other(allCases, extraBit1), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))))))
+prove force(allCases,1,other(prediction3,answerReading0b3),0)

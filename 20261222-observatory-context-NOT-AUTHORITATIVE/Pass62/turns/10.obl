@@ -1,0 +1,30 @@
+model Inquiry { case [t01a28349u1,t01a28349u2,t01a28349u3,t01a28349u4,t01a28349u5,t01a28349u6,t01a28349u7,t01a28349u8,t01a28349u9,t01a28349u10,t01a28349u11,t01a28349u12,t01a28349u13,t01a28349u14,t01a28349u15,t01a28349u16,t01a28349u17,t01a28349u18,t01a28349u19,t01a28349u20,t01a28349u21,t01a28349u22,t01a28349u23,t01a28349u24,t01a28349u25,t01a28349u26,t01a28349u27,t01a28349u28,t01a28349u29,t01a28349u30,t01a28349u31,t01a28349u32,t01a28349u33,t01a28349u34,t01a28349u35,t01a28349u36,t01a28349u37,t01a28349u38,t01a28349u39,t01a28349u40,t01a28349u41,t01a28349u42,t01a28349u43,t01a28349u44,t01a28349u45,t01a28349u46,t01a28349u47] }
+read user = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read final = [1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1]
+read hidden = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptRevision = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,0,0,0,1,0]
+read responseRevision = [0,1,0,0,0,1,0,1,1,0,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,0,0,1,0,1,1,0,0,0,1,1,1,1,1,1,1,1,0,1,1,0,1]
+read promptClaim = [1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseClaim = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptTest = [0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseTest = [1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,1]
+read responseExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1,1,1,1]
+read promptLimitation = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+read responseLimitation = [0,1,1,1,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read visible = other(one,hidden)
+read paired = change(user,final)
+read completePair = change(visible,paired)
+read unlinked = change(responseClaim,other(one,responseExpression))
+read revisit = change(responseRevision,responseClaim)
+read unqualified = change(responseTest,other(one,responseLimitation))
+refute covers(responseClaim,unlinked)
+refute covers(responseTest,unqualified)
+prove covers(responseRevision,revisit)
+prove covers(final,completePair)
+refute covers(promptClaim,responseClaim)
+refute covers(responseExpression,responseTest)
+prove covers([responseClaim,responseExpression],unlinked)
+prove covers([responseTest,responseLimitation],unqualified)
+prove covers([responseRevision,responseClaim],revisit)

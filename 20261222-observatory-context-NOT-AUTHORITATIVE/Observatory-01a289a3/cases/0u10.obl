@@ -1,0 +1,31 @@
+model Possibilities {
+ case [f0,f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15]
+}
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read p1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read p2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read p3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read m0 = unit
+f0p0 = force(m0,1,p0)
+f0p1 = force(m0,1,p1)
+f0p2 = force(m0,1,p2)
+f0p3 = force(m0,1,p3)
+read observe1p0 = other(unit,p0)
+read m1 = change(m0,observe1p0)
+f1p0 = force(m1,1,p0)
+f1p1 = force(m1,1,p1)
+f1p2 = force(m1,1,p2)
+f1p3 = force(m1,1,p3)
+read observe2p2 = p2
+read m2 = change(m1,observe2p2)
+f2p0 = force(m2,1,p0)
+f2p1 = force(m2,1,p1)
+f2p2 = force(m2,1,p2)
+f2p3 = force(m2,1,p3)
+read observe3p3 = other(unit,p3)
+read m3 = change(m2,observe3p3)
+f3p0 = force(m3,1,p0)
+f3p1 = force(m3,1,p1)
+f3p2 = force(m3,1,p2)
+f3p3 = force(m3,1,p3)

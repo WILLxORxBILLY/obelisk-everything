@@ -1,0 +1,21 @@
+model EmptyFibreFourComparisons { case [targetC,extraThree,missingSix,missingSeven,missingEight] }
+read spacingThree = [0,1,0,0,0]
+read spacingSix = [1,1,0,1,1]
+read spacingSeven = [1,1,1,0,1]
+read spacingEight = [1,1,1,1,0]
+read isTargetC = [1,0,0,0,0]
+refute covers(spacingThree,isTargetC)
+refute covers([spacingSix,spacingSeven,spacingEight],isTargetC)
+refute covers([spacingThree,spacingSeven,spacingEight],isTargetC)
+refute covers([spacingThree,spacingSix,spacingEight],isTargetC)
+refute covers([spacingThree,spacingSix,spacingSeven],isTargetC)
+prove covers([spacingThree,spacingSix,spacingSeven,spacingEight],isTargetC)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,1,1]
+prove covers([spacingThree,extraBit0],isTargetC)
+prove covers([spacingThree,isTargetC],extraBit0)
+refute covers(spacingThree,isTargetC)
+read allCases = [1,1,1,1,1]
+decoder0 = derive([spacingThree,extraBit0],isTargetC)
+read prediction0 = other(other(allCases, extraBit0), change(spacingThree, other(other(allCases,allCases), other(allCases, extraBit0))))
+prove force(allCases,1,other(prediction0,isTargetC),0)

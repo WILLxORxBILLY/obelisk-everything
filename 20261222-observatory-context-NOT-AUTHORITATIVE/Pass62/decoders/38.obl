@@ -1,0 +1,26 @@
+model BoundaryMotionRecords {
+  case [diagonal,swapAB,swapAC,swapBC,forwardCycle,reverseCycle]
+}
+read noRecord = [0,0,0,0,0,0]
+read moved = [0,1,1,1,1,1]
+read swapABFlag = [0,1,0,0,0,0]
+read swapACFlag = [0,0,1,0,0,0]
+read swapBCFlag = [0,0,0,1,0,0]
+read forwardFlag = [0,0,0,0,1,0]
+read reverseFlag = [0,0,0,0,0,1]
+read cycleClass = other(forwardFlag,reverseFlag)
+refute covers(noRecord,moved)
+refute covers(moved,cycleClass)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass],moved)
+refute covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass],forwardFlag)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,forwardFlag,reverseFlag],cycleClass)
+prove covers([cycleClass,forwardFlag],reverseFlag)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,1,1,1,1]
+prove covers([noRecord,extraBit0],moved)
+prove covers([noRecord,moved],extraBit0)
+refute covers(noRecord,moved)
+read allCases = [1,1,1,1,1,1]
+decoder0 = derive([noRecord,extraBit0],moved)
+read prediction0 = other(extraBit0, change(noRecord, other(other(allCases,allCases), extraBit0)))
+prove force(allCases,1,other(prediction0,moved),0)

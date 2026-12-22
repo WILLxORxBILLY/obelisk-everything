@@ -1,0 +1,38 @@
+model Possibilities {
+ case [f0,f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15]
+}
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read p1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read p2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read p3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read m0 = unit
+f0p0 = force(m0,1,p0)
+f0p1 = force(m0,1,p1)
+f0p2 = force(m0,1,p2)
+f0p3 = force(m0,1,p3)
+read row0 = other(p0,p1)
+read row1 = other(p2,p3)
+read col0 = other(p0,p2)
+read col1 = other(p1,p3)
+read rowsOK = change(row0,row1)
+read colsOK = change(col0,col1)
+read checks = change(rowsOK,colsOK)
+read parity = other(row0,row1)
+read m1 = change(m0,checks)
+f1p0 = force(m1,1,p0)
+f1p1 = force(m1,1,p1)
+f1p2 = force(m1,1,p2)
+f1p3 = force(m1,1,p3)
+read preferSame = change(p0,p3)
+read preferOther = change(p1,p2)
+read diagAgrees = other(preferSame,p0)
+read opposite = other(preferSame,preferOther)
+read sideFromOff = other(unit,p1)
+read offAgrees = other(preferSame,sideFromOff)
+prove force(m1,1,diagAgrees,0)
+prove force(m1,1,offAgrees,0)
+prove force(m1,1,opposite,1)
+prove force(m1,1,parity,0)
+refute covers([row0,row1,col0,col1,parity],preferSame)
+orientation = force(m1,1,preferSame)

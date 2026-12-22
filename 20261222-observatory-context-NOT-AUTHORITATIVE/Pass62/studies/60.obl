@@ -1,0 +1,9 @@
+model PrivateClassicalFlag { case [quietNoFlag, quietFlag, markedNoFlag, markedFlag] }
+read publicReport = [0,0,1,1]
+read privateFlag = [0,1,0,1]
+read retainedQubits = [0,0,0,0]
+read continuation = change(publicReport,privateFlag)
+refute covers(publicReport,continuation)
+refute covers([publicReport,retainedQubits],continuation)
+refute covers(privateFlag,continuation)
+prove covers([publicReport,privateFlag],continuation)

@@ -1,0 +1,24 @@
+model OwnershipBeforeRequest {
+  case [aliceOnlyAskAlice,bobOnlyAskAlice,bothAskAlice,aliceOnlyAskBob,bobOnlyAskBob,bothAskBob]
+}
+read unit = [1,1,1,1,1,1]
+read aliceKnows = [1,0,1,1,0,1]
+read bobKnows = [0,1,1,0,1,1]
+read askBob = [0,0,0,1,1,1]
+read askAlice = other(unit,askBob)
+read bothKnow = change(aliceKnows,bobKnows)
+read exactlyOneKnows = other(aliceKnows,bobKnows)
+read pooledKnown = other(bothKnow,exactlyOneKnows)
+read aliceReply = change(askAlice,aliceKnows)
+read bobReply = change(askBob,bobKnows)
+read requestedAvailability = other(aliceReply,bobReply)
+read exclusiveExpected = [1,0,1,0,1,1]
+
+prove force(unit,1,pooledKnown,1)
+prove force(unit,1,other(requestedAvailability,exclusiveExpected),0)
+refute covers([pooledKnown,askBob],requestedAvailability)
+refute covers([pooledKnown,askBob,aliceKnows],requestedAvailability)
+refute covers([pooledKnown,askBob,bobKnows],requestedAvailability)
+prove covers([askBob,aliceKnows,bobKnows],requestedAvailability)
+refute covers([askBob,requestedAvailability],aliceKnows)
+refute covers([askBob,requestedAvailability],bobKnows)

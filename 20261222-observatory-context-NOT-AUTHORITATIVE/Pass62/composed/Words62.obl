@@ -1,0 +1,41 @@
+model ForkOwnershipAndTrace { case [aBottombBottomTieA, aBottombBottomTieB, aBottombBottomEmitA, aBottombBottomEmitB, aBottombLeftTieA, aBottombLeftTieB, aBottombLeftEmitA, aBottombLeftEmitB, aBottombRightTieA, aBottombRightTieB, aBottombRightEmitA, aBottombRightEmitB, aLeftbBottomTieA, aLeftbBottomTieB, aLeftbBottomEmitA, aLeftbBottomEmitB, aLeftbLeftTieA, aLeftbLeftTieB, aLeftbLeftEmitA, aLeftbLeftEmitB, aLeftbRightTieA, aLeftbRightTieB, aLeftbRightEmitA, aLeftbRightEmitB, aRightbBottomTieA, aRightbBottomTieB, aRightbBottomEmitA, aRightbBottomEmitB, aRightbLeftTieA, aRightbLeftTieB, aRightbLeftEmitA, aRightbLeftEmitB, aRightbRightTieA, aRightbRightTieB, aRightbRightEmitA, aRightbRightEmitB] }
+
+read aBottom = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read aRight = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read bBottom = [1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]
+read bLeft = [0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]
+read firstIsB = [0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0]
+read secondIsB = [0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1]
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read aKnown = other(unit,aBottom)
+read bKnown = other(unit,bBottom)
+read pooledKnown = other(unit,change(aBottom,bBottom))
+read aLeft = other(aKnown,aRight)
+read bRight = other(bKnown,bLeft)
+read samePort = other(change(aLeft,bLeft),change(aRight,bRight))
+read nowPositive = other(aBottom,samePort)
+read nowNegative = other(bBottom,samePort)
+
+read afterALeftPositive = bLeft
+read afterALeftNegative = other(bBottom,bLeft)
+read afterBRightPositive = other(aBottom,aRight)
+read afterBRightNegative = aRight
+read firstPairEmits = other(firstIsB,secondIsB)
+
+refute covers(pooledKnown,aKnown)
+refute covers([aKnown,bKnown],afterALeftPositive)
+refute covers([nowPositive,nowNegative],afterALeftPositive)
+refute covers([nowPositive,nowNegative],afterBRightNegative)
+refute covers([afterALeftPositive,afterALeftNegative],aRight)
+refute covers([afterBRightPositive,afterBRightNegative],bLeft)
+prove covers([afterALeftPositive,afterALeftNegative,afterBRightPositive,afterBRightNegative],[aBottom,aRight,bBottom,bLeft])
+prove covers([aBottom,aRight,bBottom,bLeft],[pooledKnown,nowPositive,nowNegative,afterALeftPositive,afterALeftNegative,afterBRightPositive,afterBRightNegative])
+
+refute covers([aBottom,aRight,bBottom,bLeft],firstPairEmits)
+refute covers([pooledKnown,nowPositive,nowNegative,afterALeftPositive,afterALeftNegative,afterBRightPositive,afterBRightNegative],firstPairEmits)
+refute covers(firstPairEmits,afterALeftPositive)
+refute covers(firstIsB,firstPairEmits)
+refute covers(secondIsB,firstPairEmits)
+prove covers([firstIsB,secondIsB],firstPairEmits)
+prove covers([afterALeftPositive,afterALeftNegative,afterBRightPositive,afterBRightNegative,firstPairEmits],[aBottom,aRight,bBottom,bLeft,firstPairEmits])
+prove covers([aBottom,aRight,bBottom,bLeft,firstIsB,secondIsB],[afterALeftPositive,afterALeftNegative,afterBRightPositive,afterBRightNegative,firstPairEmits])

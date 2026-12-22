@@ -1,0 +1,21 @@
+model ComplementContinuation { case [support12,support34,support13,support24] }
+read probe12 = [0,0,1,1]
+read probe13 = [1,1,0,0]
+read probe23 = other(probe12,probe13)
+read probe15 = [1,0,1,0]
+read localAndBoundaryReply = change(probe12,probe15)
+prove covers(probe12,probe13)
+prove covers(probe12,probe23)
+refute covers(probe12,probe15)
+refute covers(probe12,localAndBoundaryReply)
+refute covers(probe15,localAndBoundaryReply)
+prove covers([probe12,probe15],localAndBoundaryReply)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,1]
+prove covers([probe12,extraBit0],probe15)
+prove covers([probe12,probe15],extraBit0)
+refute covers(probe12,probe15)
+read allCases = [1,1,1,1]
+decoder0 = derive([probe12,extraBit0],probe15)
+read prediction0 = other(allCases, extraBit0)
+prove force(allCases,1,other(prediction0,probe15),0)

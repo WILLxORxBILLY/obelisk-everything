@@ -1,0 +1,9 @@
+model ExchangeOrbitMemory { case [forward,reverse,mixture] }
+read presentNinths = [6,6,6]
+read nextNinths = [1,9,5]
+read nextAboveHalf = [0,1,1]
+read nextAboveThreeQuarters = [0,1,0]
+refute covers(presentNinths,nextNinths)
+refute covers([presentNinths,nextAboveHalf],nextNinths)
+refute covers([presentNinths,nextAboveThreeQuarters],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters],nextNinths)

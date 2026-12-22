@@ -1,0 +1,12 @@
+model Participation {
+  case [holdZero,holdOne,flipZero,flipOne,resetZero,resetOne]
+}
+
+read start = [0,1,0,1,0,1]
+read flipReported = [0,0,1,1,0,0]
+read nonResetReported = [1,1,1,1,0,0]
+read next = change(nonResetReported,other(start,flipReported))
+
+refute covers(start,next)
+prove covers([start,flipReported,nonResetReported],next)
+refute covers([flipReported,nonResetReported,next],start)

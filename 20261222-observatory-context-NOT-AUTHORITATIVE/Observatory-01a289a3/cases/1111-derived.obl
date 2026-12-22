@@ -1,0 +1,9 @@
+model Discovered {
+ case [zz,zo,oz,oo]
+}
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read unit = [1,1,1,1]
+read target = [1,1,1,1]
+term = derive([x,y],target)
+read evaluation = unit

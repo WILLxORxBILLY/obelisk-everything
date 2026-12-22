@@ -1,0 +1,17 @@
+model Anticipation { case [quiet,rightOnly,leftOnly,paired] }
+read leftArrival = [0,0,1,1]
+read rightArrival = [0,1,0,1]
+read rightGate = [48,441,41,441]
+read widthThree = [33,50,19,51]
+read lossWithinTwo = change(leftArrival,rightArrival)
+read widerDifference = other(leftArrival,rightArrival)
+read sustainingLeft = other(leftArrival,widerDifference)
+read sustainingRight = other(rightArrival,widerDifference)
+refute covers(rightGate,lossWithinTwo)
+refute covers(widerDifference,lossWithinTwo)
+prove covers([rightGate,widerDifference],lossWithinTwo)
+refute covers(rightGate,sustainingRight)
+prove covers(widthThree,sustainingLeft)
+prove covers(widthThree,sustainingRight)
+prove covers(rightArrival,sustainingLeft)
+prove covers(leftArrival,sustainingRight)

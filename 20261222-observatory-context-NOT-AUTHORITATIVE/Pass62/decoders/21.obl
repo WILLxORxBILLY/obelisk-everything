@@ -1,0 +1,19 @@
+model LinkedPopulationFrequency { case [bothZero,secondOnly,firstOnly,bothOne] }
+read firstDetector = [0,0,1,1]
+read secondDetector = [0,1,0,1]
+read parityFrequency = [0,1,1,0]
+read linkedParity = other(firstDetector,secondDetector)
+refute covers(firstDetector,parityFrequency)
+refute covers(secondDetector,parityFrequency)
+prove covers([firstDetector,secondDetector],parityFrequency)
+prove covers(linkedParity,parityFrequency)
+prove covers(parityFrequency,linkedParity)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,1]
+prove covers([firstDetector,extraBit0],parityFrequency)
+prove covers([firstDetector,parityFrequency],extraBit0)
+refute covers(firstDetector,parityFrequency)
+read allCases = [1,1,1,1]
+decoder0 = derive([firstDetector,extraBit0],parityFrequency)
+read prediction0 = other(extraBit0, change(firstDetector, other(other(allCases, extraBit0), extraBit0)))
+prove force(allCases,1,other(prediction0,parityFrequency),0)

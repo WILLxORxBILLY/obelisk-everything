@@ -1,0 +1,21 @@
+model CardiacAdaptiveReading { case [lowRecur,lowPersist,neutralRecur,neutralPersist] }
+read tile15 = [0,0,1,1]
+read tile18 = [0,1,0,0]
+read tile14 = [0,0,0,1]
+read persistence = [0,1,0,1]
+read neutral = change(tile15,tile14)
+read lowBranch = [1,1,0,0]
+read low = change(lowBranch,tile18)
+read adaptive = other(low,neutral)
+refute covers([tile15,tile18],persistence)
+refute covers([tile15,tile14],persistence)
+prove covers([tile15,adaptive],persistence)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([tile15,tile18,extraBit0],persistence)
+prove covers([tile15,tile18,persistence],extraBit0)
+refute covers([tile15,tile18],persistence)
+read allCases = [1,1,1,1]
+decoder0 = derive([tile15,tile18,extraBit0],persistence)
+read prediction0 = other(other(other(allCases,allCases), change(tile18, other(other(allCases, extraBit0), other(allCases,allCases)))), change(tile15, other(other(extraBit0, change(tile18, other(other(allCases,allCases), extraBit0))), other(other(allCases,allCases), change(tile18, other(other(allCases, extraBit0), other(allCases,allCases)))))))
+prove force(allCases,1,other(prediction0,persistence),0)

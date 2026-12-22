@@ -1,0 +1,29 @@
+model EndpointKernelBandInversion { case [straightPairing,crossedPairing,onlyFirstFirst,onlyFirstSecond,onlySecondFirst,onlySecondSecond] }
+read firstEndpoint = [1,1,2,2,0,0]
+read secondEndpoint = [1,1,2,0,2,0]
+read shuffledCoincidence = [1,1,4,0,0,0]
+read pairedCoincidence = [1,0,2,0,0,0]
+read pairingTable = [0,1,2,3,4,5]
+prove covers([firstEndpoint,secondEndpoint],shuffledCoincidence)
+refute covers([firstEndpoint,secondEndpoint],pairedCoincidence)
+refute covers([firstEndpoint,secondEndpoint,shuffledCoincidence],pairingTable)
+refute covers(pairedCoincidence,pairingTable)
+prove covers([firstEndpoint,secondEndpoint,pairedCoincidence],pairingTable)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,0,0,0]
+prove covers([firstEndpoint,secondEndpoint,extraBit0],pairedCoincidence)
+prove covers([firstEndpoint,secondEndpoint,pairedCoincidence],extraBit0)
+refute covers([firstEndpoint,secondEndpoint],pairedCoincidence)
+read entryReading0b0 = [1,1,0,0,0,0]
+read entryReading0b1 = [0,0,1,1,0,0]
+read entryReading1b0 = [1,1,0,0,0,0]
+read entryReading1b1 = [0,0,1,0,1,0]
+read answerReading0b0 = [1,0,0,0,0,0]
+read answerReading0b1 = [0,0,1,0,0,0]
+read allCases = [1,1,1,1,1,1]
+decoder0 = derive([entryReading0b0,entryReading0b1,entryReading1b0,entryReading1b1,extraBit0],answerReading0b0)
+decoder1 = derive([entryReading0b0,entryReading0b1,entryReading1b0,entryReading1b1,extraBit0],answerReading0b1)
+read prediction0 = other(other(allCases,allCases), change(entryReading0b0, other(other(other(other(allCases,allCases), change(entryReading1b0, other(other(other(allCases, extraBit0), change(entryReading1b1, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(entryReading0b1, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading1b0, other(other(other(allCases, extraBit0), change(entryReading1b1, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))), other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,answerReading0b0),0)
+read prediction1 = other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading1b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases))))))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading1b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases))))))), other(allCases,allCases)))))))
+prove force(allCases,1,other(prediction1,answerReading0b1),0)

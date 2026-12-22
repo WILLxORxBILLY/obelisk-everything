@@ -1,0 +1,18 @@
+model PrivateClassicalFlag { case [quietNoFlag, quietFlag, markedNoFlag, markedFlag] }
+read publicReport = [0,0,1,1]
+read privateFlag = [0,1,0,1]
+read retainedQubits = [0,0,0,0]
+read continuation = change(publicReport,privateFlag)
+refute covers(publicReport,continuation)
+refute covers([publicReport,retainedQubits],continuation)
+refute covers(privateFlag,continuation)
+prove covers([publicReport,privateFlag],continuation)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([publicReport,extraBit0],continuation)
+prove covers([publicReport,continuation],extraBit0)
+refute covers(publicReport,continuation)
+read allCases = [1,1,1,1]
+decoder0 = derive([publicReport,extraBit0],continuation)
+read prediction0 = other(other(allCases,allCases), change(publicReport, other(extraBit0, other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,continuation),0)

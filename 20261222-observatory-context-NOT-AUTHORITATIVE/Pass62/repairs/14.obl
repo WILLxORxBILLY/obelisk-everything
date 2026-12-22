@@ -1,0 +1,20 @@
+model FirstDifference {
+  case [seed,oneTick,twoTicks,threeTicks]
+}
+read siteZero = [1,1,0,1]
+read siteOne = [0,1,1,0]
+read siteTwo = [0,0,1,1]
+read joint = change(siteZero,siteOne)
+read either = other(other(siteZero,siteOne),joint)
+read nextInterior = other(siteTwo,either)
+read nextBoundary = other(siteZero,siteOne)
+read laterBoundary = other(nextBoundary,nextInterior)
+refute covers([siteZero,nextBoundary],laterBoundary)
+refute covers([siteZero,nextBoundary],siteTwo)
+prove covers([siteZero,nextBoundary,laterBoundary],siteTwo)
+prove covers([siteZero,siteOne,siteTwo],laterBoundary)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([siteZero,nextBoundary,extraBit0],laterBoundary)
+prove covers([siteZero,nextBoundary,laterBoundary],extraBit0)
+refute covers([siteZero,nextBoundary],laterBoundary)

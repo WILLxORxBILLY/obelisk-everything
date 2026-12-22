@@ -1,0 +1,43 @@
+model SameTitleArchiveRecords {
+  case [s56User1,s56Answer1,s56User21,s56Answer21,s3User1,s3Answer1,s3User21,s3Answer21]
+}
+read sharedTitle = [0,0,0,0,0,0,0,0]
+read sourceSession = [56,56,56,56,3,3,3,3]
+read localTurn = [1,1,21,21,1,1,21,21]
+read finalAnswer = [0,1,0,1,0,1,0,1]
+read physicalLine = [13,390,5790,5823,11,147,4242,4485]
+refute covers(sharedTitle,sourceSession)
+refute covers([sharedTitle,localTurn,finalAnswer],physicalLine)
+refute covers([sourceSession,finalAnswer],physicalLine)
+refute covers([sourceSession,localTurn],physicalLine)
+prove covers([sourceSession,localTurn,finalAnswer],physicalLine)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,0,1,1,1,1]
+prove covers([sharedTitle,extraBit0],sourceSession)
+prove covers([sharedTitle,sourceSession],extraBit0)
+refute covers(sharedTitle,sourceSession)
+read answerReading0b0 = [0,0,0,0,1,1,1,1]
+read answerReading0b1 = [0,0,0,0,1,1,1,1]
+read answerReading0b2 = [0,0,0,0,0,0,0,0]
+read answerReading0b3 = [1,1,1,1,0,0,0,0]
+read answerReading0b4 = [1,1,1,1,0,0,0,0]
+read answerReading0b5 = [1,1,1,1,0,0,0,0]
+read allCases = [1,1,1,1,1,1,1,1]
+decoder0 = derive([sharedTitle,extraBit0],answerReading0b0)
+decoder1 = derive([sharedTitle,extraBit0],answerReading0b1)
+decoder2 = derive([sharedTitle,extraBit0],answerReading0b2)
+decoder3 = derive([sharedTitle,extraBit0],answerReading0b3)
+decoder4 = derive([sharedTitle,extraBit0],answerReading0b4)
+decoder5 = derive([sharedTitle,extraBit0],answerReading0b5)
+read prediction0 = other(extraBit0, change(sharedTitle, other(other(allCases,allCases), extraBit0)))
+prove force(allCases,1,other(prediction0,answerReading0b0),0)
+read prediction1 = other(extraBit0, change(sharedTitle, other(other(allCases,allCases), extraBit0)))
+prove force(allCases,1,other(prediction1,answerReading0b1),0)
+read prediction2 = other(allCases,allCases)
+prove force(allCases,1,other(prediction2,answerReading0b2),0)
+read prediction3 = other(other(allCases, extraBit0), change(sharedTitle, other(other(allCases,allCases), other(allCases, extraBit0))))
+prove force(allCases,1,other(prediction3,answerReading0b3),0)
+read prediction4 = other(other(allCases, extraBit0), change(sharedTitle, other(other(allCases,allCases), other(allCases, extraBit0))))
+prove force(allCases,1,other(prediction4,answerReading0b4),0)
+read prediction5 = other(other(allCases, extraBit0), change(sharedTitle, other(other(allCases,allCases), other(allCases, extraBit0))))
+prove force(allCases,1,other(prediction5,answerReading0b5),0)

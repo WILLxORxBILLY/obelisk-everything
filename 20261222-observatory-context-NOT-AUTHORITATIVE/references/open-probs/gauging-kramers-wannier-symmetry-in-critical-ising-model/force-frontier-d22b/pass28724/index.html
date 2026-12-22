@@ -1,0 +1,438 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Obelisk · Column recovery</title><style>body{background:#f5f3eb;color:#132c40;margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:900px;padding:4vw;margin:auto}h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:500}h1{font-size:clamp(35px,5.5vw,62px);margin:22px 0}h2{font-size:30px}small{color:#23615d;letter-spacing:1.5px}a{color:#11615a;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}nav a{border:1px solid #85a89f;border-radius:9px;padding:7px 13px;text-decoration:none}figure{margin:24px 0;overflow:auto}svg{display:block;width:100%;min-width:685px;height:auto}summary{cursor:pointer;font-weight:bold;padding:14px 0}details{border-top:1px solid #bdc8c3}li{padding:5px 0}code{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 -apple-system,Arial,sans-serif}footer{margin:26px 0;color:#476068;font-size:14px}</style><main><small>OBELISK   /   PRIVATE RESEARCH EDITION   ·   20 DEC 2026</small><h1>One extra qubit, or one AND?</h1><p>On the same binary rings with full rotations, a central encoder needs <b>three bits and one AND</b>. Three separated radius-one senders need <b>four transmitted qubits</b> for exact recovery, even with unlimited finite entanglement among them. The decoder has the orbit and exterior up to a common flip, but no share of the entanglement.</p><nav><a href="START_HERE.md">Replay guide</a><a href="POST.md">Proof</a><a href="Concordance.md">Concordance</a><a href="Ledger.md">Audit</a><a href="Complexity.md">Complexity</a><a href="Proof-only.zip">Proof-only ZIP</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 326" width="800" height="326" role="img" aria-label="Fixed test inputs by parity with one equal-record GHZ collision in each"><rect width="800" height="326" rx="15" fill="#10283c"/><g font-family="Helvetica,Arial,sans-serif" fill="#edf4f6"><text x="28" y="37" font-size="23">A fixed test for every ring spacing</text><text x="28" y="67" font-size="15">Physical words  /  48 from saturated records + two per extra edge</text><text x="28" y="111" font-size="16">Even b</text><g data-key="2-0"><rect x="116" y="90" width="336" height="32" fill="#70decb"/><text x="284.0" y="112" font-size="17" fill="#10283c" text-anchor="middle">48</text></g><g data-key="2-1"><rect x="452" y="90" width="168" height="32" fill="#febf76"/><text x="536.0" y="112" font-size="17" fill="#10283c" text-anchor="middle">24</text></g><text x="698" y="112" font-size="17">72 max</text><text x="28" y="172" font-size="16">Odd b</text><g data-key="3-0"><rect x="116" y="151" width="336" height="32" fill="#70decb"/><text x="284.0" y="173" font-size="17" fill="#10283c" text-anchor="middle">48</text></g><g data-key="3-1"><rect x="452" y="151" width="224" height="32" fill="#febf76"/><text x="564.0" y="173" font-size="17" fill="#10283c" text-anchor="middle">32</text></g><text x="698" y="173" font-size="17">80 max</text><text x="28" y="222" font-size="17">Same receiver record and same GHZ outcome, different targets</text><text x="28" y="254" font-size="16">b = 2     18 ↔ 189     /     00010010  ↔  10111101</text><text x="28" y="280" font-size="16">b = 3     14 ↔ 4088     /     000000001110  ↔  111111111000</text><text x="28" y="309" font-size="14">Site 0 is the low bit. These collisions test the explicit encoder; the general lower bound needs the proof.</text></g></svg></figure><p>The three-qubit error floor is positive, independent of spacing and shared dimension. Its numerical value is unknown. A proper rotation subgroup permits exact three-qubit recovery. This is a communication theorem, not a construction or impossibility proof for Ising gauging.</p><h2>42 programs · 257 judgments</h2><p>Eight auxiliary Lean declarations. The finite enumeration and the analytic proof have separate checks. The ledger preserves the other corpus failures and timeout.</p><details open><summary>32 words in executable order</summary><ol><li><b>model</b> — Bind a namespace for the declared ports, cases and laws.</li><li><b>port</b> — Introduce an original boundary atom; a direction port needs a nonzero pair.</li><li><b>line</b> — Form an active two-ended state; coinciding ends are rejected.</li><li><b>case</b> — Fix the ordered domain on which readings are evaluated.</li><li><b>word</b> — Multiply signed Pauli strings, retaining the phase modulo four.</li><li><b>bit</b> — Supply a constant Boolean value.</li><li><b>read</b> — Obtain a value at each case or refer to a local input slot.</li><li><b>compare</b> — Evaluate the declared atom relation or its bilinear extension on profiles.</li><li><b>other</b> — Compute XOR, the disagreement bit.</li><li><b>change</b> — Compute AND, a paid nonlinear crossing.</li><li><b>branch</b> — Select yes or no by a bit; lower to XOR and AND. This does not authorize an action.</li><li><b>turn</b> — Transform x into x XOR B(a,x)a on binary profiles.</li><li><b>braid</b> — Pass adjacent factors (a,x) to (turn(a,x),a) in a specified order.</li><li><b>produce</b> — Return x XOR y on an active comparison and zero otherwise.</li><li><b>witness</b> — Test shared-port attachment through the nested commutator invariant.</li><li><b>compose</b> — Eliminate a shared middle port when the remaining ends form a legal line.</li><li><b>compile</b> — Refine a finite view until the supplied total updates respect its partition.</li><li><b>enact</b> — Apply ordered signed-word operations such as multiplication, dual or inverse.</li><li><b>covers</b> — Require that equal records always give equal demanded answers.</li><li><b>force</b> — Return the set of possible Boolean answers on one specified fibre.</li><li><b>switch</b> — Allow zero unconditionally and one exactly when the supplied formula has a satisfying assignment.</li><li><b>perp</b> — Find distinct cases invisible to all supplied readings; the test asks whether such twins are absent.</li><li><b>cancel</b> — Check an even nonempty subset whose supplied reading XORs all vanish.</li><li><b>derive</b> — Construct a finite Boolean decoder from determining readings or return a collision.</li><li><b>reuse</b> — Check that the record determines visible refusals and successor records for each action.</li><li><b>reversible</b> — Require view coverage and preservation and reflection of record equality by updates.</li><li><b>build</b> — Test a shared Boolean output bank against an AND budget with free affine operations.</li><li><b>encode</b> — Test a width- and cost-bounded bank determining the target, with free decoding.</li><li><b>decide</b> — Run the declared bounded machine on specified labelled inputs. Samples alone do not prove uniform correctness.</li><li><b>perp_inf</b> — Express eventual agreement on a sequence of pairs. A finite tail test is not the infinite quantifier.</li><li><b>prove</b> — Request a positive verdict in the evaluator. Separate certification is needed for a Lean claim.</li><li><b>refute</b> — Request a negative verdict; an interpreter error or timeout does not qualify.</li></ol></details><details><summary>Full argument · mathematical source</summary><pre># The generating-shift threshold with a dimension-independent error gap
+
+**Theorem (computer-assisted, exact).** Let $n=4b$, $b\ge2$, with four unobserved sites $0,b,2b,3b$ on a labelled binary ring. Let $G\le\mathbb Z_n$. The decoder gets the orbit of the input under shifts in $G$ and global complement, and separately the exterior (all other sites, in place) modulo one common complement. It must recover the **original labelled word**, including its global orientation. Three noncommunicating senders at $ib$, $i=0,1,2$, each read just the classical triple at offsets $-1,0,1$ (shared classical reads allowed), and apply any local trace-preserving quantum channel to their part of an input-independent joint state, sending one qubit each. No receiver entanglement, postselection or other links. The shared state has arbitrary finite local dimensions. The decoder can use a different joint measurement for every record.
+
+**Zero error is possible if and only if $G$ is proper.** In particular a larger entangled state, discarded local systems and arbitrary rotations of the output bases cannot repair the full-group failure. This is about a specific recovery resource, not a universal obstruction to spatial gauging. Moreover there is an absolute $\epsilon_*&gt;0$, independent of both ring length and shared dimension, below which worst-case error is impossible for the full group. For each size one can choose a fixed test set of at most 80 physical words on which even the uniform average error is at least $\epsilon_*$. This is not a bound on the average for uniform inputs on the entire ring.
+
+**Sharp communication consequence.** Even if the three senders may divide a fixed total budget of qubits unequally, the full group requires and suffices with **four**. With at most three, skipping a sender leaves at least two hidden sites unheard. Their singleton words on zero exterior have the same record by row rotation, and discarding the skipped sender cannot signal its bit. Otherwise the split must be 1+1+1, excluded below. For the upper bound send the three central bits and one right neighbor as a classical four-bit message. That neighbor orients the entire exterior, and total parity, supplied by the orbit because the length is even, determines the fourth hidden bit. For a proper subgroup containing the row shifts the exact optimum is **three** by the eight-word test and the construction. This does not assert three is minimal for smaller records of uncertainty such as the trivial subgroup.
+
+For sufficiency use the one-GHZ protocol of Appendix §§1–2. The converse below does **not** assume that the senders use a common GHZ subsystem across contexts. Its main step is to extract compatible rays on only the comparisons needed for contradiction.
+
+## 1. Six saturated records
+
+Assume the group is full. A mixed resource can be replaced by any positive-weight pure component by positivity of failure probabilities. We will prove a stronger obstruction. Give each local patch at each site a unital *-representation of the qubit matrix algebra on one Hilbert space with unit vector $\psi$. Representations of different sites commute; those at a single site need not. Product expectations specify the received three-qubit density matrix for each triple. Every finite strategy has this form: purify, add local initialized ancillas, and extend the local Stinespring isometry for each setting to its own unitary with the same designated output qubit and sufficient padding. Pull back the qubit algebra by that unitary, not by the original channel adjoint. Restrict to the cyclic space generated by all copies and the vector. A fixed triple generates a representation of the full matrix algebra $M_8$, hence acts on the three qubits tensored with a multiplicity space (identify the diagonal corners using matrix units). In this decomposition a pure received state factors from the remaining vector. No common tensor decomposition over settings is assumed.
+
+Suppose all required equal-record pairs have orthogonal output supports. This is necessary for perfect discrimination: each effect must be identity on its own support and zero on all others. It is sufficient by measurement of orthogonal subspaces. We only use the pairs specified below. For a patch $(L,h,R)$ let the local context $t$ be $(L,R)$ at the ends and $(R,L)$ in the middle. The local input bit is $z_i=h\oplus R$. At fixed slope $l=L\oplus R$ choose $e=0,1$. Fill the gap after hidden site $ib$ with $r_i=e\oplus l(i\bmod2)$ and set the hidden bit to $r_i\oplus z_i$, including $i=3$. Now all three contexts agree, $t=(e\oplus l,e)$. For each slope use three families of four-bit $z$: singleton, triple and adjacent pair on the four-cycle. Each family with both $e$ gives eight distinct words in one record: a row shift rotates $z$ and changes $e$ by $l$; complement toggles $e$. The first three bits range respectively over
+
+$$A=\{000,100,010,001\},\quad B=\{111,011,101,110\},\quad C=\{110,011,001,100\}.$$
+
+Orthogonal nonzero supports in dimension eight force eight pure outputs forming a basis in each test. In particular $A\cup B$ gives purity of every matched-context output.
+
+### Local replacement before promotion
+
+The center 000 and its single flip at site $i$ are pure and have the same reduced state on the two other qubits by commutation and unitality. Thus the single-flip ray is obtained by a qubit unitary $U$ at $i$, by uniqueness of purification. Write $L_0,L_1$ for these two local embeddings. We need this replacement even when remote settings change.
+
+If the centered local marginal has rank two, for each matrix $D$ a matrix $B$ on the two remote center qubits satisfies $L_0(D)\psi=B\psi$. Indeed in the center Schmidt decomposition one can solve for the images of the two independent remote Schmidt vectors, since both coefficients are positive. The same mirror works for $L_1(UDU^*)$ by the single-flip ray identity. Although the two multiplicity spaces need not be identified, both vector equalities hold on the original space with the same remote operator. Hence the expectations of these two local matrices agree against any remote word. If rank one, the local ray projection fixes the vector; sandwiching by it gives factorization against every remote operator, and the two scalar expectations agree. In both cases the expectation replacements can be applied one at a time, proving the whole cube is obtained by fixed site unitaries.
+
+For fixed $t$ the cube is an orbit of three single-site qubit unitaries. Each has zero center expectation by A, hence antipodal eigenvalues and scalar square. The absolute overlap depends only on XOR. A supplies all weight-one and weight-two differences; C supplies 111. Thus each fixed-context cube itself is an orthonormal basis.
+
+The two outputs at $e=0$ labelled $A\cap C=\{100,001\}$ are perpendicular to the $e=1$ outputs in $A\cup C$. Consequently their span equals the opposite span on $\{111,101\}$. Their uniform mixtures coincide. At a given site the marginal depends only on its bit and context; its two-bit-value average is $I/2$ by the cube basis. The left pair is balanced at the ends and fixed at the middle; the right pair is balanced at the middle and fixed at the ends. Thus the fixed entries are maximally mixed too. Reverse the contexts to cover every site and bit.
+
+A pure three-qubit center with these marginals is locally GHZ: the first two qubits have state one half of a rank-two projector. Its range contains a product vector (the homogeneous determinant quadratic on a complex projective line has a zero). Rotate it to 00. Marginals force the other orthogonal vector to be 11 up to phase; use the Schmidt basis on the third qubit.
+
+### Mirror promotion
+
+Now every local matrix generator at every matched setting has a remote mirror on the vector. These settings exhaust all local inputs: choose the slope from $L\oplus R$, then $e$ from the context, and then the bit. If two same-site polynomials agree on the vector, they agree as operators on the cyclic space. In fact any same-site word applied to the vector can be replaced by a remote word: replace the rightmost letter on the vector and move its mirror left across all remaining local letters; iterate. The mirrors appear in reverse order and need not commute with each other. The difference of the two polynomials commutes with the resulting remote product. In any mixed word move all other-site letters left first. The difference thus annihilates a dense set and is bounded. This proves promotion.
+
+In particular $L_1(UDU^*)=L_0(D)$ by the rank-two argument. Choose local output frames at each matched center giving GHZ. Write $U_{it,z}$ for the corresponding output unitary including this frame adjustment. Any triple now uses the qubit representations for its three contexts followed by these output rotations. The representations can differ with context; all that is common is the cyclic space and vector.
+
+## 2. A common choice of rays without a common tensor factor
+
+Retain comparisons only if on each word the middle context equals at least one endpoint context. All matched tests remain. The following argument respects the **support**, not necessarily the probability, of each actual output.
+
+Pull back qubit Pauli $Z,X$ via the centered qubit representations, writing $Z_{it},X_{it}$ on the local support. For fixed $t$, the three Z copies act identically on $\psi$ and $\prod_i X_{it}$ fixes it. All the Z&#x27;s at one site commute: in $Z_{it}Z_{iu}\psi$ replace the right factor by its copy at a second site, commute, replace the other by its copy at the third site. The reverse order gives the same vector. Use mirror promotion. Choose one simultaneous bit label $\lambda=(\lambda_t)_t$ of positive probability; all sites have that same label in the joint measurement by the copy identities.
+
+Consider the extracted reduced qubits **before** the U&#x27;s, with contexts $t,t,u$ in some order, minority at endpoint $i$, others $j,k$. Only diagonal and complementary-string entries can occur. Indeed if an entry differs at a site $a$ but agrees at $c$, conjugation by the stabilizer $Z_{a,t_a}Z_{c,t_a}$ negates its matrix unit: the diagonal projection at $c$ commutes with every local Z. The two majority bits agree. Select the block of the string $s=(\lambda_{t_a})_a$ and its complement. It has positive weight; the two diagonal entries agree because the majority and minority binary variables are individually unbiased. A rank-two block permits every ray there. A rank-one block forces
+
+$$ (|s\rangle+e^{i\phi}|\bar s\rangle)/\sqrt2. $$
+
+**Phase consistency.** Let $P,Q$ on site $i$ project respectively onto the prescribed $t,u$ pair of label bits and its simultaneous opposite. By copying, acting on $\psi$ they select precisely these two strings. In a rank-one block the two junk vectors coincide up to the displayed phase and have the same norm. Thus
+
+$$ X_{jt}X_{kt}X_{iu}P\psi=e^{-i\phi}Q\psi,\qquad X_{iu}P=e^{-i\phi}QX_{it}. $$
+
+The latter follows by multiplying by the two majority X&#x27;s, using matched stabilization and mirror promotion. Taking initial projections gives $P=X_{it}QX_{it}$. Therefore $X_{iu}P=e^{-i\phi}X_{it}P$. All such constraints at this endpoint hold on the **same nonzero** local label space. Taking a fixed unit vector there, its images under the four X&#x27;s have exactly those phase ratios. Thus every oriented cycle telescopes, including reverse edges. Choose phases $\beta_{iu}-\beta_{it}=\phi$ modulo $2\pi$ on these edges (choose an origin per component). Do this independently for both ends. The middle is never a minority, so set $\beta_{1t}=-\beta_{0t}-\beta_{2t}$.
+
+Now use just one GHZ and the local unitaries
+
+$$ U_{it,z_i} X^{\lambda_t}\operatorname{diag}(1,e^{i\beta_{it}}). $$
+
+For matched contexts the extracted ray is unchanged; for one minority the phase is precisely the edge difference, or is unconstrained within a full block. Thus every retained word has a ray in its actual support. Orthogonality on retained comparisons survives. This is a selection lemma, not a claim of equality of the original channels.
+
+## 3. From arbitrary unitaries to monomial tables
+
+Use the selected one-GHZ protocol. At each slope let $n_i^e(z)=m_i^e+(-1)^z d_i^e$ be the Bloch vector of the image of $|0\rangle$ at the indicated setting. In each context at most one $m_i$ is nonzero. Indeed the relative qubit unitary for changing the local bit is traceless by the center test and can be written up to phase as $a_i\cdot\sigma$ for a real unit vector. Then $\|m_i\|=|a_{iz}|$ by conjugation of Z. Orthogonality of two single flips gives $a_{iz}a_{jz}=0$ by the GHZ two-site marginal.
+
+The two-site Pauli tensor is $n_i\otimes n_j$ and sums to zero in every saturated basis. In A the sign means are $1/2$, in B $-1/2$, all pair means zero. In C the signs have zero mean and the endpoint product is always $-1$. Hence
+
+$$\sum_e (m_i^e\otimes d_j^e+d_i^e\otimes m_j^e)=0,\qquad \sum_e d_0^e\otimes d_2^e=0.$$
+
+An exceptional site in one context must be exceptional in the other: otherwise pair it with a third site nonexceptional in both. One nonzero mixed tensor cannot cancel. With primes for the other context, unit length of the nonexceptional $d_j$ forces $m&#x27;_i=\epsilon m_i$ and $d&#x27;_j=-\epsilon d_j$ for both other sites, with one sign. A middle exception contradicts the endpoint equation. For an endpoint exception the equation gives $d&#x27;_i=\epsilon d_i$, even for zero $d_i$. Thus the four axes per site per slope are coplanar through zero; with no exception they are merely two antipodal pairs.
+
+In each comparison the two exterior bits per sender agree up to common flip, so the slope cannot change. Rotate a common output frame per site and slope to put its axes in the xz plane. Up to scalar phase write each unitary $R_y(\theta)\operatorname{diag}(e^{ip},e^{-ip})$. Assign 0 or $\pi$ to each angle preserving equality and antipodality of axes, independently by unoriented line. Relative SU(2) upper entries $\alpha,\beta$ are real cosine and signed sine of a half-difference times fixed phase factors. Each zero stays zero; each entry changes by a real multiplier. The GHZ overlap is
+
+$$\operatorname{Re}\prod_i\alpha_i+i\operatorname{Im}\prod_i\beta_i.$$
+
+Its real and imaginary parts scale separately. All required zeros remain zeros and every table is now monomial. This implication is one-way and transports no quantitative error floor.
+
+## 4. Restricted finite contradiction
+
+### Why the finite comparison list lifts
+
+For the row shifts, take all eight-site words with a hidden bit followed by one exterior bit per row. Replicate that exterior bit $b-1$ times. The three patches, equality of exterior classes and all comparisons by multiples of the row length are unchanged. This includes every saturated test. For the extra comparisons use $k=\sigma+2b\delta$, $\sigma=\pm1$, $\delta\in\{0,1\}$. Choose a nonempty even mask $m$ on the hidden sites and either bit $f$; solve $x_{j+k}=x_j\oplus f\oplus m_j$ from either initial bit. There is one cycle because $k^2=1\pmod{4b}$; even parity closes it. Pair $x$ with its shift, allowing independent global flips. They have the same record and are distinct even modulo complement (the mask is neither empty nor global).
+
+For the patch site $rb+j$, $j=-1,0,1$, the step from site 0 is
+
+$$ [k(rb+j)]_{4b}=[(\sigma r+2\delta rb+2\delta j)b+\sigma j]_{4b}.$$
+
+Reduce the coefficient of $b$ modulo four. It is fixed on each parity class of $b$. For $b\ge2$ the only further wrap is coefficient zero and offset $-1$. Consequently the step parity and **strict** ordering relative to each marked visit (a multiple of $b$) are fixed by the parity class. The sampled bit is the initial bit XOR the step parity times $f$ XOR the preceding marks. Its partner follows from the recurrence. Thus every projected pair at representative 2 or 3 is realized for every larger size of the same parity, not merely a pair of shifts generating the same subgroup. The endpoint restriction depends solely on the patches.
+
+### Finite test
+
+A monomial table maps branch zero to bit $F_i(u_i)$ and branch one to the opposite bit with relative phase $\pi p_i(u_i)$. Fixed output flips set $F_i(000)=0$, leaving $128^3$ triples of Boolean tables. In each saturated test every two-string plane must occur exactly twice by dimension. Filtering the six tests in enumeration order leaves 57,344; 1,568; 1,568; 1,568; 896; 512. If $F(x)\oplus F(y)=t(111)$, orthogonality requires $\sum_i p_i(x_i)-(-1)^t\sum_i p_i(y_i)$ odd, where $x_i,y_i$ here denote patches. No phase is quantized.
+
+Discard comparisons failing the middle-context rule of §2. All six saturated tests survive. For each of the 512 normalized candidate support tables remaining after occupancy, each same-plane pair gives a linear form in 24 real phases, in units of $\pi$, required to be odd. Reversing the branch order changes subtraction to addition. In each parity family, integer combinations cancel every coordinate with odd total weight. Thus zero would be odd.
+
+|representative|retained unordered projected pairs|distinct row lists|tables with witness length 3|length 5|
+|---|---:|---:|---:|---:|
+|2|252|64|384|128|
+|3|220|64|384|128|
+
+### A smaller test and the uniform gap
+
+The six tests above use at most 48 physical words and 144 distinct unordered projected pairs. In the sorted lists described above, keep their pairs and only the following extra **zero-based** indices. Each projected endpoint is an ordered triple of patch integers $4L+2h+R$; order the endpoints lexicographically, deduplicate pairs and sort lexicographically after restriction.
+
+* Even: 8, 9, 21, 23, 24, 27, 37, 57, 58, 68, 69, 82.
+* Odd: 8, 9, 21, 22, 24, 25, 33, 46, 51, 53, 55, 65, 80, 101, 172, 173.
+
+The standalone checker embeds the witness list, re-enumerates the tables and verifies every signed dependency directly at the local patch coordinates, including reversed branches. The reduced test still gives 384 length-three and 128 length-five witnesses per parity. No minimality of this test is asserted. The all-size step is the transport proof, not the finite checks up to 69. Choose one physical pair for each extra edge by that proof. Including the six original tests costs at most 72 words for even $b$ or 80 for odd $b$, counting before possible duplicate removal.
+
+Consider all commuting output tables in the model of §1, separately for the two fixed finite lists of comparisons. This table space is compact. For example, take the maximal tensor product over three sites of the unital free product of eight copies of $M_2$ per site. Its state space is weak-star compact. Evaluation on the finitely many products of matrix units is continuous and gives exactly these tables by the cyclic representation of a state. Equivalently, diagonalize a sequence on all words in matrix units; the resulting positive functional gives a cyclic space by quotienting null vectors and completing, with bounded matrix units since their initial projections are contractions. This argument does not claim that commuting strategies are tensor approximable.
+
+Define
+$$\delta=\min_{p\in\{2,3\}}\min_{\text{commuting tables }\rho}\max_{(x,y)\in E_p}\left(1-\tfrac12\|\rho_x-\rho_y\|_1\right),$$
+where $E_p$ is the reduced list of projected comparisons. The maximum is continuous on this compact set. Zero would require orthogonal supports on all edges, which the preceding contradiction excludes. Thus $0&lt;\delta\le1$. This argument controls the infimum even over increasing dimensions, which finite-dimensional nonattainment alone would not do.
+
+For every strategy some edge has endpoint errors summing to at least $\delta$: for its common record use the decoder effect for the first word and its complement to make a binary test, and use the variational characterization of trace distance. Thus the error sum over the **distinct** physical test words is at least $\delta$. In allocations omitting one sender, the first singleton family already contains two unheard singletons, giving a sum at least one. The same fixed test set works for every branch of an input-independent public lottery, even if it selects the allocation and decoder, so average the sums before maximizing. This proves the claim with $\epsilon_*=\delta/80$. The value is positive but not evaluated. The monomial angle bound cannot be carried through selection by fiat.
+
+**Effectivity, not an executed numerical estimate.** There is a terminating way in principle to obtain a rational lower bound. Use moments of all words in the finitely many matrix units through degree $2d$, impose normalization, adjoints, unit, multiplication and cross-site commutation in all contexts within the cutoff, bound real and imaginary parts by one, and impose positive semidefiniteness of the word Gram matrix through $d$. Require the output matrices to be density matrices and on each edge require a binary effect between zero and identity with expectation difference at least $1-1/d$. Test real polynomial feasibility for successive integers $d\ge3$ by real closed field decision. Every actual table with maximum deficit at most $1/d$ is feasible. If all levels were feasible a diagonal subsequence, including effects, would supply the positive functional above and orthogonal outputs, impossible. Thus some level fails; it gives $1/(80d)$ as a valid lower bound. This is not a runtime estimate or a claim that that level was computed.
+
+## 5. What a central encoder buys on exactly these words
+
+On the same promise, and even on the whole ring, a centralized classical encoder needs exactly three bits. At that width one AND is necessary and sufficient with free affine operations. The lower bound already holds on the promise: the eight singleton and complementary singleton words in the zero-slope test require three bits. The union of within-test differences includes the entire four-dimensional binary space of even hidden patterns with a constant exterior. Indeed the singleton comparisons realize all weight-two hidden masks and, by complementing either endpoint, both exterior values for each such mask. Comparing a singleton with its complement adds the all-one vector. The adjacent family realizes the all-hidden mask by opposite pairs, and also its complement. Thus every nonzero direction occurs. A three-output affine map kills a nonzero direction in that space, so fails. This is a rank obstruction across fibres, not the size of one fibre. The unrestricted encoder need not know the receiver record.
+
+For the upper bound write p for hidden parity and R(i)=xᵢ+xᵢ₊₂ᵦ with cyclic indices. Use any 0&lt;ℓ&lt;b and send
+
+    x₁,  a+h,  c+a f,       f=p+R(ℓ)+R(b−ℓ).
+
+If two words with the same receiver record agree on the anchor, their exteriors agree. Equal a+h and total parity leave differences only 1100 (A), 1111 (F), 0011, or zero. The selector agrees on both words. The third output distinguishes 0011 automatically; for A it needs f=1 and for F it needs f=0. Put tag=1 on A and 0 on F.
+
+Write yᵢ=xᵢ₊ₖ+ε; g=gcd(k,b), t=b/g, s=k/g. On the hidden column z, iteration t times gives
+
+    zᵣ₊ₛ + zᵣ = δᵣ + tε,   δ=x+y on H.
+
+On any column outside its orbit the same equation has δ=0. Summing at rows 0 and 2 shows that A requires s odd and p=1; F with s odd gives p=0. For F with s=2 mod 4, both opposite pairs have equal XOR, so p=0. For F with s=0 mod 4 the hidden equation forces tε=1; any exterior column outside its orbit would force tε=0, hence g=1.
+
+If g divides ℓ choose 0&lt;j&lt;t with jk=ℓ+ub. The derivative R(i+k)+R(i) equals tag for a hidden starting site and zero otherwise. There is precisely one hidden start on the two paths of j steps from −jk to 0 to jk. Their telescoped sum R(jk)+R(−jk) equals tag. Column parity is invariant under translation by k because each column difference is even. Thus both visited columns have parity p. Since R(i+b)+R(i) is column parity, the representatives ℓ+ub and (b−ℓ)+(−u−1)b contribute exactly one extra p. The telescoped value is f.
+
+If g does not divide ℓ, both exterior columns are outside that orbit. When s is odd, iterating their row relation twice gives R=0. When s=2 mod 4 each gives R=tε. The case s=0 mod 4 was excluded. So f=p=tag here as well.
+
+# Appendix: explicit achievability and sharp failure count
+
+Write $a,h,c,d$ for the four hidden bits, $V$ for the exterior and $(S_k x)_i=x_{i+k}$. Bit arithmetic is XOR except in integer phases.
+
+## 1. An explicit protocol
+
+Initialize $(|000\rangle+|111\rangle)/\sqrt2$. Let $r=x_1,s=x_{b+1},w=x_{2b+1}$ and $S=\operatorname{diag}(1,i)$. In sender order apply the following, with rightmost operation first:
+
+$$S^r X^a,\qquad S^s X^h,\qquad X^{c+w} Z^c.$$
+
+The right-reading edges are disjoint even at $b=2$. There is one on-site stage followed by a nearest-neighbor stage. The state up to global phase is
+
+$$\frac{|u\rangle+i^p|\bar u\rangle}{\sqrt2},\quad u=(a,h,c+w),\quad p=(-1)^a r+(-1)^h s+2c\pmod4.$$
+
+Two distinct supports are disjoint. On one support put the string ending in 0 first, reversing $p$ if necessary. The low phase bit $r+s$ is known from the exterior class. This gives a physical decoder: measure the support plane, then its two orthogonal relative-phase rays with that low bit. Match the outcome to the orbit list filtered by the exterior. In particular the classical outcome triple, with $z=c+w$, is
+
+$$a+z,\qquad h+z,\qquad c+rs+ar+hs+z(r+s).$$
+
+These are global **decoding outcomes**, not three locally computed classical bits. Within a fibre the resulting labels coincide exactly when the states are the same ray; distinct labels give orthogonal rays.
+
+## 2. The only possible failure and its exact count
+
+Compare $x,x&#x27;$ with the same record and support plane. Write $f$ for their common exterior change and $t$ for whether the support order reverses. Then the sampled hidden differences are $(t,t,t+f)$. Total parity is invariant, so the last difference is $t+f$. In common order the relative phase changes by a sign with exponent
+
+$$D=t+f(a+h+r+s).$$
+
+Indeed when $f=0$ only the third phase contributes. When $f=1$, the exponent of $i$ changes by $(-1)^a(1-2r)+(-1)^h(1-2s)+2(1+t)$ modulo four. Dividing by two modulo two gives the displayed bit. $D=1$ means orthogonal. If $f=0$ and $D=0$, the words are identical.
+
+Thus a collision requires $f=1$. Write $y=\bar x&#x27;=S_kx+e\mathbf1$ and $m=x+y$. The only possibilities are
+
+| $t$ | support of $m$ | collision requires $a+h+r+s$ |
+|---|---|---|
+| 0 | $A=\{0,b\}$ | 0 |
+| 1 | $B=\{2b,3b\}$ | 1 |
+
+**Non-generators.** Put $g=\gcd(k,4b)&gt;1$. The sum of $m$ on each cycle equals the cycle length times $e$ modulo two. An unmarked cycle forces even occupancy on all cycles. If there is none, $g=2$ and the length $2b$ is even, again forcing even occupancy. Both marks are therefore in one cycle and $g\mid b$. In particular column one is outside the marked orbit. Put $L=b/g$. Iterating $x_{i+k}+x_i=m_i+e$ for $L$ steps moves by an odd number $k/g$ of rows. If this is $+1$ modulo four start at site 0; if $-1$ start at $b$. Only the initial site is hidden among the $L$ starting points, because $\gcd(k/g,L)=1$. Start the parallel path one site to its right. Hence
+
+$$a+h=Le+[m=A],\qquad r+s=Le.$$
+
+Their XOR is the opposite of the required collision bit. Every element of a proper subgroup is a non-generator.
+
+**Generators.** For a fixed unit $k$, each choice of $m=A,B$, $e$, and initial bit yields exactly one solution since the recurrence traverses the whole ring and closes by parity. With $q_i=x_i+x_{i+b}$,
+
+$$q_{i+k}+q_i=m_i+m_{i+b}= [i\in\{b,3b\}].$$
+
+The two mark types give the same derivative. Solutions for $q$ therefore differ only by a constant: $q_0+q_1$ depends just on $k$. Exactly one type has $t=q_0+q_1$, giving four ordered pairs per generator. If a second shift represented the same ordered pair, their difference would preserve $x$ up to a flip and $y$ up to the same flip, so it would preserve $m$. Adjacent marks a quarter-cycle apart have no nonzero translation period. Reversal is fixed-point-free and replaces $k$ by $-k$. The exact number of unordered pairs is **$2\varphi(4b)$**. Each collision class has size two by the equal-exterior argument. On uniform inputs the optimal average error for this encoder is $2\varphi(4b)/2^{4b}$; the optimal worst-case error is $1/2$ by fair tie-breaking. A sparse failure set is not a worst-case guarantee.
+
+Example: site 0 is the low bit. At $b=2$, integers 3 and 249 differ by shift 7 and complement. Both produce $(|100\rangle-i|011\rangle)/\sqrt2$ up to global phase. They separate when shifts must be even.
+</pre></details><details><summary>Claim-to-model crosswalk</summary><pre># What the decoder cannot infer
+
+**Private concordance · request 28724 · 20 December 2026 UTC**
+
+Read [the combined proof](POST.md), [the ledger](Ledger.md), [the 32 signatures](Words.md), [the author register](Register.md) and [the complexity crosswalk](Complexity.md). The prior synthesis in `Concordance.zip` is a separately dated baseline. `Map.md` is the interrupted 27997 edition; its counts are historical, its Theorem.md is superseded by POST.md here. The current proof contains the parity transfer asked for by the earlier reviewer. No priority, publication or full Ising gauging claim.
+
+## One question, different legal operations
+
+Take a labelled 4b-bit ring, b≥2. Omit column 0. **X** is all inputs or the stated fixed test promise. **S** at the receiver is J: the rotation-and-complement orbit and the labelled exterior modulo one common flip. The sender does not get J. **T** is the original word. **A** specifies the read edges, preparation, communication, permitted actions and future use. **C** is the resource actually charged. Changing any field changes the theorem.
+
+|A, with full rotations unless stated|C and exact result|Decisive check|
+|---|---|---|
+|Central classical, affine|4 output bits|All 15 nonzero differences in one 4-space already occur on the promise. Three linear outputs kill one.|
+|Central classical, affine operations and AND|3 bits with exactly 1 AND|`Central2/3`: x₁, a XOR h, c XOR (a AND f); f is hidden parity XOR the reflected columns’ opposite-pair differences. Proof §5.|
+|Three radius-one senders, independent local channels on arbitrary shared entanglement, no decoder link|4 transmitted qubits; even vanishing worst-case error is impossible with 3|`Promise2/3`, `Four8/12`, `Signed`; §§1–4 supply the universal converse. Four classical bits suffice.|
+|Same three senders, any proper rotation subgroup|3 qubits suffice; necessary when row rotations are included|The supplied orbit is finer. One shared GHZ, one right neighbour per sender; appendix. No claim of optimality for every smaller subgroup.|
+
+**Same cases throughout the new test.** The six saturated records give 48 words. Projected comparisons collapse to 144 distinct edges. Use 12 extra edges for even b, 16 for odd b. `thin.json` records exactly which ones, not a minimality claim. `witness.py` lifts them by actual shifts. `samecases.py` and `widths.json` check every difference, the exterior class and the central message at 26 spacings, including 257. For b=2 and b=3 the two engines ran on identical ordered cases. With the three GHZ decoding bits they found respectively 18 vs 189 and 14 vs 4088 (site zero is the low bit). With the four raw bits they return minimum four in that menu. With the central outputs they return minimum three in that menu. The supplied bits of a GHZ measurement are not independently available at the senders. Failure of one encoder is only a control.
+
+**New beyond the interrupted result.** The earlier finite-resource proof cannot take a minimum over an unbounded union of dimensions. Here the larger space of commuting qubit representations is compact at the level of the finite output tables. A pure matched output supplies remote mirrors. Replacing local words in reverse order promotes vector identities to operator identities on the cyclic space. This makes the selection argument work in the larger model. Compactness now gives a strictly positive minimum of the maximum binary trace-distance deficit. The same at-most-80 words work against every branch, even for randomized allocations. The lower bound δ/80 is not a numerical estimate. The analytic proof also gives a terminating moment feasibility procedure; it has not been run. The separate monomial bound 0.02447174 must not be assigned to general channels. On all uniformly distributed words the specific GHZ protocol has only 2φ(4b) unordered collisions, consistent with a positive worst-case gap.
+
+## The governing logic
+
+The candidate is `v3-sovereign`, inner dictionary receipt `6af882008bd06da608ddc9edfab709ff63df057b443816201c45699cb0991a53`. `ground.py` checked the ordered executable tokens, Rust and Lean token maps, the saved substrate dictionary and all 29 author cells. The pins matched the earlier register. The author&#x27;s D7 query grammar is **input | other(q,q) | change(q,q)**; recovery is an external judgment. The 32 entries below are *not* 32 primitive axioms. The author&#x27;s language README leaves syntax open; the runtime README calls this Rust compiler an unverified candidate. D6 and F22 do not make an invocation follow from a static comparison. A port is an original atom; a line needs distinct ends. A generated comparison profile is not an original atom. The four ordered response profiles 00, 01, 10, 11 are not the four force outcomes. Signed operator phases are not Boolean tags.
+
+F12–14 require X,S,T,A,C and a declared notion of equality: construction, extension on X, legal continuation, trace or required ports, cost, or substitution in every authorized context. F15–17: `covers(R,q)` means ker R ⊆ ker q. The decoder is defined only on attained readings. For force, take the image of one R-fibre under q: empty = infeasible, {0} = forced false, {1} = forced true, {0,1} = free. Unknown computation is not a fifth truth value. For multiple answers retain the joint image; marginals alone lose correlation. For quantum exact recovery replace distinct labels by orthogonal supports on the same J-fibre. For F18–22, close the view under the declared actions and visible refusals; test backward separation independently. A current answer, a reusable state, an invertible update and a historical occurrence are four different demands.
+
+The live `canon` route was `Obelisk.recovery_iff_constant_on_fibres`, `core/Obelisk/Recovery.lean:7` in v7. `closed` returned 0 of 80 for that identifier and separately for GHZ. The GHZ game, SharedParity and ThreeCellBoundaries hits are not this distributed compression theorem. The actual loop used here is: strip assumptions → find equal-record conflicting targets → force a common witness across legal settings → rule out every rival at the budget → attain one larger budget. Core was replayed with its digest. Local supplied the remaining collision or minimal probe set. Decoders were applied back to the original labels.
+
+## The 32 words, in executable order
+
+1. **`model`** — Bind a namespace for the declared ports, cases and laws.
+2. **`port`** — Introduce an original boundary atom; a direction port needs a nonzero pair.
+3. **`line`** — Form an active two-ended state; coinciding ends are rejected.
+4. **`case`** — Fix the ordered domain on which readings are evaluated.
+5. **`word`** — Multiply signed Pauli strings, retaining the phase modulo four.
+6. **`bit`** — Supply a constant Boolean value.
+7. **`read`** — Obtain a value at each case or refer to a local input slot.
+8. **`compare`** — Evaluate the declared atom relation or its bilinear extension on profiles.
+9. **`other`** — Compute XOR, the disagreement bit.
+10. **`change`** — Compute AND, a paid nonlinear crossing.
+11. **`branch`** — Select yes or no by a bit; lower to XOR and AND. This does not authorize an action.
+12. **`turn`** — Transform x into x XOR B(a,x)a on binary profiles.
+13. **`braid`** — Pass adjacent factors (a,x) to (turn(a,x),a) in a specified order.
+14. **`produce`** — Return x XOR y on an active comparison and zero otherwise.
+15. **`witness`** — Test shared-port attachment through the nested commutator invariant.
+16. **`compose`** — Eliminate a shared middle port when the remaining ends form a legal line.
+17. **`compile`** — Refine a finite view until the supplied total updates respect its partition.
+18. **`enact`** — Apply ordered signed-word operations such as multiplication, dual or inverse.
+19. **`covers`** — Require that equal records always give equal demanded answers.
+20. **`force`** — Return the set of possible Boolean answers on one specified fibre.
+21. **`switch`** — Allow zero unconditionally and one exactly when the supplied formula has a satisfying assignment.
+22. **`perp`** — Find distinct cases invisible to all supplied readings; the test asks whether such twins are absent.
+23. **`cancel`** — Check an even nonempty subset whose supplied reading XORs all vanish.
+24. **`derive`** — Construct a finite Boolean decoder from determining readings or return a collision.
+25. **`reuse`** — Check that the record determines visible refusals and successor records for each action.
+26. **`reversible`** — Require view coverage and preservation and reflection of record equality by updates.
+27. **`build`** — Test a shared Boolean output bank against an AND budget with free affine operations.
+28. **`encode`** — Test a width- and cost-bounded bank determining the target, with free decoding.
+29. **`decide`** — Run the declared bounded machine on specified labelled inputs. Samples alone do not prove uniform correctness.
+30. **`perp_inf`** — Express eventual agreement on a sequence of pairs. A finite tail test is not the infinite quantifier.
+31. **`prove`** — Request a positive verdict in the evaluator. Separate certification is needed for a Lean claim.
+32. **`refute`** — Request a negative verdict; an interpreter error or timeout does not qualify.
+
+Only `branch`, `change`, `compose` have unit intrinsic annotations. Count actual shared ANDs after affine closure for `build`; for `encode` pay for a width-limited bank, not the final decoder. Neither is communication, uniform time or physical propagation. Here n=4b is input length in bits. Given an orbit representative and a subgroup step, enumerating at most 2n transformations and filtering each in O(n) bit work gives a uniform polynomial classical decoder for the explicit messages. The receiver&#x27;s measurement and resource preparation are not charged by the width theorem. See the 20 conventional definitions in Complexity.md. Finite force or `decide` verdicts do not imply a uniform complexity-class separation.
+
+## Inference-to-program crosswalk
+
+* **01–05**: word order and sign, crossing, permissions, probes, AND sharing, finite machine and tail tests. `Continuation`: same endpoint, different legal suffix responses. Its 4,5,6,7,8 class counts concern different future obligations, not extra transmitted qubits.
+* **Span**: singleton ∩ adjacent fixes the middle bit while freeing the ends; the opposite complement of their union reverses this. Equal spans and the qubit marginal conclusion require §1, not just Boolean membership. `Axes`, `Middle`, `Balance`, `Filter2/3` test the exceptional-site incidence, contradictory signs, parity image of phase balancing and exact comparison filter. Mirror.lean proves remote word reversal and promotion on a local orbit from mirror/commutation hypotheses and the two odd-integer contradictions. Selection.lean proves four algebraic implications with their hypotheses explicit. Neither formalizes the whole Hilbert-space argument.
+* **Signed**: unlike `OddWitness2/3` on the prior larger lists, the reduced checker performs signed addition. The 24 coordinate sums on 512 tables in each parity give 24,576 occurrences. `lift.json` links every occurrence to one of 32 ordered five-term rows (zero padding). Add single-term deletions and sign reversals: 127 distinct rows. Four-bit two’s-complement addition suffices since five terms of magnitude ≤2 cannot sum to a nonzero multiple of 16. A sign error can add 2, invisible to parity. `ParityOnly` fails; `CarryRepair` returns exactly the next bit as the unique one-probe repair on attained residues 0,1,2,14,15. This is not a universal two-bit adder claim. `reproduce_finding.py` verifies the raw signs, occupancy, odd lengths and integer zeros. The phase variables themselves remain arbitrary reals.
+* **Product timeout**: `WitnessedProduct` avoids exhaustive synthesis. Rows 0,1,16,17 cancel every affine input but not the requested tail. The explicit `change` gives the matching upper bound. This does not make the timed-out search a pass.
+
+## What changed in the live language work
+
+* **e270 / Grand150**: an endpoint, executable expression, owner, history and release permission are not interchangeable. `Encounter` separates an authorized and invoked update from an unchanged answer. `Preserve` tests the A1 amendment on all 16 selectors of one symplectic plane: require preservation on every pair for x↦x+f(x)a. Expanding gives f(x)b(y)=f(y)b(x), b=B(a,·). A visible pivot forces f=0 or f=b. This does not force occurrence or action on a radical actor. `Decision` and `Menu` implement A2: success menus must intersect on indistinguishable preparations. Independent per-world solutions can leave no permitted common choice.
+* **bbcb / obl-final-20261220**: `Choice` checks six selector columns against witnesses on the finite bank. `Futures` verifies that the two two-contact orders for task 85 recover the same demanded distinction up to polarity while preserving opposite next contacts. Neither retains both guarantees. `Erasure` tests recovery and non-disclosure in both directions after each specified reading loss. A private policy is not automatically a permissible public transcript. See the paired witness columns, not just a count of shortest paths.
+* **d45e / obelisk-final-20261220**: the release contract is (R,H)→Q and (R,Q)→H. Generate forced identifications from equal (R,Q); put conflict edges on equal R with unequal Q. A loop rules out release. Otherwise coloring that quotient gives precisely the feasible deterministic releases for the named readers. That is not a lower bound for arbitrary quantum outputs. `Clock` independently evaluates the two partner tests of Return.md for 138 recurrent deterministic windows on three states (finite controls, not the general proof). The decay test detects delayed return, the two-cycle detects a non-idempotent closed restriction; each alone fails. For unrestricted finite Markov partners, the nonnegative first-return kernels Fₙ and weights 2⁻ⁿ force Fₙ=0 after the first tick by equality with half the return sum. Then a two-cycle forces idempotence; conversely all positive powers agree. Monitoring must be simultaneous. No inference for a different quantum-monitoring contract is implied.
+* **Other local physics**: `Coherent` tests sign/square data on a two-pair control; a bypass reveals a phase that the ordinary channel loses. `Contrast`, `Sectors`, `Commands`, `Seam` test field/bond labels, sector collapse and updates. Same dimension does not mean the same coherent algebra. These are companion finite translations, not new validations of their continuous bounds. In the spin normalization U=D/√2 and U²=SΠ, Π=(I+η)/2. Even at translation one the odd block is killed, not another nonzero sign. The marked-column record is an explicit classical reduction, not a proof that all its data can be measured jointly or an intrinsic lattice gauging. See Sewing.md and Central.md.
+
+## Coverage, failures and reproduction
+
+Ledger.md gives the actual frozen clock times, changed files, counts and each exception. The session includes inactive and compacted rows, calls and notices. `turns.json` stores hashes and locators; one empty record stayed empty. Visible Codex messages use the reconciled scan, not the earlier exploratory header scan. Projection and rollout presence respectively: both 1,945, projected only 20, rollout only 17, neither 20. The 19 projection-only IDs not in the registered set are retained separately. Thread identity uses the registered path, then registered suffix, then header. See status.json for all 20 conflicts; inspect these before relying on ownership. Status is not a proof of liveness or scientific closure. Three old subagent starts showed no growth, unlike the three user roots above and the new a2c1 child. Later additions are separate, not summed with the baseline. The indexed work of the other roots is in threads.json, linked.json and the dated Threads.md and Prior.md in Concordance.zip. That packet’s 121 source bindings and 7,322 judgments were re-evaluated. Its 69-study and 77-table crosswalks have the original scope.
+
+`TurnsView`, `ProjectionView`, `RolloutView`, `ThreadsView`, `Overlay` are provenance tests only. A frequency-preserving projection is not a translation of a proof. The 42 top-level programs include 12 provenance judgments. Other claims are mapped, tested or proved to the scope stated above. There is **no** assertion that every sentence was translated, every session is available, or every argument is machine-certified. No raw chat bodies are needed to replay the proofs. Do not add corpus, companion and packet totals; their sources overlap.
+
+Historical exceptions: Future certification hit 100 s, standalone Lean 210 s; Odd and Mixed hit Lean memory limits despite a successful wrapper. Paid and Support have older receipts. Cost.obl passed its separate 14-judgment retry. A copied prior validation timed out under load; the independent standalone rerun completed. An initial batch-driver argument error produced no evaluations and is excluded; the corrected run is in delta.json. Signed and the new models were checked and run, not certified by the candidate&#x27;s Lean emitter. See build.log for the eight standalone declarations actually checked. This packet is private, not a public upload.
+
+Run `python3.12 -B reproduce_finding.py` for the standalone finite contradiction; `python3.12 -B verify.py /path/to/obelisk-lang` verifies source bindings and re-evaluates top-level models. `python3.12 -B witness.py` and `python3.12 -B samecases.py` generate the lift and engine comparisons in a working copy with the pinned tools. The raw census scripts require local stores; they are not part of the proof. The analytic gap, the finite checks, the language programs and the Lean lemmas have different verification boundaries.
+</pre></details><details><summary>Standard definitions</summary><pre># The 20 groups: standard definitions vs executable tests
+
+Use a fixed effective encoding of finite binary strings, n = input length, and worst-case bounds. The local catalogue&#x27;s ordered ids, original claims and exact Lean anchors are in `dictionary.json` → payload.result.standard_complexity.entries. These are the definitions used in this report, not unqualified endorsements of the catalogue. A single machine precedes the universal input quantifier. One circuit chosen separately at each length need not be computable from n.
+
+1. **DTM.** A finite control with a finite transition table, heads and tapes. Each configuration has at most one successor. A decider halts on all inputs. Time counts transitions, space counts work cells visited, excluding read-only input. Extra advice or witness tapes must be declared.
+2. **DTIME(t).** Languages decided deterministically in O(t(n)) time.
+3. **NTIME(t).** Every branch runs in O(t(n)); membership iff some branch accepts.
+4. **DSPACE(s), NSPACE(s).** Analogous deterministic or nondeterministic decision using O(s(n)) work space, bounded on every path.
+5. **L, NL.** DSPACE(log n), NSPACE(log n), respectively.
+6. **P.** Union of DTIME(n^k) over constant positive integers k.
+7. **NP.** Union of NTIME(n^k); equivalently existence of a polynomial-length witness checked by a single polynomial-time deterministic verifier.
+8. **coNP.** Complements of NP languages. A refuted test is not a coNP classification.
+9. **PSPACE.** Union of DSPACE(n^k).
+10. **EXP.** Union of DTIME(2^(n^k)).
+11. **PH.** Union over constant alternation levels: polynomially bounded strings, alternating existential and universal blocks starting existential, followed by a P predicate. Dual levels start universal. Level zero is P.
+12. **FP, Karp, Cook.** FP computes a total output by one deterministic polynomial-time procedure. A Karp reduction maps x by FP to f(x) with membership equivalent; a Cook reduction decides with polynomial time and adaptive oracle access. `StandardComplexity.lean:1278` instead defines `InFP` by polynomial output length and closure of all P tests under precomposition. FP implies this. No converse is used here. Check the predicate before importing `KarpReduces`.
+13. **NP-hard, NP-complete.** With polynomial many-one reductions, every NP language reduces to the former; completeness additionally requires NP membership.
+14. **BPP, RP, coRP, ZPP.** Polynomial-time random bits with error ≤1/3 on each input; RP has no false positives and accepts yes with probability ≥1/2; coRP reverses; ZPP is zero error with expected polynomial time, equivalently RP ∩ coRP. Almost-sure eventual success alone gives no polynomial bound.
+15. **#P.** Functions counting accepting paths of a polynomial-time nondeterministic machine. A difference of two such counts is a GapP presentation, not automatically a #P presentation.
+16. **BQP.** Uniform polynomial-size quantum circuits over a fixed effective universal gate set, acceptance ≥2/3 on yes and ≤1/3 on no. Basis tests of one circuit are not a family theorem.
+17. **SIZE, DEPTH, NC, AC⁰, P/poly.** Fix the basis and input arities. SIZE(s) and DEPTH(d) bound gate count and longest dependency chain respectively. NC has polynomial size, bounded fan-in and polylog depth; AC⁰ has polynomial size, constant depth and unbounded AND/OR fan-in with NOT. State uniformity separately (here nonuniform unless specified). P/poly is polynomial-size circuit families or polynomial advice to a P machine.
+18. **Multiplicative complexity.** Minimum number of two-input AND gates in a Boolean DAG with XOR, constants and copying free. Joint outputs share nodes. F11 counts distinct paid nodes in a given program; minimization over implementations is additional. A constant not supplied cannot silently enter a probe model. Intrinsic metadata charges `change`, `branch`, `compose` one each; a folded equal-branch selector costs no AND, and line composition is typed geometry, not a general circuit gate. Metadata is not elapsed time.
+19. **One-way information and formation.** For a total finite table f(x,y), the minimum worst-case fixed-width deterministic one-way message (Alice sees x, Bob knows y) has ceil(log₂ number of distinct rows) bits: different rows require different messages; label the rows. Not linear rank. `J_w` in this project minimizes shared AND count of a width-at-most-w bank determining the target with arbitrary free decoding. This is a local additional objective. At width one for one Boolean target and free affine operations, a nonconstant code must equal the target or its complement. At larger widths the decoder may do nonlinear work. The present side-information version supplies J to the decoder only, **not** to the encoder. It is not a call of ordinary `encode`.
+20. **Myhill–Nerode / reversibility.** Two histories agree when every legal suffix gives the same response, including observable refusal. For a total finite deterministic machine this right congruence gives the minimal reachable deterministic quotient. Reversible updates must also reflect equivalence, hence act by permutations on a finite invariant quotient. Bennett-style compute/copy/uncompute keeps or restores enough information to undo the calculation; it does not make a dissipative quotient invertible for free.
+
+**Executable boundary.** `src/05_shared_cost_and_cancellation.obl` contains actual finite `build`, `encode`, `switch`, `decide` and `perp_inf` calls. The engine uses truth masks of 1–64 cases for mask operations, not for every `covers` table. A switched formula admits bit 0 always and bit 1 iff satisfiable. It does not provide a uniform efficient decision procedure. An eventual claim has form ∃N ∀n≥N; a finite tail test by itself cannot supply that quantifier. A negative encode result must bind width and budget: keep the original source and its hash; the predecessor documented an emitted negative payload dropping parameters. No uniform complexity separation follows. No claim that Lean defines every nondeterministic resource in the catalogue.
+</pre></details><details><summary>Session and replay ledger</summary><pre># Snapshot &amp; replay ledger
+
+Hermes through 28724: 4128 stored rows; 1611 archive links by unique file; 0 unavailable. Chronology: turns.json, answers.json, links.json.
+
+{&#x27;user&#x27;: 101, &#x27;request&#x27;: 60, &#x27;empty&#x27;: 1, &#x27;restored&#x27;: 328, &#x27;chars&#x27;: 15273650, &#x27;words&#x27;: 1682634, &#x27;compact&#x27;: 3085, &#x27;inactive&#x27;: 3597, &#x27;distinct&#x27;: 3465, &#x27;assistant&#x27;: 1655, &#x27;call&#x27;: 1558, &#x27;tool&#x27;: 2372, &#x27;result&#x27;: 2372, &#x27;response&#x27;: 97, &#x27;notice&#x27;: 38, &#x27;summary&#x27;: 3}
+
+Codex: 2026-12-20T21:21:59.486532+00:00 – 2026-12-20T21:23:19.945237+00:00. 1983 registered; 2002 outer-joined identities; 2002 files. 20 header/path/suffix discrepancies. 0 parse or decompression errors. See status.json and files.json; do not infer extra authorship from a shared family id.
+
+36770 visible rollout occurrences; 29658 projected items. These overlap. 19 latest-answer anchors; 125 local file links, hashed when read.
+
+Stored turns: {&#x27;completed&#x27;: 6330, &#x27;failed&#x27;: 51, &#x27;interrupted&#x27;: 127, &#x27;inProgress&#x27;: 8}. Overlay 2026-12-20T21:35:10.492913+00:00: 1989 registered, 12 new/advanced files, 36 visible additional occurrences, 7 latest in progress. Errors: 0.
+
+## Unfinished or moving at either cut
+
+|Local prefix|Source|Latest at baseline|Any unfinished|Grew during scan|New bytes|Latest busy at overlay|
+|---|---|---|---:|---:|---:|---:|
+|01a267b6-5db1|user|completed|1|0|0|0|
+|01a26beb-39ea|subagent|inProgress|1|0|0|1|
+|01a26beb-ffd8|subagent|inProgress|1|0|0|1|
+|01a26bec-17c5|subagent|inProgress|1|0|0|1|
+|01a289a3-e270|user|inProgress|1|0|865989|1|
+|01a29494-d45e|user|inProgress|1|1|1106228|1|
+|01a294a0-bbcb|user|inProgress|1|1|2127778|1|
+|01a2951e-9900|subagent|completed|0|0|141137|0|
+|01a2951e-b450|subagent|inProgress|1|1|77424|0|
+|01a2951e-cfbc|subagent|completed|0|0|304594|0|
+|01a2955b-b7d6|new|—|0|0|619035|0|
+|01a2955b-d64b|new|—|0|0|697585|0|
+|01a2955b-efa1|new|—|0|0|787601|0|
+|01a2955e-a2c1|new|—|0|0|482024|1|
+|01a2955e-bfb5|new|—|0|0|615678|0|
+|01a2955e-dce9|new|—|0|0|755652|0|
+
+## Replay
+
+Frozen nine-root inventory: 5734 paths. Versions in combined.json are matched by raw source digest. Native evaluations test compiler responses, not all premises.
+
+* Frozen inventory including prior receipts: 4870 texts; {&#x27;pass&#x27;: 4860, &#x27;timeout&#x27;: 1, &#x27;error&#x27;: 9}; 76062 satisfied judgments on passes.
+* Fresh subset of that inventory: 1172 texts; {&#x27;pass&#x27;: 1166, &#x27;error&#x27;: 5, &#x27;timeout&#x27;: 1}; 9480 satisfied judgments on passes.
+* New content in five live language roots: 74 texts; {&#x27;pass&#x27;: 74}; 243 satisfied judgments on passes.
+
+### Rejections and time limits (one representative per content hash)
+
+* open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/column-reflection/Product.obl — timeout: 150 s then 275 s; see WitnessedProduct.obl for a separate check.
+* open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/obl-0f42e30c-sign-quotient/basis/m010_RejectGraph.obl — error: type/semantic error at 10:17: cannot implicitly cast Profile to Port[Original]: graph turn requires original boundary Port participants
+* open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/obl-0f42e30c-sign-quotient/basis/m009_Reject.obl — error: type/semantic error at 10:18: cannot implicitly cast Profile to Port[Original]: generated profiles are not boundary ports
+* open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/obl-concordance/Typed25577/late/01a283f2-0d5712e8d8.obl — error: type/semantic error at 5:19: NoIdleState: 1-end collapse line(A, A) cannot form a state; active state requires two distinct ends
+* open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/column-entanglement/shape-control.obl — error: evaluation error: cannot interpret Bit(0) as a case reading vector
+* open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/column-entanglement/oversize-control.obl — error: evaluation error: truth mask requires 1..=64 cases, got 256
+* obelisk-v6-wt/c76-fusion-2cat/obelisk-gauging-reduction/obl-composition/reject.obl — error: one or more prove/refute judgments did not match computed verdict
+* obelisk-v6-wt/gamma-compose-01a2913b/Lines.obl — error: evaluation error: compile(domain, view, transforms) requires total enabled transforms; test partial/refusal transforms via reuse(...)
+* obelisk-v6-wt/gamma-link-01a2913b/exploratory/Trial.obl — error: evaluation error: cannot interpret Bit(1) as a case reading vector
+* obelisk-v6-wt/gamma-growth-01a2913b/growth/Recursive.obl — error: type/semantic error at 6:22: unbound identifier &#x27;stepx&#x27;
+
+## Packet programs
+
+42 sources, 257 matched judgments ({&#x27;prove&#x27;: 178, &#x27;refute&#x27;: 79}); 32 dictionary tokens used. Top-level models overlap the inventories.
+
+|Source|Positive|Negative|Judgment heads|
+|---|---:|---:|---|
+|[01_otherness_and_charges](01_otherness_and_charges.obl)|2|2|covers, force|
+|[02_three_slot_quaternion_sign](02_three_slot_quaternion_sign.obl)|1|1|covers|
+|[03_participation_and_wiring](03_participation_and_wiring.obl)|2|3|compose, covers, witness|
+|[04_operational_memory_and_permissions](04_operational_memory_and_permissions.obl)|8|5|compile, covers, derive, force, perp, reuse, reversible|
+|[05_shared_cost_and_cancellation](05_shared_cost_and_cancellation.obl)|10|6|build, cancel, decide, encode, perp_inf, switch|
+|[Axes](Axes.obl)|6|1|covers, force|
+|[Balance](Balance.obl)|3|1|covers, force|
+|[Central2](Central2.obl)|1|1|covers|
+|[Central3](Central3.obl)|1|1|covers|
+|[Choice](Choice.obl)|6|0|force|
+|[Clock](Clock.obl)|2|2|covers, force|
+|[Coherent](Coherent.obl)|4|6|covers, force|
+|[Commands](Commands.obl)|16|3|covers|
+|[Continuation](Continuation.obl)|12|4|build, compile, covers, force, reuse, reversible|
+|[Contrast](Contrast.obl)|7|3|covers, force|
+|[Decision](Decision.obl)|4|3|covers|
+|[Encounter](Encounter.obl)|6|5|covers, force|
+|[Erasure](Erasure.obl)|14|2|covers|
+|[Filter2](Filter2.obl)|5|0|force|
+|[Filter3](Filter3.obl)|5|0|force|
+|[Four12](Four12.obl)|1|4|covers|
+|[Four8](Four8.obl)|1|4|covers|
+|[Futures](Futures.obl)|8|0|force|
+|[Menu](Menu.obl)|3|1|covers, force|
+|[Middle](Middle.obl)|3|1|build, force|
+|[OddWitness2](OddWitness2.obl)|2|1|covers, force|
+|[OddWitness3](OddWitness3.obl)|2|1|covers, force|
+|[Overlay](Overlay.obl)|1|2|covers|
+|[Preserve](Preserve.obl)|4|1|covers, force|
+|[ProjectionView](ProjectionView.obl)|2|0|force|
+|[Promise2](Promise2.obl)|1|1|covers|
+|[Promise3](Promise3.obl)|1|1|covers|
+|[RolloutView](RolloutView.obl)|2|0|force|
+|[Seam](Seam.obl)|3|1|covers, force|
+|[Sectors](Sectors.obl)|6|1|covers, force|
+|[Signed](Signed.obl)|4|1|covers, force|
+|[Span](Span.obl)|6|0|force|
+|[ThreadsView](ThreadsView.obl)|1|2|covers, force|
+|[ThreeQ12](ThreeQ12.obl)|5|4|covers|
+|[ThreeQ8](ThreeQ8.obl)|3|3|covers|
+|[TurnsView](TurnsView.obl)|2|0|force|
+|[WitnessedProduct](WitnessedProduct.obl)|2|1|cancel, covers|
+</pre></details><details><summary>Reproduction instructions</summary><pre># Obelisk · Column recovery | Private research package
+
+Open **index.html** for the offline overview and the 32-word dictionary. Use **Concordance.md** for the crosswalk and **POST.md** for the full mathematical argument. **Ledger.md** lists model results, exceptions and the exact audit windows. Nothing has been submitted.
+
+## Verify from an extracted copy
+
+In Terminal, change to the extracted folder containing this file. No install is needed for the Python 3.12 standard-library check. Do not use `-O`.
+
+```sh
+python3.12 -B verify.py
+```
+
+This checks every manifest entry, the nested archives, model source bindings, judgment polarities, captured evidence, 26 sets of physical witnesses and a fresh standalone finite proof. It does not consult session databases. The first check needs a writable folder for a disposable subdirectory. For just the portable proof, `python3.12 -B reproduce_finding.py` works without the rest of the archive.
+
+**Live replay on the original Apple Silicon Mac** (the included native executable is the locally built candidate; it is not a signed installer). This runs the 42 .obl files through check and run again. Alternatively use the original trusted executable path or supply your own build of the included source.
+
+```sh
+python3.12 -B verify.py ./toolchain/macos-arm64/obelisk-lang
+python3.12 -B verify.py ./toolchain/macos-arm64/obelisk-lang --lean --core
+```
+
+The second form also requires the installed Lean 4.36.0 toolchain and the two independent Core and Local installations in `$HOME/Developer/obelisk-v6-wt` (or point `WT6` at their parent). These external installations are not included. The script runs 11 small engine panels, checks the Core digest replay and compares the Local outcome, including the actual collision or applied decoder. Their saved outputs are included. No build of the Lean workspace is required. The 8 proof declarations certify auxiliary algebra, **not** the whole quantum theorem. The positive general error gap is proved analytically, not assigned a numerical value.
+
+`toolchain/` preserves the native candidate, Rust source tree, local Rust dependency, lock file and four associated Lean source modules. With Rust/Cargo and cached crates, the build entry is `cargo build --locked --offline --manifest-path toolchain/obelisk-v6-wt/fundamental-9d56c052/rust/Cargo.toml`. The distributed native executable was tested, not rebuilt. `pins.json` and `SHA256SUMS.txt` fix the versions.
+
+## Guide to the archive
+
+* **Proof-only.zip** — separate clean mathematical manuscript, payload, portable checker, two Lean files, logs and checksums. No private audit or tooling required. The payload is a local draft only.
+* **Concordance.md, Register.md, Words.md, lexicon.txt, dictionary.json, Complexity.md** — decisions, foundation, dictionary, operational corrections and complexity conventions. Older links to peers inside Words.md resolve within the extracted predecessor Concordance.zip.
+* **Central.md, Locality.md, Sewing.md, POST.md** — physical reduction, classical and distributed resources. `Map.md` is historical; see `history/` for its original theorem and prior studies. `referee.md` reviewed the analytic extension before the smaller test sets; the reduced certificate is checked by the new standalone script.
+* **42 root-level .obl sources and matching -run.json files**, `checked.json`, Core/Local panels, `thin.json`, `physical.json`, `lift.json` and `widths.json` — reproducible inputs, integer witnesses, proofs of failure on particular records, and the successful repairs. `Signed.obl` tests signed sums, not just parity. `witness.py` reconstructs actual inputs; `samecases.py` compares encoders on these same words.
+* **Concordance.zip** — older 121-program edition and study crosswalk. `history/ColumnReflection.zip` and `history/ColumnEntanglement.zip` are distinct earlier snapshots; their limits are not the limits of the new proof.
+* **Ledger.md**, `turns.json`, `threads.json`, `rollout.json`, `projection.json`, `status.json`, `tails.json`, `combined.json` and companions — private metadata, digests, archived links, coverage and failures. Not a raw transcript export or universal formal translation. Header and reconciled scans are separate. Do not combine their counts. The census scripts target the original private filesystem; do not run them to verify the proof. `invalid-dispatch.json` records a superseded batch-driver failure. `Product.obl` timed out; `WitnessedProduct.obl` checks a separate lower/upper witness.
+* `verify.py` and `reproduce_finding.py` are the supported portable entry points. Other construction and audit scripts are included as provenance; some regenerate outputs or use original workspace paths. Use a working copy for changes. `SHA256SUMS.txt` excludes itself. This archive contains private project names and local identifiers. Keep the full ZIP private.
+</pre></details><details><summary>Source and receipt pairs</summary><ol><li><a href="01_otherness_and_charges.obl">01_otherness_and_charges</a> · <a href="01_otherness_and_charges-run.json">4 judgments</a></li><li><a href="02_three_slot_quaternion_sign.obl">02_three_slot_quaternion_sign</a> · <a href="02_three_slot_quaternion_sign-run.json">2 judgments</a></li><li><a href="03_participation_and_wiring.obl">03_participation_and_wiring</a> · <a href="03_participation_and_wiring-run.json">5 judgments</a></li><li><a href="04_operational_memory_and_permissions.obl">04_operational_memory_and_permissions</a> · <a href="04_operational_memory_and_permissions-run.json">13 judgments</a></li><li><a href="05_shared_cost_and_cancellation.obl">05_shared_cost_and_cancellation</a> · <a href="05_shared_cost_and_cancellation-run.json">16 judgments</a></li><li><a href="Axes.obl">Axes</a> · <a href="Axes-run.json">7 judgments</a></li><li><a href="Balance.obl">Balance</a> · <a href="Balance-run.json">4 judgments</a></li><li><a href="Central2.obl">Central2</a> · <a href="Central2-run.json">2 judgments</a></li><li><a href="Central3.obl">Central3</a> · <a href="Central3-run.json">2 judgments</a></li><li><a href="Choice.obl">Choice</a> · <a href="Choice-run.json">6 judgments</a></li><li><a href="Clock.obl">Clock</a> · <a href="Clock-run.json">4 judgments</a></li><li><a href="Coherent.obl">Coherent</a> · <a href="Coherent-run.json">10 judgments</a></li><li><a href="Commands.obl">Commands</a> · <a href="Commands-run.json">19 judgments</a></li><li><a href="Continuation.obl">Continuation</a> · <a href="Continuation-run.json">16 judgments</a></li><li><a href="Contrast.obl">Contrast</a> · <a href="Contrast-run.json">10 judgments</a></li><li><a href="Decision.obl">Decision</a> · <a href="Decision-run.json">7 judgments</a></li><li><a href="Encounter.obl">Encounter</a> · <a href="Encounter-run.json">11 judgments</a></li><li><a href="Erasure.obl">Erasure</a> · <a href="Erasure-run.json">16 judgments</a></li><li><a href="Filter2.obl">Filter2</a> · <a href="Filter2-run.json">5 judgments</a></li><li><a href="Filter3.obl">Filter3</a> · <a href="Filter3-run.json">5 judgments</a></li><li><a href="Four12.obl">Four12</a> · <a href="Four12-run.json">5 judgments</a></li><li><a href="Four8.obl">Four8</a> · <a href="Four8-run.json">5 judgments</a></li><li><a href="Futures.obl">Futures</a> · <a href="Futures-run.json">8 judgments</a></li><li><a href="Menu.obl">Menu</a> · <a href="Menu-run.json">4 judgments</a></li><li><a href="Middle.obl">Middle</a> · <a href="Middle-run.json">4 judgments</a></li><li><a href="OddWitness2.obl">OddWitness2</a> · <a href="OddWitness2-run.json">3 judgments</a></li><li><a href="OddWitness3.obl">OddWitness3</a> · <a href="OddWitness3-run.json">3 judgments</a></li><li><a href="Overlay.obl">Overlay</a> · <a href="Overlay-run.json">3 judgments</a></li><li><a href="Preserve.obl">Preserve</a> · <a href="Preserve-run.json">5 judgments</a></li><li><a href="ProjectionView.obl">ProjectionView</a> · <a href="ProjectionView-run.json">2 judgments</a></li><li><a href="Promise2.obl">Promise2</a> · <a href="Promise2-run.json">2 judgments</a></li><li><a href="Promise3.obl">Promise3</a> · <a href="Promise3-run.json">2 judgments</a></li><li><a href="RolloutView.obl">RolloutView</a> · <a href="RolloutView-run.json">2 judgments</a></li><li><a href="Seam.obl">Seam</a> · <a href="Seam-run.json">4 judgments</a></li><li><a href="Sectors.obl">Sectors</a> · <a href="Sectors-run.json">7 judgments</a></li><li><a href="Signed.obl">Signed</a> · <a href="Signed-run.json">5 judgments</a></li><li><a href="Span.obl">Span</a> · <a href="Span-run.json">6 judgments</a></li><li><a href="ThreadsView.obl">ThreadsView</a> · <a href="ThreadsView-run.json">3 judgments</a></li><li><a href="ThreeQ12.obl">ThreeQ12</a> · <a href="ThreeQ12-run.json">9 judgments</a></li><li><a href="ThreeQ8.obl">ThreeQ8</a> · <a href="ThreeQ8-run.json">6 judgments</a></li><li><a href="TurnsView.obl">TurnsView</a> · <a href="TurnsView-run.json">2 judgments</a></li><li><a href="WitnessedProduct.obl">WitnessedProduct</a> · <a href="WitnessedProduct-run.json">3 judgments</a></li></ol></details><footer>Private packet. No submission. No remote scripts or fonts.</footer></main></html>

@@ -1,0 +1,26 @@
+model Trace { case [iL420s1l1,iL420s1l15] }
+read textKey = [0,1]
+read roleKey = [0,1]
+read traceKey = [0,1]
+read laterRole = [1,1]
+read laterTrace = [1,1]
+read utterance = [0,1]
+read nextText = [1,1]
+read ordinalKey = [0,1]
+read entryKey = [0,0]
+read terminal = [0,1]
+read isUser = [1,0]
+read isFinal = [0,1]
+read hidden = [0,0]
+read unit = [1,1]
+read disclosed = other(unit,hidden)
+read availableAnswer = change(disclosed,isFinal)
+read visibleQuestion = change(disclosed,isUser)
+prove covers(textKey,nextText)
+prove covers(utterance,nextText)
+prove covers(roleKey,laterRole)
+refute covers(entryKey,availableAnswer)
+prove covers(traceKey,laterTrace)
+prove covers(ordinalKey,nextText)
+prove covers(roleKey,visibleQuestion)
+prove covers(traceKey,availableAnswer)

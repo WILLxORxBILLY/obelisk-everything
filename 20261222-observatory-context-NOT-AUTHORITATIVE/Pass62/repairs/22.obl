@@ -1,0 +1,22 @@
+model RetainedResponseTable { case [zeroFirst,zeroSecond,oneFirst,oneSecond] }
+read input = [0,0,1,1]
+read sampledTable = [0,1,0,1]
+read unity = [1,1,1,1]
+read permutationAtOne = other(sampledTable,unity)
+read permutationSlope = other(sampledTable,permutationAtOne)
+read constantSlope = other(sampledTable,sampledTable)
+read permutedOnce = other(sampledTable,change(input,permutationSlope))
+read constantOnce = other(sampledTable,change(input,constantSlope))
+read permutedTwice = other(sampledTable,change(permutedOnce,permutationSlope))
+read constantTwice = other(sampledTable,change(constantOnce,constantSlope))
+prove covers(input,permutedTwice)
+refute covers(input,constantTwice)
+refute covers(input,permutedOnce)
+refute covers(input,constantOnce)
+prove covers(constantOnce,constantTwice)
+refute covers(permutedOnce,permutedTwice)
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,1]
+prove covers([input,extraBit0],constantTwice)
+prove covers([input,constantTwice],extraBit0)
+refute covers(input,constantTwice)

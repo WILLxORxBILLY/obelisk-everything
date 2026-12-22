@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a house live by? · Obelisk Observatory</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f8f6f0;--rule:#d3d6c6;--sea:#175f59;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--book:Georgia,"Iowan Old Style",serif}
+body{margin:0;background:var(--paper);color:#192928;font:16px/1.6 var(--sans);overflow-wrap:anywhere}
+a{color:var(--sea);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover,button:hover{color:#99411e}button,select,input{color:inherit;background:transparent;font:inherit;cursor:pointer;border:1px solid #b6bcae;border-radius:5px;padding:.35rem .65rem;max-width:100%}input{cursor:text}
+:focus-visible{outline:3px solid #c97940;outline-offset:2px}
+#top{display:flex;justify-content:space-between;align-items:center;gap:1em;max-width:1340px;margin:auto;padding:17px 4vw;border-bottom:1px solid var(--rule);font-size:14px}
+#top a{font-weight:600;text-decoration:none;letter-spacing:.16em;text-transform:uppercase;font:600 12px var(--sans)}
+.wrap{max-width:1340px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:5vw;padding:0 4vw;margin:auto}
+nav{font-size:14px;position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:20px 0 30px;align-self:start}
+nav a{display:block;color:inherit;padding:.28rem .5rem;text-decoration:none;line-height:1.35;border-left:2px solid transparent}
+nav a.on{color:var(--sea);font-weight:600;border-left-color:var(--sea);background:#e8eee7}
+nav b,.tiny{display:block;font:600 11px/1.3 var(--sans);text-transform:uppercase;color:#99411e;letter-spacing:.12em;margin:1.2rem 0 .5rem}
+nav b{margin-left:.5rem}main{min-width:0;padding:38px 0 100px}
+h1,h2,h3{font-family:var(--book);font-weight:normal;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(37px,4.8vw,70px);max-width:830px;margin:.35em 0 .44em}h2{font-size:clamp(30px,3.2vw,44px);margin:1.15em 0 .6em}h3{font-size:26px;margin:1.1em 0 .5em}
+#essay{font:20px/1.62 var(--book)}#essay>p,#essay>ul,#essay>ol,#essay>blockquote,#essay>h2,#essay>h3{max-width:735px}
+#essay>p{margin:1em 0}#essay>h1+p{font-size:1.18em;line-height:1.45}
+blockquote{margin:1.6em 0;border-left:3px solid #ae6037;background:#eeeadd;padding:1em 1.25em}
+blockquote p{margin:0}blockquote p+p{margin-top:1em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,monospace;background:#eaece3;padding:1em}
+code{font-size:.85em}table{border-collapse:collapse;width:100%;font:15px/1.48 var(--sans);margin:1em 0}td,th{padding:10px 8px;vertical-align:top;text-align:left;border-bottom:1px solid var(--rule)}th{color:var(--sea)}
+.cite{font:600 12px var(--sans);padding:3px 5px;border-radius:4px;border:0;background:#dfeae5;color:#135c53;vertical-align:.08em;margin:0 .08em}
+#essay .notes{font:16px/1.65 var(--sans);margin:0 0 1em;padding:1.2em 0;border-top:1px solid var(--rule)}
+#end{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding-top:16px;margin-top:50px;font-size:15px}
+#end a{max-width:48%}
+.photo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr);gap:25px;align-items:center;font:16px/1.52 var(--sans);padding:1.4rem 0;border-block:1px solid var(--rule);margin:1.55em 0}
+.image{position:relative}.image img{width:100%;display:block}.pin{position:absolute;transform:translate(-50%,-50%);font:600 12px var(--sans);padding:0;width:26px;height:26px;background:#fff9e9;color:#7c341c;border:1px solid #993a1a;border-radius:100%;box-shadow:0 2px 8px #261f1638}
+button.chosen{color:white;background:var(--sea);border-color:var(--sea)}
+#caption h3{margin:.35em 0 .4em;font-size:29px}#caption p{margin:.6em 0}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:.7em 0;font:14px/1.35 var(--sans)}
+#caption .row{margin-top:1.5em}#caption .tiny{margin-top:0}
+.lab{background:#e4ebe4;padding:1.25em 1.4em;margin:1.7em 0;font:16px/1.55 var(--sans);border-top:3px solid var(--sea)}
+.lab .tiny{margin-top:0}.lab h3{margin:.2em 0 .5em}.lab .row{margin:1.2em 0}
+.grid{display:flex;gap:12px;flex-wrap:wrap}.game{flex:1 1 210px;padding:1em;background:#f9f9f3;border-top:3px solid var(--sea)}.game.out{color:#68716b;border-top-color:transparent}
+.game b{display:block;font-size:14px}.matrix{display:grid;grid-template-columns:repeat(2,1fr);margin:.7em 0;border:1px solid var(--rule)}
+.matrix span{text-align:center;font:23px/1.8 var(--book)}.high{background:#d9e5df}.out .high{background:#eeeeeb}.out .matrix{text-decoration:line-through}
+#live{min-height:6em}dialog{padding:0;border:none;border-radius:10px;color:inherit;background:var(--paper);width:960px;max-width:97vw;height:92vh;box-shadow:0 24px 85px #101a1940}
+dialog::backdrop{background:#132a2bc2}#reader[open]{display:flex;flex-direction:column}body:has(dialog[open]){overflow:hidden}
+#control{padding:.5em 1.5em;background:#edf0e9;border-bottom:1px solid var(--rule)}
+#control .row{margin:.4em 0}#control select{min-width:0}#position{flex:1;font-weight:600}#find{flex:1;min-width:95px;background:#fafaf6}#hit{max-width:60%}
+#messages{overflow-y:auto;padding:4px 28px 60px;overscroll-behavior:contain}
+.msg{padding:1em 0;border-bottom:1px solid var(--rule)}.msg header{font:600 13px/1.5 var(--sans);color:var(--sea);margin:.2rem 0 .5rem}.msg.pick header{color:#99411e}
+.original{white-space:pre-wrap;font:16px/1.6 var(--sans)}.msg img{max-width:100%;max-height:60vh}
+small,.dim{font:13px/1.5 var(--sans);color:#53615b}
+#jump{display:none}#essay>ol{padding-left:1.4em}
+@media(max-width:980px){.wrap{grid-template-columns:185px minmax(0,1fr);gap:3vw}.photo{grid-template-columns:1fr}.image{max-width:490px}.photo{gap:16px}}
+@media(max-width:740px){nav{display:none}.wrap{display:block;padding:0 5vw}main{padding-top:15px}#top{gap:.5rem}#jump{display:block;width:90%;margin:12px auto;font-size:16px}#essay{font-size:18px}#top a{font-size:10px}#caption h3{font-size:25px}#messages{padding:0 15px 55px}#control{padding:.32em .75em}.row{font-size:13px}.lab{padding:.9em}.game{flex:1 1 110px;padding:.6em;font-size:13px}.original{font-size:15px}td,th{padding:6px 3px;font-size:12px}.tiny{font-size:10px}.pin{width:24px;height:24px}}
+#squares{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;text-align:center;max-width:500px;margin:20px auto;font:12px/2 ui-monospace,Menlo,monospace}#squares button{padding:0;border:none;border-radius:1px;background-color:#f9f9f3;font-size:15px;line-height:1.8}#squares button.chosen{background:var(--sea)}#squares button.focus{outline:2px solid #c05321;outline-offset:1px}#squares button:hover{box-shadow:inset 0 0 0 1px #9b4c29} @media(max-width:600px){#squares{font-size:9px;gap:3px}} </style>
+<body>
+<div id="top"><a href="#e0">Obelisk &nbsp; / &nbsp; Observatory</a><button id="open">Search both sessions ↗</button></div>
+<select id="jump" aria-label="Contents"></select>
+<div class="wrap"><nav id="nav"></nav><main><div class="tiny" id="label"></div><article id="essay"></article><div id="end"></div></main></div>
+<dialog id="reader" aria-label="Original public turns"><div id="control"><div class="row"><select id="thread" aria-label="Session"><option value="R">Recovery</option><option value="P">Plan</option></select><select id="mode" aria-label="Direction"><option value="time">Chronological</option><option value="wave">Middle outward</option></select><button id="prev" aria-label="Previous turn">←</button><select id="turn" aria-label="Turn"></select><button id="next" aria-label="Next turn">→</button><span id="position"></span><button id="shut">Close</button></div>
+<div class="row"><input type="search" placeholder="Search both sessions or go to R153, P420…" id="find"><select aria-label="Search results" id="hit" hidden></select><span id="count"></span></div></div><div id="messages"></div></dialog>
+<script>%%MARKED%%</script><script>
+const book=%%DATA%%
+const el=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const {pages,coverage,picture,proof,voices}=book, roles={U:'Will',A:'Assistant',C:'Progress'}
+const chapters=pages.e.trim().split(/\n---\n/),items=chapters.map((s,i)=>['e'+i,s.match(/^# (.*)/m)[1],s,'The synthesis'])
+items.push(['f','The house',pages.f,'Three readings'],['j','The signed question',pages.j,'Three readings'],['w','A person returns',pages.w,'Three readings'],['sep','September in your words','','Primary material'],['r','Recovery',pages.r,'Two sessions'],['p','Plan',pages.p,'Two sessions'],['u','Recovery · 58 turns',pages.u,'Middle outward'],['v','Plan · 46 turns',pages.v,'Middle outward'],['a','What was checked',pages.a,'Evidence'])
+function cite(m){return '<button class="cite" data-message="'+m+'" title="Open original message '+m+'">'+m+'</button>'}
+function tags(s){return s.replace(/\b[RP]\d{1,3}\b/g,x=>book[x[0]].length>=+x.slice(1)?cite(x):x)}
+let prevGroup=''
+items.forEach(([id,title,,group])=>{if(group!==prevGroup)el('nav').innerHTML+='<b>'+group+'</b>'
+ el('nav').innerHTML+='<a href="#'+id+'">'+esc(title)+'</a>'
+ el('jump').add(new Option(title,id));prevGroup=group})
+el('jump').onchange=()=>location.hash=el('jump').value
+function pictureAt(i){
+ let [x,y,title,note,refs]=picture[i]
+ document.querySelectorAll('.pin').forEach((b,j)=>b.classList.toggle('chosen',i===j))
+ el('caption').innerHTML='<div class="tiny">On the page &nbsp; '+(i+1)+' / '+picture.length+'</div><h3>'+esc(title)+'</h3><p>'+esc(note)+'</p>'+tags(refs)+'<div class="row"><button id="lastNote">←</button><button id="newNote">Next note →</button><a href="Notebook.jpg" target="_blank">Original ↗</a></div>'
+ el('lastNote').onclick=()=>pictureAt((i+picture.length-1)%picture.length)
+ el('newNote').onclick=()=>pictureAt((i+1)%picture.length)
+}
+function photo(){
+ el('photo').innerHTML='<div class="image"><img src="Notebook.jpg" alt="Original notebook page showing the orbit, signed scales, cone, circle, calls and adoption. Select a numbered note to read it.">'+picture.map(([x,y,t],i)=>'<button class="pin" style="left:'+x+'%;top:'+y+'%" aria-label="'+esc(t)+'" title="'+esc(t)+'">'+(i+1)+'</button>').join('')+'</div><div id="caption" aria-live="polite"></div>'
+ document.querySelectorAll('.pin').forEach((b,i)=>b.onclick=()=>pictureAt(i))
+ pictureAt(2)
+}
+function lab(){
+ el('lab').innerHTML='<div class="tiny">Two tables · One intervention</div><h3>What did the other person contribute?</h3><div class="row">Choose <select id="adr" aria-label="Which cell">'+['upper left','upper right','lower left','lower right'].map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select> <select id="cell" aria-label="Value"><option>3</option><option>1</option></select></div><div id="games" class="grid"></div><div class="row" id="stage"></div><div id="live" aria-live="polite"></div>'
+ let stage=0
+ const states=['Margins','Propose','Receive','Repeat','Contradict']
+ states.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{stage=i;redraw()};el('stage').append(b)})
+ function redraw(){
+ const j=+el('adr').value,price=+el('cell').value
+ const m=proof.branches[6].table[j]===price?6:9
+ const key=stage===0?'margins':['','propose','receive','repeat','conflict'][stage]+m+'_'+j, snapshot=proof.steps[key]
+ const explanation=['Four totals of 4 leave both tables possible. Which way the population moves remains open.','Offering a conjecture tests it. Both tables still fit.','Accepting that same value as a reading selects one table. All four entries are now forced.','Same four answers. The executable expression now includes one more occurrence.','Try accepting the opposite value as well. No candidate remains. This proposed extension must be refused.'][stage]
+ el('games').innerHTML=[9,6].map(n=>{let q=proof.branches[n],ok=snapshot.possible.includes(n)
+ return '<div class="game '+(ok?'':'out')+'"><b>'+ (n===9?'Agreement':'Disagreement')+' · '+(ok?'possible':'excluded')+'</b><div class="matrix">'+q.table.map((v,l)=>'<span class="'+(v===3?'high':'')+'" style="'+(j===l?'outline:2px solid #a34819;outline-offset:-2px':'')+'">'+v+'</span>').join('')+'</div>κ = '+q.sign+' &nbsp; · &nbsp; rate '+(n===9?'+':'')+q.drift+'</div>'}).join('')
+ Array.from(el('stage').children).forEach((b,i)=>b.classList.toggle('chosen',i===stage))
+ el('live').innerHTML=explanation+'<br><small>Relative entropy rate at s = ¾. Stored evaluation &nbsp; '+snapshot.receipt.slice(0,12)+'</small><div><a href="case/'+key+'.obl" target="_blank">Inspect this expression</a>'+(stage===2||stage===3?' &nbsp; · &nbsp; <a target="_blank" href="case/compact'+m+'.obl">Compact rule</a>':'')+'</div>'
+ }
+ el('adr').onchange=el('cell').onchange=redraw;redraw()
+}
+function continuation(){
+ const w=book.runs
+ el('walk').innerHTML='<div class="tiny">Recovery · Two starts, one sequence</div><h3>At what point can the operator tell?</h3><div id="steps" class="row"></div><div class="row"><input type="range" aria-label="Request count" min="0" max="15" value="14" style="width:100%;accent-color:#175f59" id="depth"></div><div id="reply" aria-live="polite"></div>'
+ function step(){
+  let i=+el('depth').value,v=i?w.trace[i-1]:{n:32768,left:712,right:728}
+  el('steps').innerHTML=w.requests.split('').map((x,j)=>'<button aria-label="Step '+(j+1)+', request '+x+'" style="padding:.3em .5em" class="'+(j<i?'chosen':'')+'" data-at="'+(j+1)+'">'+x+'</button>').join('')
+  for(let b of el('steps').children)b.onclick=()=>{el('depth').value=b.dataset.at;step()}
+  el('reply').innerHTML='<b>After '+i+' of 15 requests · '+(i===15?'The answers diverge':i?'Both accept':'Ready')+'</b><div class="grid">'+['left','right'].map((k,j)=>'<div class="game"><small>Start '+(j?728:712)+'</small><br>'+(v[k]===null?'Refused':'Current table '+v[k])+'</div>').join('')+'</div><p>Across all 32,768 starting tables, '+v.n.toLocaleString('en-US')+' admit this prefix. Testing every word through this length distinguishes '+w.classes[i].toLocaleString('en-US')+' classes.</p><small>Table numbers describe the internal state. The operator sees only success or refusal. Move the slider or choose a request above.</small>'
+ }
+ el('depth').oninput=step;step()
+}
+function handoff(){
+ const rows=book.runs.receiver,tests=Array.from(new Set(rows.map(r=>r.test)))
+ el('matrix').innerHTML='<div class="tiny">Plan · 81 encounters</div><h3>Bring your own input</h3><div>Rows prepare the input. Columns apply the final test. The eight dark squares distinguish the two procedures by whether anything remains.</div><div id="squares"></div><div id="which" aria-live="polite"></div>'
+ let g=el('squares')
+ g.innerHTML='<span></span>'+tests.map(x=>'<span>'+x+'</span>').join('')
+ for(let [i,r]of rows.entries()){
+  if(i%9===0)g.insertAdjacentHTML('beforeend','<span>'+r.prepare+'</span>')
+  let ok=!!r.result[0].length!==!!r.result[1].length,b=document.createElement('button')
+  b.ariaLabel='Prepare '+r.prepare+' and test '+r.test;b.title=b.ariaLabel;b.textContent=ok?'≠':'·'
+  if(ok)b.className='chosen'
+  b.onclick=()=>{
+   for(let c of g.children)c.classList.remove('focus')
+   b.classList.add('focus')
+   el('which').innerHTML='<b>A'+r.prepare+' → A'+r.test+'</b> &nbsp; · &nbsp; '+(ok?'Different answers':'Same yes-or-no answer')+'<br>Filter only &nbsp; '+fmt(r.result[0])+'<br>Turn then filter &nbsp; '+fmt(r.result[1])+'<br><small>The receiver can ask whether the result is empty. The sets shown here let you inspect the calculation.</small>'
+  }
+  g.append(b)
+  if(r.prepare==='0100'&&r.test==='1100')b.click()
+ }
+ function fmt(s){return s.length?'{'+s.join(', ')+'}':'∅'}
+}
+
+function view(){
+ const id=location.hash.slice(1)||'e0'
+ if(/^[PR]\d+$/.test(id)&&book[id[0]][+id.slice(1)-1]){if(!el('essay').textContent)render('e0');show(id);return}
+ if(el('reader').open)el('reader').close()
+ render(items.some(i=>i[0]===id)?id:'e0')
+}
+function render(id){
+ let ix=items.findIndex(x=>x[0]===id),[,,md,group]=items[ix]
+ el('label').textContent=group+'   /   '+String(ix+1).padStart(2,'0')
+ el('jump').value=id
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))
+ let essay=el('essay')
+ if(id==='sep')essay.innerHTML='<h1>September in your words</h1><p>Twenty-two passages from the archived Hermes conversations. Headings are editorial. Select the source line to read the surrounding exchange.</p>'+voices.map(v=>'<h3>'+esc(v.title)+'</h3><small><a href="file://'+v.file+'#L'+v.start+'">September '+v.day+' · '+v.start+(v.end!==v.start?'–'+v.end:'')+'</a></small><blockquote>'+esc(v.quote).replace(/\n/g,'<br>')+'</blockquote>').join('')
+ else if(id==='u'||id==='v'){
+ let k=id==='u'?'R':'P',rows=md.split('\n').filter(l=>/^\d+\. /.test(l))
+ essay.innerHTML='<h1>'+ (k==='R'?'Recovery':'Plan')+' from the middle</h1><p>Choose a turn to open it in reading order. The dates and lines are in the original transcript view. Historical proof claims here reflect what each session reported.</p>'+rows.map((s,i)=>{let a=coverage[k],n=a.order[i],t=a.turns[n-1];return '<div class="notes"><button data-wave="'+k+t.lo+'">Turn '+n+' &nbsp; '+k+t.lo+'–'+k+t.hi+' ↗</button>'+marked.parse(s.replace(/^\d+\. \*\*.*?\*\* /,''))+'</div>'}).join('')
+ }else{
+  essay.innerHTML=marked.parse(md||'')
+ }
+ let tw=document.createTreeWalker(essay,NodeFilter.SHOW_TEXT),nodes=[]
+ while(tw.nextNode())if(!tw.currentNode.parentElement.closest('code,pre,button,a')&&/\b[RP]\d{1,3}\b/.test(tw.currentNode.nodeValue))nodes.push(tw.currentNode)
+ for(let n of nodes){let item=document.createElement('span');item.innerHTML=tags(esc(n.nodeValue));n.replaceWith(item)}
+ if(el('photo'))photo()
+ if(el('lab'))lab()
+ if(el('walk'))continuation()
+ if(el('matrix'))handoff()
+ el('end').innerHTML=(ix?'<a href="#'+items[ix-1][0]+'">← '+esc(items[ix-1][1])+'</a>':'<span></span>')+(ix<items.length-1?'<a href="#'+items[ix+1][0]+'">'+esc(items[ix+1][1])+' →</a>':'<a href="#e0">Return to the notebook</a>')
+ window.scrollTo(0,0)
+}
+let now='R153'
+function show(code,order,keep=false){
+ let k=code[0],i=+code.slice(1),a=coverage[k]
+ if(!a||!book[k][i-1])return
+ now=code
+ if(!keep){el('find').value='';search()}
+ el('thread').value=k
+ if(order)el('mode').value=order
+ let seq=el('mode').value==='wave'?a.order:a.turns.map(t=>t.t),turn=a.turns.find(t=>t.lo<=i&&i<=t.hi),ix=seq.indexOf(turn.t)
+ el('turn').innerHTML=seq.map(j=>'<option value="'+j+'">Turn '+j+'</option>').join('')
+ el('turn').value=turn.t
+ el('prev').disabled=ix===0;el('next').disabled=ix===seq.length-1
+ el('prev').onclick=()=>show(k+a.turns[seq[ix-1]-1].lo)
+ el('next').onclick=()=>show(k+a.turns[seq[ix+1]-1].lo)
+ el('position').textContent=(ix+1)+' / '+seq.length
+ el('messages').innerHTML='<small>'+esc(coverage[book[k][i-1].book].file)+'</small>'+book[k].slice(turn.lo-1,turn.hi).map((m,q)=>{
+ let n=turn.lo+q
+ return '<section id="m'+n+'" class="msg '+(n===i?'pick':'')+'"><header>'+k+n+' &nbsp; '+roles[m.role]+' &nbsp; · &nbsp; '+esc(m.ts)+' &nbsp; · &nbsp; line '+m.line+(n<=162?' &nbsp; · &nbsp; shared':'')+'</header><div class="original">'+esc(m.s)+'</div>'+m.imgs.map(file=>'<a href="'+file+'" target="_blank"><img alt="'+file+'" src="'+file+'"></a>').join('')+'</section>'
+ }).join('')+(turn.hi===162?'<div class="row"><button data-message="R163">Continue in Recovery</button><button data-message="P163">Continue in Plan</button></div>':'')
+ if(!el('reader').open)el('reader').showModal()
+ el('messages').scrollTop=0
+ if(i!==turn.lo)el('m'+i).scrollIntoView({block:'start'})
+}
+function search(){
+ let q=el('find').value.trim().toLowerCase(),hits=[]
+ let exact=/^[rp]\d+$/.test(q)
+ if(q)for(let k of ['R','P'])book[k].forEach((m,i)=>{
+ let pos=m.s.toLowerCase().indexOf(q)
+ if(exact?(k+(i+1)===q.toUpperCase()):((k==='R'||i>=162)&&pos>=0))hits.push([k+(i+1),m.s.slice(Math.max(0,pos-12),Math.max(0,pos)+63)])
+ })
+ el('hit').innerHTML='<option value="">Choose a result</option>'+hits.map(([k,s])=>'<option value="'+k+'">'+k+' · '+esc(s)+'</option>').join('')
+ el('count').textContent=q?hits.length+' matches':''
+ el('hit').hidden=!hits.length
+}
+el('hit').onchange=()=>{if(el('hit').value)show(el('hit').value,'time',true)}
+el('find').oninput=search
+el('find').onkeydown=e=>{if(e.key==='Enter'&&el('hit').options.length>1)show(el('hit').options[1].value,'time',true)}
+el('open').onclick=()=>{show(now);el('find').focus()}
+el('shut').onclick=()=>el('reader').close()
+el('turn').onchange=()=>{let k=el('thread').value;show(k+coverage[k].turns[el('turn').value-1].lo)}
+el('thread').onchange=el('mode').onchange=()=>{let k=el('thread').value,a=coverage[k];show(k+(el('mode').value==='wave'?a.turns[a.order[0]-1].lo:1))}
+document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return
+ if(t.dataset.message)show(t.dataset.message,'time')
+ if(t.dataset.wave)show(t.dataset.wave,'wave')
+})
+window.addEventListener('hashchange',view)
+view()
+</script></body></html>

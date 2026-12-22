@@ -1,0 +1,18 @@
+model RoleAndConstitutingLink { case [acFirst,abFirst,acSecond,abSecond] }
+read retainedProbe = [1,0,1,0]
+read missingLinkACAB = [1,1,0,0]
+read observedLinkACBD = [0,0,1,1]
+read acWithLink = change(retainedProbe,missingLinkACAB)
+refute covers(retainedProbe,missingLinkACAB)
+prove covers(observedLinkACBD,missingLinkACAB)
+refute covers(observedLinkACBD,acWithLink)
+prove covers([retainedProbe,observedLinkACBD],acWithLink)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,1]
+prove covers([retainedProbe,extraBit0],missingLinkACAB)
+prove covers([retainedProbe,missingLinkACAB],extraBit0)
+refute covers(retainedProbe,missingLinkACAB)
+read allCases = [1,1,1,1]
+decoder0 = derive([retainedProbe,extraBit0],missingLinkACAB)
+read prediction0 = other(allCases, extraBit0)
+prove force(allCases,1,other(prediction0,missingLinkACAB),0)

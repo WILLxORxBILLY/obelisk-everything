@@ -1,0 +1,25 @@
+model LinkedReturnAtThirtyPairs {
+  case [allPairsReverse,silentReturn,tenPairsReverse,sixPairsReverse]
+}
+read atThirty = [1,0,1,1]
+read atTen = [0,0,1,0]
+read atSix = [0,0,0,1]
+read fullReversal = [1,0,0,0]
+read one = [1,1,1,1]
+read shorterCycle = other(atTen,atSix)
+read fullCyclePattern = change(atThirty,other(shorterCycle,one))
+refute covers(atThirty,fullReversal)
+refute covers([atTen,atSix],fullReversal)
+refute covers([atThirty,atSix],fullReversal)
+refute covers([atThirty,atTen],fullReversal)
+prove covers([atThirty,atTen,atSix],fullReversal)
+prove covers(fullCyclePattern,fullReversal)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,1]
+prove covers([atThirty,extraBit0],fullReversal)
+prove covers([atThirty,fullReversal],extraBit0)
+refute covers(atThirty,fullReversal)
+read allCases = [1,1,1,1]
+decoder0 = derive([atThirty,extraBit0],fullReversal)
+read prediction0 = other(other(allCases,allCases), change(atThirty, other(other(allCases, extraBit0), other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,fullReversal),0)

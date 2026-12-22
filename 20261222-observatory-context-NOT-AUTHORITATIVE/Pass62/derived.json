@@ -1,0 +1,1298 @@
+[
+ {
+  "n": 1,
+  "keys": [
+   "compatibility",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "repeatedOccurrence",
+    "formula": "extraBit0",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/1.obl",
+  "source": "57c66d54181f066711bf8d6875f8468aef02c4069155411e249b9e8f572fd7bb",
+  "receipt": "559cf8ba9e2b85a524040a55bc24dcac9031acb3a1c5b0f7f830ecc8eacc3407",
+  "checks": 11
+ },
+ {
+  "n": 2,
+  "keys": [
+   "firstAdjacent",
+   "secondAdjacent",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "firstThenSecond",
+    "formula": "other(other(allCases,allCases), change(firstAdjacent, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/2.obl",
+  "source": "0136858ef5ab1ea9c57b7fc4a8b3e56fabc4452ca74fa26578d7fd4630801f97",
+  "receipt": "f5af83e3cc4a0be42ef910db17e21b391d867feb00e7104d596aa9ce98df82c7",
+  "checks": 9
+ },
+ {
+  "n": 3,
+  "keys": [
+   "world",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "current",
+    "formula": "other(other(allCases, extraBit0), change(world, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/3.obl",
+  "source": "6bfde570f68c1544695c9a15dd5b6e4fa8e607b05d38bb2d1e868a3e275f2a62",
+  "receipt": "56590044fac17deb601c5b717d23e8b35ef9b64e64ab2c2d00fc6f7463cc12bc",
+  "checks": 9
+ },
+ {
+  "n": 4,
+  "keys": [
+   "pooled",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "participantOne",
+    "formula": "other(other(allCases,allCases), change(pooled, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/4.obl",
+  "source": "c8a377aa8f71f73b370d2f591a37e46d40615fd9868cb0439b1e4bc7c3b15684",
+  "receipt": "2b4ee2bd6654f3de20412bd380f8fd3965355623f08d78e1f6fc9054decb85c2",
+  "checks": 11
+ },
+ {
+  "n": 5,
+  "keys": [
+   "atMostZero",
+   "atMostOne",
+   "atMostTwo",
+   "atMostThree",
+   "atMostFour",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "lowCountBit",
+    "formula": "other(other(other(other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(atMostTwo, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), change(atMostOne, other(other(other(allCases,allCases), change(atMostTwo, other(other(other(allCases,allCases), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), other(other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(atMostTwo, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0))))))))))))), change(atMostZero, other(other(allCases,allCases), other(other(other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(atMostTwo, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), change(atMostOne, other(other(other(allCases,allCases), change(atMostTwo, other(other(other(allCases,allCases), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), other(other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(atMostTwo, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0)))), change(atMostThree, other(other(other(allCases,allCases), change(atMostFour, other(other(allCases, extraBit0), other(allCases,allCases)))), other(other(allCases, extraBit0), change(atMostFour, other(other(allCases,allCases), other(allCases, extraBit0))))))))))))))))",
+    "cost": 45
+   }
+  ],
+  "path": "decoders/5.obl",
+  "source": "8169d26f50ce591e5521ee0a85bc76cb828b751eee158d5f236522003027a398",
+  "receipt": "9c06447ab80fe222093d8cfd2e273ad3a5b11ce66787c793f78d31202b8d683e",
+  "checks": 11
+ },
+ {
+  "n": 6,
+  "keys": [
+   "incidenceNow",
+   "incidenceAfterOne",
+   "incidenceAfterTwo",
+   "incidenceAfterThree",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "incidenceAfterFour",
+    "formula": "other(other(other(allCases,allCases), change(incidenceAfterOne, other(other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))), change(incidenceNow, other(other(other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(incidenceAfterOne, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), other(other(allCases,allCases), change(incidenceAfterOne, other(other(other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0)))), change(incidenceAfterTwo, other(other(allCases,allCases), other(other(allCases, extraBit0), change(incidenceAfterThree, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))))))",
+    "cost": 16
+   }
+  ],
+  "path": "decoders/6.obl",
+  "source": "904c2f6cf1cf83fd6b77e93ff4c8d633e14ce06149bfc1b35ded4377bcae92f6",
+  "receipt": "f9f059c182c31e2c3fe8115bead6e377165c85ff59abbd4eb639baf27fc9d674",
+  "checks": 8
+ },
+ {
+  "n": 7,
+  "keys": [
+   "XY",
+   "XZ",
+   "XQ",
+   "YZ",
+   "YQ",
+   "ZQ",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "ZQ",
+    "formula": "other(other(other(other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))))))))), change(XZ, other(other(allCases,allCases), other(other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))))))))))))))), change(XY, other(other(allCases,allCases), other(other(other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))))))))), change(XZ, other(other(allCases,allCases), other(other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))), change(YQ, other(other(allCases,allCases), other(other(allCases,allCases), change(ZQ, other(other(allCases, extraBit0), other(allCases,allCases)))))))))))))))))))",
+    "cost": 63
+   },
+   {
+    "target": "YZ",
+    "formula": "other(other(other(other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))), change(XQ, other(other(allCases,allCases), other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases))))))), change(XZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))), change(XQ, other(other(allCases,allCases), other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))))))))), change(XY, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))), change(XQ, other(other(allCases,allCases), other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases))))))), change(XZ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))), change(XQ, other(other(allCases,allCases), other(other(allCases,allCases), change(YZ, other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), other(allCases,allCases)))))))))))))",
+    "cost": 39
+   },
+   {
+    "target": "toZ",
+    "formula": "other(other(other(other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))), change(XQ, other(other(other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0)))))), change(YZ, other(other(allCases,allCases), other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))))))))), other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))))))))), change(XZ, other(other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))))))))), other(other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))), change(XQ, other(other(other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0)))))), change(YZ, other(other(allCases,allCases), other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))))))))), other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))))))))), change(XY, other(other(allCases,allCases), other(other(other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))), change(XQ, other(other(other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0)))))), change(YZ, other(other(allCases,allCases), other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))))))))), other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))))))))), change(XZ, other(other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))))))))), other(other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))), change(XQ, other(other(other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0)))))), change(YZ, other(other(allCases,allCases), other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), change(YQ, other(other(allCases,allCases), other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))))))))), other(other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))))))))))))",
+    "cost": 105
+   },
+   {
+    "target": "toQ",
+    "formula": "other(other(other(other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases))))))), change(XQ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))))))))), change(XZ, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases))))))), change(XQ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases))))))))))))), change(XY, other(other(other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))))))))), change(XZ, other(other(allCases,allCases), other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), change(XQ, other(other(allCases,allCases), other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))))))))), other(other(other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases))))))), change(XQ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))))))))), change(XZ, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases))))))), change(XQ, other(other(allCases,allCases), other(other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(YZ, other(other(allCases,allCases), other(other(allCases,allCases), change(YQ, other(other(extraBit0, change(ZQ, other(other(allCases,allCases), extraBit0))), other(allCases,allCases))))))))))))))))",
+    "cost": 78
+   },
+   {
+    "target": "toX",
+    "formula": "other(other(other(other(allCases,allCases), change(XQ, other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), other(allCases,allCases)))), change(XZ, other(other(allCases,allCases), other(other(allCases,allCases), change(XQ, other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), other(allCases,allCases))))))), change(XY, other(other(allCases,allCases), other(other(other(allCases,allCases), change(XQ, other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), other(allCases,allCases)))), change(XZ, other(other(allCases,allCases), other(other(allCases,allCases), change(XQ, other(other(other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0))))))), change(YZ, other(other(allCases,allCases), other(other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))), change(YQ, other(other(allCases,allCases), other(other(allCases, extraBit0), change(ZQ, other(other(allCases,allCases), other(allCases, extraBit0)))))))))), other(allCases,allCases))))))))))",
+    "cost": 35
+   }
+  ],
+  "path": "decoders/7.obl",
+  "source": "6336be118e05ae2b4b27cbbcd4393d46e3f95e51a620e88aee2141afefc42556",
+  "receipt": "38fbe971865595f96868a80a039fff7edd2f25006b3a6510382457fe541af29b",
+  "checks": 12
+ },
+ {
+  "n": 8,
+  "keys": [
+   "contact",
+   "otherParent",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "admitted",
+    "formula": "other(other(allCases,allCases), change(contact, other(other(allCases, extraBit0), other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/8.obl",
+  "source": "321b492bba5403a7079b2e54337e844ef4043d4d81654f2aedb9a7be36b619bb",
+  "receipt": "6828ad3025963c4517d606b4e6770baffb1e740024a9cda5d541ff2f222c7835",
+  "checks": 7
+ },
+ {
+  "n": 9,
+  "keys": [
+   "lowMismatch",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "bothLossesMatch",
+    "formula": "other(other(allCases, extraBit0), change(lowMismatch, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/9.obl",
+  "source": "fd8922751809278e1ae7fbd24497bb8d613ea0de98ae62243615d83fbb45cc23",
+  "receipt": "6e287c4a17f14b5d049d3b614afa9b9ef87d19af638a770d0eb10a84cd0d9d16",
+  "checks": 11
+ },
+ {
+  "n": 10,
+  "keys": [
+   "visible",
+   "safe",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "visible",
+    "formula": "other(other(allCases,allCases), change(visible, other(other(allCases, change(safe, other(other(allCases, extraBit0), allCases))), other(allCases,allCases))))",
+    "cost": 2
+   },
+   {
+    "target": "route",
+    "formula": "other(other(allCases,allCases), change(visible, other(other(allCases, extraBit0), other(allCases,allCases))))",
+    "cost": 1
+   },
+   {
+    "target": "leak",
+    "formula": "other(other(allCases,allCases), change(visible, other(other(other(allCases, extraBit0), change(safe, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))",
+    "cost": 2
+   }
+  ],
+  "path": "decoders/10.obl",
+  "source": "8e846ec530f3799d75b0090b8e2ac50f2ed6785d8a46d71b479711369d27c93b",
+  "receipt": "5a0cdfaa8175ca98d1bc146f9e46c606e8946d5fb0c42432df79e6934978b916",
+  "checks": 11
+ },
+ {
+  "n": 11,
+  "keys": [
+   "nextA",
+   "nextB",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "hadActivePast",
+    "formula": "other(other(other(allCases,allCases), change(nextB, other(other(allCases, extraBit0), other(allCases,allCases)))), change(nextA, other(other(other(allCases, extraBit0), change(nextB, other(extraBit0, other(allCases, extraBit0)))), other(other(allCases,allCases), change(nextB, other(other(allCases, extraBit0), other(allCases,allCases)))))))",
+    "cost": 4
+   }
+  ],
+  "path": "decoders/11.obl",
+  "source": "3e49562c44dc4f7a5deb7d20d83c0e2e1bdbabe5a3c076f99c1ab32c5023a1a1",
+  "receipt": "a37ecb8b0d5e03df54ff33a3e885f0cf02a30db34729aafa5c0a3839162fbe95",
+  "checks": 9
+ },
+ {
+  "n": 12,
+  "keys": [
+   "referenceLink",
+   "dataBit",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "firingRecord",
+    "formula": "other(other(allCases,allCases), change(referenceLink, other(other(other(allCases,allCases), change(dataBit, other(other(allCases, extraBit0), other(allCases,allCases)))), other(allCases,allCases))))",
+    "cost": 2
+   }
+  ],
+  "path": "decoders/12.obl",
+  "source": "cf6be581ec085414317b6f0e96c5323c7856eb8e63b0eed11dce8a7bead31d99",
+  "receipt": "93555900d9bc522410d1d6729fd7757c5c975699a2fbe7b7199515b6cd51cc2b",
+  "checks": 9
+ },
+ {
+  "n": 13,
+  "keys": [
+   "centralEdge",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "negativeReturn",
+    "formula": "other(other(allCases,allCases), change(centralEdge, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/13.obl",
+  "source": "b9f03526f95ec0540e3f61501255c0f6b558ed2b1075a24ff797adc011de3288",
+  "receipt": "ca35c42c37b4bb36fd041ab7344dc508ea169041a4383de75062d7025244db8c",
+  "checks": 9
+ },
+ {
+  "n": 14,
+  "keys": [
+   "siteZero",
+   "nextBoundary",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "laterBoundary",
+    "formula": "other(other(other(allCases,allCases), change(nextBoundary, other(other(allCases, extraBit0), other(allCases,allCases)))), change(siteZero, other(other(other(allCases, extraBit0), change(nextBoundary, other(extraBit0, other(allCases, extraBit0)))), other(other(allCases,allCases), change(nextBoundary, other(other(allCases, extraBit0), other(allCases,allCases)))))))",
+    "cost": 4
+   }
+  ],
+  "path": "decoders/14.obl",
+  "source": "41d0017cea8a3ce7ed85b9efa63a1b2f3db62678b12142a18484e2917980f213",
+  "receipt": "c9b898d6bf240e53942fd54e24e7db52722374612d40e251436ab0e3914ffcea",
+  "checks": 8
+ },
+ {
+  "n": 15,
+  "keys": [
+   "turnForOddB",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "recovery",
+    "formula": "other(extraBit0, change(turnForOddB, other(other(allCases, extraBit0), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/15.obl",
+  "source": "7d073a3e477cc4a5a8798063798c6c69f68b3a8777a5ce64846e0a587e95036a",
+  "receipt": "a97e942c73a4d78e7b6f80e2329a991d91922254b4a5f3d8d4bd32d8a4f77461",
+  "checks": 11
+ },
+ {
+  "n": 16,
+  "keys": [
+   "legalRead",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "drawOneOptimal",
+    "formula": "other(other(allCases,allCases), change(legalRead, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/16.obl",
+  "source": "7e4ff548969215908fab460a2cc59a3bda0677f54ee2d4a015a2016b5f84c5d5",
+  "receipt": "5b4e57903a3666d8af76a31db5d3e0c587637ba4fe475bd3954258656a3a4817",
+  "checks": 16
+ },
+ {
+  "n": 17,
+  "keys": [
+   "tile15",
+   "tile18",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "persistence",
+    "formula": "other(other(other(allCases,allCases), change(tile18, other(other(allCases, extraBit0), other(allCases,allCases)))), change(tile15, other(other(extraBit0, change(tile18, other(other(allCases,allCases), extraBit0))), other(other(allCases,allCases), change(tile18, other(other(allCases, extraBit0), other(allCases,allCases)))))))",
+    "cost": 4
+   }
+  ],
+  "path": "decoders/17.obl",
+  "source": "81fc72567c86d449febe8c5b3c1f9719ac864a96c2b61a6a63d239d29d8ff87a",
+  "receipt": "b68b64604a9d10faeca5f3ed612d506edeae93b36464febbf649c9fdc0edcb6e",
+  "checks": 7
+ },
+ {
+  "n": 18,
+  "keys": [
+   "radialDepthOne",
+   "radialDepthThree",
+   "verticalDepthFive",
+   "verticalDepthSeven",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "meridianTwoQ",
+    "formula": "other(other(allCases,allCases), change(radialDepthOne, other(other(other(allCases,allCases), change(radialDepthThree, other(other(other(allCases,allCases), change(verticalDepthFive, other(other(other(allCases,allCases), change(verticalDepthSeven, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases))))",
+    "cost": 4
+   }
+  ],
+  "path": "decoders/18.obl",
+  "source": "f58ab491e65ec034ea703ea207475f4c6c8031af6e17bd53cd9928c41f100f51",
+  "receipt": "18c8a04fde772c07efdc2351191192f02b1d8232a5cbf2d00706072b8c4110ab",
+  "checks": 11
+ },
+ {
+  "n": 19,
+  "keys": [
+   "pooledKnown",
+   "pooledOne",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "aliceKnows",
+    "formula": "other(other(allCases,allCases), change(pooledKnown, other(other(allCases, extraBit0), other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/19.obl",
+  "source": "b45abbed701c4bf3704934543865157940e72e1980ddbb58fea1c074bccedd6b",
+  "receipt": "d792fecd5163cc5f1801f3e36fe4844da5a9590c9b42b2e88dbf0656de2e5fc9",
+  "checks": 11
+ },
+ {
+  "n": 20,
+  "keys": [
+   "reversedSource",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "responseFlips",
+    "formula": "other(other(allCases,allCases), change(reversedSource, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/20.obl",
+  "source": "e42cb5c6139ebd29e12230ca43ff35bcbaf74c2d67bc0f2b56a7154bfcaafa74",
+  "receipt": "dc151ce568929f31f6f5d5cd28b0264df5d4e60e5fb01e0eb127220209af8614",
+  "checks": 8
+ },
+ {
+  "n": 21,
+  "keys": [
+   "firstDetector",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "parityFrequency",
+    "formula": "other(extraBit0, change(firstDetector, other(other(allCases, extraBit0), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/21.obl",
+  "source": "a0dc6b552aec383e1ea436d49392d484add9eaf97847ff88b47c0c7f80839992",
+  "receipt": "414c059f0592459ff73908c06da51cd2e9b391b204a12b4d85509fbb16e35dfd",
+  "checks": 9
+ },
+ {
+  "n": 22,
+  "keys": [
+   "input",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "constantTwice",
+    "formula": "extraBit0",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/22.obl",
+  "source": "083f8032a8ab227ff2f9fa8d7fafeaf1bcc4430a99228d10a143aba3311c59c0",
+  "receipt": "9f53568c46708a6f72212a2c06881940190cda85722f68fc3d9c5719e85f8ee1",
+  "checks": 10
+ },
+ {
+  "n": 23,
+  "keys": [
+   "firstDisplay",
+   "secondDisplay",
+   "thirdDisplay",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "firingParity",
+    "formula": "other(other(extraBit0, change(thirdDisplay, other(other(allCases, extraBit0), extraBit0))), change(secondDisplay, other(other(other(allCases, extraBit0), change(thirdDisplay, other(extraBit0, other(allCases, extraBit0)))), other(extraBit0, change(thirdDisplay, other(other(allCases, extraBit0), extraBit0))))))",
+    "cost": 4
+   }
+  ],
+  "path": "decoders/23.obl",
+  "source": "a87ac2f30ec6e59b67874695a51c7ff172936d369bd250796bf73ba2ad4b74d5",
+  "receipt": "c8475d7ddb2b819e513e4e878c24443e478ecca9359ee6f01338d11f5543e8ae",
+  "checks": 12
+ },
+ {
+  "n": 24,
+  "keys": [
+   "entryReading0b0",
+   "entryReading0b1",
+   "entryReading0b2",
+   "extraBit0",
+   "extraBit1"
+  ],
+  "terms": [
+   {
+    "target": "answerReading0b0",
+    "formula": "other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(allCases, change(extraBit0, other(other(allCases, extraBit1), allCases))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(allCases, change(extraBit0, other(other(allCases, extraBit1), allCases))), other(allCases,allCases)))), other(allCases,allCases)))))))",
+    "cost": 7
+   },
+   {
+    "target": "answerReading0b1",
+    "formula": "other(allCases,allCases)",
+    "cost": 0
+   },
+   {
+    "target": "answerReading0b2",
+    "formula": "other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(extraBit1, change(extraBit0, other(other(allCases,allCases), extraBit1))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(extraBit1, change(extraBit0, other(other(allCases,allCases), extraBit1))), other(allCases,allCases)))), other(allCases,allCases)))))))",
+    "cost": 7
+   },
+   {
+    "target": "answerReading0b3",
+    "formula": "other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(other(allCases,allCases), change(extraBit0, other(other(allCases, extraBit1), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(allCases,allCases), change(entryReading0b2, other(other(other(allCases,allCases), change(extraBit0, other(other(allCases, extraBit1), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))))))",
+    "cost": 7
+   }
+  ],
+  "path": "decoders/24.obl",
+  "source": "38112afe75abbc36360c057ed4823c22639d32086537f127c65d89ade104c235",
+  "receipt": "45123196162b1832d1a9ffe76786f700fe2fab38afe5ba92d6c77ad6b8d3d360",
+  "checks": 12
+ },
+ {
+  "n": 25,
+  "keys": [
+   "siteFour",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "siteSix",
+    "formula": "other(other(allCases,allCases), change(siteFour, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/25.obl",
+  "source": "31cda29aa39d5e54241137a27617e37ed5f7560fac62f4e0521396e554f28b6e",
+  "receipt": "604a9d8d06cdfe245f9a13e484027e4db7ea308389f267182f4a3623cc03ad99",
+  "checks": 10
+ },
+ {
+  "n": 26,
+  "keys": [
+   "literalProfile",
+   "extraBit0",
+   "extraBit1",
+   "extraBit2",
+   "extraBit3"
+  ],
+  "terms": [
+   {
+    "target": "answerReading0b0",
+    "formula": "other(allCases, literalProfile)",
+    "cost": 0
+   },
+   {
+    "target": "answerReading0b1",
+    "formula": "other(allCases, literalProfile)",
+    "cost": 0
+   },
+   {
+    "target": "answerReading0b2",
+    "formula": "other(allCases, literalProfile)",
+    "cost": 0
+   },
+   {
+    "target": "answerReading0b3",
+    "formula": "other(allCases,allCases)",
+    "cost": 0
+   },
+   {
+    "target": "answerReading0b4",
+    "formula": "other(extraBit0, change(literalProfile, other(other(allCases,allCases), extraBit0)))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b5",
+    "formula": "other(extraBit1, change(literalProfile, other(other(allCases,allCases), extraBit1)))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b6",
+    "formula": "other(extraBit2, change(literalProfile, other(other(allCases,allCases), extraBit2)))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b7",
+    "formula": "other(extraBit3, change(literalProfile, other(other(allCases,allCases), extraBit3)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/26.obl",
+  "source": "208d9e30d147cb59504bb1656f48f576348977d04270f2bf8ca043db87166166",
+  "receipt": "bbdac9e35b91d9ab92eb68a3161f35188e0e0ee38e497c695a633c9deb1e8efd",
+  "checks": 20
+ },
+ {
+  "n": 27,
+  "keys": [
+   "sourceIsHubA",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "movesUnderTurn",
+    "formula": "other(allCases, extraBit0)",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/27.obl",
+  "source": "27f8d7a206507d2b41ed7f56343327bcdc5a5ac55247812cd725fd6b95594b80",
+  "receipt": "1d40cef968045bf562158979d0caaa71f37faf5cbe3ac98f3965198c153e18fe",
+  "checks": 9
+ },
+ {
+  "n": 28,
+  "keys": [
+   "contractAccess",
+   "transposeAccess",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "bulk",
+    "formula": "other(other(allCases,allCases), change(contractAccess, other(other(other(allCases,allCases), change(transposeAccess, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))",
+    "cost": 2
+   }
+  ],
+  "path": "decoders/28.obl",
+  "source": "405d22ed168298b8e924e815574166017e519ad640ef50f4f9f2a33dcbc14f8f",
+  "receipt": "94da332078309ee437c41b33b3fbd5488ab4eb333b9841cd9e0c9ae9c8a4b9bd",
+  "checks": 9
+ },
+ {
+  "n": 29,
+  "keys": [
+   "graphAndTotals",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "countLow",
+    "formula": "other(extraBit0, change(graphAndTotals, other(other(allCases,allCases), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/29.obl",
+  "source": "a0ec4e787c78e13c92152f403c599552299f7a6599979c31609ed102da6998bb",
+  "receipt": "36af58783ec225bbc615605052323ff8a0e86ff3b8e58ce2e0f2101414ee7abf",
+  "checks": 9
+ },
+ {
+  "n": 30,
+  "keys": [
+   "oldReturns",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "sourceAC",
+    "formula": "other(extraBit0, change(oldReturns, other(other(allCases,allCases), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/30.obl",
+  "source": "9e2d307a5994728f6e4363b49d7c42b464f35b1e2f5e8489dde898df87826b17",
+  "receipt": "378ad5fb3c6e922a2e369600d99868abf7da1366131aef37085cfe10fc194535",
+  "checks": 9
+ },
+ {
+  "n": 31,
+  "keys": [
+   "againstA",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "actualAB",
+    "formula": "other(allCases, extraBit0)",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/31.obl",
+  "source": "be6f5316b299eceb7637faeac18074c911061ee247b8e9c3a87c98c3b5774e49",
+  "receipt": "19636b04122a8968db3c2044c8c99e94ded9de9f1e70ddcf68620f88b592d2f8",
+  "checks": 8
+ },
+ {
+  "n": 32,
+  "keys": [
+   "leftReceipt",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "previouslyDifferent",
+    "formula": "other(allCases, extraBit0)",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/32.obl",
+  "source": "6f0f0f7cc65c8aaa4c8474394a13ce3f0c73068463be16566027c1b6424a69f8",
+  "receipt": "a93f810f835e3e0c184929bba80e072c7e8a6ac26fb182494b318f6ff17c5f8a",
+  "checks": 11
+ },
+ {
+  "n": 33,
+  "keys": [
+   "againstA",
+   "againstB",
+   "againstC",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "futureDifference",
+    "formula": "other(other(allCases,allCases), change(againstA, other(other(other(allCases,allCases), change(againstB, other(other(other(allCases, extraBit0), change(againstC, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), other(allCases,allCases))))",
+    "cost": 3
+   }
+  ],
+  "path": "decoders/33.obl",
+  "source": "cab279375c4b351ec281e52e75007c377945b8efc26e05e75c8a492405a46ee1",
+  "receipt": "9fc39be21bf1e6e474f250d05861e3b6ab958c7ce13494b61ba08ddc586a1b02",
+  "checks": 7
+ },
+ {
+  "n": 34,
+  "keys": [
+   "rivalEndpoint",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "quaternionSign",
+    "formula": "other(extraBit0, change(rivalEndpoint, other(other(allCases, extraBit0), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/34.obl",
+  "source": "295a855b026f783b6505b147f1645d745c899c9e2448986a67eae39dc58f3e73",
+  "receipt": "41e42dc83462755d99e665c5ffa57009320b049206c8b52b56c930565034d1f5",
+  "checks": 8
+ },
+ {
+  "n": 35,
+  "keys": [
+   "firstComparison",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "handedness",
+    "formula": "extraBit0",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/35.obl",
+  "source": "bea9f72f3cef3c0070077d7036770cb3c4bd3e8cbc422c70ba76e7a55532d292",
+  "receipt": "559eb5d4f2cab7fda05bbf4a0278f84885003b0a1541de580e1d22b20bbbc7e3",
+  "checks": 14
+ },
+ {
+  "n": 36,
+  "keys": [
+   "firstReturn",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "unanimous",
+    "formula": "other(other(allCases, extraBit0), change(firstReturn, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/36.obl",
+  "source": "bdc930dd553bce36f58da0df18e49b779a7018a99bd2aec079785d01f6291753",
+  "receipt": "42ca7d2a0aa99115dc4de8f5e3c87129067020eaef655628e337515f3b5430fc",
+  "checks": 8
+ },
+ {
+  "n": 37,
+  "keys": [
+   "bProductive",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "bc",
+    "formula": "other(extraBit0, change(bProductive, other(other(allCases, extraBit0), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/37.obl",
+  "source": "0781349742ef7b61b38d738c4fa6b4ea1e330b526a3d701abf4d77b57e069460",
+  "receipt": "f9dfdca6b1f98307901b2f6032bd3c0786b09c1d8a0221dffacd4170ca9e33c5",
+  "checks": 12
+ },
+ {
+  "n": 38,
+  "keys": [
+   "noRecord",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "moved",
+    "formula": "other(extraBit0, change(noRecord, other(other(allCases,allCases), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/38.obl",
+  "source": "40c07164c8b390692f0483dd9dd6113275b13c57570030f71726629002fd34cc",
+  "receipt": "819679a0d6d4fecc2ad1d0df37838bb2a4a5383d98410567497cadd89a8de5cb",
+  "checks": 10
+ },
+ {
+  "n": 39,
+  "keys": [
+   "xd",
+   "xy",
+   "rdBefore",
+   "ryBefore",
+   "hdBefore",
+   "hyBefore",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "sustained",
+    "formula": "other(other(other(allCases,allCases), change(xy, other(other(other(other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0)))))), change(ryBefore, other(other(allCases,allCases), other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))))))))), change(rdBefore, other(other(allCases,allCases), other(other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0)))))), change(ryBefore, other(other(allCases,allCases), other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0)))))))))))), other(allCases,allCases)))), change(xd, other(other(allCases,allCases), other(other(allCases,allCases), change(xy, other(other(other(other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0)))))), change(ryBefore, other(other(allCases,allCases), other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))))))))), change(rdBefore, other(other(allCases,allCases), other(other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0)))))), change(ryBefore, other(other(allCases,allCases), other(other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0))), change(hdBefore, other(other(allCases,allCases), other(extraBit0, change(hyBefore, other(other(allCases,allCases), extraBit0)))))))))))), other(allCases,allCases)))))))",
+    "cost": 33
+   }
+  ],
+  "path": "decoders/39.obl",
+  "source": "18ad833787d27462f8cb4f94d947d6cdf43194ed1ef7a7e03d1ec3b059d587ec",
+  "receipt": "1d658968b68cd2a6de9c62613c6bb58056312b5b776ac41c3e2787c9d71087ed",
+  "checks": 9
+ },
+ {
+  "n": 40,
+  "keys": [
+   "retainedProbe",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "missingLinkACAB",
+    "formula": "other(allCases, extraBit0)",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/40.obl",
+  "source": "1b607132572b54435ab2f7238fcd2f3a11c22fc0c5b1aabeec085f2bbf692bb6",
+  "receipt": "0a8c5f6bbba1428ec49c50f042a06740732428abc62dae7b67121ce9bc3eccc9",
+  "checks": 8
+ },
+ {
+  "n": 41,
+  "keys": [
+   "positiveRecord",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "positiveEncounterGenerates",
+    "formula": "other(allCases, extraBit0)",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/41.obl",
+  "source": "7bd83d571f5dd7b49e7a8932409d51d55b8a27854a36dac85ee679cdb9dc2625",
+  "receipt": "c8e5f741ccfe5d1c4aee8edfca38372e08f7092826fdd2f62c14f43941c4e013",
+  "checks": 8
+ },
+ {
+  "n": 42,
+  "keys": [
+   "leftDistinct",
+   "rightDistinct",
+   "outerDistinct",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "returnedToSeed",
+    "formula": "other(other(other(allCases,allCases), change(rightDistinct, other(other(other(allCases,allCases), change(outerDistinct, other(other(allCases, extraBit0), other(allCases,allCases)))), other(allCases,allCases)))), change(leftDistinct, other(other(allCases,allCases), other(other(allCases,allCases), change(rightDistinct, other(other(other(allCases,allCases), change(outerDistinct, other(other(allCases, extraBit0), other(allCases,allCases)))), other(allCases,allCases)))))))",
+    "cost": 5
+   }
+  ],
+  "path": "decoders/42.obl",
+  "source": "20cea023e4bea5ee80f6967d7796b4583ab0071a2abeeab5e65e24b00fe43563",
+  "receipt": "22c8447024ece4f0a4f9fae3c14aef01ced3680923c80884f3ae271b553263a1",
+  "checks": 8
+ },
+ {
+  "n": 43,
+  "keys": [
+   "edge02",
+   "edge09",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "switchSide",
+    "formula": "extraBit0",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/43.obl",
+  "source": "4f27a8a2438eabad0fc64d3b201bff4c79ffb89c773f61deee47ccfb6bc2be43",
+  "receipt": "7046a3d6e3ba6b7822d252bf68f4c951ff3a5a3736672d9002e5007669f6b77f",
+  "checks": 11
+ },
+ {
+  "n": 44,
+  "keys": [
+   "start",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "next",
+    "formula": "other(extraBit0, change(start, other(other(allCases, extraBit0), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/44.obl",
+  "source": "aec6931d491182718ebfb85001a2a211b8e865d87846582cb0e64efd05dde9a8",
+  "receipt": "81ad834b7ddceb4b508dcd6e5de40de1deacc086ff80b9020020dda7fa96dec8",
+  "checks": 7
+ },
+ {
+  "n": 45,
+  "keys": [
+   "selectedU",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "selectedSound",
+    "formula": "other(extraBit0, change(selectedU, other(other(allCases, extraBit0), extraBit0)))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/45.obl",
+  "source": "19fa12c7645fe67f936546eb137fcef4e2893e46cfe0dc29a61d9c5eaea28af7",
+  "receipt": "9fa643e07ad43098657bde5dd7579359196fd7282fb98d44e4061f3393eb2b23",
+  "checks": 12
+ },
+ {
+  "n": 46,
+  "keys": [
+   "firstCharge",
+   "secondCharge",
+   "successorWitness",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "changed",
+    "formula": "other(other(other(allCases,allCases), change(secondCharge, other(other(extraBit0, change(successorWitness, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))), change(firstCharge, other(other(other(other(allCases,allCases), change(successorWitness, other(other(allCases, extraBit0), other(allCases,allCases)))), change(secondCharge, other(other(allCases,allCases), other(other(allCases,allCases), change(successorWitness, other(other(allCases, extraBit0), other(allCases,allCases))))))), other(other(allCases,allCases), change(secondCharge, other(other(extraBit0, change(successorWitness, other(other(allCases,allCases), extraBit0))), other(allCases,allCases)))))))",
+    "cost": 8
+   }
+  ],
+  "path": "decoders/46.obl",
+  "source": "e721ab66ba20b257ac2be7c7a9b589a6f2bbed3cd82ddea67dde4aa2808b547a",
+  "receipt": "9297227efe04f3aed0eca41ac548f029b0ca1437c440d0ec5ce1f3470d8339f0",
+  "checks": 8
+ },
+ {
+  "n": 47,
+  "keys": [
+   "crossX",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "nativeExchange",
+    "formula": "other(other(allCases,allCases), change(crossX, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/47.obl",
+  "source": "6ceea2f1ed0befc09c52a0f35f4bb983e3045a322a20002aebcac14ea9649b58",
+  "receipt": "ffc0599647aa2c59a9de98056ab04a31ef0a9ab42ab5529a8a2dfea3a0dc973a",
+  "checks": 8
+ },
+ {
+  "n": 48,
+  "keys": [
+   "carrier_after",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "required_comparison",
+    "formula": "extraBit0",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/48.obl",
+  "source": "f529404718592cbf351889f47f39db994945e975485eb00717163817adf4e834",
+  "receipt": "5dfce827c2971762c5b2c16b526f11668623c21ca26eecfa6e88f8846aea3496",
+  "checks": 9
+ },
+ {
+  "n": 49,
+  "keys": [
+   "entryReading0b0",
+   "entryReading0b1",
+   "entryReading0b2",
+   "entryReading0b3",
+   "entryReading0b4",
+   "entryReading0b5",
+   "entryReading0b6",
+   "entryReading0b7",
+   "entryReading0b8",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "lossWithinTwo",
+    "formula": "other(other(allCases,allCases), change(entryReading0b0, other(other(other(other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b2, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases))))))), change(entryReading0b1, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b2, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b3, other(other(other(allCases,allCases), change(entryReading0b4, other(other(other(allCases,allCases), change(entryReading0b5, other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases)))), change(entryReading0b6, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b7, other(other(other(allCases,allCases), change(entryReading0b8, other(extraBit0, other(allCases,allCases)))), other(allCases,allCases))))))), other(allCases,allCases)))), other(allCases,allCases)))), other(allCases,allCases)))))))))), other(allCases,allCases))))",
+    "cost": 36
+   }
+  ],
+  "path": "decoders/49.obl",
+  "source": "3025e74d49d6131e46bb097200aa1a1117c5f676217ecfbcdbcc4de9519fc9df",
+  "receipt": "04c8edf98ccc5c791d5bbc63a23dfe2ef63171731f7625e6303988032e17bb2d",
+  "checks": 12
+ },
+ {
+  "n": 50,
+  "keys": [
+   "distinction",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "moved_reading",
+    "formula": "other(other(allCases,allCases), change(distinction, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/50.obl",
+  "source": "5bb02018366b68c333b8ab2c76a046241f699def0f105fa497995c7c878afa14",
+  "receipt": "cdb9a43bc3f35e08e7cf58cc0cf8f39e8bc626336575d9e6482c44346a6ce07a",
+  "checks": 10
+ },
+ {
+  "n": 51,
+  "keys": [
+   "atThirty",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "fullReversal",
+    "formula": "other(other(allCases,allCases), change(atThirty, other(other(allCases, extraBit0), other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/51.obl",
+  "source": "77a3b65728d18a5e3858da8e68f0a993a788a12c7c8e236fb1402d535c53666d",
+  "receipt": "c8a8ddbeac9a2250e7ef289d2ad346aba543cde9079c226cb6f45ce1cd726b63",
+  "checks": 10
+ },
+ {
+  "n": 52,
+  "keys": [
+   "spacingThree",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "isTargetC",
+    "formula": "other(other(allCases, extraBit0), change(spacingThree, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/52.obl",
+  "source": "fbeb09f2ef13043658ad73bee203bd3359131c8ef519a18cd5fcabb7ecc802f3",
+  "receipt": "afd52b81c58d5e4ba90fec2584d6b8e625789b859fc868c1f5372fe7af687dfd",
+  "checks": 10
+ },
+ {
+  "n": 53,
+  "keys": [
+   "emittedFirstIsB",
+   "emittedSecondIsB",
+   "pendingA",
+   "pendingB",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "emittedFirstPair",
+    "formula": "other(other(other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0))), change(emittedSecondIsB, other(other(allCases,allCases), other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0)))))), change(emittedFirstIsB, other(other(allCases,allCases), other(other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0))), change(emittedSecondIsB, other(other(allCases,allCases), other(extraBit0, change(pendingA, other(other(extraBit0, change(pendingB, other(other(allCases,allCases), extraBit0))), extraBit0)))))))))",
+    "cost": 11
+   }
+  ],
+  "path": "decoders/53.obl",
+  "source": "c51a0a2824f82649a1fe117e60d37f689ac5c7de4bea2cb67944c811266cdd52",
+  "receipt": "698a564defe4d6fbee1f38314b6b4cc3ccb937201f88834dcd7ecff202a5a13a",
+  "checks": 10
+ },
+ {
+  "n": 54,
+  "keys": [
+   "repeatRecord",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "lostSignal",
+    "formula": "other(other(allCases,allCases), change(repeatRecord, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/54.obl",
+  "source": "9d6d8623702220996b02502670c4ba3b28198d856ba237417a0bed46458b8aab",
+  "receipt": "1606e45dd468f7acdee504ae62af7b07f041cce9edbec10ef87b804ea918f07e",
+  "checks": 8
+ },
+ {
+  "n": 55,
+  "keys": [
+   "entryReading0b0",
+   "entryReading0b1",
+   "entryReading0b2",
+   "entryReading0b3",
+   "entryReading0b4",
+   "entryReading0b5",
+   "entryReading0b6",
+   "entryReading0b7",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "answerReading0b0",
+    "formula": "other(other(allCases,allCases), change(entryReading0b0, other(other(other(other(other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))))))))), change(entryReading0b3, other(other(allCases,allCases), other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))))))))), change(entryReading0b2, other(other(allCases,allCases), other(other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))))))))), change(entryReading0b3, other(other(allCases,allCases), other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))))))))))))))), change(entryReading0b1, other(other(allCases,allCases), other(other(other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))))))))), change(entryReading0b3, other(other(allCases,allCases), other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))))))))), change(entryReading0b2, other(other(allCases,allCases), other(other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))))))))), change(entryReading0b3, other(other(allCases,allCases), other(other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0)))))), change(entryReading0b5, other(other(allCases,allCases), other(other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))), change(entryReading0b6, other(other(allCases,allCases), other(extraBit0, change(entryReading0b7, other(other(allCases,allCases), extraBit0))))))))))))))))))))), other(allCases,allCases))))",
+    "cost": 128
+   },
+   {
+    "target": "answerReading0b1",
+    "formula": "other(other(allCases,allCases), change(entryReading0b0, other(other(other(other(allCases,allCases), change(entryReading0b2, other(other(other(other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))))))))), change(entryReading0b3, other(other(allCases,allCases), other(other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))))))))))))))), other(allCases,allCases)))), change(entryReading0b1, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b2, other(other(other(other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))))))))), change(entryReading0b3, other(other(allCases,allCases), other(other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))))))))), change(entryReading0b4, other(other(allCases,allCases), other(other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases))))))), change(entryReading0b5, other(other(allCases,allCases), other(other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading0b6, other(other(other(allCases, extraBit0), change(entryReading0b7, other(other(allCases,allCases), other(allCases, extraBit0)))), other(other(allCases,allCases), change(entryReading0b7, other(other(allCases, extraBit0), other(allCases,allCases)))))))))))))))), other(allCases,allCases))))))), other(allCases,allCases))))",
+    "cost": 82
+   }
+  ],
+  "path": "decoders/55.obl",
+  "source": "490b91ea39a6896dd32fbb0502bcce8fb71855cf713451f70af2622f6c919c34",
+  "receipt": "89673b8fc7fec75e92d597ab07865db3dbfde6f147e60ebcab0b424a80230d6f",
+  "checks": 9
+ },
+ {
+  "n": 56,
+  "keys": [
+   "sharedTitle",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "answerReading0b0",
+    "formula": "other(extraBit0, change(sharedTitle, other(other(allCases,allCases), extraBit0)))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b1",
+    "formula": "other(extraBit0, change(sharedTitle, other(other(allCases,allCases), extraBit0)))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b2",
+    "formula": "other(allCases,allCases)",
+    "cost": 0
+   },
+   {
+    "target": "answerReading0b3",
+    "formula": "other(other(allCases, extraBit0), change(sharedTitle, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b4",
+    "formula": "other(other(allCases, extraBit0), change(sharedTitle, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   },
+   {
+    "target": "answerReading0b5",
+    "formula": "other(other(allCases, extraBit0), change(sharedTitle, other(other(allCases,allCases), other(allCases, extraBit0))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/56.obl",
+  "source": "87bfaaff0d0626b607efd04c78e87c12f9aef1293c50b3b303ca8572824fb7a7",
+  "receipt": "9b7797f1b67f00ff6a74774cec3aa388eb12a7667315e75b86dd56ea1a2a17e7",
+  "checks": 14
+ },
+ {
+  "n": 57,
+  "keys": [
+   "nowPositive",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "afterALeftPositive",
+    "formula": "extraBit0",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/57.obl",
+  "source": "7b3a229643dd6a2f11564c4d55d999059f72face7ed4fd2be52658f3f73b6776",
+  "receipt": "eb3a8d7bd2074d89cfb8707946380253fcfac61fb42ff55b43138fae93b3d8cb",
+  "checks": 12
+ },
+ {
+  "n": 58,
+  "keys": [
+   "probe12",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "probe15",
+    "formula": "other(allCases, extraBit0)",
+    "cost": 0
+   }
+  ],
+  "path": "decoders/58.obl",
+  "source": "3e93a64bf025ff81fb288044a7bf7fb4de7c4a576fd669151c626cb3d2ba90c6",
+  "receipt": "5580c2ba82981c44ff5fc007ab9e666a891b6c17b5292f79a6bbab4cae9a284e",
+  "checks": 10
+ },
+ {
+  "n": 59,
+  "keys": [
+   "pooledAnswer",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "firstCanAnswer",
+    "formula": "other(other(allCases,allCases), change(pooledAnswer, other(other(allCases, extraBit0), other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/59.obl",
+  "source": "e97aaa2a1981f6e781eda9f3be5c845f29f3db1e26d4def6e8fa246bc96f4cd5",
+  "receipt": "2603e39c61e53236715f26845841d6535ea6a545cc3b0f1df6925e6b3372bef7",
+  "checks": 9
+ },
+ {
+  "n": 60,
+  "keys": [
+   "publicReport",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "continuation",
+    "formula": "other(other(allCases,allCases), change(publicReport, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/60.obl",
+  "source": "d4c018e0452a206425351fbfe5bdf19a5f1f85ea6667ac5d2def82a5ed4a1b34",
+  "receipt": "544970d3a6ca661dbe4021fa22ad7060d970edc8952e078580e231731ae0796e",
+  "checks": 8
+ },
+ {
+  "n": 61,
+  "keys": [
+   "calibration",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "production",
+    "formula": "other(other(allCases,allCases), change(calibration, other(extraBit0, other(allCases,allCases))))",
+    "cost": 1
+   }
+  ],
+  "path": "decoders/61.obl",
+  "source": "7dfc55f15e15b1eb3768dc98b710c5cab848f6074f37f5f2abdf8d990898c825",
+  "receipt": "9b84f4d1c9cfa94edc26f97a5af950c249dace1f2374737e981c4fad7f38d5ca",
+  "checks": 12
+ },
+ {
+  "n": 62,
+  "keys": [
+   "entryReading0b0",
+   "entryReading0b1",
+   "entryReading1b0",
+   "entryReading1b1",
+   "extraBit0"
+  ],
+  "terms": [
+   {
+    "target": "answerReading0b0",
+    "formula": "other(other(allCases,allCases), change(entryReading0b0, other(other(other(other(allCases,allCases), change(entryReading1b0, other(other(other(allCases, extraBit0), change(entryReading1b1, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases)))), change(entryReading0b1, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading1b0, other(other(other(allCases, extraBit0), change(entryReading1b1, other(other(allCases,allCases), other(allCases, extraBit0)))), other(allCases,allCases))))))), other(allCases,allCases))))",
+    "cost": 6
+   },
+   {
+    "target": "answerReading0b1",
+    "formula": "other(other(other(allCases,allCases), change(entryReading0b1, other(other(other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading1b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases))))))), other(allCases,allCases)))), change(entryReading0b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading0b1, other(other(other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases)))), change(entryReading1b0, other(other(allCases,allCases), other(other(allCases,allCases), change(entryReading1b1, other(other(allCases, extraBit0), other(allCases,allCases))))))), other(allCases,allCases)))))))",
+    "cost": 9
+   }
+  ],
+  "path": "decoders/62.obl",
+  "source": "367b08826560d732088bb2c3c7f71374df2acf62e6c39584d99478dba59f00b6",
+  "receipt": "83e803f42111a54d20064cb33265e79e4e2e50126bad7a69e55a94a6952705ca",
+  "checks": 10
+ }
+]

@@ -1,0 +1,26 @@
+model ActiveComponent {
+  case [star,starIdle,bHub,bHubIdle,cHub,cHubIdle,dHub,dHubIdle]
+}
+read bc = [0,0,1,1,1,1,0,0]
+read bd = [0,0,1,1,0,0,1,1]
+read cd = [0,0,0,0,1,1,1,1]
+read isolatedEdge = [0,1,0,1,0,1,0,1]
+read toggle = [1,1,1,1,1,1,1,1]
+
+read bProductive = change(bc,bd)
+read bcAfterSelectingCD = other(bc,toggle)
+read bdAfterSelectingCD = other(bd,toggle)
+read bcAfterSelectingBD = other(bc,toggle)
+read bdAfterSelectingBC = other(bd,toggle)
+read afterCD = change(bcAfterSelectingCD,bdAfterSelectingCD)
+read afterBD = change(bcAfterSelectingBD,bd)
+read afterBC = change(bc,bdAfterSelectingBC)
+
+refute covers(bProductive,bc)
+refute covers([bProductive,afterCD,afterBD,afterBC],isolatedEdge)
+prove covers([bProductive,afterCD,afterBD,afterBC],bc)
+prove covers([bProductive,afterCD,afterBD,afterBC],bd)
+prove covers([bProductive,afterCD,afterBD,afterBC],cd)
+prove covers([bc,bd,cd],afterCD)
+prove covers([bc,bd,cd],afterBD)
+prove covers([bc,bd,cd],afterBC)

@@ -1,0 +1,44 @@
+model ReturnedWitness { case [quiet,live,swappedQuiet,swappedLive] }
+read xa = [0,0,1,1]
+read xb = [1,1,0,0]
+read ya = [1,1,0,0]
+read yb = [0,0,1,1]
+read da = [0,0,0,1]
+read db = [0,1,0,0]
+read blank = [0,0,0,0]
+read sustained = [0,1,0,1]
+
+read xyforward = change(xa,yb)
+read xyback = change(xb,ya)
+read xy = other(xyforward,xyback)
+read xdforward = change(xa,db)
+read xdback = change(xb,da)
+read xd = other(xdforward,xdback)
+read rdBefore = blank
+read ryBefore = blank
+read hdBefore = blank
+read hyBefore = blank
+refute covers([xd,xy,rdBefore,ryBefore,hdBefore,hyBefore],sustained)
+
+read xysuma = other(xa,ya)
+read xysumb = other(xb,yb)
+read ra = change(xy,xysuma)
+read rb = change(xy,xysumb)
+read rdf = change(ra,db)
+read rdb = change(rb,da)
+read rd = other(rdf,rdb)
+read rdsuma = other(ra,da)
+read rdsumb = other(rb,db)
+read ha = change(rd,rdsuma)
+read hb = change(rd,rdsumb)
+read scratchRestoredA = other(ra,ra)
+read scratchRestoredB = other(rb,rb)
+prove covers([ha,hb],sustained)
+prove covers([scratchRestoredA,scratchRestoredB],blank)
+refute covers([scratchRestoredA,scratchRestoredB],sustained)
+refute covers(sustained,[ha,hb])
+# Additional code local to each attained record.
+read extraBit0 = [0,1,0,1]
+prove covers([xd,xy,rdBefore,ryBefore,hdBefore,hyBefore,extraBit0],sustained)
+prove covers([xd,xy,rdBefore,ryBefore,hdBefore,hyBefore,sustained],extraBit0)
+refute covers([xd,xy,rdBefore,ryBefore,hdBefore,hyBefore],sustained)

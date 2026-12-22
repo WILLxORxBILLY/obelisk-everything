@@ -1,0 +1,21 @@
+model AddressedRecovery { case [mask00,mask01,mask10,mask11] }
+read siteFour = [0,0,1,1]
+read siteFive = [0,1,0,1]
+read siteSix = [0,0,0,1]
+read jointPresence = change(siteFour,siteFive)
+read siteDisagreement = other(siteFour,siteFive)
+refute covers(siteFour,siteSix)
+refute covers(siteFive,siteSix)
+refute covers(siteDisagreement,siteSix)
+prove covers([siteFour,siteFive],siteSix)
+prove covers(jointPresence,siteSix)
+prove covers(siteSix,jointPresence)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1]
+prove covers([siteFour,extraBit0],siteSix)
+prove covers([siteFour,siteSix],extraBit0)
+refute covers(siteFour,siteSix)
+read allCases = [1,1,1,1]
+decoder0 = derive([siteFour,extraBit0],siteSix)
+read prediction0 = other(other(allCases,allCases), change(siteFour, other(extraBit0, other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,siteSix),0)

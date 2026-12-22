@@ -1,0 +1,22 @@
+model LivingSwitch {
+  case [allLow, witnessHigh, secondHigh, changeDown, changeUp, firstWitnessHigh, witnessLow, allHigh]
+}
+read firstCharge = [0,0,0,0,1,1,1,1]
+read secondCharge = [0,0,1,1,0,0,1,1]
+read witnessCharge = [0,1,0,1,0,1,0,1]
+read enabled = other(firstCharge,secondCharge)
+read witnessDifference = other(firstCharge,witnessCharge)
+read changed = change(enabled,witnessDifference)
+read successorDifference = other(witnessDifference,changed)
+read successorWitness = other(firstCharge,successorDifference)
+read challengedDifference = [1,1,1,1,1,1,1,1]
+read freshResponse = change(enabled,challengedDifference)
+refute covers([firstCharge,secondCharge,successorWitness],changed)
+refute covers(successorWitness,freshResponse)
+prove covers([firstCharge,secondCharge,successorWitness],freshResponse)
+prove covers([firstCharge,secondCharge,witnessCharge],changed)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,0,1,0,1,0,0]
+prove covers([firstCharge,secondCharge,successorWitness,extraBit0],changed)
+prove covers([firstCharge,secondCharge,successorWitness,changed],extraBit0)
+refute covers([firstCharge,secondCharge,successorWitness],changed)

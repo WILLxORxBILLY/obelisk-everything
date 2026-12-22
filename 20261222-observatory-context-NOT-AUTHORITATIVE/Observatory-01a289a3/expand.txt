@@ -1,0 +1,16 @@
+from library import books
+direct={}
+for i,r in enumerate(json.load(open(H+'blueprint.json')),1):
+ k='Plan'+str(i);chapters[k]=dict(group='06   Nine planning chapters',title=r['title'],file=H+'blueprint.json',s='# '+r['title']+'\n\n'+r['md']);direct['#plan/'+str(i)]=k
+for i,(title,f) in enumerate(books):
+ k=next((k for k,v in chapters.items() if P(v['file']).resolve()==f.resolve()),None)
+ if k is None:
+  k='Book'+str(i);add('07   Observatory shelf',k,title,f)
+ direct['#books/'+str(i)]=k
+direct.update({'#map/story':'Story','#map/latest':'Latest','#map/foundation':'Brief','#map/machine':'Frontier','#map/node.b0':'Book110','#map/node.mandate.receiver':'Main','#map/meaning.148':'mlattice','#inquiry/quartet':'Work','#inquiry/report':'Work','#inquiry/other':'O','#inquiry/turn':'O'})
+for i in [404,405,406]:
+ direct['#map/meaning.'+str(i)]='programs'
+src={}
+for k in ['01a29203','01a29078']:
+ f=next(P('sessions').glob(k+'*.js'))
+ src[k]=json.loads(f.read_text()[5:-1])

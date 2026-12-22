@@ -1,0 +1,32 @@
+model PooledAnswerOwnership { case [unknown,zeroByAlice,zeroByBob,zeroByBoth,oneByAlice,oneByBob,oneByBoth] }
+
+read aliceKnows = [0,1,0,1,1,0,1]
+read bobKnows = [0,0,1,1,0,1,1]
+read aliceOne = [0,0,0,0,1,0,1]
+read bobOne = [0,0,0,0,0,1,1]
+
+read sharedKnowledge = change(aliceKnows,bobKnows)
+read exclusiveKnowledge = other(aliceKnows,bobKnows)
+read pooledKnown = other(sharedKnowledge,exclusiveKnowledge)
+read sharedOne = change(aliceOne,bobOne)
+read exclusiveOne = other(aliceOne,bobOne)
+read pooledOne = other(sharedOne,exclusiveOne)
+read recoveredAliceOne = change(pooledOne,aliceKnows)
+read recoveredBobOne = change(pooledOne,bobKnows)
+
+refute covers([pooledKnown,pooledOne],aliceKnows)
+refute covers([pooledKnown,pooledOne],bobKnows)
+refute covers([pooledKnown,pooledOne,aliceKnows],bobKnows)
+refute covers([pooledKnown,pooledOne,bobKnows],aliceKnows)
+prove covers([pooledKnown,pooledOne,aliceKnows,bobKnows],[aliceKnows,aliceOne,bobKnows,bobOne])
+prove covers(recoveredAliceOne,aliceOne)
+prove covers(recoveredBobOne,bobOne)
+# Additional code local to each attained record.
+read extraBit0 = [0,0,1,0,0,1,0]
+prove covers([pooledKnown,pooledOne,extraBit0],aliceKnows)
+prove covers([pooledKnown,pooledOne,aliceKnows],extraBit0)
+refute covers([pooledKnown,pooledOne],aliceKnows)
+read allCases = [1,1,1,1,1,1,1]
+decoder0 = derive([pooledKnown,pooledOne,extraBit0],aliceKnows)
+read prediction0 = other(other(allCases,allCases), change(pooledKnown, other(other(allCases, extraBit0), other(allCases,allCases))))
+prove force(allCases,1,other(prediction0,aliceKnows),0)
