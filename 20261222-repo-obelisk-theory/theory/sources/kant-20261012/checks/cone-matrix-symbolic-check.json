@@ -1,0 +1,12 @@
+{
+  "matrix": "Matrix([[t + x, y], [y, t - x]])",
+  "characteristic_polynomial": "lambda**2 - 2*lambda*t + t**2 - x**2 - y**2",
+  "eigenvalues": [
+    "t + sqrt(x**2 + y**2)",
+    "t - sqrt(x**2 + y**2)"
+  ],
+  "height_mapping": "Matrix([[-h + x + 1, y], [y, -h - x + 1]])",
+  "trace": "2 - 2*h",
+  "departure_plus_minimum_eigenvalue": "0",
+  "status": "Symbolic identities verified; positivity equivalence uses 0 <= h <= 1 and nonnegative radial distance."
+}

@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-15",
+  "scope": "Current operational directions and readiness; full retained-session accounting belongs in research/history/. This register is not a theory ratification service.",
+  "owner": "claude-code-head-d1e4e452 (continued as session 36b53b10), head from 2026-11-15: Will opened it with a prompt naming it the fresh head, and on 2026-11-15 told it to read the old head session and pick up where it leaves off (\"then i will only be working from in here\"). Before it: claude-code-head-b7231f99, head from 2026-11-13 03:54Z: Will opened the session with a message whose first line he wrote, \"OBELISK HEAD - theory advancement\", the rest a prompt the session e13cf057 rendered for him and he carried by hand (ledger dec-20261113-head-theory-advancement-opening). Read as head under the working agreement, not as his word for theory text, adoption, a law, main, pushes or deletions except where he gives it. Before it: claude-code-session-e13cf057, lead for the bookkeeping fixes only, from 2026-11-11 21:23Z: Will answered its question \"Should this session act as lead for the bookkeeping fixes?\" by the reply button \"Yes, this one\" (a click; ledger dec-20261111-e13cf057-lead-for-bookkeeping-click). No session is lead for theory work. Before it: claude-code-head-62d1a55c, sealed 2026-11-11 on Will's \"seal it all up\"; the next lead is whoever Will names (records/runs/20261111-seal/HANDOFF.md). 62d1a55c was named by Will 2026-11-11 (\"This session is lead for now\"); 346801cb held it 2026-11-10; optimus through 2026-11-09",
+  "decisions": [
+    {
+      "id": "direction-his-latest-word-governs-20261115",
+      "status": "confirmed_direction",
+      "summary": "Will's latest word on what the model is governs, typed or pasted, wherever he said it; the approved text is its record and must be brought up to match; where it lags, a session uses his word and says the text is behind; a guard or a missing approval row never decides whether his word counts. Whatever he sends, typed or pasted, is his: never weighed by whether he or an LLM wrote it; push back only on the merits (Will, typed, 2026-11-15). This overtakes every earlier line saying the approved text governs. CLAUDE.md is cut to 35 lines: small jobs are done in one pass with no tracker issue, helpers, review or run folder.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261115-rules-his-word-governs",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-fundamentals",
+      "status": "confirmed_direction",
+      "summary": "Shared project and goal-directedness are fundamental across systems; configuration/state non-equivalence is not a discovery; activation is A-salience, not compliance.",
+      "evidence_path": "theory/decisions.md",
+      "evidence_locator": "W-082/W-083, W-077 and 2026-11-04 corrections; primary references linked there",
+      "integration_paths": [
+        "AGENTS.md",
+        "theory/current.md",
+        "theory/decisions.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-organization-first",
+      "status": "confirmed_direction",
+      "summary": "Resolve repository authority and semantic architecture before further substantive science; organize around theory and evidence, not inherited oversight folders or convenient drawing-rule tooling.",
+      "evidence_path": ".arkenos/runs/20261106-repository-continuity/prowl-audit.md",
+      "evidence_locator": "Primary direction audit, 2026-11-04 organization and theory corrections",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/system-spec.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-concurrent-modes",
+      "status": "confirmed_direction",
+      "summary": "Conceptual, mathematical and lab work are concurrent modes, not mandatory stages. Will contributes intuitive mathematical reasoning; agents own formal translation and verification.",
+      "evidence_path": ".arkenos/runs/20261106-platform-programme-lineage-seal/lineage.json",
+      "evidence_locator": "Owner directions and their primary conversation locators; see SEAL.md sections 1-3",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/system-spec.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-compiling-scope",
+      "status": "confirmed_direction",
+      "summary": "Scope/spec under deterministic meaningful representation of everything in Obelisk and systematically parsable surface language: a compiling problem. Do not demand a premise experiment, silently narrow everything or equate denotation with truth-decidability.",
+      "evidence_path": ".arkenos/runs/20261106-platform-programme-lineage-seal/lineage.json",
+      "evidence_locator": "2026-11-06 compiling-premise, parsability and no-experiment user turns, with exact locators in lineage",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/system-spec.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-external-knowledge",
+      "status": "confirmed_direction",
+      "summary": "External notes and consumed sources remain external by default; selected context requires provenance and attribution. Canonicle is product-only; oversight library material seeds Knowledge, not Obelisk architecture. Do not clone, move, reorganize or delete that corpus.",
+      "evidence_path": ".arkenos/runs/20261106-repository-continuity/prowl-audit.md",
+      "evidence_locator": "2026-11-06 oversight/Knowledge clarification and external-context direction, primary locators",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/system-spec.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-full-history-accounting",
+      "status": "confirmed_direction",
+      "summary": "Account for every retained workspace session and work branch in a durable shared session/decision/outcome ledger, with exact provenance, current disposition and ongoing maintenance. Selected recent-direction reconciliation is not exhaustive historical accounting.",
+      "evidence_path": ".arkenos/runs/20261106-full-session-accounting/request.md",
+      "evidence_locator": "Will, current conversation, 2026-11-06 03:56:07 UTC, user message 7f33441d",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/history/README.md",
+        "research/operations.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-portable-workflow",
+      "status": "confirmed_direction",
+      "summary": "GitHub must not be load-bearing in the research workflow; hosting is replaceable. This direction is not evidence of tested recovery or permission to initialize Git.",
+      "evidence_path": ".arkenos/runs/20261106-repository-continuity/prowl-audit.md",
+      "evidence_locator": "P2, 2026-11-05 19:56 UTC: explicit no-load-bearing-GitHub direction",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/system-spec.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-continuity-repair",
+      "status": "confirmed_direction",
+      "summary": "Fix repository organization/readiness and session decision carry-forward. Explicit directions need integration, not repeated requests for ratification; proposals and new theory still need their own authority.",
+      "evidence_path": ".arkenos/runs/20261106-repository-continuity/prowl-audit.md",
+      "evidence_locator": "Current user request, 2026-11-06; primary locator in audit",
+      "integration_paths": [
+        "README.md",
+        "AGENTS.md",
+        "research/operations.md",
+        "research/operating-state.json"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-head-claude-20261110",
+      "status": "confirmed_direction",
+      "summary": "Will named the Claude Code session 346801cb head on 2026-11-10 and directed it to sort everything out and connect the threads before bringing him decisions. Standing rules relayed in the 2026-11-09 handoff: no commit, push, send or publish without his word; rulings recorded verbatim; findings first; one question at a time. Subagents run on Opus 5.5 and Sonnet 5.5. Also carried in CLAUDE.md and STATUS.md, which this register's path rule does not admit. Overtaken on commits and pushes by the rule of 2026-11-13 (direction-commit-freely-push-on-approval-20261113).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "rows dec-20261110-head-named-claude-346801cb, dec-20261110-go-steps-1-3-subagent-models, dec-20261110-straighten-first; quotes agent-recorded from the live session",
+      "integration_paths": [
+        "AGENTS.md",
+        "research/operating-state.json",
+        "research/history/decisions.jsonl",
+        "archive/research/proposals/standing-2026-11-10/WHERE-EVERYTHING-STANDS.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-inclusion-bar-20261110",
+      "status": "confirmed_direction",
+      "summary": "A measurement or rule enters the model only if it is geometrically meaningful to make it a rule, or there is a testable hypothesis behind it; never default yes or no (Will, 2026-11-10).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261110-inclusion-bar-hypothesis-testable; quotes agent-recorded from the live session",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-reconcile-dont-ask-20261110",
+      "status": "confirmed_direction",
+      "summary": "Reconciling the record is the session's job, not Will's; only genuine forks of meaning go to him (Will, 2026-11-10).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261110-reconciliation-is-the-sessions-job; quotes agent-recorded from the live session",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-research-and-deliberate-20261110",
+      "status": "confirmed_direction",
+      "summary": "Research questions are researched and deliberated by the session, not put back to Will (Will, 2026-11-10).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261110-research-and-deliberate-not-ask; quotes agent-recorded from the live session",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-lead-62d1a55c-20261111",
+      "status": "confirmed_direction",
+      "summary": "Will named the Claude Code session 62d1a55c lead on 2026-11-11 (\"This session is lead for now\"). It sealed and handed off the same day on his word; the next lead is whoever he names. Start from records/runs/20261111-seal/HANDOFF.md.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261111-this-session-is-lead, dec-20261111-seal-and-handoff; quotes agent-recorded from the live session",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-substance-not-wording-20261111",
+      "status": "confirmed_direction",
+      "summary": "Turn to substantive work, not wording: \"i dont really care that much about your wording lines\"; the next session is to be oriented around nontrivial things besides wording and semantics (Will, 2026-11-11).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261111-wording-lines-fine-get-to-substance, dec-20261111-seal-and-handoff; quotes agent-recorded from the live session",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-law-of-dynamics-not-a-pick-20261111",
+      "status": "confirmed_direction",
+      "summary": "A law of motion or of energy dynamics is not to be put to Will as a pick or a choice between candidates: his correction to session e13cf057 on 2026-11-11, after it ended a report by asking him to pick between two candidate laws (his words are in the ledger row). Agent-written, not part of his direction: the session's own working rule in consequence is to derive such a law from what the theory fixes or carry it as a hypothesis with a stated test.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261111-law-of-dynamics-is-not-a-pick; quote script-checked against the session transcript",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-tight-ship-watch-and-order-20261111",
+      "status": "confirmed_direction",
+      "summary": "Session e13cf057 is to look at the other sessions, where substantive theory work is going on, and keep track of it; and to focus on what must be done to get everything in order, reconciled and validated, with a high bar for what gets adopted and for how it gets adopted and becomes authoritative: \"this is a phd level theory program. never forget that\" (Will, 2026-11-11).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261111-tight-ship-watch-and-order; quote script-checked against the session transcript",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-lead-for-bookkeeping-e13cf057-20261111",
+      "status": "confirmed_direction",
+      "summary": "Session e13cf057 acts as lead for the bookkeeping fixes: tracker writes, dated notes on records, check configuration. Given by a click on the reply button \"Yes, this one\", not typed words. Read narrowly by the session: not his word for theory text, approvals, the rules, commits, main, deletions or anything outside the project.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261111-e13cf057-lead-for-bookkeeping-click; a click, recorded as a click",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-head-b7231f99-20261113",
+      "status": "confirmed_direction",
+      "summary": "Session b7231f99 is head for theory advancement: his own typed line \"OBELISK HEAD - theory advancement\" opening a carried, agent-written prompt that sets verify-and-report, then readiness on three next steps, no law chosen, nothing adopted, main moved only on his word.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261113-head-theory-advancement-opening; the typed line script-checked, the rest checked identical to the rendered prompt",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-fix-and-reconcile-20261113",
+      "status": "confirmed_direction",
+      "summary": "Fix and reconcile now everything that needs no new ruling of his, using subagents as needed; over half of what is listed needs no decision from him or his ruling is already on record; stop and ask only at a critical decision (Will, typed, 2026-11-13). Read as his word for fixes committed on the head's branch; main and pushes are asked for. Overtaken on commits and pushes by the rule of 2026-11-13 (direction-commit-freely-push-on-approval-20261113).",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261113-fix-everything-now; quote script-checked against the session transcript",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-same-page-current-model-20261114",
+      "status": "confirmed_direction",
+      "summary": "The whole repository on the same page, not regressive and entropic (Will, typed to the head session b7231f99, 2026-11-14, tracker #228: \"we need the whole repo to be on the same page and not regressive and entropic\"). Agent-recorded from here on: the current model is stated in plain words at the top of theory/current.md (\"The model now, in plain words\"), restating theory/CURRENT-POSITION.md and theory/APPROVALS.jsonl through W-105 (TC-044, TC-045); the approved text governs, never that statement. The statement sorts what it restates three ways, as the head session's reading of W-105 and of this direction, which came with a paste of his advisor's text asking for the split; it is not a new rule of his: what the things are, which the approved text says, in his sentences where it quotes him; what follows, proved by mathematics under the encoding stated with each result (W-103); how the things behave, which the approved text says \"is to be derived from how such things work in the natural world and then tested\", with \"No law of either field or of the boundary is chosen\" (W-105), and a law of dynamics is not put to him as a pick (direction-law-of-dynamics-not-a-pick-20261111). In questions put to Will, plain words come before labels (his rule of 2026-10-22 in CLAUDE.md). The pictures listed there as superseded (cells that move or travel, expression as another word for cell, content that fills, the cylinder as a rule, the angle test from A and the interior built on it, nothing placed inside the cone, the tent and the envelope drawing rules, a storing surface as the model, activation computed from cells, L1 used for a distance, picking a law) are history and are not current.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261114-b7231f99-msg-9637 (row 575); approved text theory/CURRENT-POSITION.md and theory/APPROVALS.jsonl W-105",
+      "integration_paths": [
+        "research/operating-state.json",
+        "theory/current.md",
+        "AGENTS.md",
+        "README.md",
+        "theory/README.md"
+      ],
+      "disposition": "integrated"
+    },
+    {
+      "id": "direction-commit-freely-push-on-approval-20261113",
+      "status": "confirmed_direction",
+      "summary": "Commit freely on working branches. When Will approves a change, that approval is also his word to put it on main and push it, once the checks pass; he is not asked again for the push. His word is still needed for the theory text, the rules, anything else that leaves the project, spending and deleting. The head session asked \"Should I replace that rule in CLAUDE.md with \\\"commit freely; push to main when I approve a change and the checks pass\\\"?\" and he typed \"sure\" with a conditional clause, omitted (Will, 2026-11-13). This replaces every earlier \"never commit or push without his word\" line. Also carried at the top of CLAUDE.md, which this register's path rule does not admit.",
+      "evidence_path": "research/history/decisions.jsonl",
+      "evidence_locator": "dec-20261113-sure-commit-freely-push-on-approval (row 480); tracker #214",
+      "integration_paths": [
+        "research/operating-state.json",
+        "research/history/decisions.jsonl"
+      ],
+      "disposition": "integrated"
+    }
+  ],
+  "documents": [
+    {
+      "path": "research/architecture.md",
+      "standing": "historical_proposal",
+      "notice": "Historical proposal; not current operating instructions.",
+      "superseded_by": "research/system-spec.md"
+    },
+    {
+      "path": "research/programme.md",
+      "standing": "historical_proposal",
+      "notice": "Historical proposal; not current operating instructions.",
+      "superseded_by": "research/system-spec.md"
+    }
+  ],
+  "readiness": {
+    "production_ready": false,
+    "meaning": "Reliable research-system operation and recovery, not merely passing finite fixtures. No deployed full-language compiler is claimed.",
+    "gates": [
+      {
+        "id": "current-authority",
+        "status": "verified",
+        "requirement": "Audited current directions, entry point and historical proposal standing agree; generated navigation and specified drift tests pass independent review. This is not complete historical capture or a guarantee of future compliance.",
+        "evidence_path": ".arkenos/runs/20261106-repository-continuity/review.md",
+        "next_action": "Integrate each subsequent direction in shared current authority and review its primary evidence; rerun checks after changes."
+      },
+      {
+        "id": "repository-integrity",
+        "status": "verified",
+        "requirement": "Stock canonical tracked-file verification and both unit suites must pass, with unavailable and historical citations explicitly scoped rather than claimed resolved.",
+        "evidence_path": "tools/verify_repository.py",
+        "next_action": "Measured 2026-11-13 at 2b8f299a in the head working copy (tracker #210): 101 root tests and 241 package tests (2 skips) pass; stock verification 0 errors; the full Lean reproduce.sh passes with only the three standard axioms. Measured 2026-11-08: 101 root tests and 241 package tests (2 skips) pass; stock verification reports 0 errors in 426 canonical files, 389 hash-bound unavailable citations, and 602 historical-link occurrences. Preserve these source boundaries and rerun make check after changes; this is not semantic validation, external-source recovery, or blanket CI-policy equivalence."
+      },
+      {
+        "id": "full-history-accounting",
+        "status": "open",
+        "requirement": "Every retained workspace session/run is inventoried and substantively reconciled into a maintained provenance-linked ledger, with explicit exclusions, unresolved work and live cutoffs; completeness/drift checks and independent review pass.",
+        "evidence_path": ".arkenos/runs/20261106-full-session-accounting/request.md",
+        "next_action": "Coverage through snapshot-002 and the 164 tasks/*.json records are reconciled in the ledger (536 session rows, 137 decision rows, 0 candidate rows left): the task records were read in full, 162 are duplicates of already-counted carriers and carry pointer rows without double-counting, 2 had no carrier and keep their unindexed-task-record rows, 0 new decisions. Resolve the owner decisions recorded in research/history/report.md, fix the rejected OB-51 schema-v2 scan defects (including extending discover() to reach tasks/*.json, which it still does not), and run the next scan --previous from snapshot-002."
+      },
+      {
+        "id": "semantic-compiler-contract",
+        "status": "open",
+        "requirement": "Faithful language/semantics, source/IR/view authority, adequacy, revisions and unresolved-coverage contract specified and reviewed for all Obelisk.",
+        "evidence_path": "research/compiler-contract.md",
+        "next_action": "Reset from 'verified' to 'open' on 2026-11-10 by the head as a correction of record, reversible on Will's word. The design exists in research/compiler-contract.md, whose own line 3 says 'design output, not adopted architecture' and whose lines 6-8 and 418-421 say verification against it is a separate, separately authorized step. Commit 260eebb wrote the design and marked this gate verified in the same step; the two review passes it cites were subagents spawned and briefed by the design's author, and no review record is in the repository (research/proposals/standing-2026-11-10/readers/R1-contract-and-carriers.md). Remaining: an independent review with a record; the bounded adequacy sweep the contract's section 3.9 defines but does not run; Will's word on whether the design is adopted. The contract adopts no theory, toolchain, backend or dependency."
+      },
+      {
+        "id": "compiler-implementation",
+        "status": "not_implemented",
+        "requirement": "Implementation and semantic/correspondence checks meet an accepted compiler contract, without conflating parsed, well-denoted and true.",
+        "evidence_path": "research/system-spec.md",
+        "next_action": "Only after contract and implementation scope are settled; no compiler implementation is represented by current fixtures."
+      },
+      {
+        "id": "recovery-and-portability",
+        "status": "unverified",
+        "requirement": "Independent clean-copy recovery covers canonical content, required provenance and live assignment state, with scoped privacy/export boundaries.",
+        "evidence_path": ".arkenos/runs/20261106-platform-programme-lineage-seal/SEAL.md",
+        "next_action": "Design a bounded recovery check without relocating the preserved corpus; current local checks are not a restore test."
+      },
+      {
+        "id": "operating-burden",
+        "status": "unverified",
+        "requirement": "Actual use demonstrates that Will does not repeatedly restate decisions or administer status; no measured benefit is invented.",
+        "evidence_path": "research/operations.md",
+        "next_action": "Agents carry forward and close decisions; evaluate observed use, not a synthetic convenience score."
+      }
+    ]
+  }
+}

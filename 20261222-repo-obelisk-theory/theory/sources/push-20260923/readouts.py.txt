@@ -1,0 +1,100 @@
+"""Vectorized readouts over time for a run: input R_obs[T, A, L]. Revised per R4 (amendment 18).
+Declared constants: EPS=0.05 apex censor; FLOOR=0.1 signal floor for increment statistics; jump threshold 3 x robust SD; AR1>0.97 => tau nonreverting (declared);
+Sokal truncation at 6*tau; jump-count continuity 0.5; harmonic amplitudes use a single convention (2|F_k|/A for 0<k<A/2, |F_k|/A at Nyquist)."""
+import numpy as np
+PI = np.pi
+EPS = 0.05
+FLOOR = 0.1
+
+def _harm(sec):
+    """Return amplitude of harmonics 1 and 4 of sector-mean series with a uniform amplitude convention; NaN for m4 if A<=8 (Nyquist or beyond)."""
+    A = sec.shape[1]
+    F = np.fft.rfft(np.nan_to_num(sec, nan=0.0), axis=1)
+    amp1 = 2 * np.abs(F[:, 1]) / A
+    amp4 = (2 * np.abs(F[:, 4]) / A) if A > 8 else np.full(sec.shape[0], np.nan)
+    m0 = np.abs(F[:, 0]) / A
+    return amp1, amp4, m0
+
+def readouts_series(R, h, theta, eps=EPS, R_fix=2.0, q=0.98):
+    T, A, L = R.shape
+    dth = 2 * PI / A; dh = 1.0 / L
+    c = 1.0 - h
+    G = 0.5 * (R ** 2 - c[None, None, :] ** 2).sum(axis=(1, 2)) * dth * dh
+    s = np.sqrt(np.maximum(PI + 3 * G, 1e-12))
+    a = theta % (PI / 2); a = np.where(a > PI / 4, PI / 2 - a, a)
+    r0 = 1.0 / np.cos(a)
+    rp = (s[:, None, None] / 2) * r0[None, :, None] * c[None, None, :]
+    DV = 0.5 * np.abs(R ** 2 - rp ** 2).sum(axis=(1, 2)) * dth * dh
+    mask = h <= 1 - eps
+    D = R / c[None, None, :] - 1.0
+    D[:, :, ~mask] = np.nan
+    Dp = rp / c[None, None, :] - 1.0
+    DR = np.nanmean(np.abs(D - Dp)[:, :, mask], axis=(1, 2))
+    Dl = np.nanmean(D, axis=1)                              # [T, L] layer means (angle-averaged)
+    Dlm = Dl[:, mask]; hm = h[mask]
+    A_abs = Dlm.std(axis=1)
+    A_idx = A_abs / Dlm.mean(axis=1)
+    hx = hm - hm.mean()
+    tilt = (Dlm * hx[None, :]).sum(axis=1) / (hx ** 2).sum()
+    # ray alignment per R3 §2c: angle-average of within-ray variance of D (amendment 18, R4 defect 15)
+    A_ray = np.sqrt(np.nanmean(np.nanvar(D[:, :, mask], axis=2), axis=1))
+    sec = np.nanmean(D, axis=2)                              # [T, A] sector means (height-averaged)
+    m1_abs, m4_abs, m0 = _harm(sec)
+    m1 = m1_abs / m0; m4 = m4_abs / m0
+    Dm = D[:, :, mask]
+    jag_h = np.sqrt(np.nanmean(np.diff(Dm, 2, axis=2) ** 2, axis=(1, 2))) if Dm.shape[2] > 2 else np.full(T, np.nan)
+    jag_t = np.sqrt(np.nanmean((np.roll(Dm, -1, 1) - 2 * Dm + np.roll(Dm, 1, 1)) ** 2, axis=(1, 2)))
+    miss = np.isnan(R).any(axis=(1, 2))
+    C1 = np.where(miss, np.nan, np.nanmax(np.nan_to_num(R, nan=-1), axis=(1, 2)))
+    C2 = np.where(miss, np.nan, 1.0 + np.nanmax(np.nan_to_num(D, nan=-np.inf), axis=(1, 2)))
+    C1q = np.nanquantile(R.reshape(T, -1), q, axis=1)
+    C2q = 1.0 + np.nanquantile(D[:, :, mask].reshape(T, -1), q, axis=1)
+    C3 = np.full(T, R_fix)
+    # concentration: ONE functional for truth and readout (amendment 18, R4 defect 6): max relative departure / mean relative departure
+    conc = np.nanmax(np.nan_to_num(D, nan=-np.inf), axis=(1, 2)) / np.nanmean(D, axis=(1, 2))
+    cross_unit = (C1 > 1.0).astype(float)                    # crossing of the package's unit minimal-meaning wall (R5 case 22)
+    for arr in (G, s, DV, DR, C1q, C2q, conc, A_idx, A_abs, A_ray, tilt, m1, m4, m1_abs, m4_abs, jag_h, jag_t):
+        arr[miss] = np.nan
+    return dict(G=G, s=s, DV=DV, DR=DR, A=A_idx, A_abs=A_abs, A_ray=A_ray, tilt=tilt, m1=m1, m4=m4, m1_abs=m1_abs, m4_abs=m4_abs, jag_h=jag_h, jag_t=jag_t,
+                C1=C1, C2=C2, C1q=C1q, C2q=C2q, C3=C3, conc=conc, cross_unit=cross_unit, Dl=Dl, sec=sec, miss=miss, D=D)
+
+def layer_to_band(Dl, h, eps=EPS):
+    """Average observed layers into 4 equal-height bands using nanmean; return band means [T,4] and actual mean heights of the layers used per band."""
+    L = Dl.shape[1]; f = L // 4
+    Db = np.nanmean(Dl.reshape(Dl.shape[0], 4, f), axis=2)
+    hb = np.array([np.nanmean(np.where(h[b * f:(b + 1) * f] <= 1 - eps, h[b * f:(b + 1) * f], np.nan)) for b in range(4)])
+    return Db, hb
+
+def timescale_stats(x, k_sigma=3.0, max_lag=40, floor=FLOOR):
+    """Increment statistics on a level series x with a declared signal floor applied to ALL statistics (amendment 18, R4 defect 14).
+    sd: SD of increments; jumps: count of |dx|>3*robust SD; jsize_rel: mean |dx|/x over jumps (relative size, R4 defect 9); ar1; tau (Sokal, truncated 6*tau; NaN if ar1>0.97)."""
+    x = np.asarray(x, float)
+    ok = np.isfinite(x) & (x > floor) if floor is not None else np.isfinite(x)
+    xs = np.where(ok, x, np.nan)
+    dx = np.diff(xs); lev = xs[:-1]
+    m = np.isfinite(dx)
+    dx = dx[m]; lev = lev[m]
+    if len(dx) < 10:
+        return dict(sd=np.nan, jumps=np.nan, jsize_rel=np.nan, ar1=np.nan, tau=np.nan, n=int(len(dx)))
+    mad = np.median(np.abs(dx - np.median(dx))) * 1.4826
+    thr = k_sigma * max(mad, 1e-12)
+    jumps = np.abs(dx) > thr
+    jsize_rel = float((np.abs(dx[jumps]) / lev[jumps]).mean()) if jumps.any() else 0.0
+    xv = xs[np.isfinite(xs)]
+    v = xv.var()
+    if v <= 1e-18 or len(xv) < 20:
+        return dict(sd=float(dx.std()), jumps=int(jumps.sum()), jsize_rel=jsize_rel, ar1=np.nan, tau=np.nan, n=int(len(dx)))
+    xc = xv - xv.mean()
+    ac = [np.mean(xc[:-k] * xc[k:]) / v for k in range(1, min(max_lag, len(xv) // 4))]
+    ar1 = ac[0]; tau = 1.0
+    for k, r in enumerate(ac, 1):
+        if r <= 0: break
+        tau += 2 * r
+        if k >= 6 * tau: break
+    if ar1 > 0.97: tau = np.nan
+    return dict(sd=float(dx.std()), jumps=int(jumps.sum()), jsize_rel=jsize_rel, ar1=float(ar1), tau=float(tau), n=int(len(dx)))
+
+def slope_on_height(y, hb):
+    y = np.asarray(y, float); hb = np.asarray(hb, float); m = np.isfinite(y) & np.isfinite(hb)
+    if m.sum() < 3: return np.nan
+    return float(np.polyfit(hb[m], y[m], 1)[0])

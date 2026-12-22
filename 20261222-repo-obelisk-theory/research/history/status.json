@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "accounting_status": "coverage_complete_through_snapshot-002 + tasks/ partition reconciled 2026-11-07; candidate_reconciliation_complete; schema_v2_rejected; open_items_remain",
+  "complete": false,
+  "scope": "All retained Obelisk workspace session logs, specialist transcripts and specialist run records; no unrelated private archives.",
+  "snapshot": ".arkenos/runs/20261106-full-session-accounting/inventory/snapshot-001",
+  "cutoff": "2026-11-06T04:03:06.372168+00:00",
+  "counts": {
+    "sources": 356,
+    "visible_records": 3495,
+    "parsed_entries": 43999,
+    "malformed_entries": 0,
+    "redactions": 0,
+    "partitions": {
+      "human": {
+        "sources": 9,
+        "visible_records": 653,
+        "issue": "OB-52",
+        "state": "done",
+        "sessions_read": 9,
+        "records_receipted": 653,
+        "decisions": 33,
+        "deliverables": "branches/human/{sessions.jsonl,decisions.jsonl,report.md}"
+      },
+      "early-work": {
+        "sources": 142,
+        "visible_records": 974,
+        "issue": "OB-53",
+        "state": "done",
+        "semantic_read": "974/974 visible records read in full (690 intermediates read 2026-11-07 second resumption); 1 empty-text record read as empty; 0 unread",
+        "decisions": 44,
+        "deliverables": "branches/early-work/{sessions.jsonl,decisions.jsonl,report.md}",
+        "sessions_read": 142,
+        "records_read": 974
+      },
+      "later-work": {
+        "sources": 198,
+        "visible_records": 1849,
+        "issue": "OB-54",
+        "state": "done",
+        "sessions_read": 198,
+        "decisions": 42,
+        "note": "merged 2026-11-07; all 42 rows reconciled 2026-11-07 (fold + lead review); 14 quotes corrected to exact verbatim slices 2026-11-07"
+      },
+      "audit-self": {
+        "sources": 6,
+        "visible_records": 19,
+        "note": "full-accounting audit own sessions; read by parent 2026-11-07; all live at cutoff, tails read in post-cutoff delta",
+        "state": "done",
+        "sessions_read": 6,
+        "records_read": 19,
+        "decisions": 3,
+        "deliverables": "branches/audit-self/{sessions.jsonl,decisions.jsonl,report.md}"
+      },
+      "excluded-usage-ledger": {
+        "sources": 1,
+        "visible_records": 0,
+        "note": "usage/cost ledger, not conversation content"
+      },
+      "post-cutoff": {
+        "state": "done",
+        "window": "2026-11-06T04:03:06Z -> 2026-11-07T07:47:07Z",
+        "snapshot": "inventory/snapshot-002",
+        "appended_tails": 7,
+        "new_sources": 16,
+        "new_visible_records": 364,
+        "records_read": 364,
+        "decisions": 13,
+        "task_state_records": {
+          "total": 164,
+          "state": "reconciled 2026-11-07",
+          "post_cutoff": 8,
+          "unindexed_pre_cutoff": 2,
+          "linked_duplicates_verified": 162,
+          "coverage": "164/164 files read in full (json.load, all 22 keys); 162 are task-state duplicates of carriers already in sessions.jsonl and carry a task-state-pointer row (no double count); 2 have no session carrier and already had unindexed-task-record rows; 0 unreadable",
+          "pointer_rows": 162,
+          "own_content_rows": 0,
+          "fields_machine_checked": "task/context/completion/output are verbatim substrings of the linked carrier for 162/162; error field is absent from the carrier file for the three 2026-11-06 18:2x/18:4x usage-limit failures (it exists only in the task-state record)",
+          "audit": ".arkenos/runs/20261106-full-session-accounting/branches/tasks-reconciliation/{task-file-audit.json,pointers.jsonl,sessions.jsonl,report.md}",
+          "new_decisions": 0
+        },
+        "deliverables": "branches/post-cutoff/{sessions.jsonl,decisions.jsonl,report.md}"
+      }
+    },
+    "snapshot_002": {
+      "sources": 372,
+      "visible_records": 3859,
+      "parsed_entries": 46537,
+      "malformed_entries": 0,
+      "redactions": 0
+    }
+  },
+  "pending": "No partition, delta or candidate fold is open. Still open: (1) owner decisions in report.md (architecture-approval standing; who owns ~/Developer/obelisk; whether the Gemini paste in OB-1 was the owner's); (2) the three unresolved conflicts recorded in ledger.reconciliation.unresolved_conflicts (two architecture-standing, one founder-subset join); (3) OB-51 schema-v2 scan defects, rejected by the 2026-11-07 review (snapshot written inside the read-only source root via symlinked output ancestor; non-string session-record id crashes and cannot be retried; schema_version and cross-root --previous unvalidated); (4) sessions after 2026-11-07T07:47Z need the next scan --previous snapshot-002. The 164 tasks/*.json records are now covered in the ledger (162 task-state-pointer rows, 2 unindexed-task-record rows); the scope gap itself is NOT closed — discover() still does not reach tasks/, so a future scan will not resurface them and new task records need the same manual pass. Reconciliation is complete; certification is not. (5) 2026-11-13 (tracker #211): 17 Claude Code sessions, 7 Cursor transcripts and one Letta group row were added to sessions.jsonl as catalogued only (see claude_code_cursor_letta_catalogue): 2 Claude Code sessions had every Will message in the ledger, 15 did not; after the backfill of the same day (tracker #211, workstream E2) 16 do, and the live head session b7231f99 is left to its head; none is read in full beyond his messages; Cursor and Letta are pending; sessions after the scan time are not covered. (6) 2026-11-14 (tracker #230): 8 more Claude Code sessions (6594689d, 147de0c0, b2612285, 4edff336, 1e2ec1cb, 22fdf85b, 8d31f639, fa4dbc12), the Gemini advisory thread ef4ca737 and the two ChatGPT shares of the cold chat were added to sessions.jsonl as catalogued (561 to 572 rows); every Will message of the 8 Claude Code sessions is in the ledger by message id; the Gemini thread's rows after its filed copy (step 773 on) are not filed and not in the ledger; the earlier Gemini threads 823e101c and 92d163e7 and the Gemini export of research/handoffs/gemini-review-20261113/ are not catalogued. (7) 2026-11-14 evening (tracker #232, follow-up): two Claude Code side forks (c5b63362 of the head session b7231f99, c6f4cf80 of fa4dbc12) catalogued (576 to 578 rows) and the rows b7231f99, 783014d6, fa4dbc12 and 8d31f639 recounted after decisions rows 581 to 604; every Will message of the 27 Claude Code sessions is in the ledger by message id as of about 22:45Z; the live sessions will go on. Four /model commands with no origin mark (16215d28, 58aa4fb9 and e13cf057 on 2026-11-13, b7231f99 on 2026-11-14, the last also in its fork c5b63362) are not counted and have no row. The Gemini thread ef4ca737 is filed to a snapshot of 22:44:31Z and is live. Not catalogued and pending: the Antigravity brain folders 1af48c56 (\"Obelisk Research Partner Orientation\", 2026-11-13, 3 turns), 846d4789 (\"ChatGPT Link Shared Analysis\", 2026-11-14, 4 turns) and faf3151f (2026-11-14, a helper of 846d4789, no turns of his); sessions.jsonl has no status for a source neither held nor cited, so they are listed here and in claude_code_cursor_letta_catalogue.gemini.catalogue_20261114_followup.",
+  "owner": "optimus",
+  "partition_correction": "2026-11-06: 21 undated specialists/_runs records reclassified later-work->early-work using in-record 2026-11-04 start timestamps; correction noted per-row via partition_note in sessions.jsonl. Original filename-date partition was lossy.",
+  "as_of": "2026-11-14",
+  "ledger": {
+    "sessions_rows": 578,
+    "sessions_by_partition": {
+      "human": 9,
+      "early-work": 142,
+      "later-work": 198,
+      "audit-self": 6,
+      "excluded-usage-ledger": 1,
+      "post-cutoff": 16,
+      "unindexed-task-record": 2,
+      "task-state-pointer": 162,
+      "claude-code": 27,
+      "cursor": 7,
+      "letta": 1,
+      "gemini": 5,
+      "chatgpt": 2
+    },
+    "decision_rows": 137,
+    "decisions_by_partition": {
+      "human": 33,
+      "early-work": 44,
+      "later-work": 42,
+      "post-snapshot": 15,
+      "audit-self": 3
+    },
+    "quote_check": "185/185 quoted evidence items are verbatim substrings of snapshot record text (machine-checked 2026-11-07; 27 earlier whitespace-normalized quotes corrected, prior form kept)",
+    "report": "research/history/report.md",
+    "candidate_rows": 0,
+    "dispositions": {
+      "answered": 1,
+      "blocked": 2,
+      "completed": 6,
+      "completed_with_gaps": 1,
+      "contested": 6,
+      "correction_to_ledger_row": 1,
+      "executed_then_overtaken": 1,
+      "historical": 63,
+      "implemented": 2,
+      "implemented_reported": 3,
+      "in_progress": 1,
+      "integrated": 25,
+      "operational": 1,
+      "recorded_here": 1,
+      "recorded_post_snapshot": 14,
+      "superseded": 7,
+      "superseded_in_part": 1,
+      "verified_exists": 1
+    },
+    "reconciliation": {
+      "folded": "2026-11-07 (two passes: branch fold, then lead review)",
+      "rows": 81,
+      "integrated": 11,
+      "superseded": 4,
+      "contested": 5,
+      "blocked": 1,
+      "historical": 60,
+      "authority_edits": [
+        "research/system-spec.md",
+        "AGENTS.md",
+        "research/operating-state.json",
+        "CURRENT.md (regenerated)"
+      ],
+      "backup": "resume-20261107b/ledger-backups/decisions.pre-candidate-fold.jsonl; resume-20261107c/ledger-backups/decisions.pre-lead-pass2.jsonl",
+      "unresolved_conflicts": [
+        "dec-ew-iss5-architecture-closed-31634aee (ISS-5 accepted/closed) vs research/system-spec.md + operating-state documents: architecture is a historical unadopted proposal",
+        "dec-ew-architecture-review-accept-close-49548a10 (accept and close) vs the same authority standing",
+        "dec-later-work-84055142-ba393a50 / -87bdaa2a / -cf32c4d2: three incompatible founder-subset join splits (538+68 | 86+452 | 55+24+685)"
+      ],
+      "not_integrated_note": "The brief's \"live, not yet integrated\" class is empty after the fold: every current owner-level direction and operational fact was already carried by an authority file. The 60 `historical` rows are session outcomes/findings kept as ledger record; the report names which of them remain open work.",
+      "second_pass": "2026-11-07 lead review: dec-later-work-43172fc7-675c291e reclassified historical->superseded (faa31596 records its fix as taken); the three issue-84055142 join rows reclassified historical->contested after reading their full statements (three incompatible founder-subset splits, no side chosen); back-links corrected (8ba0aa23->ob5 added, 30eeee9f->0ffdfb12 removed as unsupported)."
+    }
+  },
+  "reviews": {
+    "OB-55": {
+      "state": "done",
+      "verdict": "crash fix ACCEPT; symlink-ancestor fix ACCEPT after 2026-11-07 re-fix (suffix-replica bypass refused; 19/19 unit tests)",
+      "path": ".arkenos/runs/20261106-full-session-accounting/inventory/blackout-review/review.md"
+    },
+    "OB-55-schema-v2": {
+      "state": "done",
+      "verdict": "REJECT (blocking): scan writes the snapshot inside the read-only source root through a symlinked output ancestor; a non-string session-record id raises TypeError at session_history.py:345->133 and the retry fails with FileExistsError. Low severity: schema_version unvalidated, cross-root --previous accepted. Delta semantics and record_delta accepted; content-shape narrowing vs v1 recorded as a finding. 19/19 unit tests; check on snapshot-001 and -002 clean, 372/372 closed, prefix audit clean.",
+      "path": ".arkenos/runs/20261106-full-session-accounting/inventory/blackout-review/review-schema-v2.md"
+    }
+  },
+  "post_snapshot_events": [
+    "2026-11-03 factory reset",
+    "2026-11-06 repo restoration to ~/Developer/obelisk (re-verified 2026-11-07; main now 969b5d7)",
+    "2026-11-06 post-cutoff accounting activity (13 rows, kind post_snapshot_event)"
+  ],
+  "coverage_complete": true,
+  "coverage_through": "2026-11-07T07:47:07.966187+00:00 (snapshot-002 start; arkenOS session root for this workspace)",
+  "claude_code_cursor_letta_catalogue": {
+    "as_of": "2026-11-14",
+    "tracker": "#211",
+    "written_by": "agent (workstream E, script-built from transcript metadata)",
+    "state": "catalogued; in the 16 Claude Code sessions other than the live head session b7231f99 every Will message is in the ledger by message id (backfill of 2026-11-13, tracker #211 E2); transcripts not read beyond his messages; arkenOS coverage above is unchanged",
+    "claude_code": {
+      "carrier_root": "~/.claude/projects/-Users-will-Developer-obelisk* (main project plus 4 worktree folders)",
+      "sessions": 27,
+      "window": "2026-11-09T22:02Z to 2026-11-14T22:38Z (as scanned; the first 17 as of 2026-11-13, 8 as of 2026-11-14 afternoon, the last 2 and the recounts of b7231f99, 783014d6, fa4dbc12 and 8d31f639 as of 2026-11-14 about 22:45Z)",
+      "will_messages": 391,
+      "will_messages_in_ledger_by_message_id": 390,
+      "sessions_with_every_will_message_in_ledger": [
+        "0ac4d10e-d2be-4db2-ae3b-54e4f2c590dd",
+        "147de0c0-70fc-413b-bfb4-f6f6f904ce3c",
+        "16215d28-1783-45dc-990d-72c11f5d0cae",
+        "1e2ec1cb-8e25-4337-939d-b56a242d842c",
+        "22fdf85b-72a2-48b8-9215-69812d8aba3b",
+        "346801cb-c2e6-4030-94cb-557d07a3b083",
+        "4edff336-542f-4822-952b-96a4df6d3cf0",
+        "58aa4fb9-809d-41b4-8004-f02b14393fd5",
+        "62d1a55c-4407-43c2-868a-b55fa54a8dfa",
+        "6594689d-5c8a-40be-a9cc-7d0156db8cfa",
+        "6b9619e5-1288-4d1f-b9c8-eff0c5068426",
+        "783014d6-035d-4b31-a5ed-c10adf3bc009",
+        "84cd99e6-fbf5-4e7e-94ee-c51042068e32",
+        "86df4ae0-0580-43bb-8d0c-9276b92c0719",
+        "8d31f639-0edc-4913-ae42-91512c9e4f10",
+        "ab74b5fe-b6b0-4bcb-990c-5202d0273b47",
+        "b2612285-8729-4c84-b891-8a5ae6f16f7a",
+        "b7231f99-3b1b-42bc-9c17-de59801065a9",
+        "c5b63362-dbc9-462b-9729-87e5e093de65",
+        "c6f4cf80-753f-4194-9b8b-1e587c633b80",
+        "cee128fc-2115-4d23-98a9-d528f7eae9c7",
+        "d37b11a3-31a7-46dc-a3c4-cd0d14939ba2",
+        "d4e1903d-3bf1-4bc1-9d3d-f31bea4fa4ad",
+        "e0a2d70d-5164-48c4-85d7-2c865b1a4bb7",
+        "e13cf057-d832-49c3-8bfd-23a9f6e11e5a",
+        "eb32d43f-a239-41bf-ab36-6fce3d3a9682",
+        "fa4dbc12-50bb-4a1c-addf-69a05a54b4f2"
+      ],
+      "sessions_with_some_in_ledger": 0,
+      "sessions_with_none_in_ledger": 0,
+      "rule": "Will message = (a) a user turn with origin kind human, excluding tool results, meta, sidechain, peer, task-notification and continuation-summary turns; (b) a message he sent while the session was working (an attachment of type queued_command with origin kind human); (c) an answer to a question dialog (AskUserQuestion tool result) that holds an answer, an option chosen or text entered. Not counted: user turns with no origin marked human (three found: the opening prompts of cee128fc, shared with its fork 0ac4d10e, and d4e1903d, written by the sessions that started them), and question-dialog results that say he did not answer (three, in 62d1a55c). In ledger = the message uuid appears as a decisions.jsonl evidence message_id (any session_id; forks share uuids, so a fork pair can both show the shared messages). Rule extended 2026-11-13 by workstream E2 to count (b) and (c), as its brief set; the first catalogue counted (a) and also the three opening prompts.",
+      "reading_status_values_used": {
+        "will_messages_all_in_ledger": "every Will message has a ledger evidence entry by message id; assistant turns, tool output and subagent files still unread",
+        "partly_accounted": "some Will messages are in the ledger",
+        "pending": "catalogued only; none in the ledger",
+        "visible_turns_in_ledger": "every visible user turn, as the held archive numbers them, has a ledger evidence entry; the raw payload was not re-counted for other messages"
+      },
+      "subagent_transcripts": "counted per row; not catalogued as rows",
+      "will_messages_counting_note": "Sums over the 17 rows; a message shared by a fork pair counts in both rows. Without that double counting the 16 sessions other than b7231f99 hold 338 Will messages, all in the ledger by message id. The live session b7231f99 is left as catalogued (7 messages, 6 in the ledger at scan time); its head keeps its rows.",
+      "before_backfill_corrected": {
+        "sessions_with_every_will_message_in_ledger": 2,
+        "sessions_with_some_in_ledger": 11,
+        "sessions_with_none_in_ledger": 4,
+        "note": "The catalogue first said 12 and 5; with 17 sessions and 2 complete, the cataloguer's own counts give 11 with some and 4 with none (d37b11a3, e0a2d70d, 16215d28, 6b9619e5)."
+      },
+      "backfill_20261113": {
+        "tracker": "#211, workstream E2",
+        "written_by": "agent (a helper of the head session b7231f99), by script from the transcripts",
+        "rows_added": 116,
+        "rows": "decisions.jsonl rows 349 to 464, in order of message time, ids dec-YYYYMMDD-<session>-msg-<line>",
+        "by_kind": {
+          "owner_paste": 10,
+          "owner_statement": 91,
+          "owner_answer": 13,
+          "owner_message_unclassified": 2
+        },
+        "by_how_sent": {
+          "typed": 92,
+          "of_which_sent_while_the_session_was_working": 19,
+          "of_which_typed_into_a_question_dialog": 1,
+          "equal_to_a_reply_button_label_typed_or_clicked_not_shown": 10,
+          "option_selected_in_a_question_dialog": 2,
+          "holding_pasted_blocks": 10,
+          "authorship_not_settled_by_the_transcript": 2
+        },
+        "rows_with_omissions": 5,
+        "omissions": [
+          "d4e1903d line 669: an API key",
+          "84cd99e6 line 310: an API key",
+          "eb32d43f line 12215: the text after its first two sentences, which includes his full name and details of his computer's storage",
+          "16215d28 line 981: an API key",
+          "16215d28 line 2149: a link to his Perplexity session"
+        ],
+        "not_attributed_to_him": [
+          "d37b11a3 line 740",
+          "eb32d43f line 12215"
+        ],
+        "excluded_as_not_his_messages": [
+          "62d1a55c line 582: question dialog not answered: the tool result says he sent a message instead (that message has its own row)",
+          "62d1a55c line 1060: question dialog not answered: the tool result says he sent a message instead (that message has its own row)",
+          "cee128fc line 8: opening turn written by the session that started this one (its start_session call); origin not marked human; not his words",
+          "62d1a55c line 3041: question dialog not answered: the tool result says he sent a message instead (that message has its own row)",
+          "d4e1903d line 9: opening turn written by the session that started this one (its start_session call); origin not marked human; not his words"
+        ],
+        "already_quoted_without_message_id": "43 of the new rows (17 in 346801cb, 22 in 62d1a55c, 4 in cee128fc, all of 2026-11-10) hold messages whose words were already quoted in 42 of the rows 138 to 186, written live at the time without a message id; each such new row names the older row and changes nothing in it. Those older rows are untouched; whether to merge the two, for instance by adding the message id to the older row, is left to the head.",
+        "live_session_skipped": "b7231f99-3b1b-42bc-9c17-de59801065a9"
+      },
+      "catalogue_20261114": {
+        "tracker": "#230",
+        "written_by": "agent (Skyfire, a helper of the head session b7231f99), by script from transcript metadata and the ledger",
+        "claude_code_rows_added": 8,
+        "added": [
+          "6594689d-5c8a-40be-a9cc-7d0156db8cfa",
+          "147de0c0-70fc-413b-bfb4-f6f6f904ce3c",
+          "b2612285-8729-4c84-b891-8a5ae6f16f7a",
+          "4edff336-542f-4822-952b-96a4df6d3cf0",
+          "1e2ec1cb-8e25-4337-939d-b56a242d842c",
+          "22fdf85b-72a2-48b8-9215-69812d8aba3b",
+          "8d31f639-0edc-4913-ae42-91512c9e4f10",
+          "fa4dbc12-50bb-4a1c-addf-69a05a54b4f2"
+        ],
+        "forks": "147de0c0 is a side fork of 6594689d (30 shared Will-message uuids); b2612285 is a side fork of b7231f99 (21 shared); a shared message is recorded once, citing the session it was forked from",
+        "will_messages_in_the_8": 99,
+        "will_messages_in_the_8_not_in_ledger": 0,
+        "note": "Every Will message of the 8 was already in the ledger by message id (rows 490 to 574) before they were catalogued. The head session b7231f99 was recounted the same day (54 messages, 54 in the ledger) after rows 575 and 576. The other 16 rows keep their counts as last recomputed; will_messages and will_messages_in_ledger above (391, 390) are the 2026-11-13 sums over the first 17 rows and are not recomputed. sessions_with_some_in_ledger and sessions_with_none_in_ledger are recomputed over the 25 rows (0 and 0; before: 1 and 0, the 1 being b7231f99 at its scan).",
+        "sum_over_25_rows_as_now_in_sessions_jsonl": {
+          "will_messages": 550,
+          "will_messages_in_ledger": 550,
+          "counting_note": "a message shared by a fork pair counts in both rows"
+        },
+        "sessions_rows_before_after": [
+          561,
+          572
+        ]
+      },
+      "catalogue_20261114_followup": {
+        "tracker": "#232 (follow-up)",
+        "written_by": "agent (Skyfire, a helper of the head session b7231f99), by script from transcript metadata and the ledger",
+        "claude_code_rows_added": 2,
+        "added": [
+          "c5b63362-dbc9-462b-9729-87e5e093de65",
+          "c6f4cf80-753f-4194-9b8b-1e587c633b80"
+        ],
+        "forks": "c5b63362 is a side fork of b7231f99 (57 shared Will-message uuids; opened at 21:28:27Z about the GitHub run-failed emails); c6f4cf80 is a side fork of fa4dbc12 (2 shared); a shared message is recorded once, citing the session it was forked from",
+        "recounted": {
+          "783014d6": {
+            "before": [
+              29,
+              29,
+              29
+            ],
+            "after": [
+              35,
+              35,
+              35
+            ]
+          },
+          "b7231f99": {
+            "before": [
+              54,
+              54,
+              54
+            ],
+            "after": [
+              62,
+              62,
+              63
+            ]
+          },
+          "8d31f639": {
+            "before": [
+              1,
+              1,
+              1
+            ],
+            "after": [
+              3,
+              3,
+              3
+            ]
+          },
+          "fa4dbc12": {
+            "before": [
+              1,
+              1,
+              1
+            ],
+            "after": [
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        "recounted_note": "before/after are [will_messages, will_messages_in_ledger, decision_rows_citing_session_id]; b7231f99's \"before\" is its row as last written (54), which rows 578 to 580 had not updated",
+        "decision_rows_added": "581 to 604",
+        "scan": "every .jsonl transcript under ~/.claude/projects/-Users-will-Developer-obelisk* (28 files, 27 sessions; 783014d6 has two copies) scanned 2026-11-14 about 22:45Z for Will messages (the rule above) whose uuid is not a ledger message_id: 22 found in b7231f99, c5b63362, 783014d6, fa4dbc12, c6f4cf80 and 8d31f639, all now in rows 582 to 604; besides these, 5 turns with no origin mark that are commands, not messages: /auto-mode-setup in b7231f99 (given a row, as the brief asked) and 4 /model commands (16215d28 line 2435, 58aa4fb9 line 2213, e13cf057 line 14981 on 2026-11-13 about 01:12Z, and b7231f99 line 7407, shared with c5b63362, on 2026-11-14 13:49Z), not counted under the rule and given no row; and the 3 unanswered question dialogs of 62d1a55c already listed as excluded",
+        "sum_over_27_rows_as_now_in_sessions_jsonl": {
+          "will_messages": 634,
+          "will_messages_in_ledger": 634,
+          "counting_note": "a message shared by a fork pair counts in both rows"
+        },
+        "sessions_rows_before_after": [
+          576,
+          578
+        ]
+      }
+    },
+    "cursor": {
+      "carrier_root": "~/.cursor/projects/Users-will-Developer-obelisk/agent-transcripts",
+      "sessions": 7,
+      "state": "catalogued, pending; authorship of the user turns unverified; no decisions row cites any of them"
+    },
+    "letta": {
+      "carrier_root": "~/.letta (transcripts/agent-*, sessions.jsonl, runs/)",
+      "state": "found, not catalogued, pending; stored per agent not per workspace, mixed with other projects; scoping decision needed first",
+      "agent_folders": 1054,
+      "agent_folders_mentioning_obelisk": 451
+    },
+    "also_looked": "~/Library/Application Support/Cursor holds editor state, not agent transcripts; not read.",
+    "gemini": {
+      "tracker": "#230, #232",
+      "rows": 5,
+      "carrier_root": "~/.gemini/antigravity/brain/<id>/.system_generated/logs/transcript_full.jsonl",
+      "state": "Follow-up of 2026-11-14 evening (tracker #232, agent-written 2026-11-14 by Skyfire, a helper of the head session b7231f99, tracker #232 (follow-up)): the advisory thread ef4ca737 is filed to a snapshot of 22:44:31Z (TRANSCRIPT-AFTER-CLOSEOUT.md in research/handoffs/gemini-closeout-20261114/, source lines 1361 to 1643, steps 1330 to 1612); its 115 turns of Will's to the snapshot are accounted in rows 568, 577 and the follow-up's row (63 with quotes, 52 listed); it is live, so it stays partly_accounted. The app's title \"Second-Chair Obelisk Advisor Setup\" is this thread's, not a new conversation: no brain folder newer than ef4ca737 exists (looked 22:44Z). Still not catalogued, as the repository neither holds nor cites their content (listed in pending): 1af48c56, 846d4789, faf3151f. Five rows (tracker #232, 2026-11-14, agent-written by Skyfire, a helper of the head session b7231f99): the advisory thread ef4ca737, its tail now filed (research/handoffs/gemini-closeout-20261114/, rows 801 to 1360 of its source, steps 774 to 1329, to the closeout at 19:13:28Z); its 107 turns of Will's to the closeout are accounted in rows 568 and 577 (59 with quotes, 48 listed), but the thread was written to again after he said he had closed it (turns at 19:20:53Z and 19:24:06Z, not filed), so it stays partly_accounted. The exported threads 823e101c (2026-11-08 to 10) and 92d163e7 (2026-11-10 to 12), whose sources are on his MacBook, not on this machine, filed as research/handoffs/gemini-thread-20261109/ and gemini-thread-20261112/ and quoted in rows 157 and 294; the export filed as research/handoffs/gemini-review-20261113/ (a conversation of 2026-11-12, export only, its conversation not found on this machine, not in the ledger); and the Antigravity thread 29991098 (2026-11-12, source on this machine, its own write-up filed as research/handoffs/gemini-polarity-20261112/, not in the ledger). Found on this machine and not catalogued, as the repository neither holds nor cites them: the Antigravity brain folders 1af48c56 (2026-11-13, 3 turns), 846d4789 (2026-11-14, 4 turns) and faf3151f (2026-11-14, no turns). Earlier state (tracker #230): the advisory thread ef4ca737 catalogued 2026-11-14 (partly_accounted: its filed first 800 rows are accounted in row 568; its rows after step 773 are not filed and not in the ledger as his turns).",
+      "catalogue_20261114_closeout": {
+        "tracker": "#232",
+        "sessions_rows_before_after": [
+          572,
+          576
+        ],
+        "added": [
+          "gemini-823e101c-29ae-4703-b99c-f83de07d763f",
+          "gemini-92d163e7-c010-4aeb-b847-30c09a3da5d1",
+          "gemini-export-1794542414874",
+          "gemini-29991098-f8f6-44a8-b576-3d1e50de48ac"
+        ],
+        "updated": [
+          "gemini-ef4ca737-cfb2-4b47-bc5f-e711ed6a58af"
+        ],
+        "decision_rows_added": [
+          577,
+          578,
+          579,
+          580
+        ],
+        "decision_rows_before_after": [
+          576,
+          580
+        ]
+      },
+      "catalogue_20261114_followup": {
+        "tracker": "#232 (follow-up)",
+        "updated": [
+          "gemini-ef4ca737-cfb2-4b47-bc5f-e711ed6a58af"
+        ],
+        "added": [],
+        "second_chair_title": "the app's annotation file ~/.gemini/antigravity/annotations/ef4ca737-cfb2-4b47-bc5f-e711ed6a58af.pbtxt holds title \"Second-Chair Obelisk Advisor Setup\"; the brain folders on this machine are 29991098, 1af48c56, 846d4789, faf3151f and ef4ca737 (and tempmediaStorage, empty); none newer than ef4ca737",
+        "not_catalogued": {
+          "1af48c56-e9c8-4885-94dc-f444011570b6": "Antigravity conversation titled in the app \"Obelisk Research Partner Orientation\", 2026-11-13T14:45:05Z to 15:04:21Z, 67 rows, 3 USER_INPUT: a pasted role prompt for a read-only exploratory research partner (step 0), then two typed turns of his (steps 9 and 55: how the claims made about Obelisk get proven and validated in practice, with data; and building that into a programmatic plan, starting with the theoretical framework); not filed, not in the ledger",
+          "846d4789-13d1-44d1-8980-7038064adec2": "Antigravity conversation titled in the app \"ChatGPT Link Shared Analysis\", 2026-11-14T07:19:49Z to 07:25:03Z, 87 rows, 4 USER_INPUT: a link to the first ChatGPT share of the cold chat (the share catalogued as chatgpt-share-6af80b5b-...), two /browse and /browser commands, and one typed line of his telling it to figure it out; not filed, not in the ledger",
+          "faf3151f-e47c-4e16-975b-a34aa4cd7039": "no title in the app's annotations; 2026-11-14T07:23:56Z to 07:24:04Z, 4 rows, no USER_INPUT: a helper started by 846d4789 (its system message names that sender) to open the share link, which reported that browser tools were not available; no turns of his"
+        },
+        "sessions_rows_before_after": [
+          576,
+          578
+        ],
+        "decision_rows_added": [
+          581
+        ]
+      }
+    },
+    "chatgpt": {
+      "tracker": "#230",
+      "rows": 2,
+      "state": "the two public shares of the ChatGPT conversation \"Gauge field theory definition\" (the cold chat), catalogued 2026-11-14 from their held archives (research/handoffs/founding-archive-20261114/, research/handoffs/founding-archive-continuation-20261114/) and rows 566 and 567"
+    }
+  }
+}

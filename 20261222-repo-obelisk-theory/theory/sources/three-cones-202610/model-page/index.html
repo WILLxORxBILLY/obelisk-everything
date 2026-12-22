@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Three Cones in One</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a drafting-sheet. Answer strip on top, the 3D stage dominates, a numbers ledger below. */
+  :root {
+    --bg: #eef1f4;
+    --panel: #ffffff;
+    --fg: #16202b;
+    --muted: #5c6b7a;
+    --rule: #cfd6dd;
+    --outer: #3a56d4;      /* the containing cone */
+    --inner: #d97a2b;      /* the three small cones */
+    --inner-2: #c45f2a;
+    --inner-3: #e8984a;
+    --display: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10161d; --panel: #171f28; --fg: #e6ebf0; --muted: #94a3b3; --rule: #2a3542;
+      --outer: #7b8fff; --inner: #f0944a; --inner-2: #d9762f; --inner-3: #ffb36b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10161d; --panel: #171f28; --fg: #e6ebf0; --muted: #94a3b3; --rule: #2a3542;
+    --outer: #7b8fff; --inner: #f0944a; --inner-2: #d9762f; --inner-3: #ffb36b; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: var(--display); margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; display: grid; gap: 20px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { font-size: 1.02rem; line-height: 1.5; max-width: 62ch; margin: 10px 0 0; color: var(--fg); }
+  .lede b { font-weight: 700; }
+  .stage { position: relative; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .stage canvas:active { cursor: grabbing; }
+  .view { width: 100%; aspect-ratio: 16 / 10; max-width: 100%; }
+  @media (max-width: 600px) { .view { aspect-ratio: 4 / 5; } }
+  .hud { position: absolute; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hud.mode { top: 12px; }
+  .hud.cam { top: 52px; }
+  .hud button, .zoom button {
+    font: 500 0.78rem var(--mono); color: var(--fg); background: color-mix(in srgb, var(--panel) 88%, transparent);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; cursor: pointer;
+  }
+  .hud button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+  .hud button:focus-visible, .zoom button:focus-visible, input:focus-visible { outline: 2px solid var(--outer); outline-offset: 2px; }
+  .zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .zoom button { width: 34px; height: 34px; padding: 0; font-size: 1rem; }
+  .legend { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 14px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .legend .o::before { background: var(--outer); }
+  .legend .i::before { background: var(--inner); }
+  .hint { position: absolute; right: 12px; bottom: 12px; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+  .controls { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--rule); }
+  @media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+  .controls label { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .controls input[type=range] { width: 100%; accent-color: var(--outer); min-width: 0; }
+  .controls output { font-variant-numeric: tabular-nums; color: var(--fg); min-width: 7ch; text-align: right; }
+  .controls .toggle { display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .cell { border-top: 2px solid var(--rule); padding-top: 10px; }
+  .cell .k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .cell .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 500; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .cell .n { font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+  .why { font-size: 0.95rem; line-height: 1.55; max-width: 66ch; color: var(--fg); }
+  .why p { margin: 0 0 10px; }
+  .why code { font-family: var(--mono); font-size: 0.88em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 1px 5px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Right circular cones · packing</p>
+    <h1>Three cones standing in one</h1>
+    <p class="lede"><b>Easiest:</b> shrink the big cone by <b>2√3 − 3 ≈ 0.464</b>, make three copies, and stand them on the base in a triangle. <b>Tighter:</b> shrink by exactly <b>½</b>, stand two copies on the base and drop the third in upside down between them, apex at the center. Both are exact fits for any apex angle.</p>
+  </header>
+
+  <section class="stage" aria-label="3D model">
+    <div class="view"><canvas id="c" aria-label="Interactive 3D model of three cones inside a larger cone"></canvas></div>
+    <div class="hud mode" role="group" aria-label="Arrangement">
+      <button type="button" data-mode="upright" aria-pressed="true">Upright ×3 · k = 0.464</button>
+      <button type="button" data-mode="flipped" aria-pressed="false">Two up, one flipped · k = ½</button>
+    </div>
+    <div class="hud cam" role="group" aria-label="Camera">
+      <button type="button" data-view="iso" aria-pressed="true">Perspective</button>
+      <button type="button" data-view="top" aria-pressed="false">Top</button>
+      <button type="button" data-view="side" aria-pressed="false">Side</button>
+    </div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out">−</button>
+    </div>
+    <div class="legend"><span class="o">Containing cone</span><span class="i">Three scaled copies</span></div>
+    <div class="hint">drag to orbit · wheel to zoom</div>
+    <div class="controls">
+      <label for="aspect">Height ÷ radius of the big cone <input type="range" id="aspect" min="0.5" max="4" step="0.05" value="2"> <output id="aspectOut">2.00</output></label>
+      <label class="toggle" for="spin"><input type="checkbox" id="spin" checked> auto-rotate</label>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Key numbers">
+    <div class="cell"><div class="k">Upright ×3 · scale</div><div class="v">2√3 − 3 ≈ 0.4641</div><div class="n">Axes (4 − 2√3)R ≈ 0.536R from the center, 120° apart. Fills 234√3 − 405 ≈ 29.99 % of the volume.</div></div>
+    <div class="cell"><div class="k">Two up, one flipped · scale</div><div class="v">½ exactly</div><div class="n">Upright axes at ±R/2; the inverted cone's apex sits at the base center. Fills 3/8 = 37.5 %.</div></div>
+    <div class="cell"><div class="k">Proven</div><div class="v">Both fits</div><div class="n">Elementary: every cross-section is a disc, and disc containment is linear in height, so checking base and tip suffices. The 0.464 figure is the best possible with all three upright.</div></div>
+    <div class="cell"><div class="k">Not proven</div><div class="v">Optimality of ½</div><div class="n">No known result rules out a cleverer tilted arrangement with three congruent copies larger than half scale.</div></div>
+  </section>
+
+  <section class="why">
+    <p><b>Why ½ works.</b> Slice the big cone through its axis: a triangle. Its midsegments cut it into four half-scale triangles, three upright and one inverted. Revolving that picture gives the two upright cones at ±R/2, the inverted cone in the middle, and a fourth half-scale cone (the top half of the big cone) that fits for free on top of the inverted one.</p>
+    <p><b>Why 0.464 for the upright trio.</b> Three equal circles of radius r packed inside a circle of radius R touch the rim when <code>R = r (1 + 2/√3)</code>, so <code>r/R = 2√3 − 3</code>. The small cone is inside the big one if its tip clears the big cone's wall. Both silhouettes shrink linearly with height, so checking the base and the tip is enough. At the tip, the big cone's radius is <code>R (1 − h/H)</code> and the tip sits at distance <code>R − r</code> from the axis, which gives <code>h ≤ H · r/R</code>. A similar copy uses that bound exactly.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  const SQ3 = Math.sqrt(3);
+  const K = 2 * SQ3 - 3;        // scale factor
+  const D = 4 - 2 * SQ3;        // base-center offset / R
+  const R = 1;
+  let aspect = 2;               // H / R
+  let mode = 'upright';
+
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
+
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const col = (name) => new THREE.Color(css(name));
+
+  // lights
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x60707a, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 0.8); key.position.set(3, 5, 2); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-4, 2, -3); scene.add(fill);
+
+  // materials, re-tinted on theme change
+  const outerMat = new THREE.MeshPhysicalMaterial({ color: col('--outer'), transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, roughness: 0.35 });
+  const lineMat = new THREE.LineBasicMaterial({ color: col('--outer'), transparent: true, opacity: 0.55 });
+  const innerMats = ['--inner', '--inner-2', '--inner-3'].map(v => new THREE.MeshStandardMaterial({ color: col(v), roughness: 0.55, metalness: 0.05 }));
+  const dotMat = new THREE.MeshBasicMaterial({ color: col('--fg') });
+  const floorMat = new THREE.LineBasicMaterial({ color: col('--rule') });
+
+  function retint() {
+    outerMat.color = col('--outer'); lineMat.color = col('--outer');
+    ['--inner', '--inner-2', '--inner-3'].forEach((v, i) => innerMats[i].color = col(v));
+    dotMat.color = col('--fg'); floorMat.color = col('--rule');
+  }
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retint); } catch (e) {}
+  new MutationObserver(retint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  function circlePts(r, y, cx, cz, n) {
+    const pts = [];
+    for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2; pts.push(new THREE.Vector3(cx + r * Math.cos(a), y, cz + r * Math.sin(a))); }
+    return pts;
+  }
+
+  function build() {
+    while (group.children.length) { const o = group.children.pop(); if (o.geometry) o.geometry.dispose(); }
+    const H = aspect * R, r = K * R, h = K * H;
+
+    // containing cone (translucent) with base ring and generatrices
+    const outer = new THREE.Mesh(new THREE.ConeGeometry(R, H, 128, 1, false), outerMat);
+    outer.position.y = H / 2; outer.renderOrder = 2; group.add(outer);
+    group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(circlePts(R, 0, 0, 0, 128)), lineMat));
+    const gen = [];
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; gen.push(new THREE.Vector3(R * Math.cos(a), 0, R * Math.sin(a)), new THREE.Vector3(0, H, 0)); }
+    group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gen), lineMat));
+
+    // floor rings for scale
+    for (const rr of [1.4, 1.8]) group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(circlePts(rr, 0, 0, 0, 96)), floorMat));
+
+    const addCone = (cx, cz, k, up, i) => {
+      const rr = k * R, hh = k * H;
+      const m = new THREE.Mesh(new THREE.ConeGeometry(rr, hh, 96), innerMats[i]);
+      m.position.set(cx, hh / 2, cz); if (!up) m.rotation.x = Math.PI; group.add(m);
+      if (up) { const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), dotMat); dot.position.set(cx, hh, cz); dot.renderOrder = 3; group.add(dot); }
+    };
+    if (mode === 'upright') {
+      for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * 2 * Math.PI / 3; addCone(D * R * Math.cos(a), D * R * Math.sin(a), K, true, i); }
+    } else {
+      addCone(R / 2, 0, 0.5, true, 0); addCone(-R / 2, 0, 0.5, true, 2); addCone(0, 0, 0.5, false, 1);
+      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(circlePts(R / 2, H / 2, 0, 0, 96)), lineMat));
+    }
+  }
+
+  // camera orbit
+  let theta = 0.75, phi = 1.15, dist = 4.6, autoSpin = true;
+  const target = new THREE.Vector3();
+  function frameTarget() { target.set(0, aspect * R * 0.42, 0); dist = Math.max(3.2, 1.9 + aspect * 0.95); }
+  function updateCam() {
+    cam.position.set(target.x + dist * Math.sin(phi) * Math.sin(theta), target.y + dist * Math.cos(phi), target.z + dist * Math.sin(phi) * Math.cos(theta));
+    cam.lookAt(target);
+  }
+  const views = { iso: [0.75, 1.15], top: [0, 0.02], side: [Math.PI / 2, Math.PI / 2 - 0.02] };
+  let anim = null;
+  function goView(name) {
+    const [t, p] = views[name]; anim = { t0: theta, p0: phi, t1: t, p1: p, k: 0 };
+    document.querySelectorAll('.hud.cam button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+  }
+  document.querySelectorAll('.hud.cam button').forEach(b => b.addEventListener('click', () => goView(b.dataset.view)));
+  document.querySelectorAll('.hud.mode button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode; build();
+    document.querySelectorAll('.hud.mode button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.getElementById('zin').addEventListener('click', () => { dist = Math.max(1.5, dist * 0.85); });
+  document.getElementById('zout').addEventListener('click', () => { dist = Math.min(14, dist * 1.18); });
+
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); anim = null; });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    theta -= (e.clientX - drag.x) * 0.006; phi = Math.min(Math.PI - 0.05, Math.max(0.05, phi - (e.clientY - drag.y) * 0.006));
+    drag = { x: e.clientX, y: e.clientY };
+    document.querySelectorAll('.hud.cam button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  });
+  canvas.addEventListener('pointerup', () => { drag = null; });
+  canvas.addEventListener('pointercancel', () => { drag = null; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(14, Math.max(1.5, dist * (1 + e.deltaY * 0.0012))); }, { passive: false });
+
+  // controls
+  const slider = document.getElementById('aspect'), out = document.getElementById('aspectOut');
+  slider.addEventListener('input', () => { aspect = parseFloat(slider.value); out.value = aspect.toFixed(2); build(); frameTarget(); });
+  const spinBox = document.getElementById('spin');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) spinBox.checked = false;
+  autoSpin = spinBox.checked;
+  spinBox.addEventListener('change', () => { autoSpin = spinBox.checked; });
+
+  // resize
+  const view = canvas.parentElement;
+  function resize() {
+    const w = view.clientWidth, h = view.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(view);
+
+  build(); frameTarget(); resize();
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (anim) { anim.k = Math.min(1, anim.k + dt * 2.2); const s = 1 - Math.pow(1 - anim.k, 3); theta = anim.t0 + (anim.t1 - anim.t0) * s; phi = anim.p0 + (anim.p1 - anim.p0) * s; if (anim.k >= 1) anim = null; }
+    else if (autoSpin && !drag) theta += dt * 0.25;
+    updateCam();
+    renderer.render(scene, cam);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>

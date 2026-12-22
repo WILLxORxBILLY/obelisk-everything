@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "scope": "Selected working corpus and references, not full archive ingestion; no credential contents",
+  "historical_link_roots": [
+    "sources/primary/",
+    "research/arkenos-reviews/"
+  ],
+  "sources": [
+    {
+      "id": "primary-01-hydration",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/01-hydration.txt",
+      "required": true,
+      "sha256": "ce0e44e930143443d01015f6e3ed61293b28eb991464d51ec278ac8e242e4f04",
+      "scope": "supplied research-direction artifact; not a new execution instruction",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/01-hydration.txt",
+      "original_path": "/Users/will/Developer/obelisk/original-desktop-obelisk/obelisk-exp/obelisk-l3-session-prompts-2026-09-23/01-hydration.txt",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-02-collective-campaign",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/02-collective-campaign.txt",
+      "required": true,
+      "sha256": "01fd10bed7c08ab94f9d2993c7f4f9cca911bca4c6cc3a660dfa20d3d2864b24",
+      "scope": "supplied research-direction artifact; mechanism proposals are not results",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/02-collective-campaign.txt",
+      "original_path": "/Users/will/Developer/obelisk/original-desktop-obelisk/obelisk-exp/obelisk-l3-session-prompts-2026-09-23/02-collective-campaign.txt",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-03-feedback-collective-execution",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/03-feedback-collective-execution.txt",
+      "required": true,
+      "sha256": "d943155a83df9c00e46146022ff8d58c59dbf6d58b3c15493dda5a8eb5d9ecd1",
+      "scope": "supplied research-direction artifact; hypotheses and mechanisms separated within it",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/03-feedback-collective-execution.txt",
+      "original_path": "/Users/will/Developer/obelisk/original-desktop-obelisk/obelisk-exp/obelisk-l3-session-prompts-2026-09-23/03-feedback-collective-execution.txt",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-content-properties-tabled",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/content-properties-tabled.md",
+      "required": true,
+      "sha256": "d3715346d659cd75bd2ec231f41e1668c72fcd29dd67b6b62bb411600caf9c8e",
+      "scope": "decision note quoting a recorded founder direction",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/content-properties-tabled.md",
+      "original_path": "/Users/will/Developer/obelisk/original-desktop-obelisk/obelisk-exp/obelisk-content-properties-tabled.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-earlier-rulings",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/earlier-rulings.jsonl",
+      "required": true,
+      "sha256": "65e26cd181b0057acd851c7c5988291882dd7a209b80bb5792f1c12859cae3a0",
+      "scope": "recorded rulings, with answer and agent reading separately attributed",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/earlier-rulings.jsonl",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/RULINGS.jsonl",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-earlier-current-position",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/earlier-current-position.md",
+      "required": true,
+      "sha256": "6c29e524350ad17344ca450439f1f4a4f16346dbdd19e63f7002d9ca91ab3c8c",
+      "scope": "assembled approved-section theory draft, not ratified as a whole",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/earlier-current-position.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/phase2-content-review/CURRENT-POSITION.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-l2-selected-source-messages",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/L2-selected-source-messages.json",
+      "required": true,
+      "sha256": "860fd3154ff4739d916319859ca85bba776a1d3713c526ca21b064a8ae3be8a5",
+      "scope": "selected original message records with role, identifiers and source hashes",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/L2-selected-source-messages.json",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/phase2-content-review/L2-SOURCE-CHECK/SELECTED-SOURCES.json",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-l2-primitive-source-context",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/L2-primitive-source-context.json",
+      "required": true,
+      "sha256": "f4ad65da1ce3f08fd1abdb92d25e424dda4efb84b3fc705a391b6724aba60a4e",
+      "scope": "original message context; role alone does not prove human authorship of generated control text",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/L2-primitive-source-context.json",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/phase2-content-review/L2-SOURCE-CHECK/EARLIER-PRIMITIVES-CONTEXT.json",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-application-source-history",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/application-source-history.md",
+      "required": true,
+      "sha256": "70cdd7203ce34a6d6f7a33911c798d027fda1f066e3fb46c9a73846b8916573a",
+      "scope": "application and source-history companion, not universal theory",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/application-source-history.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/phase2-content-review/APPLICATIONS-AND-SOURCE-HISTORY.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-interior-author-remarks",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/interior-author-remarks.md",
+      "required": true,
+      "sha256": "50e695e2023faf14d79bbc54b437b77100fde09001a63404815e61335e305c5a",
+      "scope": "recorded author explanations; distinguish direction, working picture and ruling",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/interior-author-remarks.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-research-20261011/WILL-REMARKS.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-interior-direction",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/interior-direction.md",
+      "required": true,
+      "sha256": "6c2515163f24a8813d8e82e15dd23a5c97c84fe917ae11ef0dd248e2ff2557c0",
+      "scope": "direction and proposed alternatives before adoption",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/interior-direction.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-research-20261011/INTERIOR-PROMPT.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-interior-adoption-scope",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/interior-adoption-scope.md",
+      "required": true,
+      "sha256": "f0427724696d72121345e71a2689b76b006afbbb1e149aea52f6d68c656d9596",
+      "scope": "question/answer context recording bounded interior adoption",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/interior-adoption-scope.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-research-20261011/QUESTIONS.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-later-current-position",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/later-current-position.md",
+      "required": true,
+      "sha256": "5ed18445c6ccf3d73bb0d3e739d0cf207c74549eae030a0ca27eec1ef5e53b42",
+      "scope": "frozen later theory edition from supplied 3D bundle",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/later-current-position.md",
+      "original_path": "/Users/will/obelisk-meridian-corral/.arkenos/runs/20261104-program-inspection/3d-snapshot/research/inputs/theory/CURRENT-POSITION.md",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-later-approvals",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/later-approvals.jsonl",
+      "required": true,
+      "sha256": "613c0a4d7d6e4671a61877807fb503a61bd2e8e928c4b639a23b5e11b43d1504",
+      "scope": "later approval/ruling projection with exact source bindings",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/later-approvals.jsonl",
+      "original_path": "/Users/will/obelisk-meridian-corral/.arkenos/runs/20261104-program-inspection/3d-snapshot/research/inputs/theory/APPROVALS.jsonl",
+      "read_status": "selected source inspected during fundamentals reconstruction"
+    },
+    {
+      "id": "primary-origin-meaning",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/origin-meaning.md",
+      "required": true,
+      "sha256": "5e50c6af1a74cf5fedac628916c2581fc03721435b86ad9bfaf74a42ceea0182",
+      "scope": "Exact selected original-message excerpt; not complete conversation",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/origin-meaning.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/stage/hermes/ideate/20260918_122813_40e191bd.md",
+      "original_lines": [
+        28,
+        177
+      ]
+    },
+    {
+      "id": "primary-shared-project-work",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/shared-project-work.md",
+      "required": true,
+      "sha256": "1527fbe8fe066143b9b12c46c99ae261f446a0bea79c677217d503b8d4e7f09f",
+      "scope": "Exact selected original-message excerpt; not complete conversation",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/shared-project-work.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/stage/hermes/default/20260919_053954_a5a79f.md",
+      "original_lines": [
+        310,
+        365
+      ]
+    },
+    {
+      "id": "primary-shared-project-open-mechanism",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/shared-project-open-mechanism.md",
+      "required": true,
+      "sha256": "5a3025b4e44a0ef76b323b0a2125ab3b98316452d73adec0424691dc21eac0d1",
+      "scope": "Exact selected original-message excerpt; not complete conversation",
+      "preserved_snapshot": ".arkenos/runs/20261104-fundamentals-deep-pass/primary/shared-project-open-mechanism.md",
+      "original_path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports/obelisk-record-20261007T2248Z/stage/hermes/default/20260919_053954_a5a79f.md",
+      "original_lines": [
+        2788,
+        2811
+      ]
+    },
+    {
+      "id": "implementation-geometry",
+      "kind": "curated_snapshot",
+      "path": "sources/implementations/geometry.py",
+      "required": true,
+      "sha256": "bba6e433bb14cad4471b2a51241d2a83da1d31183d8ab57a9d6bf03dfcd253b4",
+      "scope": "Preserved Python geometry with explicit old/current occupant domains; reference only, not newly build-verified",
+      "preserved_snapshot": ".arkenos/runs/20261104-program-inspection/public-snapshot/package/src/obelisk/geometry.py"
+    },
+    {
+      "id": "implementation-legacy-core",
+      "kind": "curated_snapshot",
+      "path": "sources/implementations/legacy-core.lean",
+      "required": true,
+      "sha256": "30ba2e174774f63557278f474db1a1aa0085e6c3d5060868680affdd8d28bc29",
+      "scope": "Earlier content/expression-era interfaces; historical, not current theory adoption",
+      "preserved_snapshot": ".arkenos/runs/obelisk-foundations-alpha-20261104/sources/formalization/lean/Obelisk/Core.lean"
+    },
+    {
+      "id": "implementation-legacy-state-law",
+      "kind": "curated_snapshot",
+      "path": "sources/implementations/legacy-state-law.lean",
+      "required": true,
+      "sha256": "14a3fc2c3d4886cf76ee2550e96165c622e9907aa024ec869e26170e386798da",
+      "scope": "Historical formal observation interface; no new Lean build",
+      "preserved_snapshot": ".arkenos/runs/obelisk-foundations-alpha-20261104/sources/formalization/lean/Obelisk/StateLaw.lean"
+    },
+    {
+      "id": "archive-obelisk-consolidated",
+      "kind": "external_root",
+      "path": "/Users/will/Developer/obelisk",
+      "required": false,
+      "scope": "External consolidated archive; selected contents inspected, not exhaustively ingested"
+    },
+    {
+      "id": "archive-canonicle-eval-backup",
+      "kind": "external_root",
+      "path": "/Volumes/Canonicle-Eval-Backup",
+      "required": false,
+      "scope": "Bounded read-only substantive Obelisk review and composed dispositions; metadata-only/unread/private classes explicit; not exhaustive capture or theory adoption"
+    },
+    {
+      "id": "archive-offload",
+      "kind": "external_root",
+      "path": "/Volumes/Mini-Dump/Exports-Offload-20261103T202625Z/exports",
+      "required": false,
+      "scope": "External export provenance; mounting not required for curated fixtures"
+    },
+    {
+      "id": "preservation-intake-report-20261104",
+      "kind": "metadata_intake",
+      "path": "sources/intake/preservation-20261104.md",
+      "required": true,
+      "sha256": "9db622922e81775c0e3f5ac60d8a7b9064eb8135296b3b5e784d2d05b02b29f6",
+      "scope": "Derived metadata-only preservation intake; journal recovery bypassed, no completeness or research-payload claim; credential contents excluded"
+    },
+    {
+      "id": "preservation-intake-inventory-20261104",
+      "kind": "metadata_intake",
+      "path": "sources/intake/preservation-20261104.json",
+      "required": true,
+      "sha256": "5eb407edd0023bca579595c8ea99b8f06c8490d23b5ee4b40ec29ff69ed03b35",
+      "scope": "Structured metadata provenance and safe source leads, not raw archive ingestion or verification of unread payloads"
+    },
+    {
+      "id": "primary-meridian-why-test-obelisk",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/meridian-why-test-obelisk.md",
+      "required": true,
+      "sha256": "6b492fe5c7746dc3b85f62451340b90838afdafc3de0a8bfde7937f6853b1c63",
+      "scope": "Unevaluated historical motivation source; byte-identical recovered snapshot, not theory adoption or a verified claim about Obelisk.",
+      "provenance_record": ".arkenos/runs/20261104-history-context-review/note-recovery-and-curation.json",
+      "original_path": "/Users/will/Developer/out/mixed-MERIDIAN-desktop/t-markdown-025d626fb6b247c57e5a8bf8ce861aa351e769303e91bc52e7de1cfae05b6b1c.md"
+    },
+    {
+      "id": "primary-meridian-methods",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/meridian-methods.md",
+      "required": true,
+      "sha256": "80c7b8faa0eff642a049f5bbf95883d7f4dbc9d6b6216e1d88ac9a70bd98c8a6",
+      "scope": "Exact recovered historical placeholder; not an implemented research method or adopted theory",
+      "provenance_record": ".arkenos/runs/20261104-history-context-review/note-recovery-and-curation.json"
+    },
+    {
+      "id": "primary-meridian-axiom",
+      "kind": "curated_snapshot",
+      "path": "sources/primary/meridian-axiom.md",
+      "required": true,
+      "sha256": "38e1fa4df63756b5b5cce7fe2680dd61d776c1c9050a3cffb61cdf8b9e53acc6",
+      "scope": "Exact recovered exploratory conceptual history; not an adopted primitive, law or ontology",
+      "provenance_record": ".arkenos/runs/20261104-history-context-review/note-recovery-and-curation.json"
+    },
+    {
+      "id": "backup-content-review-report-20261104",
+      "kind": "content_intake",
+      "path": "sources/intake/backup-content-review-20261104.md",
+      "required": true,
+      "sha256": "1615cee9f543d6909b83b8dcd6ed0ba8f5e57dc9e8d118af0918ba18d39beea8",
+      "scope": "Derived bounded source review, dispositions, historical context and explicit coverage limits; no theory adoption or disposal clearance"
+    },
+    {
+      "id": "backup-content-review-inventory-20261104",
+      "kind": "content_intake",
+      "path": "sources/intake/backup-content-review-20261104.json",
+      "required": true,
+      "sha256": "8bfb29860692f1e0893a042b18854ac6e9970930cf91f755bc8abdc9af14ee7a",
+      "scope": "Structured composition pointers, current inventory hash, provenance, scoped dispositions and recovery evidence; not bulk archive ingestion"
+    },
+    {
+      "id": "historical-review-512fd8fbe0726db6",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/BOARD.md",
+      "required": true,
+      "sha256": "713083b9a9efb63ffe94434f0a2a6a23d63412682fae18907947d67789b8711a",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-19fb8851148d02c8",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/README.md",
+      "required": true,
+      "sha256": "ef38b95a953f35941124e2a06c6fe6c53428127ab5f7fe3a9cd33f58fd980cf4",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-20f53fd06abb1290",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/artifacts/.open.json",
+      "required": true,
+      "sha256": "19860508ea161506d9c28973ba19044d1ef68611cb59677d3bcda1e6dbe00538",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-32547c40e3b6db87",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/artifacts/arkenos.css",
+      "required": true,
+      "sha256": "a50f999ebf5906b6eceb08eca461c177cf20fce2b937189576ee76428749e9b9",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-98d1cd23fde7c50e",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/artifacts/data/obelisk-research-system.json",
+      "required": true,
+      "sha256": "019f2a65fdeee37d53712e4dcba2420bc96ba211f010c8c380bf8ba82a43b4f8",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-6fc4a35b3964a373",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/artifacts/obelisk-research-system.html",
+      "required": true,
+      "sha256": "ab57fcdf62e06de5ef4e4c88ccc14e8d8907678d15da76fe2706085dec2f8032",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-00bbbc6f766e8d19",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/audit-integration-review.md",
+      "required": true,
+      "sha256": "e980294ffe56327d64dde9a99692930834a388748b2ae81586e36ea9e38ed71e",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-629ac2eb03dc1bcb",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/empirical-audit.md",
+      "required": true,
+      "sha256": "31f70f5db044787657029c8b85957aa008aebd69ef22985957a25aa1f8413b37",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-0e683eb653efec3d",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/experiment-path-provenance.md",
+      "required": true,
+      "sha256": "5c06dc07cf5377361cb7bbd5ecaf4b69058aec73e8c9467cda2bccbb2fb4283d",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-afec95273b6ebac2",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/ob36-inventory-review.md",
+      "required": true,
+      "sha256": "2533e2e64f789180a7bf4c3171f52b05a80a9b19c026d2d066ea74060f78ed30",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-2e521421d3bbf8b8",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-architecture-review-addendum.md",
+      "required": true,
+      "sha256": "cd89f148e7ba70e77613cc029a4c3473a78de472dc71fb9ee93b243165d8d4e0",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-4a7ea51ffec42eee",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-architecture-review.md",
+      "required": true,
+      "sha256": "b31e4ffc35982a8b4101f897fa61a6f64246aee2f9453217d4d85c829cda533f",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-32d8defef9d0e5a5",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-conceptual-architecture-deep.md",
+      "required": true,
+      "sha256": "2f7464a8af3f8a9ea02328f4e7e2080fdd4c566bf6278bbf7d35f71a1168cb02",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-79357625b0957a10",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-deep-pass-review.md",
+      "required": true,
+      "sha256": "5d7a2c841691997a75de6d93b1e37264cacaa7767750aa1adfefa55b10956976",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-63f8e10810b75bed",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-formal-foundations-deep.md",
+      "required": true,
+      "sha256": "396ce219683e19f91ca2986ef2c42cb69824fb11cd6378f796e863ce10ace46a",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-ac1b96f8abaf51ee",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-founder-intent-deep.md",
+      "required": true,
+      "sha256": "7252d79fcfabeeed88633cef437205a96a5c43077f6b00bf5a98d34f85fc44a7",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-1eaba54a2e278f1e",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-founder-intent-review.md",
+      "required": true,
+      "sha256": "cfe5075fb76dd2b1834c6298a283e47b0d78086d43772f6bb9ad3959e39d1288",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-cfe0631a17c94124",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-fundamentals-deep-pass.md",
+      "required": true,
+      "sha256": "8eec62f3c92dec55ea5731dd0ffd9d544cf84d865fb1ddcba0d8ed6738c8aa74",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-4180b90e2b87598b",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-method-integration.md",
+      "required": true,
+      "sha256": "545cae0f44f898e9c213064c1d19b5e89c4149cc8a5acef22ba54f1ea4edbabe",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-70d02167713bf582",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-program-review.md",
+      "required": true,
+      "sha256": "276c1d2330c5de2e4cda91b4cd92236a30574253a9efa3770a0fbef5741bbf14",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-b46810ae6c23ec71",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-research-engine.md",
+      "required": true,
+      "sha256": "a5c65d00972c06ebd9866f82ff279928fbe860223cdb610076f29cecd4edc99b",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-247f45e6c4bae957",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/obelisk-research-system.md",
+      "required": true,
+      "sha256": "9b35aead571504b33cb12730a461a5ea689a0bc07af13fb38405e4128e2f4e31",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-a0deb8f1a5e55031",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/optimus-six-repo-live-access.json",
+      "required": true,
+      "sha256": "9068f86bdaca6d1da62ceae33f7602c6ef6af1f3109f4e9b7928492d094079c0",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-2b2e4f8d51e77efd",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/optimus-six-repo-live-access.md",
+      "required": true,
+      "sha256": "7e003f37e383a611054b6b37302b252e6deca452008cb869ebd16234eea98f16",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-c026a2ae3ee03fce",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/program-review-check.md",
+      "required": true,
+      "sha256": "a7115d20682959a9cad30e4e6c19fe551ae7c2432d2e2e2b05d76a52ee14584c",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-e42edf1e4d62994e",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/programme-shape.md",
+      "required": true,
+      "sha256": "0557ea68d7945439e8bb18b64ba196a7166ee4de20134d648269d22aa6586d23",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-5a2e05282374a5f7",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/test1b-feasibility.md",
+      "required": true,
+      "sha256": "cc744d3f3c97e5222a9cbd93e7376c822b354c9fee423aca96990a7611c4f8ed",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-dc9e180242fba07c",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/theory-audit.md",
+      "required": true,
+      "sha256": "4229e626727f042aadbabaeab81d94bce80bad5b5a2fcbccf195cb42d17117d2",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-19409629e6214c1f",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/theory-faithful-architecture.md",
+      "required": true,
+      "sha256": "6c370ddabaa927a07e29d3a063c8072028d3a74ea2754fc32cf15355846ed21a",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-dee89181b3a35c91",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/tmpdir-gate-review.md",
+      "required": true,
+      "sha256": "1d951e0816264e5cecfbe6073ffacc7b4fbb2eee987cd825b015bcee4e39c628",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "historical-review-0be2e40b68c51caa",
+      "kind": "historical_review",
+      "path": "research/arkenos-reviews/why-this-system.md",
+      "required": true,
+      "sha256": "b4691baed12db01c0315b633236595927876407ec3eab17b1df7a495fb39d295",
+      "scope": "Historical proposal, review, or operating record; original citations preserved. Not current authority, adopted theory, or evidence validity."
+    },
+    {
+      "id": "kant-exact-a1d099628d366fd7",
+      "kind": "exact_source_copy",
+      "path": "theory/sources/kant-20261012/CONNECTION-INVENTORY.md",
+      "required": true,
+      "sha256": "ea9698eced41780d1c6bc89a0e9b94c47211f560dcc51f5a8c3d023c7b66280b",
+      "scope": "Exact Kant handoff copy; unavailable citations preserved verbatim. Presence does not validate its claims or evidence."
+    },
+    {
+      "id": "kant-exact-3aac0f5a276a3b80",
+      "kind": "exact_source_copy",
+      "path": "theory/sources/kant-20261012/reconciliation/CONNECTED-ACCOUNT.md",
+      "required": true,
+      "sha256": "5d035a54739f0ec3df51a016febf1a5d39c8846f0fff75fbd82d696dc93e971d",
+      "scope": "Exact Kant handoff copy; unavailable citations preserved verbatim. Presence does not validate its claims or evidence."
+    },
+    {
+      "id": "kant-exact-8f9c3ee8ad15b1ee",
+      "kind": "exact_source_copy",
+      "path": "theory/sources/kant-20261012/reconciliation/COVERAGE.md",
+      "required": true,
+      "sha256": "a7694c729f18ff22949724d2170d4c21a08b7246f6689746aa59706edd8442ca",
+      "scope": "Exact Kant handoff copy; unavailable citations preserved verbatim. Presence does not validate its claims or evidence."
+    },
+    {
+      "id": "unavailable-citation-ledger-20261108",
+      "kind": "availability_record",
+      "path": "sources/unavailable-targets.json",
+      "required": true,
+      "sha256": "d1af9517543b594be8b19dabf71b6e6e35048e27f2225835c16f9fbb133e3c6b",
+      "scope": "Hash-bound record of locally unavailable citations; not evidence validity or nonexistence."
+    }
+  ],
+  "unavailable_target_sources": [
+    "research/architecture.md",
+    "research/instrument-coverage.md",
+    "sources/README.md",
+    "sources/intake/backup-content-review-20261104.md",
+    "sources/intake/preservation-20261104.md",
+    "theory/RECONCILIATION-20261020.md",
+    "theory/current-source/history/README-edition-2.0.md",
+    "theory/sources/kant-20261012/CONNECTION-INVENTORY.md",
+    "theory/sources/kant-20261012/reconciliation/CONNECTED-ACCOUNT.md",
+    "theory/sources/kant-20261012/reconciliation/COVERAGE.md"
+  ]
+}

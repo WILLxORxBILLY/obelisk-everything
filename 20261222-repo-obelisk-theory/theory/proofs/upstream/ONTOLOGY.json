@@ -1,0 +1,1500 @@
+{
+ "title": "Obelisk formal ontology",
+ "draft": 1,
+ "date": "2026-10-11",
+ "status": "PROPOSED",
+ "status_rule": "Only Will's words change a status. Every node, edge and invariant here is PROPOSED. 'basis' says where its content comes from: R = ruling or approved text; O = older record edition, agrees but unruled; ADDED = no ruling supplies it; G# = pending gap in GAPS.md.",
+ "cardinality_notation": "For edge X -> Y: 'out' = how many Y each X has; 'in' = how many X each Y has. Forms: '1', '0..1', '0..*', '1..*', 'n' exact.",
+ "node_types": [
+  {
+   "id": "Axiom",
+   "kind": "core",
+   "plain": "A local axiom A.",
+   "signature": "Σ-S2",
+   "source": [
+    "S10",
+    "S11",
+    "S23",
+    "S41",
+    "WILL-ANSWERS 10-10"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "LocalSpace",
+   "kind": "core",
+   "plain": "The space A defines.",
+   "signature": "Σ-S3",
+   "source": [
+    "S10",
+    "S23",
+    "S41"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "ReferenceCone",
+   "kind": "geometry",
+   "plain": "The right cone: theoretical reference geometry.",
+   "signature": "Σ-C1",
+   "source": [
+    "§2 C05"
+   ],
+   "basis": "R; dimensions O (M5), G10"
+  },
+  {
+   "id": "Apex",
+   "kind": "geometry",
+   "plain": "The cone's apex.",
+   "signature": "Σ-C2",
+   "source": [
+    "S39"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Base",
+   "kind": "geometry",
+   "plain": "The cone's base, the material end.",
+   "signature": "Σ-C3",
+   "source": [
+    "S40"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "ReferenceSurface",
+   "kind": "geometry",
+   "plain": "The cone's lateral surface: theoretical, approachable.",
+   "signature": "Σ-C4",
+   "source": [
+    "§2",
+    "S26",
+    "S40"
+   ],
+   "basis": "R; G08 whether Base also bounds the residual"
+  },
+  {
+   "id": "Exterior",
+   "kind": "geometry",
+   "plain": "The space outside the cone, being filled.",
+   "signature": "Σ-C5",
+   "source": [
+    "S13",
+    "§2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Axis",
+   "kind": "geometry",
+   "plain": "One of three primitive axes.",
+   "signature": "Σ-S6",
+   "instances": [
+    "materialConstitutive",
+    "localGlobal",
+    "inputOutput"
+   ],
+   "source": [
+    "S13",
+    "S15",
+    "S16",
+    "S17"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Pole",
+   "kind": "geometry",
+   "plain": "One end of an axis.",
+   "signature": "Σ-S7",
+   "instances": [
+    "material",
+    "constitutive",
+    "local",
+    "global",
+    "input",
+    "output"
+   ],
+   "source": [
+    "S15",
+    "S16",
+    "S17",
+    "S40"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Content",
+   "kind": "core",
+   "plain": "What fills the space.",
+   "signature": "Σ-S8",
+   "source": [
+    "S24",
+    "S36"
+   ],
+   "basis": "R (term)"
+  },
+  {
+   "id": "Expression",
+   "kind": "core",
+   "plain": "How content manifests relative to A at a moment; the unit the model maps; located at a point outside the cone.",
+   "signature": "Σ-S9",
+   "source": [
+    "S13",
+    "S14",
+    "§2"
+   ],
+   "basis": "R (G07, Will 2026-10-11)"
+  },
+  {
+   "id": "AggregateExpression",
+   "kind": "core",
+   "plain": "The aggregate expression of a state; it encloses the state space (cone plus every expression point, between base and apex levels).",
+   "signature": "Σ-F10",
+   "source": [
+    "S24",
+    "S26"
+   ],
+   "basis": "R (G08, Will 2026-10-11); drawing rule OPEN §12"
+  },
+  {
+   "id": "State",
+   "kind": "core",
+   "plain": "The configuration at a time.",
+   "signature": "Σ-S10",
+   "source": [
+    "S28 item 2"
+   ],
+   "basis": "R; internal form ADDED"
+  },
+  {
+   "id": "Record",
+   "kind": "observation",
+   "aliases": [
+    "Instance",
+    "Snapshot"
+   ],
+   "plain": "A point-in-time observation of state.",
+   "signature": "Σ-S11",
+   "source": [
+    "S25",
+    "S26",
+    "S28 item 2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Moment",
+   "kind": "medium",
+   "plain": "A moment; moments form a linear order, nothing more. Not a fourth axis.",
+   "signature": "Σ-S1",
+   "source": [
+    "S28 item 2",
+    "S42"
+   ],
+   "basis": "R (G04, Will 2026-10-11)"
+  },
+  {
+   "id": "Invocation",
+   "kind": "observation",
+   "plain": "One use of the model on one local space over a stretch of time; names the A that defines that space, or none.",
+   "signature": "Σ-S12",
+   "source": [
+    "S42"
+   ],
+   "basis": "R (G06, Will 2026-10-11)"
+  },
+  {
+   "id": "Window",
+   "kind": "observation",
+   "plain": "W = (t′, t] inside one invocation.",
+   "signature": "Σ-S13",
+   "source": [
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Reading",
+   "kind": "outcome",
+   "plain": "A representation of state over a window; it carries a number.",
+   "signature": "Σ-S14 reading",
+   "source": [
+    "S28 item 2",
+    "WILL-ANSWERS THEORY-4a",
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "NoNumberReport",
+   "kind": "outcome",
+   "plain": "A report with no number.",
+   "instances": [
+    "Absent",
+    "Inoperative",
+    "Unsigned"
+   ],
+   "signature": "Σ-S14",
+   "source": [
+    "S42"
+   ],
+   "basis": "R; completeness G01, G02"
+  },
+  {
+   "id": "ResidualSpace",
+   "kind": "geometry",
+   "plain": "The state space minus the cone.",
+   "signature": "Σ-F11",
+   "source": [
+    "S26"
+   ],
+   "basis": "R (G08, Will 2026-10-11)"
+  },
+  {
+   "id": "ResidualVolume",
+   "kind": "quantity",
+   "plain": "The volume of the residual space.",
+   "signature": "Σ-F12",
+   "source": [
+    "S26"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "L1",
+   "kind": "quantity",
+   "plain": "Whether A is operative with respect to its space, at a time: 0 or 1.",
+   "signature": "Σ-F5",
+   "source": [
+    "§1",
+    "S10",
+    "S11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "L2",
+   "kind": "quantity",
+   "plain": "The expression of the state of the content filling the space; the system-level scalar; activation is its magnitude.",
+   "signature": "Σ-F18",
+   "source": [
+    "S19",
+    "S24",
+    "S28 item 3",
+    "S34"
+   ],
+   "basis": "R; received per window, known value in [0,1] or missing (G03, G14, Will 2026-10-11)"
+  },
+  {
+   "id": "L3",
+   "kind": "quantity",
+   "plain": "The normalized signed change in residual volume, in [−1, 1].",
+   "signature": "Σ-F20",
+   "source": [
+    "S20",
+    "S26",
+    "S27"
+   ],
+   "basis": "R; sign: shrinking residual volume ⇒ positive (G12, Will 2026-10-11)"
+  },
+  {
+   "id": "V",
+   "kind": "quantity",
+   "plain": "L2 × L3.",
+   "signature": "Σ-F21",
+   "source": [
+    "§4",
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Normalization",
+   "kind": "parameter",
+   "plain": "The unselected rule giving L3 from raw change.",
+   "signature": "Σ-S15",
+   "source": [
+    "S20",
+    "S27"
+   ],
+   "basis": "R: n(0)=0, strictly increasing, range [−1,1] (G11, Will 2026-10-11); no formula selected",
+   "candidates": [
+    {
+     "name": "fixedCylinder",
+     "by": "Will 2026-10-11",
+     "definition": "n(x) = x / (vol(cylinder) − vol(cone)); cylinder base = cone base circle, height = apex height; valid while the state space stays inside the cylinder",
+     "status": "candidate, not theory"
+    }
+   ]
+  },
+  {
+   "id": "GoverningDynamics",
+   "kind": "parameter",
+   "plain": "The law that drives the change in residual volume: a separate object, unselected.",
+   "signature": "Σ-S16",
+   "source": [
+    "S27"
+   ],
+   "basis": "R; form ADDED"
+  },
+  {
+   "id": "Application",
+   "kind": "interface",
+   "plain": "Declares how quantities are measured; may translate vocabulary; does not narrow the model.",
+   "signature": "Σ-S17",
+   "source": [
+    "§2",
+    "§3",
+    "§8",
+    "S28 item 3",
+    "S35"
+   ],
+   "basis": "R (role); outside the core axioms"
+  },
+  {
+   "id": "AvailableCapacity",
+   "kind": "quantity",
+   "plain": "Available capacity.",
+   "signature": "Σ-F23",
+   "source": [
+    "S30"
+   ],
+   "basis": "R (distinct); no laws"
+  },
+  {
+   "id": "SuppliedWork",
+   "kind": "quantity",
+   "plain": "Supplied work.",
+   "signature": "Σ-F23",
+   "source": [
+    "S30"
+   ],
+   "basis": "R (distinct); no laws"
+  },
+  {
+   "id": "RequiredWork",
+   "kind": "quantity",
+   "plain": "Required work.",
+   "signature": "Σ-F23",
+   "source": [
+    "S30"
+   ],
+   "basis": "R (distinct); no laws"
+  },
+  {
+   "id": "Density",
+   "kind": "quantity",
+   "plain": "The energy required to reduce a unit of residual space.",
+   "signature": "Σ-F24",
+   "source": [
+    "S30"
+   ],
+   "basis": "R (meaning); form ADDED"
+  },
+  {
+   "id": "Conjecture",
+   "kind": "open",
+   "plain": "A retained open conjecture: declared, never asserted.",
+   "instances": [
+    "Stigmergy",
+    "InternalMotion",
+    "H1_SurfaceAsymptoticLimit"
+   ],
+   "signature": "Σ-P12",
+   "source": [
+    "S34",
+    "S37",
+    "S41",
+    "G25 Will 2026-10-11 (H1: \"the surface is an asymptotic limit\")"
+   ],
+   "basis": "R (OPEN)"
+  },
+  {
+   "id": "Agent",
+   "kind": "core",
+   "name_status": "RULED (Will 2026-10-11: \"agent it is\"); revised by Q10b: a cluster of content, not the smallest unit; no mind implied; OS 'agents' are application vocabulary",
+   "plain": "An agent is a cluster of content whose expressions together form a pattern with a reference state as an attractor: the pattern tends toward that state and returns to it when disturbed (\"goal-directed\" means the same thing). Agents may contain smaller agents; no mind is implied. The theory names no smallest unit of content. An application may break L2 down by agents; the theory never computes L2 from them.",
+   "source": [
+    "G27 Will 2026-10-11",
+    "Q10b Will 2026-10-11",
+    "S24",
+    "S19",
+    "S28 item 3",
+    "G27 formal wording, Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Compatibility",
+   "kind": "quantity",
+   "plain": "An expression's compatibility with A: full at zero departure, strictly decreasing with departure; no formula selected. Content is compatible iff it can be placed in A's space at all.",
+   "source": [
+    "S31",
+    "G24 Q20b, Q20c Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "DualInterior",
+   "kind": "geometry",
+   "plain": "The part of the cone no expression of the state opposes: the inside the state accounts for. Fixed by the expressions through the cone's self-duality under the pairing measured from A; no interior primitive.",
+   "source": [
+    "G32",
+    "G33 (W3)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "InteriorResidual",
+   "kind": "geometry",
+   "plain": "The cone minus the dual interior.",
+   "source": [
+    "G33 (W4)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "IRV",
+   "kind": "quantity",
+   "plain": "The volume of the interior residual.",
+   "source": [
+    "G33 (W4)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Iota",
+   "kind": "quantity",
+   "plain": "ι = IRV / vol(cone), in [0,1]. A companion quantity: never a reading, never in L3, V or the State Law, never called compatibility.",
+   "source": [
+    "G33 (W4; limits)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "Pairing",
+   "kind": "parameter",
+   "plain": "The dot product measured from A, with height and distance from the axis in one unit. Its sign defines 'opposes' (more than a right angle at A).",
+   "source": [
+    "G33 (W1, W2; formerly ADDED)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "DrawingRuleCandidate",
+   "kind": "interface",
+   "plain": "A candidate rule for drawing the state space (hull, shadow, reach). Not selected (§12; G08/S50); the dominance-respecting ones are the condition for T27–T32.",
+   "instances": [
+    "hull",
+    "shadow",
+    "reach (not dominance-respecting)"
+   ],
+   "source": [
+    "G33 (W12–W17)"
+   ],
+   "basis": "R as condition; not selected"
+  }
+ ],
+ "edge_types": [
+  {
+   "id": "defines",
+   "from": "Axiom",
+   "to": "LocalSpace",
+   "out": "1",
+   "in": "1",
+   "plain": "A defines its local space; different A, different space.",
+   "source": [
+    "S10",
+    "S11",
+    "S23",
+    "S41"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "hasReference",
+   "from": "LocalSpace",
+   "to": "ReferenceCone",
+   "out": "1",
+   "in": "1",
+   "plain": "Each local space has its reference cone.",
+   "source": [
+    "§2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "apexOf",
+   "from": "Apex",
+   "to": "ReferenceCone",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "S39"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "denotes",
+   "from": "Apex",
+   "to": "Axiom",
+   "out": "1",
+   "in": "1",
+   "plain": "The apex is A.",
+   "source": [
+    "S39",
+    "M31"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "baseOf",
+   "from": "Base",
+   "to": "ReferenceCone",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "S40"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "surfaceOf",
+   "from": "ReferenceSurface",
+   "to": "ReferenceCone",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "§2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "exteriorOf",
+   "from": "Exterior",
+   "to": "LocalSpace",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "S13"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "hasAxis",
+   "from": "LocalSpace",
+   "to": "Axis",
+   "out": "3",
+   "in": "0..*",
+   "plain": "Exactly the three primitive axes.",
+   "source": [
+    "S13",
+    "S15",
+    "S16",
+    "S17",
+    "§2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "hasPole",
+   "from": "Axis",
+   "to": "Pole",
+   "out": "2",
+   "in": "1",
+   "source": [
+    "S15",
+    "S16",
+    "S17"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "heightAxisOf",
+   "from": "Axis",
+   "to": "ReferenceCone",
+   "out": "0..1",
+   "in": "1",
+   "plain": "materialConstitutive is the cone's height axis.",
+   "source": [
+    "S15",
+    "S39",
+    "S40"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "endAt",
+   "from": "Pole",
+   "to": [
+    "Apex",
+    "Base"
+   ],
+   "out": "0..1",
+   "in": "1",
+   "plain": "constitutive ends at the apex; material at the base.",
+   "source": [
+    "S40"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "operativity",
+   "from": "L1",
+   "to": [
+    "Axiom",
+    "Moment"
+   ],
+   "out": "1 each",
+   "in": "0..*",
+   "plain": "L1 is indexed by an A and a time; there is no L1 without an A.",
+   "source": [
+    "§1"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "fills",
+   "from": "Content",
+   "to": "Exterior",
+   "out": "1",
+   "in": "0..*",
+   "source": [
+    "S13",
+    "S24"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "expresses",
+   "from": "Expression",
+   "to": "Content",
+   "out": "1",
+   "in": "0..*",
+   "plain": "Content with no expression present is stateless.",
+   "source": [
+    "S24"
+   ],
+   "basis": "R (G07, Will 2026-10-11)"
+  },
+  {
+   "id": "locatedIn",
+   "from": "Expression",
+   "to": "Exterior",
+   "out": "1",
+   "in": "0..*",
+   "source": [
+    "S13",
+    "§2"
+   ],
+   "basis": "R (G07, Will 2026-10-11)",
+   "plain": "Each expression sits at one point outside the cone."
+  },
+  {
+   "id": "configurationOf",
+   "from": "State",
+   "to": [
+    "LocalSpace",
+    "Moment"
+   ],
+   "out": "1 each",
+   "in": "1 per (space, time)",
+   "source": [
+    "S28 item 2"
+   ],
+   "basis": "R; uniqueness ADDED"
+  },
+  {
+   "id": "contains",
+   "from": "State",
+   "to": "Expression",
+   "out": "0..*",
+   "in": "1..*",
+   "source": [
+    "S28 item 2"
+   ],
+   "basis": "ADDED; G07, G21"
+  },
+  {
+   "id": "aggregateOf",
+   "from": "AggregateExpression",
+   "to": "State",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "S24",
+    "S26"
+   ],
+   "basis": "R; construction OPEN §12"
+  },
+  {
+   "id": "residualOf",
+   "from": "ResidualSpace",
+   "to": "State",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "S26"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "boundedBy",
+   "from": "ResidualSpace",
+   "to": [
+    "ReferenceSurface",
+    "AggregateExpression"
+   ],
+   "out": "1 each",
+   "in": "0..*",
+   "plain": "Between the geometric boundaries and the aggregate expression.",
+   "source": [
+    "S26"
+   ],
+   "basis": "R; G08"
+  },
+  {
+   "id": "volumeOf",
+   "from": "ResidualVolume",
+   "to": "ResidualSpace",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "S26"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "observes",
+   "from": "Record",
+   "to": "State",
+   "out": "1",
+   "in": "0..*",
+   "source": [
+    "S26",
+    "S28 item 2"
+   ],
+   "basis": "R; fidelity G13"
+  },
+  {
+   "id": "recordedAt",
+   "from": "Record",
+   "to": "Moment",
+   "out": "1",
+   "in": "0..*",
+   "source": [
+    "S26"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "fixes",
+   "from": "Invocation",
+   "to": "Axiom",
+   "out": "0..1",
+   "in": "0..*",
+   "plain": "None = Absent.",
+   "source": [
+    "S42"
+   ],
+   "basis": "R (G06, Will 2026-10-11)"
+  },
+  {
+   "id": "within",
+   "from": "Window",
+   "to": "Invocation",
+   "out": "1",
+   "in": "0..*",
+   "source": [
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "endpoints",
+   "from": "Window",
+   "to": "Moment",
+   "out": "2 (t′ < t)",
+   "in": "0..*",
+   "source": [
+    "S28 item 2",
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "verdictFor",
+   "from": [
+    "Reading",
+    "NoNumberReport"
+   ],
+   "to": "Window",
+   "out": "1",
+   "in": "exactly 1 per well-formed window; 0 for an incompatible (contradictory) window",
+   "source": [
+    "S42",
+    "G01",
+    "G02"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "usesRecords",
+   "from": "Reading",
+   "to": "Record",
+   "out": "2, at t′ and t",
+   "in": "0..*",
+   "plain": "A single record is a snapshot, not a reading.",
+   "source": [
+    "S28 item 2",
+    "S42"
+   ],
+   "basis": "R (G16, Will 2026-10-11: exactly the end records; records in between do not enter L3)"
+  },
+  {
+   "id": "represents",
+   "from": "Reading",
+   "to": "State",
+   "out": "1..* (over W)",
+   "in": "0..*",
+   "plain": "A reading is a representation of state over a window.",
+   "source": [
+    "WILL-ANSWERS THEORY-4a",
+    "S28 item 2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "over",
+   "from": [
+    "L2",
+    "L3",
+    "V"
+   ],
+   "to": "Window",
+   "out": "1",
+   "in": "0..1 each",
+   "plain": "Each window has at most one known L2, L3, V; possibly none.",
+   "source": [
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "normalizes",
+   "from": "L3",
+   "to": [
+    "ResidualVolume",
+    "Normalization"
+   ],
+   "out": "2 volumes (t′, t) + 1 rule",
+   "in": "0..*",
+   "source": [
+    "S20",
+    "S26",
+    "S27"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "drives",
+   "from": "GoverningDynamics",
+   "to": "ResidualVolume",
+   "out": "0..*",
+   "in": "0..*",
+   "plain": "The law that drives the change; separate from L3.",
+   "source": [
+    "S27"
+   ],
+   "basis": "R; form ADDED"
+  },
+  {
+   "id": "productOf",
+   "from": "V",
+   "to": [
+    "L2",
+    "L3"
+   ],
+   "out": "1 each",
+   "in": "0..1",
+   "source": [
+    "§4",
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "carries",
+   "from": "Reading",
+   "to": [
+    "L2",
+    "L3",
+    "V"
+   ],
+   "out": "1 each",
+   "in": "0..1",
+   "source": [
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "declaresMeasurement",
+   "from": "Application",
+   "to": [
+    "L1",
+    "L2",
+    "ResidualVolume",
+    "AvailableCapacity",
+    "SuppliedWork",
+    "RequiredWork",
+    "Density"
+   ],
+   "out": "0..*",
+   "in": "0..*",
+   "source": [
+    "§3",
+    "§8",
+    "S28 item 3",
+    "S35"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "distinctFrom",
+   "from": [
+    "L2",
+    "AvailableCapacity",
+    "SuppliedWork",
+    "RequiredWork",
+    "ResidualVolume"
+   ],
+   "to": [
+    "L2",
+    "AvailableCapacity",
+    "SuppliedWork",
+    "RequiredWork",
+    "ResidualVolume"
+   ],
+   "symmetric": true,
+   "plain": "Distinct quantities; no identity between them.",
+   "source": [
+    "S30"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "densityOf",
+   "from": "Density",
+   "to": "ResidualSpace",
+   "out": "1",
+   "in": "0..1",
+   "source": [
+    "S30"
+   ],
+   "basis": "R (meaning); form ADDED"
+  },
+  {
+   "id": "mayDisaggregate",
+   "from": "Application",
+   "to": "Agent",
+   "out": "0..*",
+   "in": "0..*",
+   "plain": "An application may measure per unit and combine the results into L2, by its own declared rule.",
+   "source": [
+    "G27 Will 2026-10-11",
+    "S19",
+    "S28 item 3"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "clusterOf",
+   "from": "Agent",
+   "to": "Content",
+   "out": "1..*",
+   "in": "0..*",
+   "plain": "An agent is a cluster of content; content may belong to no agent or to several.",
+   "source": [
+    "Q10b Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "nestedIn",
+   "from": "Agent",
+   "to": "Agent",
+   "out": "0..*",
+   "in": "0..*",
+   "plain": "Agents may contain smaller agents.",
+   "source": [
+    "Q10b Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "recognizedBy",
+   "from": "Agent",
+   "to": "Expression",
+   "out": "1..*",
+   "in": "0..*",
+   "plain": "An agent is recognized by the pattern its content's expressions form together: a pattern with a reference state as an attractor, tending toward that state and returning to it when disturbed.",
+   "source": [
+    "Q10b Will 2026-10-11",
+    "G27 formal wording, Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "atMoment",
+   "from": "Expression",
+   "to": "Moment",
+   "out": "1",
+   "in": "0..*",
+   "source": [
+    "G07 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "compatibilityOf",
+   "from": "Compatibility",
+   "to": "Expression",
+   "out": "1",
+   "in": "1",
+   "plain": "Read from the expression's departure along its content's ray.",
+   "source": [
+    "G24 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "dualInteriorOf",
+   "from": "DualInterior",
+   "to": "State",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "G33 (W3)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "insideOf",
+   "from": "DualInterior",
+   "to": "ReferenceCone",
+   "out": "1",
+   "in": "0..*",
+   "plain": "The dual interior lies inside the cone.",
+   "source": [
+    "G33 (W3)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "accountedBy",
+   "from": "DualInterior",
+   "to": "Expression",
+   "out": "0..*",
+   "in": "0..*",
+   "plain": "Fixed by the expressions: only each content's outermost expression counts.",
+   "source": [
+    "G33 (W3, W9)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "opposes",
+   "from": "Expression",
+   "to": "ReferenceCone",
+   "out": "0..*",
+   "in": "0..*",
+   "plain": "An expression opposes the places of the cone more than a right angle from it at A.",
+   "source": [
+    "G33 (W2)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "originOf",
+   "from": "Apex",
+   "to": "Pairing",
+   "out": "1",
+   "in": "1",
+   "plain": "A is only the origin of the pairing; nothing computes A (S41).",
+   "source": [
+    "G33",
+    "S41"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "interiorResidualOf",
+   "from": "InteriorResidual",
+   "to": "State",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "G33 (W4)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "volumeOfInterior",
+   "from": "IRV",
+   "to": "InteriorResidual",
+   "out": "1",
+   "in": "1",
+   "source": [
+    "G33 (W4)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "shareOf",
+   "from": "Iota",
+   "to": "IRV",
+   "out": "1",
+   "in": "1",
+   "plain": "ι = IRV / (π/3).",
+   "source": [
+    "G33 (W4)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "conditionFor",
+   "from": "DrawingRuleCandidate",
+   "to": "ResidualSpace",
+   "out": "0..*",
+   "in": "0..*",
+   "plain": "The outside links hold only under a dominance-respecting candidate rule.",
+   "source": [
+    "G33 (W12–W17)"
+   ],
+   "basis": "R (conditional)"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I01",
+   "formal": "∀ a b : Axiom, space a = space b → a = b; axiomOf (space a) = a",
+   "plain": "If A changes, the space changes.",
+   "source": [
+    "S10",
+    "S11",
+    "S23"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I02",
+   "formal": "No edge or function into Axiom from State, Expression, Content, Record, Reading, L1, L2, L3, V, Application, GoverningDynamics.",
+   "plain": "The model does not select or set A.",
+   "source": [
+    "S41",
+    "§1",
+    "WILL-ANSWERS 10-10"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I03",
+   "formal": "denotes (apexOf⁻¹ (hasReference (space a))) = a",
+   "plain": "The apex is A.",
+   "source": [
+    "S39"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I04",
+   "formal": "height Base = 0 < 1 = height Apex; posPole materialConstitutive = constitutive",
+   "plain": "Height runs from material at the base to constitutive at the apex; A is the constitutive end.",
+   "source": [
+    "S40"
+   ],
+   "basis": "R; numbers ADDED G18"
+  },
+  {
+   "id": "I05",
+   "formal": "|Axis| = 3 ∧ ∀ x, |poles x| = 2",
+   "plain": "Three primitive pairs; no fourth axis.",
+   "source": [
+    "S13",
+    "S15",
+    "S16",
+    "S17",
+    "§2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I06",
+   "formal": "NOT asserted: any constraint linking pole 'input' to height. Theorem target: consistent models exist where input-pole positions take any height.",
+   "plain": "The input pole does not necessarily lean toward constitutive.",
+   "source": [
+    "S40"
+   ],
+   "basis": "R (absence of a constraint)"
+  },
+  {
+   "id": "I07",
+   "formal": "∀ e, place e is on or beyond the reference surface ∧ place e ≠ apex",
+   "plain": "Expressions are outside the cone, possibly on its surface, never at the apex (reserved for A).",
+   "source": [
+    "S13",
+    "S39",
+    "review item 3 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I08",
+   "formal": "∀ W, the A of W is invAxiom (inv W): A cannot change inside a window",
+   "plain": "A window lies inside one invocation, so A is fixed over it whenever any A is.",
+   "source": [
+    "S42"
+   ],
+   "basis": "R (G06, Will 2026-10-11)"
+  },
+  {
+   "id": "I09",
+   "formal": "∀ W, CutOK W",
+   "plain": "Windows are cut at every change of L1.",
+   "source": [
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I10",
+   "formal": "∀ W, start W < stop W; a reading uses records at start W and stop W",
+   "plain": "A reading needs records at two different times.",
+   "source": [
+    "S28 item 2",
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I11",
+   "formal": "∀ W, Incompatible W → no verdict (flagged as contradictory data); ∀ W, WellFormed W → exactly one of reading / absent / inoperative / unsigned",
+   "plain": "A window whose data contradict each other gets no verdict until corrected; every other window gets exactly one verdict.",
+   "source": [
+    "S42",
+    "G01 Will 2026-10-11",
+    "G02 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I12",
+   "formal": "(outcome W).number ≠ none ↔ ReadingDefined W",
+   "plain": "Only a reading has a number; absence has no number.",
+   "source": [
+    "S28 item 2",
+    "S42"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I13",
+   "formal": "ReadingDefined W → −1 ≤ V ≤ 1 ∧ (V = 0 ↔ L3 = 0)",
+   "plain": "V is between −1 and 1, and is zero exactly when L3 is.",
+   "source": [
+    "S42",
+    "G03 Will 2026-10-11"
+   ],
+   "basis": "R (bound provable given G03)"
+  },
+  {
+   "id": "I14",
+   "formal": "∀ W x, L3 W = some x → −1 ≤ x ≤ 1",
+   "plain": "L3 is bounded.",
+   "source": [
+    "S20"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I15",
+   "formal": "L2 W = none ≠ some 0",
+   "plain": "Known zero is not missing.",
+   "source": [
+    "§3",
+    "S28 item 2"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I16",
+   "formal": "OpThroughout W ∧ L2 W = some x → x > 0 (otherwise Incompatible)",
+   "plain": "While A is operative, L2 > 0; and a known positive L2 means the window's A is operative (L1 = 1). Either mismatch is an incompatible pairing.",
+   "source": [
+    "S28 item 3",
+    "G01 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I17",
+   "formal": "L3 : Window → Option [−1,1] and GoverningDynamics are different sorts; no equation identifies them",
+   "plain": "L3 is the number; the dynamics are the law.",
+   "source": [
+    "S27"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I18",
+   "formal": "The section 5 quantities have pairwise different types; no law relates them",
+   "plain": "L2, capacity, supplied work, required work and residual change are distinct.",
+   "source": [
+    "S30"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I19",
+   "formal": "HasState c s ↔ ∃ e ∈ config (stateAt _ s), expresses e = c (definition)",
+   "plain": "Content that is not expressed is stateless.",
+   "source": [
+    "S24"
+   ],
+   "basis": "R meaning; ADDED form"
+  },
+  {
+   "id": "I20",
+   "formal": "∀ σ, cone ⊆ stateSpace σ ∧ (∀ e ∈ config σ, place e ∈ stateSpace σ) ∧ stateSpace σ ⊆ {0 ≤ height ≤ 1} ∧ vol(stateSpace σ) < ∞ ∧ residual σ = stateSpace σ \\ cone",
+   "plain": "The state space surrounds the cone and every expression, stays between base and apex levels, and the gap is the state space minus the cone.",
+   "source": [
+    "S26",
+    "S13",
+    "S40",
+    "G08 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I21",
+   "formal": "Stigmergy and InternalMotion are declared; no axiom or theorem asserts them",
+   "plain": "The retained conjectures stay open.",
+   "source": [
+    "S34",
+    "S41"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I22",
+   "formal": "∀ W x, L2 W = some x → 0 ≤ x ≤ 1; OpThroughout W ∧ L2 W = some x → 0 < x",
+   "plain": "L2 runs from 0 to 1; while A is operative it is positive.",
+   "source": [
+    "S28 item 3",
+    "G03 Will 2026-10-11",
+    "L2R2872 (2026-09-22)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I23",
+   "formal": "L3 W = n(rv(record at start W) − rv(record at stop W))",
+   "plain": "If the gap has shrunk, L3 is positive; if it has grown, negative.",
+   "source": [
+    "S26",
+    "S27",
+    "G12 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I24",
+   "formal": "No function in the core computes L2 from Agent; L2 : Window → Option [0,1] is received",
+   "plain": "Agents explain what L2 is about but are never a formula for it inside the theory.",
+   "source": [
+    "G14",
+    "G27 Will 2026-10-11",
+    "S28 item 3"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I25",
+   "formal": "expresses e = c → height(place e) = h_c ∧ direction(place e) = θ_c",
+   "plain": "Content fixes the ray (height and direction); its expressions differ only in departure along it.",
+   "source": [
+    "G24 Q20b Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I26",
+   "formal": "departure e₁ < departure e₂ → compat e₁ > compat e₂; departure e = 0 → compat e = 1; no relation Follows is defined",
+   "plain": "Closer to the surface means more compatible; most compatible is not the same as following from A.",
+   "source": [
+    "S31",
+    "G24 Will 2026-10-11"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I27",
+   "formal": "IRV σ = 0 ⇔ ∀ e ∈ config σ, departure e = 0",
+   "plain": "The interior residual is zero exactly when every expression sits on the surface.",
+   "source": [
+    "G33 (W6)"
+   ],
+   "basis": "R (proved)"
+  },
+  {
+   "id": "I28",
+   "formal": "Iota never appears in L3, V, outcome",
+   "plain": "ι is never a reading.",
+   "source": [
+    "G33 (limits)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I29",
+   "formal": "Iota is not Compatibility; no equation identifies them",
+   "plain": "ι can reverse the departure order across heights, so it is never called compatibility.",
+   "source": [
+    "G33 (limits)"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I30",
+   "formal": "IRV falls ⇒ ceased ∨ moved in; IRV rises ⇒ appeared ∨ moved out (no drawing rule)",
+   "plain": "The interior's two routes.",
+   "source": [
+    "G33 (W10)"
+   ],
+   "basis": "R (proved)"
+  },
+  {
+   "id": "I31",
+   "formal": "T27–T32 hold only under a dominance-respecting drawing rule; no rule is selected",
+   "plain": "The inside–outside links are conditional.",
+   "source": [
+    "G33 (W12–W17)",
+    "§12",
+    "S50"
+   ],
+   "basis": "R"
+  },
+  {
+   "id": "I32",
+   "formal": "one expression: ι ≤ 1/2",
+   "plain": "One expression carves at most half the cone.",
+   "source": [
+    "G33 (W7 bound)"
+   ],
+   "basis": "R (proved); the formula f is not theory"
+  }
+ ]
+}

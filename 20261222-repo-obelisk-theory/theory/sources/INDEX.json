@@ -1,0 +1,679 @@
+{
+  "edition": "1.9",
+  "recovered_at_utc": "2026-09-20T23:36:37Z",
+  "sources": [
+    {
+      "id": "ARCH",
+      "locator": "/Users/founder/Developer/canonicle-build-product/docs/architecture/obeliscal-semantics.md",
+      "path": "sources/ARCH.md",
+      "sha256": "5de267fd1416d6be0d95bc9769765fb0b4c8f0f67649ef7439589eac4992eb94",
+      "authorship": "Will; recorded by Groves",
+      "chronology": "2026-09-18",
+      "kind": "authored architecture"
+    },
+    {
+      "id": "IDEATE1",
+      "locator": "/Users/founder/Developer/canonicle-oversight/ideate/2026-09-18-obeliscal-semantics.md",
+      "path": "sources/IDEATE1.md",
+      "sha256": "6695ce1cfbe8562b00269a91bb9ad4e039609da14d4ef62ff6ece6156ce8f269",
+      "authorship": "Hermes synthesis, embeds Will quotations",
+      "chronology": "2026-09-18",
+      "kind": "synthesis"
+    },
+    {
+      "id": "IDEATE2",
+      "locator": "/Users/founder/Developer/canonicle-oversight/ideate/2026-09-18-obeliscal-semantics-names-and-continuity.md",
+      "path": "sources/IDEATE2.md",
+      "sha256": "dd7d6b852fc94845e3b796d9df4e2d909b697fc208662c7516bfd99a32e83091",
+      "authorship": "Hermes synthesis, embeds Will quotations",
+      "chronology": "2026-09-18",
+      "kind": "synthesis"
+    },
+    {
+      "id": "DIALOGUE",
+      "path": "sources/dialogue.json",
+      "sha256": "d9ea0097671f28ebde69843b79788531c56c58e39ab4a08f337970d9493292cf",
+      "kind": "task-relevant original rows, read-only SQL; exact duplicate aliases retained",
+      "authorship": "per-row speaker; wrappers and quoted speech retained"
+    },
+    {
+      "id": "part-01",
+      "locator": "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-01.txt",
+      "sha256": "192068b59fc270c2b849a16952c8c5896e19a6a73c9a192d9c33cdd5fe4a131b",
+      "kind": "retained full dialogue read, task-relevant original rows included in DIALOGUE",
+      "delivered": false
+    },
+    {
+      "id": "part-02",
+      "locator": "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-02.txt",
+      "sha256": "17788427caa26595fac6175a9edb63e955eea21340f7638554910cfe40e7926e",
+      "kind": "retained full dialogue read, task-relevant original rows included in DIALOGUE",
+      "delivered": false
+    },
+    {
+      "id": "part-03",
+      "locator": "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-03.txt",
+      "sha256": "d0268617594bd37da34169e2a11f11f1dd40a9c5ae06de753331844624e43e91",
+      "kind": "retained full dialogue read, task-relevant original rows included in DIALOGUE",
+      "delivered": false
+    },
+    {
+      "id": "part-04",
+      "locator": "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-04.txt",
+      "sha256": "877db7832dbf2b3d9dadb474a0d5f457c8ca53793623b4eb2b2a0b8b1739cd4d",
+      "kind": "retained full dialogue read, task-relevant original rows included in DIALOGUE",
+      "delivered": false
+    },
+    {
+      "id": "part-05",
+      "locator": "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-05.txt",
+      "sha256": "b38841e7df49a1f8ac34725e56639dc78b63332a8486ecfe6ead66612f87bd9b",
+      "kind": "retained full dialogue read, task-relevant original rows included in DIALOGUE",
+      "delivered": false
+    },
+    {
+      "id": "part-06",
+      "locator": "/Users/founder/exports/session-20260919_053954_a5a79f-preserved/reading/part-06.txt",
+      "sha256": "3a028f0b17765c7a2a52a80d1a704196e92bd23792c012893d4ea797cb8b8197",
+      "kind": "retained full dialogue read, task-relevant original rows included in DIALOGUE",
+      "delivered": false
+    },
+    {
+      "id": "FILE-prior/obelisk-cone-research-2026-09-20_155808/AUDIT_RESOLUTION.md",
+      "locator": "/Users/founder/exports/obelisk-cone-research-2026-09-20_155808/AUDIT_RESOLUTION.md",
+      "sha256": "de37b9ecbbb1fd138710c33c13a24f4e4088482e0172f13060cf9289d85208eb",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-cone-research-2026-09-20_155808/AUDIT_RESOLUTION.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-cone-research-2026-09-20_155808/PARENT_EDGE_RESULT.md",
+      "locator": "/Users/founder/exports/obelisk-cone-research-2026-09-20_155808/PARENT_EDGE_RESULT.md",
+      "sha256": "a199c286cda6ae682ec3e61ae919a139bb9ced1eb192a3d05ceb5473e1395481",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-cone-research-2026-09-20_155808/PARENT_EDGE_RESULT.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-cone-research-2026-09-20_155808/REPORT.md",
+      "locator": "/Users/founder/exports/obelisk-cone-research-2026-09-20_155808/REPORT.md",
+      "sha256": "1a8e0e9dd33ed05d6df4009edb6531efb1d9b8bf84e5bdd09702b734bb0d28b0",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-cone-research-2026-09-20_155808/REPORT.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-cone-research-2026-09-20_155808/SOURCE_CONTRACT.md",
+      "locator": "/Users/founder/exports/obelisk-cone-research-2026-09-20_155808/SOURCE_CONTRACT.md",
+      "sha256": "27daf0e09c7ad782a39920627088dc1028d50f3050d34e66c2c0003592fb1047",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-cone-research-2026-09-20_155808/SOURCE_CONTRACT.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-conjecture-2026-09-19-v2/REVISION_NOTES.md",
+      "locator": "/Users/founder/exports/obelisk-conjecture-2026-09-19-v2/REVISION_NOTES.md",
+      "sha256": "174703780eee9df6dffd9749cd167c88aabe873e133f6564dfadd9fc4444955a",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-conjecture-2026-09-19-v2/REVISION_NOTES.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-formal-research-2026-09-19/construction-audit.md",
+      "locator": "/Users/founder/exports/obelisk-formal-research-2026-09-19/construction-audit.md",
+      "sha256": "96d44290bdf3726cec17750c9f8575871cf4d19b0e4cc9b16af633807e58d255",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-formal-research-2026-09-19/construction-audit.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-formal-research-2026-09-19/formal-research.md",
+      "locator": "/Users/founder/exports/obelisk-formal-research-2026-09-19/formal-research.md",
+      "sha256": "9319425e9b7804f3cdc5fc877fa0a1a396da091df2b0b523a04fcac2a64d3402",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-formal-research-2026-09-19/formal-research.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/AUDIT_RESOLUTION.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/AUDIT_RESOLUTION.md",
+      "sha256": "c351c57dfb3b98dbbf154563312e78ebf9463dcf68aeadf31c179ceedf2b0444",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/AUDIT_RESOLUTION.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/CERTIFICATE_MAP.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/CERTIFICATE_MAP.md",
+      "sha256": "569a059d0421fd57aab8071fe75c30966fb5fc417c89cc29940c4616ded7f4dd",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/CERTIFICATE_MAP.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/EXTENSIONS.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/EXTENSIONS.md",
+      "sha256": "09fbabcf48e8afa27c9ba1f8c158684951404a5a970c39964b6d70fe8c857d3f",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/EXTENSIONS.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/PARENT_AUDIT_FINDINGS.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/PARENT_AUDIT_FINDINGS.md",
+      "sha256": "8732b6ef51eff6c86cf9a6cc3be8afa276d925f332cda6e2b200c474da4ad055",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/PARENT_AUDIT_FINDINGS.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/PROOF.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/PROOF.md",
+      "sha256": "4391af79cda059b20e606677c442074964a145dc815df8990f176cb0a1943fac",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/PROOF.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+      "sha256": "5668a9045d362de46fd75a581e97d7ecec4a0e3d91e14b011b48b1354530c05e",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-2026-09-20_072235/workstreams/22-unified-realization/REPORT.md",
+      "locator": "/Users/founder/exports/obelisk-proof-2026-09-20_072235/workstreams/22-unified-realization/REPORT.md",
+      "sha256": "31c2caf1a8fd7c0e3247e591aa1089f0a7592a5a947669ae4519ae7265e4d218",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-2026-09-20_072235/workstreams/22-unified-realization/REPORT.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-followup-2026-09-19/audit.md",
+      "locator": "/Users/founder/exports/obelisk-proof-followup-2026-09-19/audit.md",
+      "sha256": "2d15a02abc233863ca51aed18b29aaf14709100c202cd99623d60c220093196c",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-followup-2026-09-19/audit.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-followup-2026-09-19/proof.md",
+      "locator": "/Users/founder/exports/obelisk-proof-followup-2026-09-19/proof.md",
+      "sha256": "182cd1a8376c86fa620fd0f1255c4c41f579866f214a2582c88b6514e899ef76",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-followup-2026-09-19/proof.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-prior/obelisk-proof-followup-2026-09-19/source-audit.md",
+      "locator": "/Users/founder/exports/obelisk-proof-followup-2026-09-19/source-audit.md",
+      "sha256": "c44484949ca91ef63bf42a691cdbb075a9d39c54edeab9a0f32c6dca838e2689",
+      "kind": "historical research artifact; not new proof evidence",
+      "authorship": "earlier assistant research",
+      "archive_member": "sources/prior/obelisk-proof-followup-2026-09-19/source-audit.md",
+      "archive": "evidence.tar.gz"
+    },
+    {
+      "id": "FILE-supplied-godel.md",
+      "path": "sources/supplied-godel.md",
+      "locator": "/Users/founder/Downloads/i want to actually get even deeper into the formal logical understanding of this.md",
+      "sha256": "ef12a9718ea86eae35390abecc1313def62e8f096c9349c68df721cfffcd5499",
+      "kind": "supplied argument",
+      "authorship": "third-party supplied argument"
+    },
+    {
+      "id": "FILE-supplied-google.pdf",
+      "path": "sources/supplied-google.pdf",
+      "locator": "/Users/founder/Downloads/what are axioms and maxims and other terms along these lines - Google Search.pdf",
+      "sha256": "da513c09c1bf175494c7084a527e434d41c5021c854f8e491ec2c672dac3632f",
+      "kind": "supplied argument",
+      "authorship": "third-party supplied argument"
+    },
+    {
+      "id": "FILE-supplied-google.txt",
+      "path": "sources/supplied-google.txt",
+      "locator": "/Users/founder/exports/obelisk-proof-followup-2026-09-19/sources/user-pdf.txt",
+      "sha256": "bc41e68e263e214e36961c070cbf9413e9125154f0444d38854fe5a7644e4c0f",
+      "kind": "supplied argument",
+      "authorship": "third-party supplied argument"
+    },
+    {
+      "id": "FINITE-STAGE",
+      "path": "sources/finite-milestone-ruling.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-425-finite-milestone-ruling.json",
+      "sha256": "19577dd31ffc66524ff70ffbfaa15f963742243a5da73f7ebeb203617eb17f38",
+      "kind": "human clarification-tool record",
+      "authorship": "Will response; Hermes question/context; provenance stated in retained record",
+      "chronology": "Later explicit scope ruling after H34516; exact event timestamp and database row ID not supplied"
+    },
+    {
+      "id": "IA-CORPUS",
+      "path": "sources/two-lane/applications-source.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/applications-source.json",
+      "sha256": "eec1d58665ba04c4a6f574f967d920ab63cadddb9b9ca1914fd0253282ff85d8",
+      "kind": "retained full original ideate snapshot; per-row provenance; compaction/replay/notifications not author axioms",
+      "authorship": "per-row speaker",
+      "chronology": "2026-09-21"
+    },
+    {
+      "id": "IC-CORPUS",
+      "path": "sources/two-lane/axiomatic-cone-source.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/axiomatic-cone-source.json",
+      "sha256": "61e6d67fcce697e66f3043b31894f64230ac2a4cbfa788aa4d551768e57e59aa",
+      "kind": "retained full original ideate snapshot; embedded dialogue speakers distinguished",
+      "authorship": "per-row speaker",
+      "chronology": "2026-09-21"
+    },
+    {
+      "id": "TWO-LANE-MANIFEST",
+      "path": "sources/two-lane/manifest.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/manifest.json",
+      "sha256": "7e7751f45349e8820872f10993db5ed9c874153d5794a73fc85791f85a27ccba",
+      "kind": "snapshot manifest",
+      "authorship": "Hermes",
+      "chronology": "2026-09-21"
+    },
+    {
+      "id": "IA-SEALED",
+      "path": "sources/two-lane/applications-review-sealed.md",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/applications-review-sealed.md",
+      "sha256": "650ba7fbd7871b273834c303f6bfde8532691df51f913efbeb40d7825533dc78",
+      "kind": "assistant diagnostic review; not founder ruling or new-edition acceptance",
+      "authorship": "Hermes",
+      "chronology": "2026-09-21"
+    },
+    {
+      "id": "IC-DRAFT",
+      "path": "sources/two-lane/axiomatic-cone-assistant-draft.md",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/axiomatic-cone-assistant-draft.md",
+      "sha256": "10ae2acc15e1546caea07e5d6751cd43156266cae7c23d0bbbfda54506a5f44d",
+      "kind": "unapproved assistant synthesis; later founder corrections govern",
+      "authorship": "Hermes",
+      "chronology": "2026-09-21"
+    },
+    {
+      "id": "IC-FOLLOWUP",
+      "path": "sources/two-lane/axiomatic-cone-followup.json",
+      "sha256": "7ee2a085bd84f5d991407156df0b1c430a6662c703fcfde5aa17ab3200ff66a4",
+      "kind": "read-only original rows after supplied snapshot",
+      "authorship": "per-row speaker or Groves provenance accounting"
+    },
+    {
+      "id": "IDEATE-ROWS",
+      "path": "sources/two-lane/row-classification.json",
+      "sha256": "93ddcc9ee1eff6d85bddbdf105f8d73cb8359daa5709d7b915c3a63a88978934",
+      "kind": "row provenance and exact replay reconciliation; not author axioms",
+      "authorship": "per-row speaker or Groves provenance accounting"
+    },
+    {
+      "id": "REFRESH-applications",
+      "path": "sources/two-lane/applications-refresh.json",
+      "sha256": "f7a571463bdbc2c3a778eb629cc7f74b0eb0f9cff3797ed93f6367f53fe30696",
+      "locator": "read-only ideate/state.db session 20260921_142419_87523ef4",
+      "kind": "original rolling-draft delta, source row ids preserved",
+      "authorship": "per-row role; original user or assistant, not adoption by association"
+    },
+    {
+      "id": "REFRESH-axiomatic-cone",
+      "path": "sources/two-lane/axiomatic-cone-refresh.json",
+      "sha256": "f50277d27a40acb36653ea3bab1889568d1013b8d7d2269cdb44546913f8cf51",
+      "locator": "read-only ideate/state.db session 20260921_170842_1b595787",
+      "kind": "original rolling-draft delta, source row ids preserved",
+      "authorship": "per-row role; original user or assistant, not adoption by association"
+    },
+    {
+      "id": "REFRESH-MANIFEST",
+      "path": "sources/two-lane/refresh-manifest.json",
+      "sha256": "0d07b79f13a2dfbfa60791447fe42005efca559cad2fe7b7d0d2465837270122",
+      "kind": "immutable supplied snapshot manifest; overlaps deduplicated against prior canonical records",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-two-lane-refresh-20260921-213845/manifest.json"
+    },
+    {
+      "id": "RECON-snapshot-reconstruction-map",
+      "path": "sources/reconciliation/snapshot-reconstruction-map.json",
+      "locator": "Exact original row/reconciliation recovery; see reconstruction map",
+      "sha256": "788f179fd21c716221e3e17cda4cf483b2c6db5c87839a626b805ebe37ca5163",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-parent-primary-clarification",
+      "path": "sources/reconciliation/parent-primary-clarification.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-reconciliation-20260921-225707/parent-primary-clarification.json",
+      "sha256": "45b54a2431fff0283b693f2d07d18e7f4f4f90a2da0c3b3bf57ad437bdb8400a",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-RECONCILIATION",
+      "path": "sources/reconciliation/RECONCILIATION.md",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-reconciliation-20260921-225707/RECONCILIATION.md",
+      "sha256": "d8635032070072eb5b5bdd00832f9f32679f137150ba62da460a5b237440b81e",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-new-delta-records",
+      "path": "sources/reconciliation/new-delta-records.json",
+      "locator": "Exact original row/reconciliation recovery; see reconstruction map",
+      "sha256": "32ca7bf83681fcc83bd5a5623309eace6594449631b9b6c8840553cb9ee5f8c0",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-FINAL-ADJUDICATIONS",
+      "path": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-reconciliation-20260921-225707/FINAL-ADJUDICATIONS.json",
+      "sha256": "7337a6b90828cc170259e16f550ccf85e8ad58f229d4fd12c205921b7200807c",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-coverage-verification",
+      "path": "sources/reconciliation/coverage-verification.json",
+      "locator": "Exact original row/reconciliation recovery; see reconstruction map",
+      "sha256": "291c74690a8f12422f03f4af16422d8bdf3bb8eb55550f4806f02af51ba0de22",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-parent-cross-math",
+      "path": "sources/reconciliation/parent-cross-math.md",
+      "locator": "Exact original row/reconciliation recovery; see reconstruction map",
+      "sha256": "82a609a0d081caef8220f821781dbfac136b772937a60f8c8263adf99d677801",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "RECON-parent-primary-nonrejection",
+      "path": "sources/reconciliation/parent-primary-nonrejection.json",
+      "locator": "/Users/founder/.hermes/tmp/obelisk-reconciliation-20260921-225707/parent-primary-nonrejection.json",
+      "sha256": "d2ced0de233fb7e0b39d548e7950c16028b0ec5235b343affcc04ace412a0042",
+      "authorship": "Original roles inside records; parent adjudications are review evidence, not author axioms",
+      "kind": "reconciled source evidence"
+    },
+    {
+      "id": "L2-CLOSURE-L2-research-full-closing-draft",
+      "path": "sources/l2-closure/L2-research-full-closing-draft.md",
+      "sha256": "274067a45fc9033572668d3c490e2d484861b5175e1037fe3aef74afa1fc67aa",
+      "kind": "retained source packet"
+    },
+    {
+      "id": "L2-CLOSURE-RECOVERY",
+      "path": "sources/l2-closure/RECOVERY.md",
+      "sha256": "f6c524822f65df3661898b80b99aa419d820723cb9f1ada9eee9cceed6aa71c2",
+      "kind": "retained source packet"
+    },
+    {
+      "id": "L2-CLOSURE-classification",
+      "path": "sources/l2-closure/classification.json",
+      "sha256": "5d4cc0b10ceb3f4762c0d27a87a689b09493ce4eb0e268793145b237c22b3d60",
+      "kind": "author row classification; not primary"
+    },
+    {
+      "id": "L2-CLOSURE-provenance",
+      "path": "sources/l2-closure/provenance.json",
+      "sha256": "5349cc0690aee19eab4b87559231efe79978b5cd48d19052765f7b8706a90420",
+      "kind": "retained source packet"
+    },
+    {
+      "id": "L2-CLOSURE-visible-session-records",
+      "path": "sources/l2-closure/visible-session-records.jsonl",
+      "sha256": "86b73716f8aaa2fe2bb9c8e2d988e69c17ddbbeec270a05868a1eea16398ca77",
+      "kind": "retained source packet"
+    },
+    {
+      "id": "L3-CLOSURE-L3-research-full-closing-draft",
+      "path": "sources/l3-closure/L3-research-full-closing-draft.md",
+      "sha256": "f8e471f3e1c2ee957ccb30f4df35dc9f0a19e010d0ba80e9b1394f52fc9a8878",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-L3-seal-receipt",
+      "path": "sources/l3-closure/L3-seal-receipt.md",
+      "sha256": "5b7db4becb1e53d4d397b8589957f214eafe6b1eba125379ae08ac31980c0b96",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-ORIGINAL-DIALOGUE",
+      "path": "sources/l3-closure/ORIGINAL-DIALOGUE.md",
+      "sha256": "432503ce408e878505d18ba7065817bf85cf12367c328906a43f2dac8c724c6a",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-RECOVERY",
+      "path": "sources/l3-closure/RECOVERY.md",
+      "sha256": "b5bb1f2271433f13d7c76eb2ba4d55703902789d8a9ad731e4127916f64903bd",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-WORK-ORDER",
+      "path": "sources/l3-closure/WORK-ORDER.md",
+      "sha256": "06f091a67d657a8ad74827988b982abe954a0aecb256bebd91be27096d728259",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-old-enclosure-witness",
+      "path": "sources/l3-closure/old-enclosure-witness.json",
+      "sha256": "ab1f86e405a710c8f039bd7c13acc2e8ed232b9c58ffbb3b937092558ec31fe1",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-provenance",
+      "path": "sources/l3-closure/provenance.json",
+      "sha256": "a03c582d56a2add8a757e8bc5c98ec8d02cfc1c1a50ac8a14071c4d9dcd701df",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-published-seal-readback",
+      "path": "sources/l3-closure/published-seal-readback.json",
+      "sha256": "6156fe160634cd26e225081154aa8eacdd02a3dd93e410bd07941c1991e7ec52",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-published-seal",
+      "path": "sources/l3-closure/published-seal.md",
+      "sha256": "44dff16677243fa6afc08b0bf6527b6ddaece891817e4f2007e76e8fb0788049",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "L3-CLOSURE-visible-session-records",
+      "path": "sources/l3-closure/visible-session-records.jsonl",
+      "sha256": "54b43b42b95dce04ace17728906793e95eaab0279461a3823d5f561632f50d96",
+      "kind": "retained source packet; attribution in classification.json"
+    },
+    {
+      "id": "F443",
+      "path": "sources/founder-correction-443.md",
+      "sha256": "9873ec955004007bf736b0374fcb3853dbee93ae7d8b31bfdbd351836e00db45",
+      "locator": "https://discord.com/channels/1544765860248555600/1544765940355567696/1552142560271667271",
+      "authorship": "Will quote; operator continuation supplies governing scope and provenance",
+      "kind": "supplied founder correction"
+    },
+    {
+      "id": "BA23-ORIGINAL-DIALOGUE.md",
+      "path": "sources/sealed-20260923/base-axes/ORIGINAL-DIALOGUE.md",
+      "sha256": "83951678cbcbd26db7246b08cf51bcf209e7fd9e482daf3fe8f1cc928c7c70bb",
+      "locator": "session 20260922_213329_e361e83c through 4193",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "BA23-visible-records.jsonl",
+      "path": "sources/sealed-20260923/base-axes/visible-records.jsonl",
+      "sha256": "ff681b9615ab739ce129b3f5491c732de8bd4181692ffa7dd6f84ec7a1aad034",
+      "locator": "session 20260922_213329_e361e83c through 4193",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "BA23-seal.md",
+      "path": "sources/sealed-20260923/base-axes/seal.md",
+      "sha256": "f9bb730d5e1c73854aec5069bc1408a47a5e59e85a008475d6e1c866bb460005",
+      "locator": "https://github.com/canonicledaddy/canonicle-oversight/blob/4b6b1a9dbf0bf4752edf703a2e083179666ba378/ideate/2026-09-23-base-axes.md",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "SE23-ORIGINAL-DIALOGUE.md",
+      "path": "sources/sealed-20260923/single-essay/ORIGINAL-DIALOGUE.md",
+      "sha256": "339e53489ee8c380a526e36a71504a493d8b8dca241edd252ece21de62e95cc0",
+      "locator": "session 20260922_192919_09d8124e through 4214",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "SE23-visible-records.jsonl",
+      "path": "sources/sealed-20260923/single-essay/visible-records.jsonl",
+      "sha256": "4f7dde1b165fdb0d7a0a38c0f17969aae7c11ef92fcec17c76f42e0cf9d1b6b5",
+      "locator": "session 20260922_192919_09d8124e through 4214",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "SE23-seal.md",
+      "path": "sources/sealed-20260923/single-essay/seal.md",
+      "sha256": "b2a4107d58ed837130ea792fc148900735bb196aaac9ce729f8c44457eb2c09a",
+      "locator": "https://github.com/canonicledaddy/canonicle-oversight/blob/4b6b1a9dbf0bf4752edf703a2e083179666ba378/ideate/2026-09-23-single-essay-treatment.md",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "LA23-ORIGINAL-DIALOGUE.md",
+      "path": "sources/sealed-20260923/local-axiom/ORIGINAL-DIALOGUE.md",
+      "sha256": "c1958d285d02a9351383e4a8d04f27956e6d3023a2a2fd8809193927cfa87f9c",
+      "locator": "session 20260922_224247_d4f34e3a through 4233",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "LA23-visible-records.jsonl",
+      "path": "sources/sealed-20260923/local-axiom/visible-records.jsonl",
+      "sha256": "5c94564c8b9a1f134d439c540bbea87f31093fcef8aee74a774cd94165cb128d",
+      "locator": "session 20260922_224247_d4f34e3a through 4233",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    },
+    {
+      "id": "LA23-seal.md",
+      "path": "sources/sealed-20260923/local-axiom/seal.md",
+      "sha256": "71eb9f26967fa8736c965e896a0883c94e8b1eea65d12bb80aee2cd4abf1a5ea",
+      "locator": "https://github.com/canonicledaddy/canonicle-oversight/blob/4b6b1a9dbf0bf4752edf703a2e083179666ba378/ideate/2026-09-23-determining-the-local-axiom.md",
+      "authorship": "Will and Hermes visible dialogue; individual rows classified in register",
+      "kind": "immutable sealed lane evidence"
+    }
+  ],
+  "excluded_primary": [
+    "compaction summaries",
+    "synthetic task/delegation notifications",
+    "tool outputs as author speech",
+    "unrelated operational exchanges",
+    "H24704/H24729: unrelated runtime model-setting exchange; no source commitment omitted"
+  ],
+  "limitations": [
+    {
+      "source": "D346",
+      "unavailable": "/Users/founder/.hermes/cache/documents/doc_6a793d93536b_message.txt",
+      "recoverable": "Full embedded document text in original database user row is available in dialogue.json; separate cache file unavailable. No content reconstructed."
+    },
+    {
+      "source": "D368",
+      "unavailable": "/Users/founder/.hermes/cache/documents/doc_96fc7193e938_message.txt",
+      "recoverable": "Full embedded document text in original database user row is available in dialogue.json; separate cache file unavailable. No content reconstructed."
+    },
+    {
+      "source": "D415",
+      "unavailable": "/Users/founder/.hermes/cache/documents/doc_5e72d8044417_message.txt",
+      "recoverable": "Full embedded document text in original database user row is available in dialogue.json; separate cache file unavailable. No content reconstructed."
+    },
+    {
+      "source": "D419",
+      "unavailable": "/Users/founder/.hermes/cache/documents/doc_ad1196e08d9f_message.txt",
+      "recoverable": "Full embedded document text in original database user row is available in dialogue.json; separate cache file unavailable. No content reconstructed."
+    },
+    {
+      "source": "D602",
+      "unavailable": "/Users/founder/.hermes/cache/documents/doc_e12568469a30_message.txt",
+      "recoverable": "Full embedded document text in original database user row is available in dialogue.json; separate cache file unavailable. No content reconstructed."
+    }
+  ],
+  "recovery_query": "SELECT id,role,content,timestamp,platform_message_id FROM messages WHERE session_id=? AND role IN (user,assistant) AND length(content)>0 AND _compressed_summary=0 ORDER BY id; mode=ro; includes inactive/compacted originals; deduplicate by role/content/timestamp; preserve aliases; then explicit task scope",
+  "context_recovery": "Six contextual records added to the 280 unchanged rows: unanswered tool prompt H31716, PDF/proof orders H25587/H27076/H31897, operational-transfer/go context H31991/H32002. Tool context is never author evidence; historical five-hour order is not a renewed budget. Duplicate original IDs retained.",
+  "chronological_corrections": [
+    {
+      "source": "H34516",
+      "context": "H34515",
+      "session": "20260919_183854_9760c6",
+      "database": "/Users/founder/.hermes/state.db",
+      "query": "mode=ro; PRAGMA query_only=ON; SELECT id,session_id,role,content,timestamp,platform_message_id,_compressed_summary FROM messages WHERE id IN (34515,34516)",
+      "recovered_at_utc": "2026-09-21T16:51:40.559924+00:00",
+      "content_sha256": "f34cb60fc96750c2ef4dd3b8199676257bbc142d5c8922af44b5f9e0d3d9507a",
+      "original_rows_unchanged": 286,
+      "source_limit": "Original user clarification and immediately preceding assistant question only; no compaction summary or inferred finite-milestone approval."
+    }
+  ],
+  "edition_cutoff": {
+    "applications_last_record": 2422,
+    "cone_last_record": 2467,
+    "final_readonly_recheck": "2026-09-22T07:03:32.759145Z",
+    "evidence": "checks/reconciliation-final-readback.json",
+    "state": "Concluded source discussions; assistant closing drafts not blanket author ratification. No newer visible rows at check."
+  },
+  "rolling_refresh": {
+    "start_read_at": "2026-09-22T02:41:00.403095+00:00",
+    "source_manifest": "/Users/founder/.hermes/tmp/obelisk-two-lane-refresh-20260921-213845/manifest.json",
+    "lanes_active": true,
+    "latest_packaged_rows": {
+      "applications": 2356,
+      "axiomatic-cone": 2358
+    },
+    "final_readback": "checks/rolling-readback.json"
+  },
+  "reconciliation": {
+    "baseline": "a5ddbd36ee1b0230cb65fe11069bb24df5ef8094",
+    "source_snapshot_records": 202,
+    "canonical_retained_union": 205,
+    "cutoffs": {
+      "applications": 2422,
+      "axiomatic-cone": 2467
+    },
+    "classification": "Closure instructions are direct author instructions; complete closing drafts remain assistant syntheses. Replayed, compaction and automated records are not new author statements.",
+    "readback": "checks/reconciliation-readback.json"
+  },
+  "l2_closure": {
+    "session": "20260922_071248_1dd2dde6",
+    "thread": "1551929251819950100",
+    "cutoff_row": 2922,
+    "retained_records": 108,
+    "unique_visible_content_records": 95,
+    "authority": "Issue #439 separate Hermes instruction 1552036743086084178; closure remains assistant draft",
+    "preflight": "reviews/l2-439/source-preflight.json",
+    "reconciliation": "sources/l2-closure/RECONCILIATION.md"
+  },
+  "l3_closure": {
+    "session": "20260922_135608_021e79a2",
+    "cutoff": 3451,
+    "substantive_closure": 3428,
+    "publication_approval": 3431,
+    "seal_sha256": "44dff16677243fa6afc08b0bf6527b6ddaece891817e4f2007e76e8fb0788049",
+    "authorizing_order": "WORK-ORDER.md; operator message 1552114729579843585; issue #441"
+  }
+}

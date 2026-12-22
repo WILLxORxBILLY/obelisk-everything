@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "project-composition",
+  "title": "Finite controlled preservation kernels and composition witnesses",
+  "kind": "mathematical-instrument-fixture",
+  "seed": null,
+  "source_lineage": ["OB-3 controlled transition-system fixture requirement", "Finite greatest-controlled-invariant definition documented in README.md"],
+  "assumptions": ["Finite fully observed states and stationary control", "Action chosen existentially, all its successors must preserve safety", "Empty actions/dead ends fail infinite preservation", "Joint project requires one common policy, not separate actions"],
+  "expected": "Conflict joint kernel is empty despite overlapping individual kernels; compatible joint kernel contains s; nondeterminism and dead ends behave as specified. Fixed-point kernels equal exhaustive stationary-policy graph-reachability oracle for five fixtures and all 256 two-state/two-action systems across four allowed sets (1024 comparisons).",
+  "limits": "Controlled finite witnesses only, not empirical validation, universal project-composition proof, activation definition or novelty claim."
+}

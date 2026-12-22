@@ -1,0 +1,908 @@
+{
+  "title": "Preservation metadata intake \u2014 2026-11-04",
+  "issue": "OB-1",
+  "as_of_utc": "2026-11-04T09:44:24.512405+00:00",
+  "scope": "Bounded metadata intake of the four named attachments; no volume crawl or archive unpacking.",
+  "evidence_level": "metadata_only",
+  "research_payload_files_opened": 0,
+  "sqlite_policy": {
+    "interpreter": "/usr/bin/python3",
+    "uri": "file:.../MANIFEST.sqlite?mode=ro&immutable=1",
+    "query_only": true,
+    "schema_before_values": true,
+    "selected_entry_columns": [
+      "path",
+      "kind",
+      "root"
+    ],
+    "blob_rows_selected": false,
+    "recovery_performed": false,
+    "caveat": "immutable=1 bypasses journal recovery; conclusions concern only visible main-database states. No completeness or committed-state claim."
+  },
+  "exclusions": [
+    {
+      "category": "credential containers",
+      "names": [
+        "Original-Meridian-Key-20261101",
+        "Preservation-Key-20261101-134342-f6eb3b"
+      ],
+      "action": "contents never opened, copied, hashed, searched or indexed; names supplied in task only"
+    },
+    {
+      "category": "secret-like paths",
+      "action": "sensitive-name paths suppressed from derived lists; no credential values inspected"
+    },
+    {
+      "category": "payloads and execution",
+      "action": "no blob table rows, Git object contents, signatures, targets, storage values, archives, document contents, scripts, hooks or installations"
+    },
+    {
+      "category": "personal/session material",
+      "action": "names only; future human/session-content intake requires privacy screening"
+    }
+  ],
+  "manifest_inventory": [
+    {
+      "directory": "/Volumes/Canonicle-Eval-Backup/Stopped-Isolated-Manifest-1793590917",
+      "files": [
+        {
+          "name": "GIT-ENTRIES.json",
+          "bytes": 72113,
+          "mtime_ns": 1793590973135693299,
+          "sha256": "cd5985a0661958fef95ad84ec691d283f386c72ea93d824f208a0e24ad598f6f"
+        },
+        {
+          "name": "MANIFEST.sqlite",
+          "bytes": 4558848,
+          "mtime_ns": 1793590972995732272,
+          "sha256": "9582dc98086f9156def582f4433acc9a614046975d1be7dfa6a5af888aea6b21"
+        }
+      ],
+      "schema": [
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_blobs_1",
+          "table": "blobs",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_entries_1",
+          "table": "entries",
+          "sql": null
+        },
+        {
+          "type": "table",
+          "name": "blobs",
+          "table": "blobs",
+          "sql": "CREATE TABLE blobs(sha TEXT PRIMARY KEY,bytes INTEGER,storage TEXT,verified INTEGER)"
+        },
+        {
+          "type": "table",
+          "name": "entries",
+          "table": "entries",
+          "sql": "CREATE TABLE entries(path TEXT PRIMARY KEY,kind TEXT,signature TEXT,sha TEXT,target TEXT,mode INTEGER,root TEXT)"
+        }
+      ],
+      "entry_count": 233,
+      "kind_counts": [
+        {
+          "kind": "dir",
+          "count": 59
+        },
+        {
+          "kind": "file",
+          "count": 174
+        }
+      ],
+      "roots": [
+        {
+          "root": "obelisk-git",
+          "count": 233
+        }
+      ],
+      "common_path_prefix": "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.git",
+      "top_level_entry_counts": [
+        {
+          "name": "worktrees",
+          "count": 92
+        },
+        {
+          "name": "refs",
+          "count": 54
+        },
+        {
+          "name": "objects",
+          "count": 45
+        },
+        {
+          "name": "logs",
+          "count": 18
+        },
+        {
+          "name": "hooks",
+          "count": 15
+        },
+        {
+          "name": "info",
+          "count": 2
+        },
+        {
+          "name": "(root)",
+          "count": 1
+        },
+        {
+          "name": "COMMIT_EDITMSG",
+          "count": 1
+        },
+        {
+          "name": "HEAD",
+          "count": 1
+        },
+        {
+          "name": "ORIG_HEAD",
+          "count": 1
+        },
+        {
+          "name": "config",
+          "count": 1
+        },
+        {
+          "name": "description",
+          "count": 1
+        },
+        {
+          "name": "index",
+          "count": 1
+        }
+      ],
+      "journal_present": false,
+      "completeness": "not established",
+      "quick_check_unrecovered": [
+        "ok"
+      ]
+    },
+    {
+      "directory": "/Volumes/Canonicle-Eval-Backup/Stopped-Continuation-Manifest-1793587585",
+      "files": [
+        {
+          "name": "MANIFEST.sqlite",
+          "bytes": 34697216,
+          "mtime_ns": 1793587624326175906,
+          "sha256": "b56dd007348edc390e1e7a66b1fc7893dfa52229c24b9f8194363085288aff18"
+        },
+        {
+          "name": "MANIFEST.sqlite-journal",
+          "bytes": 829520,
+          "mtime_ns": 1793587626728387212,
+          "sha256": "afbb4ee2e3d6f3be940db1c6f60383ec71bbc4ca41276d87a6ca8367a4e00dd7"
+        }
+      ],
+      "schema": [
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_blobs_1",
+          "table": "blobs",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_entries_1",
+          "table": "entries",
+          "sql": null
+        },
+        {
+          "type": "table",
+          "name": "blobs",
+          "table": "blobs",
+          "sql": "CREATE TABLE blobs(sha TEXT PRIMARY KEY,bytes INTEGER,storage TEXT,verified INTEGER)"
+        },
+        {
+          "type": "table",
+          "name": "entries",
+          "table": "entries",
+          "sql": "CREATE TABLE entries(path TEXT PRIMARY KEY,kind TEXT,signature TEXT,sha TEXT,target TEXT,mode INTEGER,root TEXT)"
+        }
+      ],
+      "entry_count": 44500,
+      "kind_counts": [
+        {
+          "kind": "dir",
+          "count": 7121
+        },
+        {
+          "kind": "file",
+          "count": 37125
+        },
+        {
+          "kind": "link",
+          "count": 254
+        }
+      ],
+      "roots": [
+        {
+          "root": "current-obelisk",
+          "count": 44500
+        }
+      ],
+      "common_path_prefix": "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo",
+      "top_level_entry_counts": [
+        {
+          "name": ".arkenos",
+          "count": 44498
+        },
+        {
+          "name": "(root)",
+          "count": 1
+        },
+        {
+          "name": ".DS_Store",
+          "count": 1
+        }
+      ],
+      "journal_present": true,
+      "completeness": "not established",
+      "quick_check_unrecovered": [
+        "ok"
+      ]
+    },
+    {
+      "directory": "/Volumes/Canonicle-Eval-Backup/Stopped-Capture-Manifest-1793583810",
+      "files": [
+        {
+          "name": "ERRORS.jsonl",
+          "bytes": 5282,
+          "mtime_ns": 1793583869760646195,
+          "sha256": "3bbe10ed591634b2035406635ce899bc733d6e39dc28d80b268c7d20235a360c"
+        },
+        {
+          "name": "MANIFEST.sqlite",
+          "bytes": 34545664,
+          "mtime_ns": 1793583861751755152,
+          "sha256": "bd3685b6047ddb47e8bc53567eff79758e3a2a3f2128c7cff2d5d6f2aae47848"
+        },
+        {
+          "name": "MANIFEST.sqlite-journal",
+          "bytes": 833624,
+          "mtime_ns": 1793583869468015268,
+          "sha256": "3fb9670b7c4aa13e4a44a187faad8057e6a5dbeef6fb50a4d3294098b4d802fe"
+        }
+      ],
+      "schema": [
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_blobs_1",
+          "table": "blobs",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_entries_1",
+          "table": "entries",
+          "sql": null
+        },
+        {
+          "type": "table",
+          "name": "blobs",
+          "table": "blobs",
+          "sql": "CREATE TABLE blobs(sha TEXT PRIMARY KEY,bytes INTEGER,storage TEXT,verified INTEGER)"
+        },
+        {
+          "type": "table",
+          "name": "entries",
+          "table": "entries",
+          "sql": "CREATE TABLE entries(path TEXT PRIMARY KEY,kind TEXT,signature TEXT,sha TEXT,target TEXT,mode INTEGER,root TEXT)"
+        }
+      ],
+      "entry_count": 44500,
+      "kind_counts": [
+        {
+          "kind": "dir",
+          "count": 7125
+        },
+        {
+          "kind": "file",
+          "count": 37121
+        },
+        {
+          "kind": "link",
+          "count": 254
+        }
+      ],
+      "roots": [
+        {
+          "root": "current-obelisk",
+          "count": 44500
+        }
+      ],
+      "common_path_prefix": "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo",
+      "top_level_entry_counts": [
+        {
+          "name": ".arkenos",
+          "count": 44498
+        },
+        {
+          "name": "(root)",
+          "count": 1
+        },
+        {
+          "name": ".DS_Store",
+          "count": 1
+        }
+      ],
+      "journal_present": true,
+      "completeness": "not established",
+      "quick_check_unrecovered": [
+        "ok"
+      ]
+    }
+  ],
+  "folder_inventory": [
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/.DS_Store",
+      "kind": "file",
+      "symlink": false,
+      "bytes": 8196
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/MERIDIAN",
+      "kind": "directory",
+      "symlink": false,
+      "immediate_count": 3,
+      "immediate_entries": [
+        {
+          "name": ".obsidian",
+          "kind": "directory"
+        },
+        {
+          "name": "11.2.cli-sessions.md",
+          "kind": "file"
+        },
+        {
+          "name": "POTENTIA.md",
+          "kind": "file"
+        }
+      ],
+      "listing_limit": 60
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/RESET-AUDIT-EVIDENCE-20261101",
+      "kind": "directory",
+      "symlink": false,
+      "immediate_count": 28,
+      "immediate_entries": [
+        {
+          "name": ".DS_Store",
+          "kind": "file"
+        },
+        {
+          "name": "AXE-KEEP-UNCERTAIN.md",
+          "kind": "file"
+        },
+        {
+          "name": "COORDINATOR-CHECKS.md",
+          "kind": "file"
+        },
+        {
+          "name": "DELETION-BATCH-A.json",
+          "kind": "file"
+        },
+        {
+          "name": "DISPATCH-BRIEF.md",
+          "kind": "file"
+        },
+        {
+          "name": "check_shared_metadata.py",
+          "kind": "file"
+        },
+        {
+          "name": "clean-worktree-crlf-reconciliation.json",
+          "kind": "file"
+        },
+        {
+          "name": "clean-worktree-payloads.jsonl.gz",
+          "kind": "file"
+        },
+        {
+          "name": "clean-worktree-verification.json",
+          "kind": "file"
+        },
+        {
+          "name": "compare_shared_library.py",
+          "kind": "file"
+        },
+        {
+          "name": "coordinator-personal-verification.json",
+          "kind": "file"
+        },
+        {
+          "name": "current-source-activity.json",
+          "kind": "file"
+        },
+        {
+          "name": "desktop",
+          "kind": "directory"
+        },
+        {
+          "name": "external-export-archive-readback.json",
+          "kind": "file"
+        },
+        {
+          "name": "finish_shared_library.py",
+          "kind": "file"
+        },
+        {
+          "name": "keep-export-sizes.json",
+          "kind": "file"
+        },
+        {
+          "name": "main-merge-rehearsal.json",
+          "kind": "file"
+        },
+        {
+          "name": "personal-twelve-exact-path-probe.json",
+          "kind": "file"
+        },
+        {
+          "name": "preserve_selected.py",
+          "kind": "file"
+        },
+        {
+          "name": "shared-library-comparison-continuation.jsonl",
+          "kind": "file"
+        },
+        {
+          "name": "shared-library-comparison.jsonl",
+          "kind": "file"
+        },
+        {
+          "name": "shared-library-final.json",
+          "kind": "file"
+        },
+        {
+          "name": "shared-library-metadata.json",
+          "kind": "file"
+        },
+        {
+          "name": "shared-library-size-and-mode-reconciliation.json",
+          "kind": "file"
+        },
+        {
+          "name": "supplement-plan.json",
+          "kind": "file"
+        },
+        {
+          "name": "supplement-result.json",
+          "kind": "file"
+        },
+        {
+          "name": "transfer-process-final.json",
+          "kind": "file"
+        },
+        {
+          "name": "verify_personal_external.py",
+          "kind": "file"
+        }
+      ],
+      "listing_limit": 60
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/Unique-Work-Supplement-20261101-d08b4824",
+      "kind": "directory",
+      "symlink": false,
+      "immediate_count": 5,
+      "immediate_entries": [
+        {
+          "name": ".DS_Store",
+          "kind": "file"
+        },
+        {
+          "name": "MANIFEST.json",
+          "kind": "file"
+        },
+        {
+          "name": "RESTORE.md",
+          "kind": "file"
+        },
+        {
+          "name": "capture.jsonl",
+          "kind": "file"
+        },
+        {
+          "name": "files",
+          "kind": "directory"
+        }
+      ],
+      "listing_limit": 60
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp",
+      "kind": "directory",
+      "symlink": false,
+      "immediate_count": 6,
+      "immediate_entries": [
+        {
+          "name": ".DS_Store",
+          "kind": "file"
+        },
+        {
+          "name": "obelisk-content-properties-tabled.md",
+          "kind": "file"
+        },
+        {
+          "name": "obelisk-experiments-20261012",
+          "kind": "directory"
+        },
+        {
+          "name": "obelisk-formalization-20261011",
+          "kind": "directory"
+        },
+        {
+          "name": "obelisk-l3-session-prompts-2026-09-23",
+          "kind": "directory"
+        },
+        {
+          "name": "soul-policy-llms-full.txt",
+          "kind": "file"
+        }
+      ],
+      "listing_limit": 60
+    }
+  ],
+  "targeted_directory_inventory": [
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-experiments-20261012",
+      "immediate_count": 10,
+      "entries": [
+        {
+          "name": ".DS_Store",
+          "kind": "file"
+        },
+        {
+          "name": "BRIEF.md",
+          "kind": "file"
+        },
+        {
+          "name": "IDEAS.md",
+          "kind": "file"
+        },
+        {
+          "name": "LESSONS.md",
+          "kind": "file"
+        },
+        {
+          "name": "PROTOCOL.md",
+          "kind": "file"
+        },
+        {
+          "name": "REPO-ARCHITECTURE.md",
+          "kind": "file"
+        },
+        {
+          "name": "REPO-PLAN.md",
+          "kind": "file"
+        },
+        {
+          "name": "enterprise-ai-fde",
+          "kind": "directory"
+        },
+        {
+          "name": "fed-dual-mandate",
+          "kind": "directory"
+        },
+        {
+          "name": "history",
+          "kind": "directory"
+        }
+      ],
+      "limit": 40
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011",
+      "immediate_count": 17,
+      "entries": [
+        {
+          "name": "BRIEF.md",
+          "kind": "file"
+        },
+        {
+          "name": "GAPS.md",
+          "kind": "file"
+        },
+        {
+          "name": "HERMES-RELAY-DRAFT-2.md",
+          "kind": "file"
+        },
+        {
+          "name": "HERMES-RELAY-DRAFT.md",
+          "kind": "file"
+        },
+        {
+          "name": "INVENTORY.md",
+          "kind": "file"
+        },
+        {
+          "name": "LEAN.md",
+          "kind": "file"
+        },
+        {
+          "name": "ONTOLOGY.json",
+          "kind": "file"
+        },
+        {
+          "name": "ONTOLOGY.md",
+          "kind": "file"
+        },
+        {
+          "name": "README.md",
+          "kind": "file"
+        },
+        {
+          "name": "REVIEW.md",
+          "kind": "file"
+        },
+        {
+          "name": "RULES.md",
+          "kind": "file"
+        },
+        {
+          "name": "SECTION2-DRAFT.md",
+          "kind": "file"
+        },
+        {
+          "name": "SIGNATURE.md",
+          "kind": "file"
+        },
+        {
+          "name": "SYNTAX.md",
+          "kind": "file"
+        },
+        {
+          "name": "TRACE.md",
+          "kind": "file"
+        },
+        {
+          "name": "lean",
+          "kind": "directory"
+        },
+        {
+          "name": "lean-setup.log",
+          "kind": "file"
+        }
+      ],
+      "limit": 40
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-l3-session-prompts-2026-09-23",
+      "immediate_count": 3,
+      "entries": [
+        {
+          "name": "01-hydration.txt",
+          "kind": "file"
+        },
+        {
+          "name": "02-collective-campaign.txt",
+          "kind": "file"
+        },
+        {
+          "name": "03-feedback-collective-execution.txt",
+          "kind": "file"
+        }
+      ],
+      "limit": 40
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011/lean",
+      "entries": [
+        {
+          "name": "Obelisk",
+          "kind": "directory"
+        },
+        {
+          "name": "Obelisk.lean",
+          "kind": "file"
+        },
+        {
+          "name": "check",
+          "kind": "directory"
+        },
+        {
+          "name": "lake-manifest.json",
+          "kind": "file"
+        },
+        {
+          "name": "lakefile.toml",
+          "kind": "file"
+        },
+        {
+          "name": "lean-toolchain",
+          "kind": "file"
+        }
+      ],
+      "limit": 40
+    }
+  ],
+  "consistency": {
+    "expected": "Kind differences explained by recorded path/kind deltas, not assumed journal recovery.",
+    "quick_check_unrecovered_view": {
+      "Stopped-Isolated-Manifest-1793590917": [
+        "ok"
+      ],
+      "Stopped-Continuation-Manifest-1793587585": [
+        "ok"
+      ],
+      "Stopped-Capture-Manifest-1793583810": [
+        "ok"
+      ]
+    },
+    "errno_60_local_description": "Operation timed out",
+    "snapshot_comparison": {
+      "only_continuation_count": 63,
+      "only_capture_count": 63,
+      "only_continuation_paths": [
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/handoffs/obelisk-nomenclature-audit-20261020-supplement/watch.sh",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261020-w015-audit/before.txt",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261020-w015-audit/register-check.exit",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261020-w015-audit/register-check.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-discord-notes-sample/close.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-filebase-audit/baseline-git-status.txt",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-filebase-audit/integration.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-filebase-audit/ui-server.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-system-map/console-capture.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-system-map/open-receipt.json"
+      ],
+      "only_capture_paths": [
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/RESULTS-v1.md",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/RESULTS-v2.md",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/RESULTS.md",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-check-app-v2.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-check-initial.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-check-v1.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-check.js",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-check.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-open.log",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/runs/20261031-oblsk3d-first-push/walkthrough/browser-reopen.log"
+      ],
+      "same_path_kind_changes": []
+    },
+    "arkenos_subtree_counts": {
+      "Stopped-Continuation-Manifest-1793587585": {
+        "runs": 35351,
+        "envs": 6430,
+        "handoffs": 2358,
+        "artifacts": 311,
+        "obelisk-notes": 37,
+        ".DS_Store": 1,
+        ".arkenos.local.json": 1,
+        "BOARD.md": 1,
+        "README.md": 1,
+        "bin": 1,
+        "checkpoint-triage.md": 1,
+        "lib": 1,
+        "obelisk-filebase-audit.md": 1,
+        "obelisk-system-map.md": 1,
+        "obelisk-workflow-decision.md": 1
+      },
+      "Stopped-Capture-Manifest-1793583810": {
+        "runs": 35352,
+        "envs": 6430,
+        "handoffs": 2357,
+        "artifacts": 311,
+        "obelisk-notes": 37,
+        ".DS_Store": 1,
+        ".arkenos.local.json": 1,
+        "BOARD.md": 1,
+        "README.md": 1,
+        "bin": 1,
+        "checkpoint-triage.md": 1,
+        "lib": 1,
+        "obelisk-filebase-audit.md": 1,
+        "obelisk-system-map.md": 1,
+        "obelisk-workflow-decision.md": 1
+      }
+    },
+    "git_list_vs_db": {
+      "git_json_rows": 232,
+      "git_json_unique_paths": 232,
+      "db_entry_count": 233,
+      "db_only_paths": [
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.git"
+      ],
+      "json_only_path_count": 0,
+      "json_second_position_counts": {
+        "file": 174,
+        "dir": 58
+      }
+    }
+  },
+  "errors": {
+    "file": "/Volumes/Canonicle-Eval-Backup/Stopped-Capture-Manifest-1793583810/ERRORS.jsonl",
+    "records": 24,
+    "json_parse_errors": 0,
+    "categories": {
+      "errno_60": 24
+    },
+    "local_errno_60_description": "Operation timed out",
+    "raw_error_messages_copied": false,
+    "scope": "Capture log only; cause and later resolution not established."
+  },
+  "leads": [
+    {
+      "id": "formalization",
+      "paths": [
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011/README.md",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011/GAPS.md",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011/SECTION2-DRAFT.md",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011/lean/Obelisk.lean",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-formalization-20261011/lean/lakefile.toml"
+      ],
+      "evidence": "targeted-leads.json; note-and-lean-paths.json",
+      "status": "filesystem names only; contents unopened",
+      "reason": "Candidate statement/proof provenance for the mathematical representation workstream; filenames do not establish a valid or current formalization.",
+      "next_check": "Read README/GAPS before selected statements; compare with the existing fundamentals map. Do not run Lean or install dependencies at intake."
+    },
+    {
+      "id": "experiments",
+      "paths": [
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-experiments-20261012/BRIEF.md",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-experiments-20261012/PROTOCOL.md",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-experiments-20261012/LESSONS.md"
+      ],
+      "evidence": "targeted-leads.json",
+      "status": "filesystem names only; contents unopened",
+      "reason": "Candidate experimental questions, protocol and historical lessons for design/measurement workstreams. No experimental result inferred.",
+      "next_check": "Read brief and protocol, establish version and outcome evidence separately."
+    },
+    {
+      "id": "l3-prompts",
+      "paths": [
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-l3-session-prompts-2026-09-23/01-hydration.txt",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-l3-session-prompts-2026-09-23/02-collective-campaign.txt",
+        "/Volumes/Canonicle-Eval-Backup/New Folder With Items/obelisk-exp/obelisk-l3-session-prompts-2026-09-23/03-feedback-collective-execution.txt"
+      ],
+      "evidence": "targeted-leads.json",
+      "status": "filesystem names only; contents unopened; potential private human material",
+      "reason": "Candidate historical collective-execution framing; not an authoritative definition of L3.",
+      "next_check": "Privacy review before reading or indexing; reconcile any historical terminology with the latest meaning map."
+    },
+    {
+      "id": "historical-notes",
+      "paths": [
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/obelisk-notes/2026-10-18-why-test-obelisk.md",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/obelisk-notes/methods.md",
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.arkenos/obelisk-notes/IMAGINARY/axiom.md"
+      ],
+      "evidence": "note-and-lean-paths.json",
+      "status": "historical manifest paths only; physical availability and contents unverified",
+      "reason": "Candidate motivation, method and axiomatic notes. Paths are not proof that recoverable payloads exist.",
+      "next_check": "Locate selected payloads through a separately authorized preservation lookup; compare versions before incorporation."
+    },
+    {
+      "id": "git-provenance",
+      "paths": [
+        "/Users/agent/Library/Mobile Documents/com~apple~CloudDocs/mac-dump-20261101/Documents/obelisk/obelisk-repo/.git"
+      ],
+      "evidence": "schema-and-hashes.json; consistency-checks.json; targeted-leads.json",
+      "status": "manifest/list metadata only; Git objects, refs contents and history unopened",
+      "reason": "Potential revision/worktree provenance; 233 entries include refs, objects, logs and worktrees, not inspected theory.",
+      "next_check": "Use an authorized isolated read-only copy if history is later needed. Do not run checkout, recovery or hooks on originals."
+    }
+  ],
+  "uninspected_categories": [
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/MERIDIAN",
+      "status": "3 immediate names only; POTENTIA.md and 11.2.cli-sessions.md unopened; session material potentially private"
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/RESET-AUDIT-EVIDENCE-20261101",
+      "status": "28 immediate names only; operational preservation/audit material, not theory evidence"
+    },
+    {
+      "path": "/Volumes/Canonicle-Eval-Backup/New Folder With Items/Unique-Work-Supplement-20261101-d08b4824",
+      "status": "5 immediate names only; MANIFEST.json, RESTORE.md, capture.jsonl and files/ contents uninspected; no restore/unpack performed"
+    }
+  ],
+  "chain_of_custody": "Direct local reads of named mounted artifacts. Hashes fingerprint these bytes only; creator, export provenance and upstream authenticity were not independently established. Filename dates and stopped labels are not verified event dates.",
+  "evidence_directory": ".arkenos/runs/20261104-workspace-structure/intake",
+  "verification_file": ".arkenos/runs/20261104-workspace-structure/intake/verification.json"
+}

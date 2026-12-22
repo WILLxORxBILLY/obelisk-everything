@@ -1,0 +1,1626 @@
+{
+  "title": "Obelisk formal ontology",
+  "draft": 1,
+  "date": "2026-10-11",
+  "status": "PROPOSED",
+  "status_rule": "Only Will's words change a status. Every node, edge and invariant here is PROPOSED. S52 approved the encoding as RULES.md and LEAN.md §3 state it (REVIEW.md); where an entry here restates a RULES.md item, that item's status is RULES.md's. 'basis' says where its content comes from: R = ruling or approved text; O = older record edition, agrees but unruled; ADDED = no ruling supplies it; G# = gap in GAPS.md. Since W-090, W-093 and W-105 a cell is one fixed spot, the same point at every moment at which it is present; expression is what sits at a cell; there is no content. Every node, edge and invariant is either current or marked \"History: \" in all its prose fields (TC-047).",
+  "cardinality_notation": "For edge X -> Y: 'out' = how many Y each X has; 'in' = how many X each Y has. Forms: '1', '0..1', '0..*', '1..*', 'n' exact.",
+  "node_types": [
+    {
+      "id": "Axiom",
+      "kind": "core",
+      "plain": "A local axiom A.",
+      "signature": "Σ-S2",
+      "source": [
+        "S10",
+        "S11",
+        "S23",
+        "S41",
+        "WILL-ANSWERS 10-10"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "LocalSpace",
+      "kind": "core",
+      "plain": "The space A defines.",
+      "signature": "Σ-S3",
+      "source": [
+        "S10",
+        "S23",
+        "S41"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "ReferenceCone",
+      "kind": "geometry",
+      "plain": "The right cone: theoretical reference geometry.",
+      "signature": "Σ-C1",
+      "source": [
+        "§2 C05"
+      ],
+      "basis": "R; dimensions O (M5), G10",
+      "status_note": "There is no outer wall and no cylinder: Will, \"No cylinder. No need for it\" (W-092)."
+    },
+    {
+      "id": "Apex",
+      "kind": "geometry",
+      "plain": "The cone's apex.",
+      "signature": "Σ-C2",
+      "source": [
+        "S39"
+      ],
+      "basis": "R",
+      "status_note": "TC-020 (W-020, 2026-10-22): a point level with A (height 1, off the axis) is not an occupant of A's space; the cell domain is height < 1. An exclusion from the occupant domain, not a relation into Axiom (I02)."
+    },
+    {
+      "id": "Base",
+      "kind": "geometry",
+      "plain": "The cone's base, the material end.",
+      "signature": "Σ-C3",
+      "source": [
+        "S40"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "ReferenceSurface",
+      "kind": "geometry",
+      "plain": "The cone's lateral surface: theoretical, approachable.",
+      "signature": "Σ-C4",
+      "source": [
+        "§2",
+        "S26",
+        "S40"
+      ],
+      "basis": "R; G08 whether Base also bounds the residual"
+    },
+    {
+      "id": "Exterior",
+      "kind": "geometry",
+      "plain": "The space outside the cone: the expressionspace, with its own dynamics (W-105: \"the exterior is the expressionspace with its own dynamics.\"). No law of it is chosen.",
+      "signature": "Σ-C5",
+      "source": [
+        "S13",
+        "§2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Axis",
+      "kind": "geometry",
+      "plain": "One of three primitive axes.",
+      "signature": "Σ-S6",
+      "instances": [
+        "materialConstitutive",
+        "localGlobal",
+        "inputOutput"
+      ],
+      "source": [
+        "S13",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Pole",
+      "kind": "geometry",
+      "plain": "One end of an axis.",
+      "signature": "Σ-S7",
+      "instances": [
+        "material",
+        "constitutive",
+        "local",
+        "global",
+        "input",
+        "output"
+      ],
+      "source": [
+        "S15",
+        "S16",
+        "S17",
+        "S40"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Content",
+      "kind": "core",
+      "plain": "History: what fills the space. There is no content (W-105: \"there is no more \"content\". Content is newtonian physics thinking. the space exists or does not. the space may have expression.\").",
+      "signature": "Σ-S8",
+      "source": [
+        "S24",
+        "S36"
+      ],
+      "basis": "R (term)",
+      "status_note": "History: Superseded as a unit by TC-020 (W-018, 2026-10-22): \"content goes too\". Kept as history."
+    },
+    {
+      "id": "Expression",
+      "kind": "core",
+      "plain": "What sits at a cell (W-093); not a unit.",
+      "signature": "Σ-S9",
+      "source": [
+        "S13",
+        "S14",
+        "§2"
+      ],
+      "basis": "R (G07, Will 2026-10-11)",
+      "status_note": "\"The cell is the one unit; expression and content are no longer units.\" (W-018) Lean identifiers are not renamed."
+    },
+    {
+      "id": "Cell",
+      "kind": "core",
+      "plain": "The unit of space: one fixed spot, the same as a pixel or voxel (W-093), at a point on or beyond the lateral surface, below A's level, the same point at every moment at which it is present (W-018, W-090; Will, W-101: \"i want to err on the side of caution calling cells \"fixed\". in the physics sense yes we are doing coordinate transformation which i want to make clear.\"). Expression is what sits at a cell (W-093).",
+      "signature": "Σ-S9 (cell); Lean `Cells` (Obelisk/Cells.lean)",
+      "source": [
+        "TC-020 W-018 (\"it's \\\"cells\\\" and those are the fundamental units.\")",
+        "W-017",
+        "W-020",
+        "W-024",
+        "W-025",
+        "W-026"
+      ],
+      "basis": "R",
+      "note_2026_11_13": "Note 2026-11-13 (agent-written; tracker #137, #212): Will: \"cell is \"a fixed place\".\" (W-090)"
+    },
+    {
+      "id": "AggregateExpression",
+      "kind": "core",
+      "plain": "The aggregate expression of a state. The state space \"surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume\"; \"Containment of every cell is not settled\" (W-029); \"Its drawing rule stays open\".",
+      "signature": "Σ-F10",
+      "source": [
+        "S24",
+        "S26"
+      ],
+      "basis": "R (G08, Will 2026-10-11); drawing rule OPEN §12"
+    },
+    {
+      "id": "State",
+      "kind": "core",
+      "plain": "Predictively sufficient state, not necessarily minimal; config is its present-expression projection, not its exhaustive internal form.",
+      "signature": "Σ-S10",
+      "source": [
+        "S28 item 2",
+        "TC-016",
+        "S54"
+      ],
+      "basis": "R; internal form ADDED"
+    },
+    {
+      "id": "Record",
+      "kind": "observation",
+      "aliases": [
+        "Instance",
+        "Snapshot"
+      ],
+      "plain": "Point-in-time observation, distinct from underlying state and estimates. Latent components can be indirectly estimated under declared assumptions.",
+      "signature": "Σ-S11",
+      "source": [
+        "S25",
+        "S26",
+        "S28 item 2",
+        "S54"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Moment",
+      "kind": "medium",
+      "plain": "A moment; moments form a linear order, nothing more. Not a fourth axis.",
+      "signature": "Σ-S1",
+      "source": [
+        "S28 item 2",
+        "S42"
+      ],
+      "basis": "R (G04, Will 2026-10-11)"
+    },
+    {
+      "id": "Invocation",
+      "kind": "observation",
+      "plain": "One use of the model on one local space over a stretch of time; names the A that defines that space, or none.",
+      "signature": "Σ-S12",
+      "source": [
+        "S42"
+      ],
+      "basis": "R (G06, Will 2026-10-11)"
+    },
+    {
+      "id": "Window",
+      "kind": "observation",
+      "plain": "W = (t′, t] inside one invocation.",
+      "signature": "Σ-S13",
+      "source": [
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Reading",
+      "kind": "outcome",
+      "plain": "A representation of state over a window; it carries a number.",
+      "signature": "Σ-S14 reading",
+      "source": [
+        "S28 item 2",
+        "WILL-ANSWERS THEORY-4a",
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "NoNumberReport",
+      "kind": "outcome",
+      "plain": "A report with no number.",
+      "instances": [
+        "Absent",
+        "Inoperative",
+        "Unsigned"
+      ],
+      "signature": "Σ-S14",
+      "source": [
+        "S42"
+      ],
+      "basis": "R; completeness G01, G02"
+    },
+    {
+      "id": "ResidualSpace",
+      "kind": "geometry",
+      "plain": "The state space minus the cone.",
+      "signature": "Σ-F11",
+      "source": [
+        "S26"
+      ],
+      "basis": "R (G08, Will 2026-10-11)"
+    },
+    {
+      "id": "ResidualVolume",
+      "kind": "quantity",
+      "plain": "The volume of the residual space.",
+      "signature": "Σ-F12",
+      "source": [
+        "S26"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "L1",
+      "kind": "quantity",
+      "plain": "Whether A is operative with respect to its space, at a time: 0 or 1.",
+      "signature": "Σ-F5",
+      "source": [
+        "§1",
+        "S10",
+        "S11"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "L2",
+      "kind": "quantity",
+      "plain": "The system-level scalar; activation is what L2 is measuring (W-019), and L2 is a degree (W-027); activation is its magnitude. Given from outside (W-055).",
+      "signature": "Σ-F18",
+      "source": [
+        "S19",
+        "S24",
+        "S28 item 3",
+        "S34"
+      ],
+      "basis": "R; received per window, known value in [0,1] or missing (G03, G14, Will 2026-10-11)",
+      "status_note": "TC-020 (W-019, W-027): \"activation is what L2 is measuring.\"; \"L2 is a degree\". W-055: \"Keep it given from outside\"; received per window, never computed by the theory. W-082, W-083: what activation is, in his words, is in the approved text section 3."
+    },
+    {
+      "id": "L3",
+      "kind": "quantity",
+      "plain": "The normalized signed change in residual volume, in [−1, 1].",
+      "signature": "Σ-F20",
+      "source": [
+        "S20",
+        "S26",
+        "S27"
+      ],
+      "basis": "R; sign: shrinking residual volume ⇒ positive (G12, Will 2026-10-11)"
+    },
+    {
+      "id": "V",
+      "kind": "quantity",
+      "plain": "L2 × L3.",
+      "signature": "Σ-F21",
+      "source": [
+        "§4",
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Normalization",
+      "kind": "parameter",
+      "plain": "The unselected rule giving L3 from raw change.",
+      "signature": "Σ-S15",
+      "source": [
+        "S20",
+        "S27"
+      ],
+      "basis": "R: n(0)=0, strictly increasing, range [−1,1] (G11, Will 2026-10-11); no formula selected"
+    },
+    {
+      "id": "GoverningDynamics",
+      "kind": "parameter",
+      "plain": "The law that drives the change in residual volume: a separate object, unselected.",
+      "signature": "Σ-S16",
+      "source": [
+        "S27"
+      ],
+      "basis": "R; form ADDED"
+    },
+    {
+      "id": "Application",
+      "kind": "interface",
+      "plain": "Declares how quantities are measured; may translate vocabulary; does not narrow the model.",
+      "signature": "Σ-S17",
+      "source": [
+        "§2",
+        "§3",
+        "§8",
+        "S28 item 3",
+        "S35"
+      ],
+      "basis": "R (role); outside the core axioms"
+    },
+    {
+      "id": "AvailableCapacity",
+      "kind": "quantity",
+      "plain": "Available capacity.",
+      "signature": "Σ-F23",
+      "source": [
+        "S30"
+      ],
+      "basis": "R (distinct); no laws"
+    },
+    {
+      "id": "SuppliedWork",
+      "kind": "quantity",
+      "plain": "Supplied work.",
+      "signature": "Σ-F23",
+      "source": [
+        "S30"
+      ],
+      "basis": "R (distinct); no laws"
+    },
+    {
+      "id": "RequiredWork",
+      "kind": "quantity",
+      "plain": "Required work.",
+      "signature": "Σ-F23",
+      "source": [
+        "S30"
+      ],
+      "basis": "R (distinct); no laws"
+    },
+    {
+      "id": "Density",
+      "kind": "quantity",
+      "plain": "The energy required to reduce a unit of residual space.",
+      "signature": "Σ-F24",
+      "source": [
+        "S30"
+      ],
+      "basis": "R (meaning); form ADDED"
+    },
+    {
+      "id": "Conjecture",
+      "kind": "open",
+      "plain": "A retained open conjecture: declared, never asserted.",
+      "instances": [
+        "Stigmergy",
+        "InternalMotion",
+        "H1_SurfaceAsymptoticLimit"
+      ],
+      "signature": "Σ-P12",
+      "source": [
+        "S34",
+        "S37",
+        "S41",
+        "G25 Will 2026-10-11 (H1: \"the surface is an asymptotic limit\")"
+      ],
+      "basis": "R (OPEN)"
+    },
+    {
+      "id": "Agent",
+      "kind": "core",
+      "name_status": "Current meaning follows W-054 (TC-044's words under W-105) and S54; W-008 is history; earlier naming sources retained below.",
+      "plain": "an agent is whatever drives what is expressed across cells toward a target pattern and back to it when disturbed, and is not itself a cell. Its reference configuration is an attractor: the target pattern toward which what it drives tends and returns when disturbed. The reference configuration is distinct from the present configuration and from A. An agent is not one cell and not a cluster of cells. History-dependent response does not itself establish target change. If an application gives a target its own dynamics, those dynamics and their evidence must be explicit in its state model; no universal target-adaptation law is selected, and the fixed-target case remains. (W-054; TC-044's words under W-105.)",
+      "source": [
+        "G27 Will 2026-10-11",
+        "Q10b Will 2026-10-11",
+        "S24",
+        "S19",
+        "S28 item 3",
+        "G27 formal wording, Will 2026-10-11",
+        "W-008",
+        "S54"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "Compatibility",
+      "kind": "quantity",
+      "plain": "A cell's compatibility with A. \"Departure measures compatibility: zero departure is full, and greater departure is lower.\" No formula is selected. \"A cell is compatible with A when it can be placed in A's space at all.\"",
+      "source": [
+        "S31",
+        "G24 Q20b, Q20c Will 2026-10-11"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "DualInterior",
+      "kind": "geometry",
+      "plain": "History: The part of the cone no expression of the state opposes: the inside the state accounts for. Fixed by the expressions through the cone's self-duality under the pairing measured from A; no interior primitive.",
+      "source": [
+        "G32",
+        "G33 (W3)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: the dual interior is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "InteriorResidual",
+      "kind": "geometry",
+      "plain": "History: The cone minus the dual interior.",
+      "source": [
+        "G33 (W4)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: the interior residual is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "IRV",
+      "kind": "quantity",
+      "plain": "History: The volume of the interior residual.",
+      "source": [
+        "G33 (W4)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: IRV, the volume of the interior residual, is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "Iota",
+      "kind": "quantity",
+      "plain": "History: ι = IRV / vol(cone), in [0,1]. A companion quantity: never a reading, never in L3, V or the State Law, never called compatibility.",
+      "source": [
+        "G33 (W4; limits)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: ι, the interior share, with the limits stated of it, is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "Pairing",
+      "kind": "parameter",
+      "plain": "History: The dot product measured from A, with height and distance from the axis in one unit. Its sign defines 'opposes' (more than a right angle at A).",
+      "source": [
+        "G33 (W1, W2; formerly ADDED)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: the pairing measured from A, with 'opposes', is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "DrawingRuleCandidate",
+      "kind": "interface",
+      "plain": "History: A candidate rule for drawing the state space (hull, shadow, reach). Not selected (§12; G08/S50); the dominance-respecting ones are the condition for T27–T32.",
+      "instances": [
+        "hull",
+        "shadow",
+        "reach (not dominance-respecting)"
+      ],
+      "source": [
+        "G33 (W12–W17)"
+      ],
+      "basis": "R as condition; not selected",
+      "status_note": "History: TC-025 (W-040, 2026-10-27, tracker #80): Will, to which drawings stay in play: \"The four\". The candidates are shadow (the tent), sector (the own-distance drawing), Minkowski sweep (the slid cone) and fin (the blade). The reach is no longer a candidate; it stays as a witness inside the proofs (reach_not_domResp; its drawing lies inside the sweep drawing for places in the slab, drawn_reach_subset_sweep). The hull was already dropped as a candidate for the rule L3 is built on (TC-020, W-028) and stays as mathematics and as the T29–T31 witness. The 'plain' text and 'instances' above are kept as history. None is selected (W-031). TC-032 (2026-11-10, W-085, W-086, W-087): Will: \"no i mean kill it entirely. archive it. no longer part of the theory. a historical artifact\" (W-086); \"[...] i said the tent and the envelope measurement basis we had landed on have to go. L3 is L3 nothing has changed.\" (W-087, from his second sentence; full words in theory/APPROVALS.jsonl). Archived: the drawing rules named here, the tent (shadow) among them, are no longer candidates, defaults or part of the theory; this node, its 'plain', 'instances' and the notes above are kept as history (note by the Claude Code session 62d1a55c, agent-written)."
+    }
+  ],
+  "edge_types": [
+    {
+      "id": "defines",
+      "from": "Axiom",
+      "to": "LocalSpace",
+      "out": "1",
+      "in": "1",
+      "plain": "A defines its local space; different A, different space.",
+      "source": [
+        "S10",
+        "S11",
+        "S23",
+        "S41"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "hasReference",
+      "from": "LocalSpace",
+      "to": "ReferenceCone",
+      "out": "1",
+      "in": "1",
+      "plain": "Each local space has its reference cone.",
+      "source": [
+        "§2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "apexOf",
+      "from": "Apex",
+      "to": "ReferenceCone",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "S39"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "denotes",
+      "from": "Apex",
+      "to": "Axiom",
+      "out": "1",
+      "in": "1",
+      "plain": "The apex is A.",
+      "source": [
+        "S39",
+        "M31"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "baseOf",
+      "from": "Base",
+      "to": "ReferenceCone",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "S40"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "surfaceOf",
+      "from": "ReferenceSurface",
+      "to": "ReferenceCone",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "§2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "exteriorOf",
+      "from": "Exterior",
+      "to": "LocalSpace",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "S13"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "hasAxis",
+      "from": "LocalSpace",
+      "to": "Axis",
+      "out": "3",
+      "in": "0..*",
+      "plain": "Exactly the three primitive axes.",
+      "source": [
+        "S13",
+        "S15",
+        "S16",
+        "S17",
+        "§2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "hasPole",
+      "from": "Axis",
+      "to": "Pole",
+      "out": "2",
+      "in": "1",
+      "source": [
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "heightAxisOf",
+      "from": "Axis",
+      "to": "ReferenceCone",
+      "out": "0..1",
+      "in": "1",
+      "plain": "materialConstitutive is the cone's height axis.",
+      "source": [
+        "S15",
+        "S39",
+        "S40"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "endAt",
+      "from": "Pole",
+      "to": [
+        "Apex",
+        "Base"
+      ],
+      "out": "0..1",
+      "in": "1",
+      "plain": "constitutive ends at the apex; material at the base.",
+      "source": [
+        "S40"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "operativity",
+      "from": "L1",
+      "to": [
+        "Axiom",
+        "Moment"
+      ],
+      "out": "1 each",
+      "in": "0..*",
+      "plain": "L1 is indexed by an A and a time; there is no L1 without an A.",
+      "source": [
+        "§1"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "fills",
+      "from": "Content",
+      "to": "Exterior",
+      "out": "1",
+      "in": "0..*",
+      "source": [
+        "S13",
+        "S24"
+      ],
+      "basis": "R",
+      "status_note": "History. Superseded by TC-020 (\"cells fill the exterior\"), itself history: nothing fills a cell (W-090: \"who ever said fills?\"), and there is no content (W-105). (TC-045, 2026-11-14; agent-written, tracker #223.)"
+    },
+    {
+      "id": "expresses",
+      "from": "Expression",
+      "to": "Content",
+      "out": "1",
+      "in": "0..*",
+      "plain": "History: Content with no expression present is stateless.",
+      "source": [
+        "S24"
+      ],
+      "basis": "R (G07, Will 2026-10-11)",
+      "status_note": "History: Superseded by TC-020 (W-018): Expression and Content are not units. 'Content with no expression present is stateless' (S24) is withdrawn as a gloss (W-019); whether an activation-0 cell is present is open (D13)."
+    },
+    {
+      "id": "locatedIn",
+      "from": "Expression",
+      "to": "Exterior",
+      "out": "1",
+      "in": "0..*",
+      "source": [
+        "S13",
+        "§2"
+      ],
+      "basis": "R (G07, Will 2026-10-11)",
+      "plain": "Each expression sits at one point outside the cone.",
+      "status_note": "Expression is what sits at a cell (W-093); for the cell's point see placedAt."
+    },
+    {
+      "id": "placedAt",
+      "from": "Cell",
+      "to": "Exterior",
+      "out": "1, the same at every moment present",
+      "in": "0..*",
+      "plain": "Each cell sits at one fixed point on or outside the cone's surface, below A's level, the same point at every moment at which it is present (W-090, W-093).",
+      "source": [
+        "TC-020 W-018",
+        "W-017",
+        "W-020",
+        "W-024",
+        "W-025"
+      ],
+      "basis": "R",
+      "note_2026_11_13": "Note 2026-11-13 (agent-written; tracker #137, #212): Will: \"cell is \"a fixed place\".\" (W-090)"
+    },
+    {
+      "id": "presentAt",
+      "from": "Cell",
+      "to": "Moment",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "The moments at which a cell is present. Each application declares cell identity across records (approved section 2).",
+      "source": [
+        "TC-020 W-026"
+      ],
+      "basis": "R; whether an activation-0 cell is present is open (D13)",
+      "note_2026_11_13": "Note 2026-11-13 (agent-written; tracker #137, #212): Will: \"cell is \"a fixed place\".\" (W-090)"
+    },
+    {
+      "id": "configurationOf",
+      "from": "State",
+      "to": [
+        "LocalSpace",
+        "Moment"
+      ],
+      "out": "1 each",
+      "in": "1 per (space, time)",
+      "source": [
+        "S28 item 2"
+      ],
+      "basis": "R; uniqueness ADDED",
+      "plain": "Legacy edge identifier: indexes the full state by local space and moment; configuration is projected from it."
+    },
+    {
+      "id": "contains",
+      "from": "State",
+      "to": "Expression",
+      "out": "0..*",
+      "in": "1..*",
+      "source": [
+        "S28 item 2"
+      ],
+      "basis": "ADDED; G07, G21",
+      "plain": "Configuration projection of full state; not an exhaustive containment of every state component."
+    },
+    {
+      "id": "aggregateOf",
+      "from": "AggregateExpression",
+      "to": "State",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "S24",
+        "S26"
+      ],
+      "basis": "R; construction OPEN §12",
+      "plain": "Depends on the configuration projection of State, not directly on retained trace."
+    },
+    {
+      "id": "residualOf",
+      "from": "ResidualSpace",
+      "to": "State",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "S26"
+      ],
+      "basis": "R",
+      "plain": "Depends on the configuration projection of State, not directly on retained trace."
+    },
+    {
+      "id": "boundedBy",
+      "from": "ResidualSpace",
+      "to": [
+        "ReferenceSurface",
+        "AggregateExpression"
+      ],
+      "out": "1 each",
+      "in": "0..*",
+      "plain": "Between the geometric boundaries and the aggregate expression.",
+      "source": [
+        "S26"
+      ],
+      "basis": "R; G08",
+      "status_note": "TC-020 (W-029): whether the aggregate must contain every cell is reopened (\"Idk yet\")."
+    },
+    {
+      "id": "volumeOf",
+      "from": "ResidualVolume",
+      "to": "ResidualSpace",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "S26"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "observes",
+      "from": "Record",
+      "to": "State",
+      "out": "1",
+      "in": "0..*",
+      "source": [
+        "S26",
+        "S28 item 2"
+      ],
+      "basis": "R; fidelity G13"
+    },
+    {
+      "id": "recordedAt",
+      "from": "Record",
+      "to": "Moment",
+      "out": "1",
+      "in": "0..*",
+      "source": [
+        "S26"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "fixes",
+      "from": "Invocation",
+      "to": "Axiom",
+      "out": "0..1",
+      "in": "0..*",
+      "plain": "None = Absent.",
+      "source": [
+        "S42"
+      ],
+      "basis": "R (G06, Will 2026-10-11)"
+    },
+    {
+      "id": "within",
+      "from": "Window",
+      "to": "Invocation",
+      "out": "1",
+      "in": "0..*",
+      "source": [
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "endpoints",
+      "from": "Window",
+      "to": "Moment",
+      "out": "2 (t′ < t)",
+      "in": "0..*",
+      "source": [
+        "S28 item 2",
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "verdictFor",
+      "from": [
+        "Reading",
+        "NoNumberReport"
+      ],
+      "to": "Window",
+      "out": "1",
+      "in": "exactly 1 per well-formed window; 0 for an incompatible (contradictory) window",
+      "source": [
+        "S42",
+        "G01",
+        "G02"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "usesRecords",
+      "from": "Reading",
+      "to": "Record",
+      "out": "2, at t′ and t",
+      "in": "0..*",
+      "plain": "A single record is a snapshot, not a reading.",
+      "source": [
+        "S28 item 2",
+        "S42"
+      ],
+      "basis": "R (G16, Will 2026-10-11: exactly the end records; records in between do not enter L3)"
+    },
+    {
+      "id": "represents",
+      "from": "Reading",
+      "to": "State",
+      "out": "1..* (over W)",
+      "in": "0..*",
+      "plain": "A reading is a representation of state over a window.",
+      "source": [
+        "WILL-ANSWERS THEORY-4a",
+        "S28 item 2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "over",
+      "from": [
+        "L2",
+        "L3",
+        "V"
+      ],
+      "to": "Window",
+      "out": "1",
+      "in": "0..1 each",
+      "plain": "Each window has at most one known L2, L3, V; possibly none.",
+      "source": [
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "normalizes",
+      "from": "L3",
+      "to": [
+        "ResidualVolume",
+        "Normalization"
+      ],
+      "out": "2 volumes (t′, t) + 1 rule",
+      "in": "0..*",
+      "source": [
+        "S20",
+        "S26",
+        "S27"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "drives",
+      "from": "GoverningDynamics",
+      "to": "ResidualVolume",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "The law that drives the change; separate from L3.",
+      "source": [
+        "S27"
+      ],
+      "basis": "R; form ADDED"
+    },
+    {
+      "id": "productOf",
+      "from": "V",
+      "to": [
+        "L2",
+        "L3"
+      ],
+      "out": "1 each",
+      "in": "0..1",
+      "source": [
+        "§4",
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "carries",
+      "from": "Reading",
+      "to": [
+        "L2",
+        "L3",
+        "V"
+      ],
+      "out": "1 each",
+      "in": "0..1",
+      "source": [
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "declaresMeasurement",
+      "from": "Application",
+      "to": [
+        "L1",
+        "L2",
+        "ResidualVolume",
+        "AvailableCapacity",
+        "SuppliedWork",
+        "RequiredWork",
+        "Density"
+      ],
+      "out": "0..*",
+      "in": "0..*",
+      "source": [
+        "§3",
+        "§8",
+        "S28 item 3",
+        "S35"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "distinctFrom",
+      "from": [
+        "L2",
+        "AvailableCapacity",
+        "SuppliedWork",
+        "RequiredWork",
+        "ResidualVolume"
+      ],
+      "to": [
+        "L2",
+        "AvailableCapacity",
+        "SuppliedWork",
+        "RequiredWork",
+        "ResidualVolume"
+      ],
+      "symmetric": true,
+      "plain": "Distinct quantities; no identity between them.",
+      "source": [
+        "S30"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "densityOf",
+      "from": "Density",
+      "to": "ResidualSpace",
+      "out": "1",
+      "in": "0..1",
+      "source": [
+        "S30"
+      ],
+      "basis": "R (meaning); form ADDED"
+    },
+    {
+      "id": "mayDisaggregate",
+      "from": "Application",
+      "to": "Agent",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "An application may measure per unit and combine the results into L2, by its own declared rule.",
+      "source": [
+        "G27 Will 2026-10-11",
+        "S19",
+        "S28 item 3"
+      ],
+      "basis": "R",
+      "status_note": "L2 stays given from outside: Will, \"Keep it given from outside\" (W-055). \"Agents are where an application may break L2 down and measure it; L2 is never computed from agents in the theory.\" (S48) An application may measure activation, or break it down, as it declares."
+    },
+    {
+      "id": "clusterOf",
+      "from": "Agent",
+      "to": "Content",
+      "out": "1..*",
+      "in": "0..*",
+      "plain": "History: Legacy relation identifier: associated content the agent works on; not an identity between agent and content cluster.",
+      "source": [
+        "Q10b Will 2026-10-11",
+        "W-008",
+        "S54"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-026 (W-054): an agent is not a cluster of cells. This edge encodes the old unit and does not carry over to cells; whether an agent has a definite set of cells it moves (and so this edge's 1..*) waits on Will's answer."
+    },
+    {
+      "id": "nestedIn",
+      "from": "Agent",
+      "to": "Agent",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "Agents may contain smaller agents.",
+      "source": [
+        "Q10b Will 2026-10-11"
+      ],
+      "basis": "R",
+      "status_note": "TC-026 (W-054): Will's words stand; what containment means for agents that are not sets of cells is not yet said."
+    },
+    {
+      "id": "recognizedBy",
+      "from": "Agent",
+      "to": "Expression",
+      "out": "1..*",
+      "in": "0..*",
+      "plain": "History: Pattern with a reference configuration as attractor. History-dependent response does not establish target change; no detector or target-update law is selected.",
+      "source": [
+        "Q10b Will 2026-10-11",
+        "G27 formal wording, Will 2026-10-11",
+        "S54"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-026 (W-054): this edge encodes the old unit (recognition through expressions) and does not carry over to cells; how an agent would be recognized among cells is not decided, and no detector is supplied."
+    },
+    {
+      "id": "atMoment",
+      "from": "Expression",
+      "to": "Moment",
+      "out": "1",
+      "in": "0..*",
+      "source": [
+        "G07 Will 2026-10-11"
+      ],
+      "basis": "R",
+      "status_note": "For cells see presentAt (TC-020)."
+    },
+    {
+      "id": "compatibilityOf",
+      "from": "Compatibility",
+      "to": "Expression",
+      "out": "1",
+      "in": "1",
+      "plain": "Read from the departure of the cell at which the expression sits: \"Departure measures compatibility\".",
+      "source": [
+        "G24 Will 2026-10-11"
+      ],
+      "basis": "R",
+      "status_note": "\"Departure is measured from the surface at the cell's height (d = r − (1 − h))\". \"Whether departure should be read along the ray from A through the cell (reading (c)) is not ruled.\""
+    },
+    {
+      "id": "dualInteriorOf",
+      "from": "DualInterior",
+      "to": "State",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "G33 (W3)"
+      ],
+      "basis": "R",
+      "plain": "History: Depends on the configuration projection of State, not directly on retained trace.",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this edge of the dual interior is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "insideOf",
+      "from": "DualInterior",
+      "to": "ReferenceCone",
+      "out": "1",
+      "in": "0..*",
+      "plain": "History: The dual interior lies inside the cone.",
+      "source": [
+        "G33 (W3)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this edge of the dual interior is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "accountedBy",
+      "from": "DualInterior",
+      "to": "Expression",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "History: Fixed by the expressions: only each content's outermost expression counts.",
+      "source": [
+        "G33 (W3, W9)"
+      ],
+      "basis": "R",
+      "status_note": "History: For cells (TC-020): fixed by the cells through the pairing; 'only each content's outermost expression counts' is vacuous for cells. TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: the accounting of the dual interior by the expressions or cells is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "opposes",
+      "from": "Expression",
+      "to": "ReferenceCone",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "History: An expression opposes the places of the cone more than a right angle from it at A.",
+      "source": [
+        "G33 (W2)"
+      ],
+      "basis": "R",
+      "status_note": "History: For cells (TC-020): a cell opposes the places of the cone more than a right angle from it at A. TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: 'opposes' is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "originOf",
+      "from": "Apex",
+      "to": "Pairing",
+      "out": "1",
+      "in": "1",
+      "plain": "History: A is only the origin of the pairing; nothing computes A (S41).",
+      "source": [
+        "G33",
+        "S41"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: the pairing this edge points to is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written). \"nothing computes A\" (S41) stays; \"A is only the origin of the pairing\" has no object since TC-036."
+    },
+    {
+      "id": "interiorResidualOf",
+      "from": "InteriorResidual",
+      "to": "State",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "G33 (W4)"
+      ],
+      "basis": "R",
+      "plain": "History: Depends on the configuration projection of State, not directly on retained trace.",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this edge of the interior residual is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "volumeOfInterior",
+      "from": "IRV",
+      "to": "InteriorResidual",
+      "out": "1",
+      "in": "1",
+      "source": [
+        "G33 (W4)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this edge of IRV is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "shareOf",
+      "from": "Iota",
+      "to": "IRV",
+      "out": "1",
+      "in": "1",
+      "plain": "History: ι = IRV / (π/3).",
+      "source": [
+        "G33 (W4)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this edge of ι is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "conditionFor",
+      "from": "DrawingRuleCandidate",
+      "to": "ResidualSpace",
+      "out": "0..*",
+      "in": "0..*",
+      "plain": "History: The outside links hold only under a dominance-respecting candidate rule.",
+      "source": [
+        "G33 (W12–W17)"
+      ],
+      "basis": "R (conditional)",
+      "status_note": "History: TC-032 (2026-11-10, W-085, W-086, W-087): archived with DrawingRuleCandidate; the inside–outside links it conditions (T27–T32, RULES §E3) are kept as history, not theory (note by the Claude Code session 62d1a55c, agent-written)."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I01",
+      "formal": "∀ a b : Axiom, space a = space b → a = b; axiomOf (space a) = a",
+      "plain": "If A changes, the space changes.",
+      "source": [
+        "S10",
+        "S11",
+        "S23"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I02",
+      "formal": "No edge or function into Axiom from State, Expression, Content, Record, Reading, L1, L2, L3, V, Application, GoverningDynamics.",
+      "plain": "The model does not select or set A.",
+      "source": [
+        "S41",
+        "§1",
+        "WILL-ANSWERS 10-10"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I03",
+      "formal": "denotes (apexOf⁻¹ (hasReference (space a))) = a",
+      "plain": "The apex is A.",
+      "source": [
+        "S39"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I04",
+      "formal": "height Base = 0 < 1 = height Apex; posPole materialConstitutive = constitutive",
+      "plain": "Height runs from material at the base to constitutive at the apex; A is the constitutive end.",
+      "source": [
+        "S40"
+      ],
+      "basis": "R; numbers ADDED G18"
+    },
+    {
+      "id": "I05",
+      "formal": "|Axis| = 3 ∧ ∀ x, |poles x| = 2",
+      "plain": "Three primitive pairs; no fourth axis.",
+      "source": [
+        "S13",
+        "S15",
+        "S16",
+        "S17",
+        "§2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I06",
+      "formal": "NOT asserted: any constraint linking pole 'input' to height. Theorem target: consistent models exist where input-pole positions take any height.",
+      "plain": "The input pole does not necessarily lean toward constitutive.",
+      "source": [
+        "S40"
+      ],
+      "basis": "R (absence of a constraint)"
+    },
+    {
+      "id": "I07",
+      "formal": "∀ e, place e is on or beyond the reference surface ∧ place e ≠ apex",
+      "plain": "Expressions are outside the cone, possibly on its surface, never at the apex (reserved for A).",
+      "source": [
+        "S13",
+        "S39",
+        "review item 3 Will 2026-10-11"
+      ],
+      "basis": "R",
+      "status_note": "TC-020 (W-020): for cells, additionally height < 1. See I33."
+    },
+    {
+      "id": "I08",
+      "formal": "∀ W, the A of W is invAxiom (inv W): A cannot change inside a window",
+      "plain": "A window lies inside one invocation, so A is fixed over it whenever any A is.",
+      "source": [
+        "S42"
+      ],
+      "basis": "R (G06, Will 2026-10-11)"
+    },
+    {
+      "id": "I09",
+      "formal": "∀ W, CutOK W",
+      "plain": "Windows are cut at every change of L1.",
+      "source": [
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I10",
+      "formal": "∀ W, start W < stop W; a reading uses records at start W and stop W",
+      "plain": "A reading needs records at two different times.",
+      "source": [
+        "S28 item 2",
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I11",
+      "formal": "∀ W, Incompatible W → no verdict (flagged as contradictory data); ∀ W, WellFormed W → exactly one of reading / absent / inoperative / unsigned",
+      "plain": "A window whose data contradict each other gets no verdict until corrected; every other window gets exactly one verdict.",
+      "source": [
+        "S42",
+        "G01 Will 2026-10-11",
+        "G02 Will 2026-10-11"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I12",
+      "formal": "(outcome W).number ≠ none ↔ ReadingDefined W",
+      "plain": "Only a reading has a number; absence has no number.",
+      "source": [
+        "S28 item 2",
+        "S42"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I13",
+      "formal": "ReadingDefined W → −1 ≤ V ≤ 1 ∧ (V = 0 ↔ L3 = 0)",
+      "plain": "V is between −1 and 1, and is zero exactly when L3 is.",
+      "source": [
+        "S42",
+        "G03 Will 2026-10-11"
+      ],
+      "basis": "R (bound provable given G03)"
+    },
+    {
+      "id": "I14",
+      "formal": "∀ W x, L3 W = some x → −1 ≤ x ≤ 1",
+      "plain": "L3 is bounded.",
+      "source": [
+        "S20"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I15",
+      "formal": "L2 W = none ≠ some 0",
+      "plain": "Known zero is not missing.",
+      "source": [
+        "§3",
+        "S28 item 2"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I16",
+      "formal": "OpThroughout W ∧ L2 W = some x → x > 0 (otherwise Incompatible)",
+      "plain": "While A is operative, L2 > 0; and a known positive L2 means the window's A is operative (L1 = 1). Either mismatch is an incompatible pairing.",
+      "source": [
+        "S28 item 3",
+        "G01 Will 2026-10-11"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I17",
+      "formal": "L3 : Window → Option [−1,1] and GoverningDynamics are different sorts; no equation identifies them",
+      "plain": "L3 is the number; the dynamics are the law.",
+      "source": [
+        "S27"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I18",
+      "formal": "The section 5 quantities have pairwise different types; no law relates them",
+      "plain": "L2, capacity, supplied work, required work and residual change are distinct.",
+      "source": [
+        "S30"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I19",
+      "formal": "HasState c s ↔ ∃ e ∈ config (stateAt _ s), expresses e = c (definition)",
+      "plain": "History: Content that is not expressed is stateless.",
+      "source": [
+        "S24"
+      ],
+      "basis": "R meaning; ADDED form"
+    },
+    {
+      "id": "I20",
+      "formal": "∀ σ, cone ⊆ stateSpace σ ∧ (∀ e ∈ config σ, place e ∈ stateSpace σ) ∧ stateSpace σ ⊆ {0 ≤ height ≤ 1} ∧ vol(stateSpace σ) < ∞ ∧ residual σ = stateSpace σ \\ cone",
+      "plain": "The state space surrounds the cone and the configuration's expressions, stays between base and apex levels, and has finite volume; the gap is the state space minus the cone (approved section 2).",
+      "source": [
+        "S26",
+        "S13",
+        "S40",
+        "G08 Will 2026-10-11"
+      ],
+      "basis": "R",
+      "status_note": "Containment of every cell is not settled: asked \"must the envelope contain every cell?\", Will: \"Idk yet\" (W-029). The clause ∀ e ∈ config σ, place e ∈ stateSpace σ is that condition; the other clauses stand (approved §2)."
+    },
+    {
+      "id": "I21",
+      "formal": "Stigmergy and InternalMotion are declared; no axiom or theorem asserts them",
+      "plain": "The retained conjectures stay open.",
+      "source": [
+        "S34",
+        "S41"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I22",
+      "formal": "∀ W x, L2 W = some x → 0 ≤ x ≤ 1; OpThroughout W ∧ L2 W = some x → 0 < x",
+      "plain": "L2 runs from 0 to 1; while A is operative it is positive.",
+      "source": [
+        "S28 item 3",
+        "G03 Will 2026-10-11",
+        "L2R2872 (2026-09-22)"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I23",
+      "formal": "L3 W = n(gap at t′ − gap at t)",
+      "plain": "If the gap has shrunk, L3 is positive; if it has grown, negative.",
+      "source": [
+        "S26",
+        "S27",
+        "G12 Will 2026-10-11"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I24",
+      "formal": "No function in the core computes L2 from Agent; L2 : Window → Option [0,1] is received",
+      "plain": "Agents explain what L2 is about but are never a formula for it inside the theory.",
+      "source": [
+        "G14",
+        "G27 Will 2026-10-11",
+        "S28 item 3"
+      ],
+      "basis": "R",
+      "status_note": "L2 is activation and a degree (W-019, W-027), given from outside: Will, \"Keep it given from outside\" (W-055). The theory never computes L2, from cells, agents or anything else; an application may break activation down as it declares."
+    },
+    {
+      "id": "I25",
+      "formal": "expresses e = c → height(place e) = h_c ∧ direction(place e) = θ_c",
+      "plain": "History: Content fixes the ray (height and direction); its expressions differ only in departure along it.",
+      "source": [
+        "G24 Q20b Will 2026-10-11"
+      ],
+      "basis": "R",
+      "status": "withdrawn",
+      "status_note": "History: WITHDRAWN by TC-020 (W-017, W-024, W-025, 2026-10-22): \"we're ditching the fixity of the height when measuring the departure ray.\"; \"Different heights at different moments\"; azimuth \"Can change\". Kept as history."
+    },
+    {
+      "id": "I26",
+      "formal": "departure e₁ < departure e₂ → compat e₁ > compat e₂; departure e = 0 → compat e = 1; no relation Follows is defined",
+      "plain": "Closer to the surface means more compatible; most compatible is not the same as following from A.",
+      "source": [
+        "S31",
+        "G24 Will 2026-10-11"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I27",
+      "formal": "IRV σ = 0 ⇔ ∀ e ∈ config σ, departure e = 0",
+      "plain": "History: The interior residual is zero exactly when every expression sits on the surface.",
+      "source": [
+        "G33 (W6)"
+      ],
+      "basis": "R (proved)",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this result on the interior residual is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "I28",
+      "formal": "Iota never appears in L3, V, outcome",
+      "plain": "History: ι is never a reading.",
+      "source": [
+        "G33 (limits)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this limit on ι is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "I29",
+      "formal": "Iota is not Compatibility; no equation identifies them",
+      "plain": "History: ι can reverse the departure order across heights, so it is never called compatibility.",
+      "source": [
+        "G33 (limits)"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this limit on ι is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "I30",
+      "formal": "IRV falls ⇒ ceased ∨ moved in; IRV rises ⇒ appeared ∨ moved out (no drawing rule)",
+      "plain": "History: The interior's two routes.",
+      "source": [
+        "G33 (W10)"
+      ],
+      "basis": "R (proved)",
+      "status_note": "History: Inapplicable to cells (TC-020, W-017, W-024, W-025): holds only under fixed azimuth and tilt bookkeeping; witnesses in Obelisk/Cells.lean. The Lean theorems stand for Placement. TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this result on IRV is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "I31",
+      "formal": "T27–T32 hold only under a dominance-respecting drawing rule; no rule is selected",
+      "plain": "History: The inside–outside links are conditional.",
+      "source": [
+        "G33 (W12–W17)",
+        "§12",
+        "S50"
+      ],
+      "basis": "R",
+      "status_note": "History: TC-020: for cells T27 and T28 fail as claims under hull and shadow (witness in Obelisk/Cells.lean); T29–T32 stand. The hull is dropped as an L3 candidate (W-028); a rule constant along rays from A is excluded (W-021). No rule is selected. TC-032 (2026-11-10, W-085, W-086, W-087): T27–T32 (RULES §E3) are archived in place with the drawing rules they are conditioned on; this invariant is kept as history (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "I32",
+      "formal": "one expression: ι ≤ 1/2",
+      "plain": "History: One expression carves at most half the cone.",
+      "source": [
+        "G33 (W7 bound)"
+      ],
+      "basis": "R (proved); the formula f is not theory",
+      "status_note": "History: TC-036 (2026-11-10, W-091): Will: \"the angle test from A has no meaning. it does not belong in the theory.\" (W-091). Archived: this bound on ι is part of the angle test from A, which is no longer part of the theory; this entry is kept as history and its Lean names stay as mathematics; the counterpart in CURRENT-POSITION.md §2a moved to theory/history/CURRENT-POSITION-superseded.md (note by the Claude Code session 62d1a55c, agent-written)."
+    },
+    {
+      "id": "I33",
+      "formal": "∀ cell c, ∀ moment s at which c is present: place c s is on or beyond the reference surface ∧ place c s ≠ apex ∧ height (place c s) < 1",
+      "plain": "Cells lie outside the cone, never at the apex, and never level with A: a point level with A is not an occupant of A's space.",
+      "source": [
+        "I07 (S13, S39), carried to cells by TC-020 W-018",
+        "W-020 (\"sliding straight out would constitute another A altogether\")"
+      ],
+      "basis": "R"
+    },
+    {
+      "id": "I34",
+      "formal": "NOT asserted: any constraint fixing a cell's height or direction across moments; identity across moments is the label",
+      "plain": "History since W-090: \"A cell's height and direction may differ between moments; a turned cell is the same cell.\" Now: a cell is the same point at every moment (W-090). Departure is measured from the surface at the cell's height; the measuring frame is A.",
+      "source": [
+        "TC-020 W-017",
+        "W-022",
+        "W-023",
+        "W-024",
+        "W-025",
+        "W-026"
+      ],
+      "basis": "R (absence of a constraint; A10 withdrawn)",
+      "note_2026_11_13": "Note 2026-11-13 (agent-written; tracker #137, #212): Will: \"cell is \"a fixed place\".\" (W-090)"
+    }
+  ],
+  "clarification": {
+    "authority": "TC-016; W-008; S54",
+    "scope": "Full predictive state is non-exhaustive and need not be minimal. Configuration, trace, target and observation are distinct roles. No universal dynamics or trace-sensitive geometry is adopted."
+  },
+  "cell_rulings_2026_10_22": {
+    "authority": "TC-020; W-016 to W-029 (Will, 2026-10-22)",
+    "scope": "The unit is the cell. Content and Expression are superseded as units and kept as history. A10 (I25) is withdrawn; I30 and I31 are inapplicable to cells; I20's containment of every cell is reopened (D2); I24's received L2 stands with D5 open; I07 gains the cell domain h < 1. Open: D2, D4, D5, D6, D8, D11, D12, D13, D14, D15. TC-026 (2026-10-29, W-054): D4 and D15 answered. TC-027 (2026-10-29, W-055): D5 answered; I24's received L2 stands as ruled. TC-045 (2026-11-14; agent-written, tracker #223): W-090 withdrew W-024 to W-026, so the parts of these rulings that let a cell's height or direction differ between moments are history; W-093 makes expression what sits at a cell, and W-105 says there is no content. D12 (directedness toward A, or intensity; listed by the lead session and not put to Will, TC-020) is not open: W-082, whose approval row is recorded as superseding \"any earlier record that treats that meaning as open\", with W-083 (\"Given, not an open question\"); CLAUDE.md, \"What activation means\", records the same. D2 (containment, \"Idk yet\"), D6 (the drawing rule), D8 (\"unclear\"), D11 (coverage beside L2, \"i'm not sure on 2\"), D13 and D14 stay open as the approved text has them (§2, §12)."
+  }
+}

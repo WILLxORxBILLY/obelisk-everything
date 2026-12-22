@@ -1,0 +1,59 @@
+## Owner and authority
+
+Owner: **Groves — product pen, existing Codex dispatcher**. Doriot reviews; Will merges. Hermes is the operator, not another implementation pen.
+
+Will authorized the established reconciliation/incorporation workflow in #hermes, Discord message **1552114729579843585**: “Okay, now the L3 research lane has wrapped up. Do your thing”. This follows the L2 first pass (#439/#440) and his clarification that the goal is integration of the current theory into the mathematical treatment, not falsely declaring every hypothesis proved. Interpret this as a focused **source-reconciliation-first incorporation and affected-proof pass**. It is not corpus operationalization, a universal-mapper project, or release of unrelated held issues.
+
+Publication of the L3 synthesis was separately approved in ideate at message **1552113107189366856**, after the assistant expressly distinguished sealing from approval of a formula or certification of hypotheses. Publication authority is not substituted for this operator order.
+
+## Exact baseline and complete sources
+
+- Installed/clean baseline: **49150e0841a7e4de8ba8c65dd40f6ed315ed75bd**, merge of #440. All three canonical trees were checked at this SHA. Existing L2 activation/zero corrections are already incorporated; do not redo #439 or erase its valid mathematics. Full independent research acceptance of that revised edition remains pending, notwithstanding its real Doriot MERGE and passing development execution.
+- Sealed synthesis: https://github.com/canonicledaddy/canonicle-oversight/blob/85867abc43804bf90032a56a6c6555cfb56dd2ae/ideate/2026-09-22-l3-research.md
+- Immutable synthesis SHA256: **44dff16677243fa6afc08b0bf6527b6ddaece891817e4f2007e76e8fb0788049**. GitHub bytes match the local published file and the approved row3428 synthesis body, excluding the reply's conversational wrapper. Its retained “draft” label is historical; read the later approval separately.
+- Primary lane: thread **1552030752596557825**, ideate session **20260922_135608_021e79a2**.
+- Verified source packet: **/Users/founder/.hermes/tmp/ideate-l3-20260922-closure/**. Read `RECOVERY.md`, `provenance.json`, `published-seal.md`, `ORIGINAL-DIALOGUE.md`, and the original `visible-session-records.jsonl`. Full substantive closure is row3428, not the short row3451 publication receipt. The packet retains every nonempty visible-role record through3451, including labeled summaries, task-list notices and repeats. All original role/content/time/platform fields and hashes were checked against the source DB opened read-only. Never use compaction summaries as founder speech. `L3-seal-receipt.md` and `published-seal-readback.json` establish publication separately.
+- Recheck this named session read-only before publication and record the cutoff. A new independent corpus-to-symbolic-logic ideate thread is NOT this lane and is outside this order.
+
+## Reconcile before changing the treatment
+
+Read original exchanges and preceding questions, not just the closing synthesis. Produce a source-qualified change/dependency account in the research package's existing structure. Preserve founder rulings, tentative assent, hypotheses, assistant constructions, withdrawn objections and deliberately deferred instrument choices distinctly.
+
+Important primary anchors (ideate DB row IDs; platform IDs are in the packet):
+
+1. **2967–2997, 3061–3062:** heterogeneous regional gap/cost/rate state; signed process effectiveness; innovation/shocks; opportunity comparison versus net narrowing. The researched recommendation has only provisional “at least for now” assent. Do not choose a universal L3 denominator or imply `V=L2×L3` itself computes geometry. Avoid counting activation twice when a movement law already depends on it. Maintenance is not extra accomplished shrinkage.
+2. **3062–3105, 3125–3142:** the cylinder is a proposed outer bound, NOT the scaffold's required shape. Bottom rim has no outward allowance; same-referent traces and is/ought/falsifiability orientation govern. The minimal-token example was revised; later repeated “maximally falsifiable” supersedes the isolated opposite wording. Do not reinstate withdrawn objections that change the semantic object. Preserve the apex's inapplicable falsifiability/operative role and the distinction between a base-center representation of realization and literally changing the fixed axiom.
+3. **3287–3291:** one shared finite-corpus approximation for user and relevant publishers, preserving genuine concentration and empty regions. No per-author stretching, forced uniform occupancy, or claim that finite corpus extrema are all possible discourse. Shape normalization and a chosen semantic measure are different things.
+4. **3291–3347:** newly meaningful cone interior, efficient cone-surface hypothesis, and outward loss of relevant distinctions toward the cylinder. Center means comprehensive part/whole and preservation/transformation relationships, not neutrality or a signed average of opposites. Keep semantic information density, point concentration and required-input density separate. Author effort, salience and reader clarity are supplied objectives; no shortest-sentence proxy or arbitrary weights are ratified. Final same-apex/same-height flush-congruence clarification governs.
+5. **3303–3311:** GDP is an illustrative argument, not verified data. Preserve the accepted outward replacement “The US ranks somewhere in the world in GDP per capita.” Nominal GDP changes the comparison and was replaced. Information-loss illustration does not prove equal exact falsifiability height or logical equivalence.
+6. **3319–3339:** relative comparisons and iterative ordering are proposals; the “difference of difference” measure was deliberately deferred. LLM confidence is a possible auxiliary, not a truth or placement certificate. Axiom meaning/conditions, height and economy objectives have already been supplied; computational/proof work is not a reason to demand them again.
+
+### Two concrete transfer problems
+
+**Old enclosure:** `H_q(x)=c+(1+q)(x-c)`, `c=(0,0,1/2)` cannot be carried unchanged into the proposed shared-apex, base-rim-contact, cylinder-confined scaffold. Hermes independently computed the exact q=1/2 witness: old apex `(0,0,5/4)`, old rim `(3/2,0,-1/4)`. See `old-enclosure-witness.json`. Preserve the old conditional theorem as a special/historical construction, but do not claim its strict enclosure, disjointness, volume, contact or inverse-observer results automatically prove the new geometry. Distinguish zero local rim separation from any retained positive aggregate residual claim.
+
+**Interior/frontier:** MODEL's semantically unassigned interior and current surface-only interpretation predate the latest source. Integrating the interior meaning is more than a wording swap. Establish or explicitly expose how inward elaboration and outward information loss relate to the discrepancy used in regional state and L3 accounting. Exterior gap volume alone is not demonstrated to cover both. Do not invent a signed distance, scalar loss, metric or universal physical bridge just to make the equations close.
+
+## Deliverable and files
+
+A connected, reviewable updated Obelisk treatment—not a detached synthesis or an accounting ledger standing in for integration. Work only in **docs/research/obelisk-three-layer-reproof/** and the existing generated research delivery paths it already uses.
+
+Expected surfaces: `CONJECTURE.md`, `MODEL.md`, `PROOF.md`, `SOURCE_CONTRACT.md`, `REVISION_LEDGER.md`, `OBLIGATIONS.json`, `INCORPORATION.json`; affected arguments in `proofs/surface.md`, `height-composition.md`, `general.md`, `joined.md`, `temporal.md`, `coupling.md`, `applications.md`, and affected Lean/check sources where genuinely needed; corresponding manuscript, REPORT.html, manifests, archives, provenance and review-status files. Preserve immutable old source snapshots, old reports and successful unaffected proofs.
+
+After source reconciliation, carry each actual change into definitions, formulas, proof premises/conclusions, examples and rendered exposition. Develop the justified connected formal consequences of the revised geometry/semantic interfaces at the existing arbitrary-finite scope. Prove what follows under explicit assumptions; preserve genuine deferred choices or missing bridges as precise obligations instead of either inventing founder definitions or silently counting them as completed proofs. Do not replace a general obligation with a few numerical examples. Do not require every retained hypothesis to become a theorem before it can be represented faithfully.
+
+## Done when
+
+- Complete L3 source coverage is accountable against the original visible dialogue and approved seal, with chronology and attribution checked. Later corrections prevail; no unapproved assistant hierarchy, universal instrument, new policy or withdrawn objection becomes a model rule.
+- The conjecture, specification and mathematical treatment are mutually consistent about the revised geometry, interior, L3, retained L2 rules, and current versus historical constructions. Current prose cannot contradict the correction beside an otherwise correct heading. The material is present in the actual arguments, not just the source appendix.
+- A readable source-to-proof coverage account distinguishes **represented/formalized**, **proved under stated assumptions**, **retained hypothesis**, and **unresolved mathematical interface** for each changed substantive claim. Ordinary non-hypothetical content with no formal coverage is named as a remaining gap, not hidden under “hypothesis” or “incorporated.” This tests integration completeness separately from truth of hypotheses.
+- Every affected proof has an explicit disposition: unchanged with matching premises, amended with an argument, restricted/historical with a valid stated scope, or replaced by a proved result. Failed transfer of the old homothety and changed interior is addressed substantively. The shared geometry/observation/association interfaces are examined together; local witnesses do not stand in for general composition.
+- All applicable existing executable and Lean checks run on the final bytes, with focused source/render regressions rejecting the actual superseded current statements. Desktop/mobile mathematical rendering and archive/manifest reproduction remain valid. Tests and diagnostics are not mislabeled as universal proof or independent semantic review.
+- Historical independent reviews remain bound to their actual bytes. Run/report strict verification honestly; separately labeled development execution is not a fresh acceptance certificate. Exact-edition independent source/mathematics review remains a distinct acceptance step; do not retarget old reviewer hashes or call an author disposition independent review.
+- PR states exact scope, source cutoff, actual results, remaining integration/proof gaps and proof-status boundaries. Include this authorizing order and its message/source links in PR-visible context so Doriot need not guess the authority from a linked issue.
+
+## Exclusions and handoff
+
+No corpus processing, annotation, fitting, production semantic mapper, operational scorer, simulator, new review infrastructure, model routing, oversight README edits, other ideate-lane promotion, or release of #367/#390/#412/other held work. No universal proof, empirical validation or full independent acceptance claim merely from synthesis, source accounting, CI or Lean component success. Do not fabricate evidence or replace the theory to force closure.
+
+Use the ordinary product take and its recorded Codex session. Commit the reviewable work; dispatcher publishes. No independent worker, direct push/new PR outside dispatcher, merge, or installation. Doriot reviews; Hermes verifies acceptance scope; Will alone merges.

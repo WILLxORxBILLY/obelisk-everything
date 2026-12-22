@@ -1,0 +1,61 @@
+# C-069 What the landing keeps and what it destroys
+
+```text
+id: C-069
+status: proved
+approval: W-106
+aliases: []
+claim-map: []
+lean: [Obelisk/LandingKernel.lean, Obelisk/ConeSwitch.lean, Obelisk/CheckWavesInsideCone.lean, Obelisk/AnyMedium.lean]
+assumptions: [the lattice of places of C-057: one flat slice, n surface cells, a place being the pair of cells its two arms land on (down cell, across cell); real-valued patterns over the places at one moment; sharp casting unless stated; two cases stated side by side, a surface that tells arrivals along the two arms apart and a surface at which they add; nothing about how patterns change in time except item 7's single example]
+```
+
+Agent-written 2026-11-12 (Claude Code session `e13cf057`, tracker #184), second record of the sequence proposed under tracker #182 on Will's typed direction to promote the thought-experiment session's results (ledger `dec-20261112-promote-2am-results-to-formal-records`). `proved` means the statements below are Lean theorems under the stated assumptions. **Whether arrivals add is an open item of Will's.** This record states what follows in each case and chooses neither. *Added 2026-11-13 (agent-written; head session `b7231f99`, tracker #211):* he has since answered it, and the answer is in the approved text (TC-040); which case is now the theory's is in the dated note under "Proof status and limits". Nothing is adopted, and nothing here gives a meaning to A or to the 45° angle. Independently reviewed at `2b5b00ed` and `f91c8dd5` (pass with changes, findings 193 to 197 in `records/runs/20261111-formal-edition/review.md`); the corrections were rechecked and found closed at `c0adee7a`.
+
+## Where it comes from, and what it settles
+
+The statements and their exact-fraction checks at 6, 10 and 14 cells are the thought-experiment session's (its entry 1 and items A1 to A4 of its hand-off brief; branch at `05d82a34`, not merged; script pinned and rerun under tracker #182). C-055 item 23 had already proved that on this grid the unit-square rule holds exactly for the fields that are a down profile plus an across profile. What was not on file is how much of a pattern one landing registers, and exactly what it loses.
+
+**A picture first.** Draw the places of one flat slice as a staircase: each place is the stretch of surface between its across cell and its down cell. A patch receives a sum along one column of the staircase, the places straight above it, and a sum along one row, the places straight out from it. Take four places at the corners of a little square and add a little to two opposite corners while taking the same from the other two. Every column sum and every row sum is unchanged, so the surface cannot see it. If the surface can tell the two arms' arrivals apart, that is the only thing it cannot see: every pattern invisible to it is built from such little squares. If the two arms' arrivals simply add at each patch, it loses much more.
+
+## Statement
+
+The down reading of a pattern at a cell is its total over the places whose down cell that is; the across reading, over the places whose across cell that is. A unit square is four places whose down cells are two neighbours and whose across cells are two neighbours, all in the lattice; its pattern is +1, −1, +1, −1 round them.
+
+1. **Every unit-square pattern is unseen.** Both readings of each are zero at every cell. (`sq_dn`, `sq_ac`, `sq_mem_ker`)
+2. **They are independent, and for n at least one there are (n − 1)(n − 2)/2 of them.** The lattice has n(n + 1)/2 places. (`sq_linearIndependent`, `card_squares`, `card_place`)
+3. **Headings told apart: unseen exactly the span of the unit squares.** A pattern has both readings zero at every cell if and only if it is a combination of unit-square patterns. So, for n at least one, what the two readings register has dimension 2n − 1, and what they lose has dimension (n − 1)(n − 2)/2. The only relation among the 2n readings is that the down readings and the across readings have the same total; for n at least one, every pair of profiles with equal totals is the pair of readings of some pattern. (`ker_readings`, `finrank_ker_readings`, `two_mul_finrank_ker_readings`, `finrank_range_readings`, `reading_relation`, `range_readings`)
+4. **What is kept is the two-profile part.** A weighting of the places gives zero on every unseen pattern if and only if it is a profile on the down cell plus a profile on the across cell. This is C-055 item 23 carried to these coordinates. (`perp_ker_iff`)
+5. **Arrivals added: n things, at every split.** If a patch receives a share p of each place's sending along the down arm and 1 − p along the across arm and registers only the sum, the n arrivals are independent, so the surface registers n things and loses n(n − 1)/2. This holds for every p, with every place counted alike or with C-057's weights (a surface place counting as half). (`addArr_finrank`, `addArr_independent`, `addArr_area_finrank`, `addArr_area_independent`, `landing_finrank`)
+6. **Even smearing: n things too.** Under the medium that spreads each place's sending evenly over its strip (C-067 item 7), the n arrivals are independent, with either weighting. (`smear_finrank`, `smear_independent`)
+7. **One hidden loop per unit square, and what a circulation round it does.** The lattice has n(n − 1) links between neighbouring places, and for n at least one, links plus one equals places plus unit squares: as many independent loops as unit squares. Moving amount round the four corners of a unit square at rate c leaves a level pattern unchanged, keeps the total, and multiplies that square's own pattern by −2c. (`card_links`, `loop_count`, `circ_level`, `circ_total`, `circ_sq`)
+
+In plain words: at one landing, a surface that could tell the two arms apart would register everything about a pattern of expression except its little squares: the part that is a down profile plus an across profile gets through whole, and nothing else does. A surface at which the two arms' arrivals add registers one number per patch and no more, whatever the split, and so does a surface under an evenly smearing medium. On a lattice of n cells that is 2n − 1 against n, out of n(n + 1)/2.
+
+## Why it matters for tests
+
+- Items 3 and 5 give a count that separates the two cases of the open item by what a surface could ever distinguish: roughly twice as many independent things if it tells the arms apart. Any reconstruction of an inside pattern from one landing that claims more than 2n − 1 independent quantities, or more than n if arrivals add, contradicts the encoding. *Added 2026-11-13 (agent-written; head session `b7231f99`, tracker #211):* with his answer that the surface adds them, the bound for the theory's surface is the second: in this encoding, no reconstruction from one landing can claim more than n independent quantities on n cells.
+- Item 3 says exactly which differences between two inside patterns are invisible at one landing with headings told apart: those built from unit squares. C-047 gave what outside readings resolve in general; this is the cone's own lattice.
+- Items 5 and 6 together say that the count when arrivals add is the same for the two media worked out: sharp casting and even smearing both give n. That is proved for media in which each surface place's sending lands whole on its own cell; a medium that sent everything to one cell would register one thing.
+
+## Corrections this record makes
+
+1. The mapping (tracker #182) first listed the whole of this as new. The equivalence in item 4 is C-055 item 23, as the thought-experiment session's hand-off brief pointed out; the kernel, its dimension, the independence and the rank are what is new.
+2. The brief stated the loop count without a condition. It needs at least one cell.
+3. The brief asked for item 5 for shares between none and all. It holds for every real p, and more generally for any medium in which each surface place lands whole on its own cell, with any weights that are not zero on the surface places.
+
+## Proof status and limits
+
+- Lean: `theory/proofs/lean/Obelisk/LandingKernel.lean`, outside the core build, 234 declarations by environment scan (87 named, the rest generated by Lean), no gaps, only the three standard axioms (rebuilt by this session); `check/LandingKernelAxioms.lean`. Results and build receipt: `records/runs/20261112-landing-kernel/RESULTS.md`. The exact-fraction check: `records/runs/20261112-twoam-promotion/input/invert_check.py`, rerun in `records/runs/20261112-twoam-promotion/numerics/invert_check_rerun.log`.
+- **Neither case is chosen.** Whether a patch's arrivals along its two arms add is Will's open item. Items 3 and 4 are the case where they are told apart; item 5 the case where they add. *Added 2026-11-13 (agent-written; head session `b7231f99`, tracker #211):* Will has since answered. Asked "Does the surface add up what arrives by the two arms?", his answer was "Yes, it adds them" (ledger `dec-20261113-203-worker-msg-2012`; the label of a reply button, typed or clicked not shown), carried into the approved text by TC-040 (W-097). So of the two cases stated here, the theory's is the one in which arrivals add: item 5, n things at one landing, at every split, with either weighting; item 6 gives the same count for the evenly smearing medium. Items 3 and 4 are the case of a surface that tells the two arms apart, which under his answer is not the theory's surface; they stay proved as stated, about that surface. Items 1, 2 and 7 hold in either case: a pattern that both readings miss is also missed when the two arms' arrivals are added, at any split, and item 7 is about the links between places, not about the surface. His answer settles adding against telling apart and nothing else: the split p, sharp casting, the flat slice and the counting of places stay this record's encoding. Nothing proved here changes.
+- **One landing, one moment.** What a surface that records when things arrive could recover is not in this record (C-055 item 25 has the general rank statement; the instance for the cone is C-075, *added 2026-11-12*: arrivals kept apart by step would determine every place).
+- Among the patterns that share two readings, the readings single one out when the pattern is positive at every place: the one product pattern, given in closed form (C-074, *added 2026-11-12*).
+- Items 1 to 4 count every place once in the readings. With a surface place counted as half in the readings, the same statements are expected and are not proved; item 5 is proved with both weightings.
+- Item 7's loop count is an identity of numbers. That the circulations round the unit squares are independent and span every flow along links that leaves each place's amount unchanged is not proved. The circulation of item 7 is one example of a change, not a law. What a conserving flow along the links does to the readings and to a unit square is C-072 (*added 2026-11-12*).
+- A flat slice. Round the axis the lattice of places is the same, but places are weighted differently, and only items 5 and 6 are proved with more than one weighting. Items 1 to 4 are for readings in which every place counts once; with weighted readings a unit square that has a corner on the surface is in general no longer unseen. Nothing is claimed round the axis.
+- This is a statement about an encoding. It gives no meaning to any item Will is holding.
+- *Added 2026-11-13 (agent-written; head session `b7231f99`, tracker #211):* the theory's count is all the way round the centre line (W-098, TC-041), so this record, in one flat slice, is a worked example throughout, true as stated, not the theory's count: item 5's count of n things is the adding surface's count in the flat slice, and round the axis nothing is claimed (the limit above). Item 5 holds at every split, so at the theory's even split (the same row) too. Nothing proved here changes.
+
+## Known law
+
+That a table's row and column totals fix it up to combinations of two-by-two interchanges is the standard fact behind tables with given margins; on a staircase region it holds because the region is convex in both directions. Links minus places plus one for the number of independent loops is Euler's count. No source was opened for this record.
