@@ -1,0 +1,9 @@
+# Hypothetical silent-need witness from positions 28–37.
+# The lens and fetch observations coincide. A catalog scout can verify use.
+model Witness { case [unused,needed,fetch] }
+read lens = [0,0,1]
+read ordinaryfetch = [0,0,1]
+read verifieduse = [0,1,0]
+read silentneed = [0,1,0]
+refute covers([lens,ordinaryfetch],silentneed)
+prove covers([lens,ordinaryfetch,verifieduse],silentneed)

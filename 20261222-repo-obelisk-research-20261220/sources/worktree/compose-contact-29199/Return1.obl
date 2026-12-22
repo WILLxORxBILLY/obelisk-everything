@@ -1,0 +1,37 @@
+model Regrow {
+ case [r0]
+}
+read p40 = [0]
+read p41 = [0]
+read p42 = [0]
+read p43 = [1]
+read p44 = [1]
+read p45 = [1]
+read p46 = [1]
+read p10 = [0]
+read p11 = [1]
+read p12 = [1]
+read p13 = [1]
+read p14 = [0]
+read p15 = [0]
+read p16 = [1]
+read p50 = [0]
+read p51 = [0]
+read p52 = [0]
+read p53 = [1]
+read p54 = [1]
+read p55 = [0]
+read p56 = [1]
+read last0 = other(p40,p50)
+read last1 = other(p41,p51)
+read last2 = other(p42,p52)
+read last3 = other(p43,p53)
+read last4 = other(p44,p54)
+read last5 = other(p45,p55)
+read last6 = other(p46,p56)
+read w41 = [0]
+read w45 = [1]
+read w15 = [1]
+read ij = other(w15,w41)
+read act = change(p43,last3)
+read afterJ = other(last3,act)

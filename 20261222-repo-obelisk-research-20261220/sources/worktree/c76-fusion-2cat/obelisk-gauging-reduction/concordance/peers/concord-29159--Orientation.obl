@@ -1,0 +1,33 @@
+# Four absolute pairs. A missing anchor loses both absolute values.
+model Orientation { case [zz,zo,oz,oo] }
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read one = [1,1,1,1]
+read zero = other(x,x)
+read gap = other(x,y)
+read joint = change(x,y)
+read flipX = other(x,one)
+read returnY = other(x,gap)
+read wrong = other(flipX,x)
+read errorY = other(returnY,y)
+read report = [0,1,2,2]
+prove force(report,0,y,0)
+prove force(report,1,y,1)
+prove force(report,2,y,"free")
+prove force(report,3,y,"infeasible")
+prove force(gap,0,x,"free")
+prove force(gap,1,x,"free")
+refute covers(gap,x)
+prove covers([x,gap],y)
+prove force(one,1,errorY,0)
+prove covers(zero,wrong)
+prove force(one,1,wrong,1)
+prove perp([x,gap])
+prove cancel([x,gap],[0,1,2,3])
+refute cancel([x,gap,joint],[0,1,2,3])
+prove derive([x,gap],joint)
+refute build([x,gap],[joint],0)
+prove build([x,gap],[joint],1)
+prove encode([x,gap],joint,2,0)
+refute encode([x,gap],joint,1,0)
+prove encode([x,gap],joint,1,1)

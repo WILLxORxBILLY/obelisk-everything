@@ -1,0 +1,23 @@
+model Record0163 {
+ case [c0,c1]
+}
+read given = [0, 0]
+read target = [0, 1]
+refute covers(given,target)
+read p0 = [0, 0]
+read p1 = [0, 0]
+read p2 = [0, 0]
+read r0 = [given,p0]
+refute covers(r0,target)
+read r1 = [given,p1]
+refute covers(r1,target)
+read r2 = [given,p2]
+refute covers(r2,target)
+read r3 = [given,p0,p1]
+refute covers(r3,target)
+read r4 = [given,p0,p2]
+refute covers(r4,target)
+read r5 = [given,p1,p2]
+refute covers(r5,target)
+read r6 = [given,p0,p1,p2]
+refute covers(r6,target)

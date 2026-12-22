@@ -1,0 +1,20 @@
+# The local chart for either call is (1 + label, memory).
+model Turns {
+ case [aa,ab,ba,bb]
+}
+read x = [0,0,1,1]
+read h = [0,1,0,1]
+read unit = [1,1,1,1]
+read p = other(unit,x)
+read q = other(p,h)
+read r = other(h,q)
+read z = other(unit,q)
+read old = other(q,r)
+read origin = other(unit,other(q,old))
+read input = [x,h]
+read output = [z,r]
+prove covers(input,output)
+prove covers(output,input)
+prove covers(x,origin)
+prove covers(h,old)
+refute covers(x,z)

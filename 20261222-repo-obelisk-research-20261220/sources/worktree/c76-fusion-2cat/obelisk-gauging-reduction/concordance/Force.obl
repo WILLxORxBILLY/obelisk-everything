@@ -1,0 +1,29 @@
+model ForceCases {
+ case [eq0,eq1,opp0,opp1,missing0,missing1,missing2,all0,all1,all2,all3]
+}
+read fibre = [0,0,1,1,2,2,2,3,3,3,3]
+read a = [0,1,0,1,0,0,1,0,0,1,1]
+read b = [0,1,1,0,0,1,0,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1]
+read comp = other(one,a)
+read parity = other(a,b)
+read overlap = change(a,b)
+prove covers(a,comp)
+prove covers(comp,a)
+read errorBit = other(a,comp)
+prove force(one,1,errorBit,1)
+refute force(fibre,0,a)
+refute force(fibre,0,b)
+refute force(fibre,1,a)
+refute force(fibre,1,b)
+prove force(fibre,0,parity,0)
+prove force(fibre,1,parity,1)
+refute force(fibre,2,a)
+refute force(fibre,2,b)
+refute force(fibre,2,parity)
+refute force(fibre,3,a)
+refute force(fibre,3,b)
+refute force(fibre,3,parity)
+prove force(fibre,2,overlap,0)
+prove force(fibre,3,overlap,"free")
+prove force(fibre,4,overlap,"infeasible")

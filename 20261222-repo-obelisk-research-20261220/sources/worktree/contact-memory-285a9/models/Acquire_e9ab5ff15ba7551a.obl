@@ -1,0 +1,15 @@
+model Acquire { case [s0,s1] }
+read incoming = [1, 3]
+read write = [3, 0]
+read seam = [0, 0]
+read carrier = [3, 0]
+read edge = [2, 0]
+read lives = [0, 1]
+refute covers(seam,edge)
+refute covers(seam,lives)
+prove force(seam,0,lives,"free")
+prove covers(incoming,write)
+prove covers(write,carrier)
+prove covers(carrier,edge)
+prove covers(carrier,lives)
+prove covers(lives,incoming)

@@ -1,0 +1,10 @@
+# Session 74 position 21. Three continuum fixtures match the sector-one reading
+# at 1.1434, with strengths -1.449733, -0.996830 and -0.741188.
+# Sector-two readings are displayed to six decimals and encoded in millionths.
+# This checks the finite cover at the reported precision.
+model ContactAngle { case [forty,fortyfive,fifty] }
+read sectorone = [1143400,1143400,1143400]
+read sectortwo = [2047594,2056131,2065055]
+read angle = [40,45,50]
+refute covers(sectorone,angle)
+prove covers([sectorone,sectortwo],angle)

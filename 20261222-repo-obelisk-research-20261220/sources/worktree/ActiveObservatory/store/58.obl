@@ -1,0 +1,49 @@
+model ComplementContinuation { case [support12,support34,support13,support24] }
+read probe12 = [0,0,1,1]
+read probe13 = [1,1,0,0]
+read probe23 = other(probe12,probe13)
+read probe15 = [1,0,1,0]
+read localAndBoundaryReply = change(probe12,probe15)
+prove covers(probe12,probe13)
+prove covers(probe12,probe23)
+refute covers(probe12,probe15)
+refute covers(probe12,localAndBoundaryReply)
+refute covers(probe15,localAndBoundaryReply)
+prove covers([probe12,probe15],localAndBoundaryReply)
+read sharedLabel = [0,1,1,0]
+prove covers([probe12,sharedLabel],probe15)
+prove covers([probe12,sharedLabel],localAndBoundaryReply)
+prove covers([probe15,sharedLabel],localAndBoundaryReply)
+prove covers([probe12,probe15],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([probe12,probe15,acquired],[localAndBoundaryReply,probe15])
+prove covers([probe12,probe15,localAndBoundaryReply,probe15],acquired)
+prove covers([probe12,probe15,acquired],sharedLabel)
+read fixed = [0,1,2,1]
+prove covers([probe12,probe15],fixed)
+prove covers([probe12,probe15,acquired],fixed)
+read fixedOutput0 = [0,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([probe12,fixedOutput0],probe15)
+prove covers([probe12,probe15],fixedOutput0)
+read fixedOutput1 = [0,0,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([probe12,fixedOutput1],localAndBoundaryReply)
+prove covers([probe12,localAndBoundaryReply],fixedOutput1)
+prove covers([probe15,fixedOutput1],localAndBoundaryReply)
+prove covers([probe15,localAndBoundaryReply],fixedOutput1)
+read split = [0,1,2,1]
+prove covers([probe12,probe15],split)
+prove covers([probe12,probe15,acquired],split)
+read splitOutput0 = [0,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([probe12,splitOutput0],probe15)
+prove covers([probe12,probe15],splitOutput0)
+read splitOutput1 = [0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([probe12,splitOutput1],localAndBoundaryReply)
+prove covers([probe12,localAndBoundaryReply],splitOutput1)
+read splitOutput2 = [0,0,1,0]
+prove covers(split,splitOutput2)
+prove covers([probe15,splitOutput2],localAndBoundaryReply)
+prove covers([probe15,localAndBoundaryReply],splitOutput2)

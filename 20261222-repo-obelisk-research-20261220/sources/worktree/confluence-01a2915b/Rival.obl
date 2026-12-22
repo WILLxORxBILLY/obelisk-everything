@@ -1,0 +1,28 @@
+# Mixed port comparison, with the shared r actor.
+model Rival {
+ port [m,n,p,w]
+ compare = [[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]]
+}
+r = other(m,other(n,p))
+t = other(w,other(n,p))
+s = other(t,r)
+z = other(t,t)
+az = other(turn(r,z),z)
+at = other(turn(r,t),t)
+as = other(turn(r,s),s)
+ya = turn(az,z)
+yb = turn(az,t)
+yc = turn(az,s)
+yd = turn(at,z)
+ye = turn(at,t)
+yf = turn(at,s)
+yg = turn(as,z)
+yh = turn(as,t)
+yi = turn(as,s)
+cs = compare(s,yf)
+ct = compare(t,yf)
+zz = compare(z,z)
+bb = compare(s,t)
+read orig = [zz,bb]
+read modified = [ct,cs]
+prove covers(modified,orig)

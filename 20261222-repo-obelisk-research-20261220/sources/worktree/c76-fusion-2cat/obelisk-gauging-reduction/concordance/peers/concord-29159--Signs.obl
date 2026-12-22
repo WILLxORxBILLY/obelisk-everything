@@ -1,0 +1,18 @@
+model Signs { case [c0,c1,c2,c3,c4,c5,c6,c7] }
+read unit = [1, 1, 1, 1, 1, 1, 1, 1]
+read x = [0, 0, 0, 0, 1, 1, 1, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1]
+read z = [0, 1, 0, 1, 0, 1, 0, 1]
+read r1 = other(x,y)
+read r2 = other(y,z)
+read r3 = other(x,z)
+read r4 = other(r1,r2)
+read r5 = other(r4,r3)
+prove force(unit,1,r5,0)
+read r6 = other(x,r3)
+read r7 = other(r6,z)
+prove force(unit,1,r7,0)
+refute covers([r1,r2,r3],x)
+prove covers([x,r1,r2],z)
+prove derive([x,r1,r2],y)
+prove build([x,r1,r2],[y,z],0)

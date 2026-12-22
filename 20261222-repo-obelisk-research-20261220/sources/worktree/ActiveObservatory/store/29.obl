@@ -1,0 +1,45 @@
+model BalancedRecurrence {
+  case [oldOldFreshFresh, oldFreshFreshOld, freshOldOldFresh, freshOldFreshOld]
+}
+read graphAndTotals = [0,0,0,0]
+read countLow = [0,1,1,0]
+read countHigh = [0,0,0,1]
+read lastFresh = [1,0,1,0]
+read carry = change(countLow,lastFresh)
+read appendOldLow = other(countLow,lastFresh)
+read appendOldHigh = other(countHigh,carry)
+refute covers(graphAndTotals,countLow)
+refute covers([countLow,countHigh],appendOldLow)
+prove covers([countLow,countHigh,lastFresh],appendOldLow)
+prove covers([countLow,countHigh,lastFresh],appendOldHigh)
+prove covers([countLow,appendOldLow],lastFresh)
+read sharedLabel = [2,0,1,2]
+prove covers([graphAndTotals,sharedLabel],countLow)
+prove covers([countLow,countHigh,sharedLabel],appendOldLow)
+refute covers([countHigh,countLow,graphAndTotals],sharedLabel)
+read acquired = [0,0,1,0]
+prove covers([countHigh,countLow,graphAndTotals,acquired],[appendOldLow,countLow])
+prove covers([countHigh,countLow,graphAndTotals,appendOldLow,countLow],acquired)
+prove covers([countHigh,countLow,graphAndTotals,acquired],sharedLabel)
+read fixed = [0,1,2,0]
+refute covers([countHigh,countLow,graphAndTotals],fixed)
+prove covers([countHigh,countLow,graphAndTotals,acquired],fixed)
+read fixedOutput0 = [0,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([graphAndTotals,fixedOutput0],countLow)
+prove covers([graphAndTotals,countLow],fixedOutput0)
+read fixedOutput1 = [0,0,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([countLow,countHigh,fixedOutput1],appendOldLow)
+prove covers([countLow,countHigh,appendOldLow],fixedOutput1)
+read split = [0,1,2,0]
+refute covers([countHigh,countLow,graphAndTotals],split)
+prove covers([countHigh,countLow,graphAndTotals,acquired],split)
+read splitOutput0 = [0,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([graphAndTotals,splitOutput0],countLow)
+prove covers([graphAndTotals,countLow],splitOutput0)
+read splitOutput1 = [0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([countLow,countHigh,splitOutput1],appendOldLow)
+prove covers([countLow,countHigh,appendOldLow],splitOutput1)

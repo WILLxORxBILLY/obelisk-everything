@@ -1,0 +1,32 @@
+model Continuation {
+ port [A,B,R,S]
+ compare([[A,B],[R,S]])
+}
+zeroAB = other(A,A)
+C = other(A,B)
+RB = other(R,B)
+RA = other(R,A)
+RC = other(R,C)
+case profiles = [zeroAB,B,A,C,R,RB,RA,RC]
+read u = compare(B,profiles)
+read v = compare(A,profiles)
+read route = compare(S,profiles)
+read direct = other(u,v)
+read need = change(u,v)
+read repair = change(route,need)
+read actual = other(direct,repair)
+read visible = [v,u,actual]
+read endpoint = [v,u]
+nowQ = compile(profiles,visible,[turn(C)])
+localQ = compile(profiles,visible,[turn(A)])
+bothQ = compile(profiles,visible,[turn(A),turn(B)])
+prove compile(profiles,endpoint,[turn(A),turn(B)],4)
+prove compile(profiles,visible,[turn(C)],5)
+prove compile(profiles,visible,[turn(A)],6)
+prove compile(profiles,visible,[turn(A),turn(B)],7)
+prove reuse(profiles,visible,[turn(C)])
+refute reuse(profiles,visible,[turn(A)])
+refute reuse(profiles,localQ,[turn(B)])
+prove reuse(profiles,bothQ,[turn(A),turn(B)])
+prove reversible(profiles,bothQ,visible,[turn(A),turn(B)])
+refute covers(bothQ,route)

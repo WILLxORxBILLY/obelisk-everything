@@ -1,0 +1,23 @@
+# u,v are the two repeatability answers. mode specifies the requested observation.
+# 0 asks for exactly one supported pair. 1 asks for at least one.
+model Concordance { case [s00,s01,s10,s11,t00,t01,t10,t11] }
+read u = [0,0,1,1,0,0,1,1]
+read v = [0,1,0,1,0,1,0,1]
+read mode = [0,0,0,0,1,1,1,1]
+read unit = [1,1,1,1,1,1,1,1]
+read parity = other(u,v)
+read joint = change(u,v)
+read available = other(parity,joint)
+read allowL = other(unit,other(v,joint))
+read allowR = other(unit,other(u,joint))
+read mark = change(mode,joint)
+read requested = other(parity,mark)
+read support = [u,v]
+read log = [u,v,mark]
+refute covers(support,requested)
+prove force(joint,1,requested,"free")
+prove covers(log,requested)
+refute covers(log,mode)
+prove derive([u,v,mark],requested)
+refute build([u,v,mode],[requested],1)
+prove build([u,v,mode],[requested,available,allowL,allowR],2)

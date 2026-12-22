@@ -1,0 +1,25 @@
+model Route {
+ case [noneA,firstA,secondA,noneB,firstB,secondB]
+}
+read u = [0,1,0,0,1,0]
+read v = [0,0,1,0,0,1]
+read s = [0,0,0,1,1,1]
+read actual = [0,1,0,0,0,1]
+read one = [1,1,1,1,1,1]
+read pair = [u,v]
+read gap = other(u,v)
+read correction = change(s,gap)
+read selected = other(u,correction)
+read check = other(actual,selected)
+read repaired = [u,v,correction]
+prove force(one,1,check,0)
+refute covers(pair,actual)
+prove covers(repaired,actual)
+refute covers(repaired,s)
+prove force(gap,0,actual,0)
+refute force(gap,1,actual)
+prove derive([u,v,s],actual)
+refute build([u,v,s],[actual],0)
+prove build([u,v,s],[actual],1)
+prove cancel([u,v,s],[0,1,3,4])
+refute cancel([u,v,s,actual],[0,1,3,4])

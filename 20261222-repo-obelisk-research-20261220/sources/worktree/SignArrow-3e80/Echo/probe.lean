@@ -1,0 +1,14 @@
+import Std
+#check List.sum_cons
+#check List.sum_append
+#check List.sum_map_add
+#check List.sum_eq_foldr
+#check Nat.add_mod
+#check List.map_flatMap
+#check List.flatMap_cons
+#check List.flatMap_append
+#check List.count_append
+#check List.count_cons
+#check List.count_cons_self
+#check List.sum_replicate
+#check Nat.mul_mod

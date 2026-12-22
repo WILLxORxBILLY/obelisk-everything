@@ -1,0 +1,12 @@
+model Returns {
+ case [empty,aa,bb,cc,aabb]
+}
+read endpoint = [0, 0, 0, 0, 0]
+read testA = [0, 0, 1, 1, 1]
+read testB = [0, 1, 0, 1, 1]
+read testC = [0, 1, 1, 0, 1]
+refute covers(endpoint,testA)
+prove derive([testA,testB,testC],testA)
+refute derive([testA,testB],testC)
+refute derive([testA,testC],testB)
+refute derive([testB,testC],testA)

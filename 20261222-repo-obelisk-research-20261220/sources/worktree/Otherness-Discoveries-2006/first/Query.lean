@@ -1,0 +1,12 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+#check exists_hasDerivAt_eq_zero
+#check exists_hasDerivAt_eq_slope
+#check HasDerivAt.mul
+#check HasDerivAt.const_mul
+#check HasDerivAt.sin
+#check HasDerivAt.cos
+#check Real.sin_pos_of_pos_of_lt_pi
+#check hasDerivAt_id'
+#check HasDerivAt.continuousAt
+#check ContinuousOn

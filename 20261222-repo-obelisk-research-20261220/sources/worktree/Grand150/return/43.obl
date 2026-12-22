@@ -1,0 +1,102 @@
+model TriangleSwitch { case [evenZero, evenBC, evenAC, evenAB, oddC, oddB, oddA, oddABC] }
+read edge02 = [0,0,1,1,0,0,1,1]
+read edge09 = [0,1,0,1,0,1,0,1]
+read edge29 = [0,1,1,0,1,0,0,1]
+read firstPairParity = other(edge02,edge09)
+read switchSide = other(firstPairParity,edge29)
+read firstPairPresent = change(edge02,edge09)
+read allTriangleEdges = change(firstPairPresent,edge29)
+refute covers([edge02,edge09],switchSide)
+refute covers([edge02,edge29],switchSide)
+refute covers([edge09,edge29],switchSide)
+refute covers([edge02,edge09],allTriangleEdges)
+prove covers([edge02,edge09,edge29],switchSide)
+prove covers([edge02,edge09,switchSide],edge29)
+prove covers([edge02,edge09,switchSide],allTriangleEdges)
+read sharedLabel = [0,0,0,0,1,1,1,1]
+prove covers([edge02,edge09,sharedLabel],switchSide)
+prove covers([edge02,edge29,sharedLabel],switchSide)
+prove covers([edge09,edge29,sharedLabel],switchSide)
+prove covers([edge02,edge09,sharedLabel],allTriangleEdges)
+prove covers([edge02,edge09,edge29],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0]
+prove covers([edge02,edge09,edge29,acquired],[allTriangleEdges,switchSide])
+prove covers([edge02,edge09,edge29,allTriangleEdges,switchSide],acquired)
+prove covers([edge02,edge09,edge29,acquired],sharedLabel)
+read fixed = [0,0,0,0,1,1,1,2]
+prove covers([edge02,edge09,edge29],fixed)
+prove covers([edge02,edge09,edge29,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([edge02,edge09,fixedOutput0],switchSide)
+prove covers([edge02,edge09,switchSide],fixedOutput0)
+prove covers([edge02,edge29,fixedOutput0],switchSide)
+prove covers([edge02,edge29,switchSide],fixedOutput0)
+prove covers([edge09,edge29,fixedOutput0],switchSide)
+prove covers([edge09,edge29,switchSide],fixedOutput0)
+read fixedOutput1 = [0,0,0,0,0,0,0,1]
+prove covers(fixed,fixedOutput1)
+prove covers([edge02,edge09,fixedOutput1],allTriangleEdges)
+prove covers([edge02,edge09,allTriangleEdges],fixedOutput1)
+read split = [0,0,0,0,1,1,1,2]
+prove covers([edge02,edge09,edge29],split)
+prove covers([edge02,edge09,edge29,acquired],split)
+read splitOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([edge02,edge09,splitOutput0],switchSide)
+prove covers([edge02,edge09,switchSide],splitOutput0)
+read splitOutput1 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput1)
+prove covers([edge02,edge29,splitOutput1],switchSide)
+prove covers([edge02,edge29,switchSide],splitOutput1)
+read splitOutput2 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput2)
+prove covers([edge09,edge29,splitOutput2],switchSide)
+prove covers([edge09,edge29,switchSide],splitOutput2)
+read splitOutput3 = [0,0,0,0,0,0,0,1]
+prove covers(split,splitOutput3)
+prove covers([edge02,edge09,splitOutput3],allTriangleEdges)
+prove covers([edge02,edge09,allTriangleEdges],splitOutput3)
+prove covers(fixedOutput0,switchSide)
+prove covers(switchSide,fixedOutput0)
+prove covers([edge09,fixedOutput0],switchSide)
+prove covers([edge09,switchSide],fixedOutput0)
+prove covers([edge02,fixedOutput0],switchSide)
+prove covers([edge02,switchSide],fixedOutput0)
+prove covers(fixedOutput0,switchSide)
+prove covers(switchSide,fixedOutput0)
+prove covers([edge29,fixedOutput0],switchSide)
+prove covers([edge29,switchSide],fixedOutput0)
+prove covers([edge02,fixedOutput0],switchSide)
+prove covers([edge02,switchSide],fixedOutput0)
+prove covers(fixedOutput0,switchSide)
+prove covers(switchSide,fixedOutput0)
+prove covers([edge29,fixedOutput0],switchSide)
+prove covers([edge29,switchSide],fixedOutput0)
+prove covers([edge09,fixedOutput0],switchSide)
+prove covers([edge09,switchSide],fixedOutput0)
+prove covers(fixedOutput1,allTriangleEdges)
+prove covers(allTriangleEdges,fixedOutput1)
+prove covers([edge09,fixedOutput1],allTriangleEdges)
+prove covers([edge09,allTriangleEdges],fixedOutput1)
+prove covers([edge02,fixedOutput1],allTriangleEdges)
+prove covers([edge02,allTriangleEdges],fixedOutput1)
+read afterLoss = [0,0,0,0,1,1,1,2]
+prove covers(afterLoss,[allTriangleEdges,switchSide])
+prove covers([allTriangleEdges,switchSide],afterLoss)
+read returnCode0 = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,switchSide)
+prove covers(switchSide,returnCode0)
+read returnCode1 = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,switchSide)
+prove covers(switchSide,returnCode1)
+read returnCode2 = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,switchSide)
+prove covers(switchSide,returnCode2)
+read returnCode3 = [0,0,0,0,0,0,0,1]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,allTriangleEdges)
+prove covers(allTriangleEdges,returnCode3)

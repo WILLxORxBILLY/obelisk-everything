@@ -1,0 +1,8 @@
+# Positions 74–82. Near-weld limits for the three declared families only.
+# Hypothetical angle grid. The invariant column is 72 times d1*d3/d2^2 in the limit.
+model Contact { case [deltaa,deltab,seriesa,seriesb,contrasta,contrastb] }
+read angle = [30,60,30,60,30,60]
+read family = [0,0,1,1,2,2]
+read invariant = [80,80,45,45,60,60]
+refute covers(angle,family)
+prove covers(invariant,family)

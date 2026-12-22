@@ -1,0 +1,40 @@
+# Eight completions of the SAME static apparatus. The toggles are diagnostic inputs.
+model Authority {
+ port [A,B,C,D]
+ compare([[A,B],[C,D]])
+}
+z = other(A,A)
+ab = other(A,B)
+ac = other(A,C)
+bc = other(B,C)
+abc = other(ab,C)
+case laws = [z,A,B,ab,C,ac,bc,abc]
+read observe = compare(B,laws)
+read connect = compare(A,laws)
+read admit = compare(D,laws)
+read one = [1,1,1,1,1,1,1,1]
+read openQ = change(connect,admit)
+read both = change(observe,openQ)
+read actual = [0,0,0,0,0,0,0,1]
+read discrepancy = other(both,actual)
+read law = [observe,connect,admit]
+read noO = [connect,admit]
+read noC = [observe,admit]
+read noP = [observe,connect]
+read staticRead = other(observe,observe)
+read view = [observe,both]
+prove force(one,1,discrepancy,0)
+prove force(staticRead,0,observe,"free")
+prove force(staticRead,0,connect,"free")
+prove force(staticRead,0,admit,"free")
+prove force(staticRead,0,both,"free")
+refute covers(noO,both)
+refute covers(noC,both)
+refute covers(noP,both)
+refute covers(view,law)
+prove covers(law,view)
+refute build([observe,connect,admit],[both],1)
+prove build([observe,connect,admit],[both],2)
+prove force(both,1,connect,1)
+prove force(both,1,admit,1)
+prove force(both,1,observe,1)

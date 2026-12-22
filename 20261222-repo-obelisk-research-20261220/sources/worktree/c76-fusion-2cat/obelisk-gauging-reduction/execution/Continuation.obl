@@ -1,0 +1,20 @@
+# Two complementary tests, before deriving any choice of schedule.
+model Continuation {
+ port [U,V]
+ compare([[U,V]])
+}
+empty = other(U,U)
+pair = other(U,V)
+case panels = [empty,U,V,pair]
+read seenU = compare(V,panels)
+read seenV = compare(U,panels)
+read both = change(seenU,seenV)
+read flags = [seenU,seenV]
+# The following are extra transformations to test reuse, not native gates.
+future = compile(panels,both,[turn(U),turn(V)])
+prove compile(panels,both,[turn(U),turn(V)],4)
+refute reuse(panels,both,[turn(U),turn(V)])
+prove reuse(panels,future,[turn(U),turn(V)])
+prove covers(future,flags)
+prove covers(flags,future)
+refute derive([both],seenU)

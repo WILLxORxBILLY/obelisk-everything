@@ -1,0 +1,8 @@
+# Position 83: four reported means, encoded in units of 0.00001 percentage points.
+model ChartFactorial { case [keepboth,moveradius,moveangle,moveboth] }
+read angleshuffle = [0,0,1,1]
+read radiusshuffle = [0,1,0,1]
+read meanshare = [91207,101230,89100,89512]
+refute covers(angleshuffle,meanshare)
+refute covers(radiusshuffle,meanshare)
+prove covers([angleshuffle,radiusshuffle],meanshare)

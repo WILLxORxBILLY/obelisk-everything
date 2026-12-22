@@ -1,0 +1,44 @@
+model ExchangeOrbitMemory { case [forward,reverse,mixture] }
+read presentNinths = [6,6,6]
+read nextNinths = [1,9,5]
+read nextAboveHalf = [0,1,1]
+read nextAboveThreeQuarters = [0,1,0]
+refute covers(presentNinths,nextNinths)
+refute covers([presentNinths,nextAboveHalf],nextNinths)
+refute covers([presentNinths,nextAboveThreeQuarters],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters],nextNinths)
+read sharedLabel = [0,1,2]
+prove covers([presentNinths,sharedLabel],nextNinths)
+prove covers([presentNinths,nextAboveHalf,sharedLabel],nextNinths)
+prove covers([presentNinths,nextAboveThreeQuarters,sharedLabel],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths],sharedLabel)
+read acquired = [0,0,0]
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,acquired],[nextNinths])
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,nextNinths],acquired)
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,acquired],sharedLabel)
+read fixed = [0,1,2]
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths],fixed)
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,acquired],fixed)
+read fixedOutput0 = [0,1,2]
+prove covers(fixed,fixedOutput0)
+prove covers([presentNinths,fixedOutput0],nextNinths)
+prove covers([presentNinths,nextNinths],fixedOutput0)
+prove covers([presentNinths,nextAboveHalf,fixedOutput0],nextNinths)
+prove covers([presentNinths,nextAboveHalf,nextNinths],fixedOutput0)
+prove covers([presentNinths,nextAboveThreeQuarters,fixedOutput0],nextNinths)
+prove covers([presentNinths,nextAboveThreeQuarters,nextNinths],fixedOutput0)
+read split = [0,1,2]
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths],split)
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,acquired],split)
+read splitOutput0 = [0,1,2]
+prove covers(split,splitOutput0)
+prove covers([presentNinths,splitOutput0],nextNinths)
+prove covers([presentNinths,nextNinths],splitOutput0)
+read splitOutput1 = [0,1,2]
+prove covers(split,splitOutput1)
+prove covers([presentNinths,nextAboveHalf,splitOutput1],nextNinths)
+prove covers([presentNinths,nextAboveHalf,nextNinths],splitOutput1)
+read splitOutput2 = [0,1,2]
+prove covers(split,splitOutput2)
+prove covers([presentNinths,nextAboveThreeQuarters,splitOutput2],nextNinths)
+prove covers([presentNinths,nextAboveThreeQuarters,nextNinths],splitOutput2)

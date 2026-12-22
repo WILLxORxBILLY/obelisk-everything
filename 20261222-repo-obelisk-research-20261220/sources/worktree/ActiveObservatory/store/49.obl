@@ -1,0 +1,52 @@
+model Anticipation { case [quiet,rightOnly,leftOnly,paired] }
+read leftArrival = [0,0,1,1]
+read rightArrival = [0,1,0,1]
+read rightGate = [48,441,41,441]
+read widthThree = [33,50,19,51]
+read lossWithinTwo = change(leftArrival,rightArrival)
+read widerDifference = other(leftArrival,rightArrival)
+read sustainingLeft = other(leftArrival,widerDifference)
+read sustainingRight = other(rightArrival,widerDifference)
+refute covers(rightGate,lossWithinTwo)
+refute covers(widerDifference,lossWithinTwo)
+prove covers([rightGate,widerDifference],lossWithinTwo)
+refute covers(rightGate,sustainingRight)
+prove covers(widthThree,sustainingLeft)
+prove covers(widthThree,sustainingRight)
+prove covers(rightArrival,sustainingLeft)
+prove covers(leftArrival,sustainingRight)
+read sharedLabel = [1,1,0,0]
+prove covers([rightGate,sharedLabel],lossWithinTwo)
+prove covers([widerDifference,sharedLabel],lossWithinTwo)
+prove covers([rightGate,sharedLabel],sustainingRight)
+prove covers([rightGate,widerDifference],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([rightGate,widerDifference,acquired],[lossWithinTwo,sustainingRight])
+prove covers([rightGate,widerDifference,lossWithinTwo,sustainingRight],acquired)
+prove covers([rightGate,widerDifference,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+prove covers([rightGate,widerDifference],fixed)
+prove covers([rightGate,widerDifference,acquired],fixed)
+read fixedOutput0 = [1,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([rightGate,fixedOutput0],lossWithinTwo)
+prove covers([rightGate,lossWithinTwo],fixedOutput0)
+prove covers([widerDifference,fixedOutput0],lossWithinTwo)
+prove covers([widerDifference,lossWithinTwo],fixedOutput0)
+prove covers([rightGate,fixedOutput0],sustainingRight)
+prove covers([rightGate,sustainingRight],fixedOutput0)
+read split = [0,0,0,1]
+prove covers([rightGate,widerDifference],split)
+prove covers([rightGate,widerDifference,acquired],split)
+read splitOutput0 = [1,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([rightGate,splitOutput0],lossWithinTwo)
+prove covers([rightGate,lossWithinTwo],splitOutput0)
+read splitOutput1 = [1,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([widerDifference,splitOutput1],lossWithinTwo)
+prove covers([widerDifference,lossWithinTwo],splitOutput1)
+read splitOutput2 = [1,1,1,0]
+prove covers(split,splitOutput2)
+prove covers([rightGate,splitOutput2],sustainingRight)
+prove covers([rightGate,sustainingRight],splitOutput2)

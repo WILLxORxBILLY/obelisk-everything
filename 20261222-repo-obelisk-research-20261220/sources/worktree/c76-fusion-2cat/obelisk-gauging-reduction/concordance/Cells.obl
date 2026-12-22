@@ -1,0 +1,14 @@
+model Cells {
+ case [zz,zo,oz,oo]
+}
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read v = other(a,b)
+read p = change(a,b)
+refute build([a,b],[v,p],0)
+prove build([a,b],[v,p],1)
+prove cancel([a,b,v],[0,1,2,3])
+refute cancel([a,b,v,p],[0,1,2,3])
+refute encode([a,b],p,1,0)
+prove encode([a,b],p,2,0)
+prove encode([a,b],p,1,1)

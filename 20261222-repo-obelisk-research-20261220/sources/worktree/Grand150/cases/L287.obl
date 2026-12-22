@@ -1,0 +1,10 @@
+# L287 positions 90–99. At n=1 and zero exchange there are two sites,
+# one per sheet, no transport, and one pooled bin. Both preparations
+# have the same pooled reading at every observation.
+model Witness { case [exterior,interior] }
+read pooled = [1,1]
+read later = [1,1]
+read origin = [0,1]
+read exteriorindicator = [1,0]
+refute covers([pooled,later],origin)
+prove covers([pooled,exteriorindicator],origin)

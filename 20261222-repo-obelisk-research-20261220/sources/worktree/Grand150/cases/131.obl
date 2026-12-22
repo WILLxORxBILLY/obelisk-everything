@@ -1,0 +1,9 @@
+# Hypothetical four-atom illustration of the two fair signs in positions 22 and 60.
+# The second sign is determined by the first and their relation.
+model Signs { case [nn,np,pn,pp] }
+read first = [0,0,1,1]
+read second = [0,1,0,1]
+read relation = [1,0,0,1]
+refute covers(first,relation)
+refute covers(relation,second)
+prove covers([first,relation],second)

@@ -1,0 +1,3193 @@
+import Obelisk.Recovery
+import ObeliskV6.Bridges.CosetTransport
+
+/- Closed path semantics of oriented dual pairs in the two-site free boundary.
+   The proof uses a larger class of paths and matchings than the typed planar ones.
+   No bound on list length, nesting, coefficients or number of vacuum cuts. -/
+namespace Cups
+open ObeliskV6.Bridges
+open QuaternionClass (Q mul x y)
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 8000
+
+def X (g : Q) := x g == 1
+def Y (g : Q) := y g == 1
+def inv (g : Q) := mul (mul g g) g
+def phase (t e : Bool) (g a : Q) := t && e && X g && X a
+theorem multiplier : ∀ t l p e g a, CosetTransport.B t l (p ^^ e) g a % 4 =
+    (CosetTransport.B t l p g a + 2 * (phase t e g a).toNat) % 4 := by
+  have h : ∀ t e g a, CosetTransport.factor t e g a =
+      2 * (phase t e g a).toNat := by decide +kernel
+  intro t l p e g a
+  rw [CosetTransport.multiplier,h]
+theorem regular_action : ∀ t e g h a,
+    (phase t e h a ^^ phase t e g (mul h a)) =
+    (phase t e g h ^^ phase t e (mul g h) a) := by decide +kernel
+
+-- A free arrow retains its original index on dualization.
+structure Wire where
+  a : Q
+  e : Bool
+  rev : Bool
+  deriving DecidableEq
+def dual (z : Wire) : Wire := ⟨z.a,z.e,!z.rev⟩
+def src (z : Wire) := Y z.a ^^ (z.rev && z.e)
+def dst (z : Wire) := src z ^^ z.e
+def act (g : Q) (z : Wire) : Wire := ⟨mul g z.a,z.e,z.rev⟩
+theorem reverse_wire (z : Wire) :
+    src (dual z) = dst z ∧ dst (dual z) = src z ∧ dual (dual z) = z := by
+  rcases z with ⟨a,e,d⟩
+  exact (by decide +kernel : ∀ a e d, src (dual ⟨a,e,d⟩) = dst ⟨a,e,d⟩ ∧
+    dst (dual ⟨a,e,d⟩) = src ⟨a,e,d⟩ ∧ dual (dual ⟨a,e,d⟩) = ⟨a,e,d⟩) a e d
+theorem natural_wire (g : Q) (z : Wire) :
+    act g (dual z) = dual (act g z) ∧ src (act g z) = (src z ^^ Y g) ∧
+    dst (act g z) = (dst z ^^ Y g) := by
+  rcases z with ⟨a,e,d⟩
+  exact (by decide +kernel : ∀ g a e d, act g (dual ⟨a,e,d⟩) = dual (act g ⟨a,e,d⟩) ∧
+      src (act g ⟨a,e,d⟩) = (src ⟨a,e,d⟩ ^^ Y g) ∧
+      dst (act g ⟨a,e,d⟩) = (dst ⟨a,e,d⟩ ^^ Y g)) g a e d
+
+abbrev Path := List Wire
+def move (g : Q) (w : Path) := w.map (act g)
+def star (w : Path) := w.reverse.map dual
+def par (f : Q → Bool) : Path → Bool
+  | [] => false
+  | z::w => (z.e && f z.a) ^^ par f w
+def Closed (w : Path) := par (fun _ => true) w = false
+inductive Walk : Bool → Path → Bool → Prop where
+  | empty (p) : Walk p [] p
+  | step (z : Wire) {w q} : Walk (dst z) w q → Walk (src z) (z::w) q
+theorem boundary {p q : Bool} {w} (h : Walk p w q) :
+    par (fun _ => true) w = (p ^^ q) := by
+  induction h with
+  | empty p => simp [par]
+  | @step z w q _ ih =>
+    rw [par,ih]
+    unfold dst
+    exact (by decide +kernel : ∀ a b c : Bool,
+      ((a && true) ^^ ((b ^^ a) ^^ c)) = (b ^^ c)) _ _ _
+theorem loop {p w} (h : Walk p w p) : Closed w := by
+  unfold Closed
+  rw [boundary h,Bool.xor_self]
+
+def Same (u v : Path) := ∀ f, par f u = par f v
+theorem cat (f : Q → Bool) (u v : Path) :
+    par f (u++v) = (par f u ^^ par f v) := by
+  induction u with
+  | nil => simp [par]
+  | cons z u ih => simp only [List.cons_append,par,ih,Bool.xor_assoc]
+theorem rev (w : Path) : Same (star w) w := by
+  intro f
+  induction w with
+  | nil => rfl
+  | cons z w ih =>
+    unfold star at *
+    rw [List.reverse_cons,List.map_append,cat,ih]
+    simp [par,dual,Bool.xor_comm]
+theorem slide (f : Q → Bool) (g : Q) (w : Path) :
+    par f (move g w) = par (fun a => f (mul g a)) w := by
+  induction w with
+  | nil => rfl
+  | cons z w ih =>
+    unfold move at *
+    simp only [List.map_cons,par,ih,act]
+theorem preserves (g : Q) (w : Path) (h : Closed w) : Closed (move g w) := by
+  unfold Closed; rw [slide]; exact h
+theorem comp (g h : Q) (w : Path) : move g (move h w) = move (mul g h) w := by
+  have r : ∀ z, act g (act h z) = act (mul g h) z := by
+    intro z; simp [act,QuaternionClass.mul_assoc]
+  simp [move,List.map_map,Function.comp_def,r]
+theorem neutral (w : Path) : move 0 w = w := by
+  have r : act 0 = id := by
+    funext z
+    simp [act,(QuaternionClass.one_mul z.a).1]
+  simp [move,r]
+
+-- Bare diagrams are closed under context, adjoints, tensor product,
+-- bending whole words, and finite composition. Cyclic shifts are allowed too.
+inductive Bare : Path → Path → Prop where
+  | wire (w) : Bare w w
+  | cup (w) : Bare [] (w ++ star w)
+  | cap (w) : Bare (star w ++ w) []
+  | rotate (u v) : Bare (u++v) (v++u)
+  | reflect (w) : Bare w (star w)
+  | tensor {u v a b} : Bare u v → Bare a b → Bare (u++a) (v++b)
+  | turn {u v} : Bare u v → Bare (star v) (star u)
+  | adj {u v} : Bare u v → Bare v u
+  | seq {u v w} : Bare u v → Bare v w → Bare u w
+
+theorem conserved {u v} (b : Bare u v) : Same u v := by
+  intro f
+  induction b with
+  | wire => rfl
+  | cup w => rw [cat,rev w f,Bool.xor_self]; rfl
+  | cap w => rw [cat,rev w f,Bool.xor_self]; rfl
+  | rotate u v => rw [cat,cat,Bool.xor_comm]
+  | reflect w => exact (rev w f).symm
+  | tensor _ _ ih ik => rw [cat,cat,ih,ik]
+  | @turn u v _ ih => rw [rev v f,rev u f,ih]
+  | adj _ ih => exact ih.symm
+  | seq _ _ ih ik => exact ih.trans ik
+
+-- The sign of a whole invariant-space cut.
+def charge (g : Q) (w : Path) := X g && par X w
+def localBits (t : Bool) (g : Q) : Path → Bool
+  | [] => false
+  | z::w => phase t z.e g z.a ^^ localBits t g w
+theorem factor (t : Bool) (g : Q) (w : Path) :
+    localBits t g w = (t && charge g w) := by
+  induction w with
+  | nil => simp [localBits,charge,par]
+  | cons z w ih =>
+    rw [localBits,ih]
+    unfold phase charge
+    rw [par]
+    exact (by decide +kernel : ∀ t e g a b : Bool,
+      ((t && e && g && a) ^^ (t && (g && b))) = (t && (g && ((e && a) ^^ b)))) _ _ _ _ _
+theorem shifted (h : Q) (w : Path) :
+    par X (move h w) = ((X h && par (fun _ => true) w) ^^ par X w) := by
+  have add : ∀ a b, X (mul a b) = (X a ^^ X b) := by decide +kernel
+  induction w with
+  | nil => simp [move,par]
+  | cons z w ih =>
+    unfold move at *
+    simp only [List.map_cons,par,act,ih,add]
+    exact (by decide +kernel : ∀ e h a b c : Bool,
+      ((e && (h ^^ a)) ^^ ((h && b) ^^ c)) =
+      ((h && ((e && true) ^^ b)) ^^ ((e && a) ^^ c))) _ _ _ _ _
+theorem cocycle (g h : Q) {w : Path} (hw : Closed w) :
+    charge (mul g h) w = (charge h w ^^ charge g (move h w)) := by
+  have add : ∀ a b, X (mul a b) = (X a ^^ X b) := by decide +kernel
+  unfold charge
+  unfold Closed at hw
+  rw [shifted,hw,add]
+  exact (by decide +kernel : ∀ a b c : Bool,
+    ((a ^^ b) && c) = ((b && c) ^^ (a && ((b && false) ^^ c)))) _ _ _
+
+-- Numerical parity, not a permutation assumption. A sign cannot be left
+-- behind on any return even if the individual matched pairs change.
+def tag (g a : Q) := X g && X a && (a.val >= 4)
+theorem halves (g : Q) (w : Path) :
+    charge g w = (par (tag g) w ^^ par (tag g) (move g (move g w))) := by
+  have z : ∀ g a, (X g && X a) = (tag g a ^^ tag g (mul g (mul g a))) := by decide +kernel
+  induction w with
+  | nil => simp [charge,par,move]
+  | cons u w ih =>
+    unfold move charge at *
+    simp only [par,List.map_cons,act]
+    exact (by decide +kernel : ∀ i j e a b c d p : Bool,
+      (i && j) = (a ^^ b) → (i && p) = (c ^^ d) →
+      (i && ((e && j) ^^ p)) = (((e && a) ^^ c) ^^ ((e && b) ^^ d)))
+      _ _ _ _ _ _ _ _ (z g u.a) ih
+theorem fixed_sign (g : Q) (w : Path) (h : Same (move g w) w) :
+    charge g w = false := by
+  have r : par (tag g) (move g (move g w)) = par (tag g) (move g w) := by
+    rw [slide,slide (tag g) g w]; exact h _
+  rw [halves,r,h _,Bool.xor_self]
+
+
+theorem moved {u v} (s : Same u v) (g : Q) : Same (move g u) (move g v) := by
+  intro f
+  rw [slide,slide,s _]
+theorem undo (g : Q) (w : Path) : move (inv g) (move g w) = w := by
+  rw [comp,(by decide +kernel : ∀ g, mul (inv g) g = 0) g,neutral]
+theorem unique_sign (g h : Q) {w} (hw : Closed w)
+    (s : Same (move g w) (move h w)) : charge g w = charge h w := by
+  have p := moved s (inv h)
+  rw [undo,comp] at p
+  have q := fixed_sign _ _ p
+  have r := cocycle (inv h) h hw
+  rw [(by decide +kernel : ∀ a, mul (inv a) a = 0) h] at r
+  rw [cocycle _ _ hw] at q
+  have c : charge (inv h) (move g w) = charge (inv h) (move h w) := by
+    unfold charge; rw [s X]
+  rw [c] at q
+  have z : charge 0 w = false := rfl
+  rw [z] at r
+  exact (by decide +kernel : ∀ a b c : Bool, (a ^^ c) = false →
+    false = (b ^^ c) → a = b) _ _ _ q r
+
+-- A sign choice on each orbit of parity profiles, made once for all diagrams.
+def orbit (u v : Path) := ∃ g, Same (move g u) v
+theorem refl (w : Path) : orbit w w := ⟨0,by rw [neutral]; exact fun _ => rfl⟩
+theorem back {u v} (h : orbit u v) : orbit v u := by
+  obtain ⟨g,p⟩ := h
+  have k := moved p (inv g)
+  rw [undo] at k
+  exact ⟨inv g,fun f => (k f).symm⟩
+theorem chain {u v w} (p : orbit u v) (q : orbit v w) : orbit u w := by
+  obtain ⟨g,h⟩ := p
+  obtain ⟨a,b⟩ := q
+  refine ⟨mul a g,?_⟩
+  rw [← comp]
+  exact fun f => (moved h a f).trans (b f)
+theorem orbits {u v} (h : orbit u v) : orbit u = orbit v := by
+  funext w
+  exact propext ⟨chain (back h),chain h⟩
+noncomputable def root (w : Path) := Classical.epsilon (orbit w)
+theorem rooted (w : Path) : orbit w (root w) := Classical.epsilon_spec (Exists.intro w (refl w))
+noncomputable def gauge (w : Path) := charge (Classical.choose (rooted w)) w
+
+theorem switch {u v} (g : Q) (hu : Closed u) (h : Same (move g u) v) :
+    gauge u = (charge g u ^^ gauge v) := by
+  let a := Classical.choose (rooted v)
+  have z : root u = root v := congrArg Classical.epsilon (orbits ⟨g,h⟩)
+  have k : Same (move (mul a g) u) (root u) := by
+    rw [← comp,z]
+    exact fun f => (moved h a f).trans (Classical.choose_spec (rooted v) f)
+  have p : gauge u = charge (mul a g) u :=
+    unique_sign _ _ hu (fun f => (Classical.choose_spec (rooted u) f).trans (k f).symm)
+  rw [p,cocycle a g hu]
+  have q : charge a (move g u) = gauge v := by
+    change (X a && par X (move g u)) = (X a && par X v)
+    rw [h X]
+  rw [q]
+
+theorem no_change {u v} (hu : Closed u) (h : Same u v) : gauge u = gauge v := by
+  have s := switch (v:=v) 0 hu (by rw [neutral]; exact h)
+  rw [show charge 0 u = false from rfl,Bool.false_xor] at s
+  exact s
+
+-- Tensoring bare maps, taking mates and adding further cuts are all
+-- permitted. A cut acts on the entire current boundary circle.
+inductive History : Path → Path → Bool → Prop where
+  | bare {u v} : Bare u v → History u v false
+  | cut (g : Q) (w : Path) : History w (move g w) (localBits true g w)
+  | seq {u v w b c} : History u v b → History v w c → History u w (b ^^ c)
+  | adj {u v b} : History u v b → History v u b
+theorem ends {u v b} (h : History u v b) : Closed u ↔ Closed v := by
+  induction h with
+  | bare e => unfold Closed; rw [conserved e _]
+  | cut g w => unfold Closed; rw [slide]
+  | seq _ _ ih ik => exact ih.trans ik
+  | adj _ ih => exact ih.symm
+
+theorem all_paths {u v b} (h : History u v b) (hu : Closed u) :
+    b = (gauge u ^^ gauge v) := by
+  induction h with
+  | bare e => rw [no_change hu (conserved e),Bool.xor_self]
+  | cut g w =>
+    have s := switch (v:=move g w) g hu (fun _ => rfl)
+    rw [factor,s]
+    simp
+  | seq e _ ih ik =>
+    rw [ih hu,ik ((ends e).mp hu)]
+    simp
+  | adj e ih => rw [ih ((ends e).mpr hu),Bool.xor_comm]
+theorem obstruction {w b} (hw : Closed w) (h : History w w b) : b = false := by
+  rw [all_paths h hw,Bool.xor_self]
+theorem no_vacuum_witness {b} (h : History [] [] b) : b = false :=
+  obstruction (w:=[]) (by rfl) h
+
+-- An entry of an arbitrary finite linear combination of histories. Int
+-- gives cleared denominators. The individual sign result is coefficient-free.
+def sign (b : Bool) : Int := if b then -1 else 1
+
+def Recover {Y : Type} (r : Bool → Y) :=
+  ∃ f : {y // ∃ x, r x = y} → Bool, ∀ x, f ⟨r x,x,rfl⟩ = x
+
+-- The split acts on R R | R* R*. Insert a, a* around b, c*.
+-- After the independent transports remove the middle pair, then trace.
+-- The output fixes b, c exactly when b = ga and c = ha.
+def outer (a b c : Q) : Path :=
+  [⟨a,Y a ^^ Y b,false⟩,⟨b,Y b ^^ Y a,false⟩,⟨c,Y c ^^ Y a,true⟩,⟨a,Y a ^^ Y b,true⟩]
+def half (a b : Q) : Path := [⟨a,Y a ^^ Y b,false⟩,⟨b,Y b ^^ Y a,false⟩]
+def core (a b c : Q) : Path := [⟨b,Y b ^^ Y a,false⟩,⟨c,Y c ^^ Y a,true⟩]
+theorem outer_cup (a b c : Q) : Bare (core a b c) (outer a b c) := by
+  let w : Path := [⟨a,Y a ^^ Y b,false⟩]
+  have e := Bare.tensor (Bare.wire (core a b c)) (Bare.cup (star w))
+  rw [List.append_nil] at e
+  exact Bare.seq e (Bare.rotate (core a b c ++ star w) w)
+
+def good (g h : Q) := (Y g == Y h) && (mul g g == mul h h)
+def cutEntry (t : Bool) (a g h : Q) : Int :=
+  let b := mul g a
+  let c := mul h a
+  if Y g = Y h ∧ mul g b = mul h c then
+    sign (localBits t g (half a b) ^^ localBits t h (star (half a c)))
+  else 0
+def reduced (t : Bool) (g h : Q) : Int :=
+  if good g h then sign (t && Y g && (X g ^^ X h)) else 0
+theorem closes (t : Bool) (a g h : Q) : cutEntry t a g h = reduced t g h := by
+  exact (by decide +kernel : ∀ t a g h, cutEntry t a g h = reduced t g h) t a g h
+def sumQ (f : Q → Int) := ((List.finRange 8).map f).sum
+def raw (t : Bool) := sumQ fun a => sumQ fun g => sumQ fun h => cutEntry t a g h
+def splitTrace (t : Bool) := raw t / 32
+theorem size_group :
+    ((List.finRange 8).map (fun g => ((List.finRange 8).filter
+      fun h => Y g == Y h).length)).sum = 32 := by decide +kernel
+theorem count (t : Bool) : raw t = if t then 64 else 192 := by
+  simp only [raw,closes]
+  cases t <;> decide +kernel
+theorem answer (t : Bool) : splitTrace t = if t then 2 else 6 := by
+  rw [splitTrace,count]; cases t <;> decide +kernel
+
+-- Certify the full trace conditions before eliminating b,c. No matching
+-- label or endomorphism is used in this four-wire operation.
+def matchCut (a b c g h : Q) :=
+  (Y b == Y c) && (Y g == Y h) && (mul g b == mul h c) &&
+    (mul g a == b) && (mul h a == c)
+theorem forced_indices (a b c g h : Q) :
+    matchCut a b c g h = true ↔ b = mul g a ∧ c = mul h a ∧ good g h = true := by
+  have yy : ∀ g h a, Y g = Y h → Y (mul g a) = Y (mul h a) := by decide +kernel
+  have sq : ∀ g h a, mul g (mul g a) = mul h (mul h a) ↔ mul g g = mul h h := by
+    decide +kernel
+  simp only [matchCut,good,Bool.and_eq_true,beq_iff_eq]
+  constructor
+  · rintro ⟨⟨⟨⟨_,r⟩,p⟩,u⟩,v⟩
+    subst b; subst c
+    exact ⟨rfl,rfl,r,(sq _ _ _).mp p⟩
+  · rintro ⟨rfl,rfl,r,p⟩
+    exact ⟨⟨⟨⟨yy _ _ _ r,r⟩,(sq _ _ _).mpr p⟩,rfl⟩,rfl⟩
+
+theorem typed_half (a b : Q) : Walk (Y a) (half a b) (Y a) := by
+  have r : ∀ a b : Q,
+      dst ⟨a,Y a ^^ Y b,false⟩ = src ⟨b,Y b ^^ Y a,false⟩ ∧
+      dst ⟨b,Y b ^^ Y a,false⟩ = Y a := by decide +kernel
+  have k := Walk.step ⟨b,Y b ^^ Y a,false⟩ (Walk.empty _)
+  rw [(r a b).2,← (r a b).1] at k
+  have m := Walk.step ⟨a,Y a ^^ Y b,false⟩ k
+  simpa only [half,src,Bool.false_and,Bool.xor_false] using m
+theorem split_input {a b c : Q} (h : Y b = Y c) :
+    outer a b c = half a b ++ star (half a c) := by
+  change [_,_,_,(⟨a,Y a ^^ Y b,true⟩ : Wire)] =
+    [_,_,_,(⟨a,Y a ^^ Y c,true⟩ : Wire)]
+  rw [h]; rfl
+theorem inner_cap {a b c g h : Q} (ok : matchCut a b c g h = true) :
+    Bare (move g (half a b) ++ move h (star (half a c))) (core a b c) := by
+  simp only [matchCut,Bool.and_eq_true,beq_iff_eq] at ok
+  obtain ⟨⟨⟨⟨e,_⟩,q⟩,r⟩,s⟩ := ok
+  let w : Path := [⟨mul g b,Y b ^^ Y a,false⟩]
+  let l : Path := [⟨b,Y b ^^ Y a,false⟩]
+  let k : Path := [⟨c,Y c ^^ Y a,true⟩]
+  have f := Bare.tensor (Bare.wire l) (Bare.tensor (Bare.adj (Bare.cup w)) (Bare.wire k))
+  simp only [move,half,star,List.reverse_cons,List.reverse_nil,
+    List.map_cons,List.map_nil,List.cons_append,List.nil_append,dual,act,Bool.not_false,
+    r,s,← q,← e,Bool.xor_comm (Y a) (Y b),core] 
+  unfold l k w star dual at f
+  rw [← e] at f; exact f
+theorem live_split : matchCut 0 2 3 2 3 = true ∧
+    cutEntry false 0 2 3 = 1 ∧ cutEntry true 0 2 3 = -1 := by decide +kernel
+
+end Cups
+
+/- Extension of the frozen Cups calculation above. Labels are group elements
+   on the route from the outermost induced summand to a seed. Horizontal
+   juxtaposition concatenates the leaf lists. One tag around a composite
+   prefixes the same group element to every leaf of that summand. -/
+namespace Tower
+open Cups
+open ObeliskV6.Bridges.QuaternionClass (Q mul mul_assoc one_mul)
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 8000
+
+def val : List Q → Q
+  | [] => 0
+  | g::s => mul g (val s)
+def debt : List Q → Bool
+  | [] => false
+  | g::s => (X g && X (val s)) ^^ debt s
+def merge (g : Q) : List Q → List Q
+  | [] => [g]
+  | h::s => mul g h :: s
+theorem merge_val (g : Q) (s : List Q) : val (merge g s) = mul g (val s) := by
+  cases s with
+  | nil => rfl
+  | cons h s => exact mul_assoc _ _ _
+theorem merge_debt (g : Q) (s : List Q) :
+    debt (g::s) = ((X g && X (s.headD 0)) ^^ debt (merge g s)) := by
+  cases s with
+  | nil => simp [debt,merge,show X 0 = false from rfl]
+  | cons h s =>
+    have hx : ∀ a b, X (mul a b) = (X a ^^ X b) := by decide +kernel
+    simp only [debt,val,merge,List.headD_cons,hx]
+    exact (by decide +kernel : ∀ g h k d : Bool,
+      ((g && (h ^^ k)) ^^ ((h && k) ^^ d)) =
+      ((g && h) ^^ (((g ^^ h) && k) ^^ d))) _ _ _ _
+
+structure Leaf where
+  tags : List Q
+  e : Bool
+  rev : Bool
+abbrev Forest := List Leaf
+def flatten (u : Forest) : Path := u.map fun z => ⟨val z.tags,z.e,z.rev⟩
+def push (g : Q) (u : Forest) : Forest := u.map fun z => { z with tags := g::z.tags }
+def eps (g : Q) (u : Forest) : Forest := u.map fun z => { z with tags := merge g z.tags }
+def eta := push 0
+def mate (u : Forest) : Forest := u.reverse.map fun z => { z with rev := !z.rev }
+def cost : Forest → Bool
+  | [] => false
+  | z::u => (z.e && debt z.tags) ^^ cost u
+def exponent (t : Bool) (g : Q) : Forest → Bool
+  | [] => false
+  | z::u => phase t z.e g (z.tags.headD 0) ^^ exponent t g u
+
+theorem tag_flat (g : Q) (u : Forest) : flatten (push g u) = move g (flatten u) := by
+  simp only [flatten,push,move,List.map_map]
+  rfl
+theorem eps_flat (g : Q) (u : Forest) : flatten (eps g u) = move g (flatten u) := by
+  simp only [flatten,eps,move,List.map_map,Function.comp_def,merge_val,act]
+theorem tag_cost (g : Q) (u : Forest) :
+    cost (push g u) = (localBits true g (flatten u) ^^ cost u) := by
+  induction u with
+  | nil => rfl
+  | cons z u ih =>
+    unfold push flatten at *
+    simp only [List.map_cons,cost,debt,ih,localBits,phase]
+    exact (by decide +kernel : ∀ e g a d p q : Bool,
+      ((e && ((g && a) ^^ d)) ^^ (p ^^ q)) =
+      (((true && e && g && a) ^^ p) ^^ ((e && d) ^^ q))) _ _ _ _ _ _
+theorem eps_cost (g : Q) (u : Forest) :
+    cost (push g u) = (exponent true g u ^^ cost (eps g u)) := by
+  induction u with
+  | nil => rfl
+  | cons z u ih =>
+    unfold push eps at *
+    simp only [List.map_cons,cost,merge_debt,ih,exponent,phase]
+    exact (by decide +kernel : ∀ e g a d p q : Bool,
+      ((e && ((g && a) ^^ d)) ^^ (p ^^ q)) =
+      (((true && e && g && a) ^^ p) ^^ ((e && d) ^^ q))) _ _ _ _ _ _
+theorem no_twist (g : Q) (u : Forest) : exponent false g u = false := by
+  induction u with
+  | nil => rfl
+  | cons z u ih => simp [exponent,phase,ih]
+theorem offset_phase (t : Bool) (g h : Q) (u : Forest) :
+    exponent t g (push h u) =
+      phase t (par (fun _ => true) (flatten u)) g h := by
+  induction u with
+  | nil => simp [push,exponent,flatten,par,phase]
+  | cons z u ih =>
+    unfold push flatten at *
+    simp only [List.map_cons,exponent,ih,par,List.headD_cons,phase]
+    exact (by decide +kernel : ∀ t e g h f : Bool,
+      ((t && e && g && h) ^^ (t && f && g && h)) =
+      (t && ((e && true) ^^ f) && g && h)) _ _ _ _ _
+theorem eta_flat (u : Forest) : flatten (eta u) = flatten u := by
+  rw [eta,tag_flat,neutral]
+theorem eta_cost (u : Forest) : cost (eta u) = cost u := by
+  rw [eta,tag_cost,factor,show charge 0 (flatten u) = false from rfl]
+  simp
+theorem tensor_cost (u v : Forest) : cost (u++v) = (cost u ^^ cost v) := by
+  induction u with
+  | nil => simp [cost]
+  | cons z u ih => simp only [List.cons_append,cost,ih,Bool.xor_assoc]
+theorem tensor_flat (u v : Forest) : flatten (u++v) = flatten u ++ flatten v :=
+  List.map_append
+theorem mate_cost (u : Forest) : cost (mate u) = cost u := by
+  induction u with
+  | nil => rfl
+  | cons z u ih =>
+    unfold mate at *
+    rw [List.reverse_cons,List.map_append,tensor_cost,ih]
+    simp [cost,Bool.xor_comm]
+theorem mate_flat (u : Forest) : flatten (mate u) = star (flatten u) := by
+  simp only [flatten,mate,star,List.map_reverse,List.map_map]
+  rfl
+
+-- The first triangle acts on a free summand g. The second acts on a
+-- restricted equivariant word (all its leaves carry a top tag).
+def Ready (u : Forest) := ∀ z ∈ u, z.tags ≠ []
+theorem triangle_free (g : Q) (u : Forest) (t : Bool) :
+    eps g (eta u) = push g u ∧ exponent t g (eta u) = false := by
+  constructor
+  · simp only [eta,eps,push,List.map_map,Function.comp_def,merge,(one_mul g).2]
+  · rw [eta,offset_phase]; simp [phase,show X 0 = false from rfl]
+theorem triangle_restrict (u : Forest) (h : Ready u) (t : Bool) :
+    eps 0 u = u ∧ exponent t 0 u = false := by
+  induction u with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons z u ih =>
+    obtain ⟨p,q⟩ := ih (fun a ha => h a (by simp [ha]))
+    have s : z.tags ≠ [] := h z (by simp)
+    have k : merge 0 z.tags = z.tags := by
+      cases b : z.tags with
+      | nil => exact False.elim (s b)
+      | cons g l => simp [merge,(one_mul g).1]
+    unfold eps at *
+    simp [p,k,exponent,phase,show X 0 = false from rfl,q]
+
+-- Use a superset of well-typed diagrams. A term is a nonzero matrix
+-- summand before summation. Arbitrary tag-free slot maps are allowed.
+def Plain (u : Forest) := ∀ z ∈ u, z.tags = []
+def total (u : Forest) := par (fun _ => true) (flatten u)
+theorem plain_values {u : Forest} (p : Plain u) :
+    cost u = false ∧ ∀ f, par f (flatten u) = (total u && f 0) := by
+  induction u with
+  | nil => simp [total,cost,par,flatten]
+  | cons z u ih =>
+    obtain ⟨a,b⟩ := ih (fun x hx => p x (by simp [hx]))
+    have s := p z (by simp)
+    constructor
+    · simp [cost,s,debt,a]
+    · intro f
+      change ((z.e && f (val z.tags)) ^^ par f (flatten u)) =
+        (((z.e && true) ^^ total u) && f 0)
+      rw [s,b f]
+      exact (by decide +kernel : ∀ e u y : Bool,
+        ((e && y) ^^ (u && y)) = (((e && true) ^^ u) && y)) _ _ _
+
+inductive Generated : Forest → Forest → Bool → Prop where
+  | wire (u) : Generated u u false
+  | base {u v} : Plain u → Plain v → total u = total v → Generated u v false
+  | unit (u) : Generated u (eta u) false
+  | counit (g u) : Generated (push g u) (eps g u) (exponent true g u)
+  | induce (g) {u v b} : Generated u v b → Generated (push g u) (push g v) b
+  | cup (u) : Generated [] (u ++ mate u) false
+  | cap (u) : Generated (mate u ++ u) [] false
+  | rotate (u v) : Generated (u++v) (v++u) false
+  | reflect (u) : Generated u (mate u) false
+  | tensor {u v a d b c} : Generated u v b → Generated a d c → Generated (u++a) (v++d) (b ^^ c)
+  | turn {u v b} : Generated u v b → Generated (mate v) (mate u) b
+  | adj {u v b} : Generated u v b → Generated v u b
+  | seq {u v w b c} : Generated u v b → Generated v w c → Generated u w (b ^^ c)
+
+theorem flattening {u v b} (p : Generated u v b) :
+    Same (flatten u) (flatten v) ∧ b = (cost u ^^ cost v) := by
+  induction p with
+  | wire => exact ⟨fun _ => rfl,by simp⟩
+  | base p q e =>
+    obtain ⟨a,b⟩ := plain_values p
+    obtain ⟨c,d⟩ := plain_values q
+    exact ⟨fun f => by rw [b,d,e],by rw [a,c]; rfl⟩
+  | unit u => rw [eta_flat,eta_cost]; exact ⟨fun _ => rfl,by simp⟩
+  | counit g u =>
+    rw [tag_flat,eps_flat,eps_cost]
+    exact ⟨fun _ => rfl,by simp⟩
+  | @induce g u v b _ ih =>
+    rw [tag_flat,tag_flat,tag_cost,tag_cost]
+    refine ⟨moved ih.1 g,?_⟩
+    have e : localBits true g (flatten u) = localBits true g (flatten v) := by
+      rw [factor,factor]; unfold charge; rw [ih.1 X]
+    rw [e,ih.2]
+    exact (by decide +kernel : ∀ a b c : Bool, (b ^^ c) = ((a ^^ b) ^^ (a ^^ c))) _ _ _
+  | cup u =>
+    rw [tensor_flat,mate_flat,tensor_cost,mate_cost]
+    exact ⟨conserved (.cup _),by simp [cost]⟩
+  | cap u =>
+    rw [tensor_flat,mate_flat,tensor_cost,mate_cost]
+    exact ⟨conserved (.cap _),by simp [cost]⟩
+  | rotate u v =>
+    rw [tensor_flat,tensor_flat,tensor_cost,tensor_cost]
+    exact ⟨conserved (.rotate _ _),by rw [Bool.xor_comm (cost v) (cost u)]; simp⟩
+  | reflect u =>
+    rw [mate_flat,mate_cost]
+    exact ⟨conserved (.reflect _),by simp⟩
+  | tensor _ _ ih ik =>
+    rw [tensor_flat,tensor_flat,tensor_cost,tensor_cost,ih.2,ik.2]
+    exact ⟨fun f => by rw [cat,cat,ih.1 f,ik.1 f],(by decide +kernel :
+      ∀ a b c d : Bool, ((a ^^ b) ^^ (c ^^ d)) = ((a ^^ c) ^^ (b ^^ d))) _ _ _ _⟩
+  | turn _ ih =>
+    rw [mate_flat,mate_flat,mate_cost,mate_cost]
+    exact ⟨fun f => by rw [rev _ f,rev _ f,ih.1 f],by rw [ih.2,Bool.xor_comm]⟩
+  | adj _ ih => exact ⟨fun f => (ih.1 f).symm,by rw [ih.2,Bool.xor_comm]⟩
+  | seq _ _ ih ik =>
+    exact ⟨fun f => (ih.1 f).trans (ik.1 f),by rw [ih.2,ik.2]; simp⟩
+
+-- Whole-circle vacuum projectors can be interspersed arbitrarily. This
+-- is deliberately distinct from independently projecting two subwords.
+inductive Run : Forest → Forest → Bool → Prop where
+  | gate {u v b} : Generated u v b → Run u v b
+  | vacuum (g u) : Run u (eps g u) (exponent true g u)
+  | seq {u v w a b} : Run u v a → Run v w b → Run u w (a ^^ b)
+  | adj {u v b} : Run u v b → Run v u b
+
+noncomputable def correction (u : Forest) := cost u ^^ gauge (flatten u)
+theorem endpoints {u v b} (r : Run u v b) :
+    (Closed (flatten u) ↔ Closed (flatten v)) ∧
+    (Closed (flatten u) → b = (correction u ^^ correction v)) := by
+  induction r with
+  | gate p =>
+    obtain ⟨s,e⟩ := flattening p
+    refine ⟨by unfold Closed; rw [s _],fun h => ?_⟩
+    unfold correction
+    rw [e,no_change h s]
+    exact (by decide +kernel : ∀ a b c : Bool, (a ^^ b) = ((a ^^ c) ^^ (b ^^ c))) _ _ _
+  | vacuum g u =>
+    refine ⟨by unfold Closed; rw [eps_flat,slide],fun h => ?_⟩
+    have m := all_paths (.cut g (flatten u)) h
+    have k := eps_cost g u
+    rw [tag_cost,m] at k
+    unfold correction
+    rw [eps_flat]
+    exact (by decide +kernel : ∀ a b c d e : Bool,
+      ((a ^^ b) ^^ c) = (d ^^ e) → d = ((c ^^ a) ^^ (e ^^ b))) _ _ _ _ _ k
+  | seq _ _ ih ik =>
+    refine ⟨ih.1.trans ik.1,fun h => ?_⟩
+    rw [ih.2 h,ik.2 (ih.1.mp h)]; simp
+  | adj _ ih =>
+    refine ⟨ih.1.symm,fun h => ?_⟩
+    rw [ih.2 (ih.1.mpr h),Bool.xor_comm]
+
+theorem every_return {u b} (h : Closed (flatten u)) (r : Run u u b) : b = false := by
+  rw [(endpoints r).2 h,Bool.xor_self]
+
+open ObeliskV6.Bridges.CosetTransport (powI site)
+
+def payload : Forest := [⟨[0],true,false⟩,⟨[2],true,false⟩]
+theorem retag_missing (n : Fin 4) (h : n ≠ 0) (b : Bool) :
+    ¬ Generated (eta payload) (push (powI n) payload) b := by
+  intro p
+  have k := (flattening p).1 (fun a => a == 0)
+  have z : ∀ n : Fin 4, n ≠ 0 →
+      par (fun a => a == 0) (flatten (push (powI n) payload)) = false := by decide +kernel
+  rw [z n h] at k
+  have bad : true = false := k
+  contradiction
+
+def liftPath (w : Path) : Forest := w.map (fun z => ⟨[z.a],z.e,z.rev⟩)
+theorem lift_flat (w : Path) : flatten (liftPath w) = w := by
+  induction w with
+  | nil => rfl
+  | cons z w ih =>
+    unfold flatten liftPath at *
+    simp only [List.map_cons,ih,val,(one_mul z.a).2]
+theorem local_counit (t : Bool) (g : Q) (w : Path) :
+    exponent t g (liftPath w) = localBits t g w := by
+  induction w with
+  | nil => rfl
+  | cons z w ih =>
+    unfold liftPath at *
+    simp only [List.map_cons,exponent,localBits,List.headD_cons,ih]
+theorem local_output (g : Q) (w : Path) :
+    flatten (eps g (liftPath w)) = move g w := by rw [eps_flat,lift_flat]
+
+-- Equality on individual paths in the closed half, before taking a trace.
+theorem on_half : ∀ t a b h (n : Fin 4),
+    (localBits t h (half a b) ^^
+     exponent t (powI n) (liftPath (move h (half a b)))) =
+       localBits t (mul (powI n) h) (half a b) := by
+  simp only [local_counit]
+  decide +kernel
+theorem relative_pair : ∀ g h, Y g = Y h ↔
+    ∃ n, g = mul (powI n) h := by decide +kernel
+theorem distinct : ∀ (n m : Fin 4) h, mul (powI n) h = mul (powI m) h → n = m := by
+  decide +kernel
+
+def stepBit (t : Bool) (n : Fin 4) (h a b c : Q) : Bool :=
+    localBits t h (half a b) ^^ localBits t h (star (half a c)) ^^
+    exponent t (powI n) (liftPath (move h (half a b)))
+def contribution (t : Bool) (n : Fin 4) (h a : Q) : Int :=
+  let b := mul (powI n) (mul h a)
+  let c := mul h a
+  if mul (powI n) (mul h b) = mul h c then sign (stepBit t n h a b c) else 0
+theorem reduction (t : Bool) (n : Fin 4) (h a : Q) :
+    contribution t n h a = cutEntry t a (mul (powI n) h) h := by
+  have y : ∀ n h, Y (mul (powI n) h) = Y h := by decide +kernel
+  simp only [contribution,cutEntry,stepBit,← mul_assoc,y,true_and]
+  have e := on_half t a (mul (mul (powI n) h) a) h n
+  rw [← e]
+  rw [Bool.xor_assoc, Bool.xor_comm (localBits t h (star _)), ← Bool.xor_assoc]
+def response (t : Bool) (n : Fin 4) : Int :=
+  sumQ (fun a => sumQ (fun h => contribution t n h a))
+theorem trace_table : ∀ t n, response t n =
+    if n.val % 2 = 0 then 64 else if t then -32 else 32 := by
+  simp only [response,reduction,closes]
+  decide +kernel
+
+-- Signed action on each component of an arbitrary restricted word.
+theorem eps_ready (g : Q) (u : Forest) : Ready (eps g u) := by
+  intro z h
+  obtain ⟨v,_,rfl⟩ := List.mem_map.mp h
+  cases e : v.tags <;> simp [merge]
+theorem multiplication (g h : Q) (u : Forest) :
+    eps g (eps h u) = eps (mul g h) u := by
+  have e (s : List Q) : merge g (merge h s) = merge (mul g h) s := by
+    cases s with
+    | nil => rfl
+    | cons k w => simp [merge,mul_assoc]
+  simp only [eps,List.map_map,Function.comp_def,e]
+theorem twist_law (t : Bool) (g h : Q) (u : Forest) :
+    (exponent t h u ^^ exponent t g (eps h u)) =
+    (phase t (total u) g h ^^ exponent t (mul g h) u) := by
+  induction u with
+  | nil => simp [eps,exponent,total,flatten,par,phase]
+  | cons z u ih =>
+    have ht : (merge h z.tags).headD 0 = mul h (z.tags.headD 0) := by
+      cases e : z.tags <;> simp [merge,(one_mul h).2]
+    have c : total (z::u) = (z.e ^^ total u) := by
+      change ((z.e && true) ^^ total u) = _
+      simp
+    have o : phase t (z.e ^^ total u) g h = (phase t z.e g h ^^ phase t (total u) g h) := by
+      unfold phase
+      exact (by decide +kernel : ∀ a b c d f : Bool,
+       (a && (b ^^ c) && d && f) = ((a && b && d && f) ^^ (a && c && d && f))) _ _ _ _ _
+    have r := regular_action t z.e g h (z.tags.headD 0)
+    have s : eps h (z::u) = {z with tags := merge h z.tags} :: eps h u := rfl
+    rw [c,o,s]
+    simp only [exponent,ht]
+    exact (by decide +kernel : ∀ a b c d e f i j : Bool,
+      (a ^^ c) = (e ^^ i) → (b ^^ d) = (f ^^ j) →
+      ((a ^^ b) ^^ (c ^^ d)) = ((e ^^ f) ^^ (i ^^ j))) _ _ _ _ _ _ _ _ r ih
+
+-- A coefficient of a map from an induced summand g into a target row
+-- indexed by g.w, written in the moving basis. The seed column is fixed.
+abbrev Column := Q → Forest → Int
+def Equivariant (t : Bool) (k : Column) :=
+  ∀ g h u, Ready u →
+  sign (phase t (total u) g h) * k (mul g h) u =
+  sign (exponent t g (eps h u)) * k h u
+def extend (t : Bool) (f : Forest → Int) : Column :=
+  fun g u => sign (exponent t g u) * f u
+theorem equivariant_extension (t : Bool) (f : Forest → Int) :
+    Equivariant t (extend t f) := by
+  intro g h u _
+  have s : ∀ a b c d : Bool, (a ^^ b) = (c ^^ d) →
+      sign c * sign d = sign b * sign a := by decide +kernel
+  unfold extend
+  rw [← Int.mul_assoc,← Int.mul_assoc,s _ _ _ _ (twist_law t g h u)]
+theorem restrict_extend (t : Bool) (f : Forest → Int) (u : Forest) (hu : Ready u) :
+    extend t f 0 u = f u := by
+  rw [extend,(triangle_restrict u hu t).2]; simp [sign]
+theorem extend_restrict (t : Bool) (k : Column) (hk : Equivariant t k)
+    (g : Q) (u : Forest) (hu : Ready u) : extend t (k 0) g u = k g u := by
+  have r := hk g 0 u hu
+  rw [(one_mul g).2,(triangle_restrict u hu t).1] at r
+  have e : phase t (total u) g 0 = false := by simp [phase,show X 0 = false from rfl]
+  rw [e,show sign false = 1 from rfl,Int.one_mul] at r
+  exact r.symm
+
+
+-- A fixed-theory obstruction to the matrix itself, including whole-circle cuts.
+def Balanced (u : Forest) := ∀ f, par f (flatten u) = false
+theorem balance {u v b} (r : Run u v b) : Balanced u ↔ Balanced v := by
+  induction r with
+  | gate p => exact ⟨fun h f => ((flattening p).1 f).symm.trans (h f), fun h f => ((flattening p).1 f).trans (h f)⟩
+  | vacuum g w =>
+    unfold Balanced
+    simp only [eps_flat]
+    constructor
+    · intro h f; rw [slide]; exact h _
+    · intro h f
+      have m := h (fun a => f (mul (inv g) a))
+      rw [slide] at m
+      have e : ∀ g a, mul (inv g) (mul g a) = a := by decide +kernel
+      simp only [e] at m
+      exact m
+  | adj _ ih => exact ih.symm
+  | seq _ _ ih ik => exact ih.trans ik
+
+def pair (g h : Q) := move g (half 0 2) ++ move h (star (half 0 2))
+theorem fixed_missing (b : Bool) :
+    ¬ Run (liftPath (pair 0 0)) (liftPath (pair 1 0)) b := by
+  intro r
+  have e : Balanced (liftPath (pair 0 0)) := by
+    intro f
+    rw [lift_flat,pair,neutral,neutral,cat,rev _ f,Bool.xor_self]
+  have h := (balance r).mp e (fun a => a == 0)
+  rw [lift_flat] at h
+  exact (by decide +kernel : par (fun a => a == 0) (pair 1 0) ≠ false) h
+
+-- The unnormalized independent projection has exactly one term here.
+def atPair (t : Bool) :=
+  sumQ fun g => sumQ fun h =>
+    if Y g = Y h ∧ pair g h = pair 1 0 then
+      sign (localBits t g (half 0 2) ^^ localBits t h (star (half 0 2))) else 0
+theorem fixed_present : ∀ t, atPair t = 1 := by decide +kernel
+
+end Tower
+
+namespace Mono
+open Cups Tower
+open ObeliskV6.Bridges.QuaternionClass (Q mul one_mul)
+open ObeliskV6.Bridges.CosetTransport (powI)
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 8000
+
+-- Tag matrix of F(XY) → FX FY. Work entrywise on the seed payloads.
+-- The tag of F 1 is retained explicitly even though its payload is empty.
+abbrev Fork := Q → Q → Q → Int
+def delta : Fork := fun a i j => if i = a ∧ j = a then 1 else 0
+def mateAtUnit (k : Fork) := ∀ i j, k 0 i j = delta 0 i j
+def intertwines (t e f : Bool) (k : Fork) :=
+  ∀ g a i j,
+    sign (phase t (e ^^ f) g a) * k (mul g a) (mul g i) (mul g j) =
+    sign (phase t e g i ^^ phase t f g j) * k a i j
+
+theorem tensor_phase : ∀ t e f g a, phase t (e ^^ f) g a =
+    (phase t e g a ^^ phase t f g a) := by decide +kernel
+theorem delta_equivariant (t e f : Bool) : intertwines t e f delta := by
+  have cancel : ∀ g a i, mul g i = mul g a ↔ i = a := by decide +kernel
+  intro g a i j
+  simp only [delta,cancel]
+  split
+  · next h => rw [h.1,h.2,tensor_phase]
+  · simp
+theorem forced (t e f : Bool) (k : Fork) :
+    (mateAtUnit k ∧ intertwines t e f k) ↔ k = delta := by
+  constructor
+  · rintro ⟨m,w⟩
+    funext a i j
+    have quot : ∀ a i, mul a (mul (inv a) i) = i := by decide +kernel
+    have u := w a 0 (mul (inv a) i) (mul (inv a) j)
+    have v := delta_equivariant t e f a 0 (mul (inv a) i) (mul (inv a) j)
+    rw [m] at u
+    have h := u.trans v.symm
+    rw [(one_mul a).2,quot,quot,show phase t (e ^^ f) a 0 = false by simp [phase,show X 0 = false from rfl]] at h
+    simpa [sign] using h
+  · rintro rfl
+    exact ⟨fun _ _ => rfl,delta_equivariant t e f⟩
+
+def foldUnit (_ : Q) : Int := 1
+theorem unit_forced (k : Q → Int) :
+    (k 0 = 1 ∧ ∀ g a, k (mul g a) = k a) ↔ k = foldUnit := by
+  constructor
+  · rintro ⟨u,a⟩
+    funext g
+    have h := (a g 0).trans u
+    rw [(one_mul g).2] at h; exact h
+  · rintro rfl; exact ⟨rfl,fun _ _ => rfl⟩
+
+-- The transpose combines only equal tags. These are basis equations
+-- for associativity, both unit laws, specialness and the Frobenius law.
+def combine (i j : Q) : Option Q := if i = j then some i else none
+theorem frobenius :
+    (∀ i j a, delta a i j ≠ 0 ↔ combine i j = some a) ∧
+    (∀ i, combine i i = some i) ∧
+    (∀ i j k, (combine i j).bind (fun a => combine a k) =
+        (combine j k).bind (combine i)) ∧
+    (∀ i j, (combine i j).map (fun a => (a,a)) =
+        (combine i j).map (fun a => (i,a)) ∧
+      (combine i j).map (fun a => (a,a)) =
+        (combine i j).map (fun a => (a,j))) ∧
+    (∀ a i, sumQ (fun j => delta a i j * foldUnit j) = (if i = a then 1 else 0) ∧
+      sumQ (fun j => foldUnit j * delta a j i) = (if i = a then 1 else 0)) := by
+  decide +kernel
+theorem unequal_zero : ∀ a i j, i ≠ j → delta a i j = 0 := by decide +kernel
+
+theorem distribute (g : Q) (u v : Forest) :
+    push g (u ++ v) = push g u ++ push g v := List.map_append
+theorem diagonal (g : Q) (u v : Forest) :
+    eps g (u ++ v) = eps g u ++ eps g v := List.map_append
+theorem signs (t : Bool) (g : Q) (u v : Forest) :
+    exponent t g (u ++ v) = (exponent t g u ^^ exponent t g v) := by
+  induction u with
+  | nil => simp [exponent]
+  | cons a u ih => simp only [List.cons_append,exponent,ih,Bool.xor_assoc]
+theorem paired (g : Q) (u : Forest) :
+    mate (push g u) = push g (mate u) := by
+  simp only [mate,push,List.map_reverse,List.map_map]
+  rfl
+
+-- Projection formula (both orders) and its inverse. The inverse of a
+-- signed permutation uses the sign at the preimage, even on odd offsets.
+def back (g : Q) (v : Forest) := eps (inv g) v
+theorem leftInverse (g : Q) (v : Forest) (hv : Ready v) :
+    back g (eps g v) = v := by
+  rw [back,multiplication,(by decide +kernel : ∀ g, mul (inv g) g = 0) g]
+  exact (triangle_restrict _ hv false).1
+theorem rightInverse (g : Q) (v : Forest) (hv : Ready v) :
+    eps g (back g v) = v := by
+  rw [back,multiplication,(by decide +kernel : ∀ g, mul g (inv g) = 0) g]
+  exact (triangle_restrict _ hv false).1
+theorem inverse_phase (t : Bool) (g : Q) (v : Forest) (hv : Ready v) :
+    exponent t g (back g v) =
+      (phase t (total v) g (inv g) ^^ exponent t (inv g) v) := by
+  have e := twist_law t g (inv g) v
+  rw [(by decide +kernel : ∀ g, mul g (inv g) = 0) g,(triangle_restrict _ hv t).2] at e
+  unfold back
+  rw [Bool.xor_false] at e
+  rw [← e]
+  exact (by decide +kernel : ∀ a b : Bool, b = ((a ^^ b) ^^ a)) _ _
+
+-- Includes more arrows than a typed diagram can use. The two sides of
+-- the right adjunction are transposes in the matched orthonormal bases.
+inductive Map : Forest → Forest → Bool → Prop where
+  | old {u v b} : Generated u v b → Map u v b
+  | fork (g i j : Q) (u v) : delta g i j ≠ 0 →
+      Map (push g (u++v)) (push i u ++ push j v) false
+  | join (g i j : Q) (u v) : delta g i j ≠ 0 →
+      Map (push i u ++ push j v) (push g (u++v)) false
+  | nullary (g : Q) : Map (push g []) [] false
+  | restrictTensor (u v) : Map (u++v) (u++v) false
+  | duality (g u) : Map (mate (push g u)) (push g (mate u)) false
+  | left (g u v) : Map (push g (u++v)) (push g u ++ eps g v) (exponent true g v)
+  | right (g u v) : Map (push g (u++v)) (eps g u ++ push g v) (exponent true g u)
+  | induce (g) {u v b} : Map u v b → Map (push g u) (push g v) b
+  | tensor {u v a d b c} : Map u v b → Map a d c → Map (u++a) (v++d) (b ^^ c)
+  | turn {u v b} : Map u v b → Map (mate v) (mate u) b
+  | adj {u v b} : Map u v b → Map v u b
+  | seq {u v w b c} : Map u v b → Map v w c → Map u w (b ^^ c)
+
+theorem fork_indices (g i j : Q) (a : delta g i j ≠ 0) : i = g ∧ j = g := by
+  apply Classical.byContradiction; intro h
+  simp [delta,h] at a
+theorem eliminate {u v b} (m : Map u v b) : Generated u v b := by
+  induction m with
+  | old h => exact h
+  | fork g i j u v a =>
+    obtain ⟨rfl,rfl⟩ := fork_indices g i j a
+    rw [distribute]; exact .wire _
+  | join g i j u v a =>
+    obtain ⟨rfl,rfl⟩ := fork_indices g i j a
+    rw [distribute]; exact .wire _
+  | nullary g => exact .wire []
+  | restrictTensor u v => exact .wire _
+  | duality g u => rw [paired]; exact .wire _
+  | left g u v =>
+    rw [distribute]
+    simpa using Generated.tensor (.wire (push g u)) (.counit g v)
+  | right g u v =>
+    rw [distribute]
+    simpa using Generated.tensor (.counit g u) (.wire (push g v))
+  | induce g _ e => exact .induce g e
+  | tensor _ _ a b => exact .tensor a b
+  | turn _ e => exact .turn e
+  | adj _ e => exact .adj e
+  | seq _ _ a b => exact .seq a b
+
+theorem projection_inverse (g : Q) (u v : Forest) (h : Ready v) :
+    Map (push g u ++ v) (push g (u ++ back g v)) (exponent true g (back g v)) := by
+  have m := Map.adj (Map.left g u (back g v))
+  rw [rightInverse g v h] at m; exact m
+theorem fusion (g h : Q) (u v : Forest) :
+    Map (push g (u ++ push h v)) (push g u ++ push (mul g h) v)
+      (phase true (total v) g h) := by
+  have k := Map.left g u (push h v)
+  have e : eps g (push h v) = push (mul g h) v := by
+    simp only [eps,push,List.map_map,Function.comp_def,merge]
+  rw [e,offset_phase] at k
+  exact k
+
+-- The two projection formulas through FUX give the central comparison
+-- F1 X → X F1. The tag is external to the forest of payload leaves.
+theorem central (g : Q) (v : Forest) (h : Ready v) :
+    Map (push g [] ++ v) (v ++ push g []) false := by
+  have a := projection_inverse g [] v h
+  have b := Map.right g (back g v) []
+  rw [rightInverse g v h,List.append_nil] at b
+  simp only [List.nil_append] at a
+  have c := Map.seq a b
+  rw [Bool.xor_self] at c
+  exact c
+
+-- Give even an arbitrary permutation of naked unit tags after projection.
+-- Undoing projection at a *different* tag transports the payload back.
+def change (g h : Q) (v : Forest) := back h (eps g v)
+def fee (t : Bool) (g h : Q) (v : Forest) :=
+  exponent t g v ^^ exponent t h (change g h v)
+theorem coherent_change (g h : Q) (v : Forest) :
+    Map (push g v) (push h (change g h v)) (fee true g h v) := by
+  have a := Map.left g [] v
+  have b := projection_inverse h [] (eps g v) (eps_ready g v)
+  simp only [push,List.map_nil,List.nil_append] at a b
+  exact Map.seq a b
+theorem cancellation (t : Bool) (g h : Q) (v : Forest) :
+    eps h (change g h v) = eps g v ∧
+    (fee t g h v ^^ exponent t h (change g h v)) = exponent t g v := by
+  exact ⟨rightInverse h _ (eps_ready g v),by simp [fee]⟩
+theorem helper_identity (t : Bool) (h : Q) (v : Forest) (a : Ready v) :
+    eps h (change 0 h v) = v ∧
+    (fee t 0 h v ^^ exponent t h (change 0 h v)) = false := by
+  have z := cancellation t 0 h v
+  rw [(triangle_restrict v a t).1,(triangle_restrict v a t).2] at z
+  exact z
+theorem changing_is_not_exchange (i : Fin 4) (h : i ≠ 0) :
+    change 0 (powI i) payload ≠ payload := by
+  intro bad
+  have e := coherent_change 0 (powI i) payload
+  rw [bad] at e
+  exact retag_missing i h _ (eliminate e)
+theorem bare_forbidden (i : Fin 4) (hi : i ≠ 0) (b : Bool) :
+    ¬ Map (eta payload) (push (powI i) payload) b :=
+  fun e => retag_missing i hi b (eliminate e)
+
+-- The normalized whole-circle projection is allowed on the current
+-- closed word. It is never applied independently to a chosen subword.
+inductive HistoryM : Forest → Forest → Bool → Prop where
+  | gate {u v b} : Map u v b → HistoryM u v b
+  | vacuum (g u) : HistoryM u (eps g u) (exponent true g u)
+  | seq {u v w b c} : HistoryM u v b → HistoryM v w c → HistoryM u w (b ^^ c)
+  | adj {u v b} : HistoryM u v b → HistoryM v u b
+theorem strip {u v b} (h : HistoryM u v b) : Run u v b := by
+  induction h with
+  | gate m => exact .gate (eliminate m)
+  | vacuum g v => exact .vacuum g v
+  | seq _ _ a b => exact .seq a b
+  | adj _ h => exact .adj h
+theorem same_support {u v b} : HistoryM u v b ↔ Run u v b := by
+  refine ⟨strip,?_⟩
+  intro h
+  induction h with
+  | gate m => exact .gate (.old m)
+  | vacuum g v => exact .vacuum g v
+  | seq _ _ a b => exact .seq a b
+  | adj _ a => exact .adj a
+theorem missing (t b : Bool) :
+    atPair t = 1 ∧ ¬ HistoryM (liftPath (Tower.pair 0 0)) (liftPath (Tower.pair 1 0)) b :=
+  ⟨fixed_present t,fun e => fixed_missing _ (strip e)⟩
+theorem endpoints {u v b} (h : HistoryM u v b) (z : Closed (flatten u)) :
+    b = (correction u ^^ correction v) := (Tower.endpoints (strip h)).2 z
+
+structure Program where
+  u : Forest
+  ok : Closed (flatten u)
+  paths : List {q : Bool × Int // HistoryM u u q.1}
+def observe (t : Bool) (p : Program) :=
+  (p.paths.map (fun q => sign (t && q.val.1) * q.val.2)).sum
+theorem collision : observe false = observe true := by
+  funext p
+  unfold observe
+  apply congrArg List.sum
+  apply congrArg (fun f => p.paths.map f)
+  funext q
+  rw [every_return p.ok (strip q.property)]
+  rfl
+theorem impossible : ¬ Recover observe := by
+  intro h
+  have z := (Obelisk.recovery_iff_constant_on_fibres _ id).mp h false true collision
+  contradiction
+theorem no_detector : ¬ ∃ p, ∀ t, observe t p = splitTrace t := by
+  rintro ⟨p,h⟩
+  have z := congrFun collision p
+  rw [h,h,answer,answer] at z
+  contradiction
+
+
+end Mono
+
+namespace Separate
+open Cups Tower
+open ObeliskV6.Bridges.QuaternionClass (Q mul)
+open ObeliskV6.Bridges.CosetTransport (powI)
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 8000
+
+-- Within one site block the two basis sets I,J include all multiplicities.
+-- Outputs come first. These are the two matrix-unit commutation equations.
+abbrev Kernel (I J : Type) := I → J → I → J → Int
+variable {I J : Type}
+def helper [DecidableEq I] (k : Kernel I J) :=
+  ∀ a b i j x y, (if i = a then k b j x y else 0) =
+    (if x = b then k i j a y else 0)
+def detector [DecidableEq J] (k : Kernel I J) :=
+  ∀ a b i j x y, (if j = a then k i b x y else 0) =
+    (if y = b then k i j x a else 0)
+def plain [DecidableEq I] [DecidableEq J] (k : Kernel I J) :=
+  helper k ∧ detector k
+
+theorem factor_helper [DecidableEq I] (k : Kernel I J) (a : helper k)
+    (c i : I) (j : J) (x : I) (y : J) :
+    k i j x y = if i = x then k c j c y else 0 := by
+  by_cases h : i = x
+  · subst x; simpa using (a i c i j c y).symm
+  · simpa [h,Ne.symm h] using (a i i i j x y)
+theorem factor_detector [DecidableEq J] (k : Kernel I J) (a : detector k)
+    (c : J) (i : I) (j : J) (x : I) (y : J) :
+    k i j x y = if j = y then k i c x c else 0 := by
+  by_cases h : j = y
+  · subst y; simpa using (a j c i j x c).symm
+  · simpa [h,Ne.symm h] using (a j j i j x y)
+def scalar [DecidableEq I] [DecidableEq J] (s : Int) : Kernel I J :=
+  fun i j x y => if i = x ∧ j = y then s else 0
+theorem plain_iff [DecidableEq I] [DecidableEq J] (k : Kernel I J) (c : I) (d : J) :
+    plain k ↔ k = scalar (k c d c d) := by
+  constructor
+  · intro h
+    funext i j x y
+    rw [factor_helper k h.1 c i j x y,factor_detector k h.2 d c j c y]
+    by_cases m : i = x <;> simp [scalar,m]
+  · intro h
+    generalize k c d c d = s at h
+    rw [h]
+    constructor
+    · intro a b i j x y
+      by_cases e : i = a <;> by_cases f : x = b <;> simp [scalar,e,f] <;> grind
+    · intro a b i j x y
+      by_cases e : j = a <;> by_cases f : y = b <;> simp [scalar,e,f] <;> grind
+theorem plain_support [DecidableEq I] [DecidableEq J] {k : Kernel I J}
+    (h : plain k) {i j x y} (nz : k i j x y ≠ 0) : i = x ∧ j = y := by
+  have e := congrFun (congrFun (congrFun (congrFun
+    ((plain_iff k i j).mp h) i) j) x) y
+  apply Classical.byContradiction; intro n
+  exact nz (by rw [e]; simp [scalar,n])
+
+-- One naturality square with the inclusion of the invariant vector of
+-- the tensor unit into F 1. The entries of this inclusion are all one.
+def square (k : Kernel Q J) (u : J → J → Int) :=
+  ∀ i j y, sumQ (fun x => k i j x y) = u j y
+def frame (k : Kernel Q J) :=
+  ∀ (s : Q → Bool) i j x y, sign (s i ^^ s x) * k i j x y = k i j x y
+def unitTrivial [DecidableEq J] (k : Kernel Q J) :=
+  square k (fun j y => if j = y then 1 else 0)
+theorem uniform_return (k : Kernel Q J) (u : J → J → Int) (a : square k u) (j y : J) :
+    sumQ (fun i => sumQ (fun x => k i j x y)) = 8 * u j y := by
+  have e : (fun i => sumQ (fun x => k i j x y)) = (fun _ : Q => u j y) := funext fun i => a i j y
+  rw [e]
+  simp [sumQ,show List.finRange 8 = [0,1,2,3,4,5,6,7] from rfl] <;> omega
+
+theorem off {k : Kernel Q J} (p : frame k) {i x : Q} (a : i ≠ x) (j y : J) :
+    k i j x y = 0 := by
+  have e := p (fun v => v == i) i j x y
+  simp [sign,Ne.symm a] at e
+  omega
+theorem select_row (i : Q) (a : Int) :
+    sumQ (fun x => if i = x then a else 0) = a := by
+  have e : ∀ i : Q, i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 ∨ i=7 := by
+    decide +kernel
+  rcases e i with h|h|h|h|h|h|h|h <;> subst i <;>
+    simp (config := {decide := true}) [sumQ,show List.finRange 8 = [0,1,2,3,4,5,6,7] from rfl]
+theorem fixed_factor {k : Kernel Q J} (p : frame k) {u} (a : square k u) (i j x y) :
+    k i j x y = if i = x then u j y else 0 := by
+  have b : (fun z => k i j z y) = (fun z => if i = z then k i j i y else 0) := by
+    funext z
+    by_cases n : i = z
+    · subst z; simp
+    · simp [off p n,n]
+  have q := a i j y
+  rw [b,select_row] at q
+  rw [← q]
+  exact congrFun b x
+theorem fixed_unit [DecidableEq J] {k : Kernel Q J} (p : frame k) (a : unitTrivial k) :
+    k = scalar 1 := by
+  funext i j x y
+  rw [fixed_factor p a]
+  by_cases h : i = x <;> simp [scalar,h]
+theorem fixed_support [DecidableEq J] {k : Kernel Q J} (p : frame k) (a : unitTrivial k)
+    {i j x y} (nz : k i j x y ≠ 0) : i = x ∧ j = y := by
+  apply Classical.byContradiction
+  intro m
+  exact nz (by rw [fixed_unit p a]; simp [scalar,m])
+
+-- Naturality along orbit maps from the free helper. For each column x
+-- choose the equivariant map |g> ↦ g·x. Its identity column is x.
+def byOrbits [DecidableEq I] (k : Kernel I J) (q : Kernel Q J) :=
+  ∀ x, ∃ f : I → Q → Int, (∀ i, f i 0 = if i = x then 1 else 0) ∧
+    ∀ i j y, k i j x y = sumQ (fun z => f i z * q z j 0 y)
+theorem all_helpers [DecidableEq I] {k : Kernel I J} {q : Kernel Q J}
+    (o : byOrbits k q) (p : frame q) {u} (a : square q u) (i j x y) :
+    k i j x y = if i = x then u j y else 0 := by
+  obtain ⟨f,h,v⟩ := o x
+  rw [v]
+  have m : (fun z => f i z * q z j 0 y) =
+      (fun z : Q => if 0 = z then f i 0 * u j y else 0) := by
+    funext z
+    rw [fixed_factor p a]
+    by_cases t : z = 0
+    · subst z; simp
+    · simp [t,Ne.symm t]
+  rw [m,select_row,h]
+  by_cases t : i = x <;> simp [t]
+theorem orbit_support [DecidableEq I] [DecidableEq J] {k : Kernel I J} {q : Kernel Q J}
+    (o : byOrbits k q) (p : frame q) (a : unitTrivial q)
+    {i j x y} (nz : k i j x y ≠ 0) : i = x ∧ j = y := by
+  rw [all_helpers o p a] at nz
+  by_cases m : i = x <;> simp_all
+
+-- The previous helper-controlled operation fails even this one square
+-- on the detector's regular four-dimensional orbit.
+abbrev L := Fin 4
+def oldPolicy : Q → L := fun g => if g = 1 then 1 else if g = 4 then 2 else if g = 5 then 3 else 0
+def oldGate : Kernel Q L := fun i j x y =>
+  if i = x ∧ j = oldPolicy i + y then 1 else 0
+theorem old_fails : ¬ ∃ u, square oldGate u := by
+  rintro ⟨u,h⟩
+  have b := (h 0 0 0).trans (h 1 0 0).symm
+  exact (by decide +kernel : sumQ (fun x => oldGate 0 0 x 0) ≠
+     sumQ (fun x => oldGate 1 0 x 0)) b
+
+-- Expanded terms, including arbitrary finite contexts under F.
+inductive Local : Forest → Forest → Bool → Prop where
+  | old {u v b} : Mono.Map u v b → Local u v b
+  | free {I J : Type} [DecidableEq I] [DecidableEq J] (lab : I → J → Forest)
+      {k : Kernel I J} {i j x y} : plain k → k i j x y ≠ 0 →
+        Local (lab x y) (lab i j) false
+  | fixed {J : Type} [DecidableEq J] (lab : Q → J → Forest)
+      {k : Kernel Q J} {i j x y} : frame k → unitTrivial k → k i j x y ≠ 0 →
+        Local (lab x y) (lab i j) false
+  | orbit {I J : Type} [DecidableEq I] [DecidableEq J] (lab : I → J → Forest)
+      {k : Kernel I J} {q : Kernel Q J} {i j x y} : byOrbits k q → frame q →
+        unitTrivial q → k i j x y ≠ 0 → Local (lab x y) (lab i j) false
+  | induce (g) {u v b} : Local u v b → Local (push g u) (push g v) b
+  | tensor {u v a d b c} : Local u v b → Local a d c → Local (u++a) (v++d) (b ^^ c)
+  | turn {u v b} : Local u v b → Local (mate v) (mate u) b
+  | adj {u v b} : Local u v b → Local v u b
+  | seq {u v w b c} : Local u v b → Local v w c → Local u w (b ^^ c)
+theorem erase {u v b} (h : Local u v b) : Mono.Map u v b := by
+  induction h with
+  | old p => exact p
+  | free lab a nz =>
+    obtain ⟨rfl,rfl⟩ := plain_support a nz
+    exact .old (.wire _)
+  | fixed lab p a nz =>
+    obtain ⟨rfl,rfl⟩ := fixed_support p a nz
+    exact .old (.wire _)
+  | orbit lab o p a nz =>
+    obtain ⟨rfl,rfl⟩ := orbit_support o p a nz
+    exact .old (.wire _)
+  | induce g _ a => exact .induce g a
+  | tensor _ _ a b => exact .tensor a b
+  | turn _ a => exact .turn a
+  | adj _ a => exact .adj a
+  | seq _ _ a b => exact .seq a b
+
+inductive Route : Forest → Forest → Bool → Prop where
+  | gate {u v b} : Local u v b → Route u v b
+  | vacuum (g u) : Route u (eps g u) (exponent true g u)
+  | seq {u v w b c} : Route u v b → Route v w c → Route u w (b ^^ c)
+  | adj {u v b} : Route u v b → Route v u b
+theorem strip {u v b} (r : Route u v b) : Mono.HistoryM u v b := by
+  induction r with
+  | gate p => exact .gate (erase p)
+  | vacuum g u => exact .vacuum g u
+  | adj _ a => exact .adj a
+  | seq _ _ a b => exact .seq a b
+structure Experiment where
+  start : Forest
+  closed : Closed (flatten start)
+  terms : List {q : Bool × Int // Route start start q.1}
+def read (t : Bool) (e : Experiment) :=
+  (e.terms.map fun q => sign (t && q.val.1) * q.val.2).sum
+theorem collision : read false = read true := by
+  funext e
+  unfold read
+  apply congrArg List.sum
+  apply congrArg (fun f => e.terms.map f)
+  funext q
+  rw [every_return e.closed (Mono.strip (strip q.property))]
+  rfl
+theorem impossible : ¬ Recover read := by
+  intro a
+  have z := (Obelisk.recovery_iff_constant_on_fibres _ id).mp a false true collision
+  contradiction
+
+-- On a regular C4 x C4 orbit separate right translations already force
+-- a convolution. Its coefficient at the input (0,0) determines all entries.
+abbrev Coeff := L → L → Int
+def invariant (k : Kernel L L) :=
+  (∀ a i j x y, k (i+a) j (x+a) y = k i j x y) ∧
+  (∀ b i j x y, k i (j+b) x (y+b) = k i j x y)
+def regular (c : Coeff) : Kernel L L := fun i j x y => c (i-x) (j-y)
+theorem determined (k : Kernel L L) :
+    invariant k ↔ k = regular (fun i j => k i j 0 0) := by
+  have r : ∀ i x : L, (i-x)+x = i ∧ 0+x=x := by decide +kernel
+  have s : ∀ i x a : L, (i+a)-(x+a) = i-x := by decide +kernel
+  constructor
+  · intro h
+    funext i j x y
+    have a := h.1 x (i-x) j 0 y
+    have b := h.2 y (i-x) (j-y) 0 0
+    rw [(r i x).1,(r i x).2] at a
+    rw [(r j y).1,(r j y).2] at b
+    exact a.trans b
+  · intro h
+    generalize (fun i j => k i j 0 0) = c at h
+    rw [h]
+    constructor <;> intros <;> simp only [regular,s]
+
+-- Integral numerators, denominators outside. Arbitrary modules represented
+-- by addition and integer scaling. h,d act on the two tensor factors.
+structure ModuleOps (V : Type) where
+  plus : V → V → V
+  times : Int → V → V
+variable {V W : Type}
+def four (m : ModuleOps V) (f : L → V) :=
+  m.plus (m.plus (f 0) (f 1)) (m.plus (f 2) (f 3))
+def actSum (m : ModuleOps V) (k : Coeff) (h d : L → V → V) (v : V) :=
+  four m fun a => four m fun b => m.times (k a b) (h a (d b v))
+structure Linear (m : ModuleOps V) (n : ModuleOps W) (f : V → W) : Prop where
+  plus : ∀ x y, f (m.plus x y) = n.plus (f x) (f y)
+  times : ∀ z x, f (m.times z x) = n.times z (f x)
+variable {m : ModuleOps V} {n : ModuleOps W} {f : V → W}
+theorem map_four (hf : Linear m n f) (g : L → V) :
+    f (four m g) = four n (fun i => f (g i)) := by simp only [four,hf.plus]
+-- Includes f_H tensor id and id tensor f_A, also maps between dimensions.
+theorem natural (k : Coeff) (hf : Linear m n f)
+    {h d : L → V → V} {h' d' : L → W → W}
+    (a : ∀ i v, f (h i v) = h' i (f v)) (b : ∀ i v, f (d i v) = d' i (f v)) (v : V) :
+    f (actSum m k h d v) = actSum n k h' d' (f v) := by
+  simp only [actSum,map_four hf,hf.times,a,b]
+
+def delta (a : L) : Int := if a = 0 then 1 else 0
+def w (b : L) : Int := if b = 2 then -1 else 1
+def p (a : L) : Int := delta a - (if a = 2 then 1 else 0)
+def unary : Coeff := fun a b => delta a * w b
+def binary : Coeff := fun a b => 4 * delta a * delta b + p a * (w b - 2 * delta b)
+def sum4 (g : L → Int) := g 0 + g 1 + g 2 + g 3
+def conv (k : Coeff) (a b : L) :=
+  sum4 fun i => sum4 fun j => k i j * k (a-i) (b-j)
+def uniform (k : Coeff) (b : L) := sum4 fun a => k a b
+def fixed (a : L) := sumQ fun x => if mul (powI a) x = x then 1 else 0
+def traced (k : Coeff) (b : L) := sum4 fun a => fixed a * k a b
+
+theorem symmetries : ∀ a b, unary (-a) b = unary a b ∧ unary a (-b) = unary a b ∧
+    binary (-a) b = binary a b ∧ binary a (-b) = binary a b := by decide +kernel
+theorem involutions : ∀ a b, conv unary a b = 4 * delta a * delta b ∧
+    conv binary a b = 16 * delta a * delta b := by decide +kernel
+theorem both_units : ∀ b, uniform binary b = 4 * delta b ∧
+    sum4 (binary b) = 4 * delta b := by decide +kernel
+theorem genuine : binary 2 1 = -1 ∧
+    binary 0 0 * binary 2 1 ≠ binary 0 1 * binary 2 0 := by decide +kernel
+theorem moves_helper : ¬ helper (regular binary) := by
+  intro h
+  have a := factor_helper (regular binary) h 0 2 1 0 0
+  exact (by decide +kernel : regular binary 2 1 0 0 ≠
+    if (2 : L) = 0 then regular binary 0 1 0 0 else 0) a
+theorem count_tags : ∀ a, fixed a = 8 * delta a := by decide +kernel
+theorem trace_reduction (k : Coeff) (b : L) : traced k b = 8 * k 0 b := by
+  simp only [traced,sum4,count_tags]
+  simp (config := {decide := true}) [delta]
+
+def score (c : L → Int) (t : Bool) := sum4 fun b => c b * response t b
+theorem gap (c : L → Int) :
+    score c false - score c true = 64 * (c 1 + c 3) := by
+  simp only [score,sum4,trace_table]
+  change (c 0 * 64 + c 1 * 32 + c 2 * 64 + c 3 * 32) -
+    (c 0 * 64 + c 1 * (-32) + c 2 * 64 + c 3 * (-32)) = _
+  omega
+theorem sharp (c : L → Int) :
+    Recover (fun t => (read t,score c t)) ↔ c 1 + c 3 ≠ 0 := by
+  change (∃ d : {y // ∃ t, (read t,score c t) = y} → Bool,
+    ∀ t, d ⟨(read t,score c t),t,rfl⟩ = id t) ↔ _
+  rw [Obelisk.recovery_iff_constant_on_fibres]
+  have z := gap c
+  constructor
+  · intro a e
+    have j := a false true (Prod.ext collision (by change score c false = score c true; omega))
+    contradiction
+  · intro h a b e
+    have j : score c a = score c b := congrArg Prod.snd e
+    cases a <;> cases b <;> first | rfl | omega
+
+def solo (t : Bool) := score (uniform unary) t / 16
+def prepared (t : Bool) := score (uniform binary) t / 32
+def coupled (t : Bool) := score (traced binary) t / 256
+theorem readings : ∀ t, solo t = (if t then -4 else 4) ∧ prepared t = 8 ∧
+    coupled t = (if t then 2 else 6) := by
+  simp only [solo,prepared,coupled,score,trace_table,trace_reduction]
+  decide +kernel
+theorem minimum : (¬ Recover read) ∧
+    (∀ t, decide (solo t < 0) = t) ∧ (∀ t, decide (coupled t < 4) = t) ∧
+    ¬ Recover (fun t => (read t,prepared t)) := by
+  refine ⟨impossible,?_,?_,?_⟩
+  · intro t; rw [(readings t).1]; cases t <;> decide +kernel
+  · intro t; rw [(readings t).2.2]; cases t <;> decide +kernel
+  · intro a
+    have e : (read false,prepared false) = (read true,prepared true) :=
+      Prod.ext collision ((readings false).2.1.trans (readings true).2.1.symm)
+    have z := (Obelisk.recovery_iff_constant_on_fibres _ id).mp a false true e
+    contradiction
+
+-- Universal determination from one regular column. F is the tensor
+-- product of the two orbit maps. The statement permits arbitrary codomains.
+def column (m : ModuleOps V) (k : Coeff) (basis : L → L → V) :=
+  four m fun a => four m fun b => m.times (k a b) (basis a b)
+theorem universal (k : Coeff) (basis : L → L → V) (hf : Linear m n f)
+    (reg : V → V) (gate : W → W) (h d : L → W → W) (v : W)
+    (orbit : ∀ a b, f (basis a b) = h a (d b v))
+    (col : reg (basis 0 0) = column m k basis)
+    (sq : f (reg (basis 0 0)) = gate v) :
+    gate v = actSum n k h d v := by
+  rw [← sq,col]
+  simp only [column,actSum,map_four hf,hf.times,orbit]
+
+-- Every trace insertion here is a linear combination of the actual
+-- four-wire returns. Trace the regular shift on a helper tag regardless
+-- of which detector exponent occurs. No tag controls that exponent.
+def traceEntry (k : Coeff) (a b : L) (x : Q) :=
+  if mul (powI a) x = x then k a b else 0
+theorem actual_trace (k : Coeff) (b : L) :
+    (sum4 fun a => sumQ (traceEntry k a b)) = traced k b := by
+  have h : ∀ a, sumQ (traceEntry k a b) = fixed a * k a b := by
+    intro a
+    have e : ∀ l : List Q, (l.map (traceEntry k a b)).sum =
+        (l.map (fun x => if mul (powI a) x = x then (1 : Int) else 0)).sum * k a b := by
+      intro l
+      induction l with
+      | nil => simp
+      | cons x l ih =>
+        simp only [List.map_cons,List.sum_cons,ih,Int.add_mul]
+        by_cases j : mul (powI a) x = x <;> simp [traceEntry,j]
+    exact e (List.finRange 8)
+  simp only [traced,h]
+theorem traced_iff (k : Coeff) :
+    Recover (fun t => (read t,score (traced k) t)) ↔ k 0 1 + k 0 3 ≠ 0 := by
+  rw [sharp,trace_reduction,trace_reduction]
+  omega
+theorem prepared_no (k : Coeff) (r : Int) (unit : ∀ b, uniform k b = r * delta b) :
+    ¬ Recover (fun t => (read t,score (uniform k) t)) := by
+  rw [sharp,unit,unit]
+  simp (config := {decide := true}) [delta]
+
+-- Equivariance under the nontrivial chart change. Orbit powers are
+-- conjugated to inverse powers. Reindex both finite sums.
+theorem inv_four (s : ModuleOps V)
+    (exchange : ∀ a b c d, s.plus (s.plus a b) (s.plus c d) =
+      s.plus (s.plus a d) (s.plus c b)) (g : L → V) :
+    four s (fun a => g (-a)) = four s g := by
+  exact exchange (g 0) (g 3) (g 2) (g 1)
+theorem chart_change (k : Coeff) (hk : ∀ a b, k (-a) (-b) = k a b)
+    (hf : Linear m n f) (exchange : ∀ a b c d, n.plus (n.plus a b) (n.plus c d) =
+      n.plus (n.plus a d) (n.plus c b)) {h d : L → V → V} {h' d' : L → W → W}
+    (a : ∀ i v, f (h i v) = h' (-i) (f v))
+    (b : ∀ i v, f (d i v) = d' (-i) (f v)) (v : V) :
+    f (actSum m k h d v) = actSum n k h' d' (f v) := by
+  simp only [actSum,map_four hf,hf.times,a,b]
+  let g := fun i j => n.times (k i j) (h' i (d' j (f v)))
+  have e : ∀ i, four n (fun j => n.times (k i j) (h' (-i) (d' (-j) (f v)))) =
+      four n (g (-i)) := by
+    intro i
+    rw [← inv_four n exchange (g (-i))]
+    simp only [g,hk]
+  simp only [e]
+  exact inv_four n exchange (fun i => four n (g i))
+theorem chart_hyp : (∀ a b, unary (-a) (-b) = unary a b) ∧
+    (∀ a b, binary (-a) (-b) = binary a b) := by decide +kernel
+
+-- A second cost, the number of simple products in the action algebra.
+-- Denominator r is arbitrary and nonzero. Unit laws in BOTH variables
+-- force a single product to be a scalar identity.
+def productForm (k : Coeff) := ∃ a b : L → Int, ∀ i j, k i j = a i * b j
+def twoProducts (k : Coeff) := ∃ a b c d : L → Int,
+  ∀ i j, k i j = a i * b j + c i * d j
+theorem one_rigid {k : Coeff} {r : Int} (hr : r ≠ 0)
+    (u : ∀ j, uniform k j = r * delta j) (v : ∀ i, sum4 (k i) = r * delta i)
+    (one : productForm k) : ∀ i j, k i j = r * delta i * delta j := by
+  obtain ⟨a,b,e⟩ := one
+  have du : ∀ j, sum4 a * b j = r * delta j := by
+    intro j
+    simpa only [uniform,sum4,e,Int.add_mul] using u j
+  have dv : ∀ i, a i * sum4 b = r * delta i := by
+    intro i
+    simpa only [sum4,e,Int.mul_add] using v i
+  have nz : sum4 a ≠ 0 := by
+    intro n
+    have z := du 0
+    rw [n,Int.zero_mul,show delta 0 = 1 by rfl,Int.mul_one] at z
+    exact hr z.symm
+  have nz' : sum4 b ≠ 0 := by
+    intro n
+    have z := dv 0
+    rw [n,Int.mul_zero,show delta 0 = 1 by rfl,Int.mul_one] at z
+    exact hr z.symm
+  intro i j
+  by_cases t : i = 0
+  · subst i
+    have g : a 0 = sum4 a := by
+      have z := dv 0
+      have s : sum4 a * sum4 b = r * delta 0 := by
+        unfold sum4
+        rw [Int.mul_add,Int.mul_add,Int.mul_add]
+        change sum4 a * b 0 + sum4 a * b 1 + sum4 a * b 2 + sum4 a * b 3 = _
+        rw [du,du,du,du]
+        simp (config := {decide := true}) [delta]
+      exact Int.eq_of_mul_eq_mul_right nz' (z.trans s.symm)
+    rw [e,g,du,show delta 0 = 1 by rfl,Int.mul_one]
+  · have z := dv i
+    simp [delta,t] at z
+    have a0 : a i = 0 := Int.eq_of_mul_eq_mul_right nz' (by rw [Int.zero_mul]; exact z)
+    simp [e,a0,delta,t]
+theorem rank_minimum : twoProducts binary ∧
+    ∀ k r, r ≠ 0 → (∀ j, uniform k j = r * delta j) →
+      (∀ i, sum4 (k i) = r * delta i) →
+      Recover (fun t => (read t,score (traced k) t)) → ¬ productForm k := by
+  constructor
+  · exact ⟨fun i => 4 * delta i,delta,p,fun j => w j - 2 * delta j,fun _ _ => rfl⟩
+  · intro k r hr u v h f
+    have a := one_rigid hr u v f
+    rw [traced_iff,a,a] at h
+    simp (config := {decide := true}) [delta] at h
+theorem attained : twoProducts binary ∧ ¬ productForm binary ∧
+    Recover (fun t => (read t,score (traced binary) t)) := by
+  have h : Recover (fun t => (read t,score (traced binary) t)) :=
+    (traced_iff binary).mpr (by decide +kernel)
+  exact ⟨rank_minimum.1,rank_minimum.2 binary 4 (by decide +kernel)
+    (fun i => (both_units i).1) (fun i => (both_units i).2) h,h⟩
+end Separate
+
+namespace TC
+open Obelisk.Readings.ClosureMemory
+open ObeliskV6.Bridges.QuaternionClass (Q mul)
+open Cups
+set_option maxRecDepth 10000
+set_option maxHeartbeats 18000000
+
+def odd (a : E) := a.val % 2 == 1
+theorem grading : ∀ t a b, odd (prod t a b) = (odd a ^^ odd b) ∧
+    shift (prod t a b) = (shift a ^^ shift b) := by decide +kernel
+
+-- Any homomorphism into a cancellative commutative phase group kills
+-- the common square of the rotation. No exponent bound is needed.
+theorem factors {P : Type} (plus : P → P → P)
+    (comm : ∀ a b, plus a b = plus b a)
+    (cancel : ∀ a b c, plus a c = plus b c → a = b)
+    (t : Bool) (f : E → P) (h : ∀ a b, f (prod t a b) = plus (f a) (f b)) :
+    (∀ a, plus (f a) (f a) = f 0) ∧
+    (∀ a b, odd a = odd b → shift a = shift b → f a = f b) := by
+  have e : f 1 = f 3 := by
+    apply cancel _ _ (f 4)
+    rw [← h,comm (f 3),← h]
+    exact congrArg f ((by decide +kernel : ∀ u, prod u 1 4 = prod u 4 3) t)
+  have d : f 2 = f 0 := by
+    have s : prod t 1 1 = 2 ∧ prod t 1 3 = 0 := by cases t <;> decide +kernel
+    rw [← s.1,← s.2,h,h,e]
+  have z : ∀ a, f (prod t a 2) = f a := by
+    intro a
+    rw [h,d,← h]
+    exact congrArg f ((by decide +kernel : ∀ u x, prod u x 0 = x) t a)
+  constructor
+  · intro a
+    rw [← h]
+    rcases (by decide +kernel : ∀ u x, prod u x x = 0 ∨ prod u x x = 2) t a with h0|h2
+    · rw [h0]
+    · rw [h2,d]
+  · intro a b r s
+    rcases (by decide +kernel : ∀ u x y, odd x = odd y → shift x = shift y →
+        x = y ∨ prod u x 2 = y) t a b r s with h0|h2
+    · rw [h0]
+    · rw [← h2,z]
+
+def character (t : Bool) (f : E → Bool) :=
+  ∀ a b, f (prod t a b) = (f a ^^ f b)
+def rep (x y : Bool) : E := if x then (if y then 5 else 1) else (if y then 4 else 0)
+theorem form (t : Bool) (f : E → Bool) (h : character t f) (a : E) :
+    f a = ((odd a && f 1) ^^ (shift a && f 4)) := by
+  have c := factors Bool.xor Bool.xor_comm (by decide +kernel) t f h
+  have eq : odd a = odd (rep (odd a) (shift a)) ∧
+      shift a = shift (rep (odd a) (shift a)) := by
+    exact (by decide +kernel : ∀ b, odd b = odd (rep (odd b) (shift b)) ∧
+      shift b = shift (rep (odd b) (shift b))) a
+  have r : f 5 = (f 1 ^^ f 4) := by
+    rw [← h]
+    exact congrArg f (by cases t <;> rfl)
+  have u : f 0 = false := (c.1 0).symm.trans (Bool.xor_self _)
+  rw [c.2 a (rep (odd a) (shift a)) eq.1 eq.2]
+  cases odd a <;> cases shift a <;> simp [rep,u,r]
+
+abbrev Gate := E → E → Bool
+def Bi (t : Bool) (j : Gate) :=
+  (∀ b, character t (fun a => j a b)) ∧ (∀ a, character t (j a))
+def Tensorator (t : Bool) (j : Gate) :=
+  (∀ a, j 0 a = false ∧ j a 0 = false) ∧
+  ∀ a b c, (j a b ^^ j (prod t a b) c) = (j b c ^^ j a (prod t b c))
+theorem coherent {t j} (b : Bi t j) : Tensorator t j := by
+  constructor
+  · intro a
+    constructor
+    · simpa [odd,shift] using form t _ (b.1 a) 0
+    · simpa [odd,shift] using form t _ (b.2 a) 0
+  · intro a x c
+    have z : j (prod t a x) c = (j a c ^^ j x c) := b.1 c a x
+    rw [z,b.2 a]
+    exact (by decide +kernel : ∀ i k l : Bool, (i ^^ (k ^^ l)) = (l ^^ (i ^^ k))) _ _ _
+
+-- Four independent entries on the two generators.
+structure Code where
+  p : Bool
+  q : Bool
+  r : Bool
+  s : Bool
+  deriving DecidableEq
+def phaseBit (k : Code) (x e y f : Bool) :=
+  (x && ((y && k.p) ^^ (f && k.q))) ^^ (e && ((y && k.r) ^^ (f && k.s)))
+def gate (k : Code) : Gate := fun a b => phaseBit k (odd a) (shift a) (odd b) (shift b)
+def extract (j : Gate) : Code := ⟨j 1 1,j 1 4,j 4 1,j 4 4⟩
+theorem classify {t : Bool} {j : Gate} (h : Bi t j) : j = gate (extract j) := by
+  funext a b
+  have e : j a b = ((odd a && j 1 b) ^^ (shift a && j 4 b)) := form t _ (h.1 b) a
+  rw [e,form t _ (h.2 1) b,form t _ (h.2 4) b]
+  rfl
+theorem distinct (k : Code) : extract (gate k) = k := by
+  exact (by decide +kernel : ∀ p q r s : Bool, extract (gate ⟨p,q,r,s⟩) = ⟨p,q,r,s⟩) k.p k.q k.r k.s
+theorem bi (t : Bool) (k : Code) : Bi t (gate k) := by
+  constructor
+  · intro c a b
+    simp only [gate,(grading t a b).1,(grading t a b).2,phaseBit]
+    exact (by decide +kernel : ∀ x y u v w l : Bool,
+      (((x ^^ y) && w) ^^ ((u ^^ v) && l)) =
+      (((x && w) ^^ (u && l)) ^^ ((y && w) ^^ (v && l)))) _ _ _ _ _ _
+  · intro c a b
+    simp only [gate,(grading t a b).1,(grading t a b).2,phaseBit]
+    have e : ∀ x y z : Bool, ((x ^^ y) && z) = ((x && z) ^^ (y && z)) := by decide +kernel
+    have f : ∀ x y z : Bool, (z && (x ^^ y)) = ((z && x) ^^ (z && y)) := by decide +kernel
+    simp only [e,f]
+    exact (by decide +kernel : ∀ a b c d e f g h : Bool,
+      (((a ^^ b) ^^ (c ^^ d)) ^^ ((e ^^ f) ^^ (g ^^ h))) =
+      (((a ^^ c) ^^ (e ^^ g)) ^^ ((b ^^ d) ^^ (f ^^ h)))) _ _ _ _ _ _ _ _
+theorem exactly {t : Bool} (j : Gate) : Bi t j ↔ ∃ k, j = gate k ∧ ∀ v, j = gate v → v = k := by
+  constructor
+  · intro h
+    refine ⟨extract j,classify h,?_⟩
+    intro k e
+    rw [e,distinct]
+  · rintro ⟨k,rfl,_⟩; exact bi t k
+
+-- The previous reflection has a concrete failure in the detector slot.
+def old (a b : E) := odd a && (b == 2)
+theorem old_fails (t : Bool) : ¬ Bi t old ∧ ¬ Tensorator t old := by
+  constructor
+  · intro h
+    have z := h.2 1 1 1
+    exact (by decide +kernel : ∀ t, old 1 (prod t 1 1) ≠ (old 1 1 ^^ old 1 1)) t z
+  · intro h
+    have z := h.2 1 1 1
+    exact (by decide +kernel : ∀ t, (old 1 1 ^^ old (prod t 1 1) 1) ≠
+      (old 1 1 ^^ old 1 (prod t 1 1))) t z
+
+-- Use the mixed form. On a matrix block it applies Z to the first
+-- factor exactly when the endpoints of the second differ.
+def mixed : Code := ⟨false,true,false,false⟩
+def symmetric : Code := ⟨true,false,false,false⟩
+def idle : Code := ⟨false,false,false,false⟩
+theorem laws (t : Bool) :
+    (Bi t (gate mixed) ∧ Tensorator t (gate mixed)) ∧
+    (Bi t (gate symmetric) ∧ Tensorator t (gate symmetric)) ∧
+    (∀ a b, gate mixed a b = (odd a && shift b)) ∧
+    (∀ a b, gate symmetric a b = (odd a && odd b)) :=
+  ⟨⟨bi t _,coherent (bi t _)⟩,⟨bi t _,coherent (bi t _)⟩,by decide +kernel,by decide +kernel⟩
+
+def z (u : Bool) (a : Q) := if u then mul 4 a else a
+theorem central : (∀ u v a, z u (z v a) = z (u ^^ v) a) ∧
+    (∀ u a, X (z u a) = X a ∧ Y (z u a) = Y a) ∧
+    (∀ u g a, z u (mul g a) = mul g (z u a)) ∧
+    (∀ t e u g a, phase t e g (z u a) = phase t e g a) ∧
+    (∀ t e a, phase t e 4 a = false) :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem natural {V W : Type} (f : V → W) (Z : V → V) (Z' : W → W)
+    (intertwines : ∀ a, f (Z a) = Z' (f a)) (e : Bool) (v : V) :
+    f (if e then Z v else v) = (if e then Z' (f v) else f v) := by
+  cases e
+  · rfl
+  · exact intertwines _
+theorem on_wires : (∀ a b e, (z e a,z e b) = (if e then (mul 4 a,mul 4 b) else (a,b))) ∧
+    (∀ a e f, z (e ^^ f) a = z e (z f a)) :=
+  ⟨by decide +kernel,fun a e f => (central.1 e f a).symm⟩
+
+-- Loop basis (a,b), both arrows of offset e = y(a) xor y(b).
+-- Shared translation g, local central shifts, cyclic rotation, trace.
+def ebit (a b : Q) := Y a ^^ Y b
+def entry (t e u v : Bool) (g a b : Q) : Int :=
+  if ebit a b = e ∧ b = z u (mul g a) ∧ a = z v (mul g b) then
+    sign (phase t e g a ^^ phase t e g b)
+  else 0
+def selected (t e u v : Bool) (g a : Q) :=
+  entry t e u v g a (z u (mul g a))
+theorem only_pair (t e u v : Bool) (g a b : Q) :
+    entry t e u v g a b =
+    if b = z u (mul g a) then selected t e u v g a else 0 := by
+  by_cases h : b = z u (mul g a)
+  · subst b; simp [selected]
+  · simp [entry,h]
+theorem collapse : ∀ t e u v g a, selected t e u v g a =
+    if Y g = e ∧ mul g g = z (u ^^ v) 0 then sign (t && e && X g) else 0 := by
+  decide +kernel
+def branch (t e u v : Bool) := sumQ fun g => sumQ (selected t e u v g)
+def answer (t e d : Bool) : Int := if e then (if d && !t then 32 else 0) else 16
+theorem branches : ∀ t e u v, branch t e u v = answer t e (u ^^ v) := by
+  decide +kernel
+
+-- Walsh expansion of an arbitrary interaction in the two involutions.
+def sum2 (f : Bool → Int) := f false + f true
+def coeff (k : Code) (e u v : Bool) :=
+  sum2 fun x => sum2 fun y =>
+    sign (phaseBit k x e y e ^^ (u && x) ^^ (v && y))
+def sector (k : Code) (t e : Bool) :=
+  sum2 fun u => sum2 fun v => coeff k e u v * branch t e u v
+def signal (k : Code) := k.p ^^ k.q ^^ k.r
+def num (k : Code) (t : Bool) := sector k t false + sector k t true
+def scalar (k : Code) (t : Bool) := num k t / 32
+theorem inverse_walsh (k : Code) (e x y : Bool) :
+    (sum2 fun u => sum2 fun v => coeff k e u v * sign ((u && x) ^^ (v && y))) =
+    4 * sign (phaseBit k x e y e) := by
+  have m : ∀ a b c d x y : Bool,
+      (sum2 fun u => sum2 fun v =>
+        (sum2 fun i => sum2 fun j => sign ((if i then (if j then a else b) else
+          (if j then c else d)) ^^ (u && i) ^^ (v && j))) *
+           sign ((u && x) ^^ (v && y))) =
+        4 * sign (if x then (if y then a else b) else (if y then c else d)) := by decide +kernel
+  have h := m (phaseBit k true e true e) (phaseBit k true e false e)
+    (phaseBit k false e true e) (phaseBit k false e false e) x y
+  cases x <;> cases y <;> exact h
+
+theorem sectors (k : Code) (t : Bool) :
+    sector k t false = 64 ∧ sector k t true =
+       (if signal k && !t then 128 * sign k.s else 0) := by
+  have h : ∀ p q r s t : Bool, sector ⟨p,q,r,s⟩ t false = 64 ∧
+      sector ⟨p,q,r,s⟩ t true = (if (p ^^ q ^^ r) && !t then 128 * sign s else 0) := by
+    simp only [sector,branches]
+    decide +kernel
+  exact h k.p k.q k.r k.s t
+theorem formula (k : Code) (t : Bool) :
+    scalar k t = if signal k && !t then (if k.s then -2 else 6) else 2 := by
+  rw [scalar,num,(sectors k t).1,(sectors k t).2]
+  cases signal k <;> cases k.s <;> cases t <;> decide +kernel
+
+def record (k : Code) (t : Bool) := (Separate.read t,scalar k t)
+theorem exact_test (k : Code) : Recover (record k) ↔ signal k = true := by
+  change (∃ d : {y // ∃ t, record k t = y} → Bool, ∀ t, d ⟨record k t,t,rfl⟩ = id t) ↔ _
+  rw [Obelisk.recovery_iff_constant_on_fibres]
+  constructor
+  · intro h
+    cases h0 : signal k
+    · have a : record k false = record k true :=
+        Prod.ext Separate.collision (by change scalar k false = scalar k true; simp [formula,h0])
+      have z := h false true a
+      contradiction
+    · rfl
+  · intro h a b e
+    have r : scalar k a = scalar k b := congrArg Prod.snd e
+    cases a <;> cases b <;> cases s : k.s <;> simp [formula,h,s] at r ⊢
+theorem decode (k : Code) (h : signal k = true) (t : Bool) :
+    decide (scalar k t = 2) = t := by
+  rw [formula,h]
+  cases t <;> cases k.s <;> decide +kernel
+
+-- Single central action, with no Walsh expansion needed.
+def direct (t : Bool) :=
+  (branch t false false false + branch t true true false) / 8
+theorem observed (t : Bool) :
+    scalar idle t = 2 ∧ direct t = scalar mixed t ∧
+    direct t = scalar symmetric t ∧ direct t = (if t then 2 else 6) := by
+  simp only [direct,branches,formula]
+  cases t <;> decide +kernel
+
+def ProductSign (j : Gate) :=
+  ∃ f g : E → Bool, ∀ a b, j a b = (f a ^^ g b)
+theorem pure_trivial {t : Bool} {j : Gate} (h : Tensorator t j) (p : ProductSign j) :
+    j = gate idle := by
+  obtain ⟨f,g,w⟩ := p
+  funext a b
+  have u := (h.1 b).1
+  have v := (h.1 a).2
+  have l := (h.1 0).1
+  rw [w] at u v l
+  rw [w]
+  have o : (f a ^^ g b) = false := (by decide +kernel : ∀ x y z k : Bool,
+    (x ^^ k) = false → (z ^^ y) = false → (x ^^ y) = false → (z ^^ k) = false) _ _ _ _ u v l
+  rw [o]
+  simp [gate,idle,phaseBit]
+theorem minimum :
+    (¬ Recover Separate.read) ∧ (¬ Recover (record idle)) ∧
+    (∀ t, Tensorator t (gate mixed) ∧ Bi t (gate mixed) ∧ decide (direct t = 2) = t) ∧
+    (∀ t k, Bi t (gate k) → ProductSign (gate k) → ¬ Recover (record k)) := by
+  refine ⟨Separate.impossible,?_,?_,?_⟩
+  · rw [exact_test]; decide +kernel
+  · intro t
+    exact ⟨coherent (bi t _),bi t _,by rw [(observed t).2.1];exact decode mixed rfl t⟩
+  · intro t k b p
+    have h := congrArg extract (pure_trivial (coherent b) p)
+    rw [distinct,distinct] at h
+    rw [h,exact_test]
+    decide +kernel
+
+-- Reversing the lift of the central involution interchanges the two
+-- exchange grades while keeping the rotation grades.
+def shear (k : Code) : Code :=
+  ⟨k.p,k.q ^^ k.p,k.r ^^ k.p,k.s ^^ signal k⟩
+theorem lift_change (k : Code) (x e y f : Bool) :
+    phaseBit (shear k) x e y f = phaseBit k (x ^^ e) e (y ^^ f) f := by
+  exact (by decide +kernel : ∀ p q r s x e y f : Bool,
+      phaseBit (shear ⟨p,q,r,s⟩) x e y f =
+      phaseBit ⟨p,q,r,s⟩ (x ^^ e) e (y ^^ f) f) k.p k.q k.r k.s x e y f
+theorem signal_lift (k : Code) : signal (shear k) = signal k :=
+  (by decide +kernel : ∀ p q r s : Bool, signal (shear ⟨p,q,r,s⟩) =
+    signal ⟨p,q,r,s⟩) k.p k.q k.r k.s
+theorem fixed_lift (k : Code) (h : shear k = k) : ¬ Recover (record k) := by
+  have e : (k.s ^^ signal k) = k.s := congrArg Code.s h
+  rw [exact_test]
+  exact (by decide +kernel : ∀ x y : Bool, (x ^^ y) = x → y ≠ true) _ _ e
+theorem robust (t lift : Bool) :
+    decide (scalar (if lift then shear mixed else mixed) t = 2) = t ∧
+    decide (scalar (if lift then shear symmetric else symmetric) t = 2) = t := by
+  rw [formula,formula]
+  cases t <;> cases lift <;> decide +kernel
+
+-- Every one of the 16 gates is a scalar coboundary on each fusion law.
+-- The experimental comparison treats the gate as an operation, not a
+-- cohomology class. The trivialization may depend on the fusion law.
+def rephase (t : Bool) (k : Code) (a : E) :=
+  let e := (shift a).toNat
+  let x := (odd a).toNat
+  (k.p.toNat*x + (k.q.toNat+k.r.toNat)*(a.val%4+t.toNat*e) +
+    2*k.q.toNat*x*e + k.s.toNat*e)%4
+theorem gauge (t : Bool) (k : Code) (a b : E) :
+    (rephase t k a + rephase t k b)%4 =
+      (rephase t k (prod t a b) + 2*(gate k a b).toNat)%4 := by
+  exact (by decide +kernel : ∀ (t p q r s : Bool) (a b : E),
+    (rephase t ⟨p,q,r,s⟩ a + rephase t ⟨p,q,r,s⟩ b)%4 =
+    (rephase t ⟨p,q,r,s⟩ (prod t a b) + 2*(gate ⟨p,q,r,s⟩ a b).toNat)%4)
+    t k.p k.q k.r k.s a b
+
+-- On the old diagonal helper circuit only powers 0 and 2 occur.
+def oldRow (k : Code) (n : Fin 4) :=
+  if n = 0 then coeff k false false false else
+  if n = 2 then coeff k false false true else 0
+theorem old_blind (k : Code) :
+    ¬ Recover (fun t => (Separate.read t,Separate.score (oldRow k) t)) := by
+  rw [Separate.sharp]
+  simp (config := {decide := true}) [oldRow]
+
+-- Unit-normalized mixed sign has product rank exactly two.
+def splitTerm (x y : Bool) : Int :=
+  (if y then 0 else 1) + sign x * (if y then 1 else 0)
+theorem rank_two (t : Bool) :
+    (∀ a b, sign (gate mixed a b) = splitTerm (odd a) (shift b)) ∧
+    ¬ ProductSign (gate mixed) := by
+  constructor
+  · decide +kernel
+  · intro h
+    exact minimum.2.2.2 t mixed (bi t _) h ((exact_test mixed).mpr rfl)
+
+-- Actual diagonal sum before solving for the second input label.
+theorem contraction (t e u v : Bool) (g a : Q) :
+    sumQ (entry t e u v g a) = selected t e u v g a := by
+  have r : entry t e u v g a =
+      (fun b => if z u (mul g a) = b then selected t e u v g a else 0) := by
+    funext b
+    rw [only_pair]
+    by_cases h : b = z u (mul g a)
+    · subst b; simp
+    · simp [h,Ne.symm h]
+  rw [r,Separate.select_row]
+def loopTrace (t e u v : Bool) :=
+  sumQ fun g => sumQ fun a => sumQ (entry t e u v g a)
+theorem physical (t : Bool) :
+    (loopTrace t false false false + loopTrace t true true false) / 8 =
+    (if t then 2 else 6) := by
+  simp only [loopTrace,contraction]
+  exact (observed t).2.2.2
+-- Swap of the cyclic starting point and the mixed action preserve the
+-- closed-loop grades. There is no independently chosen global shift.
+theorem closed_maps :
+    (∀ a b, ebit a b = ebit b a) ∧
+    (∀ g a b, ebit (mul g a) (mul g b) = ebit a b) ∧
+    (∀ a b, ebit (z (ebit a b) a) b = ebit a b) ∧
+    (∀ t e g a b, (phase t e g a ^^ phase t e g b) =
+      (phase t e g b ^^ phase t e g a)) :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel,
+    fun _ _ _ _ _ => Bool.xor_comm _ _⟩
+def menu : List Code :=
+  [false,true].flatMap fun p => [false,true].flatMap fun q =>
+    [false,true].flatMap fun r => [false,true].map fun s => ⟨p,q,r,s⟩
+theorem census :
+    menu.length = 16 ∧ menu.Nodup ∧ (menu.filter signal).length = 8 ∧
+    (∀ p q r s, (⟨p,q,r,s⟩ : Code) ∈ menu) := by decide +kernel
+-- A class-only observation must agree with the trivial class on every
+-- coboundary. The trivial class is given a common reading in both charts.
+def Coboundary (t : Bool) (j : Gate) :=
+  ∃ c : E → Nat, c 0 = 0 ∧ ∀ a b, (c a + c b)%4 =
+    (c (prod t a b) + 2*(j a b).toNat)%4
+theorem all_trivial {t : Bool} {j : Gate} (h : Bi t j) : Coboundary t j := by
+  rw [classify h]
+  refine ⟨rephase t (extract j),?_,gauge t (extract j)⟩
+  have z : ∀ t p q r s, rephase t ⟨p,q,r,s⟩ 0 = 0 := by decide +kernel
+  exact z t _ _ _ _
+theorem class_collision {Y : Type} (see : Bool → Gate → Y) (base : Y)
+    (h : ∀ t j, Coboundary t j → see t j = base) :
+    ¬ Recover (fun t => (Separate.read t, fun k => see t (gate k))) := by
+  intro r
+  have e : (Separate.read false,fun k => see false (gate k)) =
+      (Separate.read true,fun k => see true (gate k)) := by
+    apply Prod.ext Separate.collision
+    funext k
+    exact (h false _ (all_trivial (bi false k))).trans (h true _ (all_trivial (bi true k))).symm
+  have w := (Obelisk.recovery_iff_constant_on_fibres _ id).mp r false true e
+  contradiction
+-- An unsigned instrument sees the magnitude only. The central lift
+-- is unknown but fixed across queries in a single experiment.
+def flipped (k : Code) (l : Bool) := if l then shear k else k
+def mag (k : Code) (l t : Bool) := (scalar (flipped k l) t).natAbs
+def other : Code := ⟨false,true,false,true⟩
+def unsignedOne (k : Code) (x : Bool × Bool) := (Separate.read x.1,mag k x.2 x.1)
+theorem hide (k : Code) :
+    unsignedOne k (false,!k.s) = unsignedOne k (true,!k.s) := by
+  apply Prod.ext Separate.collision
+  change mag k (!k.s) false = mag k (!k.s) true
+  simp only [mag,formula]
+  exact (by decide +kernel : ∀ p q r s : Bool,
+    let u := flipped ⟨p,q,r,s⟩ (!s)
+    (if signal u && !false then (if u.s then (-2 : Int) else 6) else 2).natAbs =
+    (if signal u && !true then (if u.s then (-2 : Int) else 6) else 2).natAbs)
+    k.p k.q k.r k.s
+theorem unsigned_lower (k : Code) :
+    ¬ (∃ d : {y // ∃ x, unsignedOne k x = y} → Bool,
+       ∀ x, d ⟨unsignedOne k x,x,rfl⟩ = x.1) := by
+  intro p
+  have e := (Obelisk.recovery_iff_constant_on_fibres _ Prod.fst).mp p
+    (false,!k.s) (true,!k.s) (hide k)
+  contradiction
+theorem unsigned_upper (l t : Bool) :
+    decide (mag mixed l t + mag other l t = 4) = t := by
+  simp only [mag,formula]
+  cases l <;> cases t <;> decide +kernel
+end TC
+
+namespace IC
+open Cups Tower
+open ObeliskV6.Bridges.QuaternionClass (Q mul)
+open TC (Code shear phaseBit)
+set_option maxHeartbeats 18000000
+set_option maxRecDepth 10000
+
+-- Both inputs are relabelled at once, even when their offsets differ.
+def Fixed (k : Code) : Prop := shear k = k
+instance (k : Code) : Decidable (Fixed k) := inferInstanceAs (Decidable (shear k = k))
+theorem fixed_rule (k : Code) :
+    Fixed k ↔ k.p = false ∧ k.q = k.r :=
+  (by decide +kernel : ∀ p q r s, Fixed ⟨p,q,r,s⟩ ↔ p = false ∧ q = r) k.p k.q k.r k.s
+theorem four : (TC.menu.filter (fun k => decide (Fixed k))).length = 4 := by
+  decide +kernel
+def weight (k : Code) (e f u v : Bool) : Int :=
+  TC.sum2 fun x => TC.sum2 fun y =>
+    sign (phaseBit k x e y f ^^ (u && x) ^^ (v && y))
+theorem paired (k : Code) (h : Fixed k) (e f u v : Bool) :
+    weight k e f u v = if u = (k.q && f) ∧ v = (k.q && e)
+      then 4 * sign (k.s && e && f) else 0 := by
+  obtain ⟨a,b⟩ := (fixed_rule k).mp h
+  cases k with
+  | mk p q r s =>
+    change p = false at a
+    change q = r at b
+    subst p; subst r
+    exact (by decide +kernel : ∀ q s e f u v,
+      weight ⟨false,q,q,s⟩ e f u v = if u = (q && f) ∧ v = (q && e)
+        then 4 * sign (s && e && f) else 0) q s e f u v
+theorem even_support (k : Code) (h : Fixed k) (e f u v : Bool)
+    (nz : weight k e f u v ≠ 0) : (u && e) = (v && f) := by
+  rw [paired k h] at nz
+  split at nz
+  · next r =>
+      rw [r.1,r.2]
+      exact (by decide +kernel : ∀ q e f : Bool, ((q && f) && e) = ((q && e) && f)) _ _ _
+  · contradiction
+theorem support_iff (k : Code) :
+    Fixed k ↔ ∀ e f u v, weight k e f u v ≠ 0 → (u && e) = (v && f) := by
+  exact (by decide +kernel : ∀ p q r s, Fixed ⟨p,q,r,s⟩ ↔
+    ∀ e f u v, weight ⟨p,q,r,s⟩ e f u v ≠ 0 → (u && e) = (v && f))
+    k.p k.q k.r k.s
+
+-- Replace full tag conservation by parity for all tests whose finite
+-- difference along the centre is constant.
+def Compatible (f : Q → Bool) (d : Bool) := ∀ a, f (mul 4 a) = (f a ^^ d)
+def Match (u v : Path) := ∀ f d, Compatible f d → par f u = par f v
+theorem constant_ok : Compatible (fun _ => true) false := by unfold Compatible; decide +kernel
+theorem x_ok : Compatible X false := by unfold Compatible; decide +kernel
+theorem y_ok : Compatible Y false := by unfold Compatible; decide +kernel
+theorem translate {u v : Path} (m : Match u v) (g : Q) : Match (move g u) (move g v) := by
+  intro f d h
+  rw [slide,slide]
+  apply m _ d
+  intro a
+  change f (mul g (mul 4 a)) = _
+  rw [show mul g (mul 4 a) = mul 4 (mul g a) from (TC.central.2.2.1 true g a).symm]
+  exact h _
+theorem par_xor (w : Path) (f g : Q → Bool) :
+    par (fun a => f a ^^ g a) w = (par f w ^^ par g w) := by
+  induction w with
+  | nil => rfl
+  | cons z w ih =>
+    rw [par,par,par,ih]
+    exact (by decide +kernel : ∀ i j k l m : Bool,
+      ((i && (j ^^ k)) ^^ (l ^^ m)) = (((i && j) ^^ l) ^^ ((i && k) ^^ m))) _ _ _ _ _
+theorem par_mask (w : Path) (f : Q → Bool) (b : Bool) :
+    par (fun a => b && f a) w = (b && par f w) := by
+  induction w with
+  | nil => simp [par]
+  | cons z w ih =>
+    rw [par,par,ih]
+    exact (by decide +kernel : ∀ i j k l : Bool,
+      ((i && (j && k)) ^^ (j && l)) = (j && ((i && k) ^^ l))) _ _ _ _
+theorem par_const (w : Path) (b : Bool) :
+    par (fun _ => b) w = (b && par (fun _ => true) w) := by
+  simpa using par_mask w (fun _ => true) b
+
+-- A block may acquire a central shift even under further induction.
+def spin (b : Bool) (u : Forest) := if b then eps 4 u else u
+theorem spin_cost (b : Bool) (u : Forest) : cost (spin b u) = cost u := by
+  cases b
+  · rfl
+  · have h := eps_cost 4 u
+    rw [tag_cost,factor] at h
+    have a : ∀ w, exponent true 4 w = false := by
+      intro w
+      induction w with
+      | nil => rfl
+      | cons z w ih => rw [exponent,TC.central.2.2.2.2,ih]; rfl
+    rw [a] at h
+    simpa [spin,charge,show X 4 = false from rfl] using h.symm
+theorem spin_effect (f : Q → Bool) (d : Bool) (h : Compatible f d)
+    (b : Bool) (u : Forest) :
+    par f (flatten (spin b u)) = (par f (flatten u) ^^ (d && (b && total u))) := by
+  cases b
+  · simp [spin]
+  · change par f (flatten (eps 4 u)) = _
+    rw [eps_flat,slide]
+    have z : (fun a => f (mul 4 a)) = (fun a => f a ^^ d) := funext h
+    rw [z,par_xor,par_const]
+    simp [total]
+
+abbrev Blocks := List (Bool × Forest)
+def source : Blocks → Forest
+  | [] => []
+  | (_,u)::l => u ++ source l
+def target : Blocks → Forest
+  | [] => []
+  | (b,u)::l => spin b u ++ target l
+def net : Blocks → Bool
+  | [] => false
+  | (b,u)::l => (b && total u) ^^ net l
+theorem blocks_cost (l : Blocks) : cost (target l) = cost (source l) := by
+  induction l with
+  | nil => rfl
+  | cons z l ih =>
+    rcases z with ⟨b,u⟩
+    rw [source,target,tensor_cost,tensor_cost,spin_cost,ih]
+theorem blocks_effect (l : Blocks) (f : Q → Bool) (d : Bool) (h : Compatible f d) :
+    par f (flatten (target l)) = (par f (flatten (source l)) ^^ (d && net l)) := by
+  induction l with
+  | nil => simp [source,target,net]
+  | cons z l ih =>
+    rcases z with ⟨b,u⟩
+    rw [source,target,net,tensor_flat,tensor_flat,cat,cat,spin_effect f d h,ih]
+    exact (by decide +kernel : ∀ a b c d e : Bool,
+      ((a ^^ (d && b)) ^^ (c ^^ (d && e))) = ((a ^^ c) ^^ (d && (b ^^ e)))) _ _ _ _ _
+
+-- This overapproximation grants every parity-balanced block shift, in
+-- any arity, with arbitrary common coefficients.
+inductive Local : Forest → Forest → Bool → Prop where
+  | old {u v b} : Separate.Local u v b → Local u v b
+  | balanced (l : Blocks) : net l = false → Local (source l) (target l) false
+  | induce (g) {u v b} : Local u v b → Local (push g u) (push g v) b
+  | tensor {u v a d b c} : Local u v b → Local a d c → Local (u++a) (v++d) (b ^^ c)
+  | turn {u v b} : Local u v b → Local (mate v) (mate u) b
+  | adj {u v b} : Local u v b → Local v u b
+  | seq {u v w b c} : Local u v b → Local v w c → Local u w (b ^^ c)
+theorem admitted (k : Code) (h : Fixed k) (u v : Forest) (i j : Bool)
+    (nz : weight k (total u) (total v) i j ≠ 0) :
+    Local (u ++ v) (spin i u ++ spin j v) false := by
+  have b := even_support k h _ _ _ _ nz
+  have n : net [(i,u),(j,v)] = false := by simp [net,b]
+  simpa [source,target] using Local.balanced _ n
+
+theorem conserved {u v b} (a : Local u v b) :
+    Match (flatten u) (flatten v) ∧ b = (cost u ^^ cost v) := by
+  induction a with
+  | old p =>
+    obtain ⟨s,r⟩ := flattening (Mono.eliminate (Separate.erase p))
+    exact ⟨fun f _ _ => s f,r⟩
+  | balanced l h =>
+    refine ⟨fun f d e => ?_,?_⟩
+    · rw [blocks_effect l f d e,h]; simp
+    · rw [blocks_cost]; simp
+  | @induce g u v b _ ih =>
+    rw [tag_flat,tag_flat,tag_cost,tag_cost]
+    refine ⟨translate ih.1 g,?_⟩
+    have e : localBits true g (flatten u) = localBits true g (flatten v) := by
+      rw [factor,factor]; unfold charge; rw [ih.1 X false x_ok]
+    rw [e,ih.2]
+    exact (by decide +kernel : ∀ a b c : Bool, (b ^^ c) = ((a ^^ b) ^^ (a ^^ c))) _ _ _
+  | tensor _ _ ih ik =>
+    rw [tensor_flat,tensor_flat,tensor_cost,tensor_cost,ih.2,ik.2]
+    refine ⟨?_,(by decide +kernel : ∀ a b c d : Bool,
+      ((a ^^ b) ^^ (c ^^ d)) = ((a ^^ c) ^^ (b ^^ d))) _ _ _ _⟩
+    intro f d h
+    rw [cat,cat,ih.1 f d h,ik.1 f d h]
+  | turn _ ih =>
+    rw [mate_flat,mate_flat,mate_cost,mate_cost]
+    exact ⟨fun f d h => by rw [rev _ f,rev _ f,ih.1 f d h],by rw [ih.2,Bool.xor_comm]⟩
+  | adj _ ih => exact ⟨fun f d h => (ih.1 f d h).symm,by rw [ih.2,Bool.xor_comm]⟩
+  | seq _ _ ih ik =>
+    exact ⟨fun f d h => (ih.1 f d h).trans (ik.1 f d h),by rw [ih.2,ik.2]; simp⟩
+
+-- Explicit endpoint correction for the shared translation on a closed path.
+def mark (b : Bool) (a : Q) := decide (4 ≤ a.val) ^^ (!b && X a && Y a)
+def potential (w : Path) := par X w && par (mark (par Y w)) w
+theorem mark_ok : ∀ b, Compatible (mark b) true := by unfold Compatible; decide +kernel
+theorem mark_rule : ∀ b g a, mark b (mul g a) =
+    (((mark b a ^^ mark b g) ^^ ((X g ^^ (b && Y g)) && X a)) ^^
+      ((Y g ^^ (!b && X g)) && Y a)) := by decide +kernel
+theorem stable {u v : Path} (h : Match u v) : potential u = potential v := by
+  unfold potential
+  rw [h X false x_ok,h Y false y_ok,h _ true (mark_ok _)]
+theorem delta (g : Q) (w : Path) (hw : Closed w) :
+    charge g w = (potential w ^^ potential (move g w)) := by
+  have a : par X (move g w) = par X w := by rw [shifted,hw]; simp
+  have b : par Y (move g w) = par Y w := by
+    have e : (fun k => Y (mul g k)) = (fun k => Y k ^^ Y g) :=
+      funext ((by decide +kernel : ∀ g k, Y (mul g k) = (Y k ^^ Y g)) g)
+    rw [slide,e,par_xor,par_const,hw]; simp
+  have c : (fun k => mark (par Y w) (mul g k)) =
+      (fun k => ((mark (par Y w) k ^^ mark (par Y w) g) ^^
+        ((X g ^^ (par Y w && Y g)) && X k)) ^^
+          ((Y g ^^ (!par Y w && X g)) && Y k)) :=
+    funext (mark_rule (par Y w) g)
+  unfold potential charge
+  rw [a,b,slide,c,par_xor,par_xor,par_xor,par_const,hw,par_mask,par_mask,Bool.and_false]
+  exact (by decide +kernel : ∀ x y p u v : Bool,
+    (u && x) = ((x && p) ^^ (x &&
+      (((p ^^ (false && false)) ^^ ((u ^^ (y && v)) && x)) ^^ ((v ^^ (!y && u)) && y))))) _ _ _ _ _
+
+inductive Route : Forest → Forest → Bool → Prop where
+  | gate {u v b} : Local u v b → Route u v b
+  | vacuum (g u) : Route u (eps g u) (exponent true g u)
+  | seq {u v w b c} : Route u v b → Route v w c → Route u w (b ^^ c)
+  | adj {u v b} : Route u v b → Route v u b
+def correction (u : Forest) := cost u ^^ potential (flatten u)
+theorem telescope {u v b} (r : Route u v b) :
+    (Closed (flatten u) ↔ Closed (flatten v)) ∧
+    (Closed (flatten u) → b = (correction u ^^ correction v)) := by
+  induction r with
+  | gate p =>
+    obtain ⟨s,e⟩ := conserved p
+    refine ⟨by unfold Closed; rw [s _ false constant_ok],fun _ => ?_⟩
+    unfold correction
+    rw [e,stable s]
+    exact (by decide +kernel : ∀ a b c : Bool, (a ^^ b) = ((a ^^ c) ^^ (b ^^ c))) _ _ _
+  | vacuum g u =>
+    refine ⟨by unfold Closed; rw [eps_flat,slide],fun h => ?_⟩
+    have k := eps_cost g u
+    rw [tag_cost,factor,delta g _ h,Bool.true_and] at k
+    unfold correction
+    rw [eps_flat]
+    exact (by decide +kernel : ∀ a b c d e : Bool,
+      ((a ^^ b) ^^ c) = (d ^^ e) → d = ((c ^^ a) ^^ (e ^^ b))) _ _ _ _ _ k
+  | seq _ _ ih ik =>
+    refine ⟨ih.1.trans ik.1,fun h => ?_⟩
+    rw [ih.2 h,ik.2 (ih.1.mp h)]; simp
+  | adj _ ih =>
+    refine ⟨ih.1.symm,fun h => ?_⟩
+    rw [ih.2 (ih.1.mpr h),Bool.xor_comm]
+theorem all_depth {u b} (h : Closed (flatten u)) (r : Route u u b) : b = false := by
+  rw [(telescope r).2 h,Bool.xor_self]
+structure Experiment where
+  start : Forest
+  closed : Closed (flatten start)
+  terms : List {q : Bool × Int // Route start start q.1}
+def read (t : Bool) (e : Experiment) :=
+  (e.terms.map fun q => sign (t && q.val.1) * q.val.2).sum
+theorem collision : read false = read true := by
+  funext e
+  unfold read
+  apply congrArg List.sum
+  apply congrArg (fun f => e.terms.map f)
+  funext q
+  rw [all_depth e.closed q.property]
+  rfl
+theorem impossible : ¬ Recover read := by
+  intro a
+  have z := (Obelisk.recovery_iff_constant_on_fibres _ id).mp a false true collision
+  contradiction
+
+-- A second closure catches the nonsymmetric rules with p=1 that
+-- the bare two-wire cycle misses. Trace F1 on the right of the first
+-- wire. The helper returns iff its central translation fixes its tag.
+def fixes (v : Bool) := sumQ fun a => if TC.z v a = a then 1 else 0
+theorem helper : fixes false = 8 ∧ fixes true = 0 := by decide +kernel
+def traceWeight (k : Code) (e u : Bool) :=
+  TC.sum2 fun v => weight k e false u v * fixes v
+def withHelper (k : Code) (t : Bool) :=
+  (TC.sum2 fun e => TC.sum2 fun u =>
+    traceWeight k e u * TC.loopTrace t e u false) / 256
+theorem plain_branch (t e u v : Bool) :
+    TC.loopTrace t e u v = TC.answer t e (u ^^ v) := by
+  simp only [TC.loopTrace,TC.contraction]
+  exact TC.branches t e u v
+theorem helper_values (k : Code) (h : k.p = true) (t : Bool) :
+    withHelper k t = if t then 2 else if k.r then 0 else 4 := by
+  have z : ∀ q r s t, withHelper ⟨true,q,r,s⟩ t =
+      if t then 2 else if r then 0 else 4 := by
+    simp only [withHelper,plain_branch]
+    decide +kernel
+  cases k with
+  | mk p q r s =>
+    change p = true at h
+    subst p
+    exact z q r s t
+def test (k : Code) (l t : Bool) :=
+  if k.p then withHelper (TC.flipped k l) t else TC.scalar (TC.flipped k l) t
+
+theorem single (k : Code) (l t : Bool) :
+    decide (test k l t = 2) = (decide (Fixed k) || t) := by
+  have p : (TC.flipped k l).p = k.p := by cases l <;> rfl
+  have h : TC.signal (TC.flipped k l) = TC.signal k := by
+    cases l
+    · rfl
+    · exact TC.signal_lift k
+  by_cases a : k.p = true
+  · have f : ¬ Fixed k := fun b => Bool.false_ne_true (((fixed_rule k).mp b).1.symm.trans a)
+    rw [test,ite_eq_left a,helper_values _ (p.trans a),decide_eq_false f]
+    cases t <;> cases (TC.flipped k l).r <;> decide +kernel
+  · have p0 : k.p = false := Bool.eq_false_iff.mpr a
+    rw [test,ite_eq_right a,TC.formula,h]
+    by_cases f : Fixed k
+    · have m : TC.signal k = false := by
+        simp [TC.signal,p0,((fixed_rule k).mp f).2]
+      simp [f,m]
+    · have m : TC.signal k = true := by
+        have n : k.q ≠ k.r := fun b => f ((fixed_rule k).mpr ⟨p0,b⟩)
+        unfold TC.signal
+        rw [p0]
+        exact (by decide +kernel : ∀ x y : Bool, x ≠ y → (false ^^ x ^^ y) = true) _ _ n
+      rw [m,decide_eq_false f]
+      cases t <;> cases (TC.flipped k l).s <;> decide +kernel
+
+def augmented (k : Code) (x : Bool × Bool) := (read x.1,test k x.2 x.1)
+theorem exact_boundary (k : Code) :
+    (∃ d : {y // ∃ x, augmented k x = y} → Bool,
+      ∀ x, d ⟨augmented k x,x,rfl⟩ = x.1) ↔ ¬ Fixed k := by
+  constructor
+  · intro h f
+    have e : ∀ t, test k false t = 2 := by
+      intro t
+      apply of_decide_eq_true
+      rw [single,decide_eq_true f]; rfl
+    have a : augmented k (false,false) = augmented k (true,false) :=
+      Prod.ext collision ((e false).trans (e true).symm)
+    have z := (Obelisk.recovery_iff_constant_on_fibres _ Prod.fst).mp h _ _ a
+    contradiction
+  · intro h
+    refine ⟨fun y => decide (y.val.2 = 2),fun x => ?_⟩
+    change decide (test k x.2 x.1 = 2) = x.1
+    rw [single,decide_eq_false h]; rfl
+
+theorem minimum :
+    (¬ Recover read) ∧ (∀ l t, decide (test TC.mixed l t = 2) = t) ∧
+    (∀ k, ¬ Fixed k → ∀ l t, decide (test k l t = 2) = t) := by
+  refine ⟨impossible,fun l t => ?_,fun k h l t => ?_⟩
+  · rw [single,decide_eq_false (by decide +kernel : ¬ Fixed TC.mixed)]; rfl
+  · rw [single,decide_eq_false h]; rfl
+-- Stronger version for a common normalized scalar tensorator.
+-- Here we drop multiplicativity in either slot. We do demand that
+-- the *same* numerical table obey both pentagons and the relabellings.
+open Obelisk.Readings.ClosureMemory (E prod shift)
+def perm (i a : E) : E :=
+  ⟨(((if i.val < 4 then a.val % 4 else 4 - a.val % 4) +
+      (i.val % 4) * (a.val / 4)) % 4 + 4*(a.val/4))%8,Nat.mod_lt _ (by decide)⟩
+theorem automorphisms :
+    (∀ i a, shift (perm i a) = shift a) ∧
+    (∀ t i a b, perm i (prod t a b) = prod t (perm i a) (perm i b)) ∧
+    (∀ i a b, perm i a = perm i b → a = b) ∧
+    (∀ i a, TC.odd (perm i a) = (TC.odd a ^^ (TC.odd i && shift a))) :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem fixed_iff_perms (k : Code) :
+    Fixed k ↔ ∀ i a b, TC.gate k (perm i a) (perm i b) = TC.gate k a b := by
+  constructor
+  · intro h i a b
+    unfold TC.gate
+    rw [automorphisms.1,automorphisms.1,automorphisms.2.2.2,automorphisms.2.2.2]
+    cases TC.odd i
+    · simp
+    · simp only [Bool.true_and,← TC.lift_change,show shear k = k from h]
+  · intro h
+    have m : TC.gate (shear k) = TC.gate k := by
+      funext a b
+      have e := h 1 a b
+      unfold TC.gate at *
+      rw [automorphisms.1,automorphisms.1,automorphisms.2.2.2,automorphisms.2.2.2,
+        show TC.odd 1 = true from rfl,Bool.true_and,Bool.true_and] at e
+      rw [TC.lift_change,e]
+    have e := congrArg TC.extract m
+    rw [TC.distinct,TC.distinct] at e
+    exact e
+
+structure Common {P : Type} (op : P → P → P) (o : P) (j : E → E → P) : Prop where
+  idl : ∀ a, op o a = a
+  idr : ∀ a, op a o = a
+  left : ∀ a b c, op a b = op a c → b = c
+  right : ∀ a b c, op b a = op c a → b = c
+  unit : ∀ a, j 0 a = o ∧ j a 0 = o
+  pent : ∀ t a b c, op (j a b) (j (prod t a b) c) = op (j b c) (j a (prod t b c))
+  inv : ∀ i a b, j (perm i a) (perm i b) = j a b
+
+variable {P : Type} {op : P → P → P} {o : P} {j : E → E → P}
+theorem common_neutral (h : Common op o j) (a : E) (ha : shift a = false) :
+    j 2 a = o ∧ j a 2 = o := by
+  have r : prod true 4 a = prod false 4 a ∧ prod true a 4 = prod false a 4 :=
+    (by decide +kernel : ∀ x, shift x = false →
+      prod true 4 x = prod false 4 x ∧ prod true x 4 = prod false x 4) a ha
+  have u := h.pent true 4 4 a
+  have v := h.pent true a 4 4
+  rw [r.1,← h.pent false 4 4 a] at u
+  rw [r.2,h.pent false a 4 4] at v
+  exact ⟨(h.left _ _ _ u).trans (h.unit a).1,
+    (h.left _ _ _ v.symm).trans (h.unit a).2⟩
+
+theorem common_central (h : Common op o j) (a : E) : j 2 a = o ∧ j a 2 = o := by
+  by_cases e : shift a = false
+  · exact common_neutral h a e
+  have neut := common_neutral h 1 rfl
+  have p : j 3 4 = j 1 4 := h.inv 4 1 4
+  have q : j 1 6 = j 1 4 := h.inv 2 1 4
+  have r : j 4 3 = j 4 1 := h.inv 4 4 1
+  have s : j 6 1 = j 4 1 := h.inv 2 4 1
+  have u : op (j 1 2) (j 3 4) = op (j 2 4) (j 1 6) := h.pent false 1 2 4
+  have v : op (j 4 2) (j 6 1) = op (j 2 1) (j 4 3) := h.pent false 4 2 1
+  rw [neut.2,p,q] at u
+  rw [neut.1,r,s] at v
+  obtain ⟨i,hi,hi'⟩ := (by decide +kernel :
+    ∀ x, shift x ≠ false → ∃ i, perm i 2 = 2 ∧ perm i 4 = x) a e
+  have l := h.inv i 2 4
+  have m := h.inv i 4 2
+  rw [hi,hi'] at l m
+  exact ⟨l.trans (h.right _ _ _ u.symm),m.trans (h.right _ _ _ v)⟩
+
+theorem descends (h : Common op o j) (a b : E) :
+    j a b = j (TC.rep (TC.odd a) (shift a)) (TC.rep (TC.odd b) (shift b)) := by
+  have l := h.pent false 2 a b
+  rw [(common_central h a).1,(common_central h _).1,h.idl,h.idr] at l
+  have r (x : E) := h.pent false x b 2
+  have u (x : E) : j x b = j x (prod false b 2) := by
+    have q := r x
+    rw [(common_central h _).2,(common_central h _).2,h.idr,h.idl] at q
+    exact q
+  have m : ∀ x, (TC.rep (TC.odd x) (shift x) = x ∨ TC.rep (TC.odd x) (shift x) = prod false 2 x) ∧
+      (TC.rep (TC.odd x) (shift x) = x ∨ TC.rep (TC.odd x) (shift x) = prod false x 2) := by
+    decide +kernel
+  calc
+    _ = j (TC.rep (TC.odd a) (shift a)) b := by
+      rcases (m a).1 with z|z
+      · rw [z]
+      · rw [z,l]
+    _ = _ := by
+      rcases (m b).2 with z|z
+      · rw [z]
+      · rw [z,← u]
+
+def component (j : E → E → P) (e f x y : Bool) :=
+  j (TC.rep x e) (TC.rep y f)
+theorem simultaneous (h : Common op o j) (e f x y : Bool) :
+    component j e f (x ^^ e) (y ^^ f) = component j e f x y := by
+  have m := h.inv 1 (TC.rep x e) (TC.rep y f)
+  have r : ∀ x e, TC.odd (perm 1 (TC.rep x e)) = (x ^^ e) ∧
+      shift (perm 1 (TC.rep x e)) = e := by decide +kernel
+  rw [descends h (perm 1 _) (perm 1 _),(r x e).1,(r y f).1,(r x e).2,(r y f).2] at m
+  exact m
+
+-- Test a formal Walsh coefficient by any integer function on its values.
+-- In particular each phase has as many positive as negative occurrences
+-- whenever the shift would violate the even condition.
+def formal (j : E → E → P) (readout : P → Int) (e f u v : Bool) :=
+  TC.sum2 fun x => TC.sum2 fun y =>
+    sign ((u && x) ^^ (v && y)) * readout (component j e f x y)
+theorem walsh_cancel (h : Common op o j) (readout : P → Int) (e f u v : Bool)
+    (bad : (u && e) ≠ (v && f)) : formal j readout e f u v = 0 := by
+  have a := congrArg readout (simultaneous h e f false false)
+  have b := congrArg readout (simultaneous h e f false true)
+  have c := congrArg readout (simultaneous h e f true false)
+  cases e <;> cases f <;> cases u <;> cases v <;>
+    simp [formal,TC.sum2,sign] at bad a b c ⊢ <;> omega
+theorem common_admitted (h : Common op o j) (u v : Forest) (i l : Bool)
+    (r : P → Int) (nz : formal j r (total u) (total v) i l ≠ 0) :
+    Local (u ++ v) (spin i u ++ spin l v) false := by
+  have b : (i && total u) = (l && total v) := by
+    apply Classical.byContradiction
+    exact fun a => nz (walsh_cancel h r _ _ _ _ a)
+  have n : net [(i,u),(l,v)] = false := by simp [net,b]
+  simpa [source,target] using Local.balanced _ n
+
+theorem common_gate (k : Code) (h : Fixed k) : Common Bool.xor false (TC.gate k) := by
+  refine ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,
+    (TC.coherent (TC.bi false k)).1,fun t => (TC.coherent (TC.bi t k)).2,
+    (fixed_iff_perms k).mp h⟩
+-- A nonidentity joint shift is admitted. The sign of each shared k
+-- translation is negative on this example, but the two signs cancel.
+def ex (a b : Q) : Forest := [⟨[a],true,false⟩,⟨[b],true,false⟩]
+def both : Code := ⟨false,true,true,false⟩
+theorem nonempty : Fixed both ∧
+    Route (ex 0 7) (ex 0 7) false ∧ Closed (flatten (ex 0 7)) := by
+  have f : Fixed both := by decide +kernel
+  let a : Forest := [⟨[3],true,false⟩]
+  let b : Forest := [⟨[0],true,false⟩]
+  have s : Local (ex 3 0) (ex 7 4) false :=
+    admitted both f a b true true (by decide +kernel)
+  have u : Route (ex 0 7) (ex 3 0) true := .vacuum 3 (ex 0 7)
+  have v : Route (ex 7 4) (ex 0 7) true := .vacuum 3 (ex 7 4)
+  exact ⟨f, Route.seq (Route.seq u (Route.gate s)) v,rfl⟩
+
+-- All adaptive classical strategies using only this record also collide.
+theorem post {Y : Type} (protocol : (Experiment → Int) → Y) :
+    protocol (read false) = protocol (read true) := congrArg protocol collision
+
+-- Both settings used with a hidden but promised nonfixed gate.
+-- Neither setting alone is a decoder in that restricted two-setting menu.
+def setting (h : Bool) (k : Code) (l t : Bool) :=
+  if h then withHelper (TC.flipped k l) t else TC.scalar (TC.flipped k l) t
+theorem hidden_lower (h : Bool) : ∃ k, ¬ Fixed k ∧ setting h k false false = setting h k false true := by
+  cases h
+  · refine ⟨⟨true,false,true,false⟩,by decide +kernel,?_⟩
+    simp only [setting,TC.formula]
+    decide +kernel
+  · refine ⟨TC.mixed,by decide +kernel,?_⟩
+    simp only [setting,withHelper,plain_branch]
+    decide +kernel
+theorem hidden_upper (k : Code) (h : ¬ Fixed k) (l t : Bool) :
+    (decide (setting false k l t = 2) && decide (setting true k l t = 2)) = t := by
+  have r : ∀ p q r s l t : Bool, ¬ Fixed ⟨p,q,r,s⟩ →
+      (decide (setting false ⟨p,q,r,s⟩ l t = 2) &&
+        decide (setting true ⟨p,q,r,s⟩ l t = 2)) = t := by
+    simp only [setting,TC.formula,withHelper,plain_branch]
+    decide +kernel
+  exact r k.p k.q k.r k.s l t h
+end IC
+
+namespace SR
+open Cups Tower
+open ObeliskV6.Bridges.QuaternionClass (Q mul)
+open IC (Compatible constant_ok x_ok y_ok mark mark_ok potential correction
+  Blocks source target net blocks_cost blocks_effect)
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 10000
+
+-- The last index is the total shear parity. No neutrality condition
+-- on any insertion, tensor factor, prefix, or intermediate memory.
+inductive Op : Forest → Forest → Bool → Bool → Prop where
+  | earlier {u v b} : IC.Local u v b → Op u v b false
+  | shifts (l : Blocks) : Op (source l) (target l) false (net l)
+  | induce (g) {u v b n} : Op u v b n → Op (push g u) (push g v) b n
+  | tensor {u v a d b c n m} : Op u v b n → Op a d c m → Op (u++a) (v++d) (b ^^ c) (n ^^ m)
+  | turn {u v b n} : Op u v b n → Op (mate v) (mate u) b n
+  | adj {u v b n} : Op u v b n → Op v u b n
+  | seq {u v w b c n m} : Op u v b n → Op v w c m → Op u w (b ^^ c) (n ^^ m)
+
+theorem binary (u v : Forest) (i j : Bool) :
+    Op (u++v) (IC.spin i u ++ IC.spin j v) false ((i && total u) ^^ (j && total v)) := by
+  simpa [source,target,net] using Op.shifts [(i,u),(j,v)]
+
+-- Fourier coefficients under simultaneous change of lift.
+theorem shear_weight (k : TC.Code) (e f i j : Bool) :
+    IC.weight (TC.shear k) e f i j =
+      sign ((i && e) ^^ (j && f)) * IC.weight k e f i j := by
+  exact (by decide +kernel : ∀ p q r s e f i j,
+    IC.weight (TC.shear ⟨p,q,r,s⟩) e f i j =
+      sign ((i && e) ^^ (j && f)) * IC.weight ⟨p,q,r,s⟩ e f i j)
+    k.p k.q k.r k.s e f i j
+
+def Difference (u v : Path) (n : Bool) :=
+  ∀ f d, Compatible f d → par f v = (par f u ^^ (d && n))
+theorem backwards {u v n} (h : Difference u v n) : Difference v u n := by
+  intro f d hd
+  rw [h f d hd]; simp
+
+theorem transport {u v n} (h : Difference u v n) (g : Q) :
+    Difference (move g u) (move g v) n := by
+  intro f d hd
+  rw [slide,slide]
+  apply h _ d
+  intro a
+  change f (mul g (mul 4 a)) = _
+  rw [show mul g (mul 4 a) = mul 4 (mul g a) from (TC.central.2.2.1 true g a).symm]
+  exact hd _
+
+theorem locality {u v b n} (o : Op u v b n) :
+    Difference (flatten u) (flatten v) n ∧ b = (cost u ^^ cost v) := by
+  induction o with
+  | earlier h =>
+    obtain ⟨r,c⟩ := IC.conserved h
+    exact ⟨fun f d hd => by rw [r f d hd]; simp,c⟩
+  | shifts l => exact ⟨blocks_effect l,by rw [blocks_cost]; simp⟩
+  | @induce g u v b n _ ih =>
+    rw [tag_flat,tag_flat,tag_cost,tag_cost]
+    refine ⟨transport ih.1 g,?_⟩
+    have e : localBits true g (flatten v) = localBits true g (flatten u) := by
+      rw [factor,factor]; unfold charge; rw [ih.1 X false x_ok]; simp
+    rw [e,ih.2]
+    exact (by decide +kernel : ∀ a b c : Bool, (b ^^ c) = ((a ^^ b) ^^ (a ^^ c))) _ _ _
+  | tensor _ _ ih ik =>
+    rw [tensor_flat,tensor_flat,tensor_cost,tensor_cost,ih.2,ik.2]
+    refine ⟨?_,(by decide +kernel : ∀ a b c d : Bool,
+      ((a ^^ b) ^^ (c ^^ d)) = ((a ^^ c) ^^ (b ^^ d))) _ _ _ _⟩
+    intro f d h
+    rw [cat,cat,ih.1 f d h,ik.1 f d h]
+    exact (by decide +kernel : ∀ a b d n m : Bool,
+      ((a ^^ (d && n)) ^^ (b ^^ (d && m))) = ((a ^^ b) ^^ (d && (n ^^ m)))) _ _ _ _ _
+  | turn _ ih =>
+    rw [mate_flat,mate_flat,mate_cost,mate_cost]
+    exact ⟨fun f d h => by rw [rev _ f,rev _ f]; exact backwards ih.1 f d h,
+      by rw [ih.2,Bool.xor_comm]⟩
+  | adj _ ih => exact ⟨backwards ih.1,by rw [ih.2,Bool.xor_comm]⟩
+  | seq _ _ ih ik =>
+    refine ⟨?_,by rw [ih.2,ik.2]; simp⟩
+    intro f d h
+    rw [ik.1 f d h,ih.1 f d h]
+    exact (by decide +kernel : ∀ a d n m : Bool,
+      ((a ^^ (d && n)) ^^ (d && m)) = (a ^^ (d && (n ^^ m)))) _ _ _ _
+
+def sector (u : Forest) := par X (flatten u)
+theorem jump {u v n} (h : Difference u v n) :
+    potential v = (potential u ^^ (par X u && n)) := by
+  unfold potential
+  rw [h X false x_ok,h Y false y_ok]
+  simp only [Bool.false_and,Bool.xor_false]
+  rw [h _ true (mark_ok _)]
+  exact (by decide +kernel : ∀ a c n : Bool,
+    (a && (c ^^ (true && n))) = ((a && c) ^^ (a && n))) _ _ _
+
+inductive Pathway : Forest → Forest → Bool → Bool → Prop where
+  | op {u v b n} : Op u v b n → Pathway u v b n
+  | vacuum (g u) : Pathway u (eps g u) (exponent true g u) false
+  | seq {u v w b c n m} : Pathway u v b n → Pathway v w c m → Pathway u w (b ^^ c) (n ^^ m)
+  | adj {u v b n} : Pathway u v b n → Pathway v u b n
+
+theorem identity {u v b n} (r : Pathway u v b n) :
+    (Closed (flatten u) ↔ Closed (flatten v)) ∧
+    (Closed (flatten u) → sector v = sector u ∧
+      b = (IC.correction u ^^ IC.correction v ^^ (sector u && n))) := by
+  induction r with
+  | op p =>
+    obtain ⟨s,e⟩ := locality p
+    refine ⟨by unfold Closed; rw [s _ false constant_ok]; simp,fun _ => ?_⟩
+    refine ⟨by unfold sector; rw [s X false x_ok]; simp,?_⟩
+    unfold IC.correction sector
+    rw [e,jump s]
+    exact (by decide +kernel : ∀ a b c d : Bool,
+      (a ^^ b) = (((a ^^ c) ^^ (b ^^ (c ^^ d))) ^^ d)) _ _ _ _
+  | vacuum g u =>
+    have a := IC.telescope (IC.Route.vacuum g u)
+    refine ⟨a.1,fun h => ⟨?_,by rw [a.2 h]; simp⟩⟩
+    unfold sector
+    rw [eps_flat,shifted,h]; simp
+  | seq _ _ ih ik =>
+    refine ⟨ih.1.trans ik.1,fun h => ?_⟩
+    obtain ⟨a,b⟩ := ih.2 h
+    obtain ⟨c,d⟩ := ik.2 (ih.1.mp h)
+    refine ⟨c.trans a,?_⟩
+    rw [b,d,a]
+    exact (by decide +kernel : ∀ x y z a n m : Bool,
+      (((x ^^ y) ^^ (a && n)) ^^ ((y ^^ z) ^^ (a && m))) =
+      ((x ^^ z) ^^ (a && (n ^^ m)))) _ _ _ _ _ _
+  | adj _ ih =>
+    refine ⟨ih.1.symm,fun h => ?_⟩
+    obtain ⟨a,b⟩ := ih.2 (ih.1.mpr h)
+    exact ⟨a.symm,by rw [a,b,Bool.xor_comm (IC.correction _) (IC.correction _)]⟩
+
+theorem holonomy {u b n} (h : Closed (flatten u)) (p : Pathway u u b n) :
+    b = (sector u && n) := by
+  rw [(identity p).2 h |>.2]; simp
+
+-- Each term may contain several closed contractions. We even allow
+-- the unknown global lift to act only after all terms are summed.
+structure Cycle where
+  start : Forest
+  closed : Closed (flatten start)
+  b : Bool
+  n : Bool
+  path : Pathway start start b n
+
+def parity (f : Cycle → Bool) : List Cycle → Bool
+  | [] => false
+  | x::xs => f x ^^ parity f xs
+def Linked (cs : List Cycle) := ∃ a, ∀ c ∈ cs, sector c.start = a
+theorem common_sector (cs : List Cycle) (a : Bool) (h : ∀ c ∈ cs, sector c.start = a) :
+    parity Cycle.b cs = (a && parity Cycle.n cs) := by
+  induction cs with
+  | nil => simp [parity]
+  | cons c cs ih =>
+    have e := holonomy c.closed c.path
+    rw [h c (by simp)] at e
+    rw [parity,parity,e,ih (fun d hd => h d (by simp [hd]))]
+    exact (by decide +kernel : ∀ x y z : Bool,
+      ((x && y) ^^ (x && z)) = (x && (y ^^ z))) _ _ _
+theorem one (c : Cycle) : Linked [c] :=
+  ⟨sector c.start,fun d hd => by simp at hd; subst d; rfl⟩
+theorem necessary (cs : List Cycle) (h : parity Cycle.n cs = false)
+    (b : parity Cycle.b cs = true) :
+    (∃ c ∈ cs, sector c.start = false ∧ c.n = true) ∧
+    (∃ c ∈ cs, sector c.start = true ∧ c.n = true) := by
+  have aux : ∀ (l : List Cycle) (a : Bool),
+      (parity Cycle.b l ^^ (a && parity Cycle.n l)) = true →
+      ∃ c ∈ l, sector c.start = !a ∧ c.n = true := by
+    intro l a
+    induction l with
+    | nil => simp [parity]
+    | cons c l ih =>
+      rw [parity,parity,holonomy c.closed c.path]
+      intro e
+      have f := (by decide +kernel : ∀ x n b a m : Bool,
+        (((x && n) ^^ b) ^^ (a && (n ^^ m))) = true →
+        (x = (!a) ∧ n = true) ∨ (b ^^ (a && m)) = true) _ _ _ _ _ e
+      rcases f with f | f
+      · exact ⟨c,by simp,f⟩
+      · obtain ⟨d,hd,q⟩ := ih f
+        exact ⟨d,by simp [hd],q⟩
+  exact ⟨aux cs true (by simp [h,b]),aux cs false (by simp [h,b])⟩
+
+structure Term where
+  cs : List Cycle
+  w : Int
+def eval (t r : Bool) (c : Term) : Int :=
+  sign ((t && parity Cycle.b c.cs) ^^ (r && parity Cycle.n c.cs)) * c.w
+def sum (t r : Bool) : List Term → Int
+  | [] => 0
+  | c::cs => eval t r c + sum t r cs
+
+theorem pair_sum (c : Term) (h : Linked c.cs) :
+    eval false false c + eval false true c = eval true false c + eval true true c := by
+  obtain ⟨a,h⟩ := h
+  unfold eval
+  rw [common_sector _ a h]
+  cases parity Cycle.n c.cs <;> cases a <;> simp [sign,Int.add_comm]
+theorem global (cs : List Term) (h : ∀ c ∈ cs, Linked c.cs) :
+    sum false false cs + sum false true cs = sum true false cs + sum true true cs := by
+  induction cs with
+  | nil => rfl
+  | cons c cs ih =>
+    have r := pair_sum c (h c (by simp))
+    have q := ih (fun d hd => h d (by simp [hd]))
+    simp only [sum]
+    omega
+
+-- This assumes only final scalar invariance in BOTH worlds.
+structure Test where
+  terms : List Term
+  link : ∀ c ∈ terms, Linked c.cs
+  inv : ∀ t, sum t false terms = sum t true terms
+def record (t : Bool) (x : Test) := sum t false x.terms
+theorem all_depth : record false = record true := by
+  funext x
+  have h := global x.terms x.link
+  have p := x.inv false
+  have q := x.inv true
+  unfold record
+  omega
+theorem impossible : ¬ Recover record := by
+  intro d
+  exact Bool.false_ne_true ((Obelisk.recovery_iff_constant_on_fibres _ id).mp d _ _ all_depth)
+theorem continuation {Y : Type} (f : (Test → Int) → Y) :
+    f (record false) = f (record true) := congrArg f all_depth
+
+-- The local choice is genuinely not fixed. A negative path with one
+-- flip and its matched, twice-flipped, invariant version.
+def first : Forest := [⟨[3],true,false⟩]
+def last : Forest := [⟨[0],true,false⟩]
+
+def strand (a : Q) : Forest := [⟨[a],true,false⟩]
+theorem rotate_pair (a b : Q) :
+    Pathway (IC.ex a b) (IC.ex b a) false false :=
+  .op (.earlier (.old (.old (.old (.rotate (strand a) (strand b))))))
+
+def jCycle : Cycle := by
+  have a : Pathway (IC.ex 0 6) (IC.ex 2 0) false false := .vacuum 2 _
+  have b : Pathway (IC.ex 2 0) (IC.ex 6 0) false true :=
+    .op (binary (strand 2) last true false)
+  exact ⟨IC.ex 0 6,rfl,false,true,(a.seq b).seq (rotate_pair 6 0)⟩
+def kCycle : Cycle := by
+  have a : Pathway (IC.ex 0 7) (IC.ex 3 0) true false := .vacuum 3 _
+  have b : Pathway (IC.ex 3 0) (IC.ex 7 0) false true :=
+    .op (binary first last true false)
+  exact ⟨IC.ex 0 7,rfl,true,true,(a.seq b).seq (rotate_pair 7 0)⟩
+theorem opposite :
+    sector jCycle.start = false ∧ sector kCycle.start = true ∧
+    parity Cycle.n [jCycle,kCycle] = false ∧ parity Cycle.b [jCycle,kCycle] = true :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+def pairedTerm : Term := ⟨[kCycle,kCycle],1⟩
+def exampleTest : Test where
+  terms := [pairedTerm]
+  link := by
+    intro c h
+    simp at h
+    subst c
+    exact ⟨sector kCycle.start,fun d hd => by simp [pairedTerm] at hd; subst d; rfl⟩
+  inv := by intro t; cases t <;> rfl
+theorem live : record true exampleTest = 1 ∧ kCycle.n = true ∧ kCycle.b = true :=
+  ⟨rfl,rfl,rfl⟩
+
+-- A boundary wire with grade (a,d) controls a lift on the other
+-- two arguments. d=false disables the device. d=true really controls
+-- the mixed rule by the exchange reference's own central eigenvalue.
+def relative (a d x e y f : Bool) :=
+  TC.phaseBit (if d then TC.flipped TC.mixed a else TC.idle) x e y f
+theorem relative_law (t a d : Bool) :
+    TC.Bi t (TC.gate (if d then TC.flipped TC.mixed a else TC.idle)) ∧
+    TC.Tensorator t (TC.gate (if d then TC.flipped TC.mixed a else TC.idle)) :=
+  ⟨TC.bi t _,TC.coherent (TC.bi t _)⟩
+theorem relative_control :
+    (∀ a d x e y f, relative a d (x ^^ e) e (y ^^ f) f =
+      relative (a ^^ d) d x e y f) ∧
+    (∀ a d x e y f, relative a d x e y f =
+      ((x && (f && d)) ^^ (a && (e && f && d)))) ∧
+    relative false true false true false true ≠ relative true true false true false true :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem internal (h u v : Forest) :
+    IC.Local (h ++ (u ++ v))
+      (IC.spin (total u && total v && total h) h ++
+        (IC.spin (total v && total h) u ++ v)) false := by
+  let l := [(total u && total v && total h,h),(total v && total h,u),(false,v)]
+  have z : net l = false := by
+    simp only [l,net]
+    exact (by decide +kernel : ∀ a b c : Bool,
+      (((a && b && c) && c) ^^ (((b && c) && a) ^^ ((false && b) ^^ false))) =
+      false) _ _ _
+  simpa [l,source,target,IC.spin] using IC.Local.balanced l z
+theorem cup_sector (u : Forest) : sector (u ++ mate u) = false := by
+  unfold sector
+  rw [tensor_flat,mate_flat,cat,rev]; simp
+
+-- Arbitrary memory spaces. Flip is the involution on reference
+-- amplitudes. On a shift block of parity n it anticommutes iff n.
+structure Frame (V : Type) where
+  flip : V → V
+  neg : V → V
+  twice : ∀ x, flip (flip x) = x
+  cancel : ∀ x, neg (neg x) = x
+  commute : ∀ x, flip (neg x) = neg (flip x)
+  init : V
+  ready : flip init = init
+  close : V → Int
+  blind : ∀ x, close (flip x) = close x
+  linear : ∀ x, close (neg x) = -close x
+
+variable {V : Type}
+def Cov (f : Frame V) (n : Bool) (g : V → V) :=
+  (∀ x, g (f.neg x) = f.neg (g x)) ∧
+  ∀ x, f.flip (g x) = if n then f.neg (g (f.flip x)) else g (f.flip x)
+theorem compose {f : Frame V} {n m g h} (a : Cov f n g) (b : Cov f m h) :
+    Cov f (n ^^ m) (h ∘ g) := by
+  constructor
+  · intro x; simp only [Function.comp_apply,a.1,b.1]
+  · intro x
+    cases n <;> cases m <;>
+      simp [Function.comp_apply,b.2,a.2,b.1,f.cancel]
+theorem neutral {f : Frame V} {g} (a : Cov f true g) : f.close (g f.init) = 0 := by
+  have h := f.blind (g f.init)
+  rw [a.2,f.ready,ite_eq_left rfl,f.linear] at h
+  omega
+theorem memory_loop {f : Frame V} {g} (c : Cycle) (a : Cov f c.n g) :
+    sign c.b * f.close (g f.init) = f.close (g f.init) := by
+  rw [holonomy c.closed c.path]
+  cases h : c.n
+  · simp [sign]
+  · rw [h] at a
+    rw [neutral a,Int.mul_zero]
+
+-- The two branches swap. The symmetric preparation/readout require
+-- no choice of orientation. Integers store unnormalised amplitudes.
+abbrev Two := Bool → Int
+def swapFrame : Frame Two where
+  flip x a := x (!a)
+  neg x a := -x a
+  twice x := by funext a; simp
+  cancel x := by funext a; simp
+  commute _ := rfl
+  init _ := 1
+  ready := rfl
+  close x := x false + x true
+  blind x := Int.add_comm _ _
+  linear x := by simp; omega
+def branchMap (k : TC.Code) (e f i j : Bool) (x : Two) : Two :=
+  fun a => IC.weight (TC.flipped k a) e f i j * x a
+theorem swap_covariant (k : TC.Code) (e f i j : Bool) :
+    Cov swapFrame ((i && e) ^^ (j && f)) (branchMap k e f i j) := by
+  constructor
+  · intro x; funext a; simp [branchMap,swapFrame,Int.mul_neg]
+  · intro x
+    cases h : ((i && e) ^^ (j && f)) <;>
+      funext a <;> cases a <;>
+        simp [swapFrame,branchMap,TC.flipped,shear_weight,h,sign,Int.neg_mul]
+
+-- One average performed independently per copy while a common
+-- reference is still live. This primitive is absent from Pathway.
+def response (t : Bool) (x : Two) : Two :=
+  fun a => TC.scalar (TC.flipped TC.mixed a) t * x a
+theorem values (t a : Bool) :
+    TC.scalar (TC.flipped TC.mixed a) t =
+      if t then 2 else if a then -2 else 6 := by
+  rw [TC.formula]; cases t <;> cases a <;> rfl
+
+def once (t : Bool) := swapFrame.close (response t swapFrame.init) / 2
+def twice (t : Bool) :=
+  swapFrame.close (response t (response t swapFrame.init)) / 2
+theorem amplitudes (t : Bool) :
+    once t = 2 ∧ twice t = if t then 4 else 20 := by
+  simp only [once,twice,swapFrame,response,values]
+  cases t <;> decide +kernel
+theorem independent (t : Bool) : once t * once t = 4 := by
+  rw [(amplitudes t).1]; rfl
+theorem two_repair :
+    (¬ Recover record) ∧ Recover twice ∧
+    (∀ t, decide (twice t = 4) = t) ∧
+    (¬ ∃ f : (Test → Int) → Int, ∀ t, f (record t) = twice t) := by
+  refine ⟨impossible,⟨fun x => decide (x.val = 4),?_⟩,?_,?_⟩
+  · intro t
+    change decide (twice t = 4) = t
+    rw [(amplitudes t).2]; cases t <;> rfl
+  · intro t
+    rw [(amplitudes t).2]; cases t <;> rfl
+  · rintro ⟨f,h⟩
+    have a := continuation f
+    rw [h,h,(amplitudes false).2,(amplitudes true).2] at a
+    contradiction
+
+-- A second, choice-free repair averages every coherent code.
+def ideal (k : TC.Code) (t : Bool) :=
+  if TC.signal k && !t then (if k.s then (-2 : Int) else 6) else 2
+def uniform (t l : Bool) :=
+  (TC.menu.map fun k =>
+    let y := TC.scalar (TC.flipped k l) t
+    y*y).sum / 16
+theorem no_code (t l : Bool) :
+    uniform t l = if t then 4 else 12 := by
+  have f : TC.scalar = ideal := funext fun k => funext (TC.formula k)
+  unfold uniform
+  rw [f]
+  cases t <;> cases l <;> decide +kernel
+
+-- Averaging the diagonal action of all coherent signs is precisely
+-- equality of the two ordered grade tensors.
+def signature (x e y f : Bool) := (x && y,x && f,e && y,e && f)
+theorem comparison : ∀ x e y f a d b g,
+    (TC.menu.map fun k => sign (TC.phaseBit k x e y f ^^ TC.phaseBit k a d b g)).sum =
+      if signature x e y f = signature a d b g then 16 else 0 := by decide +kernel
+theorem comparison_invariant : ∀ x e y f a d b g,
+    signature (x ^^ e) e (y ^^ f) f = signature (a ^^ d) d (b ^^ g) g ↔
+    signature x e y f = signature a d b g := by decide +kernel
+
+-- Even the otherwise hidden nonfixed type can be handled by one
+-- fixed linear combination per return, without asking which setting.
+def combine (k : TC.Code) (t : Bool) :=
+  TC.scalar k t + IC.withHelper k t - 2
+def second (k : TC.Code) (t : Bool) :=
+  (combine k t * combine k t + combine (TC.shear k) t * combine (TC.shear k) t) / 2
+theorem helper_formula (k : TC.Code) (t : Bool) :
+    IC.withHelper k t = if k.p && !t then (if k.r then 0 else 4) else 2 := by
+  have a : ∀ p q r s t, IC.withHelper ⟨p,q,r,s⟩ t =
+      if p && !t then (if r then 0 else 4) else 2 := by
+    simp only [IC.withHelper,IC.plain_branch]
+    decide +kernel
+  exact a k.p k.q k.r k.s t
+theorem hidden (k : TC.Code) (t : Bool) :
+    combine k t + combine (TC.shear k) t = 4 ∧
+    (second k t = 4 ↔ IC.Fixed k ∨ t = true) := by
+  have f : TC.scalar = ideal := funext fun k => funext (TC.formula k)
+  have h : IC.withHelper = fun k t =>
+      if k.p && !t then (if k.r then 0 else 4) else 2 :=
+    funext fun k => funext (helper_formula k)
+  unfold second combine
+  rw [h,f]
+  cases k with
+  | mk p q r s => cases p <;> cases q <;> cases r <;> cases s <;> cases t <;> decide +kernel
+
+-- Count separate boundary closures per term, never elementary gates.
+-- r is an arbitrary simultaneous relabelling of every insert.
+def Budget (n : Nat) (p : List Term) :=
+  (∀ c ∈ p, c.cs.length ≤ n) ∧ (∀ t, sum t false p = sum t true p)
+def observation (p : List Term) (t : Bool) := sum t false p
+theorem lower {p} (h : Budget 1 p) : ¬ Recover (observation p) := by
+  have z : ∀ c ∈ p, Linked c.cs := by
+    intro c hc
+    have m := h.1 c hc
+    cases e : c.cs with
+    | nil => exact ⟨false,by simp⟩
+    | cons x xs =>
+      cases xs with
+      | nil => exact one x
+      | cons y ys => simp [e] at m
+  let x : Test := ⟨p,z,h.2⟩
+  have q : observation p false = observation p true := congrFun all_depth x
+  intro f
+  exact Bool.false_ne_true ((Obelisk.recovery_iff_constant_on_fibres _ id).mp f _ _ q)
+
+-- Full RR trace decomposes into the neutral, j, and k contributions,
+-- each with multiplicity two after division by the group order.
+def parts : List Term := [⟨[],2⟩,⟨[jCycle],2⟩,⟨[kCycle],2⟩]
+theorem full_trace (t l : Bool) :
+    sum t l parts = TC.scalar (TC.flipped TC.mixed l) t := by
+  rw [values]; cases t <;> cases l <;> rfl
+def cross : List Term :=
+  parts.flatMap fun x => parts.map fun y => ⟨x.cs ++ y.cs, x.w * y.w⟩
+-- Both orientations are prepared and closed coherently. Add the
+-- opposite orientation with its Walsh sign, then divide by two.
+def average (c : Term) : Term :=
+  ⟨c.cs, (c.w + sign (parity Cycle.n c.cs) * c.w) / 2⟩
+def shared := cross.map average
+theorem expansion (t r : Bool) :
+    sum t r cross = sum t r parts * sum t r parts ∧
+    sum t r shared = (sum t false cross + sum t true cross) / 2 ∧
+    sum t r shared = twice t := by
+  rw [(amplitudes t).2]
+  cases t <;> cases r <;> exact ⟨rfl,rfl,rfl⟩
+theorem attained : Budget 2 shared ∧ Recover (observation shared) := by
+  refine ⟨⟨?_,fun t => (expansion t false).2.2.trans (expansion t true).2.2.symm⟩,?_⟩
+  · intro c h
+    simp [shared,cross,parts] at h
+    rcases h with h|h|h|h|h|h|h|h|h <;> subst c <;> decide +kernel
+  · have e : observation shared = twice := funext fun t => (expansion t false).2.2
+    rw [e]; exact two_repair.2.1
+theorem minimum (n : Nat) :
+    (∃ p, Budget n p ∧ Recover (observation p)) ↔ 2 ≤ n := by
+  constructor
+  · rintro ⟨p,⟨h,i⟩,r⟩
+    by_cases a : n ≤ 1
+    · exact False.elim (lower ⟨fun c m => Nat.le_trans (h c m) a,i⟩ r)
+    · omega
+  · intro h
+    exact ⟨shared,⟨fun c m => Nat.le_trans (attained.1.1 c m) h,attained.1.2⟩,attained.2⟩
+end SR
+-- Axiom audit
+#print axioms Obelisk.recovery_iff_constant_on_fibres
+#print axioms Cups.multiplier
+#print axioms Cups.regular_action
+#print axioms Cups.reverse_wire
+#print axioms Cups.natural_wire
+#print axioms Cups.boundary
+#print axioms Cups.loop
+#print axioms Cups.cat
+#print axioms Cups.rev
+#print axioms Cups.slide
+#print axioms Cups.preserves
+#print axioms Cups.comp
+#print axioms Cups.neutral
+#print axioms Cups.conserved
+#print axioms Cups.factor
+#print axioms Cups.shifted
+#print axioms Cups.cocycle
+#print axioms Cups.halves
+#print axioms Cups.fixed_sign
+#print axioms Cups.moved
+#print axioms Cups.undo
+#print axioms Cups.unique_sign
+#print axioms Cups.refl
+#print axioms Cups.back
+#print axioms Cups.chain
+#print axioms Cups.orbits
+#print axioms Cups.rooted
+#print axioms Cups.switch
+#print axioms Cups.no_change
+#print axioms Cups.ends
+#print axioms Cups.all_paths
+#print axioms Cups.obstruction
+#print axioms Cups.no_vacuum_witness
+#print axioms Cups.outer_cup
+#print axioms Cups.closes
+#print axioms Cups.size_group
+#print axioms Cups.count
+#print axioms Cups.answer
+#print axioms Cups.forced_indices
+#print axioms Cups.typed_half
+#print axioms Cups.split_input
+#print axioms Cups.inner_cap
+#print axioms Cups.live_split
+#print axioms Tower.merge_val
+#print axioms Tower.merge_debt
+#print axioms Tower.tag_flat
+#print axioms Tower.eps_flat
+#print axioms Tower.tag_cost
+#print axioms Tower.eps_cost
+#print axioms Tower.no_twist
+#print axioms Tower.offset_phase
+#print axioms Tower.eta_flat
+#print axioms Tower.eta_cost
+#print axioms Tower.tensor_cost
+#print axioms Tower.tensor_flat
+#print axioms Tower.mate_cost
+#print axioms Tower.mate_flat
+#print axioms Tower.triangle_free
+#print axioms Tower.triangle_restrict
+#print axioms Tower.plain_values
+#print axioms Tower.flattening
+#print axioms Tower.endpoints
+#print axioms Tower.every_return
+#print axioms Tower.retag_missing
+#print axioms Tower.lift_flat
+#print axioms Tower.local_counit
+#print axioms Tower.local_output
+#print axioms Tower.on_half
+#print axioms Tower.relative_pair
+#print axioms Tower.distinct
+#print axioms Tower.reduction
+#print axioms Tower.trace_table
+#print axioms Tower.eps_ready
+#print axioms Tower.multiplication
+#print axioms Tower.twist_law
+#print axioms Tower.equivariant_extension
+#print axioms Tower.restrict_extend
+#print axioms Tower.extend_restrict
+#print axioms Tower.balance
+#print axioms Tower.fixed_missing
+#print axioms Tower.fixed_present
+#print axioms Mono.tensor_phase
+#print axioms Mono.delta_equivariant
+#print axioms Mono.forced
+#print axioms Mono.unit_forced
+#print axioms Mono.frobenius
+#print axioms Mono.unequal_zero
+#print axioms Mono.distribute
+#print axioms Mono.diagonal
+#print axioms Mono.signs
+#print axioms Mono.paired
+#print axioms Mono.leftInverse
+#print axioms Mono.rightInverse
+#print axioms Mono.inverse_phase
+#print axioms Mono.fork_indices
+#print axioms Mono.eliminate
+#print axioms Mono.projection_inverse
+#print axioms Mono.fusion
+#print axioms Mono.central
+#print axioms Mono.coherent_change
+#print axioms Mono.cancellation
+#print axioms Mono.helper_identity
+#print axioms Mono.changing_is_not_exchange
+#print axioms Mono.bare_forbidden
+#print axioms Mono.strip
+#print axioms Mono.same_support
+#print axioms Mono.missing
+#print axioms Mono.endpoints
+#print axioms Mono.collision
+#print axioms Mono.impossible
+#print axioms Mono.no_detector
+#print axioms Separate.factor_helper
+#print axioms Separate.factor_detector
+#print axioms Separate.plain_iff
+#print axioms Separate.plain_support
+#print axioms Separate.uniform_return
+#print axioms Separate.off
+#print axioms Separate.select_row
+#print axioms Separate.fixed_factor
+#print axioms Separate.fixed_unit
+#print axioms Separate.fixed_support
+#print axioms Separate.all_helpers
+#print axioms Separate.orbit_support
+#print axioms Separate.old_fails
+#print axioms Separate.erase
+#print axioms Separate.strip
+#print axioms Separate.collision
+#print axioms Separate.impossible
+#print axioms Separate.determined
+#print axioms Separate.map_four
+#print axioms Separate.natural
+#print axioms Separate.symmetries
+#print axioms Separate.involutions
+#print axioms Separate.both_units
+#print axioms Separate.genuine
+#print axioms Separate.moves_helper
+#print axioms Separate.count_tags
+#print axioms Separate.trace_reduction
+#print axioms Separate.gap
+#print axioms Separate.sharp
+#print axioms Separate.readings
+#print axioms Separate.minimum
+#print axioms Separate.universal
+#print axioms Separate.actual_trace
+#print axioms Separate.traced_iff
+#print axioms Separate.prepared_no
+#print axioms Separate.inv_four
+#print axioms Separate.chart_change
+#print axioms Separate.chart_hyp
+#print axioms Separate.one_rigid
+#print axioms Separate.rank_minimum
+#print axioms Separate.attained
+#print axioms TC.grading
+#print axioms TC.factors
+#print axioms TC.form
+#print axioms TC.coherent
+#print axioms TC.classify
+#print axioms TC.distinct
+#print axioms TC.bi
+#print axioms TC.exactly
+#print axioms TC.old_fails
+#print axioms TC.laws
+#print axioms TC.central
+#print axioms TC.natural
+#print axioms TC.on_wires
+#print axioms TC.only_pair
+#print axioms TC.collapse
+#print axioms TC.branches
+#print axioms TC.inverse_walsh
+#print axioms TC.sectors
+#print axioms TC.formula
+#print axioms TC.exact_test
+#print axioms TC.decode
+#print axioms TC.observed
+#print axioms TC.pure_trivial
+#print axioms TC.minimum
+#print axioms TC.lift_change
+#print axioms TC.signal_lift
+#print axioms TC.fixed_lift
+#print axioms TC.robust
+#print axioms TC.gauge
+#print axioms TC.old_blind
+#print axioms TC.rank_two
+#print axioms TC.contraction
+#print axioms TC.physical
+#print axioms TC.closed_maps
+#print axioms TC.census
+#print axioms TC.all_trivial
+#print axioms TC.class_collision
+#print axioms TC.hide
+#print axioms TC.unsigned_lower
+#print axioms TC.unsigned_upper
+#print axioms IC.fixed_rule
+#print axioms IC.four
+#print axioms IC.paired
+#print axioms IC.even_support
+#print axioms IC.support_iff
+#print axioms IC.constant_ok
+#print axioms IC.x_ok
+#print axioms IC.y_ok
+#print axioms IC.translate
+#print axioms IC.par_xor
+#print axioms IC.par_mask
+#print axioms IC.par_const
+#print axioms IC.spin_cost
+#print axioms IC.spin_effect
+#print axioms IC.blocks_cost
+#print axioms IC.blocks_effect
+#print axioms IC.admitted
+#print axioms IC.conserved
+#print axioms IC.mark_ok
+#print axioms IC.mark_rule
+#print axioms IC.stable
+#print axioms IC.delta
+#print axioms IC.telescope
+#print axioms IC.all_depth
+#print axioms IC.collision
+#print axioms IC.impossible
+#print axioms IC.helper
+#print axioms IC.plain_branch
+#print axioms IC.helper_values
+#print axioms IC.single
+#print axioms IC.exact_boundary
+#print axioms IC.minimum
+#print axioms IC.automorphisms
+#print axioms IC.fixed_iff_perms
+#print axioms IC.common_neutral
+#print axioms IC.common_central
+#print axioms IC.descends
+#print axioms IC.simultaneous
+#print axioms IC.walsh_cancel
+#print axioms IC.common_admitted
+#print axioms IC.common_gate
+#print axioms IC.nonempty
+#print axioms IC.post
+#print axioms IC.hidden_lower
+#print axioms IC.hidden_upper
+#print axioms SR.binary
+#print axioms SR.shear_weight
+#print axioms SR.backwards
+#print axioms SR.transport
+#print axioms SR.locality
+#print axioms SR.jump
+#print axioms SR.identity
+#print axioms SR.holonomy
+#print axioms SR.common_sector
+#print axioms SR.one
+#print axioms SR.necessary
+#print axioms SR.pair_sum
+#print axioms SR.global
+#print axioms SR.all_depth
+#print axioms SR.impossible
+#print axioms SR.continuation
+#print axioms SR.rotate_pair
+#print axioms SR.opposite
+#print axioms SR.live
+#print axioms SR.relative_law
+#print axioms SR.relative_control
+#print axioms SR.internal
+#print axioms SR.cup_sector
+#print axioms SR.compose
+#print axioms SR.neutral
+#print axioms SR.memory_loop
+#print axioms SR.swap_covariant
+#print axioms SR.values
+#print axioms SR.amplitudes
+#print axioms SR.independent
+#print axioms SR.two_repair
+#print axioms SR.no_code
+#print axioms SR.comparison
+#print axioms SR.comparison_invariant
+#print axioms SR.helper_formula
+#print axioms SR.hidden
+#print axioms SR.lower
+#print axioms SR.full_trace
+#print axioms SR.expansion
+#print axioms SR.attained
+#print axioms SR.minimum

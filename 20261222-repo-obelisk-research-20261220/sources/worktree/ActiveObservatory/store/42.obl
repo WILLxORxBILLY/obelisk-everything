@@ -1,0 +1,47 @@
+model EncounterClosure { case [idle, p, q, pq, pqpq, centralP, centralQ, centralPQ] }
+read leftDistinct = [0,1,1,1,0,1,1,1]
+read rightDistinct = [1,1,1,0,1,1,1,0]
+read outerDistinct = [1,1,0,1,1,1,0,1]
+read returnedToSeed = [1,0,0,0,0,0,0,0]
+read one = [1,1,1,1,1,1,1,1]
+read seedPattern = other(one,leftDistinct)
+read oppositeOrigin = other(seedPattern,returnedToSeed)
+refute covers([leftDistinct,rightDistinct,outerDistinct],returnedToSeed)
+refute covers(leftDistinct,oppositeOrigin)
+refute covers(returnedToSeed,oppositeOrigin)
+prove covers([leftDistinct,returnedToSeed],oppositeOrigin)
+read sharedLabel = [1,1,1,1,0,1,1,1]
+prove covers([leftDistinct,rightDistinct,outerDistinct,sharedLabel],returnedToSeed)
+prove covers([leftDistinct,sharedLabel],oppositeOrigin)
+prove covers([returnedToSeed,sharedLabel],oppositeOrigin)
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0]
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct,acquired],[oppositeOrigin,returnedToSeed])
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct,oppositeOrigin,returnedToSeed],acquired)
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct,acquired],sharedLabel)
+read fixed = [0,0,0,0,1,0,0,0]
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct],fixed)
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct,acquired],fixed)
+read fixedOutput0 = [1,1,1,1,0,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([leftDistinct,rightDistinct,outerDistinct,fixedOutput0],returnedToSeed)
+prove covers([leftDistinct,rightDistinct,outerDistinct,returnedToSeed],fixedOutput0)
+prove covers([leftDistinct,fixedOutput0],oppositeOrigin)
+prove covers([leftDistinct,oppositeOrigin],fixedOutput0)
+prove covers([returnedToSeed,fixedOutput0],oppositeOrigin)
+prove covers([returnedToSeed,oppositeOrigin],fixedOutput0)
+read split = [0,0,0,0,1,0,0,0]
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct],split)
+prove covers([leftDistinct,outerDistinct,returnedToSeed,rightDistinct,acquired],split)
+read splitOutput0 = [1,1,1,1,0,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([leftDistinct,rightDistinct,outerDistinct,splitOutput0],returnedToSeed)
+prove covers([leftDistinct,rightDistinct,outerDistinct,returnedToSeed],splitOutput0)
+read splitOutput1 = [1,1,1,1,0,1,1,1]
+prove covers(split,splitOutput1)
+prove covers([leftDistinct,splitOutput1],oppositeOrigin)
+prove covers([leftDistinct,oppositeOrigin],splitOutput1)
+read splitOutput2 = [1,1,1,1,0,1,1,1]
+prove covers(split,splitOutput2)
+prove covers([returnedToSeed,splitOutput2],oppositeOrigin)
+prove covers([returnedToSeed,oppositeOrigin],splitOutput2)

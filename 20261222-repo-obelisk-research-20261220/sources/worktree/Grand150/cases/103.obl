@@ -1,0 +1,9 @@
+# Positions 21 and 25. Hypothetical projected real ports in a shared
+# two-dimensional energy eigenspace. All cases have the same energy.
+# Port pairs (e1,e1), (e1,e2), (e2,e2) have Gram determinants 0,1,0.
+model PortWitness { case [samefirst,independent,samesecond] }
+read energy = [0,0,0]
+read grampositive = [0,1,0]
+read removable = [1,0,1]
+refute covers(energy,removable)
+prove covers(grampositive,removable)

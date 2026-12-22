@@ -1,0 +1,1 @@
+Auxiliary sketches excluded from the certificate. Floating ranks from larger annular or differently oriented families are exploratory. They establish no physical circuit or all-geometry conclusion. The complete integer checks are in the parent directory. The archived draft endpart is subsumed by Bounds.lean.

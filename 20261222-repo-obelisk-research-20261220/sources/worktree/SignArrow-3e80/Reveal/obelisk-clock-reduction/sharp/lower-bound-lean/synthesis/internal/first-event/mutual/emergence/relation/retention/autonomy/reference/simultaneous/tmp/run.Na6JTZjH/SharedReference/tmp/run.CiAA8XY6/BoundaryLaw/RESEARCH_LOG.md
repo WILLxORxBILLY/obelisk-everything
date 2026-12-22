@@ -1,0 +1,1 @@
+- 2026-12-18 — [One-bit rigidity](research/records/2026-12-18-one-bit-rigidity.md) — **Kernel-checked** — One reciprocal comparison forces both complete local pairs under independent encoding. Full retention defeats universal erasure.

@@ -1,0 +1,9 @@
+model Origin {
+ case [o, x, y, xy, z, xz, yz, xyz]
+}
+read a = [0,1,0,1,0,1,0,1]
+read b = [0,0,1,1,0,0,1,1]
+read c = [0,0,0,0,1,1,1,1]
+read active = [0,1,1,1,1,1,1,1]
+refute build([a,b,c], [active], 1)
+prove build([a,b,c], [active], 2)

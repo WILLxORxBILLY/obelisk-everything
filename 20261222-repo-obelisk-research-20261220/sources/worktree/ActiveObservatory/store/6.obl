@@ -1,0 +1,42 @@
+model PortIncidenceFutures { case [pZeroQZero,pZeroQOne,pZeroQTwo,pOneQZero,pOneQOne,pTwoQZero] }
+read incidenceNow = [1,1,1,0,0,0]
+read incidenceAfterOne = [0,0,0,1,1,0]
+read incidenceAfterTwo = [1,0,0,0,0,1]
+read incidenceAfterThree = [0,1,0,0,0,0]
+read incidenceAfterFour = [0,0,1,1,0,0]
+read oneThenZero = [0,0,0,1,0,0]
+read oneThenOne = [0,0,0,0,1,0]
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],incidenceAfterFour)
+refute covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree],oneThenZero)
+read firstHitOneSecondHitFour = change(incidenceAfterOne,incidenceAfterFour)
+read firstHitOneNoHitFour = change(incidenceAfterOne,other(incidenceAfterOne,incidenceAfterFour))
+prove covers(firstHitOneSecondHitFour,oneThenZero)
+prove covers(firstHitOneNoHitFour,oneThenOne)
+read sharedLabel = [0,0,0,0,1,0]
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,sharedLabel],incidenceAfterFour)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,sharedLabel],oneThenZero)
+refute covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow],sharedLabel)
+read acquired = [0,0,0,0,1,0]
+prove covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow,acquired],[incidenceAfterFour,oneThenZero])
+prove covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow,incidenceAfterFour,oneThenZero],acquired)
+prove covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow,acquired],sharedLabel)
+read fixed = [0,0,0,0,1,0]
+refute covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow],fixed)
+prove covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,fixedOutput0],incidenceAfterFour)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,incidenceAfterFour],fixedOutput0)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,fixedOutput0],oneThenZero)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,oneThenZero],fixedOutput0)
+read split = [0,0,0,0,1,0]
+refute covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow],split)
+prove covers([incidenceAfterOne,incidenceAfterThree,incidenceAfterTwo,incidenceNow,acquired],split)
+read splitOutput0 = [0,0,0,0,1,0]
+prove covers(split,splitOutput0)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,splitOutput0],incidenceAfterFour)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,incidenceAfterFour],splitOutput0)
+read splitOutput1 = [0,0,0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,splitOutput1],oneThenZero)
+prove covers([incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree,oneThenZero],splitOutput1)

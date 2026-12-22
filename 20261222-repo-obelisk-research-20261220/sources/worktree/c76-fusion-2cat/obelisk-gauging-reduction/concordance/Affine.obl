@@ -1,0 +1,24 @@
+model Affine {
+ case [noneA,firstA,secondA,noneB,firstB,secondB]
+}
+read u = [0,1,0,0,1,0]
+read v = [0,0,1,0,0,1]
+read s = [0,0,0,1,1,1]
+read today = [0,1,0,0,0,1]
+read tomorrow = [0,0,1,0,1,0]
+read one = [1,1,1,1,1,1]
+read gap = other(u,v)
+read second = other(u,s)
+read panel = [gap,second]
+read decoded = change(gap,second)
+read errorBit = other(decoded,today)
+read minimal = [today,tomorrow]
+read after = [gap,other(second,one)]
+prove force(one,1,errorBit,0)
+prove covers(panel,minimal)
+refute covers(minimal,panel)
+prove covers(panel,after)
+prove build([u,v,s],[gap,second],0)
+prove encode([u,v,s],today,2,0)
+refute build([u,v,s],[today],0)
+prove build([u,v,s],[today],1)

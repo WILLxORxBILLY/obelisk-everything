@@ -1,0 +1,13 @@
+# L284 positions 155 and 161: fixed wording, speaker position, and claim scope.
+# bare and status are hypothetical current assertions of the full claim and
+# of planet status alone. Other rows model the reported qualified article
+# paraphrase, attributed question, and partial advocacy.
+model Pluto { case [bare, qualified, attributed, partial, status] }
+read exactclause = [1,0,1,0,0]
+read authorasserts = [1,1,0,0,1]
+read fullclaim = [1,1,1,0,0]
+read assertsa = [1,1,0,0,0]
+refute covers(exactclause,assertsa)
+refute covers(authorasserts,assertsa)
+refute covers(fullclaim,assertsa)
+prove covers([authorasserts,fullclaim],assertsa)

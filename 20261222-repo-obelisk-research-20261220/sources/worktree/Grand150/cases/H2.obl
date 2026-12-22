@@ -1,0 +1,9 @@
+# H2 position 230. On six cyclic sites at radius one, t=000001
+# and its complement 111110 share a boundary. The boundary's
+# one-neighborhood covers the singleton lift but not its complement.
+model ComplementLifts { case [singleton,complement] }
+read boundary = [0,0]
+read firstsite = [0,1]
+read allowed = [1,0]
+refute covers(boundary,allowed)
+prove covers([boundary,firstsite],allowed)

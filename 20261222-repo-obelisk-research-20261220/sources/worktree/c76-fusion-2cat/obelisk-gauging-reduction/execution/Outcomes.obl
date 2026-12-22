@@ -1,0 +1,21 @@
+model Outcomes { case [um,uc,tm,tc] }
+read twist = [0,0,1,1]
+read first = [0,0,0,1]
+read second = [0,1,0,0]
+read pooled = other(first,second)
+read symbol = [0,1,0,2]
+read readout = [first,second]
+read gate = [1,1,1,1]
+read liveQ = [1,1,1,1]
+refute covers(gate,twist)
+refute covers(liveQ,twist)
+refute covers(symbol,twist)
+refute covers(pooled,symbol)
+prove covers(readout,symbol)
+prove covers(symbol,readout)
+prove force(symbol,0,twist,"free")
+prove force(symbol,1,twist,0)
+prove force(symbol,2,twist,1)
+prove force(symbol,3,twist,"infeasible")
+prove force(pooled,1,twist,"free")
+prove force(pooled,0,twist,"free")

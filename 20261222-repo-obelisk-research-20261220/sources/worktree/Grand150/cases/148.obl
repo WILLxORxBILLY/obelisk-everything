@@ -1,0 +1,8 @@
+# Positions 1–6. Hypothetical samples at two azimuths and a fixed 0 < q < 1.
+# Each pair has a cap and side point that coincide in the hemisphere image.
+model Fold { case [capsun,sidesun,capshade,sideshade] }
+read endpoint = [0,0,1,1]
+read source = [0,1,2,3]
+read sheet = [0,1,0,1]
+refute covers(endpoint,sheet)
+prove covers(source,sheet)

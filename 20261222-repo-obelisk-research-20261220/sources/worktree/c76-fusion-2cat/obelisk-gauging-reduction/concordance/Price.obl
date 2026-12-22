@@ -1,0 +1,184 @@
+model Price {
+ case [c0,c1,c2,c3,c4,c5]
+}
+read u = [0, 1, 0, 0, 1, 0]
+read v = [0, 0, 1, 0, 0, 1]
+read s = [0, 0, 0, 1, 1, 1]
+read q2 = [0, 1, 0, 0, 0, 1]
+read q3 = [0, 1, 2, 0, 2, 1]
+read q5 = [0, 1, 2, 0, 3, 4]
+read q6 = [0, 1, 2, 3, 4, 5]
+read u0 = [0, 0, 0, 0, 0, 0]
+read u1 = [0, 1, 0, 0, 1, 0]
+read u2 = [0, 0, 1, 0, 0, 1]
+read u3 = [0, 1, 1, 0, 1, 1]
+read u4 = [0, 0, 0, 1, 1, 1]
+read u5 = [0, 1, 0, 1, 0, 1]
+read u6 = [0, 0, 1, 1, 1, 0]
+read u7 = [0, 1, 1, 1, 0, 0]
+read p0 = [0, 0, 0, 0, 0, 0]
+read p1 = [0, 1, 0, 0, 1, 0]
+read p2 = [0, 0, 1, 0, 0, 1]
+read p3 = [0, 1, 2, 0, 1, 2]
+read p4 = [0, 1, 1, 0, 1, 1]
+read p5 = [0, 0, 0, 1, 1, 1]
+read p6 = [0, 1, 0, 2, 3, 2]
+read p7 = [0, 0, 1, 2, 2, 3]
+read p8 = [0, 1, 2, 3, 4, 5]
+read p9 = [0, 1, 1, 2, 3, 3]
+read p10 = [0, 1, 0, 1, 0, 1]
+read p11 = [0, 1, 2, 1, 0, 3]
+read p12 = [0, 1, 2, 3, 2, 1]
+read p13 = [0, 0, 1, 1, 1, 0]
+read p14 = [0, 1, 2, 2, 3, 0]
+read p15 = [0, 1, 1, 1, 0, 0]
+read gap = other(u,v)
+read repair = change(s,gap)
+read selected = other(u,repair)
+read w2 = selected
+read w3 = [gap,selected]
+read w5 = [u,v,repair]
+read w6 = [u,v,s]
+prove covers(w2,q2)
+prove covers(q2,w2)
+refute build([u,v,s],[selected],0)
+prove build([u,v,s],[selected],1)
+prove covers(w3,q3)
+prove covers(q3,w3)
+refute build([u,v,s],[gap,selected],0)
+prove build([u,v,s],[gap,selected],1)
+prove covers(w5,q5)
+prove covers(q5,w5)
+refute build([u,v,s],[u,v,repair],0)
+prove build([u,v,s],[u,v,repair],1)
+prove covers(w6,q6)
+prove covers(q6,w6)
+prove build([u,v,s],[u,v,s],0)
+refute covers(p0,q2)
+prove covers(q2,p0)
+refute covers(p0,q3)
+prove covers(q3,p0)
+refute covers(p0,q5)
+prove covers(q5,p0)
+refute covers(p0,q6)
+prove covers(q6,p0)
+refute covers(p1,q2)
+refute covers(q2,p1)
+refute covers(p1,q3)
+refute covers(q3,p1)
+refute covers(p1,q5)
+prove covers(q5,p1)
+refute covers(p1,q6)
+prove covers(q6,p1)
+refute covers(p2,q2)
+refute covers(q2,p2)
+refute covers(p2,q3)
+refute covers(q3,p2)
+refute covers(p2,q5)
+prove covers(q5,p2)
+refute covers(p2,q6)
+prove covers(q6,p2)
+refute covers(p3,q2)
+refute covers(q2,p3)
+refute covers(p3,q3)
+refute covers(q3,p3)
+refute covers(p3,q5)
+prove covers(q5,p3)
+refute covers(p3,q6)
+prove covers(q6,p3)
+refute covers(p4,q2)
+refute covers(q2,p4)
+refute covers(p4,q3)
+prove covers(q3,p4)
+refute covers(p4,q5)
+prove covers(q5,p4)
+refute covers(p4,q6)
+prove covers(q6,p4)
+refute covers(p5,q2)
+refute covers(q2,p5)
+refute covers(p5,q3)
+refute covers(q3,p5)
+refute covers(p5,q5)
+refute covers(q5,p5)
+refute covers(p5,q6)
+prove covers(q6,p5)
+refute covers(p6,q2)
+refute covers(q2,p6)
+refute covers(p6,q3)
+refute covers(q3,p6)
+refute covers(p6,q5)
+refute covers(q5,p6)
+refute covers(p6,q6)
+prove covers(q6,p6)
+refute covers(p7,q2)
+refute covers(q2,p7)
+refute covers(p7,q3)
+refute covers(q3,p7)
+refute covers(p7,q5)
+refute covers(q5,p7)
+refute covers(p7,q6)
+prove covers(q6,p7)
+prove covers(p8,q2)
+refute covers(q2,p8)
+prove covers(p8,q3)
+refute covers(q3,p8)
+prove covers(p8,q5)
+refute covers(q5,p8)
+prove covers(p8,q6)
+prove covers(q6,p8)
+refute covers(p9,q2)
+refute covers(q2,p9)
+refute covers(p9,q3)
+refute covers(q3,p9)
+refute covers(p9,q5)
+refute covers(q5,p9)
+refute covers(p9,q6)
+prove covers(q6,p9)
+refute covers(p10,q2)
+refute covers(q2,p10)
+refute covers(p10,q3)
+refute covers(q3,p10)
+refute covers(p10,q5)
+refute covers(q5,p10)
+refute covers(p10,q6)
+prove covers(q6,p10)
+refute covers(p11,q2)
+refute covers(q2,p11)
+refute covers(p11,q3)
+refute covers(q3,p11)
+refute covers(p11,q5)
+refute covers(q5,p11)
+refute covers(p11,q6)
+prove covers(q6,p11)
+prove covers(p12,q2)
+refute covers(q2,p12)
+prove covers(p12,q3)
+refute covers(q3,p12)
+refute covers(p12,q5)
+refute covers(q5,p12)
+refute covers(p12,q6)
+prove covers(q6,p12)
+refute covers(p13,q2)
+refute covers(q2,p13)
+refute covers(p13,q3)
+refute covers(q3,p13)
+refute covers(p13,q5)
+refute covers(q5,p13)
+refute covers(p13,q6)
+prove covers(q6,p13)
+refute covers(p14,q2)
+refute covers(q2,p14)
+refute covers(p14,q3)
+refute covers(q3,p14)
+refute covers(p14,q5)
+refute covers(q5,p14)
+refute covers(p14,q6)
+prove covers(q6,p14)
+refute covers(p15,q2)
+refute covers(q2,p15)
+refute covers(p15,q3)
+refute covers(q3,p15)
+refute covers(p15,q5)
+refute covers(q5,p15)
+refute covers(p15,q6)
+prove covers(q6,p15)

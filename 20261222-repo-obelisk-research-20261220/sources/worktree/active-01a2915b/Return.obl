@@ -1,0 +1,22 @@
+model Return {
+ case [cold,warm]
+}
+read h = [0,1]
+read blank = [0,0]
+read unit = [1,1]
+# inverse on x, forward on y, square, inverse on x
+read a = other(unit,h)
+read k = other(blank,a)
+read y = other(blank,k)
+read t = other(unit,blank)
+read w = other(a,y)
+read x = other(unit,t)
+read finalh = other(w,x)
+read kept = [x,finalh]
+read full = [kept,y]
+read decoded = other(unit,y)
+refute covers(kept,h)
+prove covers(full,h)
+prove covers(h,full)
+prove covers(a,h)
+prove covers(decoded,h)

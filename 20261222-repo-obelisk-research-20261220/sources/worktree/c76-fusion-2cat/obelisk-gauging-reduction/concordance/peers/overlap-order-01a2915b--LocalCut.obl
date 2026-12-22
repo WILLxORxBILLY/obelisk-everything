@@ -1,0 +1,13 @@
+model LocalCut {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8]
+}
+read c = [0,0,0,1,1,1,2,2,2]
+read d = [0,1,2,0,1,2,0,1,2]
+read x = [0,1,2,1,0,2,2,1,0]
+read y = [0,0,0,1,2,2,2,1,1]
+read extra = [0,0,0,1,1,1,0,0,0]
+read carries = [c,d]
+prove covers([c,x],carries)
+prove covers([y,d],carries)
+refute covers([y,x],carries)
+prove covers([y,x,extra],carries)

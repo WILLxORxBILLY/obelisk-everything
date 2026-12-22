@@ -1,0 +1,15 @@
+model Rivals {
+ case [c0,c1,c2,c3,c4]
+}
+read ring = [0, 1, 2, 0, 2]
+read sign = [1, 0, 0, 0, 1]
+read modelId = [0, 1, 2, 3, 4]
+read bulk = [0, 1, 0, 0, 0]
+read both = [ring,sign]
+refute covers(ring,modelId)
+refute covers(sign,modelId)
+prove covers(both,modelId)
+prove covers(ring,bulk)
+prove force(ring,1,bulk,1)
+refute force(ring,0,sign)
+refute force(ring,2,sign)

@@ -1,0 +1,114 @@
+import Obelisk
+import ObeliskV6.Analysis.Gauging.C76GaugingSeparation
+open ObeliskV6.Bridges
+open Obelisk.Readings.ClosureMemory
+#print axioms Obelisk.recovery_iff_constant_on_fibres
+#print axioms C76Gauging.transport
+#print axioms C76Gauging.collision
+#print axioms ObeliskV6.Bridges.CosetTransport.end_iff
+def DualCount (f : E → E → E) :=
+  ((List.finRange 8).filter (fun a => f a a == 0)).length
+
+theorem guarded (i : Fin 4) (l : Fin 3) :
+    (∃ A, CosetTransport.Decorates GluingRecovery.zero QuaternionFourClass.tt i l A ∧
+      CosetTransport.Table A D ∧ DualCount D = 6) ∧
+    (∃ A, CosetTransport.Decorates C76Gauging.C76 QuaternionFourClass.tt i l A ∧
+      CosetTransport.Table A H ∧ DualCount H = 2) := by
+  obtain ⟨⟨A,ha,ta,_⟩,⟨B,hb,tb,_⟩⟩ := C76Gauging.transport i l
+  exact ⟨⟨A,ha,ta,by decide +kernel⟩,⟨B,hb,tb,by decide +kernel⟩⟩
+#print axioms guarded
+
+open ObeliskSearch
+open CosetTransport
+def edge (_ : Unit) (link : Bool) :=
+  (if link then DualCount D else 8) ≠ (if link then DualCount H else 8)
+theorem future_links (s t : Bool → Prop) :
+    SameFuture edge s t ↔ (s true ↔ t true) := by
+  have a : Irredundant edge := fun i j h => False.elim (h (Subsingleton.elim i j))
+  have b : ∀ p, edge () p ↔ p = true := by unfold edge; decide +kernel
+  rw [memory_iff a]
+  simp [Hit,b]
+#print axioms future_links
+
+open QuaternionFourClass (tt univ)
+open GluingRecovery (Matches)
+theorem all_tables (t : Bool) (i : Fin 4) (l : Fin 3) :
+    (∃ A, Decorates (bulk t) tt i l A) ∧
+    ∀ A, Decorates (bulk t) tt i l A → Table A (prod t) ∧
+    DualCount (prod t) = (if t then 2 else 6) := by
+  refine ⟨⟨model t l,base t tt QuaternionDomainWall.tt_central rfl i l⟩,?_⟩
+  intro A h
+  have same : Matches (bulk t) (bulk t) := by
+    have e : (fun a b c d => bulk t a b c d - bulk t a b c d) = GluingRecovery.zero := by
+      funext a b c d
+      simp [GluingRecovery.zero]
+    unfold Matches
+    rw [e]; exact GluingRecovery.flat univ
+  obtain ⟨v,r⟩ := reduce_all same tt QuaternionDomainWall.tt_central rfl i l A h
+  exact ⟨table_of v r, (by decide +kernel : ∀ b, DualCount (prod b) =
+    (if b then 2 else 6)) t⟩
+#print axioms all_tables
+
+-- Returning through a dual really uses an inverse in the guarded product.
+-- Removing the matching constraint still leaves eight ways to close, even
+-- though requiring the two lines to be identical changes the answer.
+def inverse (t : Bool) (a : E) := prod t a (prod t a a)
+def pairedCount (t : Bool) :=
+  ((List.finRange 8).filter (fun a => prod t a (inverse t a) == 0)).length
+theorem dual_line : ∀ t a, prod t a (inverse t a) = 0 ∧
+    prod t (inverse t a) a = 0 ∧ ∀ b, prod t a b = 0 ↔ inverse t a = b := by
+  decide +kernel
+theorem guarded_dual (t : Bool) (i : Fin 4) (l : Fin 3) :
+    (∃ A, Decorates (bulk t) tt i l A) ∧
+    ∀ A, Decorates (bulk t) tt i l A →
+      Table A (prod t) ∧ pairedCount t = 8 ∧ DualCount (prod t) = (if t then 2 else 6) := by
+  obtain ⟨h,r⟩ := all_tables t i l
+  exact ⟨h,fun A ha => ⟨(r A ha).1,(by decide +kernel : ∀ b, pairedCount b = 8) t,(r A ha).2⟩⟩
+#print axioms dual_line
+#print axioms guarded_dual
+
+-- The identity summand is always present. All four return arrows
+-- are needed to specify the unweighted stabilizer average in this chart.
+open QuaternionClass (Q mul)
+theorem stabilizer : (∀ g, site false g = false ↔ ∃ n, g = powI n) ∧
+    (∀ p g, site p g = p ↔ site false g = false) ∧
+    (∀ a b, powI a = powI b → a = b) ∧
+    (∀ t e a, factor t e 0 a = 0 ∧ factor t e a 0 = 0) :=
+  ⟨cosets.2.2,by decide +kernel,by decide +kernel,by decide +kernel⟩
+#print axioms stabilizer
+
+-- Check the complete set of power indices which the unit-object helper
+-- can pass on a same-source block. No preferred generator in the gate.
+def countReturns (p : Bool) :=
+  ((List.finRange 8).filter fun g => site p g == p).length
+theorem paired_reference :
+    (∀ p, countReturns p = 4) ∧
+    (∀ t g a, factor t false g a = 0) ∧
+    (∀ i l, (∃ A, Decorates (bulk true) tt i l A) ∧
+      ∀ A, Decorates (bulk true) tt i l A → Table A (prod true) ∧
+        DualCount (prod true) = 2) :=
+  ⟨by decide +kernel,by decide +kernel,fun i l => all_tables true i l⟩
+#print axioms paired_reference
+
+-- Guarded multiplier of an induced composite is the product of the
+-- component multipliers (additive exponents modulo four).
+theorem tensor_multiplier :
+    (∀ t e f a b, factor t (e ^^ f) a b % 4 =
+        (factor t e a b + factor t f a b) % 4) ∧
+    (∀ g h a : Q, mul g a = mul h a ↔ g = h) ∧
+    (∀ t l p e g a, B t l (p ^^ e) g a % 4 =
+        (B t l p g a + factor t e g a) % 4) :=
+  ⟨by decide +kernel,by decide +kernel,multiplier⟩
+#print axioms tensor_multiplier
+
+-- The diagonal action is honest in both charts. Both odd powers
+-- stabilize both sites and are exchanged by quaternion conjugation.
+def fourth (q : Q) := mul (mul q q) q
+theorem axis_guard :
+    (∀ t g h, factor t false g h = 0) ∧
+    (∀ n p, site p (powI n) = p) ∧
+    (∀ g n, mul (mul g (powI n)) (fourth g) =
+      if site false g then fourth (powI n) else powI n) ∧
+    (∀ n m, mul (powI n) (powI m) = powI (n+m)) :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
+#print axioms axis_guard

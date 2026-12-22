@@ -1,0 +1,13 @@
+model Closed {
+ port [A,B,R]
+ compare([[A,B]])
+}
+AR = other(A,R)
+BR = other(B,R)
+case live = [A,AR,B,BR]
+read u = compare(B,live)
+read v = compare(A,live)
+read h = compare(R,live)
+read allQ = [u,v,h]
+refute perp(allQ)
+prove covers(allQ,u)

@@ -1,0 +1,8 @@
+# Hypothetical finite illustration of printed signatures and swapped instance arguments (positions 4, 6).
+# The first two cases print alike but have distinct elaborated contracts.
+model Signature { case [original,swapped,unrelated] }
+read printed = [0,0,1]
+read instanceargument = [0,1,0]
+read contract = [0,1,2]
+refute covers(printed,contract)
+prove covers([printed,instanceargument],contract)

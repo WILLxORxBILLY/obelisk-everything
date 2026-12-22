@@ -1,0 +1,12 @@
+# Hypothetical parity witness for the pair-blind interiors (positions 69–73).
+# Each world has four equally weighted atoms. Every two footprint flags
+# take all four patterns in both worlds, but triple membership occurs only in the odd world.
+model FootprintParity { case [zero,third,second,secondthird,first,firstthird,firstsecond,all] }
+read first = [0,0,0,0,1,1,1,1]
+read second = [0,0,1,1,0,0,1,1]
+read third = [0,1,0,1,0,1,0,1]
+read world = [0,1,1,0,1,0,0,1]
+refute covers([first,second],world)
+refute covers([first,third],world)
+refute covers([second,third],world)
+prove covers([first,second,third],world)

@@ -1,0 +1,131 @@
+model LiteralProfileFibre {
+  case [answer7,answer23,answer39,answer55,answer71,answer87,answer103,answer119,answer135,answer151,answer167,answer183,answer199,answer215,answer231,answer247]
+}
+read literalProfile = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read intrinsicAnswer = [7,23,39,55,71,87,103,119,135,151,167,183,199,215,231,247]
+read translation16 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read translation32 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read translation64 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read translation128 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+refute covers(literalProfile,intrinsicAnswer)
+refute covers([literalProfile,translation32,translation64,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation64,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation32,translation128],intrinsicAnswer)
+refute covers([literalProfile,translation16,translation32,translation64],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,translation128],intrinsicAnswer)
+read sharedLabel = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers([literalProfile,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation64,translation128,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation64,translation128,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation128,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,sharedLabel],intrinsicAnswer)
+prove covers([literalProfile,translation128,translation16,translation32,translation64],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove covers([literalProfile,translation128,translation16,translation32,translation64,acquired],[intrinsicAnswer])
+prove covers([literalProfile,translation128,translation16,translation32,translation64,intrinsicAnswer],acquired)
+prove covers([literalProfile,translation128,translation16,translation32,translation64,acquired],sharedLabel)
+read fixed = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers([literalProfile,translation128,translation16,translation32,translation64],fixed)
+prove covers([literalProfile,translation128,translation16,translation32,translation64,acquired],fixed)
+read fixedOutput0 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(fixed,fixedOutput0)
+prove covers([literalProfile,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation32,translation64,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation64,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation64,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation64,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation32,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation32,translation64,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,intrinsicAnswer],fixedOutput0)
+read split = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers([literalProfile,translation128,translation16,translation32,translation64],split)
+prove covers([literalProfile,translation128,translation16,translation32,translation64,acquired],split)
+read splitOutput0 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(split,splitOutput0)
+prove covers([literalProfile,splitOutput0],intrinsicAnswer)
+prove covers([literalProfile,intrinsicAnswer],splitOutput0)
+read splitOutput1 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(split,splitOutput1)
+prove covers([literalProfile,translation32,translation64,translation128,splitOutput1],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation64,translation128,intrinsicAnswer],splitOutput1)
+read splitOutput2 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(split,splitOutput2)
+prove covers([literalProfile,translation16,translation64,translation128,splitOutput2],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation64,translation128,intrinsicAnswer],splitOutput2)
+read splitOutput3 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(split,splitOutput3)
+prove covers([literalProfile,translation16,translation32,translation128,splitOutput3],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation128,intrinsicAnswer],splitOutput3)
+read splitOutput4 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(split,splitOutput4)
+prove covers([literalProfile,translation16,translation32,translation64,splitOutput4],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,translation64,intrinsicAnswer],splitOutput4)
+prove covers(fixedOutput0,intrinsicAnswer)
+prove covers(intrinsicAnswer,fixedOutput0)
+prove covers([fixedOutput0],intrinsicAnswer)
+prove covers([intrinsicAnswer],fixedOutput0)
+prove covers(fixedOutput0,intrinsicAnswer)
+prove covers(intrinsicAnswer,fixedOutput0)
+prove covers([translation32,translation64,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([translation32,translation64,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation64,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation64,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation32,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation32,translation64,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation64,intrinsicAnswer],fixedOutput0)
+prove covers(fixedOutput0,intrinsicAnswer)
+prove covers(intrinsicAnswer,fixedOutput0)
+prove covers([translation16,translation64,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([translation16,translation64,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation64,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation64,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation64,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation64,intrinsicAnswer],fixedOutput0)
+prove covers(fixedOutput0,intrinsicAnswer)
+prove covers(intrinsicAnswer,fixedOutput0)
+prove covers([translation16,translation32,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([translation16,translation32,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation32,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation128,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation128,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation32,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,intrinsicAnswer],fixedOutput0)
+prove covers(fixedOutput0,intrinsicAnswer)
+prove covers(intrinsicAnswer,fixedOutput0)
+prove covers([translation16,translation32,translation64,fixedOutput0],intrinsicAnswer)
+prove covers([translation16,translation32,translation64,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation32,translation64,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation32,translation64,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation64,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation64,intrinsicAnswer],fixedOutput0)
+prove covers([literalProfile,translation16,translation32,fixedOutput0],intrinsicAnswer)
+prove covers([literalProfile,translation16,translation32,intrinsicAnswer],fixedOutput0)
+read afterLoss = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(afterLoss,[intrinsicAnswer])
+prove covers([intrinsicAnswer],afterLoss)
+read returnCode0 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,intrinsicAnswer)
+prove covers(intrinsicAnswer,returnCode0)
+read returnCode1 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,intrinsicAnswer)
+prove covers(intrinsicAnswer,returnCode1)
+read returnCode2 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,intrinsicAnswer)
+prove covers(intrinsicAnswer,returnCode2)
+read returnCode3 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,intrinsicAnswer)
+prove covers(intrinsicAnswer,returnCode3)
+read returnCode4 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+prove covers(afterLoss,returnCode4)
+prove covers(returnCode4,intrinsicAnswer)
+prove covers(intrinsicAnswer,returnCode4)

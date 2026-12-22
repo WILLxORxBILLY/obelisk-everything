@@ -1,0 +1,71 @@
+model SwitchingDiagnostic { case [firstRepeat,secondRepeat,firstSwitch,secondSwitch] }
+read implementation = [1,0,1,0]
+read alternating = [0,0,1,1]
+read repeatRecord = [1,1,1,1]
+read lostSignal = change(implementation,alternating)
+refute covers(repeatRecord,lostSignal)
+refute covers(implementation,lostSignal)
+refute covers(alternating,lostSignal)
+prove covers([implementation,alternating],lostSignal)
+read sharedLabel = [1,1,0,1]
+prove covers([repeatRecord,sharedLabel],lostSignal)
+prove covers([implementation,sharedLabel],lostSignal)
+prove covers([alternating,sharedLabel],lostSignal)
+prove covers([alternating,implementation,repeatRecord],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([alternating,implementation,repeatRecord,acquired],[lostSignal])
+prove covers([alternating,implementation,repeatRecord,lostSignal],acquired)
+prove covers([alternating,implementation,repeatRecord,acquired],sharedLabel)
+read fixed = [0,0,1,0]
+prove covers([alternating,implementation,repeatRecord],fixed)
+prove covers([alternating,implementation,repeatRecord,acquired],fixed)
+read fixedOutput0 = [0,0,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([repeatRecord,fixedOutput0],lostSignal)
+prove covers([repeatRecord,lostSignal],fixedOutput0)
+prove covers([implementation,fixedOutput0],lostSignal)
+prove covers([implementation,lostSignal],fixedOutput0)
+prove covers([alternating,fixedOutput0],lostSignal)
+prove covers([alternating,lostSignal],fixedOutput0)
+read split = [0,0,1,0]
+prove covers([alternating,implementation,repeatRecord],split)
+prove covers([alternating,implementation,repeatRecord,acquired],split)
+read splitOutput0 = [0,0,1,0]
+prove covers(split,splitOutput0)
+prove covers([repeatRecord,splitOutput0],lostSignal)
+prove covers([repeatRecord,lostSignal],splitOutput0)
+read splitOutput1 = [0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([implementation,splitOutput1],lostSignal)
+prove covers([implementation,lostSignal],splitOutput1)
+read splitOutput2 = [0,0,1,0]
+prove covers(split,splitOutput2)
+prove covers([alternating,splitOutput2],lostSignal)
+prove covers([alternating,lostSignal],splitOutput2)
+prove covers(fixedOutput0,lostSignal)
+prove covers(lostSignal,fixedOutput0)
+prove covers([fixedOutput0],lostSignal)
+prove covers([lostSignal],fixedOutput0)
+prove covers(fixedOutput0,lostSignal)
+prove covers(lostSignal,fixedOutput0)
+prove covers([fixedOutput0],lostSignal)
+prove covers([lostSignal],fixedOutput0)
+prove covers(fixedOutput0,lostSignal)
+prove covers(lostSignal,fixedOutput0)
+prove covers([fixedOutput0],lostSignal)
+prove covers([lostSignal],fixedOutput0)
+read afterLoss = [0,0,1,0]
+prove covers(afterLoss,[lostSignal])
+prove covers([lostSignal],afterLoss)
+read returnCode0 = [0,0,1,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,lostSignal)
+prove covers(lostSignal,returnCode0)
+read returnCode1 = [0,0,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,lostSignal)
+prove covers(lostSignal,returnCode1)
+read returnCode2 = [0,0,1,0]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,lostSignal)
+prove covers(lostSignal,returnCode2)

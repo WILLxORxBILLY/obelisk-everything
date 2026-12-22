@@ -1,0 +1,80 @@
+model Interleave {
+ port [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1], [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1], [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], [1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
+}
+# 5 to 6, permission verified separately from the graph turn
+path0step1 = turn(p5,p6,compare)
+# 0 to 1, permission verified separately from the graph turn
+path0step2 = turn(p0,p1,path0step1)
+# 1 to 0, permission verified separately from the graph turn
+path0step3 = turn(p1,p0,path0step2)
+# 0 to 1, permission verified separately from the graph turn
+path0step4 = turn(p0,p1,path0step3)
+# 1 to 0, permission verified separately from the graph turn
+path0step5 = turn(p1,p0,path0step4)
+# 0 to 1, permission verified separately from the graph turn
+path0step6 = turn(p0,p1,path0step5)
+# 1 to 0, permission verified separately from the graph turn
+path0step7 = turn(p1,p0,path0step6)
+# 6 to 5, permission verified separately from the graph turn
+path0step8 = turn(p6,p5,path0step7)
+# 5 to 6, permission verified separately from the graph turn
+path0step9 = turn(p5,p6,path0step8)
+# 6 to 5, permission verified separately from the graph turn
+path0step10 = turn(p6,p5,path0step9)
+# 5 to 6, permission verified separately from the graph turn
+path0step11 = turn(p5,p6,path0step10)
+# 6 to 5, permission verified separately from the graph turn
+path0step12 = turn(p6,p5,path0step11)
+# 5 to 6, permission verified separately from the graph turn
+path1step1 = turn(p5,p6,compare)
+# 0 to 1, permission verified separately from the graph turn
+path1step2 = turn(p0,p1,path1step1)
+# 1 to 0, permission verified separately from the graph turn
+path1step3 = turn(p1,p0,path1step2)
+# 0 to 1, permission verified separately from the graph turn
+path1step4 = turn(p0,p1,path1step3)
+# 6 to 5, permission verified separately from the graph turn
+path1step5 = turn(p6,p5,path1step4)
+# 5 to 6, permission verified separately from the graph turn
+path1step6 = turn(p5,p6,path1step5)
+# 6 to 5, permission verified separately from the graph turn
+path1step7 = turn(p6,p5,path1step6)
+# 1 to 0, permission verified separately from the graph turn
+path1step8 = turn(p1,p0,path1step7)
+# 0 to 1, permission verified separately from the graph turn
+path1step9 = turn(p0,p1,path1step8)
+# 1 to 0, permission verified separately from the graph turn
+path1step10 = turn(p1,p0,path1step9)
+# 5 to 6, permission verified separately from the graph turn
+path1step11 = turn(p5,p6,path1step10)
+# 6 to 5, permission verified separately from the graph turn
+path1step12 = turn(p6,p5,path1step11)
+# 5 to 6, permission verified separately from the graph turn
+path2step1 = turn(p5,p6,compare)
+# 6 to 5, permission verified separately from the graph turn
+path2step2 = turn(p6,p5,path2step1)
+# 5 to 6, permission verified separately from the graph turn
+path2step3 = turn(p5,p6,path2step2)
+# 6 to 5, permission verified separately from the graph turn
+path2step4 = turn(p6,p5,path2step3)
+# 0 to 1, permission verified separately from the graph turn
+path2step5 = turn(p0,p1,path2step4)
+# 1 to 0, permission verified separately from the graph turn
+path2step6 = turn(p1,p0,path2step5)
+# 0 to 1, permission verified separately from the graph turn
+path2step7 = turn(p0,p1,path2step6)
+# 1 to 0, permission verified separately from the graph turn
+path2step8 = turn(p1,p0,path2step7)
+# 0 to 1, permission verified separately from the graph turn
+path2step9 = turn(p0,p1,path2step8)
+# 1 to 0, permission verified separately from the graph turn
+path2step10 = turn(p1,p0,path2step9)
+# 5 to 6, permission verified separately from the graph turn
+path2step11 = turn(p5,p6,path2step10)
+# 6 to 5, permission verified separately from the graph turn
+path2step12 = turn(p6,p5,path2step11)
+pairAB = [p0,p1]
+pairBA = [p1,p0]
+orbitAB = braid(pairAB,[0,0,0])
+orbitBA = braid(pairBA,[0,0,0])

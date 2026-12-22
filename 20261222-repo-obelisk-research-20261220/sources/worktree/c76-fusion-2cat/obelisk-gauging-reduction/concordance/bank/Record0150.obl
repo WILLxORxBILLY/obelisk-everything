@@ -1,0 +1,73 @@
+model Record0150 {
+ case [c0,c1]
+}
+read given = [0, 0]
+read target = [0, 1]
+refute covers(given,target)
+read p0 = [0, 0]
+read p1 = [0, 0]
+read p2 = [0, 0]
+read p3 = [0, 0]
+read p4 = [0, 0]
+read r0 = [given,p0]
+refute covers(r0,target)
+read r1 = [given,p1]
+refute covers(r1,target)
+read r2 = [given,p2]
+refute covers(r2,target)
+read r3 = [given,p3]
+refute covers(r3,target)
+read r4 = [given,p4]
+refute covers(r4,target)
+read r5 = [given,p0,p1]
+refute covers(r5,target)
+read r6 = [given,p0,p2]
+refute covers(r6,target)
+read r7 = [given,p0,p3]
+refute covers(r7,target)
+read r8 = [given,p0,p4]
+refute covers(r8,target)
+read r9 = [given,p1,p2]
+refute covers(r9,target)
+read r10 = [given,p1,p3]
+refute covers(r10,target)
+read r11 = [given,p1,p4]
+refute covers(r11,target)
+read r12 = [given,p2,p3]
+refute covers(r12,target)
+read r13 = [given,p2,p4]
+refute covers(r13,target)
+read r14 = [given,p3,p4]
+refute covers(r14,target)
+read r15 = [given,p0,p1,p2]
+refute covers(r15,target)
+read r16 = [given,p0,p1,p3]
+refute covers(r16,target)
+read r17 = [given,p0,p1,p4]
+refute covers(r17,target)
+read r18 = [given,p0,p2,p3]
+refute covers(r18,target)
+read r19 = [given,p0,p2,p4]
+refute covers(r19,target)
+read r20 = [given,p0,p3,p4]
+refute covers(r20,target)
+read r21 = [given,p1,p2,p3]
+refute covers(r21,target)
+read r22 = [given,p1,p2,p4]
+refute covers(r22,target)
+read r23 = [given,p1,p3,p4]
+refute covers(r23,target)
+read r24 = [given,p2,p3,p4]
+refute covers(r24,target)
+read r25 = [given,p0,p1,p2,p3]
+refute covers(r25,target)
+read r26 = [given,p0,p1,p2,p4]
+refute covers(r26,target)
+read r27 = [given,p0,p1,p3,p4]
+refute covers(r27,target)
+read r28 = [given,p0,p2,p3,p4]
+refute covers(r28,target)
+read r29 = [given,p1,p2,p3,p4]
+refute covers(r29,target)
+read r30 = [given,p0,p1,p2,p3,p4]
+refute covers(r30,target)

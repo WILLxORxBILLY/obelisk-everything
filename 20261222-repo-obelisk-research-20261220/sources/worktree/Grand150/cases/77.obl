@@ -1,0 +1,15 @@
+# Hypothetical two-table square move illustrating positions 5, 19–23, 68.
+# On i <= j at n=3, first has unit masses at (1,2) and (2,3).
+# Second has unit masses at (1,3) and (2,2). Divide all masses by two
+# to obtain probability tables. Reads below are integer counts.
+model EndpointSquare { case [first,second] }
+read rowone = [1,1]
+read rowtwo = [1,1]
+read rowthree = [0,0]
+read colone = [0,0]
+read coltwo = [1,1]
+read colthree = [1,1]
+read interiorband = [0,1]
+read massonetwo = [1,0]
+refute covers([rowone,rowtwo,rowthree,colone,coltwo,colthree],massonetwo)
+prove covers([rowone,rowtwo,rowthree,colone,coltwo,colthree,interiorband],massonetwo)

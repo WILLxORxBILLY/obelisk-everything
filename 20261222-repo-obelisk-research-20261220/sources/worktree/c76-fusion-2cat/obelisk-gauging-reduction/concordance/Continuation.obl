@@ -1,0 +1,15 @@
+model Continuation {
+ case [c0,c1,c2]
+}
+read present = [0, 0, 0]
+read withB = [0, 1, 0]
+read withD = [0, 0, 1]
+read continuation = [0, 1, 2]
+read joint = [withB,withD]
+refute covers(present,continuation)
+refute covers(withB,continuation)
+refute covers(withD,continuation)
+prove covers(joint,continuation)
+prove covers(continuation,joint)
+prove force(withB,1,withD,0)
+refute force(withB,0,withD)

@@ -1,0 +1,29 @@
+# Algebraic closure only. The guard must be applied before an action is taken.
+model ProfileSpace {
+ port [A,B,C,D]
+ compare([[A,B],[C,D]])
+}
+L = other(A,B)
+R = other(C,D)
+aa = other(B,D)
+ab = other(B,C)
+ad = other(B,R)
+ba = other(A,D)
+bb = other(A,C)
+bd = other(A,R)
+da = other(L,D)
+db = other(L,C)
+dd = other(L,R)
+case profiles = [aa,ab,ad,ba,bb,bd,da,db,dd]
+read l0 = compare(A,profiles)
+read l1 = compare(B,profiles)
+read r0 = compare(C,profiles)
+read r1 = compare(D,profiles)
+read parL = other(l0,l1)
+read parR = other(r0,r1)
+read parities = [parL,parR]
+q = compile(profiles,parities,[turn(A),turn(B),turn(C),turn(D)])
+refute reuse(profiles,parities,[turn(A),turn(B),turn(C),turn(D)])
+prove compile(profiles,parities,[turn(A),turn(B),turn(C),turn(D)],9)
+prove reuse(profiles,q,[turn(A),turn(B),turn(C),turn(D)])
+prove reversible(profiles,q,parities,[turn(A),turn(B),turn(C),turn(D)])

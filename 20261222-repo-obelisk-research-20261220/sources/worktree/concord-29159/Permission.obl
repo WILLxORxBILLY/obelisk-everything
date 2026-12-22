@@ -1,0 +1,15 @@
+model Permission { case [c0,c1,c2,c3] }
+read unit = [1, 1, 1, 1]
+read seen = [0, 0, 1, 1]
+read leftOK = [1, 0, 1, 1]
+read rightOK = [0, 1, 0, 1]
+read r1 = other(leftOK,rightOK)
+read r2 = change(leftOK,rightOK)
+read r3 = other(r1,r2)
+prove force(unit,1,r3,1)
+refute covers(seen,leftOK)
+refute covers(seen,rightOK)
+prove force(seen,1,leftOK,1)
+prove force(seen,1,rightOK,"free")
+prove force(seen,0,leftOK,"free")
+prove force(seen,0,rightOK,"free")

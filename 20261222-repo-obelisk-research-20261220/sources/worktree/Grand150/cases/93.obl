@@ -1,0 +1,12 @@
+# Positions 139–143. Two pairing preparations with the same endpoint marginals.
+# At t=1 the sealed flat first-bin read is 0.25 in both cases.
+# The sealed ring reads are about 0.228174 and 0.231091.
+# The illustrative threshold is 0.23. This table checks the resulting distinction.
+model PairingTransport { case [first,second] }
+read radial = [0,0]
+read depth = [0,0]
+read flat = [1,1]
+read ring = [0,1]
+read pairing = [0,1]
+refute covers([radial,depth,flat],pairing)
+prove covers(ring,pairing)

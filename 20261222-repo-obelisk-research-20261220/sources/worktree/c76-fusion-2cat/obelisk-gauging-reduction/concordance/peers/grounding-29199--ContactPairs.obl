@@ -1,0 +1,22 @@
+model ContactPairs {
+ case [c0,c1,c2,c3]
+}
+read unit = [1, 1, 1, 1]
+read x = [0, 0, 1, 1]
+read y = [0, 1, 0, 1]
+read cross = change(x,y)
+read odd = other(x,y)
+read seen = other(odd,cross)
+read anyHit = [0, 1, 1, 1]
+read parity = [0, 1, 1, 0]
+read err11 = other(seen,anyHit)
+prove force(unit,1,err11,0)
+read err13 = other(odd,parity)
+prove force(unit,1,err13,0)
+refute covers(seen,odd)
+refute covers(odd,seen)
+prove covers([seen,odd],cross)
+prove cancel([x,y],[0,1,2,3])
+refute cancel([x,y,cross],[0,1,2,3])
+refute build([x,y],[seen,odd],0)
+prove build([x,y],[seen,odd],1)

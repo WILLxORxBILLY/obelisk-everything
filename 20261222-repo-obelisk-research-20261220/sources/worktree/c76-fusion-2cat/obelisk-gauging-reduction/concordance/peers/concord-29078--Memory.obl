@@ -1,0 +1,13 @@
+model Frame {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+empty = other(A,A)
+bothAB = other(A,B)
+case profiles = [empty,A,B,bothAB]
+read leftSide = compare(A,profiles)
+read rightSide = compare(B,profiles)
+read joint = change(leftSide,rightSide)
+read afterB = other(rightSide,leftSide)
+prove compile(profiles,joint,[turn(A)],3)
+prove compile(profiles,joint,[turn(A),turn(B)],4)

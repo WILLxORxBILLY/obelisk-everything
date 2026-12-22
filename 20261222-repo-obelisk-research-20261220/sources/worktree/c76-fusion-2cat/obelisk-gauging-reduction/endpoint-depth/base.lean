@@ -1,0 +1,13 @@
+import Comp18_OpenProbsCycles3to5AndWave4Harper128
+import ForceDictionary
+import StandardComplexity
+import Mathlib.Computability.DFA
+import Obelisk
+import ObeliskV6.Analysis.Gauging.C76GaugingSeparation
+import ObeliskV6.Analysis.Substrate.OperationalAnomalyDetection
+import ObeliskV6.Bridges.KramersWannierSeamsN
+import Mathlib.Tactic
+import Comp14_UnifiedDotsPortBorelAndSpecClosure
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8000

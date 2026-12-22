@@ -1,0 +1,14 @@
+model Handoff { case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15] }
+read gate = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read alice = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read bob = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read event = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read pooled = other(alice,bob)
+read owner = change(gate,alice)
+read partner = change(gate,bob)
+read audit = change(gate,event)
+prove covers([pooled,gate,owner,audit],[gate,owner,partner,audit])
+refute covers([pooled,gate,audit],owner)
+refute covers([pooled,gate,owner],audit)
+refute covers([pooled,owner,audit],gate)
+refute covers([pooled,gate,owner,audit],alice)

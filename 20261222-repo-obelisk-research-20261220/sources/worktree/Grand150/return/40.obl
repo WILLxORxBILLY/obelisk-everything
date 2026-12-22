@@ -1,0 +1,56 @@
+model RoleAndConstitutingLink { case [acFirst,abFirst,acSecond,abSecond] }
+read retainedProbe = [1,0,1,0]
+read missingLinkACAB = [1,1,0,0]
+read observedLinkACBD = [0,0,1,1]
+read acWithLink = change(retainedProbe,missingLinkACAB)
+refute covers(retainedProbe,missingLinkACAB)
+prove covers(observedLinkACBD,missingLinkACAB)
+refute covers(observedLinkACBD,acWithLink)
+prove covers([retainedProbe,observedLinkACBD],acWithLink)
+read sharedLabel = [0,1,1,0]
+prove covers([retainedProbe,sharedLabel],missingLinkACAB)
+prove covers([observedLinkACBD,sharedLabel],acWithLink)
+prove covers([observedLinkACBD,retainedProbe],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([observedLinkACBD,retainedProbe,acquired],[acWithLink,missingLinkACAB])
+prove covers([observedLinkACBD,retainedProbe,acWithLink,missingLinkACAB],acquired)
+prove covers([observedLinkACBD,retainedProbe,acquired],sharedLabel)
+read fixed = [0,1,2,2]
+prove covers([observedLinkACBD,retainedProbe],fixed)
+prove covers([observedLinkACBD,retainedProbe,acquired],fixed)
+read fixedOutput0 = [0,1,2,2]
+prove covers(fixed,fixedOutput0)
+prove covers([retainedProbe,fixedOutput0],missingLinkACAB)
+prove covers([retainedProbe,missingLinkACAB],fixedOutput0)
+prove covers([observedLinkACBD,fixedOutput0],acWithLink)
+prove covers([observedLinkACBD,acWithLink],fixedOutput0)
+read split = [0,1,2,2]
+prove covers([observedLinkACBD,retainedProbe],split)
+prove covers([observedLinkACBD,retainedProbe,acquired],split)
+read splitOutput0 = [0,1,2,2]
+prove covers(split,splitOutput0)
+prove covers([retainedProbe,splitOutput0],missingLinkACAB)
+prove covers([retainedProbe,missingLinkACAB],splitOutput0)
+read splitOutput1 = [0,1,2,2]
+prove covers(split,splitOutput1)
+prove covers([observedLinkACBD,splitOutput1],acWithLink)
+prove covers([observedLinkACBD,acWithLink],splitOutput1)
+prove covers(fixedOutput0,missingLinkACAB)
+refute covers(missingLinkACAB,fixedOutput0)
+prove covers([fixedOutput0],missingLinkACAB)
+refute covers([missingLinkACAB],fixedOutput0)
+prove covers(fixedOutput0,acWithLink)
+refute covers(acWithLink,fixedOutput0)
+prove covers([fixedOutput0],acWithLink)
+refute covers([acWithLink],fixedOutput0)
+read afterLoss = [0,1,2,2]
+prove covers(afterLoss,[acWithLink,missingLinkACAB])
+prove covers([acWithLink,missingLinkACAB],afterLoss)
+read returnCode0 = [0,0,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,missingLinkACAB)
+prove covers(missingLinkACAB,returnCode0)
+read returnCode1 = [0,1,1,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,acWithLink)
+prove covers(acWithLink,returnCode1)

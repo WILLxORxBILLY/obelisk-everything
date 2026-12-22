@@ -1,0 +1,9 @@
+# Hypothetical paths (2,3,5), (5,6,8), (2,3,6), and (2,4,5).
+# Connected endpoint differences determine the path once anchored (position 11).
+model Anchor { case [base,shift,late,early] }
+read first = [1,1,1,2]
+read second = [2,2,3,1]
+read initial = [2,5,2,2]
+read path = [0,1,2,3]
+refute covers([first,second],path)
+prove covers([first,second,initial],path)

@@ -1,0 +1,1 @@
+Discarded branches and search notebooks. Pulse was a more expensive three-return construction. The winning two-return circuit in ../Cut.lean supersedes it. These files were run from the enclosing study directory and moved here for provenance. They assume that working directory and the study on PYTHONPATH. None is needed for replay or counted in the final audit.

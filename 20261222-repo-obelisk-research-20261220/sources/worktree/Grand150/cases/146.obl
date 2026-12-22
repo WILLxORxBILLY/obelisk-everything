@@ -1,0 +1,13 @@
+# Hypothetical binary addressing illustration of positions 11–14.
+# Each case specifies a fair route and two independent fair payload bits.
+# Reading the route first tells which payload to read. Static coverage checks
+# show that all three fixed readings suffice, whereas every pair fails.
+model Routing { case [aaa,aab,aba,abb,baa,bab,bba,bbb] }
+read route = [0,0,0,0,1,1,1,1]
+read left = [0,0,1,1,0,0,1,1]
+read right = [0,1,0,1,0,1,0,1]
+read answer = [0,0,1,1,0,1,0,1]
+refute covers([route,left],answer)
+refute covers([route,right],answer)
+refute covers([left,right],answer)
+prove covers([route,left,right],answer)

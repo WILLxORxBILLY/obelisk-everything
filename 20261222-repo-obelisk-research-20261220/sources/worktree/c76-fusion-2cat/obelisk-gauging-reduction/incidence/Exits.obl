@@ -1,0 +1,18 @@
+model Exits { case [x0,x1,x2,x3,x4,x5] }
+read t = [0, 0, 0, 1, 1, 1]
+read raw = [0, 2, 3, 1, 2, 3]
+read symbol = [0, 2, 2, 1, 2, 2]
+read first = [0, 0, 0, 1, 0, 0]
+read last = [1, 0, 0, 0, 0, 0]
+read middle = [0, 1, 0, 0, 1, 0]
+read live = [1, 0, 0, 1, 0, 0]
+read both = [first,last]
+prove covers(symbol,both)
+prove covers(both,symbol)
+refute covers(symbol,raw)
+refute covers(live,t)
+prove force(first,1,t,1)
+prove force(last,1,t,0)
+prove force(middle,1,t,"free")
+prove force(symbol,2,t,"free")
+prove force(symbol,3,t,"infeasible")

@@ -1,0 +1,9 @@
+# Hypothetical finite illustration of positions 157 and 166–172.
+# Equal matched interface responses cannot recover host identity.
+# An idealized bulk outcome distinguishes it. This does not model click rates.
+model Host { case [cone,flat] }
+read footprint = [0,0]
+read host = [0,1]
+read bulk = [1,0]
+refute covers(footprint,host)
+prove covers([footprint,bulk],host)

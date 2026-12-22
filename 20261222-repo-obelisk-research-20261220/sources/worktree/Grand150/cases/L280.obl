@@ -1,0 +1,9 @@
+# Hypothetical samples of the half-balls, using (height,radius).
+# Apex (1,0), rim (0,1), middle (1/2,0), side (1/2,1).
+# Joint unit-level equations alone do not distinguish apex and rim.
+model Rim { case [apex,rim,middle,side] }
+read joint = [1,1,0,0]
+read radial = [0,1,0,1]
+read onrim = [0,1,0,0]
+refute covers(joint,onrim)
+prove covers([joint,radial],onrim)

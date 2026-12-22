@@ -1,0 +1,19 @@
+# x,y are the before and after position labels. s indexes the proof sectors.
+# The circuit never reads s. These rows check the signs of the compiled paths.
+model Return {
+ case [aaa,aab,aba,abb,baa,bab,bba,bbb]
+}
+read s = [0,0,0,0,1,1,1,1]
+read x = [0,0,1,1,0,0,1,1]
+read y = [0,1,0,1,0,1,0,1]
+read wanted = change(x,y)
+read skew = other(wanted,change(s,other(x,y)))
+read first = other(skew,change(s,x))
+read second = other(skew,change(s,y))
+read both = other(first,change(s,y))
+read prep = [x,y]
+refute covers(prep,skew)
+refute covers(prep,first)
+refute covers(prep,second)
+prove covers(prep,both)
+prove covers(wanted,both)

@@ -1,0 +1,100 @@
+model SameTitleArchiveRecords {
+  case [s56User1,s56Answer1,s56User21,s56Answer21,s3User1,s3Answer1,s3User21,s3Answer21]
+}
+read sharedTitle = [0,0,0,0,0,0,0,0]
+read sourceSession = [56,56,56,56,3,3,3,3]
+read localTurn = [1,1,21,21,1,1,21,21]
+read finalAnswer = [0,1,0,1,0,1,0,1]
+read physicalLine = [13,390,5790,5823,11,147,4242,4485]
+refute covers(sharedTitle,sourceSession)
+refute covers([sharedTitle,localTurn,finalAnswer],physicalLine)
+refute covers([sourceSession,finalAnswer],physicalLine)
+refute covers([sourceSession,localTurn],physicalLine)
+prove covers([sourceSession,localTurn,finalAnswer],physicalLine)
+read sharedLabel = [0,1,1,0,2,3,3,2]
+prove covers([sharedTitle,sharedLabel],sourceSession)
+prove covers([sharedTitle,localTurn,finalAnswer,sharedLabel],physicalLine)
+prove covers([sourceSession,finalAnswer,sharedLabel],physicalLine)
+prove covers([sourceSession,localTurn,sharedLabel],physicalLine)
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0]
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,acquired],[physicalLine,sourceSession])
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,physicalLine,sourceSession],acquired)
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,acquired],sharedLabel)
+read fixed = [0,1,1,0,2,3,3,2]
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession],fixed)
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([sharedTitle,fixedOutput0],sourceSession)
+prove covers([sharedTitle,sourceSession],fixedOutput0)
+read fixedOutput1 = [0,1,1,0,1,0,0,1]
+prove covers(fixed,fixedOutput1)
+prove covers([sharedTitle,localTurn,finalAnswer,fixedOutput1],physicalLine)
+prove covers([sharedTitle,localTurn,finalAnswer,physicalLine],fixedOutput1)
+prove covers([sourceSession,finalAnswer,fixedOutput1],physicalLine)
+prove covers([sourceSession,finalAnswer,physicalLine],fixedOutput1)
+prove covers([sourceSession,localTurn,fixedOutput1],physicalLine)
+prove covers([sourceSession,localTurn,physicalLine],fixedOutput1)
+read split = [0,1,1,0,2,3,3,2]
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession],split)
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,acquired],split)
+read splitOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([sharedTitle,splitOutput0],sourceSession)
+prove covers([sharedTitle,sourceSession],splitOutput0)
+read splitOutput1 = [0,1,1,0,1,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([sharedTitle,localTurn,finalAnswer,splitOutput1],physicalLine)
+prove covers([sharedTitle,localTurn,finalAnswer,physicalLine],splitOutput1)
+read splitOutput2 = [0,1,1,0,1,0,0,1]
+prove covers(split,splitOutput2)
+prove covers([sourceSession,finalAnswer,splitOutput2],physicalLine)
+prove covers([sourceSession,finalAnswer,physicalLine],splitOutput2)
+read splitOutput3 = [0,1,1,0,1,0,0,1]
+prove covers(split,splitOutput3)
+prove covers([sourceSession,localTurn,splitOutput3],physicalLine)
+prove covers([sourceSession,localTurn,physicalLine],splitOutput3)
+prove covers(fixedOutput0,sourceSession)
+prove covers(sourceSession,fixedOutput0)
+prove covers([fixedOutput0],sourceSession)
+prove covers([sourceSession],fixedOutput0)
+refute covers(fixedOutput1,physicalLine)
+prove covers(physicalLine,fixedOutput1)
+prove covers([localTurn,finalAnswer,fixedOutput1],physicalLine)
+prove covers([localTurn,finalAnswer,physicalLine],fixedOutput1)
+refute covers([sharedTitle,finalAnswer,fixedOutput1],physicalLine)
+prove covers([sharedTitle,finalAnswer,physicalLine],fixedOutput1)
+refute covers([sharedTitle,localTurn,fixedOutput1],physicalLine)
+prove covers([sharedTitle,localTurn,physicalLine],fixedOutput1)
+refute covers(fixedOutput1,physicalLine)
+prove covers(physicalLine,fixedOutput1)
+refute covers([finalAnswer,fixedOutput1],physicalLine)
+prove covers([finalAnswer,physicalLine],fixedOutput1)
+refute covers([sourceSession,fixedOutput1],physicalLine)
+prove covers([sourceSession,physicalLine],fixedOutput1)
+refute covers(fixedOutput1,physicalLine)
+prove covers(physicalLine,fixedOutput1)
+refute covers([localTurn,fixedOutput1],physicalLine)
+prove covers([localTurn,physicalLine],fixedOutput1)
+refute covers([sourceSession,fixedOutput1],physicalLine)
+prove covers([sourceSession,physicalLine],fixedOutput1)
+read afterLoss = [0,1,2,3,4,5,6,7]
+prove covers(afterLoss,[physicalLine,sourceSession])
+prove covers([physicalLine,sourceSession],afterLoss)
+read returnCode0 = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,sourceSession)
+prove covers(sourceSession,returnCode0)
+read returnCode1 = [0,1,2,3,4,5,6,7]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,physicalLine)
+prove covers(physicalLine,returnCode1)
+read returnCode2 = [0,1,2,3,4,5,6,7]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,physicalLine)
+prove covers(physicalLine,returnCode2)
+read returnCode3 = [0,1,2,3,4,5,6,7]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,physicalLine)
+prove covers(physicalLine,returnCode3)

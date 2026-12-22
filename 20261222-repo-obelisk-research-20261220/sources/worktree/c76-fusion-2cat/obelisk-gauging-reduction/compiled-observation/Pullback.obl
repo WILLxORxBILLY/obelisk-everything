@@ -1,0 +1,14 @@
+model Pullback { case [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] }
+read base = [1,0,1,0,0,0,1,1,0,1]
+read middle = [1,1,1,0,0,0,1,1,1,1]
+read first = [0,0,0,0,0,0,0,1,1,1]
+read takeMiddle = [1,0,1,1,0,1,0,1,0,1]
+read takeFirst = [1,0,0,1,0,0,0,1,0,0]
+read observed = [1,0,1,0,0,0,1,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1]
+read tmp = other(base,change(takeMiddle,other(middle,change(base,middle))))
+read answer = other(tmp,change(takeFirst,other(first,change(tmp,first))))
+read gap = other(answer,observed)
+prove force(one,1,gap,0)
+prove covers(answer,observed)
+prove covers(observed,answer)

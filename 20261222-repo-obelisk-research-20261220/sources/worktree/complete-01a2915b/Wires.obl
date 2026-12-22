@@ -1,0 +1,16 @@
+# Reversible XOR routes, each endpoint connected to the helper
+model Pair {
+ case [aaa,aab,aba,abb,baa,bab,bba,bbb]
+}
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read h = [0,1,0,1,0,1,0,1]
+read hx = other(h,x)
+read hy = other(hx,y)
+read origin = other(other(hy,y),x)
+read before = [x,y,h]
+read after = [x,y,hy]
+prove covers(before,after)
+prove covers(after,before)
+prove covers(origin,h)
+refute covers(h,hy)

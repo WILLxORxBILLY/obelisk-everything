@@ -1,0 +1,99 @@
+model LastBit { case [xLeft,yLeft,yRight,zRight,constant] }
+read leftReceipt = [1,1,0,0,0]
+read rightReceipt = [0,0,1,1,0]
+read previouslyDifferent = [1,1,1,1,0]
+read producerReturnsZero = [1,0,0,0,0]
+read producerReturnsTwo = [0,0,0,1,0]
+read receiptDistinction = other(leftReceipt,rightReceipt)
+refute covers(leftReceipt,previouslyDifferent)
+refute covers(rightReceipt,previouslyDifferent)
+refute covers([leftReceipt,rightReceipt],producerReturnsZero)
+refute covers([leftReceipt,rightReceipt],producerReturnsTwo)
+prove covers([leftReceipt,rightReceipt],previouslyDifferent)
+prove covers(receiptDistinction,previouslyDifferent)
+prove covers(previouslyDifferent,receiptDistinction)
+read sharedLabel = [1,2,1,2,0]
+prove covers([leftReceipt,sharedLabel],previouslyDifferent)
+prove covers([rightReceipt,sharedLabel],previouslyDifferent)
+prove covers([leftReceipt,rightReceipt,sharedLabel],producerReturnsZero)
+prove covers([leftReceipt,rightReceipt,sharedLabel],producerReturnsTwo)
+refute covers([leftReceipt,rightReceipt],sharedLabel)
+read acquired = [0,1,0,1,0]
+prove covers([leftReceipt,rightReceipt,acquired],[previouslyDifferent,producerReturnsTwo,producerReturnsZero])
+prove covers([leftReceipt,rightReceipt,previouslyDifferent,producerReturnsTwo,producerReturnsZero],acquired)
+prove covers([leftReceipt,rightReceipt,acquired],sharedLabel)
+read fixed = [0,1,0,2,3]
+refute covers([leftReceipt,rightReceipt],fixed)
+prove covers([leftReceipt,rightReceipt,acquired],fixed)
+read fixedOutput0 = [1,1,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([leftReceipt,fixedOutput0],previouslyDifferent)
+prove covers([leftReceipt,previouslyDifferent],fixedOutput0)
+prove covers([rightReceipt,fixedOutput0],previouslyDifferent)
+prove covers([rightReceipt,previouslyDifferent],fixedOutput0)
+read fixedOutput1 = [0,1,0,0,0]
+prove covers(fixed,fixedOutput1)
+prove covers([leftReceipt,rightReceipt,fixedOutput1],producerReturnsZero)
+prove covers([leftReceipt,rightReceipt,producerReturnsZero],fixedOutput1)
+read fixedOutput2 = [0,0,0,1,0]
+prove covers(fixed,fixedOutput2)
+prove covers([leftReceipt,rightReceipt,fixedOutput2],producerReturnsTwo)
+prove covers([leftReceipt,rightReceipt,producerReturnsTwo],fixedOutput2)
+read split = [0,1,0,2,3]
+refute covers([leftReceipt,rightReceipt],split)
+prove covers([leftReceipt,rightReceipt,acquired],split)
+read splitOutput0 = [1,1,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([leftReceipt,splitOutput0],previouslyDifferent)
+prove covers([leftReceipt,previouslyDifferent],splitOutput0)
+read splitOutput1 = [1,1,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([rightReceipt,splitOutput1],previouslyDifferent)
+prove covers([rightReceipt,previouslyDifferent],splitOutput1)
+read splitOutput2 = [0,1,0,0,0]
+prove covers(split,splitOutput2)
+prove covers([leftReceipt,rightReceipt,splitOutput2],producerReturnsZero)
+prove covers([leftReceipt,rightReceipt,producerReturnsZero],splitOutput2)
+read splitOutput3 = [0,0,0,1,0]
+prove covers(split,splitOutput3)
+prove covers([leftReceipt,rightReceipt,splitOutput3],producerReturnsTwo)
+prove covers([leftReceipt,rightReceipt,producerReturnsTwo],splitOutput3)
+prove covers(fixedOutput0,previouslyDifferent)
+prove covers(previouslyDifferent,fixedOutput0)
+prove covers([fixedOutput0],previouslyDifferent)
+prove covers([previouslyDifferent],fixedOutput0)
+prove covers(fixedOutput0,previouslyDifferent)
+prove covers(previouslyDifferent,fixedOutput0)
+prove covers([fixedOutput0],previouslyDifferent)
+prove covers([previouslyDifferent],fixedOutput0)
+refute covers(fixedOutput1,producerReturnsZero)
+refute covers(producerReturnsZero,fixedOutput1)
+refute covers([rightReceipt,fixedOutput1],producerReturnsZero)
+refute covers([rightReceipt,producerReturnsZero],fixedOutput1)
+prove covers([leftReceipt,fixedOutput1],producerReturnsZero)
+prove covers([leftReceipt,producerReturnsZero],fixedOutput1)
+prove covers(fixedOutput2,producerReturnsTwo)
+prove covers(producerReturnsTwo,fixedOutput2)
+prove covers([rightReceipt,fixedOutput2],producerReturnsTwo)
+prove covers([rightReceipt,producerReturnsTwo],fixedOutput2)
+prove covers([leftReceipt,fixedOutput2],producerReturnsTwo)
+prove covers([leftReceipt,producerReturnsTwo],fixedOutput2)
+read afterLoss = [0,1,1,2,3]
+prove covers(afterLoss,[previouslyDifferent,producerReturnsTwo,producerReturnsZero])
+prove covers([previouslyDifferent,producerReturnsTwo,producerReturnsZero],afterLoss)
+read returnCode0 = [0,0,0,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,previouslyDifferent)
+prove covers(previouslyDifferent,returnCode0)
+read returnCode1 = [0,0,0,0,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,previouslyDifferent)
+prove covers(previouslyDifferent,returnCode1)
+read returnCode2 = [0,1,1,1,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,producerReturnsZero)
+prove covers(producerReturnsZero,returnCode2)
+read returnCode3 = [0,0,0,1,0]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,producerReturnsTwo)
+prove covers(producerReturnsTwo,returnCode3)

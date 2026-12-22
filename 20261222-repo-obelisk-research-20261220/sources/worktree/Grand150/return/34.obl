@@ -1,0 +1,56 @@
+model PersistentHistory { case [empty, aabbcc, aa, acbacbacbcc, abcabcabccc] }
+read rivalEndpoint = [0,0,1,0,0]
+read quaternionEndpoint = [0,1,1,2,3]
+read immediateRepeat = [0,0,1,0,0]
+read quaternionSign = [0,1,1,0,1]
+refute covers(rivalEndpoint, quaternionSign)
+refute covers(quaternionEndpoint, immediateRepeat)
+prove covers([rivalEndpoint,quaternionEndpoint], immediateRepeat)
+prove covers([rivalEndpoint,quaternionEndpoint], quaternionSign)
+read sharedLabel = [1,0,1,1,0]
+prove covers([rivalEndpoint,sharedLabel],quaternionSign)
+prove covers([quaternionEndpoint,sharedLabel],immediateRepeat)
+prove covers([quaternionEndpoint,rivalEndpoint],sharedLabel)
+read acquired = [0,0,0,0,0]
+prove covers([quaternionEndpoint,rivalEndpoint,acquired],[immediateRepeat,quaternionSign])
+prove covers([quaternionEndpoint,rivalEndpoint,immediateRepeat,quaternionSign],acquired)
+prove covers([quaternionEndpoint,rivalEndpoint,acquired],sharedLabel)
+read fixed = [0,1,0,0,1]
+prove covers([quaternionEndpoint,rivalEndpoint],fixed)
+prove covers([quaternionEndpoint,rivalEndpoint,acquired],fixed)
+read fixedOutput0 = [1,0,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([rivalEndpoint,fixedOutput0],quaternionSign)
+prove covers([rivalEndpoint,quaternionSign],fixedOutput0)
+prove covers([quaternionEndpoint,fixedOutput0],immediateRepeat)
+prove covers([quaternionEndpoint,immediateRepeat],fixedOutput0)
+read split = [0,1,0,0,1]
+prove covers([quaternionEndpoint,rivalEndpoint],split)
+prove covers([quaternionEndpoint,rivalEndpoint,acquired],split)
+read splitOutput0 = [1,0,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([rivalEndpoint,splitOutput0],quaternionSign)
+prove covers([rivalEndpoint,quaternionSign],splitOutput0)
+read splitOutput1 = [1,0,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([quaternionEndpoint,splitOutput1],immediateRepeat)
+prove covers([quaternionEndpoint,immediateRepeat],splitOutput1)
+refute covers(fixedOutput0,quaternionSign)
+refute covers(quaternionSign,fixedOutput0)
+refute covers([fixedOutput0],quaternionSign)
+refute covers([quaternionSign],fixedOutput0)
+refute covers(fixedOutput0,immediateRepeat)
+refute covers(immediateRepeat,fixedOutput0)
+refute covers([fixedOutput0],immediateRepeat)
+refute covers([immediateRepeat],fixedOutput0)
+read afterLoss = [0,1,2,0,1]
+prove covers(afterLoss,[immediateRepeat,quaternionSign])
+prove covers([immediateRepeat,quaternionSign],afterLoss)
+read returnCode0 = [0,1,1,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,quaternionSign)
+prove covers(quaternionSign,returnCode0)
+read returnCode1 = [0,0,1,0,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,immediateRepeat)
+prove covers(immediateRepeat,returnCode1)

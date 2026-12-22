@@ -1,0 +1,105 @@
+model Guard {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read exists0 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read before0 = [1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read a7 = other(exists0,before0)
+read a8 = other(exists0,a7)
+read a9 = other(a8,before0)
+prove force(unit,1,a9,0)
+read a11 = change(zero,a7)
+read a12 = other(zero,a11)
+read a13 = change(zero,a11)
+read a14 = other(a12,a13)
+read a15 = other(zero,a7)
+read a16 = change(zero,a7)
+read a17 = other(a15,a16)
+read exists1 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read before1 = [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+read a20 = other(exists1,before1)
+read a21 = other(exists1,a20)
+read a22 = other(a21,before1)
+prove force(unit,1,a22,0)
+read a24 = change(a17,a20)
+read a25 = other(a14,a24)
+read a26 = change(a14,a24)
+read a27 = other(a25,a26)
+read a28 = other(a17,a20)
+read a29 = change(a17,a20)
+read a30 = other(a28,a29)
+read exists2 = [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read before2 = [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+read a33 = other(exists2,before2)
+read a34 = other(exists2,a33)
+read a35 = other(a34,before2)
+prove force(unit,1,a35,0)
+read a37 = change(a30,a33)
+read a38 = other(a27,a37)
+read a39 = change(a27,a37)
+read a40 = other(a38,a39)
+read a41 = other(a30,a33)
+read a42 = change(a30,a33)
+read a43 = other(a41,a42)
+read exists3 = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read before3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+read a46 = other(exists3,before3)
+read a47 = other(exists3,a46)
+read a48 = other(a47,before3)
+prove force(unit,1,a48,0)
+read a50 = change(a43,a46)
+read a51 = other(a40,a50)
+read a52 = change(a40,a50)
+read a53 = other(a51,a52)
+read a54 = other(a43,a46)
+read a55 = change(a43,a46)
+read a56 = other(a54,a55)
+read exists4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read before4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0]
+read a59 = other(exists4,before4)
+read a60 = other(exists4,a59)
+read a61 = other(a60,before4)
+prove force(unit,1,a61,0)
+read a63 = change(a56,a59)
+read a64 = other(a53,a63)
+read a65 = change(a53,a63)
+read a66 = other(a64,a65)
+read a67 = other(a56,a59)
+read a68 = change(a56,a59)
+read a69 = other(a67,a68)
+read exists5 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read before5 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
+read a72 = other(exists5,before5)
+read a73 = other(exists5,a72)
+read a74 = other(a73,before5)
+prove force(unit,1,a74,0)
+read a76 = change(a69,a72)
+read a77 = other(a66,a76)
+read a78 = change(a66,a76)
+read a79 = other(a77,a78)
+read a80 = other(a69,a72)
+read a81 = change(a69,a72)
+read a82 = other(a80,a81)
+read exists6 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+read before6 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+read a85 = other(exists6,before6)
+read a86 = other(exists6,a85)
+read a87 = other(a86,before6)
+prove force(unit,1,a87,0)
+read a89 = change(a82,a85)
+read a90 = other(a79,a89)
+read a91 = change(a79,a89)
+read a92 = other(a90,a91)
+read a93 = other(a82,a85)
+read a94 = change(a82,a85)
+read a95 = other(a93,a94)
+read a96 = other(unit,a92)
+read a97 = change(a95,a96)
+read legal = a97
+read widthTwo = [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read a100 = other(legal,widthTwo)
+prove force(unit,1,a100,0)
+refute covers(unit,legal)
+prove force(widthTwo,1,legal,1)
+prove force(widthTwo,0,legal,0)

@@ -1,0 +1,9 @@
+# Positions 21–25. The rows are three binary laws with fair marginals.
+# Agreement encodes P(X=Y) at twice its value: 1, 2, 0.
+model Fairbits { case [independent,agreement,opposition] }
+read marginalx = [1,1,1]
+read marginaly = [1,1,1]
+read relation = [0,1,2]
+read jointagreement = [1,2,0]
+refute covers([marginalx,marginaly],relation)
+prove covers([marginalx,marginaly,jointagreement],relation)

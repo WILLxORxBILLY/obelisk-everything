@@ -1,0 +1,13 @@
+# Hypothetical finite illustration of positions 41–53 and 183–184.
+# At fixed angle, both sampled paths start and end at (D,r)=(0.6,0.2).
+# The inside path stays there. The round trip visits (0.2,0.6) at the middle.
+# Three folded addresses agree. Branch changes count transitions between samples.
+model WalkWitness { case [inside,roundtrip] }
+read foldedstart = [0,0]
+read foldedmiddle = [0,0]
+read foldedend = [0,0]
+read endbranch = [0,0]
+read middlebranch = [0,1]
+read crossings = [0,2]
+refute covers([foldedstart,foldedmiddle,foldedend,endbranch],crossings)
+prove covers(middlebranch,crossings)

@@ -1,0 +1,22 @@
+model BoundaryEnds {
+ port [A = [1, 0], B = [0, 1], C = [1, 1]]
+ compare([[A, B]])
+}
+line ab = line(A, B)
+line bc = line(B, C)
+line ca = line(C, A)
+line ac = line(A, C)
+line cb = line(C, B)
+line ba = line(B, A)
+case lines = [ab, bc, ca, ac, cb, ba]
+read at_b = compare(B, lines)
+prove compose(ab, bc)
+refute compose(bc, ab)
+refute compose(ab, ba)
+refute compose(ba, ab)
+refute reuse(lines, at_b, [compose(bc)])
+read blank = other(at_b,at_b)
+# bc requires the incoming line to end at B and the source to differ from C.
+read enabled = [1,0,0,0,0,0]
+refute reuse(lines, blank, [compose(bc)])
+prove reuse(lines, enabled, [compose(bc)])

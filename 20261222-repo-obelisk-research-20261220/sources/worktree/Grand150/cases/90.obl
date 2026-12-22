@@ -1,0 +1,11 @@
+# Position 3: slope and directional material coefficient trade off through eta/k^2.
+# Hypothetical finite domain: cases are (half-angle, eta), ordered as
+# (30,1), (45,3), (45,1), (30,3). First pair has matching cell energies.
+# Last case illustrates a different effective stiffness.
+model ConeEnergy { case [aa,bb,cc,dd] }
+read energy = [0,0,1,2]
+read slope = [0,1,1,0]
+read material = [0,1,0,1]
+refute covers(energy,slope)
+refute covers(material,slope)
+prove covers([energy,material],slope)

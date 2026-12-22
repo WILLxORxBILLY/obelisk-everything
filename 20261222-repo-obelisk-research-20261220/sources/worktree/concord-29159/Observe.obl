@@ -1,0 +1,47 @@
+model Observe { case [c0,c1] }
+read unit = [1, 1]
+read at0 = [1, 0]
+read at1 = [1, 0]
+read at2 = [1, 0]
+read at3 = [1, 0]
+read at4 = [1, 0]
+read at5 = [1, 0]
+read at6 = [1, 0]
+read at7 = [1, 0]
+read r1 = other(at0,at1)
+read r2 = other(r1,at2)
+read r3 = other(r2,at3)
+read r4 = other(r3,at4)
+read r5 = other(r4,at5)
+read r6 = other(r5,at6)
+read r7 = other(r6,at7)
+prove force(unit,1,r7,0)
+refute covers(r7,at0)
+read r8 = change(at0,at1)
+read r9 = change(at2,at3)
+read r10 = change(at4,at5)
+read r11 = change(at6,at7)
+read r12 = other(r8,r9)
+read r13 = other(r12,r10)
+read r14 = other(r13,r11)
+prove force(unit,1,r14,0)
+refute covers(r14,at0)
+read r15 = change(at0,at1)
+read r16 = change(r15,at2)
+read r17 = change(r16,at3)
+read r18 = change(at4,at5)
+read r19 = change(r18,at6)
+read r20 = change(r19,at7)
+read r21 = other(r17,r20)
+prove force(unit,1,r21,0)
+refute covers(r21,at0)
+read r22 = change(at0,at1)
+read r23 = change(r22,at2)
+read r24 = change(r23,at3)
+read r25 = change(r24,at4)
+read r26 = change(r25,at5)
+read r27 = change(r26,at6)
+read r28 = change(r27,at7)
+read r29 = other(r28,at0)
+prove force(unit,1,r29,0)
+prove covers(r28,at0)

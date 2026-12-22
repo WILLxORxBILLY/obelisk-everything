@@ -1,0 +1,14 @@
+# Positions 2 and 6. Both symbols use g=1/5.
+# Soft uses the maximizing soft ancilla and its positive defect eigenvector.
+# Mixed uses H=i(we†−ew†) and the direction w.
+# Exact Rayleigh values use the common denominator 43597254420.
+model MiddleFactor { case [soft,mixed] }
+# Coupling is measured in fifths.
+read coupling = [1,1]
+read hamiltonian = [0,1]
+read defect = [242206969,247054500]
+# Proposed cap = 242206969 in these units.
+read exceeds = [0,1]
+refute covers(coupling,exceeds)
+prove covers([coupling,hamiltonian],exceeds)
+prove covers(defect,exceeds)

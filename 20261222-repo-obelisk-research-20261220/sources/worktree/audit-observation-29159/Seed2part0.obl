@@ -1,0 +1,26 @@
+model Check { case [w0,w1,w2,w3,w4,w5,w6,w7,w8,w9] }
+read n0 = [0, 1, 1, 0, 0, 0, 1, 1, 1, 1]
+read n1 = [0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+read k0 = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1]
+read k1 = [0, 0, 0, 0, 0, 1, 0, 0, 1, 1]
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read g0 = other(k0,unit)
+read g1 = other(k1,g0)
+read g2 = other(k1,unit)
+read g3 = change(g2,g0)
+read g4 = other(n0,g3)
+read g5 = change(n0,g3)
+read g6 = other(n1,g5)
+read g7 = change(n1,g5)
+read g8 = other(g0,g4)
+read g9 = change(g3,g8)
+read g10 = other(g0,g9)
+read g11 = other(g1,g6)
+read g12 = change(g3,g11)
+read g13 = other(g1,g12)
+prove force(unit,1,other(g3,[1, 1, 0, 1, 0, 0, 1, 0, 0, 0]),0)
+prove force(unit,1,other(g4,[1, 0, 1, 1, 0, 0, 0, 1, 1, 1]),0)
+prove force(unit,1,other(g6,[0, 1, 0, 1, 1, 1, 0, 1, 1, 1]),0)
+prove force(unit,1,other(g10,[1, 0, 0, 1, 0, 1, 0, 0, 1, 0]),0)
+prove force(unit,1,other(g13,[0, 1, 0, 1, 0, 0, 0, 0, 0, 1]),0)
+prove force(unit,1,other(g7,[0, 0, 0, 0, 0, 0, 1, 0, 0, 0]),0)

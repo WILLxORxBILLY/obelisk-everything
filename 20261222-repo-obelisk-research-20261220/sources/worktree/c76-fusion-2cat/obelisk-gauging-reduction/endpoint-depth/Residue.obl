@@ -1,0 +1,14 @@
+# Fixed-site W2 amplitudes, untwisted rows 0,1,2 then C76 rows 0,1,2.
+model Residue {
+ case [au,bu,cu,at,bt,ct]
+}
+read trit = [0,0,0,0,0,0]
+read unit = [0,1,0,0,1,0]
+read exact = [1,1,0,1,1,0]
+read world = [0,0,0,1,1,1]
+read joint = [trit,unit]
+refute covers(trit,unit)
+refute covers(joint,exact)
+refute covers(exact,world)
+refute derive([trit,unit],exact)
+prove covers(joint,unit)

@@ -1,0 +1,72 @@
+model EncounterFuture { case [q00, q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31] }
+read r1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read r2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read r3 = [1,1,1,1,1,1,1,1,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,1]
+read r4 = [1,1,0,0,1,1,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,0,0,0,1,0,1,1,0,0,1,0]
+read r5 = [1,0,1,0,1,0,0,1,1,1,1,1,1,1,0,0,0,1,1,0,0,1,0,1,0,0,1,1,0,0,0,0]
+read r6 = [1,1,0,1,1,0,0,0,1,1,1,1,0,0,1,1,0,1,0,0,1,1,1,0,0,0,0,0,0,0,1,1]
+read r7 = [0,1,1,1,0,0,0,1,1,0,1,1,0,0,1,0,1,1,1,0,1,0,0,0,1,1,0,1,0,1,0,0]
+read r8 = [0,1,0,1,1,0,1,0,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,0,1,0,1,1,0,1,0]
+read r9 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read nextReceiver = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read ordinarySecond = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read forwardSecond = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read inverseSecond = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read handedness = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read lawBit = [0,0,1,1,1,1,0,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,1,0,0]
+read firstComparison = other(r1,r2)
+read inverseParity3 = other(r2,r3)
+read inverseParity4 = other(inverseParity3,r4)
+read inverseParity5 = other(inverseParity4,r5)
+read inverseParity6 = other(inverseParity5,r6)
+read inverseParity = other(inverseParity6,r7)
+read lastComparison = other(r8,r9)
+read handednessParity = other(firstComparison,lastComparison)
+read lawLeft = other(r1,r2)
+read lawRight = other(r9,inverseParity)
+read lawParity = other(lawLeft,lawRight)
+refute covers(firstComparison,handedness)
+refute covers(lastComparison,handedness)
+refute covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond],handedness)
+prove covers(r1,nextReceiver)
+prove covers(r2,ordinarySecond)
+prove covers(r9,forwardSecond)
+prove covers(inverseParity,inverseSecond)
+prove covers(handednessParity,handedness)
+prove covers(lawParity,lawBit)
+prove covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond],lawBit)
+read sharedLabel = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers([firstComparison,sharedLabel],handedness)
+prove covers([lastComparison,sharedLabel],handedness)
+prove covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond,sharedLabel],handedness)
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond,acquired],[handedness])
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond,handedness],acquired)
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond,acquired],sharedLabel)
+read fixed = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond],fixed)
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond,acquired],fixed)
+read fixedOutput0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([firstComparison,fixedOutput0],handedness)
+prove covers([firstComparison,handedness],fixedOutput0)
+prove covers([lastComparison,fixedOutput0],handedness)
+prove covers([lastComparison,handedness],fixedOutput0)
+prove covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond,fixedOutput0],handedness)
+prove covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond,handedness],fixedOutput0)
+read split = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond],split)
+prove covers([firstComparison,forwardSecond,inverseSecond,lastComparison,nextReceiver,ordinarySecond,acquired],split)
+read splitOutput0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([firstComparison,splitOutput0],handedness)
+prove covers([firstComparison,handedness],splitOutput0)
+read splitOutput1 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers(split,splitOutput1)
+prove covers([lastComparison,splitOutput1],handedness)
+prove covers([lastComparison,handedness],splitOutput1)
+read splitOutput2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove covers(split,splitOutput2)
+prove covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond,splitOutput2],handedness)
+prove covers([nextReceiver,ordinarySecond,forwardSecond,inverseSecond,handedness],splitOutput2)

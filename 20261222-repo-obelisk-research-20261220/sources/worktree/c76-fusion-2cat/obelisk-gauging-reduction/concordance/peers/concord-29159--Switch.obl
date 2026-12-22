@@ -1,0 +1,11 @@
+model Switch { case [zz,zo,oz,oo] }
+read valid = [0,0,1,1]
+read flag = [0,1,0,1]
+read one = [1,1,1,1]
+read off = other(flag,one)
+read legalSat = other(off,change(flag,valid))
+read legalUnsat = off
+prove force(legalSat,1,flag,"free")
+prove force(legalUnsat,1,flag,0)
+prove switch(1,[[1,1,1],[-1,-1,-1]])
+refute switch(1,[[1,1,1]])

@@ -1,0 +1,16 @@
+model Mark {
+ case [h0, h1, h4, h5, h8, h9, h12, h13, h17, h20, h21, h25, h28, h29, h32, h33, h36, h37, h40, h41, h44, h45, h49, h52, h53, h57, h60, h61]
+}
+read first = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7]
+read second = [0, 1, 4, 5, 0, 1, 4, 5, 1, 4, 5, 1, 4, 5, 0, 1, 4, 5, 0, 1, 4, 5, 1, 4, 5, 1, 4, 5]
+read parity = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+read commutator = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1]
+read exclusive = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1]
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read b = [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1]
+read both = [a,b]
+refute covers(first,exclusive)
+refute covers(second,exclusive)
+refute covers(parity,exclusive)
+prove covers(commutator,exclusive)
+prove covers(both,exclusive)

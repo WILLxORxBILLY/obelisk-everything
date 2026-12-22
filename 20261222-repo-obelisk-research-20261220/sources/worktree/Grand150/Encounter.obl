@@ -1,0 +1,25 @@
+# Eight synthetic worlds. Only an accepted request can change the stored bit.
+# Inputs are a previous/present comparison, authorization, and a decision to invoke.
+model Observer { case [aaa,aab,aba,abb,baa,bab,bba,bbb] }
+read unit = [1,1,1,1,1,1,1,1]
+read priorSide = [0,0,0,0,1,1,1,1]
+read authorized = [0,0,1,1,0,0,1,1]
+read invoked = [0,1,0,1,0,1,0,1]
+read currentGap = [2,2,2,2,2,2,2,2]
+read previousGap = [1,1,1,1,3,3,3,3]
+read rose = other(priorSide,unit)
+read accepted = change(authorized,invoked)
+read received = change(accepted,rose)
+read lost = other(accepted,unit)
+read correct = other(unit,other(received,rose))
+refute covers(currentGap,rose)
+prove covers([currentGap,previousGap],rose)
+prove covers(rose,priorSide)
+refute covers([currentGap,authorized,previousGap],accepted)
+prove covers([authorized,invoked],accepted)
+prove force(accepted,1,correct,1)
+prove force(lost,1,rose,"free")
+refute covers(received,accepted)
+refute covers([received,accepted],rose)
+refute covers([currentGap,rose],accepted)
+prove covers([rose,accepted],received)

@@ -1,0 +1,26 @@
+model Joint {
+ case [zz,zo,oz,oo]
+}
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read sumXY = other(x,y)
+read joint = change(x,y)
+read justX = other(x,joint)
+read justY = other(y,joint)
+read one = [1,1,1,1]
+read neitherXY = other(one,other(sumXY,joint))
+read constant = [0,0,0,0]
+refute force(constant,0,x)
+refute force(constant,0,y)
+prove force(sumXY,0,sumXY,0)
+prove force(sumXY,1,sumXY,1)
+refute force(sumXY,0,x)
+refute force(sumXY,1,x)
+refute force(sumXY,0,y)
+refute force(sumXY,1,y)
+refute derive([x],joint)
+prove derive([x,y],joint)
+refute build([x,y],[joint,justX,justY,neitherXY],0)
+prove build([x,y],[joint,justX,justY,neitherXY],1)
+prove encode([x,y],joint,2,0)
+prove encode([x,y],joint,1,1)

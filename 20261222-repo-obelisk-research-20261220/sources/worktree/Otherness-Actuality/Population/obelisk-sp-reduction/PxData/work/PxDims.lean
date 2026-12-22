@@ -1,0 +1,12 @@
+import PxKernel
+open Module
+#check Module.card_eq_pow_finrank
+#check Module.natCard_eq_pow_finrank
+#check Module.finBasisOfFinrankEq
+#check Fintype.card_le_of_injective
+#check Nat.card_le_card_of_injective
+#check Nat.card_fun
+#check Nat.pow_le_pow_iff_right
+#check ZMod.card
+#check Fintype.card_congr
+#check Module.finite_of_finite

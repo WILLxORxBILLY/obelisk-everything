@@ -1,0 +1,92 @@
+model Grants { case [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63] }
+read visible = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read wireSix = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read allowSix = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read wireNine = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read allowNine = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read exactNine = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read after0 = change(change(change(change(change(visible,wireSix),allowSix),wireNine),allowNine),exactNine)
+read after1 = change(change(change(change(change(one,wireSix),allowSix),wireNine),allowNine),exactNine)
+read after2 = change(change(change(change(change(visible,one),allowSix),wireNine),allowNine),exactNine)
+read after3 = change(change(change(change(change(one,one),allowSix),wireNine),allowNine),exactNine)
+read after4 = change(change(change(change(change(visible,wireSix),one),wireNine),allowNine),exactNine)
+read after5 = change(change(change(change(change(one,wireSix),one),wireNine),allowNine),exactNine)
+read after6 = change(change(change(change(change(visible,one),one),wireNine),allowNine),exactNine)
+read after7 = change(change(change(change(change(one,one),one),wireNine),allowNine),exactNine)
+read after8 = change(change(change(change(change(visible,wireSix),allowSix),one),allowNine),exactNine)
+read after9 = change(change(change(change(change(one,wireSix),allowSix),one),allowNine),exactNine)
+read after10 = change(change(change(change(change(visible,one),allowSix),one),allowNine),exactNine)
+read after11 = change(change(change(change(change(one,one),allowSix),one),allowNine),exactNine)
+read after12 = change(change(change(change(change(visible,wireSix),one),one),allowNine),exactNine)
+read after13 = change(change(change(change(change(one,wireSix),one),one),allowNine),exactNine)
+read after14 = change(change(change(change(change(visible,one),one),one),allowNine),exactNine)
+read after15 = change(change(change(change(change(one,one),one),one),allowNine),exactNine)
+read after16 = change(change(change(change(change(visible,wireSix),allowSix),wireNine),one),exactNine)
+read after17 = change(change(change(change(change(one,wireSix),allowSix),wireNine),one),exactNine)
+read after18 = change(change(change(change(change(visible,one),allowSix),wireNine),one),exactNine)
+read after19 = change(change(change(change(change(one,one),allowSix),wireNine),one),exactNine)
+read after20 = change(change(change(change(change(visible,wireSix),one),wireNine),one),exactNine)
+read after21 = change(change(change(change(change(one,wireSix),one),wireNine),one),exactNine)
+read after22 = change(change(change(change(change(visible,one),one),wireNine),one),exactNine)
+read after23 = change(change(change(change(change(one,one),one),wireNine),one),exactNine)
+read after24 = change(change(change(change(change(visible,wireSix),allowSix),one),one),exactNine)
+read after25 = change(change(change(change(change(one,wireSix),allowSix),one),one),exactNine)
+read after26 = change(change(change(change(change(visible,one),allowSix),one),one),exactNine)
+read after27 = change(change(change(change(change(one,one),allowSix),one),one),exactNine)
+read after28 = change(change(change(change(change(visible,wireSix),one),one),one),exactNine)
+read after29 = change(change(change(change(change(one,wireSix),one),one),one),exactNine)
+read after30 = change(change(change(change(change(visible,one),one),one),one),exactNine)
+read after31 = change(change(change(change(change(one,one),one),one),one),exactNine)
+read after32 = change(change(change(change(change(visible,wireSix),allowSix),wireNine),allowNine),one)
+read after33 = change(change(change(change(change(one,wireSix),allowSix),wireNine),allowNine),one)
+read after34 = change(change(change(change(change(visible,one),allowSix),wireNine),allowNine),one)
+read after35 = change(change(change(change(change(one,one),allowSix),wireNine),allowNine),one)
+read after36 = change(change(change(change(change(visible,wireSix),one),wireNine),allowNine),one)
+read after37 = change(change(change(change(change(one,wireSix),one),wireNine),allowNine),one)
+read after38 = change(change(change(change(change(visible,one),one),wireNine),allowNine),one)
+read after39 = change(change(change(change(change(one,one),one),wireNine),allowNine),one)
+read after40 = change(change(change(change(change(visible,wireSix),allowSix),one),allowNine),one)
+read after41 = change(change(change(change(change(one,wireSix),allowSix),one),allowNine),one)
+read after42 = change(change(change(change(change(visible,one),allowSix),one),allowNine),one)
+read after43 = change(change(change(change(change(one,one),allowSix),one),allowNine),one)
+read after44 = change(change(change(change(change(visible,wireSix),one),one),allowNine),one)
+read after45 = change(change(change(change(change(one,wireSix),one),one),allowNine),one)
+read after46 = change(change(change(change(change(visible,one),one),one),allowNine),one)
+read after47 = change(change(change(change(change(one,one),one),one),allowNine),one)
+read after48 = change(change(change(change(change(visible,wireSix),allowSix),wireNine),one),one)
+read after49 = change(change(change(change(change(one,wireSix),allowSix),wireNine),one),one)
+read after50 = change(change(change(change(change(visible,one),allowSix),wireNine),one),one)
+read after51 = change(change(change(change(change(one,one),allowSix),wireNine),one),one)
+read after52 = change(change(change(change(change(visible,wireSix),one),wireNine),one),one)
+read after53 = change(change(change(change(change(one,wireSix),one),wireNine),one),one)
+read after54 = change(change(change(change(change(visible,one),one),wireNine),one),one)
+read after55 = change(change(change(change(change(one,one),one),wireNine),one),one)
+read after56 = change(change(change(change(change(visible,wireSix),allowSix),one),one),one)
+read after57 = change(change(change(change(change(one,wireSix),allowSix),one),one),one)
+read after58 = change(change(change(change(change(visible,one),allowSix),one),one),one)
+read after59 = change(change(change(change(change(one,one),allowSix),one),one),one)
+read after60 = change(change(change(change(change(visible,wireSix),one),one),one),one)
+read after61 = change(change(change(change(change(one,wireSix),one),one),one),one)
+read after62 = change(change(change(change(change(visible,one),one),one),one),one)
+read after63 = change(change(change(change(change(one,one),one),one),one),one)
+read nextAll = [after0,after1,after2,after3,after4,after5,after6,after7,after8,after9,after10,after11,after12,after13,after14,after15,after16,after17,after18,after19,after20,after21,after22,after23,after24,after25,after26,after27,after28,after29,after30,after31,after32,after33,after34,after35,after36,after37,after38,after39,after40,after41,after42,after43,after44,after45,after46,after47,after48,after49,after50,after51,after52,after53,after54,after55,after56,after57,after58,after59,after60,after61,after62,after63]
+read essential = [visible,wireSix,allowSix,wireNine,allowNine,exactNine]
+read probes = [after62,after61,after59,after55,after47,after31]
+prove covers(probes,nextAll)
+prove covers(nextAll,probes)
+prove covers(probes,essential)
+prove covers(essential,probes)
+refute covers(after0,nextAll)
+read missing0 = [after61,after59,after55,after47,after31]
+refute covers(missing0,nextAll)
+read missing1 = [after62,after59,after55,after47,after31]
+refute covers(missing1,nextAll)
+read missing2 = [after62,after61,after55,after47,after31]
+refute covers(missing2,nextAll)
+read missing3 = [after62,after61,after59,after47,after31]
+refute covers(missing3,nextAll)
+read missing4 = [after62,after61,after59,after55,after31]
+refute covers(missing4,nextAll)
+read missing5 = [after62,after61,after59,after55,after47]
+refute covers(missing5,nextAll)

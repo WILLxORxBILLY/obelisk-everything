@@ -1,0 +1,17 @@
+model Panel {
+ case [t17, t19, t129, t10, t80, t82, t66, t16, t18, t0, t2, t64]
+}
+read comm = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+read a = [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1]
+read c = [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0]
+read live = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+read ab = [comm,a,b]
+read ac = [comm,a,c]
+read bc = [comm,b,c]
+read abc = [a,b,c]
+refute covers(comm,live)
+prove covers(ab,live)
+refute covers(ac,live)
+refute covers(bc,live)
+prove covers(abc,live)

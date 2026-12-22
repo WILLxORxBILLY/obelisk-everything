@@ -1,0 +1,9 @@
+# Positions 101–103. Hypothetical finite labels illustrate the reported
+# identical H0 barcode for distinguishable states. Phase labels encode
+# a distinction to retain, with no claim of perfect single-shot measurement.
+model PhaseWitness { case [statea,stateb] }
+read barcode = [0,0]
+read phase = [0,1]
+read target = [0,1]
+refute covers(barcode,target)
+prove covers([barcode,phase],target)

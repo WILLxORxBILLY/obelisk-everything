@@ -1,0 +1,8 @@
+# Position 36, reported aggregate MAE. Columns spring and November are the paired windows.
+# Intact beat geography in both, but the return cut led only in November.
+model Weather { case [spring,november] }
+read beatsgeography = [1,1]
+read cutwins = [0,1]
+read intactwins = [1,0]
+refute covers(beatsgeography,cutwins)
+prove covers([beatsgeography,intactwins],cutwins)

@@ -1,0 +1,8 @@
+# Positions 4–7. Hypothetical matched readings with different successors.
+model MatchedReadings { case [first,second,third] }
+read activation = [0,0,1]
+read organization = [1,1,1]
+read trace = [0,1,0]
+read successor = [0,1,1]
+refute covers([activation,organization],successor)
+prove covers([activation,organization,trace],successor)

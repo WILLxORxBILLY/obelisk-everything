@@ -1,0 +1,13 @@
+# Rank-six incidence audit
+
+From the reduction folder, run `source env.sh` then `python3 -B IncNative.py`. Each engine request runs twice. Core's second request includes the first SHA-256. The engine digest and whole request/response file hash are separate columns in [native.tsv](native.tsv). Seven previous controls precede the new requests.
+
+Coordinates are six interleaved X,Z bits, least significant first, followed by radical bit 64. The fixed label 65 is the generator [1] for the reference lift and fails membership for the lift sheared by w = 2. In both worlds the complete carrier, positive-third table, addition, pairing and label 65 are identical. The shear exchanges 1 and 65.
+
+Python checks the 336 unordered base triples and 1,344 unordered lifted triples by testing every ordering. The base triangle equations have rank 56 on 63 unknowns, giving exactly 128 solutions. The supplied list exhausts them by direct substitution and distinctness. Half the transversals span dimension seven and half span dimension six. Each positive-additive difference gives a fibre permutation preserving incidence. Of these 128 permutations fixing zero and r, exactly 64 preserve general sums. This count concerns the displayed transformations over fixed base labels.
+
+For the 64 spanning lifts, fixing the upper bit on six independent base vectors identifies the lift. For all 128 choices, the seventh bit at base vector 5 separates the two types. A separate two-row calculation asks only about one pointed label. The records are constant because the full incidence table is the same in all alternatives. A supplied turn graph identifies the generating third on 4,032 of 8,064 ordered positive triples. This graph is additional data. The radical repair on the two isolated labels requires its own bit.
+
+The two-point composition control models the restricted shear orbit, not a binary multiplication law inferred from incidence. The seven internal comparison probes miss the distinction. Adding the eighth external probe detects it, independently checked by exact operator commutators with IIIZ. These are controls on extra access. The native finite engines check supplied target partitions and probe tables. Enumeration and rank are independent Python checks.
+
+The first pass compared raw term masks instead of their probe records in the comparison assertion. The corrected tail run checked the records at seven and eight probes. The combined native receipts agree byte-for-byte with the checked table from `python3 -B IncNative.py --saved`, which reruns the mathematical checks against the saved responses without invoking the engines. [Result](checked.log) · [Receipts](checked.tsv)

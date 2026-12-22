@@ -1,0 +1,6 @@
+# The reported rank-62 wrapper regression at position 54.
+# A 50-step run skipped the certified observations while reporting the same certificate status.
+model Schedule { case [scheduledreplay, shortrun] }
+read certificateflag = [1,1]
+read scheduleadherence = [1,0]
+refute covers(certificateflag,scheduleadherence)

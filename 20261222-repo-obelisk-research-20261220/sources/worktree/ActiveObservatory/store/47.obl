@@ -1,0 +1,51 @@
+model FourMarkPolarization {
+  case [nativeZero,nativeX,nativeZ,nativeXZ,shiftXZero,shiftXX,shiftXZ,shiftXXZ,shiftZZero,shiftZX,shiftZZ,shiftZXZ,ghzZero,ghzX,ghzZ,ghzXZ]
+}
+read x = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read z = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read linearX = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read linearZ = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read nativeExchange = change(x,z)
+read refinementCorrection = other(change(linearX,x),change(linearZ,z))
+read rawSign = other(nativeExchange,refinementCorrection)
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read shiftedX = other(x,one)
+read shiftedZ = other(z,one)
+read steppedX = other(change(shiftedX,z),other(change(linearX,shiftedX),change(linearZ,z)))
+read steppedZ = other(change(x,shiftedZ),other(change(linearX,x),change(linearZ,shiftedZ)))
+read crossX = other(other(rawSign,steppedX),linearX)
+read crossZ = other(other(rawSign,steppedZ),linearZ)
+refute covers(crossX,nativeExchange)
+refute covers([crossX,crossZ],rawSign)
+prove covers([crossX,crossZ],nativeExchange)
+prove covers([crossX,crossZ,linearX,linearZ],rawSign)
+read sharedLabel = [0,0,0,1,0,1,0,2,0,0,3,2,0,1,3,1]
+prove covers([crossX,sharedLabel],nativeExchange)
+prove covers([crossX,crossZ,sharedLabel],rawSign)
+refute covers([crossX,crossZ],sharedLabel)
+read acquired = [0,0,0,0,0,1,0,1,0,0,1,1,0,1,1,0]
+prove covers([crossX,crossZ,acquired],[nativeExchange,rawSign])
+prove covers([crossX,crossZ,nativeExchange,rawSign],acquired)
+prove covers([crossX,crossZ,acquired],sharedLabel)
+read fixed = [0,0,0,1,0,2,0,3,0,0,2,3,0,2,2,1]
+refute covers([crossX,crossZ],fixed)
+prove covers([crossX,crossZ,acquired],fixed)
+read fixedOutput0 = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([crossX,fixedOutput0],nativeExchange)
+prove covers([crossX,nativeExchange],fixedOutput0)
+read fixedOutput1 = [0,0,0,0,0,1,0,1,0,0,1,1,0,1,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([crossX,crossZ,fixedOutput1],rawSign)
+prove covers([crossX,crossZ,rawSign],fixedOutput1)
+read split = [0,0,0,1,0,2,0,3,0,0,2,3,0,2,2,1]
+refute covers([crossX,crossZ],split)
+prove covers([crossX,crossZ,acquired],split)
+read splitOutput0 = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([crossX,splitOutput0],nativeExchange)
+prove covers([crossX,nativeExchange],splitOutput0)
+read splitOutput1 = [0,0,0,0,0,1,0,1,0,0,1,1,0,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([crossX,crossZ,splitOutput1],rawSign)
+prove covers([crossX,crossZ,rawSign],splitOutput1)

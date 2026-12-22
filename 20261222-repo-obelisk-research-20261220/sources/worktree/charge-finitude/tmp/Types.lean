@@ -1,0 +1,12 @@
+import Discrete
+#check HasSum.unique
+#check HasSum.mul_right
+#check HasSum.mul_left
+#check Summable.tsum_lt_tsum
+#check Summable.sum_le_tsum
+#check Finset.sum_insert
+#check Finset.exists_max_image
+#check Finite.of_injective
+#check Set.finite_coe_iff
+#check Otherness.Return.involutive
+#check Otherness.Return.zero

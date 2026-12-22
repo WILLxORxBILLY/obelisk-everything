@@ -1,0 +1,14 @@
+# s=0 reverse, s=1 forward. b is an observed click.
+model Event {
+ case [reverseMiss, reverseHit, forwardMiss, forwardHit]
+}
+read s = [0, 0, 1, 1]
+read b = [0, 1, 0, 1]
+read excludesZero = change(s,b)
+read excludesTwist = other(b,excludesZero)
+read known = other(excludesZero,excludesTwist)
+refute covers(b, excludesZero)
+refute covers(s, excludesZero)
+prove covers(known, b)
+refute build([s,b], [excludesZero], 0)
+prove build([s,b], [excludesZero,excludesTwist], 1)

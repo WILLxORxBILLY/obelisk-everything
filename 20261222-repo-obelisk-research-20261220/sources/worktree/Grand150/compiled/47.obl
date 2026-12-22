@@ -1,0 +1,38 @@
+model ContinueAfterLoss { case [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read input0 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read input1 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read input2 = [0,0,0,0,0,1,0,1,0,0,1,1,0,1,1,0]
+read node6 = other(nilBit,change(input1,other(nilBit,unit)))
+read node7 = other(nilBit,change(input0,other(nilBit,node6)))
+read stateb0 = node7
+read node9 = other(nilBit,change(input2,other(nilBit,unit)))
+read node10 = other(nilBit,change(input1,other(nilBit,node9)))
+read node11 = other(nilBit,change(input2,other(nilBit,unit)))
+read node12 = other(nilBit,change(input2,other(nilBit,unit)))
+read node13 = other(node11,change(input1,other(node11,node12)))
+read node14 = other(node10,change(input0,other(node10,node13)))
+read stateb1 = node14
+read node16 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read node17 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read node18 = other(node16,change(stateb1,other(node16,node17)))
+read reader0b0 = node18
+read node20 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read node21 = other(unit,change(stateb0,other(unit,nilBit)))
+read node22 = other(node20,change(stateb1,other(node20,node21)))
+read reader1b0 = node22
+read mismatchstateb0 = other(stateb0,[0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1])
+prove force(unit,1,mismatchstateb0,0)
+read mismatchstateb1 = other(stateb1,[0,0,0,0,0,1,0,1,0,0,1,1,0,1,1,0])
+prove force(unit,1,mismatchstateb1,0)
+read mismatchreader0b0 = other(reader0b0,[0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1])
+prove force(unit,1,mismatchreader0b0,0)
+read mismatchreader1b0 = other(reader1b0,[0,0,0,1,0,1,0,0,0,0,1,0,0,1,1,1])
+prove force(unit,1,mismatchreader1b0,0)
+read answer0 = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+prove covers([reader0b0],answer0)
+prove covers(answer0,[reader0b0])
+read answer1 = [0,0,0,1,0,1,0,0,0,0,1,0,0,1,1,1]
+prove covers([reader1b0],answer1)
+prove covers(answer1,[reader1b0])

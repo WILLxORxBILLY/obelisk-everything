@@ -1,0 +1,69 @@
+model PositiveInterferenceCollision { case [turnAtA,turnAtB,turnAtSum,turnAtQuiet,copyAtA,copyAtB,copyAtSum,copyAtQuiet] }
+read probeHigh = [0,0,1,1,0,0,1,1]
+read probeLow = [0,1,0,1,0,1,0,1]
+read bThenAHigh = [0,1,0,1,0,0,0,1]
+read bThenALow = [1,0,0,1,0,0,0,1]
+read aThenBHigh = [1,0,0,1,0,0,0,1]
+read aThenBLow = [0,0,1,1,1,1,1,1]
+read orderHigh = other(bThenAHigh,aThenBHigh)
+read orderLow = other(bThenALow,aThenBLow)
+read bothBitsDiffer = change(orderHigh,orderLow)
+read oneBitDiffers = other(orderHigh,orderLow)
+read positiveRecord = other(oneBitDiffers,bothBitsDiffer)
+read positiveEncounterGenerates = [1,1,1,1,0,0,0,0]
+read silentPairInterferesOnTen = [0,0,0,0,1,1,1,1]
+prove covers([probeHigh,probeLow],positiveRecord)
+refute covers(positiveRecord,positiveEncounterGenerates)
+refute covers([probeHigh,probeLow,positiveRecord],positiveEncounterGenerates)
+prove covers([positiveRecord,silentPairInterferesOnTen],positiveEncounterGenerates)
+read sharedLabel = [0,0,0,0,1,1,1,1]
+prove covers([positiveRecord,sharedLabel],positiveEncounterGenerates)
+prove covers([probeHigh,probeLow,positiveRecord,sharedLabel],positiveEncounterGenerates)
+refute covers([positiveRecord,probeHigh,probeLow],sharedLabel)
+read acquired = [0,0,0,0,1,1,1,1]
+prove covers([positiveRecord,probeHigh,probeLow,acquired],[positiveEncounterGenerates])
+prove covers([positiveRecord,probeHigh,probeLow,positiveEncounterGenerates],acquired)
+prove covers([positiveRecord,probeHigh,probeLow,acquired],sharedLabel)
+read fixed = [0,0,0,0,1,1,1,1]
+refute covers([positiveRecord,probeHigh,probeLow],fixed)
+prove covers([positiveRecord,probeHigh,probeLow,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([positiveRecord,fixedOutput0],positiveEncounterGenerates)
+prove covers([positiveRecord,positiveEncounterGenerates],fixedOutput0)
+prove covers([probeHigh,probeLow,positiveRecord,fixedOutput0],positiveEncounterGenerates)
+prove covers([probeHigh,probeLow,positiveRecord,positiveEncounterGenerates],fixedOutput0)
+read split = [0,0,0,0,1,1,1,1]
+refute covers([positiveRecord,probeHigh,probeLow],split)
+prove covers([positiveRecord,probeHigh,probeLow,acquired],split)
+read splitOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([positiveRecord,splitOutput0],positiveEncounterGenerates)
+prove covers([positiveRecord,positiveEncounterGenerates],splitOutput0)
+read splitOutput1 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput1)
+prove covers([probeHigh,probeLow,positiveRecord,splitOutput1],positiveEncounterGenerates)
+prove covers([probeHigh,probeLow,positiveRecord,positiveEncounterGenerates],splitOutput1)
+prove covers(fixedOutput0,positiveEncounterGenerates)
+prove covers(positiveEncounterGenerates,fixedOutput0)
+prove covers([fixedOutput0],positiveEncounterGenerates)
+prove covers([positiveEncounterGenerates],fixedOutput0)
+prove covers(fixedOutput0,positiveEncounterGenerates)
+prove covers(positiveEncounterGenerates,fixedOutput0)
+prove covers([probeLow,positiveRecord,fixedOutput0],positiveEncounterGenerates)
+prove covers([probeLow,positiveRecord,positiveEncounterGenerates],fixedOutput0)
+prove covers([probeHigh,positiveRecord,fixedOutput0],positiveEncounterGenerates)
+prove covers([probeHigh,positiveRecord,positiveEncounterGenerates],fixedOutput0)
+prove covers([probeHigh,probeLow,fixedOutput0],positiveEncounterGenerates)
+prove covers([probeHigh,probeLow,positiveEncounterGenerates],fixedOutput0)
+read afterLoss = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,[positiveEncounterGenerates])
+prove covers([positiveEncounterGenerates],afterLoss)
+read returnCode0 = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,positiveEncounterGenerates)
+prove covers(positiveEncounterGenerates,returnCode0)
+read returnCode1 = [0,0,0,0,1,1,1,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,positiveEncounterGenerates)
+prove covers(positiveEncounterGenerates,returnCode1)

@@ -1,0 +1,28 @@
+# All six products of a nonzero profile and a Boolean memory
+model TypedFusion { case [aOne,aZero,bZero,cZero,bOne,cOne] }
+read isA = [1,1,0,0,0,0]
+read isB = [0,0,1,0,1,0]
+read isC = [0,0,0,1,0,1]
+read old = [1,0,0,0,1,1]
+read one = [1,1,1,1,1,1]
+read flat = other(one,one)
+# Memory keeps its previous value just when all scheduled tests are silent.
+# Among nonzero plane inputs actor c is silent exactly at c.
+read direct = change(old,isC)
+read afterB = change(old,isB)
+read afterBA = change(afterB,isA)
+read afterBAB = change(afterBA,isB)
+read discrepancy = other(direct,afterBAB)
+read afterBB = change(afterB,isB)
+read returnLoss = other(old,afterBB)
+read illegal = change(old,other(one,isA))
+read legal = other(one,illegal)
+prove force(flat,0,discrepancy,"free")
+prove force(legal,1,discrepancy,0)
+prove force(legal,1,returnLoss,"free")
+prove force(legal,2,discrepancy,"infeasible")
+read conflict = change(discrepancy,legal)
+prove force(flat,0,conflict,0)
+read missing = change(discrepancy,other(one,legal))
+prove force(missing,1,isC,1)
+prove force(missing,1,old,1)

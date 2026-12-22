@@ -1,0 +1,12 @@
+model ContactPermission {
+ case [neither, onlyReady, onlyGrant, both]
+}
+read gate = [0,0,1,1]
+read ready = [0,1,0,1]
+read enacted = change(gate, ready)
+read refused = other(ready, enacted)
+refute covers(gate,enacted)
+refute covers(ready,enacted)
+prove covers([gate,ready],enacted)
+refute build([gate,ready],[enacted],0)
+prove build([gate,ready],[enacted],1)

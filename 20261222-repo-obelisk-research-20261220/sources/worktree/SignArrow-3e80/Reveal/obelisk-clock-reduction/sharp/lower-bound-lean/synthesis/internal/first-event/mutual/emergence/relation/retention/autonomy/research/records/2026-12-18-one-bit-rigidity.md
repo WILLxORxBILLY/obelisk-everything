@@ -1,0 +1,28 @@
+# One-bit rigidity
+
+- **Date** 2026-12-18, host checkpoint date
+- **Kind** Finding and counterexample
+- **Program, route and claim IDs** Unregistered side study in Causal Boundary Rigidity
+- **Base checkpoint** Parent MutualRetention.lean, SHA-256 aaac949d2afee896deb4c9c40d319d1e606484f6fb8a47e390d35bfb1108fd94. Guarded inputs are listed in [upstream hashes](../../upstream.sha256).
+- **Target** Force exclusion, reachability and compulsory loss from the bare exchange law.
+- **Hypotheses and types** Port sentence on a type with a distinct triple. Root rules contain their root. The product test takes disjoint pairs and independent deterministic encoders.
+- **Active conventions** Full ambient exchange covariance for unmarked rules. The marked route uses two named matchings. Loss means failure to factor the specified target through the record.
+- **Current dependency and evidence status** Guarded imports and the standalone Lean file checked locally. No registration.
+- **Nearest prior attempt and first failure** A disconnected interleaving recovers the placement while keeping disjoint systems. Its parity is invariant under maps commuting with both named operations.
+- **Route** Measure the symmetry available before a frame is named. Test a single primitive joint question against every admissible partner.
+- **Mechanism and distinctness from prior routes** A nonidentity automorphism cannot move only finitely many ports. Distinct exchanges therefore disagree on a partner avoiding any finite protected set. The earlier proof used connected walks.
+- **Changed input** The single-root rule must be intrinsic in the full exchange language. Independent messages are required only for the product question. Both choices are explicitly supplied.
+- **Success criterion** Every allowed rule forces loss.
+- **Failure criterion** One exact ambient model with a fully retaining realization.
+- **Cheapest decisive check** Take both regions universal on the rational line. The joint record contains the address of the other root. For the bit one can retain unordered pairs.
+- **Outcome** Unconditional loss refuted. Exact independent cost established for arbitrary nondegenerate models. A rational example also exhibits an unbounded four-port distinction invisible to all separate triples.
+- **Disposition** Closed as failed for the universal implication and succeeded for the stated minimum-repair problem.
+- **Continuations** The named-frame control, generator hulls, arbitrary reference-bearing records, unordered tests and finite forbidden sets were tested. Mandatory physical passage is obstructed by full retention.
+- **Evidence label** Kernel-checked and exact bounded replays
+- **Review and freshness** Self-reviewed on 2026-12-18. SHA-256 of the precise proof appears in [Audit](../../Audit.md).
+- **First failed implication** Different roots need not define different regions.
+- **Strongest surviving statement** Deciding one reciprocal bit for every disjoint partner requires and suffices to retain both unordered pairs independently.
+- **Artifacts and commands** [Proof](../../BoundaryLaw.lean), [report](../../Report.md), sh Recheck.sh from the package root.
+- **Next unresolved question** Which restrictions on possible partners admit a strict coarsening?
+- **Uniform route** Capacity.witness gives common partners after any finite exclusion.
+- **Another bounded case** A finite restriction can identify the first missing distinguishing partner. It cannot rule out the known whole-record realization.

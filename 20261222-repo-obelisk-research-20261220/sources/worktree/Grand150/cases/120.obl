@@ -1,0 +1,9 @@
+# Hypothetical outcome support illustrating the correlation read at position 20.
+# With equally weighted rows, either read alone is balanced for both labels.
+model PhaseWitness { case [aa,bb,cc,dd] }
+read radial = [0,0,1,1]
+read vertical = [0,1,0,1]
+read label = [0,1,1,0]
+refute covers(radial,label)
+refute covers(vertical,label)
+prove covers([radial,vertical],label)

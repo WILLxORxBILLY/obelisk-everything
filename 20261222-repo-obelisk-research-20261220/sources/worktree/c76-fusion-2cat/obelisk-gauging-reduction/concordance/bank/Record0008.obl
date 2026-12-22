@@ -1,0 +1,6 @@
+model Record0008 {
+ case [c0,c1,c2,c3,c4]
+}
+read given = [0, 1, 2, 0, 2]
+read target = [0, 1, 0, 0, 0]
+prove covers(given,target)

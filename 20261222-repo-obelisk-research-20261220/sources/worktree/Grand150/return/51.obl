@@ -1,0 +1,99 @@
+model LinkedReturnAtThirtyPairs {
+  case [allPairsReverse,silentReturn,tenPairsReverse,sixPairsReverse]
+}
+read atThirty = [1,0,1,1]
+read atTen = [0,0,1,0]
+read atSix = [0,0,0,1]
+read fullReversal = [1,0,0,0]
+read one = [1,1,1,1]
+read shorterCycle = other(atTen,atSix)
+read fullCyclePattern = change(atThirty,other(shorterCycle,one))
+refute covers(atThirty,fullReversal)
+refute covers([atTen,atSix],fullReversal)
+refute covers([atThirty,atSix],fullReversal)
+refute covers([atThirty,atTen],fullReversal)
+prove covers([atThirty,atTen,atSix],fullReversal)
+prove covers(fullCyclePattern,fullReversal)
+read sharedLabel = [0,1,1,1]
+prove covers([atThirty,sharedLabel],fullReversal)
+prove covers([atTen,atSix,sharedLabel],fullReversal)
+prove covers([atThirty,atSix,sharedLabel],fullReversal)
+prove covers([atThirty,atTen,sharedLabel],fullReversal)
+prove covers([atSix,atTen,atThirty],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([atSix,atTen,atThirty,acquired],[fullReversal])
+prove covers([atSix,atTen,atThirty,fullReversal],acquired)
+prove covers([atSix,atTen,atThirty,acquired],sharedLabel)
+read fixed = [0,1,1,1]
+prove covers([atSix,atTen,atThirty],fixed)
+prove covers([atSix,atTen,atThirty,acquired],fixed)
+read fixedOutput0 = [0,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([atThirty,fixedOutput0],fullReversal)
+prove covers([atThirty,fullReversal],fixedOutput0)
+prove covers([atTen,atSix,fixedOutput0],fullReversal)
+prove covers([atTen,atSix,fullReversal],fixedOutput0)
+prove covers([atThirty,atSix,fixedOutput0],fullReversal)
+prove covers([atThirty,atSix,fullReversal],fixedOutput0)
+prove covers([atThirty,atTen,fixedOutput0],fullReversal)
+prove covers([atThirty,atTen,fullReversal],fixedOutput0)
+read split = [0,1,1,1]
+prove covers([atSix,atTen,atThirty],split)
+prove covers([atSix,atTen,atThirty,acquired],split)
+read splitOutput0 = [0,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([atThirty,splitOutput0],fullReversal)
+prove covers([atThirty,fullReversal],splitOutput0)
+read splitOutput1 = [0,1,1,1]
+prove covers(split,splitOutput1)
+prove covers([atTen,atSix,splitOutput1],fullReversal)
+prove covers([atTen,atSix,fullReversal],splitOutput1)
+read splitOutput2 = [0,1,1,1]
+prove covers(split,splitOutput2)
+prove covers([atThirty,atSix,splitOutput2],fullReversal)
+prove covers([atThirty,atSix,fullReversal],splitOutput2)
+read splitOutput3 = [0,1,1,1]
+prove covers(split,splitOutput3)
+prove covers([atThirty,atTen,splitOutput3],fullReversal)
+prove covers([atThirty,atTen,fullReversal],splitOutput3)
+prove covers(fixedOutput0,fullReversal)
+prove covers(fullReversal,fixedOutput0)
+prove covers([fixedOutput0],fullReversal)
+prove covers([fullReversal],fixedOutput0)
+prove covers(fixedOutput0,fullReversal)
+prove covers(fullReversal,fixedOutput0)
+prove covers([atSix,fixedOutput0],fullReversal)
+prove covers([atSix,fullReversal],fixedOutput0)
+prove covers([atTen,fixedOutput0],fullReversal)
+prove covers([atTen,fullReversal],fixedOutput0)
+prove covers(fixedOutput0,fullReversal)
+prove covers(fullReversal,fixedOutput0)
+prove covers([atSix,fixedOutput0],fullReversal)
+prove covers([atSix,fullReversal],fixedOutput0)
+prove covers([atThirty,fixedOutput0],fullReversal)
+prove covers([atThirty,fullReversal],fixedOutput0)
+prove covers(fixedOutput0,fullReversal)
+prove covers(fullReversal,fixedOutput0)
+prove covers([atTen,fixedOutput0],fullReversal)
+prove covers([atTen,fullReversal],fixedOutput0)
+prove covers([atThirty,fixedOutput0],fullReversal)
+prove covers([atThirty,fullReversal],fixedOutput0)
+read afterLoss = [0,1,1,1]
+prove covers(afterLoss,[fullReversal])
+prove covers([fullReversal],afterLoss)
+read returnCode0 = [0,1,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,fullReversal)
+prove covers(fullReversal,returnCode0)
+read returnCode1 = [0,1,1,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,fullReversal)
+prove covers(fullReversal,returnCode1)
+read returnCode2 = [0,1,1,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,fullReversal)
+prove covers(fullReversal,returnCode2)
+read returnCode3 = [0,1,1,1]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,fullReversal)
+prove covers(fullReversal,returnCode3)

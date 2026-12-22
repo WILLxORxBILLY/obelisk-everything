@@ -1,0 +1,396 @@
+% ------------------------------------------------------------
+% Encoding & Language
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}     % Unicode input
+\usepackage[english]{babel}     % Language and hyphenation
+
+
+% ------------------------------------------------------------
+% Math & Symbols
+% ------------------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm, mathtools}    % Core math
+\usepackage{array}
+\usepackage{mathrsfs}                               % Math script fonts
+\usepackage{bbm}                                    % Blackboard bold math
+\usepackage{bm}                                     % Bold math symbols
+\usepackage{latexsym}                               % Additional symbols
+\usepackage{xfrac}                                  % Split-level fractions
+\usepackage{stmaryrd}                               % More fonts and symbols
+\usepackage[normalem]{ulem}
+\usepackage{thmtools}
+\usepackage{thm-restate}
+
+\setcounter{MaxMatrixCols}{50}                      % Allow large matrices
+
+
+% ------------------------------------------------------------
+% Physics
+% ------------------------------------------------------------
+\usepackage{physics}                                % Physics macros
+\usepackage{siunitx}                                % Units typesetting
+
+
+% ------------------------------------------------------------
+% Tables & Color
+% ------------------------------------------------------------
+\usepackage{booktabs}                               % Professional tables
+\usepackage{longtable}                              % Multi-page tables
+\usepackage{multirow}                               % Multi-row cells in tables
+\usepackage{makecell}
+
+% Column types.
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+
+% ------------------------------------------------------------
+% Figures & Graphics
+% ------------------------------------------------------------
+\usepackage{graphicx}                               % Include graphics
+\usepackage{epstopdf}                               % EPS to PDF (legacy support)
+\usepackage{wrapfig}
+
+% Phantom subfigures. 
+\usepackage[caption=false]{subfig}
+\captionsetup[subfigure]{subrefformat=simple,labelformat=simple,listofformat=subsimple}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\newcommand{\phantomsubfloat}[1]{
+    {%
+        \captionsetup[subfigure]{labelformat=empty}
+        \subfloat[][]{#1}
+    }%
+}
+
+
+% ------------------------------------------------------------
+% Caption & List Customization
+% ------------------------------------------------------------
+\usepackage{enumitem}                               % Custom lists
+
+
+% ------------------------------------------------------------
+% Referencing & Links
+% ------------------------------------------------------------
+\usepackage{url}                                    % Properly format URL strings
+\usepackage{hyperref}                               % Cross-references & links
+\usepackage{xcolor}
+
+\definecolor{darkblue}{HTML}{043F5C}
+\definecolor{lightblue}{HTML}{429EBD}
+\definecolor{paleblue}{HTML}{E6F2F6}
+
+\definecolor{darkestorange}{HTML}{934905}
+\definecolor{darkerorange}{HTML}{A95406}
+\definecolor{darkorange}{HTML}{D06D08}
+\definecolor{lightorange}{HTML}{F27F0C}
+\definecolor{paleorange}{HTML}{FAEADB}
+\hypersetup{
+    colorlinks=true,
+    linktocpage=true,
+    linkcolor=darkerorange,
+    citecolor=darkblue,
+    urlcolor=darkestorange
+}
+
+
+% ------------------------------------------------------------
+% Smart Cross-Referencing
+% ------------------------------------------------------------
+\usepackage{cleveref}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{section}{Sec.}{Secs.}
+\crefname{subsection}{Sec.}{Secs.}
+\crefname{appendix}{App.}{Apps.}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{result}{Result}{Results}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+\Crefname{equation}{Equation}{Equations}
+\Crefname{appendix}{Appendix}{Appendices}
+
+\crefname{definition}{Definition}{Definitions}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+\crefname{fact}{Fact}{Facts}
+\crefname{example}{Example}{Examples}
+\crefname{construction}{Construction}{Constructions}
+
+% Suppress item prefixes.
+\crefname{enumi}{}{}
+\Crefname{enumi}{}{}
+
+
+% ------------------------------------------------------------
+% Quantum Circuits & Diagrams
+% ------------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+\usetikzlibrary{tikzmark}
+
+
+% ------------------------------------------------------------
+% Utilities (remove/comment out for submission)
+% ------------------------------------------------------------
+
+\usepackage{comment}                                % Block comments (dev only)
+\usepackage{verbatim}                               % Verbatim text/code
+\usepackage{cancel}                                 % Cancel math terms
+\usepackage{soul}                                   % Highlighting, underlining, strikethrough
+\usepackage{indentfirst}                            % Indent first paragraph
+\allowdisplaybreaks                                 % Allow math to break across pages
+
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+\usetikzlibrary{tikzmark}
+
+
+% ------------------------------------------------------------
+% Bibliography and Appendices Customization
+% ------------------------------------------------------------
+\renewcommand{\refname}{References}
+\renewcommand\bibsection{\section*{\refname}}
+
+
+% ------------------------------------------------------------
+% Math environments
+% ------------------------------------------------------------
+
+\declaretheorem[name=Definition,style=definition]{definition}
+\declaretheorem[name=Remark,style=definition]{remark}
+\declaretheorem[name=Example,style=definition]{example}
+\declaretheorem[name=Fact,style=definition]{fact}
+
+\declaretheorem[name=Proposition,style=definition]{proposition}
+\declaretheorem[name=Theorem,style=definition]{theorem}
+\declaretheorem[name=Lemma,style=definition]{lemma}
+\declaretheorem[name=Corollary,style=definition]{corollary}
+
+
+\declaretheorem[name=Postulate]{postulate}
+\declaretheorem[name=Observation]{observation}
+\declaretheorem[name=Guess]{guess}
+
+\declaretheorem[name=Construction,style=definition]{construction}
+
+
+% ------------------------------------------------------------
+% Math commands
+% ------------------------------------------------------------
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\im}{im}
+\DeclareMathOperator*{\poly}{poly}
+\DeclareMathOperator*{\diag}{diag}
+\DeclareMathOperator*{\supp}{supp}
+\DeclareMathOperator*{\mult}{mult}
+\DeclareMathOperator*{\rad}{rad}
+\DeclareMathOperator*{\sgn}{sgn}
+\DeclareMathOperator*{\spd}{spd}
+\DeclareMathOperator*{\spn}{span}
+\DeclareMathOperator*{\impl}{impl}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\wt}{wt}
+\DeclareMathOperator*{\id}{id}
+\DeclareMathOperator*{\rowspan}{rowspan}
+\DeclareMathOperator*{\colspan}{colspan}
+\DeclareMathOperator*{\rs}{rs}
+\DeclareMathOperator*{\cs}{cs}
+\newcommand{\trans}[1]{#1^{\mathsf{T}}}
+\newcommand{\invtrans}[1]{#1^{-\mathsf{T}}}
+\DeclarePairedDelimiter\db{\llbracket}{\rrbracket}
+
+
+% Logical XOR.
+\newcommand{\lxor}{\mathbin{\vcenter{\hbox{$\veebar$}}}}    
+
+% Big versions of logical AND, OR, XOR.
+\newcommand{\bigland}{\bigwedge}
+\newcommand{\biglor}{\bigvee}
+\DeclareMathOperator*{\biglxor}{\scalerel*{\vcenter{\hbox{$\veebar$}}}{\sum}}
+
+% ------------------------------------------------------------
+% Text commands
+% ------------------------------------------------------------
+\newcommand{\ie}{\textit{i}.\textit{e}.}
+\newcommand{\eg}{\textit{e}.\textit{g}.}
+\newcommand{\etc}{\textit{etc}.}
+\newcommand{\etal}{\textit{et al}.}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\Isom}{\mathrm{Isom}}
+\newcommand{\PCl}{\mathrm{PCl}} 
+\newcommand{\Aut}{\mathrm{Aut}} 
+\newcommand{\Trans}{\mathrm{Trans}}
+\newcommand{\Perm}{\mathrm{Perm}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+
+% ------------------------------------------------------------
+% Commenting
+% ------------------------------------------------------------
+\definecolor{denim}{RGB}{59,110,167}
+\newcommand{\SM}[1]{\textcolor{denim}{[SM: #1]}}
+\newcommand{\JM}[1]{\textcolor{purple}{[JM: #1]}}
+\definecolor{coral}{RGB}{254,125,106}
+\newcommand{\AG}[1]{\textcolor{coral}{[AG: #1]}}
+\newcommand{\agDel}[1]{\textcolor{coral}{\st{#1}}}
+\newcommand{\AC}[1]{\textcolor{green}{[AC: #1]}}
+\newcommand{\ST}[1]{\textcolor{cyan}{[ST: #1]}}
+
+%
+% Anqi's Commands
+%
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bl}{\mathbf{l}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bs}{\mathbf{s}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bGamma}{\boldsymbol{\Gamma}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\rmx}{\mathrm{x}}
+\newcommand{\rmz}{\mathrm{z}}
+\newcommand{\enc}{\text{enc}}
+\newcommand{\CX}{\mathrm{CX}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\Fix}{\text{Fix}}
+
+% Algebra names (non-italicized).
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\GF}{\mathrm{GF}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\S}{\mathrm{S}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\GA}{\mathrm{GA}}
+\newcommand{\GO}{\mathrm{GO}}
+\newcommand{\GU}{\mathrm{GU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\RP}{\mathrm{RP}}
+\newcommand{\XP}{\mathrm{XP}}
+\newcommand{\XRP}{\mathrm{XRP}}
+\newcommand{\aut}{\mathrm{aut}}
+
+\newcommand{\Sym}{\mathrm{Sym}}
+
+% Text highlighting.
+\def\red{\textcolor{red}}
+\def\blue{\textcolor{blue}}
+\def\orange{\textcolor{orange}}
+\def\purple{\textcolor{purple}}
+\def\cyan{\textcolor{cyan}}
+\def\black{\textcolor{black}}
+\def\gray{\textcolor{gray}}
+
+
+% ------------------------------------------------------------
+% Table of contents hackery
+% ------------------------------------------------------------
+% Command to exempt sections from TOC.
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\vspace{4ex}\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+% Make acknowledgement section not appear in TOC.
+\makeatletter
+\renewenvironment{acknowledgments}{%
+  \begingroup
+  \let\orig@addcontentsline\addcontentsline
+  \renewcommand{\addcontentsline}[3]{}%
+  \acknowledgments@sw{%
+    \expandafter\section\expandafter*\expandafter{\acknowledgmentsname}%
+  }{%
+    \par
+  }%
+}{%
+  \par
+  \endgroup
+}
+\@booleantrue\acknowledgments@sw
+\makeatother
+
+
+% ------------------------------------------------------------
+% Landscape page hackery
+% ------------------------------------------------------------
+
+% --- NOT USED ---
+
+% \appdef \turnpage {%
+%   % When we're declaring our turnpage float, instruct LaTeX to run
+%   % the following code after the current page has been finalized.
+%   \AddToHookNext{shipout/after}{%
+%     % Set the following page to be rotated by 90 degrees.
+%     \global\pdfpageattr\expandafter{\the\pdfpageattr/Rotate 90}%
+%     % Also, once this page is finalized (recalling that this is already
+%     % being called for the float's page), set the PDF attributes such that
+%     % the next pages are upright again.
+%     \AddToHookNext{shipout/after}{%
+%       \global\pdfpageattr\expandafter{\the\pdfpageattr/Rotate 0}%
+%     }%
+%   }%
+% }
+
+% ------------------------------------------------------------
+% Tikz
+% ------------------------------------------------------------
+
+
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{amssymb}
+ 
+% ---- colors ----
+\definecolor{defFill}{HTML}{DBEAFE}\definecolor{defBorder}{HTML}{2563EB}\definecolor{defText}{HTML}{1E3A5F}
+\definecolor{propFill}{HTML}{FFE4E6}\definecolor{propBorder}{HTML}{E11D48}\definecolor{propText}{HTML}{881337}
+\definecolor{factFill}{HTML}{DCFCE7}\definecolor{factBorder}{HTML}{16A34A}\definecolor{factText}{HTML}{14532D}
+\definecolor{remFill}{HTML}{FEF3C7}\definecolor{remBorder}{HTML}{D97706}\definecolor{remText}{HTML}{78350F}
+\definecolor{exFill}{HTML}{F3E8FF}\definecolor{exBorder}{HTML}{9333EA}\definecolor{exText}{HTML}{581C87}
+ 
+% ---- node styles ----
+\tikzset{
+  base/.style={rounded corners=3pt, align=center, inner sep=4pt, text width=3.2cm},
+  def/.style ={base, draw=defBorder,  fill=defFill,  text=defText,  thick, font=\small},
+  prop/.style={base, draw=propBorder, fill=propFill, text=propText, thick, font=\small},
+  sat/.style={rounded corners=9pt, align=center, inner sep=3pt, text width=2.9cm, thin, font=\scriptsize},
+  fact/.style={sat, draw=factBorder, fill=factFill, text=factText},
+  rem/.style ={sat, draw=remBorder,  fill=remFill,  text=remText},
+  ex/.style  ={sat, draw=exBorder,   fill=exFill,   text=exText},
+% ---- edge styles ----
+  dep/.style={-{Stealth}, semithick},
+  anchorline/.style={dash pattern=on 3pt off 2pt, gray!80},
+  uses/.style={dotted, thick, -{Stealth}, gray},
+}
+
+% \makeatletter
+% \renewcommand\subsubsection{%
+%   \@startsection{subsubsection}{3}{\z@}%
+%   {0.6\baselineskip}%
+%   {0.35\baselineskip}%
+%   {\normalfont\normalsize\bfseries}%
+% }
+% \makeatother
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usetikzlibrary{backgrounds}
+\setlength{\skip\footins}{20pt}

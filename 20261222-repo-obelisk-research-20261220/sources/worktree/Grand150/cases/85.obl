@@ -1,0 +1,11 @@
+# Hypothetical v4 tag feedback, session 85 positions 40-42 and 63-66.
+# The same two expressions start with a shared tag in every scenario.
+# A probe changes the tag only in shared state 1, closing their next meeting.
+model TagFeedback { case [quietzero,probezero,quietone,probeone] }
+read initial = [1,1,1,1]
+read selectedAct = [0,1,0,1]
+read shared = [0,0,1,1]
+read next = [1,1,1,0]
+refute covers([initial,selectedAct],next)
+refute covers([initial,shared],next)
+prove covers([initial,selectedAct,shared],next)

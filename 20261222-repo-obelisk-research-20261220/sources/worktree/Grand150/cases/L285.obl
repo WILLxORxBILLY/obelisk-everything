@@ -1,0 +1,9 @@
+# Hypothetical finite analogue of the joint sensor cancellation in L285 positions 123 and 170.
+# The pooled reading has the same history on zero and a cancelling pair.
+model SheetCancellation { case [zero, pair, visible] }
+read poolednow = [0,0,1]
+read pooledlater = [0,0,1]
+read sheetcontrast = [0,1,1]
+read hasmode = [0,1,1]
+refute covers([poolednow,pooledlater],hasmode)
+prove covers([poolednow,pooledlater,sheetcontrast],hasmode)

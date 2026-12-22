@@ -1,0 +1,19 @@
+import Closure
+#print axioms Otherness.Closure.hitSome
+#print axioms Otherness.Closure.common
+#print axioms Otherness.Closure.edge
+#print axioms Otherness.Closure.units
+#print axioms Otherness.Closure.pool
+#print axioms Otherness.Closure.graph
+#print axioms Otherness.Closure.finish
+#print axioms Otherness.Closure.uniqueExtension
+#print axioms Otherness.Closure.relational
+#print axioms Otherness.Closure.agreeExact
+#print axioms Otherness.Closure.agreementRecovery
+#print axioms Otherness.Closure.hullSame
+#print axioms Otherness.Closure.hullCollision
+#print axioms Otherness.Closure.hullRepair
+#print axioms Otherness.Closure.total
+#print axioms Otherness.Closure.associative
+#print axioms Otherness.Closure.positive
+#print axioms Otherness.Closure.triangleRepair

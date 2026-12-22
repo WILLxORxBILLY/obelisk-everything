@@ -1,0 +1,26 @@
+model Trace { case [i86s1l15,i86s1l73,i86s1l82,i86s1l269,i86s1l288,i86s1l337] }
+read textKey = [0,1,2,3,4,5]
+read roleKey = [0,0,0,0,0,1]
+read traceKey = [0,1,2,3,4,5]
+read laterRole = [0,0,0,0,1,1]
+read laterTrace = [1,2,3,4,5,5]
+read utterance = [0,1,2,3,4,5]
+read nextText = [1,2,3,4,5,5]
+read ordinalKey = [0,1,2,3,4,5]
+read entryKey = [0,0,0,0,0,0]
+read terminal = [0,0,0,0,0,1]
+read isUser = [0,0,0,0,0,0]
+read isFinal = [0,0,0,0,0,1]
+read hidden = [0,0,0,0,0,0]
+read unit = [1,1,1,1,1,1]
+read disclosed = other(unit,hidden)
+read availableAnswer = change(disclosed,isFinal)
+read visibleQuestion = change(disclosed,isUser)
+prove covers(textKey,nextText)
+prove covers(utterance,nextText)
+refute covers(roleKey,laterRole)
+refute covers(entryKey,availableAnswer)
+prove covers(traceKey,laterTrace)
+prove covers(ordinalKey,nextText)
+prove covers(roleKey,visibleQuestion)
+prove covers(traceKey,availableAnswer)

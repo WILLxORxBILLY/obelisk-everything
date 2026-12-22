@@ -1,0 +1,42 @@
+model Policy {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+q0 = other(A,A)
+qAB = other(A,B)
+case points = [q0,A,B,qAB]
+read x = compare(A,points)
+read y = compare(B,points)
+# Cases in (x,y) order 00 01 10 11. Allowed actions ab bc ac ab.
+read a = [1,0,1,1]
+read b = [1,1,0,1]
+read c = [0,1,1,0]
+read one = [1,1,1,1]
+read zero = other(x,x)
+read p = change(x,y)
+read sum = other(x,y)
+read u = other(x,p)
+read v = other(y,p)
+read na = other(one,a)
+read nb = other(one,b)
+read eA = other(na,v)
+read eB = other(nb,u)
+read eC = other(c,sum)
+prove force(one,1,eA,0)
+prove force(one,1,eB,0)
+prove force(one,1,eC,0)
+prove build([x,y],[a,b,c],1)
+refute build([x,y],[a,b,c],0)
+prove force(zero,0,a,"free")
+prove force(zero,0,b,"free")
+prove force(zero,0,c,"free")
+prove force(x,0,b,1)
+prove force(x,1,a,1)
+read chooseB = other(one,x)
+prove build([x,y],[x,chooseB,zero],0)
+refute covers(x,a)
+refute reuse(points,x,[turn(B)])
+prove reuse(points,x,[turn(A)])
+prove compile(points,x,[turn(A),turn(B)],4)
+future = compile(points,x,[turn(A),turn(B)])
+prove reversible(points,future,x,[turn(A),turn(B)])

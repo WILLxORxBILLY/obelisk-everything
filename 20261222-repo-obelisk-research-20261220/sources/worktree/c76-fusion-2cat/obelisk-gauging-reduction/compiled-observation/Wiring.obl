@@ -1,0 +1,18 @@
+# Supplied interface chart. State names describe positions along the permitted path.
+model Wiring {
+  port [Input = [1,0], Six = [0,1], Nine = [1,1], Last = [1,-1]]
+  compare([[Input,Six],[Six,Nine],[Nine,Last]])
+}
+line start = line(Input,Six)
+line mid = line(Six,Nine)
+line finish = line(Nine,Last)
+line back = line(Six,Input)
+line before = compose(start,mid)
+line after = compose(mid,finish)
+line leftAssoc = compose(before,finish)
+line rightAssoc = compose(start,after)
+prove compose(start,mid)
+prove compose(mid,finish)
+prove compose(before,finish)
+prove compose(start,after)
+refute compose(start,back)

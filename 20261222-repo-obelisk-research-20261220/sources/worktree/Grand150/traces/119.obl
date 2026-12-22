@@ -1,0 +1,26 @@
+model Trace { case [i119s1l14,i119s1l15,i119s1l53,i119s1l96,i119s1l143,i119s1l168,i119s1l185,i119s1l196,i119s1l199,i119s1l234,i119s1l243,i119s1l246,i119s1l255,i119s1l262,i119s1l299,i119s1l331,i119s1l355,i119s1l364,i119s1l367,i119s1l394,i119s1l464,i119s1l524,i119s1l540] }
+read textKey = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+read roleKey = [0,1,1,1,1,1,2,0,1,2,0,2,0,1,1,1,2,0,1,1,1,1,2]
+read traceKey = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+read laterRole = [1,1,1,1,1,2,0,1,2,0,2,0,1,1,1,2,0,1,1,1,1,2,2]
+read laterTrace = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,22]
+read utterance = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+read nextText = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,22]
+read ordinalKey = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+read entryKey = [0,0,0,0,0,0,0,1,1,1,2,2,3,3,3,3,3,4,4,4,4,4,4]
+read terminal = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+read isUser = [1,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0]
+read isFinal = [0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1]
+read hidden = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read disclosed = other(unit,hidden)
+read availableAnswer = change(disclosed,isFinal)
+read visibleQuestion = change(disclosed,isUser)
+prove covers(textKey,nextText)
+prove covers(utterance,nextText)
+refute covers(roleKey,laterRole)
+refute covers(entryKey,availableAnswer)
+prove covers(traceKey,laterTrace)
+prove covers(ordinalKey,nextText)
+prove covers(roleKey,visibleQuestion)
+prove covers(traceKey,availableAnswer)

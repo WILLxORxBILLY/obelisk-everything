@@ -1,0 +1,14 @@
+# t labels the target and is withheld from the device.
+model Fibre {
+ case [rm0, rh0, fm0, rm1, fm1, fh1]
+}
+read s = [0,0,1,0,1,1]
+read b = [0,1,0,0,0,1]
+read t = [0,0,0,1,1,1]
+read pair = [s,b]
+read positive = change(s,b)
+read negative = other(b,positive)
+refute covers(pair,t)
+prove covers(pair,positive)
+prove covers(pair,negative)
+refute derive([s,b], t)

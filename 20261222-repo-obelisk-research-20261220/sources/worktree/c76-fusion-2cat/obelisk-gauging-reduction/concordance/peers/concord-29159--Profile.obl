@@ -1,0 +1,24 @@
+model Profile {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+q0 = other(A,A)
+qAB = other(A,B)
+case points = [q0,A,B,qAB]
+read x = compare(A,points)
+read y = compare(B,points)
+read joint = change(x,y)
+read one = [1,1,1,1]
+read turnedY = other(x,y)
+read nextJoint = change(x,turnedY)
+read recovered = other(joint,nextJoint)
+read delta = other(recovered,x)
+prove force(one,1,delta,0)
+refute covers(joint,nextJoint)
+prove covers([joint,x],nextJoint)
+refute reuse(points,joint,[turn(A)])
+future = compile(points,joint,[turn(A)])
+prove compile(points,joint,[turn(A)],3)
+prove reversible(points,future,joint,[turn(A)])
+prove build([x,y],[joint,nextJoint],1)
+refute build([x,y],[joint,nextJoint],0)

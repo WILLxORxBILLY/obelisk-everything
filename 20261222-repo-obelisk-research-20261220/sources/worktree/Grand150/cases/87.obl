@@ -1,0 +1,10 @@
+# Positions 2–4. Hypothetical integer readings illustrate the two preparations.
+# The open ordered components are (3,1) and (1,3), so both pool to 4.
+model Contact { case [first,second] }
+read sealedpool = [3,1]
+read openpool = [4,4]
+read orderedleft = [3,1]
+read inward = [1,2]
+refute covers(openpool,inward)
+prove covers([openpool,orderedleft],inward)
+prove covers(sealedpool,inward)

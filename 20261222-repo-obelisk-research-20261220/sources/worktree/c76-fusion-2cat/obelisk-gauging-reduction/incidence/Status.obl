@@ -1,0 +1,11 @@
+model Status { case [x0,x1,x2] }
+read u = [0, 0, 1]
+read v = [0, 1, 1]
+read residue = [0, 0, 1]
+read both = [u,v]
+prove covers(residue,u)
+refute covers(v,u)
+refute covers(u,v)
+prove force(v,0,u,0)
+prove force(v,1,u,"free")
+prove force(residue,1,u,1)

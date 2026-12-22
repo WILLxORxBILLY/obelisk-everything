@@ -1,0 +1,9 @@
+model Record0003 {
+ case [c0,c1]
+}
+read given = [0, 0]
+read target = [0, 1]
+refute covers(given,target)
+read p0 = [0, 1]
+read r0 = [given,p0]
+prove covers(r0,target)

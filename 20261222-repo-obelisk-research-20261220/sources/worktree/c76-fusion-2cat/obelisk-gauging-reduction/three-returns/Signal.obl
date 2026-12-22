@@ -1,0 +1,10 @@
+model Signal {
+ case [outside, lastOnly, pairOnly, both]
+}
+read oldPair = [0,0,1,1]
+read third = [0,1,0,1]
+read joint = [oldPair,third]
+read signal = [0,0,0,1]
+refute covers(oldPair,signal)
+refute covers(third,signal)
+prove covers(joint,signal)

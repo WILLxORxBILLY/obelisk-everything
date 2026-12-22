@@ -1,0 +1,10 @@
+model Pair {
+ port [A,B]
+ compare([[A,B]])
+}
+case states = [other(A,A),A,B,other(A,B)]
+read a = compare(B,states)
+read b = compare(A,states)
+read ready = change(a,b)
+refute build([a,b],[ready],0)
+prove build([a,b],[ready],1)

@@ -1,0 +1,11 @@
+# Four possible joint values of the two bits in position 67.
+# Each one-bit view suffices for its own target. Their joint read suffices for both.
+model Portfolio { case [aa,ab,ba,bb] }
+read first = [0,0,1,1]
+read second = [0,1,0,1]
+read joint = [0,1,2,3]
+prove covers(first,first)
+prove covers(second,second)
+refute covers(first,joint)
+refute covers(second,joint)
+prove covers([first,second],joint)

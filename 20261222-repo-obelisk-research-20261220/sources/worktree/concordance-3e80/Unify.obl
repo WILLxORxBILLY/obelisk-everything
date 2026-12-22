@@ -1,0 +1,33 @@
+# All four joint readings. left and right can be two ports or a record and its context.
+model Concordance { case [zz, zo, oz, oo] }
+read left = [0,0,1,1]
+read right = [0,1,0,1]
+read noneSeen = other(left,left)
+read relative = other(left,right)
+read coactive = change(left,right)
+read anyHit = other(relative,coactive)
+read restored = other(left,relative)
+read err = other(restored,right)
+read jointCode = [0,1,2,3]
+read refusedOrZero = [0,0,0,1]
+read permit = left
+read outcome = coactive
+prove force(noneSeen,0,relative,"free")
+prove force(relative,0,left,"free")
+prove force(relative,1,left,"free")
+prove force(noneSeen,0,err,0)
+refute covers(left,relative)
+refute covers(right,relative)
+prove derive([left,right],relative)
+prove derive([left,relative],right)
+prove covers(jointCode,anyHit)
+refute covers(relative,anyHit)
+refute covers(anyHit,relative)
+prove force(permit,0,outcome,0)
+prove force(permit,1,outcome,"free")
+refute covers(refusedOrZero,permit)
+prove derive([permit,outcome],coactive)
+refute build([left,right],[coactive,anyHit],0)
+prove build([left,right],[coactive,anyHit],1)
+prove encode([left,right],coactive,2,0)
+prove encode([left,right],coactive,1,1)

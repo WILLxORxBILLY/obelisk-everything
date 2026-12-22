@@ -1,0 +1,7 @@
+model ConstantCheck {
+ case [neither, onlyB, onlyA, both]
+}
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read ones = [1,1,1,1]
+prove build([a,b], [ones], 0)

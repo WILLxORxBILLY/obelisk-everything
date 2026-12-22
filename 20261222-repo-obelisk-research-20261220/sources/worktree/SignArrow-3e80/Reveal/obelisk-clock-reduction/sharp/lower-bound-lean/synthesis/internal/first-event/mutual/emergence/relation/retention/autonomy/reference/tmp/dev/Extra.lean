@@ -1,0 +1,12 @@
+import BoundaryLaw
+#check Finset.card_sdiff_add_card_eq_card
+#check Finset.card_le_card_of_injOn
+#check Finset.card_insert_le
+#check Finset.card_insert_of_notMem
+#check Finset.mem_sdiff
+#check Finset.card_le_univ
+#check Finset.card_erase_of_mem
+#check Fintype.card_le_of_injective
+#check Finset.card_sdiff_le
+#check Finset.le_card_sdiff
+#check Nat.sub_add_cancel

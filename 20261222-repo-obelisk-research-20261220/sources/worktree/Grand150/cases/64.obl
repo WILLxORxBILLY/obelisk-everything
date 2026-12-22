@@ -1,0 +1,9 @@
+# Positions 41–43. Compare zero and the quartic at m²=3/2.
+# Both satisfy the diagonal derivative condition. At x=1/2,
+# the outer derivative at y=1 is 0 for zero and 3 for the quartic.
+model Wall { case [zero,quartic] }
+read diagonal = [0,0]
+read outerderivative = [0,3]
+read outercompatible = [1,0]
+refute covers(diagonal,outercompatible)
+prove covers([diagonal,outerderivative],outercompatible)

@@ -1,0 +1,13 @@
+# u rules out zero, v rules out C76. s selects forward. b means hit.
+model Update {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15]
+}
+read u = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read v = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read s = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read b = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read pos = change(s,b)
+read neg = other(b,pos)
+read nextU = other(other(u,pos),change(u,pos))
+read nextV = other(other(v,neg),change(v,neg))
+refute build([u,v,s,b],[nextU,nextV],2)

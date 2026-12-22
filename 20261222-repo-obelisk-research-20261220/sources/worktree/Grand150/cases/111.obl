@@ -1,0 +1,8 @@
+# Hypothetical pairs (2,1), (3,2), (4,2) illustrate the retention maps from 111 positions 1 and 7.
+model Powerpairillustration { case [palpha,pbeta,pgamma] }
+read powerfirst = [2,3,4]
+read powersecond = [1,2,2]
+read powerdifference = [1,1,2]
+read powersum = [3,5,6]
+prove covers([powerfirst,powersecond],powerdifference)
+refute covers(powerdifference,powersum)

@@ -1,0 +1,10 @@
+# Session 89 positions 2–4. The matching Gram and stiffness each use a
+# shared label. Angular click is in units of 1/4096. Slab support records
+# whether a normalized interior excitation has positive click probability.
+model Sharedsetpoint { case [cone,flat] }
+read gram = [0,0]
+read stiffness = [0,0]
+read angular = [3375,0]
+read slabsupport = [0,1]
+refute covers([gram,stiffness],angular)
+refute covers([gram,stiffness],slabsupport)

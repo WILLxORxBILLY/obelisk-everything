@@ -1,0 +1,17 @@
+model Domain { case [d0, d1, d2, d3, d4, d5, d6, d7] }
+read extraA = [0, 0, 0, 0, 1, 1, 1, 1]
+read extraB = [0, 0, 1, 1, 0, 0, 1, 1]
+read extraC = [0, 1, 0, 1, 0, 1, 0, 1]
+read fusion = [1, 0, 1, 0, 1, 0, 1, 0]
+read history = [0, 1, 1, 1, 1, 1, 1, 1]
+read card = [3, 4, 4, 5, 4, 5, 5, 6]
+read both = change(fusion,history)
+prove force(card,3,both,0)
+prove force(card,4,both,"free")
+prove force(card,5,both,"free")
+prove force(card,6,both,0)
+prove force(both,1,extraC,0)
+prove force(extraC,0,fusion,1)
+prove force(extraC,1,fusion,0)
+refute covers(card,both)
+prove derive([extraC,history],both)

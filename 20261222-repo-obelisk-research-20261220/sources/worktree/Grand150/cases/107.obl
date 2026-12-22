@@ -1,0 +1,8 @@
+# Hypothetical restricted-read experiment from position 14.
+# Two byte streams share a summary but differ on the target distinction.
+model Streams { case [first,second,third] }
+read patch = [0,0,1]
+read detail = [0,1,0]
+read target = [0,1,1]
+refute covers(patch,target)
+prove covers([patch,detail],target)

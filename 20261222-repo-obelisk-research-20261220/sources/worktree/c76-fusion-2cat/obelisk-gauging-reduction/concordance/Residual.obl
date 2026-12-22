@@ -1,0 +1,70 @@
+model Residual {
+ case [c0,c1,c2,c3,c4,c5]
+}
+read answer = [0, 1, 0, 0, 0, 1]
+read setting = [0, 0, 0, 1, 1, 1]
+read mode = [0, 1, 2, 0, 1, 2]
+read state0 = [0, 1, 0, 0, 0, 1]
+read view0q0 = [0, 1, 0, 0, 0, 1]
+read after0a0 = [0, 0, 1, 0, 1, 0]
+read state1 = [0, 1, 2, 0, 2, 1]
+read view1q0 = [0, 1, 0, 0, 0, 1]
+read view1q1 = [0, 0, 1, 0, 1, 0]
+read after1a0 = [0, 2, 1, 0, 1, 2]
+read after1a1 = [0, 1, 2, 0, 1, 2]
+read state2 = [0, 1, 2, 0, 3, 4]
+read view2q0 = [0, 1, 0, 0, 0, 1]
+read view2q1 = [0, 0, 1, 0, 1, 0]
+read view2q2 = [0, 1, 0, 0, 1, 0]
+read view2q3 = [0, 0, 1, 0, 0, 1]
+read after2a0 = [0, 3, 4, 0, 1, 2]
+read after2a1 = [0, 1, 2, 0, 1, 2]
+read after2a2 = [1, 1, 1, 3, 3, 3]
+read state3 = [0, 1, 2, 3, 4, 5]
+read view3q0 = [0, 1, 0, 0, 0, 1]
+read view3q1 = [0, 0, 1, 0, 1, 0]
+read view3q2 = [0, 1, 0, 0, 1, 0]
+read view3q3 = [1, 1, 1, 0, 0, 0]
+read view3q4 = [0, 0, 1, 0, 0, 1]
+read view3q5 = [0, 0, 0, 1, 1, 1]
+read view3q6 = [1, 1, 1, 1, 1, 1]
+read view3q7 = [0, 0, 0, 0, 0, 0]
+read after3a0 = [3, 4, 5, 0, 1, 2]
+read after3a1 = [0, 1, 2, 0, 1, 2]
+read after3a2 = [1, 1, 1, 4, 4, 4]
+prove covers(state0,answer)
+prove covers(state0,view0q0)
+prove covers([view0q0],state0)
+refute covers(state0,after0a0)
+refute covers(state0,setting)
+prove covers(state1,answer)
+prove covers(state1,view1q0)
+prove covers(state1,view1q1)
+prove covers([view1q0,view1q1],state1)
+prove covers(state1,after1a0)
+refute covers(state1,after1a1)
+refute covers(state1,setting)
+prove covers(state2,answer)
+prove covers(state2,view2q0)
+prove covers(state2,view2q1)
+prove covers(state2,view2q2)
+prove covers(state2,view2q3)
+prove covers([view2q0,view2q1,view2q2,view2q3],state2)
+prove covers(state2,after2a0)
+prove covers(state2,after2a1)
+refute covers(state2,after2a2)
+refute covers(state2,setting)
+prove covers(state3,answer)
+prove covers(state3,view3q0)
+prove covers(state3,view3q1)
+prove covers(state3,view3q2)
+prove covers(state3,view3q3)
+prove covers(state3,view3q4)
+prove covers(state3,view3q5)
+prove covers(state3,view3q6)
+prove covers(state3,view3q7)
+prove covers([view3q0,view3q1,view3q2,view3q3,view3q4,view3q5,view3q6,view3q7],state3)
+prove covers(state3,after3a0)
+prove covers(state3,after3a1)
+prove covers(state3,after3a2)
+prove covers(state3,setting)

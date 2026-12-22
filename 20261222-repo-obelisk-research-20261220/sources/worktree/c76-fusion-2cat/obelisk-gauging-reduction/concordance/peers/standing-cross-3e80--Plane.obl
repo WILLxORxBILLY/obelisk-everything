@@ -1,0 +1,41 @@
+model Promotion {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+z = other(A,A)
+a = other(A,z)
+b = other(B,z)
+c = turn(b,a)
+read delta = other(c,other(a,b))
+prove covers(z,delta)
+u = compare(c,c)
+v = compare(c,b)
+read same = [u,u]
+read mark = [u,v]
+refute force(same,0,mark)
+refute covers(same,mark)
+prove derive([mark],mark)
+prove force(mark,0,mark,0)
+prove force(mark,1,mark,1)
+# Endpoint agreement of c and bab on each input
+read diffz = other(turn(c,z),turn(b,turn(a,turn(b,z))))
+prove covers(z,diffz)
+read diffa = other(turn(c,a),turn(b,turn(a,turn(b,a))))
+prove covers(z,diffa)
+read diffb = other(turn(c,b),turn(b,turn(a,turn(b,b))))
+prove covers(z,diffb)
+read diffc = other(turn(c,c),turn(b,turn(a,turn(b,c))))
+prove covers(z,diffc)
+# Types of the two possible fixed elementary menus containing a and b
+# Both have the same extension. Only the second admits c as a factor.
+read closed = [u,v]
+read primitive = [u,v]
+refute force(same,0,primitive)
+prove force(closed,1,primitive,1)
+prove force(closed,0,primitive,0)
+# First activity of the crossed pair on 0,a,b,c
+read aa = [compare(a,z),compare(a,a),compare(a,b),compare(a,c)]
+read bb = [compare(b,z),compare(b,a),compare(b,b),compare(b,c)]
+read first = [u,v,v,v]
+refute build([aa,bb],[first],0)
+prove build([aa,bb],[first],1)

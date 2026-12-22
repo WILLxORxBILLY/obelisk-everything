@@ -1,0 +1,15 @@
+model Hidden {
+ case [c0,c1,c2,c3]
+}
+read unit = [1, 1, 1, 1]
+read paint = [0, 0, 1, 1]
+read inside = [0, 1, 0, 1]
+read after = other(paint,inside)
+read back = other(after,paint)
+read err8 = other(inside,back)
+prove force(unit,1,err8,0)
+refute covers(paint,inside)
+refute covers(after,inside)
+prove covers([paint,after],inside)
+prove derive([paint,after],inside)
+prove force(paint,0,inside,"free")

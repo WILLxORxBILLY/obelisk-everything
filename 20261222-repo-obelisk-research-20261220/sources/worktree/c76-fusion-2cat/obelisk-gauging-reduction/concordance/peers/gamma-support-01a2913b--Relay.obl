@@ -1,0 +1,41 @@
+# Cases use (left, right) profiles at port 10. Endpoints are (0,1) and (5,6).
+# 'a' means 10, 'b' means 01, 'd' means 11. No assumption about a clock.
+model Relay {
+ case [aa,ab,ad,ba,bb,bd,da,db,dd]
+}
+read l0 = [1,1,1,0,0,0,1,1,1]
+read l1 = [0,0,0,1,1,1,1,1,1]
+read r0 = [1,0,1,1,0,1,1,0,1]
+read r1 = [0,1,1,0,1,1,0,1,1]
+read unit = [1,1,1,1,1,1,1,1,1]
+read blank = other(unit,unit)
+# A pair can repeat iff the opposite pair supplies both contacts.
+read leftReady = other(unit,other(r0,r1))
+read rightReady = other(unit,other(l0,l1))
+# One shared paid change for both permission bits, presence and absence.
+read both = change(leftReady,rightReady)
+read permitLeft = other(unit,other(rightReady,both))
+read permitRight = other(unit,other(leftReady,both))
+read someReady = other(leftReady,other(rightReady,both))
+# F18 in positive physical slots. Changed endpoint takes XOR with the actor.
+# These are conditional predictions. Only permitted rows may be enacted.
+read rightReadyAfter01 = other(unit,l1)
+read rightReadyAfter10 = other(unit,l0)
+read leftReadyAfter56 = other(unit,r1)
+read leftReadyAfter65 = other(unit,r0)
+# Current pair view. Reading its own two contacts does not answer whether it can repeat.
+read own = [0,0,0,1,1,1,2,2,2]
+refute covers(own,leftReady)
+prove covers(other(r0,r1),leftReady)
+prove force(own,0,leftReady,"free")
+prove force(someReady,0,permitLeft,1)
+prove force(someReady,0,permitRight,1)
+prove force(permitLeft,0,leftReady,0)
+prove force(permitLeft,0,rightReady,1)
+prove force(both,1,rightReadyAfter01,0)
+prove force(both,1,rightReadyAfter10,0)
+prove force(both,1,leftReadyAfter56,0)
+prove force(both,1,leftReadyAfter65,0)
+prove force(someReady,0,rightReadyAfter01,"free")
+# The current readiness record fails to predict the next readiness.
+refute covers(someReady,rightReadyAfter01)

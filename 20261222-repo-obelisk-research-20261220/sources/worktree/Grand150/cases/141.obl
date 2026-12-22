@@ -1,0 +1,9 @@
+# Hypothetical even parity support illustrating same-episode prediction (15–18).
+# Each case is one joint outcome. Either predictor bit alone leaves the third ambiguous.
+model Episodeparity { case [aaa,abb,bab,bba] }
+read firstbit = [0,0,1,1]
+read secondbit = [0,1,0,1]
+read thirdbit = [0,1,1,0]
+refute covers(firstbit,thirdbit)
+refute covers(secondbit,thirdbit)
+prove covers([firstbit,secondbit],thirdbit)

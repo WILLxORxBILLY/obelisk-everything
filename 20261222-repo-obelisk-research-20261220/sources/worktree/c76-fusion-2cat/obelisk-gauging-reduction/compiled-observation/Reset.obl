@@ -1,0 +1,30 @@
+# One grouped repair. Codes 00,01,10,11 count stages below full readiness.
+# A,C span a silent plane. The comparison ports B,D read its coordinates.
+model Reset {
+ port [A,B,C,D]
+ compare([[A,B],[C,D]])
+}
+z = other(A,A)
+ac = other(A,C)
+case deficits = [z,A,C,ac]
+read low = compare(B,deficits)
+read high = compare(D,deficits)
+read both = change(low,high)
+read rankCode = [low,high]
+read one = [1,1,1,1]
+read full = other(one,other(both,other(low,high)))
+read anyVisible = other(one,both)
+read route = other(one,high)
+read nested = [anyVisible,route,full]
+d0 = produce(A,z)
+d1 = produce(A,A)
+d2 = produce(A,C)
+d3 = produce(A,ac)
+machine = compile(deficits,nested,[produce(A)])
+prove compile(deficits,nested,[produce(A)],4)
+prove covers(machine,rankCode)
+prove covers(rankCode,machine)
+prove reuse(deficits,machine,[produce(A)])
+refute reversible(deficits,machine,nested,[produce(A)])
+prove compile(deficits,full,[produce(A)],2)
+refute covers(full,machine)

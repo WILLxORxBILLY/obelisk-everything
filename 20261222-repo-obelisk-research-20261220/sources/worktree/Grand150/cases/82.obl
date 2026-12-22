@@ -1,0 +1,12 @@
+# Positions 38–42. Hypothetical pure dim mask and two equal-sensitivity spots.
+# Bypass amplitudes 1/4 and 1/2. Local saturation multiplies powers by
+# 49/64 and 9/16. Global power gain 193/320 matches the open measurement.
+# All powers are scaled by 5120.
+model Placement { case [local,globalgain] }
+read maskedoff = [320,320]
+read openoff = [1600,1600]
+read openon = [965,965]
+read maskedon = [245,193]
+read placement = [0,1]
+refute covers([maskedoff,openoff,openon],placement)
+prove covers([maskedoff,openoff,openon,maskedon],placement)

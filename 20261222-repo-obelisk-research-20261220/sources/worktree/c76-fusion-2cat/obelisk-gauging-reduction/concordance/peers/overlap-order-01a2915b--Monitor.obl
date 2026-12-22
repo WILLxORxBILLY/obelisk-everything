@@ -1,0 +1,45 @@
+# m,n,p,w are the mixed ports 14,15,16,24 respectively.
+model Monitor {
+  port [m,n,p,w]
+  compare = [[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]]
+}
+r = other(m,other(n,p))
+a = other(m,n)
+b = other(m,p)
+c = other(a,b)
+t = other(w,c)
+s = other(t,r)
+z = other(t,t)
+# E(0)=r, E(t)=t, E(s)=s. F19 raw inputs at the four observation positions.
+entryAnswer = compare(t,turn(t,turn(r,r)))
+midFirst = compare(t,turn(r,turn(t,r)))
+midSecond = compare(t,turn(r,turn(s,r)))
+endAnswer = compare(t,turn(s,turn(t,r)))
+
+read sameRaw = [1,1]
+read chartId = [13,21]
+read entryM = [1,1]
+read entryN = [1,1]
+read entryBeta = [entryAnswer,entryAnswer]
+read middleM = [1,2]
+read middleN = [2,1]
+read middleBeta = [midFirst,midSecond]
+read exitM = [0,0]
+read exitN = [2,1]
+read exitBeta = [endAnswer,endAnswer]
+read both = [0,1]
+read drift = other(entryBeta,middleBeta)
+read afterPair = other(entryBeta,exitBeta)
+prove force(sameRaw,1,entryBeta,1)
+prove force(sameRaw,1,exitBeta,1)
+prove force(sameRaw,1,middleBeta,"free")
+prove force(sameRaw,1,afterPair,0)
+refute covers([entryM,entryN,entryBeta,exitBeta],both)
+prove covers(middleBeta,both)
+prove force(drift,0,both,1)
+prove force(drift,1,both,0)
+qFirst = compare(s,s)
+qSecond = compare(s,t)
+read hit = [qFirst,qSecond]
+read error = other(hit,middleBeta)
+prove force(sameRaw,1,error,0)

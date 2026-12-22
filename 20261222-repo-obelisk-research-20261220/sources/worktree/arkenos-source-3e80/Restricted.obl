@@ -1,0 +1,8 @@
+model Restricted {
+ case [x, y, xy, z, xz, yz, xyz]
+}
+read a = [1,0,1,0,1,0,1]
+read b = [0,1,1,0,0,1,1]
+read c = [0,0,0,1,1,1,1]
+read active = [1,1,1,1,1,1,1]
+prove build([a,b,c], [active], 0)

@@ -1,0 +1,8 @@
+# Positions 127 and 139. Equality classes of isolated submaps and one noiseless cross read.
+# Integers are class identifiers, not voltage values.
+model FourPad { case [fixtureA,fixtureB] }
+read isolated = [0,0]
+read cross = [0,1]
+read fixture = [0,1]
+refute covers(isolated,fixture)
+prove covers(cross,fixture)

@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact obstruction in eight modes},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Eight-mode entropy}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newcommand{\EE}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+{\LARGE\bfseries\color{ink}An exact obstruction in eight modes\par}
+{\large\color{teal}Stationary Clifford entropy and a missing quartic constraint\par}
+\medskip
+\textbf{Abstract.} A law on 27 pairs of positive spectral values and signed quadratic values satisfies the scalar stationarity tests below, including both higher projections, all adjacent-degree equations with shared coefficients, and a common set of spinor weights at the peak. Its entropy exceeds its formal energy by more than $0.0018$. We give an additional linear inequality that rules it out using the same variables. The unrestricted eight-mode entropy inequality remains open in this analysis.
+
+\parttitle{1}{The question and the scope of the obstruction}
+Let $\{\gamma_i,\gamma_j\}=2\delta_{ij}I$ for sixteen Hermitian Majoranas acting irreducibly in dimension $256$. Use $\tau=\tr/256$ and $\norm X^2=\tau(X^*X)$. The operator $N$ multiplies a Majorana word by its length. For even Hermitian $X=\sum_{j=0}^8 X_{2j}$, normalized by $\tau X^2=1$, the question is whether
+\[
+ D=\tau(X^2\ln X^2)\ \le\ E=\tau(X\,N(X)).
+\]
+Use natural logarithms and $0\ln0=0$. The variational reduction in \emph{Stationary Clifford entropy in arbitrary dimension}, Theorems 1 and 2, places a hypothetical maximizing violation at $X>0$ with
+\[
+ h(X)=N(X),\quad h(x)=x\ln(x^2)/\beta,\quad \beta=D/E>1,
+ \quad b=\tau X<0.9181,\quad D>6-4\sqrt2 .
+\]
+We take this reduction as motivation. The finite feasibility result below can be verified independently of it.
+
+For $q=\norm{X_2}>0$ let $U=X_2/q$. Use a probability law on eigenvalues $x,u$ of $X,U$, with weights $|\langle e_i,f_l\rangle|^2/256$ in their respective eigenbases. This gives $\EE[f(x)p(u)]=\tau(f(X)p(U))$ without assuming commutation. In the relaxation we keep the specified scalar equations and inequalities and allow general probability weights. Write
+\[
+ a_j=\norm{X_{2j}}^2,\quad c_j=\operatorname{Re}\tau(U X_{2j}X_{2j+2}),
+ \quad \mu_l=\EE u^l,\quad A=\EE[xu^2]-b,\quad C=\EE[(x-qu)u^3].
+\]
+
+\begin{theorem}
+The scalar tests in Sections 2--4 are simultaneously feasible at $b=31/100$, $q=41/200$ and $1.0004999276<\beta<1.0004999277$. Every Clifford realization would also satisfy
+\[
+ \boxed{\displaystyle c_2-\frac C4\ \le\
+ \frac14\left(a_2-\frac A2+\frac{\mu_4-1}{16}+9a_3\right).}
+\]
+The feasible law violates this bound by more than $77/10000$.
+\end{theorem}
+Thus no refinement of a cover using only the stated scalar constraints can exclude the whole compact window. The law does not supply matrix eigenvalue multiplicities, a complete hopping matrix or an operator solution.
+
+\newpage
+\parttitle{2}{A rational law with an exact logarithmic ratio}
+Set
+\[
+ r=\frac{93}{76},\quad \rho=\frac{2478127}{10^6},\quad \beta=2\rho\ln r,\quad
+ x=r^k,\quad u=L/373,\quad h=h(x)=kx/\rho .
+\]
+All the atom coordinates used by the equations are rational. The marginal of $u$ is precisely the distribution of $(132\sum_{i=1}^7\epsilon_i+131\epsilon_8)/373$ for independent uniform signs. Indeed $7\cdot132^2+131^2=373^2$. This is an admissible quadratic normal form, with commuting involutions $H_i=\ii\gamma_{2i-1}\gamma_{2i}$ in place of the signs. Each joint sign vector occurs once by tracing its product projection. The marginal has $\mu_2=1$, $\mu_4\le11/4$, $\mu_6\le23/2$ and vanishing odd moments.
+
+\begin{center}
+\begin{tabular}{rrl@{\qquad\qquad}rrl}
+\toprule
+$L$ & count & exponents $k$ & $L$ & count & exponents $k$\\
+\midrule
+$-1055$&1&$4,10$&$1$&35&$-20,-8$\\
+$-793$&1&$2$&$263$&35&$-20,-8,-7$\\
+$-791$&7&$-20,1,2$&$265$&21&$-7$\\
+$-529$&7&$-20$&$527$&21&$-6$\\
+$-527$&21&$-20$&$529$&7&$-6$\\
+$-265$&21&$-20,-9$&$791$&7&$-5,-4,0,10$\\
+$-263$&35&$-9$&$793$&1&$10$\\
+$-1$&35&$-9,-8$&$1055$&1&$10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $L$, the mass is its count divided by $256$. The four fixed atom probabilities below are exact terminating decimals, indexed by $(L,k)$.
+\begin{align*}
+ p_{-1,-9}&=.080752542273256 & p_{1,-20}&=.042762792178951\\
+ p_{263,-8}&=.004364373114481 &p_{791,-4}&=.005507199831704
+\end{align*}
+Solve for the other 23 probabilities using the 16 marginal totals and the seven equations
+\[
+ \EE x=b,\quad\EE x^2=1,\quad\EE h=0,\quad\EE[xu]=q,\quad \EE[hu]=2q,
+\]
+\[
+ \EE[hu^2]=4A,\qquad \EE[hu^3]=6\EE[xu^3]-4q\mu_4.
+\]
+The last two equations follow in a matrix realization from self-adjointness of $N$, since $U^2-I$ has degree four and $U^3$ has degrees two and six. Rational elimination has a pivot in every column and gives strictly positive weights. The full fractions are in \texttt{atoms.csv}.
+
+For $t=17/169$ the partial sum $4\rho\sum_{i=0}^{11}t^{2i+1}/(2i+1)$ is below $\beta$ with error at most $4\rho t^{25}/(25(1-t^2))$. This gives the bounds in Theorem 1. Put $E=\EE[xh]$, $F=\EE[h^2]$. Direct substitution gives
+\[
+ 3.6834<E<3.6835,\qquad 15.5727<F<15.5729,\qquad
+ D=\beta E,\qquad D-E>0.0018 .
+\]
+
+\newpage
+\parttitle{3}{Shared degree masses and adjacent correlations}
+For an operator, orthogonality of the lengths gives the first identity below. In the second, symmetrized multiplication by $U$ only connects lengths differing by two. Indeed a quadratic word commutes with a word meeting it in zero or two indices and anticommutes for one index. The tests require, for every real $s,t$ and $f_j=s+2jt$,
+\[
+ \EE[(sx+th)^2]=\sum_{j=0}^8 f_j^2a_j,\qquad
+ \EE[u(sx+th)^2]=2\sum_{j=0}^7 f_j f_{j+1}c_j.
+\]
+Use $a_0=b^2$, $a_1=q^2$, $c_0=bq$, $c_1=qA$. Fix the following exact values.
+\begin{align*}
+ a_5&=.00032054721744 & c_5&=.00039021588909\\
+ a_6&=.00072914823195 & c_6&=.00070088246930\\
+ a_7&=.00038571521697 & c_7&=.00016043655970\\
+ a_8&=(.00817222)^2
+\end{align*}
+Determine $a_2,a_3,a_4$ and $c_2,c_3,c_4$ by the two systems
+\begin{align*}
+ \sum_{j=0}^8 (1,2j,4j^2)a_j&=(1,E,F),\\
+ \sum_{j=0}^7(2,4j+2,8j(j+1))c_j&=\EE[u(x^2,xh,h^2)].
+\end{align*}
+Both matrices are invertible by quadratic interpolation at $2,3,4$. In particular all three mixed moments use the same correlations. The resulting numbers are shown rounded, together with the peak data of Section 4.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Length & $a_j$ & $c_j$ & $W_j$ & $z_j$\\
+\midrule
+0&.09610000&.06355000&1&.31000000\\
+2&.04202500&.14119048&8&.57982574\\
+4&.79245227&.34065124&28&4.70250084\\
+6&.06611465&$-.01714229$&56&1.92100232\\
+8&.00180588&$-.00119629$&70&.35494560\\
+10&.00032055&.00039022&56&$-.13375803$\\
+12&.00072915&.00070088&28&$-.14264651$\\
+14&.00038572&.00016044&8&$-.05545588$\\
+16&.00006679& --- &1&$-.00817222$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rational substitution verifies $a_j>0$ and
+\[
+ 8c_j^2\le(j+1)(8-j)a_ja_{j+1},\quad
+ A^2\le(\mu_4-1)a_2,\quad C^2\le 36a_3\sum_{i<l<k} d_i^2d_l^2d_k^2 ,
+\]
+where $d_i$ are the eight normalized sign coefficients of Section 2. The last factor multiplying $a_3$ is exactly $\norm{(U^3)_6}^2$. Section 5 explains the information lost by testing these bounds separately.
+
+\newpage
+\parttitle{4}{One peak vector and all opposite-sector thresholds}
+The largest value is $m=r^{10}\simeq7.52824$. There is mass $1/256$ at $(m,1055/373)$. Use the all-positive occupation vector as the common spinor for the peak test. Its word expectations vanish unless each pair is empty or complete, since a single occupation anticommutes with the corresponding $H_i$. A union of complete pairs has expectation of absolute value one. Thus the sums of squared expectations by length are
+\[
+ W_j=w_{2j}=\binom8j,\qquad \sum_j W_j z^{2j}=(1+z^2)^8.
+\]
+In particular $W_0=W_8=1$, $W_j=W_{8-j}$, $W_1=8$, $\sum W_j=256$ and $4W_2+W_3=112+7W_1$. To test common signed diagonal entries set
+\begin{align*}
+ z_0&=b,& z_1&=1055q/373,& z_4&=.35494559787186,\\
+ z_5&=-.13375803440870,& z_6&=-.14264651024128,\\
+ z_7&=-.05545588077030,& z_8&=-.00817222 .
+\end{align*}
+Determine $z_2,z_3$ by $\sum z_j=m$ and $\sum 2jz_j=10m/\rho=h(m)$. Exact substitution gives $z_j^2\le W_ja_j$ for all $j$ and $z_8^2=a_8$. These conditions impose both peak diagonals on the same spinor weights. They do not construct the operators $X_{2j}$.
+
+\textbf{Trace and threshold tests.} The required neighbor sum at the peak is
+\[
+ T=8m-h(m)=m(8-10/\rho)\simeq29.84718>m(8-2\ln m).
+\]
+In an actual realization the hopping weights have sum eight, each at most one, on the opposite parity sector. Separating the peak and applying Jensen to the neighbors gives the tests
+\begin{align*}
+ 256(1-2lb+l^2)&\ge(m-l)^2+(T-8l)^2/8 &&(l\in\mathbb R),\\
+ 256\,\EE[(x-l)_+]&\ge(m-l)_++(T-8l)_+ &&(l\ge0).
+\end{align*}
+The first holds by $247(256-m^2-T^2/8)>(256b-m-T)^2$. For the second, evaluate at zero, every supported $x$ and $T/8$. Between consecutive knots the difference is affine, and it vanishes beyond $m$.
+
+\textbf{Additional checks.} The witness has $b/\sqrt{1-b^2}<2.312$, $32q^2>1-b^2$ and $D>1>6-4\sqrt2$. It also satisfies
+\[
+ F-E^2\le2E/\beta,\qquad b\le e^{-D/4},\qquad
+ \EE[x^4]\simeq53.11444<\sum_{j=0}^{7}\frac{(2E)^j}{j!}<e^{2D}.
+\]
+The mean test follows by bounding $4\ln(1/b)$ below using the first fifteen terms of the positive inverse hyperbolic tangent series at $(1-b)/(1+b)$. This completes the feasibility checks.
+
+\newpage
+\parttitle{5}{A missing constraint using only existing variables}
+
+Let $Y=X_4$, $P=X_6$, $V=U^2-I$, and let $L$ send a quartic $R$ to $(UR)_6$. This agrees with degree-six projection of $(UR+RU)/2$. Use the real Hilbert inner product $\langle S,T\rangle=\operatorname{Re}\tau(S^*T)$.
+
+\begin{lemma}
+For any normalized quadratic $U$ on eight modes, $\norm{LR}\le(3/2)\norm R$.
+\end{lemma}
+\begin{proof}
+Write $U=\sum d_iH_i$ in pair normal form, with $\sum d_i^2=1$. Group the word basis by the locations and choices of the singly occupied pairs. A block has $2l$ singles, $m'=8-2l$ available pairs and $k=2-l$ complete pairs, with $l=0,1,2$. The raising operation preserves the singles. In each block it adds an unused pair with coefficient $d_i$, up to a unit phase. Take unit input coefficients $t_S$ indexed by $k$-sets of available pairs and write
+\[
+ \delta=\sum_S |t_S|^2\sum_{i\in S}d_i^2 .
+\]
+The sum of diagonal contributions to the squared output is at most $1-\delta$. Cauchy on the $k+1$ predecessors of each output bounds the total by $(k+1)(1-\delta)$. For a second estimate, bound each cross term for two distinct additions $i,j$ to an output $B$ by
+\[
+ 2|d_i d_j t_{B\setminus i}t_{B\setminus j}|
+ \le d_j^2|t_{B\setminus i}|^2+d_i^2|t_{B\setminus j}|^2 .
+\]
+Here $B\setminus i$ removes the pair $i$. Summing over unordered choices counts each occupied weight $d_j^2|t_S|^2$ once per possible addition to $S$, hence $m'-k$ times. The squared norm is bounded by the smaller of
+\[
+ (k+1)(1-\delta),\qquad 1-\delta+(m'-k)\delta .
+\]
+Their intersection at $\delta=k/m'$ gives the bound $(k+1)(m'-k)/m'\le9/4$. Different blocks have orthogonal outputs.
+\end{proof}
+
+Since $V$ is quartic, $LV=(U^3)_6$. The quadratic part of $X$ is precisely $qU$, and the only other degree in $U^3$ is six. Consequently
+\[
+ \langle Y,V\rangle=A,\quad \norm V^2=\mu_4-1,\quad
+ \langle P,LY\rangle=c_2,\quad \langle P,LV\rangle=C .
+\]
+Applying the lemma to $Y-\lambda V$ gives, simultaneously for every real $\lambda$,
+\[
+ \boxed{\displaystyle (c_2-\lambda C)^2\le
+ \frac94 a_3\big(a_2-2\lambda A+\lambda^2(\mu_4-1)\big).}
+\]
+With $\lambda=1/4$, put $B=\norm{Y-V/4}^2$. Then $4c_2-C\le6\sqrt{a_3 B}\le B+9a_3$. This proves the linear bound in Theorem 1. Its two sides are approximately $0.29584826$ and $0.28812293$. Subtracting the exact fractions gives a gap greater than $0.0077$.
+
+\newpage
+\parttitle{6}{Two further tests of realizability}
+
+\textbf{A projection using the fourth power of the quadratic.} Write $s_i=d_i^2$ and $\Delta_i=s_i-1/8$. The Rademacher law gives
+\[
+ \mu_4=3-2\sum_i s_i^2,\qquad 2\sum_i\Delta_i^2=11/4-\mu_4 .
+\]
+Only degrees zero, four and eight occur in $U^4$. Its coefficient on $H_iH_j$ for $i<j$ is $d_id_j[4(s_i+s_j)+12(1-s_i-s_j)]$, by counting the ordered terms of the fourth power. Thus $R=(U^4)_4-5V$ has coefficient $-8d_id_j(\Delta_i+\Delta_j)$. It follows that
+\[
+ \norm R^2
+ \le 128\sum_i s_i(1-s_i)\Delta_i^2
+ \le 16(11/4-\mu_4).
+\]
+Here $s_i(1-s_i)\le1/4$. At a stationary operator, self-adjointness of $N$ gives
+\[
+ J=\EE[(h-8x)u^4]+8b\mu_4+20A=-4\langle Y,R\rangle .
+\]
+Consequently $J^2\le256a_2(11/4-\mu_4)$. The certified upper bound on $|J|$ is below $0.036$, while the witness has $J<-5.86$. This test only adds one mixed moment. When all eight quadratic coefficients have equal magnitude, it reduces to $J=0$.
+
+\textbf{A single pair.} The last sign $\epsilon_8$ is determined by $u$ alone. It is the unique $\epsilon\in\{-1,1\}$ for which $373u-131\epsilon$ is divisible by $132$. This identification is intrinsic here. After making the coefficients positive, the gap between the two highest distinct quadratic eigenvalues is twice the smallest coefficient, hence that coefficient is $131/373$. The remaining seven have sum $924/373$ and squared sum $7(132/373)^2$, forcing equality by Cauchy. A zero coefficient is excluded by the simple maximum. Projecting stationarity onto the last pair requires
+\[
+ \EE[(h-2x)\epsilon_8]=0 .
+\]
+The rational value for this law is less than $-0.077$. The projection onto $U$ alone had concealed that discrepancy.
+
+\parttitle{7}{Reproduction and remaining question}
+Run \texttt{python3 -B verify.py} with the accompanying files. The construction uses rational elimination, and a separate replay reads the exported fractions, checks the quadratic identities at three independent directions and bounds the logarithm by an alternating expansion. The preliminary numerical screen was for discovery only. The exact result concerns one feasible point.
+
+The entire family in Section 5 is equivalent to the affine constraint
+\[
+ \begin{pmatrix}
+ a_2&A&c_2\\ A&\mu_4-1&C\\ c_2&C&9a_3/4
+ \end{pmatrix}\succeq0.
+\]
+Indeed minimize its quadratic form in the last coordinate when $a_3>0$ and use continuity in the test direction. At $a_3=0$ the family forces $c_2=C=0$, with the upper block positive by the separate bound on $A$. Each fixed direction gives a linear cut. Whether these tests exclude all maximizing violations remains unresolved.
+\end{document}
+

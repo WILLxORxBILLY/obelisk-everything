@@ -1,0 +1,78 @@
+model DiamondParticipation { case [roleA,roleB,roleC,roleD] }
+read againstA = [0,1,1,1]
+read againstB = [1,0,1,1]
+read againstC = [1,1,0,0]
+read actualAB = [1,1,0,0]
+read actualAC = [1,0,1,0]
+read differenceAB = other(againstA,againstB)
+read differenceAC = other(againstA,againstC)
+refute covers(againstA,actualAB)
+prove covers(differenceAB,actualAB)
+refute covers(differenceAC,actualAC)
+refute covers([againstA,againstC],actualAC)
+read sharedLabel = [1,1,2,0]
+prove covers([againstA,sharedLabel],actualAB)
+prove covers([differenceAC,sharedLabel],actualAC)
+prove covers([againstA,againstC,sharedLabel],actualAC)
+refute covers([againstA,againstC,differenceAC],sharedLabel)
+read acquired = [0,0,0,1]
+prove covers([againstA,againstC,differenceAC,acquired],[actualAB,actualAC])
+prove covers([againstA,againstC,differenceAC,actualAB,actualAC],acquired)
+prove covers([againstA,againstC,differenceAC,acquired],sharedLabel)
+read fixed = [0,0,1,2]
+refute covers([againstA,againstC,differenceAC],fixed)
+prove covers([againstA,againstC,differenceAC,acquired],fixed)
+read fixedOutput0 = [0,0,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([againstA,fixedOutput0],actualAB)
+prove covers([againstA,actualAB],fixedOutput0)
+read fixedOutput1 = [0,0,0,1]
+prove covers(fixed,fixedOutput1)
+prove covers([differenceAC,fixedOutput1],actualAC)
+prove covers([differenceAC,actualAC],fixedOutput1)
+prove covers([againstA,againstC,fixedOutput1],actualAC)
+prove covers([againstA,againstC,actualAC],fixedOutput1)
+read split = [0,0,1,2]
+refute covers([againstA,againstC,differenceAC],split)
+prove covers([againstA,againstC,differenceAC,acquired],split)
+read splitOutput0 = [0,0,1,1]
+prove covers(split,splitOutput0)
+prove covers([againstA,splitOutput0],actualAB)
+prove covers([againstA,actualAB],splitOutput0)
+read splitOutput1 = [0,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([differenceAC,splitOutput1],actualAC)
+prove covers([differenceAC,actualAC],splitOutput1)
+read splitOutput2 = [0,0,0,1]
+prove covers(split,splitOutput2)
+prove covers([againstA,againstC,splitOutput2],actualAC)
+prove covers([againstA,againstC,actualAC],splitOutput2)
+prove covers(fixedOutput0,actualAB)
+prove covers(actualAB,fixedOutput0)
+prove covers([fixedOutput0],actualAB)
+prove covers([actualAB],fixedOutput0)
+refute covers(fixedOutput1,actualAC)
+refute covers(actualAC,fixedOutput1)
+refute covers([fixedOutput1],actualAC)
+refute covers([actualAC],fixedOutput1)
+refute covers(fixedOutput1,actualAC)
+refute covers(actualAC,fixedOutput1)
+refute covers([againstC,fixedOutput1],actualAC)
+prove covers([againstC,actualAC],fixedOutput1)
+refute covers([againstA,fixedOutput1],actualAC)
+refute covers([againstA,actualAC],fixedOutput1)
+read afterLoss = [0,1,2,3]
+prove covers(afterLoss,[actualAB,actualAC])
+prove covers([actualAB,actualAC],afterLoss)
+read returnCode0 = [0,0,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,actualAB)
+prove covers(actualAB,returnCode0)
+read returnCode1 = [0,1,0,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,actualAC)
+prove covers(actualAC,returnCode1)
+read returnCode2 = [0,1,0,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,actualAC)
+prove covers(actualAC,returnCode2)

@@ -1,0 +1,53 @@
+model Detector { port [A,B,C,D,E,F,G,H] compare([[A,B],[C,D],[E,F],[G,H]]) }
+case actors = [other(A,A),A,B,other(A,B),C,other(A,C),other(B,C),other(other(A,B),C),D,other(A,D),other(B,D),other(other(A,B),D),other(C,D),other(other(A,C),D),other(other(B,C),D),other(other(other(A,B),C),D),E,other(A,E),other(B,E),other(other(A,B),E),other(C,E),other(other(A,C),E),other(other(B,C),E),other(other(other(A,B),C),E),other(D,E),other(other(A,D),E),other(other(B,D),E),other(other(other(A,B),D),E),other(other(C,D),E),other(other(other(A,C),D),E),other(other(other(B,C),D),E),other(other(other(other(A,B),C),D),E),F,other(A,F),other(B,F),other(other(A,B),F),other(C,F),other(other(A,C),F),other(other(B,C),F),other(other(other(A,B),C),F),other(D,F),other(other(A,D),F),other(other(B,D),F),other(other(other(A,B),D),F),other(other(C,D),F),other(other(other(A,C),D),F),other(other(other(B,C),D),F),other(other(other(other(A,B),C),D),F),other(E,F),other(other(A,E),F),other(other(B,E),F),other(other(other(A,B),E),F),other(other(C,E),F),other(other(other(A,C),E),F),other(other(other(B,C),E),F),other(other(other(other(A,B),C),E),F),other(other(D,E),F),other(other(other(A,D),E),F),other(other(other(B,D),E),F),other(other(other(other(A,B),D),E),F),other(other(other(C,D),E),F),other(other(other(other(A,C),D),E),F),other(other(other(other(B,C),D),E),F),other(other(other(other(other(A,B),C),D),E),F),G,other(A,G),other(B,G),other(other(A,B),G),other(C,G),other(other(A,C),G),other(other(B,C),G),other(other(other(A,B),C),G),other(D,G),other(other(A,D),G),other(other(B,D),G),other(other(other(A,B),D),G),other(other(C,D),G),other(other(other(A,C),D),G),other(other(other(B,C),D),G),other(other(other(other(A,B),C),D),G),other(E,G),other(other(A,E),G),other(other(B,E),G),other(other(other(A,B),E),G),other(other(C,E),G),other(other(other(A,C),E),G),other(other(other(B,C),E),G),other(other(other(other(A,B),C),E),G),other(other(D,E),G),other(other(other(A,D),E),G),other(other(other(B,D),E),G),other(other(other(other(A,B),D),E),G),other(other(other(C,D),E),G),other(other(other(other(A,C),D),E),G),other(other(other(other(B,C),D),E),G),other(other(other(other(other(A,B),C),D),E),G),other(F,G),other(other(A,F),G),other(other(B,F),G),other(other(other(A,B),F),G),other(other(C,F),G),other(other(other(A,C),F),G),other(other(other(B,C),F),G),other(other(other(other(A,B),C),F),G),other(other(D,F),G),other(other(other(A,D),F),G),other(other(other(B,D),F),G),other(other(other(other(A,B),D),F),G),other(other(other(C,D),F),G),other(other(other(other(A,C),D),F),G),other(other(other(other(B,C),D),F),G),other(other(other(other(other(A,B),C),D),F),G),other(other(E,F),G),other(other(other(A,E),F),G),other(other(other(B,E),F),G),other(other(other(other(A,B),E),F),G),other(other(other(C,E),F),G),other(other(other(other(A,C),E),F),G),other(other(other(other(B,C),E),F),G),other(other(other(other(other(A,B),C),E),F),G),other(other(other(D,E),F),G),other(other(other(other(A,D),E),F),G),other(other(other(other(B,D),E),F),G),other(other(other(other(other(A,B),D),E),F),G),other(other(other(other(C,D),E),F),G),other(other(other(other(other(A,C),D),E),F),G),other(other(other(other(other(B,C),D),E),F),G),other(other(other(other(other(other(A,B),C),D),E),F),G)]
+read visible = compare(B,actors)
+read wireSix = compare(A,actors)
+read allowSix = compare(D,actors)
+read wireNine = compare(C,actors)
+read allowNine = compare(F,actors)
+read exactNine = compare(E,actors)
+read exactSix = compare(H,actors)
+read firstHit = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read lastU = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+read lastV = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read stageSix = change(visible,change(wireSix,allowSix))
+read route = change(stageSix,change(wireNine,allowNine))
+read safe = change(route,exactNine)
+read leak = other(route,safe)
+read raw = [visible,route,leak]
+read truth = [firstHit,lastU,lastV]
+read verdicts = [visible,safe]
+read reduced = [visible,wireSix,allowSix,wireNine,allowNine,exactNine]
+read law = [visible,wireSix,allowSix,wireNine,allowNine,exactNine,exactSix]
+read constant = other(one,one)
+read right = other(lastU,lastV)
+read err0 = other(firstHit,visible)
+prove force(one,1,err0,0)
+read err1 = other(route,lastU)
+prove force(one,1,err1,0)
+read err2 = other(lastV,leak)
+prove force(one,1,err2,0)
+read err3 = other(safe,right)
+prove force(one,1,err3,0)
+prove covers(raw,truth)
+prove covers(truth,raw)
+prove covers(raw,verdicts)
+refute covers(verdicts,raw)
+refute covers(raw,reduced)
+refute covers(reduced,law)
+prove force(lastV,1,exactNine,0)
+prove force(safe,1,exactNine,1)
+prove force(constant,0,safe,"free")
+read omit0 = [wireSix,allowSix,wireNine,allowNine,exactNine,exactSix]
+refute covers(omit0,safe)
+read omit1 = [visible,allowSix,wireNine,allowNine,exactNine,exactSix]
+refute covers(omit1,safe)
+read omit2 = [visible,wireSix,wireNine,allowNine,exactNine,exactSix]
+refute covers(omit2,safe)
+read omit3 = [visible,wireSix,allowSix,allowNine,exactNine,exactSix]
+refute covers(omit3,safe)
+read omit4 = [visible,wireSix,allowSix,wireNine,exactNine,exactSix]
+refute covers(omit4,safe)
+read omit5 = [visible,wireSix,allowSix,wireNine,allowNine,exactSix]
+refute covers(omit5,safe)

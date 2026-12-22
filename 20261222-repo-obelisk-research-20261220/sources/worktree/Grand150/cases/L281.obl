@@ -1,0 +1,6 @@
+# L281 positions 1 and 3. These centers of the integer shift box differ by
+# common coboundaries. All four are in one orbit, but their means differ in sign.
+model Seam { case [base,xshift,yshift,xyshift] }
+read orbit = [0,0,0,0]
+read meanpositive = [0,1,0,1]
+refute covers(orbit,meanpositive)

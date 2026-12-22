@@ -1,0 +1,19 @@
+import Population
+#print axioms Otherness.Population.forcedValue
+#print axioms Otherness.Population.noInvariantLabel
+#print axioms Otherness.Population.hiddenClass
+#print axioms Otherness.Population.oneBitRepair
+#print axioms Otherness.Population.sectionLaw
+#print axioms Otherness.Population.gradeRecovery
+#print axioms Otherness.Population.flat
+#print axioms Otherness.Population.oddCorrection
+#print axioms Otherness.Population.forcedCorrection
+#print axioms Otherness.Population.edgeTwist
+#print axioms Otherness.Population.noGeneration
+#print axioms Otherness.Population.sevenAction
+#print axioms Otherness.Population.sevenObstruction
+#print axioms Otherness.Population.sevenRepair
+#print axioms Otherness.Population.anisotropicPreimage
+#print axioms Otherness.Population.telescope
+#print axioms Otherness.Population.matchingKilled
+#print axioms Otherness.Population.noFaithfulInclusion

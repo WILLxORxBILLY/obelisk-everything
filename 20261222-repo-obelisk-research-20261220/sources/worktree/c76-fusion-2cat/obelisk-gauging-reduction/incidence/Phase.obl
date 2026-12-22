@@ -1,0 +1,14 @@
+model Phase { case [x0,x1,x2,x3] }
+read a = [0, 0, 1, 1]
+read b = [0, 1, 0, 1]
+read gap = [0, 1, 1, 0]
+read both = [0, 0, 0, 1]
+read reads = [a,b]
+read sign = other(a,b)
+read check = other(gap,sign)
+read one = [1,1,1,1]
+prove force(one,1,check,0)
+prove build([a,b],[gap],0)
+refute build([a,b],[both],0)
+prove build([a,b],[both],1)
+refute covers(gap,both)

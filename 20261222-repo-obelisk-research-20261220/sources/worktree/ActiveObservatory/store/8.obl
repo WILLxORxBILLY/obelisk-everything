@@ -1,0 +1,47 @@
+model GeneratedAdmission {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+Child = produce(A,B)
+Zero = other(A,A)
+# Open and frame-restricted laws on the parent and the generated child.
+case proposed = [B,B,Child,Child]
+case laws = [Zero,A,Zero,A]
+read restricted = compare(B,laws)
+read contact = compare(A,proposed)
+read otherParent = compare(B,proposed)
+read frameParity = other(contact,otherParent)
+# The frame-restricted law can veto only when frameParity is zero.
+read dissent = change(restricted,other(contact,frameParity))
+read admitted = other(contact,dissent)
+refute covers([contact,otherParent],admitted)
+refute covers(restricted,admitted)
+prove covers([contact,otherParent,restricted],admitted)
+read sharedLabel = [0,1,1,0]
+prove covers([contact,otherParent,sharedLabel],admitted)
+prove covers([restricted,sharedLabel],admitted)
+prove covers([contact,otherParent,restricted],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([contact,otherParent,restricted,acquired],[admitted])
+prove covers([contact,otherParent,restricted,admitted],acquired)
+prove covers([contact,otherParent,restricted,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+prove covers([contact,otherParent,restricted],fixed)
+prove covers([contact,otherParent,restricted,acquired],fixed)
+read fixedOutput0 = [0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([contact,otherParent,fixedOutput0],admitted)
+prove covers([contact,otherParent,admitted],fixedOutput0)
+prove covers([restricted,fixedOutput0],admitted)
+prove covers([restricted,admitted],fixedOutput0)
+read split = [0,0,0,1]
+prove covers([contact,otherParent,restricted],split)
+prove covers([contact,otherParent,restricted,acquired],split)
+read splitOutput0 = [0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([contact,otherParent,splitOutput0],admitted)
+prove covers([contact,otherParent,admitted],splitOutput0)
+read splitOutput1 = [0,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([restricted,splitOutput1],admitted)
+prove covers([restricted,admitted],splitOutput1)

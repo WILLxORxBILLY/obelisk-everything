@@ -1,0 +1,49 @@
+model DefinedTurn { case [emptyHubA,emptyHubB,emptyRim,realHubA,realHubB,realRim] }
+read sourceIsHubA = [1,0,0,1,0,0]
+read sourceIsHubB = [0,1,0,0,1,0]
+read turnEndsAtHubA = [0,1,0,0,1,0]
+read movesUnderTurn = other(sourceIsHubA,turnEndsAtHubA)
+read occurrenceEnabled = [0,0,0,1,1,1]
+read movingEvent = change(movesUnderTurn,occurrenceEnabled)
+refute covers(sourceIsHubA,movesUnderTurn)
+prove covers([sourceIsHubA,sourceIsHubB],movesUnderTurn)
+refute covers([sourceIsHubA,sourceIsHubB],movingEvent)
+refute covers(occurrenceEnabled,movingEvent)
+prove covers([movesUnderTurn,occurrenceEnabled],movingEvent)
+read sharedLabel = [1,0,2,0,1,2]
+prove covers([sourceIsHubA,sharedLabel],movesUnderTurn)
+prove covers([sourceIsHubA,sourceIsHubB,sharedLabel],movingEvent)
+prove covers([occurrenceEnabled,sharedLabel],movingEvent)
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB],sharedLabel)
+read acquired = [0,0,0,0,0,0]
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB,acquired],[movesUnderTurn,movingEvent])
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB,movesUnderTurn,movingEvent],acquired)
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB,acquired],sharedLabel)
+read fixed = [0,0,1,2,2,1]
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB],fixed)
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB,acquired],fixed)
+read fixedOutput0 = [0,0,1,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([sourceIsHubA,fixedOutput0],movesUnderTurn)
+prove covers([sourceIsHubA,movesUnderTurn],fixedOutput0)
+read fixedOutput1 = [0,0,0,1,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([sourceIsHubA,sourceIsHubB,fixedOutput1],movingEvent)
+prove covers([sourceIsHubA,sourceIsHubB,movingEvent],fixedOutput1)
+prove covers([occurrenceEnabled,fixedOutput1],movingEvent)
+prove covers([occurrenceEnabled,movingEvent],fixedOutput1)
+read split = [0,0,1,2,2,1]
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB],split)
+prove covers([occurrenceEnabled,sourceIsHubA,sourceIsHubB,acquired],split)
+read splitOutput0 = [0,0,1,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([sourceIsHubA,splitOutput0],movesUnderTurn)
+prove covers([sourceIsHubA,movesUnderTurn],splitOutput0)
+read splitOutput1 = [0,0,0,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([sourceIsHubA,sourceIsHubB,splitOutput1],movingEvent)
+prove covers([sourceIsHubA,sourceIsHubB,movingEvent],splitOutput1)
+read splitOutput2 = [0,0,0,1,1,0]
+prove covers(split,splitOutput2)
+prove covers([occurrenceEnabled,splitOutput2],movingEvent)
+prove covers([occurrenceEnabled,movingEvent],splitOutput2)

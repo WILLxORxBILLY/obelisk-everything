@@ -1,0 +1,18 @@
+# Inputs p,q are the parities of the two contact profiles. 0 is double, 1 single.
+# Outputs in order are repeat L, repeat R, permit L, permit R, some repeat, both repeat.
+model Substrate { case [dd,ds,sd,ss] }
+read p = [0,0,1,1]
+read q = [0,1,0,1]
+read one = [1,1,1,1]
+read l = other(one,q)
+read r = other(one,p)
+read both = change(l,r)
+read allowL = other(one,other(r,both))
+read allowR = other(one,other(l,both))
+read anyReady = other(other(l,r),both)
+refute build([p,q],[l,r,allowL,allowR,anyReady,both],0)
+prove build([p,q],[l,r,allowL,allowR,anyReady,both],1)
+prove force(both,1,allowL,1)
+prove force(both,1,allowR,1)
+prove force(anyReady,0,allowL,1)
+prove force(anyReady,0,allowR,1)

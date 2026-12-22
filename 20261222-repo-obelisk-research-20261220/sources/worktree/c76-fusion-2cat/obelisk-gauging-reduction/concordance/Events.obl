@@ -1,0 +1,9 @@
+model Events {
+ case [c0,c1,c2]
+}
+read world = [0, 0, 1]
+read click = [0, 1, 0]
+refute covers(click,world)
+prove force(click,1,world,0)
+refute force(click,0,world)
+prove force(click,2,world,"infeasible")

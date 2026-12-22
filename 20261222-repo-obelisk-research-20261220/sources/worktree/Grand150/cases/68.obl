@@ -1,0 +1,8 @@
+# Positions 184 and 187: populations A={000,012,102,110}, B={002,010,100,112}.
+# All three full pair tables coincide. Counts C of all-equal rows are 1 and 0.
+model Linkage { case [a,b] }
+read pairs = [0,0]
+read common = [1,0]
+read defect = [2,0]
+refute covers(pairs,defect)
+prove covers([pairs,common],defect)

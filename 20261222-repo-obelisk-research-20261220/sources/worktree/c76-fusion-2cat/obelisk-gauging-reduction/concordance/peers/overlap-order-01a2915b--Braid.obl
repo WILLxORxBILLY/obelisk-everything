@@ -1,0 +1,33 @@
+model Braid {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15,u16,u17,u18,u19,u20,u21,u22,u23,u24,u25,u26]
+}
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read at = [0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0]
+read as = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1]
+read bt = [0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0]
+read bs = [0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1]
+read ct = [0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0]
+read cs = [0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1]
+read az = other(unit,other(at,as))
+read bz = other(unit,other(bt,bs))
+read cz = other(unit,other(ct,cs))
+read dt = other(change(at,bt),other(change(as,bz),change(az,bs)))
+read ds = other(change(as,bs),other(change(at,bz),change(az,bt)))
+read dz = other(unit,other(dt,ds))
+read et = other(change(at,ct),other(change(as,cz),change(az,cs)))
+read es = other(change(as,cs),other(change(at,cz),change(az,ct)))
+read ez = other(unit,other(et,es))
+read lt = other(change(dt,et),other(change(ds,ez),change(dz,es)))
+read ls = other(change(ds,es),other(change(dt,ez),change(dz,et)))
+read lz = other(unit,other(lt,ls))
+read ft = other(change(bt,ct),other(change(bs,cz),change(bz,cs)))
+read fs = other(change(bs,cs),other(change(bt,cz),change(bz,ct)))
+read fz = other(unit,other(ft,fs))
+read rt = other(change(at,ft),other(change(as,fz),change(az,fs)))
+read rs = other(change(as,fs),other(change(at,fz),change(az,ft)))
+read rz = other(unit,other(rt,rs))
+# l d a versus r d a, checking equality rather than factorization
+read diff0t = other(lt,rt)
+prove force(unit,1,diff0t,0)
+read diff0s = other(ls,rs)
+prove force(unit,1,diff0s,0)

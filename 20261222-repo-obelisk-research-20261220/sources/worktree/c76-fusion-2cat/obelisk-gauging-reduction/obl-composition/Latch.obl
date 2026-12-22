@@ -1,0 +1,8 @@
+# One rail. Keep an old exclusion or add a new one.
+model Latch {
+ case [empty, added, retained, repeated]
+}
+read old = [0,0,1,1]
+read add = [0,1,0,1]
+read next = other(other(old,add),change(old,add))
+prove build([old,add],[next],1)

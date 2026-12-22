@@ -1,0 +1,43 @@
+model FirstDifference {
+  case [seed,oneTick,twoTicks,threeTicks]
+}
+read siteZero = [1,1,0,1]
+read siteOne = [0,1,1,0]
+read siteTwo = [0,0,1,1]
+read joint = change(siteZero,siteOne)
+read either = other(other(siteZero,siteOne),joint)
+read nextInterior = other(siteTwo,either)
+read nextBoundary = other(siteZero,siteOne)
+read laterBoundary = other(nextBoundary,nextInterior)
+refute covers([siteZero,nextBoundary],laterBoundary)
+refute covers([siteZero,nextBoundary],siteTwo)
+prove covers([siteZero,nextBoundary,laterBoundary],siteTwo)
+prove covers([siteZero,siteOne,siteTwo],laterBoundary)
+read sharedLabel = [0,0,0,1]
+prove covers([siteZero,nextBoundary,sharedLabel],laterBoundary)
+prove covers([siteZero,nextBoundary,sharedLabel],siteTwo)
+refute covers([nextBoundary,siteZero],sharedLabel)
+read acquired = [0,0,0,1]
+prove covers([nextBoundary,siteZero,acquired],[laterBoundary,siteTwo])
+prove covers([nextBoundary,siteZero,laterBoundary,siteTwo],acquired)
+prove covers([nextBoundary,siteZero,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+refute covers([nextBoundary,siteZero],fixed)
+prove covers([nextBoundary,siteZero,acquired],fixed)
+read fixedOutput0 = [0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([siteZero,nextBoundary,fixedOutput0],laterBoundary)
+prove covers([siteZero,nextBoundary,laterBoundary],fixedOutput0)
+prove covers([siteZero,nextBoundary,fixedOutput0],siteTwo)
+prove covers([siteZero,nextBoundary,siteTwo],fixedOutput0)
+read split = [0,0,0,1]
+refute covers([nextBoundary,siteZero],split)
+prove covers([nextBoundary,siteZero,acquired],split)
+read splitOutput0 = [0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([siteZero,nextBoundary,splitOutput0],laterBoundary)
+prove covers([siteZero,nextBoundary,laterBoundary],splitOutput0)
+read splitOutput1 = [0,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([siteZero,nextBoundary,splitOutput1],siteTwo)
+prove covers([siteZero,nextBoundary,siteTwo],splitOutput1)

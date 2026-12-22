@@ -1,0 +1,63 @@
+# Obelisk · Complete Codex Grand Composition, Reduction & Verification
+
+> **Single Foundational Principle:** A distinction is compulsory if and only if an allowed identification destroys something the authorized continuations are required to preserve.
+
+This directory compiles, **mathematically composes**, kernel-verifies in **Lean 4.36.0 (`19/19` modules + `9/9` pure-Mathlib standalone modules)**, executes computationally in **Python 3.12 + Rust `obelisk-cli`**, and organizes **100% of the whole computer's Obelisk / Canonicle / ArkenOS / Frontier / Multi-Agent ecosystem**: **`23` Lean-bearing roots** (`146,575+` raw `.lean` files / `1,759,730+` theorem+lemma declarations; `7,467+` SHA-256 unique `.lean` files / `110,580+` unique theorems in `LeanUniverse.tsv` + `LeanTheoremIndex.tsv`), **`9` multi-agent session ecosystems** (`MultiAgentStores.tsv`), **`48` machine ecosystem stores** (`MachineEcosystem.tsv`), **`153` frontier/harvest/worktree entries** (`FrontierAndHarvest.tsv`), **`224` archive packets** (`ArchivePackets.tsv`), **`1,173` Codex thread IDs** (`135` root sessions, `2,643` root turns, `89` consolidated memories, `858` artifact studies), **`44` canonical formulations** (`Formulations.tsv`), **`61` models** (`Models.tsv`), **`196` canonical theorems** (`Theorems.tsv`), **`93` cross-session compositions** (`Compositions.tsv`), `110` canonical corollaries (`Canon110.tsv`), `838` turn deductions (`TurnDeductions.tsv`), `9` ship preprints + `9` Dec-19 paper bundles (`18`), `16+` open-problem suites, `19` Palomar challenges, and `21` referee reports.
+
+- **Interactive Offline Explorer:** [Atlas.html](Atlas.html) (100% self-contained, zero external network fetches)
+- **Lean 4.36.0 Kernel Proofs (`Comp1`–`Comp19`):** [lean/verify_lean.log](lean/verify_lean.log) · [lean/verify_standalone_mathlib.log](lean/verify_standalone_mathlib.log) · [lean/LEAN_PROVENANCE.md](lean/LEAN_PROVENANCE.md)
+- **Computational & Audit Receipts:** [verification/compositions.log](verification/compositions.log) · [verification/verification.log](verification/verification.log) · [verification/audit.log](verification/audit.log) · [SHA256SUMS](SHA256SUMS)
+
+---
+
+## 1. Kernel-Checked Cross-Session Compositions (`compositions/` & `lean/`)
+
+| ID | Composition | Lean 4.36.0 Module | Deep Chapter |
+|---|---|---|---|
+| **C01–C03** | Otherness $\to$ Symplectic Transvections $\to$ Yang–Baxter $\mathbb{F}_3$ $Q_8$ Braid $\to$ `rulio` ($Q_8=8$ vs $D_8=32$) | [Comp1_OthernessBraidRulio.lean](lean/Comp1_OthernessBraidRulio.lean) | [01-Otherness-To-Q8-And-Rulio.md](compositions/01-Otherness-To-Q8-And-Rulio.md) |
+| **C04–C05** | Partial Reassociation (`184`) $\circ$ `FutureRecord.Cancels` (`16`) $\to$ Law `1236` $\to$ Governor `99` $\to$ $C_{76}$ Seam | [Comp2_ReassociationObserverGovernor.lean](lean/Comp2_ReassociationObserverGovernor.lean) | [02-Reassociation-Observer-Governor-Repair.md](compositions/02-Reassociation-Observer-Governor-Repair.md) |
+| **C06–C07** | Adaptive Graph Cuts $\circ$ Degree-Parity Promise ($\|V\| \le 2^{t+1}$) $\to$ `COPY` $K_5$ `512`-Row Collision | [Comp3_CutsParityAndCopy.lean](lean/Comp3_CutsParityAndCopy.lean) | [03-Cuts-Parity-Support-And-Copy.md](compositions/03-Cuts-Parity-Support-And-Copy.md) |
+| **C08–C09** | Enlarged Common-Lift Rank ($N \ne 0$, Pattern `60`) $\to$ Non-Submodular Core $\to$ `P VS NP` Subspace Gap | [Comp4_LiftsCubicAndSubspaceGap.lean](lean/Comp4_LiftsCubicAndSubspaceGap.lean) | [04-Lifts-Cubic-Trace-And-PvsNP.md](compositions/04-Lifts-Cubic-Trace-And-PvsNP.md) |
+| **C10** | $C_{76}$ `RepeatCap` $\circ$ `RetrySpectator` $\to$ `MONOIDAL` 3-Cup $\to$ `CLOCK` $\operatorname{lcm}(p,1+w)$ $\to$ `BOUNDARIES` | [Comp5_C76MonoidalClockBoundaries.lean](lean/Comp5_C76MonoidalClockBoundaries.lean) | [05-C76-Monoidal-Clock-And-Boundaries.md](compositions/05-C76-Monoidal-Clock-And-Boundaries.md) |
+| **C11** | Stinespring Transfer $\to$ Dim-16 Rank-4 Obstruction $\to$ Cone/Chart Geometry $\to$ `PHASE` & `ParityWyner` | [Comp6_PositivityGeometryAndAnalysis.lean](lean/Comp6_PositivityGeometryAndAnalysis.lean) | [06-Positivity-Reconstruction-And-Analytic-Frontier.md](compositions/06-Positivity-Reconstruction-And-Analytic-Frontier.md) |
+| **C12** | Grand Unified Multi-Rung Kernel Spine (`Comp1..Comp6, Comp8..Comp12`) & Five-Era Bridges | [Comp7_GrandUnifiedSpine.lean](lean/Comp7_GrandUnifiedSpine.lean) | [07-Master-Composition-DAG-And-Era-Bridges.md](compositions/07-Master-Composition-DAG-And-Era-Bridges.md) |
+| **C31–C33** | Joint $y=Mx+Cp$ 3-Cocycle Flux $\to$ Coupled Graph–$C_{76}$ Self-Calibration ($n$ even, $n < 2^{m+1}$) $\to$ 2-Turn Polar Exposure | [Comp8_JointFluxAndSelfCalibration.lean](lean/Comp8_JointFluxAndSelfCalibration.lean) | [08-Joint-Flux-Self-Calibration-And-Polar-Exposure.md](compositions/08-Joint-Flux-Self-Calibration-And-Polar-Exposure.md) |
+| **C34–C36** | Four Prices (`3/4`) $\to$ Boost-Scan Null-Cone ($Q = c\eta$) $\to$ Repair Lattice (`48->27`) $\to$ Stripped & Fundamental M3 Language | [Comp9_PolarExposureFourPricesAndLanguage.lean](lean/Comp9_PolarExposureFourPricesAndLanguage.lean) | [09-Four-Prices-Boost-Gravity-Repair-Lattice-And-Fundamental-Lang.md](compositions/09-Four-Prices-Boost-Gravity-Repair-Lattice-And-Fundamental-Lang.md) |
+| **C37–C40** | Use Synthesis (`execution_iff`) $\to$ Law `1236` (`4 > 2`) $\to$ Gauge Factorization $\to$ 6-State `Approval` Permission-Visibility Split | [Comp10_UseSynthesisAndGaugeFactorization.lean](lean/Comp10_UseSynthesisAndGaugeFactorization.lean) | [10-Use-Synthesis-Gauge-Factorization-And-Permission-Quotients.md](compositions/10-Use-Synthesis-Gauge-Factorization-And-Permission-Quotients.md) |
+| **C41–C44** | Duality $1/3$ Kraus Threshold $\to$ 4-Tag Pre-Exchange Collision vs 3-Setting Decoder $\to$ 6-Word Polarization | [Comp11_DualityThresholdAndFourTagPolarization.lean](lean/Comp11_DualityThresholdAndFourTagPolarization.lean) | [11-Duality-Kraus-Threshold-And-Four-Tag-Polarization.md](compositions/11-Duality-Kraus-Threshold-And-Four-Tag-Polarization.md) |
+| **C45–C48** | Coherent Erasure 4-Return Orbit & Halfway Flip $\to$ $Q_8 \times C_2$ Routed History $\to$ `HC5` `18`-Product Span (`trial19`) $\to$ CHSH & Feedback | [Comp12_CoherentErasureRoutedHistoryAndKlein56.lean](lean/Comp12_CoherentErasureRoutedHistoryAndKlein56.lean) | [12-Coherent-Erasure-Routed-History-CHSH-And-Feedback.md](compositions/12-Coherent-Erasure-Routed-History-CHSH-And-Feedback.md) |
+| **C49–C50** | Maximal Unified Generalization (`UniversalSystem`, Port-Graph/Hypergraph/Shared-Port `[A,B]^2=0`, Modular Subspace, Enlarged Ring Congruence, $n$-Tag Polarization, Functorial Instantiation) | [Comp13_MaximalUnifiedGeneralization.lean](lean/Comp13_MaximalUnifiedGeneralization.lean) | [SynthesisReconciliation.md](catalog/SynthesisReconciliation.md) |
+| **C51–C54** | `UnifiedDots` Port-Borel Algebra $\mathfrak{b}_q$, Four-Mark Rewiring `= AND`, Zero-Record Reversible Words ($E \subseteq W \subseteq F$), & `qntm-oblsk` `F7`/`F16` Spec Closure | [Comp14_UnifiedDotsPortBorelAndSpecClosure.lean](lean/Comp14_UnifiedDotsPortBorelAndSpecClosure.lean) | [13-Unified-Dots-Port-Borel-Reversible-Words-and-Spec-Closure.md](compositions/13-Unified-Dots-Port-Borel-Reversible-Words-and-Spec-Closure.md) |
+| **C55–C57** | `obelisk-frontier` (`18` Lanes): $J_1(\mathrm{HC}_4) \le 14$, `LinkedTriangle`, `QuantizedBackreaction`, `Horizon 2d+1`, `RademacherFourth <= 19/7` | [Comp15_FrontierHC4FourteenHorizonAndBackreaction.lean](lean/Comp15_FrontierHC4FourteenHorizonAndBackreaction.lean) | [14-Obelisk-Frontier-18-Lanes-HC4-Fourteen-2Vec-and-Clifford.md](compositions/14-Obelisk-Frontier-18-Lanes-HC4-Fourteen-2Vec-and-Clifford.md) |
+| **C58–C65** | ArkenOS Harvest (`T60, T09, T06, T08, Approval`) & 4 Breakthrough Lanes (`Hexagon`, `AreaLawN`, `EvenDeg`, `Bayes`, `PHASE` Schur PD) | [Comp16_ArkenosHarvestAndFourLaneSynthesis.lean](lean/Comp16_ArkenosHarvestAndFourLaneSynthesis.lean) | [15-ArkenOS-Harvest-Four-Breakthrough-Lanes-and-Machine-Ecosystem.md](compositions/15-ArkenOS-Harvest-Four-Breakthrough-Lanes-and-Machine-Ecosystem.md) |
+| **C66–C75** | All-$N$ $E_4$ (`C_Q <= log2 3`), Public-Record $4\epsilon^2$ Magic Ceiling, `C76` `80/119` Gauging, Multi-Cut $\frac{5}{4}n$, $D_{19}$ `504` & Emergent Mind | [Comp17_Wave3Cycle2AndEmergentMindSynthesis.lean](lean/Comp17_Wave3Cycle2AndEmergentMindSynthesis.lean) | [16-Wave3-Cycle2-FourthMoment-MagicLimit-and-EmergentMind.md](compositions/16-Wave3-Cycle2-FourthMoment-MagicLimit-and-EmergentMind.md) |
+| **C76–C85** | `16` Open Problems, `8` Dec-19 Paper Bundles, `P vs NP` Cycles 3–5 (`Z²=I`, `J_w`, Dead-Route C3), Wave-4 `ker(K₈)`/Harper-128, `Odd Inertia`, `12/12` Harvest & Wave 8 | [Comp18_OpenProbsCycles3to5AndWave4Harper128.lean](lean/Comp18_OpenProbsCycles3to5AndWave4Harper128.lean) | [17-OpenProbs16-PaperPackages8-Cycles3to5-Wave4Harper128-and-Wave8.md](compositions/17-OpenProbs16-PaperPackages8-Cycles3to5-Wave4Harper128-and-Wave8.md) |
+| **C86–C93** | Fermionic MRE $N=2..12$ Optima (`23/128`), Kramers–Wannier 2-Color No-Go, Entangled Rényi PPT (`27/25`, `paper-09`), Affine Quadratic ECC, `Obelisk-Von-19Dec` Audit, Phantom `3^(k/2)` & Rank-17 | [Comp19_EmP5FermionicMREKramersWannierAndPinchingV8.lean](lean/Comp19_EmP5FermionicMREKramersWannierAndPinchingV8.lean) | [18-FermionicMREOptima-KramersWannierNoGo-EntangledRenyiRef-and-V8.md](compositions/18-FermionicMREOptima-KramersWannierNoGo-EntangledRenyiRef-and-V8.md) |
+
+---
+
+## 2. Nine-Volume Foundational & Whole-Computer Monograph (`monograph/`)
+
+- [00-Foundational-Reduction.md](monograph/00-Foundational-Reduction.md) · [01-Recovery-And-Machines.md](monograph/01-Recovery-And-Machines.md) · [02-Otherness-And-Words.md](monograph/02-Otherness-And-Words.md) · [03-Braid-Signs-And-Governor.md](monograph/03-Braid-Signs-And-Governor.md)
+- [04-Quantum-Geometry-And-C76.md](monograph/04-Quantum-Geometry-And-C76.md) · [05-Cuts-Circuits-And-Lifts.md](monograph/05-Cuts-Circuits-And-Lifts.md) · [06-Analytic-And-Info-Bounds.md](monograph/06-Analytic-And-Info-Bounds.md) · [07-Language-Eras-And-Open.md](monograph/07-Language-Eras-And-Open.md) · [08-Whole-Computer-Multi-Agent-and-Frontier-Synthesis.md](monograph/08-Whole-Computer-Multi-Agent-and-Frontier-Synthesis.md)
+
+---
+
+## 3. Complete Whole-Computer & Codex Catalogs (`catalog/`)
+
+- **Whole-Computer Ledgers:** [MachineEcosystem.tsv](catalog/MachineEcosystem.tsv) (`48`) · [MultiAgentStores.tsv](catalog/MultiAgentStores.tsv) (`9`) · [FrontierAndHarvest.tsv](catalog/FrontierAndHarvest.tsv) (`153`) · [ArchivePackets.tsv](catalog/ArchivePackets.tsv) (`224`) · [LeanUniverse.tsv](catalog/LeanUniverse.tsv) (`146,575` raw / `7,467` unique `.lean`) · [LeanTheoremIndex.tsv](catalog/LeanTheoremIndex.tsv) (`2,807` families)
+- **Codex & Formal Ledgers:** [Threads.tsv](catalog/Threads.tsv) (`1,173`) · [RootSessions.tsv](catalog/RootSessions.tsv) (`135`) · [Turns.tsv](catalog/Turns.tsv) (`2,643`) · [Formulations.tsv](catalog/Formulations.tsv) (`44`) · [Models.tsv](catalog/Models.tsv) (`61`) · [SessionMapping.tsv](catalog/SessionMapping.tsv) (`135`) · [Theorems.tsv](catalog/Theorems.tsv) (`196`) · [Compositions.tsv](catalog/Compositions.tsv) (`93`) · [Canon110.tsv](catalog/Canon110.tsv) (`110`) · [TurnDeductions.tsv](catalog/TurnDeductions.tsv) (`838`) · [ShipPreprints.tsv](catalog/ShipPreprints.tsv) (`9`) · [PalomarChallenges.tsv](catalog/PalomarChallenges.tsv) (`19`) · [ShipRefereeReports.tsv](catalog/ShipRefereeReports.tsv) (`21`) · [Memories.tsv](catalog/Memories.tsv) (`89`) · [CodexStores.tsv](catalog/CodexStores.tsv) (`95`) · [Artifacts.tsv](catalog/Artifacts.tsv) (`858`) · [SynthesisReconciliation.md](catalog/SynthesisReconciliation.md) · [obelisk_v7_ship_audit.md](verification/obelisk_v7_ship_audit.md) (`lean-vacuity-guard`: `0` findings)
+- **Session Dossiers (100% of 135 Roots):** [01-Obelisk-v8-And-Blueprint.md](catalog/SessionDossiers/01-Obelisk-v8-And-Blueprint.md) · [02-Pinned-Frontier-Nine.md](catalog/SessionDossiers/02-Pinned-Frontier-Nine.md) · [03-Measure-And-Rulio.md](catalog/SessionDossiers/03-Measure-And-Rulio.md) · [04-Sealed-Foundations-36.md](catalog/SessionDossiers/04-Sealed-Foundations-36.md) · [05-V4-V5-And-Dec04-Research.md](catalog/SessionDossiers/05-V4-V5-And-Dec04-Research.md) · [06-V1-V2-V3-And-ChatGPT-Origins.md](catalog/SessionDossiers/06-V1-V2-V3-And-ChatGPT-Origins.md)
+
+---
+
+## 4. Reproducibility & Verification Gates
+
+```bash
+bash lean/verify_lean.sh
+bash lean/verify_standalone_mathlib.sh
+python3.12 verification/verify_foundations.py
+python3.12 verification/verify_compositions.py
+python3.12 verification/audit_corpus.py
+shasum -a 256 -c SHA256SUMS
+```

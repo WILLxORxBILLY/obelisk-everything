@@ -1,0 +1,94 @@
+model RetainedResponseTable { case [zeroFirst,zeroSecond,oneFirst,oneSecond] }
+read input = [0,0,1,1]
+read sampledTable = [0,1,0,1]
+read unity = [1,1,1,1]
+read permutationAtOne = other(sampledTable,unity)
+read permutationSlope = other(sampledTable,permutationAtOne)
+read constantSlope = other(sampledTable,sampledTable)
+read permutedOnce = other(sampledTable,change(input,permutationSlope))
+read constantOnce = other(sampledTable,change(input,constantSlope))
+read permutedTwice = other(sampledTable,change(permutedOnce,permutationSlope))
+read constantTwice = other(sampledTable,change(constantOnce,constantSlope))
+prove covers(input,permutedTwice)
+refute covers(input,constantTwice)
+refute covers(input,permutedOnce)
+refute covers(input,constantOnce)
+prove covers(constantOnce,constantTwice)
+refute covers(permutedOnce,permutedTwice)
+read sharedLabel = [0,1,0,1]
+prove covers([input,sharedLabel],constantTwice)
+prove covers([input,sharedLabel],permutedOnce)
+prove covers([input,sharedLabel],constantOnce)
+prove covers([permutedOnce,sharedLabel],permutedTwice)
+prove covers([input,permutedOnce],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([input,permutedOnce,acquired],[constantOnce,constantTwice,permutedOnce,permutedTwice])
+prove covers([input,permutedOnce,constantOnce,constantTwice,permutedOnce,permutedTwice],acquired)
+prove covers([input,permutedOnce,acquired],sharedLabel)
+read fixed = [0,1,0,1]
+prove covers([input,permutedOnce],fixed)
+prove covers([input,permutedOnce,acquired],fixed)
+read fixedOutput0 = [0,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([input,fixedOutput0],constantTwice)
+prove covers([input,constantTwice],fixedOutput0)
+prove covers([input,fixedOutput0],permutedOnce)
+prove covers([input,permutedOnce],fixedOutput0)
+prove covers([input,fixedOutput0],constantOnce)
+prove covers([input,constantOnce],fixedOutput0)
+prove covers([permutedOnce,fixedOutput0],permutedTwice)
+prove covers([permutedOnce,permutedTwice],fixedOutput0)
+read split = [0,1,0,1]
+prove covers([input,permutedOnce],split)
+prove covers([input,permutedOnce,acquired],split)
+read splitOutput0 = [0,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([input,splitOutput0],constantTwice)
+prove covers([input,constantTwice],splitOutput0)
+read splitOutput1 = [0,1,0,1]
+prove covers(split,splitOutput1)
+prove covers([input,splitOutput1],permutedOnce)
+prove covers([input,permutedOnce],splitOutput1)
+read splitOutput2 = [0,1,0,1]
+prove covers(split,splitOutput2)
+prove covers([input,splitOutput2],constantOnce)
+prove covers([input,constantOnce],splitOutput2)
+read splitOutput3 = [0,1,0,1]
+prove covers(split,splitOutput3)
+prove covers([permutedOnce,splitOutput3],permutedTwice)
+prove covers([permutedOnce,permutedTwice],splitOutput3)
+prove covers(fixedOutput0,constantTwice)
+prove covers(constantTwice,fixedOutput0)
+prove covers([fixedOutput0],constantTwice)
+prove covers([constantTwice],fixedOutput0)
+refute covers(fixedOutput0,permutedOnce)
+refute covers(permutedOnce,fixedOutput0)
+refute covers([fixedOutput0],permutedOnce)
+refute covers([permutedOnce],fixedOutput0)
+prove covers(fixedOutput0,constantOnce)
+prove covers(constantOnce,fixedOutput0)
+prove covers([fixedOutput0],constantOnce)
+prove covers([constantOnce],fixedOutput0)
+refute covers(fixedOutput0,permutedTwice)
+refute covers(permutedTwice,fixedOutput0)
+refute covers([fixedOutput0],permutedTwice)
+refute covers([permutedTwice],fixedOutput0)
+read afterLoss = [0,1,2,3]
+prove covers(afterLoss,[constantOnce,constantTwice,permutedOnce,permutedTwice])
+prove covers([constantOnce,constantTwice,permutedOnce,permutedTwice],afterLoss)
+read returnCode0 = [0,1,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,constantTwice)
+prove covers(constantTwice,returnCode0)
+read returnCode1 = [0,1,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,permutedOnce)
+prove covers(permutedOnce,returnCode1)
+read returnCode2 = [0,1,0,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,constantOnce)
+prove covers(constantOnce,returnCode2)
+read returnCode3 = [0,0,1,1]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,permutedTwice)
+prove covers(permutedTwice,returnCode3)

@@ -1,0 +1,494 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=345pt,textheight=555pt,top=94pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A Theorem},pdfsubject={The exchange of two points, the Obelisk boundary and the cost of naming a point}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fin}{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill\(\square\)\par}
+\newcounter{itemno}
+\newcommand{\entry}[1]{\par\smallskip\noindent\refstepcounter{itemno}\textbf{\theitemno.\quad #1.}\enspace\ignorespaces}
+\newcommand{\pf}{\par\noindent\textbf{Proof.}\enspace\ignorespaces}
+\newcommand{\pg}[2]{\newpage\pdfbookmark[1]{#1}{#2}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\pdfbookmark[1]{Three points suffice}{return}
+\begingroup\centering
+{\LARGE A Theorem\par}
+\vspace{2pt}
+Obelisk\par
+\endgroup
+\vspace{9pt}
+
+Suppose we are given a set and a rule for replacing each of its points.
+We mark one point. For any small sample we count how many points
+stay in the sample after replacement, and how many carry the mark.
+Can these two counts tell us that the rule sends each point to
+\emph{the other one}?
+
+We recognize the exchange in two ways, by counting on sets of
+at most three points and by keeping a record on a second copy of
+the set. We then ask what it costs a memory to answer one question
+that distinguishes the points by name.
+
+\entry{Definition}\label{def:readings}
+Let $B$ be a nonempty set, $s\colon B\to B$ any map, and $a\in B$.
+For a finite nonempty $S\subseteq B$ put
+\[
+ x(S)=\frac{|\{u\in S:s(u)\in S\}|}{|S|},\qquad
+ z(S)=\frac{2\,\one_{a\in S}-|S|}{|S|}.
+\]
+Thus $x$ is the fraction that stay in $S$, and $z$ is the fraction
+marked minus the fraction unmarked. We keep the same $a$ throughout.
+
+\entry{Main Theorem}\label{thm:return}
+\emph{The exchange law}
+\begin{equation*}
+    \forall u,v\in B\qquad s(u)=v\quad\Longleftrightarrow\quad u\ne v
+    \tag{E}\label{eq:exchange}
+\end{equation*}
+\emph{holds if and only if}
+\begin{equation}
+    x(S)^2+z(S)^2\le 1\qquad (1\le |S|\le 3).
+    \label{eq:disk}
+\end{equation}
+\emph{If the law fails, some such sum is at least $10/9$. Both the
+number of points and the constant are best possible.}
+
+\pf
+Under \eqref{eq:exchange}, $b=s(a)$ differs from $a$, every point
+different from $a$ equals $b$, and $s(b)=a$. The three possible
+readings are $(0,1),(0,-1),(1,0)$. Each gives equality.
+
+Conversely, suppose every sum is less than $10/9$. A fixed point
+would give $2$ on its singleton. If $u\ne a$ and $s(u)\ne a$, the
+pair $\{u,s(u)\}$ has $z=-1$ and $x\ge 1/2$, giving at least $5/4$.
+Hence every point other than $a$ goes to $a$.
+
+Put $b=s(a)$. If there were a third point $c$, the set $\{a,b,c\}$
+would have $x=1$ and $z=-1/3$, giving $10/9$. This leaves exactly
+the exchange of $a$ and $b$.
+
+For sharpness on $B=\{a,b,c\}$ take $a\leftrightarrow b$ and $c\mapsto a$.
+Every singleton gives $1$. The pairs $ab,ac,bc$ give $1,1/4,1$,
+respectively. Only the triple violates \eqref{eq:disk}, with sum $10/9$.\fin
+
+The bound is on sample size. We test \emph{every} such sample.
+We assumed neither finiteness of $B$ nor reversibility of $s$.
+
+\pg{How a return leaves a record}{record}
+\noindent
+Exchange a point twice and it comes back. Can it leave a record
+of where it went? For this we use a second copy of the same set.
+
+\entry{A return with a record}\label{lem:loop}
+On $B\times B$ define three maps by
+\[
+ C(u,t)=(s(u),t),\qquad F(u,t)=(u,s(t)),
+\qquad
+ M(u,t)=
+ \begin{cases}
+ (u,t)&u=a,\\
+ (u,s(t))&u\ne a.
+ \end{cases}
+\]
+Composition acts from right to left.
+\emph{The exchange law is equivalent to}
+\begin{equation}
+                   (CM)^2=F,\qquad F\ne\id .
+                   \label{eq:loop}
+\end{equation}
+
+\pf
+Under \eqref{eq:exchange} the first entry visits $a$ exactly once
+in two steps. Thus $M$ changes the second entry exactly once, while
+$C$ restores the first. For example,
+\[
+ (a,a)\xrightarrow{M}(a,a)\xrightarrow{C}(b,a)
+      \xrightarrow{M}(b,b)\xrightarrow{C}(a,b).
+\]
+Conversely, the first entry in \eqref{eq:loop} gives $s^2=\id$.
+Choose $t$ moved by $s$. For each $u$, zero or two changes would
+restore $t$. Hence precisely one of $u,s(u)$ equals $a$. In
+particular $s(a)\ne a$, and $u\ne a$ implies $s(u)=a$, whence
+$u=s(a)$.\fin
+
+\entry{The sign of the record}
+Assume \eqref{eq:exchange}. How much choice was there in $M$?
+A permutation leaving the first entry alone can flip the second
+independently over $a$ and $b$. This gives precisely $\id,F,M,FM$.
+Up to a common flip, $M$ is the only move that depends on the
+first entry.
+
+Now require additive records in which opposite readings cancel.
+Form the free abelian group on
+the pairs and impose $[u,s(t)]=-[u,t]$. The result is freely
+generated by $e_a=[a,a]$ and $e_b=[b,a]$. Indeed, the map
+\[
+ [u,t]\longmapsto
+ \begin{cases}e_u&t=a,\\-e_u&t=b\end{cases}
+\]
+to two independent integer coordinates respects the relations and
+inverts the map taking the unit vectors to the two generators.
+Every additive reading with this cancellation rule therefore factors
+uniquely through these coordinates.
+
+The moves respect cancellation. In the basis $e_a,e_b$ they act by
+\[
+ C\longmapsto X=\mat{0}{1}{1}{0},\qquad
+ M\longmapsto Z=\mat{1}{0}{0}{-1},\qquad
+ F\longmapsto -I .
+\]
+Since $X^2=Z^2=I$, equation \eqref{eq:loop} now reads
+$(XZ)^2=-I$, or $XZ=-ZX$. The minus sign records the one change
+in the second entry. If we forget that entry, the same walk
+returns to its starting point.
+
+A real symmetric bilinear form preserved by $Z$ is diagonal.
+Invariance under $X$ makes its diagonal entries equal. A positive
+definite pairing is therefore unique up to scale. Give each generator
+squared length one.
+
+\pg{Four directions and the disk}{directions}
+\entry{Four distinctions}
+Allow rational multiples of records. Write $[p{:}q]$ for a
+nonzero column $(p,q)^T$ up to common nonzero scale. The two point
+indicators, their sum and their difference give, in the terminology
+of Obelisk,
+\[
+ \underbrace{[0:1]}_{\text{is}},\quad
+ \underbrace{[1:0]}_{\text{is not}},\quad
+ \underbrace{[1:1]}_{\text{both}},\quad
+ \underbrace{[-1:1]}_{\text{neither}} .
+\]
+$X$ exchanges the first two and fixes the last two. $Z$ does the
+reverse. No composition of these moves takes the first direction
+to the third. The four directions form two orbits.
+
+In the coordinate $p/q$ a projectivity fixing $0$ and $\infty$
+acts by $w\mapsto kw$, since its matrix is diagonal. If it exchanges
+$1$ with a fourth point, then $k^2=1$ and $k\ne1$. This forces the
+fourth point to be $-1$. For columns $u,v,w,t$ in the displayed order, the cross ratio is
+\[
+ \frac{\det(u,w)\det(v,t)}{\det(u,t)\det(v,w)}=-1.
+\]
+The directions are harmonic. On them $X$ and $Z$ commute
+because a common sign disappears.
+
+\entry{The same two counts}
+Go back for a moment to an arbitrary $s$. Give each point a real
+weight $f(u)$, with finite support and $\sum_u f(u)^2=1$. Set
+\[
+ x_f=\sum_u f(u)f(s(u)),\qquad z_f=2f(a)^2-1 .
+\]
+The uniform choice $f=\one_S/\sqrt{|S|}$ gives exactly the readings
+of Definition~\ref{def:readings}. Under \eqref{eq:exchange}, writing
+$p=f(a)$ and $q=f(b)$ gives
+\[
+ x_f=2pq=f^TXf,\qquad z_f=p^2-q^2=f^TZf,\qquad
+ x_f^2+z_f^2=(p^2+q^2)^2=1 .
+\]
+We have recovered the disk inequality by squaring a sum. In
+the reverse direction, Theorem~\ref{thm:return} needs only the
+uniform weights on at most three points.
+
+\entry{Sharp weighted bound}
+\emph{If \eqref{eq:exchange} fails, weights on at most three points
+can be chosen with $x_f^2+z_f^2\ge 5/4$. This is sharp.}
+
+\pf
+The singleton and pair in the first proof already suffice unless
+$s(a)=b\ne a$ and all other points go to $a$. Take any third point
+$c$. With weights $(p,q,r)$ on $a,b,c$ we have
+\[
+ x_f=p(2q+r),\qquad
+ x_f^2+z_f^2\le 5p^2(1-p^2)+(2p^2-1)^2
+ =1+p^2(1-p^2).
+\]
+Here $(2q+r)^2\le 5(q^2+r^2)$ and $p^2(1-p^2)\le 1/4$.
+They are simultaneously sharp at
+\[
+             (p,q,r)=(\sqrt 5,2,1)/\sqrt{10}.
+\]
+On the three-point example this covers all possible weights.\fin
+
+
+\pg{How much can be removed?}{boundary}
+\noindent
+A real unit column gives a point on the circle. To combine records
+we retain the sum of their squared readings in each direction. The
+symmetric matrix storing these sums is uniquely determined, since
+\[
+ w^T\!\left(\sum_j v_jv_j^T\right)w=\sum_j(w^Tv_j)^2
+\]
+and evaluating at $e_a,e_b,e_a+e_b$ recovers its three entries.
+
+\entry{Sums of squares}
+We use real columns, or allow complex columns and replace transpose
+by conjugate transpose $*$. In the latter case put $Y=iXZ$. The
+scalar $i$ is an additional choice. To see why, set $J=XZ$. Then
+$J^2=-I$, but $J$ anticommutes with $X$. It cannot act as a
+scalar on these two positions. On a separate copy, the rational
+matrices commuting with $J$ are exactly $uI+vJ$, as direct
+multiplication shows. These give a copy of $\mathbb Q(i)$ that
+can be used for coefficients. A Hermitian matrix of order two is
+\[
+ G(t,x,y,z)=\tfrac12(tI+xX+yY+zZ)
+   =\tfrac12\mat{t+z}{x-iy}{x+iy}{t-z}.
+\]
+Here $t,x,y,z$ are real and $r=\sqrt{x^2+y^2+z^2}$ denotes the
+radius. Real symmetric matrices have $y=0$.
+
+\noindent\emph{The matrix $G$ is a finite sum $\sum_j v_jv_j^*$ if
+and only if $t\ge r$. When the entries lie in $\mathbb Q$ or
+$\mathbb Q(i)$, the columns can be taken over the same field.}
+
+\pf
+Every such sum is positive semidefinite. Since $G$ has eigenvalues
+$(t\pm r)/2$, this requires $t\ge r$. Conversely assume $t\ge r$.
+Write the diagonal as $A,D$
+and the lower left entry as $w$. If $A>0$, use
+\[
+ G=\frac1A\binom{A}{w}\begin{pmatrix}A&\overline w\end{pmatrix}
+       +\left(D-\frac{|w|^2}{A}\right)e_b e_b^* .
+\]
+Since $AD-|w|^2=\det G\ge0$, both weights are nonnegative.
+If $A=0$, we get $w=0$ and only $D e_b e_b^*$ remains.
+A nonnegative real weight can be absorbed by taking
+its square root. For a rational weight $m/n\ge0$ with integers
+$m\ge0$, $n>0$, use $mn$ copies of the column divided by $n$.\fin
+
+\entry{The boundary}\label{residual}
+Let $\rho=G(1,x,y,z)$ be positive semidefinite. A matrix fixed by
+conjugation by $Z$ is diagonal. Invariance under $X$ makes the
+diagonal entries equal. The unique state of trace one fixed by
+both is $\omega=I/2$. How much of it can
+we remove while leaving a sum of squares?
+
+For $0\le h\le1$ the remainder $D_h=\rho-h\omega$ satisfies
+\begin{equation}
+ 4\det D_h=(1-h)^2-r^2,\qquad
+ D_h\succeq0\quad\Longleftrightarrow\quad h\le 1-r .
+ \label{eq:cone}
+\end{equation}
+Thus $h_*(\rho)=1-r$ is the largest removable share over the reals.
+If $h$ must be rational, this is a supremum, attained exactly when
+$r$ is rational. For instance $x=z=1/2$, $y=0$ gives $r=1/\sqrt2$.
+
+\pg{Which questions survive a change of names?}{memory}
+\noindent
+To see the two fields of Obelisk, let the radius $r$ vary freely,
+temporarily allowing even trace-one matrices outside the state
+space. For $0\le h<1$ the eigenvalues $(1-h\pm r)/2$ give
+\[
+\begin{array}{rcll}
+ r&<&1-h & \text{interior, positive definite},\\
+ r&=&1-h & \text{boundary }\Gamma_0\text{, rank one},\\
+ r&>&1-h & \text{strict exterior, indefinite}.
+\end{array}
+\]
+At $r=0,h=1$ the remainder vanishes. This is the apex. For
+$0\le h<1$ an exterior site $r\ge1-h$ projects onto $r+h=1$
+at $(1-h,h)$ horizontally and $(r,1-r)$ vertically. Both points
+lie on the segment between $(1,0)$ and $(0,1)$ exactly when
+$r\le1$. Such sites are called \emph{cells}. The extra condition
+is precisely the positivity of $\rho$ itself.
+
+\entry{Questions without names}
+The exchange has no preferred point. We can ask whether two positions in a string agree without
+choosing a name for either letter. What does it cost to keep the option of asking
+one question that \emph{does} use a name?
+
+We now use the finite-dimensional quantum model. For $n\ge1$
+take all complex amplitudes on $B^n$. Sending the indicator of a string to the tensor
+product of its letter indicators identifies this space with
+$\mathcal H=(\C^2)^{\otimes n}$. All input states $\sigma$ are allowed, meaning all positive semidefinite
+matrices of trace one.
+A yes-or-no question is an effect $0\le E\le I$, with probability
+$\tr(\sigma E)$ on input $\sigma$. A projection is a sharp question.
+
+We require one memory to preserve the following sharp questions.
+We choose which one to ask after storage. Subscripts name positions.
+\[
+       P_i=\tfrac12(I+X_i),\qquad
+       Q_{ij}=\tfrac12(I+Z_iZ_j)\qquad(i<j).
+\]
+$P_i$ tests symmetry under exchange at $i$, and $Q_{ij}$ tests
+agreement. Swapping the two names changes every $Z_i$ to $-Z_i$,
+leaving $Z_iZ_j$ unchanged. All the questions therefore commute
+with the simultaneous exchange $R=X_1\cdots X_n$. Write
+$\Pi_\pm=(I\pm R)/2$.
+
+\entry{Lemma}
+\emph{These questions generate the unital complex algebra of all
+matrices commuting with $R$. It consists of two full matrix blocks
+of size $2^{n-1}$.}
+
+\pf
+Use the joint eigenbasis $|t\rangle$ of the $X_i$, indexed by bit
+strings $t$ with eigenvalues $(-1)^{t_i}$. Products of $P_i$ and
+$I-P_i$ give every diagonal matrix unit. The sign $2Q_{ij}-I$
+flips bits $i,j$ in this basis, since $Z$ exchanges the normalized
+sum and difference of the two letter vectors.
+
+Two strings have equal parity exactly when the differing positions
+can be paired. Multiplying the corresponding flips and sandwiching
+between the two diagonal units gives $|t\rangle\langle u|$ for
+every pair of equal parity. These are all matrix units in the two
+eigenspaces of $R$, since $R|t\rangle=(-1)^{\sum t_i}|t\rangle$.
+Each contains half the strings.\fin
+
+\pg{The price of one more question}{price}
+\entry{Storage}
+Before the question is chosen, encode the input into a classical
+label $j$ and a quantum system of dimension $d_j$. We allow any
+finite number of labels and no other retained system. An encoder
+has operators $K_{j\ell}\colon\mathcal H\to\C^{d_j}$ with
+$\sum_{j,\ell} K_{j\ell}^*K_{j\ell}=I$. The unnormalized output
+for label $j$ is $\sum_\ell K_{j\ell}\sigma K_{j\ell}^*$.
+For each question we may choose different memory effects
+$0\le F_j\le I$. Their yes probability is $\tr(\sigma D)$, where
+\[
+              D=\sum_{j,\ell} K_{j\ell}^* F_j K_{j\ell}.
+\]
+Our quantum dimension is $\max_j d_j$ and the total dimension
+is $\sum_j d_j$. The worst probability error on $E$ is
+$\|E-D\|_{\op}$, attained on an eigenvector for an eigenvalue of
+largest absolute value.
+
+\entry{The cost of a name}\label{thm:name}
+\emph{The least quantum dimension for all the $P_i,Q_{ij}$ is
+$2^{n-1}$, and the least total dimension is $2^n$. Both minima are
+attained together. For every quantum dimension budget $d$ with
+$2^{n-1}\le d<2^n$, the minimum worst-case error on one more effect
+$E$, keeping the original questions exact, is}
+\begin{equation}
+           \varepsilon(E)=\tfrac12\|E-RER\|_{\op}.
+           \label{eq:price}
+\end{equation}
+\emph{For any tolerance $0\le\delta<\varepsilon(E)$ the least
+quantum dimension is $2^n$.}
+
+\pf
+Fix an original projection $P$ and effects $F_j$ reproducing it.
+For $v\in\ker P$ the sum $\sum_{j,\ell}\|F_j^{1/2}K_{j\ell}v\|^2$
+vanishes. Every term vanishes. On the range of $P$ the same
+argument applies to $I-F_j$. Thus for each $K=K_{j\ell}$,
+\[
+                   F_jK=KP,\qquad K^*K P=P K^*K .
+\]
+The second identity holds for every original question. By the lemma,
+commuting with all the matrix units within each block and the two
+block projections forces $K^*K=\alpha\Pi_++\beta\Pi_-$ for some
+$\alpha,\beta\ge0$. Every nonzero $K$ therefore has rank at least
+$2^{n-1}$.
+
+Two distinct basis vectors differ on some $P_i$. For each label
+their images under all $K_{j\ell}$ lie in opposite eigenspaces of
+the same $F_j$. These $2^n$ inputs thus have orthogonal nonzero
+output supports, proving the total dimension bound.
+
+If every $d_j<2^n$, each $K$ kills at least one entire eigenspace
+of $R$. Thus every attainable $D$ satisfies $RDR=D$, and
+\[
+           \|E-RER\|_{\op}=\|(E-D)-R(E-D)R\|_{\op}\le 2\|E-D\|_{\op}.
+\]
+For equality, project onto the two eigenspaces of $R$. Record the
+sign as a classical bit and retain the projected state in its block.
+This uses two blocks of dimension $2^{n-1}$. Measuring the
+compression of $E$ to each block gives
+\[
+ D=\Pi_+E\Pi_++\Pi_-E\Pi_-=\tfrac12(E+RER).
+\]
+This preserves each original question and attains \eqref{eq:price}.
+The identity encoder gives zero error in dimension $2^n$.\fin
+
+\pg{Reading the boundary from memory}{conclusion}
+\entry{Corollary}
+A state $\rho$ of trace one on the two letters can itself serve as
+a yes-or-no question, since its eigenvalues lie in $[0,1]$. Ask it
+on the first letter alone, so $E_\rho=\rho\otimes I$ with identity
+on the remaining letters.
+
+\noindent\emph{The largest removable share, the mean of the
+exchange, and the cost of keeping this question after storage satisfy}
+\begin{equation}
+ \bigl(1-h_*(\rho)\bigr)^2
+   =\bigl(\tr(\rho X)\bigr)^2+4\,\varepsilon(E_\rho)^2 .
+ \label{eq:identity}
+\end{equation}
+
+\pf
+Write $\rho=G(1,x,y,z)$. Conjugation by $X$ retains $x$ and
+reverses $y,z$. Consequently
+\[
+ E_\rho-RE_\rho R=(yY+zZ)\otimes I,\qquad
+ (yY+zZ)^2=(y^2+z^2)I .
+\]
+Thus $2\varepsilon(E_\rho)=\sqrt{y^2+z^2}$. Since
+$\tr(\rho X)=x$, equation \eqref{eq:cone} gives
+\eqref{eq:identity}.\fin
+
+For example, let $v=(2,1+i)^T$. Then
+\[
+   \rho=\frac{vv^*+3I}{12}
+   =\frac1{12}\mat{7}{2-2i}{2+2i}{5},\qquad
+   (x,y,z)=\left(\frac13,\frac13,\frac16\right).
+\]
+Removing half of $\omega$ leaves $vv^*/12$ of rank one. Here
+$\varepsilon(E_\rho)=\sqrt5/12$, and \eqref{eq:identity} reads
+$1/4=1/9+5/36$.
+
+Now take $\rho=(I+X)/2$ and $\rho'=(I+Z)/2$. Both lie on the
+circle, and neither contains any removable share of $\omega$.
+The first question can be answered exactly in half the quantum
+dimension. For the second, the best possible error there is $1/2$.
+Even the slightest uniform improvement over guessing requires the
+whole quantum dimension.
+
+For a string of length two the two blocks have bases $00,11$ and
+$01,10$ in the exchange eigenbasis. The test $Q_{12}$ couples the
+two vectors within each block. The operator $Z_1$ flips just the
+first bit, connecting the blocks. One qubit and a classical bit
+suffice for the original questions. To tell whether the first letter
+is $a$ with worst error below $1/2$ while retaining those guarantees,
+we need a quantum block of dimension four. Total dimension can
+stay the same.
+
+Finally take a real unit column $f$ and $\rho=ff^T$. Then
+\[
+ h_*(\rho)=0,\qquad \tr(\rho X)=x_f,\qquad
+ 2\varepsilon(E_\rho)=|z_f|.
+\]
+For $f=\one_S/\sqrt{|S|}$, equation \eqref{eq:identity} becomes
+$x(S)^2+z(S)^2=1$. The cost of a name gives the magnitude of the
+contrast. Choosing which point to call $a$ gives its sign.
+
+\par\medskip\noindent\textbf{Related work.}\enspace
+{\small
+For the expectation bound for anticommuting observables see
+S. Wehner and A. Winter,
+\href{https://arxiv.org/pdf/0710.1185}{\emph{J. Math. Phys.}
+\textbf{49} (2008), 062105, Lemma 1}. For the real two-level
+state disk see M. Berthier,
+\href{https://doi.org/10.1186/s13408-020-00092-x}{\emph{J. Math.
+Neurosci.} \textbf{10} (2020), 14}. The storage model is
+measurement simulability as in M. Ioannou et al.,
+\href{https://arxiv.org/pdf/2202.12980}{\emph{Phys. Rev. Lett.}
+\textbf{129} (2022), 190401}. For the boundary conventions see
+\href{https://github.com/WILLxORxBILLY/obelisk-v6/blob/a1c9250173d3c2802179d8e2067b66eeb194b351/THEORY.md}{\emph{Obelisk v6}, \S\S 2--3, rev. a1c9250}.\par}
+\end{document}

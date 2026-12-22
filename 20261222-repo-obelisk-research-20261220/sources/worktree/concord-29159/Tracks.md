@@ -1,0 +1,29 @@
+# What changes when the formulation changes
+
+[Source reader](index.html) · [Main thread in order](Chain.md) · [Companion account](../concord-29078/Threads.md) · [Source order](../concordance-29199/Streams.md)
+
+The links identify actual answers. The statements below translate selected arguments using the formulation in F12. A number in a historical report retains that report's assumptions and verification status. A Boolean test of a supplied column does not derive that column from the underlying physics.
+
+## Who can act?
+
+1. [Recovery and specification](index.html#8-12259) · [Later reconciliation](index.html#8-12683). A generated comparison profile is a possible argument. A roster of entities, a rule admitting a pair, and a choice among pairs are three additional data. For each proposed action read its admission column. For an attained report require force of that column to one before choosing it without further input. [Permission](Permission.obl) separates this from pointwise existence.
+2. [Comparison symmetry](index.html#26-7209) · [Primitive lift](../repair-lattice/primitive-lift/README.md). On the specified nondegenerate alternating space transport admission and output together. Single-orbit propagation needs the stated symmetry of the law. Charge transport alone loses signed history. [Conjugate](Conjugate.obl) checks the small transport identity. [Signs](Signs.obl) exhibits an independent anchor obligation.
+3. [Active setpoint](index.html#1-29497) · [Selector](../lowrank-three-reduction/internal-selector/landing.md). A point returned by a setpoint map becomes a new actor only under a closure law. Derivation of a cell indicator with the enlarged bank attributes work to that law. Test the original bank separately.
+4. [Inverse encounter](index.html#2-52049) · [Carry](../../../ArkenOS/obelisk-v7-ship/palomar/.work/inverse-origin/Carry.obl). The algebraic inverse may exist after the contact permitting it has changed. Test enabledness alongside output. [Partial](Partial.obl) distinguishes refused composition from a legitimate silent reading. Simultaneous contact selection requires another rule.
+5. [Single fusion](index.html#0-35189) · [Earlier clocks](index.html#0-34820) · [Study](../standing-cross-3e80/Report.md). Identifying a fusion and an elementary effect in a crossing-preserving record forces further identifications by transport along the component in the stated model. A clock or permission log adds inputs. Check the kernel of the resulting record against the intended return question.
+
+## Which differences survive composition?
+
+6. [Return across Γ](index.html#12-10877) · [Report](../return-01a290db/Report.md). A receiving profile has a positive mate under the stated generation, nondegeneracy and admission conditions. The mate must also be executable. Keep the tests 313, 030 and 232 distinct.
+7. [Joint crossing](index.html#13-7371) · [Later scope](index.html#13-7957) · [Report](../gamma-joint-01a2913b/Report.md). Restrict partners by the ordered F19 output and a second eligibility test. An upper bound of one admits zero. The 119 visits do not license an unconditional return rule. An empty fibre is infeasible.
+8. [Wire and orientation](index.html#18-7654) · [Wire](../incidence-memory-01a2915b/Wire.obl). A wire address may itself encode orientation. Joint coverage can hold when each individual arm has a collision. Replacing the pair by two independent force answers can erase the needed relation.
+9. [Anonymous partitions](index.html#19-7129) · [Language reconciliation](index.html#19-7565). Identify cases up to each admitted exchange before testing reconstruction. The reported 203 versus 28 counts distinguish generation from retention in a specified partition system. The three extra probes refer to that menu. A count of distinct answers alone cannot establish generation.
+10. [Generation](index.html#7-20660) · [Mutual necessity](index.html#7-21093). Rule 8744 separates a past-deletion test from the future state needed now. Compare a fixed mutually necessary encounter to choosing an explicitly represented actor. A selector input changes the bank. A count of consequential past events need not lower-bound reusable memory.
+11. [Recurrent handoff](index.html#23-7638) · [Bank](../fourth-moment-all-n/recurrent-handoff/README.md). At the stated boundary the other bank decodes h on a prepared graph of 46m+20 vertices after 3(m+|h|) contacts. Time itself reveals magnitude if observed. Hold the observation convention fixed when comparing signed recovery and state counts.
+
+## Which arithmetic is observed?
+
+12. [C76](index.html#25-7320) · [Interference](../c76-fusion-2cat/obelisk-gauging-reduction/noncommuting-interference/README.md). The eight histories cancel in the stated amplitude sum. Two sampled returns do not isolate that observable. A support test forgets coefficients. Keep the order of signed multiplication, then apply the declared readout before passing a Boolean to force.
+13. [Public record](index.html#24-5366). Signed multiplicity, unsigned multiplicity, norm and powered trace are four questions. The overlapping-star constraints enter before aggregation. The fixed-length obstruction does not establish the unrestricted 1/e claim. Locate Arm.obl by full path in [Runs](Runs.tsv).
+14. [Decision complexity](index.html#17-7071) · [All 29](Chain.md). A test on two truth tables treats each table as one case. A decider receives one encoded formula. Replacing that input by the whole table changes both the domain and available reads. [Observe](Observe.obl) is the former test.
+15. [Observatory](index.html#21-10811) · [Concordance](../house-29203/Concordance.md). A provenance record needs the formulation, assumptions, result and checking method to answer whether a claim applies. Two reports with identical headlines and different hypotheses collide under headline-only recovery. A link supplies provenance, never an additional proof.

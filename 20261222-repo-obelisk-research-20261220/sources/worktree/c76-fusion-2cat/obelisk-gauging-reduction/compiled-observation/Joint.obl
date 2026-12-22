@@ -1,0 +1,12 @@
+model Joint {
+ port [A,B,C,D]
+ compare([[A,B],[C,D]])
+}
+case states = [other(A,A), A, B, other(A,B), C, other(A,C), other(B,C), other(other(A,B),C)]
+read a = compare(B,states)
+read b = compare(A,states)
+read c = compare(D,states)
+read ab = change(a,b)
+read ready = change(ab,c)
+refute build([a,b,c],[ready],1)
+prove build([a,b,c],[ready],2)

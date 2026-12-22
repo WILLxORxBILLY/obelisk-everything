@@ -1,0 +1,44 @@
+# First three entries are initial; last three are toggles.
+model CycleReturn { case [w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63] }
+read xy = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read yz = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zx = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read a = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read c = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read start = other(xy,other(yz,zx))
+read r = other(a,other(b,c))
+read p = other(xy,a)
+read q = other(yz,b)
+read t = other(zx,c)
+read finish = other(p,other(q,t))
+read restored = other(p,r)
+read endClass = other(restored,other(q,t))
+read classError = other(start,endClass)
+read raw = [xy,yz,zx]
+read acted = [p,q,t]
+read effect = [a,b,c]
+read corrected = [restored,q,t]
+read x0 = other(p,a)
+read y0 = other(q,b)
+read z0 = other(t,c)
+read exactError = other(x0,xy)
+read exactErrorB = other(y0,yz)
+read exactErrorC = other(z0,zx)
+prove force(unit,1,classError,0)
+prove force(unit,1,exactError,0)
+prove force(unit,1,exactErrorB,0)
+prove force(unit,1,exactErrorC,0)
+prove covers([finish,r],start)
+prove covers([start,finish],r)
+refute covers(acted,start)
+refute covers([acted,r],raw)
+refute covers(r,effect)
+refute covers(raw,corrected)
+prove covers([p,q,t,a,b,c],raw)
+prove covers([xy,yz,zx,p,q,t],effect)
+prove covers([start,r],finish)
+refute covers([a,b],r)
+refute covers([a,c],r)
+refute covers([b,c],r)

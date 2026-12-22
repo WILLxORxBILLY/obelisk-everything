@@ -1,0 +1,16 @@
+model Echo { case [s0,s1,s2,s3,s4,s5,s6,s7] }
+read a = [0, 0, 0, 0, 1, 1, 1, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 1, 0, 1, 0, 1, 0, 1]
+read expected = [0, 0, 1, 0, 0, 1, 0, 0]
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read west = other(a,b)
+read east = other(b,c)
+read outcome = change(west,east)
+read error = other(outcome,expected)
+prove force(one,1,error,0)
+prove build([a,b,c],[west,east],0)
+refute build([a,b,c],[outcome],0)
+prove build([a,b,c],[outcome],1)
+prove cancel([a,b,c],[0,1,4,5])
+refute cancel([a,b,c,outcome],[0,1,4,5])

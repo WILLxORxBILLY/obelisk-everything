@@ -1,0 +1,17 @@
+model Physical { case [w0,w1,w2,w3,w4,w5,w6,w7] }
+read u = [1, 0, 1, 0, 1, 0, 1, 0]
+read v = [0, 1, 0, 1, 0, 1, 0, 1]
+read q = [1, 1, 1, 1, 1, 1, 1, 1]
+read t = [0, 1, 0, 1, 0, 1, 0, 1]
+read base = [1, 1, 1, 1, 1, 1, 1, 1]
+read flip = other(base,t)
+read eu = other(u,flip)
+read ev = other(v,t)
+read safe = change(u,v)
+prove force(base,1,eu,0)
+prove force(base,1,ev,0)
+prove force(base,1,safe,0)
+prove force(q,1,t,"free")
+refute covers(base,t)
+prove covers(u,t)
+prove covers(v,t)

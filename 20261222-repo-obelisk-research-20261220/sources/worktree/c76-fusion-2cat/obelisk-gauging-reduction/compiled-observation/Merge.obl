@@ -1,0 +1,12 @@
+model Merge {
+ port [A,B,C,D]
+ compare([[A,B],[C,D]])
+}
+case states = [other(A,A), A, B, other(A,B), C, other(A,C), other(B,C), other(other(A,B),C)]
+read leftBit = compare(B,states)
+read rightBit = compare(A,states)
+read coupling = compare(D,states)
+read overlap = change(leftBit,rightBit)
+read extra = other(rightBit,overlap)
+read yes = other(leftBit,change(coupling,extra))
+prove build([leftBit,rightBit,coupling],[yes],2)

@@ -1,0 +1,9 @@
+model Bit {
+ case [c0,c1,c2,c3]
+}
+read u = [0,0,1,1]
+read v = [0,1,0,1]
+read both = change(u,v)
+read parity = other(u,v)
+refute covers(parity,both)
+prove covers([u,v],both)

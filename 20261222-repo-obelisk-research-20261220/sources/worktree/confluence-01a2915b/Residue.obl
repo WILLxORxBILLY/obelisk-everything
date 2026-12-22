@@ -1,0 +1,28 @@
+# m,n,p,w are the mixed ports 14,15,16,24 respectively.
+model Fusion {
+  port [m,n,p,w]
+  compare = [[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]]
+}
+r = other(m,other(n,p))
+a = other(m,n)
+b = other(m,p)
+c = other(a,b)
+t = other(w,c)
+s = other(t,r)
+z = other(t,t)
+residue = other(t,s)
+meett = compare(w,t)
+meets = compare(w,s)
+meetr = compare(w,residue)
+meetz = compare(w,z)
+trial = turn(residue,t)
+loop = turn(r,trial)
+testm = compare(residue,m)
+testn = compare(residue,n)
+testp = compare(residue,p)
+read hidden = [testm,testn,testp]
+read seen = [meetz,meetr]
+read internal = [testm,testn]
+read label = [meett,meets]
+refute covers(internal,seen)
+prove covers(seen,label)

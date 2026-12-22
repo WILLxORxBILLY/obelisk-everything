@@ -1,0 +1,62 @@
+# Pairwise comparisons and current Y occupancy on the reported reachable star.
+# Cases index current configurations, with no clock column.
+model SilentPortSelection { case [siteA, siteB, siteC, siteD, siteE, siteF, siteG, siteH, siteI, siteJ, siteK, siteL, siteM, siteN, siteO, siteP] }
+read XY = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1]
+read XZ = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0]
+read XQ = [0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]
+read YZ = [0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0]
+read YQ = [0,0,1,1,1,0,0,1,0,0,0,0,0,0,0,0]
+read ZQ = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read cY = [1,1,0,1,1,1,1,0,0,1,0,1,0,0,0,0]
+read h = change(cY,YQ)
+read p = other(h,other(cY,other(ZQ,YZ)))
+read release = other(YQ,h)
+read toZ = other(XZ,other(p,release))
+read toQ = other(XY,h)
+read toX = other(XQ,p)
+refute covers([XY,XZ,XQ,YZ,YQ,ZQ],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,cY],[ZQ,YZ,toZ,toQ,toX])
+refute build([XY,XZ,XQ,YZ,YQ,ZQ,cY],[toX,toQ,toZ,release],0)
+prove build([XY,XZ,XQ,YZ,YQ,ZQ,cY],[toX,toQ,toZ,release],1)
+read sharedLabel = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,sharedLabel],[ZQ,YZ,toZ,toQ,toX])
+refute covers([XQ,XY,XZ,YQ,YZ,ZQ],sharedLabel)
+read acquired = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+prove covers([XQ,XY,XZ,YQ,YZ,ZQ,acquired],[YZ,ZQ,toQ,toX,toZ])
+prove covers([XQ,XY,XZ,YQ,YZ,ZQ,YZ,ZQ,toQ,toX,toZ],acquired)
+prove covers([XQ,XY,XZ,YQ,YZ,ZQ,acquired],sharedLabel)
+read fixed = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+refute covers([XQ,XY,XZ,YQ,YZ,ZQ],fixed)
+prove covers([XQ,XY,XZ,YQ,YZ,ZQ,acquired],fixed)
+read fixedOutput0 = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+prove covers(fixed,fixedOutput0)
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+read split = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+refute covers([XQ,XY,XZ,YQ,YZ,ZQ],split)
+prove covers([XQ,XY,XZ,YQ,YZ,ZQ,acquired],split)
+read splitOutput0 = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+prove covers(split,splitOutput0)
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,splitOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,ZQ,YZ,toZ,toQ,toX],splitOutput0)
+refute covers(fixedOutput0,[ZQ,YZ,toZ,toQ,toX])
+refute covers([ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+prove covers([XZ,XQ,YZ,YQ,ZQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XZ,XQ,YZ,YQ,ZQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+prove covers([XY,XQ,YZ,YQ,ZQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XQ,YZ,YQ,ZQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+prove covers([XY,XZ,YZ,YQ,ZQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,YZ,YQ,ZQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+prove covers([XY,XZ,XQ,YQ,ZQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YQ,ZQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+prove covers([XY,XZ,XQ,YZ,ZQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YZ,ZQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+prove covers([XY,XZ,XQ,YZ,YQ,fixedOutput0],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,YZ,toZ,toQ,toX],fixedOutput0)
+read afterLoss = [0,0,1,2,2,3,3,1,4,1,4,1,1,1,2,2]
+prove covers(afterLoss,[YZ,ZQ,toQ,toX,toZ])
+prove covers([YZ,ZQ,toQ,toX,toZ],afterLoss)
+read returnCode0 = [0,0,1,2,2,3,3,1,4,1,4,1,1,1,2,2]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,[ZQ,YZ,toZ,toQ,toX])
+prove covers([ZQ,YZ,toZ,toQ,toX],returnCode0)

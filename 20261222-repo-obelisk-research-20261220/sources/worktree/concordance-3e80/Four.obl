@@ -1,0 +1,15 @@
+# Reachable words from (a,1) in order empty, bb, b, c
+model Four { case [empty,twice,once,third] }
+read endpoint = [0,0,1,2]
+read ever = [0,1,1,1]
+read isB = [0,0,0,1]
+read isC = [0,0,1,0]
+read bitH = [0,0,1,1]
+read bitL = [0,1,0,1]
+refute covers(endpoint,ever)
+prove force(endpoint,0,ever,"free")
+prove derive([bitH,bitL],ever)
+prove derive([bitH,bitL],isB)
+prove derive([bitH,bitL],isC)
+refute derive([bitH],ever)
+refute derive([bitL],isC)

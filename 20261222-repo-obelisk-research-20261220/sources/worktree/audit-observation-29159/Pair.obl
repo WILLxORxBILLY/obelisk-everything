@@ -1,0 +1,15 @@
+model Pair { case [p10,p11] }
+read unit = [1,1]
+read x = [1,1]
+read y = [0,1]
+read now = other(unit,x)
+read afterB = other(unit,other(x,y))
+read afterA = other(unit,x)
+read err = other(y,afterB)
+prove force(unit,1,err,0)
+prove force(now,0,afterB,"free")
+prove force(now,0,afterA,0)
+refute covers(now,afterB)
+prove covers([now,y],afterB)
+refute perp([now])
+prove perp([now,y])

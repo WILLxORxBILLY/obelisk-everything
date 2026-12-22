@@ -1,0 +1,21 @@
+model Reached { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16] }
+read r = [0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1]
+read s = [0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1]
+read u = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]
+read v = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+read g0 = change(r,s)
+read g1 = change(other(u,other(s,other(r,v))),other(u,g0))
+read g2 = change(other(u,other(s,v)),other(s,g1))
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read q0 = [0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0]
+read ans0 = other(g0,other(s,other(r,g2)))
+read err0 = other(q0,ans0)
+prove force(one,1,err0,0)
+read q1 = [0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0]
+read ans1 = other(g1,other(u,other(s,other(r,g2))))
+read err1 = other(q1,ans1)
+prove force(one,1,err1,0)
+read both = other(q0,q1)
+refute build([r,s,u,v],[q0],1)
+refute build([r,s,u,v],[q1],1)
+refute build([r,s,u,v],[both],1)

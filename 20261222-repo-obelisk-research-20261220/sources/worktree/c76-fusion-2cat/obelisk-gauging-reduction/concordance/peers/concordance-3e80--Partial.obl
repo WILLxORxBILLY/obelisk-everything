@@ -1,0 +1,16 @@
+model BoundaryEnds {
+ port [A = [1, 0], B = [0, 1], C = [1, 1]]
+ compare([[A, B]])
+}
+line ab = line(A, B)
+line bc = line(B, C)
+line ca = line(C, A)
+line ac = line(A, C)
+line cb = line(C, B)
+line ba = line(B, A)
+case lines = [ab, bc, ca, ac, cb, ba]
+read at_b = compare(B, lines)
+prove compose(ab, bc)
+refute compose(bc, ab)
+refute compose(ab, ba)
+refute compose(ba, ab)

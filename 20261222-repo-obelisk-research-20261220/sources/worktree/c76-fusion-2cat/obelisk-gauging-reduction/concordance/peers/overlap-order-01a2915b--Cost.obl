@@ -1,0 +1,50 @@
+model Cost {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8]
+}
+read at = [0,0,0,1,1,1,0,0,0]
+read as = [0,0,0,0,0,0,1,1,1]
+read bt = [0,1,0,0,1,0,0,1,0]
+read bs = [0,0,1,0,0,1,0,0,1]
+read unit = [1,1,1,1,1,1,1,1,1]
+# F, two distinct change nodes
+read nt = other(bt,change(at,other(unit,bs)))
+read ns = other(bs,change(as,other(unit,bt)))
+# G, one shared change
+read flipbit = change(other(nt,ns),other(at,as))
+read mt = other(at,flipbit)
+read ms = other(as,flipbit)
+read xt = [0,0,0,0,1,0,1,1,0]
+read xs = [0,0,0,1,0,1,0,0,1]
+read yt = [0,1,0,1,0,0,0,1,0]
+read ys = [0,0,1,0,0,1,1,0,0]
+read errmt = other(mt,xt)
+prove force(unit,1,errmt,0)
+read errms = other(ms,xs)
+prove force(unit,1,errms,0)
+read errnt = other(nt,yt)
+prove force(unit,1,errnt,0)
+read errns = other(ns,ys)
+prove force(unit,1,errns,0)
+
+read bad = [mt,ms,bt,bs]
+refute covers(bad,[at,as,bt,bs])
+refute derive([mt,ms,bt,bs],at)
+prove covers([mt,ms,bt,bs,at],[at,as,bt,bs])
+prove derive([mt,ms,bt,bs,at],as)
+read test1 = mt
+refute build([at,as,bt,bs],[test1],0)
+read test2 = ns
+refute build([at,as,bt,bs],[test2],0)
+read test3 = other(ns,mt)
+refute build([at,as,bt,bs],[test3],0)
+read test4 = nt
+refute build([at,as,bt,bs],[test4],0)
+read test5 = other(nt,mt)
+refute build([at,as,bt,bs],[test5],0)
+read test6 = other(nt,ns)
+refute build([at,as,bt,bs],[test6],0)
+read test7 = other(ns,other(nt,mt))
+refute build([at,as,bt,bs],[test7],0)
+prove cancel([at,as,bt,bs],[0,1,3,4])
+prove cancel([at,as,bt,bs],[0,2,3,5])
+prove cancel([at,as,bt,bs],[0,1,6,7])

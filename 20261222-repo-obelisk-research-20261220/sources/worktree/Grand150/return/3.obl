@@ -1,0 +1,69 @@
+model History { case [aa,ab,ba,bb] }
+read world = [0,0,0,0]
+read unit = [1,1,1,1]
+read first = [0,0,1,1]
+read second = [0,1,0,1]
+read u0 = [0,0,0,0]
+read v0 = [0,0,0,0]
+read u1 = other(v0,change(first,other(u0,v0)))
+read v1 = other(u0,change(first,other(unit,v0)))
+read u2 = other(v1,change(second,other(u1,v1)))
+read v2 = other(u1,change(second,other(unit,v1)))
+read current = other(unit,other(u2,v2))
+read u3 = other(v2,change(unit,other(u2,v2)))
+read v3 = other(u2,change(unit,other(unit,v2)))
+read next = other(unit,other(u3,v3))
+prove force(unit,1,other(current,[1,0,0,1]),0)
+prove force(unit,1,other(next,[0,1,0,0]),0)
+refute covers(world,current)
+refute covers(current,next)
+prove covers([u2,v2],next)
+read sharedLabel = [2,0,1,2]
+prove covers([world,sharedLabel],current)
+prove covers([current,sharedLabel],next)
+refute covers([current,world],sharedLabel)
+read acquired = [0,0,1,0]
+prove covers([current,world,acquired],[current,next])
+prove covers([current,world,current,next],acquired)
+prove covers([current,world,acquired],sharedLabel)
+read fixed = [0,1,2,0]
+refute covers([current,world],fixed)
+prove covers([current,world,acquired],fixed)
+read fixedOutput0 = [0,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([world,fixedOutput0],current)
+prove covers([world,current],fixedOutput0)
+read fixedOutput1 = [0,0,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([current,fixedOutput1],next)
+prove covers([current,next],fixedOutput1)
+read split = [0,1,2,0]
+refute covers([current,world],split)
+prove covers([current,world,acquired],split)
+read splitOutput0 = [0,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([world,splitOutput0],current)
+prove covers([world,current],splitOutput0)
+read splitOutput1 = [0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([current,splitOutput1],next)
+prove covers([current,next],splitOutput1)
+prove covers(fixedOutput0,current)
+prove covers(current,fixedOutput0)
+prove covers([fixedOutput0],current)
+prove covers([current],fixedOutput0)
+refute covers(fixedOutput1,next)
+refute covers(next,fixedOutput1)
+refute covers([fixedOutput1],next)
+refute covers([next],fixedOutput1)
+read afterLoss = [0,1,2,0]
+prove covers(afterLoss,[current,next])
+prove covers([current,next],afterLoss)
+read returnCode0 = [0,1,1,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,current)
+prove covers(current,returnCode0)
+read returnCode1 = [0,1,0,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,next)
+prove covers(next,returnCode1)

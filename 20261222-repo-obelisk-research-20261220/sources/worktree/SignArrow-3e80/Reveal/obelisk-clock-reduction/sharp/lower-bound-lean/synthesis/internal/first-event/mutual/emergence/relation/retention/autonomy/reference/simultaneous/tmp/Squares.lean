@@ -1,0 +1,13 @@
+import SharedReference
+#check Rat.num_div_den
+#check Rat.num_mul_den_eq_num_iff_eq
+#check Rat.reduced
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.Coprime.not_dvd_of_dvd_of_dvd
+#check Nat.not_coprime_of_dvd_of_dvd
+#check strictAnti_nat_of_succ_lt
+#check Int.natAbs_mul
+#check Int.natAbs_pow
+#check StrictAnti.injective
+#check Int.natAbs_ofNat
+#check Rat.den_ne_zero

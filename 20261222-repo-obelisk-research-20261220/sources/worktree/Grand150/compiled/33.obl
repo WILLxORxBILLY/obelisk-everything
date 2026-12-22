@@ -1,0 +1,19 @@
+model ContinueAfterLoss { case [r0,r1,r2,r3] }
+read unit = [1,1,1,1]
+read nilBit = other(unit,unit)
+read input0 = [0,1,1,1]
+read input1 = [1,0,1,1]
+read input2 = [1,1,0,0]
+read input3 = [0,0,0,1]
+read node7 = other(unit,change(input3,other(unit,nilBit)))
+read node8 = other(node7,change(input2,other(node7,nilBit)))
+read stateb0 = node8
+read node10 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader0b0 = node10
+read mismatchstateb0 = other(stateb0,[0,0,1,0])
+prove force(unit,1,mismatchstateb0,0)
+read mismatchreader0b0 = other(reader0b0,[0,0,1,0])
+prove force(unit,1,mismatchreader0b0,0)
+read answer0 = [0,0,1,0]
+prove covers([reader0b0],answer0)
+prove covers(answer0,[reader0b0])

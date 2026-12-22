@@ -1,0 +1,19 @@
+model Profile {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+zero = other(A,A)
+bothAB = other(A,B)
+case profiles = [zero,A,B,bothAB]
+read u = compare(A,profiles)
+read v = compare(B,profiles)
+read mark = change(u,v)
+first = compile(profiles,mark,[turn(A)])
+second = compile(profiles,mark,[turn(A),turn(B)])
+diss = compile(profiles,u,[produce(A)])
+prove compile(profiles,mark,[turn(A)],3)
+prove compile(profiles,mark,[turn(A),turn(B)],4)
+refute reuse(profiles,mark,[turn(A)])
+prove reuse(profiles,first,[turn(A)])
+prove reversible(profiles,first,mark,[turn(A)])
+refute reversible(profiles,diss,v,[produce(A)])

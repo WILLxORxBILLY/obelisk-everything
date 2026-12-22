@@ -1,0 +1,12 @@
+# Positions 30–32: the eight binary triples permit both parity classes.
+# A pair of coordinates leaves the third free, so it cannot determine parity.
+# This checks pointwise observability. The note gives the MaxEnt argument.
+model ParityWitness { case [aaa,aab,aba,abb,baa,bab,bba,bbb] }
+read first = [0,0,0,0,1,1,1,1]
+read second = [0,0,1,1,0,0,1,1]
+read third = [0,1,0,1,0,1,0,1]
+read parity = [0,1,1,0,1,0,0,1]
+refute covers([first,second],parity)
+refute covers([first,third],parity)
+refute covers([second,third],parity)
+prove covers([first,second,third],parity)

@@ -1,0 +1,19 @@
+model Masks {
+ case [u0,u1,u2,u3,u4,u5,u6,u7]
+}
+read a = [0,0,0,0,1,1,1,1]
+read b = [0,0,1,1,0,0,1,1]
+read c = [0,1,0,1,0,1,0,1]
+read unit = [1,1,1,1,1,1,1,1]
+read left = change(a,other(unit,b))
+read right = change(b,other(unit,c))
+read need = other(left,right)
+read absent = change(left,right)
+prove force(unit,1,absent,0)
+refute build([a,b,c],[need],0)
+prove build([a,b,c],[need],1)
+prove cancel([a,b,c],[0,1,2,3])
+prove encode([a,b,c],need,1,1)
+# DFA on cut masks. States 1,2 accept. State 3 has seen 10.
+rules = [[0,0,1,2],[1,1,1,2],[1,2,2,2],[2,1,3,2],[2,2,2,2],[3,1,3,2],[3,2,3,2]]
+prove decide(4,[0,1,1,0],rules,[2,1],[["", 1], ["00", 1], ["01", 1], ["10", 0], ["11", 1]])

@@ -1,0 +1,42 @@
+model Repair { case [l0,l1,l2,l3,l4,l5,l6,l7] }
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read o = [0, 1, 0, 1, 0, 1, 0, 1]
+read c = [0, 0, 1, 1, 0, 0, 1, 1]
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read bits = [o,c,p]
+read after0 = change(o,change(c,p))
+read truth0 = [0, 0, 0, 0, 0, 0, 0, 1]
+read mismatch0 = other(after0,truth0)
+prove force(one,1,mismatch0,0)
+read after1 = change(one,change(c,p))
+read truth1 = [0, 0, 0, 0, 0, 0, 1, 1]
+read mismatch1 = other(after1,truth1)
+prove force(one,1,mismatch1,0)
+read after2 = change(o,change(one,p))
+read truth2 = [0, 0, 0, 0, 0, 1, 0, 1]
+read mismatch2 = other(after2,truth2)
+prove force(one,1,mismatch2,0)
+read after3 = change(one,change(one,p))
+read truth3 = [0, 0, 0, 0, 1, 1, 1, 1]
+read mismatch3 = other(after3,truth3)
+prove force(one,1,mismatch3,0)
+read after4 = change(o,change(c,one))
+read truth4 = [0, 0, 0, 1, 0, 0, 0, 1]
+read mismatch4 = other(after4,truth4)
+prove force(one,1,mismatch4,0)
+read after5 = change(one,change(c,one))
+read truth5 = [0, 0, 1, 1, 0, 0, 1, 1]
+read mismatch5 = other(after5,truth5)
+prove force(one,1,mismatch5,0)
+read after6 = change(o,change(one,one))
+read truth6 = [0, 1, 0, 1, 0, 1, 0, 1]
+read mismatch6 = other(after6,truth6)
+prove force(one,1,mismatch6,0)
+read after7 = change(one,change(one,one))
+read truth7 = [1, 1, 1, 1, 1, 1, 1, 1]
+read mismatch7 = other(after7,truth7)
+prove force(one,1,mismatch7,0)
+read future = [after0,after1,after2,after3,after4,after5,after6,after7]
+prove covers(future,bits)
+prove covers(bits,future)
+refute covers(after0,future)

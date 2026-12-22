@@ -1,0 +1,11 @@
+# H3 position 138: all corner sign assignments encoded as 0/1.
+# The alternating profiles share four sums. One corner reading separates them.
+model Corners { case [pmmmm,pmmmp,pmmpm,pmmpp,pmpmm,pmpmp,pmppm,pmppp,ppmmm,ppmmp,ppmpm,ppmpp,pppmm,pppmp,ppppm,ppppp] }
+read top = [0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2]
+read right = [0,0,1,1,1,1,2,2,0,0,1,1,1,1,2,2]
+read bottom = [0,1,1,2,0,1,1,2,0,1,1,2,0,1,1,2]
+read left = [0,1,0,1,0,1,0,1,1,2,1,2,1,2,1,2]
+read seed = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read profile = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+refute covers([top,right,bottom,left],profile)
+prove covers([top,right,bottom,left,seed],profile)

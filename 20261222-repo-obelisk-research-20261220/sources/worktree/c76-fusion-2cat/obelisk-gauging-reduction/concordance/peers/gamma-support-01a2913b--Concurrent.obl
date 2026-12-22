@@ -1,0 +1,21 @@
+# Four possible admitted ordered sends at the same joint configuration.
+# 'right' chooses a pair. 'reverse' chooses the actor within that pair.
+model Shared { case [L0,L1,R0,R1] }
+read right = [0,0,1,1]
+read reverse = [0,1,0,1]
+read unit = [1,1,1,1]
+read blank = other(right,right)
+read lNext = other(unit,right)
+read rNext = other(unit,lNext)
+read exactlyOne = other(lNext,rNext)
+read bothNext = change(lNext,rNext)
+read permitLNext = other(unit,other(rNext,bothNext))
+read permitRNext = other(unit,other(lNext,bothNext))
+read tryOther = other(permitRNext,change(right,other(permitLNext,permitRNext)))
+prove force(blank,0,lNext,"free")
+prove force(blank,0,rNext,"free")
+prove force(blank,0,exactlyOne,1)
+prove force(blank,0,bothNext,0)
+prove force(blank,0,tryOther,0)
+refute covers([lNext,rNext],reverse)
+prove covers([lNext,rNext],right)

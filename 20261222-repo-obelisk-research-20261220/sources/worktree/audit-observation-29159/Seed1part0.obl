@@ -1,0 +1,14 @@
+model Check { case [w0,w1,w2] }
+read n0 = [0, 1, 1]
+read k0 = [0, 0, 1]
+read unit = [1, 1, 1]
+read g0 = other(k0,unit)
+read g1 = other(n0,g0)
+read g2 = change(n0,g0)
+read g3 = other(g0,g1)
+read g4 = change(g0,g3)
+read g5 = other(g0,g4)
+prove force(unit,1,other(g0,[1, 1, 0]),0)
+prove force(unit,1,other(g1,[1, 0, 1]),0)
+prove force(unit,1,other(g5,[1, 0, 0]),0)
+prove force(unit,1,other(g2,[0, 1, 0]),0)

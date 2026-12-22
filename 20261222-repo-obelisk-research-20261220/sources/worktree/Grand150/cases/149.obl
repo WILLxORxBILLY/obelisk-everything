@@ -1,0 +1,6 @@
+# Hypothetical desktop states illustrating the distinction in session 149, positions 24–28.
+# Both states load the skill. Only one supports successful picker selection.
+model SkillPicker { case [unselectable,selectable] }
+read loader = [1,1]
+read selected = [0,1]
+refute covers(loader,selected)

@@ -1,0 +1,13 @@
+model Pooled {
+ case [c0,c1]
+}
+read world = [0, 1]
+read old = [1, 1]
+read rate = [86733, 84685]
+read B = [16, 0]
+read D = [8, 0]
+refute covers(old,world)
+refute force(old,1,world)
+prove covers(rate,world)
+prove covers(B,world)
+prove covers(D,world)

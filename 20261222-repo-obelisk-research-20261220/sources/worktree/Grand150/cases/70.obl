@@ -1,0 +1,9 @@
+# Positions 8–10. Exact Pauli expectations in four one-qubit eigenstates.
+# The Y column adds one to each expectation to use nonnegative labels.
+# The two Y eigenstates give equal X and Z expectations and opposite Y expectations.
+model PauliRetention { case [xplus,zplus,yplus,yminus] }
+read xview = [1,0,0,0]
+read zview = [0,1,0,0]
+read yproduct = [1,1,2,0]
+refute covers([xview,zview],yproduct)
+prove covers([xview,zview,yproduct],yproduct)

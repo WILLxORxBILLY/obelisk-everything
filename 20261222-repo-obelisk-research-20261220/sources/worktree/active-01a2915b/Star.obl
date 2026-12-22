@@ -1,0 +1,47 @@
+# m,n,p,w are the mixed ports 14,15,16,24 respectively.
+model Fusion {
+  port [m,n,p,w]
+  compare = [[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]]
+}
+r = other(m,other(n,p))
+a = other(m,n)
+b = other(m,p)
+c = other(a,b)
+t = other(w,c)
+s = other(t,r)
+edge = compare(a,b)
+hr = compare(t,r)
+sa = compare(s,a)
+sb = compare(s,b)
+ta = compare(t,a)
+tb = compare(t,b)
+rt = compare(r,t)
+rs = compare(r,s)
+wt = compare(w,t)
+ws = compare(w,s)
+read ell = [wt,ws]
+read axis = [rt,rs]
+read va = [ta,sa]
+read vb = [tb,sb]
+zero = other(a,a)
+aa = compare(a,a)
+ac = compare(a,c)
+az = compare(a,zero)
+ab = compare(a,b)
+ba = compare(b,a)
+bc = compare(b,c)
+bz = compare(b,zero)
+bb = compare(b,b)
+# Query order a,c,zero,b. The ordered input is a port incidence choice.
+read first = [ba,bc,bz,bb]
+read h = [aa,ac,az,ab]
+read one = [edge,edge,edge,edge]
+read x = other(one,first)
+read q = other(first,change(h,one))
+read rnew = other(h,change(q,one))
+read z = other(one,q)
+read before = [x,h]
+read after = [z,rnew]
+prove covers(before,after)
+prove covers(after,before)
+refute covers(x,z)

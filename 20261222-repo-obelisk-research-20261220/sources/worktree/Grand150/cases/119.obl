@@ -1,0 +1,9 @@
+# Hypothetical placement incidence for positions 13–17.
+# Cases are subgroup placement, common tip placement, and inaccessible placement.
+# Both first cases serve the intended four. Only the tip serves outsiders.
+model Placement { case [subgroup,tip,inaccessible] }
+read intended = [1,1,0]
+read outsiders = [0,1,0]
+read accesspattern = [0,1,2]
+refute covers(intended,outsiders)
+prove covers([intended,outsiders],accesspattern)

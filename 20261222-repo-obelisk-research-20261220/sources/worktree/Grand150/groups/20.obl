@@ -1,0 +1,5 @@
+model ExactGrouping { case [c0,c1,c2,c3] }
+read q0 = [0,0,0,1]
+read q1 = [0,0,0,1]
+prove covers(q1,q0)
+prove covers(q0,q1)

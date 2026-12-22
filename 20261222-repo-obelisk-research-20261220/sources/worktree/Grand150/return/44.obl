@@ -1,0 +1,63 @@
+model Participation {
+  case [holdZero,holdOne,flipZero,flipOne,resetZero,resetOne]
+}
+
+read start = [0,1,0,1,0,1]
+read flipReported = [0,0,1,1,0,0]
+read nonResetReported = [1,1,1,1,0,0]
+read next = change(nonResetReported,other(start,flipReported))
+
+refute covers(start,next)
+prove covers([start,flipReported,nonResetReported],next)
+refute covers([flipReported,nonResetReported,next],start)
+read sharedLabel = [0,0,1,1,0,1]
+prove covers([start,sharedLabel],next)
+prove covers([flipReported,nonResetReported,next,sharedLabel],start)
+prove covers([flipReported,next,nonResetReported,start],sharedLabel)
+read acquired = [0,0,0,0,0,0]
+prove covers([flipReported,next,nonResetReported,start,acquired],[next,start])
+prove covers([flipReported,next,nonResetReported,start,next,start],acquired)
+prove covers([flipReported,next,nonResetReported,start,acquired],sharedLabel)
+read fixed = [0,0,1,1,0,1]
+prove covers([flipReported,next,nonResetReported,start],fixed)
+prove covers([flipReported,next,nonResetReported,start,acquired],fixed)
+read fixedOutput0 = [0,0,1,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([start,fixedOutput0],next)
+prove covers([start,next],fixedOutput0)
+prove covers([flipReported,nonResetReported,next,fixedOutput0],start)
+prove covers([flipReported,nonResetReported,next,start],fixedOutput0)
+read split = [0,0,1,1,0,1]
+prove covers([flipReported,next,nonResetReported,start],split)
+prove covers([flipReported,next,nonResetReported,start,acquired],split)
+read splitOutput0 = [0,0,1,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([start,splitOutput0],next)
+prove covers([start,next],splitOutput0)
+read splitOutput1 = [0,0,1,1,0,1]
+prove covers(split,splitOutput1)
+prove covers([flipReported,nonResetReported,next,splitOutput1],start)
+prove covers([flipReported,nonResetReported,next,start],splitOutput1)
+refute covers(fixedOutput0,next)
+refute covers(next,fixedOutput0)
+refute covers([fixedOutput0],next)
+refute covers([next],fixedOutput0)
+refute covers(fixedOutput0,start)
+refute covers(start,fixedOutput0)
+prove covers([nonResetReported,next,fixedOutput0],start)
+prove covers([nonResetReported,next,start],fixedOutput0)
+prove covers([flipReported,next,fixedOutput0],start)
+prove covers([flipReported,next,start],fixedOutput0)
+refute covers([flipReported,nonResetReported,fixedOutput0],start)
+prove covers([flipReported,nonResetReported,start],fixedOutput0)
+read afterLoss = [0,1,2,3,0,3]
+prove covers(afterLoss,[next,start])
+prove covers([next,start],afterLoss)
+read returnCode0 = [0,1,1,0,0,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,next)
+prove covers(next,returnCode0)
+read returnCode1 = [0,1,0,1,0,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,start)
+prove covers(start,returnCode1)

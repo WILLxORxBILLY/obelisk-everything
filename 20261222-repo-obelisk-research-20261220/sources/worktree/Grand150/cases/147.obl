@@ -1,0 +1,11 @@
+# Hypothetical finite analogue of the equal-drift example at positions 13–17.
+# Law codes 0–3 denote respectively: constant 0, equiprobable -1/+1,
+# constant 1, and equiprobable 0/+2. The last two both have mean 1.
+model DriftClosure { case [still,fluctuating,moving,bursty] }
+read fold = [0,0,1,1]
+read mobility = [0,1,0,1]
+read drift = [0,0,1,1]
+read law = [0,1,2,3]
+prove covers(fold,drift)
+refute covers(fold,law)
+prove covers([fold,mobility],law)

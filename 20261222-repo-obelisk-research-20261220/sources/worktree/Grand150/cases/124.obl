@@ -1,0 +1,8 @@
+# Positions 101–103 report distinct phase states sharing an H0 barcode.
+# Hypothetical readout table: an added phase-sensitive distinction resolves the pair.
+model Witness { case [phasea,phaseb] }
+read barcode = [0,0]
+read target = [0,1]
+read phase = [0,1]
+refute covers(barcode,target)
+prove covers([barcode,phase],target)

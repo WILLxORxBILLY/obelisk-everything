@@ -1,0 +1,17 @@
+# Hypothetical routing states illustrating positions 48 and 80.
+# Successor map aa->cc, bb->ee, cc->aa, dd->aa, ee->ee, ff->ff.
+model Kernel { case [aa,bb,cc,dd,ee,ff] }
+read view = [0,0,1,1,2,2]
+read answer = [0,0,1,1,1,1]
+read nextview = [1,2,0,0,2,2]
+read nextanswer = [1,1,0,0,1,1]
+read lateranswer = [0,1,1,1,1,1]
+read extra = [0,1,0,0,0,0]
+read nextextra = [0,0,0,0,0,0]
+prove covers(view,answer)
+prove covers(view,nextanswer)
+refute covers(view,nextview)
+refute covers(view,lateranswer)
+prove covers([view,extra],nextview)
+prove covers([view,extra],nextextra)
+prove covers([view,extra],lateranswer)

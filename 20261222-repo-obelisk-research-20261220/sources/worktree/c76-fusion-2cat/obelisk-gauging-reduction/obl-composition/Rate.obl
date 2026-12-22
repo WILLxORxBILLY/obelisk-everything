@@ -1,0 +1,12 @@
+# Each bit is possible in each world. band is a supplied calibration of the law.
+model Rate {
+ case [miss0,hit0,miss1,hit1]
+}
+read b = [0,1,0,1]
+read t = [0,0,1,1]
+read band = [1,1,0,0]
+read one = [1,1,1,1]
+read answer = other(one,band)
+refute covers(b,t)
+prove covers(band,t)
+prove covers(answer,t)

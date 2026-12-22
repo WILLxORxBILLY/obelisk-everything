@@ -1,0 +1,13 @@
+model Fork {
+ case [a,b,c,d,e,f,g,h]
+}
+read ready = [0,0,0,0,1,1,1,1]
+read pulse = [0,0,1,1,0,0,1,1]
+read mark = [0,1,0,1,0,1,0,1]
+read difference = other(pulse,mark)
+read selectOne = change(ready,difference)
+refute covers([ready,pulse],selectOne)
+refute covers([ready,mark],selectOne)
+prove covers([ready,pulse,mark],selectOne)
+refute build([ready,pulse,mark],[selectOne],0)
+prove build([ready,pulse,mark],[selectOne],1)

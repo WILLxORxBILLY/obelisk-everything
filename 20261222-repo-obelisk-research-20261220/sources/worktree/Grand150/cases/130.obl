@@ -1,0 +1,8 @@
+# Hypothetical finite spectral fold and branch read, session 130 positions 4–5.
+# The first two addresses share a folded observation and occupy different branches.
+model Witness { case [leftCase,rightCase,thirdCase] }
+read folded = [0,0,1]
+read branchBit = [0,1,0]
+read locationId = [0,1,2]
+refute covers(folded,locationId)
+prove covers([folded,branchBit],locationId)

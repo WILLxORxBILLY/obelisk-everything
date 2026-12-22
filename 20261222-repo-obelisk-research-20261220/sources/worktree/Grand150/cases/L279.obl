@@ -1,0 +1,9 @@
+# Hypothetical discrete analogue of the lost coordinate at position 2.
+# On {0,1}^2 the quadratic 2x + 2y - x^2 - y^2 has values 0,1,1,2.
+# Restricting x to zero gives a maximum of 1, below the full maximum of 2.
+model AxisWitness { case [origin, first, second, both] }
+read firstaxis = [0,1,0,1]
+read secondaxis = [0,0,1,1]
+read value = [0,1,1,2]
+refute covers(secondaxis,value)
+prove covers([firstaxis,secondaxis],value)

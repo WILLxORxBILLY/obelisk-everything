@@ -1,0 +1,62 @@
+model ProductiveContact { case [none,delayFour,delaySeven,delayNine,delaySeventeen] }
+read pooled = [1,1,1,1,1]
+read participantOne = [0,0,0,0,1]
+read participantTwo = [0,0,0,1,0]
+read participantFourOutput = [0,0,0,0,0]
+read contact = change(participantOne,participantTwo)
+prove force(pooled,1,participantOne,"free")
+prove force(pooled,1,participantTwo,"free")
+prove force(pooled,1,contact,0)
+prove force(pooled,1,participantFourOutput,0)
+prove covers(pooled,contact)
+refute covers(pooled,participantOne)
+refute covers(pooled,participantTwo)
+read sharedLabel = [2,2,2,0,1]
+prove covers([pooled,sharedLabel],participantOne)
+prove covers([pooled,sharedLabel],participantTwo)
+refute covers([pooled],sharedLabel)
+read acquired = [0,0,0,1,2]
+prove covers([pooled,acquired],[participantOne,participantTwo])
+prove covers([pooled,participantOne,participantTwo],acquired)
+prove covers([pooled,acquired],sharedLabel)
+read fixed = [0,0,0,1,2]
+refute covers([pooled],fixed)
+prove covers([pooled,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([pooled,fixedOutput0],participantOne)
+prove covers([pooled,participantOne],fixedOutput0)
+read fixedOutput1 = [0,0,0,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([pooled,fixedOutput1],participantTwo)
+prove covers([pooled,participantTwo],fixedOutput1)
+read split = [0,0,0,1,2]
+refute covers([pooled],split)
+prove covers([pooled,acquired],split)
+read splitOutput0 = [0,0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([pooled,splitOutput0],participantOne)
+prove covers([pooled,participantOne],splitOutput0)
+read splitOutput1 = [0,0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([pooled,splitOutput1],participantTwo)
+prove covers([pooled,participantTwo],splitOutput1)
+prove covers(fixedOutput0,participantOne)
+prove covers(participantOne,fixedOutput0)
+prove covers([fixedOutput0],participantOne)
+prove covers([participantOne],fixedOutput0)
+prove covers(fixedOutput1,participantTwo)
+prove covers(participantTwo,fixedOutput1)
+prove covers([fixedOutput1],participantTwo)
+prove covers([participantTwo],fixedOutput1)
+read afterLoss = [0,0,0,1,2]
+prove covers(afterLoss,[participantOne,participantTwo])
+prove covers([participantOne,participantTwo],afterLoss)
+read returnCode0 = [0,0,0,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,participantOne)
+prove covers(participantOne,returnCode0)
+read returnCode1 = [0,0,0,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,participantTwo)
+prove covers(participantTwo,returnCode1)

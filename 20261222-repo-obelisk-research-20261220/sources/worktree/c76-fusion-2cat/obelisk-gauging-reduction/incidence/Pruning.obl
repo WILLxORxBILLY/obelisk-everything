@@ -1,0 +1,11 @@
+model Pruning { case [x0,x1,x2,x3] }
+read preciseSix = [0, 0, 1, 1]
+read preciseNine = [0, 1, 0, 1]
+read exclusive = [0, 1, 0, 1]
+read leak = [1, 0, 1, 0]
+prove covers(preciseNine,exclusive)
+prove covers(exclusive,preciseNine)
+refute covers(preciseSix,exclusive)
+prove force(preciseNine,1,leak,0)
+prove force(preciseNine,0,leak,1)
+prove force(preciseSix,0,exclusive,"free")
