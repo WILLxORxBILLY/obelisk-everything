@@ -39,7 +39,7 @@ One Codex session (Grand150/src/17, part 1 of 2), from the observatory folder, s
 ## Contradictions and tensions
 
 - "The next encounter problem was already solved" sits beside a feedback circuit that is still supplied (014, 062).
-- Six handoff laws are sign-blind, while the reciprocal-reconstruction premise forces sign sensitivity. The difference is the added premise (017, 025).
+- Six handoff laws are sign-blind (017), while a later pass forces sign sensitivity. That needs added premises: reciprocal reconstruction and quaternion transport (025 shows the second matters).
 - 33 versus 44 states was reconciled by different menus (038).
 - "Read every word" requests were not met (040, 046). One replay stayed unverified (042).
 
