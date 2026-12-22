@@ -1,0 +1,44 @@
+name: Palomar
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [parity-wyner, hc4-nine, rectangular-harper, two-port-visibility]
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the source layout, theorem list and metadata
+        run: ruby scripts/check.rb
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: ${{ matrix.package }}
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Install the Comparator sandbox on the disposable runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare the exported statements and proofs
+        working-directory: ${{ matrix.package }}
+        run: lake comparator
+      - name: Replay the solution and its imports from an empty environment
+        working-directory: ${{ matrix.package }}
+        run: lake env leanchecker --fresh Solution

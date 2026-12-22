@@ -1,0 +1,71 @@
+<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400; stroke: none; }
+    .title { font-size: 15px; font-weight: 600; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #475569; }
+    .t-l1 { font-size: 14px; font-weight: 500; fill: #0f172a; }
+    .t-l2 { font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-style: italic; fill: #1e293b; }
+    .t-l4 { font-size: 12px; fill: #475569; }
+    .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+    .focal { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.35; }
+    .amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.35; }
+    .red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.35; }
+    .axis { fill: none; stroke: #64748b; stroke-width: 1.25; }
+    .grid { fill: none; stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 4; }
+    .arrow { fill: none; stroke: #334155; stroke-width: 1.4; stroke-linecap: round; marker-end: url(#caret); }
+    .darrow { fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linecap: round; marker-end: url(#caret-b); }
+  </style>
+  <defs>
+    <marker id="caret" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 2.5 1.5 L 7.5 5 L 2.5 8.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="caret-b" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 2.5 1.5 L 7.5 5 L 2.5 8.5" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="310" fill="#ffffff"/>
+  <text class="title" x="24" y="28">Figure 7 — Unconditional Quantum Han-Verdu Smooth-Entropy Saddle Point &amp; Four Equality Classes (Theorem 22)</text>
+  <text class="sub" x="24" y="48">Closing Theorem 31 of arXiv:2306.12416 via ε-halving squeeze g(17ε/16) ≤ f(ε/2) ≤ g(ε/2) and Class IV non-PPT antidegradable witness.</text>
+
+  <rect class="card" x="24" y="70" width="212" height="74" rx="37"/>
+  <text class="t-l1" x="130" y="98" text-anchor="middle">1-Shot Soft Covering</text>
+  <text class="t-l2" x="130" y="120" text-anchor="middle">f(ε/2) at δ = η = ε/32</text>
+
+  <line class="arrow" x1="242" y1="107" x2="270" y2="107"/>
+
+  <rect class="focal" x="276" y="70" width="208" height="74" rx="37"/>
+  <text class="t-l1" x="380" y="98" text-anchor="middle">Exact Han-Verdu Saddle</text>
+  <text class="t-l2" x="380" y="120" text-anchor="middle">R(N) = sup_ρ inf_τ H_max^(ε/16)</text>
+
+  <line class="arrow" x1="518" y1="107" x2="490" y2="107"/>
+
+  <rect class="card" x="524" y="70" width="212" height="74" rx="37"/>
+  <text class="t-l1" x="630" y="98" text-anchor="middle">1-Shot Rank Converse</text>
+  <text class="t-l2" x="630" y="120" text-anchor="middle">g(ε) ≤ f(ε/2) ≤ g(ε/2)</text>
+
+  <line class="arrow" x1="320" y1="148" x2="110" y2="188"/>
+  <line class="arrow" x1="360" y1="148" x2="290" y2="188"/>
+  <line class="arrow" x1="400" y1="148" x2="470" y2="188"/>
+  <line class="arrow" x1="440" y1="148" x2="650" y2="188"/>
+
+  <rect class="green" x="24" y="194" width="166" height="94" rx="14"/>
+  <text class="t-l1" x="107" y="216" text-anchor="middle">Class I: Injective</text>
+  <text class="t-l2" x="107" y="238" text-anchor="middle">ker(N) = 0</text>
+  <text class="t-l4" x="107" y="260" text-anchor="middle">Singleton fibre ⇒ R = Q</text>
+
+  <rect class="green" x="206" y="194" width="166" height="94" rx="14"/>
+  <text class="t-l1" x="289" y="216" text-anchor="middle">Class II: Degradable</text>
+  <text class="t-l2" x="289" y="238" text-anchor="middle">N^c = T ∘ N (+ CQ)</text>
+  <text class="t-l4" x="289" y="260" text-anchor="middle">Fibre-const I_c ⇒ R = Q</text>
+
+  <rect class="amber" x="388" y="194" width="166" height="94" rx="14"/>
+  <text class="t-l1" x="471" y="216" text-anchor="middle">Class III: PPT</text>
+  <text class="t-l2" x="471" y="238" text-anchor="middle">J_N^(T_B) ≥ 0</text>
+  <text class="t-l4" x="471" y="260" text-anchor="middle">H_min ≥ 0 ⇒ R = Q = 0</text>
+
+  <rect class="focal" x="570" y="194" width="166" height="94" rx="14"/>
+  <text class="t-l1" x="653" y="216" text-anchor="middle">Class IV: NPT Antideg.</text>
+  <text class="t-l2" x="653" y="238" text-anchor="middle">N_IV = E_1/4 ∘ W₃ ∘ Tr₂</text>
+  <text class="t-l4" x="653" y="260" text-anchor="middle">λ_PT=-1/8, R = Q = 0</text>
+</svg>

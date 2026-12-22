@@ -1,0 +1,138 @@
+\section{Introduction}\label{sec:intro}
+
+This paper has two parts. The first is a statement about stabilizer
+operations. The second compares two ways of measuring how far a family of
+pairwise commuting or anticommuting Pauli operators is from being jointly
+measurable.
+
+\subsection*{A ceiling for publicly recorded inputs}
+A device receives an unknown even-weight basis state $\lvert x\rangle$ of eight
+qubits. It must immediately publish a classical report $g$ distributed as a
+noisy copy of $x$, each bit flipped independently with probability $1/5$, and
+it may keep quantum memory. Only afterwards is it asked, for a random ordered
+pair $(i,j)$ of positions, for the relative phase between $\lvert x\rangle$ and
+$X_iX_j\lvert x\rangle$. The figure of merit is the average bias of the answer,
+called the contrast. Because the report law is fixed exactly, all devices we
+compare have identical public statistics. They differ only in what their
+private memory retains.
+
+Stabilizer operations are efficiently simulable classically
+\cite{gottesman,aaronsongottesman}. Stabilizer states have amplitudes of
+constant modulus on an affine subspace and zero elsewhere
+\cite{dehaenedemoor,vandennest}, and so do the Kraus operators whose Choi
+vectors are stabilizer states (Lemma~\ref{c-lem:affine}); this is the only
+property we use.
+Measures of how far a state or operation is from this class are studied
+extensively, for example through discrete Wigner functions \cite{gross} and
+stabilizer decompositions \cite{bravyigosset}. The first main theorem gives
+an exact operational separation at fixed public statistics.
+
+\begin{maintheorem}\label{thm:A}
+In the readout task above:
+\begin{enumerate}
+\item every instrument that publishes the prescribed report and whose Kraus
+operators are flat on an affine support, in particular every instrument whose
+Kraus operators have stabilizer Choi vectors, has contrast at most
+\[
+\frac{13148}{78125}=0.1682944,
+\]
+and this value is attained by a stabilizer instrument
+(Theorem~\ref{c-thm:ceiling}, Proposition~\ref{c-prop:attain});
+\item an explicit instrument with three output qubits and unequal
+amplitudes publishes the same report law and has contrast exactly
+\[
+\frac{929987528063646}{62500000^2}=\frac{464993764031823}{1953125000000000}
+=0.238076807\ldots
+\]
+(Proposition~\ref{c-prop:witness}, Theorem~\ref{c-thm:separation}).
+\end{enumerate}
+\end{maintheorem}
+
+The ceiling is proved by reducing the contrast of one Kraus operator to a sum
+over the cosets of its support, bounding each coset by a finite inequality on
+set partitions of the eight positions, and averaging over the report law. The
+difference between the two values exceeds $0.0697$.
+
+\subsection*{Operator value and vector value}
+Let $(U_i)_{i\in I}$ be Hermitian involutions that pairwise commute or
+anticommute, and record which pairs anticommute in a simple graph. The
+\emph{operator value} $G$ is the smallest, over probability weights $p$, of
+the largest norm of a signed average $\sum_ip_is_iU_i$; equivalently, it is
+the best state-independent bound on a weighted mean of
+$\lvert\tr(\rho U_i)\rvert$. The \emph{vector value} $W$ is its relaxation in
+which anticommuting operators are replaced by orthogonal real unit vectors.
+Always $G\le W$. We study when $G$ tends to zero and whether $W$ detects
+this. The main applications are the \emph{full shells}: all products of a
+fixed number $d$ of generators from a fixed set of Pauli generators.
+
+\begin{maintheorem}\label{thm:B}
+\begin{enumerate}
+\item The norm of every signed integer combination of the $U_i$ is decided
+exactly, including ties, by a sequence of integer counts of signed paired
+words. Along any sequence of graphs, $G\to0$ if and only if a bounded integer
+criterion eventually holds for every threshold
+(Theorems~\ref{k-thm-threshold} and~\ref{k-thm-collapse}).
+\item If the generators contain a Walsh block pair of order $N$, then the
+full weight-$d$ shell has $G_d\le W_d\le1/\sqrt{N+1}$, with equality
+$W_d=1/\sqrt{N+1}$ for two Sylvester blocks and neutral padding
+(Theorems~\ref{k-thm-sharp} and~\ref{k-thm-sharp-eq}). Hence along Walsh block
+pairs of growing order both values tend to zero together.
+\item For every $k\ge1$ there is a finite commutation graph with $W=1/2$ and
+$G\le1/k$; it suffices to take an odd prime $p$ with $6k\cdot27^p\le32^p$
+(Theorem~\ref{k-thm-separation}).
+\end{enumerate}
+\end{maintheorem}
+
+The graph in part (3) is a selected family of requests, not a full shell; if
+it is completed to a full shell, part (2) applies and $W$ collapses as well
+(Corollary~\ref{k-cor-complete}). For full shells the separation of the two
+values is the subject of the last main theorem.
+
+\begin{maintheorem}\label{thm:C}
+For $r\ge1$ let $B_r$ be the doubled cube, an alternating form on $2^{r+1}$
+coordinates whose incidence graph is the bipartite double cover of the
+$r$-dimensional hypercube. For its full weight-two shell,
+\[
+W_2(B_r)\ge\frac1{\sqrt{29}},\qquad G_2(B_r)\le\min\Bigl\{1,
+\Bigl(\frac3r\Bigr)^{1/4}\Bigr\},
+\]
+so $G_2(B_r)<W_2(B_r)$ for $r\ge2524$ and $W_2/G_2\to\infty$. For every even
+$d\ge4$, $W_d(B_r)\ge29^{-d(d-1)/4}$ while $G_d(B_r)\to0$
+(Theorems~\ref{p-thm:floor}, \ref{p-thm:ceiling} and~\ref{p-thm:sep}).
+\end{maintheorem}
+
+The upper bound comes from the inequality
+$\tr M^4\le3r\tr M^2$ for symmetric matrices supported on the incident pairs
+of $B_r$, which holds because two coordinates have at most two common
+neighbours; combined with $(\tr M^2)^3\le n^2\tr M^4$ for $-P\le M\le P$ and
+$\tr P=n$, it bounds the mean absolute expectation of the incident-pair observables in any
+single state. The doubled cube contains no Walsh block pair of order above
+$8$ (Remark~\ref{p-rem:walsh}), so Theorem~\ref{thm:B}(2) does not apply to it.
+
+\subsection*{What is formally verified}
+Parts of all three theorems are checked in the proof assistant Lean~4 with
+Mathlib \cite{lean4,mathlib}; Section~\ref{f-sec:formal} lists the checked
+statements and states exactly where the formal statements end and the
+written proofs begin. In brief: the stabilizer ceiling of
+Theorem~\ref{thm:A}(1) for stabilizer Kraus operators, the exact value of the
+three-qubit contrast and the strict comparison are checked; the extension to
+flat affine operators and the attaining instrument are written. For
+Theorem~\ref{thm:B}, the threshold and collapse criteria, the finite
+separation with $W\ge1/2$ and the inequality behind part (2) are checked. For
+Theorem~\ref{thm:C}, the vector floor and the bound for a single unit vector
+in a real inner product space are checked; the passage to the operator norm
+of a complex realization, and from weight two to higher even weights, is
+written. Every finite computation used in a proof is repeated by an
+accompanying program.
+
+\subsection*{Organization and notation}
+Section~\ref{c-sec:task} sets up the readout task and
+Section~\ref{c-sec:ceiling} proves Theorem~\ref{thm:A}.
+Section~\ref{k-sec} proves Theorem~\ref{thm:B} and
+Section~\ref{p-sec:pair} proves Theorem~\ref{thm:C}.
+Section~\ref{f-sec:formal} describes the formal verification and the
+computations. Each section fixes its own notation; in particular the letter
+$C$ denotes the contrast in Section~\ref{c-sec:task}, a count of signed
+words in Section~\ref{k-sec} and a comparison sign in
+Section~\ref{p-sec:pair}. Throughout, $\F$ is the field with two elements and
+$\wt$ is Hamming weight.

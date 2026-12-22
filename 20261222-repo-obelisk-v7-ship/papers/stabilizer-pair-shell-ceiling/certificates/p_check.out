@@ -1,0 +1,123 @@
+numpy 2.0.2 : matmul agrees with a BLAS-free evaluation; FP status flags silenced
+
+==============================================================================
+[1] Structure of B_r (exact)
+==============================================================================
+r=1: n=4, r-regular, max codegree=0, components=2 of size 2, rank_F2(B_r)=4, rank_F2(A)=2, A^2=rI mod 2, classes LL/RR/inc/far=1/1/2/2
+r=2: n=8, r-regular, max codegree=2, components=2 of size 4, rank_F2(B_r)=4, rank_F2(A)=2, A^2=rI mod 2, classes LL/RR/inc/far=6/6/8/8
+r=3: n=16, r-regular, max codegree=2, components=2 of size 8, rank_F2(B_r)=16, rank_F2(A)=8, A^2=rI mod 2, classes LL/RR/inc/far=28/28/24/40
+r=4: n=32, r-regular, max codegree=2, components=2 of size 16, rank_F2(B_r)=16, rank_F2(A)=8, A^2=rI mod 2, classes LL/RR/inc/far=120/120/64/192
+r=5: n=64, r-regular, max codegree=2, components=2 of size 32, rank_F2(B_r)=64, rank_F2(A)=32, A^2=rI mod 2, classes LL/RR/inc/far=496/496/160/864
+r=6: n=128, r-regular, max codegree=2, components=2 of size 64, rank_F2(B_r)=64, rank_F2(A)=32, A^2=rI mod 2, classes LL/RR/inc/far=2016/2016/384/3712
+r=7: n=256, r-regular, max codegree=2, components=2 of size 128, rank_F2(B_r)=256, rank_F2(A)=128, A^2=rI mod 2
+r=8: n=512, r-regular, max codegree=2, components=2 of size 256, rank_F2(B_r)=256, rank_F2(A)=128, A^2=rI mod 2
+PASS [1]
+
+==============================================================================
+[2] Vector certificate: unit vectors, orthogonality on every anticommuting pair, overlap >= 1 with a direction of squared norm 1+1+9+18 = 29 (exact)
+==============================================================================
+r=1: requests=6; anticommuting incident pairs=0 (all with <f,f'> = -1/8); anticommuting far pairs=0 (all disjoint events); min far hit probability=1/4 >= 1/18
+r=2: requests=28; anticommuting incident pairs=0 (all with <f,f'> = -1/8); anticommuting far pairs=0 (all disjoint events); min far hit probability=1/12 >= 1/18
+r=3: requests=120; anticommuting incident pairs=48 (all with <f,f'> = -1/8); anticommuting far pairs=288 (all disjoint events); min far hit probability=1/18 >= 1/18
+r=4: requests=496; anticommuting incident pairs=384 (all with <f,f'> = -1/8); anticommuting far pairs=6528 (all disjoint events); min far hit probability=1/18 >= 1/18
+r=5: requests=2016; anticommuting incident pairs=1920 (all with <f,f'> = -1/8); anticommuting far pairs=96960 (all disjoint events); min far hit probability=1/18 >= 1/18
+direction squared norm = 1 + 1 + 9 + 18 = 29
+PASS [2]
+
+==============================================================================
+[3] NUMERICAL: ||sum_s q_s v_s||^2 >= 1/29 for random distributions q; certified lower bound for this fixed family by a convexity certificate
+==============================================================================
+r=2: 400 random q, min ||sum q v||^2 = 0.073135; optimised q: 0.071064; certified lower bound 0.071064; 1/29 = 0.034483
+r=3: 400 random q, min ||sum q v||^2 = 0.062031; optimised q: 0.051282; certified lower bound 0.051282; 1/29 = 0.034483
+r=4: 400 random q, min ||sum q v||^2 = 0.060370; optimised q: 0.042353; certified lower bound 0.042353; 1/29 = 0.034483
+r=5: 400 random q, min ||sum q v||^2 = 0.054322; optimised q: 0.038313; certified lower bound 0.038313; 1/29 = 0.034483
+PASS [3]
+
+==============================================================================
+[4] Fourth-moment inequality tr(M^4) <= 3 r tr(M^2) for sparse supports (exact)
+==============================================================================
+r=1: adjacency: tr A^2 = n r = 4, tr A^4 = n(3r^2-2r) = 4, ratio = 1 = 3r-2
+r=2: adjacency: tr A^2 = n r = 16, tr A^4 = n(3r^2-2r) = 64, ratio = 4 = 3r-2
+r=3: adjacency: tr A^2 = n r = 48, tr A^4 = n(3r^2-2r) = 336, ratio = 7 = 3r-2
+r=4: adjacency: tr A^2 = n r = 128, tr A^4 = n(3r^2-2r) = 1280, ratio = 10 = 3r-2
+r=5: adjacency: tr A^2 = n r = 320, tr A^4 = n(3r^2-2r) = 4160, ratio = 13 = 3r-2
+r=6: adjacency: tr A^2 = n r = 768, tr A^4 = n(3r^2-2r) = 12288, ratio = 16 = 3r-2
+r=7: adjacency: tr A^2 = n r = 1792, tr A^4 = n(3r^2-2r) = 34048, ratio = 19 = 3r-2
+r=8: adjacency: tr A^2 = n r = 4096, tr A^4 = n(3r^2-2r) = 90112, ratio = 22 = 3r-2
+r=9: adjacency: tr A^2 = n r = 9216, tr A^4 = n(3r^2-2r) = 230400, ratio = 25 = 3r-2
+r=10: adjacency: tr A^2 = n r = 20480, tr A^4 = n(3r^2-2r) = 573440, ratio = 28 = 3r-2
+r=2: 60 random integer instances (entries in [-7,7]/7 on edges): max tr(M^4)/(r tr(M^2)) = 2.0000 <= 3
+r=3: 60 random integer instances (entries in [-7,7]/7 on edges): max tr(M^4)/(r tr(M^2)) = 2.1111 <= 3
+r=4: 60 random integer instances (entries in [-7,7]/7 on edges): max tr(M^4)/(r tr(M^2)) = 1.8750 <= 3
+r=5: 60 random integer instances (entries in [-7,7]/7 on edges): max tr(M^4)/(r tr(M^2)) = 1.8800 <= 3
+r=6: 60 random integer instances (entries in [-7,7]/7 on edges): max tr(M^4)/(r tr(M^2)) = 1.8854 <= 3
+PASS [4]
+
+==============================================================================
+[5] Pauli realisations of B_r (exact commutation; NUMERICAL operator identities)
+==============================================================================
+r=1: explicit realisation on 2 qubits has commutation matrix B_r (symplectic check); minimal realisation on 2 qubits (dense checks: Hermitian, square I, commutation signs)
+r=2: explicit realisation on 4 qubits has commutation matrix B_r (symplectic check); minimal realisation on 2 qubits (dense checks: Hermitian, square I, commutation signs)
+r=3: explicit realisation on 8 qubits has commutation matrix B_r (symplectic check); minimal realisation on 8 qubits (dense checks: Hermitian, square I, commutation signs)
+r=4: explicit realisation on 16 qubits has commutation matrix B_r (symplectic check); minimal realisation on 8 qubits (dense checks: Hermitian, square I, commutation signs)
+PASS [5]
+
+==============================================================================
+[6] Real Gram compression of a state (the hypotheses of the formal single-state bound) and the chain nuclear norm -> interpolation -> fourth moment -> mean bound (NUMERICAL)
+==============================================================================
+r=2: random states: P+-M PSD, tr P = n, sum|lambda(M)| <= n, S^3 <= n^2 tr M^4, tr M^4 <= 3 r S, max (sum|M|/(n r))^4 r = 0.8455 <= 3; signed sum identity with <u, X_sigma u> holds
+r=3: random states: P+-M PSD, tr P = n, sum|lambda(M)| <= n, S^3 <= n^2 tr M^4, tr M^4 <= 3 r S, max (sum|M|/(n r))^4 r = 0.0001 <= 3; signed sum identity with <u, X_sigma u> holds
+r=4: random states: P+-M PSD, tr P = n, sum|lambda(M)| <= n, S^3 <= n^2 tr M^4, tr M^4 <= 3 r S, max (sum|M|/(n r))^4 r = 0.0000 <= 3; signed sum identity with <u, X_sigma u> holds
+PASS [6]
+
+==============================================================================
+[7] g(q_edge) = max over signs of ||sum_e q_e sigma_e U_e|| for the uniform distribution on incident pairs, against min{1,(3/r)^(1/4)} (NUMERICAL)
+==============================================================================
+r=2: exhaustive over 2^7 sign patterns: g = 1.000000 (explicit, 16-dim) = 1.000000 (minimal, 4-dim)
+r=2: product state with Bloch vector ((1-1/r)^(1/2), r^(-1/2), 0) on each qubit gives |<U_e>| = 0.500000 = r^(-1/2)(1-1/r)^((r-1)/2) on every incident pair
+r=1: product-state lower bound 1.000000 <= g(q_edge) ~ 1.000000 [exhaustive] <= min(1,(3/r)^(1/4)) = 1.000000
+r=2: product-state lower bound 0.500000 <= g(q_edge) ~ 1.000000 [exhaustive] <= min(1,(3/r)^(1/4)) = 1.000000
+r=3: product-state lower bound 0.384900 <= g(q_edge) ~ 0.577350 [best of alternating maximisation (lower bound)] <= min(1,(3/r)^(1/4)) = 1.000000
+r=4: product-state lower bound 0.324760 <= g(q_edge) ~ 0.500000 [best of alternating maximisation (lower bound)] <= min(1,(3/r)^(1/4)) = 0.930605
+PASS [7]
+
+==============================================================================
+[8] Exact component reduction at r = 3: B_3 is two commuting copies of the 3-cube; exhaustive value on one copy (NUMERICAL eigenvalues)
+==============================================================================
+one copy: 8 generators, 12 incident pairs, minimal realisation on 4 qubits; exhaustive g = 0.577350; alternating maximisation on the full B_3 found 0.577350
+PASS [8]
+
+==============================================================================
+[9] Thresholds (exact integer arithmetic)
+==============================================================================
+(3/r)^(1/4) < 1/sqrt(29)  iff  r > 3*29^2 = 2523; equality at r = 2523
+(3/r)^(1/4) < 1/3  iff  r > 243; smallest odd such r is 245
+d=4: 48*29^(d(d-1)) = 16983109593862513968; 49*29^(d(d-1)) = 17336924377067983009
+d=6: 48*29^(d(d-1)) = 3574219125200405899310064874905574448064988848; 49*29^(d(d-1)) = 3648682023642081022212357893132773915733009449
+ratio of bounds W_2/G_2 >= (r/3)^(1/4)/sqrt(29): at r=2524 -> 1.000099
+PASS [9]
+
+==============================================================================
+[10] Lift to weight d = 4 (tensor over unordered position pairs) and padding (exact / NUMERICAL)
+==============================================================================
+r=2, d=4: 70 supports, 768 anticommuting pairs all orthogonal; min squared overlap = 1/594823321 >= 29^(-6) = 1/594823321
+r=3, d=4: 1820 supports, 826048 anticommuting pairs all orthogonal; min squared overlap = 1/594823321 >= 29^(-6) = 1/594823321
+padding r=2, d=4: beta = 15/28; best core (0, 5) keeps mass 5/8 >= beta/2 = 15/56; comparisons preserved; g_4(q') = 1.000000 <= g_2(q)/mass = 1.600000 <= (2/beta) g_2(q) = 3.733333
+PASS [10]
+
+==============================================================================
+[11] Matching control: same n, same F_2-ranks, product state gives |<U_s>| >= 1/3 on every pair
+==============================================================================
+r=1: rank_F2 = n = 4 for cube and matching; on the even subspace both have rank n-2 = 2
+r=3: rank_F2 = n = 16 for cube and matching; on the even subspace both have rank n-2 = 14
+r=5: rank_F2 = n = 64 for cube and matching; on the even subspace both have rank n-2 = 62
+r=3 matching: 120 pairs; |<U_s>| takes values {1/3, 1/sqrt(3)}; min = 0.333333 >= 1/3
+PASS [11]
+
+==============================================================================
+[12] The formal witness for the single-state bound: identity and quarter turn on C = R^2
+==============================================================================
+hypotheses hold (isometry, adjoint parity, all operators commute); signed sum = 0.0, left side of the bound = 0.0 <= 3
+PASS [12]
+
+ALL CHECKS PASSED

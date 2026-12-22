@@ -1,0 +1,11 @@
+planar-branch certificates realized: 358
+[('needs other columns of S', 1), ('sign-corrected in place', 357), (('qubits', 3), 306), (('qubits', 4), 39), (('qubits', 5), 11), (('qubits', 7), 2)]
+template K33                                least rank 4, realized on 2 qubits, signs [0, 0, 0, 0, 0, 1, 0], corrected: True
+template K33, edge 03 subdivided by 6       least rank 4, realized on 2 qubits, signs [0, 0, 0, 0, 0, 1, 0], corrected: True
+template K5                                 least rank 6, realized on 3 qubits, signs [0, 0, 0, 0, 1, 0, 0], corrected: True
+template K5, edge 01 subdivided by 5        least rank 6, realized on 3 qubits, signs [0, 0, 0, 0, 1, 0, 0], corrected: True
+template K5, path 0-5-6-1                   least rank 6, realized on 3 qubits, signs [0, 0, 0, 0, 1, 0, 0], corrected: True
+template K5, edges 01 and 23 subdivided     least rank 6, realized on 3 qubits, signs [0, 0, 0, 0, 1, 0, 0], corrected: True
+template K5, edges 01 and 02 subdivided     least rank 6, realized on 3 qubits, signs [0, 0, 1, 0, 0, 0, 0], corrected: True
+PASS m7_pauli
+python3 -B m7_pauli.py  6.23s user 0.08s system 94% cpu 6.652 total

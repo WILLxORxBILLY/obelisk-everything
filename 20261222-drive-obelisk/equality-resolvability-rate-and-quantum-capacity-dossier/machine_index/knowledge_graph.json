@@ -1,0 +1,1216 @@
+{
+  "schema_version": "1.0.0",
+  "problem_slug": "equality-resolvability-rate-and-quantum-capacity",
+  "primary_source_arxiv": "arXiv:2306.12416v3",
+  "published_journal_ref": "Int. J. Quantum Inf. 22(5):2440013 (2024)",
+  "node_count": 86,
+  "edge_count": 105,
+  "nodes": [
+    {
+      "id": "Concept:R(N)",
+      "type": "OperationalRate",
+      "label": "Asymptotic Quantum Channel Resolvability Rate R(N)",
+      "source": "arXiv:2306.12416v3 Def. 27 (p. 14)"
+    },
+    {
+      "id": "Concept:Q(N)",
+      "type": "OperationalRate",
+      "label": "Quantum Capacity Q(N) = Strong Converse Q_hat(N)",
+      "source": "arXiv:2306.12416v3 Defs. 28-30; arXiv:2609.11771"
+    },
+    {
+      "id": "Concept:R_RD(N_W)",
+      "type": "OperationalRate",
+      "label": "Worst-Source Petz Lossy Quantum Rate-Distortion Rate R_RD(N_W)",
+      "source": "arXiv:2306.12416v3 Sec. 4, Lemma 24 & Thm. 25"
+    },
+    {
+      "id": "Concept:C_ID(N)",
+      "type": "OperationalRate",
+      "label": "Classical Identification Capacity C_ID(N)",
+      "source": "arXiv:2306.12416v3 Sec. 6, Def. 37 & Thm. 40"
+    },
+    {
+      "id": "Concept:C_ID^sim(N)",
+      "type": "OperationalRate",
+      "label": "Simultaneous Classical Identification Capacity C_ID^sim(N)",
+      "source": "arXiv:2306.12416v3 Sec. 6, Def. 36 & Thm. 38"
+    },
+    {
+      "id": "Concept:C_EA(N)",
+      "type": "OperationalRate",
+      "label": "Entanglement-Assisted Classical Capacity C_EA(N) = 2 Q_EA(N)",
+      "source": "Bennett-Shor-Smolin-Thapliyal; Thm. 16"
+    },
+    {
+      "id": "Concept:I_cov^infty(N)",
+      "type": "EntropyFunctional",
+      "label": "Regularized Fibre-Minimized Coherent Information I_cov^infty(N) = R_{k-exch}(N)",
+      "source": "Thms. 2 & 19"
+    },
+    {
+      "id": "Concept:HanVerduSaddle",
+      "type": "EntropyFunctional",
+      "label": "Smoothed Output-Fibre Min/Max-Entropy Saddle Point",
+      "source": "Thm. 22 (closing Thm. 31 of arXiv:2306.12416v3)"
+    },
+    {
+      "id": "Conj:APW-Conj-33",
+      "type": "Conjecture",
+      "status": "REFUTED",
+      "label": "Conjecture 33 (Atif-Pradhan-Winter 2024): Q(N) <= R(N) for all N"
+    },
+    {
+      "id": "Conj:Coproduct-Max",
+      "type": "Conjecture",
+      "status": "REFUTED",
+      "label": "Direct-Sum Max-Additivity Hypothesis: R(N1 + N2) = max(R(N1), R(N2))"
+    },
+    {
+      "id": "Conj:PrimePower-Integer-2R",
+      "type": "Conjecture",
+      "status": "REFUTED",
+      "label": "Integer Exponential Resolvability Hypothesis on Weyl Codes: 2^R(E_H) in Z"
+    },
+    {
+      "id": "Conj:Exchangeable-Saddle-Open",
+      "type": "Conjecture",
+      "status": "OPEN (Residual)",
+      "label": "Residual Open Problem: R(N) =? R_{k-exch}(N) = I_cov^infty(N)"
+    },
+    {
+      "id": "Thm-01",
+      "type": "Theorem",
+      "wave": 1,
+      "label": "Theorem 1: Exact Resolvability Rate vs. Quantum Capacity of Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "verdict_type": "Refutation / Exact Closed Form",
+      "lean_module": "ResolvabilityVsCapacity.lean",
+      "python_suites": [
+        1
+      ]
+    },
+    {
+      "id": "Thm-02",
+      "type": "Theorem",
+      "wave": 1,
+      "label": "Theorem 2: Universal Multi-Letter Fibre-Minimized Coherent Information Lower Bound",
+      "verdict_type": "Universal Sandwich Inequality",
+      "lean_module": "ResolvabilityVsCapacity.lean",
+      "python_suites": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "Thm-03",
+      "type": "Theorem",
+      "wave": 1,
+      "label": "Theorem 3: Corollary 3 — Three Broad Structural Equality Classes (R(N) = Q(N) = Q_hat(N))",
+      "verdict_type": "Positive Structural Equality (Classes I, II, III)",
+      "lean_module": "ResolvabilityVsCapacity.lean",
+      "python_suites": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "Thm-04",
+      "type": "Theorem",
+      "wave": 1,
+      "label": "Theorem 4: Single-Letter Vanishing vs. Multi-Letter Parity Rigidity on Qutrit-to-Qubit Channel M_{3->2}",
+      "verdict_type": "Multi-Letter Superadditivity of I_cov^(1)",
+      "lean_module": "ResolvabilityVsCapacity.lean",
+      "python_suites": [
+        3
+      ]
+    },
+    {
+      "id": "Thm-05",
+      "type": "Theorem",
+      "wave": 1,
+      "label": "Theorem 5: Tensor-Product Superactivation of Quantum Channel Resolvability R(N)",
+      "verdict_type": "Non-Additivity / Superactivation (Tensor Product)",
+      "lean_module": "ResolvabilityFoundationalBridges.lean",
+      "python_suites": [
+        4
+      ]
+    },
+    {
+      "id": "Thm-06",
+      "type": "Theorem",
+      "wave": 1,
+      "label": "Theorem 6: Universal Resolvability Strong-Converse Bound on Classical Identification Capacity (Sharpening Theorem 40 & Unifying Corollary 39)",
+      "verdict_type": "Operational Strong-Converse Sharpening",
+      "lean_module": "ResolvabilityVsCapacity.lean",
+      "python_suites": [
+        5
+      ]
+    },
+    {
+      "id": "Thm-07",
+      "type": "Theorem",
+      "wave": 2,
+      "label": "Theorem 7: Asymmetric Data Processing, Monoidal Non-Functoriality & Equal-Dimension 4D Indivisible-Memory Revival",
+      "verdict_type": "Categorical / Monoidal Irreducibility",
+      "lean_module": "ResolvabilityFoundationalBridges.lean",
+      "python_suites": [
+        8
+      ]
+    },
+    {
+      "id": "Thm-08",
+      "type": "Theorem",
+      "wave": 2,
+      "label": "Theorem 8: Artin-Wedderburn / Fusion-Category Conditional Expectation Master Formula",
+      "verdict_type": "Algebraic Master Formula",
+      "lean_module": "ResolvabilityFoundationalBridges.lean",
+      "python_suites": [
+        6
+      ]
+    },
+    {
+      "id": "Thm-09",
+      "type": "Theorem",
+      "wave": 2,
+      "label": "Theorem 9: Universal All-N Catalan-Schur-Weyl SU(2) Sector Crossover & Fibonacci Anyon Reflection Phase",
+      "verdict_type": "Gauge Symmetry & Topological Crossover Law",
+      "lean_module": "ResolvabilityFoundationalBridges.lean",
+      "python_suites": [
+        7
+      ]
+    },
+    {
+      "id": "Thm-10",
+      "type": "Theorem",
+      "wave": 2,
+      "label": "Theorem 10: Stackelberg Fibre Game Duality (Max-Min vs. Cooperative Max)",
+      "verdict_type": "Game-Theoretic Variational Principle",
+      "lean_module": "ResolvabilityFoundationalBridges.lean",
+      "python_suites": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "Thm-11",
+      "type": "Theorem",
+      "wave": 2,
+      "label": "Theorem 11: Convex Mixture Subadditivity & Polynomial De Finetti Zero-Overhead Principle",
+      "verdict_type": "Convex / Permutation-Symmetry Lemma",
+      "lean_module": "ResolvabilityFoundationalBridges.lean",
+      "python_suites": [
+        16
+      ]
+    },
+    {
+      "id": "Thm-12",
+      "type": "Theorem",
+      "wave": 3,
+      "label": "Theorem 12: Two-Sided CPTP Factorization Monotonicity & Exact Haagerup-GNS Identification Capacity of C*-Expectations",
+      "verdict_type": "Exact Identification Capacity Formula",
+      "lean_module": "ResolvabilityHigherRankAndIdentification.lean",
+      "python_suites": [
+        9
+      ]
+    },
+    {
+      "id": "Thm-13",
+      "type": "Theorem",
+      "wave": 3,
+      "label": "Theorem 13: Temperley-Lieb Catalan Identification Law for All-N Collective SU(2) Twirling",
+      "verdict_type": "Combinatorial / Algebraic Law",
+      "lean_module": "ResolvabilityHigherRankAndIdentification.lean",
+      "python_suites": [
+        9
+      ]
+    },
+    {
+      "id": "Thm-14",
+      "type": "Theorem",
+      "wave": 3,
+      "label": "Theorem 14: Higher-Rank SU(d) Schur-Weyl Unification & Exceptionless Single-Baryon Crossover",
+      "verdict_type": "All-Rank Lie Group Unification",
+      "lean_module": "ResolvabilityHigherRankAndIdentification.lean",
+      "python_suites": [
+        10
+      ]
+    },
+    {
+      "id": "Thm-15",
+      "type": "Theorem",
+      "wave": 3,
+      "label": "Theorem 15: Topological SymTFT Fusion-Category Trichotomy: Ising, Fibonacci Vajda-Cassini & Exotic Haagerup H_3",
+      "verdict_type": "Categorical Symmetry Classification",
+      "lean_module": "ResolvabilityHigherRankAndIdentification.lean",
+      "python_suites": [
+        11
+      ]
+    },
+    {
+      "id": "Thm-16",
+      "type": "Theorem",
+      "wave": 4,
+      "label": "Theorem 16: Section-4/5/6 Operational Unification & Six-Capacity Wedderburn l_p-Norm Hexagon",
+      "verdict_type": "Grand Section-4/5/6 Unification",
+      "lean_module": "ResolvabilityBrauerAndCapacityHexagon.lean",
+      "python_suites": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "Thm-17",
+      "type": "Theorem",
+      "wave": 4,
+      "label": "Theorem 17: Orthogonal Direct-Sum Resolvability Superactivation & Coproduct Irreducibility",
+      "verdict_type": "Non-Additivity / Superactivation (Direct Sum)",
+      "lean_module": "ResolvabilityBrauerAndCapacityHexagon.lean",
+      "python_suites": [
+        14
+      ]
+    },
+    {
+      "id": "Thm-18",
+      "type": "Theorem",
+      "wave": 4,
+      "label": "Theorem 18: Classical Compact Groups: Brauer O(d), Sp(2r), Walled-Brauer SU(d) (p,q), & 256D O(4) vs. Sp(4) Split",
+      "verdict_type": "Classical Compact Gauge Classification",
+      "lean_module": "ResolvabilityBrauerAndCapacityHexagon.lean",
+      "python_suites": [
+        15
+      ]
+    },
+    {
+      "id": "Thm-19",
+      "type": "Theorem",
+      "wave": 5,
+      "label": "Theorem 19: Universal Serial Ancilla-Discard Rate-Shift Law, Super-Bottleneck Phase & Exchangeable De Finetti Collapse",
+      "verdict_type": "Serial Composition Law & De Finetti Reduction",
+      "lean_module": "ResolvabilitySerialStabilizerAndExceptional.lean",
+      "python_suites": [
+        16
+      ]
+    },
+    {
+      "id": "Thm-20",
+      "type": "Theorem",
+      "wave": 5,
+      "label": "Theorem 20: Symplectic Pauli Subsystem / Stabilizer Six-Capacity Hexagon Law",
+      "verdict_type": "QEC Subsystem Code Classification",
+      "lean_module": "ResolvabilitySerialStabilizerAndExceptional.lean",
+      "python_suites": [
+        17
+      ]
+    },
+    {
+      "id": "Thm-21",
+      "type": "Theorem",
+      "wave": 5,
+      "label": "Theorem 21: Frobenius-GNS Doubling Duality, All-N SU(3) Gessel Law & Exceptional G_2 = Aut(O) Vacuum Law",
+      "verdict_type": "Representation-Theoretic Duality & Exceptional Law",
+      "lean_module": "ResolvabilitySerialStabilizerAndExceptional.lean",
+      "python_suites": [
+        18
+      ]
+    },
+    {
+      "id": "Thm-22",
+      "type": "Theorem",
+      "wave": 6,
+      "label": "Theorem 22: Exact Quantum Han-Verdu Smooth-Entropy Saddle-Point Squeeze, Rank-1 CQ Superposition Advantage & Class IV Non-PPT Antidegradable Closure",
+      "verdict_type": "Exact Asymptotic Characterization & Class IV Discovery",
+      "lean_module": "ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "python_suites": [
+        19
+      ]
+    },
+    {
+      "id": "Thm-23",
+      "type": "Theorem",
+      "wave": 6,
+      "label": "Theorem 23: Universal Composite-Modulus Z_D Pontryagin-Weyl Subsystem Hexagon, Conservation Law & Single-Hexit Fractional Split",
+      "verdict_type": "Composite Abelian Duality & Fractional Resolvability",
+      "lean_module": "ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "python_suites": [
+        20
+      ]
+    },
+    {
+      "id": "Thm-24",
+      "type": "Theorem",
+      "wave": 6,
+      "label": "Theorem 24: All-N Exceptional Albert Jordan F_4 = Aut(J_3(O)) Vacuum-Singlet Law & Deligne's Universal Rational h^v Identity",
+      "verdict_type": "Exceptional Jordan / Deligne Series Unification",
+      "lean_module": "ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "python_suites": [
+        21
+      ]
+    },
+    {
+      "id": "Ch-01",
+      "type": "ChannelFamily",
+      "label": "Partial Trace N_{d,k} = Tr_{C^k}",
+      "class": "Counterexample (Strict Gap)",
+      "R_eq_Q": "FALSE (for k >= 2)"
+    },
+    {
+      "id": "Ch-02",
+      "type": "ChannelFamily",
+      "label": "Bistochastic Depolarizing Replacement U_{depol,d,k}",
+      "class": "Counterexample (Bistochastic Gap)",
+      "R_eq_Q": "FALSE (for k >= 2)"
+    },
+    {
+      "id": "Ch-03",
+      "type": "ChannelFamily",
+      "label": "Matched Bistochastic Dephased Product id_d x Delta_k",
+      "class": "Class II (Degradable)",
+      "R_eq_Q": "TRUE"
+    },
+    {
+      "id": "Ch-04",
+      "type": "ChannelFamily",
+      "label": "General Classical-Quantum Channel N_cq (incl. Delta_k)",
+      "class": "Class II / Rank-1 Diagonal-Root",
+      "R_eq_Q": "TRUE (R = Q = 0)"
+    },
+    {
+      "id": "Ch-05",
+      "type": "ChannelFamily",
+      "label": "Qutrit-to-Qubit Parity-Lock Channel M_{3->2}",
+      "class": "Multi-Letter Superadditive Witness",
+      "R_eq_Q": "TRUE (Multi-letter)"
+    },
+    {
+      "id": "Ch-06",
+      "type": "ChannelFamily",
+      "label": "Qudit Erasure / Depolarizing / Amplitude-Damping (p, gamma < 1)",
+      "class": "Class I (Linearly Injective)",
+      "R_eq_Q": "TRUE"
+    },
+    {
+      "id": "Ch-07",
+      "type": "ChannelFamily",
+      "label": "Horodecki-Smith-Yard PPT Private Channel N_{H,1e-4}^(4)",
+      "class": "Class III (Strictly PPT, P > 0)",
+      "R_eq_Q": "TRUE (R = Q = 0)"
+    },
+    {
+      "id": "Ch-08",
+      "type": "ChannelFamily",
+      "label": "Class IV Non-PPT Antidegradable N_IV = E_{1/4}^(3) o W_3 o Tr_{C^2}",
+      "class": "Class IV (NPT Antidegradable, rank 9/36, PT -1/8)",
+      "R_eq_Q": "TRUE (Disjoint Class IV)"
+    },
+    {
+      "id": "Ch-09",
+      "type": "ChannelFamily",
+      "label": "Tensor & Direct-Sum Superactivated Pairs N_{H,1e-4}^(4) x/+ E_{1/2}^(4)",
+      "class": "Superactivated Witnesses",
+      "R_eq_Q": "TRUE (Superactivated from 0+0)"
+    },
+    {
+      "id": "Ch-10",
+      "type": "ChannelFamily",
+      "label": "Serial Super-Bottleneck Cascade E_p^(d) o Tr_{C^k} (p in [(1-log_d k)/2, 1/2))",
+      "class": "Serial Super-Bottleneck Phase",
+      "R_eq_Q": "FALSE (R = 0 < Q)"
+    },
+    {
+      "id": "Ch-11",
+      "type": "ChannelFamily",
+      "label": "4D Indivisible-Memory Revival Cascade U_{depol,2,2} o (M_{4->2} x |0><0|)",
+      "class": "Monoidal Non-Functoriality Witness",
+      "R_eq_Q": "TRUE (Revived)"
+    },
+    {
+      "id": "Ch-12",
+      "type": "ChannelFamily",
+      "label": "16D Colliding Wedderburn Expectations [(2,8)], [(2,4)^2], [(2,2)^4]",
+      "class": "Haagerup-GNS C_ID Split Triple",
+      "R_eq_Q": "FALSE (R = 0 < 1 = Q)"
+    },
+    {
+      "id": "Ch-13",
+      "type": "ChannelFamily",
+      "label": "Composite Z_D Heisenberg-Weyl Twirls (Z_4^2 Torsion & Z_6 Hexit H_2)",
+      "class": "Pontryagin-Weyl Subsystem Codes",
+      "R_eq_Q": "TRUE iff H <= H^perp"
+    },
+    {
+      "id": "Ch-14",
+      "type": "ChannelFamily",
+      "label": "Classical Lie & Brauer Twirls (SU(d), O(d), Sp(2r), O(4) vs Sp(4) at N=4)",
+      "class": "Compact Gauge Expectations",
+      "R_eq_Q": "FALSE (Permanent crossover)"
+    },
+    {
+      "id": "Ch-15",
+      "type": "ChannelFamily",
+      "label": "Exceptional G_2(V_7), Albert Jordan F_4(V_26), & Deligne Adjoint Series",
+      "class": "Exceptional Gauge & Jordan Expectations",
+      "R_eq_Q": "FALSE for N>=3; TRUE (0=0) on Deligne N=2"
+    },
+    {
+      "id": "File:ResolvabilityVsCapacity.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ResolvabilityVsCapacity.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean",
+      "lines": 5406
+    },
+    {
+      "id": "File:ResolvabilityFoundationalBridges.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ResolvabilityFoundationalBridges.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityFoundationalBridges.lean",
+      "lines": 2707
+    },
+    {
+      "id": "File:ResolvabilityHigherRankAndIdentification.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ResolvabilityHigherRankAndIdentification.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityHigherRankAndIdentification.lean",
+      "lines": 2642
+    },
+    {
+      "id": "File:ResolvabilityBrauerAndCapacityHexagon.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ResolvabilityBrauerAndCapacityHexagon.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityBrauerAndCapacityHexagon.lean",
+      "lines": 1370
+    },
+    {
+      "id": "File:ResolvabilitySerialStabilizerAndExceptional.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ResolvabilitySerialStabilizerAndExceptional.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilitySerialStabilizerAndExceptional.lean",
+      "lines": 641
+    },
+    {
+      "id": "File:ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "lines": 489
+    },
+    {
+      "id": "File:Probe.lean",
+      "type": "WorkspaceArtifact",
+      "label": "Probe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/Probe.lean",
+      "lines": 534
+    },
+    {
+      "id": "File:FoundationalBridgesProbe.lean",
+      "type": "WorkspaceArtifact",
+      "label": "FoundationalBridgesProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/FoundationalBridgesProbe.lean",
+      "lines": 349
+    },
+    {
+      "id": "File:HigherRankIdentificationProbe.lean",
+      "type": "WorkspaceArtifact",
+      "label": "HigherRankIdentificationProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/HigherRankIdentificationProbe.lean",
+      "lines": 306
+    },
+    {
+      "id": "File:BrauerHexagonProbe.lean",
+      "type": "WorkspaceArtifact",
+      "label": "BrauerHexagonProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/BrauerHexagonProbe.lean",
+      "lines": 346
+    },
+    {
+      "id": "File:ExceptionalStabilizerSerialProbe.lean",
+      "type": "WorkspaceArtifact",
+      "label": "ExceptionalStabilizerSerialProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/ExceptionalStabilizerSerialProbe.lean",
+      "lines": 374
+    },
+    {
+      "id": "File:CompositeWeylAndAlbertDeligneProbe.lean",
+      "type": "WorkspaceArtifact",
+      "label": "CompositeWeylAndAlbertDeligneProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/CompositeWeylAndAlbertDeligneProbe.lean",
+      "lines": 324
+    },
+    {
+      "id": "File:OBELISK_STUDY.md",
+      "type": "WorkspaceArtifact",
+      "label": "OBELISK_STUDY.md",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/OBELISK_STUDY.md",
+      "lines": 420
+    },
+    {
+      "id": "File:reproduce_finding.py",
+      "type": "WorkspaceArtifact",
+      "label": "reproduce_finding.py",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/reproduce_finding.py",
+      "lines": 2240
+    },
+    {
+      "id": "File:POST.md",
+      "type": "WorkspaceArtifact",
+      "label": "POST.md",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/POST.md",
+      "lines": 218
+    },
+    {
+      "id": "File:finding_payload.json",
+      "type": "WorkspaceArtifact",
+      "label": "finding_payload.json",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/finding_payload.json",
+      "lines": 8
+    },
+    {
+      "id": "File:composite_weyl_albert_deligne.svg",
+      "type": "WorkspaceArtifact",
+      "label": "composite_weyl_albert_deligne.svg",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/visualizations/composite_weyl_albert_deligne.svg",
+      "lines": 120
+    },
+    {
+      "id": "File:2306.12416.pdf",
+      "type": "WorkspaceArtifact",
+      "label": "2306.12416.pdf",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/arxiv_src/2306.12416.pdf",
+      "lines": 0
+    },
+    {
+      "id": "Receipt:1",
+      "type": "CryptographicReceipt",
+      "sha256": "252e17cc64c4c39bd0886456d247bbf65b1ecbd0c577d35f77dfd40b657b5c43",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_checked_receipt.json",
+      "wave": 1
+    },
+    {
+      "id": "Receipt:2",
+      "type": "CryptographicReceipt",
+      "sha256": "6ea6a2cd18b85fe6b8d70bfcdd8ed7e55a9d449ea66dcef04094c90148485012",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave2_checked_receipt.json",
+      "wave": 2
+    },
+    {
+      "id": "Receipt:3",
+      "type": "CryptographicReceipt",
+      "sha256": "f539cc262be9437aaa10421d3e907fa50ab7c0962241c2848c67ffdc016b48b0",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave3_checked_receipt.json",
+      "wave": 3
+    },
+    {
+      "id": "Receipt:4",
+      "type": "CryptographicReceipt",
+      "sha256": "1ecd29d0ae798a5461fabd28b92d6706fd251981068a9979a026814cbb95bb28",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave4_checked_receipt.json",
+      "wave": 4
+    },
+    {
+      "id": "Receipt:5",
+      "type": "CryptographicReceipt",
+      "sha256": "d31e0dd9ee376bd5239a08a11ed96c7b09968210ff1e7ad88ce6dac64facf74e",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave5_checked_receipt.json",
+      "wave": 5
+    },
+    {
+      "id": "Receipt:6",
+      "type": "CryptographicReceipt",
+      "sha256": "b6f7faaf0f292bf541860c454b6379a4022ac3fb4f88349834a4d28e816897c9",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave6_checked_receipt.json",
+      "wave": 6
+    },
+    {
+      "id": "Vis:fig01_fibre_saddle_vs_unconstrained_max.svg",
+      "type": "Visualization",
+      "label": "fig01_fibre_saddle_vs_unconstrained_max.svg",
+      "archive_path": "visualizations/fig01_fibre_saddle_vs_unconstrained_max.svg"
+    },
+    {
+      "id": "Vis:fig02_m32_parity_rigidity_and_superactivation.svg",
+      "type": "Visualization",
+      "label": "fig02_m32_parity_rigidity_and_superactivation.svg",
+      "archive_path": "visualizations/fig02_m32_parity_rigidity_and_superactivation.svg"
+    },
+    {
+      "id": "Vis:fig03_serial_super_bottleneck_and_monoidal_revival.svg",
+      "type": "Visualization",
+      "label": "fig03_serial_super_bottleneck_and_monoidal_revival.svg",
+      "archive_path": "visualizations/fig03_serial_super_bottleneck_and_monoidal_revival.svg"
+    },
+    {
+      "id": "Vis:fig04_six_capacity_wedderburn_lp_hexagon.svg",
+      "type": "Visualization",
+      "label": "fig04_six_capacity_wedderburn_lp_hexagon.svg",
+      "archive_path": "visualizations/fig04_six_capacity_wedderburn_lp_hexagon.svg"
+    },
+    {
+      "id": "Vis:fig05_sud_catalan_and_brauer_o4_sp4_split.svg",
+      "type": "Visualization",
+      "label": "fig05_sud_catalan_and_brauer_o4_sp4_split.svg",
+      "archive_path": "visualizations/fig05_sud_catalan_and_brauer_o4_sp4_split.svg"
+    },
+    {
+      "id": "Vis:fig06_topological_fusion_trichotomy_ising_fib_haagerup.svg",
+      "type": "Visualization",
+      "label": "fig06_topological_fusion_trichotomy_ising_fib_haagerup.svg",
+      "archive_path": "visualizations/fig06_topological_fusion_trichotomy_ising_fib_haagerup.svg"
+    },
+    {
+      "id": "Vis:fig07_han_verdu_smooth_saddle_and_four_classes.svg",
+      "type": "Visualization",
+      "label": "fig07_han_verdu_smooth_saddle_and_four_classes.svg",
+      "archive_path": "visualizations/fig07_han_verdu_smooth_saddle_and_four_classes.svg"
+    },
+    {
+      "id": "Vis:fig08_composite_zd_weyl_conservation_and_hexit_fraction.svg",
+      "type": "Visualization",
+      "label": "fig08_composite_zd_weyl_conservation_and_hexit_fraction.svg",
+      "archive_path": "visualizations/fig08_composite_zd_weyl_conservation_and_hexit_fraction.svg"
+    },
+    {
+      "id": "Vis:fig09_albert_jordan_f4_and_deligne_rational_curve.svg",
+      "type": "Visualization",
+      "label": "fig09_albert_jordan_f4_and_deligne_rational_curve.svg",
+      "archive_path": "visualizations/fig09_albert_jordan_f4_and_deligne_rational_curve.svg"
+    },
+    {
+      "id": "Vis:fig10_session_bar_charts_panel_1_to_5.svg",
+      "type": "Visualization",
+      "label": "fig10_session_bar_charts_panel_1_to_5.svg",
+      "archive_path": "visualizations/fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "id": "Vis:interactive_wedderburn_brauer_explorer.html",
+      "type": "Visualization",
+      "label": "interactive_wedderburn_brauer_explorer.html",
+      "archive_path": "visualizations/interactive_wedderburn_brauer_explorer.html"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Thm-01",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityVsCapacity.lean"
+    },
+    {
+      "source": "Thm-01",
+      "relation": "visualized_by",
+      "target": "Vis:fig01_fibre_saddle_vs_unconstrained_max.svg"
+    },
+    {
+      "source": "Thm-01",
+      "relation": "visualized_by",
+      "target": "Vis:fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "source": "Thm-02",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityVsCapacity.lean"
+    },
+    {
+      "source": "Thm-02",
+      "relation": "visualized_by",
+      "target": "Vis:fig01_fibre_saddle_vs_unconstrained_max.svg"
+    },
+    {
+      "source": "Thm-02",
+      "relation": "visualized_by",
+      "target": "Vis:fig07_han_verdu_smooth_saddle_and_four_classes.svg"
+    },
+    {
+      "source": "Thm-03",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityVsCapacity.lean"
+    },
+    {
+      "source": "Thm-03",
+      "relation": "visualized_by",
+      "target": "Vis:fig07_han_verdu_smooth_saddle_and_four_classes.svg"
+    },
+    {
+      "source": "Thm-04",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityVsCapacity.lean"
+    },
+    {
+      "source": "Thm-04",
+      "relation": "visualized_by",
+      "target": "Vis:fig02_m32_parity_rigidity_and_superactivation.svg"
+    },
+    {
+      "source": "Thm-05",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityFoundationalBridges.lean"
+    },
+    {
+      "source": "Thm-05",
+      "relation": "visualized_by",
+      "target": "Vis:fig02_m32_parity_rigidity_and_superactivation.svg"
+    },
+    {
+      "source": "Thm-06",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityVsCapacity.lean"
+    },
+    {
+      "source": "Thm-06",
+      "relation": "visualized_by",
+      "target": "Vis:fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "source": "Thm-07",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityFoundationalBridges.lean"
+    },
+    {
+      "source": "Thm-07",
+      "relation": "visualized_by",
+      "target": "Vis:fig03_serial_super_bottleneck_and_monoidal_revival.svg"
+    },
+    {
+      "source": "Thm-08",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityFoundationalBridges.lean"
+    },
+    {
+      "source": "Thm-08",
+      "relation": "visualized_by",
+      "target": "Vis:fig04_six_capacity_wedderburn_lp_hexagon.svg"
+    },
+    {
+      "source": "Thm-09",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityFoundationalBridges.lean"
+    },
+    {
+      "source": "Thm-09",
+      "relation": "visualized_by",
+      "target": "Vis:fig05_sud_catalan_and_brauer_o4_sp4_split.svg"
+    },
+    {
+      "source": "Thm-09",
+      "relation": "visualized_by",
+      "target": "Vis:fig06_topological_fusion_trichotomy_ising_fib_haagerup.svg"
+    },
+    {
+      "source": "Thm-10",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityFoundationalBridges.lean"
+    },
+    {
+      "source": "Thm-10",
+      "relation": "visualized_by",
+      "target": "Vis:fig01_fibre_saddle_vs_unconstrained_max.svg"
+    },
+    {
+      "source": "Thm-11",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityFoundationalBridges.lean"
+    },
+    {
+      "source": "Thm-11",
+      "relation": "visualized_by",
+      "target": "Vis:fig07_han_verdu_smooth_saddle_and_four_classes.svg"
+    },
+    {
+      "source": "Thm-12",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityHigherRankAndIdentification.lean"
+    },
+    {
+      "source": "Thm-12",
+      "relation": "visualized_by",
+      "target": "Vis:fig04_six_capacity_wedderburn_lp_hexagon.svg"
+    },
+    {
+      "source": "Thm-12",
+      "relation": "visualized_by",
+      "target": "Vis:fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "source": "Thm-13",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityHigherRankAndIdentification.lean"
+    },
+    {
+      "source": "Thm-13",
+      "relation": "visualized_by",
+      "target": "Vis:fig05_sud_catalan_and_brauer_o4_sp4_split.svg"
+    },
+    {
+      "source": "Thm-14",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityHigherRankAndIdentification.lean"
+    },
+    {
+      "source": "Thm-14",
+      "relation": "visualized_by",
+      "target": "Vis:fig05_sud_catalan_and_brauer_o4_sp4_split.svg"
+    },
+    {
+      "source": "Thm-15",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityHigherRankAndIdentification.lean"
+    },
+    {
+      "source": "Thm-15",
+      "relation": "visualized_by",
+      "target": "Vis:fig06_topological_fusion_trichotomy_ising_fib_haagerup.svg"
+    },
+    {
+      "source": "Thm-16",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityBrauerAndCapacityHexagon.lean"
+    },
+    {
+      "source": "Thm-16",
+      "relation": "visualized_by",
+      "target": "Vis:fig04_six_capacity_wedderburn_lp_hexagon.svg"
+    },
+    {
+      "source": "Thm-16",
+      "relation": "visualized_by",
+      "target": "Vis:interactive_wedderburn_brauer_explorer.html"
+    },
+    {
+      "source": "Thm-17",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityBrauerAndCapacityHexagon.lean"
+    },
+    {
+      "source": "Thm-17",
+      "relation": "visualized_by",
+      "target": "Vis:fig02_m32_parity_rigidity_and_superactivation.svg"
+    },
+    {
+      "source": "Thm-18",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityBrauerAndCapacityHexagon.lean"
+    },
+    {
+      "source": "Thm-18",
+      "relation": "visualized_by",
+      "target": "Vis:fig05_sud_catalan_and_brauer_o4_sp4_split.svg"
+    },
+    {
+      "source": "Thm-18",
+      "relation": "visualized_by",
+      "target": "Vis:interactive_wedderburn_brauer_explorer.html"
+    },
+    {
+      "source": "Thm-19",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilitySerialStabilizerAndExceptional.lean"
+    },
+    {
+      "source": "Thm-19",
+      "relation": "visualized_by",
+      "target": "Vis:fig03_serial_super_bottleneck_and_monoidal_revival.svg"
+    },
+    {
+      "source": "Thm-20",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilitySerialStabilizerAndExceptional.lean"
+    },
+    {
+      "source": "Thm-20",
+      "relation": "visualized_by",
+      "target": "Vis:fig08_composite_zd_weyl_conservation_and_hexit_fraction.svg"
+    },
+    {
+      "source": "Thm-20",
+      "relation": "visualized_by",
+      "target": "Vis:fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "source": "Thm-21",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilitySerialStabilizerAndExceptional.lean"
+    },
+    {
+      "source": "Thm-21",
+      "relation": "visualized_by",
+      "target": "Vis:fig05_sud_catalan_and_brauer_o4_sp4_split.svg"
+    },
+    {
+      "source": "Thm-21",
+      "relation": "visualized_by",
+      "target": "Vis:fig09_albert_jordan_f4_and_deligne_rational_curve.svg"
+    },
+    {
+      "source": "Thm-22",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityCompositeWeylAndAlbertDeligne.lean"
+    },
+    {
+      "source": "Thm-22",
+      "relation": "visualized_by",
+      "target": "Vis:fig07_han_verdu_smooth_saddle_and_four_classes.svg"
+    },
+    {
+      "source": "Thm-23",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityCompositeWeylAndAlbertDeligne.lean"
+    },
+    {
+      "source": "Thm-23",
+      "relation": "visualized_by",
+      "target": "Vis:fig08_composite_zd_weyl_conservation_and_hexit_fraction.svg"
+    },
+    {
+      "source": "Thm-23",
+      "relation": "visualized_by",
+      "target": "Vis:fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "source": "Thm-24",
+      "relation": "formalized_in",
+      "target": "File:ResolvabilityCompositeWeylAndAlbertDeligne.lean"
+    },
+    {
+      "source": "Thm-24",
+      "relation": "visualized_by",
+      "target": "Vis:fig09_albert_jordan_f4_and_deligne_rational_curve.svg"
+    },
+    {
+      "source": "Thm-24",
+      "relation": "visualized_by",
+      "target": "Vis:fig10_session_bar_charts_panel_1_to_5.svg"
+    },
+    {
+      "source": "Ch-01",
+      "relation": "analyzed_in",
+      "target": "Thm-01"
+    },
+    {
+      "source": "Ch-01",
+      "relation": "analyzed_in",
+      "target": "Thm-06"
+    },
+    {
+      "source": "Ch-01",
+      "relation": "analyzed_in",
+      "target": "Thm-19"
+    },
+    {
+      "source": "Ch-02",
+      "relation": "analyzed_in",
+      "target": "Thm-01"
+    },
+    {
+      "source": "Ch-02",
+      "relation": "analyzed_in",
+      "target": "Thm-06"
+    },
+    {
+      "source": "Ch-02",
+      "relation": "analyzed_in",
+      "target": "Thm-16"
+    },
+    {
+      "source": "Ch-03",
+      "relation": "analyzed_in",
+      "target": "Thm-03"
+    },
+    {
+      "source": "Ch-03",
+      "relation": "analyzed_in",
+      "target": "Thm-06"
+    },
+    {
+      "source": "Ch-04",
+      "relation": "analyzed_in",
+      "target": "Thm-03"
+    },
+    {
+      "source": "Ch-04",
+      "relation": "analyzed_in",
+      "target": "Thm-22"
+    },
+    {
+      "source": "Ch-05",
+      "relation": "analyzed_in",
+      "target": "Thm-04"
+    },
+    {
+      "source": "Ch-06",
+      "relation": "analyzed_in",
+      "target": "Thm-03"
+    },
+    {
+      "source": "Ch-07",
+      "relation": "analyzed_in",
+      "target": "Thm-03"
+    },
+    {
+      "source": "Ch-07",
+      "relation": "analyzed_in",
+      "target": "Thm-05"
+    },
+    {
+      "source": "Ch-08",
+      "relation": "analyzed_in",
+      "target": "Thm-22"
+    },
+    {
+      "source": "Ch-09",
+      "relation": "analyzed_in",
+      "target": "Thm-05"
+    },
+    {
+      "source": "Ch-09",
+      "relation": "analyzed_in",
+      "target": "Thm-17"
+    },
+    {
+      "source": "Ch-10",
+      "relation": "analyzed_in",
+      "target": "Thm-19"
+    },
+    {
+      "source": "Ch-11",
+      "relation": "analyzed_in",
+      "target": "Thm-07"
+    },
+    {
+      "source": "Ch-12",
+      "relation": "analyzed_in",
+      "target": "Thm-08"
+    },
+    {
+      "source": "Ch-12",
+      "relation": "analyzed_in",
+      "target": "Thm-12"
+    },
+    {
+      "source": "Ch-12",
+      "relation": "analyzed_in",
+      "target": "Thm-16"
+    },
+    {
+      "source": "Ch-13",
+      "relation": "analyzed_in",
+      "target": "Thm-20"
+    },
+    {
+      "source": "Ch-13",
+      "relation": "analyzed_in",
+      "target": "Thm-23"
+    },
+    {
+      "source": "Ch-14",
+      "relation": "analyzed_in",
+      "target": "Thm-09"
+    },
+    {
+      "source": "Ch-14",
+      "relation": "analyzed_in",
+      "target": "Thm-13"
+    },
+    {
+      "source": "Ch-14",
+      "relation": "analyzed_in",
+      "target": "Thm-14"
+    },
+    {
+      "source": "Ch-14",
+      "relation": "analyzed_in",
+      "target": "Thm-18"
+    },
+    {
+      "source": "Ch-14",
+      "relation": "analyzed_in",
+      "target": "Thm-21"
+    },
+    {
+      "source": "Ch-15",
+      "relation": "analyzed_in",
+      "target": "Thm-21"
+    },
+    {
+      "source": "Ch-15",
+      "relation": "analyzed_in",
+      "target": "Thm-24"
+    },
+    {
+      "source": "Thm-01",
+      "relation": "refutes",
+      "target": "Conj:APW-Conj-33"
+    },
+    {
+      "source": "Ch-01",
+      "relation": "counterexample_to",
+      "target": "Conj:APW-Conj-33"
+    },
+    {
+      "source": "Ch-02",
+      "relation": "bistochastic_counterexample_to",
+      "target": "Conj:APW-Conj-33"
+    },
+    {
+      "source": "Thm-17",
+      "relation": "refutes",
+      "target": "Conj:Coproduct-Max"
+    },
+    {
+      "source": "Thm-23",
+      "relation": "refutes",
+      "target": "Conj:PrimePower-Integer-2R"
+    },
+    {
+      "source": "Thm-02",
+      "relation": "lower_bounds",
+      "target": "Concept:R(N)"
+    },
+    {
+      "source": "Thm-19",
+      "relation": "equates_exchangeable_to",
+      "target": "Concept:I_cov^infty(N)"
+    },
+    {
+      "source": "Thm-22",
+      "relation": "characterizes_exactly",
+      "target": "Concept:R(N)"
+    },
+    {
+      "source": "Thm-22",
+      "relation": "narrows_to",
+      "target": "Conj:Exchangeable-Saddle-Open"
+    },
+    {
+      "source": "Thm-06",
+      "relation": "sharpens_APW_Thm40_on",
+      "target": "Concept:C_ID(N)"
+    },
+    {
+      "source": "Thm-12",
+      "relation": "evaluates_exactly",
+      "target": "Concept:C_ID(N)"
+    },
+    {
+      "source": "Thm-16",
+      "relation": "equates_unconditionally",
+      "target": "Concept:R_RD(N_W)"
+    },
+    {
+      "source": "Thm-16",
+      "relation": "unifies_into_hexagon",
+      "target": "Concept:C_EA(N)"
+    },
+    {
+      "source": "Thm-20",
+      "relation": "specializes_hexagon_to_F2",
+      "target": "Thm-16"
+    },
+    {
+      "source": "Thm-23",
+      "relation": "generalizes_to_composite_ZD",
+      "target": "Thm-20"
+    },
+    {
+      "source": "Thm-24",
+      "relation": "extends_all_parity_vacuum_from_G2",
+      "target": "Thm-21"
+    }
+  ]
+}

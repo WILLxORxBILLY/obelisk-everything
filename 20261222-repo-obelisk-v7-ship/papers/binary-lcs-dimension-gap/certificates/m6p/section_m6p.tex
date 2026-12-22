@@ -1,0 +1,303 @@
+\subsection{Six equations plus one with a private variable}\label{s-subsec:m6p}
+
+Throughout this subsection $S$ has exactly seven equations: the six
+equations of a shortest odd dependency $T$ and one further equation $Q$, and
+$Q$ contains a private variable.  We regard the equations of $T$ as six
+vertices and write $E_v$ $(v\in T)$ for them.  A private variable of $Q$
+lies in no dependency, so every dependency of $S$ is contained in $T$, and by
+Lemma~\ref{s-lem:basic}(c) the only dependency of $S$ is $T$ itself.
+
+\subsubsection*{The reduced problem}
+
+\begin{definition}\label{s-def:gF}
+Let $g$ be a simple graph on the six vertices $T$ and $F\subseteq g$ a set
+of edges.  A \emph{solution of $\mathcal G(g,F)$} is a family of Hermitian
+involutions $P_e$ $(e\in g)$ on one nonzero finite-dimensional space such
+that (i) $P_e$ and $P_f$ commute whenever $e$ and $f$ share a vertex;
+(ii) $\prod_{e\ni v}P_e=\sigma_vI$ with $\sigma_v=\pm1$ for every vertex $v$;
+(iii) $\prod_v\sigma_v=-1$; (iv) $P_e$ and $P_f$ commute for all $e,f\in F$.
+Let $d(g,F)$ be the least dimension of a solution and $d_P(g,F)$ the least
+dimension of a solution by signed Hermitian Pauli words ($\infty$ if there is
+none).
+\end{definition}
+
+Relabelling the vertices maps solutions of $\mathcal G(g,F)$ to solutions of
+the relabelled problem, so only the isomorphism type of the pair $(g,F)$
+matters.  Conditions (i)--(iii) say that $(P_e)$ solves the odd graph system
+on $g$; in particular $g$ is nonplanar by Lemma~\ref{s-lem:crossing}
+(draw $g$ without crossings).
+
+For a variable $x_i$ of $S$ let $\sigma(i)\subseteq T$ be the set of
+equations of $T$ containing it; $|\sigma(i)|$ is even.  A \emph{class} is a
+maximal set of variables with the same nonempty $\sigma$; it is an
+\emph{edge class} if $|\sigma|=2$ and \emph{heavy} if $|\sigma|\ge4$.  The
+\emph{merged graph} $g$ has as edges the supports of the edge classes, and
+$F\subseteq g$ consists of the edge classes all of whose variables lie in
+$Q$.  Variables with $\sigma(i)=\emptyset$ occur only in $Q$.
+
+\begin{lemma}[Reduction]\label{s-lem:red6}
+Let $S,T,Q,g,F$ be as above.
+\begin{enumerate}
+\item If $S$ has a solution of dimension $d$, then $\mathcal G(g,F)$ has a
+solution of dimension at most $d$.
+\item If $\mathcal G(g,F)$ has a solution by signed Pauli words on $q$
+qubits, then so has $S$.
+\end{enumerate}
+Consequently $\du(S)\ge d(g,F)$ and $\dP(S)\le d_P(g,F)$.
+\end{lemma}
+
+\begin{proof}
+(1) Let $A_i$ solve $S$.  Two variables whose supports meet occur in a
+common equation and commute.  For a class $c$ the factors commute, so
+$A_c=\prod_{i\in c}A_i$ is a Hermitian involution.  Let $H$ be heavy and
+$c\neq H$ a class.  If $\sigma_c\cap\sigma_H\neq\emptyset$ then $A_c$ and
+$A_H$ commute factorwise.  Otherwise $|\sigma_c|\le6-|\sigma_H|\le2$, so $c$ is an
+edge class, $|\sigma_H|=4$ and $\sigma_c=T\setminus\sigma_H=\{a,b\}$; in
+particular two heavy classes always commute.  The equation $E_a$ gives
+$A_c=\pm\prod_{c'}A_{c'}$ over the classes $c'\neq c$ with $a\in\sigma_{c'}$
+(all factors of $E_a$ commute).  Each such $c'$ is an edge class $ab'$ with
+$b'\in\sigma_H$ or a heavy class, whose support meets $\sigma_H$ because
+$|\sigma_{c'}|+|\sigma_H|\ge8>6$; hence $A_{c'}$ commutes with $A_H$, and so
+does $A_c$.  Thus the operators $A_H$ of the heavy classes commute with each
+other and with every $A_e$, $e\in g$.  Let $W$ be a nonzero joint eigenspace
+of the $A_H$, with eigenvalues $\lambda_H$, and let $P_e$ be the restriction
+of $A_e$ to $W$.  Condition (i) holds because the factors of edges sharing a
+vertex occur in a common equation; (iv) holds because all factors of edges
+in $F$ lie in $Q$.  The product of $E_v$ restricted to $W$ gives
+$\prod_{e\ni v}P_e=\sigma_vI$ with
+$\sigma_v=(-1)^{b_v}\prod_{H:\,v\in\sigma_H}\lambda_H$, and
+$\prod_v\sigma_v=(-1)^{\sum_{v\in T}b_v}\prod_H\lambda_H^{|\sigma_H|}=-1$
+since $T$ is odd and every $|\sigma_H|$ is even.  This is (ii), (iii).
+
+(2) Let $(W_e)$ be a Pauli solution of $\mathcal G(g,F)$.  For each $e\in g$
+choose a variable $r(e)$ of the class $e$, outside $Q$ unless $e\in F$.
+Give $r(e)$ the word $W_e$, every other variable of $T$ the identity, and
+choose a private variable $z$ of $Q$.  The variables of $Q$ other than $z$
+now carry the identity or a word $W_e$ with $e\in F$, so they commute
+pairwise by (iv).  Give $z$ the product of their words, a Hermitian signed
+Pauli word, and every other variable outside $T$ the identity.  Then every
+equation has commuting factors and product $\pm I$; the product of the
+realized signs of $T$ is $\prod_v\sigma_v=-1$.  Since $T$ is the only
+dependency of $S$, Lemma~\ref{s-lem:signs} negates some variables to give a
+solution of $S$ by signed Pauli words on $q$ qubits.
+\end{proof}
+
+\subsubsection*{Commutation relations}
+
+Let $R_0(g,F)$ be the set of unordered pairs of disjoint edges of $g$ that
+do not both lie in $F$.  A \emph{deletion step} on a set $R$ of such pairs
+removes a pair $\{e,f\}$ if $f$ is the only edge at some vertex $v$ with
+$\{e,f\}\in R$.  A set of pairs is \emph{closed} if no deletion step
+applies.  For a solution $(P_e)$ we say that $R$ \emph{covers} it if every
+pair $\{e,f\}$ with $P_eP_f\neq P_fP_e$ lies in $R$.
+
+\begin{lemma}[Closure]\label{s-lem:close6}
+$R_0(g,F)$ covers every solution of $\mathcal G(g,F)$, and a deletion step
+preserves covering.  If $R$ covers a solution and is closed, then for each
+edge $e$ the set of edges $f$ with $\{e,f\}\in R$ either is empty or is the
+edge set of a triangle, or has at least four elements.
+\end{lemma}
+
+\begin{proof}
+Pairs of edges sharing a vertex and pairs in $F$ commute.  In a deletion
+step $e$ does not contain $v$ (no edge at $v$ is disjoint from an edge at
+$v$), and $P_f=\sigma_v\prod_{f'\ni v,\,f'\neq f}P_{f'}$ with every $P_{f'}$
+commuting with $P_e$.  For the last claim, the partners of $e$ are edges of
+the complete graph on the four vertices outside $e$, and closedness says that
+every vertex meets none or at least two of them; a set of at most three edges
+of $K_4$ with this property is empty or a triangle.
+\end{proof}
+
+\begin{lemma}[Exclusions]\label{s-lem:excl6}
+Let $R$ be obtained from $R_0(g,F)$ by deletion steps.  Then $\mathcal
+G(g,F)$ has no solution in each of the following cases.
+\begin{enumerate}
+\item The edges $e\in g$ that lie in some pair of $R$ form a planar graph.
+\item There is a five-cycle $C$ on five of the six vertices such that no two
+edges of $C\cap g$ form a pair of $R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) An edge in no pair of $R$ commutes with every $P_f$ by
+Lemma~\ref{s-lem:close6}.  These edges commute pairwise; on a nonzero joint
+eigenspace they are scalars, and absorbing them into the vertex signs leaves
+a solution of the odd graph system on a planar graph, which contradicts
+Lemma~\ref{s-lem:crossing}.  (2) Let $w$ be the sixth vertex and $C'$ the
+five-cycle on the vertices of $C$ formed by the edges not in $C$.  Draw $C'$
+as a circle, $w$ inside it with the five edges at $w$ as radii, and the edges
+of $C$ as the diagonals of the pentagon $C'$ in the outer disk.  Omit the
+edges not in $g$.  Only edges of $C$ cross, and every crossing is between two
+edges of $C$ that do not form a pair of $R$, hence commute.  By
+Lemma~\ref{s-lem:crossing} the product of the vertex signs is $+1$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}[Lower bounds]\label{s-lem:low6}
+Let $(P_e)$ solve $\mathcal G(g,F)$ on a space of dimension $d$.
+\begin{enumerate}
+\item If $g$ does not contain $K_{3,3}$, then $d\ge8$.
+\item Let $e\in g$, and suppose every $f\in g$ with $P_eP_f\neq P_fP_e$ is an
+edge of one fixed triangle disjoint from $e$.  If $d<8$, then $P_e=\pm I$.
+\item If $g$ is $K_6$ minus two disjoint edges $ab$, $cd$, and $P_{ad}$ and
+$P_{bc}$ commute (or, exchanging the names $c,d$, $P_{ac}$ and $P_{bd}$
+commute), then $d\ge8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $g$ is nonplanar, so by Lemma~\ref{s-lem:types} it is $K_5$ together with
+a sixth vertex $w$ that is isolated, a leaf, adjacent to two vertices $a,b$
+of the $K_5$, or subdividing an edge $ab$ of it.  If $w$ is isolated, delete
+it.  If $w$ is a leaf with edge $wa$, then $P_{wa}=\sigma_wI$; delete $wa$
+and replace $\sigma_a$ by $\sigma_a\sigma_w$.  If $w$ has the two edges
+$wa,wb$, then $P_{wb}=\sigma_wP_{wa}$; delete $w$ and give the edge $ab$ the
+operator $P_{wa}$, or $P_{ab}P_{wa}$ if $ab\in g$ (these commute, as both
+edges contain $a$), and replace $\sigma_b$ by $\sigma_b\sigma_w$.  The new
+edge commutes with the edges at $a$ and, being $\pm P_{wb}$ times $P_{ab}$,
+with the edges at $b$.  In each case we obtain, on the same space, a solution
+of the odd graph system on a graph with five vertices.  It is nonplanar, so it
+is $K_5$, and Lemma~\ref{f-lem:k33-k5} gives $d\ge8$.
+
+(2) Let $H=P_e$, let $x,y,z$ be the vertices of the triangle and $w$ the
+fourth vertex outside $e$; write $\alpha=P_{xy}$, $\beta=P_{yz}$,
+$\gamma=P_{xz}$, using the identity for an absent edge.  All other $P_f$
+commute with $H$.  By (ii) at $x$, the product $\alpha\gamma$ is $\pm$ the
+product of the operators of the other edges at $x$ (the edges $xu$, $xv$,
+$xw$), so it commutes with $H$; likewise $\alpha\beta$ and $\beta\gamma$.  Consider the system obtained from the graph system by
+replacing, at $x$, $y$ and $z$ respectively, the two triangle factors by
+$\alpha\gamma$, $\alpha\beta$, $\beta\gamma$, and adding a seventh equation
+$(\alpha\beta)(\beta\gamma)(\alpha\gamma)=I$ with sign $+$.  The three
+products commute pairwise because $\alpha,\beta,\gamma$ do, every variable
+occurs in exactly two equations, and the product of all signs is still $-1$.
+All its variables commute with $H$, so each eigenspace of $H$ carries a
+solution of a system with an odd dependency, of dimension at least $4$ by
+Lemma~\ref{s-lem:basic}(b).  If $H\neq\pm I$ both eigenspaces are nonzero and
+$d\ge8$.
+
+(3) Let $u,v$ be the remaining two vertices and $E=P_{uv}$.  If $E=\pm I$,
+deleting $uv$ leaves a solution of the odd graph system on $K_6$ minus the
+perfect matching $\{ab,cd,uv\}$, the octahedron, which is planar; this
+contradicts Lemma~\ref{s-lem:crossing}.  So both eigenspaces of $E$ are
+nonzero.  The edges among $a,b,c,d$ are $ac,ad,bc,bd$.  Put
+$Y_a=P_{ac}P_{ad}$, $Y_b=P_{bc}P_{bd}$, $Y_c=P_{ac}P_{bc}$,
+$Y_d=P_{ad}P_{bd}$, Hermitian involutions.  By (ii) at $t$, $Y_t$ is $\pm$
+the product $P_{ut}P_{vt}$, so $Y_t$ commutes with $E$ $(t=a,b,c,d)$, as do all
+edges at $u$ or $v$.  Using that edges at a common vertex commute,
+$Y_aY_c=P_{ad}P_{bc}$, $Y_cY_a=P_{bc}P_{ad}$, $Y_bY_d=P_{bc}P_{ad}$ and
+$Y_dY_b=P_{ad}P_{bc}$; since $P_{ad}$ and $P_{bc}$ commute, $Y_a,Y_c$
+commute, $Y_b,Y_d$ commute and $D:=Y_aY_c=Y_bY_d$.  On an eigenspace of $E$
+consider the system with variables the eight edges at $u$ or $v$ other than
+$uv$, the $Y_t$, and $D$, and equations: those at $u$ and $v$ (with $E$ read
+as its eigenvalue), $P_{ut}P_{vt}Y_t=\sigma_tI$ for $t=a,b,c,d$, and
+$Y_aY_cD=I$, $Y_bY_dD=I$.  Factors in each equation commute, every variable
+occurs exactly twice, and the product of the signs is $\prod_v\sigma_v=-1$.
+By Lemma~\ref{s-lem:basic}(b) each eigenspace of $E$ has dimension at least
+$4$, so $d\ge8$.
+\end{proof}
+
+\subsubsection*{Pauli solutions from exchange matrices}
+
+An \emph{exchange matrix} for $\mathcal G(g,F)$ is a symmetric binary
+$g\times g$ matrix $K$ with zero diagonal such that $K_{ef}=0$ when $e,f$
+share a vertex or both lie in $F$, $\sum_{f\ni v}K_{ef}=0$ for every edge $e$
+and vertex $v$, and $\sum K_{ef}=1$, the sum taken over the pairs of edges
+that cross when the vertices are placed in convex position in a fixed
+cyclic order.  Lemma~\ref{s-lem:exchange} gives Hermitian Pauli words $W_e$
+on $\rk K/2$ qubits with exchange matrix $K$ and labels vanishing on the
+radical.  Each vertex star lies in the radical, so the words at a vertex
+commute and multiply to $\pm I$; the words of $F$ commute; and by
+Lemma~\ref{s-lem:crossing}, applied to the convex drawing, the product of the
+vertex signs is $(-1)^{\sum K_{ef}}=-1$.  Thus an exchange matrix of rank
+$2r$ gives $d_P(g,F)\le 2^r$.  A pair $(g,F)$ has a \emph{usable square} if
+some copy $s$ of $K_{3,3}$ in $g$ has $F\cap s$ pairwise intersecting.  Then
+the two-qubit magic-square solution on $s$ (Lemma~\ref{f-lem:k33-k5}), with
+the identity on the edges of $g\setminus s$, solves $\mathcal G(g,F)$,
+because in it exactly the disjoint edges of $s$ anticommute; so
+$d_P(g,F)=4$.  Its exchange matrix ($K_{ef}=1$ exactly for disjoint
+$e,f\in s$) has rank $4$.
+
+\begin{certificate}[Six plus one with a private variable]\label{s-cert:m6p}
+Program \texttt{types6.py}: the $2^{15}$ labelled graphs on six vertices form
+$156$ isomorphism classes.  Planarity is decided twice: $32{,}071$ edge sets
+are contained in one of the $195$ labelled spherical triangulations
+(generated from tetrahedra by face insertions and edge flips, each move
+keeping an embedding), and the other $697$ contain $K_{3,3}$, $K_5$, or $K_5$
+with one edge subdivided.  Exactly $14$ classes are nonplanar, as in
+Lemma~\ref{s-lem:types}.
+
+Program \texttt{classify6.py}: for one labelled representative $g$ of each of
+the $14$ classes and \emph{every} $F\subseteq g$ ($88{,}576$ pairs, without
+symmetry reduction) exactly one of the following holds, where $R$ denotes
+the closed set obtained from $R_0(g,F)$ by deletion steps.
+\begin{enumerate}
+\item[(S)] $(g,F)$ has a usable square; the two-qubit words were formed and
+conditions (i)--(iv) checked ($16{,}446$ pairs).
+\item[(P)] There is no usable square, there is an exchange matrix of rank
+$6$, its three-qubit words were formed and (i)--(iv) checked, and one of the
+following holds: $g$ contains no $K_{3,3}$ ($684$ pairs); or the iteration
+``remove all edges whose $R$-partners are empty or a triangle, restrict $R$
+to the remaining graph and apply deletion steps'' reaches a planar graph
+($2{,}785$ pairs); or $g$ and $F$ satisfy the hypothesis of
+Lemma~\ref{s-lem:low6}(3) ($7$ pairs).  In total $3{,}476$ pairs.
+\item[(E)] There is no exchange matrix, and Lemma~\ref{s-lem:excl6}(1)
+($67{,}809$ pairs) or (2) ($845$ pairs) applies.  In total $68{,}654$ pairs.
+\end{enumerate}
+Up to automorphisms of $g$ the ten graphs containing $K_{3,3}$ give $647$
+orbits of type (S), $194$ of type (P) and $3{,}845$ of type (E), so $4{,}039$
+orbits without a usable square; the four graphs without $K_{3,3}$ give $129$
+orbits of type (P) and $889$ of type (E).  For every orbit of type (P) the
+least rank over all exchange matrices is $6$, and the Pauli matrices of the
+constructions were multiplied out.  As consistency checks, the tests of (E)
+never apply when an exchange matrix exists, and the lower-bound tests of (P)
+never apply to a pair of type (S); program \texttt{lemma\_checks.py} checks,
+for all $909$ exchange matrices of rank $4$ of the (S) orbits, that the
+anticommuting pairs lie in $R$, that every edge removed by the iteration
+above has scalar word, and that the nonscalar words form a $K_{3,3}$ on which
+exactly the disjoint pairs anticommute.
+\end{certificate}
+
+\begin{theorem}\label{s-thm:imported6}
+If $S$ has a finite-dimensional operator solution, a shortest odd dependency
+$T$ of length six and exactly one further equation $Q$, and $Q$ contains a
+private variable, then $\du(S)=\dP(S)\in\{4,8\}$.
+\end{theorem}
+
+\begin{proof}
+Let $g,F$ be the merged graph and the full classes.  By
+Lemma~\ref{s-lem:red6}, $\mathcal G(g,F)$ has a solution, $\du(S)\ge d(g,F)$
+and $\dP(S)\le d_P(g,F)$; it suffices to show $d(g,F)=d_P(g,F)\in\{4,8\}$.
+The graph $g$ is nonplanar, and after relabelling $(g,F)$ is one of the pairs
+of Certificate~\ref{s-cert:m6p}.  It is not of type (E), since
+Lemma~\ref{s-lem:excl6} would exclude the solution.  If it is of type (S),
+then $d_P(g,F)=4\le d(g,F)$ by Lemma~\ref{s-lem:basic}(b).  If it is of type
+(P), then $d_P(g,F)\le8$, and we show $d(g,F)\ge8$.  If $g$ contains no
+$K_{3,3}$ this is Lemma~\ref{s-lem:low6}(1), and in the third case of (P) it
+is Lemma~\ref{s-lem:low6}(3).  In the remaining case suppose a solution of
+dimension $d<8$ exists and let $R$ be as in the certificate; it covers the
+solution by Lemma~\ref{s-lem:close6}.  Every edge whose $R$-partners are
+empty or a triangle has $P_e=\pm I$ by Lemma~\ref{s-lem:low6}(2); deleting
+these edges and absorbing their signs into the vertex signs gives a solution
+of the same dimension for the smaller graph, the restriction of $R$ still
+covers it, and deletion steps preserve this.  After the iterations recorded
+in the certificate the graph is planar, contradicting
+Lemma~\ref{s-lem:crossing}.  Hence $d(g,F)=d_P(g,F)=8$.
+\end{proof}
+
+\begin{remark}\label{s-rem:m6p}
+The heavy classes of $T$ need not commute with the variables of $Q$, and the
+variables of a class only partly contained in $Q$ need not commute with the
+other variables of $Q$; the proof never uses such relations.  In the lower
+bound these constraints are simply dropped, and in the construction the
+operator of a class sits on a variable outside $Q$ while heavy variables
+carry the identity, so the constraints hold trivially.  The private variable
+is used only to absorb the product of $Q$ and to ensure that $T$ is the only
+dependency.  Program \texttt{branch\_s.py} compares, for randomly generated
+and structured seven-equation systems in this branch (repeated factors,
+partial classes, heavy variables, one or two private variables), the exact
+minimum Pauli dimension of $S$, computed directly from alternating forms on
+the variables modulo the row space, with $d_P(g,F)$, and multiplies out the
+Pauli matrices of the solution of $S$ built in Lemma~\ref{s-lem:red6}(2); in
+all $2{,}352$ systems compared ($1{,}820$ without solution, $158$ of
+dimension $4$, $374$ of dimension $8$) the two values agree.
+\end{remark}

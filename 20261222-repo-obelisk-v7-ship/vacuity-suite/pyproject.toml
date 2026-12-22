@@ -1,0 +1,19 @@
+[project]
+name = "lean-vacuity-guard"
+version = "0.1.0"
+description = "Auditor for vacuous patterns in LLM-produced Lean formalizations"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "lean-vacuity-guard contributors"}]
+dependencies = []
+
+[project.scripts]
+lean-vacuity-guard = "lean_vacuity_guard.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["lean_vacuity_guard*"]

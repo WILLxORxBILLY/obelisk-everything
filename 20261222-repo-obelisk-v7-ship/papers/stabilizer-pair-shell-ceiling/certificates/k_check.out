@@ -1,0 +1,146 @@
+== Part A: signed word counts ==
+recursive tally = arc-crossing formula on all 64 labelled 4-vertex graphs, lengths 2,4,6: 279552 words
+subset-DP weighted count = brute-force sum of tallies: 576 cases (64 graphs x 3 lengths x 3 weights)
+-- exact identity sum_s H(a,s)^L = 2^m C_L(a) I in the real Pauli realisation --
+path P3      realisation verified (real symmetric, square 1, graph exact); identity exact for a=1 and a random, L=2,4,8
+triangle K3  realisation verified (real symmetric, square 1, graph exact); identity exact for a=1 and a random, L=2,4,8
+4-cycle C4   realisation verified (real symmetric, square 1, graph exact); identity exact for a=1 and a random, L=2,4,8
+star K13     realisation verified (real symmetric, square 1, graph exact); identity exact for a=1 and a random, L=2,4,8
+5-cycle C5   realisation verified (real symmetric, square 1, graph exact); identity exact for a=1 and a random, L=2,4,8
+2K2+K1       realisation verified (real symmetric, square 1, graph exact); identity exact for a=1 and a random, L=2,4,8
+-- closed threshold: C_L <= R(a)^L <= 2^m C_L and C_L^(1/L) -> R(a) --
+path P3      R(1)=2.236068  C_L^(1/L), L=2..32: 1.732051 1.898829 2.050893 2.141266 2.188154
+triangle K3  R(1)=1.732051  C_L^(1/L), L=2..32: 1.732051 1.732051 1.732051 1.732051 1.732051
+4-cycle C4   R(1)=2.828427  C_L^(1/L), L=2..32: 2.000000 2.213364 2.413690 2.594941 2.708514
+star K13     R(1)=3.162278  C_L^(1/L), L=2..32: 2.000000 2.300327 2.660740 2.899823 3.028207
+5-cycle C5   R(1)=3.077684  C_L^(1/L), L=2..32: 2.236068 2.590020 2.822252 2.947200 3.011735
+2K2+K1       R(1)=3.828427  C_L^(1/L), L=2..32: 2.236068 2.747696 3.220416 3.510685 3.666114
+-- Test(B,n,k) for complete graphs K_m (C_L = (sum a_i^2)^(L/2)) --
+K_1: L=2, largest k with Test passing = 1 = floor(sqrt(m)); G(K_m)=1/sqrt(m)=1.0000
+K_2: L=2, largest k with Test passing = 1 = floor(sqrt(m)); G(K_m)=1/sqrt(m)=0.7071
+K_3: L=4, largest k with Test passing = 1 = floor(sqrt(m)); G(K_m)=1/sqrt(m)=0.5774
+K_4: L=4, largest k with Test passing = 2 = floor(sqrt(m)); G(K_m)=1/sqrt(m)=0.5000
+== Part E: five-cycle versus two edges and an isolated vertex ==
+C5      F2-rank 4, clique number 2, uniform fourth count C_4 = 45
+2K2+K1  F2-rank 4, clique number 2, uniform fourth count C_4 = 57
+C5: the five non-edge products U_i U_{i+2} are symmetric involutions and pairwise anticommute: True
+C5: ||sum_i s_i U_i|| = sqrt(5+2 sqrt 5) = 3.077683537 for all 32 signings (max dev 4.0e-15); G(C5) = 0.615536707
+2K2+K1: max_s ||H(p,s)|| = |(p1,p2)| + |(p3,p4)| + p5 on 200 random p (max dev 1.7e-15); G = 1/sqrt 2 = 0.707106781
+== Part D: separation ==
+-- largest k with 6k 27^p <= 32^p (sufficient condition of the threshold theorem), p = 3..60 --
+p= 3 (odd prime)  kmax=0
+p= 4  kmax=0
+p= 5 (odd prime)  kmax=0
+p= 6  kmax=0
+p= 7 (odd prime)  kmax=0
+p= 8  kmax=0
+p= 9  kmax=0
+p=10  kmax=0
+p=11 (odd prime)  kmax=1
+p=12  kmax=1
+p=13 (odd prime)  kmax=1
+p=14  kmax=1
+p=15  kmax=2
+p=16  kmax=2
+p=17 (odd prime)  kmax=2
+p=18  kmax=3
+p=19 (odd prime)  kmax=4
+p=20  kmax=4
+p=21  kmax=5
+p=22  kmax=7
+p=23 (odd prime)  kmax=8
+p=24  kmax=9
+p=25  kmax=11
+p=26  kmax=13
+p=27  kmax=16
+p=28  kmax=19
+p=29 (odd prime)  kmax=22
+p=30  kmax=27
+p=31 (odd prime)  kmax=32
+p=32  kmax=38
+p=33  kmax=45
+p=34  kmax=53
+p=35  kmax=63
+p=36  kmax=75
+p=37 (odd prime)  kmax=89
+p=38  kmax=106
+p=39  kmax=125
+p=40  kmax=149
+p=41 (odd prime)  kmax=176
+p=42  kmax=209
+p=43 (odd prime)  kmax=248
+p=44  kmax=294
+p=45  kmax=348
+p=46  kmax=413
+p=47 (odd prime)  kmax=489
+p=48  kmax=580
+p=49  kmax=687
+p=50  kmax=815
+p=51  kmax=965
+p=52  kmax=1144
+p=53 (odd prime)  kmax=1356
+p=54  kmax=1608
+p=55  kmax=1905
+p=56  kmax=2258
+p=57  kmax=2677
+p=58  kmax=3172
+p=59 (odd prime)  kmax=3760
+p=60  kmax=4456
+first odd prime admitting k>=1: 11 ; first odd prime admitting k>=2: 17
+-- odd primes: b = sum_{j<p} C(3p,j), m = 8^p, b 4^p <= 27^p, 6b/m <= 6(27/32)^p, sharper k = floor(m/(6b)) --
+p= 3  b=46  6b/m=0.5390625  6(27/32)^p=3.604065  k_condition=0  k_from_6b/m=1
+p= 5  b=1941  6b/m=0.3554077  6(27/32)^p=2.565785  k_condition=0  k_from_6b/m=2
+p= 7  b=82160  6b/m=0.2350616  6(27/32)^p=1.826618  k_condition=0  k_from_6b/m=4
+p=11  b=150676186  6b/m=0.1052461  6(27/32)^p=0.9257696  k_condition=1  k_from_6b/m=9
+p=13  b=6515349244  6b/m=0.07110811  6(27/32)^p=0.6590684  k_condition=1  k_from_6b/m=14
+p=17  b=12355133446527  6b/m=0.03292069  6(27/32)^p=0.3340301  k_condition=2  k_from_6b/m=30
+p=19  b=541021064605298  6b/m=0.02252453  6(27/32)^p=0.2378007  k_condition=4  k_from_6b/m=44
+p=23  b=1046244086051121248  6b/m=0.01063444  6(27/32)^p=0.1205226  k_condition=8  k_from_6b/m=94
+p=29  b=90418946843073019900648  6b/m=0.003505912  6(27/32)^p=0.04348616  k_condition=22  k_from_6b/m=285
+p=31  b=4010969173346690140218112  6b/m=0.002430026  6(27/32)^p=0.03095841  k_condition=32  k_from_6b/m=411
+p=37  b=352839615214203387581155298575  6b/m=0.0008154533  6(27/32)^p=0.01117021  k_condition=89  k_from_6b/m=1226
+p=41  b=701618892814212683530131540969531  6b/m=0.0003958795  6(27/32)^p=0.005661304  k_condition=176  k_from_6b/m=2526
+p=43  b=31328483361038146701809965429620746  6b/m=0.0002761984  6(27/32)^p=0.004030362  k_condition=248  k_from_6b/m=3620
+p=47  b=62606601194043666062742752408299458816  6b/m=0.0001347541  6(27/32)^p=0.002042675  k_condition=489  k_from_6b/m=7420
+p=53  b=5620855849377403581977542315803595210456284  6b/m=4.615135e-05  6(27/32)^p=0.0007370245  k_condition=1356  k_from_6b/m=21667
+p=59  b=507152029334164899877584527453895210731687534096  6b/m=1.588474e-05  6(27/32)^p=0.0002659283  k_condition=3760  k_from_6b/m=62953
+p=11 exact: b=150676186, 8^11=8589934592, 54b=8136514044 <= 8^11: True, 60b=9040571160 > 8^11: True
+-- host graph Q_{3p} with distance-2p edges, p = 3 --
+within a parity class all distances are even; for odd primes p < 200 the only even multiple of p in [1,3p] is 2p
+Hamming ball of radius p-1 about 0 is independent: alpha >= b = 46; proved bound alpha <= 2b = 92
+rank over F_3 of the 512 x 512 matrix [1 - dist(x,y)^(p-1)] = 37 <= b = 46; hence every independent set in one parity class has at most this many elements
+parity 0: greedy independent set of size 25; matrix restricted to it is the identity: True
+parity 1: greedy independent set of size 28; matrix restricted to it is the identity: True
+-- vector floor: u_x = (1/2, (-1)^{x_i}/(2 sqrt p)) --
+p=3: <u_x,u_y> = 1 - dist(x,y)/(2p) exactly for all 512^2 pairs: True
+p=3: the four chunk words 000,011,101,110 are pairwise at distance 2p: True
+p=5: the four chunk words 000,011,101,110 are pairwise at distance 2p: True
+p=7: the four chunk words 000,011,101,110 are pairwise at distance 2p: True
+p=11: the four chunk words 000,011,101,110 are pairwise at distance 2p: True
+-- block estimate ||(sum U_a)(sum V_c)||^2 <= N^3 for U_a V_c = (-1)^{a.c} V_c U_a --
+N=2: relations exact True; max over all 16 sign pairs of ||.||^2/N^3 = 1.000000000000; all-plus value 1.000000000000
+N=4: relations exact True; max over all 256 sign pairs of ||.||^2/N^3 = 1.000000000000; all-plus value 1.000000000000
+N=8: relations exact True; max over all 65536 sign pairs of ||.||^2/N^3 = 1.000000000000; all-plus value 1.000000000000
+-- small lift: host C5, N=2 labels, edge (x,a)~(y,c) iff x~y and a=c=1 --
+10-qubit realisation of the lifted graph verified exactly (symmetric, square 1, graph exact): True
+5 random signings: non-adjacent blocks commute exactly; max ||X_x X_y|| on host edges = 0.707107 <= 1/sqrt(2); max of ||S||^L / (M^L delta + 2^M alpha^L), M=5, alpha=2, L=1,2,4,8: 0.278937 <= 1
+== Part C: Walsh comparison on mixed requests and on the full shell ==
+N= 2: K symmetric, diag 1, K^2=N^2 I, origin row ones, other row sums 0, K0 1=-1, K0^2=N^2 I-J0: True; min eig of (N-1)(N I-K0)-J0 = 0.00e+00; Gram (J+K+NI)/(N+2): unit diag True, zeros on anticommuting pairs True, min eig 1.34e-01, constant off-origin row sum N-1 True, squared mean over nonzero labels = 1/3
+N= 4: K symmetric, diag 1, K^2=N^2 I, origin row ones, other row sums 0, K0 1=-1, K0^2=N^2 I-J0: True; min eig of (N-1)(N I-K0)-J0 = -5.56e-15; Gram (J+K+NI)/(N+2): unit diag True, zeros on anticommuting pairs True, min eig 1.43e-16, constant off-origin row sum N-1 True, squared mean over nonzero labels = 1/5
+N= 8: K symmetric, diag 1, K^2=N^2 I, origin row ones, other row sums 0, K0 1=-1, K0^2=N^2 I-J0: True; min eig of (N-1)(N I-K0)-J0 = -6.03e-14; Gram (J+K+NI)/(N+2): unit diag True, zeros on anticommuting pairs True, min eig -2.55e-15, constant off-origin row sum N-1 True, squared mean over nonzero labels = 1/9
+N=16: K symmetric, diag 1, K^2=N^2 I, origin row ones, other row sums 0, K0 1=-1, K0^2=N^2 I-J0: True; min eig of (N-1)(N I-K0)-J0 = -4.48e-13; Gram (J+K+NI)/(N+2): unit diag True, zeros on anticommuting pairs True, min eig -6.00e-15, constant off-origin row sum N-1 True, squared mean over nonzero labels = 1/17
+-- full weight-d shell over two Walsh blocks plus n0 neutral coordinates --
+N=2 n0=0 d=2: 6 requests; comparison factors through the label map: True; all 4 labels attained: True
+N=2 n0=1 d=2: 10 requests; comparison factors through the label map: True; all 4 labels attained: True
+N=2 n0=1 d=3: 10 requests; comparison factors through the label map: True; all 4 labels attained: True
+N=2 n0=2 d=2: 15 requests; comparison factors through the label map: True; all 4 labels attained: True
+N=2 n0=2 d=3: 20 requests; comparison factors through the label map: True; all 4 labels attained: True
+N=2 n0=2 d=4: 15 requests; comparison factors through the label map: True; all 4 labels attained: True
+N=4 n0=0 d=2: 28 requests; comparison factors through the label map: True; all 16 labels attained: True
+N=4 n0=1 d=2: 36 requests; comparison factors through the label map: True; all 16 labels attained: True
+N=4 n0=1 d=3: 84 requests; comparison factors through the label map: True; all 16 labels attained: True
+N=4 n0=2 d=2: 45 requests; comparison factors through the label map: True; all 16 labels attained: True
+N=4 n0=2 d=3: 120 requests; comparison factors through the label map: True; all 16 labels attained: True
+N=4 n0=2 d=4: 210 requests; comparison factors through the label map: True; all 16 labels attained: True
+
+TOTAL FAILURES: 0

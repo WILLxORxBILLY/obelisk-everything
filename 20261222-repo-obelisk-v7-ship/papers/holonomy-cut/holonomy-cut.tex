@@ -1,0 +1,907 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+
+% Bind CM/AMS math font shapes strictly to optical sizes with cached Type1 (.pfb) outlines
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-7>cmr6 <7-9>cmr8 <9-11.5>cmr10 <11.5->cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-11.5>cmbx10 <11.5->cmbx12}{}
+\DeclareFontFamily{OT1}{cmss}{}
+\DeclareFontShape{OT1}{cmss}{m}{n}{<-9>cmss8 <9->cmss10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-5.5>cmmi5 <5.5-6.5>cmmi6 <6.5-7.5>cmmi7 <7.5-9>cmmi8 <9-11.5>cmmi10 <11.5->cmmi12}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7>cmsy6 <7-9>cmsy8 <9->cmsy10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-8.5>cmex7 <8.5->cmex10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<->msam10}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\emergencystretch}{3.5em}
+
+% Self-contained booktabs-grade horizontal rule primitives (zero extra .sty dependencies)
+\newcommand{\toprule}{\noalign{\hrule height 0.85pt\vskip 3pt}}
+\newcommand{\midrule}{\noalign{\vskip 2.5pt\hrule height 0.45pt\vskip 3pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2.5pt\hrule height 0.85pt}}
+\newcommand{\addrowgap}{\noalign{\vskip 2.5pt}}
+\newcommand{\compactrowgap}{\noalign{\vskip 1.2pt}}
+\makeatletter
+\newcommand{\tabragged}{%
+  \expandafter\def\expandafter\@arrayparboxrestore\expandafter{\@arrayparboxrestore\raggedright\let\\\@tabularcr}%
+}
+\makeatother
+
+% Theorem and proof environments using pure LaTeX2e kernel primitives
+\makeatletter
+\def\@begintheorem#1#2{\trivlist
+  \item[\hskip\labelsep{\bfseries #1\ #2.}]\itshape}
+\def\@opargbegintheorem#1#2#3{\trivlist
+  \item[\hskip\labelsep{\bfseries #1\ #2}]{\raggedright\textup{(#3)}\textup{\textbf{.}}\par}\itshape\ignorespaces}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definitionraw}[theorem]{Definition}
+\newtheorem{remarkraw}[theorem]{Remark}
+
+\newenvironment{definition}[1][]{%
+  \def\@tempa{#1}%
+  \ifx\@tempa\@empty\begin{definitionraw}\else\begin{definitionraw}[#1]\fi\upshape\ignorespaces
+}{%
+  \end{definitionraw}%
+}
+\newenvironment{remark}[1][]{%
+  \def\@tempa{#1}%
+  \ifx\@tempa\@empty\begin{remarkraw}\else\begin{remarkraw}[#1]\fi\upshape\ignorespaces
+}{%
+  \end{remarkraw}%
+}
+\makeatother
+
+\newif\ifqedplaced
+\newcommand{\qedbox}{\leavevmode\unskip\penalty9999 \hbox{}\nobreak\hfill\quad\hbox{$\square$}}
+\newcommand{\qedhere}{\global\qedplacedtrue\qedbox}
+\newenvironment{proof}[1][Proof]{%
+  \par\noindent\textit{#1.}\ \global\qedplacedfalse\ignorespaces
+}{%
+  \ifqedplaced\else\qedbox\fi\par\medskip
+}
+
+\newenvironment{citemize}{%
+  \begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}%
+}{%
+  \end{itemize}%
+}
+\newenvironment{cenumerate}{%
+  \begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}%
+}{%
+  \end{enumerate}%
+}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cand}{c_{\wedge}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Arf}{\mathrm{Arf}}
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\let\origunderscore\_
+\renewcommand{\_}{\ifmmode\origunderscore\else\origunderscore\allowbreak\fi}
+\newcommand{\mtxt}[1]{\mbox{\upshape #1}}
+\newcommand{\mtt}[1]{\mbox{\upshape\mdseries\texttt{#1}}}
+\newcommand{\leanid}[1]{%
+  \ifmmode
+    \mbox{\upshape\mdseries\texttt{#1}}%
+  \else
+    {\mdseries\upshape\texttt{#1}}%
+  \fi
+}
+
+\title{\vspace{-1.6em}\textbf{Multiplicative Complexity, Nilpotent vs.\ Non-Solvable Holonomy, and Relaxation-Blind Surface CSPs:\\[3pt]
+\large Lean-Checked Lower Bounds and Complexity Comparisons}}
+
+\author{Anonymous preprint}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We study multiplicative complexity over the basis $\{\oplus, \wedge, 1\}$, branching programs over the nilpotent group $Q_8$ and the alternating group $A_5$, and non-abelian holonomy constraint satisfaction on triangulated surfaces. Kernel-checked statements were verified in Lean~4.36.0~\cite{Lean4,Mathlib}. They depend on Mathlib and on a prior formalization of the quaternion group, its boundary characters, and the standard alternating form. They use at most \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; they are not free of \texttt{Classical.choice} throughout. Section~\ref{sec:formal} separates those kernel theorems from written arguments and from the computations in \texttt{checks.py}.
+
+First, for straight-line $\{\oplus, \wedge, 1\}$ directed acyclic graphs (DAGs) with unrestricted wire fan-out and free $\oplus$-gates, we formalize forward affine-subspace partitioning to establish Schnorr odd-subcube lower bounds ($\cand(D) \ge d - 1$), Mirwald--Schnorr symplectic pullback bounds ($\cand(D) \ge r$), and cross-cut seam communication bounds ($w \ge r$). Passing to basepoint-shifted second differences $\Delta^2_{x_0} F$, we prove that whenever $\Delta^2_{x_0} F$ pulls back to the rank-$2r$ symplectic form $\omega_r$ at every basepoint $x_0 \in \F_2^{2r}$, every deterministic parity decision tree~\cite{KushilevitzMansour1991} or nondeterministic shifted affine-coset cover requires at least $2^r$ affine cosets, whereas shared-wire DAGs compute the unrestricted $12K$-wire quaternion sign with $8K$ sequential $\wedge$-gates. Restricting to closed loops, whose abelianization vanishes, gives the kernel-checked bound $3K$ for the unrestricted sign, tight only for $K=1$. For $K\ge 2$ the unrestricted sign is strictly harder: Theorem~\ref{thm:symplectic-pullback} and a direct rank computation give at least $8$ $\wedge$-gates at $K=2$ and at least $12$ at $K=3$. The closed-loop sign still forces at least $2^{3K}$ affine cosets.
+
+Second, we prove sharp nilpotency degree ceilings on single-wire $Q_8$ branching programs of arbitrary length $L$: the Klein coordinates have $\F_2$-degree $\le 1$ and the central sign bit has degree $\le 2$, ruling out $\AND_3$ under $\{1, g_{\mathrm{out}}\}$ recognition and $\AND_5$ under arbitrary subset readout $R : Q_8 \to \{0,1\}$ (with $\AND_4$ achieved in $6$ steps). By contrast, Barrington's $5$-cycle commutator compiler over the perfect alternating group $A_5$ ($|A_5|=60$, $[A_5,A_5]=A_5$, $\Hom(A_5,H)=\{1\}$) compiles arbitrary $\{\oplus, \wedge, \neg\}$ formulas and $\AND_d$ for all $d \in \N$ into $\{e, \alpha\}$ programs and raises the $6$-wire pair predicate (product sign over $Q_8$, commutator test over $A_5$) from $\cand = 2$ to $\cand \ge 5$. The compiler theorem omits \texttt{Classical.choice}.
+
+Third, across an infinite family of triangulated $2$-spheres $\mathcal{S}_N$ ($2N+4$ faces), we prove via discrete Van Kampen closure that $-1 = [i,j] \in Q_8$ and all $59$ non-identity defects $g \in A_5 \setminus \{e\}$ are globally unsatisfiable, maximally $(2N+3)$-locally satisfiable under any single-face puncture (via closed-form non-central gauge conjugation $x_3^{-1} a(e) x_3$), and globally reversed on the $14$-face genus-$1$ Heawood torus $\mathcal{T}$, while simultaneously blinding uniform rational LP relaxations ($1/24$ in imaginary $Q_8$; $1/3600$ in $A_5$), $5$-term and $7$-term $\Z$ marginal swaps, and $\Z/m\Z$ modular reductions for every $m \in \N$. Finally, $Q_8$ holonomy on closed surfaces reduces to $\F_2$-linear algebra plus one quadratic check, and two constant-bearing equations $w c_{13} w^{-1} = c_{13}$ and $(\alpha w)^5 = e$ carve $\{e, c_{30}\}$ out of unrestricted $A_5$ and compile arbitrary $3$-CNF formulas equisatisfiably into unrestricted $A_5$ group equations.
+\end{abstract}
+
+{\small
+\noindent\textbf{Keywords:} multiplicative complexity, symplectic subspace bounds, parity decision trees, group branching programs, Barrington's theorem, Van Kampen holonomy, linear programming and modular relaxations, non-solvable group equations, interactive theorem proving (Lean~4).\\[2pt]
+\noindent\textbf{MSC 2020.} 68Q17, 68Q06, 03B70, 20D06, 57M07.
+}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\label{sec:intro}
+
+Over the ring $\F_2$, the Boolean basis $\{\oplus, \wedge, 1\}$ cleanly separates affine linear algebra from non-linear multiplication: parity ($\oplus$) and negation ($x \oplus 1$) have algebraic degree $1$, whereas conjunction ($\wedge$) is the unique generator of higher algebraic degree and non-affine curvature. The \emph{multiplicative complexity} $\cand(f)$ of a Boolean function $f : \F_2^n \to \F_2$---the minimum number of two-input $\wedge$-gates in a straight-line $\{\oplus, \wedge, 1\}$ directed acyclic graph (DAG) computing $f$, allowing unbounded wire fan-out and arbitrarily many free $\oplus$-gates---governs complexity costs in cryptographic design, secure multi-party computation (MPC), fully homomorphic encryption, and proof complexity \cite{Schnorr1988,MirwaldSchnorr1992,BoyarPeraltaPochuev2000}.
+
+Because intermediate wires in a DAG can be copied and recombined across arbitrarily many downstream gates, proving lower bounds on $\cand(f)$ is fundamentally more delicate than bounding tree-like formulas. Standard algebraic degree provides only the elementary bound $\cand(f) \ge \lceil \log_2 \deg_{\F_2}(f) \rceil$ (and $\cand(\AND_d) = d - 1$ by Schnorr's affine-restriction argument \cite{Schnorr1988}), which collapses completely on quadratic functions ($\deg_{\F_2}(f) = 2$), where $\cand(f)$ can grow linearly as $n/2$ \cite{MirwaldSchnorr1992}. Even more strikingly, when one moves from single-wire sequential group multiplication to $2$-dimensional cellular complexes, the same algebraic transition from abelian ($\F_2^k$) to nilpotent class-$2$ ($Q_8$, the quaternion group of order $8$) and finally to non-solvable perfect ($A_5$, the alternating group of order $60$) controls:
+\begin{cenumerate}
+  \item[(i)] whether unbounded-length single-wire group programs hit a fixed constant degree ceiling or achieve full Boolean universality \cite{Barrington1989,BarringtonTherien1988};
+  \item[(ii)] whether $2$-manifold holonomy defects are invisible to linear programming (LP), integer ($\Z$), and all-modulus ($\Z/m\Z$ for every $m \in \N$) local marginal relaxations \cite{Tseitin1968,CFI1992,AtseriasBulatovDawar2009,BerkholzGrohe2015}; and
+  \item[(iii)] whether closed-surface holonomy is polynomial-time for every finite group, while general non-abelian equation systems are $\mathsf{NP}$-complete, and whether unrestricted $A_5$ equations encode $3$-CNF satisfiability \cite{GoldmannRussell2002}.
+\end{cenumerate}
+
+\subsection{Contributions and Architectural Overview}
+
+Kernel-checked statements were verified in the Lean~4.36.0 kernel. They do not cover every argument below. Section~\ref{sec:formal} separates kernel theorems from written arguments and from the finite computations in \texttt{checks.py}. Table~\ref{tab:summary} summarizes the quantitative separations in Sections~\ref{sec:dag}--\ref{sec:dichotomy}.
+
+\begin{table}[ht]
+\centering
+\small
+\tabragged
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.33\textwidth}p{0.35\textwidth}@{}}
+\toprule
+\textbf{Computational / CSP Regime} & \textbf{Abelian / Nilpotent ($Q_8$) Behavior} & \textbf{DAG / Non-Solvable ($A_5$) Behavior} \\
+\midrule
+Shifted affine-coset covers / parity decision trees vs.\ DAGs ($\F_2^{2r}$, $K$ closed $Q_8$ $4$-loops) &
+Every affine-coset cover has size $M \ge 2^r = 2^{3K}$ ($\dim W \le r$ on every affine coset $x_0 + W$) &
+Unrestricted $12K$-wire sign: $\cand \le 8K$ (sequential); kernel bound $3K$, tight only at $K=1$ \\
+\addrowgap
+Factored left/right circuit seam cut of wire width $w$ &
+Abelian $(\Z/2\Z)^3$ product factors with communication $\Q$-rank $1$ ($w = 1$) &
+Rank-$r$ commutator inner product forces $w \ge r$ ($S_r S_r^\top = 2^r I_{2^r}$ over $\Q$) \\
+\addrowgap
+Single-wire group word programs of arbitrary length $L$ &
+$Q_8$ degree ceiling $(2,1,1)$: $\AND_3$ impossible for $\{1,g_{\mathrm{out}}\}$; $\AND_5$ impossible for any $R : Q_8 \to \{0,1\}$ ($\AND_4$ at $L=6$) &
+$A_5$ Barrington compiler realizes every $\{\oplus,\wedge,\neg\}$ formula and $\AND_d$ ($\forall d \in \N$) in $\{e, \alpha\}$ \\
+\addrowgap
+$6$-wire pair predicate (product sign over $Q_8$, commutator test over $A_5$) &
+$Q_8$ pair sign $\sigma(a,b) = a_1 b_1 \oplus a_1 b_2 \oplus a_2 b_2$ has sharp $\cand = 2$ &
+$A_5$ chiral commutator $[g(x),h(y)] = \alpha$ on $8$-element slice has $\deg = 6$, $\cand \ge 5$ \\
+\addrowgap
+$2$-manifold holonomy on $\mathcal{S}_N \cong S^2$ ($2N+4$ faces) vs.\ Heawood $\mathcal{T} \cong T^2$ &
+Abelian $+i$ defect refuted in $\cand = 0$ ($\F_2$); central $-1 \in [Q_8,Q_8]$ is $S^2$-UNSAT, $(2N+3)$-SAT, $T^2$-SAT, LP/$\Z$/$\F_2$-blind &
+All $59$ defects $g \in A_5 \setminus \{e\}$ are $S^2$-UNSAT, $(2N+3)$-SAT via $x_3^{-1} a(e) x_3$, $60/60$ $T^2$-SAT, LP/$\Z$/$(\forall m\,\Z/m\Z)$-blind \\
+\addrowgap
+Unrestricted group equations and surface holonomy CSP &
+Closed-surface $Q_8$ holonomy $\in \mathsf{P}$ via $\F_2$-linear algebra plus one quadratic check &
+$w c_{13} w^{-1} = c_{13} \wedge (\alpha w)^5 = e$ carves $\{e, c_{30}\} \subset A_5$; $3$-CNF equisatisfiability \\
+\bottomrule
+\end{tabular}
+\caption{Summary of unconditional separations, relaxation blindness theorems, and complexity dichotomies proved across Sections~\ref{sec:dag}--\ref{sec:dichotomy}.}
+\label{tab:summary}
+\end{table}
+
+\paragraph{Axiom scope.}
+The kernel theorems use at most \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Nineteen body-cited theorems omit \texttt{Classical.choice}. They are the alternating-group laws, Barrington's compiler, the three-conjunctive compilation, the untwisted sphere closure, and the Heawood satisfiability theorems, together with two exact-cover identities. The punctured quaternion statement \texttt{sphereSys\_twisted\_punctured\_sat} uses \texttt{Classical.choice}, as do the circuit and symplectic arguments of Sections~\ref{sec:dag} and~\ref{sec:symplectic}, Theorem~\ref{thm:q8-ceilings}, all of Theorem~\ref{thm:blindness}, Theorem~\ref{thm:barrington}(2), and the Section~\ref{sec:holonomy} marginal identities other than \texttt{no\_binary\_cover} and \texttt{opposite\_cover\_answers}. The development depends on Mathlib and on a prior formalization of the quaternion group and its boundary characters. Section~\ref{sec:formal} records the split.
+
+\section{Straight-Line \texorpdfstring{$\{\oplus, \wedge, 1\}$}{\{XOR, AND, 1\}} DAGs, Schnorr Subcubes, and Seam Width}
+\label{sec:dag}
+
+We begin by defining the exact straight-line DAG model over $\{\oplus, \wedge, 1\}$ with explicit wire-copying semantics and proving the affine-partitioning and communication-width lower bounds proved below.
+
+\subsection{The Straight-Line Shared-Wire DAG Model}
+
+Let $\F_2 \cong (\{0,1\}, \oplus, \wedge)$ denote the two-element field, with Boolean bijection $\mathrm{b2z} : \{\mtt{false},\mtt{true}\} \to \F_2$ ($\mtt{false} \mapsto 0$, $\mtt{true} \mapsto 1$) and inverse $\mathrm{z2b} : \F_2 \to \{\mtt{false},\mtt{true}\}$ satisfying $\mathrm{b2z}(a \oplus b) = \mathrm{b2z}(a) + \mathrm{b2z}(b)$ and $\mathrm{b2z}(a \wedge b) = \mathrm{b2z}(a)\cdot \mathrm{b2z}(b)$. Note first that conjunction itself arises reversibly as a group commutator on two bits:
+
+\begin{proposition}[Reversible commutator realization of $\wedge$; \leanid{commutator\_toggles\_change}]
+\label{prop:comm-toggle}
+For $a,b \in \{0,1\}$, define the involutions $\tau_b(x,y) = (x \oplus b, y)$ and $\mu_a(x,y) = (x, y \oplus (a \wedge x))$ on $\{0,1\}^2$. Then $\tau_b^2 = \mu_a^2 = \mathrm{id}$, and their group commutator toggles the second bit by $a \wedge b$:
+\[
+  (\mu_a \circ \tau_b \circ \mu_a \circ \tau_b)(x,y) \;=\; (x,\; y \oplus (a \wedge b)).
+\]
+\end{proposition}
+\begin{proof}
+Direct truth-table exhaustion on $(a,b,x,y) \in \{0,1\}^4$ (zero axioms in Lean).
+\end{proof}
+
+\begin{definition}[Straight-line $\{\oplus,\wedge,1\}$ DAGs; \leanid{Gate}, \leanid{Prog}, \leanid{Decider}]
+\label{def:prog}
+For $m \in \N$, a single gate $g \in \mathrm{Gate}(m)$ reading from $m$ currently live wires $\{0,\dots,m-1\}$ is one of:
+\begin{cenumerate}
+  \item[(a)] a constant gate $\mathsf{const}(c)$ with $c \in \{0,1\}$, evaluating to $c$;
+  \item[(b)] an affine XOR gate $\mathsf{xor}(u,v)$ with $u,v \in \{0,\dots,m-1\}$, evaluating to $w_u \oplus w_v$; or
+  \item[(c)] a multiplicative AND gate $\mathsf{and}(u,v)$ with $u,v \in \{0,\dots,m-1\}$, evaluating to $w_u \wedge w_v$.
+\end{cenumerate}
+A straight-line program $P \in \mathrm{Prog}(m, M)$ ($m \le M$) is an inductive sequence of $M - m$ gates extending a wire assignment $w \in \{0,1\}^m$ step by step via $w \mapsto \mathrm{snoc}(w, \mathrm{evalGate}(w, g)) \in \{0,1\}^{m+1}$ to a full wire table $\mathrm{evalProg}(P, w) \in \{0,1\}^M$. An $n$-input circuit $D \in \mathrm{Decider}(n)$ consists of a total wire count $M \ge n$, a program $P \in \mathrm{Prog}(n, M)$, and either a constant output or a designated output wire $\mathrm{out} \in \{0,\dots,M-1\}$. We write $|D| = M - n$ for the total gate count and $\cand(D)$ for the number of $\mathsf{and}$-gates in $P$.
+\end{definition}
+
+Because any wire index $u < m$ may be referenced arbitrarily many times by later gates (a wire may be read more than once), $\mathrm{Decider}(n)$ models general fan-out Boolean DAGs rather than fan-out-$1$ formulas. Every Boolean function $f : \{0,1\}^n \to \{0,1\}$ is computed by some $D \in \mathrm{Decider}(n)$ via algebraic normal-form synthesis (\leanid{decider\_universal}).
+
+\subsection{Affine-Coset Partitioning and Schnorr Odd-Subcube Bounds}
+
+\begin{definition}[Affineness on a shifted coset; \leanid{IsAffineOn}]
+\label{def:isaffine}
+Let $S \le \F_2^d$ be an $\F_2$-linear subspace and $x_0 \in \F_2^d$ a basepoint (shift). A function $f : \F_2^d \to \F_2$ is \emph{affine on $x_0 + S$}, written $\mathrm{IsAffineOn}(S, x_0, f)$, if there exist $c_0 \in \F_2$ and an $\F_2$-linear functional $\ell : \F_2^d \to \F_2$ such that $f(x_0 + u) = c_0 + \ell(u)$ for all $u \in S$.
+\end{definition}
+
+\begin{lemma}[Vanishing affine coset sum; \leanid{sum\_affine\_eq\_zero\_of\_two\_le\_finrank}]
+\label{lem:aff-sum-zero}
+If $\dim_{\F_2}(S) \ge 2$ and $\mathrm{IsAffineOn}(S, x_0, f)$, then $\sum_{u \in S} f(x_0 + u) = 0$ in $\F_2$.
+\end{lemma}
+\begin{proof}
+Write $f(x_0 + u) = c_0 + \ell(u)$ on $S$. Since $|S| = 2^{\dim S}$ is a multiple of $4$, $\sum_{u \in S} c_0 = |S|\cdot c_0 = 0 \in \F_2$. For the linear restriction $\ell|_S : S \to \F_2$: if $\ell|_S \equiv 0$, the sum is $0$; otherwise $\ell|_S$ is surjective onto $\F_2$, so $S_1 = \{u \in S : \ell(u) = 1\}$ is a coset of $\ker(\ell|_S)$ of size $2^{\dim S - 1}$, which is even because $\dim S \ge 2$. Hence $\sum_{u \in S} \ell(u) = |S_1| \cdot 1 = 0 \in \F_2$.
+\end{proof}
+
+\begin{theorem}[Forward affine-partition vanishing theorem; \leanid{sum\_prog\_eq\_zero\_of\_changeCount\_lt}]
+\label{thm:schnorr-sum}
+Let $P \in \mathrm{Prog}(m, M)$, let $S \le \F_2^d$ be a subspace with $\dim_{\F_2}(S) \ge \cand(P) + 2$, let $x_0 \in \F_2^d$, and let $w : \F_2^d \to \{0,1\}^m$ be an input parameterization such that $z \mapsto \mathrm{b2z}(w(z)_i)$ is affine on $x_0 + S$ for every $i \in \{0,\dots,m-1\}$. Then for every wire $j \in \{0,\dots,M-1\}$,
+\[
+  \sum_{u \in S} \mathrm{b2z}\!\left(\mathrm{evalProg}(P, w(x_0 + u))_j\right) \;=\; 0 \quad \mtxt{in } \F_2.
+\]
+\end{theorem}
+\begin{proof}
+By structural induction on $P$. For $P = \mathrm{nil}$, every wire is already affine on $x_0 + S$ with $\dim S \ge 2$, so Lemma~\ref{lem:aff-sum-zero} applies. For $P = \mathrm{cons}(g, P')$:
+\begin{citemize}
+  \item If $g$ is $\mathsf{const}(c)$ or $\mathsf{xor}(u,v)$, then $\cand(P) = \cand(P')$ and the newly appended wire $m$ remains affine on $x_0 + S$ by closure of $\mathrm{IsAffineOn}$ under constants and $\F_2$-addition (\leanid{isAffineOn\_const}, \leanid{isAffineOn\_add}). The induction hypothesis on $P'$ closes the step directly.
+  \item If $g = \mathsf{and}(u,v)$, then $\cand(P) = \cand(P') + 1$, so $\dim S \ge \cand(P') + 3$. Since wire $u$ is affine on $x_0 + S$, write $\mathrm{b2z}(w(x_0 + s)_u) = c_0 + \ell(s)$ for $s \in S$, and let $K = \ker(\ell|_S) \le S$. By rank--nullity, $\dim K \ge \dim S - 1 \ge \cand(P') + 2$.
+  \begin{cenumerate}
+    \item[(1)] If $K = S$ ($\ell|_S \equiv 0$), wire $u$ takes the constant value $c_0$ across $x_0 + S$, so the product $c_0 \cdot \mathrm{b2z}(w_v)$ is a scalar multiple of an affine function and hence already affine on $x_0 + S$ (\leanid{isAffineOn\_const\_mul}); applying the induction hypothesis on $(P', S, x_0)$ yields $0$.
+    \item[(2)] If $K \subsetneq S$, fix $s_1 \in S \setminus K$, so $S = K \sqcup (s_1 + K)$ partitions $x_0 + S$ into two disjoint cosets $x_0 + K$ and $(x_0 + s_1) + K$. On each of these two cosets, wire $u$ is constant ($c_0$ and $c_0 + 1$, respectively), so the new wire $m$ is affine on both $x_0 + K$ and $(x_0 + s_1) + K$, as are all prior wires by restriction (\leanid{isAffineOn\_mono}). Since $\dim K \ge \cand(P') + 2$, the induction hypothesis gives vanishing sums over $x_0 + K$ and $(x_0 + s_1) + K$ separately; their sum over $S$ is $0 + 0 = 0$.\qedhere
+  \end{cenumerate}
+\end{citemize}
+\end{proof}
+
+\begin{corollary}[Odd affine subcube, $\AND_d$, and $K$-block coupling bounds]
+\label{cor:odd-cube}
+Let $D \in \mathrm{Decider}(n)$.
+\begin{cenumerate}
+  \item[(1)] \emph{(\leanid{odd\_cube\_changeCount\_ge})} If $d \ge 1$ and $\varphi : \F_2^d \to \{0,1\}^n$ is componentwise affine with $\sum_{z \in \F_2^d} \mathrm{b2z}(D(\varphi(z))) = 1 \in \F_2$, then $\cand(D) \ge d - 1$. In particular (\leanid{zero\_change\_square\_sum\_zero}), any circuit with $\cand(D) = 0$ sums to $0 \in \F_2$ over every $2$-dimensional affine square.
+  \item[(2)] \emph{(\leanid{conjAll\_changeCount\_ge})} Any $D \in \mathrm{Decider}(d)$ ($d \ge 1$) computing $\AND_d(x) = \bigwedge_{i=0}^{d-1} x_i$ satisfies $\cand(D) \ge d - 1$ (regardless of total gate count, $\oplus$-gates, or wire copying).
+  \item[(3)] \emph{(\leanid{blockSwitch\_changeCount\_ge})} If $B : \{0,1\}^m \to \{0,1\}$ admits a $d_0$-dimensional odd-sum affine subcube and $D \in \mathrm{Decider}(Km)$ ($K d_0 \ge 1$) computes $\bigwedge_{t=0}^{K-1} B(x^{(t)})$, then $\cand(D) \ge K d_0 - 1$.
+\end{cenumerate}
+\end{corollary}
+
+\begin{remark}[Finite exact-synthesis benchmarks and fan-out separation]
+An exhaustive enumeration confirms that on $n = 3$ ($256$ Boolean functions), $\cand \le 0, 1, 2$ reaches $16, 128, 256$ functions respectively (matching $\max(0, \deg_{\F_2}(f) - 1)$), whereas forbidding wire reuse reaches only $152 / 256$ functions. On $n = 4$, sharing the internal quadratic wire $u = x_0 \wedge x_1$ computes $((x_0 \wedge x_1) \oplus x_2) \wedge ((x_0 \wedge x_1) \oplus x_3)$ in $4$ total gates ($\cand = 2$), whereas exhaustive tree search proves that \emph{every} fan-out-$1$ binary gate tree requires at least $5$ binary gates. Moreover, among the $2{,}048$ functions on $n = 4$ of degree $\le 2$, $\cand \le 1$ reaches only $1{,}152$: the remaining $896$ bent quadratic functions (such as $x_0 x_1 \oplus x_2 x_3$) have $\deg_{\F_2} = 2$ (even weight, zero odd $3$-subcubes) yet require $\cand = 2 > \deg_{\F_2} - 1$, motivating the symplectic pullback bounds of Section~\ref{sec:symplectic}.
+\end{remark}
+
+\subsection{Cross-Cut Seam Wire Width}
+
+Before turning to quadratic forms, we record the exact communication-width lower bound across any left/right partition of a shared-wire DAG.
+
+\begin{theorem}[Seam-cut wire width lower bound; \leanid{cut\_wires\_card\_le}, \leanid{seam\_cut\_wires\_ge}]
+\label{thm:seam-width}
+Suppose an $(n_L + n_R)$-input circuit factors across $w$ shared seam wires leaving a left sub-DAG $P_L \in \mathrm{Prog}(n_L, M_L)$ via wire map $\kappa : \{0,\dots,w-1\} \to \{0,\dots,M_L-1\}$ into a right circuit $D_R \in \mathrm{Decider}(w + n_R)$, evaluating to
+\[
+  \mathrm{evalSeamCut}(P_L, \kappa, D_R)(x_L, x_R) \;=\; D_R\!\left((\mathrm{evalProg}(P_L, x_L)_{\kappa(0)}, \dots, \mathrm{evalProg}(P_L, x_L)_{\kappa(w-1)}, x_R)\right).
+\]
+If there exist left/right boundary embeddings $\psi_L : \{0,1\}^r \to \{0,1\}^{n_L}$ and $\psi_R : \{0,1\}^r \to \{0,1\}^{n_R}$ whose pullback realizes the rank-$r$ inner product
+\[
+  \mathrm{b2z}\!\left(\mathrm{evalSeamCut}(P_L, \kappa, D_R)(\psi_L(u), \psi_R(v))\right) \;=\; \sum_{i=0}^{r-1} \mathrm{b2z}(u_i)\cdot \mathrm{b2z}(v_i) \quad \mtxt{in } \F_2
+\]
+for all $u,v \in \{0,1\}^r$, then $w \ge r$, regardless of internal fan-out or gate count inside $P_L$ and $D_R$.
+\end{theorem}
+\begin{proof}
+Define the $w$-bit left seam map $\Sigma : \{0,1\}^r \to \{0,1\}^w$ by $\Sigma(u)_k = \mathrm{evalProg}(P_L, \psi_L(u))_{\kappa(k)}$. If $\Sigma(u^{(1)}) = \Sigma(u^{(2)})$, then for every standard basis probe $e^{(j)} \in \{0,1\}^r$ ($e^{(j)}_i = \mathbf{1}_{i=j}$), the concatenated input passed to $D_R$ on $(\psi_L(u^{(1)}), \psi_R(e^{(j)}))$ and $(\psi_L(u^{(2)}), \psi_R(e^{(j)}))$ is identical, so their outputs agree. Applying $\mathrm{b2z}$ and the inner-product hypothesis yields $\mathrm{b2z}(u^{(1)}_j) = \mathrm{b2z}(u^{(2)}_j)$ for every $j \in \{0,\dots,r-1\}$, so $u^{(1)} = u^{(2)}$. Thus $\Sigma$ is injective, forcing $2^r \le 2^w$ and $r \le w$.
+\end{proof}
+
+\begin{remark}[Sylvester--Hadamard $\Q$-rank saturation and the abelian substitute]
+Over $\Q$, the signed seam matrix $(S_r)_{u,v} = (-1)^{\langle u, v \rangle}$ ($u,v \in \F_2^r$) satisfies exact Sylvester--Hadamard orthogonality $S_r S_r^\top = 2^r I_{2^r}$ ($\mathrm{rank}_{\Q}(S_r) = 2^r$), whereas replacing non-commutative quaternion multiplication across the cut by an abelian $(\Z/2\Z)^3$ substitute collapses the signed seam matrix to a rank-$1$ outer product $a b^\top$ ($w = 1$).
+\end{remark}
+
+\section{Symplectic Pullbacks and Exponential Affine-Coset Covers vs.\ Linear DAGs}
+\label{sec:symplectic}
+
+To capture lower bounds on quadratic and low-degree non-abelian word products where odd-subcube degree bounds give only $\cand \ge 1$, we combine Mirwald--Schnorr symplectic isotropy \cite{MirwaldSchnorr1992} with basepoint-shifted second differences.
+
+\subsection{Single-Coset Symplectic Pullback Lower Bounds}
+
+Equip $\F_2^{2r} \cong (\F_2^2)^r$ (via $\mathrm{equivV}_r(z)_i = (z_{2i}, z_{2i+1})$) with the standard non-degenerate alternating bilinear form
+\begin{equation}
+\label{eq:omega}
+  \omega_r(u, v) \;=\; \sum_{i=0}^{r-1} \left(u_{2i} v_{2i+1} + u_{2i+1} v_{2i}\right) \;\in\; \F_2.
+\end{equation}
+For any linear subspace $U \le (\F_2^2)^r$, the linear map $\Theta_U : (\F_2^2)^r \to \Hom_{\F_2}(U, \F_2)$ defined by $\Theta_U(x)(u) = \omega_r(x, u)$ is surjective by non-degeneracy, so $\dim\ker\Theta_U = 2r - \dim U$; if $U$ is $\omega_r$-isotropic ($\omega_r(u,v) = 0$ for all $u,v \in U$), then $U \subseteq \ker(\Theta_U)$, so $2\dim U \le \dim U + \dim \ker(\Theta_U) = 2r$ and hence $\dim_{\F_2}(U) \le r$ (\leanid{isotropic\_finrank\_le}).
+
+\begin{lemma}[Origin-pinned affine subspace extraction; \leanid{exists\_affine\_subspace\_of\_decider}]
+\label{lem:exists-subspace}
+For every $D \in \mathrm{Decider}(n)$ and componentwise affine map $\varphi : \F_2^d \to \{0,1\}^n$, there exists a linear subspace $W \le \F_2^d$ (not merely a shifted coset) such that $\dim_{\F_2}(W) + \cand(D) \ge d$ and $z \mapsto \mathrm{b2z}(D(\varphi(z)))$ is affine on $W = 0 + W$.
+\end{lemma}
+\begin{proof}
+By forward induction along $P \in \mathrm{Prog}(n, M)$ (\leanid{exists\_affine\_subspace\_of\_prog}). At each $\mathsf{and}(u,v)$ gate, wire $u$ satisfies $\mathrm{b2z}(w(z)_u) = c_0 + \ell(z)$ on the current linear subspace $S \le \F_2^d$; passing directly to the homogeneous kernel $S' = S \cap \ker(\ell)$ keeps $0 \in S'$, drops $\dim_{\F_2}$ by at most $1$, and fixes wire $u$ to the constant $c_0$ on $S'$, keeping the new product wire affine on $S'$.
+\end{proof}
+
+\begin{theorem}[Mirwald--Schnorr symplectic pullback bound; \leanid{symplectic\_pullback\_changeCount\_ge}]
+\label{thm:symplectic-pullback}
+For $F : \F_2^d \to \F_2$, define its second difference at the origin by $\Delta^2 F(u,v) = F(u+v) + F(u) + F(v) + F(0)$. If $D \in \mathrm{Decider}(n)$ and componentwise affine $\varphi : \F_2^{2r} \to \{0,1\}^n$ satisfy
+\[
+  \Delta^2\!\left(z \mapsto \mathrm{b2z}(D(\varphi(z)))\right)(u, v) \;=\; \omega_r(\mathrm{equivV}_r(u), \mathrm{equivV}_r(v)) \qquad (\forall u,v \in \F_2^{2r}),
+\]
+then $\cand(D) \ge r$.
+\end{theorem}
+\begin{proof}
+Extract $W \le \F_2^{2r}$ with $\dim W + \cand(D) \ge 2r$ on which $F(z) = \mathrm{b2z}(D(\varphi(z)))$ is affine by Lemma~\ref{lem:exists-subspace}. On $W$, $F(u) = c_0 + \ell(u)$ implies $\Delta^2 F(u,v) = (c_0 + \ell(u) + \ell(v)) + (c_0 + \ell(u)) + (c_0 + \ell(v)) + c_0 = 0$ in characteristic~$2$ (\leanid{delta2\_eq\_zero\_of\_isAffineOn}). Thus $\mathrm{equivV}_r(W)$ is $\omega_r$-isotropic, giving $\dim W \le r$ and hence $\cand(D) \ge 2r - \dim W \ge r$.
+\end{proof}
+
+\subsection{Closed \texorpdfstring{$Q_8$}{Q8} Four-Loops and the Period-3 Symplectic Staircase}
+
+Represent the quaternion group $Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$ on $\{0,\dots,7\}$ via $\mathrm{toQ}(s, (a_1, a_2)) = 4s + 2a_1 + a_2 \in Q_8$, where $s \in \F_2$ is the central sign bit ($\pm 1 \leftrightarrow s \in \{0,1\}$) and $(a_1, a_2) \in \F_2^2$ are the Klein four-group quotient coordinates (with abelianization $\ab(\iota(\mathrm{toQ}(s,a_1,a_2))) = (a_2, a_1, 0)$). By exact group-table verification (\leanid{toQ\_mul\_sign\_and\_ab}), multiplication in $Q_8$ is the central extension
+\begin{equation}
+\label{eq:q8-mul}
+  \mathrm{toQ}(s_1, a_1, a_2) \cdot \mathrm{toQ}(s_2, b_1, b_2)
+  \;=\; \mathrm{toQ}\!\left(s_1 \oplus s_2 \oplus a_1 b_1 \oplus a_1 b_2 \oplus a_2 b_2,\; a_1 \oplus b_1,\; a_2 \oplus b_2\right).
+\end{equation}
+Notice that the $2$-cocycle $\sigma((a_1,a_2),(b_1,b_2)) = a_1 b_1 \oplus a_1 b_2 \oplus a_2 b_2$ factors into \emph{two} multiplications via Karatsuba/Dickson grouping:
+\[
+  a_1 b_1 \oplus a_1 b_2 \oplus a_2 b_2 \;=\; a_1 (b_1 \oplus b_2) \;\oplus\; a_2 b_2.
+\]
+Accordingly, the $6$-wire two-factor product sign (\leanid{q8PairSign}) is computed by an $8$-gate circuit with $\cand = 2$ (\leanid{q8PairSign\_decider\_two}). Pulling back via $\varphi(z_0,z_1,z_2,z_3) = (0, z_0, z_2, 0, z_1 \oplus z_3, z_3)$ yields $F(z) = z_0 z_1 + z_2 z_3$ with $\Delta^2 F = \omega_2$, proving $\cand(D) \ge 2$ is sharp (\leanid{q8PairSign\_changeCount\_ge\_two}).
+
+More generally, for an $L$-step word $g_0 g_1 \cdots g_{L-1}$ on $3L$ input wires, every abelian character vanishes on closed loops ($\ab(g_0 \cdots g_{L-1}) = (0,0,0)$, i.e., $\bigoplus_{t=0}^{L-1} a_{1,t} = \bigoplus_{t=0}^{L-1} a_{2,t} = 0$), and the central sign bit has $\F_2$-degree $\le 2$ for \emph{all} $L$. Yet on a single closed four-loop ($L = 4$, $12$ wires), parameterizing the $6$-dimensional closed-loop subspace by $b \in \F_2^6$ as
+\begin{equation}
+\label{eq:closed-loop4}
+\begin{aligned}
+  (a_{1,0}, a_{2,0}) &= (b_0 \oplus b_2 \oplus b_3 \oplus b_4,\; b_1 \oplus b_2 \oplus b_3 \oplus b_5), &
+  (a_{1,1}, a_{2,1}) &= (b_2,\; b_4),\\
+  (a_{1,2}, a_{2,2}) &= (b_3 \oplus b_5,\; b_5), &
+  (a_{1,3}, a_{2,3}) &= (b_0 \oplus b_4 \oplus b_5,\; b_1 \oplus b_2 \oplus b_3 \oplus b_4)
+\end{aligned}
+\end{equation}
+forces $g_0 g_1 g_2 g_3 \in \{\pm 1\} = Z(Q_8)$ with central sign $\Arf_3(b) \oplus b_0 \oplus b_1 = b_0 b_1 \oplus b_2 b_3 \oplus b_4 b_5 \oplus b_0 \oplus b_1$. Since central elements commute and add signs via $\oplus$, concatenating $K$ such four-loops gives:
+
+\begin{proposition}[Unrestricted $Q_8$ sign lower bound; \leanid{q8ClosedFourLoopChain\_changeCount\_ge}]
+\label{prop:closed-chain-linear}
+Every shared-wire DAG computing the unrestricted sign \leanid{q8WordSign}$(4K)$ on all $12K$ wires satisfies $\cand(D) \ge 3K$ (by restriction to the closed-loop subspace); this is tight only at $K=1$, while for inputs promised to be closed loops $3K$ is tight for every $K$.
+\end{proposition}
+
+\begin{remark}[Period-3 symplectic staircase and Dickson synthesis]
+\label{rem:staircase}
+A direct $\F_2$ rank computation, not a kernel proof, on the alternating matrix $B_L = M_L \oplus M_L^\top$ of the $L$-step $Q_8$ sign polynomial shows that the unrestricted symplectic half-rank follows the period-$3$ staircase $r_{\mathrm{full}}(L) = L - \mathbf{1}_{L \equiv 1 \pmod 3}$ ($[0,2,3,3,5,6,6,8,9,9,11,12]$ for $L = 1..12$), while restricting to closed loops ($\ab = 0$) lowers the half-rank by $1$, $2$, $0$ according as $L \equiv 2, 0, 1 \pmod 3$ ($r_{\mathrm{loop}}(L) = [1,1,3,4,4,6,7,7,9,10,10]$ for $L = 2..12$; in particular $r_{\mathrm{loop}}(4) = 3$). Constructing the Dickson symplectic basis over $\F_2$ synthesizes explicit shared-wire circuits achieving $\cand(D) = r_{\mathrm{full}}(L)$ across all $2^{2L}$ inputs for $L = 1..6$ (e.g., $\cand = 3$ at $L = 4$ versus $8$ $\wedge$-gates in \leanid{q8WordSignDecider}$(4)$). For the unrestricted sign the value $3$ at one block is tight and does not extend past $K=1$. The same computation gives half-rank $8$ at $K=2$ and $12$ at $K=3$, so Theorem~\ref{thm:symplectic-pullback} yields those $\wedge$-gate lower bounds~\cite{Dickson1901}. Proposition~\ref{prop:closed-chain-linear} bounds shared-wire DAGs computing the unrestricted $12K$-wire sign, giving $\cand \ge 3K$ by restriction to closed loops, tight only at $K=1$; for inputs promised to be closed loops, half-rank $3K$ is tight for every $K$.
+\end{remark}
+
+\subsection{Shifted Symplectic Collapse and Exponential Affine-Coset Covers vs.\ Linear DAGs}
+
+Why does Theorem~\ref{thm:symplectic-pullback} yield a linear lower bound $\cand(D) \ge r$, whereas tree-like parity-branching representations blow up exponentially on the very same function? In a shared-wire DAG, the $2^{\cand(D)}$ affine pieces created by branching on the left inputs of $\mathsf{and}$-gates \emph{recombine} through downstream $\oplus$-gates without duplicating the subcircuit. When recombination is absent---as in any parity decision tree (which branches freely on arbitrary linear $\oplus$-parities and outputs an affine function at each leaf) or, even more generally, any \emph{nondeterministic cover} of $\F_2^{2r}$ by shifted affine cosets $x_0 + W$ on each of which $F$ is affine---basepoint-free symplectic curvature forces an unconditional $2^r$ lower bound.
+
+\begin{definition}[Basepoint-shifted second difference and affine cosets; \leanid{delta2At}, \leanid{affineCoset}]
+For $F : \F_2^d \to \F_2$ and $x_0, u, v \in \F_2^d$, define
+\[
+  \Delta^2_{x_0} F(u, v) \;=\; F(x_0 + u + v) + F(x_0 + u) + F(x_0 + v) + F(x_0).
+\]
+For $x_0 \in \F_2^d$ and a linear subspace $W \le \F_2^d$, let $\mathcal{C}(x_0, W) = \{x_0 + w : w \in W\} \subseteq \F_2^d$ denote the shifted affine coset, which satisfies $|\mathcal{C}(x_0, W)| = 2^{\dim_{\F_2}(W)}$ (\leanid{affineCoset\_card\_eq}).
+\end{definition}
+
+\begin{lemma}[Shifted affine isotropy; \leanid{delta2At\_eq\_zero\_of\_isAffineOn}, \leanid{shifted\_affine\_finrank\_le}]
+\label{lem:shifted-isotropy}
+If $\mathrm{IsAffineOn}(W, x_0, F)$, then $\Delta^2_{x_0} F(u,v) = 0$ for all $u,v \in W$. Consequently, if $F : \F_2^{2r} \to \F_2$ satisfies $\Delta^2_{x_0} F(u,v) = \omega_r(\mathrm{equivV}_r(u), \mathrm{equivV}_r(v))$ for \emph{every} basepoint $x_0 \in \F_2^{2r}$, then every shifted affine coset $\mathcal{C}(x_0, W)$ on which $F$ is affine satisfies $\dim_{\F_2}(W) \le r$ and $|\mathcal{C}(x_0, W)| \le 2^r$ (\leanid{shifted\_affine\_coset\_card\_le}).
+\end{lemma}
+\begin{proof}
+Write $F(x_0 + w) = c_0 + \ell(w)$ for all $w \in W$. Since $0, u, v, u+v \in W$, expanding $\Delta^2_{x_0} F(u,v)$ yields $(c_0 + \ell(u) + \ell(v)) + (c_0 + \ell(u)) + (c_0 + \ell(v)) + c_0 = 0$ in $\F_2$. Thus $\mathrm{equivV}_r(W)$ is $\omega_r$-isotropic regardless of the shift $x_0$, so $\dim_{\F_2}(W) \le r$ and $|\mathcal{C}(x_0, W)| = 2^{\dim W} \le 2^r$.
+\end{proof}
+
+\begin{theorem}[Exponential $2^r$ affine-coset cover bound vs.\ linear DAG recombination; \leanid{affine\_coset\_cover\_card\_ge}, \leanid{q8ClosedFourLoop\_exp\_cover\_vs\_linear\_dag}]
+\label{thm:exp-vs-linear}
+Let $F : \F_2^{2r} \to \F_2$ satisfy $\Delta^2_{x_0} F(u,v) = \omega_r(\mathrm{equivV}_r(u), \mathrm{equivV}_r(v))$ for all $x_0, u, v \in \F_2^{2r}$.
+\begin{cenumerate}
+  \item[(1)] For any family of $M$ (possibly overlapping) shifted affine cosets $\{\mathcal{C}(x_0^{(m)}, W_m)\}_{m=0}^{M-1}$ covering $\F_2^{2r}$ such that $\mathrm{IsAffineOn}(W_m, x_0^{(m)}, F)$ holds for every $m$, one has $M \ge 2^r$.
+  \item[(2)] On the $K$-block closed $Q_8$ four-loop map $\Phi_K = \leanid{closedFourLoopMap}_K : \F_2^{6K} \to \{0,1\}^{12K}$, every affine-coset cover of $z \mapsto \mathrm{b2z}(\leanid{q8WordSign}(4K)(\Phi_K(z)))$ requires $M \ge 2^{3K}$ cosets, whereas the explicit sequential shared-wire DAG $D_{4K} = \leanid{q8WordSignDecider}(4K)$ computes $\leanid{q8WordSign}(4K)$ on \emph{all} $12K$ wires using $\cand(D_{4K}) = 8K$ $\mathsf{and}$-gates ($2$ per quaternion step).
+\end{cenumerate}
+\end{theorem}
+\begin{proof}
+For (1), by union bound and Lemma~\ref{lem:shifted-isotropy},
+\[
+  2^{2r} \;=\; |\F_2^{2r}| \;\le\; \left|\bigcup_{m=0}^{M-1} \mathcal{C}(x_0^{(m)}, W_m)\right| \;\le\; \sum_{m=0}^{M-1} |\mathcal{C}(x_0^{(m)}, W_m)| \;\le\; M \cdot 2^r,
+\]
+and dividing by $2^r > 0$ gives $M \ge 2^r$. For (2), on $K$ concatenated blocks of \eqref{eq:closed-loop4}, $F(z) = \sum_{t=0}^{K-1} (z_{6t} z_{6t+1} + z_{6t+2} z_{6t+3} + z_{6t+4} z_{6t+5} + z_{6t} + z_{6t+1})$, whose linear terms cancel in $\Delta^2_{x_0} F$ while $\Delta^2_{x_0}(z_a z_b)(u,v) = u_a v_b + u_b v_a$ identically at every $x_0 \in \F_2^{6K}$, yielding $\Delta^2_{x_0} F = \omega_{3K}$. Meanwhile, $\leanid{q8PrefixProg}(L, t)$ inductively maintains three shared wires $(w_S, w_{A_1}, w_{A_2})$ holding $(s_t, a_{1,t}, a_{2,t})$ of the $t$-prefix product and advances from $t$ to $t+1$ via $10$ gates ($8$ $\mathsf{xor}$-gates and $2$ $\mathsf{and}$-gates computing $a_{1,t}\wedge (b_1 \oplus b_2 \oplus a_{2,t})$ and $a_{2,t} \wedge (a_{1,t} \oplus b_2)$), giving $\cand(\leanid{q8WordSignDecider}(4K)) = 8K$ (\leanid{q8WordSignDecider\_eval}).
+\end{proof}
+
+\begin{remark}[Sharpness of $2^r$ and monochromatic $2^r - 1$]
+Exhaustive enumeration of all linear subspaces of $\F_2^{2r}$ ($r \in \{1,2,3\}$; $2{,}825$ for $r=3$) confirms that for $\Arf_r(z) = \sum_{i=0}^{r-1} z_{2i} z_{2i+1}$ ($r \in \{1,2,3\}$), the maximum dimension of any affine-output coset is sharply $r$ ($2^r$ cosets needed, attained by fixing $(z_0, z_2, \dots, z_{2r-2})$), while the maximum dimension of any \emph{monochromatic $1$-coset} ($\Arf_r|_{\mathcal{C}} \equiv 1$, i.e., a parity-CNF/DNF term) is sharply $r - 1$: since $|\Arf_r^{-1}(1)| = 2^{2r-1} - 2^{r-1} = (2^r - 1)\cdot 2^{r-1}$, any cover of $\Arf_r^{-1}(1)$ by $1$-monochromatic affine cosets requires at least $2^r - 1$ cosets, matched exactly by an explicit $(2^r - 1)$-coset partition.
+\end{remark}
+
+\section{Solvable \texorpdfstring{$Q_8$}{Q8} Degree Ceilings vs.\ \texorpdfstring{$A_5$}{A5} Barrington Compilation}
+\label{sec:barrington}
+
+While shared-wire DAGs compute arbitrary-length $Q_8$ word products in linear multiplicative cost, what can a single-wire group branching program compute when its state is restricted to a single element of a finite group $G$? Here the divide between nilpotent class-$2$ ($Q_8$) and non-solvable perfect ($A_5$) becomes an exact degree cutoff.
+
+\subsection{Single-Wire Group Programs and Sharp \texorpdfstring{$Q_8$}{Q8} Nilpotency Ceilings}
+
+\begin{definition}[Single-wire group word programs; \leanid{GroupWordProg}, \leanid{evalGroupWordProg}]
+Let $G$ be a finite group with identity $e$ and multiplication $\mathrm{mul}_G$. An $n$-input single-wire group word program $P \in \mathrm{GroupWordProg}(n, G)$ of length $L$ is a list of $L$ instructions $[(o_0, g_{0,0}, g_{0,1}), \dots,\allowbreak (o_{L-1}, g_{L-1,0}, g_{L-1,1})]$, where each $o_t \in \mathrm{Option}(\{0,\dots,n-1\})$ evaluates on $x \in \{0,1\}^n$ to $g_{t,0}$ if $o_t = \mathrm{none}$ and to $g_{t, x_i}$ if $o_t = \mathrm{some}(i)$, and $\mathrm{eval}_G(P, x)$ is the ordered product of the $L$ step values in $G$.
+\end{definition}
+
+For $k \in \N$, let $\mathrm{SpanDegLE}(d, k)$ denote the $\F_2$-vector space of functions $f : \F_2^d \to \F_2$ expressible as $f(z) = \sum_{S \subseteq \{0,\dots,d-1\}} c_S \prod_{i \in S} z_i$ with $c_S = 0$ whenever $|S| > k$ (\leanid{SpanDegLE}). Using $z_i^2 = z_i$ in $\F_2$, $\prod_{i \in S_1} z_i \cdot \prod_{j \in S_2} z_j = \prod_{i \in S_1 \cup S_2} z_i$, so $\mathrm{SpanDegLE}(d, k_1)\cdot \mathrm{SpanDegLE}(d, k_2) \subseteq \mathrm{SpanDegLE}(d, k_1 + k_2)$ (\leanid{spanDegLE\_mul}). Furthermore, whenever $k < d$, every monomial $\prod_{i \in S} z_i$ with $|S| \le k$ omits at least one coordinate $j \notin S$, pairing $\{z : z_j = 0\}$ bijectively with $\{z : z_j = 1\}$ via $z \mapsto z[j := 1]$ so that $\sum_{z \in \F_2^d} f(z) = 0$ in $\F_2$ (\leanid{sum\_cube\_eq\_zero\_of\_spanDegLE\_lt}).
+
+\begin{theorem}[Sharp $Q_8$ nilpotency degree bounds and $\AND_3$/$\AND_5$ impossibility; \leanid{q8WordProg\_deg\_bounds}, \leanid{q8WordProg\_no\_conjAll3\_recognition}, \leanid{q8WordProg\_no\_conjAll5\_any\_readout}, \leanid{q8WordProg\_conjAll4\_achievable}]
+\label{thm:q8-ceilings}
+For \emph{every} $d \in \N$ and \emph{every} single-wire quaternion program $P \in \mathrm{GroupWordProg}(d, Q_8)$ of \emph{arbitrary} length $L$:
+\begin{cenumerate}
+  \item[(1)] Under $z \in \F_2^d \mapsto x = \mathrm{z2b}\circ z$, the output coordinates $(s_P(z), a_{1,P}(z), a_{2,P}(z))$ of $\mathrm{eval}_{Q_8}(P, x)$ satisfy
+  \[
+    s_P \in \mathrm{SpanDegLE}(d, 2), \qquad a_{1,P} \in \mathrm{SpanDegLE}(d, 1), \qquad a_{2,P} \in \mathrm{SpanDegLE}(d, 1).
+  \]
+  \item[(2)] \textup{\textbf{(degree-$2$ recognition ceiling, $d = 3$)}} For every $g_{\mathrm{out}} \in Q_8 \setminus \{1\}$, and every $P$ in $\mathrm{GroupWordProg}(3, Q_8)$ of any length $L$, $\mathrm{eval}_{Q_8}(P, x)$ cannot equal $g_{\mathrm{out}}$ when $\AND_3(x) = 1$, and cannot equal $1$ when $\AND_3(x) = 0$.
+  \item[(3)] \textup{\textbf{(degree-$4$ arbitrary-readout ceiling, $d = 5$)}} For every subset readout $R : Q_8 \to \{0,1\}$, and every $P$ in $\mathrm{GroupWordProg}(5, Q_8)$ of any length $L$, $R(\mathrm{eval}_{Q_8}(P, x)) \ne \AND_5(x)$ for some $x \in \{0,1\}^5$.
+  \item[(4)] \textup{\textbf{(Sharpness at $d = 4$)}} The $6$-step program $P_{\AND_4}$ evaluating $[i^{x_0}, j^{x_1}]\, i^{x_2} j^{x_3}$ with readout $R(q) = \mathbf{1}_{q = -k}$ computes $\AND_4(x)$ on all $16$ inputs $x \in \{0,1\}^4$.
+\end{cenumerate}
+\end{theorem}
+\begin{proof}
+For (1), any single instruction $(o, g_0, g_1)$ evaluates any Boolean projection $\pi : Q_8 \to \F_2$ to either $\pi(g_0)$ (degree $0$) or $\pi(g_0) + (\pi(g_1) + \pi(g_0)) z_i \in \mathrm{SpanDegLE}(d, 1)$. Inducting backward over $P = \mathrm{step} :: P'$ using \eqref{eq:q8-mul}, the Klein coordinates add ($a_1 = a_1^{\mathrm{step}} + a_1^{P'} \in \mathrm{SpanDegLE}(d, 1)$) while the central sign updates by $s^{\mathrm{step}} + s^{P'} + a_1^{\mathrm{step}} a_1^{P'} + a_1^{\mathrm{step}} a_2^{P'} + a_2^{\mathrm{step}} a_2^{P'}$, where every bilinear cross-term multiplies two degree-$\le 1$ polynomials and therefore lies in $\mathrm{SpanDegLE}(d, 2)$.
+
+For (2), $\sum_{z \in \F_2^3} \mathrm{b2z}(\AND_3(\mathrm{z2b}\circ z)) = 1 \in \F_2$. If $g_{\mathrm{out}} = -1$, then $s_P = \mathrm{b2z}\circ \AND_3$ would have degree $\le 2 < 3$, forcing cube sum $0 \ne 1$; if $g_{\mathrm{out}} \notin \{+1, -1\}$, at least one of $a_{1,P}$ or $a_{2,P}$ equals $\mathrm{b2z}\circ \AND_3$ of degree $\le 1 < 3$, again forcing $0 = 1$.
+
+For (3), expand any $R : Q_8 \to \{0,1\}$ over $\F_2$ across the $8$ delta indicators of $Q_8$:
+\[
+  \mathrm{b2z}(R(q)) \;=\; \sum_{q_0 \in Q_8} \mathrm{b2z}(R(q_0)) \cdot \left(s(q) + \bar{s}(q_0)\right)\left(a_1(q) + \bar{a}_1(q_0)\right)\left(a_2(q) + \bar{a}_2(q_0)\right).
+\]
+Substituting $q = \mathrm{eval}_{Q_8}(P, \mathrm{z2b}\circ z)$, the three factors have degrees $\le 2$, $\le 1$, and $\le 1$, so each summand lies in $\mathrm{SpanDegLE}(5, 2+1+1) = \mathrm{SpanDegLE}(5, 4)$. Summing over the $8$ elements $q_0 \in Q_8$ keeps $\mathrm{b2z}\circ R \circ \mathrm{eval}_{Q_8}(P)$ in $\mathrm{SpanDegLE}(5, 4)$, whose sum over $\F_2^5$ is $0 \ne 1 = \sum_{z \in \F_2^5} \mathrm{b2z}(\AND_5(z))$.
+
+For (4), $[i^{x_0}, j^{x_1}] = (-1)^{x_0 x_1}$, so $[i^{x_0}, j^{x_1}]\, i^{x_2} j^{x_3} = (-1)^{x_0 x_1} i^{x_2} j^{x_3}$, which equals $-k = (-1)^1 k$ if and only if $x_0 x_1 = 1$, $x_2 = 1$, and $x_3 = 1$.
+\end{proof}
+
+\subsection{\texorpdfstring{$A_5$}{A5} Algebra, Universal Abelian Blindness, and Barrington's Compiler}
+
+To cross the nilpotent/solvable barrier constructively without \texttt{Classical.choice}, we represent the alternating group $A_5$ directly on $\mathrm{Fin}\,60 = \{0,\dots,59\}$ via the Lehmer rank $12 d_0 + 3 d_1 + d_2$ of the first three values $(p_0, p_1, p_2)$ of each even permutation of $\{0,1,2,3,4\}$ (since $(p_0,p_1,p_2)$ uniquely determines the remaining two entries in even-inversion order; $0 \leftrightarrow \mathrm{id}$). Evaluating permutation lookup and commutator witnesses via balanced depth-$6$ binary decision trees reduces kernel verification of associativity and inverse laws (\leanid{a5ToPerm\_mul}, \leanid{a5Mul\_assoc}, \leanid{a5Inv\_mul}) to elementary arithmetic.
+
+\begin{theorem}[Perfectness of $A_5$ and universal abelian character blindness; \leanid{a5\_every\_elem\_is\_commutator}, \leanid{a5\_hom\_to\_commGroup\_trivial}]
+\label{thm:a5-perfect}
+Every element $g \in A_5$ ($|A_5| = 60$) is a single commutator $g = [u, v] = u v u^{-1} v^{-1}$ (witnessed explicitly by $\leanid{a5CommWitness} : A_5 \to A_5 \times A_5$). Consequently, for \emph{every} commutative group $H$ and \emph{every} group homomorphism $\varphi : A_5 \to H$, one has $\varphi(g) = 1_H$ for all $g \in A_5$.
+\end{theorem}
+\begin{proof}
+Kernel evaluation verifies $[u_g, v_g] = g$ across all $60$ elements $g \in A_5$ (depending solely on \texttt{propext}). Given any homomorphism $\varphi : A_5 \to H$ into a commutative group $H$, $\varphi(e) = 1_H$ and $\varphi(x^{-1}) = \varphi(x)^{-1}$, so for $g = [u,v]$ we have $\varphi(g) = \varphi(u)\varphi(v)\varphi(u)^{-1}\varphi(v)^{-1}$, which by commutativity of $H$ rearranges to $(\varphi(u)\varphi(u)^{-1})(\varphi(v)\varphi(v)^{-1}) = 1_H$.
+\end{proof}
+
+Fix the canonical $5$-cycle $\alpha = (0\;1\;2\;3\;4)$ (Lehmer index $\leanid{barAlpha} = 16$, with $\alpha^{-1} = (0\;4\;3\;2\;1)$, index $48 \ne 16$). Conjugating $\alpha$ by $c_3 = (1\;2)(3\;4)$ (index $3$), $c_2 = (2\;4\;3)$ (index $2$), and $c_{11} = (1\;4)(2\;3)$ (index $11$) gives
+\[
+  c_{11} \alpha c_{11}^{-1} \;=\; \alpha^{-1} = 48, \qquad
+  [c_3 \alpha c_3^{-1},\; c_2 \alpha c_2^{-1}] \;=\; [34, 23] \;=\; 16 \;=\; \alpha,
+\]
+where $34 = (0\;2\;1\;4\;3)$ and $23 = (0\;1\;4\;2\;3)$, while $c_8 = c_3 c_{11} = (1\;3)(2\;4)$ and $c_7 = c_2 c_{11} = (1\;3\;4)$ satisfy $c_8 \alpha c_8^{-1} = (c_3 \alpha c_3^{-1})^{-1}$ and $c_7 \alpha c_7^{-1} = (c_2 \alpha c_2^{-1})^{-1}$.
+
+\begin{theorem}[Barrington $\{\oplus,\wedge,\neg\}$ compiler and $6$-wire commutator jump; \leanid{compileBarrington\_correct}, \leanid{a5\_computes\_conjAll}, \leanid{a5ChiralComm6\_changeCount\_ge\_five}]
+\label{thm:barrington}
+\leavevmode
+\begin{cenumerate}
+  \item[(1)] Every $\{\oplus, \wedge, \neg\}$ Boolean formula $F \in \mathrm{SignFormula}(n)$ compiles constructively to a single-wire program $\leanid{compileBarrington}(F)$ in $\mathrm{GroupWordProg}(n, A_5)$ so that for all $x \in \{0,1\}^n$,
+  \[
+    \mathrm{eval}_{A_5}(\leanid{compileBarrington}(F), x) \;=\;
+    \begin{cases}
+      \alpha & \mtxt{if } F(x) = 1,\\
+      e & \mtxt{if } F(x) = 0.
+    \end{cases}
+  \]
+  In particular, for \emph{every} $d \in \N$ (including $d = 3$ and $d = 5$, impossible over $Q_8$), there exists $P_d \in \mathrm{GroupWordProg}(d, A_5)$ recognizing $\AND_d$ with output in $\{e, \alpha\}$.
+  \item[(2)] Encode the $8$-element subset $S_8 = \{0, 1, 2, 3, 13, 16, 23, 34\} \subset A_5$ on $3$ bits, and define the $6$-wire chiral commutator predicate $\chi_{A_5}(x_0,\dots,x_5) = \mathbf{1}_{[g(x_0,x_1,x_2),\, h(x_3,x_4,x_5)] = \alpha}$. Then every shared-wire DAG $D \in \mathrm{Decider}(6)$ computing $\chi_{A_5}$ satisfies $\cand(D) \ge 5$ (compared to $\cand = 2$ for $6$-wire $Q_8$ multiplication).
+\end{cenumerate}
+\end{theorem}
+\begin{proof}
+For (1), structural induction on $F$: if $P$ evaluates to $\alpha^a$ and $Q$ evaluates to $\alpha^b$ ($a,b \in \{0,1\}$), then $\mathrm{conj}_{11}(P) \mathbin{+\!+} [\alpha]$ evaluates to $\alpha^{-a}\alpha = \alpha^{1-a}$ ($\neg a$); $\mathrm{conj}_3(P)\mathbin{+\!+}\mathrm{conj}_2(Q)\mathbin{+\!+}\mathrm{conj}_8(P)\mathbin{+\!+}\mathrm{conj}_7(Q)$ evaluates to $[34^a, 23^b] = \alpha^{a \wedge b}$; and $a \oplus b = \neg(\neg(a \wedge \neg b) \wedge \neg(\neg a \wedge b))$ reduces $\oplus$ to $\neg$ and $\wedge$. Folding $d$ conjunctions compiles $\AND_d$ for all $d \in \N$ (axiom footprint: \texttt{[propext, Quot.sound]}).
+
+For (2), because $\alpha^{-1} = 48 \ne 16 = \alpha$, chiral orientation breaks the $g \leftrightarrow h$ swap symmetry (which would force even Hamming weight on $[g,h] \ne e$): across all $64$ pairs in $S_8 \times S_8$, $[g, h] = 16$ holds uniquely at $(g,h) = (34, 23)$. Hence $\sum_{z \in \F_2^6} \mathrm{b2z}(\chi_{A_5}(z)) = 1 \in \F_2$ ($\deg_{\F_2}(\chi_{A_5}) = 6$), and Corollary~\ref{cor:odd-cube}(1) yields $\cand(D) \ge 6 - 1 = 5$.
+\end{proof}
+
+\section{2-Manifold \texorpdfstring{$S^2$}{S2} vs.\ \texorpdfstring{$T^2$}{T2} Van Kampen Holonomy and Relaxation Blindness}
+\label{sec:holonomy}
+
+We now lift non-abelian commutator structure from $1$-dimensional word programs to $2$-dimensional triangulated surfaces, showing how topological surface genus separates global satisfiability from simultaneous LP, $\Z$, all-modulus $\Z/m\Z$, and abelian-character relaxations.
+
+\subsection{Finite Exact-Cover Precursor: Four-Relaxation Blindness on Tables}
+
+As a $0$-dimensional combinatorial baseline, in any finite abelian group $(G, +)$, the existence of permutations $p, q \in \mathrm{Sym}(G)$ with $a + p(a) = q(a)$ for all $a \in G$ forces $\sum_{a \in G} a = 0$ (\leanid{abelian\_transversal\_sum\_zero}). Thus the cyclic Latin square $\Z/4\Z$ ($\sum_{a=0}^3 a = 6 \equiv 2 \ne 0$) and the Klein four-group Latin square $V_4 = \F_2^2$ ($\sum_{v \in V_4} v = 0$) share identical unit row/column marginals (\leanid{same\_pair\_marginals}) while having opposite transversal answers (\leanid{opposite\_cover\_answers}). Across all $576$ $4\times 4$ Latin squares ($144$ isotopic to the $V_4$ Cayley table (SAT) vs.\ $432$ isotopic to the $\Z/4\Z$ Cayley table (UNSAT) on $64$ incidence bits), a direct enumeration certifies that degree-$\le 1$ $\F_2$-tests fail (rank $28$), whereas an explicit degree-$2$ $\{\oplus,\wedge,1\}$ circuit ($\cand = 90$) separates all $576 / 576$ squares; similarly, on the $10$-vertex bridgeless cubic orbit ($45$ edge wires, Pentagonal Prism vs.\ Petersen graph), all $8$ nonempty $\le 3$-edge subgraph counts match identically over $\Z$ ($15$; $30, 75$; $10, 0, 60, 240, 145$) and non-symmetric degree $\le 2$ over $\F_2$ fails across $800$ labeled graphs (rank $621$), whereas the degree-$4$ $4$-cycle parity separates $800 / 800$. Furthermore, the $12$-row $3$-axis table $\leanid{latticeRows} : \mathrm{Fin}\,12 \to \mathrm{Fin}\,3 \to \mathrm{Fin}\,4$ admits:
+\begin{cenumerate}
+  \item[(i)] an exact uniform rational LP cover $(1/3, \dots, 1/3) \in [0,1]^{12}$ (\leanid{regular\_fractional\_cover});
+  \item[(ii)] an exact integer cover $w_{\Z} = (1,1,-1,0,0,1,0,1,0,0,1,0) \in \Z^{12}$ (\leanid{signed\_exact\_margins}); and
+  \item[(iii)] an exact $\F_2$ parity cover $w_{\F_2} \in \F_2^{12}$ satisfying every $\oplus$-only parity check (\leanid{mod2\_parity\_margins}),
+\end{cenumerate}
+while admitting zero binary $\{0,1\}$ covers (\leanid{no\_binary\_cover}). The coupled families of Definition~\ref{def:families} are a separate computation: both have $12N$ crossing equations, while their intrinsic $\F_2$ cut-ranks are $4N$ and $2N$ and are not matched.
+
+
+\begin{definition}[Coupled exact-cover families]
+\label{def:families}
+Fix $N \ge 1$. Both $A_N$ and $B_N$ are exact-cover systems on $24N$ variables, arranged as $2N$ blocks of twelve slots, with $N$ chords identifying left block $t$ with right block $t$. Each block contributes twelve cover equations, three axes times four labels. Each chord contributes twelve crossing equations $x_{t,s}=x_{N+t,s}$. Both families therefore have $12N$ crossing equations. That count belongs to this presentation, not to the cut itself.
+
+$A_N$ uses the twelve rows $(a,\beta_a \oplus k, a \oplus \beta_a \oplus k)$, $a \in \{0,\dots,3\}$, $k \in \{0,1,2\}$, $\beta = (0,2,3,1)$, and is satisfiable in $\{0,1\}$. $B_N$ uses the twelve-row lattice obstruction and is unsatisfiable in $\{0,1\}$. The intrinsic $\F_2$ cut-rank across the balanced left/right cut,
+\[
+\operatorname{rank}(H|_L)+\operatorname{rank}(H|_R)-\operatorname{rank}(H),
+\]
+is $4N$ for $A_N$ and $2N$ for $B_N$~\cite{Bouchet1987,OumSeymour2006}. The two families are not cut-rank-matched. The accompanying program \texttt{checks.py} checks both sequences for $N=1,2,3,4$. This comparison is a computation, not a kernel theorem.
+\end{definition}
+
+\subsection{All-\texorpdfstring{$N$}{N} Triangulated Spheres, Non-Central Gauge Conjugation, and Torus Reversal}
+
+An oriented triangular $2$-complex $\mathcal{K} \in \mathrm{TriSystem}(E, F)$ assigns to each face $f \in \{0,\dots,F-1\}$ three oriented edges $((e_1, \epsilon_1), (e_2, \epsilon_2), (e_3, \epsilon_3)) \in (\{0,\dots,E-1\} \times \{\pm 1\})^3$. For any group $G$ and edge $1$-cochain $a : \{0,\dots,E-1\} \to G$, the face holonomy around $f$ is
+\[
+  \mathrm{Hol}_G(\mathcal{K}, a, f) \;=\; \left(a(e_1)^{\epsilon_1} \cdot a(e_2)^{\epsilon_2}\right) \cdot a(e_3)^{\epsilon_3} \;\in\; G.
+\]
+Starting from the $6$-edge, $4$-face tetrahedron $\mathcal{S}_0 = \leanid{tetraSys}$ with oriented faces $((0,+),\allowbreak(3,+),\allowbreak(1,-))$, $((1,+),\allowbreak(5,+),\allowbreak(2,-))$, $((2,+),\allowbreak(4,-),\allowbreak(0,-))$, and $((4,+),\allowbreak(5,-),\allowbreak(3,-))$, define the infinite family of triangulated $2$-spheres $\mathcal{S}_N = \leanid{sphereSys}(N) \in \mathrm{TriSystem}(3N+6, 2N+4)$ recursively by stellar subdivision of the last face $f_{\mathrm{last}} = 2N+3$ (Figure~\ref{fig:holonomy}, left): introducing an interior vertex connected by three new directed spokes $d_1, d_2, d_3$ replaces face $((e_1,\epsilon_1),(e_2,\epsilon_2),(e_3,\epsilon_3))$ with the three subfaces
+\[
+  ((e_1,\epsilon_1), (d_2,+), (d_1,-)), \qquad
+  ((e_2,\epsilon_2), (d_3,+), (d_2,-)), \qquad
+  ((e_3,\epsilon_3), (d_1,+), (d_3,-)).
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92, >=stealth, thick]
+  % Left: stellar subdivision and gauge conjugation on S^2
+  \begin{scope}[xshift=0cm]
+    \coordinate (V1) at (0, 2.95);
+    \coordinate (V2) at (-2.85, -1.25);
+    \coordinate (V3) at (2.85, -1.25);
+    \coordinate (C)  at (0, 0.35);
+
+    \draw[->, blue!70!black, very thick] (V1) -- node[above left, font=\small] {$x_1' = x_3^{-1} x_1 x_3$} (V2);
+    \draw[->, blue!70!black, very thick] (V2) -- node[below, font=\small] {$x_2' = x_3^{-1} x_2 x_3$} (V3);
+    \draw[->, blue!70!black, very thick] (V3) -- node[above right, font=\small] {$x_3' = x_3$} (V1);
+
+    \draw[->, red!70!black, dashed] (V1) -- node[fill=white, inner sep=1.2pt, font=\footnotesize, pos=0.52] {$d_1 = e$} (C);
+    \draw[->, red!70!black, dashed] (V2) -- node[fill=white, inner sep=1.2pt, font=\footnotesize, pos=0.47] {$d_2 = (x_1')^{-1}$} (C);
+    \draw[->, red!70!black, dashed] (V3) -- node[fill=white, inner sep=1.2pt, font=\footnotesize, pos=0.47] {$d_3 = (x_1' x_2')^{-1}$} (C);
+
+    \fill (V1) circle (2pt) (V2) circle (2pt) (V3) circle (2pt);
+    \fill[red!70!black] (C) circle (2.2pt);
+
+    \node[font=\footnotesize] at (-0.92, 0.58) {$f_{2N+3}: e$};
+    \node[font=\footnotesize] at (0, -0.92) {$f_{2N+4}: e$};
+    \node[font=\footnotesize, text=red!70!black] at (0.92, 0.58) {$f_{2N+5}: g$};
+    \node[font=\small\bfseries] at (0, -2.15) {(a) Punctured $\mathcal{S}_{N+1} \cong S^2$ gauge};
+  \end{scope}
+
+  % Right: genus-1 Heawood torus fundamental domain
+  \begin{scope}[xshift=8.5cm]
+    \coordinate (A) at (-2.15, -1.25);
+    \coordinate (B) at (2.15, -1.25);
+    \coordinate (D) at (2.15, 2.65);
+    \coordinate (E) at (-2.15, 2.65);
+
+    \fill[blue!4] (A) rectangle (D);
+    \draw[->, blue!70!black, very thick] (A) -- node[below, font=\small] {$u$} (B);
+    \draw[->, teal!70!black, very thick] (B) -- node[right, font=\small] {$v$} (D);
+    \draw[->, blue!70!black, very thick] (E) -- node[above, font=\small] {$u$} (D);
+    \draw[->, teal!70!black, very thick] (A) -- node[left, font=\small] {$v$} (E);
+
+    \draw[gray!60, thin] (A) -- (D);
+    \draw[gray!60, thin] (-2.15, 0.7) -- (2.15, 0.7);
+    \draw[gray!60, thin] (0, -1.25) -- (0, 2.65);
+
+    \fill (A) circle (2pt) (B) circle (2pt) (D) circle (2pt) (E) circle (2pt);
+    \node[font=\small, align=center] at (0, 1.55) {$13$ untwisted faces: $e$};
+    \node[font=\small\bfseries, text=red!70!black, fill=white, inner sep=2pt] at (0.58, -0.22) {$f_{13}: [u,v] = g$};
+    \node[font=\small\bfseries] at (0, -2.15) {(b) Heawood $\mathcal{T} \cong T^2$ ($21$ edges, $14$ faces)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Stellar subdivision $\mathcal{S}_N \to \mathcal{S}_{N+1}$ on $S^2$: globally conjugating the parent cochain by $x_3^{-1}$ preserves $e$ on all untwisted faces while rotating $(x_3' x_1') x_2' = x_1 x_2 x_3 = g$ onto subface $2N+5$ without centrality. (b) On the genus-$1$ Heawood torus $\mathcal{T}$, the handle boundary realizes $[u,v] = g$ for all $60$ elements of $A_5$.}
+\label{fig:holonomy}
+\end{figure}
+
+The closure uses van Kampen's theorem~\cite{vanKampen1933}. The $7$-vertex torus triangulation is the map associated with Heawood's colour theorem~\cite{Heawood1890} and with Cs{\'a}sz{\'a}r's polyhedron~\cite{Csaszar1949}.
+
+\begin{theorem}[All-$N$ Van Kampen $S^2$ closure, non-central punctured delocalization, and $T^2$ handle reversal]
+\label{thm:surface-holonomy}
+Let $N \in \N$, and for $g \in G$ let $\tau_{N,g} : \{0,\dots,2N+3\} \to G$ denote the single-defect target $\tau_{N,g}(2N+3) = g$ and $\tau_{N,g}(f) = e$ for $f < 2N+3$.
+\begin{cenumerate}
+  \item[(1)] \textup{\textbf{(All-$N$ $S^2$ unsatisfiability; \leanid{sphereSys\_twisted\_unsat}, \leanid{a5\_sphereSys\_defect\_unsat})}} On $\mathcal{S}_N$, any $1$-cochain with $\mathrm{Hol}_G(\mathcal{S}_N, a, f) = e$ for all $f < 2N+3$ forces $\mathrm{Hol}_G(\mathcal{S}_N, a, 2N+3) = e$ (\leanid{sphereSys\_van\_kampen\_closure}, \leanid{a5\_sphereSys\_van\_kampen\_closure}). Hence $\tau_{N, -1}$ over $Q_8$ and $\tau_{N, g}$ for \emph{all} $59$ non-identity elements $g \in A_5 \setminus \{e\}$ are globally unsatisfiable on $\mathcal{S}_N$ for every $N \in \N$.
+  \item[(2)] \textup{\textbf{(Maximal $(2N+3)$-local punctured satisfiability; \leanid{sphereSys\_twisted\_punctured\_sat}, \leanid{a5\_sphereSys\_punctured\_sat})}} Deleting \emph{any} single face $f_{\mathrm{skip}} \in \{0,\dots,2N+3\}$ renders $\tau_{N, -1}$ over $Q_8$ and $\tau_{N, g}$ for every $g \in A_5$ satisfiable on the remaining $2N+3$ faces of $\mathcal{S}_N$.
+  \item[(3)] \textup{\textbf{(Genus-$1$ Heawood $T^2$ handle reversal.)}} (\leanid{a5\_heawoodTorus\_all\_defects\_sat}.) On the $7$-vertex, $21$-edge, $14$-face genus-$1$ Heawood torus triangulation $\mathcal{T} = \leanid{heawoodTorusSys}$, the explicit $21$-edge free-group formula
+  \[
+    \mathcal{A}_{u,v} \;=\; (u,\; uv,\; uv,\; e,\; e,\; e,\; e,\; v,\; e,\; u^{-1},\; u^{-1}v^{-1},\; e,\; e,\; e,\; v^{-1}u^{-1},\; v^{-1},\; e,\; v^{-1},\; e,\; e,\; v^{-1})
+  \]
+  realizes holonomy $e$ on faces $0,\dots,12$ and $[u,v]$ on face $13$, satisfying all $60 / 60$ defects $g \in A_5$ .
+\end{cenumerate}
+\end{theorem}
+\begin{remark}
+Over purely imaginary $Q_8$, a different all-imaginary cochain \leanid{heawoodTorusWitness} satisfies the $-1$ defect (\leanid{heawoodTorus\_twisted\_imag\_sat}). With $+1$ on face $13$ the system is unsatisfiable, since sign flips preserve the parity of $-1$ faces, and all $48$ Klein colourings give odd parity (a computation).
+\end{remark}
+\begin{proof}
+For (1), at $N = 0$, triviality on faces $0,1,2$ of $\mathcal{S}_0$ solves $a_3 = a_0^{-1} a_1$, $a_5 = a_1^{-1} a_2$, and $a_4 = a_0^{-1} a_2$, whereupon face $3$ evaluates to $(a_4 a_5^{-1}) a_3^{-1} = (a_0^{-1} a_2 a_2^{-1} a_1)(a_1^{-1} a_0) = e$ in any group. For $\mathcal{S}_{N+1}$, let $x_i = a(e_i)^{\epsilon_i}$ ($i=1,2,3$) on the subdivided face $2N+3$ of $\mathcal{S}_N$. By the induction hypothesis on the first $2N+3$ unchanged faces, $(x_1 x_2) x_3 = e$, whence conjugating by $x_3$ gives $(x_3 x_1) x_2 = x_3 ((x_1 x_2) x_3) x_3^{-1} = e$. Triviality on new faces $2N+3$ and $2N+4$ forces $d_2 = x_1^{-1} d_1$ and $d_3 = x_2^{-1} d_2 = x_2^{-1} x_1^{-1} d_1$, so new face $2N+5$ evaluates to $(x_3 d_1) d_3^{-1} = (x_3 d_1)(d_1^{-1} x_1 x_2) = (x_3 x_1) x_2 = e$.
+
+For (2) in centerless $A_5$ (the non-trivial case where $g$ does not commute with $x_3$): at $N = 0$, explicit single-edge witnesses solve each of the $4$ punctures. For $\mathcal{S}_{N+1}$, if $f_{\mathrm{skip}} \in \{2N+3, 2N+4, 2N+5\}$ is one of the three new subfaces, setting all old edges and $d_2$ to $e$ and setting $(d_1, d_3) = (g, e)$ (if $f_{\mathrm{skip}} = 2N+3$), $(e, g^{-1})$ (if $f_{\mathrm{skip}} = 2N+4$), or $(e, e)$ (if $f_{\mathrm{skip}} = 2N+5$) satisfies all non-skipped faces directly. If $f_{\mathrm{skip}} < 2N+3$ lies among the old faces, let $a_{\mathrm{raw}}$ be the inductive solution on $\mathcal{S}_N \setminus \{f_{\mathrm{skip}}\}$, so $(x_1^{\mathrm{raw}} x_2^{\mathrm{raw}}) x_3^{\mathrm{raw}} = g$ on face $2N+3$. Because $A_5$ has trivial center, setting $(d_1, d_2, d_3) = (e, (x_1^{\mathrm{raw}})^{-1}, (x_1^{\mathrm{raw}} x_2^{\mathrm{raw}})^{-1})$ directly would give holonomy $x_3^{\mathrm{raw}} x_1^{\mathrm{raw}} x_2^{\mathrm{raw}} = x_3^{\mathrm{raw}} g (x_3^{\mathrm{raw}})^{-1}$, which need not equal $g$ on face $2N+5$. Instead, \emph{globally gauge-conjugate} the old cochain by $(x_3^{\mathrm{raw}})^{-1}$ (Figure~\ref{fig:holonomy}a):
+\[
+  a_{\mathrm{old}}(e) \;=\; (x_3^{\mathrm{raw}})^{-1}\, a_{\mathrm{raw}}(e)\, x_3^{\mathrm{raw}}.
+\]
+Since conjugation is an automorphism of $A_5$, every untwisted face $f \ne f_{\mathrm{skip}}$ with $f < 2N+3$ retains holonomy $(x_3^{\mathrm{raw}})^{-1} e\, x_3^{\mathrm{raw}} = e$, while $x_3 = (x_3^{\mathrm{raw}})^{-1} x_3^{\mathrm{raw}} x_3^{\mathrm{raw}} = x_3^{\mathrm{raw}}$ and $x_1 x_2 = (x_3^{\mathrm{raw}})^{-1} (x_1^{\mathrm{raw}} x_2^{\mathrm{raw}}) x_3^{\mathrm{raw}}$. Extending $a_{\mathrm{old}}$ by $d_1 = e$, $d_2 = x_1^{-1}$, and $d_3 = (x_1 x_2)^{-1}$ yields holonomy $e$ on faces $2N+3$ and $2N+4$ and holonomy
+\[
+  (x_3 \cdot e)\cdot ((x_1 x_2)^{-1})^{-1} \;=\; x_3 (x_1 x_2) \;=\; x_3^{\mathrm{raw}} (x_3^{\mathrm{raw}})^{-1} (x_1^{\mathrm{raw}} x_2^{\mathrm{raw}}) x_3^{\mathrm{raw}} \;=\; (x_1^{\mathrm{raw}} x_2^{\mathrm{raw}}) x_3^{\mathrm{raw}} \;=\; g
+\]
+on face $2N+5$, with zero backtracking (the $A_5$ declaration uses \texttt{[propext, Quot.sound]}; the $Q_8$ declaration \texttt{sphereSys\_twisted\_punctured\_sat} uses \texttt{Classical.choice}).
+
+For (3), substituting $a = \mathcal{A}_{u,v}$ into the $14$ faces of $\mathcal{T}$ cancels faces $0,\dots,12$ identically and evaluates face $13 = ((14,-),(6,-),(10,+))$ to $((v^{-1} u^{-1})^{-1} \cdot e^{-1}) \cdot (u^{-1} v^{-1}) = (u v)(u^{-1} v^{-1}) = [u,v]$; plugging in $(u_g, v_g) = \leanid{a5CommWitness}(g)$ from Theorem~\ref{thm:a5-perfect} covers all $60$ elements of $A_5$.
+\end{proof}
+
+\subsection{Simultaneous LP, \texorpdfstring{$\Z$}{Z}, All-Modulus \texorpdfstring{$\Z/m\Z$}{Z/mZ}, and Abelian-Character Blindness}
+
+Although $\tau_{N, -1}$ ($Q_8$) and $\tau_{N, g}$ ($g \in A_5 \setminus \{e\}$) are globally unsatisfiable on $\mathcal{S}_N$ for every $N \in \N$, they are completely indistinguishable from the satisfiable untwisted sphere $\tau_{N, e}$ under standard linear, integer, modular, and character relaxations:
+
+\begin{theorem}[Simultaneous relaxation blindness on $Q_8$ and $A_5$ holonomy; \leanid{sphereSys\_abelian\_blind}, \leanid{imagMinus\_uniform\_LP\_marginals}, \leanid{imagSwap\_exact\_Z\_marginals}, \leanid{a5Defect\_uniform\_LP\_marginals}, \leanid{a5Swap\_exact\_Z\_marginals}, \leanid{a5Swap\_exact\_ZMod\_marginals}]
+\label{thm:blindness}
+\leavevmode
+\begin{cenumerate}
+  \item[(1)] \textup{\textbf{(Abelian character blindness.)}}
+Every $\Z/2\Z$-character $\chi$ of $Q_8 \times \Z/2\Z$ satisfies
+\[
+  \chi(\iota(\tau_{N,-1}(f))) = \chi(\iota(\tau_{N,1}(f))) = 0
+\]
+for all $N$ and $f$. Every homomorphism $\varphi : A_5 \to H$ into a commutative group $H$ satisfies $\varphi(\tau_{N,g}(f)) = 1_H$ for all $g \in A_5$.
+  \item[(2)] \textup{\textbf{(Uniform rational LP consistency)}} In imaginary $Q_8$ ($6$ states per edge), assigning weight $1/24 \in \Q \cap [0,1]$ to each of the $24$ imaginary triples $t_1 t_2 t_3 = -1$ gives total face weight $1$ and uniform single-edge marginal $1/6$ on every imaginary state. In $A_5$ ($60$ states per edge), for \emph{every} $g \in A_5$, assigning weight $1/3600 \in \Q \cap [0,1]$ to each of the $3{,}600$ triples $t_1 t_2 t_3 = g$ gives total face weight $1$ and uniform single-edge marginal $1/60$ on every $q \in A_5$, matching the untwisted $e$-faces across every edge-face incidence of $\mathcal{S}_N$.
+  \item[(3)] \textup{\textbf{($\Z$ and universal $\forall m\,\Z/m\Z$ marginal swaps)}} Over imaginary $Q_8$, the $5$-term signed weight $w_{Q_8} : Q_8^3 \to \Z$ supported purely on $-1$-triples,
+  \[
+    w_{Q_8} \;=\; +\delta_{(i,j,k)} + \delta_{(j,k,i)} + \delta_{(-k,-i,j)} - \delta_{(j,-i,k)} - \delta_{(-k,j,i)},
+  \]
+  has total weight $1$ and matches all three single-slot marginals of the single $+1$-triple $(i, k, j)$ over $\Z$ and $\Z/2\Z$. Over $A_5$, for the non-identity involution defect $c_{13} = (0\;1)(2\;3) \ne e$, the $7$-term signed weight $w_{A_5} : A_5^3 \to \Z$ supported purely on $c_{13}$-triples ($t_1 t_2 t_3 = c_{13}$),
+  \[
+    w_{A_5} \;=\; +\delta_{(0,0,13)} + \delta_{(4,30,15)} + \delta_{(6,24,0)} + \delta_{(13,6,4)} - \delta_{(4,6,13)} - \delta_{(6,30,4)} - \delta_{(13,24,15)},
+  \]
+  has total weight $1$ and matches all three single-slot marginals of the identity triple $(0, 0, 0)$ \emph{identically over $\Z$}, and therefore (by the ring homomorphism $\Z \to \Z/m\Z$) over $\Z/m\Z$ for \emph{every} modulus $m \in \N$, including every prime field $\F_p$.
+\end{cenumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) follows from $-1 \in [Q_8, Q_8] = \ker(\ab)$ and Theorem~\ref{thm:a5-perfect}. For Part~(2) in $A_5$, for any fixed $(t_1, t_2) \in A_5^2$ there is a unique $t_3 = (t_1 t_2)^{-1} g \in A_5$ solving $(t_1 t_2) t_3 = g$, and for any fixed $(t_2, t_3) \in A_5^2$ there is a unique $t_1 = g (t_2 t_3)^{-1} \in A_5$ solving $t_1 (t_2 t_3) = g$; summing $1/3600$ over the remaining $60$ free choices gives $60 / 3600 = 1/60$ in each of the three slots and $3600 / 3600 = 1$ overall. For Part~(3), inspect the three slot multisets of $w_{A_5}$:
+\begin{align*}
+  \mtxt{Slot 1:} &\quad (+0) + (+4 - 4) + (+6 - 6) + (+13 - 13) \;=\; \delta_0,\\
+  \mtxt{Slot 2:} &\quad (+0) + (+30 - 30) + (+24 - 24) + (+6 - 6) \;=\; \delta_0,\\
+  \mtxt{Slot 3:} &\quad (+0) + (+13 - 13) + (+15 - 15) + (+4 - 4) \;=\; \delta_0.
+\end{align*}
+Every non-zero label cancels in exact $(+1, -1)$ pairs over $\Z$, leaving $\delta_0$ in all three slots and casting via $\mathrm{Int.cast} : \Z \to \Z/m\Z$ to every modulus $m \in \N$ (\leanid{a5Swap\_exact\_ZMod\_marginals}).
+\end{proof}
+
+\section{Tractable Surface Holonomy and Unrestricted-\texorpdfstring{$A_5$}{A5} \texorpdfstring{$3$}{3}-CNF Encoding}
+\label{sec:dichotomy}
+
+Goldmann and Russell~\cite{GoldmannRussell2002} show systems of equations are $\mathsf{NP}$-complete over every non-abelian group, $Q_8$ included; we show $Q_8$ holonomy on closed surfaces reduces to $\F_2$-linear algebra plus one quadratic check, and give a kernel-checked $3$-CNF encoding into unrestricted $A_5$ systems.
+
+\subsection{Tractability of Closed \texorpdfstring{$Q_8$}{Q8} Surface Holonomy}
+\label{sec:q8-poly}
+The polynomial-time procedure in this subsection is a written argument. It is not a kernel-checked theorem.
+
+Let $\mathcal{K} \in \mathrm{TriSystem}(E, F)$ be a closed, connected, coherently oriented triangulated surface (each edge in exactly two faces); on general $2$-complexes the problem is $\mathsf{NP}$-complete~\cite{GoldmannRussell2002}. Let $\tau : \{0,\dots,F-1\} \to Q_8$ be any target assignment. Writing each edge variable as $a(e) = \mathrm{toQ}(s_e, u_e, v_e)$ with $s, u, v \in \F_2^E$, the multiplication law \eqref{eq:q8-mul} decomposes $\mathrm{Hol}_{Q_8}(\mathcal{K}, a, f) = \tau(f)$ into two coupled layers:
+\begin{cenumerate}
+  \item[(1)] an $\F_2$-linear boundary system $(\partial_2 u)_f = a_1(\tau(f))$, $(\partial_2 v)_f = a_2(\tau(f))$ on $(u, v) \in \F_2^{2E}$; and
+  \item[(2)] given any $(u,v)$ solving (1), an inhomogeneous $\F_2$-linear coboundary equation $(\partial_2 s)_f = s(\tau(f)) \oplus \Phi_f(u,v)$ for $s \in \F_2^E$, where $\Phi_f(u,v) \in \F_2$ is the quadratic $Q_8$ cocycle accumulated around face $f$ (accounting for edge-inversion signs $q^{-1}$ when $\epsilon = -1$).
+\end{cenumerate}
+Write $\Omega(u,v) = \bigoplus_{f=0}^{F-1} (s(\tau(f)) \oplus \Phi_f(u,v)) \in \F_2$. On a closed connected surface the sign layer is solvable iff $\Omega(u,v) = 0$ for some solution $(u,v)$ of (1); $\Omega$ is a quadratic function on that affine space, so feasibility is decided by checking whether it is identically $1$ (it is not lift-independent, even on $S^2$). This is a written procedure, checked exactly against backtracking on $20$ surfaces, including $\mathcal{S}_0,\dots,\mathcal{S}_3$ and $\mathcal{T}$; not a kernel theorem.
+
+\subsection{Boolean Carving and Unrestricted-\texorpdfstring{$A_5$}{A5} 3-CNF Compilation}
+
+By contrast, in a non-solvable centerless group such as $A_5$, the obstruction to simulating Boolean satisfiability without restricting variables $w_i \in A_5$ to a $2$-element subset is \emph{algebraic domain carving}: can pure group equations with constants force an unrestricted variable $w \in A_5$ to take values in a $2$-element Boolean subdomain?
+
+\begin{lemma}[Two-equation Boolean subdomain carving in $A_5$; \leanid{a5BoolDomainEq\_iff}]
+\label{lem:carving}
+Let $c_{13} = (0\;1)(2\;3)$ (Lehmer index $13$), $c_{30} = (0\;2)(1\;3)$ (index $30$), and $\alpha = (0\;1\;2\;3\;4)$ (index $16$). Define the pure $A_5$ predicate
+\[
+  \mathcal{D}_{A_5}(w) \;:\Longleftrightarrow\; \left(w\, c_{13}\, w^{-1} = c_{13}\right) \;\wedge\; \left((\alpha w)^5 = e\right).
+\]
+Then across all $60$ elements $w \in A_5$,
+\[
+  \mathcal{D}_{A_5}(w) \;\Longleftrightarrow\; \left(w = e \;\vee\; w = c_{30}\right).
+\]
+\end{lemma}
+\begin{proof}
+In $A_5$, the centralizer $C_{A_5}(c_{13}) = \{w \in A_5 : w c_{13} w^{-1} = c_{13}\}$ of the double transposition $(0\;1)(2\;3)$ is the $4$-element Klein four-group $V_4 = \{e, c_{13}, c_{30}, c_{43}\}$ (namely $\{\mathrm{id},\allowbreak (0\;1)(2\;3),\allowbreak (0\;2)(1\;3),\allowbreak (0\;3)(1\;2)\}$) fixing the point $4$. Multiplying each element of $V_4$ on the left by $\alpha = (0\;1\;2\;3\;4)$ yields:
+\begin{citemize}
+  \item $w = e$: $\alpha e = (0\;1\;2\;3\;4)$ has order $5$, so $(\alpha e)^5 = e$;
+  \item $w = c_{30}$: $\alpha c_{30} = (0\;3\;2\;1\;4)$ has order $5$, so $(\alpha c_{30})^5 = e$;
+  \item $w = c_{13}$: $\alpha c_{13} = (0\;2\;4)$ has order $3$, so $(\alpha c_{13})^5 = (\alpha c_{13})^2 \ne e$;
+  \item $w = c_{43}$: $\alpha c_{43} = (0\;4)(1\;3)$ has order $2$, so $(\alpha c_{43})^5 = \alpha c_{43} \ne e$.
+\end{citemize}
+Thus $\{w \in A_5 : \mathcal{D}_{A_5}(w)\} = \{e, c_{30}\}$ (verified across all $60$ elements by the Lean kernel, axiom footprint \texttt{[propext]}).
+\end{proof}
+
+Now define the commutator-conjugate bit transducer $\beta(w) = c_4 [w, c_3] c_4^{-1}$ (\leanid{a5ToAlphaBit}, with $c_4 = (1\;2\;3)$), which satisfies $\beta(e) = e$ and $\beta(c_{30}) = \alpha = 16$, together with the $5$-cycle Boolean operators $\mathcal{N}(v) = (c_{11} v c_{11}^{-1})\alpha$ (\leanid{a5NotAlpha}) and $\mathcal{M}(u, v) = [c_3 u c_3^{-1},\, c_2 v c_2^{-1}]$ (\leanid{a5AndAlpha}). For any $3$-CNF clause $\mathrm{cl} = ((i_1, p_1), (i_2, p_2), (i_3, p_3)) \in (\{0,\dots,n-1\} \times \{0,1\})^3$, set $\lambda(w, (i, p)) = \beta(w_i)$ if $p = 1$ and $\mathcal{N}(\beta(w_i))$ if $p = 0$, and define the clause group term (\leanid{a5ClauseAlpha})
+\[
+  \Gamma_{\mathrm{cl}}(w) \;=\; \mathcal{N}\!\left(\mathcal{M}\!\left(\mathcal{M}\!\left(\mathcal{N}(\lambda(w, \mathrm{cl}_1)),\, \mathcal{N}(\lambda(w, \mathrm{cl}_2))\right),\, \mathcal{N}(\lambda(w, \mathrm{cl}_3))\right)\right).
+\]
+
+\begin{theorem}[Unrestricted-$A_5$ $3$-CNF equisatisfiability; \leanid{a5\_3cnf\_equisatisfiable}]
+\label{thm:3cnf}
+For every $n \in \N$ and every $3$-CNF formula $\mathcal{F} = [\mathrm{cl}^{(1)}, \dots, \mathrm{cl}^{(m)}]$ over $n$ variables, $\mathcal{F}$ is Boolean-satisfiable ($\exists x \in \{0,1\}^n,\; \forall \mathrm{cl} \in \mathcal{F},\; \mathrm{evalClause3}(x, \mathrm{cl}) = 1$) if and only if there exists an unrestricted tuple $w \in A_5^n$ (each $w_i$ ranging over all $60$ elements of $A_5$) satisfying the system of pure $A_5$ group equations
+\[
+  \begin{cases}
+    w_i\, c_{13}\, w_i^{-1} = c_{13} \;\;\mtxt{and}\;\; (\alpha w_i)^5 = e & \mtxt{for all } i \in \{0,\dots,n-1\},\\[3pt]
+    \Gamma_{\mathrm{cl}}(w) = \alpha & \mtxt{for all } \mathrm{cl} \in \mathcal{F}.
+  \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+On $\{0,1\} \to \{e, c_{30}\}$ ($0 \mapsto e$, $1 \mapsto c_{30}$), direct evaluation shows $\beta(c_{30}^b) = \alpha^b$, $\mathcal{N}(\alpha^b) = \alpha^{1-b}$, and $\mathcal{M}(\alpha^a, \alpha^b) = \alpha^{a \wedge b}$. By De~Morgan's law, $\Gamma_{\mathrm{cl}}(c_{30}^{x_0}, \dots, c_{30}^{x_{n-1}}) = \alpha^{\mathrm{evalClause3}(x, \mathrm{cl})}$.
+
+($\Rightarrow$) Given a satisfying assignment $x \in \{0,1\}^n$, define $w_i = c_{30}^{x_i} \in \{e, c_{30}\}$. By Lemma~\ref{lem:carving}, $\mathcal{D}_{A_5}(w_i)$ holds for every $i$, and $\Gamma_{\mathrm{cl}}(w) = \alpha^1 = \alpha$ for every $\mathrm{cl} \in \mathcal{F}$.
+
+($\Leftarrow$) Given $w \in A_5^n$ satisfying all equations, Lemma~\ref{lem:carving} forces $w_i \in \{e, c_{30}\}$ for every $i$. Setting $x_i = \mathbf{1}_{w_i = c_{30}} \in \{0,1\}$ gives $w_i = c_{30}^{x_i}$, so $\alpha = \Gamma_{\mathrm{cl}}(w) = \alpha^{\mathrm{evalClause3}(x, \mathrm{cl})}$. Since $\alpha = 16 \ne 0 = e$, we must have $\mathrm{evalClause3}(x, \mathrm{cl}) = 1$ for every $\mathrm{cl} \in \mathcal{F}$ (axiom footprint \texttt{[propext, Quot.sound]}, zero \texttt{Classical.choice}).
+\end{proof}
+
+\begin{remark}[Triangular $2$-complex realization of unrestricted-$A_5$ equations]
+Every group multiplication $z = x \cdot y$ is equivalently the triviality of a single oriented triangle $((x,+),(y,+),(z,-))$ ($x y z^{-1} = e$), while constants ($c_{13}, \alpha, c_2, c_3, c_4, c_{11}$) are pinned on boundary/anchor edges. This construction compiles any $m$-clause $3$-CNF formula into an oriented triangular $2$-complex of size $O(n + m)$ whose unrestricted-$A_5$ holonomy feasibility matches Boolean $3$-SAT identically across $20 / 20$ benchmark formulas ($17$ SAT, $3$ UNSAT).
+\end{remark}
+
+\begin{remark}[Complexity regimes: $2$-manifold holonomy vs.\ \texttt{POL-SAT} vs.\ \texttt{POL-SYS}]
+\label{rem:regimes}
+This remark and Table~\ref{tab:holonomy-regimes} are a written comparison, not a kernel theorem. The tractability boundary in Theorem~\ref{thm:3cnf} separates three finite-group feasibility regimes:
+\begin{citemize}
+  \item \textbf{$2$-manifold surface holonomy} ($\in \mathsf{P}$ for \emph{every} finite group $G$, including $A_5$): on any closed or punctured orientable $2$-manifold, every edge belongs to at most two faces; contracting a dual spanning tree gauge-fixes all tree edges and collapses all face relations into a single fundamental-group commutator word, which is decided in linear time (and polynomial time for fixed finite $G$).
+  \item \textbf{Single-equation} \mtt{POL-SAT} ($Q_8 \in \mathsf{P}$ vs.\ $A_5$ $\mathsf{NP}$-complete): deciding a single group word equation $w(x_1,\dots,x_n) = g$ lies in $\mathsf{P}$ for $Q_8$~\cite{GoldmannRussell2002,Horvath2011} and is $\mathsf{NP}$-complete for $A_5$ via Barrington's $5$-cycle commutator compiler \cite{Barrington1989,BarringtonMcKenzie2000}.
+  \item \textbf{Coupled equation systems} \mtt{POL-SYS} (Goldmann--Russell~\cite{GoldmannRussell2002}): solving systems of equations is in $\mathsf{P}$ for abelian $G$ and $\mathsf{NP}$-complete for every non-abelian finite $G$ (including both $Q_8$ and $A_5$); Theorem~\ref{thm:3cnf} and its $O(n+m)$ $2$-complex realization give a kernel-checked instantiation for unrestricted $A_5$. The compilation theorem omits \texttt{Classical.choice}.
+\end{citemize}
+\end{remark}
+
+\begin{table}[htp]
+\centering
+\fontsize{9}{10.5}\selectfont
+\tabragged
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.23\textwidth}@{}}
+\toprule
+\textbf{Feasibility Regime} & \textbf{Abelian $G$} & \textbf{Nilpotent Non-Abelian ($Q_8$)} & \textbf{Non-Solvable ($A_5$)} \\
+\midrule
+$2$-manifold surface holonomy (unrestricted edges) &
+$\mathsf{P}$ (linear over $\Z/m\Z$ / $\F_p$) &
+$\mathsf{P}$ ($\F_2$-linear + $H^1$ cocycle; Section~\ref{sec:q8-poly}) &
+$\mathsf{P}$ (dual-tree contraction to one commutator word) \\
+\addrowgap
+Single-equation \texttt{POL-SAT} &
+$\mathsf{P}$ ($\F_p$ / $\Z$-linear) &
+$\mathsf{P}$ (degree-$(2,1,1)$ ceiling; Section~\ref{sec:barrington}) &
+$\mathsf{NP}$-complete (Barrington $5$-cycle compiler) \\
+\addrowgap
+Coupled systems \texttt{POL-SYS} (general $2$-complex) &
+$\mathsf{P}$ (Smith normal form / linear algebra) &
+$\mathsf{NP}$-complete (Goldmann--Russell~\cite{GoldmannRussell2002}) &
+$\mathsf{NP}$-complete (Theorem~\ref{thm:3cnf}; $O(n+m)$ $2$-complex) \\
+\bottomrule
+\end{tabular}
+\caption{Complexity separation across $2$-manifold surface holonomy, single-equation \texttt{POL-SAT}, and coupled equation systems \texttt{POL-SYS}.}
+\label{tab:holonomy-regimes}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{AtseriasBulatovDawar2009}
+A.~Atserias, A.~Bulatov, and A.~Dawar.
+\newblock Affine systems of equations and counting infinitary logic.
+\newblock \emph{Theoretical Computer Science}, 410:1666--1683, 2009.
+
+\bibitem{Barrington1989}
+D.~A.~M. Barrington.
+\newblock Bounded-width polynomial-size branching programs recognize exactly those languages in $\mathsf{NC}^1$.
+\newblock \emph{Journal of Computer and System Sciences}, 38(1):150--164, 1989.
+
+\bibitem{BarringtonTherien1988}
+D.~A.~M. Barrington and D.~Th{\'e}rien.
+\newblock Finite monoids and the fine structure of $\mathsf{NC}^1$.
+\newblock \emph{Journal of the ACM}, 35(4):941--952, 1988.
+
+\bibitem{BerkholzGrohe2015}
+C.~Berkholz and M.~Grohe.
+\newblock Limitations of algebraic approaches to graph isomorphism testing.
+\newblock In \emph{Proceedings of the 42nd International Colloquium on Automata, Languages, and Programming (ICALP)}, Part~I, LNCS 9134, pages 155--166. Springer, 2015.
+
+\bibitem{BoyarPeraltaPochuev2000}
+J.~Boyar, R.~Peralta, and D.~Pochuev.
+\newblock On the multiplicative complexity of Boolean functions over the basis $(\wedge, \oplus, 1)$.
+\newblock \emph{Theoretical Computer Science}, 235(1):43--57, 2000.
+
+\bibitem{CFI1992}
+J.-Y. Cai, M.~F{\"u}rer, and N.~Immerman.
+\newblock An optimal lower bound on the number of variables for graph identifications.
+\newblock \emph{Combinatorica}, 12(4):389--410, 1992.
+
+\bibitem{GoldmannRussell2002}
+M.~Goldmann and A.~Russell.
+\newblock The complexity of solving equations over finite groups.
+\newblock \emph{Information and Computation}, 178(1):253--262, 2002.
+
+\bibitem{MirwaldSchnorr1992}
+R.~Mirwald and C.~P. Schnorr.
+\newblock The multiplicative complexity of quadratic Boolean forms.
+\newblock \emph{Theoretical Computer Science}, 102(2):307--328, 1992.
+
+\bibitem{Schnorr1988}
+C.~P. Schnorr.
+\newblock The multiplicative complexity of Boolean functions.
+\newblock In \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes (AAECC-6)}, LNCS 357, pages 45--58. Springer, 1988.
+
+\bibitem{Tseitin1968}
+G.~S. Tseitin.
+\newblock On the complexity of derivation in propositional calculus.
+\newblock \emph{Studies in Constructive Mathematics and Mathematical Logic}, Part~II, pages 115--125, 1968.
+
+
+\bibitem{OumSeymour2006}
+S.~Oum and P.~Seymour.
+\newblock Approximating clique-width and branch-width.
+\newblock \emph{Journal of Combinatorial Theory, Series B}, 96(4):514--528, 2006.
+
+\bibitem{Bouchet1987}
+A.~Bouchet.
+\newblock Isotropic systems.
+\newblock \emph{European Journal of Combinatorics}, 8:231--244, 1987.
+
+\bibitem{Dickson1901}
+L.~E.~Dickson.
+\newblock \emph{Linear groups with an exposition of the Galois field theory}.
+\newblock B.\,G.~Teubner, Leipzig, 1901.
+
+\bibitem{BarringtonMcKenzie2000}
+D.~A.~M. Barrington, P.~McKenzie, C.~Moore, P.~Tesson, and D.~Th{\'e}rien.
+\newblock Equation satisfiability and program satisfiability for finite monoids.
+\newblock In \emph{Mathematical Foundations of Computer Science 2000}, Lecture Notes in Computer Science, vol.~1893, Springer, pp.~172--181.
+
+\bibitem{Horvath2011}
+G.~Horv{\'a}th.
+\newblock The complexity of the equivalence and equation solvability problems over nilpotent rings and groups.
+\newblock \emph{Algebra Universalis}, 66(4):391--403, 2011.
+
+\bibitem{KushilevitzMansour1991}
+E.~Kushilevitz and Y.~Mansour.
+\newblock Learning decision trees using the Fourier spectrum.
+\newblock In \emph{Proceedings of the Twenty-Third Annual ACM Symposium on Theory of Computing}, pp.~455--464, 1991.
+
+\bibitem{Heawood1890}
+P.~J.~Heawood.
+\newblock Map-colour theorem.
+\newblock \emph{Quarterly Journal of Mathematics}, 24:332--338, 1890.
+
+\bibitem{Csaszar1949}
+A.~Cs{\'a}sz{\'a}r.
+\newblock A polyhedron without diagonals.
+\newblock \emph{Acta Scientiarum Mathematicarum (Szeged)}, 13:140--142, 1949.
+
+\bibitem{vanKampen1933}
+E.~R.~van Kampen.
+\newblock On the connection between the fundamental groups of some related spaces.
+\newblock \emph{American Journal of Mathematics}, 55:261--267, 1933.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich.
+\newblock The Lean~4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, vol.~12699, pp.~625--635, 2021.
+
+\bibitem{Mathlib}
+The mathlib Community.
+\newblock The Lean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, pp.~367--381, 2020.
+
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Formal Status and Computational Certificates}
+\label{sec:formal}
+
+The arguments above are not all of one kind. This section records which statements are kernel-checked, which are written, and which are finite computations.
+
+\subsection{Kernel declarations and axioms}
+\label{sec:axioms}
+
+The kernel-checked statements were developed in Lean~4.36.0~\cite{Lean4} on Mathlib~\cite{Mathlib}, together with a prior formalization of the quaternion group, its boundary characters, and the standard alternating form. Of the cited names that appear as locked theorem declarations, nineteen record no use of \texttt{Classical.choice}. Thirteen depend on \texttt{propext} and \texttt{Quot.sound}, five on \texttt{propext} alone, and one on none of the three standard axioms. They fall in four groups.
+\begin{itemize}\raggedright
+\item Alternating group and compiler: \texttt{a5BoolDomainEq\_iff}, \texttt{a5Inv\_mul}, \texttt{a5Mul\_assoc}, \texttt{a5ToPerm\_mul}, \texttt{a5\_every\_elem\_is\_commutator}, \texttt{a5\_hom\_to\_commGroup\_trivial}, \texttt{a5\_computes\_conjAll}, \texttt{compileBarrington\_correct}.
+\item Boolean identity, not an alternating-group fact: \texttt{ObeliskV6}.\allowbreak \texttt{Analysis}.\allowbreak \texttt{Information}.\allowbreak \texttt{SignCircuitCut}.\allowbreak \texttt{commutator\_toggles\_change}.
+\item Three-conjunctive compilation: \texttt{a5\_3cnf\_equisatisfiable}.
+\item Sphere and torus: \texttt{sphereSys\_twisted\_unsat}, \texttt{sphereSys\_van\_kampen\_closure}, \texttt{a5\_sphereSys\_defect\_unsat}, \texttt{a5\_sphereSys\_punctured\_sat}, \texttt{a5\_sphereSys\_van\_kampen\_closure}, \texttt{heawoodTorus\_twisted\_imag\_sat}, and \texttt{a5\_heawoodTorus\_all\_defects\_sat}.
+\item Exact cover and sign class: \texttt{ObeliskV6}.\allowbreak \texttt{Analysis}.\allowbreak \texttt{Information}.\allowbreak \texttt{SignCircuitCut}.\allowbreak \texttt{no\_binary\_cover} and \texttt{ObeliskV6}.\allowbreak \texttt{Analysis}.\allowbreak \texttt{Information}.\allowbreak \texttt{SignCircuitCut}.\allowbreak \texttt{opposite\_cover\_answers}. \texttt{polySignClass\_change} and \texttt{polySignClass\_other} are registered and omit \texttt{Classical.choice}, but they are not cited in the body.
+\end{itemize}
+The punctured quaternion theorem \texttt{sphereSys\_twisted\_punctured\_sat} uses \texttt{Classical.choice}. So do the circuit and symplectic arguments of Sections~\ref{sec:dag} and~\ref{sec:symplectic}, Theorem~\ref{thm:q8-ceilings}, and all of Theorem~\ref{thm:blindness}. In that theorem, \texttt{a5Swap\_exact\_ZMod\_marginals} uses \texttt{Classical.choice}. Theorem~\ref{thm:barrington}(2) and the Section~\ref{sec:holonomy} marginal identities other than \texttt{no\_binary\_cover} and \texttt{opposite\_cover\_answers} use \texttt{Classical.choice} as well.
+
+\subsection{Written arguments and finite computations}
+\label{sec:written}
+
+The polynomial-time procedure of Section~\ref{sec:q8-poly} is a written argument. Remark~\ref{rem:regimes} and Table~\ref{tab:holonomy-regimes} are a written comparison. The period-3 staircase and the Dickson synthesis of Remark~\ref{rem:staircase} are computations, not kernel theorems. The $+1$ defect on face $13$ over purely imaginary $Q_8$ is unsatisfiable by the $48$ Klein-colouring computation recorded after Theorem~\ref{thm:surface-holonomy}; it is not a kernel theorem. The finite enumerations in the remarks of Sections~\ref{sec:dag}, \ref{sec:symplectic}, \ref{sec:holonomy} and \ref{sec:dichotomy} (exact-synthesis counts, subspace enumeration, Latin-square and cubic-graph ranks, the $20$-surface and $20$-formula benchmarks) are further computations, not in \texttt{checks.py} and not kernel proofs; the kernel statement of Theorem~\ref{thm:surface-holonomy}(3) covers $(u,v) =$ \leanid{a5CommWitness}$\,g$.
+
+Definition~\ref{def:families} is checked by \texttt{checks.py}, a Python standard-library program. For each $N=1,2,3,4$ it checks that both families have $12N$ crossing equations, that the satisfiable Klein family has cut-rank $4N$, and that the unsatisfiable lattice family has cut-rank $2N$. Those checks are not kernel proofs.
+
+{\raggedright
+Short names that also occur in other modules are cited from \texttt{ObeliskV6}.\allowbreak \texttt{Analysis}.\allowbreak \texttt{Information}.\allowbreak \texttt{SignCircuitCut}. The names are \texttt{Gate}, \texttt{latticeRows}, \texttt{no\_binary\_cover}, \texttt{opposite\_cover\_answers}, \texttt{same\_pair\_marginals}, \texttt{signed\_exact\_margins}, and \texttt{commutator\_toggles\_change}.
+
+Quaternion holonomy declarations, including \texttt{heawoodTorusWitness}, are in \texttt{ObeliskV6}.\allowbreak \texttt{Analysis}.\allowbreak \texttt{Information}.\allowbreak \texttt{CommutatorHolonomyCut}.
+
+Alternating-group and compiler declarations, including \texttt{a5CommWitness}, are in \texttt{ObeliskV6}.\allowbreak \texttt{Analysis}.\allowbreak \texttt{Information}.\allowbreak \texttt{NonSolvableHolonomyCut}.
+
+Citations use these public module names. No repository paths, internal script names, or private declaration names are used.
+\par}
+
+\end{document}

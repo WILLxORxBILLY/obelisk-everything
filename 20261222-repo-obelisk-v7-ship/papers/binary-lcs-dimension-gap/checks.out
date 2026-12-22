@@ -1,0 +1,82 @@
+========================================================================
+1. Small tables (Section 2)
+========================================================================
+free_check.py: binary LCS  F (27 variables, 19 rows)  and  H (24 variables, 18 rows)
+row sizes F: [3, 4, 5]  H: [4]
+
+(a) classical (GF(2)) satisfiability
+  F: inconsistent; incidence rank 15, dependency space dim 4; a smallest odd dependency (9 rows): {R2,R4,R6,R7,R10,R11,R14,R15,R17}
+  H: inconsistent; incidence rank 13, dependency space dim 5; a smallest odd dependency (9 rows): {R1,R3,R6,R8,R9,R11,R14,R15,R17}
+  F: single-row deletions that become classically satisfiable: ['R2']
+  H: single-row deletions that become classically satisfiable: []
+
+(b) explicit 4-dimensional solutions (exact integer matrices 2H_v, H_v = I - 2 v v^T/|v|^2)
+  rays 1..24 are the 24 Peres rays; orthogonal 4-subsets among them: 24 (18 rows of H + 6 others); orthogonal 5-subsets: 0; each ray lies in [3] rows of H
+  the 6 bases not used by H: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20], [21, 22, 23, 24]]
+  H: 24 reflections satisfy all 18 rows (symmetric, (2H)^2=4I, co-row commutation, products -16I): PASS
+  F: x1..x24 as for H, x25:=x1, x26:=x2, x27:=I satisfy all 19 rows: PASS
+
+(c) dimensions 1-3: dim 1 excluded by (a); dims 2 and 3 excluded by the written lemmas (determinant parity, shared eigenframe in dimension 2). Hence d_unitary(F) = d_unitary(H) = 4.
+
+    magic square (A(x)B written AB): IX XI XX / ZI IZ ZZ / ZX XZ YY
+    pure bases (joint eigenbases of the six lines): row1:[1, 2, 3, 4], row2:[5, 6, 7, 8], row3:[9, 10, 11, 12], col1:[13, 14, 15, 16], col2:[17, 18, 19, 20], col3:[21, 22, 23, 24]
+    rows of H as (square cell (i,j), eigenvalue of the cell on its two row-basis rays): R1=(1,1,+1) R2=(1,1,-1) R3=(1,2,+1) R4=(1,2,-1) R5=(1,3,+1) R6=(1,3,-1) R7=(2,1,+1) R8=(2,1,-1) R9=(2,2,+1) R10=(2,2,-1) R11=(2,3,+1) R12=(2,3,-1) R13=(3,1,+1) R14=(3,1,-1) R15=(3,2,+1) R16=(3,2,-1) R17=(3,3,+1) R18=(3,3,-1)
+
+(d) alternating forms on the label space L = GF(2)^n / rowspace
+  F: dim L = 12; 66 form coordinates; 4 dependency sign equations (basis); admissible forms (vanishing on co-row pairs) = 2^12
+     admissible forms by rank: {0: 1, 2: 18, 4: 81, 6: 300, 8: 2320, 10: 1376}
+     sign-feasible forms by rank: {6: 80, 8: 880, 10: 1088}  total 2048  [two independent methods agree; 4.4s]
+  H: dim L = 11; 55 form coordinates; 5 dependency sign equations (basis); admissible forms (vanishing on co-row pairs) = 2^10
+     admissible forms by rank: {0: 1, 2: 14, 4: 49, 6: 192, 8: 768}
+     sign-feasible forms by rank: {} (none)  total 0  [two independent methods agree; 1.2s]
+     infeasibility certificate: 23 co-row equations + the sign equation(s) of the dependency {R1,R3,R6,R8,R9,R11,R14,R15,R17} sum to 0 = 1
+  F: no feasible form of rank <= 4, so no Pauli/central solution of dimension < 8;
+     a rank-6 form realized on 3 qubits, checked as 8x8 matrices: PASS
+     => d_Pauli(F) = d_central(F) = 8;  H: no Pauli and no central solution in any dimension
+  structured 3-qubit rule (from 2-qubit H-assignments failing only R1): works for 8 of 8 such assignments
+     example (x1..x27), checked as 8x8 matrices:
+     x1=-XII x2=+XXI x3=+III x4=+IXI x5=+III x6=-ZII x7=-IZI x8=-ZZI x9=+III x10=-ZXI x11=-XZI x12=-YYI x13=+IIZ x14=-IXZ x15=-ZIZ x16=-ZXZ x17=+III x18=-XIX x19=-IZX x20=-XZI x21=-ZZX x22=-YYI x23=+III x24=+XXX x25=-XIX x26=+XXX x27=+IIX
+  enumerated witness (x1..x27): x1=+XII x2=+XXI x3=+III x4=+IXI x5=+III x6=+ZII x7=+IZI x8=+ZZI x9=+III x10=-ZXI x11=-XZI x12=+YYI x13=+IIX x14=-IXX x15=-ZIX x16=+ZXX x17=+III x18=+XIZ x19=+IZZ x20=+XZI x21=+ZZI x22=-YYZ x23=+IIZ x24=+XXI x25=-XIZ x26=-XXZ x27=-IIZ
+
+(e) single-row deletions
+  H: 4096 selections (one ray per pure basis -> +I, other rays -> signed square entries); none solves H; failing-row patterns realized: 3202
+     selection lemma verified for all 4096: products always correct; R(i,j,lam) fails (by non-commutation) iff e_ij != f_ij and lam = f_ij
+     every selection assignment also satisfies the six pure bases (as rows with b = 1)
+  H: each of the 18 deletions has a 2-qubit (4x4) Pauli solution failing exactly the deleted row: PASS
+  F: each of the 19 deletions has a 2-qubit Pauli solution failing exactly the deleted row: PASS
+     (deleting R1..R18: the H-solution for the same row, x25:=x1, x26:=x2 (x26:=I if R1), x27:=I; deleting R19: x25:=I, x26:=-x15x16, x27:=I)
+  F minus R2 is classically satisfiable (scalar solution checked); signs x1..x27: ++++++++++--++--++++++++-+-
+  => every proper row-subsystem of F or H has d_Pauli <= 4 and d_unitary in {1,4}: no gap
+
+(f) finite lemmas for the small-system bounds
+  magic square row/column signs (rows 1-3, cols 1-3): [0, 0, 0, 0, 0, 1] ; pentagram line signs: [1, 0, 0, 0, 0] (checked as matrices)
+  quartets of >=2-subsets with pairwise distance >=3 on r points: {2: 0, 3: 0, 4: 0, 5: 30} ; on 5 points all have zero sum: True
+  K5 edge sets, pairwise intersecting, every edge disjoint from an even number of them: 6 (empty set + 5 stars)
+  6-vertex graphs of min degree >= 3 containing K5 or subdivided K5: 301, all contain K_{3,3}
+
+ALL CHECKS PASSED  (6.6 s)
+========================================================================
+2. The 64^k versus 128^k family, base system (Section 4)
+========================================================================
+seed: 1084 triples {x,y,x^y} on labels 1..1023; 687 scalar, 381 mixed, 16 frame rows; 698 plain labels, 25 axes
+system: 1201 variables, 1290 equations (28 odd); 38 positive pair rows + 28 squares rebuilt by rule = formal lists; k=1,2,3 encodings match release SHA-256
+F_2: whole system inconsistent (no 1-dim solution); each square's six rows alone are inconsistent (each variable twice, right sides sum to 1)
+128-dim witness: all 1201 variables Hermitian involutions and signed 7-qubit Pauli tensors; all 1290 rows commute pairwise with product (-1)^b I (exact)
+64-dim witness: all 1201 variables Hermitian involutions; all 1290 rows commute pairwise with product (-1)^b I (tol 1e-10)
+negative control: flipping the sign of label 485 breaks row (485, 1008, 533)
+64-dim witness not central: C = A B A B for labels 50,44 does not commute with A
+spine: forced sign matrix J (38 zeros from pair rows, 28 ones from squares) has F_2-rank 12; six commuting words with dual flips verified; both witnesses realise J
+bridges: 42 triples, 93 letters; closure under seed rows reaches all 1023 labels [93, 156, 261, 429, 595, 723, 816, 870, 918, 969, 996, 1012, 1022, 1023]
+scalar part: incidence rank 686 on 698 plain labels, lift rank 12; unique dependency = the 30 formal rows, every letter even, inversion charge = formal value; row wedges rank 64, +charge rank 65 in Lambda^2 F_2^12; annihilator = {0, K}
+mixed rows: on each of the 25 axes the mixed edges connect all labels and their plain lifts span F_2^12
+frames: 16 orthogonal triples give a graph on the 25 axes with 48 edges; it has no proper 3-colouring (exhaustive search); deleting any one frame makes it 3-colourable
+frames: on every edge the two direction vectors are orthogonal and the two-qubit codes anticommute (witness side)
+128 witness: original labels map onto F_2^14 with nondegenerate form (7 qubits, tight); label 16 is plain and (1,4,16,2) is a square, so 16 anticommutes with 4 in every solution
+ALL CHECKS PASSED in 3.8 s
+========================================================================
+3. The 22-variable, 7-equation witness (Section 3)
+========================================================================
+{'dimension': 256, 'variables': 22, 'equations': 7, 'incidence_rank': 6, 'dependencies': [31], 'signs': [0, 0, 0, 0, 1, 1, 1]}
+witness check returned: {'dimension': 256, 'variables': 22, 'equations': 7, 'incidence_rank': 6, 'dependencies': [31], 'signs': [0, 0, 0, 0, 1, 1, 1]}
+========================================================================
+ALL CHECKS PASSED in 10.6 s

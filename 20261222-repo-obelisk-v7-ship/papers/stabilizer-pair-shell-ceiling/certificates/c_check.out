@@ -1,0 +1,97 @@
+
+========================================================================
+1. The publication law (independent bit flips with probability 1/5)
+========================================================================
+sum_z 4^(8-wt z) = 390625 = 5^8;  law(w)/5^8 = (1/5)^w (4/5)^(8-w) for w=0..8: OK
+even sector size = 128
+
+========================================================================
+2. The weight prices f(w) and the ceiling value
+========================================================================
+f = [0, 1, 4, 11, 24, 45, 60, 55, 112]
+sum_z 4^(8-wt z) f(wt z) = 1840720
+E_nu f(W) = 368144/78125 = 4.7122432
+ceiling 2 E f(W) / 56 = E f(W)/28 = 13148/78125 = 0.1682944000
+13148/78125 = 0.1682944 exactly: OK
+
+========================================================================
+3. Certificate A: parity-block inequality P <= E f(W), Lean-style enumeration
+========================================================================
+number of block lists (nonincreasing sizes, a parity per block): 746
+all 746 lists satisfy pairs*mass <= total(score); brute-force totals agree
+minimum slack E f(W) - P = 0 at [(0, False), (0, False), (0, False), (0, False), (0, False), (0, False), (0, False), (0, False)]
+number of tight lists (equality): 11
+   tight: [(0, False), (0, False), (0, False), (0, False), (0, False), (0, False), (0, False), (0, False)]  P = 0
+   tight: [(1, True), (0, False), (0, False), (0, False), (0, False), (0, False), (0, False)]  P = 1
+   tight: [(2, False), (0, False), (0, False), (0, False), (0, False), (0, False)]  P = 3
+   tight: [(3, False), (0, False), (0, False), (0, False), (0, False)]  P = 6
+   tight: [(3, True), (0, False), (0, False), (0, False), (0, False)]  P = 6
+   tight: [(4, False), (0, False), (0, False), (0, False)]  P = 10
+   tight: [(4, True), (0, False), (0, False), (0, False)]  P = 10
+   tight: [(5, False), (0, False), (0, False)]  P = 15
+   tight: [(6, False), (0, False)]  P = 21
+   tight: [(7, False)]  P = 28
+   tight: [(7, True)]  P = 28
+
+========================================================================
+4. Certificate B: exhaustive check over ALL linear subspaces U of F_2^8
+========================================================================
+subspaces by dimension: [1, 255, 10795, 97155, 200787, 97155, 10795, 255, 1]
+total subspaces checked: 417199 (= sum of Gaussian binomials [8 k]_2)
+every coset of every subspace satisfies |U| P(U) <= sum f(wt z); min slack = 0
+
+========================================================================
+5. The linear program and its exact optimum (attainment)
+========================================================================
+branch probabilities lambda = ['8109/78125', '18144/78125', '10416/78125', '3696/15625', '9408/78125', '10752/78125', '2688/78125', '128/390625', '512/390625']
+histogram constraints (9), total mass, objective: OK;  E[P] = 368144/78125 ; E[P]/28 = 13148/78125
+every primal branch is tight (P = E f(W)): complementary slackness OK
+symmetrised mixture: error z is distributed as 4^(8-wt z)/5^8 for all 256 z: OK
+attaining instrument: number of (branch type, placement) pairs: 311
+attaining instrument: release law exact on all 128 x 256 (x,g): OK
+attaining instrument: per-input per-pair aligned entry values: ['13148/78125']
+attaining instrument: mean contrast = 13148/78125 exactly (every x, every pair)
+
+========================================================================
+6. The three-qubit witness: tables, rounding rule, budgets
+========================================================================
+up/down tables = floor(62500000 * amplitude) of the 91% removal rule: OK (w=0..8)
+residual(w) = [115734752, 30713936, 7100032, 6303623, 2204796, 2320307, 1433818, 25753, 191800]
+all residuals nonnegative: OK
+  w=1: removal prob 0.90999988, addition prob 0.08999993
+  w=2: removal prob 0.90999999, addition prob 0.08999984
+  w=3: removal prob 0.90999941, addition prob 0.08999998
+  w=4: removal prob 0.90999914, addition prob 0.09000000
+  w=5: removal prob 0.90999646, addition prob 0.08999992
+  w=6: removal prob 0.90999276, addition prob 0.08999827
+  w=7: removal prob 0.90999936, addition prob 0.09000000
+
+========================================================================
+7. The three-qubit witness: release law, normalisation, orthogonality
+========================================================================
+for all 128 even x and 256 g: sum_a |row|^2 = law(wt(x+g)) 10^10 / D^2 = nu(x+g): OK
+sum_g = 62500000^2 for every even x (trace preservation on the sector): OK
+each main flag maps its even inputs injectively to the 8 levels; each input to <=1 level
+=> sum_a A_a^dag A_a = projector onto the even sector (column orthogonality): OK
+
+========================================================================
+8. The three-qubit witness: exact contrast numerator from the definitions
+========================================================================
+distinct values of sum_a Re<A_a x, H_ij A_a(x+e_i+e_j)> * D^2 over all 128 x 56 (x,i,j): {929987528063646}
+pascal 6 four (Lean recursion)   = 929987528063646
+direct sum over flags (above)    = 929987528063646
+sum_c edge(i,j,c), all 28 pairs  = 929987528063646
+RATE3 NUMERATOR = 929987528063646 ; denominator 62500000^2 = 3906250000000000
+rate3 = 464993764031823/1953125000000000 = 0.238076807184
+alternative value 929987520863646 differs by 7200000 -> REJECTED
+13148/78125 < 2380078/10^7 < rate3 and 238076805/10^9 < rate3 < 238076815/10^9: OK
+note: the rejected value also lies in (238076805, 238076815)/10^9: True
+gap rate3 - 13148/78125 = 136293764031823/1953125000000000 = 0.0697824072
+
+========================================================================
+9. Basis-measurement comparator
+========================================================================
+basis comparator: release law exact on all 256 x 256 (x,g); each row supported on one
+input, so every aligned entry vanishes and its contrast is 0
+
+ALL CHECKS PASSED

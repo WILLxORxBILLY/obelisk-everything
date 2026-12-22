@@ -1,0 +1,130 @@
+HOSTILE AUDIT: Theorem s-thm:imported6 (m = 6, one extra equation Q with a
+private variable  =>  d_unit = d_Pauli <= 8; in fact in {4,8}).
+
+Overall verdict: HOLDS CLEANLY.  Every step below is VALID; no step needed a
+repair of its mathematics.  Two presentation changes relative to the earlier
+written source: (a) the exclusions are re-derived directly for every
+labelled F instead of by propagation from 113 base cases; (b) the lower
+bound does not use Lemma s-lem:small (stated in the manuscript only with a
+proof sketch); it uses the closure/central-or-triangle iteration and the
+opposite-edge lemma, both proved in full in section_m6p.tex.
+
+Step-by-step
+------------
+1. Scope.  A private variable of Q lies in no dependency, so every
+   dependency lies in T; by Lemma s-lem:basic(c) T is the only one.  Q is
+   automatically independent of T.  VALID.
+
+2. Heavy classes (support >= 4 on T) commute with each other and with every
+   merged edge operator.  Proof: supports meet, except an edge class whose
+   support is the complement {a,b} of a weight-4 heavy; solve it from E_a,
+   all other classes at a meet the heavy.  VALID.
+   Question "can heavy factors fail to commute with factors of Q?": yes, and
+   it does not matter: the lower bound only uses the merged edge operators
+   and the commutation of full classes; the construction puts the identity
+   on heavy variables.  Likewise partial classes (factors inside and outside
+   Q) impose nothing in the reduced problem: dropped in the lower bound,
+   satisfied trivially in the construction.  VALID.
+
+3. Reduction, lower direction (Lemma s-lem:red6(1)): a solution of S of
+   dimension d restricts, on a joint heavy eigenspace, to a solution of
+   G(g,F) (vertex signs with odd product, F-edges commuting).  VALID.
+
+4. Reduction, upper direction (Lemma s-lem:red6(2)): class operator on a
+   representative outside Q (possible unless e in F), identity elsewhere,
+   one private variable := product of the other Q operators, sign correction
+   by Lemma s-lem:signs (only dependency T, realised sign odd).  VALID.
+   Checked numerically on whole systems by branch_s.py (see 11).
+
+5. Nonplanarity and the 14 types (Lemma s-lem:types).  Re-derived by
+   types6.py with two independent planarity criteria (subgraph of one of 195
+   labelled triangulations / contains K33, K5, K5 with subdivided edge):
+   32,071 + 697 = 2^15, 156 classes, 14 nonplanar.  VALID.
+
+6. Usable square => d = 4.  Magic square on the K33 copy, identity
+   elsewhere; tested edges inside the copy pairwise intersect, hence
+   commute.  16,446 labelled pairs, 647 orbits; words built and checked.
+   Lower bound 4 from Lemma s-lem:basic(b).  VALID.
+
+7. Graphs without K33 (K5 types).  Lower bound 8: suppress the sixth vertex
+   (leaf gives scalar; degree two identifies the two edges up to sign and
+   merges with a parallel edge), get an odd K5 system, Lemma f-lem:k33-k5.
+   VALID.  Construction: certificate gives a rank-6 exchange matrix for all
+   684 solvable labelled pairs (129 orbits) and exclusions for the rest.
+   The earlier written channel argument (put the pentagram operator on the
+   unconstrained channel of a two-channel edge) was also checked by hand and
+   is correct, but the paper uses the certificate.  VALID.
+
+8. Exclusions (the 3,845 orbits not previously re-derived).  Re-derived
+   directly for EVERY labelled F (no orbit or superset propagation):
+   closure by deletion steps, then
+     planar residual (generalises the 'octahedron' test): the non-central
+       edges form a planar graph  -> crossing rule contradiction;
+     wheel: five-cycle with pairwise commuting present edges, pentagram
+       drawn outside the wheel -> crossing rule contradiction.
+   Labelled counts for the ten K33 graphs: 60,122 excluded (59,277 planar,
+   845 wheel); all four K5 graphs: 8,532 (all planar).  Orbit count 3,845
+   reproduced exactly, per graph: 22,128,234,328,188,1094,795,579,391,86.
+   Soundness cross-check: no exclusion test fires on any pair that has an
+   exchange matrix (i.e. a Pauli solution).  The convex 'word' test was
+   implemented but never needed.  VALID.
+
+9. Constructions for the 194 orbits: an exchange matrix of rank 6 exists for
+   every labelled pair (3,476 incl. K5 types), realised by symplectic
+   elimination (Lemma s-lem:exchange), and all conditions of G(g,F) verified
+   on Pauli words; for orbit representatives also on 8x8 numpy matrices.
+   Minimum rank over ALL exchange matrices = 6 for all 194 (+129) orbits,
+   reproducing the earlier count.  VALID.
+
+10. Lower bound 8 for the 194 orbits (non-Pauli solutions included).
+   (a) Closure lemma: deletion steps preserve 'contains every
+       noncommuting pair'; in a closed relation an edge with <= 3 partners
+       has none or a triangle.  VALID.
+   (b) Central-or-triangle lemma: an edge commuting with all edges except
+       possibly a disjoint triangle is +-I in dimension < 8 (replace the
+       triangle factors by pairwise products, add a positive row; each
+       eigenspace carries an odd system).  Re-proved line by line.  VALID.
+   (c) Iteration ends in a planar graph for 191 orbits (2,785 labelled).
+       The relation is restricted and re-closed (slightly stronger than
+       recomputing from scratch; both are valid).  VALID.
+   (d) The 3 remaining orbits (7 labelled): g = K6 minus {ab,cd}, F
+       containing an opposite pair {ad,bc} of the 4-cycle a-c-b-d.  Opposite-
+       edge lemma: P_uv scalar leaves the planar octahedron; otherwise the
+       products Y_t of internal pairs satisfy Y_aY_c = Y_bY_d = D, and each
+       eigenspace of P_uv carries an odd system on 13 variables.  All four
+       product identities rechecked.  This bound holds in every dimension.
+       VALID.
+   Cross-check (lemma_checks.py): on all 909 rank-4 exchange matrices of the
+   square orbits the lemmas are consistent (removed edges scalar, nonscalar
+   edges form K33 with exactly disjoint pairs anticommuting).
+
+11. Whole-system counterexample search (branch_s.py, see branch_s.out):
+   minimum Pauli dimension of S computed exactly and independently of the
+   graph reduction (alternating forms on variables modulo row space,
+   vanishing on co-equation pairs, sorting parity of T odd), compared with
+   the reduced prediction; Pauli solution of S built by the recipe of step 4
+   and all seven equations multiplied out.  2,400 systems (seed 2026),
+   48 skipped as too large; 2,352 compared: 1,820 without solution, 158 of
+   dimension 4, 374 of dimension 8.  No mismatch; no system with
+   Pauli minimum above 8; no system where the reduced lower bound exceeds
+   the whole-system Pauli minimum (which would have refuted step 10).
+   VALID.
+
+12. d_unit = d_Pauli.  d_unit(S) >= d(g,F) = d_P(g,F) >= d_Pauli(S) >=
+   d_unit(S).  VALID.
+
+Notes for integration
+---------------------
+* The six-plus-one certificate WITHOUT private variable (Certificate
+  s-cert:six(i)) once dismissed sets f with no signed core matrix by citing
+  this theorem.  In the manuscript that step already cites Lemma
+  s-lem:excl(1),(2) directly, and in any case the present proof does not
+  use Theorem s-thm:sixsplit or Certificate s-cert:six, so there is no
+  circularity.
+* The bound d_unit = d_Pauli <= 8 for systems with at most six equations
+  (Corollary s-cor:six) does not depend on this theorem.
+* Remove s-thm:imported6 from the 'not proved' subsection, the asterisk in
+  Table s-tab:tree, and the corresponding sentences of Remark s-rem:status
+  and of the remark after the imported theorems.
+* section_m6p.tex compiled inside the full paper (scratch copy, tectonic
+  0.17.0): 0 undefined references, 0 overfull boxes; pages inspected.

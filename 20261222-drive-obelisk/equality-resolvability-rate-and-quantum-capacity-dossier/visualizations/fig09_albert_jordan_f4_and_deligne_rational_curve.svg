@@ -1,0 +1,88 @@
+<svg viewBox="0 0 760 312" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 400; stroke: none; }
+    .title { font-size: 15px; font-weight: 600; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #475569; }
+    .t-l1 { font-size: 14px; font-weight: 500; fill: #0f172a; }
+    .t-l2 { font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-style: italic; fill: #1e293b; }
+    .t-l4 { font-size: 12px; fill: #475569; }
+    .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+    .focal { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.35; }
+    .amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.35; }
+    .red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.35; }
+    .axis { fill: none; stroke: #64748b; stroke-width: 1.25; }
+    .grid { fill: none; stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3 4; }
+    .arrow { fill: none; stroke: #334155; stroke-width: 1.4; stroke-linecap: round; marker-end: url(#caret); }
+    .darrow { fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linecap: round; marker-end: url(#caret-b); }
+  </style>
+  <defs>
+    <marker id="caret" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 2.5 1.5 L 7.5 5 L 2.5 8.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="caret-b" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 2.5 1.5 L 7.5 5 L 2.5 8.5" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="312" fill="#ffffff"/>
+  <text class="title" x="24" y="26">Figure 9 — Deligne's Universal Rational Dual-Coxeter h∨ Adjoint Partition &amp; SO(3) Rung-3 Collapse (Theorem 24)</text>
+  <text class="sub" x="24" y="44">Exact rational GNS shares d_i(h)/d_g(h)² summing identically to 1 across h ∈ {2,3,4,6,9,12,18,30}; X₂(2)=Y₂'(2)=0 collapses Z_GNS: 5 → 3.</text>
+
+  <line x1="76" y1="62" x2="98" y2="62" stroke="#2563eb" stroke-width="2.4"/>
+  <text class="t-l4" x="104" y="62" dominant-baseline="central">X₂ / d_g² (Λ²)</text>
+  <line x1="214" y1="62" x2="236" y2="62" stroke="#16a34a" stroke-width="2.4"/>
+  <text class="t-l4" x="242" y="62" dominant-baseline="central">Y₂ / d_g² (2θ)</text>
+  <line x1="354" y1="62" x2="376" y2="62" stroke="#d97706" stroke-width="2.4"/>
+  <text class="t-l4" x="382" y="62" dominant-baseline="central">Y₂' / d_g²</text>
+  <line x1="468" y1="62" x2="490" y2="62" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text class="t-l4" x="496" y="62" dominant-baseline="central">(1 + d_g) / d_g²</text>
+  <text class="t-l2" x="614" y="62" dominant-baseline="central" fill="#0f172a">F₄ V₂₆: s_N=[1,0,1,1,5,15]</text>
+
+  <line class="grid" x1="76" y1="76" x2="716" y2="76"/>
+  <line class="grid" x1="76" y1="136" x2="716" y2="136"/>
+  <line class="grid" x1="76" y1="196" x2="716" y2="196"/>
+  <line class="axis" x1="76" y1="76" x2="76" y2="256"/>
+  <line class="axis" x1="76" y1="256" x2="722" y2="256"/>
+
+  <polyline points="76.0,122.7 81.7,165.9 87.4,189.5 93.1,204.0 98.9,213.8 110.3,225.9 121.7,233.0 133.1,237.6 144.6,240.8 167.4,244.9 190.3,247.4 213.1,249.0 236.0,250.1 270.3,251.3 304.6,252.1 338.9,252.7 373.1,253.1 407.4,253.5 441.7,253.7 487.4,254.0 533.1,254.2 578.9,254.4 624.6,254.6 670.3,254.7 716.0,254.8" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <polyline points="76.0,89.3 81.7,107.3 87.4,118.0 93.1,124.8 98.9,129.4 110.3,135.1 121.7,138.1 133.1,139.8 144.6,140.7 167.4,141.2 190.3,140.8 213.1,140.1 236.0,139.2 270.3,137.7 304.6,136.2 338.9,134.7 373.1,133.4 407.4,132.1 441.7,131.0 487.4,129.6 533.1,128.3 578.9,127.2 624.6,126.1 670.3,125.2 716.0,124.3" fill="none" stroke="#16a34a" stroke-width="2.3"/>
+  <polyline points="76.0,256.0 81.7,214.8 87.4,190.1 93.1,173.7 98.9,162.2 110.3,147.3 121.7,138.1 133.1,132.0 144.6,127.7 167.4,122.1 190.3,118.6 213.1,116.3 236.0,114.7 270.3,112.9 304.6,111.8 338.9,110.9 373.1,110.3 407.4,109.8 441.7,109.4 487.4,109.0 533.1,108.6 578.9,108.4 624.6,108.2 670.3,108.0 716.0,107.8" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+  <polyline points="76.0,256.0 81.7,235.9 87.4,226.5 93.1,221.4 98.9,218.5 110.3,215.7 121.7,214.7 133.1,214.5 144.6,214.8 167.4,215.8 190.3,217.2 213.1,218.6 236.0,220.1 270.3,222.1 304.6,223.9 338.9,225.7 373.1,227.2 407.4,228.6 441.7,229.9 487.4,231.4 533.1,232.8 578.9,234.1 624.6,235.2 670.3,236.2 716.0,237.1" fill="none" stroke="#d97706" stroke-width="2.3"/>
+  <circle cx="76.0" cy="89.3" r="3.3" fill="#16a34a"/>
+  <circle cx="76.0" cy="256.0" r="4.8" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="98.9" cy="129.4" r="3.3" fill="#16a34a"/>
+  <circle cx="98.9" cy="162.2" r="3.3" fill="#2563eb"/>
+  <circle cx="98.9" cy="218.5" r="3.3" fill="#d97706"/>
+  <circle cx="121.7" cy="138.1" r="3.3" fill="#16a34a"/>
+  <circle cx="121.7" cy="138.1" r="3.3" fill="#2563eb"/>
+  <circle cx="121.7" cy="214.7" r="3.3" fill="#d97706"/>
+  <circle cx="167.4" cy="141.2" r="3.3" fill="#16a34a"/>
+  <circle cx="167.4" cy="122.1" r="3.3" fill="#2563eb"/>
+  <circle cx="167.4" cy="215.8" r="3.3" fill="#d97706"/>
+  <circle cx="236.0" cy="139.2" r="3.3" fill="#16a34a"/>
+  <circle cx="236.0" cy="114.7" r="3.3" fill="#2563eb"/>
+  <circle cx="236.0" cy="220.1" r="3.3" fill="#d97706"/>
+  <circle cx="304.6" cy="136.2" r="3.3" fill="#16a34a"/>
+  <circle cx="304.6" cy="111.8" r="3.3" fill="#2563eb"/>
+  <circle cx="304.6" cy="223.9" r="3.3" fill="#d97706"/>
+  <circle cx="441.7" cy="131.0" r="3.3" fill="#16a34a"/>
+  <circle cx="441.7" cy="109.4" r="3.3" fill="#2563eb"/>
+  <circle cx="441.7" cy="229.9" r="3.3" fill="#d97706"/>
+  <circle cx="716.0" cy="124.3" r="3.3" fill="#16a34a"/>
+  <circle cx="716.0" cy="107.8" r="3.3" fill="#2563eb"/>
+  <circle cx="716.0" cy="237.1" r="3.3" fill="#d97706"/>
+  <text class="t-l4" x="66" y="76" text-anchor="end" dominant-baseline="central">0.60</text>
+  <text class="t-l4" x="66" y="136" text-anchor="end" dominant-baseline="central">0.40</text>
+  <text class="t-l4" x="66" y="196" text-anchor="end" dominant-baseline="central">0.20</text>
+  <text class="t-l4" x="66" y="256" text-anchor="end" dominant-baseline="central">0.00</text>
+  <text class="t-l4" x="76.0" y="274" text-anchor="middle">2 (a₁)</text>
+  <text class="t-l4" x="121.7" y="274" text-anchor="middle">4 (g₂)</text>
+  <text class="t-l4" x="167.4" y="274" text-anchor="middle">6 (d₄)</text>
+  <text class="t-l4" x="236.0" y="274" text-anchor="middle">9 (f₄)</text>
+  <text class="t-l4" x="304.6" y="274" text-anchor="middle">12 (e₆)</text>
+  <text class="t-l4" x="441.7" y="274" text-anchor="middle">18 (e₇)</text>
+  <text class="t-l4" x="716.0" y="274" text-anchor="middle">30 (e₈)</text>
+  <text class="t-l4" x="396" y="296" text-anchor="middle">Dual Coxeter Number h (Deligne Exceptional Series; 1 + d_g + d_Y₂ + d_Y₂' + d_X₂ ≡ d_g²)</text>
+  <text class="t-l2" x="92" y="242" fill="#dc2626">h=2: X₂=Y₂'=0 (5→3)</text>
+  <text class="t-l2" x="134" y="152" fill="#0f172a">h=4 (g₂): 77/196 tie</text>
+</svg>

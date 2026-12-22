@@ -1,0 +1,889 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{microtype}
+\allowdisplaybreaks
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Carrier undercut and confinement horizons]
+{Carrier-Algebra Memory Undercut, Fusion-Index Locking,
+and $2d+1$ Confinement Horizons in Monitored Quantum Processes}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 81P45; Secondary 46L53, 81P16, 60J10}
+\keywords{quantum memory, stochastic divisibility, fusion index,
+confinement, quant-ph, math.OA}
+\begin{document}
+\begin{abstract}
+A monitored stochastic schedule on a finite alphabet is divisible, in
+the sense that every later transition matrix factors through an earlier
+one, if and only if each separated probability column recovers the next.
+On an unbalanced binary return whose display is four-dimensional, two
+blocks of size two, spanned by display basis vectors (equivalently,
+containing the display's diagonal algebra), are a minimum-index carrier
+and cost one bit of hidden entropy, while the single block $M_4$ costs
+exactly the binary entropy $h_2(1/4)$. The reduction is $18.87$ percent
+to two decimal places. A balanced Tambara--Yamagami defect attains the
+logarithm of its complete index, so the same enlargement does not
+undercut that task. On the alternating hexagon, the kernel of the
+escape effect at time $2d+1$ is the span of the arc-confined states,
+for every site dimension $d$. The resulting horizon is at most $2d+1$.
+The cyclic shift has $S=0$ and $\ker E_2=H$, so the horizon at $d=1$
+is exactly $3$. A written construction matches this bound for every
+$d\ge 1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Quantum computational mechanics compares the memory needed to generate
+a classical process with the memory of a quantum model of the same
+statistics
+\cite{TGVG,GLTVG,EG,TGMCVG,Elliott,Wolff,Poem,Barandes}.
+The comparison is useful only when the visible stochastic law and the
+carrier algebra are kept separate. A one-qubit generator of a
+classically non-Markovian renewal can have infinite causal-state
+entropy. That fact is not new, and this article does not reprove it.
+Elliott's account of causal memory identifies the minimum memory entropy
+of a finite-dimensional primitive generator with an entanglement
+entropy, and shows that memoryful processes in that class have infinite
+quantum Markov order under sharp measurements \cite{Elliott}. Barandes
+formulates the visible law as an indivisible stochastic process: later
+transition matrices need not factor through earlier ones \cite{Barandes}.
+Poem-Kalogerakis bounds that indivisibility by hidden information
+\cite{Poem}. None of these statements is the theorem proved below.
+
+Three facts are. First, for a stochastic schedule whose rows separate
+inputs, divisibility is equivalent to recovery of successive columns.
+Second, on one unbalanced binary return, enlarging the carrier from two
+blocks of size two, spanned by the display basis, to one block of size
+four lowers the required hidden entropy from one bit to $h_2(1/4)$,
+whereas a balanced Tambara--Yamagami defect of cyclic order $n$ locks
+the minimum at the logarithm of its complete index. Third, on a
+six-cycle instrumented by two perfect matchings, every state outside
+the arc-confined subspace has a nonzero escape amplitude by time
+$2d+1$, uniformly in the site dimension $d$.
+
+The confinement theorem is independent of that comparison. Its upper
+bound, the persistence of the kernel after the cutoff, and the existence
+of a dimension-one cyclic witness are kernel-checked in Lean~4.36.0.
+The equality of the horizon at $d=1$ with $3$ is the direct count of
+that cyclic shift, not a further kernel theorem. Matching lower bounds
+for every $d\ge 1$ are written arguments. Their combinatorial side,
+including the kernels of the permutation device for $d=1$ through $8$,
+is checked by exact integer arithmetic. A finite-rank ceiling with
+contradictory hypotheses is not used.
+
+\section{Separated schedules}
+\label{sched}
+Let $n\ge 1$ and let a table be a function $a\colon\{0,\ldots,n-1\}^2
+\to\mathbb R$. It is \emph{stochastic} when its entries are nonnegative
+and each column sums to one. The \emph{column} of input $x$ is the
+vector $y\mapsto a(y,x)$. A table is \emph{separated} when every nonzero
+row has a representative input whose whole column equals the column of
+every input that charges that row. Equivalently, there is a function
+$\rho$ from rows to inputs such that $a(j,x)\ne 0$ implies
+$a(i,\rho(j))=a(i,x)$ for every row $i$.
+
+A family $(T_t)_{t\ge 0}$ of stochastic tables is \emph{divisible} when,
+for all $s\le t$, there is a stochastic table $D$ with $T_t=DT_s$.
+Here $(DT)(i,x)=\sum_j D(i,j)T(j,x)$. A function $f$ \emph{recovers} a
+function $g$, on the same finite domain, when $g$ is constant on the
+fibres of $f$. For columns, this is the existence of a decoder from the
+observed earlier column to the later column.
+
+\begin{lemma}
+\label{pair}
+Let $a$ and $b$ be stochastic $n\times n$ tables, and assume $a$ is
+separated. Then $b=Da$ for some stochastic $D$ if and only if the
+columns of $a$ recover the columns of $b$.
+\end{lemma}
+\begin{proof}
+Recovery means that equal columns of $a$ have equal columns of $b$.
+If $b=Da$ and two inputs have the same $a$-column, they have the same
+$b$-column, so recovery holds.
+
+Conversely, choose row representatives $\rho$ from separation. Define
+$D(i,j)=b(i,\rho(j))$. Nonnegativity and column sums pass from $b$ to
+$D$, so $D$ is stochastic. For each input $x$ and row $i$,
+\[
+b(i,x)=b(i,x)\sum_j a(j,x)
+=\sum_j b(i,x)\,a(j,x),
+\]
+because $a$ is stochastic. If $a(j,x)=0$ the summand vanishes. If not,
+separation and recovery give $b(i,\rho(j))=b(i,x)$. Thus
+$b(i,x)=\sum_j D(i,j)a(j,x)$.
+\end{proof}
+
+\begin{theorem}
+\label{schedule}
+Let $(T_t)_{t\ge 0}$ be stochastic $n\times n$ tables, each separated.
+The family is divisible if and only if, for every $t$, the columns of
+$T_t$ recover the columns of $T_{t+1}$.
+\end{theorem}
+\begin{proof}
+Divisibility at consecutive times and Lemma~\ref{pair} give one
+direction. Conversely, assume successive recovery. For $s\le u$,
+recovery is transitive along the chain $s,s+1,\ldots,u$: equal columns
+at time $s$ remain equal at time $u$. Lemma~\ref{pair}, applied to the
+separated table $T_s$ and the stochastic table $T_u$, supplies the
+divider.
+\end{proof}
+
+The separation hypothesis is necessary for the construction of $D$ from
+row representatives. Without it, recovery of columns is still necessary
+for divisibility, because a divider cannot split equal earlier columns,
+but it need not be sufficient.
+
+\begin{proposition}
+\label{pairing}
+Let
+\[
+M=\frac12\begin{pmatrix}
+0&1&1&0\\ 1&0&0&1\\ 1&0&0&1\\ 0&1&1&0
+\end{pmatrix},
+\quad
+N=\frac12\begin{pmatrix}
+1&0&0&1\\ 0&1&1&0\\ 0&1&1&0\\ 1&0&0&1
+\end{pmatrix},
+\]
+and let $S$ be the permutation matrix of the reversal
+$(0,1,2,3)\mapsto(3,2,1,0)$. Then $M$ and $N$ are stochastic,
+$M^2=N$, $MN=M$ and $SN=N$. The transposition $(1\ 2)$ also satisfies
+$SN=N$, so either works; Lean \texttt{monitorEntries} uses the
+transposition. This $S$ is that permutation, not the confined span of
+Section~\ref{horizon}. The schedule $T_t=M^t$, with $M^0=I$, is
+divisible.
+\end{proposition}
+\begin{proof}
+These matrix identities are finite rational calculations. The
+standard-library checker recorded with this article confirms them,
+including $SN=N$ for both permutations. For
+$s\le t$, the divider $M^{t-s}$ satisfies $T_t=M^{t-s}T_s$.
+\end{proof}
+
+This is a finite-alphabet Markov schedule. Its classical state space
+has four points, so its statistical complexity is finite. The
+kernel-checked divisibility statement is the corresponding four-outcome
+monitored family, not a one-qubit renewal.
+
+\section{Carrier undercut}
+\label{undercut}
+Let $d=4$ and write $M_4(\mathbb C)$ for the full matrix algebra. A
+\emph{contest} consists of effects $E_0,E_1$ and states $X_0,X_1$ such
+that each $E_b$ and $X_b$ is positive semidefinite, $E_0+E_1=I$,
+$\tr X_b=1$, $E_b X_b=X_b$, and every diagonal entry of $X_b$ equals
+$1/4$. The prior is $p(0)=1/4$ and $p(1)=3/4$. The \emph{mean cost} is
+\[
+\operatorname{mean}(X,E)
+=\sum_{b\in\{0,1\}} p(b)\,
+\bigl(2-S(X_b)/\ln 2\bigr),
+\]
+where $S(\rho)=-\tr(\rho\ln\rho)$ is the von Neumann entropy in nats.
+The diagonal of each $X_b$ is uniform, so its Shannon entropy is
+$2$ bits; the summand is that entropy minus the von Neumann entropy in
+bits. Write
+\[
+h_2(q)=-q\log_2 q-(1-q)\log_2(1-q)
+\]
+for $q\in(0,1)$, and $h_2(0)=h_2(1)=0$.
+
+\begin{lemma}
+\label{budget}
+Let $E$ and $\rho$ be positive semidefinite, with $\tr\rho=1$ and
+$E\rho=\rho$. For every $c>0$,
+\[
+S(\rho)\le c\,\tr(E)-1-\ln c.
+\]
+\end{lemma}
+\begin{proof}
+On every eigenvector of $\rho$ with positive eigenvalue $\lambda$, the
+identity $E\rho=\rho$ forces eigenvalue $1$ for $E$. In that eigenbasis
+the corresponding diagonal entry of $E$ is $1$. Off the support, $E$
+has nonnegative diagonal because $E$ is positive semidefinite. Thus
+$\tr(E)$ is at least the number of positive eigenvalues.
+
+For $x>0$ and $c>0$, the function $x\ln x-x+1$ has derivative $\ln x$
+and second derivative $1/x$, so its minimum on $(0,\infty)$ is $0$ at
+$x=1$. Hence $-x\ln x\le 1-x$. Substituting $x=\lambda/c$ gives
+\[
+-\lambda\ln(\lambda/c)\le c-\lambda,
+\]
+and therefore $-\lambda\ln\lambda\le c-\lambda-\lambda\ln c$. Summing
+over the positive eigenvalues yields
+\[
+S(\rho)\le c\cdot r-1-\ln c,
+\]
+where $r$ is the number of those eigenvalues. Since $c>0$ and
+$\tr(E)\ge r$, the claim follows.
+\end{proof}
+
+\begin{lemma}
+\label{flat}
+For every contest, $\operatorname{mean}(X,E)\ge h_2(1/4)$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{budget} to each label $b$, with
+$c=1/(4p(b))$. Then
+\[
+S(X_b)\le \frac{\tr(E_b)}{4p(b)}-1+\ln\bigl(4p(b)\bigr).
+\]
+Multiply by $p(b)>0$ and rearrange:
+\[
+p(b)\bigl(\ln 4-S(X_b)\bigr)
+\ge -p(b)\ln p(b)+p(b)-\tr(E_b)/4.
+\]
+Sum over $b$. The prior sums to $1$, and $\tr(E_0)+\tr(E_1)=\tr(I)=4$,
+so the linear terms cancel. The left side becomes the mean cost times
+$\ln 2$, and the right side is the Shannon entropy of $p$ in nats.
+That entropy is $h_2(1/4)\ln 2$.
+\end{proof}
+
+\begin{lemma}
+\label{realizations}
+There is a contest of mean cost $1$, realized by two orthogonal blocks
+of size two. There is a contest of mean cost $h_2(1/4)$, realized by
+one block of size four. The second cost is strictly smaller.
+\end{lemma}
+\begin{proof}
+Let $J_2$ be the $2\times 2$ all-ones matrix and set
+$P=\operatorname{diag}(J_2/2,J_2/2)$. Then $P$ is an orthogonal
+projector of trace $2$ with constant diagonal $1/2$. The states
+$P/2$ and $(I-P)/2$ are positive semidefinite of trace one, fixed by
+$P$ and $I-P$ respectively, and have diagonal $1/4$. Each has
+eigenvalues $1/2,1/2,0,0$, hence von Neumann entropy $\ln 2$. The mean
+cost is $2-1=1$.
+
+Let $Q=J_4/4$. This is the rank-one projector onto the uniform vector,
+with diagonal $1/4$. The rare state $Q$ has entropy $0$. The common
+state $(I-Q)/3$ has eigenvalues $0,1/3,1/3,1/3$, hence entropy
+$\ln 3$. Both are fixed by the complementary effects $Q$ and $I-Q$,
+and both have diagonal $1/4$. The mean cost is
+\begin{align*}
+\frac14(2-0)+\frac34\bigl(2-\log_2 3\bigr)
+&=2-\frac34\log_2 3\\
+&=-\frac14\log_2\frac14-\frac34\log_2\frac34
+=h_2(1/4).
+\end{align*}
+Since $3^3=27>16=2^4$, one has $\log_2 3>4/3$, hence
+$h_2(1/4)=2-(3/4)\log_2 3<1$.
+\end{proof}
+
+\begin{theorem}
+\label{sharp}
+Every contest costs at least $h_2(1/4)$. The two-block realization costs
+$1$ bit and the one-block realization costs $h_2(1/4)$. The second is a
+strict undercut of the first. To two decimal places the reduction is
+$18.87$ percent, and the first six digits of $h_2(1/4)$ are $0.811278$.
+\end{theorem}
+\begin{proof}
+The comparison is Lemma~\ref{flat}. The two costs and the strict
+inequality are Lemma~\ref{realizations}. The decimal statements are
+enclosures of the same closed form, proved by partial sums of
+$\ln(3/2)$ and $\ln 2$ with explicit tails. The checker records
+\[
+0.811278<h_2(1/4)<0.811279
+\]
+and a reduction strictly between $18.872$ and $18.873$ percent.
+\end{proof}
+
+The operational reading is an unbalanced return on four equally likely
+inputs. The first display is uniform. The second display reports one
+rare label on a single input and one common label on the other three.
+Two blocks of size two, spanned by display basis vectors (equivalently,
+containing the display's diagonal algebra), are a minimum-index carrier
+for that return: a singleton block would be charged by both labels, and
+their supports would meet. At index two the restrictions occupy
+orthogonal lines in each block, so this carrier costs one bit. The same
+sentence is not claimed for an arbitrary $M_2\oplus M_2$ carrier. The
+four-dimensional block is a larger carrier, not a smaller index. Its
+cost lies below that one-bit cost and still respects the universal
+bound by the logarithm of its own index, which is $2$. The undercut is
+therefore not a violation of the index inequality in the next section.
+
+\section{Fusion-index locking}
+\label{fusion}
+Let a finite-dimensional inclusion be presented by positive-dimensional
+blocks, with positive trace weights. Its complete index is the largest
+block dimension. For a positive-semidefinite family of block states
+whose traces sum to one, the coherence relative to the diagonal
+(maximal abelian) subalgebra is at most the base-two logarithm of that
+index. Relative to the block-diagonal algebra the same comparison would
+be zero. This is the
+kernel-checked index bound. Equality is available: a pure state of
+equal amplitude in a largest block saturates the corresponding block
+estimate.
+
+For the Tambara--Yamagami fusion ring of cyclic order $n\ge 1$, the
+duality line has complete index $n$ at the Frobenius--Perron data, and
+at least $n$ for every positive weight. Every non-line object has complete
+index $1$. More generally, a fusion ring is pointed if and only if
+every object has complete index $1$, and it fails to be pointed if and
+only if some object has inclusion index at least $2$ for every positive
+weight. These two statements are kernel-checked. They lock the index of
+a balanced non-invertible defect: the index cannot be removed by a
+change of weights.
+
+The entropy lock is the matching lower bound on a uniform-prior
+recovery task. Consider $N\ge 2$ sites over $\mathbb Z/q$, with
+$q\ge 2$, display dimension $d=q^N$ and residual label count
+$h=q^{N-1}$. The prior is uniform on the $d$ inputs, and the labels at
+a fixed offset are equiprobable. A recovery assigns to each residual
+label $b$ an effect $E_b$ and a state $X_b$ with $E_b X_b=X_b$. The
+hidden entropy of a state is its diagonal Shannon entropy minus its
+von Neumann entropy. The minimum ranges over admissible carriers:
+unital subalgebras of the display algebra that contain the states of
+the recovery.
+
+The cyclic Fourier defect is the following pair of tables. The first
+table is flat. The second is uniform on the orbits of a cyclic rotation
+of one coordinate. Offset coordinates split an input into an offset in
+$\mathbb Z/q$ and a residual label of length $N-1$. A cut state is the
+state of one label at one fixed offset. Perfect recovery of the $h$
+labels at a fixed offset means those cut states have mutually
+orthogonal supports. In these coordinates the cut states of the defect
+are a complete dephasing of the offset tensored with pure Fourier
+columns on the label. The residual algebra has $q$ blocks of size $h$,
+so its complete index is $h$ and the construction has hidden entropy
+$\log_2 h$.
+
+\begin{proposition}
+\label{lock}
+For this cyclic defect, the minimum hidden entropy equals $\log_2 h$.
+In particular it equals the logarithm of the complete index of the
+residual algebra. There is no undercut.
+\end{proposition}
+\begin{proof}
+The construction attains $\log_2 h$, so the minimum is at most that
+value. For a lower bound, fix an input offset. Perfect recovery of the
+$h$ labels forces the corresponding cut states to have mutually
+orthogonal supports. Their dimensions sum to at most $d$, so the
+average von Neumann entropy is at most $\log_2(d/h)=\log_2 q$. Every
+input diagonal has entropy $\log_2 d$. The hidden entropy, diagonal
+entropy minus state entropy, is therefore at least $\log_2 h$ on
+average. Combined with the index bound, the largest block is at least
+$h$. The construction has largest block $h$, so both minima are
+attained and the gap is zero.
+\end{proof}
+
+At two sites one has $h=q$, so the residual index agrees with the
+duality-line index. At longer lengths the two indices differ by the
+factor $q^{N-2}$, and the entropy lock follows the residual index, not
+the line index. A non-Clifford deformation of the ternary label gate,
+with the same second table, has minimum hidden entropy strictly between
+$1$ and $\log_2 3$. That separation is kernel-checked. It shows that
+equality of the two minima can fail at fixed index. It does not disturb
+Proposition~\ref{lock}, whose defect is balanced.
+
+The contrast with Theorem~\ref{sharp} is then exact. The unbalanced
+return can be moved from the one-bit cost of the display-basis
+two-block carrier to a strictly smaller cost by enlarging the carrier.
+The balanced cyclic defect
+cannot: every admissible carrier pays at least the logarithm of the
+index that the construction attains.
+
+\section{Scope relative to existing memory models}
+\label{scope}
+The literature already contains quantum models whose memory is smaller
+than the classical statistical complexity of the process they generate
+\cite{TGVG,GLTVG,EG,TGMCVG}. Elliott's later analysis gives infinite
+quantum Markov order for memoryful finite-dimensional generators, with
+memory entropy equal to an entanglement entropy \cite{Elliott}. A bare
+one-qubit renewal of infinite classical statistical complexity sits in
+that circle of ideas. It is not a theorem of this article.
+
+What is proved, and what is not available from divisibility alone, is
+the join of Theorem~\ref{schedule}, Theorem~\ref{sharp} and
+Proposition~\ref{lock}. A monitored schedule on a separated alphabet is
+divisible exactly when successive columns recover one another.
+Proposition~\ref{pairing} is a divisible example with finite classical
+memory. On a different task, the four-dimensional return, two blocks of
+size two spanned by the display basis cost one bit and $M_4$ costs
+$h_2(1/4)$. On a balanced
+Tambara--Yamagami defect the same enlargement is useless: the minimum
+is already the logarithm of the index.
+
+\section{The six-cycle horizon}
+\label{horizon}
+Lemmas~\ref{closure}--\ref{split} outline the kernel-checked proof.
+The proof of record is \texttt{ConfinementClock.}\allowbreak
+\texttt{ClockDevice.}\allowbreak\texttt{twoPortVisibility}.
+
+Let $V=\mathbb Z/6\mathbb Z$ and let $H$ be a finite-dimensional complex
+Hilbert space. A \emph{clock device} of site dimension $d\ge 1$ consists
+of orthogonal projections $P_i$, $i\in V$, summing to the identity, each
+of rank $d$, and of a unitary $U$ split as $U=T_0+T_1$ along the two
+perfect matchings of the hexagon. The matching step is
+\[
+\sigma(i,b)=\begin{cases}
+i+1& \text{if }(i\text{ is odd})\Leftrightarrow(b=\mathsf{true}),\\
+i-1& \text{otherwise.}
+\end{cases}
+\]
+The routing rule is $T_b P_i=P_{\sigma(i,b)}T_b$. An edge is a vertex
+together with one matching neighbour. Fairness excludes every nonzero
+$U$-invariant subspace supported on a single edge.
+
+An arc is a vertex together with its two matching neighbours, hence
+three consecutive vertices. A word in the alphabet $\{\mathsf{false},
+\mathsf{true}\}$ is \emph{covered} when the walk it generates from a
+fixed origin stays inside some arc, including the origin. The effect at
+time $n$ is
+\[
+E_n=\sum_w K(w)^\dagger K(w),
+\]
+summed over uncovered words of length $n$, where $K(w)$ is the
+time-ordered product of the selected matching operators, first letter
+on the right. Let $S$ be the span of the states that remain in some arc
+for all words up to length $3d$. The kernel-checked statements are
+\[
+\ker E_{2d+1}=S,
+\]
+the same equality for every later time, and the inequality
+$H(d)\le 2d+1$ for the least time at which every device of site
+dimension $d$ has this kernel. A cyclic shift of six complex lines
+realizes site dimension one.
+
+\begin{lemma}
+\label{inclusion}
+For every $n$, $S\subseteq\ker E_n$. If a vector lies in $\ker E_N$,
+then $K(w)x=0$ for every escaping word of length at most $N$.
+\end{lemma}
+\begin{proof}
+A state confined to an arc for $3d$ steps has no amplitude on an
+escaping word, so each summand of $E_n$ kills it. Conversely, $E_N$ is
+a sum of positive operators $K(w)^\dagger K(w)$. Vanishing of the sum
+kills each summand. If an escaping prefix of length $m<N$ had nonzero
+image $v$, then $T_0v+T_1v=Uv\ne 0$, so one of the two one-step
+extensions is nonzero. This uses injectivity of $U$, not orthogonality
+of the images. Routing from a single vertex sends the two matchings to
+different vertices of the hexagon. A spread vector need not: the false
+step at vertex $0$ and the true step at vertex $2$ both land at vertex
+$1$. Extending an escaping prefix keeps it escaping. After $N-m$
+extensions the resulting word would contribute to $E_N$. Since the arc
+subspace has dimension at most $3d$, the decreasing chain of
+arc-confined subspaces is constant from $n=3d$ on, so each is
+$U$-invariant.
+\end{proof}
+
+\begin{lemma}
+\label{closure}
+Let $x$ lie in $\ker E_{2d+1}$ and let $y=Ux$ be a selected nonzero
+first branch, from a site $X$ to a site $Y$. The four consecutive sites
+$K,X,Y,L$ support a $U$-invariant subspace containing this branch, on
+which the two outer sites are reached only by direct excursions from
+$X$ and $Y$.
+\end{lemma}
+\begin{proof}
+Lift the branch to a vector at the single site $X$ whose image under
+$U$ is exactly the selected summand at $Y$. The complementary matching
+summand can be removed because routing from that one vertex sends the
+two matchings to different vertices; this is not a claim about a spread
+vector. Let $C_X$ be
+the span at $X$ of all returns from this vector that use only the round
+trips through $Y$ and through $K$, in any order, and define $C_Y$
+symmetrically. Set
+\[
+H_X=C_X+R C_Y,\qquad
+H_Y=C_Y+P C_X,\qquad
+H_K=T_{XK}C_X,\qquad
+H_L=T_{YL}C_Y,
+\]
+where $P$ and $R$ are the directed blocks between $X$ and $Y$. An
+outward move from $K$ or $L$ would visit a fourth site. By the prefix
+lemma and the length count in the next lemma, no such move occurs on a
+vector in the kernel at time $2d+1$. Thus $K$ and $L$ return into
+$C_X$ and $C_Y$. The round-trip definition closes $P H_X$ into $H_Y$
+and $R H_Y$ into $H_X$. A path from $Y$ through $L$ cannot then reach
+$K$ without having visited four sites by time $2d+1$. The same holds
+with the ends reversed. The sum of the four spaces is therefore
+$U$-invariant. Since $U$ is a finite-dimensional isometry, it is
+surjective on this sum, and the incoming decompositions
+\[
+H_Y=PH_X\oplus UH_L,\qquad H_X=RH_Y\oplus UH_K
+\]
+are orthogonal.
+\end{proof}
+
+\begin{lemma}
+\label{budgettime}
+On the invariant subspace of Lemma~\ref{closure}, a vector that has
+used both outer sites has already escaped by time $2d+1$. If the
+internal passage has rank $r$, there are at most $d-r$ visits to the
+first outer site before the second outer site would be forced.
+\end{lemma}
+\begin{proof}
+Identify the internal input at $Y$ with the internal output by the
+unitary splitting of Lemma~\ref{closure}. A round that visits the outer
+site $L$ exactly $j$ times has a block $A$ when $j=0$ and a block
+$BD^{j-1}C$ when $j\ge 1$, in the decomposition of the coin into
+internal and outer channels. The same description applies at $X$.
+
+Suppose a product of at most $r$ rounds uses both outer marks and does
+not kill the branch. Stop at the first entry to the second outer site.
+Before that entry only one outer site has been used. The internal space
+has dimension $r$, so a sequence of $r$ internal returns that each
+carry an outer mark is linearly dependent in the sense that one mark
+can be removed only by shortening the visit count. The longest visit
+count compatible with not yet having used the second outer site is
+$d-r$. Starting at time $1$ at $Y$, entry to the second outer site
+would occur by time
+\[
+1+2r+2(d-r)=2d+1.
+\]
+Each complete excursion costs two moves. The four sites would then
+have been visited, contradicting Lemma~\ref{inclusion}. Thus every such
+product kills the branch, and the first outer site is visited at most
+$d-r$ times.
+\end{proof}
+
+\begin{lemma}
+\label{phase}
+The outer bounce on either end is a strict contraction. On the unit
+circle, the generating function of the internal passages is unitary,
+and its angular derivative is one operator $h_z^\dagger h_z$ per end.
+\end{lemma}
+\begin{proof}
+A unit-modulus eigenvalue of the outer block $D$ would give a lossless
+bounce forever on one edge. Fairness excludes that subspace, so the
+spectral radius of $D$ is strictly less than one and
+$(I-zD)^{-1}$ exists for $|z|=1$. The generating function
+\[
+A(z)=A+zB(I-zD)^{-1}C
+\]
+therefore converges on the circle. Writing $h_z=(I-zD)^{-1}C$, the
+coin sends $(v,zh_zv)$ to $(A(z)v,h_zv)$. Unitarity of the coin at two
+phases $z$ and $z'$ gives
+\[
+I-A(z)^\dagger A(z')=(1-\overline z\,z')\,h_z^\dagger h_{z'}.
+\]
+Hence $A(z)$ is unitary. Differentiating in the angle yields
+$-i A(z)^\dagger\partial A(z)=h_z^\dagger h_z$. The kernel of this
+response is the kernel of $C$, the channel into the outer site. The
+same holds at the other end.
+\end{proof}
+
+\begin{lemma}
+\label{split}
+Let $U_0$ be the internal round operator at phases that maximize the
+number of distinct eigenvalues, and let $P$ and $Q$ be the two
+positive response operators of Lemma~\ref{phase}. Assume
+$E_\lambda P E_\lambda=p_\lambda E_\lambda$ and
+$E_\lambda Q E_\lambda=q_\lambda E_\lambda$ on each eigenspace of
+$U_0$ (for example if $U_0$ has simple spectrum). A vector killed by
+every mixed word of at most $r$ rounds splits as $y=y_P+y_Q$, where
+$P U_0^j y_P=0$ and $Q U_0^j y_Q=0$ for every $j\ge 0$.
+\end{lemma}
+\begin{proof}
+A $P$-marked letter kills $\ker P$, and a $Q$-marked letter without $P$
+kills $\ker Q$. Setting all but two marks to the unmarked round gives,
+for $0\le a\le a+t\le m-1$,
+\[
+Q U_0^t P U_0^a y=0\quad(t\ge 0),
+\qquad
+P U_0^t Q U_0^a y=0\quad(t\ge 1),
+\]
+where $m$ is the number of distinct eigenvalues and the second family
+starts at $t\ge 1$ because the same-round order matters.
+
+Let $f(s)=\prod(s-\lambda)$ over those eigenvalues, with descending
+coefficients $1,c_0,\ldots,c_n$, $n=m-1$. Define $b_0(u)=1$,
+$b_{i+1}(u)=ub_i(u)+c_i$ and $v_i=b_i(U_0)y$. Polynomial division gives
+\[
+\sum_{i=0}^n s^{n-i}b_i(u)=\frac{f(s)-f(u)}{s-u}
+\]
+for $s\ne u$, and the diagonal value is $f'(\lambda)\ne 0$. Set
+\[
+W(P)=\sum_{i=0}^n U_0^{n-i}P v_i,
+\qquad
+W(Q)=\sum_{i=0}^n U_0^{n-i}Q v_i.
+\]
+These vectors are orthogonal. For a $Q$-term at index $i$ and a
+$P$-term at index $j\le i$, the common unitary powers cancel, and
+moving $Q$ across the inner product produces
+$Q U_0^{i-j}P v_j$. Each $v_j$ is a polynomial in $U_0$ applied to $y$,
+so the mixed relations kill the product.
+
+On the other hand, the divided-difference identity gives
+$E_\lambda W(P)=f'(\lambda)\,p_\lambda E_\lambda y$, and the same formula
+with $q_\lambda$ for $Q$. Their inner product is zero, hence
+\[
+\sum_\lambda |f'(\lambda)|^2\, p_\lambda q_\lambda\,\|E_\lambda y\|^2=0.
+\]
+Every term is nonnegative and $f'(\lambda)\ne 0$, so on each occupied
+eigenspace either $p_\lambda=0$ or $q_\lambda=0$. Splitting $y$ into
+those spectral subspaces gives $y_P$ and $y_Q$. Positivity of $P$ and
+$Q$ extends the vanishing from the marked letter to every power of
+$U_0$.
+\end{proof}
+
+\begin{theorem}
+\label{visibility}
+For every clock device of site dimension $d$, $\ker E_{2d+1}=S$.
+The same equality holds at every later time. The least such uniform
+time is at most $2d+1$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{inclusion} gives $S\subseteq\ker E_n$ for every $n$. Let $x$
+lie in $\ker E_{2d+1}$. Every nonzero first branch generates a
+four-site invariant subspace by Lemma~\ref{closure}. On that subspace,
+Lemma~\ref{budgettime} kills every word that carries both outer marks
+within the dimension budget, and Lemma~\ref{phase} converts the
+surviving one-sided marks into the response operators of
+Lemma~\ref{split}. A word whose first mark is $P$ kills $y_P$, and a
+word whose first mark is $Q$ alone kills $y_Q$. Thus every escaping
+word kills $x$. A vector killed by every escaping word, and confined by
+the resulting one-sided invariance to a single arc, lies in $S$. This
+is the equality at time $2d+1$.
+
+If $n\ge 2d+1$, the kernel at time $n+1$ is contained in the kernel at
+time $n$, because each longer escaping word extends a shorter one, and
+the reverse inclusion follows by padding a confined state. Equality at
+the cutoff therefore persists. The set of times at which every device
+of dimension $d$ has kernel $S$ is nonempty, hence has a least element,
+and that element is at most $2d+1$.
+\end{proof}
+
+The cyclic shift of six lines is a device of site dimension one. Its
+existence is kernel-checked. The cyclic shift has $S=0$ and
+$\ker E_2=H$, so the horizon at $d=1$ is exactly $3$.
+
+\begin{proposition}
+\label{lower}
+For every $d\ge 1$ there is a fair clock device of site dimension $d$
+whose escape effect at time $2d$ does not yet have kernel equal to the
+confined span. Thus the uniform horizon equals $2d+1$.
+\end{proposition}
+\begin{proof}
+Index $d$ orthogonal lines at each of the six vertices. For $d=1$ set
+$P=0,1$ and $R=2,3,4,5$, the cyclic shift. For $d\ge 2$ set
+\begin{align*}
+P&=0,1,2,1,(0,1)^{d-2},\\
+R&=0,5,4,3,(2,3)^{d-1},(4,5)^{d-1}.
+\end{align*}
+$P$ and $R$ are not each closed walks that visit every site $d$ times.
+Let $PR$ be their concatenation. It is a closed walk of length $6d$.
+
+Let $U$ be the cyclic permutation of the $6d$ lines along the closed
+walk $PR$; each site occurs $d$ times in $PR$, so its $d$ lines are
+assigned bijectively to its visits. Consecutive sites, including the
+junction from $P$ to $R$ and the return from the end of $R$ to the
+start of $P$, differ by one matching step. The resulting $U$ is a
+permutation of an orthonormal basis, hence unitary, and it splits along
+the matchings by construction.
+
+$U$ is a single $6d$-cycle, so every nonzero $U$-invariant subspace
+contains an eigenvector of that cycle, which is nonzero on all $6d$
+lines; hence none is supported on one edge.
+
+In a permutation device $E_n$ is the coordinate projector onto lines
+whose length-$n$ word is uncovered; the first line of $P$ has a covered
+word of length $2d$ and an uncovered word of length $2d+1\le 3d$, so it
+lies in $\ker E_{2d}$ but not in $S$. The kernels decrease in $n$, by
+the prefix half of Lemma~\ref{inclusion}, so failure at $2d$ implies
+failure at every $n\le 2d$. The checker computes these kernels from the
+walk for every $d$ from $1$ through $8$ and finds $S=0$,
+$\ker E_{2d}\ne S$ and $\ker E_{2d+1}=S$.
+
+Theorem~\ref{visibility} supplies $\ker E_{2d+1}=S$ for every device
+and places the uniform horizon at most $2d+1$. The device just built
+shows that the horizon is not smaller, so it equals $2d+1$.
+\end{proof}
+
+The word prefixes at $d=2$ and $d=3$, and the site counts from $d=2$
+through $100$, are integer checks. They do not replace the kernel
+computation of the permutation device.
+
+For $d=2$ the bound is also attained with a nontrivial branch. Lines
+are numbered by their position along $PR$, starting at line $0$.
+Replace the columns of lines $1$ and $3$ by
+\[
+U|1\rangle=(3|4\rangle+4|2\rangle)/5,
+\qquad
+U|3\rangle=(-4|4\rangle+3|2\rangle)/5.
+\]
+These columns are orthonormal because $3^2+4^2=5^2$ and
+$3\cdot(-4)+4\cdot 3=0$. Starting at line $0$, the three fifth-step
+histories have probabilities $144/625$, $256/625$ and $9/25$, on lines
+$3$, $5$ and $7$ respectively, and they sum to one. The checker derives
+those weights from this numbering. It does not replace the permutation
+construction of Proposition~\ref{lower}.
+
+\section{Formal verification and computational certificates}
+\label{formal}
+The kernel-checked statements are Lean~4.36.0 declarations \cite{Lean4,Mathlib}. Their
+proofs use only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, as recorded for each name below. They contain no
+incomplete proof. They do not include the operational reading of the
+four-input return, the entropy identification in
+Proposition~\ref{lock}, or the slot construction in
+Proposition~\ref{lower}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{p{0.48\textwidth}p{0.44\textwidth}}
+\toprule
+Declaration & Statement \\
+\midrule
+\texttt{MonitoredSchedule.}\allowbreak\texttt{scheduleIff} &
+Theorem~\ref{schedule} \\
+\texttt{SignedRelay.}\allowbreak\texttt{monitoredDivisible} &
+divisibility of the four-outcome monitored family \\
+\texttt{SaturationRigidity.}\allowbreak\texttt{rival\_lower} &
+every contest costs at least $h_2(1/4)$ \\
+\texttt{SaturationRigidity.}\allowbreak\texttt{restricted\_cost} &
+the restricted realization costs one bit \\
+\texttt{SaturationRigidity.}\allowbreak\texttt{expanded\_cost} &
+the expanded realization costs $h_2(1/4)$ \\
+\texttt{SaturationRigidity.}\allowbreak\texttt{sharp\_undercut} &
+expanded cost at most every contest cost, and strictly below the
+restricted cost; it does not state the two values \\
+{\raggedright\texttt{IndexEntropy.}\linebreak
+\texttt{relativeEntropy\_le\_log\_index}\par} &
+coherence relative to the diagonal subalgebra is at most $\log_2$ of
+the complete index \\
+\texttt{IndexEntropy.tyBridge} &
+Frobenius--Perron complete index of the duality line equals $n$ \\
+\texttt{IndexEntropy.}\allowbreak\texttt{ternarySeparation} &
+a ternary witness strictly between $1$ and $\log_2 3$ \\
+{\raggedright\texttt{Obelisk.Substrate.}\linebreak
+\texttt{OperationalFusionIndex.}\linebreak
+\texttt{ty\_line\_completeIndex\_eq\_n}\par} &
+duality line has complete index $n$ at the Frobenius--Perron data,
+and at least $n$ for every positive weight \\
+{\raggedright\texttt{Obelisk.Substrate.}\linebreak
+\texttt{OperationalFusionIndex.}\linebreak
+\texttt{operational\_fusion\_}\linebreak
+\texttt{index\_levelA\_dichotomy}\par} &
+index $1$ for every object if and only if the ring is pointed \\
+{\raggedright\texttt{ConfinementClock.}\linebreak
+\texttt{ClockDevice.}\linebreak
+\texttt{twoPortVisibility}\par} &
+$\ker E_{2d+1}=S$ \\
+{\raggedright\texttt{ConfinementClock.}\linebreak
+\texttt{ClockDevice.}\linebreak
+\texttt{visibilityAfter}\par} &
+the same kernel at every later time \\
+{\raggedright\texttt{ConfinementClock.}\linebreak
+\texttt{ClockDevice.}\linebreak
+\texttt{twoPortHorizon}\par} &
+the least uniform time is at most $2d+1$ \\
+{\raggedright\texttt{ConfinementClock.}\linebreak
+\texttt{Hexagon.clock\_witness}\par} &
+a cyclic shift realizes site dimension one \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The four horizon statements are the advertised theorems of the
+standalone comparator package \texttt{two-port-visibility} at commit
+\texttt{2849d26}, under the names
+\texttt{TwoPort.twoPortVisibility},
+\texttt{TwoPort.visibilityAfter},
+\texttt{TwoPort.twoPortHorizon} and
+\texttt{TwoPort.clock\_witness}. The challenge file leaves those four
+statements unproved. The solution file delegates them to the frozen
+declarations named in the table. The decimal enclosure, the pairing
+identities and the word counts are not part of that package.
+
+A single-threaded program using only the standard library checks the
+identities below. Its output is the file \texttt{checks.out} recorded
+with the source of this article.
+\begin{itemize}
+\item $h_2(1/4)$ lies strictly between $0.811278$ and $0.811279$, and
+the reduction from one bit lies strictly between $18.872$ and $18.873$
+percent.
+\item The pairing matrices satisfy $M^2=N$, $MN=M$, and $SN=N$ for the
+reversal and for the transposition $(1\ 2)$.
+\item For $d=2$ and $d=3$, the trapped and escaping words of length
+$2d+1$ agree on every letter but the last. The same site count holds
+for every $d$ from $2$ through $100$.
+\item For each $d=1,\ldots,8$, the $6d$-line permutation device built
+from the walk $PR$ has $S=0$, $\ker E_{2d}\ne S$ and
+$\ker E_{2d+1}=S$.
+\item The columns of lines $1$ and $3$, numbered along $PR$ from line
+$0$, produce fifth-step weights $144/625$ on line $3$, $256/625$ on
+line $5$, and $9/25$ on line $7$.
+\end{itemize}
+The word-count replay is evidence for the counting, not a substitute
+for Proposition~\ref{lower}. The kernel comparison is computed from the
+walk.
+
+\begin{thebibliography}{10}
+\bibitem{TGVG}
+J.~Thompson, A.~J.~P.~Garner, V.~Vedral and M.~Gu,
+\newblock Using quantum theory to simplify input--output processes,
+\newblock npj Quantum Information \textbf{3} (2017),
+\newblock doi:10.1038/s41534-016-0001-3.
+
+\bibitem{GLTVG}
+A.~J.~P.~Garner, Q.~Liu, J.~Thompson, V.~Vedral and M.~Gu,
+\newblock Provably unbounded memory advantage in stochastic simulation
+using quantum mechanics,
+\newblock New Journal of Physics \textbf{19} (2017), 103009,
+\newblock doi:10.1088/1367-2630/aa82df.
+
+\bibitem{EG}
+T.~J.~Elliott and M.~Gu,
+\newblock Superior memory efficiency of quantum devices for the
+simulation of continuous-time stochastic processes,
+\newblock npj Quantum Information \textbf{4} (2018),
+\newblock doi:10.1038/s41534-018-0064-4.
+
+\bibitem{TGMCVG}
+J.~Thompson, A.~J.~P.~Garner, J.~R.~Mahoney, J.~P.~Crutchfield,
+V.~Vedral and M.~Gu,
+\newblock Causal asymmetry in a quantum world,
+\newblock Physical Review X \textbf{8} (2018), 031013,
+\newblock doi:10.1103/PhysRevX.8.031013.
+
+\bibitem{Elliott}
+T.~J.~Elliott,
+\newblock Causal memory and structural complexity of correlated quantum
+sequences,
+\newblock arXiv:2610.06519v2, 2026.
+
+\bibitem{Wolff}
+L.~H.~Wolff, M.~Christandl, B.~Durhuus, C.~Hirche and A.~Winter,
+\newblock Incompressible quantum information,
+\newblock arXiv:2611.28361v1, 2026.
+
+\bibitem{Poem}
+E.~Poem-Kalogerakis,
+\newblock Hidden information in indivisible stochastic processes: a
+bound on indivisibility and a limit on redundant exposure,
+\newblock arXiv:2612.14608v1, 2026.
+
+\bibitem{Barandes}
+J.~A.~Barandes,
+\newblock Quantum systems as indivisible stochastic processes,
+\newblock Studies in History and Philosophy of Science \textbf{119}
+(2026), 102213,
+\newblock doi:10.1016/j.shpsa.2026.102213.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\newblock The Lean~4 theorem prover and programming language,
+\newblock in Automated Deduction---CADE~28,
+\newblock Lecture Notes in Computer Science, vol.~12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\newblock The Lean mathematical library,
+\newblock in Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs,
+\newblock ACM, 2020, pp.~367--381.
+\end{thebibliography}
+\end{document}

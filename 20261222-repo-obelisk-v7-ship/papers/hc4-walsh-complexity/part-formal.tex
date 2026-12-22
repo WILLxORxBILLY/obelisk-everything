@@ -1,0 +1,76 @@
+\section{Formal verification and computational certificates}\label{s-formal}
+
+The results of this paper rest on three kinds of evidence, which we keep
+separate.
+
+\subsection{Kernel-checked statements}
+The following declarations are checked by the kernel of Lean~4, version
+4.36.0~\cite{lean4}, using Mathlib~\cite{mathlib}. Each depends only on the
+three standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; the source files contain no \texttt{sorry}, no
+\texttt{native\_decide} and no added axioms. The circuit model in all of them
+is the normal form of Definition~\ref{t-def:circuit}: a gate multiplies two
+affine forms in the inputs and the earlier gates, and the output (or the
+transmitted word) is affine in inputs and gates.
+\begin{itemize}
+\item \emph{General expansion.} \nolinkurl{SinkTwo.Dag.unique} (a circuit has
+exactly one gate assignment for each input),
+\nolinkurl{SinkTwo.Dag.expansion} (the omission expansion of
+Theorem~\ref{t-thm:expansion}, in the scaled form
+$4^s W=2^{n+s}\sum_m 2^{|m|}L_m$),
+\nolinkurl{SinkTwo.Dag.congruence} and \nolinkurl{SinkTwo.Dag.gateRigidity}
+(the low 2-adic digits of the expansion under the odd-quotient hypothesis).
+\item \emph{The four-vertex polynomial.}
+\nolinkurl{Nine.Target.walshCertificate} (a closed formula for the Walsh
+transform of $\HC_4$ modulo $128$), \nolinkurl{Nine.Target.noEight} (no circuit
+with $8$ gates and an affine output computes $\HC_4$) and
+\nolinkurl{Nine.Target.noSevenTwo} (no circuit with $7$ gates, two affine
+outputs and an arbitrary decoder $\F^2\to\F$ computes $\HC_4$). The two
+exclusions quantify over every circuit of exactly that size; a smaller circuit
+is padded with unused gates, so they give $\J_1(\HC_4)\ge9$ and
+$\J_2(\HC_4)\ge8$.
+\item \emph{Width.} \nolinkurl{Width.lower}, \nolinkurl{Width.upper},
+\nolinkurl{Width.quadratic_width} (Theorem~\ref{w-thm:quadratic}) and
+\nolinkurl{Width.coset_bound}. Here a circuit is described by its pool of
+available functions: the affine functions, enlarged at each paid step by one
+product of two available functions; a panel of width $w$ is $w$ available
+functions followed by an arbitrary decoder.
+\end{itemize}
+In addition, a standalone Lean package states, in a file importing only
+Mathlib, the two exclusions above, the upper bound $\J_1(\HC_4)\le15$ by the
+explicit circuit of Proposition~\ref{f-prop:upper}, and the fact that the
+nine-gate circuit of Remark~\ref{f-rem:nine} computes the displayed auxiliary
+polynomial. The proofs are supplied in a separate module, and the package is
+set up so that Lean's comparator tool checks that the proved statements are
+exactly the stated ones and that only the three standard axioms are used. The statement file imports only Mathlib and states every definition it uses, so a reader can check what
+is claimed without reading the proofs.
+
+\subsection{Written proofs}
+Everything else is proved in the text by hand. In particular the following are
+not formalized: the reduction from gate-level circuits to the normal form
+(Section~\ref{t-sec:model}); the five-vertex bounds of
+Section~\ref{h-sec:hc5}, including the derivative bound and the counting
+inequality; and the statements about disjoint cubics in
+Section~\ref{w-sec:width}.
+
+\subsection{Computations}
+The program \texttt{checks.py} accompanies the paper. It is single-threaded,
+uses only Python~3 and numpy, and runs in a few seconds. Its output is
+\texttt{checks.out}. It recomputes independently of the Lean development:
+the truth table and the $4096$-point Walsh spectrum of $\HC_4$, its 2-adic
+valuations and digits, the closed formulas of
+Proposition~\ref{f-prop:spectrum}, the quartic contraction ranks $30$ and $12$,
+the polar radical of $\delta$ and the detection of its $63$ nonzero vectors,
+the $15$-gate circuit on all $4096$ inputs, and the $2^{20}$-point Walsh
+transform of $\HC_5$ with its valuations, followed by the finite data used in
+Section~\ref{h-sec:hc5} (the $16384$ radical directions, their rank
+populations and the table of Lemma~\ref{h-lem:table}), the two nine-gate
+functions of Remark~\ref{f-rem:nine}, and the spectra and upper-bound panels
+for the disjoint cubics. Every check is an exact integer or $\F$
+computation. These are all the finite facts on which the proofs of
+Theorems~\ref{thm:A}--\ref{thm:C} depend. The certificates of
+Sections~\ref{t-sec:expansion}--\ref{w-sec:width} also name auxiliary programs
+(for instance \texttt{t\_check.py}, \texttt{f\_stress.py},
+\texttt{h\_stress.py} and \texttt{w\_search.py}), which accompany the paper as
+well; they test the general statements on random circuits and search small
+cases exhaustively, and no proof depends on them.

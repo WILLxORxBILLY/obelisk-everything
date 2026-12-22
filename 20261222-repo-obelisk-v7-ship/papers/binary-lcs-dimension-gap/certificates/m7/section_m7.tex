@@ -1,0 +1,442 @@
+\subsection{The branch of length seven}\label{s-subsec:seven7}
+
+Throughout this subsection $S$ has exactly seven equations and a shortest odd
+dependency of length seven, so that $T=S$.  By Lemma~\ref{s-lem:basic}(c) the
+equations have rank $6$ over $\F$, and $S$ itself is the only dependency of
+$S$.  We number the equations by the vertex set $V=\{0,1,\dots,6\}$.  The
+\emph{support} $c_i\subseteq V$ of a variable $x_i$ is the set of equations
+containing it; $|c_i|$ is even because $S$ is a dependency.
+
+\begin{theorem}\label{s-thm:imported7}
+Let $S$ have exactly seven equations, a shortest odd dependency of length
+seven, and a finite-dimensional operator solution.  Then
+$\du(S)=\dP(S)\le 128$, and the value $128$ is attained
+(Proposition~\ref{s-prop:sevsharp}).
+\end{theorem}
+
+The existence of a solution cannot be omitted from the hypotheses: the odd
+graph incidence system on a cycle of length seven has a shortest odd
+dependency of length seven and, the cycle being planar, no operator solution
+(Theorem~\ref{f-thm:arkhipov}).
+
+\subsubsection*{Merging}
+
+\begin{lemma}[Merging]\label{s-lem:sevmerge}
+Group the variables of nonempty support into classes of equal support, and let
+$S'$ have one variable $y_K$ for each class $K$, occurring in the equations of
+$c_K$, with the right-hand sides of $S$.  Then $S'$ has the same dependencies
+as $S$, $\du(S')\le\du(S)$ and $\dP(S)\le\dP(S')$.
+\end{lemma}
+
+\begin{proof}
+Whether a set of equations is a dependency depends only on the set of
+supports, which is the same for $S$ and $S'$.  Let $(A_i)$ be an operator
+solution of $S$ and put $Y_K=\prod_{i\in K}A_i$.  Two factors of $K$ share an
+equation, so they commute and $Y_K$ is a Hermitian involution.  If $y_K$ and
+$y_L$ occur in a common equation $r$, every factor of $K$ and of $L$ occurs in
+$r$, so $Y_K$ and $Y_L$ commute; and the product of equation $r$ of $S'$ is
+the product of equation $r$ of $S$.  Thus $(Y_K)$ solves $S'$ on the same
+space.  Conversely, a Pauli solution $(W_K)$ of $S'$ gives a Pauli solution
+of $S$: put $W_K$ on one variable of $K$ and $I$ on all other variables of
+$S$, including those of empty support.
+\end{proof}
+
+Hence it suffices to find a number $\lambda\le128$ with $\du(S')\ge\lambda$
+and $\dP(S')\le\lambda$: then
+$\du(S)\ge\du(S')\ge\lambda\ge\dP(S')\ge\dP(S)\ge\du(S)$.  From now on we
+assume $S=S'$, that is, distinct variables have distinct supports.  A variable
+of support size $2$ is an \emph{edge}; the edges form a simple graph $G$ on
+$V$, the \emph{edge graph} of $S$.  A variable of support size $4$ is
+determined by the triangle $t=V\setminus c$ it omits; we write it $H_t$.  A
+variable of support size $6$ is a \emph{sextet}.
+
+\subsubsection*{Commutation in an irreducible solution}
+
+An operator solution is \emph{irreducible} if no proper nonzero subspace is
+invariant under all its operators.  Every operator solution restricts to an
+irreducible one on an invariant subspace of least positive dimension, and in
+an irreducible solution every operator commuting with all variables is a
+scalar (Schur's lemma).  For lower bounds we may therefore work with an
+irreducible solution.
+
+\begin{lemma}[Heavy variables]\label{s-lem:sevheavy}
+In an irreducible operator solution of $S$:
+\begin{enumerate}
+\item every sextet is $\pm I$, and two variables $H_t,H_u$ commute;
+\item $H_t$ commutes with every edge not contained in $t$;
+\item either $H_t=\pm I$, or $t$ is a triangle of $G$ and $H_t$ commutes with
+none of the three edges of $t$; in the second case we call $t$ (and $H_t$)
+\emph{active};
+\item if $t=\{a,b,c\}$ is active, the edges $ab,bc,ca$ commute pairwise and
+the product of any two of them commutes with $H_t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Two variables commute when their supports meet.  A support of size $6$ meets
+every nonempty support of even size, so a sextet commutes with everything and
+is scalar.  Supports of size $4$ meet each other ($4+4>7$).  An edge $e$
+misses $c=V\setminus t$ only if $e\subseteq t$.  This proves (1) and (2).
+For (3) let $N$ be the set of edges of $G$ inside $t$ that do not commute with
+$H_t$.  At a vertex $a\in t$ all variables of equation $a$ other than the
+edges $ab,ac$ commute with $H_t$ by (1) and (2).  If exactly one edge of $N$
+contained $a$, solving equation $a$ for it would express it as $\pm$ a product
+of variables commuting with $H_t$, a contradiction.  So every vertex of $t$ has
+$0$ or $2$ edges of $N$, and $N$ is empty or all of the triangle $t$.  If $N$
+is empty, $H_t$ commutes with every variable and is scalar.  For (4), the
+three edges pairwise share a vertex.  In equation $a$ the product of $ab$ and
+$ac$ equals $\pm$ the product of the other variables of the equation, which
+commute with $H_t$.
+\end{proof}
+
+Fix an irreducible solution and let $s$ be its set of active triangles.  Put
+every scalar variable equal to its eigenvalue and move the eigenvalues into
+the right-hand sides.  A scalar variable of support $c$ changes the total sign
+by $|c|$ times its sign bit, an even number, so we obtain an operator solution
+of the \emph{reduced system} $R(G,s)$: its variables are the edges of $G$ and
+the $H_t$, $t\in s$; its equations are those of $S$ restricted to these
+variables; and its total sign is odd.  If $s=\emptyset$, $R(G,s)$ is an odd
+graph incidence system on $G$ (as in Section~\ref{f-subsec:small}, without
+assuming $G$ connected).
+
+\begin{lemma}[Triangle bound]\label{s-lem:sevtri}
+If $s\ne\emptyset$, the dimension is at least $8$.
+\end{lemma}
+
+\begin{proof}
+Let $t=\{a,b,c\}\in s$ and write $x=bc$, $y=ca$, $z=ab$.  Form a system $R'$
+with eight equations from $R(G,s)$: in equations $a,b,c$ replace the pairs
+$y,z$; $x,z$; $x,y$ by single variables $u_a=yz$, $u_b=xz$, $u_c=xy$, and add
+an eighth equation $u_au_bu_c=I$.  By Lemma~\ref{s-lem:sevheavy}(4) the $u$'s
+are Hermitian involutions commuting with each other and with the other
+variables of their equations, and $u_au_bu_c=x^2y^2z^2=I$.  The equation
+products are unchanged, every variable of $R'$ occurs an even number of times,
+and the total sign is odd.  Every variable of $R'$ commutes with $H_t$
+(Lemma~\ref{s-lem:sevheavy}), so both eigenspaces of $H_t$ are invariant and
+carry operator solutions of $R'$.  Both are nonzero because $H_t$ is not
+scalar.  By Lemma~\ref{s-lem:basic}(b) each has dimension at least $4$.
+\end{proof}
+
+\begin{lemma}[Forest rule]\label{s-lem:sevforest}
+Let $t\in s$ and suppose that the subgraph of $G$ induced on the four vertices
+of $V\setminus t$ is a forest with an isolated vertex.  Then $H_t$
+anticommutes with each of the three edges of $t$.
+\end{lemma}
+
+\begin{proof}
+Write $H=H_t$, and let $e,f$ be edges of $t$.  Since $ef$ commutes with $H$
+(Lemma~\ref{s-lem:sevheavy}(4)), $fHf=e(ef)H(ef)e=eHe$; call this involution
+$H'$.  Conjugation by any edge of $t$ interchanges $H$ and $H'$.  We show that
+$H'$ commutes with every variable other than the edges of $t$.
+(i) An edge $aw$ with $a\in t$, $w\notin t$: conjugate by an edge of $t$ at
+$a$; it commutes with $aw$, and so does $H$.  (ii) A variable $H_u$, $u\neq t$:
+some vertex $a\in t$ lies outside $u$, so an edge of $t$ at $a$ commutes with
+$H_u$, and so does $H$.  Sextets are scalar.  (iii) $H$ itself: let $w$ be the
+isolated vertex of $V\setminus t$.  The variables of equation $w$ are edges
+of type (i), variables $H_u$ and sextets, and $H$; solving for $H$ shows that
+$H$ commutes with $H'$.  (iv) Edges inside $V\setminus t$: take a leaf $v$ of
+the forest of those edges not yet treated; equation $v$ contains exactly one of
+them and otherwise only variables already known to commute with $H'$, so it
+commutes with $H'$; repeat.  Hence $C=HH'$ is an involution commuting with all
+variables (conjugation by an edge of $t$ maps it to $H'H=C$), so $C=\pm I$.
+If $C=I$ then $eHe=H$ for an edge $e$ of $t$, contradicting activity.  So
+$H'=-H$.
+\end{proof}
+
+\subsubsection*{Drawings}
+
+\begin{lemma}[One undetermined crossing]\label{s-lem:sevcross}
+In the setting of Lemma~\ref{s-lem:crossing}, suppose that at every crossing
+except one the two variables commute or anticommute, and that the remaining
+crossing is between variables $A$ and $B$.  Then $AB=\varepsilon BA$, where
+$\varepsilon$ is the product of all equation signs and of the exchange signs at
+the other crossings.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{s-lem:crossing}, the drawing is a plane graph whose vertices
+are the equations and the crossings; each vertex carries the cyclic word of
+the variables on its incident curve segments, read in cyclic order.  A
+rotation of a word is a conjugate of it, so a word whose value is a scalar has
+that value in every rotation.  The words at equations and at the determined
+crossings are scalars; the word at the remaining crossing $x_0$ is a rotation
+of $ABAB$.  Contract the edges of a spanning tree of the component of $x_0$
+one at a time.  If $u$ carries the scalar word $UX=c$ and $v$ the word $XV$,
+with $X$ the label of the contracted edge, the new vertex carries $UV=c\,XV$,
+which is $c$ times a rotation of the word at $v$.  Inductively the vertex
+containing $x_0$ carries $c$ times a conjugate of $ABAB$, where $c$ is the
+product of the scalars absorbed so far, and all other vertices carry scalars.
+At the end a single vertex remains, all of whose edges are loops forming a
+noncrossing pairing of its word, which therefore reduces to $I$ by cancelling
+adjacent equal letters.  Hence $ABAB=c^{-1}I=cI$, where $c$ is the product of
+the scalars of the component of $x_0$; the other components have scalar
+product $1$ by Lemma~\ref{s-lem:crossing}.  Thus $(AB)^2=\varepsilon I$ and
+$AB=\varepsilon BA$.
+\end{proof}
+
+A \emph{triangulated sphere} on $V$ is a set of ten triangles on $V$ such that
+every edge of a triangle lies in exactly two of them, the link of every vertex
+is a single cycle, and the complex is connected; it is a closed surface of
+Euler characteristic $7-15+10=2$, hence a $2$-sphere, and its edges are
+embedded in it.  For a triangle $t$ of such a sphere $h$, the three edges of
+$t$ form a simple closed curve; the two components of its complement are unions
+of faces, and the four vertices of $V\setminus t$ are distributed over the two
+sides.  We call $t$ \emph{split} in $h$ if the sides contain one and three of
+them.
+
+\begin{lemma}[Drawing test]\label{s-lem:sevdraw}
+Suppose $G$ is contained in a triangulated sphere $h$, let $X_h\subseteq s$ be
+the set of active triangles that are split in $h$, and let $Z\subseteq s$ be a
+set of active triangles $t$ for which $H_t$ anticommutes with the edges of $t$.
+\begin{enumerate}
+\item If $X_h\subseteq Z$, then $|X_h|$ is odd.  In particular $X_h\ne\emptyset$.
+\item If $X_h\setminus Z=\{u\}$, then $|X_h|$ is odd and $H_u$ anticommutes with
+the edges of $u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Draw $R(G,s)$ on the sphere of $h$: equations at the vertices, each edge of
+$G$ along its embedded edge, and each $H_t$, $t\in s$, by two curves pairing
+its four equations.  Two vertices on the same side of the curve of $t$ are
+joined inside that side; such a curve meets only edges not contained in $t$
+and curves of variables $H_u$ (including $H_t$ itself), all of which commute
+with $H_t$ (Lemma~\ref{s-lem:sevheavy}); all crossings are taken transversal
+and finite in number.  If $t$ is not split, both curves of $H_t$ are
+of this kind.  If $t$ is split, one curve joins two vertices on the side with
+three, and the other runs from the single vertex on one side, crosses the curve
+of $t$ once in the interior of one of its edges, and continues inside the other
+side.  The only crossings between noncommuting variables are these $|X_h|$
+crossings, one for each $t\in X_h$, of $H_t$ with an edge of $t$.  The product
+of the equation signs of $R(G,s)$ is $-1$.  In case (1) all exchange signs are
+known and equal $-1$, so $(-1)^{|X_h|}=-1$ by Lemma~\ref{s-lem:crossing}.  In
+case (2) Lemma~\ref{s-lem:sevcross} gives that $H_u$ and the crossed edge $e$
+of $u$ satisfy $H_ue=\varepsilon eH_u$ with
+$\varepsilon=-(-1)^{|X_h|-1}=(-1)^{|X_h|}$.  If $\varepsilon=1$, $H_u$ commutes
+with $e$, contradicting activity.  So $|X_h|$ is odd and $H_u$ anticommutes
+with $e$, hence with all edges of $u$ (by Lemma~\ref{s-lem:sevheavy}(4), the
+edges of $u$ have the same exchange sign with $H_u$).
+\end{proof}
+
+\begin{lemma}[Flip bound]\label{s-lem:sevflip}
+Let $Z\subseteq s$ be a set of active triangles $t$ for which $H_t$
+anticommutes with the edges of $t$, and let $k$ be the rank over $\F$ of the
+incidence vectors in $\F^{E(G)}$ of the triangles in $Z$.  Then the dimension
+is at least $2^k$.
+\end{lemma}
+
+\begin{proof}
+The $H_t$, $t\in Z$, commute pairwise.  An edge $e$ of $G$ anticommutes with
+$H_t$ if $e\subseteq t$ and commutes with it otherwise
+(Lemma~\ref{s-lem:sevheavy}(2)), so $e$ maps the joint eigenspace with
+eigenvalue vector $(-1)^\sigma$, $\sigma\in\F^Z$, onto the one with
+$\sigma+\chi_e$, where $\chi_e(t)=[e\subseteq t]$.  Starting from a nonzero
+joint eigenspace, products of edges reach $|\langle\chi_e\rangle|=2^k$ distinct
+nonzero joint eigenspaces, which are mutually orthogonal.
+\end{proof}
+
+\subsubsection*{Graph systems}
+
+\begin{lemma}[Graphs without $K_{3,3}$]\label{s-lem:sevgraph}
+Let $\Gamma$ be a loopless multigraph on at most seven vertices whose
+underlying simple graph contains no subdivision of $K_{3,3}$.  Every operator
+solution of an odd graph incidence system on $\Gamma$ has dimension at least
+$8$.
+\end{lemma}
+
+\begin{proof}
+Induction on the number of vertices and edges.  Parallel edges share a vertex
+and commute; replacing two of them by their product preserves the solution.
+A vertex with no edges has right-hand side $0$ and can be deleted.  At a vertex
+of degree one the edge is $\pm I$; delete both and move the sign to the other
+end.  At a vertex $v$ of degree two with edges $vu,vw$, $u\ne w$, we have
+$vw=\pm vu$; delete $v$ and give the operator $vu$ to a new edge $uw$, moving
+the sign of $v$ to $w$ ($vu$ commutes with the variables at $w$ because $vw$
+does).  Each step keeps an odd system with a solution on the same space, does
+not create a subdivision of $K_{3,3}$, and decreases the size.  So we may
+assume $\Gamma$ simple with minimum degree at least $3$.  If $\Gamma$ is
+planar, Lemma~\ref{s-lem:crossing} gives a contradiction.  With at most four
+vertices $\Gamma$ is planar.  On five vertices every graph other than $K_5$ is
+contained in the planar graph $K_5$ minus an edge, and $K_5$ needs dimension
+$8$ (Lemma~\ref{f-lem:k33-k5}).  On six vertices a nonplanar $\Gamma$ would
+contain $K_{3,3}$ (Lemma~\ref{f-lem:finite-facts}(3)), which is excluded.  On seven vertices, by
+Certificates~\ref{s-cert:sevcover} and~\ref{s-cert:sevgraph}, $\Gamma$ is
+planar or a \emph{diamond}: there are vertices $a,b,f,z$ such that the
+neighbours of $f$ and $z$ are exactly $\{a,b,z\}$ and $\{a,b,f\}$ and the other
+five vertices span $K_5$ or $K_5$ minus the edge $ab$.  In a diamond the edges
+$af,az,fz$ pairwise share a vertex and commute, the equations at $f,z$ give
+$bf=\pm af\cdot fz$ and $bz=\pm az\cdot fz$, hence $bf\cdot bz=\pm af\cdot az$.
+Delete $f,z$ and let the edge $ab$ carry $af\cdot az$, multiplied by the old
+edge $ab$ if present (it commutes with $af$ and $az$).  This operator commutes
+with the variables at $a$, and, being $\pm bf\cdot bz$ times the old edge, with
+those at $b$.  The result is an odd system on $K_5$ on the same space, of
+dimension at least $8$.
+\end{proof}
+
+\subsubsection*{Certificates for the branch}
+
+\begin{certificate}[Seven-vertex graphs]\label{s-cert:sevcover}
+Enumerated objects: the labelled triangulated spheres on $V$, generated by
+inserting three vertices into faces of a tetrahedron and closing under
+diagonal flips and relabelling, each verified to satisfy the definition above:
+there are $5{,}712$, in $5$ isomorphism types.  All $2^{21}$ labelled simple
+graphs on $V$: $1{,}823{,}707$ are subgraphs of one of these spheres;
+$255{,}553$ of the others contain an explicit subdivision of $K_{3,3}$ (with
+at most one subdividing vertex); the remaining $17{,}892$ contain an explicit
+subdivision of $K_5$ with at most two subdividing vertices.  No graph is both a
+subgraph of a sphere and a supergraph of a listed subdivision.  The graphs fall
+into $1{,}044$ isomorphism classes, of which $822$ are planar.  Program:
+\texttt{m7\_cover.py}.
+\end{certificate}
+
+\begin{certificate}[Graph reductions]\label{s-cert:sevgraph}
+Among the $17{,}892$ graphs of the last class of
+Certificate~\ref{s-cert:sevcover}, exactly $420$ have minimum degree at least
+$3$, and they are exactly the $420$ labelled diamonds ($210$ with the edge $ab$
+and $210$ without).  The same program confirms that among the graphs of minimum
+degree at least $3$ on four, five and six vertices, the ones not contained in a
+triangulated sphere are none, $K_5$, and $541$ graphs each containing
+$K_{3,3}$, respectively.  Program: \texttt{m7\_graphlemma.py}.
+\end{certificate}
+
+For a planar class representative $g$ and a set $s$ of triangles of $g$
+define, with $h$ running over the triangulated spheres containing $g$:
+\begin{itemize}
+\item $s$ is \emph{excluded by a drawing} if some $h$ has no triangle of $s$
+split;
+\item otherwise let $Z$ be the smallest set containing the triangles $t\in s$
+that satisfy the hypothesis of Lemma~\ref{s-lem:sevforest} and closed under
+the rule: if the split triangles of $s$ in some $h$ have odd number and exactly
+one of them, $u$, lies outside $Z$, add $u$; $s$ is \emph{excluded by forced
+exchanges} if for some $h$ the set of split triangles of $s$ has even size and
+at most one element outside $Z$;
+\item otherwise $L(g,s)=\max(8,2^k)$ with $k$ the rank of the incidence vectors
+of the triangles in $Z$.
+\end{itemize}
+By Lemmas~\ref{s-lem:sevforest} and~\ref{s-lem:sevdraw}, every set $Z$
+obtained along the closure consists of triangles whose $H_t$ anticommute with
+their edges, and an excluded set is never the active set of an irreducible
+solution.  If $s$ is not excluded, every irreducible solution with active set
+$s$ has dimension at least $L(g,s)$ by Lemmas~\ref{s-lem:sevtri}
+and~\ref{s-lem:sevflip}.
+
+\begin{certificate}[Planar seven-vertex circuits]\label{s-cert:sevplanar}
+Enumerated objects: the $822$ planar class representatives $g$ of
+Certificate~\ref{s-cert:sevcover} and every set $s$ of triangles of $g$,
+$83{,}746$ pairs $(g,s)$ in all.  For each pair the splits of all triangles in
+all spheres $h\supseteq g$ were computed from the faces (and checked against
+the connected components of $h$ minus the triangle).  Results: $39{,}995$
+pairs are excluded by a drawing (including all $822$ with $s=\emptyset$),
+$16{,}594$ are excluded by forced exchanges, and the remaining $27{,}157$ have
+$L(g,s)=8$, $16$, $32$, $128$ in $27{,}105$, $39$, $11$, $2$ cases.  For each
+remaining pair the certificate exhibits a subset $s'\subseteq s$ and a binary
+symmetric matrix $K$ with zero diagonal on the variables of $R(g,s')$ (the
+edges of $g$ and the $H_t$, $t\in s'$) such that: $K_{ij}=0$ whenever the
+supports of $i,j$ meet; the indicator of every equation lies in the radical of
+$K$; the number of pairs $i<j$ with $K_{ij}=1$, counted with the number of
+pairs $(r,r')$, $r\in c_j$, $r'\in c_i$, $r<r'$, is odd; and
+$2^{\rk K/2}\le L(g,s)$.  A matrix for $s'$ serves for every $s\supseteq s'$
+(extend by zero rows).  In total $358$ matrices are needed, of ranks $6$, $8$,
+$10$, $14$ for $306$, $39$, $11$, $2$ of them.  Program: \texttt{m7\_cases.py};
+the matrices were rechecked directly from their definition.
+\end{certificate}
+
+\begin{certificate}[Explicit operators]\label{s-cert:sevpauli}
+For each of the $358$ matrices of Certificate~\ref{s-cert:sevplanar}, and for
+an exchange matrix of least rank found by exhaustive search on each of
+$K_{3,3}$, $K_{3,3}$ with an edge subdivided, $K_5$ and $K_5$ with one or two
+subdividing vertices (least ranks $4$ and $6$), symplectic elimination gave
+Hermitian Pauli words on $\rk K/2$ qubits, the $2^{\rk K/2}$-dimensional
+matrices were formed over the Gaussian integers, and it was checked exactly
+that they are involutions with exchange matrix $K$, that the variables of each
+equation commute with product $\pm I$, that the seven signs have odd sum, and
+(whenever the columns present span all even sign changes, in all cases but
+one) that negating variables found by elimination produces prescribed odd
+signs.  Program: \texttt{m7\_pauli.py}.
+\end{certificate}
+
+\subsubsection*{Proof of Theorem~\ref{s-thm:imported7}}
+
+By Lemma~\ref{s-lem:sevmerge} assume that distinct variables have distinct
+supports.  We use the following construction.  Let $Y$ be a set of variables
+of $S$ and $K$ a matrix on $Y$ with the properties listed in
+Certificate~\ref{s-cert:sevplanar}.  Lemma~\ref{s-lem:exchange} gives
+Hermitian Pauli words $W_i$, $i\in Y$, on $\rk K/2$ qubits with exchange
+matrix $K$ and labels vanishing on the radical of $K$.  The variables of an
+equation commute and the indicator of the equation lies in the radical, so the
+equation product is $\pm I$.  The product of the seven equation products,
+taken in increasing order of the variables, is brought into sorted order by
+exchanging adjacent letters; a pair $i<j$ is exchanged once for every
+occurrence of $j$ in an equation $r$ and of $i$ in an equation $r'>r$, with
+sign $(-1)^{K_{ij}}$, and the sorted word is $I$ because every letter occurs an
+even number of times.  So the seven signs have odd sum.  Giving $I$ to the
+variables outside $Y$ and applying Lemma~\ref{s-lem:signs} (the only
+dependency of $S$ is $S$) yields a Pauli solution of $S$ of dimension
+$2^{\rk K/2}$.
+
+By Certificate~\ref{s-cert:sevcover} there are three cases for $G$.
+
+\emph{$G$ contains a subdivision of $K_{3,3}$.}  Every solution has dimension
+at least $4$ (Lemma~\ref{s-lem:basic}(b)).  The magic square, with the operator
+of a subdivided edge on both halves of its path, is a two-qubit assignment
+with commuting equations of product $\pm I$ and odd total sign
+(Certificate~\ref{s-cert:sevpauli}); with $I$ elsewhere and
+Lemma~\ref{s-lem:signs}, $\du(S)=\dP(S)=4$.
+
+\emph{$G$ is not contained in a triangulated sphere and contains no
+subdivision of $K_{3,3}$.}  Then $G$ contains a subdivision of $K_5$, and the
+pentagram, copied along the subdivided edges, gives in the same way a Pauli
+solution of dimension $8$.  For the lower bound consider an irreducible
+solution.  If $s\ne\emptyset$, Lemma~\ref{s-lem:sevtri} gives $8$; otherwise
+$R(G,\emptyset)$ is an odd graph incidence system on $G$ and
+Lemma~\ref{s-lem:sevgraph} gives $8$.  So $\du(S)=\dP(S)=8$.
+
+\emph{$G$ is contained in a triangulated sphere.}  Relabel the equations so
+that $G$ is the representative $g$ of its class.  Let $Q$ be the set of
+triangles $t$ of $g$ for which $S$ has a variable $H_t$, and let
+\[
+\lambda=\min\{L(g,s): \emptyset\ne s\subseteq Q,\ s\text{ not excluded}\}.
+\]
+Consider an irreducible summand of an operator solution and its active set
+$s\subseteq Q$.  If $s=\emptyset$, $R(G,\emptyset)$ is an odd graph incidence
+system on a planar graph, impossible by Lemma~\ref{s-lem:crossing}.  So
+$s\ne\emptyset$, $s$ is not excluded, and the dimension is at least
+$L(g,s)\ge\lambda$; in particular the minimum defining $\lambda$ is over a
+nonempty set and $\du(S)\ge\lambda$.  Conversely, for $s$ attaining $\lambda$
+Certificate~\ref{s-cert:sevplanar} gives a matrix on the variables of
+$R(g,s')$, $s'\subseteq s\subseteq Q$, which are variables of $S$; the
+construction above gives $\dP(S)\le\lambda$.  Finally $\lambda\le128$ since
+$L(g,s)\le128$ for every pair in Certificate~\ref{s-cert:sevplanar}.
+\qed
+
+\begin{proposition}\label{s-prop:sevsharp}
+Let $O$ have the twelve edges of the octahedron on $\{0,\dots,5\}$ (opposite
+vertices $0,3$; $1,4$; $2,5$) and, for each of the eight faces $t$, a variable
+$H_t$ with support $V\setminus t$, with any right-hand sides of odd sum.  Then
+$O$ has exactly seven equations, its shortest odd dependency has length seven,
+and $\du(O)=\dP(O)=128$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be a dependency.  The edges connect $0,\dots,5$, so $D$ contains all
+or none of these vertices.  The support of $H_t$ is the face opposite to $t$
+together with $6$, which meets $\{0,\dots,5\}$ in three vertices; so
+$6\in D$ if $D\supseteq\{0,\dots,5\}$, and $D=\{6\}$ is not a dependency.
+Hence $D=V$ is the only dependency.  The edge graph $G$
+is the octahedron, whose triangles are its eight faces, and vertex $6$ is
+isolated in $G$.  Place the octahedron on the sphere and vertex $6$ inside a
+face $f$.  A face $t\ne f$ bounds a disk containing no vertex, so it is not
+split; $f$ separates $6$ from the three other vertices of $V\setminus f$, so it
+is split.  Let $s$ be the active set of an irreducible solution.
+Lemma~\ref{s-lem:sevdraw}(1) with $Z=\emptyset$ gives $f\in s$, and since $f$
+was arbitrary, $s$ is the set of all faces.  Then
+Lemma~\ref{s-lem:sevdraw}(2) with $Z=\emptyset$ shows that $H_f$ anticommutes
+with the edges of $f$, for every face $f$.  The incidence vectors of the faces
+in $\F^{12}$ are the incidence vectors of the vertices of the dual cube in its
+edge space; the cube is connected, so their rank is $7$, and
+Lemma~\ref{s-lem:sevflip} gives dimension at least $2^7$.  The upper bound is
+the case $L=128$ of Certificate~\ref{s-cert:sevplanar}, where the
+representative of the class of $G$ with all eight faces has a matrix of rank
+$14$ (program \texttt{m7\_sharp.py} confirms that this pair is the only one of
+its class that is not excluded).
+\end{proof}

@@ -1,0 +1,438 @@
+"""Shared helpers for the seven-equation (m = 7) certificates.
+
+Written independently for this audit.  Pure Python (stdlib); numpy is used only
+in m7_pauli.py to form explicit matrices.
+
+Conventions.
+  * The seven equations are vertices 0..6.
+  * EDGES lists the 21 pairs (i,j), i<j, lexicographically; a graph is a 21-bit
+    mask, bit k standing for EDGES[k].
+  * A "support" is a frozenset of vertices (the equations containing a variable).
+"""
+from itertools import combinations, permutations
+
+N = 7
+VERTS = tuple(range(N))
+EDGES = tuple(combinations(VERTS, 2))
+EIDX = {e: k for k, e in enumerate(EDGES)}
+FULL = (1 << len(EDGES)) - 1
+
+
+def ebit(a, b):
+    return 1 << EIDX[(a, b) if a < b else (b, a)]
+
+
+def edges_of(g):
+    return [EDGES[k] for k in range(21) if g >> k & 1]
+
+
+def popcount(x):
+    return bin(x).count("1")
+
+
+def tri_mask(t):
+    a, b, c = t
+    return ebit(a, b) | ebit(a, c) | ebit(b, c)
+
+
+def triangles_of(g):
+    return [t for t in combinations(VERTS, 3) if g & tri_mask(t) == tri_mask(t)]
+
+
+def degrees(g):
+    d = [0] * N
+    for (a, b) in edges_of(g):
+        d[a] += 1
+        d[b] += 1
+    return d
+
+
+# ---------------------------------------------------------------- permutations
+PERMS = list(permutations(VERTS))
+
+
+def _perm_tables(p):
+    img = [ebit(p[a], p[b]) for (a, b) in EDGES]
+    tabs = []
+    for chunk in range(3):
+        t = [0] * 128
+        for m in range(128):
+            x = 0
+            for k in range(7):
+                if m >> k & 1:
+                    x |= img[7 * chunk + k]
+            t[m] = x
+        tabs.append(t)
+    return tabs
+
+
+_TABLES = None
+
+
+def perm_tables():
+    global _TABLES
+    if _TABLES is None:
+        _TABLES = [_perm_tables(p) for p in PERMS]
+    return _TABLES
+
+
+def apply(tabs, g):
+    t0, t1, t2 = tabs
+    return t0[g & 127] | t1[(g >> 7) & 127] | t2[g >> 14]
+
+
+# ---------------------------------------------------------------- F2 algebra
+def rank(vectors):
+    piv = {}
+    r = 0
+    for x in vectors:
+        while x:
+            h = x.bit_length()
+            if h in piv:
+                x ^= piv[h]
+            else:
+                piv[h] = x
+                r += 1
+                break
+    return r
+
+
+def nullspace(constraints, nvars):
+    """Basis of {x in F2^nvars : popcount(c & x) even for all c}."""
+    piv = {}  # pivot bit -> reduced row
+    for c in constraints:
+        for p, row in piv.items():
+            if c >> p & 1:
+                c ^= row
+        if c:
+            p = c.bit_length() - 1
+            for q in list(piv):
+                if piv[q] >> p & 1:
+                    piv[q] ^= c
+            piv[p] = c
+    free = [i for i in range(nvars) if i not in piv]
+    basis = []
+    for f in free:
+        v = 1 << f
+        for p, row in piv.items():
+            if row >> f & 1:
+                v |= 1 << p
+        basis.append(v)
+    return basis
+
+
+# ---------------------------------------------------------------- triangulations
+def check_sphere(faces):
+    """True iff the 10 faces form a triangulated 2-sphere on the 7 vertices:
+    every edge lies in exactly two faces, the link of every vertex is a single
+    cycle (so the complex is a closed surface), the complex is connected, and
+    V - E + F = 2."""
+    faces = [tuple(sorted(f)) for f in faces]
+    if len(set(faces)) != len(faces):
+        return False
+    cnt = {}
+    for f in faces:
+        for e in combinations(f, 2):
+            cnt[e] = cnt.get(e, 0) + 1
+    if any(c != 2 for c in cnt.values()):
+        return False
+    for v in VERTS:
+        link = [tuple(x for x in f if x != v) for f in faces if v in f]
+        if not link:
+            return False
+        adj = {}
+        for a, b in link:
+            adj.setdefault(a, []).append(b)
+            adj.setdefault(b, []).append(a)
+        if any(len(n) != 2 for n in adj.values()):
+            return False
+        start = link[0][0]
+        seen = {start}
+        stack = [start]
+        while stack:
+            x = stack.pop()
+            for y in adj[x]:
+                if y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+        if len(seen) != len(adj):
+            return False
+    # connectivity of the vertex graph
+    seen = {0}
+    stack = [0]
+    while stack:
+        x = stack.pop()
+        for (a, b) in cnt:
+            for (u, w) in ((a, b), (b, a)):
+                if u == x and w not in seen:
+                    seen.add(w)
+                    stack.append(w)
+    if len(seen) != N:
+        return False
+    return N - len(cnt) + len(faces) == 2
+
+
+def face_graph(faces):
+    g = 0
+    for f in faces:
+        g |= tri_mask(tuple(sorted(f)))
+    return g
+
+
+def triangulations():
+    """All labelled triangulations of the sphere with vertex set 0..6, as a dict
+    graph-mask -> frozenset of faces.  Generated by stacking vertices into
+    faces of a tetrahedron and then closing under edge flips and under vertex
+    relabelling; every result is checked by check_sphere."""
+    f = {frozenset(x) for x in combinations(range(4), 3)}
+    for v in range(4, 7):
+        t = sorted(f, key=sorted)[0]
+        f.remove(t)
+        for e in combinations(sorted(t), 2):
+            f.add(frozenset(e + (v,)))
+    found = {}
+    first = frozenset(f)
+    todo = [first]
+    queued = {face_graph(first)}
+    while todo:
+        F = todo.pop()
+        g = face_graph(F)
+        assert check_sphere(F)
+        found[g] = F
+        cand = []
+        # flips
+        for (a, b) in edges_of(g):
+            two = [x for x in F if a in x and b in x]
+            assert len(two) == 2
+            c = next(iter(two[0] - {a, b}))
+            d = next(iter(two[1] - {a, b}))
+            if g & ebit(c, d):
+                continue
+            cand.append((F - set(two)) | {frozenset((a, c, d)), frozenset((b, c, d))})
+        for G in cand:
+            h = face_graph(G)
+            if h not in queued:
+                queued.add(h)
+                todo.append(frozenset(G))
+        # relabellings (graph image computed first; faces built only if new)
+        for p, tb in zip(PERMS, perm_tables()):
+            h = apply(tb, g)
+            if h not in queued:
+                queued.add(h)
+                todo.append(frozenset(frozenset(p[x] for x in face) for face in F))
+    return found
+
+
+def sides(faces, t):
+    """For a triangle t (3 vertices) whose edges are edges of the triangulation,
+    return the two sets of vertices (outside t) lying on the two sides of the
+    closed curve formed by the three edges of t.  Computed from the faces: two
+    faces are joined when they share an edge that is not an edge of t; the
+    curve separates the sphere into exactly two face regions."""
+    tE = {tuple(sorted(e)) for e in combinations(t, 2)}
+    fl = [tuple(sorted(f)) for f in faces]
+    adj = {f: [] for f in fl}
+    for i, f in enumerate(fl):
+        for h in fl[i + 1:]:
+            common = tuple(sorted(set(f) & set(h)))
+            if len(common) == 2 and common not in tE:
+                adj[f].append(h)
+                adj[h].append(f)
+    regions = []
+    left = set(fl)
+    while left:
+        s = left.pop()
+        comp = {s}
+        stack = [s]
+        while stack:
+            x = stack.pop()
+            for y in adj[x]:
+                if y not in comp:
+                    comp.add(y)
+                    stack.append(y)
+        left -= comp
+        regions.append(comp)
+    assert len(regions) == 2, regions
+    out = []
+    for R in regions:
+        out.append(frozenset(v for f in R for v in f) - set(t))
+    assert not (out[0] & out[1]) and len(out[0] | out[1]) == 4
+    return out
+
+
+# ---------------------------------------------------------------- exchange forms
+def pair_list(supports):
+    n = len(supports)
+    return [(i, j) for i in range(n) for j in range(i + 1, n)
+            if not (supports[i] & supports[j])]
+
+
+def form_space(supports):
+    """Admissible exchange forms for variables with the given supports.
+
+    Unknowns: one bit K_ij for each pair i<j with disjoint supports (pairs
+    sharing an equation must commute, K_ij = 0).  Constraints: for each variable
+    i and each equation v, sum_{j in v} K_ij = 0 (each equation product commutes
+    with every variable; then its Pauli label lies in the radical and the
+    product is a scalar).  Returns (pairs, basis, parity) where basis spans the
+    solution space as bitmasks over pairs and parity is the bitmask of the
+    linear functional giving the total sign of the realized system:
+    the product of all equation products (each taken in increasing variable
+    order, equations in increasing order) equals (-1)^{<parity, K>}.
+    For i<j with disjoint supports the pair (i,j) is out of order once for each
+    choice of an equation r of j and an equation r' of i with r < r'."""
+    pairs = pair_list(supports)
+    pid = {p: k for k, p in enumerate(pairs)}
+    n = len(supports)
+    cons = []
+    for i in range(n):
+        for v in VERTS:
+            if v in supports[i]:
+                continue
+            c = 0
+            for j in range(n):
+                if j != i and v in supports[j] and not (supports[i] & supports[j]):
+                    c |= 1 << pid[(min(i, j), max(i, j))]
+            if c:
+                cons.append(c)
+    basis = nullspace(cons, len(pairs))
+    parity = 0
+    for k, (i, j) in enumerate(pairs):
+        c = sum(1 for r in supports[j] for rr in supports[i] if r < rr)
+        if c & 1:
+            parity |= 1 << k
+    return pairs, basis, parity
+
+
+def form_rows(pairs, x, n):
+    rows = [0] * n
+    for k, (i, j) in enumerate(pairs):
+        if x >> k & 1:
+            rows[i] |= 1 << j
+            rows[j] |= 1 << i
+    return rows
+
+
+def min_rank_odd(supports, stop_at=None, limit_dim=None):
+    """Least rank of an admissible form with odd parity (exhaustive over the
+    affine space).  Returns (rank, rows) or (None, None) if no odd form exists.
+    If stop_at is given, return the first form of rank <= stop_at.
+    If limit_dim is given and the space is larger, return ('big', d)."""
+    pairs, basis, parity = form_space(supports)
+    n = len(supports)
+    odd = [b for b in basis if popcount(b & parity) & 1]
+    if not odd:
+        return None, None
+    b0 = odd[0]
+    even = []
+    for b in basis:
+        if b == b0:
+            continue
+        even.append(b ^ b0 if popcount(b & parity) & 1 else b)
+    d = len(even)
+    if limit_dim is not None and d > limit_dim:
+        return "big", d
+    rowsets = [form_rows(pairs, b, n) for b in even]
+    cur = form_rows(pairs, b0, n)
+    best = rank(cur)
+    bestrows = list(cur)
+    if stop_at is not None and best <= stop_at:
+        return best, bestrows
+    for step in range(1, 1 << d):
+        k = (step & -step).bit_length() - 1
+        rs = rowsets[k]
+        cur = [a ^ b for a, b in zip(cur, rs)]
+        r = rank(cur)
+        if r < best:
+            best = r
+            bestrows = list(cur)
+            if stop_at is not None and best <= stop_at:
+                break
+    return best, bestrows
+
+
+def check_form(supports, rows):
+    """Direct check of an exchange matrix (rows as bitmasks): symmetric, zero
+    diagonal, zero on pairs sharing an equation, every equation's indicator in
+    the radical, odd sorting parity (counted directly from the concatenated
+    word).  Returns True/False."""
+    n = len(supports)
+    for i in range(n):
+        if rows[i] >> i & 1 or rows[i] >> n:
+            return False
+        for j in range(n):
+            if (rows[i] >> j & 1) != (rows[j] >> i & 1):
+                return False
+            if supports[i] & supports[j] and rows[i] >> j & 1:
+                return False
+    for v in VERTS:
+        ind = sum(1 << j for j in range(n) if v in supports[j])
+        for i in range(n):
+            if popcount(rows[i] & ind) & 1:
+                return False
+    word = [j for v in VERTS for j in range(n) if v in supports[j]]
+    s = 0
+    for a in range(len(word)):
+        for b in range(a + 1, len(word)):
+            if word[a] > word[b]:
+                s ^= rows[word[a]] >> word[b] & 1
+    return s == 1
+
+
+# ---------------------------------------------------------------- Pauli labels
+def symplectic_labels(rows):
+    """Given an alternating binary matrix K (rows as bitmasks over n variables),
+    return (q, labels) with labels[i] = (x, z) bitmasks over q qubits such that
+    the symplectic product of labels i, j equals K_ij, and q = rank/2.
+    Symplectic Gram-Schmidt on the standard basis vectors."""
+    n = len(rows)
+
+    def K(u, v):  # u, v bitmasks over variables
+        s = 0
+        x = u
+        while x:
+            i = (x & -x).bit_length() - 1
+            s ^= popcount(rows[i] & v) & 1
+            x &= x - 1
+        return s
+
+    vecs = [1 << i for i in range(n)]
+    us, vs = [], []
+    while True:
+        found = None
+        for a in range(len(vecs)):
+            for b in range(len(vecs)):
+                if K(vecs[a], vecs[b]):
+                    found = (a, b)
+                    break
+            if found:
+                break
+        if not found:
+            break
+        u, v = vecs[found[0]], vecs[found[1]]
+        us.append(u)
+        vs.append(v)
+        new = []
+        for w in vecs:
+            w2 = w
+            if K(w, v):
+                w2 ^= u
+            if K(w, u):
+                w2 ^= v
+            new.append(w2)
+        vecs = [w for w in new if w and K(w, w) == 0]
+        # drop vectors that became zero; keep the rest (may be in the radical)
+    q = len(us)
+    labels = []
+    for i in range(n):
+        e = 1 << i
+        x = sum(K(e, vs[k]) << k for k in range(q))
+        z = sum(K(e, us[k]) << k for k in range(q))
+        labels.append((x, z))
+    for i in range(n):
+        for j in range(n):
+            xi, zi = labels[i]
+            xj, zj = labels[j]
+            sp = (popcount(xi & zj) + popcount(zi & xj)) & 1
+            assert sp == (rows[i] >> j & 1)
+    return q, labels

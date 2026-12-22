@@ -1,0 +1,139 @@
+\section{Introduction}\label{s-intro}
+
+A circuit over the basis $\{\wedge,\oplus,1\}$ computes a Boolean function
+$f\colon\F^n\to\F$; its \emph{multiplicative complexity} is the least number of
+AND gates it needs, XOR gates and constants being free. Every gate may read
+arbitrary affine combinations of the inputs and of the outputs of earlier AND
+gates, so products can be reused and fed back into further products. In normal
+form such a circuit is a list of $s$ products of affine forms followed by an
+affine output~\cite{boyarperalta}; Section~\ref{t-sec:model} recalls this
+model. We write $\J_1(f)$ for the multiplicative complexity and, more
+generally, $\J_w(f)$ for the least number of AND gates when the circuit
+outputs $w$ affine forms that are then combined by an arbitrary, uncounted
+decoder $\F^w\to\F$.
+
+Explicit lower bounds on multiplicative complexity are rare. Schnorr's degree
+bound $\J_1(f)\ge\deg f-1$~\cite{schnorr88} is attained by the conjunction of
+$n$ variables, and for decades no explicit family was known to need more than
+$n-1$ AND gates; Braulov, Chukhin, Kulikov and coauthors recently obtained
+$\tfrac32n-O(\log n)$ for explicit affine dispersers~\cite{bck}. For quadratic
+functions the multiplicative complexity is half the rank of the polar
+form~\cite{mirwaldschnorr}. Multiplicative complexity over
+$\{\wedge,\oplus,1\}$ has been studied systematically by Boyar, Peralta and
+coauthors~\cite{bpp,bfp}, and for functions with several outputs Boyar and
+Find proved an explicit lower bound of $2n-3$~\cite{boyarfind}. A lower bound
+valid for circuits whose intermediate results are quadratic need not survive
+when products of products may be reused. Morse proved that it does survive for
+the multiplication of two four-term binary polynomials, whose unrestricted
+multiplicative complexity is nine~\cite{morse}, and Alhodali and Morse proved
+that the three-bit low-half multiplier needs six AND gates against
+unrestricted reuse~\cite{alhodalimorse}; both proofs are formalized in
+Lean~4. In algebraic complexity, degree arguments for the number
+of multiplications go back to Strassen~\cite{strassen}.
+
+This paper develops a different lower-bound method, based on the 2-adic
+valuations of the Walsh coefficients
+$\W_f(t)=\sum_x(-1)^{f(x)+t\cdot x}$, and applies it to the parity of the
+number of directed Hamiltonian cycles.
+
+\subsection*{The method}
+Expanding the product of the $s$ gate equations in characters gives an exact
+formula for $\W_f$ as a weighted sum over sets of omitted gates
+(Theorem~\ref{t-thm:expansion}). Two consequences drive everything.
+\begin{itemize}
+\item If $s\le n$, then $2^{n-s}$ divides every Walsh coefficient
+(Corollary~\ref{t-cor:valuation}); hence
+$\J_1(f)\ge n-\min_t\vtwo(\W_f(t))$.
+\item If $s\le n$ and $D=\W_f/2^{n-s}$ is odd at every frequency, the
+circuit is forced into a rigid shape: its operand map is injective and the
+solution of the top layer is an affine function of the frequency
+(Proposition~\ref{t-prop:top}). The next two 2-adic digits of $D$, defined by
+$D\equiv(-1)^\delta+4H\pmod 8$, are then a quadratic and a quartic Boolean
+polynomial in the frequency, with explicit formulas in terms of the circuit
+(Proposition~\ref{t-prop:digits}). Since $\delta$ and $H$ depend on $f$ alone,
+any property that these formulas force on every circuit of size $s$, but
+which the digits of $f$ violate, excludes size $s$.
+\end{itemize}
+The method has a hard ceiling: divisibility by $2^{n-s}$ is vacuous once
+$s\ge n$, and the odd-quotient regime only occurs for $n/2\le s\le n-1$
+(Remark~\ref{t-rem:ceiling}). It therefore never proves a lower bound larger
+than the number of inputs. Its contribution is elsewhere: for functions of low
+degree it lifts the lower bound far above $\deg f-1$, and it does so against
+unrestricted reuse of products, because it uses only the linear algebra of the
+operands and never the degrees of intermediate results. It gives no
+superlinear bound.
+
+\subsection*{Results}
+For $m\ge3$ let $\HC_m\colon\F^{m(m-1)}\to\F$ be the parity of the number of
+directed Hamiltonian cycles of the complete digraph on $m$ vertices, the
+inputs being the arcs. It is the sum of $(m-1)!$ monomials of degree $m$, so
+Schnorr's bound gives only $\J_1(\HC_m)\ge m-1$.
+
+\begin{maintheorem}[four vertices]\label{thm:A}
+$9\le\J_1(\HC_4)\le15$ and $\J_2(\HC_4)\ge8$.
+\end{maintheorem}
+
+All $4096$ Walsh coefficients of $\HC_4$ have valuation exactly $4$, which
+gives $\J_1(\HC_4)\ge8$. The ninth gate comes from the digits: we compute
+$\delta$ and $H$ in closed form (Proposition~\ref{f-prop:spectrum}) and show
+that an $8$-gate circuit would need a $12$-dimensional subspace of a
+$16$-dimensional symplectic space containing a $6$-dimensional subspace
+orthogonal to all of it (Theorem~\ref{f-thm:noeight}). A second, independent
+proof compares the rank $30$ of a $66\times66$ contraction matrix of the
+quartic part of $H$ with the bound $\binom82=28$ that any $8$-gate circuit
+with a unit index satisfies, and treats the remaining case through $\delta$
+(Corollary~\ref{f-cor:second}). Both exclusions, for an affine output and for
+two affine outputs with an arbitrary decoder, are kernel-checked in Lean~4
+(Section~\ref{s-formal}). The upper bound is an explicit $15$-gate circuit
+(Proposition~\ref{f-prop:upper}). Whether nine gates suffice is open; two
+explicit nine-gate functions agree with $\HC_4$ in $\W/8$ modulo $8$ at every
+frequency, so the first two digits cannot decide it (Remark~\ref{f-rem:nine}).
+
+\begin{maintheorem}[five vertices]\label{thm:B}
+$\J_1(\HC_5)\ge16$ and $\J_2(\HC_5)\ge15$.
+\end{maintheorem}
+
+All $2^{20}$ Walsh coefficients of $\HC_5$ are nonzero with valuation exactly
+$5$, which gives $\J_1(\HC_5)\ge15$ at once. Here the quartic contraction rank
+drops and no longer separates, so the sixteenth gate needs a sharper tool: the
+derivatives of $H$ along the kernel of the projected operand map have degree
+at most two and polar rank controlled by the unit gates
+(Proposition~\ref{h-prop:derivative}), which yields a counting inequality
+(Proposition~\ref{h-prop:count}) that the $2^{14}$ radical directions of
+$\HC_5$ violate for every possible number of unit gates
+(Lemma~\ref{h-lem:table}). This is a written proof with an exhaustive
+computation; it is not formalized.
+
+\begin{maintheorem}[width]\label{thm:C}
+\begin{enumerate}
+\item If $\deg f\le2$ and the polar form of $f$ has rank $2k$, then
+$\J_w(f)=k-\lfloor(w-1)/2\rfloor$ for $1\le w<2k$.
+\item For $F_m=\bigoplus_{i=1}^m a_ib_ic_i$ on $3m$ bits and
+$1\le w\le3m-2$, $\J_w(F_m)=2m-\lfloor2(w-1)/3\rfloor$; moreover
+$\J_{3m-1}(F_m)=1$ and $\J_{3m}(F_m)=0$.
+\end{enumerate}
+\end{maintheorem}
+
+Part (1) is kernel-checked in Lean~4 (Theorem~\ref{w-thm:quadratic}); for
+$w=1$ it is the theorem of Mirwald and Schnorr. Part (2) has a written proof
+(Theorem~\ref{w-thm:curve}). Its first cases are $\J_1(F_m)=\J_2(F_m)=2m$ and
+$\J_3(F_m)=2m-1$ for $m\ge2$: a second transmitted bit saves nothing, and
+three bits save one gate. The proof rests on a structural fact obtained from
+the first 2-adic digit: every circuit with exactly $2m$ gates computing $F_m$
+has exactly $m$ gates that feed no other gate, and each of them enters the
+output (Corollary~\ref{w-cor:sinkF}). In both families extra transmitted bits
+save AND gates only at a fixed linear rate.
+
+\subsection*{Verification}
+We separate three kinds of evidence (Section~\ref{s-formal}): statements
+checked by the Lean kernel, proofs written by hand, and finite computations.
+The program \texttt{checks.py}, which accompanies the paper, recomputes every
+finite fact used in the written proofs, independently of the Lean development,
+in a few seconds.
+
+\subsection*{Organization}
+Section~\ref{t-sec:model} fixes the circuit model and recalls the classical
+bounds. Section~\ref{t-sec:expansion} proves the omission expansion and
+derives the digits. Sections~\ref{f-sec:hc4} and~\ref{h-sec:hc5} treat four
+and five vertices. Section~\ref{w-sec:width} treats several outputs.
+Section~\ref{s-formal} lists what is formally verified and what is computed.

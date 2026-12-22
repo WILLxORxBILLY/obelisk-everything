@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Six-Capacity Wedderburn Hexagon, Brauer Groups &amp; Resolvability Explorer</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body, svg, button, input, select { font-family: var(--ff-sans, 'Google Sans Flex', 'Google Sans', sans-serif); }
+    body { margin: 0; color: var(--on-surface); background: transparent; }
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 520px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-strip > :first-child { grid-column: 1 / -1; }
+    }
+    .kpi-val { font-size: clamp(18px, 2.8vw, 23px); line-height: 1.25; font-weight: 470; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--on-surface); margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--on-surface-variant); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chart-stage { background: var(--surface-bright); border-radius: var(--r-m); padding: 14px 16px 10px; margin-bottom: 14px; }
+    .legend-row { display: flex; gap: 16px; font-size: 13px; color: var(--on-surface-variant); flex-wrap: wrap; margin-bottom: 8px; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .canvas-wrap { position: relative; width: 100%; height: 224px; min-width: 0; }
+    .stage-caption { font-size: 12px; color: var(--on-surface-variant); margin: 8px 0 2px; line-height: 1.35; }
+    .control-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 22px; padding: 16px 20px; background: var(--surface-bright); border-radius: var(--r-m); }
+  </style>
+</head>
+<body>
+  <div class="widget-container">
+    <div class="chip-bar" role="group" aria-label="Unification regime">
+      <button type="button" class="lumi-chip is-active" data-mode="brauer" aria-pressed="true">Brauer O(d) &amp; Sp(2r)</button>
+      <button type="button" class="lumi-chip" data-mode="hexagon" aria-pressed="false">Wedderburn Hexagon</button>
+      <button type="button" class="lumi-chip" data-mode="sud" aria-pressed="false">SU(d) &amp; Walled-Brauer</button>
+      <button type="button" class="lumi-chip" data-mode="fusion" aria-pressed="false">Fusion &amp; Direct-Sum</button>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="lumi-summary-card">
+        <div class="lumi-label-s" id="lbl-kpi-1" style="color: var(--on-surface-variant);">O(4) Exact C_ID = C_EA</div>
+        <div class="kpi-val" id="val-kpi-1">6.714 bits</div>
+        <div class="kpi-sub" id="sub-kpi-1">Spinor-parity Z_GNS = 105</div>
+      </div>
+      <div class="lumi-summary-card">
+        <div class="lumi-label-s" id="lbl-kpi-2" style="color: var(--on-surface-variant);">Sp(4) Exact C_ID = C_EA</div>
+        <div class="kpi-val" id="val-kpi-2">6.392 bits</div>
+        <div class="kpi-sub" id="sub-kpi-2">Catalan-Hankel Z_GNS = 84</div>
+      </div>
+      <div class="lumi-summary-card">
+        <div class="lumi-label-s" id="lbl-kpi-3" style="color: var(--on-surface-variant);">Shared R vs. Q (N=4)</div>
+        <div class="kpi-val" id="val-kpi-3">1.585 vs 2.585 b</div>
+        <div class="kpi-sub" id="sub-kpi-3">256D collision: 105 − 84 = 21</div>
+      </div>
+    </div>
+
+    <div class="chart-stage" id="viz-stage">
+      <div class="legend-row">
+        <span><span class="legend-dot" id="dot-s1" style="background: var(--chart-1);"></span><span id="leg-s1">Stable Brauer log₂((2N−1)!!)</span></span>
+        <span><span class="legend-dot" id="dot-s2" style="background: var(--chart-3);"></span><span id="leg-s2">O(4) Spinor-Parity log₂ C(C_N+1,2)</span></span>
+        <span><span class="legend-dot" id="dot-s3" style="background: var(--chart-9);"></span><span id="leg-s3">Sp(4) Catalan-Hankel log₂(C_N C_{N+2}−C_{N+1}²)</span></span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="main-chart" aria-label="Interactive explorer across Brauer O(d) and Sp(2r) groups, Six-Capacity Wedderburn Hexagon, SU(d) Walled-Brauer, and fusion cuts"></canvas>
+      </div>
+      <p class="stage-caption" id="stage-note">Theorem 18: At N = 4 on 256D (C⁴)^⊗4, O(4) and Sp(4) share (R, Q, Q̂) = (log₂ 3, log₂ 6, log₂ 6), yet bilinear-form sign splits C_ID = C_EA into log₂ 105 vs. log₂ 84.</p>
+    </div>
+
+    <div class="control-deck">
+      <div class="lumi-slider-row">
+        <label class="lumi-slider-label" id="lbl-sl-1" for="in-size">Tensor Power N</label>
+        <div class="lumi-slider-container">
+          <input id="in-size" class="lumi-slider" type="range" min="2" max="7" step="1" value="4" style="--progress: 40.00%;">
+          <div id="val-size" class="lumi-slider-value">N=4</div>
+        </div>
+      </div>
+      <div class="lumi-slider-row">
+        <label class="lumi-slider-label" id="lbl-sl-2" for="in-rank">Primary Logical / Rank d</label>
+        <div class="lumi-slider-container">
+          <input id="in-rank" class="lumi-slider" type="range" min="1" max="6" step="1" value="4" style="--progress: 60.00%;">
+          <div id="val-rank" class="lumi-slider-value">d=4</div>
+        </div>
+      </div>
+      <div class="lumi-slider-row">
+        <label class="lumi-slider-label" id="lbl-sl-3" for="in-param">Gauge / Duty Parameter</label>
+        <div class="lumi-slider-container">
+          <input id="in-param" class="lumi-slider" type="range" min="1" max="6" step="1" value="4" style="--progress: 60.00%;">
+          <div id="val-param" class="lumi-slider-value">m=4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getCssVar(name, fallback) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    }
+
+    function syncSliderProgress(slider) {
+      const min = parseFloat(slider.min || '0');
+      const max = parseFloat(slider.max || '100');
+      const val = parseFloat(slider.value || '0');
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      slider.style.setProperty('--progress', pct.toFixed(2) + '%');
+    }
+
+    function watchTheme(onChange) {
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(onChange).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme', 'class']
+        });
+      }
+    }
+
+    function showErrorFallback(zoneId, err) {
+      const el = document.getElementById(zoneId);
+      if (!el) return;
+      const card = document.createElement('div');
+      card.className = 'lumi-summary-card';
+      card.style.background = 'var(--surface-dim)';
+      card.textContent = 'Visualization unavailable: ' + (err && err.message ? err.message : 'render error');
+      el.replaceChildren(card);
+    }
+
+    function whenReady(globalName, init, zoneId, timeoutMs) {
+      const start = Date.now();
+      const limit = timeoutMs || 10000;
+      (function check() {
+        if (window[globalName]) {
+          Promise.resolve().then(init).catch(function(err) { showErrorFallback(zoneId, err); });
+        } else if (Date.now() - start < limit) {
+          setTimeout(check, 50);
+        } else {
+          showErrorFallback(zoneId, new Error(globalName + ' failed to load'));
+        }
+      })();
+    }
+
+    function fact(n) {
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+
+    function doubleFactOdd(n) {
+      let r = 1;
+      for (let k = 1; k <= n; k++) r *= (2 * k - 1);
+      return r;
+    }
+
+    function binom(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k === 0 || k === n) return 1;
+      const kk = Math.min(k, n - k);
+      let res = 1;
+      for (let i = 1; i <= kk; i++) res = (res * (n - kk + i)) / i;
+      return Math.round(res);
+    }
+
+    function catalan(n) {
+      return Math.round(binom(2 * n, n) / (n + 1));
+    }
+
+    function multiDimCatalan(d, t) {
+      const N = d * t;
+      let num = fact(N);
+      let den = 1;
+      for (let i = 0; i < d; i++) {
+        num *= fact(i);
+        den *= fact(t + i);
+      }
+      return num / den;
+    }
+
+    const FIB = [0, 1];
+    for (let i = 2; i <= 26; i++) FIB.push(FIB[i - 1] + FIB[i - 2]);
+
+    const HAAG = [[1, 0, 0, 0]];
+    for (let m = 1; m <= 11; m++) {
+      const s = HAAG[m - 1];
+      HAAG.push([s[2], s[3], s[0] + s[2] + 2 * s[3], s[1] + s[2] + 2 * s[3]]);
+    }
+
+    let currentMode = 'brauer';
+    let chartInstance = null;
+
+    const slSize = document.getElementById('in-size');
+    const slRank = document.getElementById('in-rank');
+    const slParam = document.getElementById('in-param');
+
+    function computeState() {
+      const v1 = parseInt(slSize.value, 10);
+      const v2 = parseInt(slRank.value, 10);
+      const v3 = parseInt(slParam.value, 10);
+
+      if (currentMode === 'brauer') {
+        const N = Math.max(2, Math.min(7, v1));
+        const labels = [];
+        const sStable = [];
+        const sO4 = [];
+        const sSp4 = [];
+        for (let n = 1; n <= 7; n++) {
+          labels.push('N=' + n);
+          const zSt = doubleFactOdd(n);
+          const cN = catalan(n);
+          const cN1 = catalan(n + 1);
+          const cN2 = catalan(n + 2);
+          const zO4 = (cN * (cN + 1)) / 2;
+          const zSp4 = cN * cN2 - cN1 * cN1;
+          sStable.push(Number(Math.log2(zSt).toFixed(3)));
+          sO4.push(Number(Math.log2(zO4).toFixed(3)));
+          sSp4.push(Number(Math.log2(zSp4).toFixed(3)));
+        }
+        const cCur = catalan(N);
+        const zO4Cur = (cCur * (cCur + 1)) / 2;
+        const zSp4Cur = cCur * catalan(N + 2) - catalan(N + 1) * catalan(N + 1);
+        const zO2Cur = binom(2 * N - 1, N - 1);
+        const rEven = (N % 2 === 0) ? Math.log2(doubleFactOdd(N / 2)).toFixed(3) + ' b (even singlet)' : 'odd-N doublet';
+        return {
+          labels: labels,
+          s1: sStable,
+          s2: sO4,
+          s3: sSp4,
+          leg1: 'Stable Brauer log₂((2N−1)!!)',
+          leg2: 'O(4) Spinor-Parity log₂ C(C_N+1, 2)',
+          leg3: 'Sp(4) Catalan-Hankel log₂(C_N C_{N+2}−C_{N+1}²)',
+          k1Title: 'O(4) C_ID = C_EA (N=' + N + ')',
+          k1Val: Math.log2(zO4Cur).toFixed(3) + ' bits',
+          k1Sub: 'Z_GNS = ' + zO4Cur + ' (SO(4) = ' + (cCur * cCur) + ')',
+          k2Title: 'Sp(4) C_ID = C_EA (N=' + N + ')',
+          k2Val: Math.log2(zSp4Cur).toFixed(3) + ' bits',
+          k2Sub: 'Z_GNS = ' + zSp4Cur + ' (O(2) = ' + zO2Cur + ')',
+          k3Title: 'O(4) vs. Sp(4) GNS Split',
+          k3Val: (zO4Cur - zSp4Cur) + ' dims',
+          k3Sub: N === 4 ? '256D collision: 105 − 84 = 21' : ('Singlet R: ' + rEven),
+          note: 'Theorem 18: Stable O(d)/Sp(2r) (d,r ≥ N) obey Z_GNS = (2N−1)!!; non-semisimple O(4) obeys C(C_N+1,2) via improper-orthogonal SU(2) trace cancellation, while Sp(4) obeys C_N C_{N+2} − C_{N+1}².',
+          sl1Label: 'Tensor Power N',
+          sl1Disp: 'N=' + N,
+          sl2Label: 'Local Dimension',
+          sl2Disp: 'D=4',
+          sl3Label: 'Bilinear Comparison',
+          sl3Disp: 'O(4)/Sp(4)'
+        };
+      }
+
+      if (currentMode === 'hexagon') {
+        const d1 = Math.max(1, Math.min(6, v2));
+        const mGauge = Math.max(1, Math.min(6, v3));
+        const sFocus = Math.max(1, Math.min(6, v1));
+        const labels = [];
+        const sCID = [];
+        const sCSim = [];
+        const sR = [];
+        for (let sCnt = 1; sCnt <= 6; sCnt++) {
+          labels.push('S=' + sCnt);
+          const sumD = sCnt * d1;
+          const sumD2 = sCnt * d1 * d1;
+          const rVal = Math.max(0, Math.log2(d1) - Math.log2(mGauge));
+          sCID.push(Number(Math.log2(sumD2).toFixed(3)));
+          sCSim.push(Number(Math.log2(sumD).toFixed(3)));
+          sR.push(Number(rVal.toFixed(3)));
+        }
+        const curR = Math.max(0, Math.log2(d1) - Math.log2(mGauge));
+        const curQ = Math.log2(d1);
+        const curCSim = Math.log2(sFocus * d1);
+        const curCID = Math.log2(sFocus * d1 * d1);
+        const curQID = 2 * curQ;
+        return {
+          labels: labels,
+          s1: sCID,
+          s2: sCSim,
+          s3: sR,
+          leg1: 'C_ID = C_EA = 2 Q_EA = log₂(∑ d_s²)',
+          leg2: 'C_ID^sim = C = log₂(∑ d_s)',
+          leg3: 'R = R_RD = R_RD^iso = [log₂(d/m)]₊',
+          k1Title: 'C_ID = C_EA (S=' + sFocus + ', d=' + d1 + ')',
+          k1Val: curCID.toFixed(3) + ' bits',
+          k1Sub: d1 >= 2 ? ('Non-abelian gap +' + (curCID - curCSim).toFixed(2) + ' b') : 'Abelian: C_ID = C_ID^sim',
+          k2Title: 'C_ID^sim = C vs. Q_ID = 2Q',
+          k2Val: curCSim.toFixed(2) + ' / ' + curQID.toFixed(2) + ' b',
+          k2Sub: sFocus === 1 ? 'Single factor: Q_ID = C_ID' : 'Multi-sector: Q_ID < C_ID',
+          k3Title: 'Petz Rate R_RD = R vs. Q',
+          k3Val: curR.toFixed(2) + ' / ' + curQ.toFixed(2) + ' b',
+          k3Sub: mGauge >= 2 && d1 >= 2 ? 'Strict R_RD = R < Q deficit' : 'Zero gauge deficit',
+          note: 'Theorem 16 Six-Capacity Hexagon: R_RD = R_RD^iso = R ≤ Q = Q̂ ≤ C = C_ID^sim ≤ C_ID = C_EA = 2 Q_EA, with C_ID > C_ID^sim iff non-commutative (d_s ≥ 2) and Q_ID = C_ID iff S = 1.',
+          sl1Label: 'Sector Count S',
+          sl1Disp: 'S=' + sFocus,
+          sl2Label: 'Sector Logical Dim d',
+          sl2Disp: 'd=' + d1,
+          sl3Label: 'Gauge Multiplicity m',
+          sl3Disp: 'm=' + mGauge
+        };
+      }
+
+      if (currentMode === 'sud') {
+        const d = Math.max(2, Math.min(5, v2));
+        const maxT = d === 5 ? 3 : 4;
+        const tCur = Math.max(1, Math.min(maxT, v1 - 1));
+        const labels = [];
+        const sWB = [];
+        const sQAdj = [];
+        const sRSing = [];
+        for (let t = 1; t <= maxT; t++) {
+          labels.push('t=' + t);
+          const dSing = multiDimCatalan(d, t);
+          const dAdj = ((d * d - 1) * t * dSing) / (t + d);
+          const wbR = Math.log2(fact(t));
+          const wbQ = Math.log2(Math.max(fact(t), t * fact(t)));
+          sQAdj.push(Number(Math.log2(Math.max(dSing, dAdj)).toFixed(3)));
+          sRSing.push(Number(Math.log2(dSing).toFixed(3)));
+          sWB.push(Number((wbQ - wbR).toFixed(3)));
+        }
+        const curSing = multiDimCatalan(d, tCur);
+        const curAdj = ((d * d - 1) * tCur * curSing) / (tCur + d);
+        return {
+          labels: labels,
+          s1: sQAdj,
+          s2: sRSing,
+          s3: sWB,
+          leg1: 'SU(d) Adjoint log₂ d_adj (N = d·t)',
+          leg2: 'SU(d) Singlet R = log₂ C_{d,t}',
+          leg3: 'Walled-Brauer (t,t) Gap log₂ t',
+          k1Title: 'SU(' + d + ') Singlet R (t=' + tCur + ')',
+          k1Val: Math.log2(curSing).toFixed(3) + ' bits',
+          k1Sub: 'Adjoint log₂ d_adj = ' + Math.log2(Math.max(curSing, curAdj)).toFixed(3) + ' b',
+          k2Title: 'Walled-Brauer (t,t) R vs. Q',
+          k2Val: Math.log2(fact(tCur)).toFixed(2) + ' / ' + Math.log2(tCur * fact(tCur)).toFixed(2) + ' b',
+          k2Sub: 'Stable Z_GNS = (2t)! = ' + fact(2 * tCur),
+          k3Title: 'Crossover Multiplier',
+          k3Val: tCur >= 2 ? (tCur + '× singlet') : (d >= 3 ? 'Exceptionless t=1' : 't=1 tie'),
+          k3Sub: 'Walled-Brauer d_{t−1,(1,1)} = t·t!',
+          note: 'Theorems 14 & 18: Pure-covariant SU(d) crosses over for ALL d ≥ 3, t ≥ 1; mixed Choi (t,t) Walled-Brauer twirling achieves R = log₂(t!) at the t-arc singlet and Q ≥ log₂(t·t!) for t ≥ 2.',
+          sl1Label: 'Contraction Count t',
+          sl1Disp: 't=' + tCur,
+          sl2Label: 'Gauge Rank SU(d)',
+          sl2Disp: 'SU(' + d + ')',
+          sl3Label: 'Stable Threshold',
+          sl3Disp: 'd≥2t'
+        };
+      }
+
+      // Mode 4: Topological Fusion Cuts & Direct-Sum Duty-Cycle Superactivation
+      const aCycle = Math.max(1, v1);
+      const bCycle = Math.max(1, v3);
+      const baseSuper = 0.010348;
+      const labels = [];
+      const sDuty = [];
+      const sHaag = [];
+      const sFib = [];
+      for (let b = 1; b <= 6; b++) {
+        labels.push('b=' + b);
+        const pairs = Math.min(aCycle, b);
+        sDuty.push(Number(((pairs * baseSuper) / (aCycle + b) * 100).toFixed(3)));
+        const va = HAAG[4];
+        const vb = HAAG[Math.min(4, Math.max(2, b))];
+        const rHaag = Math.max(0, Math.log2(va[0] / Math.max(1, vb[0])));
+        sHaag.push(Number(rHaag.toFixed(3)));
+        const rFib = Math.max(0, Math.log2(FIB[5] / Math.max(1, FIB[Math.min(5, b)])));
+        sFib.push(Number(rFib.toFixed(3)));
+      }
+      const curPairs = Math.min(aCycle, bCycle);
+      const curRate = (curPairs * baseSuper) / (aCycle + bCycle);
+      return {
+        labels: labels,
+        s1: sDuty,
+        s2: sHaag,
+        s3: sFib,
+        leg1: '100 × Direct-Sum R(N₁ ⊕ N₂) Bound',
+        leg2: 'Haagerup H₃ Vacuum Ratio log₂(u₄/u_b)',
+        leg3: 'Fibonacci Ratio [log₂(F₅/F_b)]₊',
+        k1Title: 'Direct-Sum R(N₁ ⊕ N₂) (' + aCycle + ':' + bCycle + ')',
+        k1Val: curRate.toFixed(6) + ' bits',
+        k1Sub: 'Peak at 1:1 = 0.005174 > 0 = max(R₁,R₂)',
+        k2Title: 'Haagerup H₃ (N=7, k=3)',
+        k2Val: '2.000 vs 3.459 b',
+        k2Sub: 'Vacuum 4/1 beats ρ (11/4); GNS=397',
+        k3Title: 'Coproduct Additivity',
+        k3Val: 'Refuted (0+0 → >0)',
+        k3Sub: 'I_cov^(1)(N₁ ⊕ N₂) = 0, 2-use > 0',
+        note: 'Theorem 17: Orthogonal direct-sum switch N_{H,10⁻⁴} ⊕ E_{1/2}^(4) has R₁ = R₂ = I_cov^(1)(N₁ ⊕ N₂) = 0, yet duty-cycle sector (1^a, 2^b) superactivates R(N₁ ⊕ N₂) ≥ 0.005174 at a = b = 1.',
+        sl1Label: 'Branch-1 Uses a',
+        sl1Disp: 'a=' + aCycle,
+        sl2Label: 'Topology Reference',
+        sl2Disp: 'H₃ / Fib',
+        sl3Label: 'Branch-2 Uses b',
+        sl3Disp: 'b=' + bCycle
+      };
+    }
+
+    function applyThemeColors() {
+      if (!chartInstance) return;
+      const c1 = getCssVar('--chart-1', '#2575fc');
+      const c3 = getCssVar('--chart-3', '#228a49');
+      const c9 = getCssVar('--chart-9', '#705ec2');
+      const gridCol = getCssVar('--stroke-default', '#e3e3e3');
+      const tickCol = getCssVar('--on-surface-variant', '#5f6368');
+
+      chartInstance.data.datasets[0].borderColor = c1;
+      chartInstance.data.datasets[0].backgroundColor = c1;
+      chartInstance.data.datasets[1].borderColor = c3;
+      chartInstance.data.datasets[1].backgroundColor = c3;
+      chartInstance.data.datasets[2].borderColor = c9;
+      chartInstance.data.datasets[2].backgroundColor = c9;
+      chartInstance.options.scales.x.ticks.color = tickCol;
+      chartInstance.options.scales.y.ticks.color = tickCol;
+      chartInstance.options.scales.y.grid.color = gridCol;
+      chartInstance.update('none');
+    }
+
+    function renderUI() {
+      syncSliderProgress(slSize);
+      syncSliderProgress(slRank);
+      syncSliderProgress(slParam);
+
+      const st = computeState();
+      document.getElementById('lbl-kpi-1').textContent = st.k1Title;
+      document.getElementById('val-kpi-1').textContent = st.k1Val;
+      document.getElementById('sub-kpi-1').textContent = st.k1Sub;
+      document.getElementById('lbl-kpi-2').textContent = st.k2Title;
+      document.getElementById('val-kpi-2').textContent = st.k2Val;
+      document.getElementById('sub-kpi-2').textContent = st.k2Sub;
+      document.getElementById('lbl-kpi-3').textContent = st.k3Title;
+      document.getElementById('val-kpi-3').textContent = st.k3Val;
+      document.getElementById('sub-kpi-3').textContent = st.k3Sub;
+
+      document.getElementById('leg-s1').textContent = st.leg1;
+      document.getElementById('leg-s2').textContent = st.leg2;
+      document.getElementById('leg-s3').textContent = st.leg3;
+      document.getElementById('stage-note').textContent = st.note;
+
+      document.getElementById('lbl-sl-1').textContent = st.sl1Label;
+      document.getElementById('val-size').textContent = st.sl1Disp;
+      document.getElementById('lbl-sl-2').textContent = st.sl2Label;
+      document.getElementById('val-rank').textContent = st.sl2Disp;
+      document.getElementById('lbl-sl-3').textContent = st.sl3Label;
+      document.getElementById('val-param').textContent = st.sl3Disp;
+
+      if (chartInstance) {
+        chartInstance.data.labels = st.labels;
+        chartInstance.data.datasets[0].label = st.leg1;
+        chartInstance.data.datasets[0].data = st.s1;
+        chartInstance.data.datasets[1].label = st.leg2;
+        chartInstance.data.datasets[1].data = st.s2;
+        chartInstance.data.datasets[2].label = st.leg3;
+        chartInstance.data.datasets[2].data = st.s3;
+        chartInstance.update('none');
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.chip-bar .lumi-chip').forEach(function(btn) {
+        const active = btn.getAttribute('data-mode') === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (mode === 'brauer') {
+        slSize.value = '4';
+        slRank.value = '4';
+        slParam.value = '4';
+      } else if (mode === 'hexagon') {
+        slSize.value = '2';
+        slRank.value = '2';
+        slParam.value = '4';
+      } else if (mode === 'sud') {
+        slSize.value = '3';
+        slRank.value = '3';
+        slParam.value = '4';
+      } else {
+        slSize.value = '2';
+        slRank.value = '4';
+        slParam.value = '2';
+      }
+      renderUI();
+    }
+
+    function initChart() {
+      const ctx = document.getElementById('main-chart').getContext('2d');
+      const st = computeState();
+      const c1 = getCssVar('--chart-1', '#2575fc');
+      const c3 = getCssVar('--chart-3', '#228a49');
+      const c9 = getCssVar('--chart-9', '#705ec2');
+      const gridCol = getCssVar('--stroke-default', '#e3e3e3');
+      const tickCol = getCssVar('--on-surface-variant', '#5f6368');
+
+      chartInstance = new window.Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: st.labels,
+          datasets: [
+            {
+              label: st.leg1,
+              data: st.s1,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.3,
+              pointRadius: 3.1,
+              pointHoverRadius: 5.0,
+              tension: 0.18
+            },
+            {
+              label: st.leg2,
+              data: st.s2,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2.2,
+              pointRadius: 3.0,
+              pointHoverRadius: 5.0,
+              tension: 0.18
+            },
+            {
+              label: st.leg3,
+              data: st.s3,
+              borderColor: c9,
+              backgroundColor: c9,
+              borderWidth: 2.1,
+              borderDash: [5, 4],
+              pointRadius: 2.9,
+              pointHoverRadius: 4.8,
+              tension: 0.18
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctxItem) {
+                  return ctxItem.dataset.label + ': ' + Number(ctxItem.parsed.y).toFixed(3);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: tickCol, maxRotation: 0, autoSkip: true, maxTicksLimit: 8, font: { size: 12 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: gridCol },
+              ticks: {
+                color: tickCol,
+                maxTicksLimit: 5,
+                font: { size: 12 },
+                callback: function(v) { return v === 0 ? '0' : Number(v).toFixed(1); }
+              }
+            }
+          }
+        }
+      });
+
+      renderUI();
+      watchTheme(applyThemeColors);
+    }
+
+    document.querySelectorAll('.chip-bar .lumi-chip').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        setMode(btn.getAttribute('data-mode'));
+      });
+    });
+    slSize.addEventListener('input', renderUI);
+    slRank.addEventListener('input', renderUI);
+    slParam.addEventListener('input', renderUI);
+
+    whenReady('Chart', initChart, 'viz-stage', 10000);
+  </script>
+</body>
+</html>

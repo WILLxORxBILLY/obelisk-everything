@@ -1,0 +1,7 @@
+n4: min-degree>=3 graphs 1 all planar-certified
+n5: min-degree>=3 graphs 26 not planar-certified: only K5
+n6: min-degree>=3 graphs 1858 not planar-certified 541 each containing K33 as a subgraph
+n7: class R graphs 17892 of minimum degree >= 3: 420 all diamonds; with direct edge ab: 210 without: 210
+labelled diamonds: 420  equal to the residual set: True
+PASS m7_graphlemma
+python3 -B m7_graphlemma.py  2.83s user 0.03s system 96% cpu 2.962 total

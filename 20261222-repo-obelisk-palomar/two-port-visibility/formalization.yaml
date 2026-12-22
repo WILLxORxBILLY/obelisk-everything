@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "A uniform observation horizon for two moves on a six-cycle"
+  description: >-
+    A unitary on six mutually orthogonal sites of equal dimension d splits into two operators routed along alternating matchings. If no edge supports a nonzero invariant subspace, the kernel of the sum of effects of paths escaping every three-site arc equals the span of confined states by time 2d + 1. This equality persists at all later times.
+  authors: ["William Miller"]
+  responsible_maintainers: ["William Miller"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.FA", "math-ph"]
+  msc2020: ["47A15", "81P15"]
+
+sources:
+  - title: "Carrier-Algebra Memory Undercut, Fusion-Index Locking, and 2d+1 Confinement Horizons in Monitored Quantum Processes"
+    type: preprint
+    relationship: formalizes
+    authors: ["William Miller"]
+    note: >-
+      Standalone Lean 4.36.0 + Mathlib formalization of the universal 2d + 1 escape-effect
+      kernel cutoff, persistence at all later times, uniform horizon bound and d = 1
+      six-site cyclic shift witness on the alternating hexagon.
+
+status:
+  scope: >-
+    The formalization establishes the universal upper bound H(d) <= 2d + 1 for every positive site dimension d and exhibits the d = 1 cyclic-shift witness. Matching lower-bound permutation constructions showing H(d) = 2d + 1 are written proofs and exact finite checks in the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake Comparator and leanchecker"
+      prompting_notes: "Extract the specified proofs, keep the hypotheses, exhibit concrete models and verify each solution independently."
+  notes: >-
+    The maintainer selected the results and their scope. Codex ported the existing
+    AI-assisted Lean development, prepared the independent statements and checked
+    the solutions. The model identifier describes this packaging pass.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The collision examples using additional records were removed. The support, routing, fairness and effect definitions are unchanged.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Statement-only holes occur in Challenge.lean. The solution tree is checked
+    without importing the challenge. The axiom list counts additional axioms only.
+    No independent review of this package is claimed.
+
+alignment:
+  namespace: TwoPort
+  statements:
+    - source: "Kernel equality at the cutoff"
+      lean: "TwoPort.twoPortVisibility"
+      module: Solution
+      status: proved
+    - source: "Persistence of kernel equality"
+      lean: "TwoPort.visibilityAfter"
+      module: Solution
+      status: proved
+    - source: "Uniform horizon bound"
+      lean: "TwoPort.twoPortHorizon"
+      module: Solution
+      status: proved
+    - source: "Cyclic shift on six coordinates"
+      lean: "TwoPort.clock_witness"
+      module: Solution
+      status: proved
+
+acknowledgements: "The Lean and Mathlib communities."

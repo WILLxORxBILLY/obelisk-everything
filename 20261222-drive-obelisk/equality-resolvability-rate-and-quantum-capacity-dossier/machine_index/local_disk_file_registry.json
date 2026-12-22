@@ -1,0 +1,242 @@
+{
+  "workspace_root": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity",
+  "workspace_root_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/",
+  "read_only_canon_roots": [
+    "file:///Users/will/Developer/obelisk-v7/",
+    "file:///Users/will/Developer/obelisk-v6/",
+    "file:///Users/will/Developer/obelisk-core-frozen/"
+  ],
+  "obelisk_core_binary_sha256": "257b04c06e7812ac9638a93f75cfdd4458a9a9d1ffbdc0fe9fad70c3c322c00e",
+  "checked_receipts": [
+    {
+      "receipt_num": 1,
+      "wave": 1,
+      "stages": "Stages 1-5",
+      "sha256": "252e17cc64c4c39bd0886456d247bbf65b1ecbd0c577d35f77dfd40b657b5c43",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_checked_receipt.json",
+      "subsystems": "quantum, finite, dynamics, force_compile, apply (Refutation of Conj 33, Sandwich, M_{3->2}, Thm 6)"
+    },
+    {
+      "receipt_num": 2,
+      "wave": 2,
+      "stages": "Stages 6-9",
+      "sha256": "6ea6a2cd18b85fe6b8d70bfcdd8ed7e55a9d449ea66dcef04094c90148485012",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave2_checked_receipt.json",
+      "subsystems": "quantum, group_curvature, dynamics, finite, apply (4D Monoidal Revival, Wedderburn, SU(2) Catalan, Fib Cuts)"
+    },
+    {
+      "receipt_num": 3,
+      "wave": 3,
+      "stages": "Stages 10-13",
+      "sha256": "f539cc262be9437aaa10421d3e907fa50ab7c0962241c2848c67ffdc016b48b0",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave3_checked_receipt.json",
+      "subsystems": "quantum, group_curvature, finite, phase_fold, apply (Haagerup-GNS, TL_N(2), All-Rank SU(d), Ising/Fib/Haagerup H_3)"
+    },
+    {
+      "receipt_num": 4,
+      "wave": 4,
+      "stages": "Stages 14-17",
+      "sha256": "1ecd29d0ae798a5461fabd28b92d6706fd251981068a9979a026814cbb95bb28",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave4_checked_receipt.json",
+      "subsystems": "quantum, group_curvature, force_compile, finite, apply (Six-Capacity Hexagon, Petz R_RD=R, Direct-Sum (+), Brauer O(4)/Sp(4) 105 vs 84)"
+    },
+    {
+      "receipt_num": 5,
+      "wave": 5,
+      "stages": "Stages 18-20",
+      "sha256": "d31e0dd9ee376bd5239a08a11ed96c7b09968210ff1e7ad88ce6dac64facf74e",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave5_checked_receipt.json",
+      "subsystems": "quantum, group_curvature, dynamics, finite, apply (Serial Super-Bottleneck, Pauli Darboux Hexagon, Frobenius Doubling, SU(3) Gessel, G_2)"
+    },
+    {
+      "receipt_num": 6,
+      "wave": 6,
+      "stages": "Stages 21-24",
+      "sha256": "b6f7faaf0f292bf541860c454b6379a4022ac3fb4f88349834a4d28e816897c9",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/obelisk_wave6_checked_receipt.json",
+      "subsystems": "quantum, group_curvature, force_compile+phase_fold, dynamics, finite+apply (Han-Verdu Saddle, Rank-1 CQ, Class IV N_IV, Composite Z_D Weyl 2^R=3/2, Albert F_4 & Deligne Series)"
+    }
+  ],
+  "files": [
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean",
+      "kind": "Standalone Lean 4.36.0 (Sealed Core)",
+      "lines": 5406,
+      "axioms_checks": 25,
+      "theorems_covered": "Theorems 1-4, 6 (Defs 27-30, 36-37)",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean (verbatim 100%)"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityFoundationalBridges.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityFoundationalBridges.lean",
+      "kind": "Standalone Lean 4.36.0 (Wave 2)",
+      "lines": 2707,
+      "axioms_checks": 17,
+      "theorems_covered": "Theorems 5, 7-11",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "Indexed with full theorem & proof specs"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityHigherRankAndIdentification.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityHigherRankAndIdentification.lean",
+      "kind": "Standalone Lean 4.36.0 (Wave 3)",
+      "lines": 2642,
+      "axioms_checks": 18,
+      "theorems_covered": "Theorems 12-15",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "Indexed with full theorem & proof specs"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityBrauerAndCapacityHexagon.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityBrauerAndCapacityHexagon.lean",
+      "kind": "Standalone Lean 4.36.0 (Wave 4)",
+      "lines": 1370,
+      "axioms_checks": 17,
+      "theorems_covered": "Theorems 16-18",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "Indexed with full theorem & proof specs"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilitySerialStabilizerAndExceptional.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilitySerialStabilizerAndExceptional.lean",
+      "kind": "Standalone Lean 4.36.0 (Wave 5)",
+      "lines": 641,
+      "axioms_checks": 16,
+      "theorems_covered": "Theorems 19-21",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "Indexed with full theorem & proof specs"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityCompositeWeylAndAlbertDeligne.lean",
+      "kind": "Standalone Lean 4.36.0 (Wave 6)",
+      "lines": 489,
+      "axioms_checks": 12,
+      "theorems_covered": "Theorems 22-24",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "Indexed with full theorem & proof specs"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/Probe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/Probe.lean",
+      "kind": "Obelisk Canon-Connected Probe (Sealed Wave 1)",
+      "lines": 534,
+      "axioms_checks": 12,
+      "theorems_covered": "Stages 1-5 Canon bridge",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Indexed in Atlas"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/FoundationalBridgesProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/FoundationalBridgesProbe.lean",
+      "kind": "Obelisk Canon-Connected Probe (Wave 2)",
+      "lines": 349,
+      "axioms_checks": 7,
+      "theorems_covered": "Stages 6-9 Canon bridge",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Indexed in Atlas"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/HigherRankIdentificationProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/HigherRankIdentificationProbe.lean",
+      "kind": "Obelisk Canon-Connected Probe (Wave 3)",
+      "lines": 306,
+      "axioms_checks": 7,
+      "theorems_covered": "Stages 10-13 Canon bridge",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Indexed in Atlas"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/BrauerHexagonProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/BrauerHexagonProbe.lean",
+      "kind": "Obelisk Canon-Connected Probe (Wave 4)",
+      "lines": 346,
+      "axioms_checks": 17,
+      "theorems_covered": "Stages 14-17 Canon bridge",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Indexed in Atlas"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/ExceptionalStabilizerSerialProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/ExceptionalStabilizerSerialProbe.lean",
+      "kind": "Obelisk Canon-Connected Probe (Wave 5)",
+      "lines": 374,
+      "axioms_checks": 16,
+      "theorems_covered": "Stages 18-20 Canon bridge",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Indexed in Atlas"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/CompositeWeylAndAlbertDeligneProbe.lean",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/CompositeWeylAndAlbertDeligneProbe.lean",
+      "kind": "Obelisk Canon-Connected Probe (Wave 6)",
+      "lines": 324,
+      "axioms_checks": 11,
+      "theorems_covered": "Stages 21-24 Canon bridge (Ceiling, CodePair, Cyclic)",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Indexed in Atlas"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/OBELISK_STUDY.md",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/obelisk_study/OBELISK_STUDY.md",
+      "kind": "24-Stage Obelisk Collision-Repair Ledger",
+      "lines": 420,
+      "axioms_checks": 0,
+      "theorems_covered": "Stages 1-24, Canon Modules #1-#10, Receipts #1-#6",
+      "hygiene": "Internal study folder",
+      "bundled_in_zip": "Reconstructed in full in 01_ARC_OF_REASONING_AND_FORMULATION.md"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/reproduce_finding.py",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/reproduce_finding.py",
+      "kind": "Pure-Stdlib Python 3.12 Verifier (98,956 B)",
+      "lines": 2240,
+      "axioms_checks": 21,
+      "theorems_covered": "Suites 1-21 (Theorems 1-24 two-way checks)",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "artifacts/python_verification/reproduce_all_21_suites.py + transcript"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/POST.md",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/POST.md",
+      "kind": "Staged Emergent Mind Markdown Draft",
+      "lines": 218,
+      "axioms_checks": 0,
+      "theorems_covered": "All 24 Theorems (summary=1,972, body=46,276)",
+      "hygiene": "Clean (0 leaks)",
+      "bundled_in_zip": "artifacts/emergent_mind_staged/POST.md (verbatim 100%)"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/finding_payload.json",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/finding_payload.json",
+      "kind": "Staged Offline Emergent Mind API Payload",
+      "lines": 8,
+      "axioms_checks": 0,
+      "theorems_covered": "summary<=2k, body<=50k, code<=100k",
+      "hygiene": "Clean (0 leaks; NOT submitted)",
+      "bundled_in_zip": "artifacts/emergent_mind_staged/finding_payload_metadata_and_body.json"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/visualizations/composite_weyl_albert_deligne.svg",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/visualizations/composite_weyl_albert_deligne.svg",
+      "kind": "Wave 6 Scientific Vector Figure",
+      "lines": 120,
+      "axioms_checks": 0,
+      "theorems_covered": "Theorems 22-24",
+      "hygiene": "Clean",
+      "bundled_in_zip": "visualizations/fig07..fig09.svg"
+    },
+    {
+      "path": "/Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/arxiv_src/2306.12416.pdf",
+      "uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/arxiv_src/2306.12416.pdf",
+      "kind": "Primary Source Paper PDF (pp. 1-30)",
+      "lines": 0,
+      "axioms_checks": 0,
+      "theorems_covered": "Atif-Pradhan-Winter (2024) source ground truth",
+      "hygiene": "Read-only reference",
+      "bundled_in_zip": "Referenced with https://arxiv.org/pdf/2306.12416 + local URI"
+    }
+  ]
+}

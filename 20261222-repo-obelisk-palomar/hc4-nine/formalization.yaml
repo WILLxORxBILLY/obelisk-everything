@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "Multiplication lower bounds for the directed Hamiltonian cycle polynomial on four vertices"
+  description: >-
+    The parity of the directed Hamiltonian cycle count on four vertices requires at least nine products with a scalar affine output, or at least eight products with two affine outputs and an arbitrary Boolean decoder. Each product may use affine combinations of the inputs and all preceding products. A fifteen-product construction computes the target.
+  authors: ["William Miller"]
+  responsible_maintainers: ["William Miller"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q17", "05C45"]
+
+sources:
+  - title: "2-adic Walsh divisibility and the multiplicative complexity of small cycle polynomials"
+    type: preprint
+    relationship: formalizes
+    authors: ["William Miller"]
+    note: >-
+      Standalone Lean 4.36.0 + Mathlib formalization of the 8-AND scalar exclusion,
+      7-AND arbitrary two-bit decoder exclusion, 9-product auxiliary witness and
+      15-product upper-bound circuit for the directed 4-vertex Hamiltonian cycle polynomial.
+
+status:
+  scope: >-
+    The two exclusions quantify directly over all ordered XOR-AND circuits with s <= 8 and s <= 7 products respectively. A separate nine-product circuit realizes an explicit test polynomial shown distinct from the cycle polynomial, and an explicit fifteen-product circuit computes the cycle polynomial on all 4,096 inputs. Exact minimum cost inside [9, 15] remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake Comparator and leanchecker"
+      prompting_notes: "Extract the specified proofs, keep the hypotheses, exhibit concrete models and verify each solution independently."
+  notes: >-
+    The maintainer selected the results and their scope. Codex ported the existing
+    AI-assisted Lean development, prepared the independent statements and checked
+    the solutions. The model identifier describes this packaging pass.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Added Lean verification of the nine-product example and the fifteen-product upper bound from the accompanying study. The nine-product example is the first polynomial in the study’s section on the nine-gate boundary.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Statement-only holes occur in Challenge.lean. The solution tree is checked
+    without importing the challenge. The axiom list counts additional axioms only.
+    No independent review of this package is claimed.
+
+alignment:
+  namespace: Hamiltonian
+  statements:
+    - source: "At most eight products with scalar output excluded"
+      lean: "Hamiltonian.noEight"
+      module: Solution
+      status: proved
+    - source: "At most seven products with arbitrary two-bit decoding excluded"
+      lean: "Hamiltonian.noSevenTwo"
+      module: Solution
+      status: proved
+    - source: "Nine-product test polynomial distinct from target"
+      lean: "Hamiltonian.nine_gate_witness"
+      module: Solution
+      status: proved
+    - source: "Fifteen-product Hamiltonian cycle sum"
+      lean: "Hamiltonian.hc4_upper"
+      module: Solution
+      status: proved
+
+acknowledgements: "The Lean and Mathlib communities."

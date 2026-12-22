@@ -1,0 +1,704 @@
+\section{Real Hermitian shells: collapse and a finite separation}\label{k-sec}
+
+This section studies families of pairwise commuting or anticommuting Hermitian
+involutions, for instance Hermitian Pauli operators (Walsh shifts on
+$\F^n$) of a fixed weight. Two quantities attach to such a family: an
+operator quantity $G$, the smallest worst-case norm of a signed average of
+the involutions, and a vector quantity $W$, its relaxation to real unit
+vectors that are orthogonal whenever the corresponding involutions
+anticommute. Always $G\le W$. We prove four things.
+\begin{enumerate}
+\item The norm of every signed integer combination is determined, exactly and
+including ties, by a sequence of integer counts of signed paired words
+(Theorem~\ref{k-thm-threshold}). Vanishing of $G$ along a sequence of
+families is equivalent to a bounded integer criterion holding eventually for every
+threshold (Theorem~\ref{k-thm-collapse}).
+\item The binary rank and the clique number of the commutation graph do not
+determine $G$ (Example~\ref{k-ex-c5}).
+\item For every $k\ge1$ there is a finite commutation graph with $W\ge 1/2$
+(in fact $W=1/2$) and $G\le 1/k$ (Theorem~\ref{k-thm-separation}). The
+sufficient condition we use is $6k\cdot27^p\le32^p$ for an odd prime $p$.
+\item When the requests are completed to a full fixed-weight shell over
+coordinates containing two Walsh blocks of order $N$, the vector quantity
+itself collapses: $W\le 1/\sqrt{N+1}$, with equality for two Sylvester blocks
+and neutral padding (Theorems~\ref{k-thm-sharp} and~\ref{k-thm-sharp-eq}).
+\end{enumerate}
+Throughout, ``real'' refers to real $\pm1$ comparison matrices, real unit
+vectors, and the real symmetric Pauli realization of
+Lemma~\ref{k-lem-real}; by Corollary~\ref{k-cor-indep} nothing in the
+operator quantity depends on the realization chosen.
+
+\subsection{Setting}\label{k-sec-setting}
+
+\begin{definition}[Commutation graph and systems]\label{k-def-system}
+Let $I$ be a nonempty finite set of \emph{requests}, $m=|I|$, and let $B$ be a
+simple graph on $I$ (symmetric, no loops); write $i\sim j$ for an edge. Let
+$\mathcal A$ be a nonzero unital C$^*$-algebra with its usual positive cone.
+A \emph{system with graph $B$} is a family $(U_i)_{i\in I}$ in $\mathcal A$
+with
+\[
+U_i^*=U_i,\qquad U_i^2=1,\qquad U_iU_j=\begin{cases}-U_jU_i,& i\sim j,\\ \phantom{-}U_jU_i,& i\not\sim j.\end{cases}
+\]
+\end{definition}
+
+If one insisted on a sign pattern that is not symmetric or has a loop, no
+system would exist: $U_iU_i=-U_iU_i$ forces $1=0$, and $U_iU_j=-U_jU_i$
+together with $U_jU_i=U_iU_j$ forces $U_iU_j=0$, contradicting
+invertibility. For a family of Hermitian Pauli operators on $n$ qubits the
+graph is given by the binary symplectic form of their labels in $\F^{2n}$.
+
+\begin{lemma}[Real realization]\label{k-lem-real}
+Every simple graph $B$ on $I=\{1,\dots,m\}$ has a system of real symmetric
+$2^m\times2^m$ matrices, namely
+$U_i=X_i\prod_{j<i,\ j\sim i}Z_j$, where $X_i,Z_j$ are the Pauli matrices on
+qubits $i,j$.
+\end{lemma}
+
+\begin{proof}
+$X$ and $Z$ are real symmetric involutions acting on distinct qubits except
+for the pair $(X_i,Z_i)$, which anticommutes. Hence each $U_i$ is a real
+symmetric involution. For $i<j$ the only possible anticommuting pair of
+tensor factors between $U_i$ and $U_j$ is $X_i$ against $Z_i$ in $U_j$, which
+is present exactly when $i\sim j$: the $Z$ factors of $U_i$ sit on qubits
+$<i<j$, so none meets $X_j$.
+\end{proof}
+
+\begin{definition}[Signed sums, $G$ and $W$]\label{k-def-GW}
+A \emph{signing} is $s\in\{\pm1\}^I$. For real weights $p\in\R^I$ put
+\[
+H(p,s)=\sum_{i\in I}p_is_iU_i,\qquad g(p)=\max_s\norm{H(p,s)},\qquad
+G=\min_{p\in\Delta}g(p),
+\]
+where $\Delta$ is the probability simplex on $I$. The minimum exists because
+$\norm{H(p,s)-H(p',s)}\le\sum_i\lvert p_i-p'_i\rvert $ (each $s_iU_i$ has norm one), so
+$g$ is continuous on the compact set $\Delta$. For $q\in\Delta$ let $w(q)$ be
+the supremum of $\norm{\sum_iq_iv_i}$ over all families of real unit vectors
+$v_i$ (in any real inner-product space) with $\ip{v_i}{v_j}=0$ whenever
+$i\sim j$, and put $W=\min_{q\in\Delta}w(q)$.
+\end{definition}
+
+The supremum defining $w(q)$ is attained: it only depends on the Gram matrix of
+the $v_i$, which ranges over the compact set of positive semidefinite
+$m\times m$ matrices with unit diagonal and zeros on edges, and $w(q)^2$ is the
+maximum of the linear functional $K\mapsto q^{\mathsf T}Kq$ on it. As a
+maximum of convex functions of $q$, $w^2$ is convex and continuous, so $W$ is
+attained as well. A probability vector $p$ \emph{certifies the threshold $k$}
+if $k\,\norm{H(p,s)}\le1$ for all signings $s$; such a $p$ exists if and only
+if $G\le 1/k$.
+
+At this point $g$ and $G$ might depend on the system; Corollary~\ref{k-cor-indep}
+shows they do not.
+
+\subsection{Signed paired words and an exact threshold}\label{k-sec-words}
+
+\begin{definition}[Signed tally]\label{k-def-tally}
+For a word $w=(w_1,\dots,w_L)\in I^L$ define $\varepsilon_B(w)\in\{0,\pm1\}$
+recursively: $\varepsilon_B(\emptyset)=1$; if the first letter $i=w_1$ does not
+occur again in $w$ then $\varepsilon_B(w)=0$; otherwise let $j>1$ be its next
+occurrence, let $c$ be the number of positions $1<t<j$ with $w_t\sim i$, and put
+$\varepsilon_B(w)=(-1)^c\,\varepsilon_B(w')$, where $w'$ deletes positions $1$
+and $j$. For integer multiplicities $a\in\mathbb N^I$ define the \emph{signed count}
+\[
+C_L(B,a)=\sum_{w\in I^L}\Big(\prod_{t=1}^La_{w_t}\Big)\varepsilon_B(w).
+\]
+\end{definition}
+
+\begin{lemma}[Arc form]\label{k-lem-arcs}
+$\varepsilon_B(w)=0$ if some letter occurs an odd number of times. Otherwise
+pair the occurrences of each letter as first with second, third with fourth,
+and so on, giving arcs $(t,t')$ labelled by letters. Then
+$\varepsilon_B(w)=(-1)^\kappa$, where $\kappa$ is the number of pairs of
+arcs with adjacent labels whose endpoints interleave ($t<u<t'<u'$).
+\end{lemma}
+
+\begin{proof}
+Induction on $L$. If $w_1$ has no later occurrence it occurs an odd number of
+times. Otherwise $(1,j)$ is an arc of $w$, deleting it leaves the pairing of all
+other letters unchanged, and an arc of $w'$ interleaves with $(1,j)$ exactly when
+one of its endpoints lies in $(1,j)$. An adjacent-labelled arc with both
+endpoints inside contributes two to $c$, one with exactly one endpoint inside
+contributes one; arcs of the letter $w_1$ itself lie after $j$ and the label is
+not adjacent to itself. Hence $c\equiv$ the number of adjacent-labelled arcs
+interleaving with $(1,j)$, which is the contribution of $(1,j)$ to $\kappa$.
+\end{proof}
+
+\begin{theorem}[Paired-word identity]\label{k-thm-identity}
+For every system with graph $B$, every $a\in\mathbb N^I$ and every $L\ge0$,
+\[
+\sum_{s\in\{\pm1\}^I}H(a,s)^L=2^m\,C_L(B,a)\cdot1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Expanding, $H(a,s)^L=\sum_{w\in I^L}\big(\prod_ta_{w_t}\big)\,s_{w_1}\cdots s_{w_L}\,U_{w_1}\cdots U_{w_L}$,
+so it suffices to show $\sum_s s_{w_1}\cdots s_{w_L}U_{w_1}\cdots U_{w_L}=2^m\varepsilon_B(w)\cdot1$
+for every word, by induction on $L$. For $L=0$ both sides equal $2^m\cdot1$. If
+$i=w_1$ does not occur again, the substitution $s_i\mapsto-s_i$ is a bijection of
+signings that negates the summand, so the sum is $0=2^m\varepsilon_B(w)$. Otherwise,
+with $j$ the next occurrence of $i$, move $U_{w_1}$ to the right past
+$U_{w_2},\dots,U_{w_{j-1}}$; each passage costs the sign $-1$ exactly for a
+neighbour of $i$ and nothing otherwise, and then $U_iU_i=1$ and $s_i^2=1$. The
+summand for $w$ equals $(-1)^c$ times the summand for $w'$, and the induction
+hypothesis applies to $w'$.
+\end{proof}
+
+\begin{corollary}[Two-sided estimate]\label{k-cor-sandwich}
+Let $R(a)=\max_s\norm{H(a,s)}$ and $L=2^{n+1}$ with $n\ge0$. Then $C_L(B,a)\ge0$ and
+\[
+C_L(B,a)\le R(a)^L\le 2^m\,C_L(B,a).
+\]
+\end{corollary}
+
+\begin{proof}
+Each $H=H(a,s)$ is self-adjoint, so $H^L=(H^{L/2})^*H^{L/2}\ge0$; by the
+C$^*$-identity, $\norm{H^{2^r}}=\norm{H}^{2^r}$ for all $r$. The sum in
+Theorem~\ref{k-thm-identity} is a sum of positive elements, so $2^mC_L\cdot1\ge0$; since
+$1\ne0$ this forces $C_L\ge0$, and as $\norm{1}=1$ the norm of the sum is $2^mC_L$. For positive elements $0\le x\le y$
+one has $\norm{x}\le\norm{y}$; applying this to a single summand gives
+$R(a)^L\le2^mC_L$. The triangle inequality over the $2^m$ summands gives
+$2^mC_L\le2^mR(a)^L$.
+\end{proof}
+
+\begin{theorem}[Exact closed threshold]\label{k-thm-threshold}
+Let $(U_i)$ be a system with graph $B$, $a\in\mathbb N^I$ and $t\ge0$. Then
+\[
+\norm{H(a,s)}\le t\ \text{ for all signings } s
+\quad\Longleftrightarrow\quad
+C_{2^{n+1}}(B,a)\le t^{2^{n+1}}\ \text{ for all } n\ge0 .
+\]
+\end{theorem}
+
+\begin{proof}
+The forward direction is the left inequality of Corollary~\ref{k-cor-sandwich}.
+Conversely suppose the counts satisfy the bound but $x=\norm{H(a,s)}>t$ for some
+$s$. Since $t/x<1$, choose $n$ with $(t/x)^n<2^{-m}$; as $n\le 2^{n+1}$, also
+$(t/x)^{2^{n+1}}<2^{-m}$. With $L=2^{n+1}$ the right inequality of
+Corollary~\ref{k-cor-sandwich} gives $x^L\le2^mC_L\le2^mt^L$, that is
+$(t/x)^L\ge2^{-m}$, a contradiction.
+\end{proof}
+
+The criterion is closed: it decides equality $R(a)=t$ and the case $t=0$, with no
+loss of constants. It also gives $R(a)=\lim_{n}C_{2^{n+1}}(B,a)^{2^{-n-1}}$.
+
+\begin{corollary}[Representation independence]\label{k-cor-indep}
+The function $g$ on $\Delta$, and hence $G$, depends only on the graph $B$: it is
+the same for every system with graph $B$ in every nonzero unital C$^*$-algebra.
+Moreover $g$ is convex and invariant under automorphisms of $B$.
+\end{corollary}
+
+\begin{proof}
+For integer weights, Theorem~\ref{k-thm-threshold} characterizes the set of
+$t\ge0$ with $R(a)\le t$ by the counts $C_L(B,a)$, which are defined from $B$
+alone; hence $R(a)$ is the same for any two systems. For rational $p$ use
+$R(\lambda a)=\lambda R(a)$, and for real $p$ the $1$-Lipschitz estimate in
+Definition~\ref{k-def-GW}. Convexity holds because $g$ is a maximum of norms of
+linear functions of $p$. If $\sigma$ is an automorphism of $B$ then
+$(U_{\sigma(i)})_i$ is again a system with graph $B$, so $g(p\circ\sigma^{-1})=g(p)$.
+\end{proof}
+
+\begin{lemma}[$G\le W$]\label{k-lem-GW}
+For every $q\in\Delta$, $g(q)\le w(q)$; hence $G\le W$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{k-cor-indep} we may use the real realization of
+Lemma~\ref{k-lem-real}. Fix a signing $s$ and a real unit vector $\psi$ and put
+$v_i=s_iU_i\psi$. These are real unit vectors. For $i\sim j$ the matrix
+$U_iU_j$ is antisymmetric, because $(U_iU_j)^{\mathsf T}=U_jU_i=-U_iU_j$, so
+$\ip{v_i}{v_j}=s_is_j\,\psi^{\mathsf T}U_iU_j\psi=0$. Hence
+$\lvert \psi^{\mathsf T}H(q,s)\psi\rvert \le\norm{H(q,s)\psi}=\norm{\sum_iq_iv_i}\le w(q)$.
+Maximizing over $\psi$ gives $\norm{H(q,s)}\le w(q)$ since $H(q,s)$ is real
+symmetric.
+\end{proof}
+
+\begin{certificate}[Word counts and the identity]\label{k-cert-words}
+Program \texttt{k\_check.py}, Part A. (i) The recursive tally of
+Definition~\ref{k-def-tally} equals the arc formula of Lemma~\ref{k-lem-arcs}
+on all $4368$ words of lengths $2,4,6$ over $4$ letters, for all $64$ labelled
+graphs on $4$ vertices. (ii) The signed count $C_L(B,a)$ computed by summing
+tallies equals the count computed by a dynamic program over ordered products
+indexed by subsets of $I$, in $576$ cases. (iii) For $P_3,K_3,C_4,K_{1,3},C_5$
+and two disjoint edges plus an isolated vertex, the matrices of
+Lemma~\ref{k-lem-real} are verified to be real symmetric involutions with the
+exact commutation graph, and the identity of Theorem~\ref{k-thm-identity} is
+verified in exact integer arithmetic for $a=(1,\dots,1)$ and a random
+$a\in\{0,1,2,3\}^I$, $L=2,4,8$. (iv) For the same graphs and $a=(1,\dots,1)$,
+$C_L\le R^L\le2^mC_L$ holds for $L=2,\dots,32$ with $R$ computed from
+eigenvalues over all signings, and $C_L^{1/L}$ increases toward $R$.
+\end{certificate}
+
+\subsection{Collapse along sequences: a bounded integer criterion}\label{k-sec-collapse}
+
+\begin{definition}[Integer criterion]\label{k-def-crit}
+For $n\ge0$, $L=2^{n+1}$ and an integer $k\ge1$, say that $\Theta_k(B,n)$
+\emph{holds} if there is $a\in\mathbb N^I$ with $D=\sum_ia_i$ satisfying
+\[
+1\le D\le(2k+1)m\qquad\text{and}\qquad k^L\,C_L(B,a)\le D^L .
+\]
+\end{definition}
+
+The criterion involves finitely many integer vectors and no matrices and no search over
+signings. By Theorem~\ref{k-thm-identity}, $C_L(B,a)$ is computable from $B$ by
+the dynamic program of Certificate~\ref{k-cert-words}, in time exponential in
+$m$ in general.
+
+\begin{proposition}[Both directions]\label{k-prop-crit}
+Let $(U_i)$ be any system with graph $B$, $k\ge1$ and $n\ge0$.
+\begin{enumerate}
+\item If $G\le 1/(2k)$ then $\Theta_k(B,n)$ holds.
+\item If $m\le2^{n+1}$ and $\Theta_{2k}(B,n)$ holds then $G\le1/k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $p\in\Delta$ certify the threshold $2k$, put $d=2km$ and
+$a_i=\lceil dp_i\rceil$. Then $d\le D\le d+m=(2k+1)m$ and $D\ge1$. For every
+signing, $\norm{dH(p,s)}=m\cdot2k\norm{H(p,s)}\le m$, and
+$\norm{H(a,s)-dH(p,s)}\le\sum_i(a_i-dp_i)\le m$, so $\norm{H(a,s)}\le2m$. By
+Corollary~\ref{k-cor-sandwich}, $C_L\le(2m)^L$, hence
+$k^LC_L\le(2km)^L=d^L\le D^L$.
+
+(2) Let $a$ witness $\Theta_{2k}(B,n)$ and $s$ be any signing. By
+Corollary~\ref{k-cor-sandwich} and $2^m\le2^L$,
+$\norm{H(a,s)}^L\le2^mC_L\le2^LC_L$, so
+$(k\norm{H(a,s)})^L\le(2k)^LC_L\le D^L$ and $k\norm{H(a,s)}\le D$. Thus $p=a/D$
+certifies the threshold $k$.
+\end{proof}
+
+\begin{theorem}[Collapse criterion]\label{k-thm-collapse}
+For $r=0,1,2,\dots$ let $B_r$ be a simple graph on a finite set $I_r$, let
+$(U^{(r)}_i)$ be a system with graph $B_r$ in a nonzero unital C$^*$-algebra
+$\mathcal A_r$ (the sets and algebras may change with $r$), let $G_r$ be its
+operator quantity, and let $n_r\ge0$ satisfy $|I_r|\le2^{n_r+1}$. Then
+\[
+G_r\to0
+\quad\Longleftrightarrow\quad
+\text{for every }k\ge1,\ \Theta_k(B_r,n_r)\text{ holds for all large } r .
+\]
+\end{theorem}
+
+\begin{proof}
+$G_r\to0$ means that for every $k\ge1$ eventually $G_r\le1/k$. Apply
+Proposition~\ref{k-prop-crit}(1) with $2k$ in place of the threshold for the
+forward direction, and Proposition~\ref{k-prop-crit}(2) with $\Theta_{2k}$ for
+the converse.
+\end{proof}
+
+No limit is exchanged with an optimization: each implication is uniform in $r$.
+The factor $2$ is a finite approximation guarantee, not an optimal constant. Since
+$\sum_ss_iH(p,s)=2^mp_iU_i$, one has $g(p)\ge\max_ip_i\ge1/m$; hence by
+Proposition~\ref{k-prop-crit}(2), $\Theta_{2k}(B,n)$ can hold only when $k\le m$.
+
+\begin{certificate}[Complete graphs]\label{k-cert-complete}
+Program \texttt{k\_check.py}, Part A. For $K_m$ (pairwise anticommuting) the
+count is $C_L(K_m,a)=(\sum_ia_i^2)^{L/2}$, verified exactly for $m\le4$,
+$a\in\{0,\dots,3\}^m$ and the least admissible $L$. An exhaustive search over the
+multisets allowed by Definition~\ref{k-def-crit} shows that the largest
+$k$ for which $\Theta_k$ holds is $\lfloor\sqrt m\rfloor$ for $m=1,2,3,4$, consistent with
+$G(K_m)=1/\sqrt m$ and Proposition~\ref{k-prop-crit}.
+\end{certificate}
+
+\subsection{Rank and clique number do not determine $G$}\label{k-sec-rank}
+
+\begin{example}\label{k-ex-c5}
+Let $C$ be the $5$-cycle and $C'$ the graph of two disjoint edges and an isolated
+vertex. Both have adjacency matrix of rank $4$ over $\F$ and clique number $2$, yet
+\[
+G(C)=\frac{\sqrt{5+2\sqrt5}}{5}\approx0.61554,\qquad G(C')=\frac1{\sqrt2}\approx0.70711 .
+\]
+Their uniform fourth counts are $C_4(C,\mathbf 1)=45$ and $C_4(C',\mathbf 1)=57$.
+\end{example}
+
+\begin{proof}
+\emph{Cycle.} Take uniform weights. For any signing, squaring
+$T=\sum_is_iU_i$ cancels the anticommuting pairs, so $T^2=5+2Q$ with
+$Q=\sum_{i}s_is_{i+2}U_iU_{i+2}$ (indices mod $5$), the sum over the five
+non-edges. Each $P_i=U_iU_{i+2}$ is a self-adjoint involution, and the $P_i$
+pairwise anticommute: $P_i$ and $P_{i+1}$ involve the letters $i,i+2$ and
+$i+1,i+3$, among which exactly the pairs $(i,i+1)$, $(i+2,i+1)$, $(i+2,i+3)$ are
+edges; $P_i$ and $P_{i+2}$ involve $i,i+2$ and $i+2,i+4$, with edges
+$(i,i+4)$ only. Thus $Q^2=5$ and the spectrum of $Q$ lies in $\{\pm\sqrt5\}$. The
+element $Y=s_is_{i+2}P_i-s_{i+1}s_{i+3}P_{i+1}$ satisfies $Y^2=2$ and $YQ=-QY$,
+so $Y$ maps the $-\sqrt5$ eigenspace of $Q$ onto the $+\sqrt5$ eigenspace in any
+finite-dimensional realization; both are nonzero. Hence
+$\norm{T}^2=5+2\sqrt5$ for every signing and $g(\mathbf 1/5)=\sqrt{5+2\sqrt5}/5$.
+By Corollary~\ref{k-cor-indep}, $g$ is convex and invariant under the rotations of
+$C$; averaging any $p$ over the rotation group gives the uniform vector, so
+$g(\mathbf1/5)\le g(p)$ and $G(C)=g(\mathbf1/5)$.
+
+\emph{Two edges and a point.} Let the edges be $\{1,2\},\{3,4\}$. The elements
+$T_1=p_1s_1U_1+p_2s_2U_2$, $T_2=p_3s_3U_3+p_4s_4U_4$ and $p_5s_5U_5$ pairwise
+commute, and $T_1^2=p_1^2+p_2^2$, $T_2^2=p_3^2+p_4^2$. In a finite-dimensional
+realization choose a joint eigenvector; replacing $(s_1,s_2)$, $(s_3,s_4)$ and $s_5$
+by their negatives where needed makes all three eigenvalues nonnegative, so
+$g(p)=\sqrt{p_1^2+p_2^2}+\sqrt{p_3^2+p_4^2}+p_5$ (the upper bound is the triangle
+inequality). Since $\sqrt{x^2+y^2}\ge(x+y)/\sqrt2$ and $1>1/\sqrt2$, $g(p)\ge1/\sqrt2$
+with equality at $p=(1,1,1,1,0)/4$.
+\end{proof}
+
+\begin{certificate}[Rank and clique controls]\label{k-cert-c5}
+Program \texttt{k\_check.py}, Part E. Ranks over $\F$ ($4$ and $4$), clique numbers
+($2$ and $2$) and the counts $45$ and $57$ are computed exactly. In the
+realization of Lemma~\ref{k-lem-real} the five products $U_iU_{i+2}$ are verified
+to be symmetric involutions that pairwise anticommute, and
+$\norm{\sum_is_iU_i}=\sqrt{5+2\sqrt5}$ for all $32$ signings (eigenvalue
+computation, deviation below $10^{-9}$). For $C'$, the formula for $g(p)$ is
+confirmed on $200$ random $p$.
+\end{certificate}
+
+\subsection{A finite separation of the operator and vector quantities}\label{k-sec-sep}
+
+Fix an odd prime $p$. Put
+\[
+m=2^{3p}=8^p,\qquad N=m^{2m},\qquad b=\sum_{0\le j<p}\binom{3p}{j}.
+\]
+Write $\operatorname{dist}$ for Hamming distance on $\F^{3p}$, and let
+$\mathcal H(a,c)=(-1)^{a\cdot c}$ be the Sylvester--Hadamard matrix indexed by
+$\F^{\log_2N}$; it is symmetric, $\pm1$-valued, $\mathcal H\mathcal H^{\mathsf T}=N\,\mathrm{Id}$,
+its row at $a=0$ is all ones, and $\mathcal H(a,a)=-1$ whenever $a$ has odd weight.
+
+\begin{definition}[The graphs $Q_p$ and $F_p$]\label{k-def-Fp}
+The \emph{host graph} $Q_p$ has vertex set $\F^{3p}$, with $x\sim y$ if and only if
+$\operatorname{dist}(x,y)=2p$. The \emph{lifted graph} $F_p$ has vertex set
+$\F^{3p}\times\F^{\log_2N}$, with $(x,a)\sim(y,c)$ if and only if $x\sim y$ in
+$Q_p$ and $\mathcal H(a,c)=-1$.
+\end{definition}
+
+$F_p$ is simple, since $\operatorname{dist}(x,x)=0\ne2p$ and both conditions are
+symmetric. It has $mN$ vertices. For fixed $x$ the $N$ vertices $(x,a)$ form an
+independent \emph{block}.
+
+\begin{lemma}[Independent sets of the host]\label{k-lem-indep}
+Every independent set of $Q_p$ has at most $2b$ elements.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be independent and $T_\epsilon\subseteq T$ its elements of weight parity
+$\epsilon$. For distinct $x,y\in T_\epsilon$,
+$\operatorname{dist}(x,y)=\wt(x)+\wt(y)-2\wt(x\wedge y)$ is even ($x\wedge y$ is the
+coordinatewise product), lies in
+$[1,3p]$, and differs from $2p$. The multiples of $p$ in $[1,3p]$ are $p,2p,3p$,
+and $p,3p$ are odd, so $p\nmid\operatorname{dist}(x,y)$. For $x\in T_\epsilon$
+define $f_x:\F^{3p}\to\mathbb F_p$ by $f_x(y)=1-\operatorname{dist}(x,y)^{p-1}$.
+By Fermat's little theorem $f_x(y)=1$ if $y=x$ and $f_x(y)=0$ for
+$y\in T_\epsilon\setminus\{x\}$. On the other hand
+$\operatorname{dist}(x,y)=\sum_i\ell_i(y)$ with $\ell_i(y)=y_i$ if $x_i=0$ and
+$\ell_i(y)=1-y_i$ if $x_i=1$, an affine function of $y\in\{0,1\}^{3p}$. Expanding
+the $(p-1)$-st power and using $y_i^2=y_i$ on $\{0,1\}$ shows that $f_x$ agrees on
+$\{0,1\}^{3p}$ with an $\mathbb F_p$-combination of the $b$ monomials
+$\prod_{i\in S}y_i$, $\lvert S\rvert \le p-1$. The restrictions $f_x|_{T_\epsilon}$,
+$x\in T_\epsilon$, form the standard basis of $\mathbb F_p^{T_\epsilon}$ and lie in
+a space of dimension at most $b$. Hence $\lvert T_\epsilon\rvert \le b$ and $\lvert T\rvert \le2b$.
+\end{proof}
+
+\begin{lemma}[Binomial estimate]\label{k-lem-tail}
+$b\cdot4^p\le27^p$.
+\end{lemma}
+
+\begin{proof}
+$b\,2^{-p}\le\sum_{j<p}\binom{3p}{j}2^{-j}\le\sum_{j}\binom{3p}{j}2^{-j}=(3/2)^{3p}$;
+multiply by $8^p$.
+\end{proof}
+
+\begin{lemma}[Walsh blocks]\label{k-lem-block}
+Let $J$ be a finite set with $\lvert J\rvert =N$, $(h_{ac})$ a real matrix with
+$\sum_ch_{ac}h_{a'c}=N\delta_{aa'}$, and $U_a,V_c$ ($a,c\in J$) elements of a
+unital C$^*$-algebra with $U_a^*U_a=V_c^*V_c=1$ and $U_aV_c=h_{ac}V_cU_a$. Then
+\[
+\Big\|\Big(\sum_aU_a\Big)\Big(\sum_cV_c\Big)\Big\|^2\le N^3 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $D_c=\sum_ah_{ac}U_a$. Then $(\sum_aU_a)(\sum_cV_c)=\sum_cV_cD_c$. For any
+$f_1,\dots,f_N$ in a C$^*$-algebra,
+\[
+N\sum_cf_c^*f_c-\Big(\sum_cf_c\Big)^*\Big(\sum_cf_c\Big)
+=\frac12\sum_{c,c'}(f_c-f_{c'})^*(f_c-f_{c'})\ge0 .
+\]
+With $f_c=V_cD_c$ we get
+$f_c^*f_c=D_c^*D_c$ and
+\[
+\sum_cD_c^*D_c=\sum_{a,a'}\Big(\sum_ch_{ac}h_{a'c}\Big)U_a^*U_{a'}=N\sum_aU_a^*U_a=N^2 .
+\]
+Taking norms of positive elements and using the C$^*$-identity gives the claim.
+\end{proof}
+
+Equality holds for $U_a=X^a$ and $V_c=Z^c$ on $\log_2N$ qubits: the two sums are
+$N$ times the projections onto the uniform vector and onto the zero basis vector,
+whose overlap is $N^{-1/2}$.
+
+\begin{lemma}[Word expansion]\label{k-lem-expand}
+Let $X_1,\dots,X_M$ be self-adjoint contractions in a unital C$^*$-algebra and $E$
+a simple graph on $\{1,\dots,M\}$ whose independent sets have at most $\alpha$
+elements, such that $X_iX_j=X_jX_i$ when $i\not\sim_E j$ and
+$\norm{X_iX_j}\le\delta$ when $i\sim_E j$, with $\delta\ge0$. Then for every
+$r\ge0$,
+\[
+\Big\|\sum_iX_i\Big\|^{2^r}\le M^{2^r}\delta+2^M\alpha^{2^r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S=\sum_iX_i$ and $\ell=2^r$. Since $S$ is self-adjoint,
+\[
+\norm{S}^\ell=\norm{S^\ell}\le\sum_{w\in\{1,\dots,M\}^\ell}\norm{X_{w_1}\cdots X_{w_\ell}} .
+\] If some position $t$ has a later position $u$ with
+$w_u\sim_Ew_t$, take $u$ least. The letters strictly between are not adjacent to
+$w_t$, so $X_{w_t}$ commutes past them, and the word equals a product of
+contractions containing the factor $X_{w_t}X_{w_u}$; its norm is at most $\delta$.
+There are at most $M^\ell$ such words. Every other word has independent support,
+hence uses only letters of some independent set $T$; there are at most $2^M$ such
+$T$, each with $\lvert T\rvert \le\alpha$, and each word of norm at most $1$ is counted at
+least once in $\sum_T\lvert T\rvert ^\ell\le2^M\alpha^\ell$.
+\end{proof}
+
+\begin{theorem}[Operator ceiling]\label{k-thm-ceiling}
+For every system with graph $F_p$ in a nonzero unital C$^*$-algebra and every
+signing $s$, the uniform weights $u\equiv1/(mN)$ satisfy
+\[
+\norm{H(u,s)}\le\frac{6b}m .
+\]
+Consequently $G(F_p)\le\min(1,6b/m)\le6(27/32)^p$.
+\end{theorem}
+
+\begin{proof}
+Put $X_x=N^{-1}\sum_as_{(x,a)}U_{(x,a)}$, a self-adjoint contraction. If $x\not\sim
+y$ in $Q_p$ (including $x=y$) all letters of the two blocks commute, so $X_xX_y=X_yX_x$.
+If $x\sim y$, the elements $s_{(x,a)}U_{(x,a)}$ and $s_{(y,c)}U_{(y,c)}$ satisfy
+the hypotheses of Lemma~\ref{k-lem-block} with the Sylvester matrix, so
+$\norm{X_xX_y}\le N^{-2}N^{3/2}=N^{-1/2}=m^{-m}$. Apply
+Lemma~\ref{k-lem-expand} to $E=Q_p$ with $M=m=2^{3p}$, $r=3p$,
+$\delta=m^{-m}$ and $\alpha=2b$ (Lemma~\ref{k-lem-indep}):
+\[
+\Big\|\sum_xX_x\Big\|^m\le1+2^m(2b)^m=1+(4b)^m\le(1+4b)^m\le(6b)^m,
+\]
+using $b\ge1$. Since $H(u,s)=m^{-1}\sum_xX_x$, the first claim follows. Always
+$g\le1$, and $6b/m\le6\cdot27^p/(4^p8^p)$ by Lemma~\ref{k-lem-tail}.
+\end{proof}
+
+\begin{proposition}[Vector floor]\label{k-prop-floor}
+$W(F_p)=1/2$. More precisely, the unit vectors
+\[
+u_{(x,a)}=\Big(\tfrac12,\ \tfrac{(-1)^{x_1}}{2\sqrt p},\dots,\tfrac{(-1)^{x_{3p}}}{2\sqrt p}\Big)\in\R^{3p+1}
+\]
+satisfy $\ip{u_{(x,a)}}{u_{(y,c)}}=1-\operatorname{dist}(x,y)/(2p)$, hence are
+orthogonal on every edge of $F_p$, and every probability average of them has
+length at least $1/2$; and $F_p$ contains a clique of size $4$. The clique number of
+$F_p$ is exactly $4$.
+\end{proposition}
+
+\begin{proof}
+$\norm{u_{(x,a)}}^2=\frac14+\frac{3p}{4p}=1$, and
+$\ip{u_{(x,a)}}{u_{(y,c)}}=\frac14+\frac{3p-2\operatorname{dist}(x,y)}{4p}$,
+which vanishes when $\operatorname{dist}(x,y)=2p$. The first coordinate of any
+probability average is $\frac12$, so $w(q)\ge1/2$ for every $q$ and $W\ge1/2$.
+Split the coordinates into three chunks of $p$ and let $x^{(1)},\dots,x^{(4)}$ be
+constant on chunks with chunk patterns $000,011,101,110$. Any two differ on exactly
+two chunks, so they are pairwise at distance $2p$. For a label $a$ of weight one,
+$\mathcal H(a,a)=-1$, so the four vertices $(x^{(i)},a)$ are pairwise adjacent. Orthonormal
+vectors on a $4$-clique with uniform weights have mean of length $1/2$, so
+$w\le1/2$ at that weighting and $W=1/2$. A clique of size $\omega$ gives
+$W\le1/\sqrt\omega$ in the same way, so $\omega\le4$.
+\end{proof}
+
+\begin{theorem}[Separation]\label{k-thm-separation}
+Let $k\ge1$ and let $p$ be an odd prime with $6k\cdot27^p\le32^p$ (every large
+prime qualifies, since $27/32<1$). Then $F_p$ is a finite simple graph with
+$W(F_p)=1/2$, and every system with graph $F_p$ in every nonzero unital
+C$^*$-algebra satisfies $G\le1/k$, certified by the uniform weights. Consequently
+there is no function $f$ with $f(1/2)>0$ such that $G\ge f(W)$ for all finite
+commutation graphs.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{k-lem-tail}, $6kb\,4^p\le6k\,27^p\le32^p=8^p4^p$, so $6kb\le m$ and
+Theorem~\ref{k-thm-ceiling} gives $k\norm{H(u,s)}\le1$ for all $s$.
+Proposition~\ref{k-prop-floor} gives $W=1/2$. If $G\ge f(W)$ held, then
+$f(1/2)\le G(F_p)\le1/k$ for all $k$.
+\end{proof}
+
+The sufficient condition $6k\cdot27^p\le32^p$ is weak for small $p$: it fails for all
+$k\ge1$ at $p=3,5,7$, allows only $k=1$ at $p=11$ and $p=13$, and first allows $k=2$
+at $p=17$. The bound $6b/m$ of Theorem~\ref{k-thm-ceiling} is much better at small
+$p$: at $p=11$ it gives $6b/m\approx0.10525$, so the uniform weights certify the
+threshold $k=9$ there ($54b\le8^{11}<60b$). The graphs are astronomically large
+($mN=8^{p(1+2\cdot8^p)}$ vertices); only their description is used.
+
+\begin{certificate}[Thresholds and the host graph]\label{k-cert-sep}
+Program \texttt{k\_check.py}, Part D, exact integer arithmetic. (i) For every
+$p=3,\dots,60$ the largest $k$ with $6k\cdot27^p\le32^p$ is computed; for the odd
+primes it is $0$ for $p\le7$, $1$ for $p=11,13$, $2$ for $p=17$, $4$ for $p=19$, $8$ for
+$p=23$, and $3760$ for $p=59$.
+(ii) For the odd primes $p\le59$: $b\cdot4^p\le27^p$, $6b/m\le6(27/32)^p$, and the
+largest $k$ with $6kb\le8^p$ ($1,2,4,9$ at $p=3,5,7,11$). (iii) At $p=3$: all
+distances inside a parity class are even, and for every odd prime $p<200$ the only
+even multiple of $p$ in $[1,3p]$ is $2p$; the Hamming ball of radius $p-1$ about $0$
+is independent, so $\alpha(Q_3)\ge b=46$; the $512\times512$ matrix
+$[1-\operatorname{dist}(x,y)^{2}]$ over $\mathbb F_3$ has rank exactly $37<b$ and
+restricts to the identity on greedily found independent sets of each parity, so each
+parity class has independence number at most $37$. Program \texttt{k\_indep.py}
+computes $\alpha(Q_3)$ exactly by branch and bound after reducing by translations and
+coordinate permutations: an independent set of $37$ even words exists, so
+$\alpha(Q_3)=74$, against the bound $2b=92$. (iv) The Gram identity of
+Proposition~\ref{k-prop-floor} holds for all $512^2$ pairs at $p=3$, and the four
+chunk words are pairwise at distance $2p$ for $p=3,5,7,11$. (v)
+Lemma~\ref{k-lem-block} holds for $U_a=\pm X^a$, $V_c=\pm Z^c$ and all
+$4^N$ sign patterns, $N=2,4,8$, with equality for all plus signs. (vi) On the lift
+of the $5$-cycle with $N=2$ labels, realized by $10$ qubits, random signings
+satisfy the hypotheses of Lemma~\ref{k-lem-expand} with $\delta\le1/\sqrt2$ and its
+conclusion for $2^r=1,2,4,8$.
+\end{certificate}
+
+\begin{remark}[A control with equal size, clique number and $W$]\label{k-rem-control}
+Let $K$ be a $4$-clique padded with isolated vertices to $mN$ vertices. Then
+$G(K)=W(K)=1/2$: uniform weights on the clique give $W\le1/2$; for the lower bound
+let $t$ be the clique mass of $p$, choose in a finite-dimensional realization a
+joint eigenvector of the clique sum (whose square is $\sum_{\rm clique}p_i^2$) and
+of the isolated involutions, and align signs, which gives
+$g(p)\ge t/2+(1-t)\ge1/2$; then $1/2\le G\le W\le1/2$ by Lemma~\ref{k-lem-GW}.
+Thus $F_p$ and $K$ share vertex count, clique number and $W$, while $G(F_p)\to0$.
+\end{remark}
+
+\subsection{Completion to a full shell: Walsh blocks force the vector quantity to collapse}\label{k-sec-shell}
+
+The graph $F_p$ describes a \emph{selected} family of requests: only the chosen requests
+are present. We now
+consider all requests of a fixed weight. Let $V$ be a finite set of coordinates
+carrying a symmetric form $S:V\times V\to\{\pm1\}$ with $S(v,v)=1$. A
+\emph{request of weight $d$} is a $d$-subset of $V$, the \emph{full shell} is the
+set of all of them, and two requests $\sigma,\tau$ are compared by
+\[
+\Gamma(\sigma,\tau)=\prod_{u\in\sigma}\prod_{v\in\tau}S(u,v).
+\]
+The commutation graph of the full shell joins $\sigma\ne\tau$ when
+$\Gamma(\sigma,\tau)=-1$. This is the situation of Pauli operators that are products of
+one fixed Pauli generator per coordinate, $S$ recording which generators
+anticommute, each product multiplied by a power of $i$ to make it Hermitian (phases
+do not affect commutation): the comparison of two products is multiplicative by
+bilinearity of the symplectic form. Such products may need complex phases, but the
+quantities $G$ and $W$ depend only on the commutation graph, which also has the real
+realization of Lemma~\ref{k-lem-real}. We write $G_d$, $W_d$ for the operator and vector quantities of the
+full weight-$d$ shell.
+
+\begin{definition}[Walsh block pair]\label{k-def-pair}
+Let $\mathcal H$ be a symmetric $N\times N$ matrix with entries $\pm1$,
+$\mathcal H\mathcal H^{\mathsf T}=N\,\mathrm{Id}$, and a row $o$ of ones, $N\ge2$. A
+\emph{Walsh block pair} in $(V,S)$ consists of injective maps $L,R:J\to V$ with disjoint
+images, $\lvert J\rvert =N$, and a set $Y\subseteq V$ of $d-2$ coordinates disjoint from both
+images, such that $S(L_a,L_{a'})=S(R_c,R_{c'})=1$, $S(L_a,R_c)=\mathcal H_{ac}$, and
+$S(y,v)=1$ for $y\in Y$ and all $v\in V$. Its \emph{mixed requests} are
+$\tau(a,b)=\{L_a,R_b\}\cup Y$.
+\end{definition}
+
+A direct computation gives
+\[
+\Gamma(\tau(a,b),\tau(c,e))=\mathcal H_{ae}\,\mathcal H_{cb}=:K_{(a,b),(c,e)} .
+\]
+The matrix $K$ on $J\times J$ is symmetric with unit diagonal, its row at $(o,o)$
+consists of ones, and $K^2=N^2\,\mathrm{Id}$ because
+$\sum_{c,e}\mathcal H_{ae}\mathcal H_{cb}\mathcal H_{ce'}\mathcal H_{c'e}=N\delta_{ac'}\cdot N\delta_{be'}$.
+Every row other than the one at $(o,o)$ sums to
+$(\sum_e\mathcal H_{ae})(\sum_c\mathcal H_{cb})=N^2\delta_{ao}\delta_{bo}=0$.
+
+\begin{theorem}[Mixed-request bound]\label{k-thm-sharp}
+Let $(V,S)$ contain a Walsh block pair of order $N\ge2$ and let $(v_\sigma)$ be real unit
+vectors indexed by the full weight-$d$ shell with $\ip{v_\sigma}{v_\tau}=0$ whenever
+$\Gamma(\sigma,\tau)=-1$. Then
+\[
+(N+1)\,\Big\|\sum_{(a,b)\ne(o,o)}v_{\tau(a,b)}\Big\|^2\le(N^2-1)^2 .
+\]
+Hence $W_d\le1/\sqrt{N+1}$ and $G_d\le1/\sqrt{N+1}$.
+\end{theorem}
+
+\begin{proof}
+Let $q=N^2-1$ and $K_0$ the restriction of $K$ to the $q$ labels other than
+$(o,o)$. From the row properties, $K_0\mathbf 1=-\mathbf 1$; from $K^2=N^2$ and the
+all-ones row, $K_0^2=N^2\,\mathrm{Id}-\mathbf 1\mathbf 1^{\mathsf T}$, so $K_0$ has
+eigenvalues $\pm N$ on $\mathbf1^\perp$. For $f\in\R^q$ write
+$f=\bar f\mathbf1+f_\perp$; then
+\[
+f^{\mathsf T}K_0f=-q\bar f^2+f_\perp^{\mathsf T}K_0f_\perp
+\le N\norm f^2-(N+1)q\bar f^2=N\norm f^2-\frac{(\sum_if_i)^2}{N-1}.
+\]
+Apply this to each coordinate function $f(i)=v_{\tau(i)}\cdot e_k$ of an orthonormal
+basis and sum over $k$. On the left,
+$\sum_{i,j}K_0(i,j)\ip{v_{\tau(i)}}{v_{\tau(j)}}=\sum_{i,j}\ip{v_{\tau(i)}}{v_{\tau(j)}}=:\Lambda$,
+because entries $-1$ of $K_0$ multiply vanishing inner products. On the right,
+$\sum_k\norm f^2=q$ and $\sum_k(\sum_if_i)^2=\Lambda$. Thus
+$\Lambda\le Nq-\Lambda/(N-1)$, that is $\Lambda\le(N-1)q$, and
+$(N+1)\Lambda\le q^2$. Uniform weights on the $q$ mixed requests give
+$w\le\sqrt{\Lambda}/q\le1/\sqrt{N+1}$, a weighting of the full shell (zero weight
+elsewhere), so $W_d\le1/\sqrt{N+1}$; Lemma~\ref{k-lem-GW} gives the bound for $G_d$.
+\end{proof}
+
+\begin{theorem}[Equality]\label{k-thm-sharp-eq}
+(1) On the family of the $N^2$ mixed requests alone, $W=1/\sqrt{N+1}$.
+(2) Let $V$ consist of two blocks $A=\{L_a\}$, $B=\{R_c\}$ indexed by
+$J=\F^r$, $N=2^r$, with the Sylvester form $S(L_a,R_c)=(-1)^{a\cdot c}$, together
+with $n_0\ge d-2$ neutral coordinates, where $d\ge2$. Then the full weight-$d$ shell has
+$W_d=1/\sqrt{N+1}$.
+\end{theorem}
+
+\begin{proof}
+(1) The upper bound is Theorem~\ref{k-thm-sharp} restricted to the mixed requests. For the
+lower bound let $\mathcal G=(\mathbf1\mathbf1^{\mathsf T}+K+N\,\mathrm{Id})/(N+2)$. Since
+$K^2=N^2$, $K+N\,\mathrm{Id}\ge0$, so $\mathcal G$ is positive semidefinite; it has unit
+diagonal and vanishes where $K=-1$. Realize it by unit vectors $v_i$. On the labels
+other than $(o,o)$ every row sum of $\mathcal G$ equals
+$(q-1+N)/(N+2)=N-1$ (the all-ones matrix contributes $q$, the row of $K$
+without its origin entry contributes $-1$, the diagonal term contributes $N$), so the mean $\mu$ of those $q$ vectors satisfies
+$\norm\mu^2=(N-1)/q=1/(N+1)$ and $\ip{v_i}{\mu}=1/(N+1)$ for each of them. Replace
+$v_{(o,o)}$ by $\mu/\norm\mu$; it is unconstrained since $K$ has no $-1$ in its row.
+Every vector now has inner product at least $1/\sqrt{N+1}$ with $\mu/\norm\mu$, so
+every probability average has length at least $1/\sqrt{N+1}$.
+
+(2) Map a request $\sigma$ to $\varphi(\sigma)=(\bigoplus_{L_a\in\sigma}a,\
+\bigoplus_{R_c\in\sigma}c)\in J\times J$. By bilinearity of $a\cdot c$,
+$\Gamma(\sigma,\tau)=K_{\varphi(\sigma),\varphi(\tau)}$ for the Sylvester matrix. Assign to
+$\sigma$ the vector of the label $\varphi(\sigma)$ from (1); all constraints of the full shell
+hold, so $W_d\ge1/\sqrt{N+1}$. The upper bound is Theorem~\ref{k-thm-sharp}.
+\end{proof}
+
+\begin{corollary}[The separation does not survive completion]\label{k-cor-complete}
+Take the vertices of $F_p$ as coordinates with $S(u,v)=-1$ exactly on edges, add $d-2$
+neutral coordinates, $d\ge2$. Two adjacent host blocks $x\sim y$ form a Walsh block pair
+with $L_a=(x,a)$, $R_c=(y,c)$ and $o=0$. Hence the full weight-$d$ shell over these
+coordinates has $G_d\le W_d\le1/\sqrt{N+1}<m^{-m}$, whereas the selected family $F_p$ has
+$W=1/2$.
+\end{corollary}
+
+\begin{certificate}[Walsh comparison matrices]\label{k-cert-shell}
+Program \texttt{k\_check.py}, Part C, exact integer arithmetic except where stated.
+For $N=2,4,8,16$ with the Sylvester matrix: $K$ is symmetric with unit diagonal,
+$K^2=N^2\,\mathrm{Id}$, the origin row is all ones, all other row sums vanish,
+$K_0\mathbf1=-\mathbf1$ and $K_0^2=N^2\mathrm{Id}-\mathbf1\mathbf1^{\mathsf T}$; the matrix
+$(N-1)(N\,\mathrm{Id}-K_0)-\mathbf1\mathbf1^{\mathsf T}$ is positive semidefinite
+(eigenvalues, tolerance $10^{-7}$; it also follows from the identities); $\mathcal G$
+has unit diagonal, zeros on anticommuting pairs, nonnegative spectrum, constant
+off-origin row sum $N-1$, and off-origin squared mean exactly $1/(N+1)$. For $N=2,4$,
+$n_0\in\{0,1,2\}$ and $2\le d\le n_0+2$, every comparison in the full weight-$d$ shell
+equals $K$ at the labels, and all $N^2$ labels occur.
+\end{certificate}
+
+\subsection{Formal status}\label{k-sec-formal}
+
+The following statements are formally verified in Lean~4 \cite{lean4} with
+Mathlib \cite{mathlib}, for systems in any nonzero unital C$^*$-algebra with its
+star order: Theorem~\ref{k-thm-identity} (for the recursive tally),
+Corollary~\ref{k-cor-sandwich} for $L=2^{n+1}$ with $\lvert C_L\rvert$ in place of $C_L$
+(nonnegativity of $C_L$ is written only), Theorem~\ref{k-thm-threshold},
+Proposition~\ref{k-prop-crit}, Theorem~\ref{k-thm-collapse}; Lemmas~\ref{k-lem-indep},
+\ref{k-lem-tail}, \ref{k-lem-block}, \ref{k-lem-expand}; the bound $\norm{H(u,s)}\le6b/m$
+of Theorem~\ref{k-thm-ceiling} for a symmetric $\pm1$ matrix with orthogonal rows of
+order $N=m^{2m}$; the lower bound $W(F_p)\ge1/2$ in the form of the explicit vectors of
+Proposition~\ref{k-prop-floor}; Theorem~\ref{k-thm-separation} with ``$W\ge1/2$'' in place
+of ``$W=1/2$''; and the inequality of Theorem~\ref{k-thm-sharp} for vectors in a
+finite-dimensional real space. The formal threshold theorem uses the condition
+$6k\cdot27^p\le32^p$; the certification of $k=9$ at $p=11$ combines the formal bound
+$6b$ with an integer comparison checked by program, not by the proof assistant.
+Written only: Lemmas~\ref{k-lem-arcs}, \ref{k-lem-real}, \ref{k-lem-GW},
+Corollary~\ref{k-cor-indep}, Example~\ref{k-ex-c5}, the upper bound $W(F_p)\le1/2$ and
+the clique number, Remark~\ref{k-rem-control}, the deduction $W_d,G_d\le1/\sqrt{N+1}$
+from the inequality of Theorem~\ref{k-thm-sharp}, Theorem~\ref{k-thm-sharp-eq} and
+Corollary~\ref{k-cor-complete}.

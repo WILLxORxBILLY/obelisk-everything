@@ -1,0 +1,140 @@
+AUDIT of the m = 7 branch (Theorem s-thm:imported7)
+=====================================================
+
+Statement audited: S has exactly seven equations and a shortest odd
+dependency of length seven (T = S, rank 6).  Claim: du(S) = dP(S) <= 128.
+
+Overall verdict: HOLDS, with one repair to the statement (hypothesis that a
+finite-dimensional operator solution exists) and one missing lemma (crossing
+rule with one undetermined crossing) now written out.  Every finite claim was
+reproduced by independent code; every written step was re-derived.
+
+S0  Statement as printed (part-seven.tex, "not proved in this paper").
+    FALSE AS PRINTED, REPAIRED.  Without a solution the bound fails: the odd
+    graph incidence system on the 7-cycle has T = S of length 7 and no
+    operator solution (planar), so du = dP = infinity.  section_m7.tex adds
+    "and a finite-dimensional operator solution", matching Theorem
+    s-thm:main.  (The old record's sentence "a shortest odd dependency of
+    length seven cannot separate the dimensions" also drops "exactly seven
+    equations"; that sentence is not used.)
+
+S1  Merging classes of equal support (Lemma s-lem:sevmerge).
+    VALID.  du(S') <= du(S) (class products solve S'), dP(S) <= dP(S')
+    (one representative per class), same dependencies.  Gives the chain
+    du(S) >= du(S') >= lambda >= dP(S') >= dP(S) >= du(S).  Checked
+    numerically on 1,000 random unmerged systems (m7_random: merged and
+    unmerged exact Pauli minima agree whenever both were computed; 749 cases).
+
+S2  Heavy classes (Lemma s-lem:sevheavy).  The question raised: with seven
+    rows a weight-4 class and a weight-2 class CAN be disjoint (edge inside
+    the omitted triangle), so heavy classes are NOT central in general.
+    VALID as handled: sextets meet everything (central, scalar); quads meet
+    each other (4+4>7); a quad H_t can fail to commute only with edges inside
+    t; the degree-one argument at each vertex of t (solve that equation) shows
+    the failing set is empty or the whole triangle (all three edges present
+    in G).  Empty -> H_t central -> scalar in an irreducible solution (Schur).
+    Note the argument must be run on the MERGED system (class products); for
+    individual variables two parallel edge factors could both fail to commute
+    while their product commutes.  section_m7.tex works with S' throughout.
+
+S3  Triangle bound 8 for any active quad (Lemma s-lem:sevtri).
+    VALID.  Replace the boundary pairs by products, add the positive row
+    u_a u_b u_c = I; all variables commute with H_t; both eigenspaces carry an
+    odd system, each of dimension >= 4.
+
+S4  Forest rule (Lemma s-lem:sevforest).
+    VALID, re-derived: H' = eHe independent of the boundary edge e; commutes
+    with edges touching t (conjugate by an incident boundary edge), with other
+    quads (choose a boundary edge at a vertex of t outside the other omitted
+    triangle), with H (isolated outside vertex), with outside edges (leaf
+    peeling); HH' central, HH' = I contradicts activity.
+
+S5  Crossing rule with exactly one undetermined crossing.
+    GAP IN CITATION, REPAIRED.  Lemma s-lem:crossing as stated in the
+    manuscript requires every crossing sign to be defined; the planar
+    propagation needs the version in which one crossing (an active quad
+    against a boundary edge) is undetermined and is forced to be +-.  New
+    Lemma s-lem:sevcross gives the full proof (spanning-tree contraction
+    keeping one non-scalar vertex; final noncrossing loop word cancels).
+
+S6  Drawing test (Lemma s-lem:sevdraw).
+    VALID.  In any embedding of G the triangle t is a Jordan curve; arcs of
+    H_t stay inside sides except one crossing for a 1+3 split; all other
+    crossings are with edges not inside t or with other quads, which commute.
+    Exclusion (no split active triangle, or even count with <=1 unknown) and
+    forcing (odd count, exactly one unknown) follow from S5.  Sides were
+    computed from the faces of each triangulated sphere (dual-graph regions)
+    and cross-checked against components of h - t for all 5,712 spheres and
+    all their triangles (m7_cases).  The old record's extra test "each side
+    touches all three boundary vertices" is automatically true and unused.
+
+S7  Flip bound 2^k (Lemma s-lem:sevflip).
+    VALID.  Uses only exchange signs of boundary edges with the Z quads.
+
+S8  Pentagram-only graphs (nonplanar G, no K33 subdivision, no active quad):
+    lower bound 8.  The old record defers to an earlier seven-vertex graph
+    study.  VALID after rewriting as Lemma s-lem:sevgraph: reduce isolated,
+    degree-1, degree-2 vertices and parallel edges (keeps the space and
+    excludes new K33-subdivisions); min degree >= 3 on <= 6 vertices: planar,
+    K5, or contains K33 (Lemma f-lem:finite-facts(3)); on 7 vertices: planar
+    or one of the 420 diamonds (m7_graphlemma), which collapse to K5.
+
+S9  Graph classification (Certificate s-cert:sevcover).  VALID, reproduced:
+    5,712 spheres (5 types, orbit sizes 252, 840, 840, 1260, 2520);
+    1,823,707 / 255,553 / 17,892 of 2^21 graphs; 0 unclassified; 1,044
+    classes, 822 planar.  Each class is certified by an explicit object
+    (embedding or subdivision); no reliance on Kuratowski's theorem or on
+    completeness of the sphere list.
+
+S10 Planar case table (Certificate s-cert:sevplanar).  VALID, reproduced
+    exactly: 83,746 pairs; in the old record's order 39,995 / 43,087 reuse /
+    306 new three-qubit / 306 forced / 39 + 11 + 2 (4, 5, 7 qubits).  My own
+    classification: E 39,995; F 16,594; L = 8/16/32/128: 27,105/39/11/2.
+    Whenever L > 8 no rank-6 certificate exists (consistent with the lower
+    bound).  Monotonicity (certificate for a subset extends by zero rows) is
+    a valid lemma (zero rows do not change equation-radical conditions or
+    parity).
+
+S11 Pauli realization (Certificate s-cert:sevpauli).  VALID.  All 358
+    matrices realized by my own symplectic elimination as explicit matrices
+    over Z[i] (exact integer arithmetic): 3/4/5/7 qubits = 306/39/11/2;
+    involutions, Hermitian, exchange signs as prescribed, equations commute
+    with product +-I, odd total sign.  The total-sign formula (sorting
+    parity) is proved in the text and checked by two different formulas
+    (pair-count formula in m7lib.form_space; direct inversion count in
+    check_form).  Nonplanar templates: K33 and subdivided K33 least rank 4;
+    K5 and the four K5 subdivisions least rank 6; realized.
+
+S12 Sign correction.  VALID: S has rank 6, so the column space is all even
+    vectors; only the total sign matters.  357/358 certificates corrected in
+    place; 1 needs a column of S outside the certificate (identity, negated),
+    which exists by rank 6.
+
+S13 Equality du = dP.  VALID: in every case the lower bound of an
+    irreducible summand with active set s is L(g,s) (or 4, 8), and the
+    certificates reach min L over the admissible s.  The lower bound applies
+    to arbitrary (non-Pauli) unitary solutions: every ingredient (Schur,
+    degree-one, triangle, forest, crossing, flips, graph lemma) is an operator
+    identity, not a Pauli assumption.
+
+S14 Bound 128 and attainment (Proposition s-prop:sevsharp).  VALID.  Max L
+    is 128 (2 planar pairs).  Octahedral system: written proof (vertex 6 in
+    a face; dual cube rank 7) and m7_sharp confirms the case table.
+
+Hostile counterexample search
+-----------------------------
+H1  m7_exact: for all 83,746 (g, Q) the exact least Pauli dimension of
+    edges(g)+quads(Q) was computed by exhausting every admissible exchange
+    form and compared with the proof's prediction min_{s subset Q,
+    not excluded} L(g,s).  A value below the prediction would refute the
+    lower-bound argument (a Pauli solution is a unitary solution).
+    RESULT: 0 mismatches in 83,746 pairs; (prediction, exact) =
+    (8,8): 43,393, (16,16): 45, (32,32): 11, (128,128): 2,
+    (no solution, no odd form): 40,295.  Run time 18 min.
+H2  m7_random (seed 2026): 1,000 random unmerged rank-6 seven-equation
+    systems (parallel columns, inactive quads, sextets, planar and nonplanar
+    edge graphs): exact Pauli minimum = prediction in all 1,000 cases
+    (4:22, 8:642, 16:114, 32:13, 128:6, no solution:203); 0 mismatches.
+
+No step needs to be scoped.  The theorem may be stated unconditionally with
+the added solution-existence hypothesis.

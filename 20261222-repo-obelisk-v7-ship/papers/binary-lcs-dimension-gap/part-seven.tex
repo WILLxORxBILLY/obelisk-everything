@@ -1,0 +1,1680 @@
+\section{Systems with at most seven equations}\label{s-sec:seven}
+
+\subsection{Statement}
+
+We use the notation of Section~\ref{f-sec:lcs}. In this section the variables of a system $S$ are $x_1,\dots,x_n$, its equations are
+$E_1,\dots,E_k$, and equation $E_r$ is a set $V_r\subseteq\{1,\dots,n\}$
+together with a bit $b_r\in\F$. An operator solution assigns to $x_i$ a
+Hermitian involution $A_i$.
+
+\begin{theorem}\label{s-thm:main}
+Let $S$ be a binary linear constraint system with at most seven equations
+that has a finite-dimensional operator solution.  Then
+\[
+\du(S)=\dP(S)\le 256 .
+\]
+If $S$ has at most six equations, then $\du(S)=\dP(S)\le 8$.  The bound
+$256$ is attained by a system with $22$ variables and $7$ equations
+(Theorem~\ref{s-thm:witness}).  Consequently every binary linear constraint
+system with a finite-dimensional solution and $\du<\dP$ has at least eight
+equations.
+\end{theorem}
+
+The proof is a case analysis according to the length $m$ of a shortest odd
+dependency (Definition~\ref{s-def:dep}); Table~\ref{s-tab:tree} lists the
+branches, the bound obtained in each and where it is proved.
+
+\begin{remark}[Status of the branches]\label{s-rem:status}
+Every branch is proved in this paper, by written arguments combined with
+computer-assisted certificates (Section~\ref{s-subsec:certs} and
+Certificates~\ref{s-cert:m6p}, \ref{s-cert:sevcover}--\ref{s-cert:sevpauli}),
+each of which was reproduced by an independent implementation. The bound $8$
+for at most six equations (Corollary~\ref{s-cor:six}) uses only
+Lemma~\ref{s-lem:short} and Propositions~\ref{s-prop:six0}
+and~\ref{s-prop:fiveone}.
+
+\begin{proof}[Proof of Theorem~\ref{s-thm:main}]
+By Lemma~\ref{s-lem:basic} we may assume that $S$ has an odd dependency; let
+$T$ be a shortest one and $m=|T|$. By Lemma~\ref{s-lem:short}, $m\ge5$, and
+$m\le7$. The equations outside $T$ number at most $7-m$, and the branches of
+Table~\ref{s-tab:tree} cover all possibilities: for $m=7$ there is no extra
+equation; for $m=6$ there is at most one, which either lies in the span of $T$
+or is independent of it and then has or lacks a private variable; for $m=5$
+there are at most two, and with two extra equations each has or lacks a private
+variable (Propositions~\ref{s-prop:fiveone}, \ref{s-prop:twopriv},
+\ref{s-prop:onepriv} and Theorem~\ref{s-thm:fivetwo} state their hypotheses
+precisely). In each branch the cited result gives $\du(S)=\dP(S)$ at most the
+bound in the table, which is at most $256$, and at most $8$ when $S$ has at
+most six equations. The value $256$ is attained by Theorem~\ref{s-thm:witness}.
+If $S$ has a gap, then $\du(S)<\infty$, so $S$ has a finite-dimensional
+solution, and $\du(S)<\dP(S)$ forces at least eight equations.
+\end{proof}
+\end{remark}
+
+\begin{table}[ht]
+\caption{Case tree.  $m$ is the length of a shortest odd dependency $T$;
+``extra'' equations are the equations outside $T$.}\label{s-tab:tree}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{p{0.44\textwidth}cp{0.27\textwidth}}
+Branch & bound & proof \\ \hline
+classically consistent & $1$ & Lemma~\ref{s-lem:basic} \\
+$m\le 4$ & impossible & Lemma~\ref{s-lem:short} \\
+$m=7$ & $128$ & Theorem~\ref{s-thm:imported7} \\
+$m=6$, no independent extra equation & $8$ & Proposition~\ref{s-prop:six0} \\
+$m=6$, extra equation with private variable & $8$ & Theorem~\ref{s-thm:imported6}\\
+$m=6$, extra equation without private variable & $16$ & Theorem~\ref{s-thm:sixsplit}\\
+$m=5$, at most one extra equation & $8$ & Proposition~\ref{s-prop:fiveone}\\
+$m=5$, two extra, both with private variables & $8$ & Proposition~\ref{s-prop:twopriv}\\
+$m=5$, two extra, exactly one with private variable & $64$ & Proposition~\ref{s-prop:onepriv}\\
+$m=5$, two extra, no private variable & $256$ & Theorem~\ref{s-thm:fivetwo}
+\end{tabular}}
+\end{table}
+
+\subsection{Preliminaries}
+
+\begin{definition}\label{s-def:dep}
+A \emph{dependency} of $S$ is a nonempty set $D$ of equations such that
+every variable lies in an even number of the sets $V_r$, $r\in D$.  It is
+\emph{odd} if $\sum_{r\in D}b_r=1$.  A variable is \emph{private} to an
+equation if it occurs in that equation and in no other.
+\end{definition}
+
+\begin{lemma}\label{s-lem:basic}
+(a) If $S$ has no odd dependency it has a solution with $\pm1$ scalars,
+so $\du=\dP=1$.  (b) If $S$ has an odd dependency, every solution has
+dimension at least $4$.  (c) A shortest odd dependency $T$ contains no
+proper nonempty dependency, and its equations have rank $|T|-1$ over $\F$.
+\end{lemma}
+
+\begin{proof}
+(a) is linear algebra over $\F$.  (b) Let $D$ be an odd dependency.  The
+product of the equation products over $D$ equals $-I$, and its determinant
+is $1$ because every variable occurs an even number of times in it and
+$\det A_i=\pm1$.  Hence $(-1)^d=1$ and $d$ is even.  If
+$d=2$, commuting nonscalar Hermitian involutions on $\C^2$ have the same
+pair of eigenlines; choosing one eigenline for each such pair and reading
+eigenvalues (scalars read literally) gives a classical solution, which is
+impossible.  (c) If $D\subsetneq T$ were a dependency, one of $D$ and
+$T\setminus D$ would be a shorter odd dependency.
+\end{proof}
+
+\begin{lemma}[Sign correction]\label{s-lem:signs}
+Let operators satisfy every equation of $S$ up to sign, i.e. they are
+Hermitian involutions, commute within each equation, and each equation
+product is $(-1)^{s_r}I$.  If $\sum_{r\in D}s_r=\sum_{r\in D}b_r$ for every
+dependency $D$, then negating suitable variables gives a solution of $S$
+on the same space with the same operators up to sign.
+\end{lemma}
+
+\begin{proof}
+Negating $A_i$ adds the column $i$ of the incidence matrix to $s$.  The
+column space is the annihilator of the space of dependencies.
+\end{proof}
+
+\begin{lemma}[Short odd dependencies]\label{s-lem:short}
+If $S$ has a solution, every odd dependency of $S$ has at least five
+equations.  Consequently, if a family of signed operators satisfies
+the equations of $S$ up to sign, every dependency with at most four
+equations has even realized sign.
+\end{lemma}
+
+\begin{proof}
+This is the argument of Theorem~\ref{f-thm:E7}; we recall
+the argument.  Let $T$ be a shortest odd dependency, $|T|=m\le 4$.  Merge
+variables with identical support on $T$ into their commuting product.
+Columns of weight two on $T$ are \emph{edges} of a graph on the vertex set
+$T$; columns of weight at least four (\emph{heavy}) meet every other column
+in some equation of $T$ and hence commute with all variables of $T$.  On a
+joint eigenspace of the heavy operators the system becomes a graph system
+(each edge operator in the two equations at its endpoints) with odd total
+sign on some connected component.  A graph on at most four vertices is
+planar, and a planar graph system has even total sign by the crossing rule
+(Lemma~\ref{s-lem:crossing}).  For the second statement apply the first to the
+subsystem formed by such a dependency with its realized signs.
+\end{proof}
+
+\begin{lemma}[Crossing rule]\label{s-lem:crossing}
+Place the equations of a system in which every variable occurs an even
+number of times at distinct points of the sphere, and join the occurrences
+of each variable in pairs by curves meeting other curves only in finitely
+many transversal crossings.  Write each equation as a cyclic word in the
+cyclic order of the incident curve ends (possible since the factors
+commute).  If at every crossing the two variables commute, then the product
+of the equation signs is $+1$.  More generally the product of the equation
+signs equals the product over crossings of the exchange signs, whenever all
+of these are defined.
+\end{lemma}
+
+\begin{proof}
+Insert a vertex at each crossing carrying the cyclic word $ABAB=\pm I$.
+In each connected component contract a spanning tree: two adjacent
+scalar cyclic words $UX$ and $XV$ joined along $X$ combine to the scalar
+cyclic word $UV$ with the product sign.  The final one-vertex word is a
+noncrossing pairing of letters and cancels to $I$ by removing adjacent
+equal letters.
+\end{proof}
+
+\begin{lemma}[Exchange matrices]\label{s-lem:exchange}
+Let $A_1,\dots,A_N$ be Hermitian involutions with
+$A_iA_j=(-1)^{K_{ij}}A_jA_i$ for a symmetric binary matrix $K$ with zero
+diagonal, and let $\rk K=2r$ over $\F$.  Then the dimension is at least
+$2^r$.  Conversely there are Hermitian signed Pauli words $W_i$ on $r$
+qubits with exchange matrix $K$ whose binary labels vanish on the radical
+of $K$; in particular, if $\sum_{i\in J}K_{i\cdot}=0$ and the $W_i$, $i\in
+J$, commute pairwise, then $\prod_{i\in J}W_i=\pm I$.
+\end{lemma}
+
+\begin{proof}
+Symplectic elimination of $K$ gives $r$ pairs of products of the $A_i$
+that, after multiplying by suitable powers of $\sqrt{-1}$, are Hermitian
+involutions $C_k,D_k$ with $C_kD_k=-D_kC_k$ and all other pairs commuting.
+On a joint eigenspace of $C_1,\dots,C_r$ the words in the $D_k$ move
+between $2^r$ distinct joint eigenspaces.  Conversely map the generators to
+the labels $\phi(e_i)=(K(e_i,v_k),K(e_i,u_k))_k$ for a symplectic basis
+$(u_k,v_k)$ of a complement of the radical; the symplectic form of the
+labels equals $K$ and the radical maps to $0$.  A product of pairwise
+commuting Hermitian Pauli words with label $0$ is a Hermitian scalar.
+\end{proof}
+
+\begin{lemma}[The pentagram core]\label{s-lem:core}
+Let $T$ be a shortest odd dependency with five equations, and work on a
+joint eigenspace of the heavy variables of $T$.  The merged edge graph is
+$K_5$ with edges $e$ and merged edge operators $P_e$.  There is a
+decomposition of the space as $\C^8\otimes M$ in which $P_e=\pi_e\otimes I_M$
+where the $\pi_e$ are three-qubit Pauli words, $\pi_e\pi_f=-\pi_f\pi_e$ exactly
+when $e,f$ are disjoint, and the kernel of the label map $\F^{10}\to\F^6$
+is the cut space of $K_5$.  Every operator commuting with all $P_g$ for $g$
+meeting $e$ (the two stars at the ends of $e$) has the form
+\[
+I\otimes a+P_e\otimes b,\qquad a,b\in\operatorname{End}(M),
+\]
+and if it is a Hermitian involution then $a,b$ are Hermitian,
+$a^2+b^2=I$ and $ab=-ba$.  For two different edges $e\ne g$ carrying
+commuting operators of this form, the coefficients commute pairwise, except
+the two index-one coefficients $b_e,b_g$ for disjoint $e,g$, which
+anticommute.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{s-lem:short} and planarity the merged graph is $K_5$; the
+heavy variables meet every edge and every other heavy variable, hence lie
+in the commutant.  On $K_5$ the standard argument gives three independent
+anticommuting pairs among the six edges not at one vertex, hence the
+three-qubit form.  The labels of the two stars at the ends of $e$ span the
+symplectic complement of the label of $P_e$ (the cuts supported on two stars
+are generated by those stars), so the commutant of these labels is spanned
+by $I$ and $P_e$ on the core.  The remaining identities follow by
+comparing coefficients of the linearly independent core words
+$I,P_e,P_g,P_eP_g$.
+\end{proof}
+
+We use the following convention throughout the $m=5$ branches.  For a
+merged edge class $e$ and two extra equations $A,B$, the \emph{type} of a
+variable of class $e$ is its pair of membership bits in $(A,B)$; we write
+$U_e,V_e,H_e$ for the commuting products of the factors of type $10,01,11$
+(identity if the type is absent), and call $e$ \emph{mandatory} if type
+$00$ is absent, so that $P_e=U_eV_eH_e$.  Each of $U_e,V_e,H_e$ has the form
+of Lemma~\ref{s-lem:core}.  For an operator $Z=I\otimes a+P_e\otimes b$ we
+write $Z'=I\otimes a-P_e\otimes b$.  If $Z$ and $W$ are operators of this
+form on different edges and commute, then any of $Z,Z'$ commutes with any of
+$W,W'$ (Lemma~\ref{s-lem:core}).  For every cycle $C$ of $K_5$ there is a
+core Pauli $Q_C$ anticommuting exactly with the $P_e$, $e\in C$ (the
+indicator of $C$ is orthogonal to the cut space); conjugation by $Q_C$
+replaces $Z$ by $Z'$ on the edges of $C$ and fixes all other edges.
+
+\subsection{Six or fewer equations}
+
+\begin{proposition}\label{s-prop:six0}
+If $m=6$ and no extra equation is independent of $T$, then
+$\du=\dP\le 8$.
+\end{proposition}
+
+\begin{proof}
+An extra equation in the span of $T$ is the sum of a set $D\subseteq T$ and
+of $T\setminus D$; together with $D$ or with $T\setminus D$ it is an odd
+dependency, of length at least six, so the other representation uses at most
+one equation of $T$: the extra equation is empty or a duplicate of an
+equation of $T$ with the same sign.  Such equations impose nothing.  On a
+heavy eigenspace the merged graph on six vertices is nonplanar
+(Lemma~\ref{s-lem:crossing}).  If it contains $K_{3,3}$, the magic-square
+assignment (two qubits, identity on the other edges) has dimension $4$.
+Otherwise a vertex of degree at most two exists (a graph of minimum degree
+three on six vertices without $K_{3,3}$ is planar); deleting it, or
+suppressing it and merging parallel edges, leaves an odd system on five
+vertices, which must be $K_5$; the three-qubit pentagram assignment then
+extends back, and the lower bound $8$ transfers.  Sign correction
+(Lemmas~\ref{s-lem:signs},~\ref{s-lem:short}) completes the solution.
+\end{proof}
+
+\begin{proposition}[Five plus one]\label{s-prop:fiveone}
+If $m=5$ and $S$ has at most one equation $Q$ outside $T$, then
+$\du=\dP=8$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Lemma~\ref{s-lem:core}.  Work on a joint eigenspace of the
+heavy variables of $T$.  If $Q$ has a private variable, choose for each
+edge class $e$ one representative outside $Q$ if there is one, else any
+representative, give it $\pi_e$ and all other variables of $T$ the
+identity.  Classes lying entirely in $Q$ (\emph{full} classes) have
+commuting products in the given solution, hence are pairwise intersecting
+edges, so the variables of $Q$ commute; the private variable is set to the
+inverse of the product of the others.
+
+If $Q$ has no private variable, every variable of $Q$ lies in $T$.  Let
+$X_e$ be the product of the factors of class $e$ in $Q$.  The $X_e$ commute
+pairwise and $\prod_eX_e$ is scalar on the heavy eigenspace.  By the closed
+case of Proposition~\ref{s-prop:flip} applied to the single family $X$ there
+is a nonzero subspace on which $X_e=P_e^{x_e}\otimes A_e$ with $x$ a cut of
+$K_5$ and $A_e$ Hermitian involutions.  A full class has $X_e=P_e$, so
+$x_e=1$ and $A_e=\pm I$; a class absent from $Q$ has $x_e=0$.  If $f$, the set
+of full classes, is nonempty, then every edge $g$ with $x_g=1$ meets every
+full edge $e$, since $X_e=\pm P_e\otimes I$ commutes with $X_g$.  The cuts
+of $K_5$ are $\emptyset$, the five stars and the ten cuts
+$\delta(\{a,b\})\cong K_{2,3}$; every edge of a $K_{2,3}$ cut is disjoint from
+another edge of the same cut.  Hence $x$ is a star containing $f$.
+Construction: if $f=\emptyset$ give $\pi_e$ to a representative of each class
+outside $Q$ and the identity to all factors in $Q$; otherwise give $\pi_e$
+to a representative in $Q$ for the edges of the star $x$ (they all occur in
+$Q$) and to a representative outside $Q$ for the other edges (none of them is
+full).  The letters of $Q$ are then pairwise intersecting edges forming a
+star or nothing, so they commute and their product is a vertex product, a
+scalar.  Dependencies other than $T$ have representatives with at most four
+equations, so Lemmas~\ref{s-lem:signs} and~\ref{s-lem:short} give the signs.
+\end{proof}
+
+\begin{corollary}\label{s-cor:six}
+If $S$ has at most six equations, then $\du(S)=\dP(S)\le 8$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{s-lem:short}, $m\in\{5,6\}$ or $S$ is classically consistent.
+For $m=6$ there is no extra equation; Proposition~\ref{s-prop:six0}.  For
+$m=5$ there is at most one; Proposition~\ref{s-prop:fiveone}.
+\end{proof}
+
+\subsection{Five equations plus two: private variables}
+
+\begin{proposition}[Two private variables]\label{s-prop:twopriv}
+If $m=5$, $S$ has two equations $A,B$ outside $T$, and each has a private
+variable, then $\du=\dP=8$.
+\end{proposition}
+
+\begin{proof}
+Classes with a type-$00$ factor receive $\pi_e$ on that factor.  Among
+mandatory classes call $e$ \emph{flexible} if both types $10$ and $01$
+occur; a non-flexible mandatory class is \emph{forced} into $A$, into $B$,
+or into both (types $\{10\},\{10,11\}$; $\{01\},\{01,11\}$; $\{11\}$).  A
+class forced into $A$ lies entirely in $A$, so two disjoint classes cannot
+both be forced into $A$ (their products $P_e,P_g$ anticommute); likewise for
+$B$.  For flexible $e$ put $X_e=U_eH_e$, $Y_e=V_e$, so $Y_e=P_eX_e$, and
+write $X_e=a_e+P_eb_e$ (Lemma~\ref{s-lem:core}); then $Y_e=b_e+P_ea_e$.  For
+disjoint flexible $e,g$, commutation of $X_e,X_g$ makes $b_e,b_g$
+anticommute and $a_e,a_g$ commute, while commutation of $Y_e,Y_g$ makes
+$a_e,a_g$ anticommute and $b_e,b_g$ commute.  Hence $a_ea_g=b_eb_g=0$.  With
+$Q_e=b_e^2$ this gives $Q_eQ_g=0$ and $(I-Q_e)(I-Q_g)=0$, so $Q_g=I-Q_e$ and
+$Q_e$ is a projection.  If $g$ is forced into $A$ and disjoint from flexible
+$e$, then $X_e$ commutes with $P_g$, so $b_e=0$; if forced into $B$, then
+$Y_e$ commutes with $P_g$, so $a_e=0$.  On each connected component of the
+disjointness graph of flexible classes the $Q_e$ are $Q$ or $I-Q$ for one
+projection, hence commute; a joint eigenvector gives a $0/1$ value $q_e$ with
+$q_e+q_g=1$ for disjoint flexible pairs, $q_e=0$ next to classes forced
+into $A$ and $q_e=1$ next to classes forced into $B$.  Put $\pi_e$ on type
+$10$ if $q_e=1$ and on type $01$ if $q_e=0$; forced classes receive $\pi_e$
+on a single-equation type when available.  Then all edges carrying a letter
+in $A$ pairwise intersect, and likewise for $B$, so both equations
+commute; the private variables absorb the products, and
+Lemmas~\ref{s-lem:signs},~\ref{s-lem:short} fix the signs (every dependency
+modulo $T$ has a representative using at most two equations of $T$ and the
+two extra equations).
+\end{proof}
+
+\begin{proposition}[One private variable]\label{s-prop:onepriv}
+If $m=5$, $S$ has two equations $A,B$ outside $T$, $B$ has a private
+variable and $A$ has none, then $\du=\dP\le 64$.
+\end{proposition}
+
+\begin{proof}
+Work on a joint heavy eigenspace and let $X_e=U_eH_e$, the product of the
+factors of class $e$ in $A$; the $X_e$ commute pairwise.  If $A$ has no
+variable outside $T$, $\prod_eX_e$ is scalar.  Otherwise let $W$ be the
+product of the variables of $A$ outside $T$; they lie in $B$ as well
+(otherwise they would be private to $A$).  The equation $A$ gives
+$W=\pm h\,(\prod_eX_e)^{-1}$ with $h$ a product of heavy factors of $A$,
+which commutes with all factors of $A$ and of $T$.  For mandatory $e$ the
+operator $V_e=P_eX_e$ lies in $B$, so it commutes with $W$, with $h$ and
+with $\prod_gX_g$; hence $P_e$ commutes with $\prod_gX_g$ for every
+mandatory $e$.
+
+Write $X_e=a_e+P_eb_e$.  The operators $b_e^2$ commute with each other and
+with all $a_g,b_g$ (Lemma~\ref{s-lem:core}); fix a nonzero joint eigenspace
+$M_0$ of them, on which $a_e^2=\alpha_eI$, $b_e^2=\beta_eI$ with
+$\alpha_e+\beta_e=1$.  Expand, in a fixed order,
+\[
+\prod_eX_e=\sum_{\sigma\in\F^{10}}\pm P^{\sigma}\otimes c^{\sigma},\qquad
+P^\sigma=\prod_e P_e^{\sigma_e},\quad c^\sigma=\prod_e c_e^{\sigma_e},\quad
+c_e^0=a_e,\ c_e^1=b_e,
+\]
+and group the terms according to the core label $\lambda(\sigma)$ of
+$P^\sigma$.  Core Pauli words with distinct labels are linearly
+independent, and the product is invertible, so some label $\lambda$ has a
+nonzero coefficient.  In the case with $W$, conjugation by each mandatory
+$P_e$ fixes the product and multiplies the label-$\lambda$ term by the
+exchange sign of $\lambda$ with $P_e$; hence $\lambda$ commutes with every
+mandatory $P_e$.  (In the scalar case any $\lambda$ with nonzero coefficient
+is $0$.)  Choose $\sigma$ with $\lambda(\sigma)=\lambda$ and
+$c^\sigma\ne0$ on $M_0$.  Since the $c_e$ commute or anticommute pairwise,
+$c^\sigma\neq 0$ forces $c_e^{\sigma_e}\ne0$, so its square is a positive
+scalar on $M_0$; let $\hat c_e$ be the normalized operator and
+$\tilde X_e=P_e^{\sigma_e}\otimes\hat c_e$.  These are commuting Hermitian
+involutions (the two possible anticommutations cancel), the exchange of
+$\hat c_e,\hat c_g$ is $\sigma_e\sigma_gD_{eg}$ where $D$ is the disjointness
+matrix, and $\prod\tilde X_e$ is proportional to a word with core label
+$\lambda$, so it commutes with every mandatory $P_e$ (and is scalar in the
+case without $W$, because then $\lambda=0$ and the multiplicity sum of the
+selected labels is in the radical).
+
+Two facts survive the selection.  (i) For disjoint mandatory $e,g$,
+commutation of $X_e,X_g$ and of $V_e=P_eX_e,V_g=P_gX_g$ gives
+$a_ea_g=b_eb_g=0$ as in Proposition~\ref{s-prop:twopriv}, so every nonzero
+term has $\sigma_e+\sigma_g=1$; then $P_e\tilde X_e$ and $P_g\tilde X_g$
+commute.  (ii) If $e$ is optional without type $10$, then $X_e=H_e$ lies in
+$B$ and commutes with every mandatory $V_g$, hence with $P_g$; for disjoint
+$g$ this forces $b_e=0$, so $\sigma_e=0$ and $\tilde X_e$ commutes with
+$P_g\tilde X_g$.  If $e$ is mandatory and type $01$ is absent, then
+$X_e=P_e$, so $a_e=0$, $\sigma_e=1$, $\hat c_e=\pm I$; if types $10$ and
+$11$ are both absent then $X_e=I$ and $\sigma_e=0$, $\hat c_e=\pm I$.
+
+The exchange matrix of the $\hat c_e$ is $D$ restricted to the support of
+$\sigma$, of rank at most $6$, so by Lemma~\ref{s-lem:exchange} the given
+solution has dimension at least $8\cdot2^{\rk/2}$, and there are Pauli words
+$\gamma_e$ on $\rk/2$ qubits with the same exchanges and radical killed.
+Construction with $\xi_e=\pi_e^{\sigma_e}\otimes\gamma_e$: for mandatory $e$
+set $V=\pi_e\xi_e$, and $U=\xi_e,H=I$ if type $10$ exists, otherwise
+$H=\xi_e$; for optional $e$ set $U=\xi_e$ (or $H=\xi_e$ if type $10$ is
+absent), $V=I$, and complete the class to $\pi_e$ on type $00$.  All other
+factors are the identity.  Vertex equations hold because each class
+multiplies to $\pi_e$ and factors of incident classes commute; $A$
+commutes by the above and its product is scalar or is absorbed by one
+outside variable of $A$; $B$ commutes by (i), (ii) and because
+$\prod\xi_e$ commutes with every mandatory $\pi_e$; the private variable of
+$B$ absorbs the product of $B$.  Signs follow from
+Lemmas~\ref{s-lem:signs},~\ref{s-lem:short}.  The dimension is
+$8\cdot 2^{\rk/2}\le 64$ and equals the lower bound.
+\end{proof}
+
+\subsection{Five equations plus two, no private variable}
+
+In this branch every variable outside $T$ lies in both $A$ and $B$
+(\emph{shared}).  The system is \emph{closed} if there is no variable
+outside $T$ and \emph{shared} otherwise.  Put
+\[
+\text{closed: } X_e=U_eH_e,\ Y_e=V_eH_e;\qquad
+\text{shared: } X_e=U_e,\ Y_e=V_e .
+\]
+In both cases the $X_e$ commute pairwise (they are products of factors of
+$A$), the $Y_e$ commute pairwise, and $X_e$ commutes with $Y_g$ when $e,g$
+meet (factors of incident classes commute).  In the closed case $\prod X_e$
+and $\prod Y_e$ are scalar on a heavy eigenspace.  In the shared case the
+equations $A$ and $B$ give $\prod_eU_e\prod_eH_e h_A W=\pm I$ and
+$\prod_eV_e\prod_eH_e h_B W=\pm I$, where $W$ is the product of the shared
+variables and $h_A,h_B$ are heavy products; cancelling
+$W\prod_eH_e$ (the factors of each equation commute) gives
+$\prod_eX_e=\pm\prod_eY_e$ on a heavy eigenspace.  This uses no invariance of
+the eigenspace under $W$.
+
+\begin{proposition}[Homogenization]\label{s-prop:flip}
+There is a nonzero subspace $M_1\subseteq M$ and operators
+\[
+\tilde X_e=\pi_e^{x_e}\otimes A_e,\qquad \tilde Y_e=\pi_e^{y_e}\otimes B_e
+\qquad(A_e,B_e\ \text{Hermitian involutions on }M_1)
+\]
+with binary vectors $x,y\in\F^{10}$ such that: $z=x+y$ is a cut; in the
+closed case $x$ and $y$ are cuts; the $\tilde X_e$ commute pairwise, the
+$\tilde Y_e$ commute pairwise, $\tilde X_e$ and $\tilde Y_g$ commute when
+$e,g$ meet or are equal; $\prod\tilde X_e,\prod\tilde Y_e$ are scalar
+(closed) or $\prod\tilde X_e=\pm\prod\tilde Y_e$ (shared); an absent type
+remains the identity; and for mandatory $e$ the operator
+$\pi_e\tilde X_e\tilde Y_e$ commutes with all $\tilde X_g,\tilde Y_g$.
+\end{proposition}
+
+\begin{proof}
+The closed-case argument below uses a single commuting family with scalar
+product, and is used in that form in Proposition~\ref{s-prop:fiveone}.
+Let $C$ be a triangle of $K_5$.  Conjugating $\prod X_e$ by $Q_C$ replaces
+$X_e$ by $X_e'$ for $e\in C$.  In the closed case the product is scalar;
+reordering with the prime rule gives $\prod_{e\in C}X'_e=\prod_{e\in C}X_e$,
+and since the three edges of $C$ pairwise meet, $\prod_{e\in C}R_e=I$ with
+$R_e=X'_eX_e$.  Now $R_e$ lies in the span of $I,P_e$ (times
+$\operatorname{End}M$) and equals the inverse of the product of the other two
+ratios, which lies in the span of $I,P_g,P_h,P_gP_h$; the labels of a
+triangle are independent, so $R_e=I\otimes(a_e^2-b_e^2)$ and $a_eb_e=0$.
+Priming inverts $R_e$ and fixes it, so $R_e$ is an involution.  It commutes
+with every factor of every class: with factors of $e$ and of edges meeting
+$e$ through the other two ratios of a triangle (respectively directly), and
+with factors of a disjoint edge $g$ through a triangle on $e$ and an
+endpoint of $g$, whose two other edges meet $g$.  On a joint $\pm1$
+eigenspace of all $R_e$ every $X_e$ is $I\otimes a_e$ or $P_e\otimes b_e$,
+with bits summing to zero on every triangle, i.e.\ $x$ is a cut.  The same
+applies to $Y$, and the ratios of the two families commute.
+
+In the shared case conjugation by $Q_C$ preserves $\prod X=\pm\prod Y$.
+Since all factors of the three edges of $C$ commute, this gives
+$\prod_{e\in C}Z_e'=\prod_{e\in C}Z_e$ for $Z_e=X_eY_e$, so $Z$ is
+homogenized as above on a subspace, with cut $z$.  Then
+$Y_e'Y_e=(-1)^{z_e}X_e'X_e$.  The ratio $R_e=X_e'X_e$ commutes with both
+families at every other edge (prime rule), and its Hermitian part
+$I\otimes(a_e^2-b_e^2)$ commutes also at $e$.  On a joint eigenspace of these
+Hermitian parts choose for each $e$ a sign $s_e$ with $(X_e+s_eX_e')/2\ne0$;
+this operator and $(Y_e+s_e(-1)^{z_e}Y_e')/2$ equal $X_e$ and $Y_e$
+left-multiplied by $(I+s_eR_e)/2$, have the same positive scalar square on
+the eigenspace, and after normalization are commuting Hermitian
+involutions $\tilde X_e,\tilde Y_e$ with $\tilde X_e\tilde Y_e=Z_e$.  The
+same normalized multipliers collect on both sides of $\prod X=\pm\prod Y$.
+Absent types remain the identity by the matching choice of $s_e$.  The
+statement about mandatory edges follows from $H_e=P_eX_eY_e$ in the given
+solution, the prime rule on other edges and the explicit formula at $e$.
+\end{proof}
+
+Fix the data of Proposition~\ref{s-prop:flip}.  Let $m$ be the set of
+mandatory edges, $I$ the set of optional edges having type $10$ and $J$ the
+set of optional edges having type $01$.  Define the binary matrix
+$R\in\F^{10\times10}$ (rows: $\tilde X$, columns: $\tilde Y$) by
+$R_{eg}=1$ when $\tilde X_e,\tilde Y_g$ anticommute, whenever they commute or
+anticommute.
+
+\begin{lemma}[Forced entries]\label{s-lem:forced}
+(a) $R_{eg}=0$ if $e,g$ meet or $e=g$.  (b) An optional edge without type
+$10$ has row $0$ in the closed case and $\tilde X_e=I$ in the shared case;
+symmetrically for type $01$ and columns.  (c) For mandatory $a$, the row of
+$a$ is $D_a\cap y$ and the column of $a$ is $D_a\cap x$, where $D_a$ is the
+set of edges disjoint from $a$.  (d) If $a,g$ are disjoint mandatory edges,
+then $z_a=z_g=1$.  (e) The only positions not determined by (a)--(c) are
+the pairs $(e,g)\in I\times J$ with $e,g$ disjoint.
+\end{lemma}
+
+\begin{proof}
+(a),(b) were noted above.  (c) $\pi_a\tilde X_a\tilde Y_a$ commutes with
+$\tilde Y_g$, and $\tilde Y_a$ commutes with $\tilde Y_g$, so the exchange of
+$\tilde X_a$ with $\tilde Y_g$ equals that of $\pi_a$ with
+$\pi_g^{y_g}$.  (d) In the given solution $H_a$ commutes with all factors
+of $A$ and of $B$, hence with $P_g=U_gV_gH_g$, which anticommutes with
+$P_a$; by Lemma~\ref{s-lem:core}, $H_a=I\otimes\alpha$ has no $P_a$
+component.  On the subspace of Proposition~\ref{s-prop:flip} the operator
+$X_aY_a$ is homogeneous with bit $z_a$ and $H_a=P_aX_aY_a$, so $z_a=1$.
+(e) is a restatement.
+\end{proof}
+
+A \emph{completion} is a binary matrix $R$ agreeing with
+Lemma~\ref{s-lem:forced} at the determined positions and having all row and
+column sums $0$.  Its multiplicity matrix is
+\[
+K(R)=\begin{pmatrix}0&R\\ R^{t}&0\end{pmatrix}+
+\operatorname{diag}(x,y)\begin{pmatrix}D&D\\D&D\end{pmatrix}\operatorname{diag}(x,y),
+\]
+the putative exchange matrix of $A_1,\dots,A_{10},B_1,\dots,B_{10}$.
+
+\begin{lemma}[Margins]\label{s-lem:margins}
+A completion exists.  The set of completions is a coset of the cycle space
+of the bipartite graph $G$ on $I\sqcup J$ whose edges are the undetermined
+positions.
+\end{lemma}
+
+\begin{proof}
+Each letter commutes with the whole opposite product: in the closed case
+both products are scalar, and in the shared case the opposite product is
+proportional to the letter's own family product.  For a letter $u$ write
+$\rho_u$ for the sum of the determined entries of its row or column; the
+margin equations ask for a set of edges of $G$ with degree $\rho_u$ at
+every vertex $u$, which is solvable if and only if every connected
+component $C$ of $G$ (isolated vertices included) has
+$\sum_{u\in C}\rho_u=0$.  Let $L_C,R_C$ be the left and right vertices of
+$C$, $\alpha=\prod_{e\in L_C}\tilde X_e$, $\beta=\prod_{g\in R_C}\tilde Y_g$.
+For $g\in R_C$ every pair $(e,g)$ with $e\notin L_C$ is determined, so
+$\tilde Y_g$ has a definite exchange with
+$\prod_{e\notin L_C}\tilde X_e$ and with the whole product, hence with
+$\alpha$; multiplying over $g\in R_C$ gives the exchange of $\alpha$ and
+$\beta$ as a sum of determined entries.  Computing it instead letter by
+letter on $L_C$ gives another such sum.  The difference of the two sums is
+exactly $\sum_{u\in C}\rho_u$ (determined entries inside $C\times C$ occur
+twice).  Since both compute the same exchange, the condition holds.  The
+second statement is standard.
+\end{proof}
+
+\begin{lemma}[Trace test]\label{s-lem:trace}
+For $t=(u,v)\in\F^{10}\oplus\F^{10}$ let
+$\omega_t=A_1^{u_1}\cdots A_{10}^{u_{10}}B_1^{v_1}\cdots B_{10}^{v_{10}}$.  If
+$\tr\omega_t\ne0$, then $K(R)t=0$ for some completion $R$.  Consequently,
+if a subspace $W\subseteq\F^{20}$ of dimension $r$ meets the kernel of
+$K(R)$ trivially for every completion $R$, then $(\dim M_1)^2\ge 2^r$, and
+the given solution has dimension at least $8\cdot2^{r/2}$.
+\end{lemma}
+
+\begin{proof}
+Start from any completion; changing it by an even subgraph of $G$
+preserves margins.  Split $G$ into four blocks by the bits $u_e$ (left) and
+$v_g$ (right).  A correction realizing $K(R)t=0$ must have, inside each
+block, degree equal to the current value of $(K(R)t)$ at every vertex; this
+is possible exactly when each component of each block has even total
+demand.  Fix a block and a component $C$ of it.  Replacing a family by its
+complement within the block where necessary (multiplying by a whole family
+product, which has known exchanges with every letter), write $\omega_t$ up to
+phase as a word in which the letters of $C$ are selected and all other
+selected letters commute with them up to known signs.  Collect the letters
+of $C$, rotate them around the trace and return them: the sign acquired is
+$(-1)$ to the total demand of $C$, all internal contributions cancelling by
+alternation.  So $\tr\omega_t\neq0$ forces even demand.  For the bound, the
+$2^r$ words $\omega_t$, $t\in W$, are pairwise orthogonal for the
+Hilbert--Schmidt product: $\tr(\omega_s^*\omega_t)=\pm\tr\omega_{s+t}=0$ for
+$s\ne t$, using only within-family exchanges, which are signed.
+\end{proof}
+
+\begin{proposition}[Realization]\label{s-prop:realize}
+For every completion $R$ with $\rk K(R)=r$ there is a signed Pauli solution
+of $S$ of dimension $8\cdot2^{r/2}$.  Consequently
+$\dP(S)\le 8\cdot2^{r_{\min}/2}$, where $r_{\min}$ is the least rank over
+completions for the $(x,y)$ produced by any solution.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha_e,\beta_e$ be Pauli words on $r/2$ qubits with exchange matrix
+$K(R)$ and radical killed (Lemma~\ref{s-lem:exchange}), and
+$\xi_e=\pi_e^{x_e}\otimes\alpha_e$, $\eta_e=\pi_e^{y_e}\otimes\beta_e$.
+Assign the types as follows (products of commuting words).
+\begin{itemize}
+\item Mandatory, closed: $U=\pi\eta$, $V=\pi\xi$, $H=\pi\xi\eta$.  Mandatory,
+shared: $U=\xi$, $V=\eta$, $H=\pi\xi\eta$.
+\item Optional, shared, or closed with types $10$ and $01$: $U=\xi$,
+$V=\eta$, $H=I$.  Optional closed without type $10$: $H=\xi$,
+$V=\xi\eta$; without type $01$: $H=\eta$, $U=\xi\eta$.  In all optional
+cases type $00$ completes the class to $\pi_e$.
+\item Repeated factors of one type and heavy variables are the identity;
+in the shared case one shared variable absorbs the product of $A$.
+\end{itemize}
+Within-equation commutation follows from the prescribed entries of $R$;
+the products of $A$ and $B$ are scalar (closed: core labels sum to zero
+since $x,y$ are cuts, and multiplicity sums vanish modulo the radical by the
+margins) or proportional (shared: $z$ is a cut).  A type that is absent in
+$S$ is assigned a word with zero core label that commutes with every
+$\xi,\eta$, so its multiplicity label lies in the radical and the word is
+scalar.  Signs follow from Lemmas~\ref{s-lem:signs},~\ref{s-lem:short}.
+\end{proof}
+
+\begin{lemma}[Needed types]\label{s-lem:tags}
+For edge $k$ let $a=x_k$, $b=y_k$, $p=D_k\cap x$, $q=D_k\cap y$, and let
+$r,c$ be the row and column of $R$ at $k$.  In the assignment of
+Proposition~\ref{s-prop:realize} a type of class $k$ is \emph{needed} if its
+assigned word has nonzero core label or a nonzero exchange with some
+$\xi_g$ or $\eta_g$.  The needed types are:
+\begin{center}
+\begin{tabular}{llll}
+role & $U$ & $V$ & $H$\\ \hline
+mandatory closed ($r=q$, $c=p$) & $\neg b$ or $q\ne0$ & $\neg a$ or $p\ne0$ & $a=b$\\
+mandatory shared ($r=q$, $c=p$) & $a$ or $r\ne0$ & $b$ or $c\ne0$ & $a=b$\\
+optional ordinary & $a$ or $r\ne0$ & $b$ or $c\ne0$ & never\\
+optional closed, no $10$ ($r=0$) & never & $a\ne b$ or $c\ne0$ & $a$\\
+optional closed, no $01$ ($c=0$) & $a\ne b$ or $r\ne0$ & never & $b$
+\end{tabular}
+\end{center}
+Optional edges always need type $00$ only through the completion to
+$\pi_e$.  Every type needed for a completion of the $(x,y)$ produced by a
+solution of $S$ is present in $S$; every type that is not needed is
+assigned a scalar.
+\end{lemma}
+
+\begin{proof}
+The table is read off from the formulas of
+Proposition~\ref{s-prop:realize} and Lemma~\ref{s-lem:forced}.  Presence: for
+mandatory edges the row and column are determined; for optional edges a
+nonzero undetermined entry in row $k$ requires $k\in I$, and determined
+entries in row $k$ require $a=1$; absent types force the stated zero rows or
+columns and equalities by Lemma~\ref{s-lem:forced}(b).  Scalarity of unneeded
+types is the radical argument in the proof of
+Proposition~\ref{s-prop:realize}.
+\end{proof}
+
+\begin{theorem}\label{s-thm:fivetwo}
+If $m=5$ and $S$ has two equations outside $T$, neither containing a
+private variable, then $\du(S)=\dP(S)\le256$.
+\end{theorem}
+
+\begin{proof}
+Let a solution of dimension $\du(S)$ be given, and let $(x,y)$ be produced
+by Proposition~\ref{s-prop:flip}.  If $m=\emptyset$, the core assignment
+($\pi_e$ on type $00$) has dimension $8$.  If $x$ and $y$ vanish on $m$, the
+mandatory edges pairwise intersect (Lemma~\ref{s-lem:forced}(d)); in the closed
+case all three types exist on them (Lemma~\ref{s-lem:tags}) and we put
+$\pi_e$ on each, in the shared case $\pi_e$ on $H$; this has dimension $8$.
+In the shared case with a single mandatory edge $a$, if $z_a=0$ put
+$\pi_a$ on $H$; if some star of four edges through $a$ consists of edges
+in $I\cup J\cup m$, put $\pi_e$ on an available type $10$ or $01$ on its four
+edges (the star product is scalar, so the products of $A$ and $B$ agree up to
+sign); dimension $8$.  If $G$ is a forest, the completion is unique and its
+kernel complement witnesses Lemma~\ref{s-lem:trace}.  In all remaining cases
+Certificate~\ref{s-cert:completion} provides a subspace $W$ of dimension
+$r_{\min}$ meeting every completion kernel trivially.  In every case
+Lemma~\ref{s-lem:trace} and Proposition~\ref{s-prop:realize} give
+$\du(S)\ge 8\cdot 2^{r_{\min}/2}\ge\dP(S)$, hence equality.
+
+For the bound, suppose $r_{\min}>10$ and take any completion $R$
+(Lemma~\ref{s-lem:margins}).  It is one of the $2048$ binary matrices
+supported on disjoint pairs with even margins.  For each edge choose the role
+determined by the types of $S$; by Lemma~\ref{s-lem:tags} the needed types
+form a list contained in the type list of $S$, with the same mandatory set
+and the same closed/shared status.  Certificate~\ref{s-cert:bound} exhibits, for
+every such list, data $(z',x',y',R')$ with $\rk K(R')\le10$ satisfying all
+conditions of Proposition~\ref{s-prop:realize}, so the list, and therefore $S$
+(extra factors set to the identity), has a Pauli solution of dimension at
+most $8\cdot 2^5=256$.
+\end{proof}
+
+\subsection{Six equations plus one with a private variable}\label{s-subsec:m6p}
+
+Throughout this subsection $S$ has exactly seven equations: the six
+equations of a shortest odd dependency $T$ and one further equation $Q$, and
+$Q$ contains a private variable.  We regard the equations of $T$ as six
+vertices and write $E_v$ $(v\in T)$ for them.  A private variable of $Q$
+lies in no dependency, so every dependency of $S$ is contained in $T$, and by
+Lemma~\ref{s-lem:basic}(c) the only dependency of $S$ is $T$ itself.
+
+\subsubsection*{The reduced problem}
+
+\begin{definition}\label{s-def:gF}
+Let $g$ be a simple graph on the six vertices $T$ and $F\subseteq g$ a set
+of edges.  A \emph{solution of $\mathcal G(g,F)$} is a family of Hermitian
+involutions $P_e$ $(e\in g)$ on one nonzero finite-dimensional space such
+that (i) $P_e$ and $P_f$ commute whenever $e$ and $f$ share a vertex;
+(ii) $\prod_{e\ni v}P_e=\sigma_vI$ with $\sigma_v=\pm1$ for every vertex $v$;
+(iii) $\prod_v\sigma_v=-1$; (iv) $P_e$ and $P_f$ commute for all $e,f\in F$.
+Let $d(g,F)$ be the least dimension of a solution and $d_P(g,F)$ the least
+dimension of a solution by signed Hermitian Pauli words ($\infty$ if there is
+none).
+\end{definition}
+
+Relabelling the vertices maps solutions of $\mathcal G(g,F)$ to solutions of
+the relabelled problem, so only the isomorphism type of the pair $(g,F)$
+matters.  Conditions (i)--(iii) say that $(P_e)$ solves the odd graph system
+on $g$; in particular $g$ is nonplanar by Lemma~\ref{s-lem:crossing}
+(draw $g$ without crossings).
+
+For a variable $x_i$ of $S$ let $\sigma(i)\subseteq T$ be the set of
+equations of $T$ containing it; $|\sigma(i)|$ is even.  A \emph{class} is a
+maximal set of variables with the same nonempty $\sigma$; it is an
+\emph{edge class} if $|\sigma|=2$ and \emph{heavy} if $|\sigma|\ge4$.  The
+\emph{merged graph} $g$ has as edges the supports of the edge classes, and
+$F\subseteq g$ consists of the edge classes all of whose variables lie in
+$Q$.  Variables with $\sigma(i)=\emptyset$ occur only in $Q$.
+
+\begin{lemma}[Reduction]\label{s-lem:red6}
+Let $S,T,Q,g,F$ be as above.
+\begin{enumerate}
+\item If $S$ has a solution of dimension $d$, then $\mathcal G(g,F)$ has a
+solution of dimension at most $d$.
+\item If $\mathcal G(g,F)$ has a solution by signed Pauli words on $q$
+qubits, then so has $S$.
+\end{enumerate}
+Consequently $\du(S)\ge d(g,F)$ and $\dP(S)\le d_P(g,F)$.
+\end{lemma}
+
+\begin{proof}
+(1) Let $A_i$ solve $S$.  Two variables whose supports meet occur in a
+common equation and commute.  For a class $c$ the factors commute, so
+$A_c=\prod_{i\in c}A_i$ is a Hermitian involution.  Let $H$ be heavy and
+$c\neq H$ a class.  If $\sigma_c\cap\sigma_H\neq\emptyset$ then $A_c$ and
+$A_H$ commute factorwise.  Otherwise $|\sigma_c|\le6-|\sigma_H|\le2$, so $c$ is an
+edge class, $|\sigma_H|=4$ and $\sigma_c=T\setminus\sigma_H=\{a,b\}$; in
+particular two heavy classes always commute.  The equation $E_a$ gives
+$A_c=\pm\prod_{c'}A_{c'}$ over the classes $c'\neq c$ with $a\in\sigma_{c'}$
+(all factors of $E_a$ commute).  Each such $c'$ is an edge class $ab'$ with
+$b'\in\sigma_H$ or a heavy class, whose support meets $\sigma_H$ because
+$|\sigma_{c'}|+|\sigma_H|\ge8>6$; hence $A_{c'}$ commutes with $A_H$, and so
+does $A_c$.  Thus the operators $A_H$ of the heavy classes commute with each
+other and with every $A_e$, $e\in g$.  Let $W$ be a nonzero joint eigenspace
+of the $A_H$, with eigenvalues $\lambda_H$, and let $P_e$ be the restriction
+of $A_e$ to $W$.  Condition (i) holds because the factors of edges sharing a
+vertex occur in a common equation; (iv) holds because all factors of edges
+in $F$ lie in $Q$.  The product of $E_v$ restricted to $W$ gives
+$\prod_{e\ni v}P_e=\sigma_vI$ with
+$\sigma_v=(-1)^{b_v}\prod_{H:\,v\in\sigma_H}\lambda_H$, and
+$\prod_v\sigma_v=(-1)^{\sum_{v\in T}b_v}\prod_H\lambda_H^{|\sigma_H|}=-1$
+since $T$ is odd and every $|\sigma_H|$ is even.  This is (ii), (iii).
+
+(2) Let $(W_e)$ be a Pauli solution of $\mathcal G(g,F)$.  For each $e\in g$
+choose a variable $r(e)$ of the class $e$, outside $Q$ unless $e\in F$.
+Give $r(e)$ the word $W_e$, every other variable of $T$ the identity, and
+choose a private variable $z$ of $Q$.  The variables of $Q$ other than $z$
+now carry the identity or a word $W_e$ with $e\in F$, so they commute
+pairwise by (iv).  Give $z$ the product of their words, a Hermitian signed
+Pauli word, and every other variable outside $T$ the identity.  Then every
+equation has commuting factors and product $\pm I$; the product of the
+realized signs of $T$ is $\prod_v\sigma_v=-1$.  Since $T$ is the only
+dependency of $S$, Lemma~\ref{s-lem:signs} negates some variables to give a
+solution of $S$ by signed Pauli words on $q$ qubits.
+\end{proof}
+
+\subsubsection*{Commutation relations}
+
+Let $R_0(g,F)$ be the set of unordered pairs of disjoint edges of $g$ that
+do not both lie in $F$.  A \emph{deletion step} on a set $R$ of such pairs
+removes a pair $\{e,f\}$ if $f$ is the only edge at some vertex $v$ with
+$\{e,f\}\in R$.  A set of pairs is \emph{closed} if no deletion step
+applies.  For a solution $(P_e)$ we say that $R$ \emph{covers} it if every
+pair $\{e,f\}$ with $P_eP_f\neq P_fP_e$ lies in $R$.
+
+\begin{lemma}[Closure]\label{s-lem:close6}
+$R_0(g,F)$ covers every solution of $\mathcal G(g,F)$, and a deletion step
+preserves covering.  If $R$ covers a solution and is closed, then for each
+edge $e$ the set of edges $f$ with $\{e,f\}\in R$ either is empty or is the
+edge set of a triangle, or has at least four elements.
+\end{lemma}
+
+\begin{proof}
+Pairs of edges sharing a vertex and pairs in $F$ commute.  In a deletion
+step $e$ does not contain $v$ (no edge at $v$ is disjoint from an edge at
+$v$), and $P_f=\sigma_v\prod_{f'\ni v,\,f'\neq f}P_{f'}$ with every $P_{f'}$
+commuting with $P_e$.  For the last claim, the partners of $e$ are edges of
+the complete graph on the four vertices outside $e$, and closedness says that
+every vertex meets none or at least two of them; a set of at most three edges
+of $K_4$ with this property is empty or a triangle.
+\end{proof}
+
+\begin{lemma}[Exclusions]\label{s-lem:excl6}
+Let $R$ be obtained from $R_0(g,F)$ by deletion steps.  Then $\mathcal
+G(g,F)$ has no solution in each of the following cases.
+\begin{enumerate}
+\item The edges $e\in g$ that lie in some pair of $R$ form a planar graph.
+\item There is a five-cycle $C$ on five of the six vertices such that no two
+edges of $C\cap g$ form a pair of $R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) An edge in no pair of $R$ commutes with every $P_f$ by
+Lemma~\ref{s-lem:close6}.  These edges commute pairwise; on a nonzero joint
+eigenspace they are scalars, and absorbing them into the vertex signs leaves
+a solution of the odd graph system on a planar graph, which contradicts
+Lemma~\ref{s-lem:crossing}.  (2) Let $w$ be the sixth vertex and $C'$ the
+five-cycle on the vertices of $C$ formed by the edges not in $C$.  Draw $C'$
+as a circle, $w$ inside it with the five edges at $w$ as radii, and the edges
+of $C$ as the diagonals of the pentagon $C'$ in the outer disk.  Omit the
+edges not in $g$.  Only edges of $C$ cross, and every crossing is between two
+edges of $C$ that do not form a pair of $R$, hence commute.  By
+Lemma~\ref{s-lem:crossing} the product of the vertex signs is $+1$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}[Lower bounds]\label{s-lem:low6}
+Let $(P_e)$ solve $\mathcal G(g,F)$ on a space of dimension $d$.
+\begin{enumerate}
+\item If $g$ does not contain $K_{3,3}$, then $d\ge8$.
+\item Let $e\in g$, and suppose every $f\in g$ with $P_eP_f\neq P_fP_e$ is an
+edge of one fixed triangle disjoint from $e$.  If $d<8$, then $P_e=\pm I$.
+\item If $g$ is $K_6$ minus two disjoint edges $ab$, $cd$, and $P_{ad}$ and
+$P_{bc}$ commute (or, exchanging the names $c,d$, $P_{ac}$ and $P_{bd}$
+commute), then $d\ge8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $g$ is nonplanar, so by Lemma~\ref{s-lem:types} it is $K_5$ together with
+a sixth vertex $w$ that is isolated, a leaf, adjacent to two vertices $a,b$
+of the $K_5$, or subdividing an edge $ab$ of it.  If $w$ is isolated, delete
+it.  If $w$ is a leaf with edge $wa$, then $P_{wa}=\sigma_wI$; delete $wa$
+and replace $\sigma_a$ by $\sigma_a\sigma_w$.  If $w$ has the two edges
+$wa,wb$, then $P_{wb}=\sigma_wP_{wa}$; delete $w$ and give the edge $ab$ the
+operator $P_{wa}$, or $P_{ab}P_{wa}$ if $ab\in g$ (these commute, as both
+edges contain $a$), and replace $\sigma_b$ by $\sigma_b\sigma_w$.  The new
+edge commutes with the edges at $a$ and, being $\pm P_{wb}$ times $P_{ab}$,
+with the edges at $b$.  In each case we obtain, on the same space, a solution
+of the odd graph system on a graph with five vertices.  It is nonplanar, so it
+is $K_5$, and Lemma~\ref{f-lem:k33-k5} gives $d\ge8$.
+
+(2) Let $H=P_e$, let $x,y,z$ be the vertices of the triangle and $w$ the
+fourth vertex outside $e$; write $\alpha=P_{xy}$, $\beta=P_{yz}$,
+$\gamma=P_{xz}$, using the identity for an absent edge.  All other $P_f$
+commute with $H$.  By (ii) at $x$, the product $\alpha\gamma$ is $\pm$ the
+product of the operators of the other edges at $x$ (the edges $xu$, $xv$,
+$xw$), so it commutes with $H$; likewise $\alpha\beta$ and $\beta\gamma$.  Consider the system obtained from the graph system by
+replacing, at $x$, $y$ and $z$ respectively, the two triangle factors by
+$\alpha\gamma$, $\alpha\beta$, $\beta\gamma$, and adding a seventh equation
+$(\alpha\beta)(\beta\gamma)(\alpha\gamma)=I$ with sign $+$.  The three
+products commute pairwise because $\alpha,\beta,\gamma$ do, every variable
+occurs in exactly two equations, and the product of all signs is still $-1$.
+All its variables commute with $H$, so each eigenspace of $H$ carries a
+solution of a system with an odd dependency, of dimension at least $4$ by
+Lemma~\ref{s-lem:basic}(b).  If $H\neq\pm I$ both eigenspaces are nonzero and
+$d\ge8$.
+
+(3) Let $u,v$ be the remaining two vertices and $E=P_{uv}$.  If $E=\pm I$,
+deleting $uv$ leaves a solution of the odd graph system on $K_6$ minus the
+perfect matching $\{ab,cd,uv\}$, the octahedron, which is planar; this
+contradicts Lemma~\ref{s-lem:crossing}.  So both eigenspaces of $E$ are
+nonzero.  The edges among $a,b,c,d$ are $ac,ad,bc,bd$.  Put
+$Y_a=P_{ac}P_{ad}$, $Y_b=P_{bc}P_{bd}$, $Y_c=P_{ac}P_{bc}$,
+$Y_d=P_{ad}P_{bd}$, Hermitian involutions.  By (ii) at $t$, $Y_t$ is $\pm$
+the product $P_{ut}P_{vt}$, so $Y_t$ commutes with $E$ $(t=a,b,c,d)$, as do all
+edges at $u$ or $v$.  Using that edges at a common vertex commute,
+$Y_aY_c=P_{ad}P_{bc}$, $Y_cY_a=P_{bc}P_{ad}$, $Y_bY_d=P_{bc}P_{ad}$ and
+$Y_dY_b=P_{ad}P_{bc}$; since $P_{ad}$ and $P_{bc}$ commute, $Y_a,Y_c$
+commute, $Y_b,Y_d$ commute and $D:=Y_aY_c=Y_bY_d$.  On an eigenspace of $E$
+consider the system with variables the eight edges at $u$ or $v$ other than
+$uv$, the $Y_t$, and $D$, and equations: those at $u$ and $v$ (with $E$ read
+as its eigenvalue), $P_{ut}P_{vt}Y_t=\sigma_tI$ for $t=a,b,c,d$, and
+$Y_aY_cD=I$, $Y_bY_dD=I$.  Factors in each equation commute, every variable
+occurs exactly twice, and the product of the signs is $\prod_v\sigma_v=-1$.
+By Lemma~\ref{s-lem:basic}(b) each eigenspace of $E$ has dimension at least
+$4$, so $d\ge8$.
+\end{proof}
+
+\subsubsection*{Pauli solutions from exchange matrices}
+
+An \emph{exchange matrix} for $\mathcal G(g,F)$ is a symmetric binary
+$g\times g$ matrix $K$ with zero diagonal such that $K_{ef}=0$ when $e,f$
+share a vertex or both lie in $F$, $\sum_{f\ni v}K_{ef}=0$ for every edge $e$
+and vertex $v$, and $\sum K_{ef}=1$, the sum taken over the pairs of edges
+that cross when the vertices are placed in convex position in a fixed
+cyclic order.  Lemma~\ref{s-lem:exchange} gives Hermitian Pauli words $W_e$
+on $\rk K/2$ qubits with exchange matrix $K$ and labels vanishing on the
+radical.  Each vertex star lies in the radical, so the words at a vertex
+commute and multiply to $\pm I$; the words of $F$ commute; and by
+Lemma~\ref{s-lem:crossing}, applied to the convex drawing, the product of the
+vertex signs is $(-1)^{\sum K_{ef}}=-1$.  Thus an exchange matrix of rank
+$2r$ gives $d_P(g,F)\le 2^r$.  A pair $(g,F)$ has a \emph{usable square} if
+some copy $s$ of $K_{3,3}$ in $g$ has $F\cap s$ pairwise intersecting.  Then
+the two-qubit magic-square solution on $s$ (Lemma~\ref{f-lem:k33-k5}), with
+the identity on the edges of $g\setminus s$, solves $\mathcal G(g,F)$,
+because in it exactly the disjoint edges of $s$ anticommute; so
+$d_P(g,F)=4$.  Its exchange matrix ($K_{ef}=1$ exactly for disjoint
+$e,f\in s$) has rank $4$.
+
+\begin{certificate}[Six plus one with a private variable]\label{s-cert:m6p}
+Program \texttt{types6.py}: the $2^{15}$ labelled graphs on six vertices form
+$156$ isomorphism classes.  Planarity is decided twice: $32{,}071$ edge sets
+are contained in one of the $195$ labelled spherical triangulations
+(generated from tetrahedra by face insertions and edge flips, each move
+keeping an embedding), and the other $697$ contain $K_{3,3}$, $K_5$, or $K_5$
+with one edge subdivided.  Exactly $14$ classes are nonplanar, as in
+Lemma~\ref{s-lem:types}.
+
+Program \texttt{classify6.py}: for one labelled representative $g$ of each of
+the $14$ classes and \emph{every} $F\subseteq g$ ($88{,}576$ pairs, without
+symmetry reduction) exactly one of the following holds, where $R$ denotes
+the closed set obtained from $R_0(g,F)$ by deletion steps.
+\begin{enumerate}
+\item[(S)] $(g,F)$ has a usable square; the two-qubit words were formed and
+conditions (i)--(iv) checked ($16{,}446$ pairs).
+\item[(P)] There is no usable square, there is an exchange matrix of rank
+$6$, its three-qubit words were formed and (i)--(iv) checked, and one of the
+following holds: $g$ contains no $K_{3,3}$ ($684$ pairs); or the iteration
+``remove all edges whose $R$-partners are empty or a triangle, restrict $R$
+to the remaining graph and apply deletion steps'' reaches a planar graph
+($2{,}785$ pairs); or $g$ and $F$ satisfy the hypothesis of
+Lemma~\ref{s-lem:low6}(3) ($7$ pairs).  In total $3{,}476$ pairs.
+\item[(E)] There is no exchange matrix, and Lemma~\ref{s-lem:excl6}(1)
+($67{,}809$ pairs) or (2) ($845$ pairs) applies.  In total $68{,}654$ pairs.
+\end{enumerate}
+Up to automorphisms of $g$ the ten graphs containing $K_{3,3}$ give $647$
+orbits of type (S), $194$ of type (P) and $3{,}845$ of type (E), so $4{,}039$
+orbits without a usable square; the four graphs without $K_{3,3}$ give $129$
+orbits of type (P) and $889$ of type (E).  For every orbit of type (P) the
+least rank over all exchange matrices is $6$, and the Pauli matrices of the
+constructions were multiplied out.  As consistency checks, the tests of (E)
+never apply when an exchange matrix exists, and the lower-bound tests of (P)
+never apply to a pair of type (S); program \texttt{lemma\_checks.py} checks,
+for all $909$ exchange matrices of rank $4$ of the (S) orbits, that the
+anticommuting pairs lie in $R$, that every edge removed by the iteration
+above has scalar word, and that the nonscalar words form a $K_{3,3}$ on which
+exactly the disjoint pairs anticommute.
+\end{certificate}
+
+\begin{theorem}\label{s-thm:imported6}
+If $S$ has a finite-dimensional operator solution, a shortest odd dependency
+$T$ of length six and exactly one further equation $Q$, and $Q$ contains a
+private variable, then $\du(S)=\dP(S)\in\{4,8\}$.
+\end{theorem}
+
+\begin{proof}
+Let $g,F$ be the merged graph and the full classes.  By
+Lemma~\ref{s-lem:red6}, $\mathcal G(g,F)$ has a solution, $\du(S)\ge d(g,F)$
+and $\dP(S)\le d_P(g,F)$; it suffices to show $d(g,F)=d_P(g,F)\in\{4,8\}$.
+The graph $g$ is nonplanar, and after relabelling $(g,F)$ is one of the pairs
+of Certificate~\ref{s-cert:m6p}.  It is not of type (E), since
+Lemma~\ref{s-lem:excl6} would exclude the solution.  If it is of type (S),
+then $d_P(g,F)=4\le d(g,F)$ by Lemma~\ref{s-lem:basic}(b).  If it is of type
+(P), then $d_P(g,F)\le8$, and we show $d(g,F)\ge8$.  If $g$ contains no
+$K_{3,3}$ this is Lemma~\ref{s-lem:low6}(1), and in the third case of (P) it
+is Lemma~\ref{s-lem:low6}(3).  In the remaining case suppose a solution of
+dimension $d<8$ exists and let $R$ be as in the certificate; it covers the
+solution by Lemma~\ref{s-lem:close6}.  Every edge whose $R$-partners are
+empty or a triangle has $P_e=\pm I$ by Lemma~\ref{s-lem:low6}(2); deleting
+these edges and absorbing their signs into the vertex signs gives a solution
+of the same dimension for the smaller graph, the restriction of $R$ still
+covers it, and deletion steps preserve this.  After the iterations recorded
+in the certificate the graph is planar, contradicting
+Lemma~\ref{s-lem:crossing}.  Hence $d(g,F)=d_P(g,F)=8$.
+\end{proof}
+
+\begin{remark}\label{s-rem:m6p}
+The heavy classes of $T$ need not commute with the variables of $Q$, and the
+variables of a class only partly contained in $Q$ need not commute with the
+other variables of $Q$; the proof never uses such relations.  In the lower
+bound these constraints are simply dropped, and in the construction the
+operator of a class sits on a variable outside $Q$ while heavy variables
+carry the identity, so the constraints hold trivially.  The private variable
+is used only to absorb the product of $Q$ and to ensure that $T$ is the only
+dependency.  Program \texttt{branch\_s.py} compares, for randomly generated
+and structured seven-equation systems in this branch (repeated factors,
+partial classes, heavy variables, one or two private variables), the exact
+minimum Pauli dimension of $S$, computed directly from alternating forms on
+the variables modulo the row space, with $d_P(g,F)$, and multiplies out the
+Pauli matrices of the solution of $S$ built in Lemma~\ref{s-lem:red6}(2); in
+all $2{,}352$ systems compared ($1{,}820$ without solution, $158$ of
+dimension $4$, $374$ of dimension $8$) the two values agree.
+\end{remark}
+
+\subsection{Six equations plus one, no private variable}
+
+Let $m=6$ and let $Q$ be the equation outside $T$, independent of $T$ and
+without private variable; every variable of $Q$ lies in $T$.  Heavy columns
+of $T$ (weight at least four) commute with all merged edges and with all
+products of factors of a class lying in $Q$ (a heavy misses at most one
+edge, whose operator is solved from an endpoint equation, respectively from
+$Q$).  On a joint heavy eigenspace let $g$ be the merged graph on the six
+vertices of $T$, $f\subseteq g$ the \emph{full} classes (all factors in $Q$),
+$p\subseteq g\setminus f$ the \emph{partial} classes (factors in $Q$ and
+outside $Q$).  The \emph{reduced problem} $\mathcal R(g,f,p)$ asks for
+Hermitian involutions $P_e$ $(e\in g)$ and $X_e$ $(e\in p)$ such that letters
+of edges sharing a vertex commute, $P_e$ and $X_e$ commute, the test letters
+($P_e$ for $e\in f$, $X_e$ for $e\in p$) commute pairwise and have scalar
+product, and every vertex product $\prod_{e\ni v}P_e$ is scalar with odd
+total sign.  Every solution of $S$ yields a solution of $\mathcal R(g,f,p)$
+of no larger dimension, and every signed Pauli solution of
+$\mathcal R(g,f,p)$ yields one of $S$ of the same dimension (give $X_e$ to a
+factor in $Q$, $P_eX_e$ to a factor outside $Q$, the identity elsewhere,
+then Lemma~\ref{s-lem:signs}; the only dependency is $T$).  A solution of
+$\mathcal R(g,f,p)$ is one of $\mathcal R(g,f,p')$ for $p'\supseteq p$
+(with $X_e=I$), so exclusions pass to smaller $p$ and constructions to
+larger $p$.
+
+\begin{lemma}[Graph types]\label{s-lem:types}
+$g$ is nonplanar.  Up to isomorphism there are exactly $14$ nonplanar
+graphs on six vertices: the ten graphs containing $K_{3,3}$ and the four
+graphs consisting of $K_5$ and a sixth vertex that is isolated, a leaf,
+adjacent to two vertices of $K_5$, or subdividing one edge of $K_5$.
+\end{lemma}
+
+\begin{proof}
+Nonplanarity is Lemma~\ref{s-lem:crossing}.  The classification is
+Certificate~\ref{s-cert:types}.
+\end{proof}
+
+\begin{lemma}[Small sector]\label{s-lem:small}
+A solution of $\mathcal R(g,f,p)$ of dimension below $8$ has dimension $4$;
+then the nonscalar edges form a $K_{3,3}$, every $X_e$ is scalar or a signed
+cell of the corresponding two-qubit square, and a four-dimensional signed
+Pauli solution of $\mathcal R(g,f,p)$ exists.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Pass to an irreducible summand; odd dimension and dimension $2$ are
+excluded (Lemma~\ref{s-lem:basic}).  For a nonscalar edge $ab$, the spokes at
+$a$ and at $b$ restricted to an eigenspace of $P_{ab}$ form two commuting
+families with matched commutation and scalar products and without a common
+eigenvector (otherwise the three commutators of opposite pairs of the inner
+$K_4$ would have a common $-1$ eigenvector and force dimension $8$).  This
+excludes eigenspaces of dimension $1$ and $3$; dimension $2$ forces each
+family to have exactly two nonscalar entries on disjoint index sets, which
+makes every nonisolated vertex of the nonscalar graph have degree three and,
+by nonplanarity, gives $K_{3,3}$; dimension $6$ is excluded by a degree
+parity argument on the pairs representing the minus spaces.  In dimension
+$4$ each letter on the square commutes with both endpoint stars, hence is
+scalar or the signed cell, and a chord sees two parallel lines spanning all
+labels, hence is scalar.
+\end{proof}
+
+\begin{lemma}[Exclusions]\label{s-lem:excl}
+Start from the relation ``may fail to commute'' on letters: pairs of letters
+of disjoint edges that are not both test letters.  Repeatedly delete the
+pair $\{\ell,\ell'\}$ whenever $\ell'$ is the only letter of some equation
+(vertex equation or $Q$) that may fail to commute with $\ell$; this is valid
+because $\ell'$ is a scalar times the product of the other letters of that
+equation.  Then $\mathcal R(g,f,p)$ has no solution in each of the following
+cases.
+\begin{enumerate}
+\item (Wheel) Some five-cycle on five of the six vertices has all its edges
+of $g$ pairwise without possible failures.
+\item (Octahedron) After discarding edges all of whose letters commute with
+everything, every vertex has degree $4$.
+\item (Switch) Some vertex $v$ has all its edges of $g$ tested, at most one
+of them partial, and the problem obtained by multiplying $Q$ by the vertex
+equation of $v$ (full edges at $v$ become untested, the partial edge
+exchanges its two letters) satisfies (1).
+\item (Faces) The graph of untested letters, with isolated vertices attached
+by identity edges, has a spherical drawing and an even set of faces such
+that, for every test letter, each class of faces connected across edges
+incident to its endpoints contains an even number of terminals (its two
+endpoint occurrences and one occurrence in each chosen face).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On a joint eigenspace of the central letters the remaining graph system
+keeps odd total sign.  (1) In $K_6$ the complement of a five-cycle on five
+vertices is a wheel; draw the wheel with its rim as the boundary of a disk
+and route the five-cycle as a star polygon in the complementary disk; all
+crossings are between commuting letters (letters of one class run in
+parallel), contradicting Lemma~\ref{s-lem:crossing}.  (2) A four-regular graph
+on six vertices is the octahedron, which is planar.  (3) The new test equation
+consists of commuting letters with scalar product: the only partial letter at
+$v$ outside $Q$ is a scalar times a product of test letters.  Apply (1).
+(4) Draw each test letter's occurrences, including the copies of $Q$ placed
+in the chosen faces (an even number of copies keeps the total sign odd), by
+curves crossing only untested edges at its endpoints and other test letters;
+apply Lemma~\ref{s-lem:crossing}.
+\end{proof}
+
+\begin{lemma}[Two punctures]\label{s-lem:punct}
+Let $Z$ be the product of a subset of the test letters.  Suppose that, in a
+drawing as in Lemma~\ref{s-lem:excl}(4), with an even set of faces carrying
+copies of $Q$ and two further faces each carrying the word $Z$, every test
+letter can be paired, where a letter in $Z$ has two additional terminals in
+the two puncture faces.  Then $\tr Z=0$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Contract a spanning forest of the scalar vertices rooted at the two
+puncture vertices.  In each component self-loops at a puncture are removed
+by adjacent cancellation on the side away from the other puncture, and the
+remaining parallel edges between the two punctures appear in reversed
+orders at the two ends.  Cyclic rotation preserves the trace, so the two
+puncture words have traces differing by the total sign $-1$, while both
+equal $\tr Z$.  If the punctures lie in different components, each word
+becomes a scalar, with opposite signs, which is impossible.
+\end{proof}
+
+\begin{theorem}\label{s-thm:sixsplit}
+If $m=6$ and the equation outside $T$ is independent of $T$ and has no
+private variable, then $\du(S)=\dP(S)\le16$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{s-lem:types} and isomorphism, $g$ is one of $14$ graphs.  For
+the graph $K_5$ plus an isolated vertex, the isolated vertex carries only a
+scalar condition, $\mathcal R(g,f,p)$ is the problem treated in the proof of
+Proposition~\ref{s-prop:fiveone}, and $\du=\dP=8$ whenever a solution exists
+(this case is also covered by Certificate~\ref{s-cert:six}).  For the other
+thirteen graphs, Certificate~\ref{s-cert:six} shows that for every $f$ and
+every $p$ one of the following holds: $\mathcal R(g,f,p)$ is excluded by
+Lemma~\ref{s-lem:excl} (applied to $p$ or to a superset); or a signed Pauli
+solution of rank at most $6$ applies (dimension at most $8$); or a signed
+Pauli solution of rank $8$ applies, no solution of rank at most $6$ applies,
+and $p$ is contained in a maximal set $q$ to which no solution of rank at
+most $6$ applies and which carries four commuting products of test letters
+all of whose fifteen nontrivial products satisfy Lemma~\ref{s-lem:punct}.
+Expanding the sixteen joint eigenprojections of these products shows that
+each has trace $d/16$, hence is nonzero, so $\du\ge16$ for $q$ and therefore
+for $p$.  In
+the second case $\du\ge 4$, and if $\du=4$ then Lemma~\ref{s-lem:small} gives
+a four-dimensional Pauli solution; otherwise $\du\ge8$.  Hence
+$\du=\dP\in\{4,8,16\}$ whenever a solution exists.
+\end{proof}
+
+\subsection{The branch of length seven}\label{s-subsec:seven7}
+
+Throughout this subsection $S$ has exactly seven equations and a shortest odd
+dependency of length seven, so that $T=S$.  By Lemma~\ref{s-lem:basic}(c) the
+equations have rank $6$ over $\F$, and $S$ itself is the only dependency of
+$S$.  We number the equations by the vertex set $V=\{0,1,\dots,6\}$.  The
+\emph{support} $c_i\subseteq V$ of a variable $x_i$ is the set of equations
+containing it; $|c_i|$ is even because $S$ is a dependency.
+
+\begin{theorem}\label{s-thm:imported7}
+Let $S$ have exactly seven equations, a shortest odd dependency of length
+seven, and a finite-dimensional operator solution.  Then
+$\du(S)=\dP(S)\le 128$, and the value $128$ is attained
+(Proposition~\ref{s-prop:sevsharp}).
+\end{theorem}
+
+The existence of a solution cannot be omitted from the hypotheses: the odd
+graph incidence system on a cycle of length seven has a shortest odd
+dependency of length seven and, the cycle being planar, no operator solution
+(Theorem~\ref{f-thm:arkhipov}).
+
+\subsubsection*{Merging}
+
+\begin{lemma}[Merging]\label{s-lem:sevmerge}
+Group the variables of nonempty support into classes of equal support, and let
+$S'$ have one variable $y_K$ for each class $K$, occurring in the equations of
+$c_K$, with the right-hand sides of $S$.  Then $S'$ has the same dependencies
+as $S$, $\du(S')\le\du(S)$ and $\dP(S)\le\dP(S')$.
+\end{lemma}
+
+\begin{proof}
+Whether a set of equations is a dependency depends only on the set of
+supports, which is the same for $S$ and $S'$.  Let $(A_i)$ be an operator
+solution of $S$ and put $Y_K=\prod_{i\in K}A_i$.  Two factors of $K$ share an
+equation, so they commute and $Y_K$ is a Hermitian involution.  If $y_K$ and
+$y_L$ occur in a common equation $r$, every factor of $K$ and of $L$ occurs in
+$r$, so $Y_K$ and $Y_L$ commute; and the product of equation $r$ of $S'$ is
+the product of equation $r$ of $S$.  Thus $(Y_K)$ solves $S'$ on the same
+space.  Conversely, a Pauli solution $(W_K)$ of $S'$ gives a Pauli solution
+of $S$: put $W_K$ on one variable of $K$ and $I$ on all other variables of
+$S$, including those of empty support.
+\end{proof}
+
+Hence it suffices to find a number $\lambda\le128$ with $\du(S')\ge\lambda$
+and $\dP(S')\le\lambda$: then
+$\du(S)\ge\du(S')\ge\lambda\ge\dP(S')\ge\dP(S)\ge\du(S)$.  From now on we
+assume $S=S'$, that is, distinct variables have distinct supports.  A variable
+of support size $2$ is an \emph{edge}; the edges form a simple graph $G$ on
+$V$, the \emph{edge graph} of $S$.  A variable of support size $4$ is
+determined by the triangle $t=V\setminus c$ it omits; we write it $H_t$.  A
+variable of support size $6$ is a \emph{sextet}.
+
+\subsubsection*{Commutation in an irreducible solution}
+
+An operator solution is \emph{irreducible} if no proper nonzero subspace is
+invariant under all its operators.  Every operator solution restricts to an
+irreducible one on an invariant subspace of least positive dimension, and in
+an irreducible solution every operator commuting with all variables is a
+scalar (Schur's lemma).  For lower bounds we may therefore work with an
+irreducible solution.
+
+\begin{lemma}[Heavy variables]\label{s-lem:sevheavy}
+In an irreducible operator solution of $S$:
+\begin{enumerate}
+\item every sextet is $\pm I$, and two variables $H_t,H_u$ commute;
+\item $H_t$ commutes with every edge not contained in $t$;
+\item either $H_t=\pm I$, or $t$ is a triangle of $G$ and $H_t$ commutes with
+none of the three edges of $t$; in the second case we call $t$ (and $H_t$)
+\emph{active};
+\item if $t=\{a,b,c\}$ is active, the edges $ab,bc,ca$ commute pairwise and
+the product of any two of them commutes with $H_t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Two variables commute when their supports meet.  A support of size $6$ meets
+every nonempty support of even size, so a sextet commutes with everything and
+is scalar.  Supports of size $4$ meet each other ($4+4>7$).  An edge $e$
+misses $c=V\setminus t$ only if $e\subseteq t$.  This proves (1) and (2).
+For (3) let $N$ be the set of edges of $G$ inside $t$ that do not commute with
+$H_t$.  At a vertex $a\in t$ all variables of equation $a$ other than the
+edges $ab,ac$ commute with $H_t$ by (1) and (2).  If exactly one edge of $N$
+contained $a$, solving equation $a$ for it would express it as $\pm$ a product
+of variables commuting with $H_t$, a contradiction.  So every vertex of $t$ has
+$0$ or $2$ edges of $N$, and $N$ is empty or all of the triangle $t$.  If $N$
+is empty, $H_t$ commutes with every variable and is scalar.  For (4), the
+three edges pairwise share a vertex.  In equation $a$ the product of $ab$ and
+$ac$ equals $\pm$ the product of the other variables of the equation, which
+commute with $H_t$.
+\end{proof}
+
+Fix an irreducible solution and let $s$ be its set of active triangles.  Put
+every scalar variable equal to its eigenvalue and move the eigenvalues into
+the right-hand sides.  A scalar variable of support $c$ changes the total sign
+by $|c|$ times its sign bit, an even number, so we obtain an operator solution
+of the \emph{reduced system} $R(G,s)$: its variables are the edges of $G$ and
+the $H_t$, $t\in s$; its equations are those of $S$ restricted to these
+variables; and its total sign is odd.  If $s=\emptyset$, $R(G,s)$ is an odd
+graph incidence system on $G$ (as in Section~\ref{f-subsec:small}, without
+assuming $G$ connected).
+
+\begin{lemma}[Triangle bound]\label{s-lem:sevtri}
+If $s\ne\emptyset$, the dimension is at least $8$.
+\end{lemma}
+
+\begin{proof}
+Let $t=\{a,b,c\}\in s$ and write $x=bc$, $y=ca$, $z=ab$.  Form a system $R'$
+with eight equations from $R(G,s)$: in equations $a,b,c$ replace the pairs
+$y,z$; $x,z$; $x,y$ by single variables $u_a=yz$, $u_b=xz$, $u_c=xy$, and add
+an eighth equation $u_au_bu_c=I$.  By Lemma~\ref{s-lem:sevheavy}(4) the $u$'s
+are Hermitian involutions commuting with each other and with the other
+variables of their equations, and $u_au_bu_c=x^2y^2z^2=I$.  The equation
+products are unchanged, every variable of $R'$ occurs an even number of times,
+and the total sign is odd.  Every variable of $R'$ commutes with $H_t$
+(Lemma~\ref{s-lem:sevheavy}), so both eigenspaces of $H_t$ are invariant and
+carry operator solutions of $R'$.  Both are nonzero because $H_t$ is not
+scalar.  By Lemma~\ref{s-lem:basic}(b) each has dimension at least $4$.
+\end{proof}
+
+\begin{lemma}[Forest rule]\label{s-lem:sevforest}
+Let $t\in s$ and suppose that the subgraph of $G$ induced on the four vertices
+of $V\setminus t$ is a forest with an isolated vertex.  Then $H_t$
+anticommutes with each of the three edges of $t$.
+\end{lemma}
+
+\begin{proof}
+Write $H=H_t$, and let $e,f$ be edges of $t$.  Since $ef$ commutes with $H$
+(Lemma~\ref{s-lem:sevheavy}(4)), $fHf=e(ef)H(ef)e=eHe$; call this involution
+$H'$.  Conjugation by any edge of $t$ interchanges $H$ and $H'$.  We show that
+$H'$ commutes with every variable other than the edges of $t$.
+(i) An edge $aw$ with $a\in t$, $w\notin t$: conjugate by an edge of $t$ at
+$a$; it commutes with $aw$, and so does $H$.  (ii) A variable $H_u$, $u\neq t$:
+some vertex $a\in t$ lies outside $u$, so an edge of $t$ at $a$ commutes with
+$H_u$, and so does $H$.  Sextets are scalar.  (iii) $H$ itself: let $w$ be the
+isolated vertex of $V\setminus t$.  The variables of equation $w$ are edges
+of type (i), variables $H_u$ and sextets, and $H$; solving for $H$ shows that
+$H$ commutes with $H'$.  (iv) Edges inside $V\setminus t$: take a leaf $v$ of
+the forest of those edges not yet treated; equation $v$ contains exactly one of
+them and otherwise only variables already known to commute with $H'$, so it
+commutes with $H'$; repeat.  Hence $C=HH'$ is an involution commuting with all
+variables (conjugation by an edge of $t$ maps it to $H'H=C$), so $C=\pm I$.
+If $C=I$ then $eHe=H$ for an edge $e$ of $t$, contradicting activity.  So
+$H'=-H$.
+\end{proof}
+
+\subsubsection*{Drawings}
+
+\begin{lemma}[One undetermined crossing]\label{s-lem:sevcross}
+In the setting of Lemma~\ref{s-lem:crossing}, suppose that at every crossing
+except one the two variables commute or anticommute, and that the remaining
+crossing is between variables $A$ and $B$.  Then $AB=\varepsilon BA$, where
+$\varepsilon$ is the product of all equation signs and of the exchange signs at
+the other crossings.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{s-lem:crossing}, the drawing is a plane graph whose vertices
+are the equations and the crossings; each vertex carries the cyclic word of
+the variables on its incident curve segments, read in cyclic order.  A
+rotation of a word is a conjugate of it, so a word whose value is a scalar has
+that value in every rotation.  The words at equations and at the determined
+crossings are scalars; the word at the remaining crossing $x_0$ is a rotation
+of $ABAB$.  Contract the edges of a spanning tree of the component of $x_0$
+one at a time.  If $u$ carries the scalar word $UX=c$ and $v$ the word $XV$,
+with $X$ the label of the contracted edge, the new vertex carries $UV=c\,XV$,
+which is $c$ times a rotation of the word at $v$.  Inductively the vertex
+containing $x_0$ carries $c$ times a conjugate of $ABAB$, where $c$ is the
+product of the scalars absorbed so far, and all other vertices carry scalars.
+At the end a single vertex remains, all of whose edges are loops forming a
+noncrossing pairing of its word, which therefore reduces to $I$ by cancelling
+adjacent equal letters.  Hence $ABAB=c^{-1}I=cI$, where $c$ is the product of
+the scalars of the component of $x_0$; the other components have scalar
+product $1$ by Lemma~\ref{s-lem:crossing}.  Thus $(AB)^2=\varepsilon I$ and
+$AB=\varepsilon BA$.
+\end{proof}
+
+A \emph{triangulated sphere} on $V$ is a set of ten triangles on $V$ such that
+every edge of a triangle lies in exactly two of them, the link of every vertex
+is a single cycle, and the complex is connected; it is a closed surface of
+Euler characteristic $7-15+10=2$, hence a $2$-sphere, and its edges are
+embedded in it.  For a triangle $t$ of such a sphere $h$, the three edges of
+$t$ form a simple closed curve; the two components of its complement are unions
+of faces, and the four vertices of $V\setminus t$ are distributed over the two
+sides.  We call $t$ \emph{split} in $h$ if the sides contain one and three of
+them.
+
+\begin{lemma}[Drawing test]\label{s-lem:sevdraw}
+Suppose $G$ is contained in a triangulated sphere $h$, let $X_h\subseteq s$ be
+the set of active triangles that are split in $h$, and let $Z\subseteq s$ be a
+set of active triangles $t$ for which $H_t$ anticommutes with the edges of $t$.
+\begin{enumerate}
+\item If $X_h\subseteq Z$, then $|X_h|$ is odd.  In particular $X_h\ne\emptyset$.
+\item If $X_h\setminus Z=\{u\}$, then $|X_h|$ is odd and $H_u$ anticommutes with
+the edges of $u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Draw $R(G,s)$ on the sphere of $h$: equations at the vertices, each edge of
+$G$ along its embedded edge, and each $H_t$, $t\in s$, by two curves pairing
+its four equations.  Two vertices on the same side of the curve of $t$ are
+joined inside that side; such a curve meets only edges not contained in $t$
+and curves of variables $H_u$ (including $H_t$ itself), all of which commute
+with $H_t$ (Lemma~\ref{s-lem:sevheavy}); all crossings are taken transversal
+and finite in number.  If $t$ is not split, both curves of $H_t$ are
+of this kind.  If $t$ is split, one curve joins two vertices on the side with
+three, and the other runs from the single vertex on one side, crosses the curve
+of $t$ once in the interior of one of its edges, and continues inside the other
+side.  The only crossings between noncommuting variables are these $|X_h|$
+crossings, one for each $t\in X_h$, of $H_t$ with an edge of $t$.  The product
+of the equation signs of $R(G,s)$ is $-1$.  In case (1) all exchange signs are
+known and equal $-1$, so $(-1)^{|X_h|}=-1$ by Lemma~\ref{s-lem:crossing}.  In
+case (2) Lemma~\ref{s-lem:sevcross} gives that $H_u$ and the crossed edge $e$
+of $u$ satisfy $H_ue=\varepsilon eH_u$ with
+$\varepsilon=-(-1)^{|X_h|-1}=(-1)^{|X_h|}$.  If $\varepsilon=1$, $H_u$ commutes
+with $e$, contradicting activity.  So $|X_h|$ is odd and $H_u$ anticommutes
+with $e$, hence with all edges of $u$ (by Lemma~\ref{s-lem:sevheavy}(4), the
+edges of $u$ have the same exchange sign with $H_u$).
+\end{proof}
+
+\begin{lemma}[Flip bound]\label{s-lem:sevflip}
+Let $Z\subseteq s$ be a set of active triangles $t$ for which $H_t$
+anticommutes with the edges of $t$, and let $k$ be the rank over $\F$ of the
+incidence vectors in $\F^{E(G)}$ of the triangles in $Z$.  Then the dimension
+is at least $2^k$.
+\end{lemma}
+
+\begin{proof}
+The $H_t$, $t\in Z$, commute pairwise.  An edge $e$ of $G$ anticommutes with
+$H_t$ if $e\subseteq t$ and commutes with it otherwise
+(Lemma~\ref{s-lem:sevheavy}(2)), so $e$ maps the joint eigenspace with
+eigenvalue vector $(-1)^\sigma$, $\sigma\in\F^Z$, onto the one with
+$\sigma+\chi_e$, where $\chi_e(t)=[e\subseteq t]$.  Starting from a nonzero
+joint eigenspace, products of edges reach $|\langle\chi_e\rangle|=2^k$ distinct
+nonzero joint eigenspaces, which are mutually orthogonal.
+\end{proof}
+
+\subsubsection*{Graph systems}
+
+\begin{lemma}[Graphs without $K_{3,3}$]\label{s-lem:sevgraph}
+Let $\Gamma$ be a loopless multigraph on at most seven vertices whose
+underlying simple graph contains no subdivision of $K_{3,3}$.  Every operator
+solution of an odd graph incidence system on $\Gamma$ has dimension at least
+$8$.
+\end{lemma}
+
+\begin{proof}
+Induction on the number of vertices and edges.  Parallel edges share a vertex
+and commute; replacing two of them by their product preserves the solution.
+A vertex with no edges has right-hand side $0$ and can be deleted.  At a vertex
+of degree one the edge is $\pm I$; delete both and move the sign to the other
+end.  At a vertex $v$ of degree two with edges $vu,vw$, $u\ne w$, we have
+$vw=\pm vu$; delete $v$ and give the operator $vu$ to a new edge $uw$, moving
+the sign of $v$ to $w$ ($vu$ commutes with the variables at $w$ because $vw$
+does).  Each step keeps an odd system with a solution on the same space, does
+not create a subdivision of $K_{3,3}$, and decreases the size.  So we may
+assume $\Gamma$ simple with minimum degree at least $3$.  If $\Gamma$ is
+planar, Lemma~\ref{s-lem:crossing} gives a contradiction.  With at most four
+vertices $\Gamma$ is planar.  On five vertices every graph other than $K_5$ is
+contained in the planar graph $K_5$ minus an edge, and $K_5$ needs dimension
+$8$ (Lemma~\ref{f-lem:k33-k5}).  On six vertices a nonplanar $\Gamma$ would
+contain $K_{3,3}$ (Lemma~\ref{f-lem:finite-facts}(3)), which is excluded.  On seven vertices, by
+Certificates~\ref{s-cert:sevcover} and~\ref{s-cert:sevgraph}, $\Gamma$ is
+planar or a \emph{diamond}: there are vertices $a,b,f,z$ such that the
+neighbours of $f$ and $z$ are exactly $\{a,b,z\}$ and $\{a,b,f\}$ and the other
+five vertices span $K_5$ or $K_5$ minus the edge $ab$.  In a diamond the edges
+$af,az,fz$ pairwise share a vertex and commute, the equations at $f,z$ give
+$bf=\pm af\cdot fz$ and $bz=\pm az\cdot fz$, hence $bf\cdot bz=\pm af\cdot az$.
+Delete $f,z$ and let the edge $ab$ carry $af\cdot az$, multiplied by the old
+edge $ab$ if present (it commutes with $af$ and $az$).  This operator commutes
+with the variables at $a$, and, being $\pm bf\cdot bz$ times the old edge, with
+those at $b$.  The result is an odd system on $K_5$ on the same space, of
+dimension at least $8$.
+\end{proof}
+
+\subsubsection*{Certificates for the branch}
+
+\begin{certificate}[Seven-vertex graphs]\label{s-cert:sevcover}
+Enumerated objects: the labelled triangulated spheres on $V$, generated by
+inserting three vertices into faces of a tetrahedron and closing under
+diagonal flips and relabelling, each verified to satisfy the definition above:
+there are $5{,}712$, in $5$ isomorphism types.  All $2^{21}$ labelled simple
+graphs on $V$: $1{,}823{,}707$ are subgraphs of one of these spheres;
+$255{,}553$ of the others contain an explicit subdivision of $K_{3,3}$ (with
+at most one subdividing vertex); the remaining $17{,}892$ contain an explicit
+subdivision of $K_5$ with at most two subdividing vertices.  No graph is both a
+subgraph of a sphere and a supergraph of a listed subdivision.  The graphs fall
+into $1{,}044$ isomorphism classes, of which $822$ are planar.  Program:
+\texttt{m7\_cover.py}.
+\end{certificate}
+
+\begin{certificate}[Graph reductions]\label{s-cert:sevgraph}
+Among the $17{,}892$ graphs of the last class of
+Certificate~\ref{s-cert:sevcover}, exactly $420$ have minimum degree at least
+$3$, and they are exactly the $420$ labelled diamonds ($210$ with the edge $ab$
+and $210$ without).  The same program confirms that among the graphs of minimum
+degree at least $3$ on four, five and six vertices, the ones not contained in a
+triangulated sphere are none, $K_5$, and $541$ graphs each containing
+$K_{3,3}$, respectively.  Program: \texttt{m7\_graphlemma.py}.
+\end{certificate}
+
+For a planar class representative $g$ and a set $s$ of triangles of $g$
+define, with $h$ running over the triangulated spheres containing $g$:
+\begin{itemize}
+\item $s$ is \emph{excluded by a drawing} if some $h$ has no triangle of $s$
+split;
+\item otherwise let $Z$ be the smallest set containing the triangles $t\in s$
+that satisfy the hypothesis of Lemma~\ref{s-lem:sevforest} and closed under
+the rule: if the split triangles of $s$ in some $h$ have odd number and exactly
+one of them, $u$, lies outside $Z$, add $u$; $s$ is \emph{excluded by forced
+exchanges} if for some $h$ the set of split triangles of $s$ has even size and
+at most one element outside $Z$;
+\item otherwise $L(g,s)=\max(8,2^k)$ with $k$ the rank of the incidence vectors
+of the triangles in $Z$.
+\end{itemize}
+By Lemmas~\ref{s-lem:sevforest} and~\ref{s-lem:sevdraw}, every set $Z$
+obtained along the closure consists of triangles whose $H_t$ anticommute with
+their edges, and an excluded set is never the active set of an irreducible
+solution.  If $s$ is not excluded, every irreducible solution with active set
+$s$ has dimension at least $L(g,s)$ by Lemmas~\ref{s-lem:sevtri}
+and~\ref{s-lem:sevflip}.
+
+\begin{certificate}[Planar seven-vertex circuits]\label{s-cert:sevplanar}
+Enumerated objects: the $822$ planar class representatives $g$ of
+Certificate~\ref{s-cert:sevcover} and every set $s$ of triangles of $g$,
+$83{,}746$ pairs $(g,s)$ in all.  For each pair the splits of all triangles in
+all spheres $h\supseteq g$ were computed from the faces (and checked against
+the connected components of $h$ minus the triangle).  Results: $39{,}995$
+pairs are excluded by a drawing (including all $822$ with $s=\emptyset$),
+$16{,}594$ are excluded by forced exchanges, and the remaining $27{,}157$ have
+$L(g,s)=8$, $16$, $32$, $128$ in $27{,}105$, $39$, $11$, $2$ cases.  For each
+remaining pair the certificate exhibits a subset $s'\subseteq s$ and a binary
+symmetric matrix $K$ with zero diagonal on the variables of $R(g,s')$ (the
+edges of $g$ and the $H_t$, $t\in s'$) such that: $K_{ij}=0$ whenever the
+supports of $i,j$ meet; the indicator of every equation lies in the radical of
+$K$; the number of pairs $i<j$ with $K_{ij}=1$, counted with the number of
+pairs $(r,r')$, $r\in c_j$, $r'\in c_i$, $r<r'$, is odd; and
+$2^{\rk K/2}\le L(g,s)$.  A matrix for $s'$ serves for every $s\supseteq s'$
+(extend by zero rows).  In total $358$ matrices are needed, of ranks $6$, $8$,
+$10$, $14$ for $306$, $39$, $11$, $2$ of them.  Program: \texttt{m7\_cases.py};
+the matrices were rechecked directly from their definition.
+\end{certificate}
+
+\begin{certificate}[Explicit operators]\label{s-cert:sevpauli}
+For each of the $358$ matrices of Certificate~\ref{s-cert:sevplanar}, and for
+an exchange matrix of least rank found by exhaustive search on each of
+$K_{3,3}$, $K_{3,3}$ with an edge subdivided, $K_5$ and $K_5$ with one or two
+subdividing vertices (least ranks $4$ and $6$), symplectic elimination gave
+Hermitian Pauli words on $\rk K/2$ qubits, the $2^{\rk K/2}$-dimensional
+matrices were formed over the Gaussian integers, and it was checked exactly
+that they are involutions with exchange matrix $K$, that the variables of each
+equation commute with product $\pm I$, that the seven signs have odd sum, and
+(whenever the columns present span all even sign changes, in all cases but
+one) that negating variables found by elimination produces prescribed odd
+signs.  Program: \texttt{m7\_pauli.py}.
+\end{certificate}
+
+\subsubsection*{Proof of Theorem~\ref{s-thm:imported7}}
+
+By Lemma~\ref{s-lem:sevmerge} assume that distinct variables have distinct
+supports.  We use the following construction.  Let $Y$ be a set of variables
+of $S$ and $K$ a matrix on $Y$ with the properties listed in
+Certificate~\ref{s-cert:sevplanar}.  Lemma~\ref{s-lem:exchange} gives
+Hermitian Pauli words $W_i$, $i\in Y$, on $\rk K/2$ qubits with exchange
+matrix $K$ and labels vanishing on the radical of $K$.  The variables of an
+equation commute and the indicator of the equation lies in the radical, so the
+equation product is $\pm I$.  The product of the seven equation products,
+taken in increasing order of the variables, is brought into sorted order by
+exchanging adjacent letters; a pair $i<j$ is exchanged once for every
+occurrence of $j$ in an equation $r$ and of $i$ in an equation $r'>r$, with
+sign $(-1)^{K_{ij}}$, and the sorted word is $I$ because every letter occurs an
+even number of times.  So the seven signs have odd sum.  Giving $I$ to the
+variables outside $Y$ and applying Lemma~\ref{s-lem:signs} (the only
+dependency of $S$ is $S$) yields a Pauli solution of $S$ of dimension
+$2^{\rk K/2}$.
+
+By Certificate~\ref{s-cert:sevcover} there are three cases for $G$.
+
+\emph{$G$ contains a subdivision of $K_{3,3}$.}  Every solution has dimension
+at least $4$ (Lemma~\ref{s-lem:basic}(b)).  The magic square, with the operator
+of a subdivided edge on both halves of its path, is a two-qubit assignment
+with commuting equations of product $\pm I$ and odd total sign
+(Certificate~\ref{s-cert:sevpauli}); with $I$ elsewhere and
+Lemma~\ref{s-lem:signs}, $\du(S)=\dP(S)=4$.
+
+\emph{$G$ is not contained in a triangulated sphere and contains no
+subdivision of $K_{3,3}$.}  Then $G$ contains a subdivision of $K_5$, and the
+pentagram, copied along the subdivided edges, gives in the same way a Pauli
+solution of dimension $8$.  For the lower bound consider an irreducible
+solution.  If $s\ne\emptyset$, Lemma~\ref{s-lem:sevtri} gives $8$; otherwise
+$R(G,\emptyset)$ is an odd graph incidence system on $G$ and
+Lemma~\ref{s-lem:sevgraph} gives $8$.  So $\du(S)=\dP(S)=8$.
+
+\emph{$G$ is contained in a triangulated sphere.}  Relabel the equations so
+that $G$ is the representative $g$ of its class.  Let $Q$ be the set of
+triangles $t$ of $g$ for which $S$ has a variable $H_t$, and let
+\[
+\lambda=\min\{L(g,s): \emptyset\ne s\subseteq Q,\ s\text{ not excluded}\}.
+\]
+Consider an irreducible summand of an operator solution and its active set
+$s\subseteq Q$.  If $s=\emptyset$, $R(G,\emptyset)$ is an odd graph incidence
+system on a planar graph, impossible by Lemma~\ref{s-lem:crossing}.  So
+$s\ne\emptyset$, $s$ is not excluded, and the dimension is at least
+$L(g,s)\ge\lambda$; in particular the minimum defining $\lambda$ is over a
+nonempty set and $\du(S)\ge\lambda$.  Conversely, for $s$ attaining $\lambda$
+Certificate~\ref{s-cert:sevplanar} gives a matrix on the variables of
+$R(g,s')$, $s'\subseteq s\subseteq Q$, which are variables of $S$; the
+construction above gives $\dP(S)\le\lambda$.  Finally $\lambda\le128$ since
+$L(g,s)\le128$ for every pair in Certificate~\ref{s-cert:sevplanar}.
+\qed
+
+\begin{proposition}\label{s-prop:sevsharp}
+Let $O$ have the twelve edges of the octahedron on $\{0,\dots,5\}$ (opposite
+vertices $0,3$; $1,4$; $2,5$) and, for each of the eight faces $t$, a variable
+$H_t$ with support $V\setminus t$, with any right-hand sides of odd sum.  Then
+$O$ has exactly seven equations, its shortest odd dependency has length seven,
+and $\du(O)=\dP(O)=128$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be a dependency.  The edges connect $0,\dots,5$, so $D$ contains all
+or none of these vertices.  The support of $H_t$ is the face opposite to $t$
+together with $6$, which meets $\{0,\dots,5\}$ in three vertices; so
+$6\in D$ if $D\supseteq\{0,\dots,5\}$, and $D=\{6\}$ is not a dependency.
+Hence $D=V$ is the only dependency.  The edge graph $G$
+is the octahedron, whose triangles are its eight faces, and vertex $6$ is
+isolated in $G$.  Place the octahedron on the sphere and vertex $6$ inside a
+face $f$.  A face $t\ne f$ bounds a disk containing no vertex, so it is not
+split; $f$ separates $6$ from the three other vertices of $V\setminus f$, so it
+is split.  Let $s$ be the active set of an irreducible solution.
+Lemma~\ref{s-lem:sevdraw}(1) with $Z=\emptyset$ gives $f\in s$, and since $f$
+was arbitrary, $s$ is the set of all faces.  Then
+Lemma~\ref{s-lem:sevdraw}(2) with $Z=\emptyset$ shows that $H_f$ anticommutes
+with the edges of $f$, for every face $f$.  The incidence vectors of the faces
+in $\F^{12}$ are the incidence vectors of the vertices of the dual cube in its
+edge space; the cube is connected, so their rank is $7$, and
+Lemma~\ref{s-lem:sevflip} gives dimension at least $2^7$.  The upper bound is
+the case $L=128$ of Certificate~\ref{s-cert:sevplanar}, where the
+representative of the class of $G$ with all eight faces has a matrix of rank
+$14$ (program \texttt{m7\_sharp.py} confirms that this pair is the only one of
+its class that is not excluded).
+\end{proof}
+
+\subsection{Sharpness}
+
+\begin{theorem}\label{s-thm:witness}
+Let $S_\ast$ be the system on variables $1,\dots,22$ with equations
+(variable sets and sign bits)
+\begin{align*}
+&\{1,\dots,9\},\ 0;\quad \{1,10,\dots,17\},\ 0;\quad
+\{2,3,4,10,11,18,19,20,21\},\ 0;\\
+&\{5,6,12,13,14,18,19,20,22\},\ 0;\quad
+\{7,8,9,15,16,17,21,22\},\ 1;\\
+&\{3,8,13,16,18,20,21,22\},\ 1;\quad \{4,6,9,11,14,17,19,20\},\ 1.
+\end{align*}
+Then $\du(S_\ast)=\dP(S_\ast)=256$.  The incidence matrix has rank $6$ over
+$\F$, its only dependency is the set of the first five equations, which is
+odd, and $S_\ast$ has no classical solution.
+\end{theorem}
+
+\begin{proof}
+Upper bound: Certificate~\ref{s-cert:witness} gives explicit Hermitian
+eight-qubit Pauli words satisfying all seven equations.  Lower bound: the
+first five equations form a pentagram circuit $T$ (every variable occurs
+exactly twice in them), there is no variable outside $T$, and the
+undetermined bipartite graph of Lemma~\ref{s-lem:forced} for this system has no
+cycle (peeling vertices of degree at most one empties it).  By the sectors of
+Proposition~\ref{s-prop:flip} and leaf peeling every exchange among the
+$22$ variables is signed on a nonzero subspace.  The linear system for the
+$231$ pair bits (zero inside equations, each variable commuting with every
+equation product, odd sorting parity of the concatenation of the first five
+equations) has exactly one solution, whose rank is $16$; Lemma~\ref{s-lem:exchange}
+gives dimension at least $2^8$.
+\end{proof}
+
+\subsection{Computational certificates}\label{s-subsec:certs}
+
+All certificates are finite enumerations; each was reproduced by a second,
+independently written program, and the realizations were checked by exact
+arithmetic on signed Pauli words.
+
+\begin{certificate}[Multiplicity bound]\label{s-cert:bound}
+Enumerated objects: the $2048$ binary $10\times10$ matrices supported on
+disjoint pairs of edges of $K_5$ with all row and column sums zero ($31$
+orbits under $S_5$ and transposition; one representative per orbit, the
+representatives being checked to meet all orbits); for each representative,
+each status (closed, shared), each cut $z$, each $x$ (a cut if closed,
+arbitrary if shared) with $y=x+z$ and $\rk K>10$, provided some edge can be
+mandatory: all lists of needed types obtained by choosing a role at every
+edge (Lemma~\ref{s-lem:tags}), subject to Lemma~\ref{s-lem:forced}(d).  There are
+$139{,}828$ lists, of which $8{,}110$ are distinct in the closed and $7{,}130$
+in the shared status.  For each distinct list the certificate exhibits a cut
+$z'$, vectors $x',y'$ and a completion $R'$ satisfying every condition of
+Lemmas~\ref{s-lem:forced},~\ref{s-lem:margins},~\ref{s-lem:tags} with
+$\rk K(R')\le10$.  Check: for all $15{,}240$ lists the canonical system (one
+variable per present type, one shared variable in the shared status) was
+given explicit signed Pauli operators on at most $8$ qubits, and every
+equation was verified (involutions, pairwise commutation, real scalar
+products, odd sign of $T$).
+\end{certificate}
+
+\begin{certificate}[Completion families]\label{s-cert:completion}
+Enumerated objects: pairs $(I,J)$ of sets of optional edges whose
+undetermined graph $G$ is not a forest, up to $S_5$ and exchange of the two
+families ($2{,}702$ pairs $(I,J)$ with a nonempty mandatory set $m$ disjoint
+from $I\cup J$); for each, every status, every admissible $(z,x,y)$ not settled
+by the dimension-$8$ shortcuts in the proof of Theorem~\ref{s-thm:fivetwo}
+($516{,}222$ shortcut instances), the full coset of completions
+(at most $2^7$ matrices).  There are $153{,}839$ such families, with least
+ranks $0,2,4,\dots,14$ occurring $25{,}674$, $9{,}063$, $36{,}885$, $29{,}914$,
+$28{,}222$, $18{,}816$, $4{,}623$, $642$ times.  For each family the
+certificate gives a subspace $W$ of dimension $r_{\min}$ such that $K(R)$ is
+injective on $W$ for every completion $R$ (checked by computing the rank of
+the images).  Check: for every family a least-rank completion was realized
+explicitly as in Proposition~\ref{s-prop:realize} with all types allowed by
+$(I,J,m)$, and every equation was verified.
+\end{certificate}
+
+\begin{certificate}[Six-vertex graphs]\label{s-cert:types}
+All $2^{15}$ labelled graphs on six vertices were sorted into their $156$
+isomorphism classes; planarity was decided by Kuratowski subgraphs fitting on
+six vertices and, independently, by an exhaustive search for genus-zero
+rotation systems.  Exactly $14$ classes are nonplanar (Lemma~\ref{s-lem:types}).
+\end{certificate}
+
+\begin{certificate}[Six plus one]\label{s-cert:six}
+For each of the thirteen graphs of Lemma~\ref{s-lem:types} other than $K_5$
+plus an isolated vertex, and every set $f$ of full edges up to automorphisms:
+(i) if no binary exchange matrix on the merged edges satisfies the vertex
+equations, the commutation of $f$ and odd parity, then $\mathcal R(g,f,g\setminus f)$
+is excluded by Lemma~\ref{s-lem:excl}(1) or (2); (ii) the certificate lists
+signed exchange matrices of rank $6$ or $8$ on merged edges and partial
+letters, each verified by explicit Pauli operators on all six vertex
+equations and $Q$; (iii) it lists exclusions (wheel, octahedron, switch,
+faces), each re-derived; (iv) for every light-free maximal $p$ that is not
+excluded, it gives four products of test letters whose fifteen nontrivial
+products satisfy Lemma~\ref{s-lem:punct}, re-derived by solving, for each
+spherical drawing and each pair of puncture faces, the linear system for the
+copies of $Q$; (v) every $p$ contains the partial set of a construction or
+is contained in an excluded set.  The numbers of constructions of rank at
+most $6$ on merged edges for the thirteen graphs are
+$7,14,28,56,29,69,189,279,1181,4747,12,33,9$, and the twenty-four rank-$8$
+entries and twenty-eight light-free trace instances all pass.  For $K_5$
+plus an isolated vertex the same procedure gives only the six
+dimension-$8$ constructions (empty set and the five stars) and wheel
+exclusions.
+\end{certificate}
+
+\begin{certificate}[Witness]\label{s-cert:witness}
+The eight-qubit operators of Theorem~\ref{s-thm:witness}, written as
+$i^{p}\prod_qX_q^{a_q}\prod_qZ_q^{c_q}$ with $(a_q,c_q)$ the bits $2q,2q+1$ of
+$w$, are $(p,w)=$
+$(0,1)$, $(0,4)$, $(0,20)$, $(0,80)$, $(0,256)$, $(0,1280)$, $(0,5444)$,
+$(0,17492)$, $(0,21841)$, $(0,512)$, $(0,2560)$, $(0,8)$, $(0,40)$, $(0,160)$,
+$(0,35464)$, $(0,10408)$, $(0,43681)$, $(0,2)$, $(0,36866)$, $(0,24578)$,
+$(2,63554)$, $(2,62594)$ for variables $1,\dots,22$.  The $256\times256$
+matrices were formed and all equations checked exactly; the realized signs
+are $0,0,0,0,1,1,1$.
+\end{certificate}
+

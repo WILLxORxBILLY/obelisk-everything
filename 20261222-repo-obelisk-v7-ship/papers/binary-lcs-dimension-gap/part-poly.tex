@@ -1,0 +1,561 @@
+\section{A binary constraint system whose central solutions need twice the qubits}
+\label{p-sec:gap}
+
+We use the notation of Section~\ref{f-sec:lcs}. In this section a system
+$S$ has variable set $V$ and equations $(E,b)$, and a solution is written
+$(A_v)_{v\in V}$. Recall that a central solution is one in which every
+$A_uA_vA_uA_v$ commutes with every $A_w$. Two signed Pauli tensors commute or
+anticommute, so their commutator is $\pm I$; hence every Pauli solution is
+central and $d_{\mathrm{unit}}(S)\le d_{\mathrm{cent}}(S)\le
+d_{\mathrm{Pauli}}(S)$.
+
+The main result of this section is a family $S_k$ ($k\ge 0$) with
+$1201k$ variables for which these three numbers are computed exactly.
+
+\begin{theorem}\label{p-thm:gap}
+For every $k\ge 0$ the system $S_k$ constructed in
+Subsection~\ref{p-subsec:systems} has $1201k$ variables and
+$1290k+1764\binom{k}{2}$ equations, each of weight $3$ or $6$, exactly $28k$
+of them with right-hand side $1$, and
+\[
+d_{\mathrm{unit}}(S_k)=64^k=2^{6k},\qquad
+d_{\mathrm{cent}}(S_k)=d_{\mathrm{Pauli}}(S_k)=128^k=2^{7k}.
+\]
+In particular $d_{\mathrm{cent}}(S_k)/d_{\mathrm{unit}}(S_k)=2^k$, and for $k\ge1$
+no operator solution of minimal dimension is central.
+\end{theorem}
+
+The bound $d\ge 64^k$ holds with no condition on commutators beyond those
+imposed by the equations. Of the system $S_k$ only one feature is not given
+by a short formula: a list of $1084$ three-term equations on $1023$ variables
+(the \emph{seed}). We describe its properties and supply it as data.
+
+\subsection{Notation}\label{p-subsec:notation}
+
+\emph{Labels.} Let $L=\mathbb{F}_2^{10}\setminus\{0\}$, identified with
+$\{1,\dots,1023\}$ through $x=\sum_i x_i2^i$; $x\oplus y$ denotes addition in
+$\mathbb{F}_2^{10}$ (bitwise exclusive or). On $\mathbb{F}_2^{2m}$ we use the
+symplectic form
+$\omega(u,v)=\sum_{j<m}(u_{2j}v_{2j+1}+u_{2j+1}v_{2j})$.
+
+\emph{Pauli words.} Put $\pi(0,0)=I$, $\pi(1,0)=X$, $\pi(0,1)=Z$,
+$\pi(1,1)=Y$, and for $w\in\mathbb{F}_2^{2m}$ let
+$P_m(w)=\pi(w_0,w_1)\otimes\pi(w_2,w_3)\otimes\cdots\otimes
+\pi(w_{2m-2},w_{2m-1})$. These are Hermitian involutions and
+$P_m(u)P_m(v)=(-1)^{\omega(u,v)}P_m(v)P_m(u)$.
+
+\emph{Address map.} Let $T\colon\mathbb{F}_2^{10}\to\mathbb{F}_2^{10}$ be the
+linear map with $T(2^i)=t_i$, where
+$(t_0,\dots,t_9)=(930,224,517,143,289,144,774,98,634,819)$. It is invertible.
+Put $\kappa(x,y)=\omega(Tx,Ty)$, a nondegenerate alternating form on
+$\mathbb{F}_2^{10}$.
+
+\emph{Lift.} For $w\in\mathbb{F}_2^{10}$ let
+$q(w)=\#\{j: w_{2j}=w_{2j+1}=1\}\bmod 2$, and define
+$\lambda\colon L\to\mathbb{F}_2^{12}$ by $\lambda(x)=(x,q(x),q(Tx))$. On
+$\mathbb{F}_2^{12}$ let $K(u,v)=\kappa(\bar u,\bar v)$, where $\bar u$ is the
+vector of the first ten coordinates of $u$. Thus $K$ is alternating of rank
+$10$ with radical spanned by the last two coordinate vectors, and
+$K(\lambda(x),\lambda(y))=\kappa(x,y)$.
+
+\subsection{The seed}\label{p-subsec:seed}
+
+The seed is an ordered list $\Sigma$ of $1084$ triples $(x,y,z)$ of labels,
+together with an \emph{axis map} $\alpha\colon L\to\{0,1,\dots,25\}$. Both are
+supplied as data (a JSON file with SHA-256 digest
+\texttt{96bd8f6fe8d9863c8ef3ba31082682a9f42e24fdc0c1c1945ff25c28e1381757}; in
+that file the axis of $x$ is recorded as $\alpha(x)-1$). The labels with
+$\alpha(x)=0$ are called \emph{plain}; their set is $R$. For $1\le a\le 25$
+put $L_a=\alpha^{-1}(a)$. The list $\Sigma$ is the concatenation of
+$687$ \emph{scalar} rows, $381$ \emph{mixed} rows and $16$ \emph{frame} rows,
+in this order; positions in $\Sigma$ are counted from $0$.
+
+\begin{lemma}[finite facts]\label{p-lem:facts}
+The following statements are verified by direct finite computation.
+\begin{enumerate}
+\item[(F1)] Every $(x,y,z)\in\Sigma$ has $x\oplus y=z$ with $x,y,z$ distinct;
+the $1084$ sets $\{x,y,z\}$ are distinct and cover $L$. $|R|=698$ and
+$|L_a|=13$ for every $a$. Scalar rows lie in $R$. A mixed row $(x,y,z)$ has
+$\alpha(x)=\alpha(y)\neq0$ and $z\in R$. A frame row has three distinct
+nonzero axes.
+\item[(F2)] $\kappa(u,v)=0$ for any two labels $u,v$ of a common scalar or
+mixed row, and $\kappa(u,v)=1$ for any two distinct labels of a common frame
+row.
+\item[(F3)] $\lambda(x)+\lambda(y)=\lambda(z)$ for every scalar or mixed row
+$(x,y,z)$.
+\item[(F4)] In $\mathbb{F}_2^{R}$ the vectors $e_x+e_y+e_z$, $(x,y,z)$ a
+scalar row, span a subspace of dimension $686$, and $\lambda(R)$ spans
+$\mathbb{F}_2^{12}$.
+\item[(F5)] There is exactly one nonempty set $\Delta$ of scalar rows whose
+vectors $e_x+e_y+e_z$ sum to zero. It has $30$ rows. Writing the rows of
+$\Delta$ in list order, each as $x,y,z$, gives a word $w_1w_2\cdots w_{90}$ in
+which every label occurs an even number of times. Put
+\[
+c=\sum_{p<q,\;w_p>w_q}\lambda(w_p)\wedge\lambda(w_q)\in
+\textstyle\bigwedge^2\mathbb{F}_2^{12}.
+\]
+\item[(F6)] The vectors $\lambda(x)\wedge\lambda(y)$, $(x,y,z)$ a scalar row,
+span a $64$-dimensional subspace of the $66$-dimensional space
+$\bigwedge^2\mathbb{F}_2^{12}$; adjoining $c$ gives a $65$-dimensional subspace
+$\Omega$; and $K$, viewed as a linear form on $\bigwedge^2\mathbb{F}_2^{12}$,
+vanishes on $\Omega$.
+\item[(F7)] For each axis $a$, the graph on $L_a$ whose edges are the pairs
+$\{x,y\}$ of mixed rows $(x,y,z)$ with $x,y\in L_a$ is connected, and the
+vectors $\lambda(z)$ of these rows span $\mathbb{F}_2^{12}$.
+\item[(F8)] Let $\mathcal G$ be the graph on $\{1,\dots,25\}$ with an edge
+$\{\alpha(u),\alpha(v)\}$ for any two distinct labels $u,v$ of a common frame
+row. It has $48$ edges, no isolated vertex, and no proper $3$-colouring.
+\item[(F9)] Let $\Sigma_{\mathrm{br}}$ be the $42$ rows of $\Sigma$ at positions
+$0$--$11$, $13$--$27$, $29$--$33$, $36$, $687$, $702$, $716$, $745$, $761$,
+$775$, $792$, $807$, $855$, and $U$ the set of the $93$ labels occurring in
+them. The smallest set containing $U$ and containing the third label of every
+seed row two of whose labels it contains is $L$.
+\end{enumerate}
+\end{lemma}
+
+All of these are linear algebra over $\mathbb{F}_2$ in dimension at most
+$1023$, or (for the non-$3$-colourability in (F8)) an exhaustive search on
+$25$ vertices. Removing any one of the $16$ frame rows makes $\mathcal G$
+$3$-colourable. The rows $\Sigma_{\mathrm{br}}$ are produced by a greedy scan:
+traverse $\Sigma$ in order, keep a row if at least two of its labels are not
+yet generated, and after each kept row close the generated set as in (F9).
+
+\subsection{The systems}\label{p-subsec:systems}
+
+\emph{Spine.} Let $(s_1,\dots,s_{12})=(1,2,4,8,16,32,64,128,256,512,362,134)$.
+The first ten are plain; $(362,134,492)$ is the first frame row. Let
+{\footnotesize
+\begin{align*}
+\mathcal P=\{&(1,4),(1,16),(1,64),(1,512),(1,362),(1,134),(2,4),(2,16),(2,32),
+(2,64),(2,256),(4,8),(4,32),\\
+&(4,64),(4,256),(4,512),(4,362),(8,32),(8,64),(8,128),(8,512),(8,362),(16,64),
+(16,134),(32,64),\\
+&(32,128),(32,256),(32,362),(32,134),(64,128),(64,256),(64,362),(64,134),
+(128,512),(128,362),\\
+&(128,134),(256,512),(362,134)\},\\
+\mathcal Q=\{&(1,4,16,2),(1,4,17,8),(1,4,17,32),(1,5,17,128),(1,4,17,256),
+(2,4,18,8),(2,6,18,128),\\
+&(2,4,18,512),(2,4,18,362),(2,6,16,134),(4,1,2,16),(4,3,5,128),(4,1,6,134),
+(8,3,17,16),\\
+&(8,4,17,256),(8,7,32,134),(16,2,12,32),(16,3,13,128),(16,2,17,256),
+(16,1,12,512),\\
+&(16,1,12,362),(32,4,19,512),(64,1,8,512),(128,6,131,256),(256,4,19,362),
+(256,6,129,134),\\
+&(512,1,8,362),(512,1,12,134)\}.
+\end{align*}
+}
+Every unordered pair $\{s_i,s_j\}$ is either a pair of $\mathcal P$ or the
+pair (first entry, fourth entry) of exactly one element of $\mathcal Q$, and
+not both. Define $J\in\mathbb{F}_2^{12\times12}$ by $J_{ii}=0$, $J_{ij}=0$ in
+the first case and $J_{ij}=1$ in the second. For $A,B\subseteq\{1,\dots,12\}$
+put $J(A,B)=\sum_{i\in A,\,j\in B}J_{ij}$.
+
+\begin{lemma}[spine facts]\label{p-lem:spine}
+$J$ is nonsingular over $\mathbb{F}_2$. With
+\begin{align*}
+\ell_1,\dots,\ell_6&=\{2\},\{3\},\{6\},\{7\},\{9\},\{4,11\},\\
+r_1,\dots,r_6&=\{1,4,5,12\},\{4,8\},\{1,4,8,12\},\{5,10,12\},\{1,5,12\},\{8,12\},
+\end{align*}
+one has $J(\ell_i,\ell_j)=0$ and $J(\ell_i,r_j)=\delta_{ij}$.
+Moreover $16\in R$ and $(1,4,16,2)\in\mathcal Q$.
+\end{lemma}
+
+($\mathcal P$, $\mathcal Q$ and $J$ were obtained from the witnesses of
+Subsection~\ref{p-subsec:upper}: $J_{ij}$ is the commutation sign of the two
+spine operators there; for $J_{ij}=1$ the middle entries $b,c$ of the square
+are the lexicographically first pair of plain labels with $\kappa(b,c)=1$,
+$\{s_i,s_j,b,c\}$ of size four and $\kappa$ zero between $\{s_i,s_j\}$ and
+$\{b,c\}$.)
+
+\emph{The base system $S_1$.} Its variables are the $1023$ labels, one
+auxiliary variable $p_{ad}$ for each $(a,d)\in\mathcal P$, and five auxiliary
+variables $E_\tau,F_\tau,G_\tau,H_\tau,N_\tau$ for each
+$\tau=(a,b,c,d)\in\mathcal Q$: in total $1023+38+5\cdot28=1201$. Its
+equations are
+\begin{enumerate}
+\item[(i)] $x+y+z=0$ for each $(x,y,z)\in\Sigma$ ($1084$ equations);
+\item[(ii)] $a+d+p_{ad}=0$ for each $(a,d)\in\mathcal P$ ($38$ equations);
+\item[(iii)] for each $\tau=(a,b,c,d)\in\mathcal Q$ the six equations
+\[
+a+b+E_\tau=0,\; c+d+F_\tau=0,\; G_\tau+H_\tau+N_\tau=0,\;
+a+c+G_\tau=0,\; b+d+H_\tau=0,\; E_\tau+F_\tau+N_\tau=1,
+\]
+the rows and columns of the array
+$\left(\begin{smallmatrix}a&b&E_\tau\\ c&d&F_\tau\\ G_\tau&H_\tau&N_\tau
+\end{smallmatrix}\right)$ ($168$ equations, $28$ of them odd).
+\end{enumerate}
+In total there are $1290$ equations of weight three. (For definiteness: the
+auxiliary variables receive the numbers $1024,\dots,1201$ in the order in which
+the spine pairs $(s_i,s_j)$, $i<j$, are enumerated lexicographically, one
+number for a pair in $\mathcal P$ and five consecutive numbers
+$E,F,G,H,N$ for a square, and the equations are listed in the order
+(i), then the gadgets in the same order.)
+
+\emph{The $k$-fold system $S_k$.} Its variables are the pairs $(i,v)$ with
+$1\le i\le k$ and $v$ a variable of $S_1$ (the \emph{copy} $i$). Its
+equations are:
+\begin{enumerate}
+\item[(a)] for every $i$, the $1290$ equations of $S_1$ on copy $i$;
+\item[(b)] for every $1\le i<j\le k$ and every ordered pair
+$(r,s)\in\Sigma_{\mathrm{br}}\times\Sigma_{\mathrm{br}}$, $r=(x,y,z)$,
+$s=(x',y',z')$, the equation
+$(i,x)+(i,y)+(i,z)+(j,x')+(j,y')+(j,z')=0$.
+\end{enumerate}
+This gives $1201k$ variables and $1290k+42^2\binom{k}{2}=1290k+1764\binom k2$
+equations. $S_0$ is empty and $d(S_0)=1$ for all three notions.
+
+\begin{remark}\label{p-rem:disjoint}
+$S_k$ is not the disjoint union of $k$ copies of $S_1$. For a disjoint union
+the three minimal dimensions equal those of $S_1$, because one may use the
+same operators in every copy. The joint equations (b) are what make the
+dimensions multiply: by Lemma~\ref{p-lem:cross} below they force all variables
+of different copies to commute, while (since each of $r,s$ already has product
+$I$) they impose nothing else.
+\end{remark}
+
+\subsection{Algebraic lemmas}
+
+\begin{lemma}[square]\label{p-lem:square}
+Let $A,B,C,D,E,F,G,H,N$ be Hermitian involutions forming an operator solution
+of the six equations (iii). Then $AD=-DA$ and $CB=-BC$. Conversely, if
+$A,B,C,D$ are Hermitian involutions such that $A,B$; $C,D$; $A,C$; $B,D$
+commute and $A,D$; $C,B$ anticommute, then $E=AB$, $F=CD$, $G=AC$, $H=BD$,
+$N=GH$ complete them to an operator solution of (iii).
+\end{lemma}
+
+\begin{proof}
+An equation $u+v+w=b$ with $u,v,w$ commuting involutions gives $w=(-1)^buv$.
+Hence $E=AB$, $F=CD$, $G=AC=CA$, $H=BD=DB$, $N=GH=HG$ and $EF=FE=-N$. From
+$ABCD=EF=-GH=-ACBD$, cancelling $A$ on the left and $D$ on the right gives
+$BC=-CB$. From $CDAB=FE=-GH=-CADB$, cancelling $C$ and $B$ gives $DA=-AD$.
+Conversely, $E,F,G,H$ are products of two commuting Hermitian involutions,
+hence Hermitian involutions commuting with both factors. Using the
+anticommutations, $ABCD=-ACBD$, $CDAB=-CADB=-ACBD$, $ACBD=-ABCD$ and
+$BDAC=-BADC=-ABCD$; hence $EF=FE=-GH$ and $GH=HG$. So $N=GH$ is a Hermitian
+involution commuting with $G,H$ and with $E,F$, and $EFN=-N^2=-I$. The
+remaining equations hold by construction.
+\end{proof}
+
+\begin{lemma}[words]\label{p-lem:words}
+Let $F_1,\dots,F_n$ be involutions on $\mathbb{C}^d$ with
+$F_aF_b=(-1)^{\varepsilon_{ab}}F_bF_a$ for a symmetric
+$\varepsilon\in\mathbb{F}_2^{n\times n}$ with zero diagonal, and let $\beta$ be
+the alternating bilinear form on $\mathbb{F}_2^n$ with Gram matrix
+$\varepsilon$. For $v\in\mathbb{F}_2^n$ with support $a_1<\dots<a_m$ put
+$\sigma(v)=\sum_{p<q}\varepsilon_{a_pa_q}\in\{0,1\}$ and
+$T_v=i^{\sigma(v)}F_{a_1}\cdots F_{a_m}$. Then $T_v^2=I$ and
+$T_vT_w=(-1)^{\beta(v,w)}T_wT_v$.
+\end{lemma}
+
+\begin{proof}
+Moving each factor of the second copy of $F_{a_1}\cdots F_{a_m}$ to its twin
+gives $(F_{a_1}\cdots F_{a_m})^2=(-1)^{\sigma(v)}I$, so $T_v^2=I$.
+Exchanging $T_v$ and $T_w$ moves every factor of one past every factor of the
+other, producing the sign $(-1)^{\sum_{a\in v,b\in w}\varepsilon_{ab}}$.
+\end{proof}
+
+\begin{lemma}[flips]\label{p-lem:flips}
+Let $d\ge1$ and let $X_1,\dots,X_m,Z_1,\dots,Z_m$ be involutions on
+$\mathbb{C}^d$ with $X_iX_j=X_jX_i$ and $Z_jX_i=(-1)^{\delta_{ij}}X_iZ_j$ for
+all $i,j$. Then $d\ge 2^m$.
+\end{lemma}
+
+\begin{proof}
+Commuting involutions are simultaneously diagonalisable with eigenvalues
+$\pm1$, so $\mathbb{C}^d=\bigoplus_{\theta\in\{\pm1\}^m}W_\theta$ with
+$W_\theta$ the joint eigenspaces of the $X_i$. The invertible map $Z_j$ maps
+$W_\theta$ onto $W_{\theta'}$, where $\theta'$ is $\theta$ with the $j$-th
+entry negated. Some $W_\theta$ is nonzero and these flips act transitively on
+$\{\pm1\}^m$, so all $2^m$ spaces are nonzero.
+\end{proof}
+
+\begin{corollary}\label{p-cor:symplectic}
+In the situation of Lemma~\ref{p-lem:words}, if there are
+$x_1,\dots,x_m,z_1,\dots,z_m\in\mathbb{F}_2^n$ with $\beta(x_i,x_j)=0$ and
+$\beta(x_i,z_j)=\delta_{ij}$, then $d\ge 2^m$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{p-lem:flips} to $X_i=T_{x_i}$, $Z_i=T_{z_i}$.
+\end{proof}
+
+\begin{lemma}[different copies commute]\label{p-lem:cross}
+In every operator solution of $S_k$ and for all $i\neq j$, every variable of
+copy $i$ commutes with every variable of copy $j$.
+\end{lemma}
+
+\begin{proof}
+Write $A^{(i)}_x$ for the operator of $(i,x)$. For a fixed matrix $Y$ let
+$C_Y=\{x\in L: A^{(i)}_xY=YA^{(i)}_x\}$. If two labels of a seed row
+$(x,y,z)$ lie in $C_Y$, so does the third, since each of
+$A^{(i)}_x,A^{(i)}_y,A^{(i)}_z$ is the product of the other two. Each equation
+(b) requires its six operators to commute pairwise, so $A^{(i)}_u$ and
+$A^{(j)}_{u'}$ commute for $u,u'\in U$. Taking $Y=A^{(j)}_{u'}$ with
+$u'\in U$, (F9) gives $C_Y=L$; then taking $Y=A^{(i)}_x$ for arbitrary $x$ and
+exchanging the roles of $i$ and $j$ gives commutation of all original
+variables. An auxiliary variable equals $\pm$ a product of two variables of
+its own copy (proof of Lemma~\ref{p-lem:square}), hence $\pm$ a product of
+original variables of that copy.
+\end{proof}
+
+\subsection{The upper bounds}\label{p-subsec:upper}
+
+Besides $\Sigma$ and $\alpha$, the data supply signs $s\colon L\to\mathbb{F}_2$
+and, for each axis $a$, a vector $n_a\in\mathbb{Z}^3$, a code
+$g_a\in\mathbb{F}_2^4\setminus\{0\}$ and a sign $t_a\in\mathbb{F}_2$:
+
+\begin{center}\small
+\begin{tabular}{rrrr|rrrr|rrrr}
+$a$&$n_a$&$g_a$&$t_a$&$a$&$n_a$&$g_a$&$t_a$&$a$&$n_a$&$g_a$&$t_a$\\\hline
+1&$(0,0,1)$&1&0&10&$(1,-1,1)$&9&0&19&$(1,1,2)$&1&0\\
+2&$(0,1,-1)$&2&0&11&$(1,-1,2)$&14&1&20&$(1,2,-1)$&8&0\\
+3&$(0,1,0)$&6&0&12&$(1,0,-1)$&3&0&21&$(1,2,1)$&10&0\\
+4&$(0,1,1)$&5&0&13&$(1,0,0)$&7&0&22&$(2,-1,-1)$&11&1\\
+5&$(1,-2,-1)$&6&0&14&$(1,0,1)$&5&0&23&$(2,-1,1)$&6&0\\
+6&$(1,-2,1)$&10&0&15&$(1,1,-2)$&11&0&24&$(2,1,-1)$&12&1\\
+7&$(1,-1,-2)$&10&0&16&$(1,1,-1)$&3&1&25&$(2,1,1)$&15&1\\
+8&$(1,-1,-1)$&13&0&17&$(1,1,0)$&3&1&&&&\\
+9&$(1,-1,0)$&2&0&18&$(1,1,1)$&9&1&&&&
+\end{tabular}
+\end{center}
+(codes $g_a$ written as integers $\sum_i g_{a,i}2^i$). For $x\in L$ with
+$a=\alpha(x)$ define Hermitian involutions
+{\small
+\begin{align*}
+\Phi(x)&=(-1)^{s(x)}\,P_5(Tx)\otimes\nu(x)\in M_{64}(\mathbb{C}),&
+\nu(x)&=\begin{cases}I_2,&a=0,\\
+|n_a|^{-1}(n_{a,1}X+n_{a,2}Y+n_{a,3}Z),&a\neq0,\end{cases}\\
+\Psi(x)&=(-1)^{s(x)+t_a}\,P_5(Tx)\otimes P_2(g_a)\in M_{128}(\mathbb{C}),&
+&\text{with }g_0=0,\ t_0=0.
+\end{align*}
+}
+
+\begin{lemma}[witness facts]\label{p-lem:witness}
+(a) For every $(x,y,z)\in\Sigma$: $\Phi(x)\Phi(y)=\Phi(y)\Phi(x)=\Phi(z)$ and
+$\Psi(x)\Psi(y)=\Psi(y)\Psi(x)=\Psi(z)$.
+(b) For all $i,j$:
+$\Phi(s_i)\Phi(s_j)=(-1)^{J_{ij}}\Phi(s_j)\Phi(s_i)$, and likewise for $\Psi$.
+(c) For each $(a,b,c,d)\in\mathcal Q$, under $\Phi$ and under $\Psi$ the
+pairs $(a,b),(c,d),(a,c),(b,d)$ commute and $(a,d),(c,b)$ anticommute.
+\end{lemma}
+
+The commutation statements follow from (F1), (F2) and the table: the
+$P_5$-factors of two labels commute exactly when $\kappa=0$; on a mixed row
+the second factors of $x,y$ coincide; on a frame row the $P_5$-factors
+anticommute and so do the second factors, the vectors $n_a$ of a frame being
+pairwise orthogonal and the codes $g_a$ pairwise $\omega$-nonorthogonal; in
+(b) and (c) at least one label of each pair is plain except for the pair
+$(362,134)$, which lies in a frame row. The product statements in (a) say that
+the signs $s,t$ absorb the phases $\pm1,\pm i$ arising from multiplying Pauli
+words and, on frame rows, from $\nu(x)\nu(y)=\pm i\,\nu(z)$ (for mutually
+orthogonal $n_a,n_b,n_c$ the sign is that of $\det(n_a,n_b,n_c)$); they are
+checked row by row, exactly over $\mathbb{Z}[i]$ once the factors $|n_a|$ are
+cleared.
+
+\begin{proposition}\label{p-prop:upper}
+$S_k$ has an operator solution of dimension $64^k$ and a Pauli solution of
+dimension $128^k$.
+\end{proposition}
+
+\begin{proof}
+On $(\mathbb{C}^{64})^{\otimes k}$ let the original variable $(i,x)$ act by
+$\Phi_i(x)$, which is $\Phi(x)$ in the $i$-th tensor factor and the identity elsewhere. Put
+$p_{ad}=\Phi_i(a)\Phi_i(d)$ for $(a,d)\in\mathcal P$ (a Hermitian involution by
+Lemma~\ref{p-lem:witness}(b)), and define the square variables by the converse
+part of Lemma~\ref{p-lem:square}, applicable by Lemma~\ref{p-lem:witness}(c);
+all inside copy $i$. Equations (i) hold by Lemma~\ref{p-lem:witness}(a), (ii) by
+construction, (iii) by Lemma~\ref{p-lem:square}. Operators of different copies
+act on different tensor factors and commute, and in (b) the product of the
+three operators of $r$ (resp.\ $s$) is $I$ by (i); so (b) holds. The same
+construction with $\Psi$ on $(\mathbb{C}^{128})^{\otimes k}$ gives a solution
+in which every original variable is $\pm$ a tensor product of Paulis on $7k$
+qubits. Every auxiliary variable is a product of commuting variables of this
+kind; a product of signed Pauli tensors is $i^r$ times a Pauli tensor, and a
+Hermitian one has $r$ even. So this is a Pauli solution.
+\end{proof}
+
+The operators $\Phi$ are not central: for $x\in L_1$, $y\in L_2$ the vectors
+$n_1=(0,0,1)$, $n_2=(0,1,-1)$ are neither parallel nor orthogonal, so
+$\nu(x)\nu(y)\nu(x)\nu(y)\neq\pm I$ and $\Phi(x)$ does not commute with
+$\Phi(x)\Phi(y)\Phi(x)\Phi(y)$. This also follows from Theorem~\ref{p-thm:gap}.
+
+\subsection{Lower bound for all operator solutions}
+
+\begin{proposition}\label{p-prop:unitary}
+Every operator solution of $S_k$ has dimension at least $64^k$.
+\end{proposition}
+
+\begin{proof}
+Let $(A_v)$ be a solution on $\mathbb{C}^d$, and let
+$F^{(i)}_j=A_{(i,s_j)}$. If $(s_j,s_l)\in\mathcal P$ (in either order), the
+equation (ii) forces $F^{(i)}_j,F^{(i)}_l$ to commute. If $(s_j,s_l)$ is the
+pair (first, fourth) of a square, Lemma~\ref{p-lem:square} forces them to
+anticommute. Hence $F^{(i)}_jF^{(i)}_l=(-1)^{J_{jl}}F^{(i)}_lF^{(i)}_j$, and by
+Lemma~\ref{p-lem:cross} operators of different copies commute. Thus the $12k$
+involutions $F^{(i)}_j$ satisfy the hypothesis of Lemma~\ref{p-lem:words} with
+$\varepsilon=J\oplus\cdots\oplus J$. The $6k$ pairs of indicator vectors of
+$\ell_t$ and $r_t$ in copy $i$ satisfy the hypothesis of
+Corollary~\ref{p-cor:symplectic} by Lemma~\ref{p-lem:spine}. Hence $d\ge2^{6k}$.
+\end{proof}
+
+The proof uses only the equations (ii), (iii), the seed rows (through
+Lemma~\ref{p-lem:cross}) and the joint equations (b); no commutation outside the
+equations is assumed, and Hermiticity is not used.
+
+\subsection{Lower bound for central solutions}
+
+\begin{proposition}\label{p-prop:central}
+Every central operator solution of $S_k$ has dimension at least $128^k$.
+\end{proposition}
+
+The proof occupies the rest of this subsection. Let $(A_v)$ be a central
+solution on $\mathbb{C}^d$, $d\ge1$, and let $O=\{1,\dots,k\}\times L$ be the
+set of original variables.
+
+\emph{Step 1: an irreducible block.} Choose a nonzero subspace
+$W\subseteq\mathbb{C}^d$ invariant under all $A_v$, $v\in O$, of least
+dimension, and let $F_v=A_v|_W$. Then the $F_v$ are involutions; every seed
+row $(x,y,z)$ of every copy gives $F_{(i,x)}F_{(i,y)}=F_{(i,y)}F_{(i,x)}=
+F_{(i,z)}$; operators of different copies commute (Lemma~\ref{p-lem:cross}); and
+$F_{(i,16)}$ anticommutes with $F_{(i,4)}$ (Lemma~\ref{p-lem:square} applied to
+$(1,4,16,2)\in\mathcal Q$). Moreover, for $u,v\in O$ the operator
+$C=A_uA_vA_uA_v$ commutes with every $A_w$, $w\in O$, so $C|_W$ commutes with
+every $F_w$. As $W$ has no nonzero proper subspace invariant under all $F_w$,
+every eigenspace of $C|_W$ is all of $W$ (Schur's lemma), so $C|_W=cI$. Since
+$C^{-1}=A_vA_uA_vA_u=A_uCA_u=C$, we get $c=\pm1$. Hence
+\[
+F_uF_v=(-1)^{\varepsilon(u,v)}F_vF_u\qquad(u,v\in O)
+\]
+for a symmetric $\varepsilon$ with zero diagonal. Let $\beta$ be the
+alternating form on $\mathcal V=\mathbb{F}_2^O$ with
+$\beta(e_u,e_v)=\varepsilon(u,v)$. By Corollary~\ref{p-cor:symplectic} it
+suffices to find $7k$ pairs $x_t,z_t\in\mathcal V$ with $\beta(x_t,x_{t'})=0$
+and $\beta(x_t,z_{t'})=\delta_{tt'}$; then $d\ge\dim W\ge 2^{7k}$.
+
+Since $\beta(e_u,e_v)=0$ for $u,v$ in different copies, it suffices to find
+seven such pairs inside $\mathcal V_i=\mathbb{F}_2^{\{i\}\times L}$ for each
+copy $i$. Fix $i$ and drop it from the notation.
+
+\emph{Step 2: relations.} For a seed row $(x,y,z)$ we have $\varepsilon(x,y)=0$
+and, since $F_z=F_xF_y$, $\varepsilon(z,w)=\varepsilon(x,w)+\varepsilon(y,w)$
+for all $w$. So every $e_x+e_y+e_z$ lies in the radical $\operatorname{rad}\beta$;
+we write $\equiv$ for congruence modulo $\operatorname{rad}\beta$.
+
+\emph{Step 3: the plain part.} Let $\Lambda\colon\mathbb{F}_2^R\to
+\mathbb{F}_2^{12}$ be the linear map $e_x\mapsto\lambda(x)$. By (F3) it kills
+the vectors of scalar rows, and by (F4) it is onto with kernel of dimension
+$698-12=686$; hence its kernel is exactly the span of the scalar-row vectors,
+which lies in $\operatorname{rad}\beta$. Fix a linear
+$H\colon\mathbb{F}_2^{12}\to\mathbb{F}_2^R$ with $\Lambda H=\mathrm{id}$. Then
+\begin{equation}\label{p-eq:plain}
+e_x\equiv H\lambda(x)\qquad(x\in R).
+\end{equation}
+Put $\bar\beta(u,v)=\beta(Hu,Hv)$, an alternating form on $\mathbb{F}_2^{12}$.
+By \eqref{p-eq:plain}, $\varepsilon(x,y)=\bar\beta(\lambda(x),\lambda(y))$ for
+$x,y\in R$.
+
+\emph{Step 4: $\bar\beta\in\{0,K\}$.} For a scalar row $(x,y,z)$,
+$\bar\beta(\lambda(x),\lambda(y))=\varepsilon(x,y)=0$. For the word of (F5),
+$F_{w_1}\cdots F_{w_{90}}=I$, being a product of $30$ factors
+$F_xF_yF_z=I$. Sort the word into weakly increasing order by adjacent
+transpositions; each inversion $p<q$, $w_p>w_q$ is exchanged exactly once, at
+the cost of a sign $(-1)^{\varepsilon(w_p,w_q)}$, and the sorted word is a
+product of squares $F_x^2=I$, because every letter occurs an even number of
+times. Therefore $I=(-1)^{\bar\beta(c)}I$, and as $W\neq0$,
+$\bar\beta(c)=0$. So $\bar\beta$, as a linear form on
+$\bigwedge^2\mathbb{F}_2^{12}$, vanishes on the $65$-dimensional space $\Omega$
+of (F6). Its annihilator is one-dimensional and contains $K\neq0$, so
+$\bar\beta\in\{0,K\}$. In either case
+$\bar\beta(\lambda(x),\lambda(y))=0$ whenever $\kappa(x,y)=0$.
+
+\emph{Step 5: axis residues.} For $x\in L$ put $\rho(x)=e_x+H\lambda(x)$; by
+\eqref{p-eq:plain}, $\rho(x)\equiv0$ for $x\in R$. For a mixed row $(x,y,z)$,
+(F3) gives $\rho(x)+\rho(y)=(e_x+e_y+e_z)+(e_z+H\lambda(z))\equiv0$. By the
+connectivity in (F7), $\rho(x)\equiv\rho(y)$ whenever $\alpha(x)=\alpha(y)\neq0$;
+write $\rho_a$ for this common class on $L_a$. For the same mixed row,
+\[
+\beta(\rho(x),H\lambda(z))=\beta(e_x,H\lambda(z))+\bar\beta(\lambda(x),
+\lambda(z))=\varepsilon(x,z)+\bar\beta(\lambda(x),\lambda(z))=0,
+\]
+using \eqref{p-eq:plain} for $z$, the commutation of $F_x,F_z$, (F2) and Step 4.
+Since the $\lambda(z)$ of the mixed rows on $L_a$ span $\mathbb{F}_2^{12}$
+(F7),
+\begin{equation}\label{p-eq:perp}
+\beta(\rho_a,Hu)=0\qquad(1\le a\le25,\ u\in\mathbb{F}_2^{12}).
+\end{equation}
+
+\emph{Step 6: $\bar\beta\neq0$.} Suppose $\bar\beta=0$. Let $x\in R$ and
+$y\in L$. If $y\in R$ then $\varepsilon(x,y)=\bar\beta(\lambda(x),\lambda(y))
+=0$. If $y\in L_a$ then $e_y=\rho(y)+H\lambda(y)$, and by \eqref{p-eq:plain},
+\eqref{p-eq:perp},
+$\varepsilon(x,y)=\beta(H\lambda(x),\rho_a)+\bar\beta(\lambda(x),\lambda(y))
+=0$. So $F_x$ commutes with every $F_y$ of the copy. This contradicts
+$16\in R$ and the anticommutation of $F_{16}$ and $F_4$ (Step 1). Hence
+$\bar\beta=K$.
+
+\emph{Step 7: seven pairs.} (1) On $\mathbb{F}_2^{10}\oplus0\subset
+\mathbb{F}_2^{12}$ the form $K$ is $\kappa$, which is nondegenerate; choose a
+symplectic basis $u_1,\dots,u_5,u'_1,\dots,u'_5$ and put $x_t=Hu_t$,
+$z_t=Hu'_t$ ($t\le5$). Then $\beta(x_t,x_{t'})=0$,
+$\beta(x_t,z_{t'})=\delta_{tt'}$, and by \eqref{p-eq:perp} every $\rho_a$ is
+$\beta$-orthogonal to all of them.
+(2) Let $(x,y,z)$ be a frame row with $\alpha(x)=a$, $\alpha(y)=b$. Writing
+$e_x=\rho(x)+H\lambda(x)$, $e_y=\rho(y)+H\lambda(y)$ and using
+\eqref{p-eq:perp}, $\bar\beta=K$ and (F2),
+\[
+0=\varepsilon(x,y)=\beta(\rho_a,\rho_b)+K(\lambda(x),\lambda(y))
+=\beta(\rho_a,\rho_b)+1 .
+\]
+Thus $\beta(\rho_a,\rho_b)=1$ for every edge $\{a,b\}$ of $\mathcal G$.
+(3) Fix an edge $\{p,q\}$ of $\mathcal G$ and let
+$\mathrm{pr}(v)=v+\beta(v,\rho_q)\rho_p+\beta(v,\rho_p)\rho_q$, so that $\mathrm{pr}(v)$ is
+$\beta$-orthogonal to $\rho_p,\rho_q$ and $v-\mathrm{pr}(v)\in
+P=\langle\rho_p,\rho_q\rangle$. Suppose $\beta(\mathrm{pr}(\rho_a),\mathrm{pr}(\rho_b))=0$ for
+all $a,b$. Then for every edge $\{a,b\}$,
+$1=\beta(\rho_a,\rho_b)=\beta(\rho_a-\mathrm{pr}(\rho_a),\rho_b-\mathrm{pr}(\rho_b))$. On the
+hyperbolic plane $P$ two vectors pair to $1$ exactly when they are nonzero and
+distinct; so $a\mapsto\rho_a-\mathrm{pr}(\rho_a)$ would be a proper colouring of
+$\mathcal G$ by the three nonzero vectors of $P$, contradicting (F8). Hence there
+are $a,b$ with $\beta(\mathrm{pr}(\rho_a),\mathrm{pr}(\rho_b))=1$. Put $x_6=\rho_p$,
+$z_6=\rho_q$, $x_7=\mathrm{pr}(\rho_a)$, $z_7=\mathrm{pr}(\rho_b)$.
+(4) The vectors $x_6,z_6,x_7,z_7$ lie in the span of the $\rho$'s, hence are
+orthogonal to $x_t,z_t$ for $t\le5$; $x_7,z_7$ are orthogonal to $x_6,z_6$;
+and $\beta(x_6,z_6)=\beta(x_7,z_7)=1$. So
+$\beta(x_t,x_{t'})=0$ and $\beta(x_t,z_{t'})=\delta_{tt'}$ for
+$t,t'\le7$.
+
+Representatives of these classes in $\mathcal V_i$ for each copy $i$ give the
+required $7k$ pairs, which proves Proposition~\ref{p-prop:central}. \qed
+
+\subsection{Proof of Theorem~\ref{p-thm:gap}}
+The counts were established in Subsection~\ref{p-subsec:systems}. By
+Propositions~\ref{p-prop:unitary} and~\ref{p-prop:upper},
+$d_{\mathrm{unit}}(S_k)=64^k$. Every Pauli solution is central, so
+Propositions~\ref{p-prop:central} and~\ref{p-prop:upper} give
+$128^k\le d_{\mathrm{cent}}(S_k)\le d_{\mathrm{Pauli}}(S_k)\le128^k$. For $k\ge1$ a
+central solution has dimension at least $128^k>64^k$, so no solution of
+dimension $64^k$ is central. \qed
+
+\begin{remark}
+(1) The central lower bound uses centrality only for commutators of original
+variables, and only through Step~1; the signs $\varepsilon$ may differ between
+different invariant blocks. (2) On one copy the $128$-dimensional solution
+realises the exchange form of Step~1 on the $1023$ original variables with
+rank exactly $14$, and the $64$-dimensional solution realises $J$ of rank $12$
+on the spine; so the counts of hyperbolic pairs in
+Propositions~\ref{p-prop:unitary} and~\ref{p-prop:central} cannot be improved for
+these systems. (3) The system has no classical solution: the six equations of
+any square contain each of their variables twice and have right-hand sides
+summing to $1$. (4) Theorem~\ref{p-thm:gap} and the results it rests on have
+been formalised and checked in the Lean~4 proof assistant, the finite facts
+by kernel evaluation. The formal system quantifies the auxiliary variables
+existentially within their gadgets, which is equivalent to the presentation
+above because each auxiliary variable occurs in one gadget only; the variable
+and equation counts are proved for the corresponding index sets separately,
+and the identification with the explicit numbering of
+Subsection~\ref{p-subsec:systems} is an external comparison. The formal proof
+of Proposition~\ref{p-prop:central} uses the same data by a slightly different
+route: induction on the dimension instead of a minimal invariant subspace,
+$64$ selected scalar rows instead of all of them in (F6), and the $30$ rows of
+(F5) without their uniqueness.
+\end{remark}

@@ -1,0 +1,2321 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "standalone_totals": {
+    "modules": 6,
+    "lines": 13255,
+    "print_axioms_checks": 105,
+    "sorry_count": 0
+  },
+  "obelisk_probe_totals": {
+    "modules": 6,
+    "lines": 2233,
+    "print_axioms_checks": 70,
+    "guarded_canon_modules": 10
+  },
+  "sealed_core_declarations_count": 186,
+  "sealed_core_print_axioms": [
+    {
+      "line": 5382,
+      "target": "QuantumResolvabilityVsCapacity.traceDist_cptp_le",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5383,
+      "target": "QuantumResolvabilityVsCapacity.traceDist_maximallyMixed_ge",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5384,
+      "target": "QuantumResolvabilityVsCapacity.code_bound_of_isometric_sector",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5385,
+      "target": "QuantumResolvabilityVsCapacity.capacities_eq_logb_of_retract_and_sector",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5386,
+      "target": "QuantumResolvabilityVsCapacity.rank_partialTraceMat_le",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5387,
+      "target": "QuantumResolvabilityVsCapacity.exists_low_rank_preimage_partialTrace",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5388,
+      "target": "QuantumResolvabilityVsCapacity.resolvabilityRate_partialTraceChannel",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5389,
+      "target": "QuantumResolvabilityVsCapacity.refutation_conjecture33_partialTrace",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5390,
+      "target": "QuantumResolvabilityVsCapacity.refutation_equality_bistochasticDepol",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5391,
+      "target": "QuantumResolvabilityVsCapacity.strict_positive_gap_bistochasticDepol",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5392,
+      "target": "QuantumResolvabilityVsCapacity.equality_bistochasticDeph",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5393,
+      "target": "QuantumResolvabilityVsCapacity.equality_completeDephasing",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5394,
+      "target": "QuantumResolvabilityVsCapacity.equality_isometricChannel",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5395,
+      "target": "QuantumResolvabilityVsCapacity.injective_preimage_unique",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5396,
+      "target": "QuantumResolvabilityVsCapacity.degradable_coherentInfo_constant_on_fibres",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5397,
+      "target": "QuantumResolvabilityVsCapacity.m32_single_copy_pure_preimage",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5398,
+      "target": "QuantumResolvabilityVsCapacity.m32_two_copy_even_parity_unique",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5399,
+      "target": "QuantumResolvabilityVsCapacity.traceDist_comm",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5400,
+      "target": "QuantumResolvabilityVsCapacity.traceDist_triangle",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5401,
+      "target": "QuantumResolvabilityVsCapacity.card_low_rank_separated_le",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5402,
+      "target": "QuantumResolvabilityVsCapacity.idCode_card_le_of_worstCaseR0_lt",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5403,
+      "target": "QuantumResolvabilityVsCapacity.idCode_strongConverse_limsup_le",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5404,
+      "target": "QuantumResolvabilityVsCapacity.classicalIDCapacity_le_logb_card_add_resolvabilityRate",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5405,
+      "target": "QuantumResolvabilityVsCapacity.classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    },
+    {
+      "line": 5406,
+      "target": "QuantumResolvabilityVsCapacity.strict_sharpening_over_theorem40",
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "custom_or_sorry": false
+    }
+  ],
+  "sealed_core_declarations": [
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L93",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 93,
+      "kind": "lemma",
+      "name": "finset_sq_sum_le_card_mul_sum_sq",
+      "qualified_name": "QuantumResolvabilityVsCapacity.finset_sq_sum_le_card_mul_sum_sq",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma finset_sq_sum_le_card_mul_sum_sq {ι : Type} (s : Finset ι) (f : ι → ℝ) : (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, f i ^ 2 := by have h0 : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, (f i - f j) ^ 2 := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_no"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L119",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 119,
+      "kind": "lemma",
+      "name": "finset_cauchy_schwarz",
+      "qualified_name": "QuantumResolvabilityVsCapacity.finset_cauchy_schwarz",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma finset_cauchy_schwarz {ι : Type} (s : Finset ι) (f g : ι → ℝ) : (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * (∑ i ∈ s, g i ^ 2) := by have h0 : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, (f i * g j - f j * g i) ^ 2 := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L150",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 150,
+      "kind": "lemma",
+      "name": "complex_normSq_sum_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.complex_normSq_sum_le",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma complex_normSq_sum_le {ι : Type} (s : Finset ι) (z : ι → ℂ) : Complex.normSq (∑ i ∈ s, z i) ≤ (s.card : ℝ) * ∑ i ∈ s, Complex.normSq (z i) := by have h1 : Complex.normSq (∑ i ∈ s, z i) ≤ (∑ i ∈ s, ‖z i‖) ^ 2 := by rw [Complex.normSq_eq_norm_sq] h"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L163",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 163,
+      "kind": "lemma",
+      "name": "complex_normSq_sum_mul_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.complex_normSq_sum_mul_le",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma complex_normSq_sum_mul_le {ι : Type} (s : Finset ι) (z w : ι → ℂ) : Complex.normSq (∑ i ∈ s, z i * w i) ≤ (∑ i ∈ s, Complex.normSq (z i)) * (∑ i ∈ s, Complex.normSq (w i)) := by have h1 : Complex.normSq (∑ i ∈ s, z i * w i) ≤ (∑ i ∈ s, ‖z i‖ * ‖w"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L180",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 180,
+      "kind": "lemma",
+      "name": "tendsto_const_div_nat_zero",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tendsto_const_div_nat_zero",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma tendsto_const_div_nat_zero (c : ℝ) : Tendsto (fun n : ℕ => c / (n : ℝ)) atTop (𝓝 0) := by have hinv : Tendsto (fun n : ℕ => (n : ℝ)⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop simpa only [mul_zero, div_eq_mul_inv] us"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L186",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 186,
+      "kind": "lemma",
+      "name": "tendsto_of_one_over_n_sandwich",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tendsto_of_one_over_n_sandwich",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma tendsto_of_one_over_n_sandwich {u : ℕ → ℝ} {L c₁ c₂ : ℝ} (h : ∀ n : ℕ, 1 ≤ n → L - c₁ / (n : ℝ) ≤ u n ∧ u n ≤ L + c₂ / (n : ℝ)) : Tendsto u atTop (𝓝 L) := by have hlow : Tendsto (fun n : ℕ => L - c₁ / (n : ℝ)) atTop (𝓝 L) := by simpa using tendst"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L197",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 197,
+      "kind": "lemma",
+      "name": "rank_add_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_add_le",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "lemma rank_add_le {α β : Type} [Fintype β] (A B : Matrix α β ℂ) : (A + B).rank ≤ A.rank + B.rank := by unfold Matrix.rank have hsub : LinearMap.range (A + B).mulVecLin ≤ LinearMap.range A.mulVecLin ⊔ LinearMap.range B.mulVecLin := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L210",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 210,
+      "kind": "lemma",
+      "name": "rank_finset_sum_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_finset_sum_le",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "lemma rank_finset_sum_le {ι α β : Type} [Fintype β] (s : Finset ι) (M : ι → Matrix α β ℂ) : (∑ i ∈ s, M i).rank ≤ ∑ i ∈ s, (M i).rank := by classical induction s using Finset.induction_on with"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L220",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 220,
+      "kind": "lemma",
+      "name": "matrix_basis_decomp",
+      "qualified_name": "QuantumResolvabilityVsCapacity.matrix_basis_decomp",
+      "section": "Section 1: Elementary Real & Matrix Helpers",
+      "signature_preview": "private lemma matrix_basis_decomp {γ : Type} [Fintype γ] [DecidableEq γ] (X : Matrix γ γ ℂ) : X = ∑ u : γ, ∑ v : γ, X u v • Matrix.single u v (1 : ℂ) := by ext a b simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul,"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L239",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 239,
+      "kind": "structure",
+      "name": "DensityState",
+      "qualified_name": "QuantumResolvabilityVsCapacity.DensityState",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "structure DensityState (α : Type) [Fintype α] [DecidableEq α] where mat : Matrix α α ℂ posSemidef : mat.PosSemidef trace_eq_one : mat.trace = 1"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L249",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 249,
+      "kind": "lemma",
+      "name": "ext",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ext",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma ext {ρ σ : DensityState α} (h : ρ.mat = σ.mat) : ρ = σ := by cases ρ; cases σ; simp_all"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L252",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 252,
+      "kind": "lemma",
+      "name": "isHermitian",
+      "qualified_name": "QuantumResolvabilityVsCapacity.isHermitian",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma isHermitian (ρ : DensityState α) : ρ.mat.IsHermitian := ρ.posSemidef.isHermitian"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L255",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 255,
+      "kind": "lemma",
+      "name": "nonempty_of_state",
+      "qualified_name": "QuantumResolvabilityVsCapacity.nonempty_of_state",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma nonempty_of_state (ρ : DensityState α) : Nonempty α := by by_contra h rw [not_nonempty_iff] at h have htr : ρ.mat.trace = 0 := by simp [Matrix.trace] exact one_ne_zero (ρ.trace_eq_one.symm.trans htr)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L261",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 261,
+      "kind": "lemma",
+      "name": "mat_ne_zero",
+      "qualified_name": "QuantumResolvabilityVsCapacity.mat_ne_zero",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma mat_ne_zero (ρ : DensityState α) : ρ.mat ≠ 0 := by intro h have htr := ρ.trace_eq_one rw [h, Matrix.trace_zero] at htr exact zero_ne_one htr"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L268",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 268,
+      "kind": "def",
+      "name": "rank",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def rank (ρ : DensityState α) : ℕ := ρ.mat.rank"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L271",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 271,
+      "kind": "lemma",
+      "name": "rank_pos",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_pos",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma rank_pos (ρ : DensityState α) : 0 < ρ.rank := by unfold rank rw [ρ.isHermitian.rank_eq_card_non_zero_eigs] by_contra h have h0 : Fintype.card {i : α // ρ.isHermitian.eigenvalues i ≠ 0} = 0 := by omega"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L284",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 284,
+      "kind": "lemma",
+      "name": "rank_le_card",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_le_card",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma rank_le_card (ρ : DensityState α) : ρ.rank ≤ Fintype.card α := Matrix.rank_le_card_width ρ.mat"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L287",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 287,
+      "kind": "lemma",
+      "name": "diag_re_nonneg",
+      "qualified_name": "QuantumResolvabilityVsCapacity.diag_re_nonneg",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma diag_re_nonneg (ρ : DensityState α) (i : α) : 0 ≤ (ρ.mat i i).re := by have h := ρ.posSemidef.re_dotProduct_nonneg (Pi.single i 1) have hdot : star (Pi.single i (1 : ℂ)) ⬝ᵥ (ρ.mat *ᵥ Pi.single i 1) = ρ.mat i i := by rw [Matrix.mulVec_single_one] simp [do"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L294",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 294,
+      "kind": "lemma",
+      "name": "diag_im_eq_zero",
+      "qualified_name": "QuantumResolvabilityVsCapacity.diag_im_eq_zero",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma diag_im_eq_zero (ρ : DensityState α) (i : α) : (ρ.mat i i).im = 0 := by have h := congrFun (congrFun ρ.isHermitian.eq i) i simp only [Matrix.conjTranspose_apply, Complex.star_def] at h exact Complex.conj_eq_iff_im.mp h"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L299",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 299,
+      "kind": "lemma",
+      "name": "row_col_zero_of_diag_zero",
+      "qualified_name": "QuantumResolvabilityVsCapacity.row_col_zero_of_diag_zero",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma row_col_zero_of_diag_zero (ρ : DensityState α) (i : α) (hi : ρ.mat i i = 0) : ∀ j : α, ρ.mat j i = 0 ∧ ρ.mat i j = 0 := by have hdot : star (Pi.single i (1 : ℂ)) ⬝ᵥ (ρ.mat *ᵥ Pi.single i 1) = 0 := by rw [Matrix.mulVec_single_one] simpa [dotProduct, Pi.si"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L313",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 313,
+      "kind": "lemma",
+      "name": "sum_eigenvalues_eq_one",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sum_eigenvalues_eq_one",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma sum_eigenvalues_eq_one (ρ : DensityState α) : ∑ i : α, ρ.isHermitian.eigenvalues i = 1 := by have h := congrArg Complex.re (ρ.isHermitian.trace_eq_sum_eigenvalues.symm.trans ρ.trace_eq_one) simpa using h"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L319",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 319,
+      "kind": "def",
+      "name": "pure",
+      "qualified_name": "QuantumResolvabilityVsCapacity.pure",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def pure (ψ : α → ℂ) (hψ : ∑ i : α, Complex.normSq (ψ i) = 1) : DensityState α where mat := Matrix.vecMulVec ψ (star ψ) posSemidef := Matrix.posSemidef_vecMulVec_self_star ψ trace_eq_one := by simp only [Matrix.trace, Matrix.diag, Matrix.vecMulVec_apply, Pi.st"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L329",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 329,
+      "kind": "lemma",
+      "name": "rank_pure_eq_one",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_pure_eq_one",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma rank_pure_eq_one (ψ : α → ℂ) (hψ : ∑ i : α, Complex.normSq (ψ i) = 1) : (pure ψ hψ).rank = 1 := by apply le_antisymm · exact Matrix.rank_vecMulVec_le ψ (star ψ) · exact (pure ψ hψ).rank_pos"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L336",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 336,
+      "kind": "def",
+      "name": "basisState",
+      "qualified_name": "QuantumResolvabilityVsCapacity.basisState",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def basisState (i₀ : α) : DensityState α := pure (Pi.single i₀ 1) (by rw [Finset.sum_eq_single i₀] · simp · intro j _ hji; simp [Pi.single_eq_of_ne hji]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L344",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 344,
+      "kind": "def",
+      "name": "maximallyMixed",
+      "qualified_name": "QuantumResolvabilityVsCapacity.maximallyMixed",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def maximallyMixed (α : Type) [Fintype α] [DecidableEq α] [Nonempty α] : DensityState α where mat := ((Fintype.card α : ℂ)⁻¹) • (1 : Matrix α α ℂ) posSemidef := by have hinv : (0 : ℝ) ≤ ((Fintype.card α : ℝ)⁻¹) := by positivity have heq : ((Fintype.card α : ℂ)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L358",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 358,
+      "kind": "def",
+      "name": "prod",
+      "qualified_name": "QuantumResolvabilityVsCapacity.prod",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def prod {β : Type} [Fintype β] [DecidableEq β] (ρ : DensityState α) (σ : DensityState β) : DensityState (α × β) where mat := Matrix.of fun p q => ρ.mat p.1 q.1 * σ.mat p.2 q.2 posSemidef := by let U₁ : Matrix α α ℂ := (ρ.isHermitian.eigenvectorUnitary : Matri"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L422",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 422,
+      "kind": "def",
+      "name": "reindex",
+      "qualified_name": "QuantumResolvabilityVsCapacity.reindex",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def reindex {β : Type} [Fintype β] [DecidableEq β] (e : α ≃ β) (ρ : DensityState α) : DensityState β where mat := ρ.mat.submatrix e.symm e.symm posSemidef := ρ.posSemidef.submatrix e.symm trace_eq_one := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L431",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 431,
+      "kind": "lemma",
+      "name": "rank_reindex",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_reindex",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma rank_reindex {β : Type} [Fintype β] [DecidableEq β] (e : α ≃ β) (ρ : DensityState α) : (ρ.reindex e).rank = ρ.rank := Matrix.rank_submatrix ρ.mat e.symm e.symm"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L439",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 439,
+      "kind": "structure",
+      "name": "CPTPMap",
+      "qualified_name": "QuantumResolvabilityVsCapacity.CPTPMap",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "structure CPTPMap (A B : Type) [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] where ι : Type [fintype_ι : Fintype ι] [decEq_ι : DecidableEq ι] kraus : ι → Matrix B A ℂ"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L454",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 454,
+      "kind": "def",
+      "name": "apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def apply (N : CPTPMap A B) (X : Matrix A A ℂ) : Matrix B B ℂ := ∑ s : N.ι, N.kraus s * X * (N.kraus s)ᴴ"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L458",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 458,
+      "kind": "def",
+      "name": "dualApply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.dualApply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def dualApply (N : CPTPMap A B) (Y : Matrix B B ℂ) : Matrix A A ℂ := ∑ s : N.ι, (N.kraus s)ᴴ * Y * N.kraus s"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L462",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 462,
+      "kind": "lemma",
+      "name": "apply_zero",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_zero",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_zero (N : CPTPMap A B) : N.apply 0 = 0 := by simp [apply]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L465",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 465,
+      "kind": "lemma",
+      "name": "apply_add",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_add",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_add (N : CPTPMap A B) (X Y : Matrix A A ℂ) : N.apply (X + Y) = N.apply X + N.apply Y := by simp only [apply, Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L469",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 469,
+      "kind": "lemma",
+      "name": "apply_sub",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_sub",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_sub (N : CPTPMap A B) (X Y : Matrix A A ℂ) : N.apply (X - Y) = N.apply X - N.apply Y := by simp only [apply, Matrix.mul_sub, Matrix.sub_mul, Finset.sum_sub_distrib]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L473",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 473,
+      "kind": "lemma",
+      "name": "apply_smul",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_smul",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_smul (N : CPTPMap A B) (c : ℂ) (X : Matrix A A ℂ) : N.apply (c • X) = c • N.apply X := by simp only [apply, Matrix.mul_smul, Matrix.smul_mul, ← Finset.smul_sum]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L477",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 477,
+      "kind": "lemma",
+      "name": "apply_sum",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_sum",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_sum {κ : Type} (N : CPTPMap A B) (s : Finset κ) (f : κ → Matrix A A ℂ) : N.apply (∑ k ∈ s, f k) = ∑ k ∈ s, N.apply (f k) := by classical induction s using Finset.induction_on with"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L485",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 485,
+      "kind": "def",
+      "name": "toLinearMap",
+      "qualified_name": "QuantumResolvabilityVsCapacity.toLinearMap",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def toLinearMap (N : CPTPMap A B) : Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ where toFun := N.apply map_add' := N.apply_add map_smul' := N.apply_smul"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L490",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 490,
+      "kind": "lemma",
+      "name": "apply_single_entry",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_single_entry",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_single_entry (N : CPTPMap A B) (a₁ a₂ : A) (b₁ b₂ : B) : (N.apply (Matrix.single a₁ a₂ 1)) b₁ b₂ = ∑ s : N.ι, N.kraus s b₁ a₁ * star (N.kraus s b₂ a₂) := by simp only [apply, Matrix.sum_apply] refine Finset.sum_congr rfl fun s _ => ?_"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L509",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 509,
+      "kind": "lemma",
+      "name": "dualApply_one",
+      "qualified_name": "QuantumResolvabilityVsCapacity.dualApply_one",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma dualApply_one (N : CPTPMap A B) : N.dualApply 1 = 1 := by simp [dualApply, N.trace_preserving]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L512",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 512,
+      "kind": "lemma",
+      "name": "dualApply_sub",
+      "qualified_name": "QuantumResolvabilityVsCapacity.dualApply_sub",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma dualApply_sub (N : CPTPMap A B) (X Y : Matrix B B ℂ) : N.dualApply (X - Y) = N.dualApply X - N.dualApply Y := by simp only [dualApply, Matrix.mul_sub, Matrix.sub_mul, Finset.sum_sub_distrib]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L516",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 516,
+      "kind": "lemma",
+      "name": "trace_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.trace_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma trace_apply (N : CPTPMap A B) (X : Matrix A A ℂ) : (N.apply X).trace = X.trace := by simp only [apply, Matrix.trace_sum] calc ∑ s : N.ι, (N.kraus s * X * (N.kraus s)ᴴ).trace = ∑ s : N.ι, (((N.kraus s)ᴴ * N.kraus s) * X).trace := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L527",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 527,
+      "kind": "lemma",
+      "name": "trace_mul_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.trace_mul_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma trace_mul_apply (N : CPTPMap A B) (Y : Matrix B B ℂ) (X : Matrix A A ℂ) : (Y * N.apply X).trace = (N.dualApply Y * X).trace := by simp only [apply, dualApply, Finset.mul_sum, Finset.sum_mul, Matrix.trace_sum] refine Finset.sum_congr rfl fun s _ => ?_ cal"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L536",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 536,
+      "kind": "lemma",
+      "name": "apply_posSemidef",
+      "qualified_name": "QuantumResolvabilityVsCapacity.apply_posSemidef",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma apply_posSemidef (N : CPTPMap A B) {X : Matrix A A ℂ} (hX : X.PosSemidef) : (N.apply X).PosSemidef := posSemidef_sum Finset.univ fun s _ => hX.mul_mul_conjTranspose_same (N.kraus s)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L540",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 540,
+      "kind": "lemma",
+      "name": "dualApply_posSemidef",
+      "qualified_name": "QuantumResolvabilityVsCapacity.dualApply_posSemidef",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma dualApply_posSemidef (N : CPTPMap A B) {Y : Matrix B B ℂ} (hY : Y.PosSemidef) : (N.dualApply Y).PosSemidef := posSemidef_sum Finset.univ fun s _ => hY.conjTranspose_mul_mul_same (N.kraus s)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L545",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 545,
+      "kind": "def",
+      "name": "mapState",
+      "qualified_name": "QuantumResolvabilityVsCapacity.mapState",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def mapState (N : CPTPMap A B) (ρ : DensityState A) : DensityState B where mat := N.apply ρ.mat posSemidef := N.apply_posSemidef ρ.posSemidef trace_eq_one := (N.trace_apply ρ.mat).trans ρ.trace_eq_one"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L551",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 551,
+      "kind": "def",
+      "name": "id",
+      "qualified_name": "QuantumResolvabilityVsCapacity.id",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def id (A : Type) [Fintype A] [DecidableEq A] : CPTPMap A A where ι := Unit kraus := fun _ => 1 trace_preserving := by simp"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L557",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 557,
+      "kind": "lemma",
+      "name": "id_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.id_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma id_apply (X : Matrix A A ℂ) : (CPTPMap.id A).apply X = X := by unfold CPTPMap.id apply dsimp only rw [Finset.univ_unique (α := Unit), Finset.sum_singleton] simp"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L564",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 564,
+      "kind": "def",
+      "name": "ofEquiv",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ofEquiv",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def ofEquiv (e : A ≃ B) : CPTPMap A B where ι := Unit kraus := fun _ => Matrix.of fun b a => if e a = b then 1 else 0 trace_preserving := by simp only [Finset.univ_unique, Finset.sum_singleton]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L585",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 585,
+      "kind": "lemma",
+      "name": "ofEquiv_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ofEquiv_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma ofEquiv_apply (e : A ≃ B) (X : Matrix A A ℂ) : (ofEquiv e).apply X = X.submatrix e.symm e.symm := by ext b₁ b₂ unfold ofEquiv apply dsimp only"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L605",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 605,
+      "kind": "lemma",
+      "name": "ofEquiv_mapState",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ofEquiv_mapState",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma ofEquiv_mapState (e : A ≃ B) (ρ : DensityState A) : (ofEquiv e).mapState ρ = ρ.reindex e := by apply DensityState.ext; exact ofEquiv_apply e ρ.mat"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L610",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 610,
+      "kind": "def",
+      "name": "comp",
+      "qualified_name": "QuantumResolvabilityVsCapacity.comp",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def comp (M : CPTPMap B C) (N : CPTPMap A B) : CPTPMap A C where ι := M.ι × N.ι kraus := fun p => M.kraus p.1 * N.kraus p.2 trace_preserving := by rw [Fintype.sum_prod_type_right]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L631",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 631,
+      "kind": "lemma",
+      "name": "comp_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.comp_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma comp_apply (M : CPTPMap B C) (N : CPTPMap A B) (X : Matrix A A ℂ) : (M.comp N).apply X = M.apply (N.apply X) := by unfold comp apply dsimp only rw [Fintype.sum_prod_type]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L641",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 641,
+      "kind": "lemma",
+      "name": "comp_mapState",
+      "qualified_name": "QuantumResolvabilityVsCapacity.comp_mapState",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma comp_mapState (M : CPTPMap B C) (N : CPTPMap A B) (ρ : DensityState A) : (M.comp N).mapState ρ = M.mapState (N.mapState ρ) := by apply DensityState.ext; exact comp_apply M N ρ.mat"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L646",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 646,
+      "kind": "def",
+      "name": "tensor",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensor",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def tensor (N₁ : CPTPMap A B) (N₂ : CPTPMap C D) : CPTPMap (A × C) (B × D) where ι := N₁.ι × N₂.ι kraus := fun p => Matrix.of fun y x => N₁.kraus p.1 y.1 x.1 * N₂.kraus p.2 y.2 x.2 trace_preserving := by ext ⟨a₁, c₁⟩ ⟨a₂, c₂⟩"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L669",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 669,
+      "kind": "lemma",
+      "name": "tensor_apply_congr",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensor_apply_congr",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensor_apply_congr (N₁ N₁' : CPTPMap A B) (N₂ N₂' : CPTPMap C D) (h1 : ∀ X, N₁.apply X = N₁'.apply X) (h2 : ∀ Y, N₂.apply Y = N₂'.apply Y) (Z : Matrix (A × C) (A × C) ℂ) : (N₁.tensor N₂).apply Z = (N₁'.tensor N₂').apply Z := by have hsingle : ∀ p q : A ×"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L702",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 702,
+      "kind": "lemma",
+      "name": "tensor_id_id_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensor_id_id_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensor_id_id_apply (Z : Matrix (A × B) (A × B) ℂ) : ((CPTPMap.id A).tensor (CPTPMap.id B)).apply Z = Z := by have hk : ((CPTPMap.id A).tensor (CPTPMap.id B)).kraus ((), ()) = 1 := by ext ⟨a₁, b₁⟩ ⟨a₂, b₂⟩ simp only [tensor, CPTPMap.id, Matrix.of_apply, M"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L716",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 716,
+      "kind": "def",
+      "name": "tensorPow",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "def tensorPow (N : CPTPMap A B) (n : ℕ) : CPTPMap (Fin n → A) (Fin n → B) where ι := Fin n → N.ι kraus := fun s => Matrix.of fun y x => ∏ j : Fin n, N.kraus (s j) (y j) (x j) trace_preserving := by ext x₁ x₂"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L758",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 758,
+      "kind": "lemma",
+      "name": "tensorPow_apply_congr",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow_apply_congr",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensorPow_apply_congr (N₁ N₂ : CPTPMap A B) (h12 : ∀ X, N₁.apply X = N₂.apply X) (n : ℕ) (Z : Matrix (Fin n → A) (Fin n → A) ℂ) : (N₁.tensorPow n).apply Z = (N₂.tensorPow n).apply Z := by have hsingle : ∀ x₁ x₂ : Fin n → A,"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L788",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 788,
+      "kind": "lemma",
+      "name": "tensorPow_comp_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow_comp_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensorPow_comp_apply (M : CPTPMap B C) (N : CPTPMap A B) (n : ℕ) (X : Matrix (Fin n → A) (Fin n → A) ℂ) : ((M.comp N).tensorPow n).apply X = (M.tensorPow n).apply ((N.tensorPow n).apply X) := by let e : (Fin n → M.ι × N.ι) ≃ (Fin n → M.ι) × (Fin n → N.ι)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L823",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 823,
+      "kind": "lemma",
+      "name": "tensorPow_comp_mapState",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow_comp_mapState",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensorPow_comp_mapState (M : CPTPMap B C) (N : CPTPMap A B) (n : ℕ) (ρ : DensityState (Fin n → A)) : ((M.comp N).tensorPow n).mapState ρ = (M.tensorPow n).mapState ((N.tensorPow n).mapState ρ) := by apply DensityState.ext; exact tensorPow_comp_apply M N "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L830",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 830,
+      "kind": "lemma",
+      "name": "tensorPow_id_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow_id_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensorPow_id_apply (n : ℕ) (X : Matrix (Fin n → A) (Fin n → A) ℂ) : ((CPTPMap.id A).tensorPow n).apply X = X := by have h1 : ((CPTPMap.id A).tensorPow n).kraus (fun _ => ()) = 1 := by ext x y simp only [tensorPow, CPTPMap.id, Matrix.of_apply, Matrix.one_"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L849",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 849,
+      "kind": "lemma",
+      "name": "tensorPow_ofEquiv_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow_ofEquiv_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensorPow_ofEquiv_apply (e : A ≃ B) (n : ℕ) (X : Matrix (Fin n → A) (Fin n → A) ℂ) : ((ofEquiv e).tensorPow n).apply X = (ofEquiv (Equiv.piCongrRight fun _ : Fin n => e)).apply X := by rw [ofEquiv_apply] have hk : ((ofEquiv e).tensorPow n).kraus (fun _ ="
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L879",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 879,
+      "kind": "lemma",
+      "name": "tensorPow_two_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow_two_apply",
+      "section": "Section 2: Density States, CPTP Quantum Channels, and Tensor Powers",
+      "signature_preview": "lemma tensorPow_two_apply (N : CPTPMap A B) (heA : (Fin 2 → A) ≃ A × A) (heA0 : ∀ p : A × A, heA.symm p 0 = p.1) (heA1 : ∀ p : A × A, heA.symm p 1 = p.2) (X : Matrix (Fin 2 → A) (Fin 2 → A) ℂ) (y₁ y₂ : Fin 2 → B) :"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L977",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 977,
+      "kind": "def",
+      "name": "traceNormHerm",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceNormHerm",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "def traceNormHerm (H : Matrix α α ℂ) : ℝ := if hH : H.IsHermitian then ∑ i : α, |hH.eigenvalues i| else 0"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L981",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 981,
+      "kind": "def",
+      "name": "traceDist",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "def traceDist (ρ σ : Matrix α α ℂ) : ℝ := (1 / 2 : ℝ) * traceNormHerm (ρ - σ)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L984",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 984,
+      "kind": "lemma",
+      "name": "traceDist_nonneg",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_nonneg",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "lemma traceDist_nonneg (ρ σ : Matrix α α ℂ) : 0 ≤ traceDist ρ σ := by unfold traceDist traceNormHerm split_ifs with h · exact mul_nonneg (by norm_num) (Finset.sum_nonneg fun _ _ => abs_nonneg _) · norm_num"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L991",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 991,
+      "kind": "lemma",
+      "name": "traceDist_self",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_self",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "lemma traceDist_self (ρ : Matrix α α ℂ) : traceDist ρ ρ = 0 := by unfold traceDist traceNormHerm simp only [sub_self] split_ifs with h · have h0 : h.eigenvalues = 0 := h.eigenvalues_eq_zero_iff.mpr rfl"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1002",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1002,
+      "kind": "theorem",
+      "name": "re_trace_effect_mul_le_half_traceNormHerm",
+      "qualified_name": "QuantumResolvabilityVsCapacity.re_trace_effect_mul_le_half_traceNormHerm",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem re_trace_effect_mul_le_half_traceNormHerm {H P : Matrix α α ℂ} (hH : H.IsHermitian) (htr0 : H.trace = 0) (hP0 : P.PosSemidef) (hP1 : (1 - P).PosSemidef) : (P * H).trace.re ≤ (1 / 2 : ℝ) * traceNormHerm H := by unfold traceNormHerm"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1068",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1068,
+      "kind": "theorem",
+      "name": "exists_proj_attaining_half_traceNormHerm",
+      "qualified_name": "QuantumResolvabilityVsCapacity.exists_proj_attaining_half_traceNormHerm",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem exists_proj_attaining_half_traceNormHerm {H : Matrix α α ℂ} (hH : H.IsHermitian) (htr0 : H.trace = 0) : ∃ P : Matrix α α ℂ, P.PosSemidef ∧ (1 - P).PosSemidef ∧ (P * H).trace.re = (1 / 2 : ℝ) * traceNormHerm H := by unfold traceNormHerm"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1142",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1142,
+      "kind": "theorem",
+      "name": "traceDist_cptp_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_cptp_le",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem traceDist_cptp_le (N : CPTPMap α β) (ρ σ : DensityState α) : traceDist (N.mapState ρ).mat (N.mapState σ).mat ≤ traceDist ρ.mat σ.mat := by have hdiffB_herm : ((N.mapState ρ).mat - (N.mapState σ).mat).IsHermitian := (N.mapState ρ).isHermitian.sub (N.map"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1168",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1168,
+      "kind": "lemma",
+      "name": "traceDist_reindex",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_reindex",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "lemma traceDist_reindex (e : α ≃ β) (ρ σ : DensityState α) : traceDist (ρ.reindex e).mat (σ.reindex e).mat = traceDist ρ.mat σ.mat := by have h1 : ρ.reindex e = (CPTPMap.ofEquiv e).mapState ρ := (CPTPMap.ofEquiv_mapState e ρ).symm have h2 : σ.reindex e = (CPTP"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1186",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1186,
+      "kind": "theorem",
+      "name": "traceDist_maximallyMixed_ge",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_maximallyMixed_ge",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem traceDist_maximallyMixed_ge [Nonempty α] (τ : DensityState α) : 1 - (τ.rank : ℝ) / (Fintype.card α : ℝ) ≤ traceDist (DensityState.maximallyMixed α).mat τ.mat := by let hτ := τ.isHermitian let U : Matrix α α ℂ := (hτ.eigenvectorUnitary : Matrix α α ℂ)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1285",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1285,
+      "kind": "theorem",
+      "name": "exists_orthProj_attaining_half_traceNormHerm",
+      "qualified_name": "QuantumResolvabilityVsCapacity.exists_orthProj_attaining_half_traceNormHerm",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem exists_orthProj_attaining_half_traceNormHerm {H : Matrix α α ℂ} (hH : H.IsHermitian) (htr0 : H.trace = 0) : ∃ P : Matrix α α ℂ, P.PosSemidef ∧ (1 - P).PosSemidef ∧ Pᴴ = P ∧ P * P = P ∧ (P * H).trace.re = (1 / 2 : ℝ) * traceNormHerm H := by unfold trace"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1377",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1377,
+      "kind": "lemma",
+      "name": "traceDist_le_swap",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_le_swap",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "private lemma traceDist_le_swap (ρ σ : DensityState α) : traceDist ρ.mat σ.mat ≤ traceDist σ.mat ρ.mat := by have h1 : (ρ.mat - σ.mat).IsHermitian := ρ.isHermitian.sub σ.isHermitian have h1_tr : (ρ.mat - σ.mat).trace = 0 := by rw [Matrix.trace_sub, ρ.trace_eq_"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1396",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1396,
+      "kind": "theorem",
+      "name": "traceDist_comm",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_comm",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem traceDist_comm (ρ σ : DensityState α) : traceDist ρ.mat σ.mat = traceDist σ.mat ρ.mat := le_antisymm (traceDist_le_swap ρ σ) (traceDist_le_swap σ ρ)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1401",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1401,
+      "kind": "theorem",
+      "name": "traceDist_triangle",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_triangle",
+      "section": "Section 3: Trace Distance, Helstrom Variational Theorem, and CPTP Contractivity",
+      "signature_preview": "theorem traceDist_triangle (ρ ω σ : DensityState α) : traceDist ρ.mat σ.mat ≤ traceDist ρ.mat ω.mat + traceDist ω.mat σ.mat := by have h13 : (ρ.mat - σ.mat).IsHermitian := ρ.isHermitian.sub σ.isHermitian have h13_tr : (ρ.mat - σ.mat).trace = 0 := by rw [Matrix"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1435",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1435,
+      "kind": "def",
+      "name": "IsAchievableResolvabilityRate",
+      "qualified_name": "QuantumResolvabilityVsCapacity.IsAchievableResolvabilityRate",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def IsAchievableResolvabilityRate (N : CPTPMap A B) (n : ℕ) (ε : ℝ) (σ : DensityState (Fin n → A)) (R : ℝ) : Prop := ∃ σ_hat : DensityState (Fin n → A), (σ_hat.rank : ℝ) ≤ (2 : ℝ) ^ ((n : ℝ) * R) ∧ traceDist ((N.tensorPow n).mapState σ_hat).mat ((N.tensorPow n"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1442",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1442,
+      "kind": "def",
+      "name": "R0_eps",
+      "qualified_name": "QuantumResolvabilityVsCapacity.R0_eps",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def R0_eps (N : CPTPMap A B) (n : ℕ) (ε : ℝ) (σ : DensityState (Fin n → A)) : ℝ := sInf {R : ℝ | IsAchievableResolvabilityRate N n ε σ R}"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1446",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1446,
+      "kind": "def",
+      "name": "worstCaseR0",
+      "qualified_name": "QuantumResolvabilityVsCapacity.worstCaseR0",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def worstCaseR0 (N : CPTPMap A B) (n : ℕ) (ε : ℝ) : ℝ := sSup (Set.range (R0_eps N n ε))"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1451",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1451,
+      "kind": "def",
+      "name": "resolvabilityRate",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def resolvabilityRate (N : CPTPMap A B) : ℝ := sSup ((fun ε : ℝ => Filter.limsup (fun n : ℕ => worstCaseR0 N n ε) Filter.atTop) '' Set.Ioi 0)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1455",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1455,
+      "kind": "def",
+      "name": "pureFidelity",
+      "qualified_name": "QuantumResolvabilityVsCapacity.pureFidelity",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def pureFidelity {γ : Type} [Fintype γ] (Φ : γ → ℂ) (ω : Matrix γ γ ℂ) : ℝ := (star Φ ⬝ᵥ (ω *ᵥ Φ)).re"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1463",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1463,
+      "kind": "structure",
+      "name": "QuantumTransmissionCode",
+      "qualified_name": "QuantumResolvabilityVsCapacity.QuantumTransmissionCode",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "structure QuantumTransmissionCode (N : CPTPMap A B) (n Θ : ℕ) (ε : ℝ) where hΘ : 0 < Θ enc : CPTPMap (Fin Θ) (Fin n → A) dec : CPTPMap (Fin n → B) (Fin Θ) err_le : ∀ (Φ : Fin Θ × Fin Θ → ℂ) (hΦ : ∑ p : Fin Θ × Fin Θ, Complex.normSq (Φ p) = 1),"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1473",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1473,
+      "kind": "def",
+      "name": "maxCodeDim",
+      "qualified_name": "QuantumResolvabilityVsCapacity.maxCodeDim",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def maxCodeDim (N : CPTPMap A B) (n : ℕ) (ε : ℝ) : ℕ := sSup {Θ : ℕ | Nonempty (QuantumTransmissionCode N n Θ ε)}"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1478",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1478,
+      "kind": "def",
+      "name": "weakQuantumCapacity",
+      "qualified_name": "QuantumResolvabilityVsCapacity.weakQuantumCapacity",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def weakQuantumCapacity (N : CPTPMap A B) : ℝ := sInf ((fun ε : ℝ => Filter.liminf (fun n : ℕ => (1 / (n : ℝ)) * Real.logb 2 (maxCodeDim N n ε : ℝ)) Filter.atTop) '' Set.Ioo 0 1)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1485",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1485,
+      "kind": "def",
+      "name": "IsStrongConverseRate",
+      "qualified_name": "QuantumResolvabilityVsCapacity.IsStrongConverseRate",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def IsStrongConverseRate (N : CPTPMap A B) (R : ℝ) : Prop := 0 ≤ R ∧ ∀ (Θ : ℕ → ℕ) (ε : ℕ → ℝ), (∀ n, ε n ≤ 1) → (∀ n, Nonempty (QuantumTransmissionCode N (n + 1) (Θ n) (ε n))) →"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1495",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1495,
+      "kind": "def",
+      "name": "strongConverseQuantumCapacity",
+      "qualified_name": "QuantumResolvabilityVsCapacity.strongConverseQuantumCapacity",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def strongConverseQuantumCapacity (N : CPTPMap A B) : ℝ := sInf {R : ℝ | IsStrongConverseRate N R}"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1500",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1500,
+      "kind": "def",
+      "name": "Conjecture33HoldsFor",
+      "qualified_name": "QuantumResolvabilityVsCapacity.Conjecture33HoldsFor",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def Conjecture33HoldsFor (N : CPTPMap A B) : Prop := weakQuantumCapacity N ≤ resolvabilityRate N"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1504",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1504,
+      "kind": "def",
+      "name": "ResolvabilityEqualsCapacity",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ResolvabilityEqualsCapacity",
+      "section": "Section 4: Verbatim Section 5 Definitions (`arXiv:2306.12416v3`, Defs. 27–30)",
+      "signature_preview": "def ResolvabilityEqualsCapacity (N : CPTPMap A B) : Prop := resolvabilityRate N = weakQuantumCapacity N"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1509",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1509,
+      "kind": "lemma",
+      "name": "achievable_nonneg_of_pos",
+      "qualified_name": "QuantumResolvabilityVsCapacity.achievable_nonneg_of_pos",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma achievable_nonneg_of_pos (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} {σ : DensityState (Fin n → A)} {R : ℝ} (hR : IsAchievableResolvabilityRate N n ε σ R) : 0 ≤ R := by obtain ⟨σ_hat, hrank, _⟩ := hR have h1 : (1 : ℝ) ≤ (σ_hat.rank : ℝ) := by exact_mo"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1519",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1519,
+      "kind": "lemma",
+      "name": "achievable_card_logb",
+      "qualified_name": "QuantumResolvabilityVsCapacity.achievable_card_logb",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma achievable_card_logb (N : CPTPMap A B) (n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) (σ : DensityState (Fin n → A)) : IsAchievableResolvabilityRate N n ε σ (Real.logb 2 (Fintype.card A : ℝ)) := by have : Nonempty (Fin n → A) := σ.nonempty_of_state refine ⟨σ, ?_, ?_⟩"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1543",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1543,
+      "kind": "lemma",
+      "name": "bddBelow_achievable_of_pos",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bddBelow_achievable_of_pos",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma bddBelow_achievable_of_pos (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) (ε : ℝ) (σ : DensityState (Fin n → A)) : BddBelow {R : ℝ | IsAchievableResolvabilityRate N n ε σ R} := ⟨0, fun _ hR => achievable_nonneg_of_pos N hn hR⟩"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1548",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1548,
+      "kind": "lemma",
+      "name": "R0_eps_nonneg",
+      "qualified_name": "QuantumResolvabilityVsCapacity.R0_eps_nonneg",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma R0_eps_nonneg (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 ≤ ε) (σ : DensityState (Fin n → A)) : 0 ≤ R0_eps N n ε σ := le_csInf ⟨_, achievable_card_logb N n hε σ⟩ fun _ hR => achievable_nonneg_of_pos N hn hR"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1552",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1552,
+      "kind": "lemma",
+      "name": "R0_eps_le_of_achievable",
+      "qualified_name": "QuantumResolvabilityVsCapacity.R0_eps_le_of_achievable",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma R0_eps_le_of_achievable (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε R : ℝ} {σ : DensityState (Fin n → A)} (hR : IsAchievableResolvabilityRate N n ε σ R) : R0_eps N n ε σ ≤ R := csInf_le (bddBelow_achievable_of_pos N hn ε σ) hR"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1557",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1557,
+      "kind": "lemma",
+      "name": "R0_eps_le_card_logb",
+      "qualified_name": "QuantumResolvabilityVsCapacity.R0_eps_le_card_logb",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma R0_eps_le_card_logb (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 ≤ ε) (σ : DensityState (Fin n → A)) : R0_eps N n ε σ ≤ Real.logb 2 (Fintype.card A : ℝ) := R0_eps_le_of_achievable N hn (achievable_card_logb N n hε σ)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1562",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1562,
+      "kind": "lemma",
+      "name": "R0_eps_anti_eps",
+      "qualified_name": "QuantumResolvabilityVsCapacity.R0_eps_anti_eps",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma R0_eps_anti_eps (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε₁ ε₂ : ℝ} (h1 : 0 ≤ ε₁) (h12 : ε₁ ≤ ε₂) (σ : DensityState (Fin n → A)) : R0_eps N n ε₂ σ ≤ R0_eps N n ε₁ σ := by refine csInf_le_csInf (bddBelow_achievable_of_pos N hn ε₂ σ) ⟨_, achievable_card_log"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1570",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1570,
+      "kind": "lemma",
+      "name": "bddAbove_range_R0_eps",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bddAbove_range_R0_eps",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma bddAbove_range_R0_eps [Nonempty A] (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 ≤ ε) : BddAbove (Set.range (R0_eps N n ε)) := by refine ⟨Real.logb 2 (Fintype.card A : ℝ), ?_⟩ rintro _ ⟨σ, rfl⟩ exact R0_eps_le_card_logb N hn hε σ"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1576",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1576,
+      "kind": "lemma",
+      "name": "worstCaseR0_nonneg",
+      "qualified_name": "QuantumResolvabilityVsCapacity.worstCaseR0_nonneg",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma worstCaseR0_nonneg [Nonempty A] (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 ≤ ε) : 0 ≤ worstCaseR0 N n ε := by let σ₀ : DensityState (Fin n → A) := DensityState.maximallyMixed (Fin n → A) exact (R0_eps_nonneg N hn hε σ₀).trans (le_csSup (bddAb"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1581",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1581,
+      "kind": "lemma",
+      "name": "worstCaseR0_le_card_logb",
+      "qualified_name": "QuantumResolvabilityVsCapacity.worstCaseR0_le_card_logb",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma worstCaseR0_le_card_logb [Nonempty A] (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 ≤ ε) : worstCaseR0 N n ε ≤ Real.logb 2 (Fintype.card A : ℝ) := by let σ₀ : DensityState (Fin n → A) := DensityState.maximallyMixed (Fin n → A) refine csSup_le ⟨R"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1588",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1588,
+      "kind": "lemma",
+      "name": "worstCaseR0_anti_eps",
+      "qualified_name": "QuantumResolvabilityVsCapacity.worstCaseR0_anti_eps",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma worstCaseR0_anti_eps [Nonempty A] (N : CPTPMap A B) {n : ℕ} (hn : 1 ≤ n) {ε₁ ε₂ : ℝ} (h1 : 0 ≤ ε₁) (h12 : ε₁ ≤ ε₂) : worstCaseR0 N n ε₂ ≤ worstCaseR0 N n ε₁ := by let σ₀ : DensityState (Fin n → A) := DensityState.maximallyMixed (Fin n → A) refine csSup_l"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1597",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1597,
+      "kind": "lemma",
+      "name": "isBoundedUnder_worstCaseR0",
+      "qualified_name": "QuantumResolvabilityVsCapacity.isBoundedUnder_worstCaseR0",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma isBoundedUnder_worstCaseR0 [Nonempty A] (N : CPTPMap A B) {ε : ℝ} (hε : 0 ≤ ε) : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop (fun n : ℕ => worstCaseR0 N n ε) := by refine ⟨Real.logb 2 (Fintype.card A : ℝ), ?_⟩ rw [Filter.eventually_map] filter_upwards [ev"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1603",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1603,
+      "kind": "lemma",
+      "name": "isCoboundedUnder_worstCaseR0",
+      "qualified_name": "QuantumResolvabilityVsCapacity.isCoboundedUnder_worstCaseR0",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma isCoboundedUnder_worstCaseR0 [Nonempty A] (N : CPTPMap A B) {ε : ℝ} (hε : 0 ≤ ε) : Filter.IsCoboundedUnder (· ≤ ·) Filter.atTop (fun n : ℕ => worstCaseR0 N n ε) := by refine Filter.IsBoundedUnder.isCoboundedUnder_le ⟨0, ?_⟩ rw [Filter.eventually_map] fil"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1609",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1609,
+      "kind": "lemma",
+      "name": "limsup_worstCaseR0_anti_eps",
+      "qualified_name": "QuantumResolvabilityVsCapacity.limsup_worstCaseR0_anti_eps",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma limsup_worstCaseR0_anti_eps [Nonempty A] (N : CPTPMap A B) {ε₁ ε₂ : ℝ} (h1 : 0 ≤ ε₁) (h12 : ε₁ ≤ ε₂) : Filter.limsup (fun n : ℕ => worstCaseR0 N n ε₂) Filter.atTop ≤ Filter.limsup (fun n : ℕ => worstCaseR0 N n ε₁) Filter.atTop := by refine Filter.limsup_"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1619",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1619,
+      "kind": "lemma",
+      "name": "resolvabilityRate_eq_of_Ioo",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate_eq_of_Ioo",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "lemma resolvabilityRate_eq_of_Ioo [Nonempty A] (N : CPTPMap A B) (L : ℝ) (hL : ∀ ε ∈ Set.Ioo (0 : ℝ) 1, Filter.limsup (fun n : ℕ => worstCaseR0 N n ε) Filter.atTop = L) : resolvabilityRate N = L := by unfold resolvabilityRate"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1638",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1638,
+      "kind": "theorem",
+      "name": "resolvabilityRate_eq_of_mutual_postproc",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate_eq_of_mutual_postproc",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "theorem resolvabilityRate_eq_of_mutual_postproc {B₁ B₂ : Type} [Fintype B₁] [DecidableEq B₁] [Fintype B₂] [DecidableEq B₂] (N₁ : CPTPMap A B₁) (N₂ : CPTPMap A B₂) (Φ : CPTPMap B₁ B₂) (Ψ : CPTPMap B₂ B₁) (h12 : ∀ X, (Φ.comp N₁).apply X = N₂.apply X)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1676",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1676,
+      "kind": "theorem",
+      "name": "resolvabilityRate_conj_equiv",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate_conj_equiv",
+      "section": "Order, Nonnegativity, and Invariance Properties",
+      "signature_preview": "theorem resolvabilityRate_conj_equiv {A' B' : Type} [Fintype A'] [DecidableEq A'] [Fintype B'] [DecidableEq B'] (N : CPTPMap A B) (eA : A' ≃ A) (eB : B ≃ B') : resolvabilityRate ((CPTPMap.ofEquiv eB).comp (N.comp (CPTPMap.ofEquiv eA))) = resolvabilityRate N :="
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1742",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1742,
+      "kind": "structure",
+      "name": "IsometricSectorFactorization",
+      "qualified_name": "QuantumResolvabilityVsCapacity.IsometricSectorFactorization",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "structure IsometricSectorFactorization (N : CPTPMap A B) (M : Type) [Fintype M] [DecidableEq M] where pi : N.ι → Matrix M A ℂ iota : N.ι → Matrix B M ℂ kraus_eq : ∀ s : N.ι, N.kraus s = iota s * pi s"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1751",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1751,
+      "kind": "lemma",
+      "name": "sum_pi_conjTranspose_mul",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sum_pi_conjTranspose_mul",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "lemma sum_pi_conjTranspose_mul {M : Type} [Fintype M] [DecidableEq M] {N : CPTPMap A B} (F : IsometricSectorFactorization N M) : ∑ s : N.ι, (F.pi s)ᴴ * F.pi s = 1 := by calc ∑ s : N.ι, (F.pi s)ᴴ * F.pi s = ∑ s : N.ι, (F.pi s)ᴴ * ((F.iota s)ᴴ * F.iota s) * F.pi"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1765",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1765,
+      "kind": "def",
+      "name": "tensorPow",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tensorPow",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "def tensorPow {M : Type} [Fintype M] [DecidableEq M] {N : CPTPMap A B} (F : IsometricSectorFactorization N M) (n : ℕ) : IsometricSectorFactorization (N.tensorPow n) (Fin n → M) where pi := fun s => Matrix.of fun u x => ∏ j : Fin n, F.pi (s j) (u j) (x j) iota "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1800",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1800,
+      "kind": "def",
+      "name": "maxEntVec",
+      "qualified_name": "QuantumResolvabilityVsCapacity.maxEntVec",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "def maxEntVec (Θ : ℕ) : Fin Θ × Fin Θ → ℂ := fun p => if p.1 = p.2 then ((1 : ℂ) / (Real.sqrt (Θ : ℝ) : ℂ)) else 0"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1803",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1803,
+      "kind": "lemma",
+      "name": "maxEntVec_normSq",
+      "qualified_name": "QuantumResolvabilityVsCapacity.maxEntVec_normSq",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "lemma maxEntVec_normSq (Θ : ℕ) (hΘ : 0 < Θ) : ∑ p : Fin Θ × Fin Θ, Complex.normSq (maxEntVec Θ p) = 1 := by have hΘ_pos : (0 : ℝ) < (Θ : ℝ) := Nat.cast_pos.mpr hΘ have hsq : Real.sqrt (Θ : ℝ) * Real.sqrt (Θ : ℝ) = (Θ : ℝ) := Real.mul_self_sqrt hΘ_pos.le"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1819",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1819,
+      "kind": "lemma",
+      "name": "pureFidelity_maxEnt_eq",
+      "qualified_name": "QuantumResolvabilityVsCapacity.pureFidelity_maxEnt_eq",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "private lemma pureFidelity_maxEnt_eq {Θ : ℕ} (hΘ : 0 < Θ) (Ψ : CPTPMap (Fin Θ) (Fin Θ)) : pureFidelity (maxEntVec Θ) (((CPTPMap.id (Fin Θ)).tensor Ψ).mapState (DensityState.pure (maxEntVec Θ) (maxEntVec_normSq Θ hΘ))).mat ="
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L1921",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 1921,
+      "kind": "theorem",
+      "name": "code_bound_of_isometric_sector",
+      "qualified_name": "QuantumResolvabilityVsCapacity.code_bound_of_isometric_sector",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "theorem code_bound_of_isometric_sector {M : Type} [Fintype M] [DecidableEq M] {N : CPTPMap A B} (F : IsometricSectorFactorization N M) {n Θ : ℕ} {ε : ℝ} (code : QuantumTransmissionCode N n Θ ε) : 0 ≤ ε ∧ 1 - ε ^ 2 ≤ ((Fintype.card M : ℝ) ^ n) / (Θ : ℝ) := by h"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2064",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2064,
+      "kind": "theorem",
+      "name": "exists_code_of_retract",
+      "qualified_name": "QuantumResolvabilityVsCapacity.exists_code_of_retract",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "theorem exists_code_of_retract {M : Type} [Fintype M] [DecidableEq M] [Nonempty M] (N : CPTPMap A B) (E₁ : CPTPMap M A) (D₁ : CPTPMap B M) (hret : ∀ X, (D₁.comp (N.comp E₁)).apply X = X) (n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) : Nonempty (QuantumTransmissionCode N n (Fin"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2117",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2117,
+      "kind": "theorem",
+      "name": "capacities_eq_logb_of_retract_and_sector",
+      "qualified_name": "QuantumResolvabilityVsCapacity.capacities_eq_logb_of_retract_and_sector",
+      "section": "Section 5: Unified Isometric-Sector Strong Converse & Quantum Capacity Evaluation",
+      "signature_preview": "theorem capacities_eq_logb_of_retract_and_sector {M : Type} [Fintype M] [DecidableEq M] [Nonempty M] (N : CPTPMap A B) (E₁ : CPTPMap M A) (D₁ : CPTPMap B M) (hret : ∀ X, (D₁.comp (N.comp E₁)).apply X = X) (F : IsometricSectorFactorization N M) :"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2301",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2301,
+      "kind": "def",
+      "name": "partialTraceMat",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTraceMat",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "def partialTraceMat (X : Matrix (B × E) (B × E) ℂ) : Matrix B B ℂ := Matrix.of fun b₁ b₂ => ∑ e : E, X (b₁, e) (b₂, e)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2305",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2305,
+      "kind": "def",
+      "name": "sliceProj",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sliceProj",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "def sliceProj (e : E) : Matrix B (B × E) ℂ := Matrix.of fun b p => if p = (b, e) then 1 else 0"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2308",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2308,
+      "kind": "lemma",
+      "name": "sliceProj_mul_conjTranspose",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sliceProj_mul_conjTranspose",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "lemma sliceProj_mul_conjTranspose (e : E) : sliceProj (B := B) e * (sliceProj (B := B) e)ᴴ = 1 := by ext b₁ b₂ rw [Matrix.mul_apply] simp only [sliceProj, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.one_apply]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2322",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2322,
+      "kind": "def",
+      "name": "partialTraceChannel",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTraceChannel",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "def partialTraceChannel (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] : CPTPMap (B × E) B where ι := E kraus := sliceProj trace_preserving := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2348",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2348,
+      "kind": "lemma",
+      "name": "partialTraceChannel_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTraceChannel_apply",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "lemma partialTraceChannel_apply (X : Matrix (B × E) (B × E) ℂ) : (partialTraceChannel B E).apply X = partialTraceMat X := by ext b₁ b₂ simp only [partialTraceChannel, CPTPMap.apply, Matrix.sum_apply, partialTraceMat, Matrix.of_apply] refine Finset.sum_congr rf"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2363",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2363,
+      "kind": "theorem",
+      "name": "rank_partialTraceMat_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.rank_partialTraceMat_le",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "theorem rank_partialTraceMat_le (X : Matrix (B × E) (B × E) ℂ) : (partialTraceMat X).rank ≤ Fintype.card E * X.rank := by rw [← partialTraceChannel_apply] unfold CPTPMap.apply partialTraceChannel dsimp only"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2380",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2380,
+      "kind": "theorem",
+      "name": "exists_low_rank_preimage_partialTrace",
+      "qualified_name": "QuantumResolvabilityVsCapacity.exists_low_rank_preimage_partialTrace",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "theorem exists_low_rank_preimage_partialTrace [Nonempty B] [Nonempty E] (ρ : DensityState B) : ∃ σ_hat : DensityState (B × E), (partialTraceChannel B E).mapState σ_hat = ρ ∧ σ_hat.rank ≤ (Fintype.card B + Fintype.card E - 1) / Fintype.card E := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2488",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2488,
+      "kind": "def",
+      "name": "ancillaEmbed",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ancillaEmbed",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "def ancillaEmbed (B : Type) [Fintype B] [DecidableEq B] {E : Type} [Fintype E] [DecidableEq E] (e₀ : E) : CPTPMap B (B × E) where ι := Unit kraus := fun _ => (sliceProj e₀)ᴴ trace_preserving := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2495",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2495,
+      "kind": "lemma",
+      "name": "partialTrace_comp_ancillaEmbed",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTrace_comp_ancillaEmbed",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "lemma partialTrace_comp_ancillaEmbed (e₀ : E) (X : Matrix B B ℂ) : ((partialTraceChannel B E).comp (ancillaEmbed B e₀)).apply X = X := by rw [CPTPMap.comp_apply, partialTraceChannel_apply] ext b₁ b₂ unfold partialTraceMat ancillaEmbed CPTPMap.apply"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2523",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2523,
+      "kind": "def",
+      "name": "partialTraceSector",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTraceSector",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "def partialTraceSector (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] : IsometricSectorFactorization (partialTraceChannel B E) B where pi := sliceProj iota := fun _ => 1 kraus_eq := fun _ => (Matrix.one_mul _).symm"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2532",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2532,
+      "kind": "theorem",
+      "name": "capacities_partialTraceChannel",
+      "qualified_name": "QuantumResolvabilityVsCapacity.capacities_partialTraceChannel",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "theorem capacities_partialTraceChannel [Nonempty B] [Nonempty E] : weakQuantumCapacity (partialTraceChannel B E) = Real.logb 2 (Fintype.card B : ℝ) ∧ strongConverseQuantumCapacity (partialTraceChannel B E) = Real.logb 2 (Fintype.card B : ℝ) := by let e₀ : E :="
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2543",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2543,
+      "kind": "def",
+      "name": "prodPiEquiv",
+      "qualified_name": "QuantumResolvabilityVsCapacity.prodPiEquiv",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "def prodPiEquiv (B E : Type) (n : ℕ) : (Fin n → B × E) ≃ (Fin n → B) × (Fin n → E) where toFun := fun f => (fun j => (f j).1, fun j => (f j).2) invFun := fun p j => (p.1 j, p.2 j) left_inv := fun _ => rfl"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2550",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2550,
+      "kind": "lemma",
+      "name": "partialTraceChannel_tensorPow_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTraceChannel_tensorPow_apply",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "lemma partialTraceChannel_tensorPow_apply (n : ℕ) (X : Matrix (Fin n → B × E) (Fin n → B × E) ℂ) : ((partialTraceChannel B E).tensorPow n).apply X = partialTraceMat (X.submatrix (prodPiEquiv B E n).symm (prodPiEquiv B E n).symm) := by ext y₁ y₂"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2586",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2586,
+      "kind": "theorem",
+      "name": "resolvabilityRate_partialTraceChannel",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate_partialTraceChannel",
+      "section": "Section 6: Partial-Trace & Bistochastic Depolarizing Channels (Refutation of Conjecture 33)",
+      "signature_preview": "theorem resolvabilityRate_partialTraceChannel [Nonempty B] [Nonempty E] : resolvabilityRate (partialTraceChannel B E) = max (Real.logb 2 (Fintype.card B : ℝ) - Real.logb 2 (Fintype.card E : ℝ)) 0 := by let d : ℕ := Fintype.card B let k : ℕ := Fintype.card E"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2806",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2806,
+      "kind": "def",
+      "name": "prepMaximallyMixed",
+      "qualified_name": "QuantumResolvabilityVsCapacity.prepMaximallyMixed",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "def prepMaximallyMixed (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] [Nonempty E] : CPTPMap B (B × E) where ι := E kraus := fun e => ((1 : ℂ) / (Real.sqrt (Fintype.card E : ℝ) : ℂ)) • (sliceProj e)ᴴ trace_preserving := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2832",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2832,
+      "kind": "lemma",
+      "name": "partialTrace_comp_prepMaximallyMixed",
+      "qualified_name": "QuantumResolvabilityVsCapacity.partialTrace_comp_prepMaximallyMixed",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "lemma partialTrace_comp_prepMaximallyMixed [Nonempty E] (X : Matrix B B ℂ) : ((partialTraceChannel B E).comp (prepMaximallyMixed B E)).apply X = X := by have hE_pos : (0 : ℝ) < (Fintype.card E : ℝ) := Nat.cast_pos.mpr Fintype.card_pos have hsq : Real.sqrt (Fin"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2879",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2879,
+      "kind": "def",
+      "name": "bistochasticDepol",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDepol",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "def bistochasticDepol (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] [Nonempty E] : CPTPMap (B × E) (B × E) := (prepMaximallyMixed B E).comp (partialTraceChannel B E)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2884",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2884,
+      "kind": "theorem",
+      "name": "bistochasticDepol_unital",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDepol_unital",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "theorem bistochasticDepol_unital [Nonempty E] : (bistochasticDepol B E).apply 1 = 1 := by have hE_pos : (0 : ℝ) < (Fintype.card E : ℝ) := Nat.cast_pos.mpr Fintype.card_pos have hsq : Real.sqrt (Fintype.card E : ℝ) * Real.sqrt (Fintype.card E : ℝ) = (Fintype.ca"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2916",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2916,
+      "kind": "def",
+      "name": "bistochasticDepolSector",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDepolSector",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "def bistochasticDepolSector (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] [Nonempty E] : IsometricSectorFactorization (bistochasticDepol B E) B where pi := fun p => let e₂ : E := p.2; ((1 : ℂ) / (Real.sqrt (Fintype.card E : ℝ) : ℂ)) • sl"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2937",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2937,
+      "kind": "theorem",
+      "name": "resolvabilityRate_and_capacities_bistochasticDepol",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate_and_capacities_bistochasticDepol",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "theorem resolvabilityRate_and_capacities_bistochasticDepol [Nonempty B] [Nonempty E] : resolvabilityRate (bistochasticDepol B E) = max (Real.logb 2 (Fintype.card B : ℝ) - Real.logb 2 (Fintype.card E : ℝ)) 0 ∧ weakQuantumCapacity (bistochasticDepol B E) = Real."
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L2970",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 2970,
+      "kind": "theorem",
+      "name": "refutation_conjecture33_partialTrace",
+      "qualified_name": "QuantumResolvabilityVsCapacity.refutation_conjecture33_partialTrace",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "theorem refutation_conjecture33_partialTrace (d k : ℕ) (hd : 2 ≤ d) (hdk : d ≤ k) : have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩ have : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩ resolvabilityRate (partialTraceChannel (Fin d) (Fin k)) = 0 ∧ weakQuantumCapacity (partial"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3000",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3000,
+      "kind": "theorem",
+      "name": "refutation_equality_bistochasticDepol",
+      "qualified_name": "QuantumResolvabilityVsCapacity.refutation_equality_bistochasticDepol",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "theorem refutation_equality_bistochasticDepol (d k : ℕ) (hd : 2 ≤ d) (hdk : d ≤ k) : have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩ have : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩ (bistochasticDepol (Fin d) (Fin k)).apply 1 = 1 ∧ resolvabilityRate (bistochasticDepol (F"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3027",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3027,
+      "kind": "theorem",
+      "name": "strict_positive_gap_bistochasticDepol",
+      "qualified_name": "QuantumResolvabilityVsCapacity.strict_positive_gap_bistochasticDepol",
+      "section": "Equal-Dimension Bistochastic Depolarizing Product Channel `U_{depol, B, E}`",
+      "signature_preview": "theorem strict_positive_gap_bistochasticDepol (d k : ℕ) (hk : 2 ≤ k) (hkd : k < d) : have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩ have : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩ 0 < resolvabilityRate (bistochasticDepol (Fin d) (Fin k)) ∧ resolvabilityRate (bistochast"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3057",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3057,
+      "kind": "def",
+      "name": "bistochasticDeph",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDeph",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def bistochasticDeph (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] : CPTPMap (B × E) (B × E) where ι := E kraus := fun e => (sliceProj e)ᴴ * sliceProj e trace_preserving := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3075",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3075,
+      "kind": "theorem",
+      "name": "bistochasticDeph_unital",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDeph_unital",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "theorem bistochasticDeph_unital : (bistochasticDeph B E).apply 1 = 1 := by unfold bistochasticDeph CPTPMap.apply dsimp only simp_rw [Matrix.mul_one] have hidem : ∀ e : E,"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3092",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3092,
+      "kind": "lemma",
+      "name": "bistochasticDeph_apply_entry",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDeph_apply_entry",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "lemma bistochasticDeph_apply_entry (X : Matrix (B × E) (B × E) ℂ) (p q : B × E) : (bistochasticDeph B E).apply X p q = if p.2 = q.2 then X p q else 0 := by have hproj : ∀ e : E, ((sliceProj (B := B) e)ᴴ * sliceProj (B := B) e) = Matrix.diagonal fun r : B × E ="
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3138",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3138,
+      "kind": "lemma",
+      "name": "bistochasticDeph_tensorPow_apply",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDeph_tensorPow_apply",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "lemma bistochasticDeph_tensorPow_apply (n : ℕ) (X : Matrix (Fin n → B × E) (Fin n → B × E) ℂ) (x y : Fin n → B × E) : ((bistochasticDeph B E).tensorPow n).apply X x y = if (fun j => (x j).2) = (fun j => (y j).2) then X x y else 0 := by have hkraus : ∀ e : Fin "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3235",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3235,
+      "kind": "theorem",
+      "name": "exists_rank_card_preimage_bistochasticDeph",
+      "qualified_name": "QuantumResolvabilityVsCapacity.exists_rank_card_preimage_bistochasticDeph",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "theorem exists_rank_card_preimage_bistochasticDeph (σ : DensityState (B × E)) : ∃ σ_hat : DensityState (B × E), (bistochasticDeph B E).mapState σ_hat = (bistochasticDeph B E).mapState σ ∧ σ_hat.rank ≤ Fintype.card B := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3298",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3298,
+      "kind": "def",
+      "name": "sectorPinchReset",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sectorPinchReset",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def sectorPinchReset {B E : Type} [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] (b₀ : B) (e₀ : E) : CPTPMap (B × E) B where ι := Option {p : B × E // p.2 ≠ e₀} kraus := fun idx => match idx with"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3349",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3349,
+      "kind": "lemma",
+      "name": "sectorPinchReset_rank_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sectorPinchReset_rank_le",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "lemma sectorPinchReset_rank_le (b₀ : B) (e₀ : E) (ω : DensityState (B × E)) : ((sectorPinchReset b₀ e₀).mapState ω).rank ≤ ω.rank + 1 := by unfold DensityState.rank CPTPMap.mapState sectorPinchReset CPTPMap.apply dsimp only rw [Fintype.sum_option]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3391",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3391,
+      "kind": "lemma",
+      "name": "sectorPinchReset_on_ancilla",
+      "qualified_name": "QuantumResolvabilityVsCapacity.sectorPinchReset_on_ancilla",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "lemma sectorPinchReset_on_ancilla (b₀ : B) (e₀ : E) (ρ : DensityState B) : (sectorPinchReset b₀ e₀).mapState (ρ.prod (DensityState.basisState e₀)) = ρ := by ext b₁ b₂ change (sectorPinchReset b₀ e₀).apply (ρ.prod (DensityState.basisState e₀)).mat b₁ b₂ = ρ.mat"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3432",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3432,
+      "kind": "def",
+      "name": "bistochasticDephSector",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bistochasticDephSector",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def bistochasticDephSector (B E : Type) [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] : IsometricSectorFactorization (bistochasticDeph B E) B where pi := sliceProj (B := B) iota := fun e => (sliceProj (B := B) e)ᴴ kraus_eq := fun _ => rfl"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3444",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3444,
+      "kind": "theorem",
+      "name": "equality_bistochasticDeph",
+      "qualified_name": "QuantumResolvabilityVsCapacity.equality_bistochasticDeph",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "theorem equality_bistochasticDeph [Nonempty B] [Nonempty E] : resolvabilityRate (bistochasticDeph B E) = Real.logb 2 (Fintype.card B : ℝ) ∧ weakQuantumCapacity (bistochasticDeph B E) = Real.logb 2 (Fintype.card B : ℝ) ∧ strongConverseQuantumCapacity (bistochas"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3755",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3755,
+      "kind": "def",
+      "name": "unitProdEquiv",
+      "qualified_name": "QuantumResolvabilityVsCapacity.unitProdEquiv",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def unitProdEquiv (E : Type) : Unit × E ≃ E where toFun := fun p => p.2 invFun := fun e => ((), e) left_inv := fun ⟨(), _⟩ => rfl right_inv := fun _ => rfl"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3762",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3762,
+      "kind": "def",
+      "name": "prodUnitEquiv",
+      "qualified_name": "QuantumResolvabilityVsCapacity.prodUnitEquiv",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def prodUnitEquiv (A : Type) : A × Unit ≃ A where toFun := fun p => p.1 invFun := fun a => (a, ()) left_inv := fun ⟨_, ()⟩ => rfl right_inv := fun _ => rfl"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3769",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3769,
+      "kind": "def",
+      "name": "completeDephasing",
+      "qualified_name": "QuantumResolvabilityVsCapacity.completeDephasing",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def completeDephasing (E : Type) [Fintype E] [DecidableEq E] : CPTPMap E E := (CPTPMap.ofEquiv (unitProdEquiv E)).comp ((bistochasticDeph Unit E).comp (CPTPMap.ofEquiv (unitProdEquiv E).symm))"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3773",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3773,
+      "kind": "lemma",
+      "name": "completeDephasing_apply_entry",
+      "qualified_name": "QuantumResolvabilityVsCapacity.completeDephasing_apply_entry",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "lemma completeDephasing_apply_entry (X : Matrix E E ℂ) (e₁ e₂ : E) : (completeDephasing E).apply X e₁ e₂ = if e₁ = e₂ then X e₁ e₂ else 0 := by unfold completeDephasing simp only [CPTPMap.comp_apply, CPTPMap.ofEquiv_apply, Matrix.submatrix_apply] rw [bistochas"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3781",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3781,
+      "kind": "def",
+      "name": "completeDephasingSector",
+      "qualified_name": "QuantumResolvabilityVsCapacity.completeDephasingSector",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def completeDephasingSector (E : Type) [Fintype E] [DecidableEq E] : IsometricSectorFactorization (completeDephasing E) Unit where pi := fun p => let e₀ : E := p.2.1; Matrix.of fun _ e => if e = e₀ then (1 : ℂ) else 0 iota := fun p => let e₀ : E := p.2.1; Matr"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3817",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3817,
+      "kind": "theorem",
+      "name": "equality_completeDephasing",
+      "qualified_name": "QuantumResolvabilityVsCapacity.equality_completeDephasing",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "theorem equality_completeDephasing [Nonempty E] : resolvabilityRate (completeDephasing E) = 0 ∧ weakQuantumCapacity (completeDephasing E) = 0 ∧ strongConverseQuantumCapacity (completeDephasing E) = 0 ∧ ResolvabilityEqualsCapacity (completeDephasing E) := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3862",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3862,
+      "kind": "def",
+      "name": "isometricChannel",
+      "qualified_name": "QuantumResolvabilityVsCapacity.isometricChannel",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def isometricChannel {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] (V : Matrix B A ℂ) (hV : Vᴴ * V = 1) : CPTPMap A B where ι := Unit kraus := fun _ => V trace_preserving := by simp [Finset.univ_unique, hV]"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3869",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3869,
+      "kind": "def",
+      "name": "isometricLeftInverse",
+      "qualified_name": "QuantumResolvabilityVsCapacity.isometricLeftInverse",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "def isometricLeftInverse {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] (V : Matrix B A ℂ) (hV : Vᴴ * V = 1) (a₀ : A) : CPTPMap B A where ι := Option B kraus := fun idx => match idx with"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3905",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3905,
+      "kind": "lemma",
+      "name": "isometricLeftInverse_comp",
+      "qualified_name": "QuantumResolvabilityVsCapacity.isometricLeftInverse_comp",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "lemma isometricLeftInverse_comp {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] (V : Matrix B A ℂ) (hV : Vᴴ * V = 1) (a₀ : A) (X : Matrix A A ℂ) : ((isometricLeftInverse V hV a₀).comp (isometricChannel V hV)).apply X = X := by rw [CPTPMap."
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3947",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3947,
+      "kind": "theorem",
+      "name": "equality_isometricChannel",
+      "qualified_name": "QuantumResolvabilityVsCapacity.equality_isometricChannel",
+      "section": "Section 7: Positive Structural Equality Classes (`R(N) = Q(N) = Q̂(N)`)",
+      "signature_preview": "theorem equality_isometricChannel {A B : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype B] [DecidableEq B] (V : Matrix B A ℂ) (hV : Vᴴ * V = 1) : resolvabilityRate (isometricChannel V hV) = Real.logb 2 (Fintype.card A : ℝ) ∧ weakQuantumCapacity (isome"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L3996",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 3996,
+      "kind": "theorem",
+      "name": "injective_preimage_unique",
+      "qualified_name": "QuantumResolvabilityVsCapacity.injective_preimage_unique",
+      "section": "Section 8: Structural Fiber Mechanisms & Single-Channel Multi-Letter Superadditivity",
+      "signature_preview": "theorem injective_preimage_unique {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] (N : CPTPMap A B) (hinj : LinearMap.ker N.toLinearMap = ⊥) (ω σ : DensityState A) (hfib : N.mapState ω = N.mapState σ) : ω = σ := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4010",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4010,
+      "kind": "theorem",
+      "name": "degradable_coherentInfo_constant_on_fibres",
+      "qualified_name": "QuantumResolvabilityVsCapacity.degradable_coherentInfo_constant_on_fibres",
+      "section": "Section 8: Structural Fiber Mechanisms & Single-Channel Multi-Letter Superadditivity",
+      "signature_preview": "theorem degradable_coherentInfo_constant_on_fibres {A B E : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E] (N : CPTPMap A B) (Nc : CPTPMap A E) (T : CPTPMap B E) (hdeg : ∀ ω : DensityState A, Nc.mapState ω = T.mapStat"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4024",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4024,
+      "kind": "def",
+      "name": "m32Channel",
+      "qualified_name": "QuantumResolvabilityVsCapacity.m32Channel",
+      "section": "Qutrit-to-Qubit Channel `M_{3→2}`: 1-Copy Pure Preimages vs. 2-Copy Even-Parity Rigidity",
+      "signature_preview": "def m32Channel : CPTPMap (Fin 3) (Fin 2) where ι := Fin 3 kraus := fun s => match s with"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4048",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4048,
+      "kind": "lemma",
+      "name": "m32Channel_apply_entry",
+      "qualified_name": "QuantumResolvabilityVsCapacity.m32Channel_apply_entry",
+      "section": "Qutrit-to-Qubit Channel `M_{3→2}`: 1-Copy Pure Preimages vs. 2-Copy Even-Parity Rigidity",
+      "signature_preview": "lemma m32Channel_apply_entry (X : Matrix (Fin 3) (Fin 3) ℂ) (b₁ b₂ : Fin 2) : m32Channel.apply X b₁ b₂ = X b₁.castSucc b₂.castSucc + (if b₁ = b₂ then ((1 / 2 : ℂ) * X 2 2) else 0) := by have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_nu"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4073",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4073,
+      "kind": "theorem",
+      "name": "m32_single_copy_pure_preimage",
+      "qualified_name": "QuantumResolvabilityVsCapacity.m32_single_copy_pure_preimage",
+      "section": "Qutrit-to-Qubit Channel `M_{3→2}`: 1-Copy Pure Preimages vs. 2-Copy Even-Parity Rigidity",
+      "signature_preview": "theorem m32_single_copy_pure_preimage (ρ : DensityState (Fin 2)) : ∃ σ_hat : DensityState (Fin 3), m32Channel.mapState σ_hat = ρ ∧ σ_hat.rank = 1 := by let hρ := ρ.isHermitian let U : Matrix (Fin 2) (Fin 2) ℂ := (hρ.eigenvectorUnitary : Matrix (Fin 2) (Fin 2) "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4165",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4165,
+      "kind": "def",
+      "name": "evenParityState2",
+      "qualified_name": "QuantumResolvabilityVsCapacity.evenParityState2",
+      "section": "Qutrit-to-Qubit Channel `M_{3→2}`: 1-Copy Pure Preimages vs. 2-Copy Even-Parity Rigidity",
+      "signature_preview": "def evenParityState2 : DensityState (Fin 2 → Fin 2) where mat := Matrix.diagonal fun x => if x 0 = x 1 then (1 / 2 : ℂ) else 0 posSemidef := Matrix.PosSemidef.diagonal fun x => by split_ifs <;> simp trace_eq_one := by let he : (Fin 2 → Fin 2) ≃ Fin 2 × Fin 2 :"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4180",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4180,
+      "kind": "def",
+      "name": "embeddedEvenParityState2",
+      "qualified_name": "QuantumResolvabilityVsCapacity.embeddedEvenParityState2",
+      "section": "Qutrit-to-Qubit Channel `M_{3→2}`: 1-Copy Pure Preimages vs. 2-Copy Even-Parity Rigidity",
+      "signature_preview": "def embeddedEvenParityState2 : DensityState (Fin 2 → Fin 3) where mat := Matrix.diagonal fun x => if (x 0 = 0 ∧ x 1 = 0) ∨ (x 0 = 1 ∧ x 1 = 1) then (1 / 2 : ℂ) else 0 posSemidef := Matrix.PosSemidef.diagonal fun x => by split_ifs <;> simp trace_eq_one := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4199",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4199,
+      "kind": "theorem",
+      "name": "m32_two_copy_even_parity_unique",
+      "qualified_name": "QuantumResolvabilityVsCapacity.m32_two_copy_even_parity_unique",
+      "section": "Qutrit-to-Qubit Channel `M_{3→2}`: 1-Copy Pure Preimages vs. 2-Copy Even-Parity Rigidity",
+      "signature_preview": "theorem m32_two_copy_even_parity_unique : (m32Channel.tensorPow 2).mapState embeddedEvenParityState2 = evenParityState2 ∧ embeddedEvenParityState2.rank = 2 ∧ ∀ ω : DensityState (Fin 2 → Fin 3), (m32Channel.tensorPow 2).mapState ω = evenParityState2 →"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4459",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4459,
+      "kind": "lemma",
+      "name": "exists_cholesky_of_rank_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.exists_cholesky_of_rank_le",
+      "section": "Section 9: Classical Identification via Quantum Channels & Strict Sharpening of Theorem 40",
+      "signature_preview": "lemma exists_cholesky_of_rank_le (ρ : DensityState α) {r : ℕ} (hr : ρ.rank ≤ r) : ∃ W : Matrix α (Fin r) ℂ, ρ.mat = W * Wᴴ ∧ ∑ a : α, ∑ m : Fin r, Complex.normSq (W a m) = 1 := by let hρ := ρ.isHermitian"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4548",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4548,
+      "kind": "lemma",
+      "name": "traceDist_cholesky_sq_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.traceDist_cholesky_sq_le",
+      "section": "Section 9: Classical Identification via Quantum Channels & Strict Sharpening of Theorem 40",
+      "signature_preview": "lemma traceDist_cholesky_sq_le (ρ₁ ρ₂ : DensityState α) {r : ℕ} (W₁ W₂ : Matrix α (Fin r) ℂ) (hW₁ : ρ₁.mat = W₁ * W₁ᴴ) (hW₂ : ρ₂.mat = W₂ * W₂ᴴ) : (traceDist ρ₁.mat ρ₂.mat) ^ 2 ≤ 4 * ∑ a : α, ∑ m : Fin r, Complex.normSq (W₁ a m - W₂ a m) := by have hnorm : ∀ ("
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4672",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4672,
+      "kind": "theorem",
+      "name": "card_low_rank_separated_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.card_low_rank_separated_le",
+      "section": "Section 9: Classical Identification via Quantum Channels & Strict Sharpening of Theorem 40",
+      "signature_preview": "theorem card_low_rank_separated_le {r M : ℕ} {δ : ℝ} (hδ : 0 < δ) (σ : Fin M → DensityState α) (hrank : ∀ i : Fin M, (σ i).rank ≤ r) (hsep : ∀ i j : Fin M, i ≠ j → δ ≤ traceDist (σ i).mat (σ j).mat) : M ≤ (⌊(32 * (Fintype.card α : ℝ) * (r : ℝ)) / (δ ^ 2)⌋₊ + 2"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4814",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4814,
+      "kind": "structure",
+      "name": "ClassicalIDCode",
+      "qualified_name": "QuantumResolvabilityVsCapacity.ClassicalIDCode",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "structure ClassicalIDCode (N : CPTPMap A B) (n M : ℕ) (lam₁ lam₂ : ℝ) where codeword : Fin M → DensityState (Fin n → A) effect : Fin M → Matrix (Fin n → B) (Fin n → B) ℂ effect_pos : ∀ i : Fin M, (effect i).PosSemidef effect_le_one : ∀ i : Fin M, (1 - effect i"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4825",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4825,
+      "kind": "lemma",
+      "name": "idCode_pairwise_output_traceDist_ge",
+      "qualified_name": "QuantumResolvabilityVsCapacity.idCode_pairwise_output_traceDist_ge",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "lemma idCode_pairwise_output_traceDist_ge {N : CPTPMap A B} {n M : ℕ} {lam₁ lam₂ : ℝ} (code : ClassicalIDCode N n M lam₁ lam₂) {i j : Fin M} (hij : i ≠ j) : 1 - lam₁ - lam₂ ≤ traceDist ((N.tensorPow n).mapState (code.codeword i)).mat ((N.tensorPow n).mapState "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4850",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4850,
+      "kind": "theorem",
+      "name": "idCode_card_le_of_worstCaseR0_lt",
+      "qualified_name": "QuantumResolvabilityVsCapacity.idCode_card_le_of_worstCaseR0_lt",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem idCode_card_le_of_worstCaseR0_lt [Nonempty A] (N : CPTPMap A B) {n M : ℕ} (hn : 1 ≤ n) {lam₁ lam₂ R_cov : ℝ} (hlam : lam₁ + lam₂ < 1) (_hR0 : 0 ≤ R_cov) (hwc : worstCaseR0 N n ((1 - lam₁ - lam₂) / 3) < R_cov) (code : ClassicalIDCode N n M lam₁ lam₂) : "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4904",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4904,
+      "kind": "def",
+      "name": "maxIDCodeSize",
+      "qualified_name": "QuantumResolvabilityVsCapacity.maxIDCodeSize",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "def maxIDCodeSize (N : CPTPMap A B) (n : ℕ) (lam₁ lam₂ : ℝ) : ℕ := sSup {M : ℕ | Nonempty (ClassicalIDCode N n M lam₁ lam₂)}"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4909",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4909,
+      "kind": "def",
+      "name": "classicalIDCapacity",
+      "qualified_name": "QuantumResolvabilityVsCapacity.classicalIDCapacity",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "def classicalIDCapacity (N : CPTPMap A B) : ℝ := sInf ((fun lam : ℝ => Filter.liminf (fun n : ℕ => (1 / (n : ℝ)) * Real.logb 2 (Real.logb 2 (maxIDCodeSize N n lam lam : ℝ))) Filter.atTop) '' Set.Ioo 0 (1 / 2))"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4915",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4915,
+      "kind": "lemma",
+      "name": "doubleLog_nat_nonneg",
+      "qualified_name": "QuantumResolvabilityVsCapacity.doubleLog_nat_nonneg",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "private lemma doubleLog_nat_nonneg (M : ℕ) : 0 ≤ Real.logb 2 (Real.logb 2 (M : ℝ)) := by rcases M with _ | _ | k · simp · simp"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4927",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4927,
+      "kind": "lemma",
+      "name": "bddAbove_resolvabilityRate_image",
+      "qualified_name": "QuantumResolvabilityVsCapacity.bddAbove_resolvabilityRate_image",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "lemma bddAbove_resolvabilityRate_image [Nonempty A] (N : CPTPMap A B) : BddAbove ((fun ε : ℝ => Filter.limsup (fun n : ℕ => worstCaseR0 N n ε) Filter.atTop) '' Set.Ioi 0) := by refine ⟨Real.logb 2 (Fintype.card A : ℝ), ?_⟩ rintro _ ⟨ε, hε : 0 < ε, rfl⟩"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4935",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4935,
+      "kind": "lemma",
+      "name": "limsup_worstCaseR0_le_resolvabilityRate",
+      "qualified_name": "QuantumResolvabilityVsCapacity.limsup_worstCaseR0_le_resolvabilityRate",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "lemma limsup_worstCaseR0_le_resolvabilityRate [Nonempty A] (N : CPTPMap A B) {ε : ℝ} (hε : 0 < ε) : Filter.limsup (fun n : ℕ => worstCaseR0 N n ε) Filter.atTop ≤ resolvabilityRate N := le_csSup (bddAbove_resolvabilityRate_image N) ⟨ε, hε, rfl⟩"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4940",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4940,
+      "kind": "theorem",
+      "name": "resolvabilityRate_nonneg",
+      "qualified_name": "QuantumResolvabilityVsCapacity.resolvabilityRate_nonneg",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem resolvabilityRate_nonneg [Nonempty A] (N : CPTPMap A B) : 0 ≤ resolvabilityRate N := by have h12 : (0 : ℝ) < 1 / 2 := by norm_num have h0 : 0 ≤ Filter.limsup (fun n : ℕ => worstCaseR0 N n (1 / 2)) Filter.atTop := by have hcobdd : Filter.IsCoboundedUnde"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4956",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4956,
+      "kind": "lemma",
+      "name": "tendsto_logb_nat_div_nat_zero",
+      "qualified_name": "QuantumResolvabilityVsCapacity.tendsto_logb_nat_div_nat_zero",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "private lemma tendsto_logb_nat_div_nat_zero : Tendsto (fun n : ℕ => Real.logb 2 (n : ℝ) / (n : ℝ)) atTop (𝓝 0) := by have h1 := (Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 1 one_ne_zero).comp tendsto_natCast_atTop_atTop simpa only [Function.comp_def,"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L4962",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 4962,
+      "kind": "lemma",
+      "name": "idCode_seq_bounded_and_limsup_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.idCode_seq_bounded_and_limsup_le",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "private lemma idCode_seq_bounded_and_limsup_le [Nonempty A] (N : CPTPMap A B) {lam₁ lam₂ : ℝ} (hlam : lam₁ + lam₂ < 1) (M : ℕ → ℕ) (hcodes : ∀ n : ℕ, 1 ≤ n → Nonempty (ClassicalIDCode N n (M n) lam₁ lam₂)) : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop (fun n : "
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5132",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5132,
+      "kind": "theorem",
+      "name": "idCode_strongConverse_limsup_le",
+      "qualified_name": "QuantumResolvabilityVsCapacity.idCode_strongConverse_limsup_le",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem idCode_strongConverse_limsup_le [Nonempty A] (N : CPTPMap A B) {lam₁ lam₂ : ℝ} (hlam : lam₁ + lam₂ < 1) (M : ℕ → ℕ) (hcodes : ∀ n : ℕ, 1 ≤ n → Nonempty (ClassicalIDCode N n (M n) lam₁ lam₂)) : Filter.limsup (fun n : ℕ => (1 / (n : ℝ)) * Real.logb 2 (Re"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5142",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5142,
+      "kind": "lemma",
+      "name": "nonempty_one_msg_idCode",
+      "qualified_name": "QuantumResolvabilityVsCapacity.nonempty_one_msg_idCode",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "lemma nonempty_one_msg_idCode [Nonempty A] (N : CPTPMap A B) (n : ℕ) {lam₁ lam₂ : ℝ} (hlam₁ : 0 ≤ lam₁) : Nonempty (ClassicalIDCode N n 1 lam₁ lam₂) := by refine ⟨{ codeword := fun _ => DensityState.maximallyMixed (Fin n → A)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5159",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5159,
+      "kind": "theorem",
+      "name": "classicalIDCapacity_le_logb_card_add_resolvabilityRate",
+      "qualified_name": "QuantumResolvabilityVsCapacity.classicalIDCapacity_le_logb_card_add_resolvabilityRate",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem classicalIDCapacity_le_logb_card_add_resolvabilityRate [Nonempty A] (N : CPTPMap A B) : 0 ≤ classicalIDCapacity N ∧ classicalIDCapacity N ≤ Real.logb 2 (Fintype.card A : ℝ) + resolvabilityRate N := by"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5223",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5223,
+      "kind": "lemma",
+      "name": "idCode_of_simulation",
+      "qualified_name": "QuantumResolvabilityVsCapacity.idCode_of_simulation",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "lemma idCode_of_simulation {A₁ B₁ A₂ B₂ : Type} [Fintype A₁] [DecidableEq A₁] [Fintype B₁] [DecidableEq B₁] [Fintype A₂] [DecidableEq A₂] [Fintype B₂] [DecidableEq B₂] (N₁ : CPTPMap A₁ B₁) (N₂ : CPTPMap A₂ B₂) (E₁ : CPTPMap A₁ A₂) (D₁ : CPTPMap B₂ B₁)"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5267",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5267,
+      "kind": "theorem",
+      "name": "classicalIDCapacity_eq_of_mutual_simulation",
+      "qualified_name": "QuantumResolvabilityVsCapacity.classicalIDCapacity_eq_of_mutual_simulation",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem classicalIDCapacity_eq_of_mutual_simulation {A₁ B₁ A₂ B₂ : Type} [Fintype A₁] [DecidableEq A₁] [Fintype B₁] [DecidableEq B₁] [Fintype A₂] [DecidableEq A₂] [Fintype B₂] [DecidableEq B₂] (N₁ : CPTPMap A₁ B₁) (N₂ : CPTPMap A₂ B₂) (E₁₂ : CPTPMap A₁ A₂) (D₁"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5290",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5290,
+      "kind": "theorem",
+      "name": "classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id",
+      "qualified_name": "QuantumResolvabilityVsCapacity.classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id {B E : Type} [Fintype B] [DecidableEq B] [Nonempty B] [Fintype E] [DecidableEq E] [Nonempty E] : classicalIDCapacity (partialTraceChannel B E) = classicalIDCapacity (CPTPMap.id B) ∧ classical"
+    },
+    {
+      "module": "ResolvabilityVsCapacity.lean",
+      "local_uri": "file:///Users/will/open-probs/equality-resolvability-rate-and-quantum-capacity/ResolvabilityVsCapacity.lean#L5334",
+      "archive_path": "artifacts/lean_standalone/ResolvabilityVsCapacity.lean",
+      "line": 5334,
+      "kind": "theorem",
+      "name": "strict_sharpening_over_theorem40",
+      "qualified_name": "QuantumResolvabilityVsCapacity.strict_sharpening_over_theorem40",
+      "section": "Verbatim Section 6 Identification Definitions (`arXiv:2306.12416v3`, Defs. 36–37, pp. 17–18)",
+      "signature_preview": "theorem strict_sharpening_over_theorem40 (d k : ℕ) (hd : 2 ≤ d) (hk : 2 ≤ k) : have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩ have : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩ let N_pt := partialTraceChannel (Fin d) (Fin k) let U_dp := bistochasticDepol (Fin d) (Fin k)"
+    }
+  ]
+}

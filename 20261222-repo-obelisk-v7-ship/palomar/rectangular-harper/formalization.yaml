@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "Rectangular transition bounds for Clifford generators"
+  description: >-
+    For orthonormal frames of sizes r and s in a finite-dimensional complex inner product space, the sum of squared transition amplitudes over self-adjoint Clifford generators is at most the smaller of 2rs and rs + r + s. This implies the logarithmic rank bound through total rank eight and an energy inequality for two orthogonal frames with zero within-frame transitions.
+  authors: ["William Miller"]
+  responsible_maintainers: ["William Miller"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.FA", "math-ph"]
+  msc2020: ["47A30", "15A66"]
+
+sources:
+  - title: "Sharp Complex Schatten Contractions and Quantum Harper Inequalities on Even Clifford Algebras"
+    type: preprint
+    relationship: formalizes
+    authors: ["William Miller"]
+    note: >-
+      Standalone Lean 4.36.0 + Mathlib formalization of the dimension-free rectangular
+      Clifford transition bound, rank-at-most-eight entropic inequality, quiet-frame
+      energy inequality and rank-two Pauli attainment witness.
+
+status:
+  scope: >-
+    The rectangular estimate holds at all frame sizes. The entropic bound rankEight holds for all r + s <= 8, and projectionHarper assumes 0 < r + s <= 8 under orthogonal quiet frames. Identifying the abstract frame energy with the irreducible Clifford number-operator trace is a written representation step in the manuscript. The two Pauli generators on two complex coordinates realize equality at total rank two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake Comparator and leanchecker"
+      prompting_notes: "Extract the specified proofs, keep the hypotheses, exhibit concrete models and verify each solution independently."
+  notes: >-
+    The maintainer selected the results and their scope. Codex ported the existing
+    AI-assisted Lean development, prepared the independent statements and checked
+    the solutions. The model identifier describes this packaging pass.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The projection witness is stated existentially and supplied by explicit matrices and coordinate vectors. The unrelated information recovery corollary was omitted.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Statement-only holes occur in Challenge.lean. The solution tree is checked
+    without importing the challenge. The axiom list counts additional axioms only.
+    No independent review of this package is claimed.
+
+alignment:
+  namespace: Clifford
+  statements:
+    - source: "Rectangular transition mass"
+      lean: "Clifford.rectangular"
+      module: Solution
+      status: proved
+    - source: "Entropic inequality through rank eight"
+      lean: "Clifford.rankEight"
+      module: Solution
+      status: proved
+    - source: "Trace energy inequality for projections"
+      lean: "Clifford.projectionHarper"
+      module: Solution
+      status: proved
+    - source: "Attainment by Pauli generators"
+      lean: "Clifford.projection_witness"
+      module: Solution
+      status: proved
+
+acknowledgements: "The Lean and Mathlib communities."

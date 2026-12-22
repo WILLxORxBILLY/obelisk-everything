@@ -1,0 +1,164 @@
+\section{Formal verification and computational certificates}\label{f-sec:formal}
+
+The results rest on three kinds of evidence, which we keep separate: statements
+checked by the kernel of a proof assistant, proofs written in this paper, and
+exact finite computations.
+
+\subsection{Kernel-checked statements}
+The declarations below are checked by the kernel of Lean~4, version
+4.36.0~\cite{lean4}, using Mathlib~\cite{mathlib}. Each depends only on the
+three standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The five source files contain no \texttt{sorry}, no
+\texttt{admit}, no \texttt{native\_decide}, no added axioms and no external
+code. The formal statements do not define the values $G$, $W$, $G_d$, $W_d$
+as real numbers; they state the inequalities from which the corresponding
+statements follow, as described item by item.
+
+\emph{The ceiling and the witness (Sections~\ref{c-sec:task}
+and~\ref{c-sec:ceiling}).} The following declarations lie in the namespace
+\nolinkurl{RecordFuture.Histogram}.
+\begin{itemize}
+\item \nolinkurl{publicCeiling}: for any number of output qubits, any finite
+flag set, any reports, any nonempty set of admissible inputs and any readers
+obeying the contraction condition, a family of Kraus operators with stabilizer
+Choi vectors that satisfies the publication constraint has contrast at most
+$13148/78125$. This is the second statement of Theorem~\ref{c-thm:ceiling}
+for stabilizer Kraus operators. \nolinkurl{ceiling} is the same bound stated
+in error coordinates. Ingredients: \nolinkurl{affine}
+(Lemma~\ref{c-lem:affine}, for a class of monomial symmetries that contains
+the stabilizer one), \nolinkurl{entry_bound}, \nolinkurl{branchBound},
+\nolinkurl{translated}, and \nolinkurl{eight} (Certificate~\ref{c-cert:blocks}).
+\item \nolinkurl{attained} checks the arithmetic of the attaining mixture of
+Proposition~\ref{c-prop:attain}: the nine histogram identities, the total mass
+and the objective value.
+\item The three-qubit instrument of Definition~\ref{c-def:witness}:
+\nolinkurl{total3} and \nolinkurl{column_orthogonal} (it is an instrument on the
+even sector), \nolinkurl{publish3} (publication constraint),
+\nolinkurl{swap_contract} (its readers obey the contraction condition),
+\nolinkurl{measured3} and \nolinkurl{edgeSum} (every aligned sum equals
+$N/62500000^2$ with $N=\sum_k\binom6k\Phi(k)$), \nolinkurl{threeQubit} (a
+strict lower bound $2380078/10^7$ per input and pair) and
+\nolinkurl{contrast3} (the contrast equals $N/62500000^2$).
+\item \nolinkurl{separation3}: the even sector has $128$ elements; the
+three-qubit instrument satisfies the publication constraint and has contrast
+$N/62500000^2$, which lies strictly between $238076805/10^9$ and
+$238076815/10^9$; every stabilizer family with the same publication law has
+contrast at most $13148/78125$; and $13148/78125$ is strictly smaller than
+the three-qubit contrast. \nolinkurl{basis_comparator} and
+\nolinkurl{pure_atom} cover the basis-measurement instrument of
+Proposition~\ref{c-prop:comparator}.
+\end{itemize}
+The exact value $N=929987528063646$ is evaluated by the kernel inside the
+proof of \nolinkurl{separation3}. The statements themselves expose only the
+interval above, which does not determine $N$; the exact value is also
+recomputed by the program described below.
+
+\emph{Collapse and the finite separation (Section~\ref{k-sec}).}
+\begin{itemize}
+\item \nolinkurl{Collapse.identity} (Theorem~\ref{k-thm-identity}, in a more
+general form), \nolinkurl{Collapse.lower}, \nolinkurl{Collapse.upper} and
+\nolinkurl{Collapse.countNorm} (Corollary~\ref{k-cor-sandwich}, with $\lvert
+C_L\rvert$ in place of $C_L$), \nolinkurl{Collapse.exactThreshold}
+(Theorem~\ref{k-thm-threshold}, with $\lvert C_L\rvert$),
+\nolinkurl{Collapse.forwards} and \nolinkurl{Collapse.backwards}
+(Proposition~\ref{k-prop-crit}), and \nolinkurl{Collapse.collapse_iff}
+(Theorem~\ref{k-thm-collapse}). These hold for systems in any nontrivial
+C$^*$-algebra with its star order.
+\item \nolinkurl{Host.independence} (Lemma~\ref{k-lem-indep}),
+\nolinkurl{Host.tailBound} (Lemma~\ref{k-lem-tail}),
+\nolinkurl{Separate.block} (Lemma~\ref{k-lem-block}) and
+\nolinkurl{Separate.spectralPower} (Lemma~\ref{k-lem-expand}).
+\item \nolinkurl{Lift.finite}: the bound $m\norm{H(u,s)}\le6b$ of
+Theorem~\ref{k-thm-ceiling}, for any symmetric $\pm1$ matrix with orthogonal
+rows of order $m^{2m}$. \nolinkurl{Lift.floorLift}: the lower bound
+$W(F_p)\ge1/2$ through the explicit vectors of
+Proposition~\ref{k-prop-floor}. \nolinkurl{Lift.upperLift},
+\nolinkurl{Lift.simpleLift} and \nolinkurl{Lift.separation}:
+Theorem~\ref{k-thm-separation} with $W\ge1/2$ in place of $W=1/2$, under the
+hypothesis $6k\cdot27^p\le32^p$.
+\item \nolinkurl{Shell.sharp} and \nolinkurl{Shell.sharpFull}: the inequality
+of Theorem~\ref{k-thm-sharp} for vectors in a finite-dimensional real space,
+under weaker hypotheses on the form.
+\end{itemize}
+The hypothesis $6k\cdot27^p\le32^p$ holds at the odd primes $11$ and $13$ only
+for $k=1$, and first holds for $k=2$ at $p=17$. The statement that the uniform
+weights certify the threshold $k=9$ at $p=11$ combines \nolinkurl{Lift.finite}
+with the integer comparison $54b\le8^{11}$ for $b=150676186$, which is checked
+by program and not in Lean.
+
+\emph{The doubled cube (Section~\ref{p-sec:pair}).}
+\begin{itemize}
+\item \nolinkurl{Cube.regular}, \nolinkurl{Cube.codegree} and
+\nolinkurl{Cube.mixed} (Lemma~\ref{p-lem:cube}(a), (b) and the four-term
+comparison of (e)); \nolinkurl{Cube.edgeDot} (Lemma~\ref{p-lem:incident});
+\nolinkurl{Cube.freq} and \nolinkurl{Cube.separate}
+(Lemma~\ref{p-lem:tags}); \nolinkurl{Cube.vectorCertificate} (the vector
+family of Theorem~\ref{p-thm:floor} with a direction of squared norm $29$);
+and \nolinkurl{Cube.Wfloor} ($1\le29\norm{\sum_iq_iv_i}^2$ for every finite
+weighted list of pair representatives).
+\item \nolinkurl{PairShell.nuclear}, \nolinkurl{PairShell.interpolation} and
+\nolinkurl{PairShell.fourth} (Lemmas~\ref{p-lem:nuclear}--\ref{p-lem:fourth}),
+and \nolinkurl{PairShell.collapse}, the matrix bound
+$\bigl((\sum_{i,j}\lvert M_{ij}\rvert)/(nr)\bigr)^4r\le3$ under $P\pm M\ge0$
+and $\tr P=n$.
+\item \nolinkurl{Cube.signedEstimate}: Proposition~\ref{p-prop:single} for the
+neighbourhoods of $B_r$ and a \emph{single} unit vector in a real inner
+product space, with isometries in place of the realization. Its hypotheses
+are shown to be satisfiable by \nolinkurl{Cube.signed_witness}, an example in
+which all operators commute and the bounded quantity is zero; it is a
+consistency check, not an extremal example.
+\item \nolinkurl{Shell.pairToLists}: the tensor lift from weight two to an
+even weight $d$, in the version over ordered pairs, which gives the exponent
+$d^2$ instead of $\binom d2$ (Remark~\ref{p-rem:ordered}).
+\end{itemize}
+The vector floor and the tensor lift use different encodings of pairs and are
+not joined formally. The passage from \nolinkurl{Cube.signedEstimate} to the
+operator norm $G_2(B_r)$ of a complex realization, through the supremum over
+unit vectors, and from there to operator norms of fixed even weight, is
+proved in writing only.
+
+\subsection{Written proofs}
+Everything else is proved in the text by hand. Specifically, the following
+are not formalized: the extension of the ceiling to Kraus operators that are
+flat on an affine support and to arbitrary input-averaged error laws
+(Theorem~\ref{c-thm:ceiling}), the coset inequality
+(Lemma~\ref{c-lem:coset}; the formal proof uses a different averaging), the
+attaining instrument itself (Proposition~\ref{c-prop:attain}), the rounding
+rule that produces the integer tables of the witness, and the sign test of
+Proposition~\ref{c-prop:operational}; in Section~\ref{k-sec}, the items listed
+in Subsection~\ref{k-sec-formal}, among them representation independence,
+$G\le W$, the upper bound $W(F_p)\le1/2$ and the equality case
+$W_d=1/\sqrt{N+1}$; and in Section~\ref{p-sec:pair}, the items listed in
+Remark~\ref{p-rem:formal}, among them the definitions and realization lemmas,
+the operator bound of Theorem~\ref{p-thm:ceiling}, the padding and lifting
+statements and Theorem~\ref{p-thm:sep}.
+
+\subsection{Computations}
+The program \texttt{checks.py} accompanies the paper. It is single-threaded,
+uses only Python~3 and numpy, runs in a few seconds and is independent of the
+formal development; its output is \texttt{checks.out}. It recomputes, in exact
+integer and rational arithmetic: the publication law and the value
+$13148/78125$ of the moment bound; the inequality of
+Certificate~\ref{c-cert:blocks} for all $4140$ set partitions of eight
+positions and all parity patterns; the attaining mixture and its error law at
+all $256$ error patterns; the integer tables of the witness from the rounding
+rule, the publication constraint for all $128\cdot256$ input--report pairs,
+the aligned sum $N=929987528063646$ for every input and ordered pair, and the
+comparison $13148/78125<2380078/10^7<N/62500000^2$; the regularity,
+codegree and trace identities $\tr M^2=nr$, $\tr M^4=n(3r^2-2r)$ of the
+doubled cube for $r\le8$, the inner products $-1/8$ of
+Lemma~\ref{p-lem:incident} for $r\le4$, the disjointness and probability
+bound $1/18$ of Lemma~\ref{p-lem:tags} for $r\le5$, and the thresholds
+$3\cdot29^2=2523$ and $3\cdot3^4=243$; the largest $k$ with $6k\cdot27^p\le32^p$ for the odd primes $p\le59$,
+the bound $b\cdot4^p\le27^p$, and $b=150676186$ at $p=11$; the Gram identity
+of Proposition~\ref{k-prop-floor} at $p=3$; and the comparison matrices and
+the Gram matrix of Theorems~\ref{k-thm-sharp} and~\ref{k-thm-sharp-eq} for
+$N=2,4,8,16$.
+
+The certificates in the text also name the programs \texttt{c\_check.py},
+\texttt{k\_check.py}, \texttt{k\_indep.py} and \texttt{p\_check.py}, which
+accompany the paper with their outputs. They repeat these checks at greater
+depth (for example, all $417199$ subspaces of $\F^8$ in
+Certificate~\ref{c-cert:subspaces}, the literal attaining instrument, and the
+independence number of the host graph at $p=3$), and test the general
+lemmas on small examples.

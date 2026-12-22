@@ -1,0 +1,670 @@
+\section{The readout task}\label{c-sec:task}
+
+A device receives an unknown computational basis state $\lvert x\rangle$ of a register of
+binary inputs. It must immediately publish a classical report $g$, a noisy copy of $x$
+in which each bit is flipped independently with probability $1/5$. It may keep a quantum
+memory and private classical data. Only after publication is a question revealed: an
+ordered pair $(i,j)$ of positions, asking for the relative phase between $\lvert x\rangle$ and
+$X_iX_j\lvert x\rangle$. The figure of merit is the average bias with which this phase can be
+read. Because the report distribution is prescribed exactly, every device compared below
+has the same public statistics; the devices differ only in what the private memory
+retains.
+
+\subsection{Inputs, reports and the publication law}\label{c-sub:law}
+
+Positions are indexed by $[8]=\{1,\dots,8\}$. We write $\F^8$ for the binary strings of
+length $8$, $e_i$ for the unit vectors, $\wt(z)$ for the Hamming weight, $z\cdot z'$ for
+the binary dot product, and $s_{ij}=e_i+e_j$ for $i\neq j$. The input register consists
+of eight qubits with computational basis $\{\lvert x\rangle:x\in\F^8\}$. A nonempty set
+$S\subseteq\F^8$ of admissible inputs is fixed. The main case is the even sector
+\[
+  \mathcal E=\{x\in\F^8:\wt(x)\equiv 0 \pmod 2\},\qquad |\mathcal E|=128 .
+\]
+Every question $s_{ij}$ preserves $\mathcal E$. The publication law is the product law
+\begin{equation}\label{c-eq:nu}
+  \nu(z)=\Bigl(\tfrac15\Bigr)^{\wt(z)}\Bigl(\tfrac45\Bigr)^{8-\wt(z)}
+        =\frac{4^{\,8-\wt(z)}}{5^8},\qquad \sum_{z\in\F^8}\nu(z)=1,\quad 5^8=390625 .
+\end{equation}
+A report $g$ is compatible with the law if $g=x+z$ with $z$ distributed as $\nu$
+independently of $x$; equivalently $\Pr(g\mid x)=\nu(x+g)$.
+
+\begin{remark}[Seven input qubits]\label{c-rem:seven}
+The even sector is the image of seven qubits under $x'\mapsto(x',x'_1+\dots+x'_7)$, a
+cascade of CNOT gates applied to $\lvert x'\rangle\otimes\lvert 0\rangle$. Since Clifford isometries map
+stabilizer states to stabilizer states and $\lvert \psi\rangle\otimes\lvert 0\rangle$ is a stabilizer state
+exactly when $\lvert\psi\rangle$ is
+\cite{gottesman,aaronsongottesman}, a Kraus operator on seven input qubits has a
+stabilizer Choi vector exactly when its eight-bit version, extended by zero on odd
+strings, has one. This remark is not used in any proof below.
+\end{remark}
+
+\subsection{Instruments with a public report}\label{c-sub:instr}
+
+\begin{definition}[Kraus family with public report]\label{c-def:family}
+Let $m\ge0$. A \emph{Kraus family with public report} consists of a finite flag set $F$
+and, for each $a\in F$, a linear map $A_a:\C^{\F^8}\to\C^{\F^m}$ into $m$ output qubits
+and a report $g_a\in\F^8$. It satisfies the \emph{publication constraint on $S$} if
+\begin{equation}\label{c-eq:R}
+  \sum_{a\in F:\ g_a=g}\norm{A_a\lvert x\rangle}^2=
+  \begin{cases}\nu(x+g),& x\in S,\\ 0,& x\notin S,\end{cases}
+  \qquad\text{for all }x,g\in\F^8 .
+\end{equation}
+It is a \emph{quantum instrument on $S$} if moreover $\sum_aA_a^\dagger A_a=\Pi_S$, the
+projector onto $\operatorname{span}\{\lvert x\rangle:x\in S\}$.
+\end{definition}
+
+The flag $a$ is the complete classical outcome: the published report $g_a$ together with
+all private classical data. An instrument whose outcomes carry several Kraus operators is
+refined so that every Kraus operator has its own flag; the readers below are allowed to
+see the refined flag, which can only help them. Condition \eqref{c-eq:R} states that on
+the basis input $x\in S$ the report is distributed exactly as $\nu(x+\cdot)$, and that no
+weight sits outside $S$. It constrains only the diagonal of $\sum_aA_a^\dagger A_a$. The
+upper bound of Theorem~\ref{c-thm:ceiling} uses nothing beyond \eqref{c-eq:R}, so it
+applies to every Kraus family with public report; the constructions in
+Proposition~\ref{c-prop:attain} and Proposition~\ref{c-prop:witness} are genuine quantum
+instruments on $\mathcal E$.
+
+\begin{definition}[Reader]\label{c-def:reader}
+A \emph{reader} for a Kraus family is a collection of functions
+$h_{a,ij}:\C^{\F^m}\times\C^{\F^m}\to\R$, one for each flag $a$ and each ordered pair
+$i\neq j$, satisfying the contraction condition
+\begin{equation}\label{c-eq:contract}
+  h_{a,ij}(u,v)^2\le\norm u^2\norm v^2\qquad(u,v\in\C^{\F^m}).
+\end{equation}
+\end{definition}
+
+If $H$ is Hermitian with $-I\le H\le I$, then $h(u,v)=\mathrm{Re}\ip{u}{Hv}$ satisfies
+\eqref{c-eq:contract} by the Cauchy--Schwarz inequality, since $\norm{H}\le1$. Such $H$ is
+exactly the expectation operator of a measurement with answers $\pm1$: write
+$H=P_+-P_-$ with $P_\pm\ge0$ and $P_++P_-\le I$, and answer with a fair coin on the
+remaining weight. Thus every binary observable, chosen as a function of the flag and of
+the question, is a reader. Readers in Definition~\ref{c-def:reader} need not even be
+sesquilinear; this generality only strengthens the upper bound.
+
+\begin{definition}[Contrast]\label{c-def:contrast}
+For a Kraus family $(A_a,g_a)_{a\in F}$ with admissible set $S$ and a reader $h$, the
+\emph{contrast} is
+\begin{equation}\label{c-eq:contrast}
+  C(A,h)=\frac1{56\,|S|}\sum_{x\in\F^8}\ \sum_{i\neq j}\ \sum_{a\in F}
+  h_{a,ij}\bigl(A_a\lvert x\rangle,\,A_a\lvert x+s_{ij}\rangle\bigr),
+\end{equation}
+the inner sum running over the $56$ ordered pairs, which count both orientations of each
+of the $28$ unordered pairs.
+\end{definition}
+
+Under \eqref{c-eq:R} every term with $x\notin S$ vanishes, so $C$ is an average over
+inputs in $S$ and over ordered pairs. The minimum over pairs and inputs of the inner sums
+cannot exceed this average, so any bound on $C$ bounds every worst-case visibility as
+well. The next proposition gives $C$ its operational meaning.
+
+\begin{proposition}[Sign test]\label{c-prop:operational}
+Let $(A_a,g_a)$ be a quantum instrument on $\mathcal E$ and let each
+$h_{a,ij}(u,v)=\mathrm{Re}\ip{u}{H_{a,ij}v}$ come from a $\pm1$-valued measurement with
+Hermitian expectation operator $H_{a,ij}$. Choose $x\in\mathcal E$ uniformly, an ordered
+pair $(i,j)$ uniformly and a sign $\sigma\in\{\pm1\}$ uniformly; prepare
+$\psi=(\lvert x\rangle+\sigma\lvert x+s_{ij}\rangle)/\sqrt2$, apply the instrument, publish $g_a$, then
+reveal $(i,j)$ and record the answer $\alpha$ of the measurement $H_{a,ij}$. Then
+$\mathbb E[\sigma\alpha]=C(A,h)$.
+\end{proposition}
+
+\begin{proof}
+Put $x'=x+s_{ij}\in\mathcal E$, write $A_ax$ for $A_a\lvert x\rangle$ and $H$ for
+$H_{a,ij}$. Given $x,i,j,\sigma$, flag $a$ occurs with probability
+$\norm{A_a\psi}^2$ and the conditional mean answer is
+$\ip{A_a\psi}{HA_a\psi}/\norm{A_a\psi}^2$. Hence, using $H=H^\dagger$,
+\[
+  \mathbb E[\alpha\mid x,i,j,\sigma]=\tfrac12\sum_a\bigl(\ip{A_ax}{HA_ax}+
+  \ip{A_ax'}{HA_ax'}\bigr)+\sigma\sum_a\mathrm{Re}\ip{A_ax}{HA_ax'} .
+\]
+Averaging $\sigma\alpha$ over $\sigma$ removes the first sum. Averaging over $x$ and
+$(i,j)$ gives
+\[
+  \frac1{56\cdot128}\sum_{x\in\mathcal E}\sum_{i\ne j}\sum_a
+  h_{a,ij}(A_ax,A_ax'),
+\]
+which is \eqref{c-eq:contrast} because the terms with $x\notin\mathcal E$ vanish.
+\end{proof}
+
+Thus $C=1$ means that every relative phase $\sigma$ is read perfectly, and $C=0$ means
+that it is not read at all. A device that measures $x$ in the computational basis has
+$C=0$ (Proposition~\ref{c-prop:comparator}). The publication law forces a trade-off: the
+report reveals information about $x$ in the computational basis, which disturbs the
+coherence between $\lvert x\rangle$ and $X_iX_j\lvert x\rangle$.
+
+\emph{The eight levels.} The question $s_{ij}$ exchanges the two strings $c+e_i$ and
+$c+e_j$ for every $c\in\F^8$. In the three-qubit device of
+Section~\ref{c-sub:witness}, a report $g$ and a private centre $c$ are recorded
+classically, and the eight inputs $g+c+e_1,\dots,g+c+e_8$ are stored as eight levels of a
+three-qubit memory. The question $(i,j)$ then asks for the transposition of levels $i$
+and $j$, and $C$ measures how much of this transposition survives publication.
+
+\section{A stabilizer ceiling and a three-qubit separation}\label{c-sec:ceiling}
+
+\subsection{Flat affine rows and stabilizer Choi vectors}\label{c-sub:flat}
+
+For a linear map $A:\C^{\F^8}\to\C^{\F^m}$ the \emph{power profile} is
+$p_A(x)=\norm{A\lvert x\rangle}^2$, the diagonal of $A^\dagger A$ in the computational basis. A
+subgroup $U\le\F^8$ is a binary linear subspace.
+
+\begin{definition}[Flat affine]\label{c-def:flat}
+$A$ is \emph{flat affine} if $p_A=\kappa\,\mathbf 1_{t+V}$ for some $\kappa\ge0$,
+$t\in\F^8$ and a linear subspace $V\le\F^8$. The case $\kappa=0$ (the zero map) is
+included. A Kraus family is flat affine if every $A_a$ is.
+\end{definition}
+
+If $A$ is flat affine, so is $x\mapsto A\lvert x+g\rangle$ for every $g$.
+
+\begin{definition}[Stabilizer Choi vector]\label{c-def:stab}
+The Choi vector of $A$ is $v_A(x,y)=\langle y\rvert A\lvert x\rangle$ for $x\in\F^8$, $y\in\F^m$. A
+\emph{signed Pauli check} is a tuple $(a,b,z,t,\lambda)$ with $a,z\in\F^8$,
+$b,t\in\F^m$ and $\lambda\in\C$, $|\lambda|=1$; a vector $w\in\C^{\F^8\times\F^m}$
+satisfies it if
+\[
+  w(x+a,y+b)=\lambda\,(-1)^{z\cdot x+t\cdot y}\,w(x,y)\qquad\text{for all }x,y .
+\]
+This says that $w$ is an eigenvector of the Pauli operator $X^{(a,b)}Z^{(z,t)}$ with
+eigenvalue $\bar\lambda$; factors of $Y$ and signs are absorbed into $\lambda$. $A$ has a
+\emph{stabilizer Choi vector} if there is a set $\mathcal Q$ of checks whose common
+solution space is exactly $\C v_A$.
+\end{definition}
+
+When $v_A\neq0$ the operators in $\mathcal Q$ must commute (two anticommuting operators
+with nonzero eigenvalues on a common vector force it to vanish), and
+Definition~\ref{c-def:stab} is the usual notion of a stabilizer state
+\cite{gottesman,aaronsongottesman,dehaenedemoor}. The zero map qualifies. Kraus operators
+generated by stabilizer operations (stabilizer ancillas, Clifford unitaries, Pauli
+measurements with recorded outcomes, computational-basis measurement before discarding,
+classical randomness and feed-forward) have stabilizer Choi vectors; this standard
+consequence of the Gottesman--Knill theorem \cite{gottesman,aaronsongottesman,vandennest}
+motivates the hypothesis but is not used: the theorems below are stated directly for
+Choi vectors.
+
+\begin{lemma}[Stabilizer rows are flat affine]\label{c-lem:affine}
+Let $A$ have a stabilizer Choi vector and let $U$ be the group of periods of $p_A$,
+$U=\{u:p_A(x+u)=p_A(x)\ \forall x\}$. If $p_A(x_0)\neq0$ then
+$p_A=p_A(x_0)\,\mathbf 1_{x_0+U}$. In particular $A$ is flat affine.
+\end{lemma}
+
+\begin{proof}
+Write $v=v_A$ and $p=p_A$. For a check $(a,b,z,t,\lambda)$ in $\mathcal Q$,
+\[
+  p(x+a)=\sum_y|v(x+a,y+b)|^2=\sum_y|\lambda|^2|v(x,y)|^2=p(x),
+\]
+since $y\mapsto y+b$ permutes $\F^m$; so $a\in U$. $U$ is a subgroup. Define
+$w(x,y)=v(x,y)\mathbf 1[x\in x_0+U]$. For a check in $\mathcal Q$ we have $a\in U$, so
+$x+a\in x_0+U$ if and only if $x\in x_0+U$, and $w$ satisfies the check. Hence
+$w=\kappa v$ for some $\kappa\in\C$. Evaluating at $x_0$, where $w(x_0,\cdot)=v(x_0,\cdot)
+\neq0$, gives $\kappa=1$. So $v$ vanishes for $x\notin x_0+U$, and on $x_0+U$ the
+profile equals $p(x_0)$ because $U$ consists of periods. If $p\equiv0$ then $A=0$.
+\end{proof}
+
+The proof uses only that each check is a translation of $(x,y)$ multiplied by a phase of
+modulus one; the linear structure of Pauli phases is not needed. For nonzero $v_A$ the
+lemma is the familiar fact that the computational-basis distribution of a stabilizer
+state is uniform on an affine subspace \cite{dehaenedemoor,vandennest,gross}.
+
+\begin{lemma}[Affine superpositions]\label{c-lem:affinestate}
+Let $L=\xi_0+L_0\subseteq\F^N$ be an affine subspace. Then $\mathbf 1_L$ spans the
+common solution space of the checks $w(\xi+d)=w(\xi)$ for $d\in L_0$ and
+$w(\xi)=(-1)^{u\cdot(\xi+\xi_0)}w(\xi)$ for $u\in L_0^\perp$. Consequently a linear map
+whose Choi vector is a nonzero multiple of the indicator of an affine subspace of
+$\F^8\times\F^m$ has a stabilizer Choi vector.
+\end{lemma}
+
+\begin{proof}
+The second family forces $w(\xi)=0$ unless $u\cdot(\xi+\xi_0)=0$ for all
+$u\in L_0^\perp$, that is unless $\xi+\xi_0\in(L_0^\perp)^\perp=L_0$. The first family
+makes $w$ constant on each coset of $L_0$. So every solution is a multiple of
+$\mathbf 1_L$, and $\mathbf 1_L$ is a solution.
+\end{proof}
+
+\begin{remark}[The class is larger than the stabilizer class]\label{c-rem:class}
+Any $A=W\Pi_{t+V}$, where $\Pi_{t+V}$ projects onto the basis states in an affine
+subspace and $W$ is an arbitrary isometry, is flat affine. Such $W$ can be far from
+Clifford. The ceiling below holds for all flat affine families. It is therefore a
+constraint on the diagonals of the effects $A_a^\dagger A_a$, and a violation certifies
+that some Kraus operator has a power profile that is not flat on an affine subspace.
+\end{remark}
+
+\subsection{A finite certificate}\label{c-sub:cert}
+
+Let $f:\{0,\dots,8\}\to\Z$ be the price vector
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+$w$ & 0&1&2&3&4&5&6&7&8\\ \hline
+$f(w)$ & 0&1&4&11&24&45&60&55&112
+\end{tabular}
+\end{center}
+For a linear subspace $V\le\F^8$ let $P(V)=\#\{\{i,j\}:s_{ij}\in V\}$. For a set
+partition $\pi$ of $[8]$ and a parity vector $\beta\in\F^{\pi}$ let
+\[
+  Z_{\pi,\beta}=\Bigl\{z\in\F^8:\sum_{i\in B}z_i=\beta_B\ \text{for every block }B\in\pi
+  \Bigr\},\qquad |Z_{\pi,\beta}|=2^{8-|\pi|},
+\]
+and $P(\pi)=\sum_{B\in\pi}\binom{|B|}2$. The sets $Z_{\pi,\beta}$, $\beta\in\F^\pi$, are
+the cosets of $Z_{\pi,0}$, which is the span of the $s_{ij}$ with $i,j$ in a common
+block.
+
+\begin{certificate}[Parity blocks]\label{c-cert:blocks}
+For every set partition $\pi$ of $[8]$ and every $\beta\in\F^\pi$,
+\begin{equation}\label{c-eq:blocks}
+  2^{8-|\pi|}\,P(\pi)\ \le\ \sum_{z\in Z_{\pi,\beta}}f(\wt(z)).
+\end{equation}
+\emph{Enumeration.} Both sides depend only on the multiset of pairs $(|B|,\beta_B)$. The
+program lists all sequences of blocks with nonincreasing sizes summing to $8$ and an
+independent parity on each block; there are $746$ such lists and they contain a
+representative of every multiset. \emph{Check.} For each list the right-hand side is
+computed in integers twice: by the recursion that sums over the free bits of each block
+with the last bit fixed by the parity, and by direct enumeration of the $256$ strings of
+an explicit placement. All $746$ inequalities hold. Equality occurs in exactly $11$ lists:
+all singletons with parity $0$, and one block of size $t$ with parity $\beta$ together
+with singletons of parity $0$, for $(t,\beta)\in\{(2,1),(3,0),(4,0),(4,1),(5,0),(5,1),
+(6,0),(7,0),(8,0),(8,1)\}$. \emph{Program:} \texttt{c\_check.py}, part~3.
+\end{certificate}
+
+\begin{lemma}[Coset inequality]\label{c-lem:coset}
+For every linear subspace $V\le\F^8$ and every $t\in\F^8$,
+\[
+  |V|\,P(V)\ \le\ \sum_{z\in t+V}f(\wt(z)).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $i\sim j$ if $i=j$ or $s_{ij}\in V$. This is an equivalence relation, since
+$s_{ik}=s_{ij}+s_{jk}$. Let $\pi$ be its set of classes. Then $P(V)=P(\pi)$, and
+$Z_{\pi,0}=\operatorname{span}\{s_{ij}:i\sim j\}\le V$. Hence $t+V$ is a disjoint union
+of $|V|/2^{8-|\pi|}$ cosets of $Z_{\pi,0}$, each of the form $Z_{\pi,\beta}$. Summing
+\eqref{c-eq:blocks} over these cosets gives the claim.
+\end{proof}
+
+\begin{certificate}[All subspaces]\label{c-cert:subspaces}
+As an independent check of Lemma~\ref{c-lem:coset}, the program enumerates all linear
+subspaces of $\F^8$ by reduced row echelon bases, $417199$ in total, with
+$1,255,10795,97155,200787,97155,10795,255,1$ subspaces of dimensions $0,\dots,8$ (the
+Gaussian binomial coefficients), computes $P(V)$ and the sum of $f(\wt(z))$ over every
+coset, and verifies the inequality for every coset in integer arithmetic. The minimum of
+$\frac1{|V|}\sum_{t+V}f-P(V)$ is $0$. \emph{Program:} \texttt{c\_check.py}, part~4.
+\end{certificate}
+
+\subsection{The ceiling}\label{c-sub:thm}
+
+\begin{theorem}[Stabilizer ceiling]\label{c-thm:ceiling}
+Let $(A_a,g_a)_{a\in F}$ be a flat affine Kraus family with public report, into any
+number $m$ of output qubits, with any finite flag set and any reports; let $S$ be a
+nonempty set of admissible inputs and $h$ any reader. Define the input-averaged error law
+\[
+  \mu(z)=\frac1{|S|}\sum_{x\in\F^8}\ \sum_{a:\ g_a=x+z}\norm{A_a\lvert x\rangle}^2 .
+\]
+Then
+\begin{equation}\label{c-eq:hist}
+  C(A,h)\ \le\ \frac1{28}\sum_{z\in\F^8}\mu(z)\,f(\wt(z)).
+\end{equation}
+If the family satisfies the publication constraint \eqref{c-eq:R} on $S$, then
+$\mu=\nu$ and
+\[
+  C(A,h)\ \le\ \frac{13148}{78125}=0.1682944 .
+\]
+By Lemma~\ref{c-lem:affine} this applies to every family in which each $A_a$ has a
+stabilizer Choi vector.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: one flag, one input.} Fix $a$, write $A=A_a$ and $p=p_A=\kappa\mathbf
+1_{t+V}$. For $x\in\F^8$ and $i\neq j$ the contraction condition gives
+\[
+  h_{a,ij}(A\lvert x\rangle,A\lvert x+s_{ij}\rangle)\le\sqrt{p(x)\,p(x+s_{ij})}
+  =\kappa\,\mathbf 1[x\in t+V]\,\mathbf 1[s_{ij}\in V],
+\]
+because $x$ and $x+s_{ij}$ both lie in $t+V$ exactly when $x\in t+V$ and $s_{ij}\in V$.
+Summing over the $56$ ordered pairs,
+$\sum_{i\ne j}h_{a,ij}(A\lvert x\rangle,A\lvert x+s_{ij}\rangle)\le 2P(V)\,p(x)$.
+
+\emph{Step 2: one flag, all inputs.} Summing over $x$ and applying
+Lemma~\ref{c-lem:coset} to the coset $t+g_a+V$,
+\[
+  \sum_x\sum_{i\ne j}h_{a,ij}(\cdots)\le 2\kappa|V|P(V)\le
+  2\kappa\sum_{x\in t+V}f(\wt(x+g_a))=2\sum_xp_{A_a}(x)\,f(\wt(x+g_a)).
+\]
+(If $\kappa=0$ both sides vanish.)
+
+\emph{Step 3: all flags.} Summing over $a$ and substituting $z=x+g_a$,
+\[
+  \sum_a\sum_xp_{A_a}(x)f(\wt(x+g_a))=\sum_zf(\wt(z))\sum_x\sum_{a:\,g_a=x+z}
+  \norm{A_a\lvert x\rangle}^2=|S|\sum_z\mu(z)f(\wt(z)).
+\]
+Dividing by $56|S|$ gives \eqref{c-eq:hist}.
+
+\emph{Step 4: the publication law.} Under \eqref{c-eq:R},
+$\sum_{a:g_a=x+z}\norm{A_a\lvert x\rangle}^2=\nu(z)\mathbf 1[x\in S]$, so $\mu=\nu$. Finally
+\[
+  \sum_z\nu(z)f(\wt(z))=\frac1{5^8}\sum_{w=0}^8\binom8w4^{8-w}f(w)
+  =\frac{1840720}{390625}=\frac{368144}{78125},
+\]
+and dividing by $28$ gives $13148/78125$.
+\end{proof}
+
+\begin{remark}\label{c-rem:hist}
+Inequality \eqref{c-eq:hist} uses neither independence of the noise nor the identity
+$\Pr(g\mid x)=\nu(x+g)$ for individual inputs: only the input-averaged error law $\mu$
+enters, and through it only the histogram of error weights. The proof also never uses
+that $\sum_aA_a^\dagger A_a$ is a projector.
+\end{remark}
+
+The value is sharp.
+
+\begin{proposition}[Attainment]\label{c-prop:attain}
+There is a quantum instrument on $\mathcal E$ with $m=7$ output qubits, every Kraus
+operator of which has a stabilizer Choi vector, satisfying \eqref{c-eq:R} on
+$\mathcal E$, and readers given by Hermitian unitaries or by $0$, such that for every
+$x\in\mathcal E$ and every ordered pair $i\ne j$
+\[
+  \sum_ah_{a,ij}(A_a\lvert x\rangle,A_a\lvert x+s_{ij}\rangle)=\frac{13148}{78125}.
+\]
+In particular $C=13148/78125$, and $13148/78125$ is the maximum of $C$ over all flat
+affine (and over all stabilizer) Kraus families satisfying \eqref{c-eq:R} on
+$\mathcal E$.
+\end{proposition}
+
+\begin{proof}
+\emph{Branches.} A branch type $\tau$ is a block size $t_\tau$ and a parity
+$\beta_\tau$; a branch is a type together with a block $B\subseteq[8]$ of size $t_\tau$,
+the other positions being singletons of parity $0$. Let $Z_{B,\beta}$ be the set of $z$
+with $\sum_{i\in B}z_i=\beta$ and $z_i=0$ for $i\notin B$; it has $2^{t-1}$ elements.
+The types and probabilities are
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+$(t_\tau,\beta_\tau)$ & $(1,0)$&$(2,1)$&$(3,0)$&$(4,0)$&$(4,1)$&$(5,1)$&$(6,0)$&$(8,0)$&$(8,1)$\\
+\hline
+$5^8\lambda_\tau$ & 40545&90720&52080&92400&47040&53760&13440&128&512
+\end{tabular}
+\end{center}
+with $\sum_\tau\lambda_\tau=1$. Type $(1,0)$ means that all blocks are singletons, so
+$Z_{B,0}=\{0\}$ for each of its eight placements. The block $B$ is placed uniformly among
+the $\binom8{t_\tau}$ subsets of its size.
+
+\emph{Kraus operators.} For a branch $(\tau,B)$ and $g\in\F^8$ let
+$T=T_{\tau,B,g}=\{x\in\mathcal E:x+g\in Z_{B,\beta_\tau}\}$ and let
+$\varphi_B(x)\in\F^7$ list the bits $x_i$, $i\in B\setminus\{\max B\}$, padded with
+zeros. Set
+\[
+  A_{\tau,B,g}=\sqrt{\frac{\lambda_\tau}{\binom8{t_\tau}2^{t_\tau-1}}}
+  \sum_{x\in T}\lvert \varphi_B(x)\rangle\langle x\rvert,\qquad g_{\tau,B,g}=g .
+\]
+On $T$ the bits outside $B$ equal those of $g$, and the parity on $B$ is
+fixed, so $\varphi_B$ is injective on $T$ and $T$ is either empty
+or an affine subspace contained in $\mathcal E$. The Choi vector is a multiple of the
+indicator of the affine subspace $\{(x,\varphi_B(x)):x\in T\}$, hence a
+stabilizer Choi vector by Lemma~\ref{c-lem:affinestate}.
+
+\emph{Instrument and publication law.} Injectivity gives $A^\dagger A=
+\frac{\lambda_\tau}{\binom8{t_\tau}2^{t_\tau-1}}\Pi_{T}$. A fixed
+$x\in\mathcal E$ lies in $T$ for exactly the $2^{t_\tau-1}$ reports
+$g\in x+Z_{B,\beta_\tau}$, so $\sum_{a}A_a^\dagger A_a=\sum_\tau\lambda_\tau\Pi_{\mathcal
+E}=\Pi_{\mathcal E}$. For $x\in\mathcal E$ and $g$,
+\[
+  \sum_{a:g_a=g}\norm{A_a\lvert x\rangle}^2=\sum_\tau\frac{\lambda_\tau}{\binom8{t_\tau}}
+  \sum_{|B|=t_\tau}\frac{\mathbf 1[x+g\in Z_{B,\beta_\tau}]}{2^{t_\tau-1}},
+\]
+which is the probability of the error $z=x+g$ under the following law: draw $\tau$ with
+probability $\lambda_\tau$, then $B$ uniformly, then $z$ uniformly in
+$Z_{B,\beta_\tau}$. This mixture is invariant under
+permutations of $[8]$, as is $\nu$, so it equals $\nu$ if and only if the two weight
+histograms agree: $\sum_\tau 5^8\lambda_\tau\Pr[\wt(z)=w\mid\tau]=\binom8w4^{8-w}$ for
+$w=0,\dots,8$. These nine identities are verified exactly in
+Certificate~\ref{c-cert:attain}; the program also checks the error law directly for all
+$256$ strings $z$.
+
+\emph{Readers and contrast.} For the flag $(\tau,B,g)$ and the question $(i,j)$ put
+$H=X^{\varphi_B(s_{ij})}$ if $i,j\in B$ and $H=0$ otherwise. If $i,j\in B$ and
+$x\in T$, then $x+s_{ij}\in T$ and
+$\varphi_B(x+s_{ij})=\varphi_B(x)+\varphi_B(s_{ij})$, so
+$\mathrm{Re}\ip{A\lvert x\rangle}{HA\lvert x+s_{ij}\rangle}=\lambda_\tau/(\binom8{t_\tau}2^{t_\tau-1})$.
+Summing over the $2^{t_\tau-1}$ reports with $x\in T$ and over placements,
+\[
+  \sum_ah_{a,ij}(A_a\lvert x\rangle,A_a\lvert x+s_{ij}\rangle)=\sum_\tau\lambda_\tau
+  \Pr\nolimits_B[i,j\in B]=\sum_\tau\lambda_\tau\frac{\binom{t_\tau}2}{28}
+  =\frac{\mathbb E[P]}{28},
+\]
+with $\mathbb E[P]=\sum_\tau\lambda_\tau\binom{t_\tau}{2}=1840720/390625$, so the value is
+$13148/78125$. Maximality follows from Theorem~\ref{c-thm:ceiling}.
+\end{proof}
+
+\begin{certificate}[The optimal mixture]\label{c-cert:attain}
+\emph{Checked:} the nine weight-histogram identities
+$\sum_\tau5^8\lambda_\tau\Pr[\wt(z)=w\mid\tau]=\binom8w4^{8-w}$, the total
+$\sum_\tau5^8\lambda_\tau=390625$, the objective
+$\sum_\tau5^8\lambda_\tau\binom{t_\tau}2=1840720$ (equivalently
+$\mathbb E[P]/28=13148/78125$), and that every type in the table is an equality case of
+Certificate~\ref{c-cert:blocks}, as complementary slackness requires. The program then
+builds the $311$ distinct branches $(\tau,B)$ (the eight identical placements of type
+$(1,0)$ merged into one) and all Kraus operators of
+Proposition~\ref{c-prop:attain}, verifies \eqref{c-eq:R} for all $128\times256$ pairs
+$(x,g)$ in exact rationals, and computes the aligned sum for all $128$ inputs and $56$
+ordered pairs; every one equals $13148/78125$. \emph{Program:} \texttt{c\_check.py},
+part~5.
+\end{certificate}
+
+\subsection{The three-qubit witness}\label{c-sub:witness}
+
+Let
+\[
+  D=62500000,\qquad D^2=5^8\cdot10^{10}=3906250000000000,\qquad
+  D^2\nu(z)=4^{8-\wt(z)}\cdot10^{10}.
+\]
+Define integers $\alpha_+(w)$ (adding a one) and
+$\alpha_-(w)$ (removing a one) by the table below, and the residuals
+$\rho(w)=4^{8-w}10^{10}-(8-w)\alpha_+(w)^2-w\,\alpha_-(w)^2$.
+\begin{center}
+\begin{tabular}{c|rrr}
+$w$ & $\alpha_+(w)$ & $\alpha_-(w)$ & $\rho(w)$\\ \hline
+0 & 9050966 & 0 & 115734752\\
+1 & 1451383 & 12210421 & 30713936\\
+2 & 783836 & 4317036 & 7100032\\
+3 & 429325 & 1762422 & 6303623\\
+4 & 240000 & 763151 & 2204796\\
+5 & 138564 & 341291 & 2320307\\
+6 & 84852 & 155777 & 1433818\\
+7 & 60000 & 72111 & 25753\\
+8 & 0 & 35355 & 191800
+\end{tabular}
+\end{center}
+These are the amplitudes of the following rule, multiplied by $D$ and rounded down: given
+an error string $z$ of weight $w$, move to one of its eight neighbours $z+e_i$, removing
+a one with total probability $91/100$ split equally among the $w$ ones, and adding a one
+with total probability $9/100$ split equally among the $8-w$ zeros; at $w=0$ add a one
+and at $w=8$ remove a one with probability $1$. Thus, for $1\le w\le7$,
+\[
+  \alpha_-(w)=\Bigl\lfloor\sqrt{4^{8-w}10^{10}\cdot\tfrac{91}{100w}}\Bigr\rfloor,\qquad
+  \alpha_+(w)=\Bigl\lfloor\sqrt{4^{8-w}10^{10}\cdot\tfrac{9}{100(8-w)}}\Bigr\rfloor,
+\]
+while $\alpha_+(0)=\lfloor\sqrt{4^{8}10^{10}/8}\rfloor$ and
+$\alpha_-(8)=\lfloor\sqrt{10^{10}/8}\rfloor$. Only the integer table enters the
+statements below; all residuals are nonnegative. For $z\in\F^8$ and $i\in[8]$ put
+$\alpha_i(z)=\alpha_+(\wt(z))$ if $z_i=0$ and $\alpha_i(z)=\alpha_-(\wt(z))$ if $z_i=1$.
+Fix a bijection $\ell:[8]\to\F^3$ (the eight levels of three qubits).
+
+\begin{definition}[The three-qubit instrument]\label{c-def:witness}
+The flags are the main flags $(g,c)\in\F^8\times\F^8$ and the residual flags
+$(g,y)\in\F^8\times\mathcal E$; the report of both is $g$. For $x\in\F^8$,
+\begin{align*}
+  A_{g,c}\lvert x\rangle&=\frac{\mathbf 1[x\in\mathcal E]}{D}\sum_{i=1}^8
+  \mathbf 1[x=g+c+e_i]\,\alpha_i(x+g)\lvert \ell(i)\rangle,\\
+  R_{g,y}\lvert x\rangle&=\mathbf 1[x=y]\,\frac{\sqrt{\rho(\wt(y+g))}}{D}\lvert 000\rangle.
+\end{align*}
+The reader on a main flag for the question $(i,j)$ is
+$h(u,v)=\mathrm{Re}\ip{u}{H_{ij}v}$ with
+$H_{ij}=\lvert \ell(i)\rangle\langle \ell(j)\rvert+\lvert \ell(j)\rangle\langle \ell(i)\rvert$; on residual flags it is
+$0$.
+\end{definition}
+
+Given the report $g$ and the private centre $c$, the even inputs $g+c+e_i$ are stored as
+the levels $\ell(i)$; this is a coherent map, not a measurement of the error $x+g$. The
+operator $H_{ij}$ is Hermitian with eigenvalues $\pm1$ on
+$\operatorname{span}\{\lvert \ell(i)\rangle,\lvert \ell(j)\rangle\}$ and $0$ elsewhere, i.e.\ measure in
+the basis $\lvert \ell(i)\rangle\pm\lvert \ell(j)\rangle$, answer $\pm1$, and answer with a fair coin
+outside these two levels.
+
+\begin{proposition}[The witness]\label{c-prop:witness}
+The following hold.
+\begin{enumerate}
+\item $\sum_{g,c}A_{g,c}^\dagger A_{g,c}+\sum_{g,y}R_{g,y}^\dagger R_{g,y}=\Pi_{\mathcal
+E}$, so Definition~\ref{c-def:witness} is a quantum instrument on $\mathcal E$ with three
+output qubits.
+\item It satisfies the publication constraint \eqref{c-eq:R} on $S=\mathcal E$.
+\item For every $x\in\mathcal E$ and every ordered pair $i\ne j$,
+\[
+  \sum_{g,c}\mathrm{Re}\ip{A_{g,c}\lvert x\rangle}{H_{ij}A_{g,c}\lvert x+s_{ij}\rangle}=\frac{N}{D^2},
+  \qquad N=\sum_{k=0}^6\binom6k\Phi(k)=929987528063646,
+\]
+where $\Phi(k)=\sum_{a,b\in\F}2\,\theta(k,a,b)\,\theta(k,b,a)$ and
+$\theta(k,a,b)=\alpha_+(k+b)$ if $a=1$, $\theta(k,a,b)=\alpha_-(k+b+1)$ if $a=0$.
+\end{enumerate}
+Consequently the contrast is
+\[
+  C=\frac{929987528063646}{62500000^2}=\frac{464993764031823}{1953125000000000}
+  =0.238076807184\ldots
+\]
+\end{proposition}
+
+\begin{proof}
+(1) Fix a main flag $(g,c)$. The inputs on which $A_{g,c}$ is nonzero are among
+$g+c+e_1,\dots,g+c+e_8$, and $g+c+e_i$ is sent to the level $\ell(i)$; distinct inputs
+go to distinct basis vectors, so $A_{g,c}^\dagger A_{g,c}$ is diagonal. Each residual
+flag acts on one input. Hence the sum is diagonal, and its diagonal is computed in (2).
+
+(2) Fix $x\in\mathcal E$ and $g$, and put $z=x+g$, $w=\wt(z)$. For each level $i$ there
+is exactly one centre with $x=g+c+e_i$, namely $c=z+e_i$, contributing
+$\alpha_i(z)^2/D^2$. Exactly $8-w$ levels have $z_i=0$ and $w$ have $z_i=1$, so
+\[
+  \sum_c\norm{A_{g,c}\lvert x\rangle}^2+\norm{R_{g,x}\lvert x\rangle}^2=
+  \frac{(8-w)\alpha_+(w)^2+w\alpha_-(w)^2+\rho(w)}{D^2}=\frac{4^{8-w}10^{10}}{D^2}=\nu(z).
+\]
+For odd $x$ every row vanishes. Summing over $g$ gives $1$ on $\mathcal E$, completing (1).
+
+(3) Put $x'=x+s_{ij}\in\mathcal E$ and $u=DA_{g,c}\lvert x\rangle$, $v=DA_{g,c}\lvert x'\rangle$. Then
+$\ip{u}{H_{ij}v}=\bar u_iv_j+\bar u_jv_i$ in level coordinates, all real. The product
+$u_iv_j$ is nonzero only if $c=x+g+e_i$ and $c=x'+g+e_j$; these coincide. So
+\[
+  \sum_{g,c}u_iv_j=\sum_g\alpha_i(x+g)\,\alpha_j(x+g+s_{ij})
+  =\sum_{c\in\F^8}\alpha_i(c+e_i)\,\alpha_j(c+e_j),
+\]
+substituting $c=x+g+e_i$. The term $u_jv_i$ gives the same sum with $c=x+g+e_j$. The
+total $2\sum_c\alpha_i(c+e_i)\alpha_j(c+e_j)$ is independent of $x$. Write $a=c_i$,
+$b=c_j$ and $k$ for the weight of $c$ on the other six positions. If $a=1$ the string
+$c+e_i$ has a zero at $i$ and weight $k+b$, so $\alpha_i(c+e_i)=\alpha_+(k+b)$; if $a=0$
+it has a one at $i$ and weight $k+b+1$, so $\alpha_i(c+e_i)=\alpha_-(k+b+1)$. Thus
+$\alpha_i(c+e_i)=\theta(k,a,b)$ and symmetrically $\alpha_j(c+e_j)=\theta(k,b,a)$.
+Summing over $a,b$ and over the $\binom6k$ choices of the other bits gives $N$. The
+numerical value is evaluated in Certificate~\ref{c-cert:witness}.
+
+Since the residual flags carry the zero reader, the aligned sum per input and ordered
+pair is $N/D^2$, and averaging over $x\in\mathcal E$ and the $56$ ordered pairs gives
+$C=N/D^2$.
+\end{proof}
+
+The values of $\Phi(k)$ are as follows.
+\begin{center}
+\begin{tabular}{c|r|r}
+$k$ & $\binom6k$ & $\Phi(k)$\\ \hline
+0&1&458695171446964\\
+1&6&48734194718888\\
+2&15&8973643432362\\
+3&20&1866097931902\\
+4&15&420904977554\\
+5&6&102900625682\\
+6&1&29599762482
+\end{tabular}
+\end{center}
+
+\begin{certificate}[The witness]\label{c-cert:witness}
+\emph{Checked in integers:} the table $\alpha_\pm$ equals the rounded-down amplitudes of
+the stated rule for $w=0,\dots,8$; all $\rho(w)\ge0$; for all $128$ even $x$ and all
+$256$ reports $g$ the identity in part (2) of Proposition~\ref{c-prop:witness}; for all
+$65536$ main flags, injectivity of inputs into levels. \emph{Contrast:} for all $128$
+even inputs and all $56$ ordered pairs the sum
+$D^2\sum_{g,c}\mathrm{Re}\ip{A_{g,c}x}{H_{ij}A_{g,c}x'}$ is computed directly from
+Definition~\ref{c-def:witness} as a sum over flags; all $7168$ values coincide and equal
+$929987528063646$. The same number is obtained from $\sum_k\binom6k\Phi(k)$ and from
+$2\sum_c\alpha_i(c+e_i)\alpha_j(c+e_j)$ for each of the $28$ pairs. Then
+$238076805\cdot10^{-9}<N/D^2<238076815\cdot10^{-9}$ and
+$13148/78125<2380078\cdot10^{-7}<N/D^2$. \emph{Program:} \texttt{c\_check.py}, parts
+6--8.
+\end{certificate}
+
+\begin{proposition}[Basis-measurement comparator]\label{c-prop:comparator}
+With flags $(g,y)\in\F^8\times\mathcal E$, $m=0$, report $g$ and
+$B_{g,y}\lvert x\rangle=\mathbf 1[x=y]\sqrt{\nu(y+g)}$, the family is a quantum instrument on
+$\mathcal E$ with stabilizer Choi vectors, satisfies \eqref{c-eq:R} on $\mathcal E$, and
+has $C=0$ for every reader.
+\end{proposition}
+
+\begin{proof}
+The Choi vector of $B_{g,y}$ is a multiple of the basis vector $\lvert y\rangle$; with the checks
+$w(x)=(-1)^{x_i+y_i}w(x)$, $i\in[8]$, Lemma~\ref{c-lem:affinestate} applies with
+$L=\{y\}$. Further $\sum_{y}\norm{B_{g,y}\lvert x\rangle}^2=\nu(x+g)\mathbf 1[x\in\mathcal E]$ and
+$\sum_{g,y}B^\dagger_{g,y}B_{g,y}=\Pi_{\mathcal E}$. Each $B_{g,y}$ is nonzero on one
+input only, so $p(x)p(x+s_{ij})=0$ and every term of \eqref{c-eq:contrast} vanishes by
+\eqref{c-eq:contract}.
+\end{proof}
+
+\begin{theorem}[Separation at fixed public statistics]\label{c-thm:separation}
+On the even sector $\mathcal E$ with the publication law \eqref{c-eq:nu}:
+\begin{enumerate}
+\item every Kraus family with public report satisfying \eqref{c-eq:R} whose Kraus
+operators have stabilizer Choi vectors (more generally, are flat affine) has
+$C\le13148/78125=0.1682944$ for every reader, and this value is attained;
+\item the three-qubit instrument of Definition~\ref{c-def:witness}, with binary
+observables as readers, satisfies the same constraint \eqref{c-eq:R} and has
+\[
+  C=\frac{929987528063646}{62500000^2}\in\Bigl(\frac{238076805}{10^9},
+  \frac{238076815}{10^9}\Bigr);
+\]
+\item the basis-measurement instrument satisfies the same constraint, is stabilizer and
+has $C=0$.
+\end{enumerate}
+In particular the witness exceeds the ceiling by more than $0.0697$, and no flat affine,
+in particular no stabilizer, Kraus family reproduces its public statistics together with
+its contrast.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{c-thm:ceiling} with $S=\mathcal E$, Proposition~\ref{c-prop:attain},
+Proposition~\ref{c-prop:witness}, Certificate~\ref{c-cert:witness} and
+Proposition~\ref{c-prop:comparator}. The difference is
+$N/D^2-13148/78125=136293764031823/1953125000000000>0.0697$.
+\end{proof}
+
+The witness escapes the ceiling because its main rows are not flat affine. When
+$g+c$ is odd, the power profile of $A_{g,c}$ is supported on the eight strings
+$g+c+e_1,\dots,g+c+e_8$; these do not form an affine subspace (an affine subspace
+containing $g+c+e_1,g+c+e_2,g+c+e_3$ contains their sum $g+c+e_1+e_2+e_3$), and the
+weights $\alpha_i(x+g)^2$ are unequal; they are chosen so that the publication law holds
+exactly.
+
+\subsection{Scope of the statements}\label{c-sub:scope}
+
+\begin{remark}[What is bounded]\label{c-rem:scope}
+Four limitations should be kept in view.
+\begin{enumerate}
+\item The ceiling bounds the instrument as a whole: the contrast is averaged over all
+flags with their probabilities. It is not a bound on the contrast conditioned on a
+particular report. In the attaining instrument, the branches with a single block of size
+$8$ have conditional contrast $1$ and total probability $640/390625$.
+\item The comparison is made inside one model: Kraus families with a public report
+obeying \eqref{c-eq:R}, readers obeying \eqref{c-eq:contract} and seeing the full flag,
+and contrast averaged over the $56$ ordered pairs. The relaxations on the reader side
+only enlarge what stabilizer devices may do. Both sides of the separation use the same
+admissible inputs, the same report law and the same reader class.
+\item The three-qubit value is a lower bound on what non-stabilizer instruments achieve;
+no optimality over all quantum instruments is claimed. The rounding to multiples of
+$1/D$ is part of the definition of the device, and both numbers compared are exact
+rationals.
+\item No statement is made about magic monotones, robustness measures or gate counts
+beyond the following. If an instrument with binary-observable readers reaches a contrast
+above $13148/78125$ under \eqref{c-eq:R}, then in every decomposition of it into Kraus
+operators some Kraus operator has a power profile that is not flat on an affine
+subspace, and hence has no stabilizer Choi vector. (Refining the flags and keeping the
+same observables does not change the contrast, because the aligned entries add over a
+refinement.)
+\end{enumerate}
+\end{remark}
