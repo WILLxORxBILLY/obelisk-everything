@@ -1,0 +1,1304 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-21T03:50:00-06:00",
+  "session_id": "c_ceb2ee15c97f2b67",
+  "workspace_roots": {
+    "shipping_workspace": "/Users/will/ArkenOS/obelisk-v7-ship",
+    "frozen_v7_monorepo": "/Users/will/Developer/obelisk-v7 (commit a876894371a9f56a1a0670d20734fbb2b49933cf, tag v7.0-wave8-freeze)",
+    "frozen_v6_monorepo": "/Users/will/Developer/obelisk-v6",
+    "palomar_comparators": "/Users/will/ArkenOS/obelisk-v7-ship/palomar (commit 2849d2675768ccc44c5bd22066389afc931badc8)",
+    "v7_worktree_certificates": "/Users/will/ArkenOS/obelisk-v7-ship/v7-worktree/research/v7"
+  },
+  "concepts": [
+    {
+      "id": "F2_SYMPLECTIC",
+      "label": "F_2 Symplectic Polar Spaces & Commutation Forms",
+      "description": "Alternating bilinear forms B(x,y), quadratic polarizations pol(f), hyperbolic quadrics Q^+(2m-1,2), and central-commutator group classifications."
+    },
+    {
+      "id": "WALSH_FOURIER",
+      "label": "Walsh--Hadamard Spectra & 2-Adic Valuation",
+      "description": "Fourier characters (-1)^{<t,x>}, 2-adic divisibility 2^{n-s} | W_f(t), Walsh square identities, and fixed-weight Pauli Walsh shells."
+    },
+    {
+      "id": "PAULI_CONTEXTUALITY",
+      "label": "Pauli Observables, Stabilizer Operations & Contextuality",
+      "description": "Multi-qubit Weyl-Heisenberg/Pauli representations, binary linear constraint systems, Peres-ray reflections, and affine-flat stabilizer Choi vectors."
+    },
+    {
+      "id": "CLIFFORD_HYPERCONTRACTIVITY",
+      "label": "Even Clifford Schatten Contractions & Quantum Harper LSI",
+      "description": "Noise semigroup T_r = r^N on Cl_{2n}^+, four-word cocycle-preserving pairings, frame transition overlaps S(E,F), and logarithmic Sobolev rates."
+    },
+    {
+      "id": "GROUP_COHOMOLOGY",
+      "label": "Finite-Group Cohomology H^4(G, U(1)) & Slant Products",
+      "description": "(3+1)D Dijkgraaf-Witten twists, Eilenberg-Zilber shuffle chains, iterated flux slants, and crossed-module Borromean loop braiding."
+    },
+    {
+      "id": "NON_ABELIAN_HOLONOMY",
+      "label": "Nilpotent Q_8 vs Non-Solvable A_5 Holonomy",
+      "description": "Degree-2 nilpotent collapse on Q_8 vs perfect A_5 commutator universality (Barrington) and 2-manifold van Kampen surface CSPs."
+    },
+    {
+      "id": "BOOLEAN_CIRCUIT_COMPLEXITY",
+      "label": "Multiplicative Complexity & Straight-Line {XOR, AND, 1} DAGs",
+      "description": "Boyar-Peralta normal form, unrestricted nonlinear feedback, multi-output width trade-offs J_w(f), and exponential affine-coset vs linear DAG separations."
+    },
+    {
+      "id": "CSTAR_REPRESENTATIONS",
+      "label": "Finite-Dimensional C*-Algebras, Inclusion Index & Instruments",
+      "description": "Carrier-algebra inclusion index over visible diagonals, trace-weighted von Neumann entropy floors, and operator vs vector anticommutation norms."
+    },
+    {
+      "id": "FUSION_CATEGORIES",
+      "label": "Tambara--Yamagami Fusion Rings & Weight-Independent Index",
+      "description": "Frobenius-Perron complete index locking of non-invertible duality lines and pointed vs non-pointed fusion ring dichotomy."
+    },
+    {
+      "id": "MONITORED_QUANTUM_WALKS",
+      "label": "Monitored Quantum Walks, Dark Subspaces & Escape Horizons",
+      "description": "Alternating-matching unitaries on graphs, arc-confined dark subspaces, unit-circle boundary scattering, and exact 2d+1 observability horizons."
+    },
+    {
+      "id": "REED_MULLER_CODING",
+      "label": "Second-Order Reed--Muller Cosets & Unique Decoding",
+      "description": "Cosets of RM(1, 2m) inside RM(2, 2m), odd Hamming edit shells around hyperbolic quadrics, and line-count localization."
+    },
+    {
+      "id": "CSP_RELAXATION_BLINDNESS",
+      "label": "Simultaneous LP, Z-Affine & Z_m Relaxation Blindness",
+      "description": "Topological 2-complex CSPs whose global holonomy is UNSAT while every <=(2N+3)-local LP, integer-affine, and modular marginal is consistent."
+    },
+    {
+      "id": "RATIONAL_SOS_INTERVAL_CERT",
+      "label": "Exact Rational Bernstein, SOS & Integer-Schur Certificates",
+      "description": "Floating-point-free stdlib Python rational interval branch-and-bound, cleared-denominator polynomial SOS facets, and integer Schur PSD checks."
+    },
+    {
+      "id": "INFORMATION_THEORY",
+      "label": "Distributed Simulation & Wyner Common Information",
+      "description": "Conditional-independence decompositions of multivariate parity laws, Caratheodory support sharpening, and convex envelope phase transitions."
+    },
+    {
+      "id": "OPERATOR_SCATTERING",
+      "label": "Unitary Boundary-Scattering Generating Functions",
+      "description": "Transfer functions A(z) = A + zB(I-zD)^{-1}C on |z|=1 with positive angular derivative h_z^dagger h_z and divided-difference spectral splitting."
+    },
+    {
+      "id": "PHASE_TRANSITION",
+      "label": "Non-Convex Envelope & Dimension Phase Transitions",
+      "description": "Sharp structural thresholds: tangency root z_n (n>=3), 7-equation LCS ceiling (r<=7 vs r>=8), and q/4 edit-radius descent boundary."
+    },
+    {
+      "id": "CONVEX_ENVELOPE",
+      "label": "Lower Convex Envelope & Biconjugate Reduction",
+      "description": "Collapsing exponential-dimensional probability/entropy programs to scalar lower convex envelopes."
+    },
+    {
+      "id": "TOPOLOGICAL_GAUGE_THEORY",
+      "label": "(3+1)D Topological Orders & Loop Excitations",
+      "description": "Gauge-invariant three-loop braiding traces along central base holonomies."
+    }
+  ],
+  "papers": [
+    {
+      "id": "01_parity-wyner",
+      "slug": "parity-wyner",
+      "companion_slug": "parity-wyner-isit",
+      "title": "Wyner Common Information of Noisy Parity",
+      "status": "RENDERED_AND_BUNDLED (IEEEtran Journal + 5-Page ISIT Layout)",
+      "msc_or_keywords": "Common information, distributed simulation, multivariate parity, phase transition, Wyner common information",
+      "target_venues": [
+        "IEEE ISIT 2027 (deadline 2027-01-10 AoE)",
+        "IEEE Transactions on Information Theory"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/parity-wyner",
+        "ship_isit_tex": "/Users/will/ArkenOS/obelisk-v7-ship/papers/parity-wyner/parity-wyner-isit.tex",
+        "ship_journal_tex": "/Users/will/ArkenOS/obelisk-v7-ship/papers/parity-wyner/parity-wyner.tex",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/parity-wyner-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/parity-wyner-arxiv.tar.gz",
+        "palomar_comparator": "/Users/will/ArkenOS/obelisk-v7-ship/palomar/parity-wyner",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7 (commit a876894371a9f56a1a0670d20734fbb2b49933cf)"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work/orig/parity-wyner.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work/out/parity-wyner.tex",
+      "concepts": [
+        "WALSH_FOURIER",
+        "CONVEX_ENVELOPE",
+        "PHASE_TRANSITION",
+        "INFORMATION_THEORY"
+      ],
+      "core_question": "How much shared common randomness C_n(lambda) is needed by n >= 3 non-communicating terminals to locally simulate n unbiased binary signs whose proper subsets are mutually independent while E[prod S_i] = lambda in [-1,1]?",
+      "main_theorems_summary": [
+        "Exact envelope formula (Theorem 1 / Proposition 1): Symmetrizing conditional product laws over balanced sign patterns of fixed parity cancels all 2^n - 2 nonempty proper Walsh moments at zero entropy cost, reducing the 2^n-constraint problem to C_n(lambda) = \\widehat{g}_n(|lambda|) - (1 - h_2((1+|lambda|)/2)), where g_n(z) = n(1 - h_2((1+z^{1/n})/2)).",
+        "n >= 3 Phase Transition at Unique Tangency Root z_n in (0,1) (Lemma 2 & Theorem 1): Whereas g_2(z) is strictly convex (z_2 = 0), for every n >= 3 g_n has a unique inflection/tangency root z_n in (0,1) (z_3 \u2248 0.852, z_4 \u2248 0.963, z_6 \u2248 0.997). For |lambda| <= z_n, an intermittent source mixing active strength z_n^{1/n} with idle fair coins achieves a linear chord slope; for |lambda| >= z_n, a continuously active source of strength |lambda|^{1/n} is optimal.",
+        "Sharpened Caratheodory Support & High-Dimensional Limit: Optimal simulation requires at most 1 + 2^{n-1} auxiliary states (sharpening general Caratheodory 2^n + 1). Although total correlation is <= 1 bit, per-terminal common information converges to C_n(lambda)/n -> |lambda| bits as n -> infinity."
+      ],
+      "proof_mechanisms": [
+        "Walsh-Fourier character isolation: P_lambda(s) = 2^{-n}(1 + lambda prod s_i) is the unique distribution on {-1,1}^n with uniform proper marginals.",
+        "Equal-magnitude symmetrization (Lemma 1): Replacing heterogeneous conditional biases (r_1,...,r_n) with fixed product prod r_i = z by uniform magnitude z^{1/n} strictly reduces conditional mutual information via concavity/log-convexity in artanh coordinates.",
+        "Biconjugate / lower convex envelope minorant analysis (Lemma 2): Secant-tangent uniqueness g_n(z_n)/z_n = g_n'(z_n) yields unique phase boundary z_n."
+      ],
+      "conjectures_and_open": [
+        "Asymmetric / non-uniform parity mixtures where lower-order Walsh characters carry small non-zero biases alongside full n-parity."
+      ],
+      "counterexamples_and_witnesses": [
+        "Three-terminal gap witness (n=3, Pr(S_1 S_2 S_3 = +1) = 0.7 => lambda = 0.4 < z_3 \u2248 0.852): Exact Wyner common information is C_3(0.4) \u2248 1.045 bits, strictly exceeding the 2-variable grouped super-terminal lower bound C_2(0.4) \u2248 0.505 bits by >2x because W must also decorrelate the two grouped terminals.",
+        "Asymptotic amplification witness: Watanabe total correlation satisfies T(S_1;...;S_n) = 1 - h_2((1+lambda)/2) <= 1 bit for all n, yet C_n(lambda) ~ n|lambda| grows linearly in n."
+      ],
+      "editorial_arc": [
+        "Removed 3 artificial \\clearpage page breaks in parity-wyner.tex and fixed [conference]-locked \\IEEEPARstart failure in parity-wyner-isit.tex.",
+        "Rewrote staccato 6-sentence inventory abstract into 4-move IEEE abstract highlighting the n=2 vs n>=3 broadcast paradox, Walsh parity symmetrization, z_n phase transition, and C_n(lambda)/n -> |lambda| scaling.",
+        "Condensed verbose declaration-by-declaration verification listing into a crisp IEEE reproducibility paragraph referencing Lean 4.36.0 ParityWyner / palomar/parity-wyner (NoisyParity). 28/28 AST math locks preserved byte-identical."
+      ],
+      "ast_locks": {
+        "preserved": 28,
+        "intentional_edits": 0,
+        "total_orig": 28
+      },
+      "visualization": "fig1_wyner_phase_transition",
+      "original_abstract": "Consider $n$ binary variables for which every proper subcollection is uniform and the product of the signs has mean $\\lambda$. We evaluate their multivariate Wyner common information. The optimization over conditionally independent representations reduces exactly to the lower convex envelope of a scalar entropy function. For $n\\ge3$ an interior transition separates two optimal constructions. Below the transition a source of fixed strength is used intermittently. Above it a single strength suffices. A tangent from the origin determines the transition, which is absent for two variables. At fixed correlation the common information per variable tends to $|\\lambda|$ bits.",
+      "rendered_abstract": "For two correlated binary signs, Wyner's common information is achieved by passing a single shared binary source through independent symmetric channels, whereas broadcasting one scalar sign to $n\\ge3$ terminals induces pairwise correlations that violate higher-order parity laws. We determine the exact multivariate Wyner common information $C_n(\\lambda)$ of $n$ binary signs whose proper subsets are mutually independent and uniform while their full product has expectation $\\lambda\\in[-1,1]$. By symmetrizing conditional product laws over balanced sign patterns of fixed parity---cancelling all proper moments at zero entropy cost---we reduce the $2^n$-constraint optimization to the lower convex envelope of a scalar entropy function. Unlike the two-variable case, for every $n\\ge3$ a unique tangency root $z_n\\in(0,1)$ separates two optimal regimes: below $z_n$, an intermittent source of fixed strength mixed with idle fair signs attains a linear envelope slope, while above $z_n$ a continuously active source of strength $|\\lambda|^{1/n}$ is optimal, requiring at most $1+2^{n-1}$ auxiliary states throughout. Although total correlation remains bounded by one bit, the common information per variable converges to $|\\lambda|$ bits as $n\\to\\infty$; the envelope reduction, phase transition, and asymptotic rate are formally verified in Lean~4.",
+      "env_counts": {
+        "theorem": 1,
+        "lemma": 2,
+        "proposition": 1
+      },
+      "total_envs": 4
+    },
+    {
+      "id": "02_binary-lcs-dimension-gap",
+      "slug": "binary-lcs-dimension-gap",
+      "title": "Operator versus Pauli Dimension in Binary Linear Constraint Systems: Small Tables, an Exponential Gap, and a Seven-Equation Ceiling",
+      "status": "RENDERED_COMPILED_BUNDLED (44 pages, Type-1 Latin Modern PDF)",
+      "msc_or_keywords": "Primary 81P13; Secondary 20F05, 05C10, 81P40, 68V15 | Linear constraint system, solution group, Pauli operators, contextuality, Kochen--Specker, nonlocal games, formal verification",
+      "target_venues": [
+        "Communications in Mathematical Physics",
+        "Quantum",
+        "Journal of Mathematical Physics"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/binary-lcs-dimension-gap",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/binary-lcs-dimension-gap.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/binary-lcs-dimension-gap-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/binary-lcs-dimension-gap-arxiv.tar.gz",
+        "seed_json": "/Users/will/ArkenOS/obelisk-v7-ship/papers/binary-lcs-dimension-gap/anc/data/seed.json",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work2/orig/binary-lcs-dimension-gap/binary-lcs-dimension-gap.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work2/out/binary-lcs-dimension-gap/binary-lcs-dimension-gap.tex",
+      "concepts": [
+        "F2_SYMPLECTIC",
+        "PAULI_CONTEXTUALITY",
+        "GROUP_EMBEDDING",
+        "CSTAR_REPRESENTATIONS"
+      ],
+      "core_question": "In canonical binary linear constraint systems (Mermin-Peres square, Mermin pentagram), signed Pauli observables achieve the minimal quantum Hilbert-space dimension. Does restricting from general unitary involutions (d_unit) to signed Pauli observables (d_Pauli) ever incur a finite, exponential, or infinite dimension penalty over F_2, and what is the smallest equation threshold where a gap can emerge?",
+      "main_theorems_summary": [
+        "Central-Commutator Collapse (Theorem A(1)): Via symplectic commutation forms over F_2, d_cent(S) = d_Pauli(S) for every binary LCS S.",
+        "Infinite & Finite Small-Table Separations (Theorem A(2)-(3)): Using real reflections along the 24 Peres rays in R^4, an equation-minimal (24-variable, 18-equation) binary LCS F achieves d_unit(F) = 4 while admitting NO finite-dimensional Pauli solution (d_Pauli(F) = infinity); a companion equation-minimal (27-variable, 19-equation) binary LCS H achieves d_unit(H) = 4 and d_Pauli(H) = 8.",
+        "Exponential Amplification (Theorem B): Scaling a 1084-seed-equation polynomial/groupgadget produces an explicit family S_k on 1201k variables (formally verified in Lean 4) with d_unit(S_k) = 64^k and d_cent(S_k) = d_Pauli(S_k) = 128^k (multiplicative gap 2^k).",
+        "Sharp Seven-Equation Ceiling (Theorem C): Every solvable binary LCS with r <= 7 equations satisfies d_unit(S) = d_Pauli(S) <= 256 (attained at n=22 variables, r=7 equations; dropping to <= 8 for r <= 6). Consequently, any unitary-vs-Pauli dimension gap requires at least r >= 8 equations and n >= 10 variables."
+      ],
+      "proof_mechanisms": [
+        "Symplectic central extension classification: Any finite group generated by involutions with central commutators embeds irreducibly into a k-qubit Pauli group of dimension 2^k matching half the symplectic rank of its commutation bilinear form.",
+        "24-Peres-ray reflection geometry: Real rank-1/rank-2 reflections in O(4) satisfy 3-term F_2 orthogonality relations whose solution group has non-central commutators blocking every abelian-by-central Pauli representation.",
+        "Kuratowski minor & 153,839-family completion census (part-seven.tex): Exhaustive classification of <=7-equation hypergraphs modulo row operations, punctual reductions, and 14 nonplanar 6-vertex Kuratowski obstructions."
+      ],
+      "conjectures_and_open": [
+        "Conjecture 2.27 (f-thm:V12, demoted from unproved Theorem 2.27!): A sharpened 12-variable / intermediate equation-count threshold between r=8 and r=18 for minimal unitary-vs-Pauli divergence (accompanied by Remark 2.28 detailing the reduction outline and finite computational evidence).",
+        "Exact minimum equation count r in {8,...,17} admitting d_unit(S) < d_Pauli(S)."
+      ],
+      "counterexamples_and_witnesses": [
+        "System F (24 vars, 18 eqs): Explicit 4x4 real reflection witness achieving d_unit = 4 with d_Pauli = infinity (every 17-equation deletion drops to d_Pauli <= 8!).",
+        "System H (27 vars, 19 eqs): Explicit 4x4 unitary witness vs 3-qubit (d=8) Pauli witness, equation-minimal for finite separation.",
+        "Sharp 7-equation witness (22 vars, 7 eqs): Explicit 256x256 Pauli/unitary realization attaining the r=7 ceiling d_unit = d_Pauli = 256."
+      ],
+      "editorial_arc": [
+        "Rewrote 7-sentence 'We compare / We show / We give' variable-count abstract into 4-move Example A publication abstract.",
+        "Demoted unestablished Theorem 2.27 ('We give only a sketch of its proof and do not regard it as established') to Conjecture 2.27 + Remark 2.28, updating Corollary 2.29.",
+        "Repaired mis-nested \\begin{proof} inside \\begin{remark} in part-seven.tex, promoted complete proofs of Lemmas 3.28 & 3.31 from [Proof sketch] to \\begin{proof}, and mapped all 9 bare script citations to bundled anc/certificates/{m6p,m7}/...",
+        "Live arXiv verification ruling on Ref. [5] (\\bibitem{foc}, arXiv:2601.11367): Confirmed live on arXiv.org that arXiv:2601.11367 (Jan 16, 2026) IS authored by M. Frembs, C. Okay, and H. Y. Chung\u2014preserving an accurate citation rather than corrupting it. 155/161 locked AST blocks preserved byte-identical."
+      ],
+      "ast_locks": {
+        "preserved": 155,
+        "intentional_edits": 6,
+        "total_orig": 161
+      },
+      "visualization": "fig2_lcs_dimension_phase_diagram",
+      "original_abstract": "A binary linear constraint system has an operator solution when its variables can be assigned Hermitian involutions such that the variables of each equation commute and multiply to $\\pm I$ as the right-hand side prescribes. The Mermin--Peres magic square shows that operator solutions can exist when classical ones do not, and in that example the solution is built from Pauli operators. We compare the least dimension $d_{\\mathrm{unit}}$ of an operator solution with the least dimension $d_{\\mathrm{Pauli}}$ of a solution by signed Pauli tensors, and with the least dimension $d_{\\mathrm{cent}}$ of a solution whose group commutators are central. We show $d_{\\mathrm{cent}}=d_{\\mathrm{Pauli}}$ for every system. We give a $27$-variable, $19$-equation system with $d_{\\mathrm{unit}}=4$ and $d_{\\mathrm{Pauli}}=8$, and a $24$-variable, $18$-equation system built from the $24$ rays of Peres with $d_{\\mathrm{unit}}=4$ and no Pauli solution in any dimension; both are minimal under deletion of equations. We give a family of systems with $1201k$ variables and exact values $d_{\\mathrm{unit}}=64^k$ and $d_{\\mathrm{cent}}=d_{\\mathrm{Pauli}}=128^k$; this result is kernel-checked in Lean~4. Every system with at most seven equations and a finite-dimensional operator solution has $d_{\\mathrm{unit}}=d_{\\mathrm{Pauli}}\\le256$ (attained), and $\\le8$ with at most six equations; so a gap needs at least eight equations and ten variables.",
+      "rendered_abstract": "In canonical binary linear constraint systems (LCS) such as the Mermin--Peres magic square and Mermin's pentagram, quantum contextuality is realized at minimal Hilbert-space dimension by signed tensor products of Pauli operators. Whether restricting to Pauli observables incurs a dimension penalty for general binary systems over $\\F$ has remained open. Comparing the minimal unitary operator dimension $\\du$, the minimal central-commutator dimension $d_{\\mathrm{cent}}$, and the minimal signed-Pauli dimension $\\dP$, we first prove via symplectic commutation forms over $\\F$ that $d_{\\mathrm{cent}}=\\dP$ for every binary LCS. By contrast, general operator solutions can be strictly---and even exponentially---smaller. Using real reflections along the $24$ Peres rays, we construct an equation-minimal $24$-variable, $18$-equation system with $\\du=4$ that admits no Pauli solution in any finite dimension ($\\dP=\\infty$), alongside an equation-minimal $27$-variable, $19$-equation system with $\\du=4$ and $\\dP=8$. Scaling this obstruction yields an explicit family on $1201k$ variables---formally verified in the Lean~4 theorem prover---with $\\du=64^k$ and $d_{\\mathrm{cent}}=\\dP=128^k$. Finally, we establish a sharp small-system threshold: every solvable binary LCS with at most seven equations satisfies $\\du=\\dP\\le256$ (attained at $22$ variables and $7$ equations, dropping to $8$ for at most six equations), forcing any unitary-versus-Pauli dimension gap to require at least eight equations and ten variables.",
+      "env_counts": {
+        "maintheorem": 3,
+        "definition": 7,
+        "remark": 9,
+        "lemma": 40,
+        "corollary": 4,
+        "proposition": 12,
+        "theorem": 14,
+        "conjecture": 1,
+        "certificate": 10
+      },
+      "total_envs": 100
+    },
+    {
+      "id": "03_hc4-walsh-complexity",
+      "slug": "hc4-walsh-complexity",
+      "title": "2-Adic Walsh Divisibility and the Multiplicative Complexity of Small Cycle Polynomials",
+      "status": "RENDERED_COMPILED_BUNDLED (33 pages, Type-1 Latin Modern PDF)",
+      "msc_or_keywords": "Primary 68Q17; Secondary 94D10, 06E30, 68V15 | Multiplicative complexity, Boolean circuits, Walsh--Hadamard transform, 2-adic valuation, Hamiltonian cycle polynomial, symplectic geometry, formal verification",
+      "target_venues": [
+        "Computational Complexity",
+        "CCC (Conference on Computational Complexity)",
+        "Theoretical Computer Science"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/hc4-walsh-complexity",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/hc4-walsh-complexity.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/hc4-walsh-complexity-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/hc4-walsh-complexity-arxiv.tar.gz",
+        "palomar_comparator": "/Users/will/ArkenOS/obelisk-v7-ship/palomar/hc4-nine",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work2/orig/hc4-walsh-complexity/hc4-walsh-complexity.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work2/out/hc4-walsh-complexity/hc4-walsh-complexity.tex",
+      "concepts": [
+        "F2_SYMPLECTIC",
+        "WALSH_FOURIER",
+        "BOOLEAN_CIRCUIT_COMPLEXITY"
+      ],
+      "core_question": "Schnorr's algebraic degree bound J_1(f) >= deg(f) - 1 gives only 3 AND gates for the 12-variable directed 4-cycle parity polynomial HC_4 (degree 4) and 4 AND gates for 20-variable HC_5 (degree 5). Can 2-adic divisibility and higher 2-adic digits of the Walsh-Hadamard spectrum break the degree barrier against unrestricted wire reuse and nonlinear feedback?",
+      "main_theorems_summary": [
+        "Character-Omission 2-Adic Divisibility & Modulo-8 Digit Expansion (Theorem A / Section 3): Any s-gate {XOR, AND, 1} circuit on n inputs (s <= n) forces 2^{n-s} | W_f(t) for all t in F_2^n. In the tight regime where D(t) = W_f(t)/2^{n-s} is everywhere odd, the 2s circuit operands have full rank and D(t) === (-1)^{delta(t)} + 4 H(t) (mod 8) with deg(delta) <= 2 and deg(H) <= 4 constrained by the symplectic geometry of the gate operands.",
+        "Directed Cycle Bounds for HC_4 and HC_5 (Theorem B): For HC_4 (12 arcs, 6 directed 4-cycles, v_2(W(t)) = 4 everywhere), 9 <= J_1(HC_4) <= 15 and 2-output decoder complexity J_2(HC_4) >= 8. For HC_5 (20 arcs, 24 directed 5-cycles, v_2(W(t)) = 5 everywhere), J_1(HC_5) >= 16 and J_2(HC_5) >= 15.",
+        "Exact Multi-Output Decoder Width Trade-Offs (Theorem C): For circuits feeding w affine wires into an uncounted arbitrary decoder F_2^w -> F_2, determines the exact gate-vs-width curve J_w(f) for all quadratic forms (via rank pol(f)) and for sums of m disjoint cubic monomials F_m."
+      ],
+      "proof_mechanisms": [
+        "Quartic contraction & polar radical detection on HC_4: Quartic part of H has 51 monomials whose 66x66 disjoint-pair contraction matrix over F_2 has rank 30 > C(8,2) = 28; independently, rank pol(delta) = 6 gives a 6-dimensional radical R on all 63 nonzero vectors of which H has nonzero 4th differences, forcing 12 + 6 = 18 > 2*8 = 16.",
+        "Second-digit radical derivative ranks on HC_5: On the 14-dimensional polar radical R of delta (2^{14} = 16,384 directions), deg(Delta_h H) <= 2 and rank pol(Delta_h H) concentrates at 14 (7,320 vectors) and 16 (8,400 vectors), violating the 15-gate subset-counting inequality across all u in {0,...,10}.",
+        "Sink-rigidity & available-function pool coset bounds for width-w decoders."
+      ],
+      "conjectures_and_open": [
+        "Exact value of J_1(HC_4) within {9,...,15} (note: subsequent Wave 8 register notes a 14-AND upper bound construction, leaving the exact minimum between 9 and 14 open).",
+        "Extending 2-adic character-omission obstructions past the s = n valuation saturation horizon."
+      ],
+      "counterexamples_and_witnesses": [
+        "Two 9-gate modulo-8 matching counterexamples (Remark 4.14): E_1 = r_1 r_4 and E_2 = (z_1 z_2) r_5 have 9 AND gates and match W_{HC_4}(t)/8 modulo 8 at all 4096/4096 frequencies (disagreeing modulo 16 at 1636 frequencies), proving that modulo-8 digit obstructions cannot push J_1(HC_4) above 9 without 4th-digit mod-16 data!",
+        "15-AND explicit upper-bound circuit for HC_4 (Proposition 4.13): sum_a x_{0a}(x_{ab}x_{bc}x_{c0} + x_{ac}x_{cb}x_{b0}) verified on all 4096 inputs.",
+        "Normal-form width panels for F_1..F_4 attaining exact gate counts [8,8,7,6,6,5,4,4,3,2,1,0] across widths w=1..12."
+      ],
+      "editorial_arc": [
+        "Rewrote abstract in 4-move Example B form and converted defensive ceiling disclaimers ('the method cannot exceed the number of inputs') into positive sub-input regime positioning.",
+        "Eliminated 3-module stitching seams across part-theory.tex, part-hc5.tex, and part-width.tex: deleted duplicate Lemma 5.6 (h-lem:forms) and redirected citations to Lemma 3.8 & Lemma 3.9(2); unified B_f -> \\pol(f) and \\omega(\\lambda,\\mu) -> \\langle\\lambda,\\mu\\rangle across Section 6.",
+        "Reconciled all Certificate script citations to bundled anc/checks.py and fixed broken cross-reference \\ref{w-cert:panels} in part-formal.tex. 112/123 locked AST blocks preserved byte-identical."
+      ],
+      "ast_locks": {
+        "preserved": 112,
+        "intentional_edits": 11,
+        "total_orig": 123
+      },
+      "visualization": "fig3_hc4_hc5_walsh_spectrum",
+      "original_abstract": "The multiplicative complexity of a Boolean function is the least number of AND gates in a circuit over $\\{\\wedge,\\oplus,1\\}$, where AND gates may reuse the outputs of earlier AND gates through arbitrary affine combinations. We study lower bounds obtained from the 2-adic valuations of the Walsh coefficients. A circuit with $s\\le n$ AND gates on $n$ inputs has all Walsh coefficients divisible by $2^{n-s}$, and when the quotient is odd its next two 2-adic digits are a quadratic and a quartic polynomial in the frequency whose shape is controlled by the linear algebra of the circuit. For the parity $\\HC_m$ of the number of directed Hamiltonian cycles of the complete digraph on $m$ vertices this gives $9\\le J_1(\\HC_4)\\le 15$, $J_2(\\HC_4)\\ge 8$ for two affine outputs with an arbitrary decoder, and $J_1(\\HC_5)\\ge16$, $J_2(\\HC_5)\\ge15$, against the degree bounds $3$ and $4$. The four-vertex lower bounds are kernel-checked in Lean~4. We also prove exact formulas for the number of AND gates needed when $w$ affine outputs feed a free decoder, for quadratic functions and for sums of disjoint cubic monomials. All bounds are linear in the number of inputs; the method cannot exceed the number of inputs.",
+      "rendered_abstract": "Proving explicit lower bounds on multiplicative complexity---the minimum number $\\J_1(f)$ of AND gates needed to compute a Boolean function $f\\colon\\F^n\\to\\F$ over $\\{\\oplus,\\wedge,1\\}$ when intermediate products may be arbitrarily combined and reused---is notoriously difficult for low-degree polynomials, where Schnorr's degree bound gives only $\\J_1(f)\\ge\\deg f-1$. We introduce a spectral lower-bound method based on a character-omission expansion of the Walsh transform $\\W_f$. Whenever an $s$-gate circuit with $s\\le n$ computes $f$, every Walsh coefficient is divisible by $2^{n-s}$; moreover, in the tight regime where $\\W_f(t)/2^{n-s}$ is everywhere odd, the circuit's operand matrix is forced to have full rank, and the next two $2$-adic digits of $\\W_f(t)/2^{n-s}$ modulo $8$ form quadratic and quartic frequency polynomials governed by the symplectic geometry of the gate operands. Applying these obstructions to the directed Hamiltonian cycle parity polynomial $\\HC_m$---where the degree bound yields only $m-1$---we establish $9\\le\\J_1(\\HC_4)\\le15$ and $\\J_1(\\HC_5)\\ge16$, together with multi-output decoder bounds $\\J_2(\\HC_4)\\ge8$ and $\\J_2(\\HC_5)\\ge15$. Extending the method to circuits feeding $w$ affine outputs into an uncounted arbitrary decoder $\\F^w\\to\\F$, we determine the exact gate-versus-width trade-off curves for all quadratic forms and for sums of disjoint cubic monomials. The general omission expansion, quadratic width law, and four-vertex cycle bounds are formally verified in Lean~4.",
+      "env_counts": {
+        "maintheorem": 3,
+        "definition": 3,
+        "lemma": 22,
+        "remark": 11,
+        "theorem": 10,
+        "corollary": 6,
+        "proposition": 11,
+        "certificate": 15
+      },
+      "total_envs": 81
+    },
+    {
+      "id": "04_c76-borromean-gauging",
+      "slug": "c76-borromean-gauging",
+      "title": "Abelian-Invisible 4-Cocycles and Borromean Three-Loop Sign Inversion in (3+1)D Q_8 x C_2 Gauge Theory",
+      "status": "RENDERED_UNBUNDLED_COMPILED (8 pages, Section 7 amputated, Type-1 PDF)",
+      "msc_or_keywords": "Primary 81T45; Secondary 20J06, 57R56 | Dijkgraaf--Witten theory, group cohomology, loop braiding, Borromean rings, slant product, formal verification",
+      "target_venues": [
+        "Letters in Mathematical Physics",
+        "Physical Review B (Letter)",
+        "Journal of Mathematical Physics"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/c76-borromean-gauging",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/c76-borromean-gauging.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/c76-borromean-gauging-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/c76-borromean-gauging-arxiv.tar.gz",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7 & /Users/will/Developer/obelisk-v6"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work3/orig/c76-borromean-gauging/c76-borromean-gauging.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work3/out/c76-borromean-gauging/c76-borromean-gauging.tex",
+      "concepts": [
+        "GROUP_COHOMOLOGY",
+        "NON_ABELIAN_HOLONOMY",
+        "F2_SYMPLECTIC",
+        "TOPOLOGICAL_GAUGE_THEORY"
+      ],
+      "core_question": "Can a (3+1)D Dijkgraaf-Witten gauge theory with finite gauge group G carry a nontrivial 4-cocycle [omega] in H^4(G, U(1)) that becomes cohomologically trivial on EVERY proper subgroup H < G and under EVERY ordered two-flux double slant, yet produces an observable sign flip in three-loop Borromean braiding?",
+      "main_theorems_summary": [
+        "Global Nontriviality via 44-Simplex Shuffle Pairing (Theorems 2.3 & 3.2): On G = Q_8 x C_2 (order 16), omega(g,h,k,l) = (1/2) x(g)x(h)y(k)alpha(l) in (1/2)Z/Z is a 4-cocycle pairing to -3/2 against the shuffle product C of an 11-simplex closed Q_8 3-chain c with the central C_2 circle [t], proving [exp(2 pi i omega)] != 1 in H^4(G, U(1)) and [iota_t omega] != 1 in H^3(Q_8, U(1)).",
+        "Complete Proper-Subgroup Invisibility (Proposition 4.1 & Theorem 4.2): Across all 18 proper subgroups of G (11 of order <=4 inside the 3 abelian axes M_i, M_j, M_k ~= C_4 x C_2, plus the 4 nonabelian graph subgroups H_{chi_phi} ~= Q_8), omega|_H is a coboundary (uniquely characterizing [omega] up to coboundary among abelian-invisible 4-cocycles via C76Gauging.blind_dichotomy).",
+        "Global Two-Flux Double-Slant Triviality (Theorem 5.1): For EVERY ordered pair (g,h) in G^2 (including all 160 commuting flux pairs), the double slant tau_{g,h} equals the exact coboundary delta pi_{g,h} on all of G, where pi_{g,h}(u) = (1/4)(y(g)alpha(h) - y(h)alpha(g))x(u).",
+        "Spin-+1 Borromean Three-Loop Sign Inversion (Theorem 6.1): In the 8-state compactified three-strand model reduced along base holonomy t with fluxes (i,j,k) and spin +1, every coset state is fixed by (sigma_1 sigma_2^{-1})^3 with total phase 0 untwisted (trace +8) and 2 quarter-turns twisted (trace -8)."
+      ],
+      "proof_mechanisms": [
+        "Mod-2 cohomology ring collapse of Q_8: In H*(Q_8; F_2) = F_2[x,y,e]/(x^2+xy+y^2, x^2y+xy^2), every degree-4 monomial in (x,y) alone vanishes, trivializing omega|_{H_chi} = (1/2)x^2 y chi on all 4 nonabelian index-2 subgroups.",
+        "Explicit 3-cochain e_k(g,h,l) = (1/2) floor(q(g)/4) x(h) alpha(l) trivializing omega on M_k while omega = 0 identically on M_i and M_j.",
+        "Spin-+1 self-transport anomaly neutralization: Maintaining vanishing self-transport phase on the k-strand (where x(k)=y(k)=1) shifts its Z/4 charge by (-s) mod 4, injecting the -1 phase when the triple associator telescopes."
+      ],
+      "conjectures_and_open": [
+        "Full spacetime 4-manifold triple-link surgery realization matching the compactified base-holonomy crossed-module trace."
+      ],
+      "counterexamples_and_witnesses": [
+        "Q_8 x C_2 cocycle omega itself: Explicit finite-group counterexample to the heuristic that proper-subgroup restrictions plus commuting two-flux particle-loop slants detect H^4(G, U(1)).",
+        "Fixed-charge non-inversion witness (Remark 6.2): Holding Z/4 charges fixed independently of twist s makes untwisted and twisted Borromean traces identical, isolating spin-+1 framing neutralization as the exact physical carrier of the sign flip."
+      ],
+      "editorial_arc": [
+        "Amputated unrelated Section 7 ('Sign-action detection', Signs.Action.*) and its Section 1 stitch apology ('Those statements are independent of the cocycle calculation. They are included because the same formal record contains both').",
+        "Stripped raw arXiv codes (quant-ph, cond-mat.str-el, math.QA) from \\keywords.",
+        "Decoded and replaced the 18 raw 16-bit integer masks (1, 17, 257, ..., 39321) in Proposition 4.1 with explicit group-theoretic generators ({1}, <-1>, <t>, <-t>, <-1,t>, <u>, <ut>, M_u, H_chi) and a self-contained proof, quarantining the 16-bit masks to Section 7.",
+        "Replaced 'That count is certified by the program only' in Theorem 5.1 with the 1-line analytical centralizer count (2*8 + 6*4)*4 = 160, and broke choppy 8-word parataxis in Section 6. 25/31 retained gauge-theory AST blocks preserved byte-identical."
+      ],
+      "ast_locks": {
+        "preserved": 25,
+        "intentional_edits": 6,
+        "total_orig": 31
+      },
+      "visualization": "fig4_c76_subgroup_hasse_and_borromean",
+      "original_abstract": "Let $G=Q_8\\times C_2$. An explicit $4$-cocycle $\\omega$, with values in $\\frac12\\mathbb Z/\\mathbb Z$, represents a nontrivial class in $H^4(G,U(1))$. Its restriction to every one of the $18$ proper subgroups is a coboundary, and its double slant on every ordered pair of fluxes is the coboundary of an explicit $1$-cochain. In particular the class vanishes on all $160$ commuting ordered pairs. In a three-strand model of the reduction along the central flux $t$, the gauge-invariant labeled-flux, spin-$+1$ Borromean three-loop trace equals $+8$ for the untwisted vacuum and $-8$ for the twist by $\\omega$. The sign is unchanged under the rephasings checked with the article.",
+      "rendered_abstract": "In $(3+1)$-dimensional Dijkgraaf--Witten topological gauge theory, multi-loop braiding phases governed by cohomology classes in $H^4(G,U(1))$ can persist even when particle-loop and two-loop reductions become trivial. Whether a finite gauge group admits a nontrivial $4$-cocycle that vanishes cohomologically on every proper subgroup and under every ordered two-flux double slant while still producing a physical three-loop braiding sign is resolved here for the order-$16$ group $G=Q_8\\times C_2$. We construct an explicit $\\frac12\\mathbb Z/\\mathbb Z$-valued $4$-cocycle $\\omega$ representing a nontrivial class in $H^4(G,U(1))$---pairing to $-3/2$ against a closed $44$-simplex shuffle $4$-chain---whose restriction to each of the $18$ proper subgroups of $G$ is a coboundary and whose double slant $\\tau_{g,h}$ on every ordered pair $(g,h)\\in G^2$ (including all $160$ commuting flux pairs) is the exact coboundary of an explicit $1$-cochain. Despite this complete subgroup and two-flux invisibility, dimensional reduction via the single slant along the central $C_2$ generator $t$ yields a nontrivial class in $H^3(Q_8,U(1))$ that inverts the gauge-invariant spin-$+1$ Borromean three-loop trace labeled by $(i,j,k)$ from $+8$ in the untwisted vacuum to $-8$ in the $\\omega$-twisted theory. The invisibility rests on degree-$4$ collapse in $H^*(Q_8;\\mathbb F_2)$ across the four nonabelian index-$2$ graph subgroups, whereas the sign inversion arises from a quarter-turn self-transport shift on the $k$-flux strand; the algebraic cohomology theorems are formally verified in Lean~4 alongside an exact finite-state certificate for the Borromean trace.",
+      "env_counts": {
+        "definition": 1,
+        "lemma": 2,
+        "theorem": 5,
+        "proposition": 1,
+        "remark": 2
+      },
+      "total_envs": 11
+    },
+    {
+      "id": "05_even-clifford-harper",
+      "slug": "even-clifford-harper",
+      "title": "Sharp Complex Schatten Contractions and Quantum Harper Inequalities on Even Clifford Algebras",
+      "status": "RENDERED_CERT_BUNDLED_COMPILED (15 pages, 8/7/5-mode rational certs bundled in anc/)",
+      "msc_or_keywords": "Primary 46L53; Secondary 47D07, 81P45, 05D40 | Clifford algebra, hypercontractivity, Schatten norm, quantum Harper inequality, logarithmic Sobolev inequality, relative entropy decay",
+      "target_venues": [
+        "Communications in Mathematical Physics",
+        "Journal of Functional Analysis"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/even-clifford-harper",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/even-clifford-harper.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/even-clifford-harper-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/even-clifford-harper-arxiv.tar.gz",
+        "palomar_comparator": "/Users/will/ArkenOS/obelisk-v7-ship/palomar/rectangular-harper",
+        "worktree_8mode_cert": "/Users/will/ArkenOS/obelisk-v7-ship/v7-worktree/research/v7/eight-mode-proof/standalone.py",
+        "worktree_5_7mode_certs": "/Users/will/ArkenOS/obelisk-v7-ship/v7-worktree/research/v7/fourth-moment-all-n/"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work3/orig/even-clifford-harper/even-clifford-harper.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work3/out/even-clifford-harper/even-clifford-harper.tex",
+      "concepts": [
+        "CLIFFORD_HYPERCONTRACTIVITY",
+        "WALSH_FOURIER",
+        "CSTAR_REPRESENTATIONS",
+        "RATIONAL_SOS_INTERVAL_CERT"
+      ],
+      "core_question": "Restricting the complex Clifford algebra Cl_{2n} to its even subalgebra Cl_{2n}^+ doubles the spectral gap of the word-length operator N from 1 to 2. Does this doubled spectral gap govern sharp complex Schatten contractions, quantum Harper projection edge-isoperimetry, and relative-entropy decay despite noncommutative cocycle signs?",
+      "main_theorems_summary": [
+        "Sharp Even-Algebra Complex Schatten Multipliers (Theorem A): On Cl_{2n}^+, ||T_{3^{-1/4}} X||_4 <= ||X||_2, ||T_{2^{-1/4}} X||_3 <= ||X||_2, and ||T_{2^{-1/4}} X||_2 <= ||X||_{3/2} for all complex X, strictly exceeding full-algebra Carlen-Lieb thresholds (q-1)^{-1/2} and optimal for every fixed n >= 1.",
+        "Rectangular Frame Overlap & Quantum Harper Inequality (Theorem B): For arbitrary orthonormal frames E, F of sizes r, s, S(E,F) <= min{2rs, rs+r+s}. Consequently, every nonzero even projection P of rank R=r+s and density p=R/2^n satisfies tau(P N(P)) >= p log_2(1/p) whenever R <= 8 or p >= 1/8.",
+        "Universal & Eight-Mode Relative-Entropy Decay (Theorem C): D(T_{e^{-t}} rho) <= e^{-lambda t} D(rho) holds universally at rate lambda = 8/(3 ln 2) \u2248 3.8471 for all n >= 1, and at the sharp spectral-gap rate lambda = 4 for all n <= 8 (via bundled exact rational Bernstein-interval certificate Proposition 7.3)."
+      ],
+      "proof_mechanisms": [
+        "Two-pairing four-word factorization (Lemma 3.1): Re-indexes 4-word traces from slot order (1,3,2,4) (matrix M = L^t U L) via Cauchy-Schwarz (L^t -> L*) to reversed order (1,4,3,2) (real orthogonal matrix V), retaining anticommutation cocycle signs lost by triangle-inequality resolvent bounds (e.g. Yao arXiv:2610.25180v2).",
+        "2x2 Hermitian block dilation S(X) = [[0,X],[X*,0]] + matrix Young inequality (Lemma 3.2) lifting positive-cone bounds to arbitrary complex operators.",
+        "Mutual eigenframe criticality (Section 4) for S(E,F) <= rs+r+s, and word-reversal involution Theta(P) + Rademacher stop-loss bounds E(|S|-1)_+ <= (sqrt(2)-1)/2 and E(|sqrt(3)S|-2)_+ <= 1/4 (Lemma 5.3) for p >= 1/8.",
+        "Stein-Weiss three-lines interpolation + Golden-Thompson integral pinching (Section 7) for universal rate 8/(3 ln 2), and 24,831-node rational Bernstein/spectral-interval branch-and-bound (eight_mode_standalone.py) for lambda = 4 at n <= 8."
+      ],
+      "conjectures_and_open": [
+        "Quantum Harper inequality tau(P N(P)) >= p log_2(1/p) in the intermediate rank/density window 9 <= R < 2^n / 8.",
+        "Universal sharp relative-entropy decay rate lambda = 4 on Cl_{2n}^+ for n >= 9 (note: 2026-12-20 research register records that an exploratory 9-mode multiplier list failed a corrected exponent check on 233/283 lists, keeping n >= 9 genuinely open!).",
+        "Closing the 9 open seven-mode rank pairs (4,5),(4,6),(5,5),(5,6),(5,7),(6,6),(6,7),(6,8),(7,7) for the sharp dyadic index k=2 (each certified within excess < 3/8), and general 5-mode opposite-parity mixing-entropy inequality sum M_{il} F(a_i,b_l) <= H(p)."
+      ],
+      "counterexamples_and_witnesses": [
+        "Two-letter sharpness witness X = I + t Z_1: Proves u^4 <= 1/(q-1) in Theorem A and lambda <= 4 in Theorem C for every n >= 1.",
+        "Incomparable 4-mode rank-4 prefix profiles (Remark 7.4): Type 0 (vertex neighborhood: [4,4,4,4]) vs Type 1 (subcube: [2,4,6,8]) explain why naive hypercube majorization fails to close general mixing entropy even at n=4.",
+        "Five-mode odd-frame boundary exclusion witness: Centered at (6399 I + 160 i H)/6401 (6399^2 + 160^2 = 6401^2) at offset 2/sqrt(6401) in (20/40972801, 1/40) just outside the certified Frobenius Walsh ball."
+      ],
+      "editorial_arc": [
+        "Removed unproved 4-mode proof claim from abstract, rewrote in 4-move form, stripped math.FA & quant-ph from \\keywords, and pinned \\bibitem{JLLZ} to arXiv:2609.21900v2 (matching Dec 13, 2026 retitled v2 'The quantum KKL conjecture').",
+        "Demoted unestablished Proposition 7.3 + [Sketch] ('this sketch does not establish the proposition') to Remark 7.4, and consolidated Subsection 6.1 & Section 8 into Section 8 ('Higher-Mode Cuts and Open Problems').",
+        "Bundled and executed all previously omitted rational certificates from v7-worktree directly inside anc/ (eight_mode_standalone.py, five_mode/*, seven_mode/*), eliminating all three 'the certificate file is not part of this article' disclaimers! 34/37 locked AST blocks preserved byte-identical."
+      ],
+      "ast_locks": {
+        "preserved": 34,
+        "intentional_edits": 3,
+        "total_orig": 37
+      },
+      "visualization": "fig5_clifford_harper_contractions_and_entropy",
+      "original_abstract": "Let $N$ count letters in the complex Clifford algebra on $2n$ generators. We prove that $r^N$ contracts the normalized Schatten $2$-norm into the $q$-norm on the even subalgebra exactly for $0\\le r\\le(q-1)^{-1/4}$, for $q=3,4$. Two different pairings of four words retain the signs of anticommutation. For orthonormal frames of sizes $r,s$ we bound the sum of squared transition amplitudes by $\\min(2rs,rs+r+s)$. It follows that $\\tau(PN(P))\\ge p\\log_2(1/p)$ for even projections of rank at most eight, where $p=\\tau(P)$. A reversal argument gives the same inequality for $p\\ge1/8$. The cubic contraction yields relative entropy decay at rate $8/(3\\ln 2)$ in every dimension. We prove the sharp rate $4$ by a cube comparison through four modes and by a separate computer-assisted argument through eight modes. We also establish a weighted edge inequality for two independently rotating triples of occupation vectors in five modes.",
+      "rendered_abstract": "Restricting the complex Clifford algebra on $2n$ Majorana generators to its even subalgebra $\\Cl_{2n}^+$ doubles the spectral gap of the word-length number operator $N$ from $1$ to $2$, yet noncommutative anticommutation signs obstruct standard positive-kernel and full-algebra Carlen--Lieb hypercontractive estimates. Determining whether this doubled spectral gap governs global norm contractions, projection edge-isoperimetric bounds, and relative-entropy decay on $\\Cl_{2n}^+$ leads to three sharp results. First, we prove that the semigroup $T_r=r^N$ contracts the normalized Schatten $2$-norm into the $q$-norm on $\\Cl_{2n}^+$ for $q\\in\\{3,4\\}$ (and the $3/2$-norm into the $2$-norm by duality) if and only if $0\\le r\\le(q-1)^{-1/4}$, strictly exceeding the full-algebra threshold $(q-1)^{-1/2}$. Second, for arbitrary orthonormal frames $E,F$ of ranks $r,s$ we establish the rectangular transition-overlap bound $S(E,F)\\le\\min\\{2rs,rs+r+s\\}$, from which we deduce the sharp quantum Harper inequality $\\tau(PN(P))\\ge p\\log_2(1/p)$ for every nonzero even projection $P$ of trace $p=\\tau(P)$ with rank $R\\le 8$, and extend the same bound to all high-density even projections with $p\\ge 1/8$. Third, Stein--Weiss complex interpolation of the cubic contraction yields universal relative-entropy decay $D(T_{e^{-t}}\\rho)\\le e^{-\\lambda t}D(\\rho)$ at rate $\\lambda=8/(3\\ln 2)$ in every dimension, while an exact rational Bernstein--interval certificate establishes the optimal decay rate $\\lambda=4$ for all $n\\le 8$. The Schatten contractions retain anticommutation signs through two distinct pairings of four-word traces, and the high-density Harper inequality combines word-reversal symmetry with Rademacher stop-loss bounds; the algebraic contractions and rank-eight Harper bounds are formally verified in Lean~4 alongside bundled rational certificates for the eight-mode entropy closure.",
+      "env_counts": {
+        "maintheorem": 3,
+        "lemma": 8,
+        "proposition": 2,
+        "remark": 1
+      },
+      "total_envs": 14
+    },
+    {
+      "id": "06_hyperbolic-quadric-supersaturation",
+      "slug": "hyperbolic-quadric-supersaturation",
+      "title": "Odd-Radius Edit Supersaturation and Unique Decoding of Hyperbolic Quadrics over F_2^{2m}",
+      "status": "RENDERED_COMPILED_BUNDLED (13 pages, 55/55 AST locks byte-identical, Type-1 PDF)",
+      "msc_or_keywords": "Primary 51E20; Secondary 05B25, 05D99, 94B35, 81P45 | Symplectic polar space, hyperbolic quadric, hyperbolic lines, supersaturation, second-order Reed--Muller code, Pauli operators, unique decoding",
+      "target_venues": [
+        "Designs, Codes and Cryptography",
+        "Finite Fields and Their Applications",
+        "Journal of Combinatorial Theory, Series A"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/hyperbolic-quadric-supersaturation",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/hyperbolic-quadric-supersaturation.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/hyperbolic-quadric-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/hyperbolic-quadric-arxiv.tar.gz",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work4/orig/hyperbolic-quadric-supersaturation/hyperbolic-quadric-supersaturation.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work4/out/hyperbolic-quadric-supersaturation/hyperbolic-quadric-supersaturation.tex",
+      "concepts": [
+        "F2_SYMPLECTIC",
+        "WALSH_FOURIER",
+        "REED_MULLER_CODING",
+        "PAULI_CONTEXTUALITY"
+      ],
+      "core_question": "The nonzero singular points Z_Q of a hyperbolic quadratic form Q on F_2^{2m} (q=2^m) form an extremal set of size M = (q+2)(q-1)/2 containing zero hyperbolic lines {x,y,x+y} (B(x,y)=1). For sets S of size M+1 at odd Hamming edit distance delta(S) >= 2k-1 from every Z_Q, what is the exact minimum number T(S) of hyperbolic lines, and does small T(S) uniquely decode Q?",
+      "main_theorems_summary": [
+        "Sharp Odd-Radius Supersaturation & Equality Classification (Theorem A): For all m >= 2 and 1 <= k <= q/4, any (M+1)-subset S with delta(S) >= 2k-1 satisfies T(S) >= k T_1 - k(k-1) where T_1 = q(q+2)/8. Equality holds iff S = (Z_Q \\ R) U P for unique Q in Q^+, |P|=k nonsingular insertions, |R|=k-1 singular deletions satisfying (E1) B(p,r)=1 for all (p,r), (E2) no hyperbolic line has 1 point in P and 2 in R, and (E3) T(P)=0; attained for all 1 <= k <= q/2.",
+        "Localization & Unique Decoding in RM(2, 2m) (Theorem B): If |S|=M+1 and T(S) <= k T_1 - k(k-1) (1 <= k <= q/4), there exists a UNIQUE hyperbolic quadric Z_Q within Hamming distance |S triangle Z_Q| <= 2k-1.",
+        "Small-Rank Boundary Regimes Beyond k <= q/4 (Theorem C): At m=2 (q=4, T_1=3), min_{delta>=3} T(S) = 4 and min_{delta>=5} T(S) = 4 (so 3T_1 - 6 = 3 fails at k=3!). At m=3 (q=8, T_1=10), the law T(S) >= 3T_1 - 6 = 24 persists at k=3 > q/4=2 with unique decoding across 1,481,760 minimizing configurations."
+      ],
+      "proof_mechanisms": [
+        "Walsh-transform square identity (Lemma 4.2): sum_x (W_h(x) - q h(x))^2 + 16q(D - 4T) = 2q(q-H)(q^2+q+H), bounding odd-line count 4D(S) from above by 16 T(S) - (N + 2q + 2) at H = q + 2.",
+        "Symplectic double-cover parity estimates: Sparsity (D > 0 => D >= N/4), three-point degree (d(a)+d(b)+d(c) >= N/4+2), and 4-line cut inequality d(x)(N/4 - d(x) + 1) <= D(S).",
+        "Single-point parity-toggle descent (Proposition 5.1): Each high-degree toggle p strictly contracts 4D(S') <= rho_{j-1} - 4 whenever slack (q-4k)(q+2) >= 0 (k <= q/4), terminating at D(S'')=0 where quadric recognition (Lemma 4.6) identifies Z_Q.",
+        "Cubic Walsh-moment spectral mixing inequality (Section 6.2, Lemmas 6.1-6.4) overcoming descent slack failure at (m,k)=(3,3)."
+      ],
+      "conjectures_and_open": [
+        "Whether T(S) >= k T_1 - k(k-1) remains the exact minimum throughout the upper half-radius window q/4 < k <= q/2 for m >= 4, or whether competing non-isotropic-pool configurations undercut it."
+      ],
+      "counterexamples_and_witnesses": [
+        "Rank-4 failure & non-uniqueness counterexample ((m,k)=(2,2) and (2,3)): Exhaustive census of all C(15,10)=3003 subsets shows T=4 (= 2T_1 - 2) is attained by 540 sets at delta=3 AND 45 sets at delta=5, falsifying both 3T_1-6=3 at k=3 and shell uniqueness past q/4; the 6 sets at maximum distance delta=7 are exactly the nonsingular complements of the 6 elliptic forms (each with T=10).",
+        "Isotropic pool attainment witness (Proposition 5.2): Using a totally singular (m-1)-subspace U of V' = {e,f}^perp (|U|=q/2), P = {e+f+u_i} and R = {e+u'_j} attain k T_1 - k(k-1) all the way up to k = q/2.",
+        "Rank-8 (m=4, k=4) 4-row witness table (Table 2): Shows two sets at delta=7 attaining T=132 (c(P,R)=0) and two sets at the same edit distance delta=7 with T=133, 134 (c(P,R)=1,2), proving T(S) is not a function of delta(S) alone."
+      ],
+      "editorial_arc": [
+        "Preserved 55/55 locked AST formal/math blocks 100% SHA-256 byte-identical!",
+        "Rewrote abstract into a cohesive 4-move finite-geometry / Reed-Muller / Pauli-triple narrative, smoothed Section 1.1 attribution, and tightened Section 8 into a crisp Lean 4.36.0 (QB.*) + checks.py reproducibility summary.",
+        "Corrected live arXiv title drift in \\bibitem{lgg} (arXiv:2610.26465, Li-Gupta-Ganesh) from aggregator subtitle to exact arXiv title 'The four-qubit hyperbolic quadric has contextuality degree 315', and patched amsart+hyperref list-theorem anchors for 0 pdfTeX warnings."
+      ],
+      "ast_locks": {
+        "preserved": 55,
+        "intentional_edits": 0,
+        "total_orig": 55
+      },
+      "visualization": "fig6_hyperbolic_quadric_supersaturation_shells",
+      "original_abstract": "Let $V=\\F_2^{2m}$ carry a nondegenerate alternating form $B$, put $q=2^m$, and call a triple $\\{x,y,x+y\\}$ with $B(x,y)=1$ a \\emph{hyperbolic line}. The nonzero singular vectors of a hyperbolic quadratic form $Q$ with polar form $B$ make up a set $Z_Q$ of $M=(q+2)(q-1)/2$ vectors containing no hyperbolic line, and $M$ is the largest size of such a set. We study sets $S$ of $M+1$ nonzero vectors and count the hyperbolic lines $T(S)$ that they contain. For every $m\\ge2$ and every $1\\le k\\le q/4$ we prove that if $S$ is at symmetric difference at least $2k-1$ from every hyperbolic singular set $Z_Q$, then \\[ T(S)\\ \\ge\\ kT_1-k(k-1),\\qquad T_1=\\frac{q(q+2)}{8}. \\] The bound is sharp for every such $k$. Equality holds exactly for sets obtained from some $Z_Q$ by $k$ insertions and $k-1$ deletions in a prescribed incidence pattern, and $Q$ and the edits are then uniquely determined. The proof is a localization theorem: any $S$ with at most $kT_1-k(k-1)$ hyperbolic lines lies within distance $2k-1$ of a unique hyperbolic singular set. It combines a Walsh-transform square identity, three incidence estimates and a descent in which each step toggles one point. For $q=4$ and for $(q,k)=(8,3)$, which lie outside the range $k\\le q/4$, we determine the minima separately. In the symplectic model of $m$-qubit Pauli operators, $T(S)$ counts the triples of pairwise anticommuting operators in $S$ whose product is a scalar. The main results have been formalized in Lean~4.",
+      "rendered_abstract": "In the symplectic polar space on $V=\\F_2^{2m}$ ($q=2^m$) equipped with a nondegenerate alternating form $B$, the nonzero singular vectors of any hyperbolic quadratic form $Q$ polarizing to $B$ form a set $Z_Q$ of maximum cardinality $M=(q+2)(q-1)/2$ avoiding every \\emph{hyperbolic line} $\\{x,y,x+y\\}$ with $B(x,y)=1$. Once a subset $S\\subseteq V\\setminus\\{0\\}$ exceeds this extremal threshold at size $|S|=M+1$, supersaturation forces hyperbolic lines to appear, raising the question of how the minimum line count $T(S)$ grows across successive odd Hamming edit shells $\\delta(S)=\\min_Q |S\\triangle Z_Q|$ and whether small line counts uniquely decode the underlying quadric. For every $m\\ge 2$ and $1\\le k\\le q/4$, we prove that $\\delta(S)\\ge 2k-1$ forces the sharp lower bound \\[ T(S)\\ \\ge\\ kT_1-k(k-1),\\qquad T_1=\\frac{q(q+2)}{8}. \\] attained if and only if $S$ arises from a unique $Z_Q$ by $k$ nonsingular insertions and $k-1$ singular deletions satisfying three explicit symplectic incidence conditions; conversely, any $(M+1)$-set with $T(S)\\le kT_1-k(k-1)$ localizes within edit radius $2k-1$ of a unique hyperbolic quadric in the second-order Reed--Muller coset, while the boundary regimes $q=4$ and $(q,k)=(8,3)$ beyond $k\\le q/4$ are resolved separately. The localization combines a Walsh-transform square identity with symplectic cut estimates and a single-point parity-toggle descent---translating directly into minimum counts of pairwise anticommuting scalar-product triples among $m$-qubit Pauli observables---and is formally verified in Lean~4.",
+      "env_counts": {
+        "maintheorem": 3,
+        "corollary": 3,
+        "lemma": 14,
+        "remark": 2,
+        "proposition": 3
+      },
+      "total_envs": 25
+    },
+    {
+      "id": "07A_monitored-quantum-memory",
+      "slug": "monitored-quantum-memory",
+      "title": "Carrier-Algebra Memory Undercut and Tambara--Yamagami Index Locking in Monitored Stochastic Schedules",
+      "status": "SPLIT_LETTER_1_COMPILED (7 pages, unbundled from Sections 2-5 of composite preprint)",
+      "msc_or_keywords": "Primary 81P45; Secondary 46L53, 81P16, 60J10 | Quantum computational mechanics, stochastic divisibility, hidden entropy, carrier algebra, Tambara--Yamagami fusion index",
+      "target_venues": [
+        "Quantum",
+        "PRX Quantum",
+        "New Journal of Physics"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/monitored-quantum-memory",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/monitored-quantum-memory.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/monitored-quantum-memory-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/monitored-quantum-memory-arxiv.tar.gz",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work4/orig/monitored-quantum-memory/monitored-quantum-memory.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work4/out/monitored-quantum-memory/monitored-quantum-memory.tex",
+      "concepts": [
+        "CSTAR_REPRESENTATIONS",
+        "INFORMATION_THEORY",
+        "FUSION_CATEGORIES"
+      ],
+      "core_question": "When simulating or recovering a monitored stochastic schedule with fixed visible statistics, when does enlarging the finite-dimensional C*-carrier algebra strictly lower the required off-diagonal hidden entropy below a minimum-index block carrier, and when does fusion-ring symmetry lock the minimum at log_2 of the complete inclusion index?",
+      "main_theorems_summary": [
+        "Separated-Schedule Divisibility Equivalence (Lemma 2.1 & Theorem 2.2): For n x n stochastic tables (T_t)_{t>=0} whose nonzero rows admit representative inputs, stochastic divisibility (T_t = D T_s for all s <= t) holds iff successive columns functionally recover one another.",
+        "Strict 18.87% Carrier-Algebra Memory Undercut (Lemmas 3.1-3.3 & Theorem 3.4): On a 4-input unbalanced binary return with prior (1/4, 3/4) and uniform per-state diagonals (1/4,...,1/4), the minimum-index display-aligned block carrier M_2(C) + M_2(C) costs 1 bit of hidden entropy, whereas enlarging to M_4(C) achieves the universal contest minimum h_2(1/4) = 2 - (3/4)log_2 3 \u2248 0.811278 bits (an 18.872%-18.873% reduction).",
+        "Tambara-Yamagami & Cyclic Fourier Index Locking (Proposition 4.1): The duality line of TY(Z/n) has complete inclusion index >= n under every positive weight, and for the balanced cyclic Fourier defect on (Z/q)^N (d=q^N, residual count h=q^{N-1}), every admissible carrier pays at least log_2 h bits of hidden entropy (zero undercut)."
+      ],
+      "proof_mechanisms": [
+        "Trace-weighted von Neumann entropy inequality (Lemma 3.1): E rho = rho => S(rho) <= c Tr(E) - 1 - ln c for all c > 0; setting c = 1/(4 p(b)) cancels Tr(E_0)+Tr(E_1)=4 to yield mean(X,E) >= h_2(1/4).",
+        "Asymmetric rank-(1,3) projective split in M_4(C): Q = J_4/4 (entropy 0, weight 1/4) and (I-Q)/3 (entropy ln 3, weight 3/4) maintain uniform diagonal 1/4 while beating rank-(1,1)+(1,1) block lines.",
+        "Frobenius-Perron weight-independent inclusion index dichotomy (pointed iff all simple objects have complete index 1) + cut-state support orthogonality."
+      ],
+      "conjectures_and_open": [
+        "Characterizing the exact optimal carrier dimension and hidden-entropy curve for general non-Clifford unbalanced multi-site defect gates."
+      ],
+      "counterexamples_and_witnesses": [
+        "M_4(C) rank-(1,3) contest witness (Lemma 3.3): Explicit counterexample to the intuition that minimizing carrier inclusion index over the visible diagonal minimizes required hidden quantum memory.",
+        "Non-Clifford ternary deformation witness (IndexEntropy.ternarySeparation): Shares the same second transition table at q=3 yet achieves minimum hidden entropy strictly inside (1, log_2 3), proving symmetry balance is essential for Proposition 4.1.",
+        "Four-state divisible relay witness M, N (Proposition 2.3): Satisfies M^2=N, MN=M, SN=N under both reversal and transposition (1 2) with finite classical statistical complexity."
+      ],
+      "editorial_arc": [
+        "Unbundled Sections 2-5 cleanly from the unrelated Section 6 hexagonal quantum-walk horizon paper.",
+        "Purged every hostile-audit negative-ghostwriting disclaimer quoted in forensic review ('That fact is not new, and this article does not reprove it', 'None of these statements is the theorem proved below', 'A finite-rank ceiling with contradictory hypotheses is not used').",
+        "Stripped quant-ph & math.OA from \\keywords, removed cross-paper symbol collision apology in Proposition 2.3, and replaced missing checks.out reference with dedicated pure-ASCII anc/checks.py. 16/18 retained AST blocks byte-identical."
+      ],
+      "ast_locks": {
+        "preserved": 16,
+        "intentional_edits": 2,
+        "total_orig": 18
+      },
+      "visualization": "fig7_monitored_memory_and_hexagon_horizon",
+      "original_abstract": "A monitored stochastic schedule on a finite alphabet is divisible, in the sense that every later transition matrix factors through an earlier one, if and only if each separated probability column recovers the next. On an unbalanced binary return whose display is four-dimensional, two blocks of size two, spanned by display basis vectors (equivalently, containing the display's diagonal algebra), are a minimum-index carrier and cost one bit of hidden entropy, while the single block $M_4$ costs exactly the binary entropy $h_2(1/4)$. The reduction is $18.87$ percent to two decimal places. A balanced Tambara--Yamagami defect attains the logarithm of its complete index, so the same enlargement does not undercut that task. On the alternating hexagon, the kernel of the escape effect at time $2d+1$ is the span of the arc-confined states, for every site dimension $d$. The resulting horizon is at most $2d+1$. The cyclic shift has $S=0$ and $\\ker E_2=H$, so the horizon at $d=1$ is exactly $3$. A written construction matches this bound for every $d\\ge 1$.",
+      "rendered_abstract": "Quantum models of classical stochastic processes can compress causal memory, while indivisible stochastic dynamics constrain transition laws through off-diagonal hidden information; however, visible transition statistics are rarely separated from the operator algebra chosen to carry the hidden states. We ask when enlarging a finite-dimensional carrier algebra strictly lowers the minimum hidden-entropy cost of a monitored recovery task below that of a minimum-index block carrier, and when categorical fusion symmetry locks the entropy floor at the logarithm of the complete index. First, for monitored stochastic schedules on a separated finite alphabet, we prove that time-divisibility is equivalent to one-step column recovery between consecutive transition tables. Second, on an unbalanced four-input binary return with prior $(1/4,3/4)$, we show that while the minimum-index carrier $M_2(\\mathbb C)\\oplus M_2(\\mathbb C)$ containing the display's diagonal subalgebra requires $1$ bit of hidden entropy, enlarging the carrier to $M_4(\\mathbb C)$ achieves the global minimum $h_2(1/4)\\approx 0.811278$ bits---a strict $18.87\\%$ reduction. By contrast, for a balanced cyclic Fourier defect modeled on a Tambara--Yamagami fusion ring over $(\\mathbb Z/q)^N$, no carrier enlargement undercuts the residual index: the minimum hidden entropy is locked at $\\log_2(q^{N-1})$. The undercut follows from a trace-weighted von Neumann entropy inequality saturated by a rank-$1$ versus rank-$3$ projective split, and the core schedule, undercut, and fusion-index theorems are formally verified in Lean~4.",
+      "env_counts": {
+        "lemma": 4,
+        "theorem": 2,
+        "proposition": 2,
+        "remark": 1
+      },
+      "total_envs": 9
+    },
+    {
+      "id": "07B_hexagon-confinement-horizon",
+      "slug": "hexagon-confinement-horizon",
+      "title": "Sharp 2d+1 Escape-Horizon Cutoff for Alternating Quantum Walks on the Hexagon",
+      "status": "SPLIT_LETTER_2_COMPILED (6 pages, unbundled from Section 6 of monitored-quantum-memory)",
+      "msc_or_keywords": "Primary 81P15, 47A15; Secondary 81Q93, 47B35 | Monitored quantum walks, dark subspaces, hitting-time horizon, operator-valued generating functions, formal verification",
+      "target_venues": [
+        "Quantum",
+        "Physical Review A / Research",
+        "Communications in Mathematical Physics"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/hexagon-confinement-horizon (new unbundled directory in quadric-memory-dropin.zip)",
+        "orig_composite_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/monitored-quantum-memory",
+        "palomar_comparator": "/Users/will/ArkenOS/obelisk-v7-ship/palomar/two-port-visibility",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work4/orig/monitored-quantum-memory/monitored-quantum-memory.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work4/out/hexagon-confinement-horizon/hexagon-confinement-horizon.tex",
+      "concepts": [
+        "MONITORED_QUANTUM_WALKS",
+        "CSTAR_REPRESENTATIONS",
+        "OPERATOR_SCATTERING"
+      ],
+      "core_question": "On the six-cycle Z/6Z with d-dimensional site spaces and any fair unitary evolution U = T_0 + T_1 routed along the two alternating perfect matchings, what is the exact uniform time horizon H(d) by which every state not permanently confined to a 3-vertex arc acquires nonzero escape amplitude?",
+      "main_theorems_summary": [
+        "Universal 2d+1 Escape-Kernel Cutoff & Persistence (Theorem 3.5): For every fair clock device of site dimension d >= 1 on Z/6Z, ker E_n = S for all n >= 2d+1, where E_n = sum_{w uncovered, |w|=n} K(w)^dagger K(w) and S is the permanently arc-confined dark subspace (improving the naive 3d dimension bound to H(d) <= 2d+1).",
+        "Exactness of H(d) = 2d+1 Across All Dimensions (Proposition 4.1): For every d >= 1, an explicit single-cycle 6d-line fair permutation device along concatenated matching walk PR has S = {0} yet ker E_{2d} != {0}, proving H(d) = 2d+1."
+      ],
+      "proof_mechanisms": [
+        "Four-site U-invariant excursion closure K <-> X <-> Y <-> L (Lemma 3.1) + internal rank-r vs outer (d-r) excursion time budget 1 + 2r + 2(d-r) = 2d+1 (Lemma 3.2).",
+        "Unit-circle boundary-scattering transfer function A(z) = A + z B(I - zD)^{-1} C (Lemma 3.3): Single-edge fairness forces spectral radius rho(D) < 1, making A(z) unitary on |z|=1 with positive angular derivative -i A(z)^dagger partial A(z) = h_z^dagger h_z.",
+        "Divided-difference polynomial orthogonalization (Lemma 3.4): Splits vectors surviving mixed two-end rounds into one-sided arc-confined spectral subspaces y = y_P + y_Q."
+      ],
+      "conjectures_and_open": [
+        "Exact escape-horizon cutoffs H_{2m}(d) on general even cycles Z/(2m)Z for m >= 4 under alternating matching evolutions."
+      ],
+      "counterexamples_and_witnesses": [
+        "6d-line permutation clock device along concatenated tour PR (Proposition 4.1): P = 0,1,2,1,(0,1)^{d-2} (length 2d, trapped in arc {0,1,2}) concatenated with R = 0,5,4,3,(2,3)^{d-1},(4,5)^{d-1} (length 4d), delaying first escape of line 0 until step 2d+1 for every d >= 1.",
+        "Coherent (3,4)/5 branching coin witness at d=2 (Remark 4.2): Non-permutation unitary superposing lines 1 and 3 onto (3|4> +- 4|2>)/5 that stays confined through step 4 and branches at step 5 across lines 3, 5, 7 with weights 144/625, 256/625, 9/25."
+      ],
+      "editorial_arc": [
+        "Extracted Section 6 into a standalone 6-page quantum-walk letter with 18/18 locked AST blocks preserved 100% SHA-256 byte-identical!",
+        "Authored 4-move abstract, grounded Section 1 in monitored quantum-walk dark-state theory (Krovi-Brun 2006, Grunbaum-Velazquez-Werner-Werner 2013, Thiel-Mualem-Meidan-Barkai-Kessler 2020), linked palomar/two-port-visibility (commit 2849d26), and eliminated 2-line orphan overflow onto page 7."
+      ],
+      "ast_locks": {
+        "preserved": 18,
+        "intentional_edits": 0,
+        "total_orig": 18
+      },
+      "visualization": "fig7_monitored_memory_and_hexagon_horizon",
+      "original_abstract": "A monitored stochastic schedule on a finite alphabet is divisible, in the sense that every later transition matrix factors through an earlier one, if and only if each separated probability column recovers the next. On an unbalanced binary return whose display is four-dimensional, two blocks of size two, spanned by display basis vectors (equivalently, containing the display's diagonal algebra), are a minimum-index carrier and cost one bit of hidden entropy, while the single block $M_4$ costs exactly the binary entropy $h_2(1/4)$. The reduction is $18.87$ percent to two decimal places. A balanced Tambara--Yamagami defect attains the logarithm of its complete index, so the same enlargement does not undercut that task. On the alternating hexagon, the kernel of the escape effect at time $2d+1$ is the span of the arc-confined states, for every site dimension $d$. The resulting horizon is at most $2d+1$. The cyclic shift has $S=0$ and $\\ker E_2=H$, so the horizon at $d=1$ is exactly $3$. A written construction matches this bound for every $d\\ge 1$.",
+      "rendered_abstract": "In monitored discrete-time quantum walks, destructive interference can trap initial states inside dark subspaces that evade detection indefinitely, yet bounding the latest time at which a non-confined state can remain undetected typically requires spectral gap assumptions beyond internal site dimension. On the six-cycle $\\mathbb Z/6\\mathbb Z$ with $d$-dimensional internal site spaces and any unitary evolution $U=T_0+T_1$ routed along the two alternating perfect matchings without single-edge invariant subspaces, we determine the exact uniform observation horizon separating states permanently confined to a three-vertex arc from states that eventually escape. Letting $E_n$ denote the cumulative escape effect summed over all matching words of length $n$ exiting every three-site arc and $S$ denote the permanently arc-confined subspace, we prove that $\\ker E_n=S$ for all $n\\ge 2d+1$, placing the uniform escape horizon at $H(d)\\le 2d+1$ for every $d\\ge 1$. Conversely, we construct explicit fair $6d$-dimensional permutation clock devices for every $d\\ge 1$ (along with coherent branching deformations at $d=2$) for which $\\ker E_{2d}\\neq S$, establishing the exact horizon $H(d)=2d+1$. The upper bound combines a four-site invariant excursion decomposition with unitary boundary-scattering generating functions on the unit circle and a divided-difference spectral splitting lemma; the universal $2d+1$ cutoff and persistence theorems are formally verified in Lean~4.",
+      "env_counts": {
+        "lemma": 5,
+        "theorem": 1,
+        "proposition": 1,
+        "remark": 1
+      },
+      "total_envs": 8
+    },
+    {
+      "id": "08_stabilizer-pair-shell-ceiling",
+      "slug": "stabilizer-pair-shell-ceiling",
+      "title": "A Stabilizer Ceiling for Publicly Recorded Qubits, and Collapse versus Separation on Walsh Shells [Composite Preprint + Split Blueprint]",
+      "status": "AUDITED_AND_BLUEPRINTED_FOR_2_PAPER_SPLIT (33 pages, 88 formal envs, 7 .tex subfiles)",
+      "msc_or_keywords": "Stabilizer operations, quantum instruments, Choi state, affine support, Pauli anticommutation graphs, operator vs vector value, Walsh shells, doubled cube",
+      "target_venues": [
+        "Paper 8A: Quantum / Phys. Rev. A / IEEE Trans. Inf. Theory",
+        "Paper 8B: Journal of Mathematical Physics / Journal of Functional Analysis"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/stabilizer-pair-shell-ceiling",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/stabilizer-pair-shell-ceiling.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/stabilizer-pair-shell-ceiling-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/stabilizer-pair-shell-ceiling-arxiv.tar.gz",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v7"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work5/stabilizer-pair-shell-ceiling.expanded.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work5/stabilizer-pair-shell-ceiling.expanded.tex",
+      "concepts": [
+        "F2_SYMPLECTIC",
+        "PAULI_CONTEXTUALITY",
+        "WALSH_FOURIER",
+        "CSTAR_REPRESENTATIONS"
+      ],
+      "core_question": "Part I (8A): Given an unknown even-weight 8-qubit basis state |x>, if a quantum instrument must immediately publish a BSC(1/5)-noisy classical copy g of x and later predict the relative phase between |x> and X_i X_j |x> for a random pair (i,j), can non-stabilizer quantum memory beat every stabilizer / affine-flat Kraus instrument at identical public statistics? Part II (8B): For families of commuting/anticommuting Hermitian involutions (Pauli shells), when does the C*-operator norm ceiling G collapse along with its orthogonal-vector relaxation W, and when do G and W separate arbitrarily?",
+      "main_theorems_summary": [
+        "8-Qubit Public-Readout Stabilizer Contrast Ceiling & 3-Qubit Quantum Memory Advantage (Theorem A / part-ceiling.tex): Every instrument publishing the prescribed BSC(1/5) report whose Kraus operators have affine-flat supports (including all stabilizer-Choi Kraus instruments) has contrast <= 13148 / 78125 = 0.1682944 (attained by an explicit 9-histogram stabilizer mixture). An explicit 3-qubit non-flat instrument achieves identical public report statistics with contrast 929987528063646 / 62500000^2 = 0.238076807... (strict advantage > 6.97 percentage points!).",
+        "Real Pauli Shell Collapse Criterion & Finite Separation (Theorem B / part-collapse.tex): Gives an exact integer clique/anticommutation sandwich criterion in any nontrivial C*-algebra for G -> 0; proves full fixed-weight shells containing order-N Walsh block pairs satisfy G <= W <= 1/sqrt(N+1); and constructs finite prime-p lifted families F_p with vector value W(F_p) = 1/2 yet operator value G(F_p) <= 1/k (certified at p=11, k=9 via b=150676186).",
+        "Complex Doubled-Cube All-Even-Weight Separation (Theorem C / part-pair.tex): Constructs alternating forms on the doubled cube whose full weight-2 shell satisfies vector floor W >= 1/sqrt(29) while operator ceiling obeys G <= (3/r)^{1/4} -> 0, extending across all fixed even weights."
+      ],
+      "proof_mechanisms": [
+        "Coset-partition contrast bound on 8 positions + error-coordinate histogram LP (RecordFuture.Histogram.publicCeiling).",
+        "C*-algebraic star-order anticommutation identity (Collapse.identity) + symmetric +-1 orthogonal-row spectral lift m||H(u,s)|| <= 6b (Lift.finite) + Walsh block completion (Shell.sharpFull).",
+        "Doubled-cube codegree and mixed-moment bounds separating orthogonal unit-vector relaxations from C*-operator realizations."
+      ],
+      "conjectures_and_open": [
+        "Maximum achievable contrast across ALL unrestricted CPTP instruments (beyond 3-qubit memory) subject to exact BSC(1/5) public readout on the 8-qubit even sector (known: >= 0.2380768 vs stabilizer ceiling 0.1682944).",
+        "Optimal asymptotic trade-off curve between vector floor W and operator ceiling G on full weight-2k Pauli shells."
+      ],
+      "counterexamples_and_witnesses": [
+        "3-qubit unequal-amplitude public-readout instrument (Definition c-def:witness): Operational magic/non-stabilizer memory witness outperforming ALL stabilizer instruments (regardless of output qubit count!) under identical public readout statistics.",
+        "Rank & clique non-determination counterexample (Section 4.4): Pairs of anticommutation graphs with identical rank and clique number where one collapses and one does not.",
+        "Prime p=11 spectral lift witness (b=150676186, 54b <= 8^11) and doubled-cube alternating-form witness (W >= 1/sqrt(29) vs G <= (3/r)^{1/4})."
+      ],
+      "editorial_arc": [
+        "Audited all 7 subfiles and diagnosed the 5 lint issues: explicit composite seam ('This paper has two parts', 'Each section fixes its own notation' where C denotes contrast in Sec 2-3, clique/count parameter C_L in Sec 4, and doubled-cube operator/constant C in Sec 5), macro-truncated script paths (_check.py, _indep.py -> certificates/c_check.py, certificates/k_indep.py), and unbundled checks.out.",
+        "Prepared complete 2-paper unbundling & symbol-disambiguation blueprint: Paper 8A (part-ceiling.tex + c_check.py, symbol C_pub) and Paper 8B (part-collapse.tex + part-pair.tex + k_check.py, k_indep.py, p_check.py, symbols |C_L| and Q_{2r})."
+      ],
+      "ast_locks": {
+        "preserved": 0,
+        "intentional_edits": 0,
+        "total_orig": 118
+      },
+      "visualization": "fig8_editorial_forensics_and_concept_network",
+      "original_abstract": "A device must publish a noisy copy of an unknown even-weight basis state of eight qubits, each bit flipped with probability $1/5$, and only afterwards read the relative phase of a random pair of positions. We prove that every instrument whose Kraus operators have stabilizer Choi vectors, and more generally are flat on an affine support, has average contrast at most $13148/78125\\approx16.829\\%$, and that this is attained. An explicit three-qubit instrument with the same public statistics reaches exactly $929987528063646/62500000^2\\approx23.808\\%$. For families of commuting or anticommuting Pauli operators we compare the operator value, the best state-independent bound on a weighted mean of absolute expectations, with its relaxation to orthogonal unit vectors. We give an exact integer criterion for the operator value to tend to zero; show that full fixed-weight shells containing Walsh block pairs of order $N$ have both values at most $1/\\sqrt{N+1}$; give finite families with vector value $1/2$ and operator value at most $1/k$; and construct alternating forms whose full weight-two shell has vector value at least $1/\\sqrt{29}$ and operator value at most $(3/r)^{1/4}$, with the separation extending to all even weights. Parts of the proofs are checked in Lean~4, and we state exactly which.",
+      "rendered_abstract": "A device must publish a noisy copy of an unknown even-weight basis state of eight qubits, each bit flipped with probability $1/5$, and only afterwards read the relative phase of a random pair of positions. We prove that every instrument whose Kraus operators have stabilizer Choi vectors, and more generally are flat on an affine support, has average contrast at most $13148/78125\\approx16.829\\%$, and that this is attained. An explicit three-qubit instrument with the same public statistics reaches exactly $929987528063646/62500000^2\\approx23.808\\%$. For families of commuting or anticommuting Pauli operators we compare the operator value, the best state-independent bound on a weighted mean of absolute expectations, with its relaxation to orthogonal unit vectors. We give an exact integer criterion for the operator value to tend to zero; show that full fixed-weight shells containing Walsh block pairs of order $N$ have both values at most $1/\\sqrt{N+1}$; give finite families with vector value $1/2$ and operator value at most $1/k$; and construct alternating forms whose full weight-two shell has vector value at least $1/\\sqrt{29}$ and operator value at most $(3/r)^{1/4}$, with the separation extending to all even weights. Parts of the proofs are checked in Lean~4, and we state exactly which.",
+      "env_counts": {
+        "maintheorem": 3,
+        "remark": 12,
+        "definition": 15,
+        "proposition": 9,
+        "lemma": 19,
+        "certificate": 12,
+        "theorem": 12,
+        "corollary": 5,
+        "example": 1
+      },
+      "total_envs": 88
+    },
+    {
+      "id": "09_holonomy-cut",
+      "slug": "holonomy-cut",
+      "title": "Multiplicative Complexity, Nilpotent vs. Non-Solvable Holonomy, and Relaxation-Blind Surface CSPs [Preprint + Coercion-Translation & Split Blueprint]",
+      "status": "AUDITED_AND_BLUEPRINTED (22 pages, 29 formal envs, 82 lint issues mapped)",
+      "msc_or_keywords": "Multiplicative complexity, Boolean DAGs, symplectic pullback, affine-coset covers, Barrington's theorem, Q_8 vs A_5 surface holonomy, Sherali--Adams / Z_m relaxation blindness",
+      "target_venues": [
+        "Option A (Split TCS): SIAM J. Comput. / ACM TOCT / ECCC",
+        "Option B (Unified Formalization): ITP / CPP / JAR / LMCS"
+      ],
+      "local_disk_paths": {
+        "ship_paper_dir": "/Users/will/ArkenOS/obelisk-v7-ship/papers/holonomy-cut",
+        "ship_pdf": "/Users/will/ArkenOS/obelisk-v7-ship/pdfs/holonomy-cut.pdf",
+        "ship_hexagon_zip": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/hexagon/holonomy-cut-hexagon.zip",
+        "ship_arxiv_targz": "/Users/will/ArkenOS/obelisk-v7-ship/bundles/arxiv/holonomy-cut-arxiv.tar.gz",
+        "frozen_monorepo": "/Users/will/Developer/obelisk-v6 (ObeliskV6.Analysis.Information.{SignCircuitCut,CommutatorHolonomyCut,NonSolvableHolonomyCut})"
+      },
+      "orig_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work5/holonomy-cut.expanded.tex",
+      "out_tex_path": "/working_dir/c_ceb2ee15c97f2b67/work5/holonomy-cut.expanded.tex",
+      "concepts": [
+        "F2_SYMPLECTIC",
+        "BOOLEAN_CIRCUIT_COMPLEXITY",
+        "NON_ABELIAN_HOLONOMY",
+        "CSP_RELAXATION_BLINDNESS"
+      ],
+      "core_question": "How does the algebraic transition from nilpotent class-2 holonomy (Q_8) to non-solvable commutator holonomy (A_5) govern (1) exponential separations between shifted affine-coset covers / single-wire group programs and shared-wire Boolean DAGs, and (2) the tractability vs simultaneous LP / Z-affine / Z_m k-local relaxation blindness of 2-manifold surface holonomy CSPs?",
+      "main_theorems_summary": [
+        "Affine-Coset Exponential Cover vs Linear Shared-Wire DAGs (Sections 2-3): Formalizes Schnorr odd-subcube (c_AND >= d-1), Mirwald-Schnorr symplectic pullback (c_AND >= r), and cross-cut seam width (w >= r) bounds. Whenever basepoint-shifted second differences Delta^2_{x_0} F pull back to rank-2r symplectic omega_r at every x_0 in F_2^{2r}, any parity decision tree or shifted affine-coset cover requires >= 2^r cosets, whereas shared-wire DAGs compute the 12K-wire Q_8 multiplication sign in 8K AND gates (closed-loop lower bound 3K tight at K=1, jumping to >= 8 at K=2).",
+        "Single-Wire Q_8 Polynomial Ceiling vs Barrington A_5 Universality (Section 4): Single-wire group word programs over nilpotent Q_8 stay trapped inside SpanDegLE 2 over F_2 (incapable of computing 3-bit AND/OR on F_2^3), whereas A_5 commutator compilation computes arbitrary n-bit conjunctions and 3-CNF formulas.",
+        "2-Manifold Holonomy Dichotomy & All-N (2N+3)-Local Simultaneous Relaxation Blindness (Sections 5-6): Van Kampen closure forces S^2 single-defect holonomy unsatisfiability while punctured S^2 and Heawood torus T^2 become satisfiable. Closed Q_8 surface holonomy is solvable in polynomial time (abelianization + quadratic spin check), whereas A_5 surface holonomy is NP-complete AND exhibits simultaneous (2N+3)-local LP, Z-affine, and Z/mZ relaxation blindness between satisfiable Klein-colored instances (cut-rank 4N) and unsatisfiable lattice instances (cut-rank 2N) on 12N crossing equations."
+      ],
+      "proof_mechanisms": [
+        "Forward affine-subspace induction through {XOR, AND, 1} DAGs + universal basepoint-shifted symplectic rank obstruction.",
+        "Nilpotent commutator bilinearization on Q_8 ([Q_8, Q_8] = {+-1} central) bounding group-word coordinates to algebraic degree <= 2 over F_2, contrasted with perfectness [A_5, A_5] = A_5.",
+        "Topological van Kampen surface boundary product obstruction paired with local marginals isomorphism (a5Swap_exact_ZMod_marginals) equating <= (2N+3)-variable LP, Z, and Z/mZ marginals across SAT vs UNSAT surface cellulations."
+      ],
+      "conjectures_and_open": [
+        "Exact asymptotic AND-gate constant c in [3, 8] for closed-loop 12K-wire Q_8 multiplication as K -> infinity (3 gates at K=1, >= 8 gates at K=2).",
+        "Higher-genus non-orientable surface relaxation thresholds beyond (2N+3)-locality."
+      ],
+      "counterexamples_and_witnesses": [
+        "Closed-loop Q_8 K=1 vs K=2 jump witness: Abelianization vanishes on closed Q_8 loops allowing 3 AND gates at K=1, but K=2 requires >= 8 > 2*3 AND gates.",
+        "Q_8 degree-2 ceiling witness: Explicit failure of any finite-length Q_8 word program to compute x_1 AND x_2 AND x_3 on F_2^3.",
+        "Heawood 14-face torus witness (heawoodTorusWitness) vs S^2 defect witness: Puncturing one face or adding one handle flips global non-abelian holonomy from UNSAT to SAT while every <= (2N+3)-local LP/Z/Z_m marginal remains indistinguishable."
+      ],
+      "editorial_arc": [
+        "Mapped all 82 lint errors in holonomy-cut.tex: (i) 11 front-matter/body axiom leaks (propext, Classical.choice, Quot.sound, checks.py in abstract), (ii) 67 raw Lean coercion/evaluator identifiers in math mode (b2z, z2b, SpanDegLE, evalProg, evalGroupWordProg), and (iii) 4 unquarantined 'not a kernel theorem' audit notes.",
+        "Constructed complete deterministic Coercion-to-Mathematics Translation Table (b2z(x) -> x in F_2, z2b(z) -> z mod 2, SpanDegLE(n,d) -> RM(d,n), evalProg(D,x) -> D(x), evalGroupWordProg(P,x) -> [[P]](x)) and dual Option A (2-paper TCS split) / Option B (unified ITP/CPP formalization paper) blueprints."
+      ],
+      "ast_locks": {
+        "preserved": 0,
+        "intentional_edits": 0,
+        "total_orig": 44
+      },
+      "visualization": "fig8_editorial_forensics_and_concept_network",
+      "original_abstract": "We study multiplicative complexity over the basis $\\{\\oplus, \\wedge, 1\\}$, branching programs over the nilpotent group $Q_8$ and the alternating group $A_5$, and non-abelian holonomy constraint satisfaction on triangulated surfaces. Kernel-checked statements were verified in Lean~4.36.0~\\cite{Lean4,Mathlib}. They depend on Mathlib and on a prior formalization of the quaternion group, its boundary characters, and the standard alternating form. They use at most \\texttt{propext}, \\texttt{Classical.choice}, and \\texttt{Quot.sound}; they are not free of \\texttt{Classical.choice} throughout. Section~\\ref{sec:formal} separates those kernel theorems from written arguments and from the computations in \\texttt{checks.py}. First, for straight-line $\\{\\oplus, \\wedge, 1\\}$ directed acyclic graphs (DAGs) with unrestricted wire fan-out and free $\\oplus$-gates, we formalize forward affine-subspace partitioning to establish Schnorr odd-subcube lower bounds ($\\cand(D) \\ge d - 1$), Mirwald--Schnorr symplectic pullback bounds ($\\cand(D) \\ge r$), and cross-cut seam communication bounds ($w \\ge r$). Passing to basepoint-shifted second differences $\\Delta^2_{x_0} F$, we prove that whenever $\\Delta^2_{x_0} F$ pulls back to the rank-$2r$ symplectic form $\\omega_r$ at every basepoint $x_0 \\in \\F_2^{2r}$, every deterministic parity decision tree~\\cite{KushilevitzMansour1991} or nondeterministic shifted affine-coset cover requires at least $2^r$ affine cosets, whereas shared-wire DAGs compute the unrestricted $12K$-wire quaternion sign with $8K$ sequential $\\wedge$-gates. Restricting to closed loops, whose abelianization vanishes, gives the kernel-checked bound $3K$ for the unrestricted sign, tight only for $K=1$. For $K\\ge 2$ the unrestricted sign is strictly harder: Theorem~\\ref{thm:symplectic-pullback} and a direct rank computation give at least $8$ $\\wedge$-gates at $K=2$ and at least $12$ at $K=3$. The closed-loop sign still forces at least $2^{3K}$ affine cosets. Second, we prove sharp nilpotency degree ceilings on single-wire $Q_8$ branching programs of arbitrary length $L$: the Klein coordinates have $\\F_2$-degree $\\le 1$ and the central sign bit has degree $\\le 2$, ruling out $\\AND_3$ under $\\{1, g_{\\mathrm{out}}\\}$ recognition and $\\AND_5$ under arbitrary subset readout $R : Q_8 \\to \\{0,1\\}$ (with $\\AND_4$ achieved in $6$ steps). By contrast, Barrington's $5$-cycle commutator compiler over the perfect alternating group $A_5$ ($|A_5|=60$, $[A_5,A_5]=A_5$, $\\Hom(A_5,H)=\\{1\\}$) compiles arbitrary $\\{\\oplus, \\wedge, \\neg\\}$ formulas and $\\AND_d$ for all $d \\in \\N$ into $\\{e, \\alpha\\}$ programs and raises the $6$-wire pair predicate (product sign over $Q_8$, commutator test over $A_5$) from $\\cand = 2$ to $\\cand \\ge 5$. The compiler theorem omits \\texttt{Classical.choice}. Third, across an infinite family of triangulated $2$-spheres $\\mathcal{S}_N$ ($2N+4$ faces), we prove via discrete Van Kampen closure that $-1 = [i,j] \\in Q_8$ and all $59$ non-identity defects $g \\in A_5 \\setminus \\{e\\}$ are globally unsatisfiable, maximally $(2N+3)$-locally satisfiable under any single-face puncture (via closed-form non-central gauge conjugation $x_3^{-1} a(e) x_3$), and globally reversed on the $14$-face genus-$1$ Heawood torus $\\mathcal{T}$, while simultaneously blinding uniform rational LP relaxations ($1/24$ in imaginary $Q_8$; $1/3600$ in $A_5$), $5$-term and $7$-term $\\Z$ marginal swaps, and $\\Z/m\\Z$ modular reductions for every $m \\in \\N$. Finally, $Q_8$ holonomy on closed surfaces reduces to $\\F_2$-linear algebra plus one quadratic check, and two constant-bearing equations $w c_{13} w^{-1} = c_{13}$ and $(\\alpha w)^5 = e$ carve $\\{e, c_{30}\\}$ out of unrestricted $A_5$ and compile arbitrary $3$-CNF formulas equisatisfiably into unrestricted $A_5$ group equations.",
+      "rendered_abstract": "We study multiplicative complexity over the basis $\\{\\oplus, \\wedge, 1\\}$, branching programs over the nilpotent group $Q_8$ and the alternating group $A_5$, and non-abelian holonomy constraint satisfaction on triangulated surfaces. Kernel-checked statements were verified in Lean~4.36.0~\\cite{Lean4,Mathlib}. They depend on Mathlib and on a prior formalization of the quaternion group, its boundary characters, and the standard alternating form. They use at most \\texttt{propext}, \\texttt{Classical.choice}, and \\texttt{Quot.sound}; they are not free of \\texttt{Classical.choice} throughout. Section~\\ref{sec:formal} separates those kernel theorems from written arguments and from the computations in \\texttt{checks.py}. First, for straight-line $\\{\\oplus, \\wedge, 1\\}$ directed acyclic graphs (DAGs) with unrestricted wire fan-out and free $\\oplus$-gates, we formalize forward affine-subspace partitioning to establish Schnorr odd-subcube lower bounds ($\\cand(D) \\ge d - 1$), Mirwald--Schnorr symplectic pullback bounds ($\\cand(D) \\ge r$), and cross-cut seam communication bounds ($w \\ge r$). Passing to basepoint-shifted second differences $\\Delta^2_{x_0} F$, we prove that whenever $\\Delta^2_{x_0} F$ pulls back to the rank-$2r$ symplectic form $\\omega_r$ at every basepoint $x_0 \\in \\F_2^{2r}$, every deterministic parity decision tree~\\cite{KushilevitzMansour1991} or nondeterministic shifted affine-coset cover requires at least $2^r$ affine cosets, whereas shared-wire DAGs compute the unrestricted $12K$-wire quaternion sign with $8K$ sequential $\\wedge$-gates. Restricting to closed loops, whose abelianization vanishes, gives the kernel-checked bound $3K$ for the unrestricted sign, tight only for $K=1$. For $K\\ge 2$ the unrestricted sign is strictly harder: Theorem~\\ref{thm:symplectic-pullback} and a direct rank computation give at least $8$ $\\wedge$-gates at $K=2$ and at least $12$ at $K=3$. The closed-loop sign still forces at least $2^{3K}$ affine cosets. Second, we prove sharp nilpotency degree ceilings on single-wire $Q_8$ branching programs of arbitrary length $L$: the Klein coordinates have $\\F_2$-degree $\\le 1$ and the central sign bit has degree $\\le 2$, ruling out $\\AND_3$ under $\\{1, g_{\\mathrm{out}}\\}$ recognition and $\\AND_5$ under arbitrary subset readout $R : Q_8 \\to \\{0,1\\}$ (with $\\AND_4$ achieved in $6$ steps). By contrast, Barrington's $5$-cycle commutator compiler over the perfect alternating group $A_5$ ($|A_5|=60$, $[A_5,A_5]=A_5$, $\\Hom(A_5,H)=\\{1\\}$) compiles arbitrary $\\{\\oplus, \\wedge, \\neg\\}$ formulas and $\\AND_d$ for all $d \\in \\N$ into $\\{e, \\alpha\\}$ programs and raises the $6$-wire pair predicate (product sign over $Q_8$, commutator test over $A_5$) from $\\cand = 2$ to $\\cand \\ge 5$. The compiler theorem omits \\texttt{Classical.choice}. Third, across an infinite family of triangulated $2$-spheres $\\mathcal{S}_N$ ($2N+4$ faces), we prove via discrete Van Kampen closure that $-1 = [i,j] \\in Q_8$ and all $59$ non-identity defects $g \\in A_5 \\setminus \\{e\\}$ are globally unsatisfiable, maximally $(2N+3)$-locally satisfiable under any single-face puncture (via closed-form non-central gauge conjugation $x_3^{-1} a(e) x_3$), and globally reversed on the $14$-face genus-$1$ Heawood torus $\\mathcal{T}$, while simultaneously blinding uniform rational LP relaxations ($1/24$ in imaginary $Q_8$; $1/3600$ in $A_5$), $5$-term and $7$-term $\\Z$ marginal swaps, and $\\Z/m\\Z$ modular reductions for every $m \\in \\N$. Finally, $Q_8$ holonomy on closed surfaces reduces to $\\F_2$-linear algebra plus one quadratic check, and two constant-bearing equations $w c_{13} w^{-1} = c_{13}$ and $(\\alpha w)^5 = e$ carve $\\{e, c_{30}\\}$ out of unrestricted $A_5$ and compile arbitrary $3$-CNF formulas equisatisfiably into unrestricted $A_5$ group equations.",
+      "env_counts": {
+        "proposition": 2,
+        "definition": 5,
+        "lemma": 4,
+        "theorem": 10,
+        "corollary": 1,
+        "remark": 7
+      },
+      "total_envs": 29
+    }
+  ],
+  "edges": [
+    {
+      "source": "parity-wyner",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "WALSH_FOURIER"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CONVEX_ENVELOPE"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "PHASE_TRANSITION"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "INFORMATION_THEORY"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "F2_SYMPLECTIC"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "PAULI_CONTEXTUALITY"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "GROUP_EMBEDDING"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CSTAR_REPRESENTATIONS"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "F2_SYMPLECTIC"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "WALSH_FOURIER"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "BOOLEAN_CIRCUIT_COMPLEXITY"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "GROUP_COHOMOLOGY"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "NON_ABELIAN_HOLONOMY"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "F2_SYMPLECTIC"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "TOPOLOGICAL_GAUGE_THEORY"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CLIFFORD_HYPERCONTRACTIVITY"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "WALSH_FOURIER"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CSTAR_REPRESENTATIONS"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "RATIONAL_SOS_INTERVAL_CERT"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "F2_SYMPLECTIC"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "WALSH_FOURIER"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "REED_MULLER_CODING"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "PAULI_CONTEXTUALITY"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CSTAR_REPRESENTATIONS"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "INFORMATION_THEORY"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "FUSION_CATEGORIES"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "MONITORED_QUANTUM_WALKS"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CSTAR_REPRESENTATIONS"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "OPERATOR_SCATTERING"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "F2_SYMPLECTIC"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "PAULI_CONTEXTUALITY"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "WALSH_FOURIER"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CSTAR_REPRESENTATIONS"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "F2_SYMPLECTIC"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "BOOLEAN_CIRCUIT_COMPLEXITY"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "NON_ABELIAN_HOLONOMY"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "ENGAGES_CONCEPT",
+      "target": "CSP_RELAXATION_BLINDNESS"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ParityWyner.sum_fN_ge"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ParityWyner.equal_magnitudes"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ParityWyner.wyner_eq"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ParityWyner.unique_tangent"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ParityWyner.wyner_explicit_unique"
+    },
+    {
+      "source": "parity-wyner",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ParityWyner.per_variable_limit"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "BinaryLCS.central_eq_pauli"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "BinaryLCS.peres24_no_pauli"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "BinaryLCS.system27_gap_4_8"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "BinaryLCS.exponential_gap_64k_128k"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "BinaryLCS.seven_equation_ceiling"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "WalshMC.omission_expansion"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Nine.Target.noEightOne"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Nine.Target.noSevenTwo"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Nine.Target.upperFifteen"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Width.quadratic_width"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "C76Gauging.census"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "C76Gauging.complete"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "C76Gauging.proper_blind"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "C76Gauging.two_exact"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "C76Gauging.blind_dichotomy"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "C76Gauging.C76GaugingSeparation"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Bridges.QuaternionFourClass.not_coboundary"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Obelisk.Substrate.Exterior.complex_even_24"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Obelisk.Substrate.Exterior.complex_even_23"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Obelisk.Substrate.Exterior.complex_even_dual"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "RH.Letters.rectangular / Clifford.rectangular"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "RH.Letters.rankEight / Clifford.rankEight"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "RH.Letters.projectionHarper / Clifford.projectionHarper"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "RH.dyadicSplit"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "QB.ProfileTable.participation_threshold_and_quadratic_boundary"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "QB.ProfileTable.allK"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "QB.ProfileTable.intrinsicLaw"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "QB.Space.radiusClose"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "QB.Space.sixClose"
+    },
+    {
+      "source": "hyperbolic-quadric-supersaturation",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "QB.Space.outsideFour"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "MonitoredSchedule.scheduleIff"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "SignedRelay.monitoredDivisible"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "SaturationRigidity.rival_lower"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "SaturationRigidity.sharp_undercut"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "IndexEntropy.relativeEntropy_le_log_index"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Obelisk.Substrate.OperationalFusionIndex.ty_line_completeIndex_eq_n"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Obelisk.Substrate.OperationalFusionIndex.operational_fusion_index_levelA_dichotomy"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ConfinementClock.ClockDevice.twoPortVisibility / TwoPort.twoPortVisibility"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ConfinementClock.ClockDevice.visibilityAfter / TwoPort.visibilityAfter"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ConfinementClock.ClockDevice.twoPortHorizon / TwoPort.twoPortHorizon"
+    },
+    {
+      "source": "hexagon-confinement-horizon",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ConfinementClock.Hexagon.clock_witness / TwoPort.clock_witness"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "RecordFuture.Histogram.publicCeiling"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "RecordFuture.Histogram.separation3"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Collapse.collapse_iff"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Lift.separation"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Shell.sharpFull"
+    },
+    {
+      "source": "stabilizer-pair-shell-ceiling",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "Cube.regular / Cube.codegree / Cube.mixed"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Analysis.Information.SignCircuitCut.commutator_toggles_change"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Analysis.Information.NonSolvableHolonomyCut.compileBarrington_correct"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Analysis.Information.NonSolvableHolonomyCut.a5_3cnf_equisatisfiable"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Analysis.Information.CommutatorHolonomyCut.sphereSys_twisted_unsat"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Analysis.Information.CommutatorHolonomyCut.heawoodTorus_twisted_imag_sat"
+    },
+    {
+      "source": "holonomy-cut",
+      "relation": "VERIFIED_BY_LEAN_DECL",
+      "target": "ObeliskV6.Analysis.Information.NonSolvableHolonomyCut.a5Swap_exact_ZMod_marginals"
+    },
+    {
+      "source": "monitored-quantum-memory",
+      "relation": "UNBUNDLED_SIBLING_OF",
+      "target": "hexagon-confinement-horizon"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "SHARES_SYMPLECTIC_POLAR_ENGINE_WITH",
+      "target": "hyperbolic-quadric-supersaturation"
+    },
+    {
+      "source": "hc4-walsh-complexity",
+      "relation": "SHARES_DAG_DEGREE_OBSTRUCTION_WITH",
+      "target": "holonomy-cut"
+    },
+    {
+      "source": "c76-borromean-gauging",
+      "relation": "SHARES_Q8_COHOMOLOGY_WITH",
+      "target": "holonomy-cut"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "SHARES_PAULI_SYMPLECTIC_GEOMETRY_WITH",
+      "target": "stabilizer-pair-shell-ceiling"
+    },
+    {
+      "source": "binary-lcs-dimension-gap",
+      "relation": "SHARES_FOUR_QUBIT_QUADRIC_CONTEXT_WITH",
+      "target": "hyperbolic-quadric-supersaturation"
+    },
+    {
+      "source": "even-clifford-harper",
+      "relation": "SHARES_WALSH_SHELL_CSTAR_NORMS_WITH",
+      "target": "stabilizer-pair-shell-ceiling"
+    }
+  ]
+}
