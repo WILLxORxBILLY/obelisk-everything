@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={The square from surviving walks},pdfsubject={Conditional probabilities on a cycle and a finite order test},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Counting on a cycle\hfill\hyperlink{pg1.1}{Walks}\quad /\quad\hyperlink{pg2.1}{Order}\quad /\quad\hyperlink{pg3.1}{Limits}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad COUNTING}
+\headline{The square from surviving walks}{1}
+Choose an even cycle of $M=2d\ge4$ positions. Mark the start as $0$. Leave it in either direction, numbering the positions in that direction. The next position is $1$ and the two copies of the forbidden start are $0$ and $M$. Take $2k$ further steps, each left or right. Discard a walk on its first return to the start. Count each surviving history once.
+
+\textbf{Test.} For a separation of $j$ steps, $0\le j\le d$, ask whether the walk ends beyond $2j$. Write $P_k(j)$ for the fraction of survivors that do. Equivalently, remove the first $j$ possible odd endpoints from the yes set. This fixes which question is being counted.
+\band{\lim_{k\to\infty}P_k(j)=\cos^2\!\left(\frac{\pi j}{M}\right).}
+\secx{Eight positions, eight steps after departure}
+The remaining positions form a path. After an even number of further steps, only odd positions are reachable. With $M=8$, $k=4$ and $j=1$, the threshold is $2$. The numbers above the line count walks.
+\par\includegraphics[width=\linewidth]{endpoints.pdf}\par
+Here $P_4(1)=54/68$. At $k=8$ it is $7816/9232$, and at $k=20$ it is about $0.853542$. The exact limit is $(2+\sqrt2)/4$. Every finite fraction is rational.
+
+\secx{Proof by comparing two counts}
+Let $R_k(j)$ count pairs of length-$k$ stop-or-advance histories on the uncut cycle that start $j$ apart and end together. Initially $R_0(j)$ is one at zero and zero elsewhere. Each extra pair of choices gives two unchanged separations and one on either side, so
+\[
+ R_{k+1}(j)=2R_k(j)+R_k(j-1)+R_k(j+1).
+\]
+The neighboring difference $D_k(r)=R_k(r)-R_k(r+1)$ counts surviving walks ending at $2r+1$. Both counts start at the first site. A pair of steps gives two ways to stay and one to each neighbor. At either end there is only one way to stay and one way in. Summing the differences telescopes to
+\[
+ P_k(j)=\frac{R_k(j)-R_k(d)}{R_k(0)-R_k(d)}.
+\]
+For $\theta=2\pi/M$ the Fourier modes have factors $\lambda_\ell=2+2\cos(\ell\theta)$. The uniform term cancels in both differences. The largest remaining factors are the equal pair $\lambda_1=\lambda_{M-1}$. Dividing by their common $k$th power leaves $(1+\cos(j\theta))/2$ in the ratio, proving the square.
+\source{\sa{Verification}\quad \texttt{Survival.lean} checks the neighboring difference and telescoping identities from both recurrences. The path interpretation and limiting argument are written proofs. \texttt{walks.py} checks the exact counts. The experiment conditions on survival through the specified depth.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad ORDER}
+\headline{A finite decision without a score}{2}
+The previous deduction assumed a batch order that survived a common expansion. We can construct an order using only integer counts. This also works on odd cycles. Use $M\ge3$ and let $b_j$ be the difference in the number of records at separation $j$ between the two batches.
+
+\secx{The decision procedure}
+\entry{1\quad Reverse}{Put $f_j=b_j+b_{-j}$ with indices taken modulo $M$. This gives both directions equal weight.}
+\entry{2\quad Test for a tie}{On a copy of $f$, for each distinct prime divisor $p$ of $M$, replace the row $u$ simultaneously by
+\[
+ u'_j=p u_j-\sum_{a=0}^{p-1} u_{j+aM/p}.
+\]
+If the final copy is zero, report a tie. The subtraction removes repetitions with shorter periods.}
+\entry{3\quad Compare}{Read the original row from $0$ to $\lfloor M/2\rfloor$. A nonconstant, weakly decreasing row wins. A nonconstant, weakly increasing row loses. Otherwise replace the entire row by $2f_j+f_{j-1}+f_{j+1}$ and compare again.}
+
+\secx{Why this always stops}
+The result equals the sign of the following quantity. The procedure never has to evaluate it.
+\band{S(b)=\sum_{j=0}^{M-1} b_j\cos(2\pi j/M).}
+At frequency $\ell$, each prime test kills the mode if $p$ divides $\ell$ and otherwise multiplies it by $p$. The surviving frequencies are exactly those coprime to $M$. For integer coefficients, vanishing at one primitive root forces vanishing at all of them by cyclotomic irreducibility. At frequency one the reversed sum is $2S(b)$. Thus the tie test is exact.
+
+Cosine strictly decreases over the half cycle and sums to zero over the full cycle. A row ordered by distance therefore has first cosine coefficient of the indicated sign. Each expansion multiplies that coefficient by $\lambda_1>0$. On a non-tie, the uniform term cannot affect successive differences, and every other frequency except the paired first modes shrinks relative to them. Eventually every difference has the required sign. The supplement gives a finite bound.
+
+\secx{What disappears from the assumptions}
+The output has an additive order after identifying ties. Common expansion preserves strict comparisons. The normalized score of one offset is $c_j=\cos(2\pi j/M)$, and $c_{j+1}+c_{j-1}=2c_1c_j$. Under refinement $M\mapsto2M$, doubling the index preserves its score. The finer adjacent step has positive score automatically.
+\source{\sa{Scope}\quad The all-cycle theorem is a written proof. The tie argument uses \href{https://math.stanford.edu/~conrad/121Page/handouts/cyclotomic.pdf}{Conrad, Galois group of cyclotomic fields over the rationals}. \texttt{cycle.py} uses integer arithmetic throughout. The normalizations, clock and observational interpretation are discussed on page 3.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad NECESSITY}
+\headline{What does exchange force?}{3}
+\textbf{The proposed exchange table does not force every reading to preserve batch order.} The count construction gives one definite reading. The table supplies operations on positions. A rule for comparing collections of their outcomes requires further justification.
+
+\secx{Two readings on the same table}
+On the real projective line, use the harmonic exchange with reference, opposite and balanced rays at $0,\pi/2,\pi/4$. The product of the mirrors at $\pi/16$ and $0$ rotates by $\pi/8$. On this eight-position orbit consider two readings
+\[
+ c_j=\cos(\pi j/4),\qquad b_j=c_j^3.
+\]
+They rank individual positions identically, agree at every even step and have the same reference, reversal and opposite. Both give a nonnegative quadratic form on every signed list, since $b_j=(3c_j+\cos(3\pi j/4))/4$. Test two copies of position one against one reference.
+\[
+ \begin{array}{lcc}
+ &\text{original margin}&\text{expanded margin per pairing}\\[2pt]
+ \text{cosine}&\sqrt2-1&\sqrt2/4\\
+ \text{cubed cosine}&\sqrt2/2-1&\sqrt2/8
+ \end{array}
+\]
+The cubed reading reverses a strict loss. The four-position cycle has only $(1,0,-1,0)$ under the same normalization, reversal and sign change. Eight is the first counterexample in this sequence of binary subdivisions.
+
+\secx{A shorter proof at eight positions}
+After reversal and opposite cancellation, write a batch as $a$ references and $b$ adjacent records. One expansion sends $(a,b)$ to $(2a+b,2a+2b)$. Stop once both entries have the same weak sign. Unless the new entries agree in sign, their total absolute size has strictly decreased. A nonzero input cannot become zero. For example,
+\band{(-7,10)\ \longrightarrow\ (-4,6)\ \longrightarrow\ (-2,4)\ \longrightarrow\ (0,4).}
+Ten adjacent records beat seven references. The computed sign equals that of $a+b/\sqrt2$, since expansion multiplies this expression by $2+\sqrt2$. This proves every rational threshold comparison at this level using finite integer operations.
+
+\secx{Returning to the wave function}
+Set $\alpha=\pi j/M$. A normalized representative is $\psi_j=(\cos\alpha,\ii\sin\alpha)^\mathsf{T}$. Its first squared magnitude gives the limiting fraction on page 1. The angle addition formula composes successive steps. A full circuit changes the sign of this column and leaves the probabilities unchanged.
+\secx{What still has to be supplied}
+The port law alone need not supply a chosen subdivision. A reversible cycle also admits other experiments. Unrestricted paired histories give $R_k(j)/4^k\to1/M$ for every $j$. The conditioned experiment on page 1 yields the square. Selecting the physical experiment remains an input. A real clock, a rate and general measurement laws require separate evidence.
+\source{\sa{Verification}\quad \texttt{Counts.lean} checks the eight-position descent, its exact real cut and the reversal inequality. The projective model and the four-position minimality argument are written proofs. No empirical observations are claimed.}
+\end{document}

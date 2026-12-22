@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{certificate}[theorem]{Certificate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\du}{d_{\mathrm{unit}}}
+\newcommand{\dP}{d_{\mathrm{Pauli}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\title[Operator versus Pauli dimension in binary constraint systems]{Operator versus Pauli Dimension in Binary Linear Constraint Systems:\\ Small Tables, an Exponential Gap, and a Seven-Equation Ceiling}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 81P13; Secondary 20F05, 05C10, 81P40, 68V15}
+\keywords{Linear constraint system, solution group, Pauli operators, contextuality, Kochen--Specker, nonlocal games, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+A binary linear constraint system has an operator solution when its
+variables can be assigned Hermitian involutions such that the variables of
+each equation commute and multiply to $\pm I$ as the right-hand side
+prescribes. The Mermin--Peres magic square shows that operator solutions can
+exist when classical ones do not, and in that example the solution is built
+from Pauli operators. We compare the least dimension $d_{\mathrm{unit}}$ of
+an operator solution with the least dimension $d_{\mathrm{Pauli}}$ of a
+solution by signed Pauli tensors, and with the least dimension
+$d_{\mathrm{cent}}$ of a solution whose group commutators are central. We
+show $d_{\mathrm{cent}}=d_{\mathrm{Pauli}}$ for every system. We give a
+$27$-variable, $19$-equation system with $d_{\mathrm{unit}}=4$ and
+$d_{\mathrm{Pauli}}=8$, and a $24$-variable, $18$-equation system built from
+the $24$ rays of Peres with $d_{\mathrm{unit}}=4$ and no Pauli solution in
+any dimension; both are minimal under deletion of equations. We give a family
+of systems with $1201k$ variables and exact values $d_{\mathrm{unit}}=64^k$
+and $d_{\mathrm{cent}}=d_{\mathrm{Pauli}}=128^k$; this result is
+kernel-checked in Lean~4. Every system with at most seven equations and a finite-dimensional operator
+solution has $d_{\mathrm{unit}}=d_{\mathrm{Pauli}}\le256$ (attained), and
+$\le8$ with at most six equations; so a gap needs at least eight equations
+and ten variables.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{binary linear constraint system} is a finite list of equations
+$\sum_{v\in S_r}x_v=b_r$ over $\F$. An \emph{operator solution} replaces each
+variable by a Hermitian involution on a finite-dimensional Hilbert space,
+requires the operators within each equation to commute, and requires their
+product to be $(-1)^{b_r}I$. Such systems describe the perfect strategies of
+linear system nonlocal games \cite{clevemittal,cls}. The Mermin--Peres magic
+square \cite{mermin,peres90,peres91} is the basic example: it has no classical
+solution, but it has a $4$-dimensional operator solution by two-qubit Pauli
+operators. Slofstra showed that operator solutions in general are as wild as
+finitely presented groups \cite{slofstra19,slofstra20}. Recent work studies
+operator solutions over $\mathbb{Z}/d$ for odd $d$
+\cite{slofstrazhang,foc,frembs,vdbz}, where Pauli-type constructions are
+known to fail.
+
+Over $\F$, Pauli solutions are the most economical constructions one can
+write down. This paper asks how much is lost by insisting on them. For a
+binary system $\mathcal S$ let $\du(\mathcal S)$ be the least dimension of
+an operator solution, $\dP(\mathcal S)$ the least dimension of a solution by
+signed Pauli tensors, and $d_{\mathrm{cent}}(\mathcal S)$ the least
+dimension of a solution whose group commutators are central
+(Definition~\ref{f-def:solutions}). Always
+$\du\le d_{\mathrm{cent}}\le\dP$.
+
+\begin{maintheorem}\label{thm:A}
+For every binary linear constraint system, $d_{\mathrm{cent}}=\dP$
+(Theorem~\ref{f-thm:central-equals-pauli}). There are systems
+$\mathcal F$ with $27$ variables and $19$ equations and $\mathcal H$ with
+$24$ variables and $18$ equations such that
+\[
+\du(\mathcal F)=4,\quad \dP(\mathcal F)=8;\qquad
+\du(\mathcal H)=4,\quad \dP(\mathcal H)=\infty .
+\]
+Deleting any equation of $\mathcal F$ or of $\mathcal H$ leaves a system with
+a Pauli solution of dimension at most $4$ (Theorems~\ref{f-thm:F},
+\ref{f-thm:H} and~\ref{f-thm:deletions}). The system $\mathcal H$ is built
+from the $24$ rays of Peres and their orthogonal bases \cite{peres91,waegellaravind}.
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:B}
+For every $k\ge0$ there is a binary linear constraint system $S_k$ with
+$1201k$ variables such that
+\[
+\du(S_k)=64^k,\qquad d_{\mathrm{cent}}(S_k)=\dP(S_k)=128^k
+\]
+(Theorem~\ref{p-thm:gap}). This theorem is kernel-checked in Lean~4.
+\end{maintheorem}
+
+Say that $\mathcal S$ has a \emph{gap} if $\du(\mathcal S)<\infty$ and
+$\du(\mathcal S)<\dP(\mathcal S)$.
+
+\begin{maintheorem}\label{thm:C}
+\begin{enumerate}
+\item Every system with at most seven equations and a finite-dimensional
+operator solution satisfies $\du=\dP\le256$, and $\du=\dP\le8$ if it has at
+most six equations. The value $256$ is attained by a system with $22$
+variables and $7$ equations (Theorems~\ref{s-thm:main}
+and~\ref{s-thm:witness}).
+\item A system with a gap has at least $10$ variables and at least $8$
+equations (Theorems~\ref{f-thm:V10} and~\ref{s-thm:main}; the weaker bound
+of $7$ equations has a short separate proof, Theorem~\ref{f-thm:E7}).
+\end{enumerate}
+\end{maintheorem}
+
+Section~\ref{f-sec:lcs} also states a lower bound of $12$ on the number of
+variables (Theorem~\ref{f-thm:V12}). We give only a sketch of its proof and
+do not regard it as established; nothing else depends on it
+(Remark~\ref{f-rem:V12-status}).
+
+The proofs combine written arguments with finite computations. We separate
+them carefully. Section~\ref{sec:formal} lists what is kernel-checked, what
+is proved by hand, and what rests on computer certificates, together with
+the independent programs that reproduce every certificate.
+
+\subsection*{Organization}
+Section~\ref{f-sec:lcs} sets up the definitions, proves
+$d_{\mathrm{cent}}=\dP$, presents the two small tables and proves the
+bounds on small systems. Section~\ref{s-sec:seven} proves the
+seven-equation theorem. Section~\ref{p-sec:gap} proves the exponential gap.
+Section~\ref{sec:formal} describes the formal verification and the
+computational certificates.
+
+\input{part-free}
+\input{part-seven}
+\input{part-poly}
+
+\section{Formal verification and computational certificates}\label{sec:formal}
+
+\subsection{Kernel-checked results}
+Theorem~\ref{p-thm:gap} is formalized in the Lean~4 proof assistant
+\cite{lean4}, version 4.36.0, with the Mathlib library \cite{mathlib}. The
+main statement is \nolinkurl{Poly.signed_lcs_dimension_gap}. It asserts, for
+every $k$, the stated numbers of variables and equations, and
+\[
+\mathrm{IsLeast}\,\{d:\text{a $d$-dimensional operator solution exists}\}\,(64^k),
+\]
+together with the same statement for central solutions and for Pauli
+solutions with value $128^k$. Here $\mathrm{IsLeast}\,A\,m$ means $m\in A$
+and $m\le a$ for every $a\in A$. The lower bounds are
+\nolinkurl{Poly.exactLower} and \nolinkurl{Poly.unitaryCost} for operator
+solutions, and \nolinkurl{Poly.lower} and \nolinkurl{Poly.centralCost} for
+central solutions. The upper bound for Pauli solutions is
+\nolinkurl{Poly.upper}. All of these depend only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No proof
+uses \texttt{sorry}, \texttt{native\_decide} or additional axioms, and the
+main theorem has no hypotheses.
+
+Three points are not formalized.
+\begin{itemize}
+\item The numbers of variables and equations in the formal statement are
+cardinalities of index types that the solution predicate does not use. That
+they count the system of Section~\ref{p-sec:gap} is checked only by the
+program described below.
+\item The weights of the equations and the number $28k$ of odd equations are
+checked by computation only.
+\item The corollary that no minimal operator solution is central is immediate
+from the theorem but is not a separate formal statement.
+\end{itemize}
+
+The formal proof differs from the written proof of
+Section~\ref{p-sec:gap} in three ways. It uses a selection of $64$ scalar
+equations instead of all $687$. It does not prove that the dependency used
+in Proposition~\ref{p-prop:central} is unique. It argues by induction on
+the dimension instead of passing to a minimal invariant subspace.
+
+None of the results of Sections~\ref{f-sec:lcs} and~\ref{s-sec:seven} is
+formalized.
+
+\subsection{Written proofs}
+Theorems~\ref{f-thm:central-equals-pauli}, \ref{f-thm:F}, \ref{f-thm:H},
+\ref{f-thm:deletions}, \ref{f-thm:V10} and~\ref{f-thm:E7} and all branches
+of Theorem~\ref{s-thm:main} are proved in this paper, by written arguments
+combined with the finite computations named in their proofs. Three proofs
+need extra care.
+\begin{itemize}
+\item The case of five equations plus one extra equation
+(Proposition~\ref{s-prop:fiveone}, used in Theorem~\ref{f-thm:E7}). A
+natural shortcut, in which every partially included class of variables is
+placed outside the extra equation, is false for the pentagram in dimension
+$8$. The argument given here instead places the classes of a whole star
+inside the extra equation.
+\item The list of nonplanar graphs on six vertices used in
+Section~\ref{s-sec:seven}. It has fourteen isomorphism classes. The class
+$K_5$ plus an isolated vertex reduces to the five-plus-one argument
+(Lemma~\ref{s-lem:types}).
+\item The multiplicity bound in the case of five equations plus two
+(Certificate~\ref{s-cert:bound}). It requires the rule that two disjoint
+mandatory edges force $z=1$; without this rule invalid certificates are
+accepted.
+\end{itemize}
+
+\subsection{Computational certificates}
+All computations are finite, deterministic and single-threaded. They are
+supplied as programs written independently of the original search code.
+\begin{itemize}
+\item \texttt{checks.py} runs three self-contained modules and finishes in
+about ten seconds on a laptop. The first checks the systems $\mathcal F$ and
+$\mathcal H$ and their deletions: classical inconsistency, exact
+$4$-dimensional witnesses, the exhaustive enumeration of admissible
+commutation forms (by two methods), explicit $8$-dimensional and deletion
+witnesses, and the finite lemmas of Section~\ref{f-subsec:small}. The second
+checks the base system of Section~\ref{p-sec:gap}: both witnesses on all
+$1290$ equations, and every finite fact used in the lower bounds. The third
+checks the $22$-variable witness exactly as $256\times256$ matrices.
+\item The directory \texttt{certificates/} contains independent
+implementations of Certificates~\ref{s-cert:bound}--\ref{s-cert:six}. They
+reproduce $139{,}828$ candidate lists with $8{,}110$ and $7{,}130$ distinct
+keys, $153{,}839$ completion families with the stated rank histogram, the
+$14$ nonplanar six-vertex classes, and every construction, exclusion and trace
+instance in the six-plus-one case; the subdirectories \texttt{certificates/m6p/} and
+\texttt{certificates/m7/} contain the programs of
+Certificates~\ref{s-cert:m6p} and~\ref{s-cert:sevcover}--\ref{s-cert:sevpauli}. Every accepted list and every family
+minimum is realized by explicit signed Pauli operators and verified.
+\item The list of $1084$ base equations of Section~\ref{p-sec:gap} is part of
+the definition of the system. It is supplied as
+\texttt{data/seed.json}, with SHA-256 digest
+\[
+\texttt{96bd8f6fe8d9863c8ef3ba31082682a9}\,\texttt{f42e24fdc0c1c1945ff25c28e1381757}.
+\]
+\end{itemize}
+
+\input{bib}
+
+\end{document}

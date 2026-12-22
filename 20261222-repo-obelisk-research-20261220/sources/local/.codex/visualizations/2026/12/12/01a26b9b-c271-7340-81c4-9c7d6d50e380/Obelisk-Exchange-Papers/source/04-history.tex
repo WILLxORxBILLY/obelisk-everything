@@ -1,0 +1,54 @@
+\def\papertitle{Two rational probes determine a history}
+\def\code{Note 04}
+\def\field{Arithmetic and information}
+\input{layout.tex}
+\opening{Sharp recovery theorem}{Three involutions on the rational projective line generate an action with unique reduced words. Two specified rational probes separate every word, even though their four-colour readings agree after every prefix. Every single rational probe fails.}
+\sect{Three exchanges and a fourth colour}
+On $\PP(\Q)$ take the harmonic exchanges at the pairs of the frame $\infty,0,1$,
+\[
+ A(x)=-x,\qquad B(x)=2-x,\qquad C(x)=x/(2x-1).
+\]
+At poles the formulas are projective. Harmonic exchange means negation in a frame taking the anchors to $\infty,0$. Changes of this frame are scalings or scaled inversions, so the definition is independent of the choice.
+
+\thm{Proposition 1}{With the four directions $\infty,0,1,-1$ named, reduction of primitive integer columns modulo three gives the unique four-colouring in which an exchange on three distinct colours produces the remaining colour.}
+\prf In a basis of two distinct reduced directions the third has two nonzero coefficients. Reversing one sign gives the fourth direction. In integer columns $a,b,c$ the response is represented by $\det(c,b)a-\det(a,c)b$, nonzero modulo three in this case. Removing common factors cannot change its reduced direction.
+
+For uniqueness start with primitive columns $a,b$ for $\infty,0$ and their sum for $1$. The three exchanges force the colours of $a-b,2a+b,a+2b$. Recurse with bases $(a,a+b)$ and $(a+b,b)$. All bases are unimodular. Every coprime positive combination occurs by subtracting the smaller coefficient from the larger until an initial column is reached. Starting instead with $(a,-b)$ covers the other signs.\done
+
+\sect{Why the fourth response matters}
+Under the weaker hypotheses of symmetric involutions with exactly their two anchors fixed and transport, the progression argument of Note 03 gives either an odd prime period or no return. With distinct starting colours the recurrence $x_{n+2}=S_{\infty,x_{n+1}}x_n$ from $x_0=0,x_1=1$ cycles through three colours. Any finite period must therefore be three. Exactly then $x_2=-1$, and the triple closes on four ports. Otherwise the generated line is rational. The stronger sentence (E) of Note 03 excludes the finite branch directly.
+\cont{A decoder and its sharp lower bound}
+\thm{Theorem 2}{Take reduced words in $A,B,C$, cancelling adjacent equal letters. The final images of $p=-1$ and $q=2$ determine the word. Every rational probe alone admits a collision.}
+
+\prf First add $r=1/2$. The three regions $x<0$, $x>1$, $0<x<1$ contain $p,q,r$ respectively. Each exchange sends the other two regions into its own. Hence after a nonempty reduced word at least two images lie in the region of the last move. Undo that move and repeat. The empty word has one image per region. This decodes all three images.
+
+In column notation put $p=(-1,1)^t$, $q=(2,1)^t$. Their sum represents $r$. The matrices of the three moves have integral entries and determinant $-1$. If two words agree on the first two directions, the first followed by the inverse of the second fixes both. Its matrix sends each primitive column to itself up to sign. Since $p=q\bmod 3$ is nonzero, the two signs agree. It fixes the direction of their sum too. The three-probe argument gives equality after reduction. One decoder for the two outputs enumerates reduced words until they match.
+
+For the lower bound let $[m:n]$ be a rational direction. Away from the three corners use the positive integer
+\[
+ h(m,n)=|m|+|n|+|m-n|.
+\]
+When $m,n$ have opposite signs, $A$ decreases the last term. Choose $n>0$ otherwise. For $m>n$, $B$ replaces $m$ by $2n-m$, decreasing its absolute value and preserving the other two terms. For $0<m<n$, $C$ replaces $n$ by $2m-n$ with the same effect. Descent reaches a corner. Conjugate a generator fixing that corner back along the descent. The resulting nonidentity action fixes the original probe.\done
+
+\thm{Corollary 3}{The two probes are indistinguishable by colour at every prefix. Even a full table of final colours need not recover a word.}
+Indeed both columns start equal modulo three. In chronological order $A,B,A,B,A,B$ acts as $x\mapsto x+6$ and fixes infinity. Its positive powers are distinct and preserve all colours. Exact port identities can have unbounded description length.
+\evidence{\file{forcing/consequences} contains \file{History}, \file{Two}, \file{MinimalHistory}, \file{Hidden} and \file{Readout}. The lower bound concerns the rational line.}{See also \file{forcing/universal/Decision.lean} and \file{Residue.lean}. The global colouring argument uses the written closure and uniqueness proof in the accompanying study.}
+\cont{An obstruction to extending the four colours}
+\thm{Theorem 4}{The colouring of Proposition 1 admits no extension satisfying the missing-colour rule on the harmonic projective line over $\Q(\sqrt2)$. In particular there is no such extension over $\R$.}
+
+\prf Write the colours as $\infty,0,+,-$ according to the names at $\infty,0,1,-1$. For distinct finite colours at $x,y$, both $2x-y$ and $(x+y)/2$ have the third finite colour. These are harmonic exchange with anchors $\infty,x$ applied to $y$, and with anchors $x,y$ applied to $\infty$. Inversion, the exchange with anchors $1,-1$, switches colours $0,\infty$ wherever one of them occurs.
+
+If $z$ has colour $0$, reflect $1,-1$ about $z$. The results have opposite unit colours, so their midpoint $2z$ has colour $0$. Likewise the two midpoints of $z$ with $1,-1$ have opposite unit colours. Their midpoint $z/2$ has colour $0$.
+
+Take $r^2=2$. Since $1/r=r/2$, colour $0$ at $r$ would give conflicting colours at $1/r$. Colour $\infty$ at $r$ would give colour $0$ at $1/r$ and hence at $r$ by doubling. Thus $r$ has a unit colour. Reflection about zero interchanges those colours, so we may choose the sign of $r$ to give colour $+$.
+
+Now $z=(r-1)/2$ is the midpoint of $r,-1$, so $z$ and $r-1$ have colour $0$. Inversion gives
+\[
+ 1/(r-1)=r+1\qquad\text{of colour }\infty.
+\]
+Yet reflecting $0$ about $-1$ gives $-2$ of colour $+$. Reflecting $-2$ about $z$ gives $2z+2=r+1$ of colour $-$. This is the contradiction.\done
+
+\sect{What can be extended}
+All three exchange formulas and their real projective action remain meaningful. It is the simultaneous requirement on the output at \emph{every} triple with distinct colours that fails. In particular the real incidence construction of Note 05 can retain the rational colouring on its rational subsystem while leaving the remaining ports unlabelled.
+\evidence{See \file{forcing/universal/Obstruction.lean}, in particular the real frame assumptions and the doubling and halving lemmas.}{The saved formal proof treats the real case. The written calculation above uses only field operations on $\Q(\sqrt2)$.}
+\end{document}

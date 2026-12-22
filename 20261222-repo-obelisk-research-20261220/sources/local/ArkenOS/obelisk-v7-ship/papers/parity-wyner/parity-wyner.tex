@@ -1,0 +1,585 @@
+\documentclass[journal,10pt,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\lam}{\lambda}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\widehat g_n}
+\DeclareMathOperator{\atanh}{artanh}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title{Wyner Common Information of Noisy Parity}
+\author{Anonymous preprint}
+\maketitle
+\begin{abstract}
+Consider $n$ binary variables for which every proper subcollection is
+uniform and the product of the signs has mean $\lambda$. We evaluate
+their multivariate Wyner common information. The optimization over
+conditionally independent representations reduces exactly to the lower
+convex envelope of a scalar entropy function. For $n\ge3$ an interior
+transition separates two optimal constructions. Below the transition a
+source of fixed strength is used intermittently. Above it a single strength
+suffices. A tangent from the origin determines the transition, which is
+absent for two variables. At fixed correlation the common information
+per variable tends to $|\lambda|$ bits.
+\end{abstract}
+\begin{IEEEkeywords}
+Common information, distributed simulation, parity.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{T}{hree} terminals are to generate unbiased signs. Every pair
+must be independent, yet the product must be positive with probability
+$0.7$. How much common information does this require? The exact
+minimum is $1.045$ bits, attained by the source of Section~II-A (see
+Section~IV-D). Treating two of the terminals as a single terminal gives
+only the lower bound $0.505$ bits. The difference arises because the two
+terminals in the group must themselves become independent given the
+shared source.
+
+For $s\in\{-1,1\}^n$ put $\chi(s)=\prod_i s_i$ and let
+\begin{equation}\label{law}
+ P_\lam(s)=2^{-n}(1+\lam\chi(s)),\qquad -1\le\lam\le1 .
+\end{equation}
+Summing over any one sign cancels the product term. Conversely, a law
+with uniform proper marginals has zero expectation for every nonempty
+proper product of signs. Expanding in the product basis leaves just
+\eqref{law}, with $\lam=\E\chi(S)$.
+
+Following Wyner \cite{wyner} and the multivariate definition of
+\cite{liu,xu}, set
+\begin{equation}\label{def}
+ C_n(\lam)=\min_W I(S;W),\qquad S=(S_1,\ldots,S_n),
+\end{equation}
+where $W$ ranges over auxiliary random variables jointly distributed
+with $S$, $S$ has law \eqref{law}, and the $S_i$ are mutually
+independent given $W$. Restricting $W$ to finite alphabets loses
+nothing. Each conditional law $P_{S\mid W=w}$ lies in the compact set of
+product laws on $\{-1,1\}^n$. A mixture of such laws must reproduce the
+$2^n-1$ free probabilities of $S$ and the mean conditional entropy
+$H(S\mid W)$, which are $2^n$ real constraints. By the support lemma,
+a consequence of Carath\'eodory's theorem \cite[Ch.~15]{csiszar}, any
+feasible $W$ can therefore be replaced by one with $|W|\le 2^n+1$
+values without changing the law of $S$ or $I(S;W)$. Wyner gives the
+corresponding bound for two variables \cite{wyner}. The minimum in
+\eqref{def} is attained; see Theorem~\ref{main}.
+A different notion for two variables is the common information of
+G\'acs and K\"orner \cite{gk}; Witsenhausen gives values and bounds for
+it \cite{wits}. Minimizing
+$H(W)$ instead of $I(S;W)$ gives the exact common information
+\cite{kumar,yu}.
+
+The case $n=2$ is Wyner's doubly symmetric binary source \cite{wyner}.
+For three variables and perfect parity, switching from signs to bits gives
+$(U,V,U\oplus V)$ up to a fixed flip, with $U,V$ independent fair bits.
+Sula and Gastpar \cite[Sec.~7.1, Lemma~4]{sula} give two bits in this
+case. Our focus is $n\ge3$ and $0<|\lam|<1$. Here a product of conditional
+means fixes only one moment. The key to an exact reduction is to realize
+any mixture of such moments while simultaneously cancelling every
+unwanted moment.
+
+\section{Result}
+Logarithms are natural, with $0\log0=0$. Write $h(p)=-p\log p-(1-p)\log(1-p)$ and put
+\begin{align}
+ f(a)&=\log2-h((1+a)/2),\qquad |a|\le1,\label{f}\\
+ g_n(z)&=n f(|z|^{1/n}),\qquad |z|\le1.\label{g}
+\end{align}
+Both functions are even. For $0<a<1$, $f'(a)=\atanh a$.
+Write $t=|\lam|$. Flipping one sign preserves \eqref{def} and reverses
+the sign of the correlation.
+
+\begin{theorem}\label{main}
+For $n\ge3$ there is a unique $a_n\in(0,1)$ satisfying
+\begin{equation}\label{root}
+ a_n\atanh a_n=n f(a_n).
+\end{equation}
+Set $z_n=a_n^n$ and $\kappa_n=n f(a_n)/z_n$. Then
+\begin{equation}\label{value}
+ C_n(\lam)=
+ \begin{cases}
+ \kappa_n t-f(t),&0\le t\le z_n,\\
+ n f(t^{1/n})-f(t),&z_n\le t\le1 .
+ \end{cases}
+\end{equation}
+For $n=2$ the second expression holds throughout. In every case
+the minimum in \eqref{def} is attained by an auxiliary with at most
+$1+2^{n-1}$ values.
+\end{theorem}
+
+The straight segment belongs to $C_n(\lam)+f(t)$. Subtracting the
+entropy deficit $f(t)$ bends the common information curve even on
+the first branch. At $t=z_n$ both values and first derivatives agree.
+
+
+\subsection{An optimal source}
+At $t>0$, activate the source with probability $\alpha$.
+When active, choose $R$ uniformly with product $\operatorname{sgn}\lam$.
+Independently emit $R_i$ with probability $(1+a)/2$ at terminal $i$,
+and $-R_i$ otherwise. On inactive trials emit independent fair signs.
+Use fair signs alone for $t=0$. The parameters are
+\[
+ (\alpha,a)=
+ \begin{cases}
+ (t/z_n,a_n), & n\ge3,\ t<z_n,\\
+ (1,t^{1/n}), & \text{otherwise}.
+ \end{cases}
+\]
+Recording inactivity or the active pattern takes at most
+$1+2^{n-1}$ auxiliary values. See Table~\ref{tab}.
+
+\begin{table}[!b]
+\caption{Transition parameters and common information. Slopes are in nats. The last column is in bits.}
+\label{tab}
+\centering
+\begin{tabular}{@{}ccccc@{}}\toprule
+$n$ & $a_n$ & $z_n$ & $\kappa_n$ & $C_n(1/2)/\log 2$\\\midrule
+2 & --- & --- & --- & 0.609526\\
+3 & 0.948059 & 0.852131 & 2.016254 & 1.265698\\
+4 & 0.990611 & 0.962969 & 2.755205 & 1.798739\\
+5 & 0.997912 & 0.989604 & 3.460664 & 2.307619\\
+6 & 0.999500 & 0.997004 & 4.157399 & 2.810207\\\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+
+\section{From Product Laws to a Scalar Envelope}
+We first show why one scalar constraint suffices. Dropping all
+proper-moment constraints gives a lower bound. A randomization over
+signs restores those constraints with precisely the same cost.
+
+\subsection{Cost of a conditional product}
+Fix an admissible auxiliary and discard values of zero probability.
+For $q_w=\Prb(W=w)$ define
+\[
+ a_i(w)=\E[S_i\mid W=w],\qquad Z(w)=\prod_{i=1}^n a_i(w).
+\]
+The conditional distribution and its parity moment are
+\begin{align}
+ \Prb(S=s\mid W=w)&=\prod_i\frac{1+a_i(w)s_i}{2},\label{prod}\\
+ \E[\chi(S)\mid W=w]&=Z(w),\qquad \E Z=\lam .\label{mean}
+\end{align}
+Under \eqref{law} the product sign is positive with probability
+$(1+\lam)/2$. Conditional on its value the vector is uniform on a
+class of $2^{n-1}$ strings. The entropy chain rule gives
+\begin{align}
+ H(S)&=(n-1)\log2+h((1+\lam)/2)\nonumber\\
+     &=n\log2-f(\lam).\label{ent}
+\end{align}
+On the other hand, independence in \eqref{prod} yields
+$H(S\mid W=w)=n\log2-\sum_i f(a_i(w))$. Subtracting gives
+\begin{equation}\label{info}
+ I(S;W)+f(\lam)=\sum_w q_w\sum_i f(a_i(w)).
+\end{equation}
+Thus the additive term on the left depends only on the target.
+
+\begin{lemma}[Fixed product]\label{equal}
+For any $a_1,\dots,a_n\in[-1,1]$,
+\begin{equation}\label{jensen}
+ \sum_i f(a_i)\ \ge\ g_n\Big(\prod_i a_i\Big).
+\end{equation}
+Equality holds for equal magnitudes.
+\end{lemma}
+\begin{IEEEproof}
+If any $a_i$ vanishes, use $f(0)=0$ and $f\ge0$. Otherwise
+let $v_i=\log|a_i|$ and $\psi(v)=f(e^v)$ for $v\le0$.
+For $v<0$, writing $a=e^v$ gives
+\[
+ \psi''(v)=a\atanh a+\frac{a^2}{1-a^2}>0.
+\]
+Continuity extends convexity to $v=0$. Jensen's inequality at the
+average of the $v_i$ gives \eqref{jensen} since $f$ is even.
+\end{IEEEproof}
+
+\subsection{A scalar optimization}
+For $x\in[-1,1]$ let
+\begin{equation}\label{env}
+ \G(x)=\inf\left\{\sum_v\theta_v g_n(z_v):
+                 \sum_v\theta_v z_v=x\right\},
+\end{equation}
+where $(\theta_v)$ is any finite probability vector and
+$z_v\in[-1,1]$. This is the lower convex envelope. A point mass shows
+$\G\le g_n$, and mixing two candidate laws gives convexity by taking
+infima. Conversely, Jensen bounds every convex minorant of $g_n$
+by the right side of \eqref{env}.
+
+\begin{proposition}\label{identity}
+For every $n\ge2$ and $|\lam|\le1$,
+\begin{equation}\label{reduction}
+ C_n(\lam)=\G(\lam)-f(\lam).
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+For the lower bound, use \eqref{jensen} inside \eqref{info}. The
+law of $Z$ is feasible in \eqref{env} by \eqref{mean}. In particular
+the bound holds even if different conditional products have different
+signs.
+
+For the reverse bound fix one $z\in[-1,1]$. Let
+$r=|z|^{1/n}$ and $\sigma=\operatorname{sgn} z$, taking $\sigma=1$
+at zero. Draw $R$ uniformly from the sign patterns with
+$\chi(R)=\sigma$. Given $R$, generate independent signs with
+conditional means $rR_i$. To see the resulting law, expand
+\begin{align}
+ \Prb(S=s)&=2^{-n}\E_R\prod_{i=1}^n(1+r R_i s_i)\nonumber\\
+ &=2^{-n}\sum_{J\subseteq[n]} r^{|J|}
+ \left(\prod_{i\in J}s_i\right)\E_R\prod_{i\in J}R_i .\label{expand}
+\end{align}
+For nonempty proper $J$ flip one sign inside $J$ and one outside.
+This pairs equiprobable patterns of the same parity and opposite
+$J$-product. Only the empty and full sets survive, giving
+\[
+ \Prb(S=s)=2^{-n}(1+\sigma r^n\chi(s))=P_z(s).
+\]
+Every conditional product has cost $\sum_i f(r R_i)=g_n(z)$.
+
+Now draw $V$ with probabilities $\theta_v$ from any candidate in
+\eqref{env} and use the preceding source at $z_v$. Include both $V$
+and $R$ in $W$. The mixture is exactly $P_\lam$ by affinity of
+\eqref{law}. Given $W$, the signs are independent. Equation
+\eqref{info} gives information $\sum_v\theta_v g_n(z_v)-f(\lam)$.
+Taking the infimum proves the reverse bound.
+\end{IEEEproof}
+
+\subsection{Two ways to certify an optimum}
+A useful lower bound follows from an affine function with slope
+$m\ge0$. If $b+mu\le g_n(u)$ for $0\le u\le1$, then
+\begin{equation}\label{minor}
+ \G(\lam)\ge b+m|\lam|
+\end{equation}
+by evenness and $\E|Z|\ge|\E Z|$. At a point of contact the
+point mass at $\lam$ gives equality. If $b=0$ and the line touches
+at $u_0>0$, then for $t\le u_0$ choose the two points
+$0,\operatorname{sgn}(\lam)u_0$ with respective probabilities
+$1-t/u_0,t/u_0$. Their mean is $\lam$ and their average cost is
+$mt$. This attains \eqref{minor} along the entire segment.
+It remains to locate a line through the origin and to certify all
+supporting lines to its right.
+
+\subsection{Why randomize over patterns?}
+At $n=3$ and positive correlation the active patterns are
+\[
+ (+,+,+),\quad (+,-,-),\quad (-,+,-),\quad (-,-,+).
+\]
+Each coordinate is balanced, and each pair assumes its four
+possible values equally often. A single common fair sign reused
+at all three terminals would instead induce pair correlations
+$r^2$ after independent flips of mean $r$. Such a construction
+violates \eqref{law} as soon as $r>0$. Randomizing over the four
+patterns preserves the desired third moment $r^3$ while eliminating
+all first and second moments.
+
+There is a second distinction between pattern and strength.
+Equation~\eqref{jensen} optimizes magnitudes separately at each
+fixed product. It does not imply that the product should be constant
+across the auxiliary alphabet. Indeed $g_n(z)\sim (n/2)|z|^{2/n}$
+at zero. When $n>2$, the ratio $g_n(z)/|z|$ diverges there, so
+mixing with $z=0$ can reduce the cost of a small target moment.
+The next section identifies exactly when this happens.
+\clearpage
+
+\section{Computing the Envelope}
+The substitution $z=a^n$ separates two questions. Where does the
+slope of $g_n$ begin increasing, and when does its tangent support the
+curve all the way back to zero? These two points are different for
+$n\ge3$.
+
+\subsection{Slope and intercept}
+For $0<a<1$ introduce $A(a)=\atanh a$ and write
+\begin{align}
+ r(a)&=g_n'(a^n)=A(a)/a^{n-1},\label{slope}\\
+ H(a)&=aA(a)-nf(a),\label{gap}\\
+ Q(a)&=\frac{a}{1-a^2}-(n-1)A(a).
+\end{align}
+The tangent at $a^n$ has intercept $-H(a)$. Differentiation gives
+\begin{align}
+ H'(a)&=Q(a),\qquad r'(a)=Q(a)/a^n,\label{dr}\\
+ Q'(a)&=\frac{na^2-(n-2)}{(1-a^2)^2}.\label{dq}
+\end{align}
+Both $H$ and $Q$ extend continuously to zero with value zero.
+Both tend to $+\infty$ at one, since $f$ remains bounded and
+$A(a)$ diverges logarithmically.
+
+For $n\ge3$ set $a_*=\sqrt{1-2/n}$. By \eqref{dq}, $Q$ decreases
+strictly to $a_*$ and increases strictly thereafter. It has a
+unique positive zero $c\in(a_*,1)$. Thus $H$ first decreases to
+$H(c)<0$ and then increases to infinity. This proves existence
+and uniqueness in \eqref{root}, with
+\begin{equation}\label{order}
+ 0<a_*<c<a_n<1.
+\end{equation}
+In particular, $r$ is already strictly increasing when $H$ reaches
+zero. Equivalently, the chord slope has derivative
+\[
+ \frac{d}{da}\frac{nf(a)}{a^n}=\frac{nH(a)}{a^{n+1}}.
+\]
+The unique minimizing chord to the positive curve therefore
+ends at $z_n$, with slope $r(a_n)=\kappa_n$.
+
+\subsection{Global support}
+\begin{lemma}\label{tangent}
+If $0<b<1$ and $H(b)\ge0$, then for every $0\le z\le1$,
+\begin{equation}\label{support}
+ g_n(z)\ge r(b)z-H(b),
+\end{equation}
+with equality at $b^n$.
+\end{lemma}
+\begin{IEEEproof}
+Let $D_b(a)=nf(a)-r(b)a^n$. Then
+\begin{align*}
+ D_b(0)&=0,\qquad D_b(b)=-H(b)\le0,\\
+ D_b'(a)&=na^{n-1}\big(r(a)-r(b)\big).
+\end{align*}
+For $n\ge3$, $b\ge a_n>c$. On $[c,1)$, $r$ is increasing, so
+$D_b$ has its minimum there at $b$, including the right endpoint by
+continuity. On $(0,c)$, $r$ decreases, hence $D_b'$ can only
+change sign from positive to negative. The minimum on $[0,c]$
+is therefore at an endpoint. Each endpoint value is at least
+$D_b(b)$. Substituting $z=a^n$ gives \eqref{support}.
+
+For $n=2$, \eqref{dq} shows $Q>0$ and hence $H>0$ on $(0,1)$.
+The slope $r$ increases throughout, so $D_b$ again has minimum
+at $b$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{main}]
+Take $n\ge3$. At $b=a_n$ the intercept vanishes, and
+Lemma~\ref{tangent} gives the lower bound $\kappa_n t$ for the
+envelope. The mixture in Section~III-C reaches this bound for
+$t\le z_n$. For $z_n\le t<1$ set $b=t^{1/n}$. Now $H(b)\ge0$,
+and \eqref{support} and \eqref{minor} give the point cost $g_n(t)$
+exactly. Proposition~\ref{identity} yields \eqref{value}. For $n=2$
+the same point argument applies at every interior $t$.
+
+At $t=0$ the signs are independent. At $t=1$ a variable $Z$ in
+$[-1,1]$ of mean $\lam=\pm1$ must equal that endpoint almost surely.
+Hence the envelope there equals $n\log2$ and
+\begin{equation}\label{endpoint}
+ C_n(\pm1)=(n-1)\log2 .
+\end{equation}
+The attaining laws constructed above have at most two scalar atoms. Lifting
+them as in \eqref{expand} gives the finite source of Section~II-A.
+\end{IEEEproof}
+
+\subsection{Strict improvement below the transition}
+For $0<t<z_n$ the unique slope minimum gives
+$g_n(t)>\kappa_n t$. Thus enforcing $Z=\lam$ on every draw is
+strictly suboptimal, even allowing arbitrary conditional means.
+See Fig.~\ref{plot}.
+
+For $0<\lam<z_n$, equality in \eqref{minor} requires $Z\ge0$
+and contact with the line almost surely. The only possibilities
+are $0$ and $z_n$, with probabilities fixed by the mean.
+Equality in \eqref{jensen} then forces all biases to vanish at
+zero and to have equal magnitudes at $z_n$, by strict convexity.
+
+\subsection{Reproducing the three-terminal example}
+For Table~\ref{tab} one can bisect $H$ on $(a_*,1)$, interpreting
+the right endpoint by its positive limit. The sign is negative
+before $a_n$ and positive after it. At $n=3$ this gives
+$0.94805920<a_3<0.94805921$ and $z_3\simeq0.852131$.
+Thus $t=0.4$ uses active trials with probability $0.4/z_3\simeq
+0.469411$. Conditional on activity the probability of reversing
+each sign is about $0.025970$. The four active values together
+with inactivity specify a five-valued auxiliary. The information
+in bits is
+\[
+ \frac{0.4\kappa_3-f(0.4)}{\log2}\simeq1.044827 .
+\]
+The best fixed product gives $1.195887$ bits. For small $t$ the
+contrast is more pronounced. The two costs in nats are asymptotic
+to $\kappa_3 t$ and $(3/2)t^{2/3}$, respectively.
+
+\begin{figure}[!b]
+\centering
+\begin{tikzpicture}[x=7.2cm,y=14cm,font=\footnotesize]
+\draw[gray!30] (0,.1)--(1,.1) (0,.2)--(1,.2);
+\draw[thin,->] (0,0)--(1.04,0) node[right] {$t$};
+\draw[thin,->] (0,0)--(0,.245) node[right] {excess cost (bits)};
+\foreach \y in {0.1,0.2} \draw (0,\y)--(-.012,\y) node[left] {\y};
+\foreach \x in {0,0.2,0.4,0.6,1} \draw (\x,0)--(\x,-.006) node[below] {\x};
+\draw[thick,blue!55!black] plot coordinates {(0.000000,0.000000) (0.000001,0.000237) (0.000009,0.000933) (0.000032,0.002070) (0.000075,0.003626) (0.000146,0.005581) (0.000252,0.007916) (0.000401,0.010611) (0.000598,0.013646) (0.000852,0.017001) (0.001169,0.020658) (0.001556,0.024596) (0.002020,0.028796) (0.002568,0.033240) (0.003207,0.037908) (0.003945,0.042781) (0.004788,0.047841) (0.005743,0.053069) (0.006817,0.058446) (0.008018,0.063955) (0.009351,0.069575) (0.010825,0.075291) (0.012446,0.081083) (0.014222,0.086934) (0.016159,0.092825) (0.018264,0.098740) (0.020545,0.104662) (0.023008,0.110572) (0.025660,0.116453) (0.028508,0.122290) (0.031560,0.128065) (0.034823,0.133761) (0.038303,0.139362) (0.042007,0.144853) (0.045943,0.150216) (0.050117,0.155437) (0.054536,0.160499) (0.059208,0.165388) (0.064140,0.170089) (0.069338,0.174586) (0.074810,0.178866) (0.080562,0.182913) (0.086602,0.186714) (0.092936,0.190256) (0.099572,0.193525) (0.106516,0.196508) (0.113776,0.199192) (0.121359,0.201565) (0.129271,0.203616) (0.137520,0.205333) (0.146113,0.206705) (0.155056,0.207722) (0.164357,0.208373) (0.174023,0.208650) (0.184060,0.208543) (0.194476,0.208045) (0.205278,0.207147) (0.216473,0.205844) (0.228067,0.204129) (0.240068,0.201997) (0.252483,0.199444) (0.265319,0.196467) (0.278583,0.193064) (0.292281,0.189233) (0.306421,0.184976) (0.321010,0.180293) (0.336055,0.175189) (0.351563,0.169668) (0.367541,0.163737) (0.383995,0.157405) (0.400934,0.150684) (0.418364,0.143588) (0.436291,0.136134) (0.454724,0.128342) (0.473668,0.120236) (0.493131,0.111845) (0.513121,0.103203) (0.533643,0.094347) (0.554706,0.085326) (0.576315,0.076192) (0.598479,0.067010) (0.621204,0.057854) (0.644496,0.048813) (0.668364,0.039992) (0.692814,0.031519) (0.717853,0.023548) (0.743488,0.016270) (0.769727,0.009920) (0.796575,0.004804) (0.824041,0.001317) (0.852131,0.000000)} --(1,0);
+\draw[densely dashed] (.4,0)--(.4,.15106);
+\fill (.4,.15106) circle (1.35pt) node[above right] {$0.1511$};
+\fill (.852131,0) circle (1.35pt) node[below=2pt] {$z_3$};
+\end{tikzpicture}
+\caption{Extra information required if every conditional product is fixed at
+$\lam$, for $n=3$. The difference $[g_3(t)-\widehat g_3(t)]/\log2$
+vanishes from $z_3$ onward.}
+\label{plot}
+\end{figure}
+
+\clearpage
+
+\section{Comparisons and Large Systems}
+\subsection{Grouping terminals loses a strict amount}
+Under \eqref{law} take $X=S_1$ and $Y=\prod_{i=2}^n S_i$.
+These are fair signs with $\E XY=\lam$. Every admissible $W$
+makes them conditionally independent. By data processing and
+the two-terminal formula,
+\begin{equation}\label{split}
+ C_n(\lam)\ge C_2(\lam)=2f(\sqrt{t})-f(t).
+\end{equation}
+This is exactly what grouping the remaining terminals into one
+can achieve. Given $Y$, that group may privately draw a uniform
+string of product $Y$, independently of $X$ and $W$. This
+restores \eqref{law} and adds no information about $W$ given $X,Y$.
+
+To see why the lower bound is strict for $n\ge3$ and $t>0$,
+observe that for $0<|z|\le1$,
+\[
+ n f(|z|^{1/n})>2f(\sqrt{|z|}).
+\]
+Indeed $f$ is increasing on $[0,1]$ and positive off zero.
+Take the attaining scalar law of Theorem~\ref{main}. Since its
+mean is nonzero, it gives positive mass to nonzero points.
+Consequently,
+\[
+ \G(\lam)=\E g_n(Z)>\E g_2(Z)\ge\widehat g_2(\lam).
+\]
+Subtracting $f(t)$ gives strictness in \eqref{split}. At $t=0.4$
+the grouped value is $0.504771$ bits, explaining the gap in
+the opening example. Pairwise independence alone would give
+only zero for each pair of individual terminals.
+
+For $0<t<1$ the upper endpoint bound is also strict. On the
+curved branch the derivative of $C_n(t)$ equals
+$r(t^{1/n})-A(t)>0$ since $t^{1/n}>t$ and the denominator in
+\eqref{slope} is at most one. On the first branch it equals
+$\kappa_n-A(t)$, which decreases to the positive derivative
+at $z_n$. Together with \eqref{endpoint} this yields, for $n\ge3$,
+\[
+ C_2(\lam)<C_n(\lam)<(n-1)\log2,\qquad 0<t<1.
+\]
+
+\subsection{Relation to earlier evaluations}
+For two terminals let $p=(1-t)/2$ be the crossover probability
+after a possible sign flip and let $q=(1-\sqrt t)/2$.
+One fair bit generates the two active patterns. Independently
+flip each output with probability $q$. Then $2q(1-q)=p$ and
+the formula becomes
+\[
+ C_2(\lam)=\log2+h(p)-2h(q),
+\]
+recovering Wyner's expression \cite{wyner}. Feeding the same
+fair sign to three or more independent identical binary symmetric
+channels with nonzero bias leaves correlated pairs. This difference
+matters when comparing \eqref{law} with the multivariate examples
+in \cite{liu} and \cite{xu}.
+
+At perfect parity, \eqref{mean} requires $|a_i(w)|=1$ for every
+terminal on every positive-weight draw. Thus $W$ determines $S$
+and the common information equals the joint entropy. For three
+terminals this recovers the XOR result of \cite{sula}. At zero
+correlation $W$ can be constant. Between the endpoints the scalar
+envelope determines how the strength of the product source
+should vary across draws.
+
+\subsection{Common information per terminal}
+For $n\ge3$, minimality of the chord slope and \eqref{order}
+give
+\begin{equation}\label{lim}
+ f(\sqrt{1-2/n})\le f(a_n)\le
+ \frac{\kappa_n}{n}=\frac{f(a_n)}{z_n}\le\log2 .
+\end{equation}
+The last bound compares with the chord ending at one. Hence
+$\kappa_n/n\to\log2$. In addition $f(a_n)\to\log2$, so
+$z_n=f(a_n)/(\kappa_n/n)\to1$. For every fixed $t<1$ the first
+branch eventually applies. Dividing \eqref{value} by $n$ and
+using \eqref{endpoint} at $t=1$ gives
+\begin{equation}
+ \lim_{n\to\infty}\frac{C_n(\lam)}{n\log2}=|\lam|.
+\end{equation}
+The total correlation \cite{watanabe} $\sum_i H(S_i)-H(S)=f(t)$ stays bounded
+by one bit. Yet for any fixed nonzero product moment, the
+cost of conditional independence grows linearly in the number
+of terminals. In the optimal construction the probability of
+activation tends to $t$, and the flip probability on each active
+draw tends to zero.
+
+\section{Conclusion}
+A product moment gives the converse because equal conditional
+magnitudes minimize the entropy deficit. Uniform signs of
+prescribed parity give the matching construction because
+every proper moment cancels. Their combination reduces
+a multivariate optimization to finding one tangent. At that
+tangent the optimal source changes from intermittent use at a
+fixed strength to continuous use with increasing strength.
+
+\section*{Formal verification}
+\begingroup\raggedright
+The proof assistant Lean~4 \cite{lean4}, version 4.36.0, with the
+Mathlib library \cite{mathlib}, checks Theorem~\ref{main} except its
+bound on the number of auxiliary values, together with both lemmas
+and Proposition~\ref{identity}, for finite auxiliaries and natural
+logarithms. Every cited declaration depends only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+In \texttt{ParityWyner}, \texttt{sum\_fN\_ge} and
+\texttt{equal\_magnitudes} give Lemma~\ref{equal}; the latter proves
+that equal magnitudes attain equality. The envelope identity is
+\texttt{wyner\_eq}. The tangent bound and contact are
+\texttt{minorant} and \texttt{tangent\_equality}. The declarations
+\texttt{unique\_tangent} and \texttt{wyner\_explicit\_unique} state
+unique existence of $a_n$ and give \eqref{root} and both branches of
+\eqref{value}, including the endpoints. For two terminals see
+\texttt{wyner\_pair}. The declaration \texttt{finite\_attainment}
+shows that the minimum is attained by an auxiliary with a finite
+alphabet; it does not bound the size of that alphabet. For Section~V-C, \texttt{kappa\_bounds} gives
+$f(\sqrt{1-2/n})\le\kappa_n/n\le\log 2$, \texttt{kappa\_div\_tendsto} gives
+$\kappa_n/n\to\log2$, and \texttt{per\_variable\_limit} gives the
+limit of $C_n(\lam)/n$.
+
+The following are written deductions, not formal statements: the
+bound $1+2^{n-1}$ on the number of auxiliary values in
+Theorem~\ref{main}, which counts the values used by the source of
+Section~II-A; the uniqueness of the minimizing chord in Section~IV-A; the equality
+cases for minimizers in Section~IV-C, namely the strict inequality
+$g_n(t)>\kappa_n t$, the restriction of $Z$ to $\{0,z_n\}$ and the
+equal magnitudes forced by strict convexity; the Carath\'eodory
+count after \eqref{def}, which gives at most $2^n+1$ values for
+every feasible auxiliary; the comparisons in Section~V-A; and the limit
+$z_n\to1$ and the activation asymptotics in Section~V-C.
+
+\par\endgroup
+\begin{thebibliography}{12}
+\bibitem{wyner} A. D. Wyner, ``The common information of two dependent random
+variables,'' \emph{IEEE Trans. Inf. Theory}, vol. 21, no. 2,
+pp. 163--179, Mar. 1975, doi: 10.1109/TIT.1975.1055346.
+\bibitem{gk} P. G\'acs and J. K\"orner, ``Common information is far less
+than mutual information,'' \emph{Problems Control Inf. Theory}, vol. 2,
+no. 2, pp. 149--162, 1973.
+\bibitem{watanabe} S. Watanabe, ``Information theoretical analysis of
+multivariate correlation,'' \emph{IBM J. Res. Develop.}, vol. 4, no. 1,
+pp. 66--82, 1960, doi: 10.1147/rd.41.0066.
+\bibitem{csiszar} I. Csisz\'ar and J. K\"orner, \emph{Information Theory:
+Coding Theorems for Discrete Memoryless Systems}, 2nd ed. Cambridge,
+U.K.: Cambridge Univ. Press, 2011, doi: 10.1017/CBO9780511921889.
+\bibitem{liu} W. Liu, G. Xu, and B. Chen, ``The common information of $N$
+dependent random variables,'' in \emph{Proc. 48th Annu. Allerton Conf.
+Commun., Control, Comput.}, 2010, arXiv:1010.3613.
+\bibitem{xu} G. Xu, W. Liu, and B. Chen, ``A lossy source coding
+interpretation of Wyner's common information,'' \emph{IEEE Trans. Inf.
+Theory}, vol. 62, no. 2, pp. 754--768, Feb. 2016,
+doi: 10.1109/TIT.2015.2506560.
+\bibitem{yu} L. Yu and V. Y. F. Tan, ``Common information, noise stability,
+and their extensions,'' 2022, arXiv:2211.01788.
+\bibitem{sula} E. Sula and M. Gastpar, ``Common information components
+analysis,'' \emph{Entropy}, vol. 23, no. 2, Art. no. 151, 2021,
+doi: 10.3390/e23020151.
+\bibitem{wits} H. S. Witsenhausen, ``Values and bounds for the common
+information of two discrete random variables,'' \emph{SIAM J. Appl.
+Math.}, vol. 31, no. 2, pp. 313--333, 1976, doi: 10.1137/0131026.
+\bibitem{kumar} G. R. Kumar, C. T. Li, and A. El Gamal, ``Exact common
+information,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory (ISIT)},
+2014, doi: 10.1109/ISIT.2014.6874815.
+\bibitem{lean4} L. de Moura and S. Ullrich, ``The Lean~4 theorem prover
+and programming language,'' in \emph{Automated Deduction -- CADE~28},
+LNCS 12699, 2021, pp. 625--635, doi: 10.1007/978-3-030-79876-5\_37.
+\bibitem{mathlib} The mathlib Community, ``The Lean mathematical
+library,'' in \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs
+and Proofs (CPP)}, 2020, pp. 367--381, doi: 10.1145/3372885.3373824.
+\end{thebibliography}
+\end{document}

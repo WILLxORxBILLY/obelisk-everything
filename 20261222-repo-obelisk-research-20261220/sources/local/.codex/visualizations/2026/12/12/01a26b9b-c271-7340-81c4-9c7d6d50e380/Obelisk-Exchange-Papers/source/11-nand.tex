@@ -1,0 +1,60 @@
+\def\papertitle{A sharp four-helper bound for NAND}
+\def\code{Note 11}
+\def\field{Logic and computation}
+\input{layout.tex}
+\opening{Extremal graph theorem}{Under a fixed triangle of reference colours and three guarded Boolean terminals, four private vertices are necessary and sufficient for a graph-colouring realization of NAND. We give a short lower bound, separate the computational classification from that proof, and identify a published construction with the same wiring.}
+\sect{Model and upper bound}
+The otherness predicate of Note 01 allows exactly pairs of distinct active charges. Thus a conjunction of such constraints is graph three-colouring, with hidden vertices existentially quantified. Fix a reference triangle $F,T,B$. Guard the distinct terminals $x,y,z$ by edges to $B$. This confines each to $F,T$, abbreviated $0,1$. All three reference roles are fixed when counting extensions.
+
+\thm{Theorem 1}{The least number of private vertices needed for $z=\neg(x\land y)$ is four. A minimum construction has exactly one extension for each legal input and none for an illegal row.}
+For the upper bound use helpers $a,b,c,d$ and, in addition to the six fixed edges, impose
+\[
+ Ba,\ za,\ Fb,\ xb,\ ab,\ Tc,\ xc,\ bc,\ yd,\ ad,\ bd .
+\]
+The triangle $xbc$ with $Fb,Tc$ forces $(b,c)=(T,B)$ at $x=F$ and $(B,F)$ at $x=T$. The triangle $abd$ with $Ba$ forces $a=F$ in the first case. In the second case $a,d$ are opposite Boolean values and $yd$ forces $a=y$. The guard and $za$ force the complement. The table gives every extension.
+\begin{center}
+\begin{tabular}{ccc|cccc}
+$x$&$y$&$z$&$a$&$b$&$c$&$d$\\ \hline
+$F$&$F$&$T$&$F$&$T$&$B$&$B$\\
+$F$&$T$&$T$&$F$&$T$&$B$&$B$\\
+$T$&$F$&$T$&$F$&$B$&$F$&$T$\\
+$T$&$T$&$F$&$T$&$B$&$F$&$F$
+\end{tabular}
+\end{center}
+\sect{An explicit antecedent}
+Jack Doerner's \src{https://jackdoerner.net/exposition/2026/05/CSAT2G3C/}{2026 OR construction} gives this graph by Boolean duality and one output complement. Map its ordered roles $(0,1,N,x,y,a,b,c,z)$ to $(T,F,B,x,y,c,b,d,a)$ and append $Bz,az$. The transcribed edge sets agree exactly. The extremal question here counts the cost of the final output under the stated guards.
+\cont{Why three helpers are insufficient}
+\thm{Lemma 2}{With at most three helpers, accepting $110,101,011$ and rejecting $111$ forces acceptance of at least two of $100,010,001$.}
+\prf Each terminal agrees with each Boolean reference and with every other terminal in some required row. All edges of those types are therefore excluded.
+
+For each required row, change its single low terminal to high in a chosen extension. Some neighbour must already be high or the forbidden row would be accepted. This neighbour must be private and cannot touch the other terminals or the $T$ reference. The three low-terminal positions require distinct neighbours. Thus there are exactly three helpers, each adjacent to just its own terminal among the terminals, and none adjacent to $T$.
+
+At most one helper can touch $F$. Otherwise every such helper is forced to $B$ when its terminal is high. Each pair can be high together, so these helpers are mutually nonadjacent and cannot touch $B$. At $111$ colour all of them $B$ and the remaining helper, if any, $F$. This contradicts rejection. The same argument interchanging $F,B$ for helpers at high terminals shows at most one helper touches $B$.
+
+Choose a helper not touching $F$, make only its terminal high and give that helper $F$. Of the two others, one can take $B$ and the last takes $T$. These three colours respect all possible helper edges. There are at least two choices for the high terminal.\done
+NAND accepts only $001$ among the single-high rows. This proves the lower bound in Theorem 1 even when arbitrary witness multiplicity is allowed.
+
+\sect{The search classification}
+Choose an extension on each of the four legal rows. Each vertex gives one of $3^4$ columns. Equal columns can be identified without losing a legal row or introducing an illegal row. Thus a minimum graph uses distinct columns. Add every edge differing in every row. This preserves the witnesses and can only remove unwanted rows.
+
+The six visible columns leave 75 choices. Among $\binom{75}{4}=1{,}215{,}450$ four-column sets, exactly two maximal graphs succeed, related by input exchange. Each of the eleven additional edges is essential by single-edge deletion. Consequently every minimum graph agrees up to input exchange and private renaming. This last classification uses finite enumeration.
+\evidence{\file{forcing/computation/ChargeGate.lean} checks the gate. \file{search.py} checks maximal graphs. The separate \file{compare_gates.py} tests 2,105,409 labelled graphs through three helpers.}{The lower bound is a written proof. Priority for that bound and for the classification is unassessed here.}
+\cont{From a relation to finite computation}
+\thm{Theorem 3}{With shared port variables, conjunction and hidden vertices, three active charges suffice for any finite Boolean truth table with any finite number of outputs. Two active charges cannot realize NAND, even with arbitrary pinned values.}
+\prf With three charges the preceding graph gives a gate. Joining the two inputs in a circuit realizes negation. NAND and negation give conjunction, and negating both inputs before NAND gives disjunction. A Boolean selector for a bit $x$ and subfunctions $f_0,f_1$ is therefore implementable:
+\[
+ (\neg x\land f_0)\lor(x\land f_1).
+\]
+Induct on the number of inputs with the two references as constant leaves. Give each gate fresh private vertices and share only the prescribed signals and frame. Realizing one copy of this construction for each output completes the upper bound.
+
+For two active charges each edge is Boolean disequality. Given any three satisfying assignments take their pointwise sum modulo two. Across each edge the three differences sum to one, and each pinned value is preserved. This operation descends through existential quantification by applying it also to the witnesses. But the three legal NAND rows $001,011,101$ sum to $111$, an illegal row.\done
+
+\sect{Separate outputs}
+To force arbitrarily many output ports to agree with an active input $x$, give two helpers $u,v$ the edges $xu,xv,uv$. Every output adjacent to both helpers has the colour $x$. This uses separate ports whose labels agree. Adding a charge to itself in the four-element charge group would instead give zero.
+
+\scope{Realizability is a statement about finite constraints. It supplies no physical clock, memory supply or complexity bound better than the explicit construction. A Boolean formula expanded from its truth table can be exponentially large.}
+
+\sect{Relation to the literature}
+General simulation by graph colouring predates this application. See A. Daneshgar, A. R. Rahimi and S. Taati, \src{https://arxiv.org/abs/1008.3015}{\textit{Graph Coloring and Function Simulation}} (2010). The three-colour representation, the minimum under a fixed terminal convention, and uniqueness of the minimum wiring are distinct statements. A different convention may encode truth by more than one colour and change the optimum.
+\evidence{See \file{Binary.lean}, \file{ChargeCircuit.lean} and \file{Fan.lean} in \file{forcing/computation}. The finite tests and transcriptions are in \file{prior-art-2026-12-12}.}{The proof of Theorem 3 uses the same extension interpretation as the gate. The simulation theorem is given for context, without a novelty claim.}
+\end{document}

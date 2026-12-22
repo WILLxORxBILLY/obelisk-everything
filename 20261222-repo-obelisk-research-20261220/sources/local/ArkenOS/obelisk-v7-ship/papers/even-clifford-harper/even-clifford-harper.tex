@@ -1,0 +1,1185 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{microtype}
+\allowdisplaybreaks
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\xor}{\mathbin{\oplus}}
+\title[Even Clifford contractions and quantum Harper inequalities]{Sharp Complex Schatten Contractions and Quantum Harper Inequalities on Even Clifford Algebras}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 46L53; Secondary 47D07, 81P45, 05D40}
+\keywords{Clifford algebra, hypercontractivity, Schatten norm, edge isoperimetry, entropy production, math.FA, quant-ph}
+\begin{document}
+\begin{abstract}
+Let $N$ count letters in the complex Clifford algebra on $2n$ generators.
+We prove that $r^N$ contracts the normalized Schatten $2$-norm into the
+$q$-norm on the even subalgebra exactly for $0\le r\le(q-1)^{-1/4}$,
+for $q=3,4$. Two different pairings of four words retain the signs of
+anticommutation. For orthonormal frames of sizes $r,s$ we bound the
+sum of squared transition amplitudes by $\min(2rs,rs+r+s)$.
+It follows that $\tau(PN(P))\ge p\log_2(1/p)$ for even projections of
+rank at most eight, where $p=\tau(P)$. A reversal argument gives the
+same inequality for $p\ge1/8$. The cubic contraction yields relative
+entropy decay at rate $8/(3\ln 2)$ in every dimension. We prove the sharp
+rate $4$ by a cube comparison through four modes and by a separate
+computer-assisted argument through eight modes. We also establish a
+weighted edge inequality for two independently rotating triples of
+occupation vectors in five modes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A single Majorana generator has length one, whereas the first
+nonconstant even observable has length two. This doubles the spectral
+gap, but a gap computation alone gives only a necessary condition for
+hypercontractivity. The question is whether the first even degree also
+determines a global norm inequality. We answer this for two target
+exponents and for arbitrary complex inputs.
+
+Write $d=2^n$, $n\ge1$, and let $\gamma_1,\ldots,\gamma_{2n}$ be
+Hermitian matrices acting irreducibly on $\mathbb C^d$ with
+\begin{equation}\label{car}
+ \gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I.
+\end{equation}
+Use the trace $\tau=d^{-1}\tr$ and $\|X\|_p=\tau(|X|^p)^{1/p}$.
+On increasing words $\gamma_I$ put $N\gamma_I=|I|\gamma_I$ and
+$T_u\gamma_I=u^{|I|}\gamma_I$, with $T_0I=I$.
+The span of the even words is denoted by $\Cl_{2n}^+$.
+
+\begin{maintheorem}[Sharp multipliers]\label{A}
+For every $X\in\Cl_{2n}^+$,
+\[
+ \|T_{3^{-1/4}}X\|_4\le\|X\|_2,\qquad
+ \|T_{2^{-1/4}}X\|_3\le\|X\|_2,\qquad
+ \|T_{2^{-1/4}}X\|_2\le\|X\|_{3/2}.
+\]
+Each multiplier is the largest nonnegative one possible, even for a
+fixed $n$. The bounds also hold for smaller nonnegative multipliers.
+\end{maintheorem}
+
+For the full Clifford algebra, in the range $p\le 2\le q$ used below,
+the Carlen--Lieb threshold \cite{CL} is $((p-1)/(q-1))^{1/2}$.
+The commutative two-point and Gaussian inequalities are those of
+Bonami and Beckner \cite{Bonami,Beckner}; the arguments below do not
+invoke them. In particular the $2$ to $3$ multiplier increases from
+$2^{-1/2}$ to $2^{-1/4}$ upon restriction to the even algebra.
+The even-algebra multipliers are strictly larger than those
+full-algebra thresholds in this range. The masks of even words form a
+binary group under symmetric difference, but multiplication of the words carries a
+sign. In the proof of \cite[Lemma~2.7]{Yao}, the resolvent
+representation (2.15) is followed by the estimate
+\[
+ \left|\int_0^\infty\tau(x_k w_{r,g}w_{r,h})\,dr\right|
+ \le\|x_k\|_2\|x_g\|_2\|x_h\|_2\qquad(kgh=e,\ g,h\ne e).
+\]
+The weights in that comparison are nonnegative. Taking the absolute
+value removes the cocycle signs before the coefficients are summed.
+The argument below keeps those signs through the second pairing in
+Lemma~\ref{weighted}.
+Functional inequalities in the CAR algebra are studied in \cite{JLZ};
+the qubit influence theorem of \cite{JLLZ} uses a different grading,
+by tensor coordinates rather than Majorana length.
+
+Our second question concerns two subspaces rather than one matrix.
+For $l$ letters satisfying \eqref{car} on any finite-dimensional complex
+Hilbert space and two orthonormal frames $E=(e_a)_{a=1}^r$ and
+$F=(f_b)_{b=1}^s$ put
+\begin{equation}\label{overlap}
+ S(E,F)=\sum_{j=1}^l\|E^*\gamma_jF\|_{\hs}^2
+       =\sum_{a,b,j}|\langle e_a,\gamma_j f_b\rangle|^2.
+\end{equation}
+The Hilbert--Schmidt norm in this formula uses ordinary trace.
+
+\begin{maintheorem}[Rectangular overlap and quantum Harper]\label{B}
+Without any assumption on the position of the frames,
+\begin{equation}\label{rect}
+ S(E,F)\le\min\{2rs,rs+r+s\}.
+\end{equation}
+In the irreducible $2n$-letter algebra, let $P=P_+\oplus P_-$ be a
+nonzero even orthogonal projection with parity ranks $r,s$, $R=r+s$
+and $p=R/d$. If $R\le8$ or $p\ge1/8$, then
+\begin{equation}\label{Harper}
+ \tau(PN(P))\ge p\log_2(1/p).
+\end{equation}
+In the first range \eqref{rect} suffices. In the second we impose no
+splitting or commutation hypothesis on $P$ beyond evenness.
+\end{maintheorem}
+
+For a trace-one even density $\rho$ put
+$D(\rho)=\tr(\rho\ln\rho)+\ln d$, with $0\ln0=0$.
+The heat semigroup is $T_{e^{-t}}$. Unless marked otherwise, logarithms
+in entropy formulas are natural.
+
+\begin{maintheorem}[Entropy production]\label{C}
+For every even density and $t\ge0$,
+\[
+ D(T_{e^{-t}}\rho)\le e^{-\lambda t}D(\rho),\qquad
+ \lambda=\frac{8}{3\ln2}.
+\]
+For $n\le8$ one may take $\lambda=4$ (computer-assisted,
+Proposition~\ref{eight}), and no larger rate works.
+For positive definite densities the corresponding differential
+inequality is $\tr(N(\rho)\ln\rho)\ge\lambda D(\rho)$.
+\end{maintheorem}
+
+The dimension-free assertion follows by differentiating an interpolated
+norm as in Gross's approach \cite{Gross}. For $n\le8$, including
+$n\le4$, the rate $4$ is the computer-assisted bound of
+Proposition~\ref{eight}, not a kernel theorem. A cube comparison for
+$n\le4$ is recorded below as a sketch and is not used for
+Theorem~\ref{C}. The distinction matters already for $\Cl_{10}$, where
+the edge comparison of Section~\ref{five} concerns specified families
+of bases.
+
+\section{Words, parity and positivity}\label{pre}
+The trace of each nonempty word vanishes: conjugate by a letter in
+its support for even length, or outside it for odd length. Two distinct
+words multiply, up to sign, to a nonempty word. Thus the $2^{2n}=d^2$
+words are an orthonormal basis. For even $I$ use the Hermitian phase
+$H_I=\ii^{|I|/2}\gamma_I$. Reversal makes $|I|(|I|-1)/2$ interchanges,
+so $H_I$ is a Hermitian involution. Parity is the top word with this
+phase; its two eigenspaces have equal dimensions. The even algebra
+is exactly its commutant since every letter reverses parity.
+
+The occupation signs $Z_j=\ii\gamma_{2j-1}\gamma_{2j}$ commute. The
+product of the spectral projections $(I\pm Z_j)/2$ for a prescribed
+sign pattern has trace $1/d$ under $\tau$, hence rank one. In this
+basis either letter of a pair flips precisely its own sign. A real
+orthogonal rotation of the letters preserves word degrees by alternating
+multilinearity and preserves \eqref{overlap} by orthogonality. In
+particular every Hermitian quadratic is a real linear combination of
+occupation signs in some rotated system, by the orthogonal block form
+of a real skew-symmetric matrix.
+
+\begin{lemma}\label{heat}
+On even matrices one has
+\[
+ N(X)=nX-\tfrac12\sum_j\gamma_j X\gamma_j,\qquad
+ T_u=\prod_j\left(\tfrac{1+u}2\id+\tfrac{1-u}2\operatorname{Ad}_{\gamma_j}\right).
+\]
+For $0\le u\le1$, $T_u$ preserves positivity, also on matrices of
+blocks in the even algebra. It is trace preserving and self-adjoint
+in the trace pairing.
+\end{lemma}
+\begin{proof}
+On an even word, conjugation by $\gamma_j$ gives a minus sign just
+when $j$ occurs. This proves both formulas and commutativity of the
+factors. Each factor averages unitary conjugations, acting by the same
+unitary on all diagonal copies. The real multipliers in the orthonormal
+word basis give self-adjointness. Only the identity contributes to trace.
+\end{proof}
+
+\section{Two pairings of four words}\label{pair}
+\begin{lemma}[Weighted fourth moment]\label{weighted}
+Let $z\ge0$, $a=(1+2z^2)^{-1/2}$ and $Y=T_{\sqrt a}X$ for even
+Hermitian $X$. Then
+\begin{equation}\label{wm}
+ \tau(Y^2 T_z(Y^2))\le\norm X^4 .
+\end{equation}
+Here $T_z$ is defined on the finite word expansion even for $z>1$.
+\end{lemma}
+\begin{proof}
+Write $X=\sum_I x_I H_I$, setting $x_I=0$ on odd masks. The remaining
+coefficients are real. With $m=2n$, put
+\[
+ b=za,\quad c=\sqrt{a^2+b^2},\quad
+ \xi_{I,J}=(-1)^{\#\{(i,j)\in I\times J:i>j\}}x_Ix_J .
+\]
+The Euclidean squared norm of $\xi$ is $\norm X^4$. At each site use
+bit-pair order $00,11,10,01$. Put
+\[
+ M=\begin{pmatrix}1&\ii b\\\ii b&a^2\end{pmatrix}
+ \oplus\begin{pmatrix}-a&-b\\b&-a\end{pmatrix}.
+\]
+We first show $\tau(Y^2T_z(Y^2))=\xi^t M^{\otimes m}\xi$.
+Sort the letters of four increasing words stably by site. Only even
+occupancy at every site contributes to the trace. Swapping adjacent
+whole words $I,J$ changes the sorting sign by
+$(-1)^{|I||J|-|I\cap J|}$, since exactly the comparisons at unequal
+sites reverse. Both words are even. Switch slots two and three and
+write $j,h,k,l$ for the bits in the resulting order $1,3,2,4$.
+The two within-pair signs are already in $\xi$. The odd sites of the
+first pair coincide with those of the second pair. Their number $D$
+is even, so the cross sign is $(-1)^{\binom D2}=\ii^D$.
+Consequently the local factor on an even site is
+\[
+ (\ii a)^{(j+h+k+l)/2} z^{h\xor l}(-1)^{hk}\ii^{j\xor h}=M_{jh,kl}.
+\]
+Here $\xor$ on bits is addition modulo two. The power of $z$ records
+the symmetric difference of the last two original words. This proves
+the first pairing, including the signs of both off-diagonal entries.
+
+Now $c^2+b^2=1$. Direct multiplication gives $M=L^t U L$ and
+$P=L^*L$, where
+\begin{align*}
+ L&=\begin{pmatrix}1&\ii b\\0&c\end{pmatrix}\oplus\sqrt c I_2,
+ &U&=I_2\oplus c^{-1}\begin{pmatrix}-a&-b\\b&-a\end{pmatrix},\\
+ P&=\begin{pmatrix}1&\ii b\\-\ii b&1\end{pmatrix}\oplus cI_2,
+ &V&=I_2\oplus\begin{pmatrix}c&b\\-b&c\end{pmatrix}.
+\end{align*}
+Both $U,V$ are real orthogonal. For $W=L^{\otimes m}\xi$, Cauchy's
+inequality applied to $\overline W$ and $U^{\otimes m}W$ bounds the
+first pairing in modulus by $\|W\|^2=\xi^tP^{\otimes m}\xi$.
+It is essential that $L^t$ has become $L^*$ here.
+
+Reverse the last three slots to obtain $j,l,k,h$. The three crossings
+cost $(-1)^{hk+hl+kl}$ locally. Divide out the old cross sign and
+insert the new one; one may also multiply by $(-1)^l$, whose product
+is one. Entry by entry this gives
+\[
+ P_{jh,kl}(-1)^{hk+hl+kl+l}\ii^{(j\xor l)-(j\xor h)}=V_{jl,kh}.
+\]
+Indeed the equal-bit block becomes the identity and the single-bit
+block has diagonal $c$ and off-diagonal entries $b,-b$. The four
+coefficient lists coincide, so relabeling the summed masks gives
+$\xi^tP^{\otimes m}\xi=\xi^tV^{\otimes m}\xi\le\|\xi\|^2$.
+\end{proof}
+
+\begin{lemma}[Dilation]\label{dilate}
+If $Y=T_uX$ with $0\le u\le1$ and $X$ even, then for $p=3,4$,
+\[
+ 2\tau|Y|^p\le \tau((T_u|X^*|)^p)+\tau((T_u|X|)^p).
+\]
+\end{lemma}
+\begin{proof}
+Write $S(X)=\left(\begin{smallmatrix}0&X\\X^*&0\end{smallmatrix}\right)$.
+Squaring shows $|S(X)|=\operatorname{diag}(|X^*|,|X|)$, also when
+$X$ is singular. Its entries are even by spectral calculus. Apply
+Lemma~\ref{heat} to $|S(X)|\pm S(X)\ge0$. With $S=S(Y)$, $T=|S|$ and
+$D=\operatorname{diag}(T_u|X^*|,T_u|X|)$ we get $D\pm S\ge0$.
+Pair these with $(T\mp S)T^{p-2}\ge0$ under ordinary trace. The trace
+of a product of positive matrices is nonnegative by cyclicity and a
+square root. Adding and using $S^2=T^2$ gives $\tr T^p\le\tr DT^{p-1}$.
+For positive $D,T$, multiply $pab^{p-1}\le a^p+(p-1)b^p$ on their
+eigenvalues by squared eigenbasis overlaps and sum. Hence
+$p\tr DT^{p-1}\le\tr D^p+(p-1)\tr T^p$. Combine and divide by $d$;
+the two moduli of $Y$ have identical moments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+For positive $X$ take $z=1$ in \eqref{wm} to obtain the fourth power
+bound. For $z=2^{-1/2}$ one has $a=z$. Put $u=\sqrt a$; then $Y=T_uX$
+is positive and
+\[
+ \tau Y^3=\langle T_u(Y^2),X\rangle_\tau
+ \le\tau(Y^2T_z(Y^2))^{1/2}\norm X\le\norm X^3,
+\]
+where $\langle A,B\rangle_\tau=\tau(A^*B)$. This is the matching of
+the two multipliers: $T_u^2=T_z$. Apply Lemma~\ref{dilate} to pass
+to all complex inputs since $\norm{|X^*|}=\norm{|X|}=\norm X$.
+
+For the dual estimate put $s=\norm{T_uX}$. For $c\ge0$ one has
+$3c\operatorname{Re}\tau(A^*X)\le c^3\tau|A|^3+2\tau|X|^{3/2}$:
+apply $3cab\le c^3|a|^3+2|b|^{3/2}$ in the eigenbases of $S(A),S(X)$
+as above. Taking $A=T_u(T_uX)$ gives $3cs^2\le c^3s^3+2\tau|X|^{3/2}$.
+If $s>0$, set $c=s^{-1/2}$ to conclude; $s=0$ is immediate.
+Smaller multipliers follow by composing on the $2$-norm side with an
+orthogonal-basis contraction.
+
+Finally take $X=I+tZ_1$. The output $q$th moment is
+$1+\binom q2 u^4t^2+O(t^4)$, whereas $\norm X^q=(1+t^2)^{q/2}$.
+Thus $u^4\le1/(q-1)$. A larger dual multiplier would imply the
+corresponding cubic bound by self-adjointness and trace duality:
+for $Y=T_uX\ne0$ the norming element $Y|Y|/\|Y\|_3^2$ is even and
+has $3/2$-norm one. This also proves dual sharpness.
+\end{proof}
+
+\section{Rectangular overlap}\label{rectsec}
+The bound $S\le 2rs$ is immediate from $0\le T_{ab}\le 2$. The second
+bound is a criticality argument.
+
+\begin{proof}[Proof of \eqref{rect}]
+Write $X_i=E^*\gamma_i F$ and $T_{ab}=\sum_i|X_i(a,b)|^2$.
+For $z\in\mathbb C^l$ the anticommutator of $\Gamma(z)=\sum_i z_i\gamma_i$
+with its adjoint is $2\|z\|^2 I$, so $\|\Gamma(z)\|^2\le 2\|z\|^2$.
+Duality on matrix entries gives $0\le T_{ab}\le 2$.
+
+Fix the ranks and maximise $S$ by compactness. Empty frames are
+immediate. With $F$ fixed, the maximising range of $E$ is spanned by
+leading eigenvectors of $H_F=\sum_i\gamma_i FF^*\gamma_i$ on the whole
+space: the diagonal of a rank-$r$ projection, in an eigenbasis, lies
+in $[0,1]$ and sums to $r$, and equality in the leading sum forces the
+strictly higher eigenspaces in and the strictly lower ones out. The
+same applies to $F$. Choose internal bases so that
+$H_F e_a=m_a e_a$ and $H_E f_b=n_b f_b$, with
+$m_a=\sum_b T_{ab}$ and $n_b=\sum_a T_{ab}$. Put
+\[
+ \alpha=\frac Sr,\quad \beta=\frac Ss,\quad
+ d_a=m_a-\alpha,\quad h_b=n_b-\beta,
+\]
+$x=\sum_a d_a^2$, $y=\sum_b h_b^2$ and $t=d^t T h$.
+Both centred vectors sum to zero. Subtracting the all-ones matrix from
+$T$ leaves Frobenius norm at most $\sqrt{rs}$, hence
+\begin{equation}\label{r2}
+ |t|\le\sqrt{rs\,xy}.
+\end{equation}
+
+For $i<j$ put $Z_{ij}=-\ii\gamma_i\gamma_j$,
+$u(e)_{ij}=\langle e,Z_{ij}e\rangle$ and
+$v_{ij}=\operatorname{Im}\tr(X_i X_j^*)$.
+Let $U=\sum_a u(e_a)$ and $W=\sum_b u(f_b)$. Then
+\begin{equation}\label{r3}
+ \sum_a m_a u(e_a)-\sum_b n_b u(f_b)=4v.
+\end{equation}
+Indeed, for each $Z=Z_{ij}$ the left side is
+$\tr(E^*ZH_FE)-\tr(F^*H_EZF)$. Expanding gives
+$\sum_k\tr(X_k^*E^*[Z,\gamma_k]F)$. The only nonzero commutators are
+$2\ii\gamma_j$ at index $i$ and $-2\ii\gamma_i$ at index $j$, which
+produce $4v_{ij}$. Swapping the frames sends $v$ to $-v$.
+
+For $a,c\le r$ and $b\le s$ form the spinor
+$P_{acb}=\sum_i\overline{X_i(a,b)}\,\gamma_i e_c$. Put
+$B_a=\sum_{c,b}\|P_{cab}\|^2$ and
+$C_a=\operatorname{Re}\sum_{c,b}\langle P_{acb},P_{cab}\rangle$. Then
+\begin{equation}\label{r4}
+ B_a\le 2S,\qquad B_a=S-2v\cdot u(e_a),\qquad
+ C_a=2m_a-\sum_b T_{ab}n_b.
+\end{equation}
+The bound is $\|\Gamma(z)\|^2\le 2\|z\|^2$. For the identity, pair
+$i,j$ with $j,i$: the diagonal contributes $S$, and the off-diagonal
+terms are twice the real part of $\tr(X_i X_j^*)\,\ii\,u(e_a)_{ij}$.
+Before taking real parts, the summand of $C_a$ is
+$\sum_{i,j}X_i(a,b)\overline{X_j(c,b)}\langle e_c,\gamma_i\gamma_j e_a\rangle$.
+Replace the product by $2\delta_{ij}I-\gamma_j\gamma_i$. The first part
+sums to $2m_a$. In the subtracted part, the sum over $j,c$ in the first
+slot is $H_E f_b=n_b f_b$.
+
+Consequently
+\[
+ L_E=\tfrac12\sum_{a,c,b}\|P_{acb}+P_{cab}\|^2
+ =\sum_a(B_a+C_a)=(r+2-\beta)S-y-2v\cdot U.
+\]
+The weighted square and \eqref{r4} give
+\begin{equation}\label{r5}
+\begin{aligned}
+ 0&\le \frac1{2\alpha}\sum_{a,c,b}\|\alpha P_{acb}+m_a P_{cab}\|^2\\
+  &=\alpha L_E+\sum_a d_a(B_a+C_a)+\frac1{2\alpha}\sum_a d_a^2 B_a\\
+  &\le \alpha L_E+(2-\beta)x-t-2v\cdot\sum_a d_a u(e_a)+rx.
+\end{aligned}
+\end{equation}
+Here $\sum_a d_a m_a=x$ and $\sum_{a,b}d_a T_{ab}n_b=\beta x+t$.
+The weight $m_a$ cancels the skew terms against \eqref{r3} after the
+same expansion for $F$. Applying \eqref{r5} to both frames, those skew
+terms contribute $-2v\cdot 4v=-8\|v\|^2$, and one obtains
+\begin{equation}\label{r6}
+ 0\le \frac{2S^2}{rs}(rs+r+s-S)
+ +(r+2-2\beta)x+(s+2-2\alpha)y-2t-8\|v\|^2.
+\end{equation}
+If $S\ge rs+r+s$, then $2\beta-r-2\ge r+2r/s$ and
+$2\alpha-s-2\ge s+2s/r$. Combined with \eqref{r2} and
+$rx+sy\ge 2\sqrt{rs\,xy}$, the variance terms and $-2t$ are
+nonpositive. A strict excess is therefore impossible. Since the
+argument was made at a maximum, \eqref{rect} holds for every pair of
+frames.
+\end{proof}
+
+Equality in the second bound forces $x=y=0$ and $v=0$. At ranks
+$4+4$, each row and column of $(T_{ab})$ sums to $S/4=6$, and each
+row and column of $\tfrac12 T_{ab}$ sums to three. This is a necessary
+condition, not a classification of the equality spaces.
+
+\section{Projections}\label{proj}
+Let $P$ be a nonzero even orthogonal projection, with parity ranks
+$r,s$ and $R=r+s$. Write $p=R/d$ and $\cE=\tau(PN(P))$.
+
+\begin{lemma}[Frame energy]\label{frame}
+If $E,F$ are orthonormal frames for the two parity sectors of the
+range, and $S$ is their overlap \eqref{overlap}, then
+$\cE=p\bigl(n-S/R\bigr)$. In particular \eqref{Harper} is equivalent to
+$S\le R\log_2 R$. If one sector is empty then $S=0$.
+\end{lemma}
+\begin{proof}
+On even matrices, Lemma~\ref{heat} gives
+$N(P)=nP-\tfrac12\sum_j\gamma_j P\gamma_j$, so
+$\cE=np-\tfrac12\sum_j\tau(P\gamma_j P\gamma_j)$.
+A letter reverses parity, hence $P\gamma_j P$ has no diagonal block.
+If $P_+=EE^*$ and $P_-=FF^*$, then
+\[
+ \tr(P\gamma_j P\gamma_j)=2\|E^*\gamma_j F\|_{\hs}^2,
+\]
+because $\gamma_j$ is a Hermitian involution. Dividing by $d$ yields
+$\tfrac12\sum_j\tau(P\gamma_j P\gamma_j)=S/d=pS/R$.
+Thus $\cE=p(n-S/R)$. Comparing with
+$p\log_2(1/p)=p(n-\log_2 R)$ gives the equivalence. An empty sector
+contributes no cross term.
+\end{proof}
+
+\begin{proposition}[Rank at most eight]\label{rank8}
+For every even projection of rank $R\le 8$,
+$\cE\ge p\log_2(1/p)$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{frame} and \eqref{rect} it is enough that
+$B(R):=\max_{0\le r\le R}\min(2r(R-r),\,r(R-r)+R)$ satisfy
+$2^{B(R)}\le R^R$. The values are
+\[
+ B(1),\ldots,B(8)=0,2,4,8,11,15,19,24,
+\]
+attained at the splits $(0,1)$, $(1,1)$, $(1,2)$, $(2,2)$, $(2,3)$,
+$(3,3)$, $(3,4)$ and $(4,4)$, up to order. The powers of two give
+equality. For the others, $2^{11}=2048<3125=5^5$,
+$2^{15}=32768<46656=6^6$ and $2^{19}=524288<823543=7^7$.
+Rank three is the remaining comparison $2^4=16<27=3^3$.
+\end{proof}
+
+Let $H(R)=\sum_{k=0}^{R-1}\operatorname{popcount}(k)$. This is the
+total edge count, across one side, of the initial segment of the cube.
+Then $2H(R)=B(R)$ for $R\in\{1,2,3,4,8\}$, while
+$B(R)=2H(R)+1$ for $R\in\{5,6,7\}$, where
+$2H(5,6,7)=(10,14,18)$. Thus the rectangular upper bound meets the cube
+count at rank three as well as at the powers of two, and it is not
+sharp at ranks five, six and seven. The cube itself still satisfies
+Harper: a subcube obtained by fixing $k$ occupation signs has
+$\cE/p=k$ and $p=2^{-k}$.
+
+\subsection{Density at least one eighth}
+The large-density half of Theorem~\ref{B} does not diagonalise $P$.
+
+\begin{lemma}[Signed sums]\label{sign}
+Let $S=\sum_i v_i\epsilon_i$ with $\sum_i v_i^2=1$ and independent
+fair signs. Then
+\[
+ \EE(|S|-1)_+\le\frac{\sqrt2-1}2,\qquad
+ \EE(|\sqrt3\,S|-2)_+\le\frac14.
+\]
+\end{lemma}
+\begin{proof}
+Write $v_i\ge 0$ by absorbing signs. For $z\ge 0$,
+$z^2/4-(z-1)_+=\min(z^2,(z-2)^2)/4\ge(1-\cos(\pi z))/(2\pi^2)$.
+If $P=\prod_i\cos(\pi v_i)\le 1/10$, the first expectation is at most
+$1/4-9/(20\pi^2)<(\sqrt2-1)/2$.
+
+If every $v_i\le 1/2$, then $\cos u\le e^{-u^2/2}$ on $[0,\pi/2]$,
+by integration of $\tan u\ge u$, and the product hypothesis holds.
+An odd number of coefficients larger than $1/2$ gives $P\le 0$, and
+four such coefficients are impossible. If exactly two, $a\ge b$,
+exceed $1/2$ and $s=a+b\le 6/5$, then
+$\cos(\pi a)\cos(\pi b)\le\cos^2(\pi s/2)\le(\pi/10)^2<1/10$.
+
+It remains to treat $s\ge 6/5$. Put $u=a-b$ and let $R$ be the
+remaining sum, of variance at most $1-s^2/2$. Conditioning on the two
+large signs and pairing $R$ with $-R$ gives
+\[
+ \EE(|S|-1)_+=\tfrac12(s-1)+\tfrac14\EE\sum_{k\in L}(|R|-k)_+,
+\]
+where $L=(s-1,1-u,1+u,1+s)$. These thresholds are positive and ordered
+because $2a\le 2$. For $z\ge 0$ the sum is the largest of zero and
+$jz-L_j$, $j=1,\ldots,4$, with $L_j$ the sum of the first $j$
+thresholds, hence at most $z^2 j^2/(4L_j)$. The partial sums are at
+least $1/5,1,11/5,22/5$, so $5z^2/4$ dominates. Since
+$5/4\le 4/(\sqrt2+s)$,
+\[
+ \tfrac12(s-1)+\frac{1-s^2/2}{\sqrt2+s}=\tfrac12(\sqrt2-1).
+\]
+
+For the second bound put $X=\sqrt3\,S=\sum_i a_i\epsilon_i$, $a_i\ge 0$.
+If $m=\max a_i\ge 1$, remove that coordinate and write $R$ for the rest.
+After averaging the sign, twice the conditional excess is the maximum
+of $0$, $|R|-(2-m)$ and $2|R|-4$. Both affine terms are at most
+$R^2/(4(2-m))$, and $1\le m\le\sqrt3$, so the expectation is at most
+$(3-m^2)/(8(2-m))\le 1/4$.
+
+Now assume $a_i\le 1$. Put $\theta_i=\pi a_i/2$,
+$P=\prod\cos\theta_i$ and $Q=\prod\cos(2\theta_i)$. First,
+\begin{equation}\label{sgB}
+ 12P\le 1+Q.
+\end{equation}
+If $Q\ge -1/2$, then $12P\le 12e^{-3\pi^2/8}<1/2$. Otherwise $Q<0$,
+so an odd number of angles exceed $\pi/4$. At most eleven can, since
+$\sum_i a_i^2=3$ and each such $a_i$ exceeds $1/2$. A single such
+angle forces the remaining squared angles to sum to at least $\pi^2/2$,
+hence $|Q|\le e^{-\pi^2}$ and this case is already covered. Thus at
+least three angles exceed $\pi/4$. Fix three of them and let $q$ be
+the geometric mean of their $-\cos(2\theta_i)$. Every other factor of
+$Q$ has modulus at most one, so $q^3\ge|Q|>1/2$ and $q>3/4$. If
+$q=1$, those three angles equal $\pi/2$ and $P=0$, so \eqref{sgB}
+holds. If $q<1$, the arithmetic-geometric mean inequality gives
+$P\le((1-q)/2)^{3/2}$, and
+\[
+ \frac{12P}{1+Q}
+ \le\frac{3\sqrt2\,\sqrt{1-q}}{1+q+q^2}
+ \le\frac{24\sqrt2}{37}<1,
+\]
+because $1+q+q^2\ge 37/16$ for $q\ge 3/4$ and
+$(24\sqrt2)^2=1152<1369=37^2$. This proves \eqref{sgB}.
+
+Define
+\[
+ H(z)=z^2-1+\frac4\pi\cos\frac{\pi z}2-\frac2{3\pi}\cos^2\frac{\pi z}2.
+\]
+For $z\ge 1$ put $w=\pi(z-1)/2$. Then
+$\pi H(z)/4=w-\sin w+w^2/\pi-\sin^2(w)/6\ge 0$.
+For $0\le z\le 1$ the second derivative is
+$2-\pi v+(2\pi/3)v^2-\pi/3$ with $v=\cos(\pi z/2)$ decreasing from one
+to zero. That quadratic in $v$ is negative at one and positive at zero,
+so the second derivative changes sign once. Since $H'(0)=H'(1)=0$,
+$H$ decreases to $H(1)=0$ on $[0,1]$. Evenness gives nonnegativity on
+$[-2,2]$, and $H(z)-H(z-4)=8(z-2)$ for $z\ge 2$ gives
+$H(z)\ge 8(|z|-2)_+$ on the line. Finally
+$\EE H(X)=2+(12P-1-Q)/(3\pi)\le 2$ by \eqref{sgB}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{Harper} for $p\ge 1/8$]
+Let $\Theta$ be the linear reversal of words that fixes every generator.
+It preserves trace and adjoints, reverses products, and multiplies an
+even word of degree $k$ by $(-1)^{k/2}$. Thus $P'=\Theta P$ is another
+rank-$R$ projection. Put $Y=(P-P')/2$. Then $\|Y\|_\infty\le 1/2$, the
+spectrum of $Y$ is symmetric, and the positive spectral subspace has
+dimension at most $R$. On degree $2$, the reversal sign is $-1$, so the
+degree-two part of $Y$ is the degree-two part of $P$. Writing
+$W_k=\tau(P_k^2)$ and using $\tau(PP')\ge 0$, one has
+$\|Y\|_2^2\le p/2$ and therefore $W_2\le p/2$.
+
+Counting degrees, the nonconstant positive-reversal degrees start at
+four and the negative-reversal degrees start at six after the quadratic
+correction. This gives
+\begin{equation}\label{rev}
+ \cE\ge 4p(1-p)+2\|Y\|_2^2-4W_2.
+\end{equation}
+In particular $\cE\ge 4p(1-p)-2W_2\ge 3p-4p^2$, so $\cE/p\ge 3-4p$.
+On $[1/4,1/2]$ the line $3-4p$ is the chord of the convex function
+$-\log_2 p$, because the endpoints $p=1/4$ and $p=1/2$ match. On
+$[1/2,1]$ the cruder bound $\cE\ge 2p(1-p)$, from even degree at least
+two, likewise dominates $-\log_2 p$ by the chord from $1/2$ to $1$.
+
+It remains to treat $1/8\le p\le 1/4$. Let $b_i/2$ be the positive
+eigenvalues of $Y$, padded by zeros to $R$ entries, and put
+$x^2=R^{-1}\sum_i b_i^2$, $s=\sqrt{W_2}/p$ and $c=1/(4p)$. Then
+$0\le x\le 1$, $1\le c\le 2$ and $\|Y\|_2^2=px^2/2$. By \eqref{rev},
+the desired bound follows from
+\begin{equation}\label{target}
+ s^2-cx^2\le h(c):=2c-1-c\log_2 c.
+\end{equation}
+If $P_2=0$ then $s=0$ and \eqref{target} holds since $h\ge 1$ on $[1,2]$.
+If $P_2\ne 0$, the real skew normal form of its coefficients writes
+$P_2/\sqrt{W_2}$ as a sum of commuting occupation signs
+$\sum_j v_j Z_j$ with $\sum_j v_j^2=1$, in a rotated frame. Each joint
+sign pattern has multiplicity one. Let $S_i$ be the largest $R$ values
+of $\sum_j v_j\epsilon_j$, in order. Trace rearrangement of
+$\tau(YP_2)=W_2$ gives $s\le R^{-1}\sum_i b_i S_i$: the squared
+change-of-basis entries are doubly stochastic, matching orders
+maximises the scalar product, and the two signs of the spectrum
+contribute equally. The weights $b_i$ need not be indicators.
+
+For $t\ge 0$, use $b_i\le 1$ and $R^{-1}\sum_i b_i\le x$, then extend
+the excess to the whole sign cube:
+\begin{equation}\label{excess}
+ s\le tx+2c\,\EE(|S|-t)_+.
+\end{equation}
+Lemma~\ref{sign} at $t=1$ and $t=2/\sqrt3$ gives
+\[
+ s\le x+(\sqrt2-1)c,\qquad s\le(2x+c/2)/\sqrt3.
+\]
+For $1\le c\le 5/4$ the first square minus $cx^2$ increases in $x$ on
+$[0,1]$, because its derivative at $x=1$ is positive:
+$1+(\sqrt2-2)c\ge 1+(\sqrt2-2)5/4=(5\sqrt2-6)/4>0$ since $50>36$.
+Its maximum is $f_1(c)=(1+(\sqrt2-1)c)^2-c$. For $5/4\le c\le 2$ the
+second square minus $cx^2$ also increases on $[0,1]$: the derivative
+is affine in $x$, equal to $2c/3$ at zero and to $4(2-c)/3$ at one.
+The value at $x=1$ is exactly $f_2(c)=1+(2-c)^2/12$.
+
+Both $f_i$ are convex, since $f_1''(c)=2(\sqrt2-1)^2$ and
+$f_2''(c)=1/6$. The comparison function $h$ is strictly concave,
+because $h''(c)=-1/(c\ln 2)$. At $c=1$ and $c=2$ one has
+$f_1(1)=h(1)=1$ and $f_2(2)=h(2)=1$. At $c=5/4$,
+$f_2(5/4)=67/64<17/16$, and
+$f_1(5/4)=(31-10\sqrt2)/16<17/16$ because $196<200$.
+Also $h(5/4)>17/16$, since this is $2^7>(5/4)^{20}$, or $5^{20}<2^{47}$.
+Indeed $5^3=125<128=2^7$, so
+$5^{20}=5^2(5^3)^6<25\cdot 2^{42}<2^5\cdot 2^{42}=2^{47}$.
+A convex function lies under its chord and a concave function lies
+over its chord, so $f_i\le h$ on each subinterval. The inequality is
+strict in the interior. Equality at $p=1/8$ is attained by fixing
+three occupation signs.
+\end{proof}
+
+Together with Proposition~\ref{rank8}, this proves Theorem~\ref{B}.
+The inequality for $9\le R<d/8$ is not claimed.
+
+\section{Dyadic transfer}\label{dyadic}
+The rectangular bound is not the only route from a split to Harper.
+Normalise a split of one parity sector by $2^{-k}$ and write
+$x,y,u,v\in[0,1]$ for the four resulting masses.
+
+\begin{lemma}[One split]\label{split}
+For $x,y,u,v\in[0,1]$,
+\begin{equation}\label{splitineq}
+\begin{aligned}
+ 2\bigl(\min(x,v)+\min(u,y)\bigr)
+ &\le 2(xv+uy)\\
+ &\quad+\max(0,x+y-2xy)+\max(0,u+v-2uv).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the unit square, $x+y-2xy=x(1-y)+y(1-x)\ge 0$, and likewise for
+$u,v$. The difference of the two sides is therefore
+$|x-v|+|u-y|+2(x-u)(v-y)$.
+If $(x-u)(y-v)\le 0$, the cross term is nonnegative.
+
+If $x\ge u$ and $y\ge v$, put $a=x-u$ and $b=y-v$. Then
+$\min(x,v)+\min(u,y)\le u+v$, and the coarser comparison of $2(u+v)$
+with the right side of \eqref{splitineq} has difference $a+b-2ab$.
+Since $a,b\in[0,1]$, this is nonnegative. If instead $x\le u$ and
+$y\le v$, the same calculation with the roles of the two sectors
+exchanged, now using $\min(x,v)+\min(u,y)\le x+y$, again leaves
+$a+b-2ab$. These are the two orderings in which $(x-u)(y-v)\ge 0$.
+\end{proof}
+
+\subsection{Computational remarks, not used in Theorems A--C}
+The remarks in this subsection are not proofs, and they are not used
+in Theorems~\ref{A}--\ref{C}.
+The inequality is the induction step for a binary tree of splits of one
+sector. The kernel-checked statement, recorded in
+Section~\ref{formal}, has no upper bound of one; the application uses
+only the unit-square form above. A direct expansion also shows that the
+same scalar inequality has zero slack at exactly eleven points of the
+grid $\{0,1/8,\ldots,1\}^4$, out of $9^4=6561$ points.
+
+Degree counting gives the extreme indices without a split. With the
+notation of the density argument, $\cE\ge 2p(1-p)$ and, after the
+reversal correction, $\cE\ge 3p-4p^2$. These are the lines $D_1$ and
+$D_{n-1}$ after appending vacuum modes, and the top-word correction
+$p-p^2+h^2/d^2\ge 0$ gives the neighbouring index as well. Thus
+$k\in\{0,1\}$ and $k\ge n-3$ are unconditional. Appending vacuum modes
+reduces every algebra with fewer than six modes to the six-mode case
+without changing $S$ or the ranks.
+
+At six, seven and eight modes, the next line uses an exact sign bound.
+For $W_2>0$ the quadratic $P_2/\sqrt{W_2}$ is a sum of commuting
+occupation signs. After ordering absolute coefficients with the
+lightest first, every leading sign pattern is an ideal: deleting a
+minus, or moving a minus one place left, does not decrease the score
+and decreases the mask. Integer Schur complements, including the rule
+that a zero pivot forces the rest of its row to vanish, certify
+$W_2/p^2\le q(1+1/(4p))$ for every ideal at these three mode counts.
+The ideal counts are $104$, $1828$ and $199114$ at six, seven and eight
+modes, with $17$ families at five modes as a control. Inserting the
+bound into \eqref{rev} gives the index $n-4$ at these mode counts, and
+in particular the missing index $k=2$ at six modes.
+
+At seven modes the same method leaves nine unordered rank pairs open
+for the sharp index $k=2$:
+\begin{equation}\label{openpairs}
+ (4,5),\ (4,6),\ (5,5),\ (5,6),\ (5,7),\ (6,6),\ (6,7),\ (6,8),\ (7,7).
+\end{equation}
+A separate dual certificate, again in exact rational arithmetic, bounds
+the overlap $S$ from above on each pair, but the bounds lie strictly
+above the sharp targets. With the joint parity sign constraints where
+they improve the estimate, the caps are
+\begin{align*}
+ \tfrac{11287}{400}&>28, &
+ \tfrac{80477}{2500}&>32, &
+ \tfrac{164223}{5000}&>\tfrac{65}2,\\
+ \tfrac{37363}{1000}&>37, &
+ \tfrac{417891}{10000}&>\tfrac{83}2, &
+ \tfrac{211799}{5000}&>42,\\
+ \tfrac{473113}{10000}&>47, &
+ \tfrac{521163}{10000}&>52, &
+ \tfrac{52791}{1000}&>\tfrac{105}2.
+\end{align*}
+Each excess is less than $3/8$. These inequalities do not close the
+nine pairs. The remaining positive seven-mode pairs fall into the
+families already covered: $132$ by the index-$1$ bound, $20$ by a
+three-copy Gram identity, $1848$ by degree, and $71$ by the index-$3$
+bound.
+
+If two factors have definite parity and ranks at least two, their
+tensor product closes the one-sided index $2$ at every lower index
+that holds for the factors. Write the ranks as $u=2^a U$ and $v=2^b V$
+with $a,b\ge 1$ and $1\le U,V<2$. For $k\le a+b$ choose
+$i=\min(k,a)$ and $j=k-i$. Both slopes are then at most the slope at
+$uv$. For $k=a+b+e$ with $e\ge 1$, the comparison
+$2U(1-V/2^e)\le 4(1-2^{-e})\le 1+e$ supplies the missing slope.
+Unrestricted index $2$, without a parity or mode restriction, remains
+open.
+
+\section{Entropy production}\label{entropy}
+Throughout this section logarithms in entropy formulas are natural.
+For a trace-one even density $\rho$ put
+$D(\rho)=\tr(\rho\ln\rho)+\ln d$, with $0\ln 0=0$, and
+$S(\rho)=-\tr(\rho\ln\rho)$. Thus $D(\rho)=\ln d-S(\rho)$.
+Let $E_j\rho=(\rho+\gamma_j\rho\gamma_j)/2$ and
+$\Delta_j=S(E_j\rho)-S(\rho)$. On even matrices, $E_j$ deletes every word
+containing the letter $j$. Write $X=\sqrt{d\rho}$. Then $X$ is even,
+$\tau(X^2)=1$ and
+\[
+ \Ent_\tau(X^2):=\tau(X^2\ln X^2)-\tau(X^2)\ln\tau(X^2)=D(\rho).
+\]
+The identity $\tau(XN(X))=\sum_{i,l}M_{il}(\sqrt{a_i}-\sqrt{b_l})^2$
+will be used repeatedly. Here $a_i,b_l$ are the eigenvalues of the two
+parity blocks, whose traces sum to one, and
+$M_{il}=\tfrac12\sum_j|\langle e_i,U_j f_l\rangle|^2$ in the
+off-diagonal representation $\gamma_j=\bigl(\begin{smallmatrix}0&U_j\\
+U_j^*&0\end{smallmatrix}\bigr)$. Each row and each column of $M$ sums
+to $n$, and $0\le M_{il}\le 1$. The trace computation is the same as
+in Lemma~\ref{frame}: the cross terms of $X\gamma_j X\gamma_j$ produce
+exactly $2\sum_{i,l}\sqrt{a_ib_l}\,|\langle e_i,U_j f_l\rangle|^2$.
+
+\begin{lemma}[Cubic entropy]\label{cubicent}
+For every even positive semidefinite $X$,
+\[
+ \Ent_\tau(X^2)\le\tfrac32\ln 2\cdot\tau(XN(X)).
+\]
+\end{lemma}
+\begin{proof}
+The endpoint bounds of Theorem~\ref{A} interpolate. For
+$0\le\theta\le 1$ put $q(\theta)=6/(3-\theta)$ and
+$u(\theta)=2^{-\theta/4}$. Then
+\begin{equation}\label{strip}
+ \|T_{u(\theta)}X\|_{q(\theta)}\le\|X\|_2.
+\end{equation}
+At the endpoints this is the identity map and the cubic bound.
+For the intermediate values, fix $\theta$ and a dual matrix of
+$q_*$-norm one, $q_*=q/(q-1)$, with polar decomposition $H|Z|$.
+On the strip $0\le\operatorname{Re} z\le 1$ consider
+\[
+ f(z)=\tau\bigl(|Z|^{q_*(1/2+z/6)}H^*\,2^{-zN/4}X\bigr),
+\]
+with powers interpreted as zero on the kernel. At $z=\theta$ the
+exponent of $|Z|$ equals one, because $q_*=6/(3+\theta)$. On each
+vertical boundary the imaginary powers are unimodular on eigenvalues
+and $2^{-itN/4}$ is unitary for the trace pairing. The resulting
+bounds are the $2$-norm identity and the cubic estimate of
+Theorem~\ref{A}. The three-lines theorem gives \eqref{strip}.
+
+Now take $X\ge 0$ with $\tau(X^2)=1$, and put
+$Y(\theta)=T_{u(\theta)}X$. The function
+$\varphi(\theta)=\|Y(\theta)\|_{q(\theta)}^2$ satisfies
+$\varphi(0)=1$ and $\varphi\le 1$, so $\varphi'(0)\le 0$.
+At this endpoint the logarithmic derivative through the exponent is
+half the entropy: if $m(q)=\tau(X^q)$, then
+$\partial_q|_{q=2}\ln m(q)=\tau(X^2\ln X)=\tfrac12\Ent_\tau(X^2)$,
+including zero eigenvalues by continuity. The chain rule contributes
+the factor $q'(0)=2/3$, hence one third of the entropy. The semigroup
+derivative is $Y'(0)=-(\ln 2)N(X)/4$, and it contributes
+$-(\ln 2)\tau(XN(X))/2$. The sum is nonpositive, which is the claim.
+The singular case follows by adding $\epsilon I$ and passing to the
+limit.
+\end{proof}
+
+\begin{lemma}[Production comparison]\label{prod}
+For a faithful even density,
+\[
+ \sum_j\Delta_j\ge\tfrac43 D(\rho),\qquad
+ \tr(N(\rho)\ln\rho)\ge\frac{8}{3\ln 2}\,D(\rho).
+\]
+Both inequalities extend to singular densities by continuity of the
+pinching form and of the integrated heat inequality. The differential
+form is stated for faithful $\rho$.
+\end{lemma}
+\begin{proof}
+Golden--Thompson gives
+$\tr\exp(C+D)\le\tr(e^Ce^D)$. Apply this to
+$C=-tA$ and $D=-tU_jBU_j^*$, subtract $\tr(e^C+e^D-I)$, and integrate
+$dt/t^2$. The scalar integral
+$F(a,b)=\int_0^\infty(1-e^{-ta})(1-e^{-tb})\,dt/t^2$
+equals $(a+b)\ln(a+b)-a\ln a-b\ln b$, by the identity
+$\int_0^\infty(e^{-tx}-1+txe^{-t})\,dt/t^2=x\ln x-x$
+and cancellation of the linear terms. The result is
+\begin{equation}\label{gt}
+ \tfrac12\sum_j\chi_j\le\sum_{i,l}M_{il}F(a_i,b_l),
+\end{equation}
+where $\Delta_j=\ln 2-\chi_j$ and
+$\chi_j=S(\rho)-S(A+U_jBU_j^*)$. This step uses evenness: a density
+with a linear Majorana term need not have the block form.
+
+Put $J(a,b)=(a+b)\ln 2-F(a,b)$. If $a+b>0$ and $p=a/(a+b)$, the binary
+entropy $h(p)$ is at most $2\sqrt{p(1-p)}\,\ln 2$. As a function of
+$z=2\sqrt{p(1-p)}$ it is convex, with endpoint values $0$ and $\ln 2$;
+equivalently, for $u=\sqrt{1-z^2}$ the second derivative
+$(\operatorname{artanh} u-u)/u^3$ is nonnegative. Hence
+$J(a,b)\ge(\ln 2)(\sqrt a-\sqrt b)^2$, with zeros by continuity.
+Row and column sums of $M$ convert \eqref{gt} into
+\[
+ \sum_j\Delta_j\ge 2(\ln 2)\,\tau(XN(X)).
+\]
+Lemma~\ref{cubicent} gives $D(\rho)\le(3\ln 2/2)\tau(XN(X))$, and the
+first bound follows.
+
+For the generator, the same matrix elements give
+\[
+ \tr(N(\rho)\ln\rho)
+ =\sum_{i,l}M_{il}(a_i-b_l)(\ln a_i-\ln b_l).
+\]
+The scalar inequality $(a-b)(\ln a-\ln b)\ge 4(\sqrt a-\sqrt b)^2$ is
+elementary: for $t=\sqrt{a/b}\ge 1$ it reduces to
+$\ln t\ge 2(t-1)/(t+1)$, whose derivative has numerator $(t-1)^2$.
+Thus $\tr(N(\rho)\ln\rho)\ge 4\tau(XN(X))$, and the second bound follows
+from Lemma~\ref{cubicent}.
+\end{proof}
+
+A formal purification count gives only $\sum_j\Delta_j\ge D(\rho)$.
+That weaker bound is not used here, and the coefficient $2$ in the
+pinching inequality is not claimed for an arbitrary even density.
+
+\begin{proof}[Proof of Theorem~\ref{C}, the dimension-free rate]
+Let $\rho_t=T_{e^{-t}}\rho$. For faithful $\rho$,
+Lemma~\ref{prod} gives
+$\frac{d}{dt}D(\rho_t)=-\tr(N(\rho_t)\ln\rho_t)
+\le-\lambda D(\rho_t)$ with $\lambda=8/(3\ln 2)$.
+Hence $D(\rho_t)\le e^{-\lambda t}D(\rho)$. Singular inputs follow by
+continuity: the heat semigroup is trace-norm continuous and $D$ is
+lower semicontinuous, while the inequality on the approximants
+$\rho^{(\epsilon)}=(\rho+\epsilon I)/(1+\epsilon d)$ passes to the limit.
+The same series that proves $\ln 2=\sum_{n\ge 1}1/(n2^n)$ gives the
+comparison with rate $4$. The partial sum through $n=6$ is
+$1327/1920$, the remainder is positive, and
+\[
+ \frac{8}{3\ln 2}<\frac{8}{3\cdot 1327/1920}=\frac{5120}{1327}<4,
+\]
+since $5120<4\cdot 1327=5308$. No larger universal rate is possible.
+For $X=I+tZ_1$ one has $N(X)=2tZ_1$ exactly, so the quadratic
+entropy decays like $e^{-4t}$.
+\end{proof}
+
+\subsection{Four modes}
+On eight Majoranas the product inequality is unconditional.
+
+\begin{proposition}[Four modes]\label{four}
+Let $n\le 4$ and let $p=(a,b)$ be any probability vector on a pair of
+opposite parity bases, with the convention $0\ln 0=0$. Then
+\[
+ \sum_{i,l}M_{il}F(a_i,b_l)\le H(p),
+\]
+where $H$ is Shannon entropy in nats and $F$ is the mixing entropy
+$F(x,y)=(x+y)\ln(x+y)-x\ln x-y\ln y$.
+The rate $4$ for $n\le 4$ used in Theorem~\ref{C} is
+Proposition~\ref{eight}.
+\end{proposition}
+\begin{proof}[Sketch]
+The simultaneous comparison of the two rank-$4$ rows is not proved
+below, so this sketch does not establish the proposition and is not
+used for Theorem~\ref{C}.
+Vacuum modes reduce the statement to $n=4$. Let $P$ be the projection
+onto one parity block of rank $r$, and let
+$K(P)=\tfrac12\sum_{j=1}^8\gamma_j P\gamma_j$. Then $K(P)$ is supported
+on the opposite block. Its degree-four part vanishes, and the degree
+eight and six parts restrict to a scalar and a quadratic. A Hermitian
+quadratic is an orthogonal transform of occupation signs. In that
+frame the eigenvalues of $K(P)$ on the opposite block are the image of
+the diagonal of $P$ under the cube biadjacency. The diagonal lies in
+$[0,1]$ and sums to $r$, hence is a convex combination of indicators
+of $r$-subsets: two fractional coordinates can be moved apart until
+one hits the boundary. The sum of the $l$ largest eigenvalues is a
+convex function of that diagonal, so every pair of ranks is dominated
+by the same combination of classical subset sums.
+
+Every subset profile of the four-dimensional cube is dominated by the
+following prefix table. The entries are the largest values of
+$\sum_{i\le l}(2c_i-r)$, where $c_1\ge c_2\ge\cdots$ count neighbours
+in the $r$-subset; type $0$ is a vertex neighbourhood and type $1$ a subcube.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$r$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$1$ & $1$ & $2$ & $3$ & $4$ \\
+$2$ & $2$ & $4$ & $4$ & $4$ \\
+$3$ & $3$ & $4$ & $5$ & $6$ \\
+$4$, type $0$ & $4$ & $4$ & $4$ & $4$ \\
+$4$, type $1$ & $2$ & $4$ & $6$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The domination of all $512$ subsets, including complement symmetry, is
+a finite integer comparison, recorded with this article.
+
+For the entropy, put $F(x,y)=(x+y)\ln(x+y)-x\ln x-y\ln y$. Then
+$\partial_x\partial_y F=1/(x+y)\ge 0$, so $F$ has nonnegative
+rectangular increments. Two telescoping sums express a weighted edge
+sum as a combination of prefix masses against these increments. The
+prefix table therefore reduces the sum to a mixture of cube sums. On
+the cube, the edges that flip bit $j$ contribute exactly the
+conditional entropy $H(Z_j\mid Z_{-j})$. The chain rule bounds the sum
+by $H(Z)$. This is the product inequality for subset indicators, hence
+for every diagonal by convexity, and for every second basis because a
+doubly stochastic change of basis is a convex combination of
+permutations. The resulting bound is \eqref{gt} with the right side at
+most $S(\rho)$, which is $\sum_j\Delta_j\ge 2D(\rho)$.
+The comparison $\sum_j\Delta_j\ge 2D(\rho)$ does not by itself give the
+generator bound. Since the binary entropy, as a function of
+$z=2\sqrt{p(1-p)}$, satisfies $h(z)\ge\ln 2+z-1$ (the tangent at
+$z=1$), one has $J(a,b)\le(\sqrt a-\sqrt b)^2$. Hence
+$\tau(XN(X))\ge D(\rho)$, and the scalar comparison in
+Lemma~\ref{prod} gives
+$\tr(N(\rho)\ln\rho)\ge 4\tau(XN(X))\ge 4D(\rho)$.
+\end{proof}
+
+The same chain-rule argument applies in every dimension when one
+parity block is diagonal in an occupation basis, or more generally
+when $M$ lies in the convex hull of cube biadjacencies. Heat preserves
+a joint eigenbasis of $n$ commuting even words, so the decay rate $4$
+holds along that orbit. It does not by itself give rate $4$ for an
+arbitrary even density once $n\ge 5$.
+
+\subsection{Eight modes}
+The coefficient one, which is stronger than Lemma~\ref{cubicent}, holds
+through eight modes by a separate finite argument.
+
+\begin{proposition}[Eight modes]\label{eight}
+For $n\le 8$ and every even Hermitian $X$,
+\[
+ \Ent_\tau(X^2)\le\tau(XN(X)).
+\]
+The coefficient is optimal. Consequently $D(\rho_t)\le e^{-4t}D(\rho)$
+for every even density on at most eight modes.
+\end{proposition}
+\begin{proof}
+Padding by vacuum modes reduces the claim to sixteen Majoranas.
+Both sides are homogeneous of degree two, so a violation may be
+normalised by $\tau(X^2)=1$. The
+analytic reduction confines any maximising violation to a compact
+semialgebraic set cut out by explicit rational inequalities in the
+spectral coordinates
+$(\delta,\eta,b,q,a_2,\ldots)$, where $b=\tau X$ and $q$ measures the quadratic
+mass. A violation forces
+\[
+ \delta+2a_2<\tfrac{142}{25}(1-b^2),
+\]
+and therefore $q^2>(2/25)(1-b^2)$. The resulting box, including both
+boundary components in $b$ and in $q$, is excluded by a rational
+certificate: $7720$ small-quadratic boxes from $283$ Bernstein nodes,
+an interior tree of $613$ nodes with $43$ geometric skips and $264$
+dual leaves, and $792$ Bernstein coefficient checks comprising $24831$
+spectral interval nodes. The arithmetic is exact. This is not a
+kernel-checked theorem, and the certificate file is not part of
+this article. The scalar identity in Lemma~\ref{prod} gives
+$\tr(N(\rho)\ln\rho)\ge 4\tau(XN(X))$. The tangent bound
+$h(z)\ge\ln 2+z-1$ gives $\tau(XN(X))\ge D(\rho)$, so
+$\tr(N(\rho)\ln\rho)\ge 4D(\rho)$. The lower bound on $J$ in that
+lemma is not this step. Integration gives
+the decay. Optimality is the same two-letter computation as in
+Theorem~\ref{C}.
+\end{proof}
+
+The product inequality of Proposition~\ref{four} is not claimed for
+$n\ge 5$. Numerical checks of that stronger statement extend further,
+but they are not a proof. Proposition~\ref{eight} uses the amplitude
+inequality directly and does not require the product form.
+
+\section{Five modes}\label{five}
+Let $n=5$, and let $M$ be the overlap matrix of two orthonormal parity
+bases, with the same normalisation as in Proposition~\ref{four}. The
+inequality $\sum M_{il}F(a_i,b_l)\le H(p)$ is not claimed for arbitrary
+bases. It is proved for two explicit families.
+
+The first family is generated by two independently rotating triples of
+occupation vectors. Their overlap matrices lie in the convex hull of
+$108$ graphs. On each graph the gap between entropy and the edge form
+is a sum of $49$ mutual-information terms. The subset form of that
+identity has $177$ supports and $113$ nonzero coefficients; it was
+checked on every subset, and the induced edge set has $80$ edges. An
+exact convex combination, with recursive weight
+\[
+ \frac{61286691194729541}{62151983315970025}
+\]
+and a second certified-graph weight
+$865292121240484/62151983315970025$, reproduces every one of the $256$
+coefficients. Ten corner matrices of the same certificate were checked
+in the same way. Membership of the two triple rotations in the hull is
+equivalent to $21$ facet orbits, each certified by an SOS identity.
+After clearing denominators, the identities comprise $3208$ squares in
+all, with residual zero on every facet. The hull has $108$ generators
+and $1782$ facets. Convexity of the
+edge form in $M$ transfers the inequality from the graphs to the two
+rotating triples.
+
+The second family is a ball. In the coordinates of a fixed rational
+frame, every basis within radius $20/40972801$ satisfies the edge
+inequality, because a certified cut lies above $12+3/1000$ while the
+squared centred Frobenius norm of the Walsh frame is strictly less
+than $4/9$. The radius is less than $1/40$. The same computation
+excludes one explicit odd-frame pair: its centre is
+$(6399I+160\ii H)/6401$, using $6399^2+160^2=6401^2$, and the exact
+offset $2/\sqrt{6401}$ lies strictly between the radius and $1/40$.
+
+Arbitrary five-mode parity bases remain open, as does any proposed
+uniform cap of six on a $2\times 4$ cut. No violation was found in the
+families above. These calculations are rational certificates, not
+kernel-checked theorems, and the certificate files are not part of
+this article.
+
+\section{Formal verification and computational certificates}
+\label{formal}
+The kernel-checked statements are Lean~4.36.0 declarations \cite{Lean4},
+using the mathematical library Mathlib \cite{Mathlib}. The Schatten
+bounds lie in \texttt{Obelisk.}\allowbreak\texttt{Substrate.}\allowbreak
+\texttt{Exterior}. The overlap, rank, normalisation, projection and
+witness statements lie in \texttt{RH.Letters} or in \texttt{RH}, as
+named below. Their proofs use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Lemma~\ref{frame},
+the representation trace identification in Section~\ref{proj}, and the
+reversal proof of \eqref{Harper} for $p\ge 1/8$ are written arguments
+in this article. They are not among the kernel-checked statements, nor
+are the entropy rates or the finite certificates below.
+
+\begin{center}
+\begin{tabular}{p{0.42\textwidth}p{0.48\textwidth}}
+\toprule
+Declaration & Statement \\
+\midrule
+\texttt{complex\_even\_24} &
+Schatten $2\to 4$ at multiplier $3^{-1/4}$, Theorem~\ref{A} \\
+\texttt{complex\_even\_23} &
+Schatten $2\to 3$ at multiplier $2^{-1/4}$, Theorem~\ref{A} \\
+\texttt{complex\_even\_dual} &
+Schatten $3/2\to 2$ at multiplier $2^{-1/4}$, Theorem~\ref{A} \\
+\texttt{RH.Letters.rectangular} &
+the overlap bound \eqref{rect} \\
+\texttt{RH.Letters.rankEight} &
+$S\ln 2\le R\ln R$ for $1\le R\le 8$ \\
+\texttt{RH.Letters.normalized} &
+the scalar identity $\mathrm{energy}=nR-S$ \\
+\texttt{RH.Letters.}\allowbreak\texttt{projectionHarper} &
+the shifted energy form for $R\le 8$ \\
+\texttt{RH.projection\_witness} &
+two rank-one frames with $S=2$ \\
+\texttt{RH.dyadicSplit} &
+\eqref{splitineq} for all nonnegative reals \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The declarations \texttt{complex\_\allowbreak even\_23} and
+\texttt{complex\_\allowbreak even\_24} use
+\texttt{heat\_\allowbreak domination},
+\texttt{positive\_\allowbreak cubic} and \texttt{positive\_\allowbreak four}.
+The comparison \texttt{matrix\_\allowbreak young} is used only in
+\texttt{complex\_\allowbreak even\_dual}.
+The rectangular declaration is the
+criticality argument of Section~\ref{rectsec}. The rank, normalisation and projection
+declarations are the frozen forms of the rank-at-most-eight estimate;
+they do not include Lemma~\ref{frame} or the density reversal. The
+witness is the two-dimensional Pauli example. The same four theorems,
+under the names \texttt{Clifford.\allowbreak rectangular},
+\texttt{Clifford.\allowbreak rankEight},
+\texttt{Clifford.\allowbreak projectionHarper} and
+\texttt{Clifford.\allowbreak projection\_witness}, are the advertised statements of
+the standalone comparator package \texttt{palomar/\allowbreak rectangular-harper}
+at commit \texttt{2849d26}. The normalisation lemma is proved in the
+frozen source and is not one of those four advertised names. The split
+declaration is the scalar inequality of Lemma~\ref{split}, without the
+restriction to the unit square.
+
+The following comparisons are integer or rational identities, checked
+by a single-threaded program that uses only the standard library. Its
+output matches the nine lines recorded with the source of this article.
+\begin{itemize}
+\item $2^{B(R)}=R^R$ for $R\le 8$ precisely at $R\in\{1,2,4,8\}$.
+\item The worst splits are $11$, $15$ and $19$, with
+$2^{11}<5^5$, $2^{15}<6^6$ and $2^{19}<7^7$.
+\item $2H(R)$ equals $10,14,18$ at ranks $5,6,7$, and $B(R)=2H(R)$
+also at rank $3$.
+\item The dyadic grid has $6561$ points and zero slack at $11$ of them.
+\item $\ln 2>1327/1920$ and $5120/1327<4$.
+\item The five-mode radius satisfies $20/40972801<1/40$, and the offset
+identity $6399^2+160^2=6401^2$ excludes the stated pair.
+\item The three base-two logarithms lie in these half-open intervals:
+\begin{align*}
+5\log_2 5 &\in [11.60964047,\,11.60964048),\\
+6\log_2 6 &\in [15.50977500,\,15.50977501),\\
+7\log_2 7 &\in [19.65148445,\,19.65148446).
+\end{align*}
+\item All $512$ four-mode subset profiles are dominated by the prefix
+table, with both rank-$4$ types attained.
+\item Each of the nine seven-mode caps exceeds its displayed target by
+less than $3/8$.
+\end{itemize}
+
+The five-, seven- and eight-mode certificate files are not part of
+this article. The counts below are not kernel theorems.
+\begin{itemize}
+\item Eight modes: the box counts in the proof of Proposition~\ref{eight}.
+\item The five-mode hull: $21$ facet orbits, each certified by an SOS
+identity, $3208$ squares, residual zero, $108$ generators and $1782$
+facets.
+\item Seven modes: the nine pairs \eqref{openpairs} remain open. The
+caps displayed in the computational remarks are upper bounds, not
+proofs of the sharp index. Each excess over the displayed target is
+strictly less than $3/8$.
+\end{itemize}
+The ideal counts $104$, $1828$ and $199114$ are recorded in the
+computational remarks. They are not Lean theorems.
+
+\begin{thebibliography}{9}
+\bibitem{CL}
+E.~A. Carlen and E.~H. Lieb,
+\newblock Optimal hypercontractivity for Fermi fields and related
+non-commutative integration inequalities,
+\newblock Comm. Math. Phys. \textbf{155} (1993), no.~1, 27--46.
+
+\bibitem{Gross}
+L.~Gross,
+\newblock Logarithmic Sobolev inequalities,
+\newblock Amer. J. Math. \textbf{97} (1975), no.~4, 1061--1083.
+
+\bibitem{Bonami}
+A.~Bonami,
+\newblock {\'E}tude des coefficients de Fourier des fonctions de
+$L^p(G)$,
+\newblock Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2,
+335--402.
+
+\bibitem{Beckner}
+W.~Beckner,
+\newblock Inequalities in Fourier analysis,
+\newblock Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182.
+
+\bibitem{JLZ}
+Y.~Jiao, S.~Luo and D.~Zhou,
+\newblock Functional $L^1$--$L$ inequalities in the CAR algebra,
+\newblock J. Funct. Anal. \textbf{288} (2025), no.~2, 110700,
+\newblock doi:10.1016/j.jfa.2024.110700.
+
+\bibitem{JLLZ}
+Y.~Jiao, W.~Lin, S.~Luo and D.~Zhou,
+\newblock The quantum KKL conjecture,
+\newblock arXiv:2609.21900, 2026.
+
+\bibitem{Yao}
+G.~Yao,
+\newblock Sharp quantum logarithmic Sobolev inequalities via group
+gradings,
+\newblock arXiv:2610.25180v2, 2026.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\newblock The Lean~4 theorem prover and programming language,
+\newblock in Automated Deduction---CADE~28,
+\newblock Lecture Notes in Computer Science, vol.~12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\newblock The Lean mathematical library,
+\newblock in Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs,
+\newblock ACM, 2020, pp.~367--381.
+\end{thebibliography}
+\end{document}

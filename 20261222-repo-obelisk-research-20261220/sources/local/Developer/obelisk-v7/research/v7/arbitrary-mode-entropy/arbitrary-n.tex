@@ -1,0 +1,316 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stationary Clifford entropy in arbitrary dimension},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Stationary Clifford entropy}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newcommand{\EE}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+{\LARGE\bfseries\color{ink}Stationary Clifford entropy in arbitrary dimension\par}
+\medskip
+{\large\color{teal}A dimension-free restriction and an eight-mode obstruction\par}
+\medskip
+\textbf{Abstract.} A hypothetical maximizer violating the sharp even entropy inequality has entropy greater than $6-4\sqrt2$, has at least three spectral values and obeys a dimension-free fourth-moment estimate in terms of its entropy. We prove these statements using a power test, an occupation projection and a rank inequality. A fourteen-atom law shows that the seven-mode scalar comparison cannot simply be extended to eight modes. Two additional necessary conditions independently reject that law. The general inequality and the eight-mode case remain unresolved here.
+
+\parttitle{1}{Notation and the variational problem}
+Let $2n$ Hermitian Majoranas satisfy $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I$ in dimension $d=2^n$. Use $\tau=\tr/d$ and the Hermitian word basis $H_S=\ii^{|S|(|S|-1)/2}\prod_{j\in S}\gamma_j$ in ascending order. Let $N$ act by length, $X_k$ denote length $k$, and $\norm A^2=\tau A^*A$. For even Hermitian $X$ put
+\[
+ E(X)=\tau(X\,N(X)),\qquad D(X)=\tau(X^2\ln X^2)-(\tau X^2)\ln(\tau X^2).
+\]
+Use natural logarithms and $0\ln0=0$.
+
+Suppose the supremum $\beta$ of $D/E$ over nonscalars exceeds one. It is attained on the unit sphere. Indeed near a scalar, $D=2V+O_n(V^{3/2})$ and $E\ge2V$ for $V=\norm{X-\tau(X)I}^2$. On the even algebra $N=n\,\mathrm{Id}-B$ with $B(X)=\tfrac12\sum_j\gamma_j X\gamma_j$. In a joint eigenbasis of $X$ and parity, put
+\[
+ M_{ij}=\tfrac12\sum_\ell|\langle e_i,\gamma_\ell e_j\rangle|^2 .
+\]
+This is symmetric with row sums $n$ and support across the two sectors. Each entry is at most one by real Bessel applied to $e_i,\ii e_i$ against the real-orthonormal list $\gamma_\ell e_j$. Thus $E(X)=\sum M_{ij}(x_i-x_j)^2/(2d)$. Taking absolute value preserves $D$ and can only lower $E$.
+
+\newpage
+Take a nonnegative maximizer with $\tau X^2=1$. Differentiating $D-\beta E$ in the whole even Hermitian space gives
+\begin{equation}\label{el}
+ g(X)=\beta NX,\qquad g(x)=x\ln x^2 .
+\end{equation}
+The derivative of $x^2\ln x^2$ is continuous at zero. The equation implies strict positivity since every vector in the kernel must be carried into the kernel by each generator, and the generators span the full matrix algebra by products. Below $D=D(X)$, $b=\tau X$ and $m=\op X$.
+
+\parttitle{2}{A power estimate without a dimension factor}
+\begin{theorem}\label{power}
+For this maximizer and every real $r\ge1$,
+\[
+ \boxed{\quad \ln\tau X^r\le \tfrac14 r(r-2)D.\quad}
+\]
+In particular $b\le e^{-D/4}$ and $\tau X^4\le e^{2D}$. Also
+\[
+ \norm{NX}^2-E(X)^2\le 2E(X)/\beta .
+\]
+\end{theorem}
+\begin{proof}
+For $r>1$ Cauchy on the integral of the derivative of $s^{r/2}$ gives
+\[
+ (x^{r/2}-y^{r/2})^2\le \frac{r^2}{4(r-1)}
+ (x-y)(x^{r-1}-y^{r-1}) .
+\]
+Sum with the hopping weights. With $\psi(r)=\ln\tau X^r$, maximality of $\beta$ and \eqref{el} give
+\[
+ r\psi'(r)-\psi(r)=\frac{D(X^{r/2})}{\tau X^r}
+ \le\frac{\beta E(X^{r/2})}{\tau X^r}
+ \le\frac{r^2}{2(r-1)}\psi'(r).
+\]
+Hence $\psi(r)/(r(r-2))$ is nonincreasing, with continuous value $D/4$ at two. The denominator changes sign there, giving the same upper bound on both sides. Take the limit at one. At two the parabolic upper bound is tangent, so $\psi''(2)\le D/2$. By \eqref{el}, $4\psi''(2)=\beta^2(\norm{NX}^2-E(X)^2)$.
+\end{proof}
+This uses the unknown optimal constant on both sides, so it cancels. It does not assume the desired inequality. In contrast to an endpoint bound on arbitrary inputs, the estimate applies at a maximizing violation only.
+
+\newpage
+\parttitle{3}{A dimension-free exclusion near the scalars}
+Rotate the generators so that $X_2$ is diagonal in the commuting pair signs $H_j=\ii\gamma_{2j-1}\gamma_{2j}$. This is real skew normal form. Let $A$ be the diagonal pinching of $X$ in that occupation basis, and $R=X-A$. Pinching is the average of conjugations by products of the $H_j$. It preserves length and removes exactly the words containing a singly occupied pair. If $R\ne0$, put $w=\norm R^2$ and $d_R=E(R)/w$. Then $d_R\ge4$.
+
+\begin{theorem}\label{off}
+At a maximizing violation $R\ne0$ and
+\[
+ \boxed{\quad \beta d_R\le(\sqrt{2}+\sqrt D)^2 .\quad}
+\]
+Consequently $D>(2-\sqrt2)^2$ and $b/\sqrt{1-b^2}<2.312$ in every dimension.
+\end{theorem}
+\begin{proof}
+If $R=0$, the energy on the occupation cube is twice the Walsh degree form. For one sign the entropy of the squared values $s^2,t^2$ is at most $(s-t)^2/2$. To see it, take $s,t\ge0$ with $s^2+t^2=2$, write the squares as $1\pm z$ and use $\operatorname{artanh}z\le z/\sqrt{1-z^2}$ by differentiation on $[0,1)$. This compares the entropy with $1-\sqrt{1-z^2}$. For products, entropy is at most the sum of the averaged single-coordinate entropies by iterating the conditional entropy identity and convexity of entropy in the nonnegative input (the log-sum inequality). This gives $D\le E$.
+
+Take $R\ne0$. Orthogonality and stationarity give
+\[
+ \beta E(R)=\tau R(g(X)-g(A)).
+\]
+Write $C_t=A+tR$ and $\mathcal M_u(C)H=uCH+(1-u)HC$. In an eigenbasis of $C$, the divided difference of $g$ at two eigenvalues is the average of $2+2\ln s$ along the segment joining them. Thus
+\[
+ \beta E(R)=2w+2\int_0^1\!\int_0^1
+ \langle R,\ln\mathcal M_u(C_t)R\rangle\,du\,dt .
+\]
+All matrices $C_t$ are positive definite. The derivative formula follows first for polynomials and then by uniform approximation of the derivative on the spectral interval.
+
+\newpage
+Diagonalize $R$ with eigenvalues $r_i$. In this basis let $c_i=(C_t)_{ii}$ and let $P$ be the Hilbert-space projection onto the diagonal matrices. The compression of $\mathcal M_u(C_t)$ to that space is diagonal with entries $c_i$. The logarithm of the compression dominates the compression of the logarithm. Indeed for $K>0$, the compressed inverse dominates the inverse of the compression by the Schur complement. Integrate this comparison for $K+sI$ using the resolvent representation of $\ln K$. Therefore
+\[
+ \langle R,\ln\mathcal M_u(C_t)R\rangle
+ \le d^{-1}\sum_i r_i^2\ln c_i .
+\]
+For any $p>2$, the classical relative entropy bound with weights $r_i^2/(dw)$ gives
+\[
+ \frac{p}{dw}\sum_i r_i^2\ln c_i
+ \le D(R)/w+\ln(d^{-1}\sum_i c_i^p)
+ \le \beta d_R+\ln \tau X^p .
+\]
+The last step uses convexity since $C_t$ is a mixture of unitary conjugates of $X$ and taking a diagonal is another averaging of eigenvalues. Substituting Theorem~\ref{power} gives
+\[
+ \beta d_R(1-2/p)\le 2+(p-2)D/2 .
+\]
+Minimize $2+4/(p-2)+pD/2$ at $p-2=\sqrt{8/D}$ to obtain the claim. Finally $b\le e^{-D/4}$ gives $b/\sqrt{1-b^2}\le(e^{D/2}-1)^{-1/2}<2.312$.
+\end{proof}
+
+\textbf{A more general cut.} The same proof works when $A$ is an orthogonal conditional expectation preserving lengths and obtained by averaging unitary conjugations. Whenever the removed part has lowest degree $k>2$, the necessary entropy threshold is $(\sqrt{\beta k}-\sqrt2)^2$. The argument replaces the growing large-shift region by a fixed interval for a possible maximizing violation. It does not imply a pointwise inequality for every matrix in that region.
+
+\textbf{Heat connection.} With $Q(X)=\norm{NX}^2-\langle NX,g(X)\rangle$ in the unit normalization, \eqref{el} gives $Q(X)=(1-\beta)\norm{NX}^2$. The cut argument retains the logarithm of a left-right multiplication operator, as in the stationary heat reduction. It uses the power estimate only after compression.
+\newpage
+\parttitle{4}{Rank constraints on spectral projections}
+\begin{theorem}\label{rank}
+For any nonzero Clifford polynomial $F$, write $a_k=\norm{F_k}^2$ and $\theta=\mathrm{rank}(F)/2^n$. Then for every integer $s\ge0$
+\begin{equation}\label{rankeq}
+ a_s\le2^s\theta\sum_{k\ge s}\binom{k}{s}a_k .
+\end{equation}
+In particular if the largest occupied length is $k$, then $\theta\ge2^{-k}$. A maximizing violation has at least three distinct eigenvalues.
+\end{theorem}
+\begin{proof}
+The sign flip of just letter $j$ is conjugation by the product of all other generators up to phase. Half the difference between the identity map and this sign flip keeps the words containing $j$ and increases rank by a factor at most two. Apply these projections for a set $S$ of $s$ letters. The result $F^{(S)}$ has rank fraction at most $2^s\theta$ and squared norm $\sum_{T\supset S}|\widehat F(T)|^2$. Since $H_S$ is unitary,
+\[
+ |\widehat F(S)|^2=|\tau(H_S^* F^{(S)})|^2
+ \le(\tau|F^{(S)}|)^2\le2^s\theta\norm{F^{(S)}}^2 .
+\]
+Sum over $S$.
+
+Suppose $X$ has two values $m>l>0$, with upper projection $P$ and $t=\tau P$. The two functions $1,X$ span its spectral algebra. Equation \eqref{el} implies $NX$ is a multiple of $X-bI$, hence $P-tI$ has a single positive even length $k$. In particular $t\ge2^{-k}$. From $\tau g(X)=0$ and $\tau X^2=1$ one obtains $ml=1$. Indeed, eliminating $t$ gives
+\[
+ \frac{m\ln m}{m^2-1}=\frac{l\ln l}{l^2-1}.
+\]
+The function at $x=e^z$ is $z/(2\sinh z)$, even and strictly decreasing in $|z|$. Thus $m^2=(1-t)/t$ and $t<1/2$. If $k=2$, skew normal form writes $P-tI$ as a sum of commuting occupation signs with real coefficients. Simultaneously reversing all signs pairs the spectrum about zero. Its two values $1-t,-t$ force $t=1/2$, hence $m=l=1$, a contradiction. Thus $k\ge4$ and
+\[
+ \beta=\frac{\ln((1-t)/t)}{k(1-2t)}
+ \le\frac{\ln(2^k-1)}{k(1-2^{1-k})}<1 .
+\]
+The quotient increases in $1-2t$ by the series for $\operatorname{artanh}$. The last inequality uses $\ln2<7/8\le1-2^{1-k}$.
+\end{proof}
+
+\newpage
+A further consequence is that $X-bI$ cannot have just one length, since \eqref{el} would force the strictly convex function $g$ on $(0,\infty)$ to agree with an affine function at every spectral value. More generally if $X$ has $s$ distinct eigenvalues and largest length $k$, each individual spectral projection has rank fraction at least
+\[
+ 2^{-k\lceil(s-1)/2\rceil}.
+\]
+Pair up the other spectral values. For each pair subtract from $g$ the line through the two graph points. The difference vanishes at exactly those two values and has length at most $k$ when evaluated at $X$, by \eqref{el}. Use a linear factor for any singleton. The product is a nonzero multiple of the desired projection. Apply Theorem~\ref{rank}.
+
+\parttitle{5}{What a scalar stationary model can miss}
+For $n$ a multiple of eight, $n\ge32$, put
+\[
+ k=n/4,\qquad t=2^{-3n/8},\qquad m=\sqrt{(1-t)/t}.
+\]
+In each sector of size $2^{n-1}$ assign fraction $t$ the value $m$ and the rest $1/m$. Define a symmetric matrix across sectors by spreading each entry of the following two-class row table uniformly over its target class in the other sector.
+\[
+ \begin{pmatrix}n-k(1-t)&k(1-t)\\kt&n-kt\end{pmatrix}.
+\]
+The high and low class sizes exceed $n$. The resulting weights are at most one, and symmetry follows by detailed balance. The row sum is $n$. The centered vector has eigenvalue $k$ under $nI-M$. It obeys the full scalar stationarity equation with
+\[
+ \beta=\frac{\ln((1-t)/t)}{k(1-2t)}>1 .
+\]
+Indeed $\ln((1-t)/t)\ge(3n/8)\ln2-2t>n/4$. The peak grows exponentially. Even the power estimate of Section 2 holds, since with $L=\ln m$ one has
+\[
+ \psi(r)=\ln\cosh((r-1)L)-\ln\cosh L.
+\]
+The function $v\mapsto\ln\cosh(L\sqrt v)$ is concave by monotonicity of $\tanh z/z$ for $z>0$. Its tangent at one gives exactly $\psi(r)\le r(r-2)D/4$.
+
+This is a scalar model only. Its upper projection violates $t\ge2^{-k}$. Thus stationarity, opposite-sector row constraints and the power estimate alone cannot force polynomial peak growth. The model does not satisfy all Clifford constraints.
+
+\newpage
+\parttitle{6}{A heat bound on peaks}
+There is an additional dimension-dependent improvement for a genuine maximizing violation. For a parity eigenvector $\xi$ write $w_j=\sum_{|S|=j}\langle\xi,H_S\xi\rangle^2$. The odd sums vanish. The commuting involutions $\gamma_j\otimes\gamma_j$ give
+\[
+ \sum_j z^j w_j
+ =\left\langle \xi\otimes\xi,\prod_{i=1}^{2n}
+ (I+\ii z\,\gamma_i\otimes\gamma_i)\,\xi\otimes\xi\right\rangle
+ \le(1+z^2)^n\qquad(z\ge0).
+\]
+Indeed for even length $j$ the sign of the squared Hermitian word phase is $\ii^j$. Each factor has norm $\sqrt{1+z^2}$. By Cauchy in the word basis,
+\[
+ \op{e^{-sN}X}\le(1+e^{-4s})^{n/2}.
+\]
+The even heat semigroup is positive since $N=n\,\mathrm{Id}-B$ and $B$ is positive. By \eqref{el} we have $NX\le(2\ln m/\beta)X$. Differentiating $e^{(2\ln m/\beta)s}e^{-sN}X$ therefore shows it is nondecreasing in the positive semidefinite order. In particular
+\[
+ m^{1-2s/\beta}\le(1+e^{-4s})^{n/2}.
+\]
+At $s=1/4$, using $\beta>1$, this yields $m<(1+e^{-1})^n<1.368^n$. This improves the exponential base but does not give a polynomial bound. The power estimate also gives
+\[
+ \ln m\le\sqrt{nD\ln 2}-D/2
+\]
+by minimizing $n\ln2/r+(r-2)D/4$ at $r=2\sqrt{n\ln2/D}\ge2$.
+
+\textbf{A spectral integral bound.} For $L\ge D$ and the probability law weighted by $X^2$,
+\[
+ \tau\big(X^2\,\mathbf1_{\{\ln X^2\ge L\}}\big)
+ \le \exp\!\left(-\frac{(L-D)^2}{4D}\right).
+\]
+Apply Section 2 with $r=2+2s$ to obtain the exponential moment bound $\exp((s+s^2)D)$, and choose $s=(L-D)/(2D)$. This controls a tail directly even when the ambient dimension is large.
+
+\newpage
+\parttitle{7}{The eight-mode test}
+Now $n=8$ and $d=256$. Use a unit positive amplitude with mean $b$, quadratic norm $q>0$, and $U=X_2/q$. With eigenbases of $X,U$, give each eigenvalue pair $(x,u)$ the squared overlap divided by 256. Thus $\EE x^j u^l=\tau X^j U^l$. Write $v_k=\norm{X_k}$, $y=v_4$, $p=v_6$. The scalar comparison of the seven-mode paper uses the following quantities.
+\begin{align*}
+ &\EE x=b,\quad\EE x^2=\EE u^2=1,\quad \EE xu=q,\quad
+ \EE g(x)=0,\quad\EE u g(x)=2\beta q,\\
+ &A=\EE xu^2-b,\quad B_0=\EE(x-qu)^2u,\quad C=\EE(x-qu)u^3 .
+\end{align*}
+In eight modes the bounds uniform over the quadratic normal forms are
+\[
+ |A|\le\sqrt{7/4}\,y,\quad
+ |B_0|\le2\sum_{j=2}^7\sqrt{(j+1)(8-j)/8}\,v_{2j}v_{2j+2},
+ \quad |C|\le\sqrt{63/16}\,p .
+\]
+Indeed the squared raising constant is the maximum over single-occupation blocks. For admissible $j'$ with $n-2j'>0$ the value
+\[
+ (j-j'+1)(n-j-j')/(n-2j')
+\]
+is at most the value at zero. After clearing denominators the difference has numerator $j'[n(n+1-j')-2(j+1)(n-j)]$, nonnegative since $j'\le n/2$ and the product is at most $(n+1)^2/4$ (the odd $n$ case uses $j'\le(n-1)/2$, and for even $n$ positive $j'$ require $j'\le n/2-1$). Blocks with no available pair contribute zero. The block with no single occupations attains its constant for equal pair coefficients and equal-amplitude sums. The other two bounds follow from the second and third powers of a normalized sum of eight independent signs with arbitrary real coefficients, using $\tau U^4\le3-2/8$ and $\norm{(U^3)_6}^2\le36\binom83/8^3$.
+
+These comparisons include every shift $h$ used in the Schur argument. For example $\EE(x^2u-2hxu^2)=B_0+2(q-h)(b+A)$ since $\EE u^3=0$. The third-power comparison translates by $(q-h)\EE u^4$.
+\newpage
+\parttitle{8}{A rational law obstructing this comparison}
+Set $r=29/25$, $\rho=339/100$ and $\beta=2\rho\ln r$. Use the following formal degree norms.
+\[
+ (b,q,y,p,v_8,v_{10},v_{12},v_{14},v_{16})
+ =(.305,.24,\sqrt{.776134},.27,.016,.008,.004,.002,.001).
+\]
+They have squared sum one. Write $E=\sum k v_k^2=3.660088$, with $v_2=q$, and $F=\sum k^2v_k^2$. Let $x=r^j$ on the following atoms. The marginal of $u$ is the exact law of half the sum of four independent uniform signs.
+\begin{center}
+\begin{tabular}{@{}rrl@{}}\toprule
+$u$ & Total weight & Exponents $j$ in order\\\midrule
+$-2$ & $1/16$ & $-35,-17,-16,14$\\
+$-1$ & $4/16$ & $-35,-15$\\
+$0$ & $6/16$ & $-13,-12$\\
+$1$ & $4/16$ & $-10$\\
+$2$ & $1/16$ & $-7,3,4,13,14$\\\bottomrule
+\end{tabular}
+\end{center}
+Assign the atoms $(-2,-35)$ and $(2,3)$ in $(u,j)$ order weights $.01685584479$ and $.00044681356$. The other twelve weights solve the five marginal equations together with
+\[
+ \EE(x,x^2,xj,xu,xju,x^2j,x^2j^2)
+ =(b,1,0,q,2\rho q,\rho E,\rho^2F).
+\]
+The attached script solves this square system over the rationals, checks every weight is positive and substitutes back into every equation. Since $g(x)=2xj\ln r$, it follows that
+\[
+ \EE xg(x)=\beta E,\quad \EE g(x)^2=\beta^2 F,
+ \qquad 1.006287634<\beta<1.006287635 .
+\]
+The logarithm bracket follows from the first nine terms of the positive series for $2\operatorname{atanh}((r-1)/(r+1))$ with a geometric tail. The entropy excess exceeds $0.023$.
+
+In fact $A^2\le(3/2)y^2$, $B_0^2\le9y^2p^2$ and $C^2\le(9/4)p^2$. Thus even the first term alone in the bound for $B_0$ suffices. The variance condition $F-E^2\le2E/\beta$ also passes. The rational weights need not be actual eigenvalue multiplicities.
+
+\newpage
+\parttitle{9}{Opposite-sector tests and two independent exclusions}
+
+At the top atom $m=r^{14}$, take the exact required neighbor sum $T=m(8-14/\rho)$. This is stronger than using $\beta\ge1$ in the lower bound. There is mass at least $1/256$ at $m$, and the script verifies
+\begin{align*}
+ 256(1+l^2-2lb)&\ge(m-l)^2+(T-8l)^2/8 &&(l\in\mathbb R),\\
+ 256\,\EE(x-l)_+&\ge(m-l)_++(T-8l)_+ &&(l\ge0).
+\end{align*}
+The first reduces to one discriminant, and the second is piecewise linear with known breakpoints. The shift $b/\sqrt{1-b^2}$ lies in the extremal range. Since the scalar estimates hold for the actual vector of formal norms, optimizing that vector out by a Schur complement cannot reject this law. The witness obstructs the listed tests, regardless of mesh refinement. It does not impose spectral multiplicities, the entire hopping matrix or the full operator equation.
+
+\textbf{First exclusion.} Since $U^2-I$ is pure degree four, self-adjointness of $N$ forces
+\[
+ \EE[g(x)u^2]/\beta=4(\EE xu^2-b).
+\]
+For the witness the left side minus the right is less than $-0.149$. This additional test works in every dimension.
+
+\textbf{Second exclusion.} With $w_j$ as in Section 6, normalized rank-one expansion gives $\sum w_j=2^n$, $w_{2n-j}=w_j$, $w_2\le n$ by skew normal form. Summing conjugations by the quadratic words and pairing with the rank-one projection gives
+\[
+ 2^n w_2=\sum_j (2(n-j)^2-n)w_j .
+\]
+Indeed a length-$j$ word changes sign at exactly $j(2n-j)$ quadratic conjugations. At $n=8$ eliminate $w_8$ to get $4w_4+w_6=112+7w_2$. Hence $w_4+w_6\ge28$. Cauchy in the same eigenvector gives
+\[
+ m\le b+\sqrt8 q+\sqrt{168(y^2/4+p^2)}
+          +\sqrt{227\sum_{k\ge8}v_k^2}.
+\]
+For the witness this is below $7.959$, whereas $m>7.987$. No Clifford amplitude realizes this law.
+
+\newpage
+\parttitle{10}{What remains}
+
+The eight-mode obstruction means the scalar features in the seven-mode comparison lose information. The following additional constraints are compatible with the same eigenvalue coupling and require no joint diagonalization of $U$ and $X$.
+
+For every $n$, $U^3$ has degrees two and six. Projecting its quadratic part against $X_2=qU$ gives
+\[
+ \EE[g(x)u^3]/\beta=6\EE[xu^3]-4q\EE[u^4].
+\]
+There is also a family of constraints on the adjacent pairs. Define
+\[
+ c_j=\operatorname{Re}\tau(U X_{2j} X_{2j+2}),\qquad
+ |c_j|\le\sqrt{(j+1)(n-j)/n}\ v_{2j}v_{2j+2}.
+\]
+For arbitrary real $s,t$ the observable $sX+tNX$ is a function of $X$ at a stationary point. Its length-$k$ component is $(s+tk)X_k$. The anticommutator with $U$ changes length by two, so
+\[
+ \EE[u(sx+t g(x)/\beta)^2]
+ =2\sum_{j=0}^{n-1}(s+2jt)(s+(2j+2)t)c_j .
+\]
+The same $c_j$ must satisfy all three coefficient equations simultaneously. A useful next check is to combine these equations with both exclusions in Section 9. No assertion is made here that those tests close eight modes.
+
+\textbf{Boundary of the result.} Any remaining maximizing violation has at least three eigenvalues, entropy above $6-4\sqrt2$ and shift below $2.312$. The power and heat bounds still permit large peaks at extensive entropy. The rank hierarchy supplies genuine Clifford constraints absent from an abstract scalar model. A general argument combining these restrictions to exclude all violations is missing.
+
+\textbf{Provenance and replay.} This note uses the variational and parity setup of the seven-mode manuscript \emph{A logarithmic Sobolev inequality for the even Clifford algebra on seven modes}. The logarithm compression is motivated by the project's stationary heat note. The power estimate applies at a maximum and does not require the unrestricted fourth-moment endpoint discussed in the project's paired fourth-moment note. Run \texttt{python3 -B checks.py} in this folder. The program includes the exact eight-mode witness, finite arithmetic checks and a four-bit test of the rank hierarchy. The general arguments are written mathematics, pending independent review.
+\end{document}

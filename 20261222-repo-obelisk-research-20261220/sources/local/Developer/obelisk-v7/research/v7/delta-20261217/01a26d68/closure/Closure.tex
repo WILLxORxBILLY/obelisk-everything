@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={Must a difference be a charge?},pdfsubject={Identification, reversible changes and the exact condition for closure},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Question}\quad /\quad\hyperlink{pg2.1}{Proof}\quad /\quad\hyperlink{pg3.1}{Example}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad THE QUESTION}
+\headline{Must a difference be a charge?}{1}
+\textbf{A comparison always defines a question. The original charges can lack any representative of that question.} There is an exact way to tell when all the representatives must already be present. It uses only which probes identify a charge and which charges ever agree.
+
+\secx{What the words require}
+Start with charge and otherness. For this test, take a nonempty finite set of charges with a symmetric binary comparison $B$ and $B(x,x)=0$. Keep the probe $t$ open. A charge $x$ has a row $r_x(t)=B(x,t)$. Identify identical rows. A single comparison $B(x,y)$ gives one bit. By comparing their answers to the same probe, we obtain the whole question
+\band{d_{xy}(t)=[B(x,t)\ne B(y,t)]=r_x(t)\oplus r_y(t).}
+The symbol $\oplus$ denotes disagreement of bits. There is no proposed addition on charges yet. The question is whether some existing $z$ has $r_z=d_{xy}$ for every probe.
+
+\secx{Two charges settle the unconditional claim}
+Take two charges other to each other. Their own table is complete as a specification of their comparisons.
+\[
+ \renewcommand{\arraystretch}{1.24}
+ \begin{array}{lcc}
+ &\text{probe }a&\text{probe }b\\\hline
+ r_a&0&1\\
+ r_b&1&0\\\hline
+ d_{ab}&1&1\\
+ d_{aa}&0&0
+ \end{array}
+\]
+The bottom two rows are computed questions. Neither belongs to the original pair. Calling all four rows charges is a consistent enlargement. Nothing in the two original readings requires the enlargement to have occurred.
+
+\secx{The exact condition for all pairs}
+Consider two tests of the original table. Neither test names a sum, asks for a third charge with prescribed readings, or assigns weights.
+
+\entry{1\quad Identification}{Whenever a subset of probes uniquely identifies even one charge by its answers, that same subset distinguishes every pair of charges.}
+\entry{2\quad Agreement}{At least one charge has no perfect opposite. That is, for some $x$, every $y$ agrees with $x$ on at least one probe. The probe may depend on $y$.}
+
+\band{\text{Every disagreement has a representative}
+  \quad\Longleftrightarrow\quad\text{both tests pass.}}
+Under test 1 alone, the two possibilities are especially sharp. Either \emph{every} disagreement has a representative or \emph{none} does. In both cases every difference defines a reversible change of the original charges.
+\source{\sa{Scope}\quad A representative is an existing answer profile. Identical raw names can represent the same profile. Physical availability of an operation or a new object requires its own evidence.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad THE PROOF}
+\headline{How a difference becomes a change}{2}
+Write $\Delta(x,y)$ for the set of probes where $x,y$ differ. The first test on page 1 is equivalent to the following statement. If even one pair remains indistinguishable on a chosen set of probes, then every charge has a distinct partner indistinguishable from it there.
+
+\secx{Step 1 \quad Move a difference to any starting charge}
+Choose a nonempty difference $D=\Delta(x,y)$ minimal by inclusion among nonempty differences. On the probes outside $D$, the charges $x,y$ agree. Test 1 therefore gives each $z$ a different partner agreeing with $z$ outside $D$. Their difference is a nonempty subset of $D$. Minimality forces it to be exactly $D$.
+
+For any larger difference $E$, choose a minimal $D\subseteq E$ and move one endpoint by $D$. The remaining difference is $E\setminus D$. Repeating finishes in finitely many moves. Since each move works from every starting charge, so does their composition. Thus for all $x,y,z$ there is a unique charge $w$ with
+\band{r_w=r_z\oplus r_x\oplus r_y.}
+Applying this change twice restores $z$. It takes $x$ to $y$ and $y$ to $x$. Conversely, if these changes exist, a pair indistinguishable on some probes supplies such a partner for every charge. This proves test 1 exactly.
+
+\secx{Step 2 \quad Find the silent row or a perfect opposite}
+Call a row silent if every answer is zero. If it exists, starting the change at silence represents the desired difference. Conversely, if any difference already equals a row, apply the same change to that row. It produces silence, so all differences are represented.
+
+Suppose silence is absent. Choose a smallest set $P$ of probes giving every charge at least one yes. Each $p\in P$ has a witness whose only yes within $P$ is at $p$, or we could drop $p$.
+
+Every charge has an odd number of yes answers on $P$. Otherwise combine its row by XOR with one witness for each of its yes answers on $P$. This is an odd number of rows in total, so step 1 realizes it by successive triple combinations. The result has no yes on $P$, a contradiction.
+
+By symmetry the rows of the probes in $P$ therefore sum to all ones. There must be an even number of them, since an odd sum would be a row with a yes on its own diagonal. An even sum acts as a change by step 1. This change flips every answer of every charge, producing a perfect opposite for each.
+
+\secx{Step 3 \quad Necessity}
+Closure supplies all triple combinations and hence test 1. Perfect opposites would require an all-ones row to represent their disagreement, contradicting the false diagonal. This proves test 2 and completes both directions.
+\source{\sa{Lean}\quad \texttt{Charge.transport}, \texttt{Charge.action}, \texttt{Charge.polar} and \texttt{Charge.exactCriterion}. The formal induction splits differences into smaller pieces. The proof above gives the equivalent minimal-set argument.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad THE WALK EXPERIMENT}
+\headline{Where the missing charges went}{3}
+\textbf{Our earlier source of 512 histories is an example of the second case.} Every difference acts on the prepared population. Every difference lies outside it. The distinction between the prepared set and the full charge space resolves the apparent contradiction.
+
+\secx{A counting consequence of identification}
+Let $S$ be the distinct answer rows and $D$ all their pairwise disagreements. Fix one row $s$. Step 1 gives $S=s\oplus D$. Combining changes shows that $D$ is a binary vector space. If silence occurs, $S=D$. Otherwise $S$ and $D$ are disjoint and together form the smallest row space containing $S$.
+
+The comparison matrix is symmetric with zero diagonal. Over the two-element field its rank is even, say $2r$. One proof splits off a paired two-dimensional plane at a time. Thus its row space has size $4^r$. Under test 1 we obtain a way to classify the table by size alone.
+\[
+ \renewcommand{\arraystretch}{1.32}
+ \begin{array}{lcc}
+ & |S| &\text{possible sizes}\\\hline
+ \text{All differences represented}&4^r&1,4,16,64,\ldots\\
+ \text{No differences represented}&4^r/2&2,8,32,128,512,\ldots
+ \end{array}
+\]
+The second case requires $r\ge1$. Without test 1, the size cannot settle the question.
+
+\secx{The 512 records, checked directly}
+In the earlier experiment a ten-bit charge has five pairs of bits. Compare by summing the cross products within each pair modulo two. A fixed reference $p$ asks for the first bit. The prepared records have $B(x,p)=1$, leaving nine free bits to specify the walk. For two prepared charges $x,y$ and any prepared probe $t$,
+\band{B(x+y,p)=0,\qquad B(x+p,t)=B(x,t)\oplus 1.}
+Here $+$ denotes bitwise XOR in the ambient ten-bit model. Differences lie in the zero half. Adding $p$ supplies the perfect opposite of every prepared record. Checking the answers on just the prepared probes still distinguishes all 1,024 ambient charges.
+
+\entry{512 original rows}{Every one of the nine-move histories occurs once among distinct prepared rows.}
+\entry{512 differences}{Each acts as a permutation of the prepared rows. None is a prepared row.}
+\entry{1,024 total rows}{Any closed extension preserving the old readings needs at least this many distinct profiles. The ambient model attains the bound.}
+
+\secx{What survives the reduction}
+Equal numbers of possible continuations require the reversible pairing on a live split. The difference performing that pairing need not itself be a prepared charge. Equal physical frequency still requires information about how the population was prepared.
+\source{\sa{Verification}\quad The rank and size argument is a written corollary. The checker tests all 33,867 labeled tables on one through six names and all 262,144 ordered pairs of the prepared example. See the supplement for details.}
+\end{document}

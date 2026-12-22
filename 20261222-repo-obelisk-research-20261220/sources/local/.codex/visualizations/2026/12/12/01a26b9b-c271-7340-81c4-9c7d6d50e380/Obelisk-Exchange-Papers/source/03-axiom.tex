@@ -1,0 +1,55 @@
+\def\papertitle{A single exchange law and the rational line}
+\def\code{Note 03}
+\def\field{Foundations of geometry}
+\input{layout.tex}
+\opening{Generation theorem}{One sentence in a ternary table implies harmonic exchange on the closure of any three distinct starting ports. Its extra force is a local exclusion that rules out every finite return. We separate the abstract argument from the coordinates used to exhibit a model.}
+\sect{The sentence}
+Take one sort $P$ and a ternary table. Write $S_{ab}z$ for its value when $a\ne b$, and use $S_{aa}z=z$ by convention. Compositions act from right to left. For $a\ne b$ and $a\ne c$ let $F$ apply the pair $a,b$ and $G$ apply $a,c$. Test both anchor orders independently. Choose $p,q$ independently from
+\[
+ \{b\}\ \cup\ \{S_{t,Ft}(Gb):t\ne a,\ t\ne b,\ S_{t,Ft}(Gb)\ne a\}.
+\]
+For $p\ne b$ set $M_p=S_{a,S_{bp}a}$, $L_p=S_{ab}M_p$, $R_p=M_pS_{ab}$. Put $L_b=R_b=\id$. Impose, for every such choice and all $x,y,z$,
+\[
+ \boxed{\quad F S_{xy} G L_p(z)=S_{Fx,Fy} R_q(z)
+           \quad\Longleftrightarrow\quad b=c\ \lor\ z=a.\quad} \tag{E}
+\]
+The selection of samples abbreviates a first-order formula with a port witness $t$. The order choices are finite disjunctions. No function or set is quantified over in the expanded sentence.
+
+\thm{Theorem 1}{Suppose (E) holds and $P$ contains three distinct ports. Each exchange with unequal anchors is a symmetric-in-the-anchors involution fixing precisely its anchors, and
+\[
+ F S_{xy}=S_{Fx,Fy}F.
+\]
+Every ordered triple of distinct ports generates a harmonic copy of $\PP(\Q)$, uniquely labelled by taking the triple to $\infty,0,1$.}
+\prf Take $x=y$ and $p=q=b$. For $b=c$ this gives $FG=\id$, first with equal orders and then with reversed orders. Thus $F^2=\id$ and the two orders agree. For $b\ne c$, $FG$ and its inverse $GF$ have just the fixed point $a$. Conjugation by $F$ exchanges these products, so $Fa=a$. Reversing anchors gives $Fb=b$. A further fixed point $d$ would also be fixed by $S_{ad}$, contradicting the test. Restoring $x,y$ and setting $b=c$ yields transport.
+\cont{Displacements and reciprocal scaling}
+\sect{Arithmetic along one progression}
+When $S_{ab}$ exchanges $c,d$ outside its anchors, transport makes $S_{cd}$ commute with it. The latter permutes the fixed pair and fixes neither member, hence exchanges $a,b$. Call this reciprocity.
+
+Name the starting ports $\infty,0,e$ and call ports other than $\infty$ finite. Set $r_a=S_{\infty,a}$ and $\bar x=r_0x$. For finite distinct $x,y$ the unique centre $m$ for $r_m x=y$ is $S_{xy}\infty$ by reciprocity. For equal inputs take $m=x$. Let $m_a$ be the centre of $0,a$ and put $T_a=r_{m_a}r_0$, $[n]a=T_a^n0$. Two displacements agreeing at a single finite port are equal, by uniqueness of the centre.
+
+Conjugate $r_{m_b}$ by $T_a$, multiply on the right by $r_0$, and evaluate at zero. Since $r_0T_ar_0=T_a^{-1}$, this gives $T_aT_bT_a=T_{T_a(T_b a)}$. Induction in steps of two now gives $T_{[n]a}=T_a^n$. In particular $[m]([n]a)=[mn]a$, $T_a^2=r_a r_0$ and $[2]a\ne0$ for $a\ne0$. No commutation of unrelated displacements was used.
+
+\sect{The scaling lemma}
+For finite $t\ne0$ use $J_t=S_{t,\bar t}$. It exchanges $0,\infty$. Transport gives $J_t([2]t)=m_t$, so $J_t r_{m_t}J_t=S_{0,[2]t}=T_tJ_tT_t^{-1}$. Rearranging gives
+\[
+ J_t T_t x=r_{m_t}J_t T_t J_t x .
+\]
+For $y=J_t x$ with $x$ finite nonzero, $J_tJ_y$ fixes $0,\infty$ and sends $y$ to $x$. It carries the progression of $y$ to that of $x$. Thus return times agree and $J_t([n]x)=J_y([n]y)$.
+
+We claim $[n]J_t([n]x)=J_t x$ for every $n>0$ if $x$ never returns. For the finite version fix a return time $M$ and let $p$ be the least positive period among nonzero ports killed by $M$. The same claim holds for such ports through $n=p$ whenever $[n]x\ne0$.
+
+The case $n=1$ is immediate. The preceding change of variables reduces the induction step to $t=x=a$. Set $u=J_a([n]a)$, $w=T_a u$ and $v=J_a([n+1]a)$. Then $[n]u=a$, $w=[n+1]u$ and $[n]w=[n+1]a\ne0$. The return restriction is preserved. Applying the hypothesis at $w$ gives $J_a w=[n]v$. The displayed identity yields $v=T_a r_0([n]v)$. But $T_{[n+1]v}r_0([n]v)=v$ as well. Uniqueness of displacement proves $[n+1]v=a$.
+\cont{The exclusion of every finite period}
+\sect{A square-sum obstruction}
+Suppose $e$ has least return $M$, and take $p$ as on the preceding page. Then $p$ divides $M$. If $p<M$, the point $[p]e$ is killed by $M/p$. Its image under $J_e$ is too. Scaling gives $[p]J_e([p]e)=e$, a contradiction. Thus $M=p$. A proper factorization $p=ab$ makes $[a]e$ a nonzero point returning in $b$ steps. Hence $p$ is prime, and $[2]e\ne0$ excludes two.
+
+On this cycle, scaling gives $J_e([k]e)=[k^{-1}]e$ for $k\ne0$ modulo $p$. To see that $J_{[k]e}e=[k^2]e$, apply the change of variables on page 2 with $t=e$, $x=[k^{-1}]e$, $y=[k]e$, $n=k^{-1}$, using positive representatives.
+
+In (E) take $a=\infty,b=0,c=S_{0e}\infty$. Now $Gb=e$, so all squares, including zero, are samples. On setting $x=y,z=b$, the left equality must fail. Since $L_p b=Fp$ and $R_qb=q$ for samples (here $p$ denotes a sample), the excluded map is $FGF$. It acts on indices as $j\mapsto-1-j$ because $G$ is reflection at the centre of $0,e$. The squares and their images under this map have size $(M+1)/2$ each in a set of $M$ elements. They meet, contradicting (E).
+
+\sect{Closure of a triple}
+Every nonzero finite $x$ therefore admits unique division $D_nx=J_x([n]x)$ for $n>0$. Scaling proves existence. For $[n]y=x$ it implies $J_xy=[n]x$, proving uniqueness. Write $m/n$ for $[m]D_ne$ with negative signs supplied by $r_0$. The equality $[k]D_{kn}e=D_ne$ reduces comparisons and addition to common denominators. Nonreturn gives equality precisely by cross multiplication.
+
+Scaling gives $J_e([m]D_ne)=[n]D_me$ for $m>0$, and $J_e$ commutes with $r_0$. Thus translations, reflections and inversion act in the usual manner. For distinct finite anchors $a,b$, $g=J_eT_{\bar a}$ sends $a$ to infinity and $S_{ab}=g^{-1}r_{gb}g$. This proves closure. Every constructed element is a term of the initial triple, proving generation and uniqueness.\done
+\evidence{\file{forcing/axiom} and \file{forcing/universal} check the expanded law, progression, finite exclusion, division and fraction identities. The assembly of the full signed line is a written proof.}{Only the generated subsystem is identified. The witness of three distinct ports is essential. Note 04 treats the weaker four-colour alternative. Note 05 verifies a family of models.}
+\end{document}

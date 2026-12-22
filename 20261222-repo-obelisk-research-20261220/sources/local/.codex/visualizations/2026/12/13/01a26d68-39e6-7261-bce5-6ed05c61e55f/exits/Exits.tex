@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={Which histories survive?},pdfsubject={Charge, otherness and the cancellation of returning walks},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Obstruction}\quad /\quad\hyperlink{pg2.1}{Cancellation}\quad /\quad\hyperlink{pg3.1}{Minimum}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad OBSTRUCTION}
+\headline{Which histories survive?}{1}
+\textbf{A final charge cannot tell us whether a walk has already returned.} Yet we can recover the entire previous distribution of surviving walks while keeping every history. The distinction is between identifying an individual trajectory and measuring how much information about the first departure remains in a collection.
+
+\secx{What the charge algebra determines}
+In the four-charge model of Obelisk v6, fusion is addition of two bits modulo two. The otherness test $B(x,y)$ is true exactly for distinct nonzero charges. Consequently $B$ distinguishes $X$ and $Z$ and every charge is its own inverse. Against any probe $p$,
+\band{B(x+t,p)\oplus B(y+t,p)=B(x,p)\oplus B(y,p).}
+Here $\oplus$ is Boolean disagreement. Appending the same charge preserves every difference between the two response profiles. In particular, common fusion cannot permanently erase a difference.
+
+\secx{Three steps settle the question}
+Label the two directions on an eight-position cycle $X$ and $Z$. Start at position zero with neutral charge. Move one position each time and fuse the corresponding label.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{lccc}
+\text{history}&\text{positions after each step}&\text{successive charges}&\text{returns to start}\\\hline
+ X\,X\,Z & 1,\ 2,\ 1 & X,\ 0,\ Z & \text{no}\\
+ X\,Z\,X & 1,\ 0,\ 1 & X,\ XZ,\ Z & \text{yes}
+\end{array}
+\]
+The same final charge, same endpoint, first departure and most recent departure give opposite answers to the return question. Every probe of the final charge agrees. The example also rules out identifying a visit to neutral charge with a spatial return. Even for the question of an earlier \emph{charge} return alone, the final charge fails.
+
+\secx{What would actually make a distinction irreversible?}
+Suppose two records give the same answers to every allowed probe. Suppose each permitted update preserves that equivalence. Then no common continuation can separate them, by induction on its length. This tells us what follows \emph{once the records coincide}. The charge table does not say that visiting a position merges the records. A retained bit about the past could distinguish them again.
+
+There is also a counting obstruction. Any additive integer score $s$ on fused charges would satisfy $2s(x)=s(x+x)=s(0)=0$. Thus $s$ vanishes everywhere. Counting separate occurrences requires retaining multiplicities before fusion.
+\source{\sa{Lean checks}\quad \texttt{Exit.same\_suffix}, \texttt{Exit.impossible}, \texttt{Exit.no\_integer\_count}, \texttt{Exit.same\_observation} and \texttt{Exit.later}. The fusion counterexample in \texttt{Exit.impossible} uses the equivalent relabelled words $XZZ$ and $ZZX$. The result concerns the specified v6 comparison algebra and the information retained.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad CANCELLATION}
+\headline{Keep every walk}{2}
+Use an even cycle of $M\ge4$ positions and all walks of $2k+1$ steps from the start. Count each walk once. No such walk ends at the start. Any two mutually distinguishing charges label the two exits. Only their two possible comparison answers are needed.
+
+\secx{One comparison replaces the discard rule}
+Compare the \textbf{first departure} from the start with the \textbf{most recent departure} from it. Number the positions in the direction of the most recent departure. At each endpoint $r$, count agreements $A_r$ and disagreements $D_r$. Let $U_r$ count walks that have never returned, with both initial directions included.
+\band{A_r-D_r=U_r\qquad\text{at every endpoint and every allowed length.}}
+\textbf{Proof.} For a returning walk, reverse the direction of every step up to and including its first return. Keep all later steps unchanged. The first excursion still returns at exactly the same time. Applying this transformation twice restores the walk. Its first departure flips while its last departure and endpoint stay fixed. Thus each returning pair contributes one agreement and one disagreement. Every walk with no return has only one departure, hence contributes one agreement. This proves the identity.
+
+\secx{All 512 nine-step walks on eight positions}
+\[
+\renewcommand{\arraystretch}{1.22}
+\begin{array}{crrr}
+r&\text{agree}&\text{differ}&\text{excess}\\\hline
+1&142&114&28\\
+3&112&56&56\\
+5&56&16&40\\
+7&14&2&12\\\hline
+\text{total}&324&188&136
+\end{array}
+\]
+The fraction beyond position 2 is $(56+40+12)/136=27/34$, the same as $54/68$ when the initial direction was fixed and returns were discarded. The excess is a count of surviving walks. The individual comparison cannot identify all of them.
+
+\secx{The exact boundary}
+For the earlier endpoint test, summing these excesses reproduces the entire previous sequence,
+\[
+ \frac{\sum_{r>2j}(A_r-D_r)}{\sum_r(A_r-D_r)}
+ \longrightarrow \cos^2(\pi j/M),\qquad 0\le j\le M/2.
+\]
+No separate instruction to discard histories is required. The cycle, the departure record, the symmetry of the counts and the decision to measure agreement minus disagreement are substantive inputs. Counting both answers positively would preserve all returning pairs. Otherness alone chooses neither statistic.
+\source{\sa{Lean checks}\quad \texttt{Exit.pair} and \texttt{Exit.contrast} prove the reflection and full sum for any integer endpoint weight. The limit uses the recurrence proof in the supplement. The reflection argument is related to the \href{https://prob.math.leidenuniv.nl/lecturenotes/RandomWalks.pdf\#page=13}{classical reflection principle}. All numbers are exact model counts.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad MINIMUM}
+\headline{How much otherness is unavoidable?}{3}
+The signed difference on page 2 has an equivalent formulation using only yes-or-no comparisons and counting. Split the walks by first exit. Each side has $2^{2k}$ walks. Match every walk starting with $X$ to one starting with $Z$, using each exactly once. A pair costs one if the two \emph{most recent} exit labels are other to each other, and zero if they agree.
+
+\secx{A minimum over every possible matching}
+Let $L(h)$ be the most recent exit of history $h$. Let $\pi$ range over bijections from the $X$ side to the $Z$ side. Then
+\band{\min_{\pi}\sum_{h\ \mathrm{starting\ with}\ X} B\big(L(h),L(\pi h)\big)
+=\#\{h\ \mathrm{starting\ with}\ X\ \mathrm{that\ never\ return}\}.}
+The left side tests no walk for survival. It asks how well the two collections could be made to agree. The right side identifies the exact value of that minimum.
+
+\sa{Lower bound.} Suppose $a$ walks starting with $X$ finish with label $X$, and $b$ finish with label $Z$. Reversing every direction swaps the counts on the opposite side. Only $b$ of the $a$ final $X$ labels can find a matching $X$. Hence at least $a-b$ comparisons must be live.
+
+\sa{Attainment.} Match by reflecting the first excursion as on page 2. For a walk with no return, reflect the entire walk. This is a bijection. Every returning pair has matching last labels. Every nonreturning pair has different last labels. Page 2 gives $2(a-b)$ nonreturning walks across both sides, hence exactly $a-b$ on one side. The same proof works separately in each endpoint bin because reflection preserves the endpoint numbered in the most recent departure direction.
+
+\secx{The number is forced. The identities can change.}
+For the nine-step experiment the final labels are distributed as follows.
+\[
+ \begin{array}{lrr}
+ &\text{last }X&\text{last }Z\\\hline
+ \text{first }X&162&94\\
+ \text{first }Z&94&162
+ \end{array}\qquad
+ \min\text{ disagreements}=162-94=68.
+\]
+In the three-step example, $XXZ$ and $XZX$ have identical final labels and the same endpoint. Under reflection only the first contributes a disagreement. Swap their partners. The minimum remains unchanged and only the second now contributes a disagreement.
+
+\textbf{Conclusion.} The aggregate is independent of how an optimal matching is chosen. To identify the particular nonreturning histories, we used the symmetry of the paths at the first return. Charge and otherness alone supply neither this path structure nor a law that erases histories.
+\source{\sa{Lean checks}\quad \texttt{Exit.lower} covers all bijections between the two sets of continuations. \texttt{Exit.valid} and \texttt{Exit.optimal} verify that reflection attains the bound for every even cycle of length at least four and every odd walk length. The endpoint restriction and the swap example are written consequences.}
+\end{document}

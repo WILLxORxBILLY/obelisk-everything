@@ -1,0 +1,70 @@
+\def\papertitle{A bracket identity for squared overlap}
+\def\code{Note 08}
+\def\field{Discrete quantum reconstruction}
+\input{layout.tex}
+\opening{Functional equation}{A single identity for a real reading of signed integer collections determines that reading up to scale and offset. The proof derives quadratic pooling and a one-dimensional complex kernel. An integer invariant classifies the formal relations after cancellation of common repetitions.}
+\sect{Two distinct operations on records}
+Take the eight records of Note 06, with the joint reversal identified with additive inverse. Free commutative addition gives $L=\Z^4$. In the order \emph{is, isn't, both, neither}, write $v=(a,b,s,t)$. Filling a whole slot both ways, or erasing each filled slot in turn and reversing the results, gives
+\[
+ Hv=(-s-t,t-s,a+b,a-b),\qquad H^2=-2I.
+\]
+A bracket $[v]$ keeps one merged input intact. Addition between brackets pools their readings. Fix a nonzero label $z$. Require, for all $x,y\in L$,
+\[
+ \boxed{w(x+y)+w(x-y)=w(z+Hx)+w(Hy).} \tag{B}
+\]
+In particular the label occurs just once. The record algebra and (B) are additional assumptions beyond the port sentence of Note 03.
+
+\thm{Lemma 1}{For values in any abelian group, $Q=w-w(0)$ is even,
+\[
+ Q(z)=0,\quad Q(z+Hx)=Q(Hx)=2Q(x),\quad
+ Q(x+y)+Q(x-y)=2Q(x)+2Q(y).
+\]}
+\prf At $(0,0),(x,0),(0,x)$ obtain $Q(z)=0$, $Q(z+Hx)=2Q(x)$ and $Q(Hx)=Q(x)+Q(-x)$. Thus $Q(-Hx)=Q(Hx)$, so $Q(-2x)=2Q(Hx)$ by applying the last equation at $Hx$. At $(-x,x)$ the rule now gives $Q(z-Hx)=Q(Hx)$. Replace $x$ by $-x$ for the other sign. Consequently $2Q(x)=Q(x)+Q(-x)$, proving evenness by subtraction. Substitution yields the last identity.\done
+
+This proof never divides an equality by two. In particular it applies to the integer quotient where torsion survives. The version with $z$ in both right brackets is equivalent for real readings. Indeed it gives $Q(z)=0$, $Q(z+Hx)=2Q(x)$, hence pooling and evenness. Average at $Hx$ and $-Hx$ to get $Q(Hx)=2Q(x)$.
+\cont{One complex line of responses}
+Write $\psi_v=(a+i(s+t)/\sqrt2,b+i(s-t)/\sqrt2)^t$ and $\Pi v=(-b,a,-t,s)$. These are proof coordinates. Check directly that $\psi_{Hv}=i\sqrt2\,\psi_v$, $\psi_{\Pi v}=(-\overline{\psi_{v,2}},\overline{\psi_{v,1}})^t$.
+
+\thm{Theorem 2}{For $w:L\to\R$ and $z\ne0$, the rule (B) holds if and only if there are real constants $c,\lambda$ such that
+\[
+ w(v)=c+\lambda|\ang{\psi_{\Pi z},\psi_v}|^2\qquad (v\in L).
+\]}
+\prf The cross term $B(x,y)=Q(x+y)-Q(x)-Q(y)$ is additive in each variable. Indeed pooling gives $B(x+h,y)+B(x-h,y)=2B(x,y)$ and $B(-h,y)=-B(h,y)$. Interchanging $x,h$ and adding proves additivity over the reals as output. Thus $Q(x)=B(x,x)/2$ extends uniquely to a real quadratic form by its four basis columns. From $Q(Hx)=2Q(x)$ its symmetric matrix commutes in the aligned coordinates with multiplication by $i$. This follows by polarization, since $H/\sqrt2$ is orthogonal. The extension is therefore Hermitian.
+
+The equality $Q(z+Hx)=Q(Hx)$ gives $B(z,Hx)=0$. The real span of $HL$ is full since $H^2=-2I$, so $z$ lies in the kernel. The operator is supported on the complex orthogonal line to $\psi_z$. This yields the formula, including the zero operator. Conversely the squared overlap vanishes along that kernel, doubles under $H$, and satisfies pooling. Substitution proves (B).\done
+
+\sect{Complementary normalization}
+If $\lambda\ne0$ and $v\ne0$, orthogonality of the two equal-norm columns $\psi_v,\psi_{\Pi v}$ gives
+\[
+ \frac{Q(v)}{Q(v)+Q(\Pi v)}
+ =\frac{|\ang{\psi_{\Pi z},\psi_v}|^2}{\|\psi_z\|^2\,\|\psi_v\|^2}.
+\]
+The unknown scale cancels even if negative. The denominator on the left is nonzero. Interpreting the ratio as the probability of a calibrated outcome requires a rule for preparing and measuring the two alternatives. No continuity, positivity, normalization or continuous supply of preparations enters the functional equation.
+
+\cont{An integer invariant and a complete quotient}
+Define $D(u,v)=\sum_j u_jv_j$ in the integer basis and set
+\[
+ N_z(v)=2D(\Pi z,v)^2+D(H\Pi z,v)^2
+       =2|\ang{\psi_{\Pi z},\psi_v}|^2.
+\]
+The equality follows by separating the real and imaginary parts of the inner product. In particular $N_z(0)=0$ and $N_z(\Pi z)>0$. For the four basis labels and preparations, the count is
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Excluded label & is & isn't & both & neither\\ \hline
+is&0&2&1&1\\
+isn't&2&0&1&1\\
+both&1&1&0&2\\
+neither&1&1&2&0\\ \hline
+\end{tabular}
+\end{center}
+The ratio in Theorem 2 divides each table entry by two. The row label specifies which preparation gives the baseline.
+
+\thm{Theorem 3}{Take the free rational vector space on symbols $[v]$. Divide by the span of the differences of the two sides of (B) written with brackets. Two finite signed sums have equal images exactly when their coefficient totals and their weighted totals of $N_z$ agree.}
+\prf Both totals vanish on the relations. If a residual difference were nonzero, extend that vector to a basis of the quotient and take its coordinate functional. Restricting the functional to one bracket gives a rational reading, hence a real reading satisfying (B). Theorem 2 makes it a linear combination of the two totals. It cannot detect the proposed difference, a contradiction. The classes of $[0]$ and $[\Pi z]$ have independent totals, so the dimension is two.\done
+
+The integral statement after clearing denominators is that \emph{some positive multiple} of a difference is an integral sum of relations. Note 10 exhibits differences for which the multiple is essential. Allowing rational combinations here has mathematical content.
+
+\scope{The result identifies the real readings of one additional exchange. It does not derive that exchange from the port law.}
+\evidence{See \file{forcing/reduction} for \file{IncidenceH}, \file{Integer}, \file{Equivalence}, \file{Key}, \file{Count}, \file{Formal} and \file{Names}. \file{forcing/bridges/Mixed.lean} proves the one-label shift identity in abelian groups.}{For the equivalence of the two real conventions see \file{forcing/bridges/Transfer.lean}. Note 06 uses a different set of hypotheses on a real domain.}
+\end{document}

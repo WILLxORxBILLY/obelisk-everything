@@ -1,0 +1,751 @@
+\section{The complex doubled cube: a pair-shell separation}\label{p-sec:pair}
+
+This section constructs alternating forms $B_r$ on $n=2^{r+1}$ coordinates
+for which the two natural values of the full weight-two shell behave
+differently. The vector value stays at least $1/\sqrt{29}$ for every
+weighting of the pairs. The operator value is at most $(3/r)^{1/4}$, so it
+tends to zero. Both statements transfer to every fixed positive even weight.
+In Section~\ref{k-sec} the vector value of a full shell is at most
+$1/\sqrt{N+1}$ whenever the coordinates contain a Walsh block pair of order
+$N$, so along forms with Walsh block pairs of growing order the two values
+vanish together. The doubled cube contains no Walsh block pair of order
+above $8$ (Remark~\ref{p-rem:walsh}), and here the two values separate.
+
+\subsection{Shells, realizations and the two values}\label{p-sec:defs}
+
+Let $V$ be a finite set with $|V|=n$ and let $B\colon V\times V\to\F$ be
+symmetric with zero diagonal, that is, an alternating form on $\F^V$ written
+in the basis $V$. Put $S(a,b)=(-1)^{B(a,b)}$. For $1\le d\le n$ the
+\emph{weight-$d$ shell} $\mathcal S_d$ is the set of all $d$-element subsets
+of $V$. For $s,t\in\mathcal S_d$ put
+\[
+  C(s,t)=\prod_{a\in s}\prod_{b\in t}S(a,b)\in\{\pm1\}.
+\]
+Then $C(s,t)=C(t,s)$ and $C(s,s)=1$, because $S$ is symmetric with $S(a,a)=1$.
+
+\begin{definition}\label{p-def:realization}
+A \emph{realization} of $B$ is a finite-dimensional complex Hilbert space
+$\mathcal H$ with Hermitian unitaries $P_a$ $(a\in V)$ such that
+$P_aP_b=S(a,b)P_bP_a$ for all $a,b$. Fix a total order on $V$. For
+$s=\{a_1<\dots<a_d\}$ put $e(s)=\sum_{k<l}B(a_k,a_l)\in\Z$ and
+$U_s=i^{e(s)}P_{a_1}\cdots P_{a_d}$.
+\end{definition}
+
+\begin{lemma}\label{p-lem:pauli}
+Each $U_s$ is a Hermitian unitary, and $U_sU_t=C(s,t)\,U_tU_s$. Every $B$
+has a realization.
+\end{lemma}
+
+\begin{proof}
+Reversing a product of $d$ involutions is achieved by exchanging every pair of
+factors once, so $(P_{a_1}\cdots P_{a_d})^*=P_{a_d}\cdots P_{a_1}
+=(-1)^{e(s)}P_{a_1}\cdots P_{a_d}$. Hence $U_s^*=(-i)^{e(s)}(-1)^{e(s)}
+P_{a_1}\cdots P_{a_d}=U_s$, and $U_s^2=U_sU_s^*=I$. Moving each factor $P_b$
+$(b\in t)$ past each factor $P_a$ $(a\in s)$ multiplies by $S(a,b)$, which
+gives the commutation rule. For existence, order $V=\{1,\dots,n\}$ and use $n$
+qubits with Pauli operators \cite{gottesman,dehaenedemoor}
+$P_a=X_a\prod_{b<a,\,B(a,b)=1}Z_b$. In the binary symplectic description the
+$X$-part of $P_a$ is $e_a$ and its $Z$-part is $\beta_a=\sum_{b<a}B(a,b)e_b$.
+For $a\ne b$ the symplectic product $e_a\cdot\beta_b+\beta_a\cdot e_b$ equals
+$B(b,a)$ if $a<b$ and $B(a,b)$ if $b<a$, which is $B(a,b)$ in both cases.
+Each $P_a$ is Hermitian because $e_a\cdot\beta_a=0$.
+\end{proof}
+
+\begin{definition}\label{p-def:values}
+Let $q$ be a probability distribution on $\mathcal S_d$. Fix a realization and
+put
+\[
+  g_d(q)=\max_{\sigma\in\{\pm1\}^{\mathcal S_d}}
+  \Bigl\|\sum_{s}q_s\sigma_sU_s\Bigr\|,
+  \qquad
+  w_d(q)=\sup\Bigl\|\sum_s q_sv_s\Bigr\|,
+\]
+where the supremum is over all families of unit vectors $(v_s)_{s\in\mathcal
+S_d}$ in a real inner product space with $\ip{v_s}{v_t}=0$ whenever
+$C(s,t)=-1$. The \emph{operator value} and the \emph{vector value} of the
+weight-$d$ shell are
+\[
+  G_d(B)=\inf_q g_d(q),\qquad W_d(B)=\inf_q w_d(q).
+\]
+\end{definition}
+
+For a Hermitian operator $X$ one has $\norm{X}=\max_\rho|\tr(\rho X)|$ over
+density operators $\rho$. Choosing $\sigma_s$ equal to the sign of
+$\tr(\rho U_s)$ therefore gives
+\begin{equation}\label{p-eq:state}
+  g_d(q)=\max_\rho\sum_s q_s\,|\tr(\rho U_s)|.
+\end{equation}
+Thus $g_d(q)$ is the largest weighted mean absolute expectation of the Pauli
+observables $U_s$ that a single state can achieve. An upper bound on $g_d(q)$
+is an uncertainty relation for these observables. The vector value replaces
+anticommutation by orthogonality of unit vectors.
+
+\begin{lemma}\label{p-lem:indep}
+The number $g_d(q)$ does not depend on the realization.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be the support of $q$, let $D=\dim\mathcal H$ and put
+$X_\sigma=\sum_{s\in\Sigma}q_s\sigma_sU_s$. Fix an integer $p\ge1$ and average
+$\tr(X_\sigma^{2p})/D$ over the $2^{|\Sigma|}$ sign vectors on $\Sigma$. A
+word $(s_1,\dots,s_{2p})$ survives the average exactly when every letter
+occurs an even number of times. For such a word,
+$U_{s_1}\cdots U_{s_{2p}}=\varepsilon I$ with a sign $\varepsilon$ determined
+by $C$: move the second occurrence of $s_1$ next to the first, collecting a
+factor $C(s_1,t)$ for every letter $t$ passed, cancel $U_{s_1}^2=I$, and
+induct on the length. Hence the average
+$m_p=\sum_{w}q_{s_1}\cdots q_{s_{2p}}\varepsilon(w)$ is the same for all
+realizations. Since $X_\sigma^{2p}$ is positive semidefinite with largest
+eigenvalue $\norm{X_\sigma}^{2p}$, we have
+$\norm{X_\sigma}^{2p}/D\le\tr(X_\sigma^{2p})/D\le\norm{X_\sigma}^{2p}$, so
+\[
+  \frac{\max_\sigma\norm{X_\sigma}^{2p}}{2^{|\Sigma|}D}\le m_p\le
+  \max_\sigma\norm{X_\sigma}^{2p}.
+\]
+Taking $2p$-th roots and letting $p\to\infty$ gives
+$m_p^{1/(2p)}\to\max_\sigma\norm{X_\sigma}=g_d(q)$.
+\end{proof}
+
+\begin{lemma}\label{p-lem:GW}
+$g_d(q)\le w_d(q)$ for every $q$. Hence $G_d(B)\le W_d(B)$.
+\end{lemma}
+
+\begin{proof}
+Regard $\mathcal H$ as a real inner product space with $\ip xy_\R=\mathrm{Re}
+\ip xy$. Fix $\sigma$ and a unit vector $u$, and put $v_s=\sigma_sU_su$. These
+are unit vectors. If $C(s,t)=-1$ then $(U_sU_t)^*=U_tU_s=-U_sU_t$, so
+$\ip{u}{U_sU_tu}$ is purely imaginary and
+$\ip{v_s}{v_t}_\R=\pm\mathrm{Re}\ip{u}{U_sU_tu}=0$. Since each
+$\ip{u}{U_su}$ is real,
+\[
+  \Bigl|\Bigl\langle u,\sum_s q_s\sigma_sU_s u\Bigr\rangle\Bigr|
+  =\Bigl|\Bigl\langle u,\sum_s q_sv_s\Bigr\rangle_\R\Bigr|
+  \le\Bigl\|\sum_s q_sv_s\Bigr\|\le w_d(q).
+\]
+The supremum over unit $u$ of the left side is the norm of the Hermitian
+operator $\sum_s q_s\sigma_sU_s$.
+\end{proof}
+
+\subsection{The doubled cube}\label{p-sec:cube}
+
+\begin{definition}\label{p-def:cube}
+Let $r\ge1$ and $m=2^r$. Put $V_r=\{L_x:x\in\F^r\}\sqcup\{R_y:y\in\F^r\}$, so
+that $n=|V_r|=2^{r+1}$. Let $A(x,y)=1$ if $\wt(x+y)=1$ and $A(x,y)=0$
+otherwise. The form $B_r$ is
+\[
+  B_r(L_x,R_y)=B_r(R_y,L_x)=A(x,y),\qquad
+  B_r(L_x,L_z)=B_r(R_y,R_w)=0.
+\]
+We call $L_x,R_y$ \emph{incident} if $A(x,y)=1$, and write $N(v)$ for the set
+of coordinates incident with $v$.
+\end{definition}
+
+The incidence graph of $B_r$ is the bipartite double cover of the
+$r$-dimensional hypercube. The hypercube is itself bipartite, so this double
+cover is the disjoint union of two hypercubes: one on the $L_x$ with $\wt(x)$
+even and the $R_y$ with $\wt(y)$ odd, the other on the remaining coordinates.
+
+\begin{lemma}\label{p-lem:cube}
+The form $B_r$ has the following properties.
+\begin{enumerate}
+\item[(a)] Every coordinate has exactly $r$ incident coordinates, all on the
+other side.
+\item[(b)] Two distinct coordinates have at most two common incident
+coordinates.
+\item[(c)] On $m$ qubits indexed by $\F^r$ put $P_{L_x}=Z_x$ and
+$P_{R_y}=\prod_{x\colon A(x,y)=1}X_x$. These operators form a realization of
+$B_r$.
+\item[(d)] Over $\F$ one has $A^2=rI$. For odd $r$ the form $B_r$ has rank
+$n$.
+\item[(e)] For mixed pairs,
+$C(\{L_x,R_y\},\{L_z,R_w\})=(-1)^{A(x,w)+A(z,y)}$. Any two pairs inside
+$\{L_x\}$, and any two pairs inside $\{R_y\}$, commute.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The coordinates incident with $L_x$ are the $R_{x+e_i}$, $1\le i\le r$,
+and symmetrically. (b) Coordinates on different sides have no common
+incident coordinate. Two distinct coordinates on the same side, labelled $x\ne
+z$, have a common incident coordinate labelled $y$ only if $x+z=(x+y)+(y+z)$
+is a sum of two unit vectors, that is, $x+z=e_i+e_j$ with $i\ne j$. Then
+$y\in\{x+e_i,x+e_j\}$. (c) Distinct $Z$'s commute, products of $X$'s commute,
+and $Z_x$ anticommutes with $\prod_{x'\in T}X_{x'}$ exactly when $x\in T$.
+(d) $(A^2)_{xz}$ counts the $y$ with $\wt(x+y)=\wt(y+z)=1$. This is $r$ if
+$x=z$, two if $\wt(x+z)=2$, and zero otherwise. For odd $r$, $A$ is invertible
+over $\F$ and $B_r=\left(\begin{smallmatrix}0&A\\A&0\end{smallmatrix}\right)$
+has rank $2m=n$. (e) In the product defining $C$ only the two cross terms
+$S(L_x,R_w)$ and $S(R_y,L_z)$ can differ from $1$.
+\end{proof}
+
+The pairs of $V_r$ fall into four classes: $\binom m2$ pairs inside
+$\{L_x\}$, $\binom m2$ pairs inside $\{R_y\}$, the $mr$ incident pairs, and the
+$m(m-r)$ remaining mixed pairs $\{L_x,R_y\}$ with $\wt(x+y)\ne1$, which we call
+\emph{distant}. Write an incident pair as $(x,i)$, meaning $\{L_x,R_{x+e_i}\}$.
+
+\subsection{The vector floor}\label{p-sec:floor}
+
+\begin{theorem}\label{p-thm:floor}
+Let $r\ge1$. There are a finite-dimensional real inner product space $K$, a
+vector $h\in K$ with $\norm h^2=29$, and unit vectors $v_s\in K$, one for each
+pair $s$ of $V_r$, such that $\ip{v_s}{v_t}=0$ whenever $C(s,t)=-1$ and
+$\ip{h}{v_s}\ge1$ for every $s$. Consequently $w_2(q)\ge1/\sqrt{29}$ for
+every probability distribution $q$ on all $\binom n2$ pairs, and
+$W_2(B_r)\ge1/\sqrt{29}$.
+\end{theorem}
+
+Two lemmas supply the vectors for the two mixed classes.
+
+\begin{lemma}\label{p-lem:incident}
+Let $\zeta\in\F^r$ have independent coordinates with $\Pr(\zeta_k=1)=1/4$, and put
+$f_{x,i}(\zeta)=2\cdot\mathbf 1[\zeta_i=1]\,(-1)^{\zeta\cdot x}$ in $L^2$ of this
+distribution. Then $\norm{f_{x,i}}=1$. If the incident pairs $(x,i)$ and
+$(z,j)$ anticommute, then $\ip{f_{x,i}}{f_{z,j}}=-1/8$.
+\end{lemma}
+
+\begin{proof}
+$\norm{f_{x,i}}^2=4\Pr(\zeta_i=1)=1$. By Lemma~\ref{p-lem:cube}(e) the two pairs
+anticommute exactly when one of $\wt(x+z+e_j)=1$ and $\wt(x+z+e_i)=1$ holds
+and the other fails. The inner product is symmetric in the two pairs, so we may
+assume $\wt(x+z+e_j)=1$ and $\wt(x+z+e_i)\ne1$. Then $x+z=e_j+e_k$ for some
+$k$. Here $k\ne j$, since otherwise $x+z+e_i=e_i$ has weight one, and
+$i\notin\{j,k\}$, since otherwise $x+z+e_i\in\{e_j,e_k\}$. By independence
+of $\zeta_i,\zeta_j,\zeta_k$,
+\[
+  \ip{f_{x,i}}{f_{z,j}}
+  =4\,\mathbb E\bigl[\mathbf 1[\zeta_i=1]\,\mathbf 1[\zeta_j=1]\,(-1)^{\zeta_j+\zeta_k}\bigr]
+  =4\cdot\tfrac14\cdot\bigl(-\tfrac14\bigr)\cdot\tfrac12=-\tfrac18.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{p-lem:tags}
+Let $\Theta=\F^2\setminus\{0\}$. Draw $a=(a_1,\dots,a_r)\in\Theta^r$ and $b\in\F^2$
+independently and uniformly, and put $a(x)=\sum_k x_ka_k\in\F^2$. For a
+distant pair $\{L_x,R_y\}$ let $E_{x,y}$ be the event $a(x)=a(y)=b$. Then
+$\Pr(E_{x,y})\ge1/18$. If two distant pairs anticommute, their events are
+disjoint.
+\end{lemma}
+
+\begin{proof}
+$\Pr(E_{x,y})=\tfrac14\Pr(a(x+y)=0)$. If $x=y$ this is $1/4$. Otherwise
+$\wt(x+y)\ge2$, because the pair is distant. Choose $i\ne j$ in the support of
+$x+y$ and condition on the tags $a_k$, $k\ne i,j$. The event becomes
+$a_i+a_j=t$ for a fixed $t\in\F^2$. Of the nine pairs $(a_i,a_j)\in\Theta^2$,
+three satisfy this if $t=0$ and two if $t\ne0$. Hence $\Pr(a(x+y)=0)\ge2/9$ and
+$\Pr(E_{x,y})\ge1/18$. If $\{L_x,R_y\}$ and $\{L_z,R_w\}$ anticommute, then
+$A(x,w)=1$ or $A(z,y)=1$ by Lemma~\ref{p-lem:cube}(e). Say $w=x+e_k$. On
+$E_{x,y}\cap E_{z,w}$ we would have $a(x)=b=a(w)$, hence $a_k=a(x+w)=0$,
+which is impossible. The case $A(z,y)=1$ is the same.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p-thm:floor}]
+Let $K=\R e_1\oplus\R e_2\oplus(\R e_3\oplus K_3)\oplus K_4$ be an
+orthogonal direct sum, where $K_3$ is the space of Lemma~\ref{p-lem:incident}
+and $K_4$ is $L^2$ of the finite probability space of Lemma~\ref{p-lem:tags}.
+Define
+\begin{align*}
+  v_s&=e_1 &&\text{for pairs inside } \{L_x\},\\
+  v_s&=e_2 &&\text{for pairs inside } \{R_y\},\\
+  v_{(x,i)}&=\tfrac13e_3+\tfrac{\sqrt8}{3}f_{x,i}&&\text{for incident pairs},\\
+  v_{\{L_x,R_y\}}&=\Pr(E_{x,y})^{-1/2}\mathbf 1_{E_{x,y}}
+  &&\text{for distant pairs},
+\end{align*}
+and $h=e_1+e_2+3e_3+\sqrt{18}\,\mathbf 1$, where $\mathbf 1\in K_4$ is the
+constant function. Each $v_s$ is a unit vector; for incident pairs
+$\norm{v}^2=\frac19+\frac89=1$. Vectors from different summands are
+orthogonal, so orthogonality is only needed within a class. Inside the first
+two classes all comparisons are $+1$ by Lemma~\ref{p-lem:cube}(e). For
+anticommuting incident pairs Lemma~\ref{p-lem:incident} gives
+$\ip{v_s}{v_t}=\frac19+\frac89\cdot(-\frac18)=0$. For anticommuting distant
+pairs the indicators have disjoint supports by Lemma~\ref{p-lem:tags}. The
+overlaps are $\ip{h}{v_s}=1$ on the first three classes and
+$\ip{h}{v_s}=\sqrt{18\Pr(E_{x,y})}\ge1$ on distant pairs. Finally
+$\norm h^2=1+1+9+18=29$.
+
+For any distribution $q$, $\ip{h}{\sum_sq_sv_s}\ge\sum_sq_s=1$, so
+$\norm{\sum_sq_sv_s}\ge1/\norm h=1/\sqrt{29}$. This family is admissible in
+the definition of $w_2(q)$.
+\end{proof}
+
+The family does not depend on $q$; it certifies the floor for all
+distributions at once.
+
+\begin{certificate}\label{p-cert:floor}
+The program \texttt{p\_check.py} checks in exact arithmetic that $B_r$ is
+symmetric with zero diagonal, $r$-regular, with at most two common neighbours,
+two components and $A^2=rI$ over $\F$ ($1\le r\le8$), and that the class sizes
+are $\binom m2,\binom m2,mr,m(m-r)$ ($1\le r\le6$). For $1\le r\le5$ it
+enumerates all pairs of $V_r$ (there are $2016$ at $r=5$) and checks in exact
+rational arithmetic: every comparison inside the first two classes is $+1$; every
+anticommuting pair of incident pairs has $\ip{f}{f'}=-1/8$ ($1920$ such pairs
+at $r=5$), computed both as a product over coordinates and, for $r\le4$, by
+summing over $\F^r$; every anticommuting pair of distant pairs has disjoint
+events ($96960$ such pairs at $r=5$); and $18|E_{x,y}|\ge|\Omega|$ on the
+$|\Omega|=4\cdot3^r$ points of the tag space, with minimum hit probability
+exactly $1/18$ for $r=3,4,5$. In floating point it also forms the Gram matrix of
+the family and confirms $\norm{\sum_sq_sv_s}^2\ge1/29$ for $400$ distributions
+for each $2\le r\le5$.
+\end{certificate}
+
+\begin{remark}\label{p-rem:floornum}
+The constant $1/29$ is not optimal, even for this family. A projected gradient
+method gives a distribution $q$ on the pairs. Since the Gram matrix $\Gamma$ of
+the family is positive semidefinite, every distribution $q'$ satisfies
+$q'^{\mathsf T}\Gamma q'\ge2\min_s(\Gamma q)_s-q^{\mathsf T}\Gamma q$. In
+floating point this certifies that $\min_q\norm{\sum_sq_sv_s}^2$ is at least
+$0.0711$, $0.0513$, $0.0424$ and $0.0383$ for $r=2,3,4,5$, compared with
+$1/29\approx0.0345$. The exact values of
+$W_2(B_r)$ are not known to us.
+\end{remark}
+
+\subsection{The operator ceiling}\label{p-sec:ceiling}
+
+The operator bound comes from a single-state estimate in a real inner
+product space. Its hypotheses are stated abstractly so that they can be
+checked directly in a realization.
+
+\begin{proposition}\label{p-prop:single}
+Let $V=L\sqcup R$ be finite with $|V|=n$. Let $N(v)\subseteq V$ be
+neighbourhoods with $w\in N(v)\Leftrightarrow v\in N(w)$, each contained in the
+side opposite to $v$, with $|N(v)|=r\ge1$ and $|N(v)\cap N(w)|\le2$ for
+$v\ne w$. Let $E$ be a real inner product space and $T_v\colon E\to E$
+$(v\in V)$ isometries with
+\begin{align*}
+  \ip{T_vx}{y}&=\epsilon_v\ip{x}{T_vy}&&(\epsilon_v=1 \text{ on } L,\
+  \epsilon_v=-1 \text{ on } R),\\
+  T_vT_w&=T_wT_v&&(v\in L,\ w\in R,\ w\notin N(v)).
+\end{align*}
+Then for every unit vector $u\in E$ and all reals $s_{vw}$ with
+$|s_{vw}|\le1$,
+\[
+  \Bigl(\frac{1}{nr}\Bigl|\sum_{v\in V}\sum_{w\in N(v)}s_{vw}
+  \ip{u}{T_vT_wu}\Bigr|\Bigr)^4 r\le3.
+\]
+\end{proposition}
+
+The proof compresses the state into one $n\times n$ real Gram matrix. Three
+lemmas about real symmetric matrices come first.
+
+\begin{lemma}\label{p-lem:nuclear}
+Let $M,P$ be real symmetric with $P+M\succeq0$ and $P-M\succeq0$. Then the
+eigenvalues $\lambda_i$ of $M$ satisfy $\sum_i|\lambda_i|\le\tr P$.
+\end{lemma}
+
+\begin{proof}
+Let $O$ be orthogonal with $O^{\mathsf T}MO=\mathrm{diag}(\lambda)$. The
+diagonal entries of $O^{\mathsf T}(P\pm M)O$ are $\pi_i\pm\lambda_i\ge0$,
+where $\pi_i=(O^{\mathsf T}PO)_{ii}$. Hence $|\lambda_i|\le\pi_i$, and
+$\sum_i\pi_i=\tr P$.
+\end{proof}
+
+\begin{lemma}\label{p-lem:interp}
+Under the hypotheses of Lemma~\ref{p-lem:nuclear}, with $\tr P=n>0$,
+\[
+  \bigl(\tr M^2\bigr)^3\le n^2\,\tr M^4 .
+\]
+\end{lemma}
+
+\begin{proof}
+For real $x$ and $b\ge0$,
+$x^4-3b^2x^2+2b^3|x|=|x|\,(|x|-b)^2(|x|+2b)\ge0$. Apply this to each
+eigenvalue with $b=\Sigma/n$, where $\Sigma=\tr M^2=\sum_i\lambda_i^2$, and sum
+using Lemma~\ref{p-lem:nuclear}:
+$3b^2\Sigma\le2b^3\sum_i|\lambda_i|+\tr M^4\le2b^3n+\tr M^4$. Substituting
+$b=\Sigma/n$ gives $\Sigma^3/n^2\le\tr M^4$.
+\end{proof}
+
+\begin{lemma}\label{p-lem:fourth}
+Let $M$ be a real symmetric $V\times V$ matrix with $|M_{vw}|\le1$ and
+$M_{vw}=0$ for $w\notin N(v)$, where the neighbourhoods are as in
+Proposition~\ref{p-prop:single}. Then $\tr M^4\le3r\,\tr M^2$.
+\end{lemma}
+
+\begin{proof}
+Put $\Sigma=\tr M^2=\sum_{v,w}M_{vw}^2$ and $Q=M^2$, so that
+$\tr M^4=\sum_{v,w}Q_{vw}^2$. On the diagonal, $0\le Q_{vv}=\sum_wM_{vw}^2\le
+r$, so $Q_{vv}^2\le rQ_{vv}$. Off the diagonal,
+$|Q_{vw}|\le\sum_k|M_{vk}||M_{kw}|\le|N(v)\cap N(w)|\le2$, so
+$Q_{vw}^2\le2|Q_{vw}|$. By Cauchy--Schwarz on the at most $r$ nonzero entries
+of each row,
+\[
+  \sum_{v,w}|Q_{vw}|\le\sum_k\Bigl(\sum_v|M_{kv}|\Bigr)^2
+  \le\sum_k r\sum_vM_{kv}^2=r\Sigma.
+\]
+Therefore $\tr M^4\le r\Sigma+2r\Sigma=3r\Sigma$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p-prop:single}]
+Let $\Gamma_{vw}=\ip{T_vu}{T_wu}$. This Gram matrix is positive semidefinite
+with unit diagonal and $|\Gamma_{vw}|\le1$. For $v\in L$, $w\in R$ with
+$w\notin N(v)$,
+\[
+  \Gamma_{vw}=\ip{u}{T_vT_wu}=\ip{u}{T_wT_vu}=-\ip{T_wu}{T_vu}=-\Gamma_{vw},
+\]
+so $\Gamma_{vw}=0$. Let $M$ be the part of $\Gamma$ between the two sides,
+with the entries inside each side set to zero, and let $P=\Gamma-M$. Then
+$M$ satisfies the hypotheses of Lemma~\ref{p-lem:fourth}. Moreover
+$P+M=\Gamma\succeq0$, $P-M=D\Gamma D\succeq0$ with $D=\mathrm{diag}(\epsilon_v)$,
+and $\tr P=n$. Lemmas~\ref{p-lem:interp} and~\ref{p-lem:fourth} give
+$\Sigma^3\le n^2\cdot3r\Sigma$, hence $\Sigma^2\le3rn^2$ (also when
+$\Sigma=0$). By Cauchy--Schwarz twice,
+\[
+  \Bigl(\sum_{v,w}|M_{vw}|\Bigr)^2\le n\sum_v\Bigl(\sum_w|M_{vw}|\Bigr)^2
+  \le nr\Sigma,
+\]
+so $(\sum_{v,w}|M_{vw}|)^4\le n^2r^2\cdot3rn^2$, that is,
+$\bigl(\frac1{nr}\sum_{v,w}|M_{vw}|\bigr)^4r\le3$. Finally, for $w\in N(v)$ the
+two coordinates lie on opposite sides and
+$\ip{u}{T_vT_wu}=\epsilon_v\Gamma_{vw}=\pm M_{vw}$, so the signed sum in the
+statement is at most $\sum_{v,w}|M_{vw}|$ in absolute value.
+\end{proof}
+
+The neighbourhood structure of $B_r$ satisfies the hypotheses of
+Proposition~\ref{p-prop:single} by Lemma~\ref{p-lem:cube}(a),(b). The incident
+pairs number $nr/2$. Let $q_E$ be the uniform distribution on them.
+
+\begin{theorem}\label{p-thm:ceiling}
+Let $r\ge1$. For every realization of $B_r$ and every choice of signs,
+\[
+  \Bigl\|\frac{2}{nr}\sum_{\{v,w\}\text{ incident}}\sigma_{vw}U_{\{v,w\}}\Bigr\|
+  \le\min\{1,(3/r)^{1/4}\}.
+\]
+Equivalently, every state $\rho$ satisfies
+$\frac{2}{nr}\sum_{\{v,w\}}|\tr(\rho U_{\{v,w\}})|\le\min\{1,(3/r)^{1/4}\}$.
+Hence $G_2(B_r)\le g_2(q_E)\le\min\{1,(3/r)^{1/4}\}$.
+\end{theorem}
+
+\begin{proof}
+The bound $1$ holds because the operator is an average of unitaries. For an
+incident pair with $v=L_x$ and $w=R_y$, Lemma~\ref{p-lem:pauli} gives
+$U_{\{v,w\}}=\pm iP_vP_w$, and the sign can be absorbed into $\sigma$. Regard
+$\mathcal H$ as the real inner product space $E$ with
+$\ip xy_\R=\mathrm{Re}\ip xy$ (complex inner products are conjugate-linear in
+the first argument), and put $T_v=P_v$ for $v\in L$ and $T_w=iP_w$ for $w\in
+R$. Each $T_v$ is an isometry. For $v\in L$,
+$\mathrm{Re}\ip{P_vx}{y}=\mathrm{Re}\ip{x}{P_vy}$. For $w\in R$,
+$\mathrm{Re}\ip{iP_wx}{y}=\mathrm{Re}(-i\ip{x}{P_wy})=-\mathrm{Re}\ip{x}{iP_wy}$.
+Non-incident cross pairs commute in every realization. So the hypotheses of
+Proposition~\ref{p-prop:single} hold. For an incident pair, $iP_vP_w=T_vT_w$
+is Hermitian, so $\ip{u}{iP_vP_wu}=\ip{u}{T_vT_wu}_\R$, while
+$\ip{u}{T_wT_vu}_\R=\mathrm{Re}\ip{u}{iP_wP_vu}=-\ip{u}{iP_vP_wu}$. Choose
+$s_{vw}=\sigma_{vw}$ and $s_{wv}=-\sigma_{vw}$. Then
+\begin{align*}
+  \sum_{v}\sum_{w\in N(v)}s_{vw}\ip{u}{T_vT_wu}_\R
+  &=2\sum_{\{v,w\}}\sigma_{vw}\ip{u}{iP_vP_wu}\\
+  &=nr\,\Bigl\langle u,\frac{2}{nr}\sum_{\{v,w\}}\sigma_{vw}iP_vP_w\,u\Bigr\rangle.
+\end{align*}
+Proposition~\ref{p-prop:single} bounds the absolute value of the right side
+by $nr(3/r)^{1/4}$ for every unit $u$, and the norm of a Hermitian operator is
+the supremum of $|\ip{u}{Xu}|$ over unit vectors. The reformulation with
+states is \eqref{p-eq:state}.
+\end{proof}
+
+The proof uses only three properties of the realization: the generators are
+Hermitian unitaries, they commute on non-incident cross pairs, and the edge
+operators are $iP_vP_w$. It does not use the anticommutation on incident
+pairs. The single vector $u$ is what couples all the pair expectations: each
+of them is an entry of the Gram matrix of the $n$ vectors $T_vu$, one for each
+coordinate. A family of pair vectors as in Theorem~\ref{p-thm:floor} has no
+such constraint.
+
+\begin{remark}\label{p-rem:sharp}
+The constant $3$ in Lemma~\ref{p-lem:fourth} is asymptotically sharp. For the
+incidence matrix $M$ of $B_r$ itself, $\tr M^2=nr$ and $\tr M^4=n(3r^2-2r)$.
+This follows because $B_r$ consists of two hypercubes, and the hypercube has
+eigenvalues $r-2k$ with multiplicity $\binom rk$. The ratio is $3r-2$. The rate $r^{-1/4}$ is not known to be optimal. For the
+distribution $q_E$ there is a lower bound of order $r^{-1/2}$. In the
+realization of Lemma~\ref{p-lem:cube}(c) the incident pair $(x,i)$ has
+$iZ_xX_x\prod_{j\ne i}X_{x+e_i+e_j}=-Y_x\prod_{j\ne i}X_{x+e_i+e_j}$, a
+product over $r$ distinct qubits. The product state whose single-qubit Bloch
+vector is $((1-1/r)^{1/2},r^{-1/2},0)$ gives every incident pair the
+expectation $-r^{-1/2}(1-1/r)^{(r-1)/2}$. With \eqref{p-eq:state},
+\[
+  e^{-1/2}r^{-1/2}\le r^{-1/2}(1-1/r)^{(r-1)/2}\le g_2(q_E)\le
+  \min\{1,(3/r)^{1/4}\}.
+\]
+This brackets $g_2(q_E)$, not $G_2(B_r)$, which is a minimum over all
+distributions.
+\end{remark}
+
+\begin{certificate}\label{p-cert:ceiling}
+The program \texttt{p\_check.py} checks the following. (i) In exact integer
+arithmetic, $\tr M^2=nr$ and $\tr M^4=n(3r^2-2r)$ for the incidence matrix of
+$B_r$, $1\le r\le10$, and $\tr M^4\le3r\tr M^2$ for $60$ random matrices with
+entries in $\{-7,\dots,7\}/7$ on the incident pairs, for each $2\le r\le6$.
+(ii) The realization of Lemma~\ref{p-lem:cube}(c) has commutation matrix
+$B_r$ for $r\le4$. A realization on $\rk(B_r)/2$ qubits, found by symplectic
+reduction ($2,2,8,8$ qubits for $r=1,2,3,4$), passes dense checks:
+Hermitian, square $I$, and the commutation signs of $B_r$. (iii) In floating
+point, for random states in these realizations ($r=2,3,4$): the Gram matrix
+$\Gamma$ is positive semidefinite, the non-incident cross entries vanish,
+$P\pm M\succeq0$, $\tr P=n$, and the inequalities of
+Lemmas~\ref{p-lem:nuclear}--\ref{p-lem:fourth}. The signed sum of
+Proposition~\ref{p-prop:single} equals $nr\ip{u}{X_\sigma u}$ as in the proof
+of Theorem~\ref{p-thm:ceiling}. (iv) $g_2(q_E)=1$ for $r=1,2$, by exhaustive
+search over signs; for $r=2$ the two realizations of different dimensions
+give the same value, as Lemma~\ref{p-lem:indep} predicts. For $r=3$,
+$g_2(q_E)\approx0.577350$. To compute it, Lemma~\ref{p-lem:indep} allows the
+two hypercube components to be realized on separate tensor factors. The
+maximal signed norm is then the average of the two component values, which
+are equal because $L_x\mapsto L_{x+e_1}$, $R_y\mapsto R_{y+e_1}$ exchanges the
+components. An exhaustive search over the $2^{11}$ sign patterns of one
+component gives the value; alternating maximization on the full realization
+finds the same value. For
+$r=4$, alternating maximization finds $g_2(q_E)\ge0.5$, against the upper
+bound $(3/4)^{1/4}\approx0.9306$. These values are numerical.
+\end{certificate}
+
+\subsection{All fixed even weights}\label{p-sec:lift}
+
+The weight-two statements transfer to weight $d$ by a tensor construction for
+the vector value and a padding construction for the operator value. Both work
+for an arbitrary alternating form $B$ on $V$.
+
+\begin{proposition}\label{p-prop:tensor}
+Suppose $h$ and $v_s$ ($s\in\mathcal S_2$) are unit vectors in a real inner
+product space $K$ with $\ip{h}{v_s}\ge c$ for all $s$, where $c\ge0$, and
+$\ip{v_s}{v_t}=0$ whenever $C(s,t)=-1$. Let $\ell\ge2$ be even and put
+$N_\ell=\binom\ell2$. For a list $x=(x_1,\dots,x_\ell)\in V^\ell$, possibly
+with repetitions, put $\kappa(a,a)=h$, $\kappa(a,b)=v_{\{a,b\}}$ for $a\ne b$,
+and
+\[
+  V_x=\bigotimes_{1\le k<l\le \ell}\kappa(x_k,x_l)\in K^{\otimes N_\ell}.
+\]
+Then $V_x$ is a unit vector, and its inner product with the unit vector
+$h^{\otimes N_\ell}$ is at least $c^{N_\ell}$. Moreover
+$\ip{V_x}{V_y}=0$ whenever $\prod_{k,l}S(x_k,y_l)=-1$.
+Consequently $W_d(B)\ge c^{\binom d2}$ for every even $d$ with $2\le d\le
+n$.
+\end{proposition}
+
+\begin{proof}
+Inner products of elementary tensors are products of the factor inner
+products, which gives the norm and the overlap. Let $M_{kl}=S(x_k,y_l)$.
+Each index $k$ lies in $\ell-1$ pairs, and $M_{kk}^{\ell-2}=1$ because $\ell$
+is even. Hence
+\[
+  \prod_{k<l}M_{kk}M_{kl}M_{lk}M_{ll}=\prod_kM_{kk}^{\ell-1}\prod_{k\ne
+  l}M_{kl}=\prod_{k,l}M_{kl}.
+\]
+If the right side is $-1$, some $k<l$ has $M_{kk}M_{kl}M_{lk}M_{ll}=-1$. Then
+$x_k\ne x_l$: otherwise $M_{kk}=M_{lk}$ and $M_{kl}=M_{ll}$, and the product
+is a square. Likewise $y_k\ne y_l$. The factor at $(k,l)$ is
+$\ip{v_{\{x_k,x_l\}}}{v_{\{y_k,y_l\}}}$, and
+$C(\{x_k,x_l\},\{y_k,y_l\})=M_{kk}M_{kl}M_{lk}M_{ll}=-1$, so this factor is
+zero. For the last claim, list each $s\in\mathcal S_d$ in increasing order.
+Then $\prod_{k,l}S(x_k,y_l)=C(s,t)$, so the $V_s$ are admissible for $w_d(q)$,
+and $\ip{h^{\otimes N_d}}{\sum_sq_sV_s}\ge c^{N_d}$.
+\end{proof}
+
+\begin{proposition}\label{p-prop:pad}
+Let $2\le d\le n$ and
+$\beta=\binom{n-2}{d-2}/\binom{n}{d-2}=\frac{(n-d+2)(n-d+1)}{n(n-1)}$. For
+every distribution $q$ on $\mathcal S_2$ there is a distribution $q'$ on
+$\mathcal S_d$ with $g_d(q')\le(2/\beta)\,g_2(q)$. Hence $G_d(B)\le(2/\beta)
+G_2(B)$.
+\end{proposition}
+
+\begin{proof}
+For a uniformly random $(d-2)$-subset $F$ of $V$, a fixed pair misses $F$ with
+probability $\beta$. So the expected $q$-mass of the pairs disjoint from $F$
+is $\beta$, and we fix an $F$ whose disjoint pairs have mass at least $\beta$.
+Split these pairs according to the sign $C(s,F)=\prod_{a\in s,b\in F}S(a,b)$,
+and let $\mathcal K$ be the class of larger mass, so $q(\mathcal
+K)\ge\beta/2$. For $s,t\in\mathcal K$,
+\[
+  C(s\cup F,t\cup F)=C(s,t)\,C(s,F)\,C(F,t)\,C(F,F)=C(s,t).
+\]
+In a realization, $U_{s\cup F}=\lambda_sU_sU_F$ with $|\lambda_s|=1$. Every
+$U_s$ with $s\in\mathcal K$ commutes with $U_F$, or every one anticommutes
+with it. In the first case $U_sU_F$ is Hermitian and $\lambda_s=\pm1$; in the
+second it is skew-Hermitian and $\lambda_s=\pm i$. Let $q'$ be $q$ restricted
+to $\mathcal K$, renormalized, and transported along $s\mapsto s\cup F$,
+which is injective on pairs disjoint from $F$. For every $\sigma$,
+\[
+  \Bigl\|\sum_{s\in\mathcal K}q'_s\sigma_sU_{s\cup F}\Bigr\|
+  =\frac{1}{q(\mathcal K)}\Bigl\|\sum_{s\in\mathcal
+  K}q_s\sigma_s\lambda_sU_s\Bigr\|
+  \le\frac{2}{\beta}\,g_2(q).
+\]
+Here the $\lambda_s$ are $\pm1$, or all $\pm i$ (a common factor $i$ does not
+change the norm), and the sub-sum is at most $g_2(q)$. Indeed the sub-sum over
+$\mathcal K$ is the average, over independent signs on the remaining pairs,
+of full signed sums, and the norm is convex.
+\end{proof}
+
+\begin{corollary}\label{p-cor:even}
+For every even $d$ with $2\le d\le n=2^{r+1}$,
+\[
+  W_d(B_r)\ge29^{-d(d-1)/4},\qquad
+  G_d(B_r)\le\frac{2}{\beta}\Bigl(\frac3r\Bigr)^{1/4}.
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{p-thm:floor} gives the hypothesis of
+Proposition~\ref{p-prop:tensor} with the unit vector $h/\sqrt{29}$ and
+$c=1/\sqrt{29}$. The second bound follows from Theorem~\ref{p-thm:ceiling}
+and Proposition~\ref{p-prop:pad}.
+\end{proof}
+
+\begin{remark}\label{p-rem:ordered}
+Tensoring over all ordered position pairs $(k,l)$, including $k=l$, gives
+the same orthogonality argument with the weaker exponent $\ell^2$ in place of
+$\binom\ell2$. The factors at $(k,l)$ and $(l,k)$ coincide, and diagonal
+factors equal $h$. This is the form in which the lift was checked formally
+(Remark~\ref{p-rem:formal}). It yields $W_d(B_r)\ge29^{-d^2/2}$.
+\end{remark}
+
+\begin{certificate}\label{p-cert:lift}
+For $d=4$ and $r=2,3$ the program \texttt{p\_check.py} enumerates all
+$4$-subsets of $V_r$ ($70$ and $1820$), listed increasingly, and all pairs of
+them. In exact arithmetic it checks that each of the $768$, respectively
+$826048$, anticommuting pairs of supports has a position pair $k<l$ whose
+two weight-two vectors are exactly orthogonal. It also checks that the squared
+overlap with the normalized direction is at least $29^{-6}$; the minimum is
+exactly $29^{-6}$. For the padding at $r=2$, $d=4$ and $q=q_E$ it verifies
+$\beta=15/28$ exactly, the miss probability $\beta$ for every pair, the
+preservation of comparisons, and numerically
+$g_4(q')=1\le g_2(q_E)/q(\mathcal K)=1.6\le(2/\beta)g_2(q_E)$.
+\end{certificate}
+
+\subsection{The separation}\label{p-sec:sep}
+
+\begin{theorem}\label{p-thm:sep}
+The bounds of the previous subsections give the following separation.
+\begin{enumerate}
+\item[(a)] Let $r\ge1$. Then $W_2(B_r)\ge1/\sqrt{29}$ and
+$G_2(B_r)\le\min\{1,(3/r)^{1/4}\}$. For
+$r\ge2524$ these bounds give $G_2(B_r)<W_2(B_r)$. For $r\ge3$ they give
+\[
+  W_2(B_r)/G_2(B_r)\ge(r/3)^{1/4}/\sqrt{29}\to\infty.
+\]
+\item[(b)] For every even $d\ge4$, $W_d(B_r)\ge29^{-d(d-1)/4}$ while
+$G_d(B_r)\to0$ as $r\to\infty$. For $r\ge49\cdot29^{d(d-1)}$ these bounds give
+$G_d(B_r)<W_d(B_r)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Theorems~\ref{p-thm:floor} and~\ref{p-thm:ceiling}. The bound
+$(3/r)^{1/4}$ is strictly below $29^{-1/2}$ exactly when $r>3\cdot29^2=2523$.
+At $r=2523$ the two bounds are equal and give no strict separation.
+(b) By Corollary~\ref{p-cor:even} it suffices that
+$(2/\beta)^4\cdot3/r<29^{-d(d-1)}$, that is,
+$r>48\cdot29^{d(d-1)}/\beta^4$. From $\beta\ge(1-\frac{d-2}{n-1})^2$ we get
+$\beta^4\ge1-8(d-2)/(n-1)$, which exceeds $48/49$ as soon as
+$n-1>392(d-2)$. This holds when $r\ge49\cdot29^{d(d-1)}$, because then $d\le
+r$ and $2^{r+1}-1>392r$. In that range $48\cdot29^{d(d-1)}/\beta^4<
+49\cdot29^{d(d-1)}\le r$. Also $\beta\to1$ as $r\to\infty$, so
+$G_d(B_r)\to0$.
+\end{proof}
+
+The threshold $r\ge2524$ only reflects the displayed bounds. We do not know
+the smallest $r$ with $G_2(B_r)<W_2(B_r)$, nor the exact values of $G_2$ and
+$W_2$. Every $n\ge4$ is covered by the same mechanism.
+
+\begin{corollary}\label{p-cor:alln}
+For every $n\ge4$ there is an alternating form $B^{(n)}$ on $n$ coordinates
+with $W_2(B^{(n)})\ge1/\sqrt{29}$ and
+$G_2(B^{(n)})\le\min\{1,(3/r_n)^{1/4}\}$, where
+$r_n=\lfloor\log_2n\rfloor-1$. In particular, no nondecreasing function
+$\phi$ with $\phi(1/\sqrt{29})>0$ satisfies $G_2(B)\ge\phi(W_2(B))$ for all
+alternating forms $B$.
+\end{corollary}
+
+\begin{proof}
+Let $r=r_n$, so that $2^{r+1}\le n$. Extend $V_r$ to a set $V'$ of size $n$
+by adding duplicates of existing coordinates. Let $\pi\colon V'\to V_r$ be the
+identity on $V_r$ and send each duplicate to its original, and put
+$B^{(n)}(a,b)=B_r(\pi a,\pi b)$. For a pair $\{a,b\}$ with $\pi a\ne\pi b$
+use the vector $v_{\{\pi a,\pi b\}}$ of Theorem~\ref{p-thm:floor}. Comparisons
+of such pairs equal the comparisons of their images, so the required
+orthogonality holds. For a pair with $\pi a=\pi b$ use $h/\sqrt{29}$.
+Such a pair commutes with every pair $\{c,d\}$, because
+$S(a,c)S(a,d)S(b,c)S(b,d)=(S(\pi a,c)S(\pi a,d))^2=1$. All overlaps with
+$h/\sqrt{29}$ are then at least $1/\sqrt{29}$. A realization of $B^{(n)}$
+restricts to a realization of $B_r$ on $V_r\subseteq V'$, and $q_E$ is
+supported on pairs inside $V_r$, so Theorem~\ref{p-thm:ceiling} applies.
+If $\phi$ were as stated, then $G_2(B^{(n)})\ge\phi(1/\sqrt{29})>0$ for all
+$n$, contradicting $r_n\to\infty$.
+\end{proof}
+
+\begin{remark}\label{p-rem:matching}
+The size of the form, its rank, and the vector floor do not decide whether
+the operator value is small. For odd $r$ compare $B_r$ with the matching
+form $B'_r$ on the same set $V_r$, where $L_x$ and $R_y$ are incident exactly
+when $x=y$. Both forms have $\F$-rank $n$; for $B_r$ this is
+Lemma~\ref{p-lem:cube}(d). Their restrictions to the even-weight subspace,
+which is spanned by the pairs, both have rank $n-2$. Indeed, if $H$ is a
+hyperplane and the form is nondegenerate, then $H^\perp$ is a line spanned by
+some $u$ with $H=u^\perp$, and $u\in u^\perp$ because the form is
+alternating. So the restriction to $H$ has radical $\F u$. Realize $B'_r$ on
+$m$ qubits by $P_{L_x}=Z_x$ and $P_{R_x}=X_x$, and take the product of the pure
+single-qubit states with Bloch vector $(1,1,1)/\sqrt3$. A pair on two
+different qubits gives a product of two commuting single-qubit Pauli
+operators, with expectation $1/3$. The pair $\{L_x,R_x\}$ gives $\pm Y_x$,
+with absolute expectation $1/\sqrt3$. By \eqref{p-eq:state},
+$g_2(q)\ge1/3$ for every $q$, so $W_2(B'_r)\ge G_2(B'_r)\ge1/3>1/\sqrt{29}$.
+On the other hand $G_2(B_r)\le(3/r)^{1/4}<1/3$ for odd $r\ge245$. The
+program \texttt{p\_check.py} confirms the ranks for $r=1,3,5$ in exact
+arithmetic, and the expectations for all $120$ pairs at $r=3$.
+\end{remark}
+
+\begin{remark}\label{p-rem:meaning}
+The two values measure different things. $G_2$ is a state-independent
+uncertainty relation for the two-body Pauli observables of the shell, by
+\eqref{p-eq:state}. $W_2$ is its vector relaxation, in which anticommutation
+is replaced by orthogonality. Theorem~\ref{p-thm:ceiling} shows that the
+incident-pair observables $iP_vP_w$ of $B_r$ satisfy the uncertainty relation
+$\frac{2}{nr}\sum|\tr(\rho\,iP_vP_w)|\le(3/r)^{1/4}$. The relaxation cannot
+see this, because it lets every pair choose its own vector, while a quantum
+state supplies only one vector $T_vu$ for each coordinate. For full shells
+with Walsh block pairs of growing order (Section~\ref{k-sec}) the
+relaxation already detects the collapse. For $B_r$ it does not: the relaxation
+stays at least $1/\sqrt{29}$ while the operator value tends to zero. The phase
+$i$ carried by the shell operators of anticommuting generator pairs is not
+what separates the two values. Both values depend only on the commutation
+graph of the shell (Lemma~\ref{p-lem:indep}, and
+Corollary~\ref{k-cor-indep} for arbitrary systems of Hermitian involutions),
+and that graph also has a realization by real symmetric matrices
+(Lemma~\ref{k-lem-real}).
+\end{remark}
+
+\begin{remark}\label{p-rem:walsh}
+The doubled cube contains no Walsh block pair, in the sense of
+Definition~\ref{k-def-pair}, of order $N>8$, so
+Theorem~\ref{k-thm-sharp} yields at best $W_2(B_r)\le1/3$ for it, which is
+consistent with $W_2(B_r)\ge1/\sqrt{29}$. Indeed, let $\mathcal H$ be the
+matrix of a Walsh block pair of order $N\ge4$ in $V_r$. A row $a\ne o$ is
+orthogonal to the row of ones, so it has exactly $N/2$ entries $-1$, and these
+sit at coordinates $R_c$ incident with $L_a$. Two rows $a\ne a'$, both
+different from $o$, are orthogonal, so their sets of entries $-1$ meet in
+exactly $N/4$ positions, all of them common incident coordinates of $L_a$ and
+$L_{a'}$. By Lemma~\ref{p-lem:cube}(b), $N/4\le2$.
+\end{remark}
+
+\begin{remark}\label{p-rem:formal}
+Some parts of this section have been checked in Lean~4 with
+Mathlib~\cite{lean4,mathlib}: Lemma~\ref{p-lem:cube}(a),(b), and (e) in the
+form of the four-term comparison bit;
+Lemmas~\ref{p-lem:nuclear}--\ref{p-lem:fourth} for general matrices; the
+matrix bound in the proof of Proposition~\ref{p-prop:single};
+Proposition~\ref{p-prop:single} for the neighbourhoods of $B_r$, for a single
+unit vector in a real inner product space, with the hypotheses verified to be
+satisfiable by an explicit (commuting, value zero) example;
+Lemmas~\ref{p-lem:incident} and~\ref{p-lem:tags}; the vector family of
+Theorem~\ref{p-thm:floor} with its direction of squared norm $29$, together
+with the bound $29\norm{\sum_iq_iv_i}^2\ge1$ for arbitrary finite weighted
+lists of pair representatives; and the ordered-pair tensor lift of
+Remark~\ref{p-rem:ordered} for an arbitrary sign matrix. The formal floor and
+the formal lift are not joined formally: they use different encodings of
+pairs. The rest is proved in writing only:
+Lemmas~\ref{p-lem:pauli}--\ref{p-lem:GW}, Lemma~\ref{p-lem:cube}(c),(d), the
+passage from a complex realization and the supremum over states to
+Proposition~\ref{p-prop:single} in Theorem~\ref{p-thm:ceiling},
+Proposition~\ref{p-prop:tensor} with exponent $\binom\ell2$,
+Proposition~\ref{p-prop:pad}, Theorem~\ref{p-thm:sep},
+Corollary~\ref{p-cor:alln}, and Remarks~\ref{p-rem:sharp}
+and~\ref{p-rem:matching}. The formal statements do not define $G_2$, $W_2$,
+$G_d$ or $W_d$ as real numbers.
+\end{remark}

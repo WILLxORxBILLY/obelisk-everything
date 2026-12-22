@@ -1,0 +1,47 @@
+\def\papertitle{Which distinctions survive a change of scale?}
+\def\code{Note 16}
+\def\field{Algebraic information}
+\input{layout.tex}
+\opening{Correspondence theorem}{A four-element parity quotient detects exactly which translations by a nonzero residual label remain visible to the integral exchange. A second correspondence identifies comparison across all refinement levels with an integer and a rational coordinate. These two results concern different observer classes.}
+\sect{A residual charge}
+Use $L=\Z^4$, $H(a,b,s,t)=(-s-t,t-s,a+b,a-b)$. For formal brackets impose
+\[
+ [x+y]+[x-y]=[z+Hx]+[Hy].
+\]
+At a fixed label $z$ write $\equiv_z$ for equality modulo the subgroup of integral combinations of these relations. Put
+\[
+ \rho(a,b,s,t)=(a+b,s+t)\bmod 2.
+\]
+Solving the four linear equations for an inverse image gives $\ker\rho=HL$. Thus $L/HL\simeq\F_2^2$. This auxiliary charge sends the first two basis vectors to the same value. The naming convention in Note 01 distinguishes them.
+
+\thm{Theorem 1}{If $\rho(z)\ne0$, then
+\[
+ [z+v]\not\equiv_z[v]\quad\Longleftrightarrow\quad
+ \rho(v)\ne0\ \text{and}\ \rho(v)\ne\rho(z).
+\]}
+\prf Write $f(v)=[v]-[0]$. Note 08 gives $f(z)=0$, $f(z+Hx)=f(Hx)$ and pooling. When $\rho(v)=0$ this proves equality. When $\rho(v)=\rho(z)$ write $v=z+Hx$. Pooling at $v,z$ gives $f(v+z)+f(Hx)=2f(v)$ and again equality.
+
+For the remaining case put $p=\rho(z)$ and assign a bracket of residual charge $q$ the value $p+q$ if $p,q$ are distinct nonzero charges, zero otherwise. Extend additively with values in $\F_2^2$. The left pair of the relation has identical residual charges and sums to zero. The right pair has residual charges $p,0$ and gives zero too. At $v,z+v$ the values are $p+q,q$, respectively, and differ.\done
+
+Under fused doubling the two brackets always agree. Indeed $2v=H(-Hv)$, so $[2z+2v]\equiv_{2z}[2v]$. The example $z=e_3,v=e_1$ loses a distinction present over the integers. Separate accessible copies retain the distinction by projection onto one component.
+\cont{The common refinement group}
+Fix $z\ne0$ and set $\Pi(a,b,s,t)=(-b,a,-t,s)$. For $u\in L$ use the count from Note 08,
+\[
+ N_z(u)=2(\Pi z\cdot u)^2+(H\Pi z\cdot u)^2.
+\]
+Extend it linearly to words as $S_z$. Let $b(D)$ be the sum of the coefficients of a signed word $D$. Theorem 3 of Note 08 and Theorem 1 of Note 10 identify stable zero at nonzero label $z$ with $b(D)=S_z(D)=0$.
+
+A representative at level $n$ is a word $D$ at label $nz$. The transition to level $kn$ sends $[v]$ to $[kv]$ and is denoted by $L_k$. Two representatives agree if images at some common level agree integrally. Addition is performed at a common level.
+
+\thm{Theorem 2}{The resulting group is isomorphic to $\Z\oplus\Q$ via
+\[
+ (n,D)\longmapsto\left(b(D),\frac{S_{nz}(D)}{n^4}\right).
+\]}
+\prf The total is unchanged, while $N_{kz}(kv)=k^4N_z(v)$. Hence the coordinates are constant along transitions and additive. If two coordinate pairs agree, lift both words to the product level. Their difference has both totals zero there. Stable equality gives actual equality at a further common level. This proves injectivity.
+
+To realize $(t,a/b)$ with $b>0$, set $v=\Pi z$, $c=N_z(v)>0$ and $n=bc$. At level $n$ take $t[0]+an([v]-[0])$. The second coordinate is $an\cdot n^2c/n^4=a/b$, proving surjectivity.\done
+
+\sect{An observer formulation}
+Fix a nondegenerate exchange frame with a pole, origin and reference as in Note 03. Consider probes of words that send every relation sum to zero and send repetition of a word to repetition of its port displacement. A stably zero word has a positive multiple sent to zero. Nonreturn of each nonzero port forces its own value to be zero. Conversely the two integer totals, each read along the reference progression, are such probes and detect every failure of stable equality. Thus their joint kernel is the common kernel of these probes.
+\evidence{See \file{forcing/copy/ResidueCharge.lean} and \file{Separate.lean}, and \file{forcing/refinement/Stable.lean}, \file{Limit.lean} and \file{Reading.lean}.}{The observer correspondence assumes the rule relating word repetition to port displacement. The quotient is algebraic. No operating frequency or probability unit has been assigned.}
+\end{document}

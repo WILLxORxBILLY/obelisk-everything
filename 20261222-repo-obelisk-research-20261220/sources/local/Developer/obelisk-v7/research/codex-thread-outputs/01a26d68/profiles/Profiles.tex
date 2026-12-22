@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={One question recovers the curve},pdfsubject={Local memory, future answers and the squared cosine},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Sensor}\quad /\quad\hyperlink{pg2.1}{Probe}\quad /\quad\hyperlink{pg3.1}{Profiles}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad LOCAL MEMORY}
+\headline{What must a single bit remember?}{1}
+\textbf{A local symmetry forces a choice between copying a move and carrying a memory.} With two different sensitivities, the distinction determines which event a bit records. We can then recover the entire squared-cosine response by repeating one move and counting the answers to one question.
+
+\secx{The starting words and the added experiment}
+Start with \emph{charge and otherness}. Use two labels $X,Z$ that answer yes when compared to each other and no against themselves. Encode them by $0,1$. Exchanging the two names changes no comparison. Requiring a physical update to respect this exchange is an additional assumption.
+
+Take an even cycle of $M=2d\ge4$ sites, with opposite unit moves named $X,Z$. One site is the origin. Before each move $u$, update a stored bit $b$ by a deterministic rule $F(b,u)$ at the origin and a common rule $G(b,u)$ elsewhere. For both rules require
+\band{f(\bar b,\bar u)=\overline{f(b,u)}.}
+This is local symmetry at each kind of site. There is no hidden state in the sensor. The walk itself has a position, which the observer need never read.
+
+\secx{The classification}
+Two entries determine the whole table. Symmetry supplies the other two by complementation.
+\[
+\renewcommand{\arraystretch}{1.16}
+\begin{array}{cccl}
+ f(0,0)&f(0,1)& f(b,u)&\text{input that can matter}\\\hline
+0&0&b&\text{old bit}\\
+1&1&\bar b&\text{old bit}\\
+0&1&u&\text{move}\\
+1&0&\bar u&\text{move}
+\end{array}
+\]
+\sa{At the origin,} suppose changing the move can change the output for at least one old bit. Then $F=u\oplus a$ for a fixed bit $a$. Every departure erases the prior bit.
+
+\sa{Away from the origin,} suppose changing the old bit can change the output for at least one move. Then $G=b\oplus c$ for a fixed bit $c$. Every interior step preserves or inverts the bit in the same way. Here $\oplus$ denotes addition modulo two.
+
+\secx{Why the most recent departure emerges}
+Start at the origin with any seed. Every departure from it is an odd-numbered move. At any odd reading time there have been an even number of interior updates since the last departure. The flips cancel. If $L$ was its direction and $b_{\rm now}$ is the stored bit, then
+\band{b_{\rm now}\oplus a=L.}
+A single calibration at the first step fixes $a$. The two sensitivity tests select the local roles. Symmetry alone also permits $F=G=b$, which never learns any move.
+\source{\sa{Formal check}\quad \texttt{Rules.lean} proves the four-rule classification and the calibrated reading at every odd time. The cycle, the two site types, the finite memory and the sensitivity tests are model inputs.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad REPEATED PROBE}
+\headline{One question recovers the curve}{2}
+Prepare every walk of length $2k+1$ once. Group the walks by first move, giving $4^k$ on each side. To each walk append $2j$ copies of $Z$. Ask whether the calibrated bit differs from $Z$. Let $N_X(j),N_Z(j)$ be the yes counts by preparation, and put $C_k(j)=N_X(j)-N_Z(j)$.
+
+\secx{Why this reads a distance}
+For the proof, number the position $r$ from the origin along the most recent departure $L$. At the end of the original walk, $r$ is odd and $1\le r<M$. If $L=Z$, further $Z$ moves leave that label unchanged. If $L=X$, it takes $r$ reverse moves to reach the origin, then one more to rewrite the label. Thus
+\band{\text{yes after }Z^{2j}\quad\Longleftrightarrow\quad L=X\ \text{ and }\ r>2j.}
+This test uses no position measurement. Each setting starts with the original ensemble.
+
+\secx{Why the counts cancel}
+For each walk starting with $X$, reverse every move through the first return, leaving all later moves unchanged. If it never returned, reverse the whole walk. This is a bijection to the other preparation. After a return there is at least one more move, so both walks finish in the same state. If there was no return, their $r$ values agree and their labels are opposite. Hence
+\band{C_k(j)=\#\{\text{walks starting with }X\text{ that never returned and end at }r>2j\}.}
+Reflection proves the equality. Running the experiment needs neither a pairing nor a return test.
+
+\secx{Eight sites and nine moves}
+\[
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{lrrrrr}
+\text{additional }Z\text{ moves}&0&2&4&6&8\\\hline
+N_X&162&91&35&7&0\\
+N_Z&94&37&9&1&0\\
+C_4&68&54&26&6&0\\
+C_4(j)/C_4(0)&1&27/34&13/34&3/34&0
+\end{array}
+\]
+\secx{Where the square comes from}
+Let $A$ be the adjacency matrix on the path $1,\ldots,M-1$. The surviving counts are $A^{2k}e_1$. On odd sites, $A^2$ connects neighbors two apart and has positive diagonal. The positive leading vector is $v_r=\sin(\pi r/M)$, by the sine addition formula. All other modes decay relative to it on that parity class. With $\alpha=\pi/M$, the identity $2\sin\alpha\sin(r\alpha)=\cos((r-1)\alpha)-\cos((r+1)\alpha)$ gives
+\band{\lim_{k\to\infty}\frac{C_k(j)}{C_k(0)}
+ =\frac{\sum_{i=j}^{d-1}v_{2i+1}}{\sum_{i=0}^{d-1}v_{2i+1}}
+ =\frac{1+\cos(2j\alpha)}2=\cos^2(j\alpha).}
+\source{\sa{Scope}\quad \texttt{Exit.signal} checks the finite count. The spectral argument is written out in the supplement. The raw excess divided by $4^k$ vanishes. The limiting curve describes the ratio of two vanishing frequency differences.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad OBSERVATIONAL IDENTITY}
+\headline{Which distinctions are forced?}{3}
+Call two histories equivalent if the same final question gives equal answers after every common continuation of even length, including the empty one. The observer can choose moves but cannot inspect the past. This specifies what ``every question'' means here.
+
+\secx{All future answers determine exactly $(L,r)$}
+The empty continuation reads $L$. When $L=X$, the shortest even run of $Z$ moves that changes the answer has length $r+1$. When $L=Z$, use $X$ moves instead. This recovers $r$ exactly. Conversely, $L,r$ determine the absolute position and the state of the calibrated sensor, so no further continuation can split that class.
+
+The same argument works with batches. Consecutive yes counts after $Z^{2j}$ and $Z^{2j+2}$ differ by the number of $X$ labels at $r=2j+1$. Count no answers after $X$ moves to recover the $Z$ labels. Constant commands in the two directions recover the entire distribution of future answers.
+
+\secx{What identification alone loses}
+The sets of possible answers can coincide while their counts differ. For instance, $(3,1)$ and $(1,3)$ have the same two possible labels. Replacing each by its support erases the difference. Keep the multiplicity of each profile $q$ and write $a_q,b_q$ for the two counts.
+
+Cancel one occurrence from each side whenever their profiles agree. Every completed sequence leaves $(a_q-b_q)_+$ and $(b_q-a_q)_+$ in that class, since each step preserves the difference and one side must finish empty. With equal total sizes, the count left on either side is
+\band{D=\sum_q(a_q-b_q)_+=\tfrac12\sum_q|a_q-b_q|.}
+Every matching must leave these surpluses mismatched. Pairing the residuals arbitrarily attains the bound. Thus the minimum follows from unit counting and cancelling equal answers.
+
+\secx{The number can be fixed with no individual forced}
+For eight sites and nine steps, the excesses at $r=1,3,5,7$ are $(14,28,20,6)$ for label $X$ and their negatives for $Z$. Hence $D=68$ whether we use the label alone or all future answers. Every profile occurs on both sides. Any specified occurrence can be paired with an equal one first, so \textbf{zero individual walks are forced to be mismatches}.
+
+Record also whether the walk has returned. This still gives 68, and now precisely the walks without a return have no counterpart. Retain the first move instead and the preparations are disjoint, giving 256. What a record can remember changes the conclusion.
+
+\secx{Can exchange symmetry force the weights?}
+Equal mass for both branches at \emph{every prefix} forces equal leaf weights by halving. Global exchange of $X,Z$ is weaker. On eight sites take three moves. Give each walk weight 3 if the third repeats the second, and 1 otherwise. This respects global exchange. The yes totals are $(5,3)$ with no extra moves and $(3,0)$ after $ZZ$. The ratio is $3/2$. Thus even the probability bound needs more than global exchange.
+\source{\sa{Context}\quad Dividing $D$ by one batch size gives total variation. The general coupling result is \href{https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf\#page=70}{Levin and Peres, Proposition 4.7}. The paired-walk and repeated-command identities above use the specific dynamics of this experiment.}
+\end{document}

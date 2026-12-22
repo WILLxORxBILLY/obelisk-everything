@@ -1,0 +1,72 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{certificate}[theorem]{Certificate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\title[Stabilizer ceilings and shell collapse]{A stabilizer ceiling for
+publicly recorded qubits, and collapse versus separation on Walsh shells}
+\author{Anonymous preprint}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+A device must publish a noisy copy of an unknown even-weight basis state of
+eight qubits, each bit flipped with probability $1/5$, and only afterwards
+read the relative phase of a random pair of positions. We prove that every
+instrument whose Kraus operators have stabilizer Choi vectors, and more
+generally are flat on an affine support, has average contrast at most
+$13148/78125\approx16.829\%$, and that this is attained. An explicit
+three-qubit instrument with the same public statistics reaches exactly
+$929987528063646/62500000^2\approx23.808\%$. For families of commuting or
+anticommuting Pauli operators we compare the operator value, the best
+state-independent bound on a weighted mean of absolute expectations, with its
+relaxation to orthogonal unit vectors. We give an exact integer criterion for
+the operator value to tend to zero; show that full fixed-weight shells
+containing Walsh block pairs of order $N$ have both values at most
+$1/\sqrt{N+1}$; give finite families with vector value $1/2$ and operator value
+at most $1/k$; and construct alternating forms whose full weight-two shell has
+vector value at least $1/\sqrt{29}$ and operator value at most $(3/r)^{1/4}$,
+with the separation extending to all even weights. Parts of the proofs are
+checked in Lean~4, and we state exactly which.
+\end{abstract}
+
+\maketitle
+
+\input{part-intro}
+\input{part-ceiling}
+\input{part-collapse}
+\input{part-pair}
+\input{part-formal}
+\input{bib}
+
+\end{document}

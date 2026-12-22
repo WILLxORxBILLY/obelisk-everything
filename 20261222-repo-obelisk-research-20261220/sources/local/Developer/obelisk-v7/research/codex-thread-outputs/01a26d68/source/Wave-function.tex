@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={The wave function | What survives composition?},pdfsubject={Schrödinger evolution, interference and an exact finite-record obstruction},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}The wave function\hfill\hyperlink{pg1.1}{Formulations}\quad /\quad\hyperlink{pg2.1}{Interference}\quad /\quad\hyperlink{pg3.1}{Finite records}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad FORMULATIONS}
+\headline{What does a wave function preserve?}{1}
+The wave function $\psi(x,t)=\inner{x}{\psi(t)}$ gives the complex amplitudes of a pure state in the position basis. My test for an equivalent description is whether it preserves every outcome probability after every allowed continuation of the experiment.
+\band{\underbrace{\big|\bra{b}U\ket{\psi}\big|^2}_{\text{amplitude squared}}\;=\;
+\underbrace{\tr(P_b\,U\rho U^\dagger)}_{\text{evolve the state}}\;=\;
+\underbrace{\tr(\rho\,U^\dagger P_b U)}_{\text{evolve the question}}}
+Here $U$ is the evolution, $\rho=\ket{\psi}\bra{\psi}$, $P_b=\ket b\bra b$, and both vectors are normalized. The Born rule assigns the probability on the left. Expanding the projectors and cycling the trace proves the equalities.
+\secx{What can be discarded?}
+A global phase disappears from $\rho$. Conversely, if two unit vectors give the same probabilities for all rank-one tests, testing the first against the second gives $|\inner{\psi}{\chi}|^2=1$. Equality in Cauchy--Schwarz gives $\chi=e^{\ii\alpha}\psi$. Thus the ray is exactly what survives all these tests. A list of probabilities in just one basis can lose relative phase.
+\secx{When does Schrödinger follow?}
+Assume a differentiable unitary group $U(t+s)=U(t)U(s)$ on a finite-dimensional complex space, with $U(0)=I$. Differentiate $U^\dagger U=I$ and the group law at zero. For $G=U'(0)$,
+\[
+ G^\dagger=-G,\quad \dot U=GU,\quad H=\ii\hbar G=H^\dagger
+ \quad\Longrightarrow\quad \boxed{\ii\hbar\,\partial_t\ket\psi=H\ket\psi},\qquad U(t)=e^{-\ii tH/\hbar}.
+\]
+Conversely this exponential gives the group. In Hilbert space, Stone's theorem uses strong continuity and the derivative holds on the generator domain. The physical $H$ and probability rule require separate input.
+\secx{How the same prediction changes form}
+\entry{Schrödinger\\in position space}{$\displaystyle \ii\hbar\partial_t\psi(x,t)=\left[-\frac{\hbar^2}{2m}\nabla^2+V(x)\right]\psi(x,t)$.\\
+This choice adds a spinless nonrelativistic particle, mass, scalar potential and a self-adjoint domain. Position density is $|\psi|^2$.}
+\entry{Dirac and the\\energy basis}{$H\ket n=E_n\ket n$ gives $\psi(x,t)=\sum_n \inner{x}{n}e^{-\ii E_nt/\hbar}\inner{n}{\psi_0}$ for a complete discrete energy basis. Momentum amplitudes are the Fourier transform of position amplitudes.}
+\entry{Von Neumann\\and Heisenberg}{$\ii\hbar\dot\rho=[H,\rho]$ and $\ii\hbar\dot P_H=[P_H,H]$ for $P_H=U^\dagger P_bU$. Both follow by differentiation. For a density matrix, one ray suffices exactly when $\tr(\rho^2)=1$.}
+\entry{Feynman and\\the propagator}{$K_{ba}=\bra b U_2U_1\ket a=\sum_j\bra b U_2\ket j\bra j U_1\ket a$. Insert an identity at each intermediate time. The finite sum is exact. A continuum path integral with weight $e^{\ii S/\hbar}$ needs a defined limiting prescription.}
+\entry{Madelung}{$\psi=\sqrt{n}\,e^{\ii S/\hbar}$ gives density $n$ and velocity $\nabla S/m$ where $n>0$. Reconstructing a global wave requires phase consistency around nodes.}
+\entry{Wigner}{$W(x,p)=\int e^{-\ii py/\hbar}\bra{x+y/2}\rho\ket{x-y/2}\,\dd y/(2\pi\hbar)$ in one dimension. This Fourier transform is invertible and can be negative.}
+\source{\sa{Further reading}\quad \href{https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/b5106a499ae03e36b5a2e002355668f9_MIT22_02S12_lec_ch6.pdf}{MIT, Time Evolution in Quantum Mechanics, ch. 6}\quad /\quad \href{https://math.ucr.edu/home/baez/stoch_stable.pdf\#page=108}{Baez and Biamonte, Thm. 13}\quad /\quad \href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.2.pdf}{Watrous, ch. 2}\\
+\href{https://doi.org/10.1103/RevModPhys.20.367}{Feynman, Path integrals (1948)}\quad /\quad \href{https://arxiv.org/abs/2207.11367}{Reddiger and Poirier, Madelung equations}\quad /\quad \href{https://atomoptics.uoregon.edu/~dsteck/teaching/quantum-optics/quantum-optics-notes.pdf\#page=115}{Steck, Wigner transform}}
+\clearpage
+\renewcommand{\category}{02\quad /\quad INTERFERENCE}
+\headline{Two equal chances, opposite outcomes}{2}
+Prepare $\ket0=(\ket{+}+\ket{-})/\sqrt2$ in the eigenbasis of the Pauli matrix $X$. Apply $U=e^{\ii\phi X/2}$. The two branches remain equally likely. Recombine them and ask whether the state returns to $\ket0$.
+\band{p_0(\phi)=\left|\frac{e^{\ii\phi/2}}{2}+\frac{e^{-\ii\phi/2}}{2}\right|^2=\frac{1+\cos\phi}{2}=\cos^2(\phi/2),\qquad p_1=1-p_0}
+\vspace{2pt}
+\includegraphics[width=\linewidth]{amplitudes.pdf}
+{\small\sffamily\color{mid}The colored arrows each have length $1/2$. The squared length of their sum gives the return probability.\par}
+\secx{Four calculations, one detector}
+\entry{Schrödinger}{Set $H=-\hbar\omega X/2$ and $\phi=\omega t$. Since $X^2=I$, exponentiation gives $U\ket0=\cos(\phi/2)\ket0+\ii\sin(\phi/2)\ket1$. Square the first coefficient.}
+\entry{Sum over paths}{Insert $I=\ket+\bra+ +\ket-\bra-$ between preparation and detection. Each branch contributes the product of two overlaps and a phase, as above.}
+\entry{Density matrix}{In the $X$ basis, $\rho_{++}=\rho_{--}=1/2$ and $\rho_{+-}=e^{\ii\phi}/2$. The return test reads $p_0=1/2+\operatorname{Re}\rho_{+-}$. The off-diagonal term carries the difference.}
+\entry{Heisenberg}{With Pauli matrices $Y,Z$ and $P_0=(I+Z)/2$, the question becomes $U^\dagger P_0 U=(I+Z\cos\phi-Y\sin\phi)/2$. Its expectation in $\ket0$ gives $p_0$.}
+\secx{What changes when a record survives?}
+Couple each branch to a normalized marker via $\ket{\pm}\mapsto\ket{\pm}\otimes\ket{m_\pm}$. Ignoring the marker gives
+\[
+ \left\|\tfrac12\big(e^{\ii\phi/2}\ket{m_+}+e^{-\ii\phi/2}\ket{m_-}\big)\right\|^2
+ =\frac{1+\operatorname{Re}\!\left(e^{\ii\phi}\inner{m_-}{m_+}\right)}{2}.
+\]
+Identical markers recover the full fringe. Orthogonal markers leave $1/2$ at every phase, even if nobody reads them. The joint state can still be pure while the two-branch system alone is mixed.
+\secx{What justifies the square?}
+\sa{Conditional proof.} Suppose a probability depends only on the branch's squared norm $x$ and adds under arbitrary orthogonal refinements. Then $f(x+y)=f(x)+f(y)$ for $x,y\ge0$, $x+y\le1$. With $f\ge0$ and $f(1)=1$, equal splits give $f(q)=q$ on rationals and monotonicity gives $f(x)=x$ everywhere on $[0,1]$.
+
+\sa{Physical test.} Calibrate phase independently. At unused phases compare repeated counts and their uncertainty with both curves. A fringe excludes a model predicting a flat $1/2$ from populations alone. Classical waves can also interfere.
+\source{\sa{Experiment}\quad \href{https://courses.grainger.illinois.edu/phys513/sp2019/reading/week1/GrangierSinglePhoton1986.pdf}{Grangier, Roger and Aspect (1986), pp. 173--179} reported over 98\% fringe visibility with a triggered photon source. Their separate anticorrelation test addressed classical wave models. The drawings here show ideal predictions.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad FINITE RECORDS}
+\headline{Where the Obelisk constructions meet}{3}
+Can the finite detector reproduce every prediction of the continuous qubit motion? To test exact agreement, ask how often an initial answer survives half of one exchange.
+\secx{A conditional route to Schrödinger}
+On the real quaternion algebra assume a real-linear action of additive time, $T_0=I$, differentiable at zero, fixing $1$ and preserving $AB=C$, $BC=A$, $CA=B$ on the transported frame. The dynamics theorem gives a unique pure quaternion $K$ with
+\[
+ T_t(q)=e^{tK}q e^{-tK}.\qquad
+ (A,B,C)=(\ii X,\ii Z,\ii Y)\quad\Longrightarrow\quad H=\ii\hbar K,\quad U(t)=e^{-\ii t H/\hbar}.
+\]
+Here $K^\dagger=-K$, so the column $U(t)\ket\psi$ obeys Schrödinger's equation. Conjugation hides any scalar shift of $H$. The full action fixes its traceless generator. One exchange leaves the rate ambiguous.
+\secx{Two clocks agree at every whole tick}
+Write $s$ for elapsed time in ticks and take $U_k(s)=e^{\ii k\pi s X/4}$, with $k=1$ or $5$. These lifts differ by $(-1)^n$ at integer $s=n$, so their action on every ray agrees. Starting from $\ket0$, page 2 applies with $\phi=k\pi s/2$.
+\par\includegraphics[width=\linewidth]{clocks.pdf}\par
+\band{p_0^{(k)}(s)=\cos^2(k\pi s/4),\qquad
+ p_0^{(1)}(\half)=\frac{2+\sqrt2}{4},\qquad
+ p_0^{(5)}(\half)=\frac{2-\sqrt2}{4}}
+\secx{An exact limit on the finite detector}
+Fix $0\ne z\in\mathbb Z^4$. Assume $w(u+v)+w(u-v)=w(z+Ju)+w(z+Jv)$ for every pair of signed records, with $J(a,b,s,t)=(-s-t,t-s,a+b,a-b)$ and $\Pi(a,b,s,t)=(-b,a,-t,s)$. Subtract the baseline $w(0)$ and divide by the sum of the readings after subtraction for $v$ and $\Pi v$. For $v\ne0$, every nonconstant solution gives the same ratio as the integer count $N_z$,
+\[
+ N_z(v)=2(\Pi z\cdot v)^2+(J\Pi z\cdot v)^2,\qquad
+ p_z(v)=\frac{N_z(v)}{N_z(v)+N_z(\Pi v)}\in\mathbb Q.
+\]
+Both half-tick answers are irrational. \textbf{Neither is a single exact finite-record prediction under this law.} This distinction is mathematical. Measured frequencies are always rational in a finite sample.
+ 
+\sa{How close can it get?} For $z=(0,1,0,0)$ and $v=(a,0,r,-r)$ the ratio is $a^2/(a^2+2r^2)$. With $(a,r)=(577,169)$ it gives $332929/390051$, within $10^{-6}$ of the higher answer. Taking $r/a\to 1-1/\sqrt2$ recovers that answer in the limit. Preparing such records is an additional operational question.
+\source{\sa{Proof trail}\quad Under \texttt{forcing/}, see \texttt{dynamics/Derivation.lean}, \texttt{reduction/Key.lean} and \texttt{reduction/Count.lean}. The companion \texttt{Obstruction.lean} checks rationality and both exclusions. The matrix interpretation and clock comparison are written calculations. These results do not select a physical clock or a spatial Hamiltonian.}
+\end{document}

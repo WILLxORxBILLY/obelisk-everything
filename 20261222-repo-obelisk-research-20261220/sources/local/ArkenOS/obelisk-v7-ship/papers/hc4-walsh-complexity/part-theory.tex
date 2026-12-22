@@ -1,0 +1,616 @@
+\section{Circuits, width and the Walsh transform}\label{t-sec:model}
+
+Throughout, $\F$ is the field with two elements, vectors are columns, and
+$u\cdot v$ is the standard dot product. Sums of bits are taken in $\F$, sums of
+signs $\pm1$ in $\Z$. For a nonzero integer $N$, $\vtwo(N)$ is the exponent of
+$2$ in $N$, and $\vtwo(0)=\infty$. A Boolean function $g\colon\F^n\to\F$ is
+identified with its algebraic normal form, the unique multilinear polynomial
+over $\F$ representing it, and $\deg g$ is the degree of that polynomial
+($\deg 0=-\infty$). Its polar form is
+\[
+ \pol(g)(x,y)=g(x+y)+g(x)+g(y)+g(0).
+\]
+If $\deg g\le2$ then $\pol(g)$ is a symmetric bilinear form with
+$\pol(g)(x,x)=0$, so its rank is even. For $h\in\F^n$ we write
+$\Delta_h g(x)=g(x+h)+g(x)$.
+
+\subsection{The circuit model}
+
+\begin{definition}\label{t-def:circuit}
+A \emph{circuit} with $n$ inputs and $s$ gates is a triple $(R,C,d)$ with
+$R\in\F^{2s\times n}$, $C\in\F^{2s\times s}$ and $d\in\F^{2s}$, whose rows are
+indexed by the pairs $(i,k)$ with $i\in[s]=\{1,\dots,s\}$ and $k\in\{1,2\}$,
+such that row $(i,k)$ of $C$ is supported on the columns $j<i$. For
+$x\in\F^n$ the \emph{gate values} $y=y(x)\in\F^s$ are defined by
+\[
+ z=Rx+Cy+d\in\F^{2s},\qquad y_i=z_{i,1}z_{i,2}\quad(i\in[s]);
+\]
+since $z_{i,1},z_{i,2}$ depend only on $x$ and $y_1,\dots,y_{i-1}$, these
+equations determine $y_1,y_2,\dots,y_s$ in turn, and $y(x)$ is their only
+solution. An \emph{available form} is an affine function
+$x\mapsto \alpha\cdot x+\beta\cdot y(x)+\gamma$ with $\alpha\in\F^n$,
+$\beta\in\F^s$, $\gamma\in\F$. The circuit with \emph{output}
+$(p,b,e)\in\F^n\times\F^s\times\F$ computes
+\[
+ f(x)=p\cdot x+b\cdot y(x)+e .
+\]
+\end{definition}
+
+Thus a gate multiplies two affine forms in the inputs and in the outputs of
+earlier gates; additions, constants and fan-out are free and only the $s$
+multiplications are counted. This is the normal form of Boyar and
+Peralta~\cite{boyarperalta}. We record why it loses nothing.
+
+\begin{lemma}\label{t-lem:normalform}
+Let $\Gamma$ be a circuit over the basis $\{\wedge,\oplus,1\}$: a directed
+acyclic graph whose sources are the inputs $x_1,\dots,x_n$ and the constant
+$1$, whose other nodes have fan-in two and are labelled $\wedge$ or $\oplus$,
+with arbitrary fan-out and one output node. If $\Gamma$ has $s$ nodes labelled
+$\wedge$ and computes $f$, then some circuit in the sense of
+Definition~\ref{t-def:circuit} with $s$ gates and some output computes $f$.
+Conversely every circuit with $s$ gates and an output is realized by such a
+$\Gamma$ with $s$ nodes labelled $\wedge$.
+\end{lemma}
+
+\begin{proof}
+List the $\wedge$-nodes as $g_1,\dots,g_s$ in a topological order of $\Gamma$
+and let $y_i$ be the value of $g_i$. By induction along a topological order,
+the value of every node $w$ is an affine function of $x$ and of those $y_j$
+for which $g_j$ has a path to $w$: this holds for sources, is preserved by
+$\oplus$, and a $\wedge$-node $g_i$ has value $y_i$ itself. The two inputs of
+$g_i$ are therefore affine in $x$ and in $y_j$ for $g_j$ preceding $g_i$, that
+is $j<i$. Collecting these $2s$ affine forms gives $(R,C,d)$ with the required
+support of $C$, and the output node gives $(p,b,e)$. Conversely an affine form
+in $x,y$ is computed by $\oplus$-nodes and the constant $1$ alone.
+\end{proof}
+
+\begin{definition}\label{t-def:Jw}
+For $w\ge1$ and $f\colon\F^n\to\F$, $\J_w(f)$ is the least $s$ for which there
+are a circuit with $n$ inputs and $s$ gates, available forms
+$\ell_1,\dots,\ell_w$ and a function $h\colon\F^w\to\F$ (the
+\emph{decoder}, arbitrary and not counted) with
+$f(x)=h(\ell_1(x),\dots,\ell_w(x))$ for all $x$.
+\end{definition}
+
+For $w=1$ the decoder is $0$, $1$, $u$ or $1+u$, so $f$ is itself an available
+form; hence $\J_1(f)$ is the least $s$ for which a circuit with $s$ gates and
+an output computes $f$, which by Lemma~\ref{t-lem:normalform} is the
+multiplicative complexity of $f$ over $\{\wedge,\oplus,1\}$
+\cite{bpp,bfp}. Trivially $\J_w(f)=0$ for $w\ge n$.
+
+\begin{lemma}\label{t-lem:decoder}
+Every $h\colon\F^2\to\F$ is either affine or of the form
+$h(u,v)=(u+c_2)(v+c_1)+c_0+c_1c_2$ with $c_0,c_1,c_2\in\F$. Consequently
+$\J_1(f)\le\J_2(f)+1$ for every $f$.
+\end{lemma}
+
+\begin{proof}
+Write $h=c_0+c_1u+c_2v+c_3uv$. If $c_3=0$, $h$ is affine. If $c_3=1$, then
+$(u+c_2)(v+c_1)=uv+c_1u+c_2v+c_1c_2$ gives the displayed form. Now let a circuit
+with $s$ gates, available forms $\ell_1,\ell_2$ and a decoder $h$ compute $f$.
+If $h$ is affine, $f$ is an available form of the same circuit. Otherwise append
+the gate $y_{s+1}=(\ell_1+c_2)(\ell_2+c_1)$, whose operands are affine in $x$
+and $y_1,\dots,y_s$; then $f=y_{s+1}+c_0+c_1c_2$ is an output of a circuit with
+$s+1$ gates.
+\end{proof}
+
+\begin{lemma}\label{t-lem:basic}
+Let $f\colon\F^n\to\F$ and $w\ge1$.
+\begin{enumerate}
+\item $\J_{w+1}(f)\le\J_w(f)\le\J_1(f)$.
+\item (Padding) If a circuit with $s$ gates and available forms
+$\ell_1,\dots,\ell_w$ gives $f$ through a decoder, so does a circuit with
+exactly $s'$ gates for every $s'\ge s$. Hence $\J_w(f)\le s$ if and only if
+some circuit with exactly $s$ gates gives $f$ through $w$ available forms and
+a decoder.
+\item (Affine changes of input) If $\varphi\colon\F^{n'}\to\F^n$ is affine then
+$\J_w(f\circ\varphi)\le\J_w(f)$, with equality when $\varphi$ is bijective.
+Also $\J_w(1+f)=\J_w(f)$.
+\item (Affine additions) For every affine $a\colon\F^n\to\F$,
+$\J_1(f+a)=\J_1(f)$, and $\J_{w+1}(f+a)\le\J_w(f)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A decoder may ignore an argument; and $\ell_1,\dots,\ell_w$ can be taken
+all equal. (2) Append $s'-s$ gates with arbitrary operands (for instance
+$z_{i,1}=z_{i,2}=0$) that are used nowhere. (3) If $\varphi(x)=Sx+c$, replace
+$R$ by $RS$ and $d$ by $d+Rc$, and each available form
+$\alpha\cdot x+\beta\cdot y+\gamma$ by
+$(S^T\alpha)\cdot x+\beta\cdot y+\gamma+\alpha\cdot c$; the gate values of the
+new circuit at $x$ are those of the old one at $\varphi(x)$. If $\varphi$ is
+bijective, apply this to $\varphi^{-1}$ as well. Replacing $h$ by $1+h$ gives
+the last claim. (4) If $a(x)=a'\cdot x+a_0$, replace the output $(p,b,e)$ by
+$(p+a',b,e+a_0)$, and conversely. For width $w+1$, transmit $a$ as an extra
+available form and add it in the decoder.
+\end{proof}
+
+\begin{remark}\label{t-rem:noninvariance}
+For $w\ge2$, $\J_w$ is \emph{not} invariant under addition of affine
+functions. On $\F^3$, $\J_2(x_1x_2)=0$ (transmit $x_1,x_2$, decode by a
+product), while $\J_2(x_1x_2+x_3)=1$. Indeed, with $0$ gates the available forms
+are affine in $x$; two of them have linear parts vanishing on some $u\ne0$ in
+$\F^3$, so the function they give satisfies $\Delta_u g=0$; but
+$\Delta_u(x_1x_2+x_3)=u_1x_2+u_2x_1+u_1u_2+u_3$ vanishes identically only for
+$u=0$. One gate suffices by Lemma~\ref{t-lem:basic}(1).
+\end{remark}
+
+\subsection{The Walsh transform}
+
+The Walsh transform of $f\colon\F^n\to\F$ is
+\[
+ \W_f(t)=\sum_{x\in\F^n}(-1)^{f(x)+t\cdot x}\qquad(t\in\F^n).
+\]
+It satisfies Parseval's identity $\sum_t\W_f(t)^2=4^n$, so $\W_f$ is not
+identically zero. Each $\W_f(t)$ is a sum of $2^n$ signs, hence
+$\W_f(t)\equiv2^n\pmod 2$. For $\varphi(x)=Sx+c$ with $S$ invertible and
+$a(x)=a'\cdot x+a_0$,
+\[
+ \W_{f\circ\varphi}(t)=(-1)^{t\cdot S^{-1}c}\,\W_f\big((S^{-1})^Tt\big),\qquad
+ \W_{f+a}(t)=(-1)^{a_0}\W_f(t+a'),
+\]
+so the multiset $\{\vtwo(\W_f(t))\}_t$ is invariant under the operations of
+Lemma~\ref{t-lem:basic}(3),(4) that preserve $\J_1$.
+
+Two lower bounds on $\J_1$ are classical. Schnorr~\cite{schnorr88} proved
+$\J_1(f)\ge\deg f-1$. For $\deg f\le2$ with $\rk\pol(f)=2k$, Mirwald and
+Schnorr~\cite{mirwaldschnorr} proved $\J_1(f)=k$. The upper bound
+$\J_1(f)\le k$ is elementary: if $f$ contains a monomial $x_ax_b$, write
+$f=x_ax_b+x_aL+x_bM+N$ with $L,M,N$ free of $x_a,x_b$; then
+$f=(x_a+M)(x_b+L)+N+LM$, and after the invertible affine substitution
+$x_a\mapsto x_a+M$, $x_b\mapsto x_b+L$ the function is $x_ax_b+g$ with $g$ of
+degree at most $2$ in the remaining variables and
+$\rk\pol(g)=\rk\pol(f)-2$; induction and Lemma~\ref{t-lem:basic}(3) give
+$k$ gates. We reprove the lower bound $\J_1(f)\ge k$ in
+Proposition~\ref{t-prop:quadratic} from 2-adic divisibility.
+
+\section{The omission expansion and its 2-adic digits}\label{t-sec:expansion}
+
+Fix a circuit $(R,C,d)$ with $n$ inputs and $s$ gates and an output $(p,b,e)$
+computing $f$. A vector $\lambda\in\F^{2s}$ is split into blocks
+$\lambda_i=(\lambda_{i,1},\lambda_{i,2})$, $i\in[s]$. Put
+\[
+ M\lambda=(R^T\lambda,\;C^T\lambda)\in\F^n\times\F^s,\qquad
+ \sigma(\lambda)=\sum_{i=1}^s\lambda_{i,1}\lambda_{i,2},\qquad
+ P(\lambda)=e+d\cdot\lambda+\sigma(\lambda),
+\]
+and let $\langle u,w\rangle=\sum_i\langle u,w\rangle_i$ with
+$\langle u,w\rangle_i=u_{i,1}w_{i,2}+u_{i,2}w_{i,1}$ be the standard block
+symplectic form on $\F^{2s}$. Then
+\begin{equation}\label{t-eq:shift}
+ \sigma(\lambda+\mu)=\sigma(\lambda)+\sigma(\mu)+\langle\lambda,\mu\rangle,
+ \qquad
+ P(\lambda+\mu)=P(\lambda)+d\cdot\mu+\sigma(\mu)+\langle\lambda,\mu\rangle .
+\end{equation}
+Write $\mathbf1\in\F^s$ for the all-ones vector, $e_i$ for the $i$-th unit
+vector and $1_m=\sum_{i\in m}e_i$ for $m\subseteq[s]$. The \emph{layer} of an
+omitted set $m$ is
+\[
+ L_m(t)=\sum(-1)^{P(\lambda)},\quad\text{over }\lambda\in\F^{2s}\text{ with }
+ M\lambda=(t+p,\;\mathbf1+b+1_m)\text{ and }\lambda_i=0\ (i\in m).
+\]
+
+\begin{theorem}\label{t-thm:expansion}
+For every $t\in\F^n$,
+\[
+ 2^s\,\W_f(t)=2^n\sum_{m\subseteq[s]}2^{|m|}L_m(t),\qquad\text{that is,}\qquad
+ \frac{\W_f(t)}{2^{n-s}}=\sum_{m\subseteq[s]}2^{|m|}L_m(t).
+\]
+\end{theorem}
+
+\begin{proof}
+For bits $y,u,v$ we have
+$\sum_{a,c\in\F}(-1)^{au+cv+ac}=\sum_a(-1)^{au}\cdot2[a=v]=2(-1)^{uv}$, hence
+\begin{equation}\label{t-eq:gate}
+ 4\,[y=uv]=2+2(-1)^{y+uv}
+ =2+(-1)^y\sum_{a,c\in\F}(-1)^{au+cv+ac}.
+\end{equation}
+For each $x$ the gate equations have the single solution $y(x)$, so with
+$z=Rx+Cy+d$,
+\[
+ \W_f(t)=\sum_{x\in\F^n}\sum_{y\in\F^s}(-1)^{p\cdot x+b\cdot y+e+t\cdot x}
+ \prod_{i=1}^s[y_i=z_{i,1}z_{i,2}] .
+\]
+Apply \eqref{t-eq:gate} to each factor and expand the product, letting $m$ be
+the set of gates at which the constant $2$ is chosen. At $i\notin m$ the
+summation variables $(a,c)$ are renamed $\lambda_i$; setting $\lambda_i=0$ for
+$i\in m$, the exponent becomes
+$\sum_{i\notin m}y_i+\lambda\cdot z+\sigma(\lambda)$ in every case. Since
+$\lambda\cdot z=(R^T\lambda)\cdot x+(C^T\lambda)\cdot y+d\cdot\lambda$ and
+$\sum_{i\notin m}y_i=(\mathbf1+1_m)\cdot y$,
+\[
+ 4^s\W_f(t)=\sum_m2^{|m|}\!\!\sum_{\lambda:\,\lambda_i=0\,(i\in m)}\!\!
+ (-1)^{P(\lambda)}\sum_x(-1)^{(t+p+R^T\lambda)\cdot x}
+ \sum_y(-1)^{(\mathbf1+b+1_m+C^T\lambda)\cdot y},
+\]
+and the two character sums equal $2^n[R^T\lambda=t+p]$ and
+$2^s[C^T\lambda=\mathbf1+b+1_m]$. Thus $4^s\W_f(t)=2^{n+s}\sum_m2^{|m|}L_m(t)$.
+\end{proof}
+
+Writing $S=[s]\setminus m$ for the gates at which the character sum is chosen,
+the constraint reads $C^T\lambda=b+1_S$, $\lambda_i=0$ for $i\notin S$, with
+weight $2^{s-|S|}$; this is the same expansion in the other common indexing.
+Each $\lambda\in\F^{2s}$ satisfies the constraint $C^T\lambda=\mathbf1+b+1_m$
+for exactly one $m$, so the theorem can also be read as one sum over
+$\lambda$. The only property of the circuit used in the proof is that the gate
+equations have exactly one solution $y$ for every $x$; see
+Remark~\ref{t-rem:general}.
+
+\begin{corollary}\label{t-cor:valuation}
+If $s\le n$ then $2^{n-s}$ divides $\W_f(t)$ for every $t$. Consequently, for
+every $f\colon\F^n\to\F$,
+\[
+ \J_1(f)\ \ge\ n-\min_{t}\vtwo(\W_f(t)).
+\]
+\end{corollary}
+
+\begin{proof}
+The layers are integers. For the bound let $s=\J_1(f)$ and
+$v=\min_t\vtwo(\W_f(t))$, which is finite by Parseval. If $s\le n$ the first
+part gives $v\ge n-s$. If $s>n$ then $s>n\ge n-v$.
+\end{proof}
+
+\begin{remark}\label{t-rem:ceiling}
+The method only sees sizes $s\le n$: for $s\ge n$ the divisibility in
+Corollary~\ref{t-cor:valuation} is vacuous. Since $\W_f(t)$ is even when
+$n\ge1$, the bound of Corollary~\ref{t-cor:valuation} is at most $n-1$ (it
+equals $n-1$ for $x_1x_2\cdots x_n$, $n\ge2$, where $\W_f(0)=2^n-2$). The
+refinement developed below assumes that $\W_f(t)/2^{n-s}$ is odd for all $t$;
+for $n\ge1$, Proposition~\ref{t-prop:top} shows that this forces
+$n/2\le s\le n-1$. Excluding such a size gives $\J_1(f)\ge s+1$, which is at
+most $\J_1(f)\ge n$. Nothing in this section can give a lower bound exceeding
+the number of inputs.
+\end{remark}
+
+\begin{proposition}\label{t-prop:quadratic}
+Let $\deg f\le2$ and $\rk\pol(f)=2k$. Then $\W_f(t)\in\{0,\pm2^{n-k}\}$ for all
+$t$, with exactly $4^k$ nonzero values. Hence
+$n-\min_t\vtwo(\W_f(t))=k$, and Corollary~\ref{t-cor:valuation} gives
+$\J_1(f)\ge k$; with the upper bound above, $\J_1(f)=k$.
+\end{proposition}
+
+\begin{proof}
+Let $\rho$ be the radical of $\pol(f)$, of dimension $n-2k$. Since
+$f(x+u)+f(x)=\pol(f)(x,u)+f(u)+f(0)$,
+\[
+ \W_f(t)^2=\sum_{x,u}(-1)^{f(x)+f(x+u)+t\cdot u}
+ =\sum_u(-1)^{f(u)+f(0)+t\cdot u}\sum_x(-1)^{\pol(f)(x,u)}
+ =2^n\sum_{u\in\rho}(-1)^{g(u)},
+\]
+with $g(u)=f(u)+f(0)+t\cdot u$. On $\rho$, $g(u+u')=g(u)+g(u')+\pol(f)(u,u')
+=g(u)+g(u')$, so $g$ is linear there and the last sum is $|\rho|$ or $0$.
+Hence $\W_f(t)^2\in\{0,4^{n-k}\}$, and Parseval gives $4^k$ nonzero values.
+\end{proof}
+
+\subsection{The odd-quotient regime}
+
+From now on $s\le n$ and $D(t)=\W_f(t)/2^{n-s}$, an integer by
+Corollary~\ref{t-cor:valuation}. Note that $D$ depends only on $f$ and $s$.
+Put $\mathcal W=\im C^T\subseteq\F^s$.
+
+\begin{proposition}\label{t-prop:top}
+The following are equivalent:
+\textup{(a)} $D(t)$ is odd for every $t$;
+\textup{(b)} $M$ is injective, $\dim\mathcal W=2s-n$, and
+$\mathbf1+b\in\mathcal W$.
+If they hold, then:
+\begin{enumerate}
+\item $\im M=\F^n\times\mathcal W$; in particular $n\le 2s$.
+\item For every $t$ the top fibre $\{\lambda:M\lambda=(t+p,\mathbf1+b)\}$ (the
+case $m=\emptyset$) is a single point $\lambda(t)$, and
+$L_\emptyset(t)=(-1)^{P(\lambda(t))}$.
+\item $\lambda(t)=\lambda(0)+At$ for a linear injective
+$A\colon\F^n\to\F^{2s}$ with $R^TA=\mathrm{id}$, $C^TA=0$ and
+$\im A=\ker C^T$.
+\item The $2s$ operand rows $(R_{(i,k)},C_{(i,k)})\in\F^{n+s}$ are linearly
+independent. In particular no operand is constant and no two operands differ by
+a constant.
+\item If gate $i$ is read by no operand (column $i$ of $C$ is zero) then
+$b_i=1$ and $e_i\notin\mathcal W$. There are at most $n-s$ such gates. If $s\ge1$,
+gate $s$ is one of them; in particular $s\le n-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every term of Theorem~\ref{t-thm:expansion} with $m\ne\emptyset$ is even, so
+$D(t)\equiv L_\emptyset(t)\equiv|F_t|\pmod2$, where $F_t$ is the top fibre.
+$F_t$ is empty or a coset of $\ker M$.
+
+(a)$\Rightarrow$(b). Each $|F_t|$ is odd, so $F_t\ne\emptyset$ and
+$|\ker M|=1$. Taking any $\lambda\in F_0$ gives $\mathbf1+b\in\mathcal W$. For
+$\lambda_t\in F_t$ the difference $\lambda_t-\lambda_0$ lies in $\ker C^T$ and
+is mapped by $R^T$ to $t$; so $R^T$ maps $\ker C^T$ onto $\F^n$, injectively
+since $\ker M=0$. Hence $\dim\ker C^T=n$ and $\dim\mathcal W=2s-n$.
+
+(b)$\Rightarrow$(a) and (1),(2). $\im M\subseteq\F^n\times\mathcal W$ and both
+have dimension $2s$, so they are equal. Thus $(t+p,\mathbf1+b)\in\im M$ and
+$|F_t|=1$ for every $t$, giving (2) and (a); and
+$\dim\mathcal W\ge0$ gives $n\le2s$.
+
+(3) Since $(t,0)\in\im M$, $At=M^{-1}(t,0)$ defines an injective linear map
+with $R^TA=\mathrm{id}$, $C^TA=0$, and
+$M(\lambda(0)+At)=(t+p,\mathbf1+b)$. Its image is
+$M^{-1}(\F^n\times0)=\ker C^T$.
+
+(4) $M$ is injective if and only if the matrix $(R\;C)$ has rank $2s$.
+
+(5) If column $i$ of $C$ is zero, every vector of $\mathcal W$ has $i$-th
+coordinate $0$; as $\mathbf1+b\in\mathcal W$, $b_i=1$, and
+$e_i\notin\mathcal W$. Since $\rk C=2s-n$, at least $2s-n$ columns of $C$ are
+nonzero, so at most $n-s$ are zero. Column $s$ is zero by the support
+condition of Definition~\ref{t-def:circuit}, since no row $(i,k)$ has $s<i$.
+\end{proof}
+
+In particular a circuit with a constant operand, a repeated operand or a gate
+that is neither read nor used in the output never satisfies (a).
+
+Assume (a) for the rest of this section. For $m\subseteq[s]$ with
+$1_m\in\mathcal W$ let $v_m$ be the unique vector with $Mv_m=(0,1_m)$ (it
+exists by (1) and is unique by injectivity), and put
+\[
+ T_m(t)=\prod_{i\in m}\prod_{k=1,2}\big(1+\lambda_{i,k}(t)+(v_m)_{i,k}\big),
+\]
+the indicator that $\lambda(t)+v_m$ vanishes on the blocks in $m$; put
+$T_m=0$ if $1_m\notin\mathcal W$. Let $I=\{i:e_i\in\mathcal W\}$ (the
+\emph{units}), $N=[s]\setminus I$, $v_i=v_{\{i\}}$ for $i\in I$, and
+\[
+ A_i=T_{\{i\}},\quad B_{ij}=T_{\{i,j\}},\quad p_0=P(\lambda(t)),\quad
+ p_i=P(\lambda(t)+v_i)\ (i\in I),
+\]
+all regarded as Boolean functions of $t$. Thus $A_i=0$ for $i\notin I$ and
+$B_{ij}=0$ when $e_i+e_j\notin\mathcal W$.
+
+\begin{proposition}\label{t-prop:digits}
+Assume the conditions of Proposition~\ref{t-prop:top}.
+\begin{enumerate}
+\item For every $m$, $L_m(t)=(-1)^{P(\lambda(t)+v_m)}T_m(t)$ if
+$1_m\in\mathcal W$, and $L_m=0$ otherwise.
+\item For $i\ne j$, $e_i+e_j\in\mathcal W$ if and only if either
+$i,j\in I$, or $i,j\in N$ and $e_i\equiv e_j\pmod{\mathcal W}$. For
+$i,j\in I$, $v_{\{i,j\}}=v_i+v_j$.
+\item $D(t)\equiv(-1)^{p_0}+2\sum_{i\in I}(-1)^{p_i}A_i
++4\sum_{i<j}B_{ij}\pmod 8$.
+\item $D\equiv(-1)^\delta+4H\pmod8$, where
+\[
+ \delta=p_0+\sum_{i\in I}A_i,\qquad
+ H=\sum_{i\in I}A_i(1+p_0+p_i)+\sum_{i<j}\big(A_iA_j+B_{ij}\big),
+\]
+the last sum over all pairs $i<j$ in $[s]$ (only feasible pairs contribute).
+In particular $D\equiv(-1)^\delta\pmod 4$. The bits $\delta(t),H(t)$ are
+determined by $D(t)\bmod8$, hence by $f$ and $s$ alone.
+\item $\deg\delta\le2$ and $\deg H\le4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $M$ is injective, the equation $M\lambda=(t+p,\mathbf1+b+1_m)$ has at
+most one solution, and one exists if and only if $\mathbf1+b+1_m\in\mathcal W$,
+i.e.\ $1_m\in\mathcal W$; it is then $\lambda(t)+v_m$, because
+$M(\lambda(t)+v_m)=(t+p,\mathbf1+b)+(0,1_m)$. It contributes to $L_m(t)$ if and
+only if it vanishes on the blocks in $m$, that is $T_m(t)=1$.
+
+(2) If $i,j\in I$, then $e_i+e_j\in\mathcal W$ and $M(v_i+v_j)=(0,e_i+e_j)$, so
+$v_{\{i,j\}}=v_i+v_j$ by uniqueness. If $i\in I$, $j\in N$ and
+$e_i+e_j\in\mathcal W$ then $e_j\in\mathcal W$, a contradiction. If
+$i,j\in N$, $e_i+e_j\in\mathcal W$ means $e_i\equiv e_j\pmod{\mathcal W}$.
+
+(3) Reduce Theorem~\ref{t-thm:expansion} modulo $8$: sets with $|m|\ge3$ drop,
+and by (1) the remaining terms are $(-1)^{p_0}$ ($m=\emptyset$, $v_\emptyset=0$,
+$T_\emptyset=1$), $2(-1)^{p_i}A_i$ for $m=\{i\}$ with $i\in I$, and
+$4(\pm B_{ij})\equiv4B_{ij}$ for the feasible pairs.
+
+(4) Let $a=\sum_{i\in I}A_i$, $c=\sum_{i\in I}A_ip_i$ and
+$\beta=\sum_{i<j}B_{ij}$, as integers. Using $(-1)^{p}=1-2p$ for a bit $p$,
+(3) reads $D\equiv1-2p_0+2a-4c+4\beta\pmod 8$. Expanding
+$(-1)^a=(1-2)^a\equiv1-2a+4\binom a2\pmod8$,
+\[
+ (-1)^{p_0+a}=(1-2p_0)(-1)^a\equiv1-2p_0-2a+4p_0a+4\tbinom a2\pmod 8,
+\]
+so $1-2p_0+2a\equiv(-1)^{p_0+a}+4\big((1+p_0)a+\binom a2\big)$ and
+\[
+ D\equiv(-1)^{p_0+a}+4\Big((1+p_0)a+\tbinom a2+c+\beta\Big)\pmod8 .
+\]
+Only the parity of the bracket matters. Modulo $2$,
+$(1+p_0)a+c\equiv\sum_{i\in I}A_i(1+p_0+p_i)$; $\binom a2=\sum_{i<j}A_iA_j$
+exactly, since the $A_i$ are bits; and $\beta\equiv\sum_{i<j}B_{ij}$. Also
+$p_0+a\equiv\delta$. The four odd residues modulo $8$ are $1,5,7,3$, which
+are $(-1)^\delta+4H$ for $(\delta,H)=(0,0),(0,1),(1,0),(1,1)$, so $\delta,H$
+are determined by $D\bmod 8$.
+
+(5) Each coordinate of $\lambda(t)+v_m=\lambda(0)+v_m+At$ is an affine
+function of $t$, so $T_m$ is a product of $2|m|$ affine functions and has
+degree at most $2|m|$. As $P$ has degree $2$, $p_0$ has degree at most $2$,
+whence $\deg\delta\le2$. By \eqref{t-eq:shift},
+$p_0+p_i=d\cdot v_i+\sigma(v_i)+\langle\lambda(t),v_i\rangle$ is affine in $t$,
+so $A_i(1+p_0+p_i)$ has degree at most $3$; $A_iA_j$ and $B_{ij}$ have degree
+at most $4$.
+\end{proof}
+
+\begin{remark}\label{t-rem:test}
+The quantities $D$, $\delta$ and $H$ are computed from $\W_f$ and $s$ alone.
+If $\J_1(f)\le s$, then by Lemma~\ref{t-lem:basic}(2) some circuit with
+exactly $s$ gates computes $f$, and every statement of this section applies to
+it, with these $\delta$ and $H$. Hence, when $D$ is odd everywhere, a property
+that these statements force on $\delta,H$ for every circuit with $s$ gates and
+that fails for the bits computed from $\W_f$ proves $\J_1(f)\ge s+1$. For
+example, $\deg\delta>2$ or $\deg H>4$ implies $\J_1(f)\ge s+1$.
+\end{remark}
+
+Let $\pi_N\colon\F^{2s}\to\F^{2s}$ set the blocks $i\in I$ to zero, and
+$B=\pi_N\circ A\colon\F^n\to\F^{2s}$.
+
+\begin{lemma}\label{t-lem:polar}
+$\pol(\delta)(x,y)=\langle Bx,By\rangle$ for all $x,y\in\F^n$. In particular
+$\ker B$ is contained in the radical of $\pol(\delta)$.
+\end{lemma}
+
+\begin{proof}
+The polar form is additive in the function and vanishes on affine functions.
+By \eqref{t-eq:shift}, with $\lambda_0=\lambda(0)$,
+$\sigma(\lambda_0+Ax+Ay)+\sigma(\lambda_0+Ax)+\sigma(\lambda_0+Ay)
++\sigma(\lambda_0)=\langle Ax,Ay\rangle$, and $p_0(t)=P(\lambda_0+At)$ differs
+from $\sigma(\lambda_0+At)$ by an affine function of $t$; so
+$\pol(p_0)(x,y)=\langle Ax,Ay\rangle$. For $i\in I$,
+$A_i(t)=(\alpha+U(t))(\beta+V(t))$ with constants $\alpha,\beta$ and linear
+$U(t)=(At)_{i,1}$, $V(t)=(At)_{i,2}$; its polar form is
+$U(x)V(y)+U(y)V(x)=\langle Ax,Ay\rangle_i$. Hence
+$\pol(\delta)(x,y)=\langle Ax,Ay\rangle+\sum_{i\in I}\langle Ax,Ay\rangle_i
+=\sum_{j\in N}\langle Ax,Ay\rangle_j=\langle Bx,By\rangle$.
+\end{proof}
+
+For the next lemma we let $\lambda\in\F^{2s}$ vary freely and write
+$\lambda_N$ for its blocks in $N$. For $i\in I$ and for $m$ with
+$1_m\in\mathcal W$ define
+\[
+ a_i(\lambda)=\prod_{k=1,2}\big(1+\lambda_{i,k}+(v_i)_{i,k}\big),\qquad
+ b_m(\lambda)=\prod_{i\in m}\prod_{k=1,2}\big(1+\lambda_{i,k}+(v_m)_{i,k}\big),
+\]
+\[
+ \widehat H(\lambda)=\sum_{i\in I}a_i(\lambda)\big(1+P(\lambda)+P(\lambda+v_i)\big)
+ +\sum_{\substack{i<j\\ i,j\in I}}\big(a_ia_j+b_{\{i,j\}}\big)(\lambda)
+ +G(\lambda_N),\qquad
+ G=\sum_{\substack{i<j,\ i,j\in N\\ e_i+e_j\in\mathcal W}}b_{\{i,j\}} .
+\]
+
+\begin{lemma}\label{t-lem:shape}
+Assume the conditions of Proposition~\ref{t-prop:top}.
+\begin{enumerate}
+\item $H(t)=\widehat H(\lambda(t))$ for every $t$.
+\item $G$ depends only on the blocks in $N$ and has degree at most $4$, and
+\[
+ \widehat H(\lambda)=G(\lambda_N)+Q(\lambda)+\sum_{i\in I}q_i(\lambda)\,
+ \ell_i(\lambda_N),\qquad
+ q_i=\lambda_{i,1}\lambda_{i,2},\quad
+ \ell_i(\lambda_N)=\sum_{j\in N}\langle\lambda,v_i\rangle_j,
+\]
+with $\deg Q\le2$. The same holds with $q_i$ replaced by $a_i$, the product of
+the two shifted coordinates of block $i$ (with a different $Q$).
+\item The homogeneous degree-four part of $H$ equals that of
+$\sum L_{i,1}L_{i,2}L_{j,1}L_{j,2}$, summed over $i<j$ in $N$ with
+$e_i+e_j\in\mathcal W$, where $L_{i,k}(t)=(At)_{i,k}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By definition $A_i=a_i(\lambda(t))$, $B_{ij}=b_{\{i,j\}}(\lambda(t))$,
+$p_0=P(\lambda(t))$, $p_i=P(\lambda(t)+v_i)$, and by
+Proposition~\ref{t-prop:digits}(2) the feasible pairs are the unit pairs and the
+pairs in $G$.
+
+(2) We work modulo the space of functions of degree at most $2$, writing
+$\equiv$. Fix $i\in I$. By \eqref{t-eq:shift},
+$1+P(\lambda)+P(\lambda+v_i)=c_i+\sum_{j}\langle\lambda,v_i\rangle_j$ with a
+constant $c_i$. The product of $a_i$ with $c_i+\langle\lambda,v_i\rangle_i$
+depends only on $\lambda_{i,1},\lambda_{i,2}$, so $\equiv0$. Since
+$a_i=q_i+(\text{affine})$, $a_i\ell_i\equiv q_i\ell_i$. What remains of the
+$i$-th single term is $\sum_{j\in I\setminus\{i\}}X_{ij}$ with
+$X_{ij}=a_i\langle\lambda,v_i\rangle_j$.
+
+Now let $i<j$ in $I$. By Proposition~\ref{t-prop:digits}(2),
+$v_{\{i,j\}}=v_i+v_j$, so $b_{\{i,j\}}=(a_i+E)(a_j+F)$ with
+\[
+ E=\prod_k\big(\alpha_k+(v_j)_{i,k}\big)-a_i,\qquad
+ F=\prod_k\big(\beta_k+(v_i)_{j,k}\big)-a_j,
+\]
+where $\alpha_k=1+\lambda_{i,k}+(v_i)_{i,k}$ and
+$\beta_k=1+\lambda_{j,k}+(v_j)_{j,k}$. Expanding, $E$ is affine in
+$\lambda_i$, $F$ is affine in $\lambda_j$, and
+$F=\langle\lambda,v_i\rangle_j+\text{const}$,
+$E=\langle\lambda,v_j\rangle_i+\text{const}$. Hence
+$a_ia_j+b_{\{i,j\}}=a_iF+a_jE+EF\equiv X_{ij}+X_{ji}$, since $EF$ and
+$a_i\cdot\text{const}$ have degree at most $2$. Summing over unit pairs
+cancels every $X_{ij}$ ($i\ne j$ in $I$) left by the single terms. Thus
+$\widehat H\equiv G+\sum_{i\in I}q_i\ell_i$, which is the claim. Each
+$b_{\{i,j\}}$ in $G$ is a product of four affine functions of
+$\lambda_i,\lambda_j$ with $i,j\in N$.
+
+(3) Substitute $\lambda=\lambda(t)$ in (2): $Q(\lambda(t))$ has degree at most
+$2$ and $q_i\ell_i$ at most $3$. Each $b_{\{i,j\}}(\lambda(t))$ in $G$ is
+$\prod_r(L_r+c_r)$ with the four linear forms
+$L_{i,1},L_{i,2},L_{j,1},L_{j,2}$ and constants $c_r$; expanding, it differs
+from $\prod_rL_r$ by a sum of products of at most three linear forms.
+\end{proof}
+
+\begin{corollary}\label{t-cor:derivative}
+Let $h\in\F^n$ with $Bh=0$. Then $\Delta_hH$ has degree at most $2$ and
+$\rk\pol(\Delta_hH)\le2\,|\{i\in I:(Ah)_i\ne0\}|$. In particular
+$\Delta_h\Delta_x\Delta_y\Delta_zH=0$ for all $x,y,z$, and $h$ lies in the
+radical of $\pol(\delta)$.
+\end{corollary}
+
+\begin{proof}
+$Bh=0$ means that $Ah$ vanishes on the blocks in $N$. By
+Lemma~\ref{t-lem:shape}, $H(t+h)+H(t)=\widehat H(\lambda+Ah)+\widehat H(\lambda)$
+with $\lambda=\lambda(t)$. The term $G(\lambda_N)$ is unchanged, $\ell_i$ is
+unchanged, $Q(\lambda+Ah)+Q(\lambda)$ is affine in $\lambda$, and
+$q_i(\lambda+Ah)+q_i(\lambda)=(Ah)_{i,1}\lambda_{i,2}+(Ah)_{i,2}\lambda_{i,1}
++(Ah)_{i,1}(Ah)_{i,2}$ is affine in $\lambda$ and zero when $(Ah)_i=0$. So
+$\Delta_hH$ is an affine function of $t$ plus one product of two affine
+functions of $t$ for each $i\in I$ with $(Ah)_i\ne0$; a product of two affine
+functions has polar rank at most $2$, and rank is subadditive. The last
+statement is Lemma~\ref{t-lem:polar}.
+\end{proof}
+
+\begin{remark}\label{t-rem:general}
+The proof of Theorem~\ref{t-thm:expansion} uses the support condition on $C$
+only to know that, for every $x$, the gate equations $y_i=z_{i,1}z_{i,2}$ have
+exactly one solution $y$. For any $(R,C,d)$ with this property (with $y(x)$
+that solution) the theorem, Corollary~\ref{t-cor:valuation},
+Propositions~\ref{t-prop:top} and~\ref{t-prop:digits}, Lemmas~\ref{t-lem:polar}
+and~\ref{t-lem:shape} and Corollary~\ref{t-cor:derivative} hold with the same
+proofs, except the clause of Proposition~\ref{t-prop:top}(5) that gate $s$ is
+unread. We checked the expansion on $300$ such systems whose gate-reading
+graph has a directed cycle (Certificate~\ref{t-cert:check}); we found no such
+system satisfying the odd-quotient condition, so we do not know whether the
+extension of Section~\ref{t-sec:expansion} beyond triangular circuits is ever
+non-vacuous.
+\end{remark}
+
+\begin{certificate}\label{t-cert:check}
+The program \texttt{t\_check.py} (deterministic seeds; Python with NumPy,
+exact integer arithmetic) verifies the statements of this section on explicit
+circuits, comparing each with an independent computation from the truth table.
+\begin{itemize}
+\item Theorem~\ref{t-thm:expansion}: $752$ random triangular circuits with
+$0\le n,s\le7$ ($383$ with $s<n$, $94$ with $s=n$, $275$ with $s>n$; dense
+$C$; including zero, constant and repeated operands, gates that are neither
+read nor used, $R=0$ and constant outputs). For every $t$ the identity
+$2^s\W_f(t)=2^n\sum_m2^{|m|}L_m(t)$ is checked as an equality of integers, the
+layers $L_m$ being enumerated over all $\lambda\in\F^{2s}$ and $\W_f$ computed by
+a fast Walsh--Hadamard transform of the truth table; for $675$ of them also
+each partial sum $S_m$ of the proof, computed directly over $(x,y)$, equals
+$2^{n+|m|}L_m$. The same identity holds on $300$ uniquely solvable cyclic
+systems (Remark~\ref{t-rem:general}). On all $477$ circuits with $s\le n$, the
+equivalence (a)$\Leftrightarrow$(b) of Proposition~\ref{t-prop:top} holds
+($17$ satisfy (a)).
+\item Propositions~\ref{t-prop:top}, \ref{t-prop:digits},
+Lemmas~\ref{t-lem:polar}, \ref{t-lem:shape} and
+Corollary~\ref{t-cor:derivative}: $1448$ circuits with every $D(t)$ odd built
+from condition (b) with $2\le s\le8$, $n\le12$ (oddness re-verified from the
+truth table), and $600$ found by blind rejection sampling among $20153$ random
+circuits with $1\le s\le4$. Together: $473$ with $I=\emptyset$, $355$ with
+$|I|=1$, $1220$ with $|I|\ge2$, $178$ with a feasible pair of non-units ($54$
+of these with $|I|\ge2$); $261976$ frequencies. For every circuit and every
+$t$: item by item Proposition~\ref{t-prop:top}; for every $m\subseteq[s]$ the
+formula of Proposition~\ref{t-prop:digits}(1); the pair feasibility rule;
+$D\equiv(-1)^\delta+4H\pmod 8$; the degree bounds; the identity
+$H=\widehat H\circ\lambda$ and both forms of Lemma~\ref{t-lem:shape}(2) by
+computing the algebraic normal form of
+$\widehat H-G-\sum_iq_i\ell_i$ on $\F^{2s}$; part (3); Lemma~\ref{t-lem:polar}
+on all $y$ for $n+6$ choices of $x$; Corollary~\ref{t-cor:derivative} on
+$17121$ nonzero directions $h\in\ker B$ (the rank bound is attained with
+nonzero rank on $4501$ of them). $H$ has degree exactly $4$ on $129$ of the
+circuits, and degree $3$ on $885$. Negative controls detect each of the
+following wrong variants on many circuits: omitting the linear carry
+$(1+p_0)a$, the binomial carry, the sign term $c$ or the doubles from $H$;
+$\langle Ax,Ay\rangle$ in place of $\langle Bx,By\rangle$; the constraint
+$b+1_m$ in place of $\mathbf1+b+1_m$.
+\item Primitive routines (Walsh transform, algebraic normal form, binary rank)
+are first compared with their naive definitions.
+\item Lemma~\ref{t-lem:decoder} on all $16$ functions $\F^2\to\F$,
+Remark~\ref{t-rem:noninvariance}, the carry identity of
+Proposition~\ref{t-prop:digits}(4) for $0\le c\le a\le15$, $0\le\beta\le3$, and
+Proposition~\ref{t-prop:quadratic} on $200$ random quadratic functions.
+\end{itemize}
+The output is reproduced in \texttt{t\_check.out}.
+\end{certificate}

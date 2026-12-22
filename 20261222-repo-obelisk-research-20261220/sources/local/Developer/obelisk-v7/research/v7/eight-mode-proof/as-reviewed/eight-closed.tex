@@ -1,0 +1,372 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp even Clifford entropy on eight modes},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Eight-mode entropy}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newcommand{\EE}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\id}{\mathrm{Id}}
+\begin{document}
+{\LARGE\bfseries\color{ink}Sharp even Clifford entropy on eight modes\par}
+{\large\color{teal}A variational proof with a rational interval certificate\par}
+\medskip
+\textbf{Abstract.} We prove the constant-one logarithmic Sobolev inequality for every even Hermitian amplitude on sixteen Majoranas. At an extremizing violation, the number operator is a scalar function of the amplitude. This gives coupled moment identities. We control the support of the normalized quadratic by its fourth moment and test the quartic projection against two correlated directions. A finite rational certificate excludes the remaining moment region. We include both the reduction and the verification procedure. The final section determines the optimum quartic operator norm bound in every dimension.
+
+\parttitle{1}{The theorem}
+Let $\gamma_1,\ldots,\gamma_{16}$ be Hermitian Majoranas with $\{\gamma_i,\gamma_j\}=2\delta_{ij}I$ acting irreducibly in dimension $256$. Use the normalized trace $\tau=\tr/256$, $\norm X^2=\tau(X^*X)$, and the Hermitian involutions $H_S=\ii^{|S|(|S|-1)/2}\prod_{i\in S}\gamma_i$ in increasing order. These form an orthonormal basis since each nonempty word changes sign under some generator conjugation. Write $X_k$ for the projection onto words of length $k$ and $N(X)=\sum kX_k$. Even elements commute with parity $\Gamma=H_{\{1,\ldots,16\}}$ and conversely.
+\begin{theorem}\label{main}
+Every even Hermitian $X$ satisfies
+\[
+ \boxed{D(X):=\tau(X^2\ln X^2)-(\tau X^2)\ln(\tau X^2)
+ \ \le\ E(X):=\sum_{j=1}^8 2j\norm{X_{2j}}^2 .}
+\]
+The logarithm is natural, $0\ln0=0$, and the constant one is optimal.
+\end{theorem}
+No scalar shift, sign or even degree is excluded. For sharpness take $I+tH_{\{1,2\}}$. Its energy is $2t^2$ and its entropy is $2t^2+O(t^4)$ at zero.
+
+\textbf{Proof plan.} Sections 2 and 3 restrict a hypothetical maximizing violation. Section 4 removes small quadratic mass, including zero. Sections 5--7 derive the moment and support constraints. Sections 8--10 give a computer-assisted contradiction by explicit inequalities, each checked over a closed box. The programs use rational arithmetic for the proof. Search and floating-point optimization only select coefficients.
+
+\textbf{Provenance.} We develop the earlier stationary reduction, the eight-mode quartic comparison and the adjacent-degree tests of the Obelisk entropy notes. The arguments needed from those notes are given here. For a peak spinor $\xi$, define $z_j=\langle\xi,X_{2j}\xi\rangle$. The search used both $\sum z_j=m$ and $\sum 2jz_j=h(m)$ together with $z_j^2\le W_ja_j$ and the spinor triangle of Section 4. The final certificate proves infeasibility even after dropping the $z_j$. It retains the quartic operator estimate and the opposite-parity threshold inequalities.
+
+\newpage
+\parttitle{2}{Reduction to a positive stationary amplitude}
+Suppose the supremum $\beta$ of $D/E$ over nonscalars exceeds one. Both sides are homogeneous of degree two. On $\tau X^2=1$, a Taylor expansion about the two scalar matrices gives $D=2V+O(V^{3/2})$ for $V=1-(\tau X)^2$, since $\op{X-\tau(X)I}\le16\sqrt V$. As $E\ge2V$, compactness gives a nonscalar maximizer.
+
+On the even algebra, counting signs gives $N=8\id-B$ with $B(X)=\tfrac12\sum_\ell\gamma_\ell X\gamma_\ell$. In a common eigenbasis of $X$ and parity let
+\[
+ M_{ij}=\tfrac12\sum_\ell|\langle e_i,\gamma_\ell e_j\rangle|^2.
+\]
+This symmetric matrix has row sum eight and is supported between opposite parities. Each entry is at most one. Apply Bessel in the real inner product to $e_i$ and $\ii e_i$ against the real-orthonormal list $\gamma_\ell e_j$. Thus $E(X)=\sum_{ij}M_{ij}(x_i-x_j)^2/512$. Taking $|X|$ preserves entropy and does not increase energy. It remains even and cannot be scalar since $D>0$.
+
+Choose a nonnegative maximizer with $\tau X^2=1$. Differentiating $D-\beta E$ on the whole even Hermitian space gives
+\[
+ g(X)=\beta N(X),\qquad g(x)=2x\ln x,\quad g(0)=0 .
+\]
+Indeed $x^2\ln x^2$ has continuous derivative on the real line and one may uniformly approximate that derivative by polynomials on a compact interval. The trace normalization cancels the linear term in the derivative. Every vector in the kernel must be carried into it by each $\gamma_i$, by positivity and $B(X)=8X-g(X)/\beta$. Irreducibility gives $X>0$. Put
+\[
+ D=D(X),\quad E=E(X),\quad b=\tau X,\quad m=\op X,
+ \quad a_j=\norm{X_{2j}}^2,\quad q=\sqrt{a_1},\quad h=g/\beta .
+\]
+In particular $\tau g(X)=0$.
+
+\textbf{Peak and threshold.} The top row gives neighbor sum $8m-h(m)\ge T(m)$ where $T(z)=z(8-2\ln z)$. On $[1,16]$ this function is positive and increasing. Cauchy and $M_{ij}\le1$ imply $256\ge m^2+T(m)^2/8$, so $1\le m<11$ since $\ln11<12/5$. For any $1\le H\le m$, $0\le t<H$ with $8t\le T(H)$, the peak and its disjoint neighbors give
+\begin{equation}\label{hinge}
+ \tau(X-tI)_+\ \ge\ \frac{9H-g(H)-9t}{256}.
+\end{equation}
+Indeed the peak contributes at least $H-t$ before normalization. The opposite-parity contribution dominates its row-weighted sum, at least $T(H)-8t$.
+
+\newpage
+\parttitle{3}{An exclusion near scalars}
+Let $\psi(r)=\ln\tau X^r$. For $r>1$ Cauchy applied to the integral of the derivative of $s^{r/2}$ gives
+\[
+ (x^{r/2}-y^{r/2})^2\le\frac{r^2}{4(r-1)}(x-y)(x^{r-1}-y^{r-1}).
+\]
+Sum with the hopping weights. Maximality and stationarity give
+\[
+ r\psi'(r)-\psi(r)=\frac{D(X^{r/2})}{\tau X^r}
+ \le\frac{\beta E(X^{r/2})}{\tau X^r}
+ \le\frac{r^2}{2(r-1)}\psi'(r).
+\]
+Thus $\psi(r)/(r(r-2))$ is nonincreasing, with continuous value $D/4$ at two. Taking account of the sign on either side gives $\psi(r)\le r(r-2)D/4$ for $r\ge1$. In particular $b\le e^{-D/4}$.
+
+Rotate the generators by skew normal form so that $X_2$ is diagonal in the pair signs $H_i=\ii\gamma_{2i-1}\gamma_{2i}$, $1\le i\le8$. Such orthogonal transformations preserve lengths by alternating multilinearity. Pinch $X$ to its diagonal $P$ in the joint occupation basis. This averages conjugations by products of the $H_i$ and preserves lengths. Each sign pattern has trace weight $1/256$ by expanding its product projection.
+
+If $X=P$, the energy is twice the Walsh degree form on the sign cube. The entropy of the squared values $s^2,t^2$ on one uniform sign is at most $(s-t)^2/2$. Normalize the nonnegative squares to $1\pm z$ and compare derivatives using $\operatorname{artanh} z\le z/\sqrt{1-z^2}$ on $[0,1)$. Iterating the conditional entropy identity and the convexity of entropy in its nonnegative input gives the sum of the single-coordinate bounds, contrary to $D>E$.
+
+Hence $R=X-P\ne0$, $w=\norm R^2$ and $d_R=E(R)/w\ge4$. Write $C_t=P+tR$, $\mathcal M_u(C)Z=uCZ+(1-u)ZC$. By the divided difference formula, obtained first on polynomials and then by uniform derivative approximation on the positive spectral interval,
+\[
+ \beta E(R)=\tau R(g(X)-g(P))
+ =2w+2\int_0^1\!\int_0^1\langle R,\ln\mathcal M_u(C_t)R\rangle\,du\,dt.
+\]
+Diagonalize $R$ with eigenvalues $r_i$ and let $c_i=(C_t)_{ii}$ there. Compression of a logarithm is bounded above by the logarithm of the compression, by integrating the inverse inequality from the Schur complement. Compress to diagonal matrices, where the compressed multiplication acts by $c_i$. The integrand is at most $\sum r_i^2\ln c_i/256$. Relative entropy for the probabilities $r_i^2/(256w)$ gives, for $p>2$,
+\[
+ \frac p{256w}\sum r_i^2\ln c_i\le D(R)/w+\ln(\tau X^p)
+ \le\beta d_R+p(p-2)D/4 ,
+\]
+using convexity for the diagonal and unitary averages. Thus $\beta d_R\le2+4/(p-2)+pD/2$. Use $p-2=\sqrt{8/D}$ to get $4<(\sqrt2+\sqrt D)^2$. Consequently $D>6-4\sqrt2$ and $b<0.92$.
+
+\newpage
+\parttitle{4}{Quartic concentration and the parameter box}
+For a unit parity spinor $\xi$ set $W_j=\sum_{|S|=2j}\langle\xi,H_S\xi\rangle^2$. Complementarity gives $W_j=W_{8-j}$ and rank-one expansion gives $\sum W_j=256$. Pair the rank-one projection with the sum of its conjugates by the 120 quadratic words. Counting the signs at odd intersection gives
+\[
+ 256W_1=\sum_{j=0}^8[120-4j(16-2j)]W_j,\qquad
+ 4W_2+W_3=112+7W_1.
+\]
+In the occupation representation with odd-index generators real and even-index generators imaginary, let $\mathcal C=\gamma_2\gamma_4\cdots\gamma_{16}K$, with $K$ conjugation. This involution preserves parity and acts by $(-1)^j$ on Hermitian length-$2j$ words. Real unit vectors for $\mathcal C$ have $W_1=W_3=0$, hence $W_2=28$. The quartic expectation vector of any spinor is a convex combination of those of its normalized real and imaginary parts, since the quartic words are real symmetric. Thus $W_2\le28$, whence $\op{X_4}\le\sqrt{28}\norm{X_4}$. Also $\sum(-1)^j W_j=256|\langle\mathcal C\xi,\xi\rangle|^2$ gives $W_2\ge12+2W_1$.
+
+Write $v=\sqrt{a_2}$. In an eigenbasis of $X$ let $x$ be its eigenvalue and $y$ the diagonal entry of $X_4/v$, or zero when $v=0$. Uniform averaging gives
+\[
+ |y|<5.3,\quad \EE y=0,\quad \EE y^2\le1,\quad\EE[xy]=v,\quad b^2+v^2\le1 .
+\]
+For each of the seven rows $(l,A,B,C,H,F,T)$ in \texttt{quartic.json}, divided by $10^7$, the checker proves $T>0$ and
+\[
+ A+Bx+Cx^2+(H-x)g(x)+(F-4lx)y+Ty^2\ge0
+\]
+on $[0,11]\times[-5.3,5.3]$. On each $x$ interval replace $g$ in turn by its upper secant and its lower midpoint tangent. Verify every quadratic Bernstein coefficient for both polynomials by minimizing the quadratic in $y$ on its interval. Subdivide as needed. Logarithms use the positive series for $2\operatorname{artanh}z$, with $z=(s-1)/(s+1)$ after scaling $s$ to $[1,2]$. The remainder after power 29 is at most $2z^{31}/(31(1-z^2))$.
+
+Since $\EE g=0$, $D+2v^2\le A+Bb+C+T-4lv+2v^2$. On every square of side $1/100$ meeting $0\le b\le0.92$, $v\ge0$, $b^2+v^2\le1$, one row makes this last expression strictly less than $142(1-b^2)/25$ at all corners. Convexity of the difference suffices. There are 7,720 squares. As $E\ge6(1-b^2)-4q^2-2v^2$ and $E\ge2(1-b^2)$, we obtain
+\[
+ \boxed{q^2>\tfrac{2}{25}(1-b^2),\quad q>0.11,\quad
+ 1<\beta<71/25,\quad E+2a_2<\tfrac{142}{25}(1-b^2).}
+\]
+
+\newpage
+\parttitle{5}{A quadratic direction and its exact sign law}
+Set $U=X_2/q=\sum d_iH_i$ with $\sum d_i^2=1$. In eigenbases of $X,U$ use the probability law on eigenvalues $x,u$ with weights $|\langle e_i,f_j\rangle|^2/256$. Then
+\[
+ \EE[F(x)P(u)]=\tau(F(X)P(U)).
+\]
+No commutation of these two operators is required. The marginal of $u$ is the law of $\sum d_i\epsilon_i$ on independent uniform signs. Write $s_i=d_i^2$, $S_j=\sum s_i^j$, $\Delta_i=s_i-1/8$, $\mu_j=\EE u^j$. Put $\delta=11/4-\mu_4$. Multinomial expansion gives
+\[
+ \mu_4=3-2S_2,\quad\mu_6=15-30S_2+16S_3,\quad
+ \delta=2\sum\Delta_i^2\in[0,7/4].
+\]
+On a box $\delta\in[d,D_*]$ use $p=3/8+\min(7/8,\operatorname{up}\sqrt{7D_*/16})$, where $\operatorname{up}$ rounds to the next millionth. Indeed $\Delta_i^2\le(7/8)\sum\Delta_j^2$ by the zero sum. Then
+\begin{align*}
+ S_3&=1/64+\sum(3/8+\Delta_i)\Delta_i^2\le1/64+p\delta/2,\\
+ \mu_6&\le23/2-(15-8p)\delta,\\
+ \norm{(U^3)_6}^2&=36\sum_{i<j<k}s_i s_j s_k=6(1-3S_2+2S_3)
+ \le63/16-(9-6p)\delta .
+\end{align*}
+Here $S_3=1/64+\sum(3/8+\Delta_i)\Delta_i^2$ uses $\sum\Delta_i=0$.
+
+\begin{lemma}\label{supp}
+With $\alpha=1/8+\sqrt{7\delta/16}$, one has
+\[
+ |u|\le\sum\sqrt{s_i}\le\sqrt\alpha+\sqrt{7(1-\alpha)} .
+\]
+\end{lemma}
+\begin{proof}
+The endpoints $\delta=0,7/4$ are immediate. Otherwise all $s_i\le\alpha$. Put $z=(1-\alpha)/7$. A quadratic majorant of $\sqrt t$ on $[0,\alpha]$ is
+\[
+ L(t)=\sqrt z+\frac{t-z}{2\sqrt z}
+ -\frac{(t-z)^2}{2\sqrt z(\sqrt\alpha+\sqrt z)^2}.
+\]
+Indeed the tangent excess equals $(t-z)^2/[2\sqrt z(\sqrt t+\sqrt z)^2]$. There is equality at $z,\alpha$. The list $\alpha,z,\ldots,z$ has the same sum and sum of squares as the $s_i$. Summing the quadratic proves the claim.
+\end{proof}
+The bound decreases with $\alpha$ on $[1/8,1]$. The checker rounds $\sqrt{7d/16}$ down to a millionth, then each square root in the final sum up to a millionth. This covers every unequal sign law in the box, including zero coefficients.
+
+\newpage
+\parttitle{6}{Two quartic directions and the adjacent lengths}
+Write $Y=X_4$, $P=X_6$, $V=U^2-I$ and use the real trace inner product. Define
+\[
+ A=\EE[xu^2]-b,\quad C=\EE[xu^3]-q\mu_4,\quad
+ c_j=\operatorname{Re}\tau(U X_{2j}X_{2j+2})\quad(0\le j\le7).
+\]
+Then $V$ has length four, $A=\langle Y,V\rangle$ and $C=\langle P,(U^3)_6\rangle$ since $U^3$ has only lengths two and six. In particular $A^2\le a_2(\mu_4-1)$ and $C^2\le a_3\norm{(U^3)_6}^2$.
+
+The map $T\mapsto(UT+TU)/2$ connects only neighboring even lengths. Indeed a pair word anticommutes at single intersection. Its raising part $L_j$ from length $2j$ to $2j+2$ has squared norm at most $K_j=(j+1)(8-j)/8$. Here are details. Fix the locations and choices of $2l$ singly occupied pairs. In the remaining $m'=8-2l$ slots an input consists of $k=j-l$ complete pairs. Raising adds one unused pair with coefficient $d_i$ up to a phase. For unit coefficients $t_S$ on the $k$-sets let $w=\sum_S|t_S|^2\sum_{i\in S}s_i$. The diagonal sum of squared contributions is at most $1-w$. Cauchy on the $k+1$ predecessors bounds the squared norm by $(k+1)(1-w)$. Alternatively each cross term for output $B$ is bounded by
+\[
+ 2|d_i d_j t_{B\setminus i}t_{B\setminus j}|
+ \le s_j|t_{B\setminus i}|^2+s_i|t_{B\setminus j}|^2 .
+\]
+Each occupied weight occurs once per possible addition. This gives $1-w+(m'-k)w$. When an addition is possible the smaller bound is at most $(k+1)(m'-k)/m'$, by intersection at $w=k/m'$. For $0\le j\le7$, $0\le l\le\min(j,7-j)$ this is at most $K_j$ by substitution. Blocks with no available addition give zero. Outputs for distinct blocks are orthogonal.
+
+Thus $c_0=bq$, $c_1=qA$, $c_j^2\le K_ja_ja_{j+1}$. Since $L_2V=(U^3)_6$, applying the raising bound to $Y-zV$ gives
+\[
+ (c_2-zC)^2\le\tfrac94 a_3(a_2-2zA+z^2(\mu_4-1)).
+\]
+This is the family behind the three-by-three positive semidefinite constraint. At a stationary point $h(X)=N(X)$, so for all $s,t$ and $f_j=s+2jt$,
+\[
+ \EE[u(sx+th)^2]=2\sum_{j=0}^7 f_j f_{j+1}c_j .
+\]
+In particular the same edges determine all three coefficients. Self-adjointness of $N$ also yields
+\[
+ \EE[hu]=2q,\qquad \EE[hu^2]=4A,\qquad
+ \EE[hu^3]=6C+2q\mu_4 .
+\]
+
+\newpage
+\parttitle{7}{The mixed fourth-power test}
+Define $V_4=\EE[xu^4]$, $R_4=(U^4)_4-5V$ and
+\[
+ J=\EE[(h-8x)u^4]+8b\mu_4+20A .
+\]
+Because $U^4$ has lengths zero, four and eight, moving $N$ across the trace gives $J=-4\langle Y,R_4\rangle$. The coefficient of $H_iH_j$ for $i<j$ in $U^4$ is $d_i d_j[4(s_i+s_j)+12(1-s_i-s_j)]$. Subtracting $5V$ in length four leaves $-8d_i d_j(\Delta_i+\Delta_j)$. Consequently
+\begin{align*}
+ \norm{R_4}^2/64
+ &=\sum_{i<j}s_i s_j(\Delta_i+\Delta_j)^2\\
+ &=\sum_i(s_i-2s_i^2)\Delta_i^2+\big(\sum_i s_i\Delta_i\big)^2
+ \le \delta/16+\delta^2/4.
+\end{align*}
+Here $s-2s^2\le1/8$ and $\sum s_i\Delta_i=\delta/2$. The inequality $(\Delta_i+\Delta_j)^2\le2(\Delta_i^2+\Delta_j^2)$ also gives $\norm{R_4}^2\le16\delta$ using $s_i(1-s_i)\le1/4$. This proves $J^2\le a_2\min(256\delta,64\delta+256\delta^2)$.
+
+The two tested directions $R_4,V$ have a controlled inner product. With $p$ from Section 5,
+\[
+ \langle R_4,V\rangle=-16\sum_i s_i(1-s_i)\Delta_i
+ =-16\left(\delta/2-S_3+S_2/8\right)
+ \le-8(9/8-p)\delta .
+\]
+For $z\ge0$ set
+\[
+ B_z=\tfrac74z^2+\left(4+16D_*-16z(9/8-p)-z^2\right)\delta .
+\]
+Expanding the squared norm now gives $\norm{R_4+zV}^2\le B_z$. For every $l>0$ we have the linear inequality
+\begin{equation}\label{mixed}
+ \boxed{\quad l a_2+B_z/l+J/2-2zA\ge0.\quad}
+\end{equation}
+Indeed $-J/4+zA=\langle Y,R_4+zV\rangle$. This retains the correlation between the projections even when the exact eight coefficients are unknown.
+
+\textbf{Other elementary inequalities.} Positivity and $u^2\le8$ give $b+A\ge0$, $0\le V_4\le8(b+A)$ and $V_4-2l(b+A)+l^2b\ge0$ for every $l$. The last follows from $\EE[x(u^2-l)^2]\ge0$. Every coordinate in the next section has absolute value below 32, by these inequalities, the norm bounds and $0\le\delta\le7/4$.
+
+\newpage
+\parttitle{8}{From moments to finite linear inequalities}
+For clarity we give the algebra of the certificate. Use the 27 auxiliary coordinates in this order
+\[
+ w=(1,b,q,b^2,q^2,bq,A,C,\delta,J,qA,q\delta,b\delta,
+ a_2,\ldots,a_8,c_2,\ldots,c_7,V_4).
+\]
+A product listed as a coordinate is used as such in linear forms. Write $F_2=\sum(2j)^2 a_j$. For each of the following 23 spectral features the right column gives its mean, except that the sixth moment uses an upper bound. Here $g=g(x)$ and the sums over edges include $j=0,1$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Features in order & Mean or upper bound\\\midrule
+$1,x,x^2$ & $1,b,1$\\
+$u,u^2,u^3,u^4,u^5,u^6$ & $0,1,0,11/4-\delta,0,23/2-(15-8p)\delta$\\
+$g,xu,gu$ & $0,q,2\beta q$\\
+$xu^2,gu^2$ & $b+A,4\beta A$\\
+$xu^3,gu^3$ & $C+q\mu_4,\ \beta(6C+2q\mu_4)$\\
+$x^2u$ & $2\sum c_j$\\
+$xgu$ & $\beta\sum(4j+2)c_j$\\
+$g^2u$ & $8\beta^2\sum j(j+1)c_j$\\
+$g^2,xg$ & $\beta^2 F_2,\ \beta E$\\
+$xu^4,gu^4$ & $V_4,\ \beta(8V_4+J-22b+8b\delta-20A)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Denote the feature vector by $\Phi$ and the right column by $M(\beta)w$. The table follows from Sections 5--7 and orthogonality. In particular $q\mu_4=11q/4-q\delta$.
+
+The equality $Lw=1-b^2-q^2-\sum_{j=2}^8a_j=0$ is used separately. The list $Gw\ge0$ in \texttt{model.py} has 303 entries. It begins with the nonnegative masses, the two parameter restrictions of Section 4 and interval bounds on $\delta,b,q$. For a square $X^2$ on $[l,h]$ we use the secant upper bound and tangent lower bounds at $l,(l+h)/2,h$. For each of $bq,q\delta,b\delta,qA$ we multiply the nonnegative distances from the two endpoints of each factor interval in all four combinations. For $A$ use
+\[
+ -b_{\max}\le A\le \sqrt{(7/4-d)(1-b_{\min}^2-q_{\min}^2)}
+\]
+with upward rounding. Use also the elementary inequalities for $V_4$ in Section 7. All these are necessary for the actual $w$, even though arbitrary solutions of the linear inequalities need not satisfy the product identities.
+
+\newpage
+\parttitle{9}{The dual contradiction on a closed box}
+The remaining entries of $G$ apply $lR+S/l\ge2|Z|$ for $Z^2\le RS$, $R,S\ge0$, $l>0$. For $c_j$ take $R=a_j$, $S=K_ja_{j+1}$, $2\le j\le7$. For $A,C$ use respectively $a_2,\mu_4-1$ and $a_3,63/16-(9-6p)\delta$. For $J/4$ use $a_2,\min(16,4+16D_*)\delta$. Include \eqref{mixed} and the inequalities
+\[
+ a_2-2zA+z^2(\mu_4-1)+\tfrac94 l^2 a_3\ \pm2l(c_2-zC)\ge0
+\]
+from Section 6. All chosen test parameters are explicit positive rationals for $l$ and rationals for $z$, nonnegative in \eqref{mixed}. None of $G,L$ depends on $\beta$.
+
+Use the interval $[\beta_0,\beta_1]=[1,71/25]$. The three quadratic Bernstein coefficients $M_i$ of $M$ are obtained by replacing $(\beta,\beta^2)$ respectively with
+\[
+ (\beta_0,\beta_0^2),\quad ((\beta_0+\beta_1)/2,\beta_0\beta_1),
+ \quad(\beta_1,\beta_1^2).
+\]
+For fixed $w$, $M(\beta)w$ is a convex combination of $M_iw$. The actual same $w$ satisfies the auxiliary constraints in all three checks.
+
+\textbf{Certificate format.} Each leaf stores integer vectors $\lambda,\eta,\sigma$, a sparse list of nonnegative integer multipliers $\gamma$ in three consecutive blocks of 303, and a positive integer $\nu$. The entries $\eta$ and the coefficient of $u^6$ in $\lambda$ are nonnegative. For $i=0,1,2$ compute
+\[
+ r_i=\lambda^T M_i+\sigma_i L+\gamma_i^T G .
+\]
+The checker proves $r_{i,0}+32\sum_{k=1}^{26}|r_{i,k}|<-9\nu/10$ exactly. Thus $\EE[\lambda^T\Phi]<-9\nu/10$. This use of the residual permits rounding the multipliers without any floating-point tolerance.
+
+For a peak interval $H\le m\le m_*$, put $h_t=(9H-g(H)-9t)/256$. The $\eta_t$ correspond in order to an initial segment of
+\[
+ (0.2,0.4,0.6,0.8,1,1.25,1.5,2,2.5,3).
+\]
+When $\eta_t>0$ the hypotheses of \eqref{hinge} are verified. The pointwise part of the certificate is
+\begin{equation}\label{dual}
+ \lambda^T\Phi(x,u)+\sum_t\eta_t[h_t-(x-t)_+]+4\nu/5\ge0 .
+\end{equation}
+It holds for $0\le x\le m_*$ and $|u|$ up to the rounded bound of Lemma~\ref{supp}. Its expectation is strictly below $-\nu/10$ by the preceding estimates. This contradiction excludes the box.
+
+\newpage
+\parttitle{10}{Exact verification of the cover}
+The root of \texttt{cover.json} represents the product
+\[
+ [0,0.92]_b\times[0.11,1]_q\times[0,1.75]_\delta
+ \times[1,2.84]_\beta\times[0,11]_m .
+\]
+Endpoints are integers divided by $10^4$, with the last pair stored upper first. An internal node gives the index of a lower endpoint, a strictly interior split, and two children. The verifier constructs the two closed subboxes itself. A leaf $-1$ is accepted only if $b_{\min}^2+q_{\min}^2>1$ or $25q_{\max}^2<2(1-b_{\max}^2)$. All other leaves use Section 9.
+
+\textbf{Pointwise arithmetic.} Split the $x$ interval at all active thresholds. On $[a,b']$ of width $d'$ the chord of $g$ lies above it with error at most
+\[
+ e=\min\{d', (d')^2/(4a)\}
+\]
+where the second term is omitted at zero. Indeed $g''(x)=2/x$ and the error for fixed width decreases on translation to the right, by the decreasing second derivative. At zero the maximum error is $2d'/\exp(1)<d'$. Thus every pair $(x,g(x))$ lies in the convex hull of the two vertical endpoint segments between the chord and its translate down by $e$.
+
+For fixed $u$, the expression in \eqref{dual} is quadratic in $(x,g)$. Its symmetric polar form replaces $x,g$ by endpoint averages, $x^2,g^2$ by products and $xg$ by the average of the two crossed products. Its diagonal recovers the expression. It suffices to check nonnegativity on all pairs of endpoint segments by bilinearity in homogeneous coordinates. In the degree-six Bernstein basis in $u$, bound each coefficient below using the endpoint intervals for $g$. Subdivide the resulting lower polynomial by midpoint de Casteljau until all coefficients are nonnegative. If this fails, bisect the $x$ interval. The verifier accepts only completed subdivisions.
+
+The integer scale for $x,g$ is $10^6 2^{32}$. For logarithms reduce to $s\in[1,2]$, $z=(s-1)/(s+1)$, and sum $2\sum_{j=0}^{40}z^{2j+1}/(2j+1)$ at scale $10^{30}$. Multiplication by $z^2\le1/9$ and flooring give error below two units in each stored power. Division loses less than one more unit. The analytic tail is below one unit. The allowance of 1,000 units per logarithm covers these errors, including each copy of $\ln2$ used in scaling.
+
+\textbf{Result.} Run \texttt{python3 -B verify.py}. The tree has 613 nodes, 43 geometric skips, 264 dual leaves, 792 coefficient checks in $\beta$ and 24,831 spectral interval nodes. The separate \texttt{audit.py} uses a symmetric Taylor test in $u$ and a different chord-error calculation. All boxes are excluded. Together with Sections 2--4 this proves Theorem~\ref{main}. \hfill$\square$
+
+\newpage
+\parttitle{11}{Quartic operator norms in arbitrary dimension}
+The conjugation argument alone does not always give a real basis. In the occupation representation on $n$ modes,
+\[
+ \mathcal C=\gamma_2\gamma_4\cdots\gamma_{2n}K,\qquad
+ \mathcal C^2=(-1)^{n(n+1)/2},\qquad
+ \mathcal C\Gamma\mathcal C^{-1}=(-1)^n\Gamma .
+\]
+Indeed it sends each generator to $(-1)^n$ times itself and sends $H_S$ to $(-1)^{|S|/2}H_S$ for even $S$. Quartic Hermitian operators commute with it. For odd $n$ it pairs opposite sectors. For $n\equiv2\bmod4$ it gives orthogonal pairs within a sector. In either case each eigenvalue is repeated, giving $\op{X_4}^2\le2^{n-1}\norm{X_4}^2$. For $4\mid n$ the real-vector reduction of Section 4 applies, though the length identities change with $n$.
+
+A further combinatorial argument gives the sharp squared constant for Hermitian quartics
+\[
+ \boxed{\displaystyle \sup_{X_4\ne0}\frac{\op{X_4}^2}{\norm{X_4}^2}
+ =\begin{cases}14& n=4,5,\\ \binom n2& n=2,3\ \text{or}\ n\ge6.\end{cases}}
+\]
+For $n<2$ the quartic space vanishes. By duality the squared constant is the maximum of $W_2$ over parity spinors. Indeed use Cauchy, then take coefficients equal to the expectations. Any occupation state gives $\binom n2$.
+
+For $n=2,3$ use complementarity and $\sum W_j=2^n$. For $n=4$ this gives $W_2\le14$, attained by a real parity spinor. Tensoring with one fixed occupation gives the same lower bound for five modes. For $n=5$ we have $W_2=15-W_1$. Expand the projection of $\mathcal C\xi$ and sum conjugations of the projection of $\xi$ by the ten generators. Real Bessel gives
+\[
+ 2\ge\sum_i|\langle\mathcal C\xi,\gamma_i\xi\rangle|^2
+ =2^{-5}\sum_{j=0}^5(-1)^j(10-4j)W_j=(5-W_1)/2 .
+\]
+Thus $W_1\ge1$ as needed.
+
+\textbf{Four-subset argument for $n\ge6$.} Put $v=2n$, $k=v(v-2)/8$. Index by four-subsets of $[v]$. Let $A_r$ be the indicator matrix of intersection size $r$ and $\mathbf J$ the all-ones matrix. We claim
+\[
+ B=kI-\mathbf J+\frac{k}{2(v-8)}A_1+\frac{k(v-10)}{4(v-8)}A_3\succeq0.
+\]
+Given this, take the real Gram matrix of the vectors $\langle\xi,H_S\xi\rangle H_S\xi$. It vanishes on $A_1,A_3$ by anticommutation. Its trace is $W_2$ and the sum of entries is at least $W_2^2$ by projecting the vector sum onto $\xi$. Pairing with $B$ gives $W_2^2\le k W_2$.
+
+\newpage
+\parttitle{12}{Verification of the four-subset matrix}
+For $0\le j\le4$ put $M_j(S,T)=\binom{|S\cap T|}{j}$, so $M_0=\mathbf J$, $M_4=I$. The intersection indicators satisfy
+\[
+ A_3=M_3-4I,\qquad A_1=M_1-2M_2+3M_3-4I .
+\]
+Let $V_i$ be the span of the functions $1_{I\subset S}$ for $|I|=i$ on four-subsets $S$, with $V_{-1}=0$. Summing over one-element extensions gives $V_{i-1}\subseteq V_i$ and $V_4$ is the entire space. On $V_i\ominus V_{i-1}$ the eigenvalue of $M_j$ is
+\[
+ \binom{4-i}{j-i}\binom{v-j-i}{4-j}
+\]
+with zero when $j<i$.
+
+To verify the formula, let $U_j$ take a function on $j$-sets to the sum over immediate predecessors of each $(j+1)$-set. Let $D_{j+1}=U_j^*$ for counting measure. Counting paths yields
+\[
+ D_{j+1}U_j-U_{j-1}D_j=(v-2j)I .
+\]
+The second term is zero at level zero. If $D_i f=0$, induction gives
+$DU^r f=r(v-2i-r+1)U^{r-1}f$, with levels understood. The subspace $U^{4-i}\ker D_i$ spans $V_i\ominus V_{i-1}$ since the domain at level $i$ splits into $\ker D_i$ and the image from below, and $D^{5-i}U^{4-i}f=0$. Finally $M_j=U^{4-j}D^{4-j}/((4-j)!)^2$, by counting intermediate $j$-sets. The formula follows.
+
+Substitution gives the eigenvalues of $B$, in order $i=0,\ldots,4$,
+\[
+ 0,\qquad \frac{k(v-4)(v-12)(v-2)}{12(v-8)},\qquad
+ 0,\qquad \frac{k(v-6)(v-4)}{4(v-8)},\qquad 0 .
+\]
+These are nonnegative for $v\ge12$. This finishes the quartic norm argument independently of the computer-assisted entropy comparison.
+
+\medskip
+\textbf{Scope and files.} The entropy conclusion here concerns eight modes. The all-dimension assertion concerns the quartic norm. The files \texttt{model.py}, \texttt{verify.py}, \texttt{quartic.py}, \texttt{cover.json} and \texttt{quartic.json} suffice for the primary proof replay. The second replay uses \texttt{audit.py} and the two JSON files. The single file \texttt{standalone.py} embeds both certificates for the primary verification. The optional numerical programs do not enter the logical verification.
+\end{document}
+

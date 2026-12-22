@@ -1,0 +1,50 @@
+\def\papertitle{Charge from comparisons of pairs}
+\def\code{Note 01}
+\def\field{Combinatorics and algebra}
+\input{layout.tex}
+\opening{Representation theorem}{Comparing two unordered pairs gives three possible intersection patterns. Recording the changes in those patterns determines four charges. A requirement on consecutive observations uniquely determines their multiplication. The same construction identifies the binary form governing the commutation of Pauli operators.}
+\sect{A comparison and a change of comparison}
+Let $E$ be the two-element subsets of a set $P$ with at least four elements. Every element of $E$ is available. For $A,B\in E$ write $\rho(A,B)=I,O,D$ when $|A\cap B|=2,1,0$, respectively. These are all the orbits of ordered pairs of elements of $E$ under relabelling of $P$. Indeed, a matching of the common and exclusive endpoints extends to a permutation of their finite union with the target endpoints, and then by the identity.
+
+Fix $R=ab$, where $ab$ abbreviates $\{a,b\}$. The observations $ab,ac,cd$ realize the three profiles relative to $R$. Direct pairwise profiles lose information under composition. The chains $ab,bc,ab$ and $ab,bc,cd$ both read $O,O$, although their endpoints are identical in the first chain and disjoint in the second.
+
+Write $C=\{I,O,D\}$. For observations with profiles $r,s$ relative to the same reference, retain the membership tests that change,
+\[
+ \Delta(r,s)=\{r\}\mathbin\triangle\{s\},\qquad
+ Q=\{\varnothing,\{I,O\},\{O,D\},\{D,I\}\}.
+\]
+\thm{Theorem 1}{There is exactly one operation $m:Q^2\to Q$ satisfying
+\[
+ m(\Delta(r,s),\Delta(s,t))=\Delta(r,t)\qquad(r,s,t\in C).
+\]
+It is symmetric difference.}
+\prf Symmetric difference cancels the two occurrences of $\{s\}$ and preserves even cardinality. Conversely, any two nonempty changes meet in a label $s$. Use it as the middle profile and take the other label in each change as the corresponding endpoint. An empty change repeats its adjacent profile. Thus every ordered pair of changes occurs, including two equal changes, so the displayed condition fixes every product.\done
+
+The middle-label argument breaks at four profiles. Two disjoint two-element changes then have no composable representatives. This locates the role of three profiles in the uniqueness argument.
+\cont{The binary form and its signed lift}
+\sect{One table, three presentations}
+Identifying subsets with their indicator vectors makes $Q$ the even-parity subspace of $\F_2^3$. In coordinate order $(I,O,D)$ the second bit is the sum of the other two. The following is one naming convention.
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Change & Indicator & $(D,I)$ & Label & Name\\ \hline
+$\varnothing$ & 000 & 00 & $0$ & neither\\
+$\{I,O\}$ & 110 & 01 & $X$ & isn't\\
+$\{O,D\}$ & 011 & 10 & $Z$ & is\\
+$\{D,I\}$ & 101 & 11 & $XZ$ & both\\ \hline
+\end{tabular}
+\end{center}
+Composition is addition in $\F_2^2$. The map from profile arrows to charges preserves composition and identity, so it is a functor from the pair groupoid to the group viewed as a one-object category. Four values require two bits in a fixed-length binary code.
+
+\thm{Proposition 2}{Intersection parity is the alternating form $B((a,b),(c,d))=ad+bc$. It detects distinct nonzero charges, and the two tests against $X,Z$ determine a charge.}
+\prf Expanding the dot product of the two indicators gives $bd+(a+b)(c+d)+ac=ad+bc$. The two tests read the two coordinates. Distinct nonempty changes intersect in exactly one element.\done
+
+\sect{Which signs are determined?}
+Use the standard Pauli matrices and choose lifts $L(0)=1$, $L(X)=i\sigma_x$, $L(Z)=i\sigma_z$, $L(XZ)=i\sigma_y$. With $u=(a,b)$ and $v=(c,d)$, moving factors into the order $X$ then $Z$ gives
+\[
+ L(u)L(v)=(-1)^{ac+bd+ad}L(u+v)=(-1)^{B(u,v)}L(v)L(u).
+\]
+The function $q$ in $L(u)^2=(-1)^{q(u)}1$ obeys $q(u+v)=q(u)+q(v)+B(u,v)$. Choosing $q(X),q(Z)$ permits four refinements. If the three active values must agree, their common value is forced to be one. Port renaming alone fixes the three profile types and does not impose this additional symmetry.
+
+\evidence{The folder \file{forcing/second} contains the Lean statements in \file{Profiles}, \file{Changes}, \file{Realization}, \file{ChargeBridge} and \file{Pauli}. The finite checker covers all 27 chains, 16 products and six active labellings.}{For the binary commutator convention see D. Gottesman, \src{https://arxiv.org/abs/quant-ph/9705052}{\textit{Stabilizer Codes and Quantum Error Correction}} (1997), ch.~3.}
+\end{document}

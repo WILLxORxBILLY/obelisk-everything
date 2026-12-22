@@ -1,0 +1,133 @@
+\input{style.tex}
+\newcommand{\occ}{C_{\rm occ}}
+\newcommand{\avD}{\overline D}
+\head{The Mixed Flag Theorem}
+Use nats, $L=\ln2$ and $c=L\occ=0.747258528103\ldots$ from [1]. The first signal and reservoir modes are $A,B$, and the other $m$ pairs are $R,T$. All states commute with total parity. Let $X,Y$ denote the occupations of $A,B$ and suppose
+\[
+ (p_{00},p_{10},p_{01},p_{11})=(w,a,b,0),\qquad w=1-a-b .
+\]
+Assume the state of $R$ conditional on $00$ and $10$ is the same $\rho_0$ and that conditional on $01$ is $\rho_1$. Absent branches impose no constraint. These states can be mixed, noncommuting and entangled internally. Define
+\[
+ D_i=mL-S(\rho_i),\qquad \avD=(1-b)D_0+bD_1 .
+\]
+Write $H_1=A^\dagger B+B^\dagger A$, $E_1=1-\langle H_1\rangle$. The conditional entropies below use the classical records and the quantum register $R$.
+\panel{\[
+ S(X|R)-S(Y|R)\le cE_1+0.36\,\avD .                            \tag{1}
+\]
+This is a sufficient correction. Its optimal value remains open.}
+Let $\chi$ be the entropy of the mixture of $\rho_0,\rho_1$ with weights $w/(w+b),b/(w+b)$ minus the corresponding mean entropy. Put $J=(w+b)\chi$, zero when $w+b=0$. Direct expansion gives
+\[
+ S(X|R)-S(Y|R)=h(a)-h(b)+J,\qquad
+ J\le wD_0+bD_1\le\avD .
+\]
+The first inequality follows because the mixture entropy is at most $mL$. For large $a/(1-b)$ the next page recovers part of $J$ by measurement. For small $a/(1-b)$ page 3 uses the actual loss of hopping due to distinguishability. The argument covers all dimensions of $R$.
+
+\newpage
+\head{The Two Measurements Theorem}
+Measure $R$ in a parity respecting eigenbasis of $\rho_0$ or $\rho_1$ and call the classical result $M$. Either choice commutes with $H_1$. For the measured probability distributions define $J_M$ as on page 1 with Shannon entropy. Then
+\[
+ H(X|M)-H(Y|M)=h(a)-h(b)+J_M\le cE_1 .
+\]
+Indeed after each outcome the hopping expectation is bounded by twice the square root of the product of the conditional $10$ and $01$ probabilities. Apply the scalar occupation inequality [1, p. 7] and average. Equivalently, when the entropy difference is positive, complement the labels as needed and use the defining maximum of $\occ$. Parity respecting measurements are possible because both states are even.
+
+Dephasing increases the entropy of the mixture and leaves the diagonalized component unchanged. Its increase on the other component is no more than that component's deficit to maximal entropy. The two choices therefore give
+\[
+ S(X|R)-S(Y|R)-cE_1\le\min(wD_0,bD_1).
+\]
+For $b<1$ put $u=a/(1-b)$. Since $w=(1-b)(1-u)$,
+\[
+ \min(wD_0,bD_1)\le\frac{1-u}{2-u}\avD .
+\]
+This follows by taking the weighted average of the two entries with weights $1/(2-u),(1-u)/(2-u)$. For $u\ge7/16$ this proves (1). For $b=1$ the desired inequality holds directly.
+
+\sub{A useful sharper charge}
+For these larger $u$ one may retain the minimum instead of $0.36\avD$. In particular if either conditional state is maximally mixed, the excess vanishes. The measurement is a proof device. No outcome register or extra communication is used by the physical encoder.
+
+\newpage
+\head{The Small Weight Theorem}
+For $u\le7/16$ let $r=\|\sqrt{\rho_0}\sqrt{\rho_1}\|_1$ be root fidelity. Then
+\[
+ \langle H_1\rangle\le2\sqrt{ab}\,r,\qquad
+ J\le h\bigl(b(1-r^2)\bigr).
+\]
+For the first claim purify the state and take the normalized $10$ and $01$ components on the remainder. Their inner product in site order gives the hopping after taking twice its real part and multiplying by $\sqrt{ab}$. The largest possible absolute overlap of purifications is $r$, by polar decomposition of the two square roots. For the second claim choose two purifications realizing this overlap. Discarding the purifying register cannot increase the mutual information with the classical label. The resulting upper bound for $\chi$ is the entropy of a mixture of two pure vectors. Dephase it in a basis starting with the first vector and containing the normalized orthogonal component of the second. Its entropy is then $h(b(1-r^2)/(w+b))$. Concavity of binary entropy gives the asserted bound on $J$. Use continuity for zero weights.
+
+Since $J\le\avD$, the left side of (1) minus its right side is bounded above by
+\[
+ h(v(1-b))-h(b)+0.64h(b(1-r^2))
+ -0.747\bigl(1-2r\sqrt{v b(1-b)}\bigr),\qquad v=7/16 .
+\]
+Increasing $u$ to $v$ is valid because $a\le v<1/2$. The expression is below $-0.01$ on the full unit square in $(b,r)$.
+
+\sub{Reproducible rational certificate}
+The file \texttt{certify.py} bisects both axes until each box passes. It bounds entropy by endpoint values and its maximum at $1/2$, and $b(1-b)$ by its value nearest $1/2$. Square roots are rounded up on a $10^{-12}$ grid by integer arithmetic. Logs are reduced to $[1,2]$ and enclosed by the first ten odd terms of $2\operatorname{atanh}((x-1)/(x+1))$ with a geometric remainder. All comparisons use rational arithmetic. The 3,541 leaves cover area one, with maximum depth nine.
+
+\newpage
+\head{The Physical Composition Theorem}
+Let $F=S(AR)-S(BT)$, $E=E_1+E_{\rm tail}$, and $F_y=S(R|Y=y)-S(T|Y=y)$. Let $d_A,d_B$ be entropy gains on dephasing the respective first modes in their own marginals. Conditioning on $Y$ preserves the tail hopping on average. Expanding the two pinched entropies as in [2] gives
+\[
+ F-cE\le d_B-d_A+
+ \sum_y p_y(F_y+0.36D_y-cE_y),
+\]
+where $E_y$ is mean tail energy in branch $y$. This is an explicit condition on actual mixed continuations. In particular, if $d_B\le d_A$ and the average continuation charge on the right is nonpositive, the occupation coefficient holds.
+
+\panel{It suffices that $d_B\le d_A$ and $\sum_y p_yF_y\le0.027 E_{\rm tail}$. In particular, both conditioned tail states can be pure jointly on $RT$ while their signal marginals are mixed and noncommuting. The conclusion allows extensive nonzero hopping.}
+Indeed $D_y\le 2E_y$ by the fermionic logarithmic Sobolev bound [1, p. 8]. For a pure component in matching parity this follows by vectorizing the state, differentiating the Carlen--Lieb inequality at exponent two and identifying the mean Clifford degree with the energy. For opposite parity take two identical copies. The grouped marginals are products, energy adds and the double copy has matching parity. Divide by two. For mixed states use an ensemble of parity eigenvectors and concavity. Thus $0.027+2(0.36)=0.747<c$. Conditional joint purity gives $F_y=0$ by the Schmidt decomposition.
+
+\sub{Limits of the reduction}
+The equality of the two $Y=0$ conditional signal states and the missing $11$ branch are used on pages 1--3. The recursion alone does not establish the required continuation charge. Pages 5--6 give a second result independent of both restrictions.
+
+\newpage
+\head{The Signal Entropy Theorem}
+Now take arbitrary parity invariant states. Split off $p$ prefix pairs, leaving $m$ pairs on the tail $R,T$. Measure both prefixes in matched occupation bases with outcomes $X,Y$. Put $s_X=\sum_x p_x S(R|X=x)$ and
+\[
+ \beta=c-\ln\cosh c,\qquad \gamma=\ln(1+e^{-c}).
+\]
+One has $\beta/L>0.7079757$ and $\gamma/L<0.55941$. For any comparison density $\theta$ on the entire reservoir define $F_\theta=S(AR)-S(BT)-D(\rho_{BT}\Vert\theta)$. Here $A,B$ denote whole prefixes.
+\panel{\[
+ F_\theta-cE\le s_X-m\beta+\min\{\eta,p\gamma\},                 \tag{2}
+\]
+where $\theta\preceq e^\eta\mathcal D_B\theta$ and $\mathcal D_B$ pinches the prefix. The $p\gamma$ alternative requires no condition on $\theta$.}
+Signal pinching gives $S(AR)\le H(X)+s_X$. For the first alternative the comparison cross entropy is at least $H(Y)+S(T|Y)-\eta$ by log monotonicity [2]. Also $H(X)-H(Y)\le cE_{\rm prefix}$ by [1].
+
+For the second alternative drop relative entropy. Measuring $A$ gives
+$S(BT)=I(X:BT)+S(BT|X)\ge I(X:Y)+S(BT|X)$, using the state after this measurement. By the reservoir bound [3], each of $S(T|Y)$ and $S(BT|X)$ is at least $mI(z)$ for $z=\langle H_{\rm tail}\rangle/m$ and $I(z)=L-h((1-z)/2)$. For the latter bound, apply the proof of [3] across $R$ versus $BT$ in each branch. The unused $B$ modes are spectators. Product moments only see the tail marginals. Average by convexity. Conditioning on a prefix commutes with tail hopping. For $m=0$ omit this term.
+
+Finally $H(X|Y)\le\sum_i h(q_i)$ for $q_i=\Pr(X_i\ne Y_i)$, and $\langle H_i\rangle\le q_i$. Hence $H(X|Y)-cE_{\rm prefix}\le p\gamma$ by scalar maximization. The common tail estimate is $I(z)+c(1-z)\ge\beta$ by the Legendre transform. This proves (2).
+
+\newpage
+\head{The Conditional Input Support Theorem}
+Let $N=p+m$. Write $A_i$ for encoder and $B_j$ for decoder Kraus maps, and vectorize input first as in [1]. For each $j$ span the input tail vectors obtained by fixing the input prefix string $x$ and taking all output coordinates of all vectors $|B_j A_i\rangle\!\rangle$. Write $r_j$ for the largest such dimension over $x$. Use the matched frames of the hopping realization [4]. Take $\eta_j$ for the prefix order bound on normalized $B_jB_j^\dagger$. Frames and splits may depend on $j$.
+
+\panel{Restrict to factorizations admitting these representations with
+\[
+ \ln r_j+\min(\eta_j,p\gamma)\le m\beta+N^{3/4}
+\]
+for every nonzero branch. The leading multiplier is $\occ=1.078066172756\ldots$. One may also admit branches obeying the earlier conditional output support theorem [2].}
+Here and below ignore zero-probability branches. For the filter $((I+H/N)/2)^l$, $l=\lfloor\sqrt N\rfloor$, the input and output operators are sums of at most $(2N+1)^l$ paired Majorana words. Each input word permutes prefix strings and maps the tail by a unitary at each label. Thus the filtered signal span at each prefix has dimension at most $r_j(2N+1)^l$. The traced encoder environment merely mixes its vectors. This gives $s_X\le\ln r_j+o(N)$. The output comparison is a mixture of word conjugations in the chosen frame, preserving the order bound [2]. Apply (2) on each branch and use the Filter Cost Theorem [4] to obtain
+\[
+ \ln(2^{N-1}/k)+2\ln P\le c\langle N-H\rangle_{\rm filtered}+o(N).
+\]
+Here $P$ denotes success. As shown in [2, p. 6], the record tests give $-\ln P=o(N)$ and mean energy at most $N a_t+o(N)$ in the limsup sense at fixed $t$, where $a_t=1-(1-\varepsilon)^{1/(2t)}$. This gives $1-R_t\le\occ a_t$ for the restricted class. The empty tail with diagonal outputs includes the occupation construction [1], giving equality in the leading multiplier. All flags count toward $k$.
+
+\newpage
+\head{A Mixed Flag Witness}
+Take two tail pairs, with one particle per pair. Set $q=0.17$ and form a product of two vectors $\sqrt{x}|10\rangle+\sqrt{1-x}|01\rangle$, using $x=q$ and $x=1-q$ respectively. Call this vector $U$. Apply the same real mode rotation to both sides of the tail to get $V$, using angle $\alpha$ satisfying
+\[
+ \sin^2\alpha=(1-r)/(1-2q)^2,\qquad r=0.70 .
+\]
+The two occupied orbitals have determinant overlap $\cos^2\alpha+4q(1-q)\sin^2\alpha=r$. The simultaneous rotation leaves the hopping unchanged. Their signal marginals have the same full spectrum and do not commute. In the one-particle sector the unequal entries $q^2,(1-q)^2$ are rotated through $\alpha$.
+
+Put $a=0.535$, $b=0.057$ and $w=1-a-b$. Use the state
+\[
+ w|00,U\rangle\langle00,U|+|\psi\rangle\langle\psi|,
+ \qquad |\psi\rangle=\sqrt a|10,U\rangle+\sqrt b|01,V\rangle .
+\]
+In site order both first-mode marginals are already dephased. Conditional tails on $RT$ are pure, with hopping per tail pair $2\sqrt{q(1-q)}=0.7512656\ldots$. Independent copies give extensive tail hopping. The direct three-pair multiplier is approximately $0.61529$, well below the optimum. This example demonstrates the hypotheses, not an improved code. A spectator layer of perfect pairs common to both branches also gives arbitrary tail length.
+
+\sub{References in the archive}
+[1] \emph{A variational formula for joint Majorana memory}, pp. 6--8.\\
+{}[2] \emph{Coherence and conditional memory}, pp. 1 and 3--6.\\
+{}[3] \emph{The reservoir dimension bound}, pp. 1--2.\\
+{}[4] \emph{Composing Clifford memory bounds}, pp. 3 and 9--10.
+\end{document}

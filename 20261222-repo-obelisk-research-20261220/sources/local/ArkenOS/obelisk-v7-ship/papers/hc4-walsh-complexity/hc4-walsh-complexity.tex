@@ -1,0 +1,73 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\J}{J}
+\newcommand{\W}{W}
+\newcommand{\Wsp}{\mathcal{W}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\pol}{pol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vtwo}{v_2}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{certificate}[theorem]{Certificate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\title[2-adic Walsh divisibility and small cycle polynomials]{2-adic Walsh
+divisibility and the multiplicative complexity of small cycle polynomials}
+\author{Anonymous preprint}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+The multiplicative complexity of a Boolean function is the least number of
+AND gates in a circuit over $\{\wedge,\oplus,1\}$, where AND gates may reuse
+the outputs of earlier AND gates through arbitrary affine combinations. We
+study lower bounds obtained from the 2-adic valuations of the Walsh
+coefficients. A circuit with $s\le n$ AND gates on $n$ inputs has all Walsh
+coefficients divisible by $2^{n-s}$, and when the quotient is odd its next two
+2-adic digits are a quadratic and a quartic polynomial in the frequency whose
+shape is controlled by the linear algebra of the circuit. For the parity
+$\HC_m$ of the number of directed Hamiltonian cycles of the complete digraph
+on $m$ vertices this gives $9\le J_1(\HC_4)\le 15$, $J_2(\HC_4)\ge 8$ for two
+affine outputs with an arbitrary decoder, and $J_1(\HC_5)\ge16$,
+$J_2(\HC_5)\ge15$, against the degree bounds $3$ and $4$. The four-vertex
+lower bounds are kernel-checked in Lean~4. We also prove exact formulas for
+the number of AND gates needed when $w$ affine outputs feed a free decoder, for
+quadratic functions and for sums of disjoint cubic monomials. All bounds are
+linear in the number of inputs; the method cannot exceed the number of inputs.
+\end{abstract}
+
+\maketitle
+
+\input{part-intro}
+\input{part-theory}
+\input{part-hc4}
+\input{part-hc5}
+\input{part-width}
+\input{part-formal}
+\input{bib}
+
+\end{document}

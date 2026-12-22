@@ -1,0 +1,90 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={What survives a change of participants?},pdfsubject={Direct comparison and fixed witnesses},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Distinction}\quad /\quad\hyperlink{pg2.1}{Exchange}\qquad\textbf{\thepage}\enspace /\enspace 2}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad THE DISTINCTION}
+\headline{What survives a change of participants?}{1}
+\textbf{Knowing that two pairs are both other does not tell us that the same probes distinguish them.} Even a perfect symmetry of the comparison table can change which probes do the distinguishing.
+
+\secx{A counterexample with both participants replaced}
+Start with charge and otherness. Model it by a symmetric binary table $B$ with $B(x,x)=0$. Take four charges $a,b,c,d$, each other to every different charge. Compare the pairs $(a,b)$ and $(c,d)$. Their direct comparison is yes in both cases. Probe $a$ separates the first pair and gives yes to both members of the second. The two sets of witnesses are disjoint.
+
+For a pair $x,y$ write $D_{xy}(p)=B(x,p)\oplus B(y,p)$, where $\oplus$ means disagreement. A witness is a probe $p$ with $D_{xy}(p)=1$. If a relabeling $F$ preserves the table, direct substitution gives
+\band{D_{Fx,Fy}(Fp)=D_{xy}(p).}
+The distinction follows the probes. Keeping the probe fixed asks for $D_{Fx,Fy}(p)=D_{xy}(p)$, a different requirement. No motion or relabeling is assumed to occur.
+
+\secx{What if every fixed probe keeps its distinctions?}
+Suppose this last equality holds for every pair and probe. Fix any charge $a$, and write $d(p)=D_{a,Fa}(p)$. Comparing $x$ with $a$ shows that the same columns flip for every row,
+\[
+B(Fx,p)=B(x,p)\oplus d(p).
+\]
+Putting $p=Fx$ and using symmetry and the false diagonal gives $d(Fx)=d(x)$. Applying the row formula to both endpoints now yields
+\band{B(Fx,Fy)=B(x,y)\oplus d(x)\oplus d(y).}
+A direct answer flips precisely when just one endpoint witnesses the change. If $k$ of $N$ charges witness it, exactly $k(N-k)$ unordered pairs change their direct answers.
+
+\secx{The obstruction and the surviving invariant}
+Preserving both kinds of comparison throughout the table forces $d$ to be constant. With distinct rows, $d=0$ leaves every charge in place. With $d=1$ every row must have a bitwise complement and every charge moves to that complement. Consequently, these joint symmetries can take any charge to at most two positions, including itself.
+
+Even when direct comparisons change, the parity around every triangle survives. In the expression below, each endpoint contributes its flip twice.
+\band{B(Fx,Fy)\oplus B(Fy,Fz)\oplus B(Fz,Fx)=B(x,y)\oplus B(y,z)\oplus B(z,x).}
+\source{\sa{Formal proof}\quad \texttt{Change.follow}, \texttt{common}, \texttt{cut} and \texttt{simultaneous} check the transport and obstruction laws. \texttt{Change.triangle} checks triangle parity. The count follows by multiplying the sizes of the two groups.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad THE EXCHANGE}
+\headline{Which participants must change?}{2}
+Take one positive pair $a,b$ and set $d=D_{ab}$. Both endpoints witness the difference. Suppose $a$ moves to $b$. Permit each other participant to stay put or undergo this same difference. This is an added restriction on the allowed changes. It does not presume which charges get selected.
+
+\secx{The selection rule follows}
+Let $m(x)$ be one if the row of $x$ changes and zero otherwise. For every probe $p$, impose only
+\[
+ B(Fx,p)=B(x,p)\oplus m(x)d(p).
+\]
+To keep the direct comparison between $a$ and every $x$, we need $B(Fx,b)=B(x,a)$. The left side is $B(x,b)\oplus m(x)$ since $d(b)=1$. Hence
+\band{m(x)=B(x,a)\oplus B(x,b)=d(x).}
+\textbf{Exactly the witnesses must move.} Requiring agreement on the comparisons involving just the departing charge already selects the entire moving set. For two arbitrary participants the direct answer changes by $m(x)d(y)\oplus m(y)d(x)$, which vanishes under the selected rule.
+
+\secx{Existence is a separate question}
+Write $r_x$ for the full row of $x$. The rule can be realized exactly when every witness $x$ has an existing partner with row $r_x\oplus d$. Nonwitnesses need no partner. With distinct rows this determines the map uniquely. Each moving charge remains a witness and a second application restores it. In a table consisting of the path $a$--$b$--$c$--$d$, the first edge has witnesses $a,b,c$. The required partner of $c$ is absent, so the rule cannot always run.
+
+\secx{The earlier 512-charge preparation}
+Use the positive half of the ten-bit comparison space from the walk experiment. In coordinates $(b,u,v)$, take $a=(0,0,0)$ and the other endpoint $(1,1,0)$, with each of the last two entries a four-bit integer. Exactly 256 records witness this difference. Both changes below exchange the same two endpoints.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{lrrr}
+ &\text{charges moved}&\text{direct answers changed}&\text{witness sets changed}\\\hline
+ \text{Move everyone}&512&65{,}536&0\\
+ \text{Move witnesses only}&256&0&65{,}536
+\end{array}
+\]
+The last two columns count unordered pairs out of 130,816. Both maps undo themselves on repetition. Observing the two exchanged endpoints alone cannot discriminate the maps. Follow a third participant that starts as a nonwitness and compare its final state with a moved endpoint to tell them apart.
+\source{\sa{Checks}\quad \texttt{Change.formula}, \texttt{star}, \texttt{forced} and \texttt{witness} verify the conditional law. The exact integer checker enumerates both maps, every unordered pair in this example, and 3,155 positive pairs in small separated tables.}
+\end{document}

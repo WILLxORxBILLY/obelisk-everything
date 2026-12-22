@@ -1,0 +1,178 @@
+\input{style.tex}
+\newcommand{\occ}{C_{\rm occ}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\Tr}{\operatorname{Tr}}
+\head{The Failure of Single Orientation Rigidity}
+Write $H=\sum_j(A_j^\dagger B_j+B_j^\dagger A_j)$, $E=n-\langle H\rangle$ and $F=S(A)-S(B)$ in nats. Use parity invariant states as in the hopping reduction [1,2]. Put $c=(\ln2)\occ$, where $\occ=1.078066172756\ldots$ is the occupation benchmark. The target is $F\le cE$. No global optimality is assumed.
+\panel{There are states with $E$ proportional to $n$ and
+\[
+ 0\le cE-F\le e^{-\Omega(n)}
+\]
+whose two marginals have exactly tracial statistics on every Majorana word of positive degree at most $2\lfloor n/20000\rfloor$. Yet either marginal is at trace distance $1-e^{-\Omega(n)}$ or greater from every mixture of $\exp(o(n))$ rotated thermal products.}
+Here tracial statistics refer to nonidentity words with distinct endpoints. The comparison permits arbitrary mode temperatures, pure occupation vectors, maximally mixed spectators and a different orthogonal frame per component. Trace distance is half trace norm. Thus even an exponentially small absolute shortfall relative to the proposed coefficient need not imply closeness to one orientation or a short list.
+
+\sub{The elementary continuation}
+Let $a,b$ maximize $(h(a)-h(b))/(1-2\sqrt{ab})$ on the occupation domain [1, p. 11], with $a\simeq0.53555819$, $b\simeq0.01946846$ and $h$ binary entropy in nats. Take
+\[
+ \omega=(1-a-b)|00\rangle\langle00|+|v\rangle\langle v|,
+ \qquad v=\sqrt a|10\rangle+\sqrt b|01\rangle .
+\]
+It has $F=cE$. The common particle-hole rotation on the two matched Majorana frames preserves hopping and complements both occupations [3, p. 7]. Use independent copies with a correlated random choice of these flips. The comparison is between states in the variational problem. It grants no free classical flag in the physical memory.
+
+\newpage
+\head{The Random Subspace Theorem}
+Use $k=\lfloor n/1000\rfloor$ independent fair message bits and a binary $k$ by $n$ generator matrix. Mix the flipped products from page 1 uniformly over the resulting codewords. The two marginal occupation distributions are the codeword through binary symmetric channels of error $1-a$ and $b$, after a harmless global complement on the first output. Their entropies are $nh(a)+I_A$ and $nh(b)+I_B$, where $I_A,I_B$ denote information about the message. Hence
+\[
+ E=n(1-2\sqrt{ab}),\qquad cE-F=I_B-I_A.
+\]
+The difference is nonnegative by classical degradation, since $b<1-a<1/2$.
+
+\sub{Choosing a matrix}
+For a uniformly random binary matrix every nonzero message difference has independent fair output bits. With $\zeta=2\sqrt{a(1-a)}$ the probability a competitor at distance $d$ ties or beats the transmitted word is at most $\zeta^d$, by the square-root likelihood ratio. The expected union bound for the worse channel is at most
+\[
+ (2^k-1)((1+\zeta)/2)^n .
+\]
+It decays exponentially since $-\log_2((1+\zeta)/2)>0.00177$ using $a>0.535$. Fano's elementary error bound $H(M|\widehat M)\le h(P_e)+P_e k\ln2$ then gives exponentially small shortfall for any matrix with exponentially small decoding error.
+
+Meanwhile the probability that the dual contains a nonzero vector of weight at most $d_0=\lfloor n/20000\rfloor$ is at most
+$2^{-k}\sum_{j=1}^{d_0}\binom nj$, exponentially small since $h_2(1/20000)<0.000787$. By Markov and the union bound, matrices satisfying both properties exist for every sufficiently large $n$. The decoding bound forces full row rank.
+
+Uniform codewords are consequently uniform on every set of $d_0$ or fewer bits. Independent channel noise preserves that property. In a diagonal state every monomial except products of paired parities has zero expectation. This proves the tracial moment assertion, including after any rotation by multilinearity and the Clifford relations.
+
+\newpage
+\head{The Uniform Separation Theorem}
+Let $\rho$ be either marginal on page 2. Its mass is $1-e^{-\Omega(n)}$ on a projector $P$ of rank at most $2^{0.9977n}$ for large $n$. Indeed take the union of fixed-width typical noise shells translated by each codeword. The width can be chosen small enough since $0.001+\max(h_2(a),h_2(b))<0.9977$. The exponential tail follows from the elementary binomial deviation bound.
+
+Test any rotated thermal product $\tau$ with parity signs $Z_i$ in its own frame and polarizations $\mu_i=\langle Z_i\rangle_\tau$. Put $s=\sum_i\mu_i^2$, $V=\sum_i\mu_i Z_i$.
+\sub{Small polarization}
+For $s\le0.001n$,
+\[
+ \Tr\tau^2=2^{-n}\prod_i(1+\mu_i^2)\le 2^{-n}e^{0.001n}.
+\]
+Thus $\Tr P\tau\le\sqrt{\operatorname{rank}(P)\Tr\tau^2}$ is exponentially small. The two-outcome measurement separates the states.
+\sub{Large polarization}
+For $s>0.001n$, the event $V\ge s/2$ has $\tau$-probability at least $1-e^{-s/8}$ by Hoeffding's inequality. For $j=\lfloor n/100000\rfloor$, the $2j$th moment under $\rho$ equals the tracial moment since $4j\le2d_0$. The latter is bounded by $(2j-1)!!s^j$ by comparing the series of the product of hyperbolic cosines coefficientwise to $e^{st^2/2}$. Markov gives probability at most $(8j/s)^j\le0.08^j$ for $\rho$.
+
+In either case root fidelity $\ff(\rho,\tau)=\Tr\sqrt{\sqrt\rho\,\tau\sqrt\rho}$ is exponentially small uniformly, by monotonicity under the binary test. For $\sigma=\sum_{\ell=1}^K p_\ell\tau_\ell$,
+\[
+ \ff(\rho,\sigma)\le\sum_\ell\sqrt{p_\ell}\ff(\rho,\tau_\ell)
+ \le\sqrt K e^{-\Omega(n)}.
+\]
+Apply the trace norm triangle inequality to the block row with entries $\sqrt{p_\ell}\sqrt\rho\sqrt{\tau_\ell}$. Now $1-\ff$ lower bounds trace distance. This also excludes some positive exponential list rates.
+
+\newpage
+\head{The Arbitrary Mixture Theorem}
+The failure of rigidity has a useful counterpart. For any ensemble of rotated optimal products, mixing cannot improve the multiplier. There is no bound on the number of orientations and no common block decomposition is required here.
+\panel{Allow even the active subspace to depend on the label, filling the rest with perfect hopping pairs. For the mixture,
+\[
+ cE-F=I(U:B)-I(U:A)\ge0 ,
+\]
+where $U$ is the classical mixture label. The same conclusion holds for components satisfying $F_u\le cE_u$ with the same marginal relation, with their mean shortfall added.}
+For a thermal product $\sigma_q(J)$ in an oriented Majorana frame $J$, its polarization is $1-2q$. The two marginals are thermal in the same frame. Set
+\[
+ t=\frac{2a-1}{1-2b}\simeq0.07399761.
+\]
+On even Hermitian words of degree $2j$ the map required from reservoir to signal multiplies by $(-t)^j$. To implement it as an entropy comparison first reverse the order of the Majoranas. This is a unitary conjugate of transposition, since the transposed generators satisfy the same relations and define a full matrix algebra automorphism carrying them to the original ones. Reversal has sign $(-1)^j$ on degree $2j$.
+
+Next apply independent conjugations by each Majorana with probability $(1-\sqrt t)/2$, otherwise doing nothing. On even words this gives $t^j$, since precisely the included generators change sign. Both maps respect rotations on the even algebra. Expanding the product densities in paired parities now gives the claimed marginal relation, including zero polarization on perfect modes.
+
+Transposition preserves entropy of every density and its average. The random unitary channel decreases Holevo information by data processing. This proves the claim. For $0<t<1$ all monomial conjugations have positive probability, so the channel contains a positive fraction of complete depolarization. Convexity of Holevo information in the conditional states makes the inequality strict whenever the reservoir ensemble has positive information. This fraction can be exponentially small. Transposition is used only in the comparison, not as a physical decoder.
+
+\newpage
+\head{The Orientation Conversion Theorem}
+Fix $0<t\le1$ and a nonzero input polarization $\mu$. Require one channel to convert every oriented product of polarization $\mu$ on $m$ modes to the same orientation with polarization $-t\mu$.
+\panel{A channel exists exactly when
+\[
+ t\le\tan^2\!\left(\frac{\pi}{4m}\right).
+\]
+Throughout this range a channel measuring first and preparing second suffices. At the occupation optimum the largest universal block has two modes.}
+The requirement is over the full orthogonal orbit, including sign changes of individual planes. For a fixed pairing independently flip all signs and take the Walsh Fourier coefficients of the product expansions. Since $\mu\ne0$, the channel must act by $(-t)^j$ on each product of $j$ paired parities. Varying the pairing covers every even word. The identity is fixed. Odd words need no assumption.
+
+Precompose with parity dephasing, killing odd words. On any $k\le m$ modes we can append a maximally mixed complement and trace it out afterwards, retaining these multipliers. In the normalized maximally entangled vector the overlap of the normalized Choi state is therefore
+\[
+ 4^{-k}\sum_{j=0}^k\binom{2k}{2j}(-t)^j
+ =4^{-k}(1+t)^k\cos(2k\arctan\sqrt t).
+\]
+This follows by expanding the Bell projector in the orthogonal Hermitian word basis and its transposes. If $\theta=\arctan\sqrt t>\pi/(4m)$, choose the first $k$ with $2k\theta>\pi/2$. Then $k\le m$ and $2k\theta\le\pi$ since $\theta\le\pi/4$. The displayed overlap is negative, impossible for a channel.
+
+At the optimum $t>0.0739$ whereas $\tan^2(\pi/12)=7-4\sqrt3<0.0718$. The three-mode polynomial $1-15t+15t^2-t^3$ is about $-0.02823$ before normalization. The two-mode cutoff is $3-2\sqrt2>0.1715$. This obstruction concerns simultaneous physical conversion of all orientations. It does not constrain an individual pairwise information comparison.
+
+\newpage
+\head{The Random Matching Construction}
+Choose a uniform perfect matching of the $2m$ Majorana endpoints and measure its commuting pair parities. Multiply the signs of the outcomes by a random vector $S\in\{\pm1\}^m$ and prepare the resulting occupation vector in the same basis. The probability that a given $2j$-word is a union of pairs equals $\binom mj/\binom{2m}{2j}$ by symmetry. Otherwise pinching removes it. Thus the required moments for each $j$-subset of signs are $(-t)^j\binom{2m}{2j}/\binom mj$. Fourier inversion prescribes
+\[
+ 2^m\Pr(S=s)=
+ \sum_{j=0}^m(-t)^j\binom{2m}{2j}\frac{e_j(s)}{\binom mj},
+\]
+with $e_j$ the elementary symmetric polynomial. The constant term normalizes the distribution.
+
+\sub{Positivity}
+At all positive signs the right side is the unnormalized cosine polynomial from page 5, nonnegative under the stated cutoff. Flipping one positive sign to negative increases the linear term by $2t\binom{2m}2/m$. The sum of absolute changes in higher terms divided by this increase is at most
+\[
+ \sum_{j=2}^m \frac{j\binom{2m}{2j}t^{j-1}}{\binom{2m}2}
+ \le\sum_{j=2}^\infty\frac{2j(4m^2t)^{j-1}}{(2j)!}<1 .
+\]
+For $m=1$ the first sum is empty. For $m\ge2$, $4m^2t\le16\tan^2(\pi/8)<3$ since $\tan x/x$ increases. With 3 substituted, the first term is $1/2$ and the ratio to the next term is $3/[2j(2j+1)]\le0.15$. Thus all signs have nonnegative probability.
+
+This is an ordinary completely positive trace-preserving measurement and preparation map. It is used below as a mathematical factorization between marginal states, with the same classical outcomes for every label. The random matching and outcome are not sent across the physical memory cut.
+
+\newpage
+\head{The Hidden Mixture Recursion Theorem}
+Split off $p$ prefix pairs. Write $X,Y$ for their signal and reservoir occupation labels, $R,T$ for the remaining modes. Let $i=(x,y)$ have probability $p_i$, conditioned marginals $R_i,T_i$, entropy difference $F_i$ and energy $E_i$. Let $d_A,d_B$ be the gains in the respective marginal entropies on dephasing their own prefixes.
+\panel{Suppose one common measurement on $T_i$ with outcome $Z$ followed by a fixed preparation gives $R_i$ for every label. Then
+\[
+ F-cE\le\sum_i p_i(F_i-cE_i)+d_B-d_A .
+\]
+No restriction on the number of labels is needed.}
+Indeed classical block entropy gives
+\[
+ F=\sum_i p_iF_i+H(X)-H(Y)+I(Y:R|X)-I(X:T|Y)+d_B-d_A .
+\]
+Data processing bounds the positive information by $I(Y:Z|X)$ and the negative term by $-I(X:Z|Y)$. By the classical chain rule the prefix contribution is at most $H(X|Z)-H(Y|Z)$.
+
+For each prefix hopping edge joining strings differing by $10\leftrightarrow01$ at one pair, purify the state and expand in the prefix basis with the prefix modes ordered first. Its contribution is bounded by $2\sqrt{p_i p_j}\ff(T_i,T_j)$, since hopping acts on the tail as identity up to sign. Measurement increases the affinity to $\sum_z\sqrt{P(z|i)P(z|j)}$. The occupation inequality [1, p. 7] conditioned on $Z$ therefore bounds the entropy difference by $c$ times the actual prefix energy, as on [3, p. 5]. Tail hopping averages exactly.
+
+\sub{Consequence}
+Each conditional tail may now be an arbitrary hidden mixture from page 4 respecting a common partition into blocks of one or two modes, with arbitrary orientations inside those blocks and arbitrary correlations of the choices. Products of the page 6 maps work by linearity. Hence the sharp coefficient is $\occ$ in this class when $d_B\le d_A$. An independent optimal prefix and tail attain equality. This includes the exponentially large code mixtures of page 2.
+
+\newpage
+\head{The Stable Composition Theorem}
+Allow other reservoir supports. For any common measurement and preparation channel $\mathcal M$ define
+\[
+ \delta=\sum_i p_i\,\tfrac12\|R_i-\mathcal M(T_i)\|_1 .
+\]
+Then the right side of the hidden mixture recursion increases by at most
+\[
+ 2\delta p\ln2+(1+\delta)h(\delta/(1+\delta)).
+\]
+Only replace the signal marginal in $I(Y:R|X)$. The joint state with classical labels changes by distance $\delta$. The conditional entropy of the small register $Y$ given $RX$ obeys this bound by the common mixture argument of [3, p. 6]. The measured reservoir states remain the true ones, so the hopping estimate needs no continuity correction.
+
+\sub{Combining with the Gaussian comparison}
+At a node of a finite prefix tree one may use either the common channel from page 7 or the Gaussian comparison of [3]. The latter allows any two orientations per row and column of the conditional label array, including four arbitrary orientations for a single prefix pair. It also permits the additional common-plane and quartet families of [3, pp. 9--10]. It does not require the common measurement from page 7.
+
+Write $L_v=F_v-cE_v$ and let $w_v$ be the probability of reaching node $v$. At each internal node let $b_v$ be $d_B-d_A$ plus its continuity cost, minus the Gaussian edge margin where that estimate applies. Repeated substitution gives
+\[
+ L_{\rm root}\le \sum_{\rm leaves}w_vL_v+
+                        \sum_{\rm internal}w_v b_v .
+\]
+This is induction using child probabilities conditional on the parent. If the leaves are the arbitrary mixtures of page 4 and the second sum is nonpositive, the desired bound follows. A total positive cost $o(E_{\rm root})$ suffices asymptotically for the ratio when the root energy is positive.
+
+\panel{The unrestricted coefficient is still unresolved. No proof is given that every state admits such a tree, or that all coherence costs can be absorbed. The three-mode obstruction excludes one common channel for the full orbit. It does not exclude a more general comparison of information.}
+
+\newpage
+\head{Numerical and proof scope}
+The accompanying script checks the entropy and coding exponents, constructs the matching probabilities for finite sizes, reconstructs every degree multiplier from the sign moments and evaluates the three-mode obstruction. These controls are separate from the general proof. The Lean file verifies scalar implications only. The asymptotic, operator and coding arguments are analytical.
+
+\sub{The uniform separation constants}
+The code rate is $0.001$ bits per mode. The minimum in the noise exponent is at the signal crossover nearest one half. The entropy derivative on $(1/2,1)$ is negative, so $a>0.535$ suffices also for the typicality bound on page 3. A smaller positive rate also works. The existence proof does not supply an efficient decoding algorithm and does not require one.
+
+\sub{Sources from the preceding calculations}
+[1] \emph{A variational formula for joint Majorana memory}, pp. 6--8, 11.\\
+{}[2] \emph{Composing Clifford memory bounds}, pp. 3--4.\\
+{}[3] \emph{Composition of rotated occupation states}, pp. 1--7, 9--10.
+
+\sub{Normalization}
+The physical memory problem counts selectors as part of the memory. The coefficient in nats is the supremum of $F/E$ over parity invariant states with positive energy by [1,2]. In bits it is the leading high-order multiplier over random discard. The occupation code supplies the lower value. An upper bound proved for a restricted family of states does not itself upper-bound all encoders and decoders.
+\input{balanced.tex}
+\end{document}

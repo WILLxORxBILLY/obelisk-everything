@@ -1,0 +1,33 @@
+\def\papertitle{What two sharp questions determine}
+\def\code{Note 07}
+\def\field{Operator theory}
+\input{layout.tex}
+\opening{Correspondence theorem}{We characterize sectorwise constancy by a scalar anticommutator. At zero anticommutator a real linear decomposition exhibits the full multiplicity space. In real dimension four, forgetting the order of hidden symmetries retains precisely the complex Hermitian observables.}
+\sect{Sectorwise constancy}
+Take symmetric linear involutions $U,V$ on a real inner product space, with $V$ nonscalar. Define $w_V(x)=(\|x\|^2+\ang{x,Vx})/2$. Since $V$ is an isometry this is $\|(x+Vx)/2\|^2$. Require constants $p,q$ such that $w_V(x)=p\|x\|^2$ on $Ux=x$ and $w_V(x)=q\|x\|^2$ on $Ux=-x$.
+
+\thm{Theorem 1}{These constants exist precisely when $UV+VU=2\kappa I$ for some real $\kappa$. The constants must then be $(1+\kappa)/2,(1-\kappa)/2$.}
+\prf Work in the orthogonal decomposition by $U$. Polarization makes the diagonal blocks of $V$ scalar, say $aI,bI$ with $a=2p-1$, $b=2q-1$. If a sector were absent, constancy on the entire space would make $V$ scalar. Write $L$ for the upper-right block. Squaring gives $(a+b)L=0$. If $L$ is nonzero, $b=-a$. If $L=0$, each diagonal scalar is a sign, and nonscalarity again forces opposite signs. The anticommutator is therefore $2aI$. Conversely the asserted identity fixes both diagonal blocks and gives the stated constants.\done
+
+\sect{Multiplicity and the full commutant}
+When $\kappa=0$, $V$ exchanges the two eigenspaces of $U$. Put $E=\ker(U-I)$ and $P=(I+U)/2$. Then $(p,q)\mapsto p+Vq$ is an isometry from $E\oplus E$ onto the original space with inverse $x\mapsto(Px,PVx)$. In these coordinates
+\[
+ U(p,q)=(p,-q),\qquad V(p,q)=(q,p).
+\]
+Commuting with $U$ kills both off-diagonal blocks. Commuting with $V$ equates the remaining two. Thus the commutant consists precisely of $(p,q)\mapsto(Dp,Dq)$ for arbitrary linear $D:E\to E$. In particular the pair alone leaves the multiplicity undetermined.
+\cont{A third question or a complex structure}
+\thm{Theorem 2}{Fix symmetric involutions $Z,X$ with $ZX=-XZ$. The symmetric involutions $Y$ anticommuting with both correspond bijectively to orthogonal complex structures $K$ commuting with both. The inverse maps are
+\[
+ K=ZXY,\qquad Y=-ZXK .
+\]}
+\prf Reversing three pairwise anticommuting factors changes the sign. Thus $K^*=-K$, $K^2=-I$, and moving $Z$ or $X$ past the other two factors gives commutation. Conversely $K^*=-K$ follows by orthogonality and $K^2=-I$. The product $-ZXK$ is self-adjoint, squares to the identity and anticommutes with each generator. Since $(ZX)^2=-I$, the maps undo each other.\done
+
+\sect{Two rules for hidden transformations}
+Now take $E=\R^2$, $U=Z$, $V=X$. The inner-product preserving maps that commute with the pair act by the same $D\in O(2)$ on both copies. Preservation of all inner products already implies linearity here by evaluating against images of a basis. Choose either orientation on $E$ and let $K$ act by its quarter-turn on both copies. Write $w(x)=\ang{Ax,x}$ with $A$ symmetric.
+
+\thm{Proposition 3}{Invariance $w(Fx)=w(x)$ under every such map gives exactly $\op{span}_{\R}\{I,X,Z\}$. The weaker comparison $w(FGx)=w(GFx)$ for every pair gives exactly $\op{span}_{\R}\{I,X,Y,Z\}$.}
+\prf For the second test let $D$ now denote a simultaneous reflection and take $T=(I+K)/\sqrt2$. Then $T^2=K$ and $DTDT=I$. Compare $TD$ and $DT$ at $DTx$ to get $w(Kx)=w(x)$. Polarization gives $AK=KA$. In the associated complex coordinates, $A$ is exactly a complex Hermitian two-by-two matrix. Any simultaneous rotation is a complex phase and any simultaneous reflection is a phase times conjugation. Hence the order of the two maps leaves the score unchanged. Requiring invariance under each reflection separately also removes the imaginary off-diagonal coefficient, exactly the $Y$ direction.\done
+
+\scope{The signed contrast construction of Note 06 provides multiplicity two. Larger multiplicities generally admit additional choices.}
+\evidence{See \file{forcing/reconstruction/Operational.lean}, \file{Normal.lean}, \file{Third.lean}, \file{Squares.lean} and \file{Comparisons.lean}.}{The operator statement is real. The signed algebraic correspondence is also checked separately in a unital ring with involution.}
+\end{document}

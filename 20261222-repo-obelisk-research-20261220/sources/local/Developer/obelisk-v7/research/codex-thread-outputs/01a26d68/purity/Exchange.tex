@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={From comparisons to a wave function},pdfsubject={Recovering the cosine law from an ordering of finite batches},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Ordered comparisons\hfill\hyperlink{pg1.1}{Order}\quad /\quad\hyperlink{pg2.1}{Amplitude}\quad /\quad\hyperlink{pg3.1}{Test}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad ORDER}
+\headline{A wave function from comparisons}{1}
+Imagine that you can combine records, cancel opposite records and say which of two batches ranks higher. You cannot read a numerical score. What would force a wave law?
+
+\secx{The proposed rule}
+Compare two histories separated by $n$ applications of the same reversible step. Call their record $e_n$. Make two copies of each history. Stop one copy and advance the other one step. Keep all four pairings. The separations are $n,n,n+1,n-1$, so the new batch is
+\[
+ L_n=2e_n+e_{n+1}+e_{n-1}.
+\]
+\textbf{A losing batch may tie, but cannot win after both sides are expanded.} Test $m$ copies of a single offset against $k$ copies of the reference $u=e_0$. For $m>0$ and signed integer $k$, require
+\band{m e_n<k u\quad\Longrightarrow\quad m L_n\le k L_0.}
+Negative counts mean copies with the opposite sign. The same rule applies when the reference loses. If a partner shift $d$ reverses the sign of each record, the displayed direction suffices. Apply it at $n+d$ with reference count $-k$.
+
+\secx{How a number emerges}
+Assume batches form a linearly ordered abelian group. Adding the same batch to both sides preserves order. Assume $u>0$, every batch can be outweighed by enough copies of $u$, and $e_{-n}=e_n$. These are additional assumptions about comparison.
+\[
+ s(B)=\sup\{ k/m : k u\le m B,\ k\in\mathbb Z,\ m=1,2,\ldots\},\qquad c_n=s(e_n).
+\]
+For each $m$, bracket $mB$ between $ku$ and $(k+1)u$. Cross multiplication traps $s(B)$ in the corresponding interval of width $1/m$. Adding two brackets bounds the error in additivity by $2/m$ for every $m$. Thus $s$ is additive, monotone and unique with $s(u)=1$. Distinct batches can still have equal scores if their difference is infinitesimal.
+
+For instance, $7u<10e_1<8u$ locates the one-step score between $0.7$ and $0.8$. Finding $70u<100e_1<71u$ tightens the interval to $[0.70,0.71]$. Such inequalities make sense before a numerical scale has been chosen.
+\secx{Why the cosine law follows}
+Write $\lambda=s(L_0)$. Comparing $u$ with $2u$ gives $\lambda\ge0$. For a rational $k/m$ above $c_n$, the original batch strictly loses, so $s(L_n)\le(k/m)\lambda$. Below $c_n$ the inequality reverses. Squeezing from both sides gives $s(L_n)=\lambda c_n$, even when $\lambda=0$. Now $\lambda=2+2c_1$. Subtract the two unchanged copies to get
+\band{c_{n+1}+c_{n-1}=2c_1c_n\quad\Longrightarrow\quad c_{n+j}+c_{n-j}=2c_nc_j.}
+For fixed $n$, the expressions $c_{n+j}+c_{n-j}$ and $2c_nc_j$ obey the same recurrence in $j$ and agree at $0,1$. The multiplication of numerical scores has followed from a rule about order.
+\source{\sa{Checked in Lean}\quad \texttt{Scale.exists\_score}, \texttt{Batch.unique}, \texttt{Batch.order\_to\_law} and \texttt{Batch.orbit}. The premise concerns exact comparisons at arbitrarily large batch sizes. A finite data set can refute a strict prediction within its uncertainty, but cannot prove this universal law.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad AMPLITUDE}
+\headline{Where the square comes from}{2}
+Use the same rule for each allowed increment $h$. On an integer orbit, one generating step suffices. A real clock requires extra structure. Write $c(x)$ for the score and assume there is a balanced offset $a$ with $c(a)=0$. A sign change after $2a$ and reversal already give this balance.
+
+\secx{The geometry is a deduction}
+The cosine law gives $c(x+2a)=-c(x)$. Compare the law at $(x,y)$ and at $(x-a,y-a)$. With $v(x)=(c(x),c(x-a))$ this leaves
+\band{c(x-y)=v(x)\cdot v(y),\qquad \|v(x)\|^2=c(0)=1.}
+Every shifted response is a linear combination of two readings. At $0$ and $a$ the two vectors are $(1,0)$ and $(0,1)$, so the dimension is exactly two. All finite signed batches now have nonnegative self-comparison, since
+\[
+ \sum_{i,j} b_i b_j c(x_i-x_j)=\left\|\sum_i b_i v(x_i)\right\|^2.
+\]
+For shifts with halves, setting $x=y=t/2$ in the cosine law gives $2c(t/2)^2=1+c(t)$. If the score is interpreted as the excess of returns over flips, then
+\band{p(t)=\frac{1+c(t)}{2}=|\psi_0(t)|^2,\qquad
+ \psi(t)=\begin{pmatrix}c(t/2)\\ \ii c(t/2-a)\end{pmatrix}.}
+The factor $\ii$ is a choice of basis. For real time, differentiability of both coordinates at zero gives $\ii\hbar\dot\psi=-(\hbar\omega/2)X\psi$, with $\omega$ the initial slope of the second real coordinate and $X$ the matrix interchanging the two entries. The rate and physical interpretation require calibration.
+
+\secx{Selecting a half-step}
+Begin with one balanced tick. Subdivide coherently so that two finer steps are the preceding step. Write $r_j$ for the score of one step at level $j$. The law gives $2r_{j+1}^2=1+r_j$. \textbf{An extra ordering choice} fixes the sign. Require each new step to rank at least as high as zero.
+\[
+ r_0=0,\qquad r_{j+1}=\sqrt{\frac{1+r_j}{2}},\qquad
+ r_1=\frac{1}{\sqrt2},\qquad p(a/2)=\frac{2+\sqrt2}{4}.
+\]
+By the half-angle identity $r_j=\cos(\pi/2^{j+1})$. The recurrence fixes every multiple of each step. This determines the cosine on all dyadic fractions of a tick. Continuity would extend that particular choice to real time. A single balanced tick alone permits either half-step sign.
+\secx{What one step can and cannot tell us}
+A current return probability alone loses the direction of motion. At both $a$ and $-a$ it is $1/2$. One more tick later, the two probabilities are $0$ and $1$. The second coordinate keeps precisely this distinction. The derivation covers this family of return tests. It leaves measurements of arbitrary joint systems open.
+\source{\sa{Checked in Lean}\quad \texttt{Batch.clock}, \texttt{ExchangeTest.law\_cone}, \texttt{Batch.halves}, \texttt{Batch.half} and \texttt{ExchangeTest.purity\_generator}. The trigonometric identification and extension by continuity are written deductions. See also \href{https://rep.up.krakow.pl/xmlui/bitstream/handle/11716/5440/AF004--03--D'Alembert's-functional-equation--Davison.pdf?sequence=1}{Davison (2001)} on the integer recurrence.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad TEST}
+\headline{One orbit, two different answers}{3}
+In the proposed Obelisk exchange table, let $T=M_zM_o$ be a product of two mirrors. The mirror at $o$ reverses $T$. Choose an observation $f$ with $f(o)=1$ and average the two directions equally, $C_n f=(f\circ T^n+f\circ T^{-n})/2$. Then
+\[
+ C_m C_n=\tfrac12(C_{m+n}+C_{m-n}).
+\]
+This identity holds for every $f$. For $c_n=(C_n f)(o)$ to satisfy the scalar cosine law requires the additional identity $(C_m C_n f)(o)=c_m c_n$. The ordering rule supplies it.
+
+\secx{A comparison that separates the readings}
+Use the real projective line model, with angles taken modulo $\pi$. The reference, opposite and balanced lines have angles $0,\pi/2,\pi/4$. Choose $z=\pi/16$, so the two mirrors rotate by $\pi/8$ per step. On that same eight-position orbit, consider
+\[
+ c_n=\cos(n\pi/4),\qquad b_n=c_n^3=\tfrac34c_n+\tfrac14\cos(3n\pi/4).
+\]
+Both reverse sign at four steps, agree at every even step and have nonnegative self-comparison. The second is a mixture of two cosine responses. Test two copies at offset one against one reference. For either sequence $q$, the original margin is $2q_1-1$. The expanded margin per pairing is $(2s(L_1)-s(L_0))/4$ with $s(e_n)=q_n$.
+\par\includegraphics[width=\linewidth]{margin.pdf}\par
+For the cube, $2b_1-1=\sqrt2/2-1<0$, yet the expanded margin is $\sqrt2/8>0$. A loser wins. These numbers are predictions from the two candidate readings.
+
+\secx{What the rule excludes}
+Consider all even normalized responses with nonnegative self-comparison on every signed list. The cosine law holds exactly when the response cannot be written as a nontrivial mixture of two different such responses. To see one direction, split an indivisible response into
+\[
+ c_\pm(x)=\tfrac14\{2c(x)\pm[c(x+h)+c(x-h)]\}.
+\]
+Both parts are positive in the same sense, by pairing each list with a shifted copy of like or opposite sign. They sum to $c$. Indivisibility forces $c_+(x)=c_+(0)c(x)$, which is the cosine law. 
+
+Conversely, the cosine law gives the list $w=e_h+e_{-h}-2c(h)e_0$ zero self-comparison, $2+2c(2h)-4c(h)^2=0$. Here $e_x$ labels a formal position. In any positive split $c=f+g$, the list has zero self-comparison in each part. It therefore pairs to zero with $e_0$ in each part, since the score of $w+t e_0$ is nonnegative for every real $t$. Hence $f(h)=f(0)c(h)$ for all $h$, so the split is trivial.
+\source{\sa{Boundary}\quad \texttt{PortBridge.lean} and \texttt{Join.lean} separate the table identity from the scalar assumption. \texttt{ExchangeTest.purity} proves both directions. The projective model is a written construction. The comparison rule remains a proposal beyond the original premise of charge and otherness.}
+\end{document}

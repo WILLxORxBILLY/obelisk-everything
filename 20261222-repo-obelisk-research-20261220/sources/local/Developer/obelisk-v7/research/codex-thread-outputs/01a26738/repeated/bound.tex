@@ -1,0 +1,122 @@
+\input{style.tex}
+\newcommand{\cp}{c_{\rm pure}}
+\newcommand{\ct}{c_{\rm tr}}
+\newcommand{\co}{c_{\rm occ}}
+\newcommand{\E}{\mathcal E}
+\head{The Repeated Projection Theorem}
+Use natural logs and $D=2^n$. On two fermionic systems of $n$ modes each put
+\[
+ H=\sum_i(A_i^\dagger B_i+B_i^\dagger A_i),\qquad
+ \E=nI-H,\qquad E=\langle\E\rangle .
+\]
+The earlier variational formula [1,2] gives the physical coefficient in nats as the supremum of $(S(A)-S(B))/E$ over parity invariant states with $E>0$. Divide by $\ln 2$ to get the multiplier in bits. Define a second constant
+\[
+ \cp=\sup_{\psi}\frac{n\ln2-S(\psi_B)}{\langle\psi|\E|\psi\rangle},
+\]
+over all sizes and pure parity eigenvectors with positive energy. It upper bounds the physical coefficient by concavity of $S(B)$ and $S(A)\le n\ln2$. At zero energy the unique state fills all symmetric modes and has maximally mixed marginals.
+
+\sub{Exactly which trace tests are considered}
+For any nonzero even reservoir projector $P$ of rank $r$, put $J=I\otimes P$, $d=\ln(D/r)$. For every $s\ge0$ and positive integer $m$, define
+\[
+ Z_m(s)=\tr_{\operatorname{ran}J}(J e^{-s\E/m}J)^m.
+\]
+Keep a scalar $F$ if $0\le F\le d$ and $F\le sE+\ln Z_m(s)$ for every $s,m$, at a common $0<E\le2n$. Let $\ct$ be the supremum of $F/E$ over these data. This relaxation includes the rank and peak value $F=-\ln(r\|\rho_A\|_{\rm op})$ when positive. Indeed $\rho\preceq e^{-F}J$ by pinching on $B$. Applying scalar Jensen twice gives $e^{-sE}\le e^{-F}Z_m(s)$.
+\panel{The exact identity is $\ct=\cp\ge1$. The same equality holds if one includes the limiting compressed exponential. The numerical value of $\cp$ is not determined here.}
+
+\newpage
+\head{The Compression Limit Theorem}
+Let $K$ denote $J\E J$ restricted to the range of $J$. For each fixed finite system and $s$,
+\[
+ \inf_{m\ge1} Z_m(s)=\lim_{m\to\infty}Z_m(s)=\tr e^{-sK}.
+\]
+For the lower bound take an eigenbasis of $K$. In each vector use Jensen first for the positive compressed matrix raised to the $m$th power, then for the exponential before compression. Sum. For convergence expand one factor as $I-sK/m+O(m^{-2})$ on the range. The product converges in norm. This reasoning needs no commutativity between $J$ and $\E$.
+
+\sub{Upper direction}
+If $E<\lambda_{\min}(K)$, the retained inequality fails for large $s$. Otherwise choose a ground vector of $K$ of definite parity. Its $B$ marginal has rank at most $r$, hence
+\[
+ F\le d\le n\ln2-S(B)_{\rm ground}\le\cp\,\lambda_{\min}(K)
+ \le \cp E.
+\]
+When the minimum is zero the support must be full, and $d=0$. Thus $\ct\le\cp$.
+
+\sub{How to pass every trace test}
+If a state $\omega$ supported on $J$ has mean energy $E$ and $S(\omega)\ge d$, then the relaxation accepts $F=d$. Indeed the Gibbs inequality gives
+\[
+ sE+\ln Z_m(s)\ge sE+\ln\tr e^{-sK}\ge S(\omega).
+\]
+The Gibbs inequality here follows by dephasing in an eigenbasis of $K$, which increases entropy, and comparing the diagonal distribution to normalized $e^{-sK}$. This test only needs a joint entropy. The physical signal peak could be far larger than $1/D$.
+
+\sub{An explicit lower benchmark}
+For one pair use $\sqrt{1-q}|10\rangle+\sqrt q|01\rangle$. With $v=1-2q$, the deficit is $\ln2-h(q)=v^2/2+O(v^4)$ and energy $1-\sqrt{1-v^2}=v^2/2+O(v^4)$. Hence $\cp\ge1$. Here $h$ is binary entropy in nats.
+
+\newpage
+\head{The Entropy Dilution Theorem}
+Fix a pure witness on $k$ pairs, energy $e>0$ and deficit $d_0=k\ln2-S(B)>0$. Append $M$ independent single pairs in the mixture of symmetric and antisymmetric one-particle vectors with probabilities $1-p,p$. Each pair has both marginals uniform, energy $2p$ and joint entropy $h(p)$. Choose the smaller solution of
+\[
+ M h(p)=2d_0 .
+\]
+For large $M$ it exists and $Mp\to0$ since $h(p)/p\to\infty$. Thus the enlarged block has the same reservoir deficit, energy $e+o(1)$ and joint entropy $2d_0$. All components have definite parity, so regrouping disjoint blocks by fermionic swaps preserves the product marginals and additive hopping.
+
+Repeat this enlarged block $N$ times at fixed $M$. Project the reservoir onto its spectral typical space of negative log probability within $N^{3/4}$ of its mean. The projector is even. Its probability tends to one by the variance bound and its rank has logarithm $NS(B)_{\rm enlarged}+o(N)$ by the two probability bounds on typical eigenvalues. The normalized projected state differs in trace distance by $o(1)$ by projection on a purification. Its energy changes by $o(N)$ since the Hamiltonian norm is $O(N)$. Its joint entropy changes by $o(N)$ by entropy continuity in dimension $\exp(O(N))$. For example, dephase in the eigenbasis of the lower entropy state and use the classical coupling bound $h(\epsilon)+\epsilon\ln\dim$ at trace distance $\epsilon$.
+
+Consequently $d=Nd_0+o(N)$ and $S(AB)=2Nd_0+o(N)$. Page 2 admits $F=d$ simultaneously at all projection counts and times. Taking $N$ first and then $M$ gives $\ct\ge d_0/e$. Supremizing proves equality.
+\panel{The lower benchmark $1/\ln2=1.442695\ldots$ in bits already holds for diagonal reservoir projectors and total number equal to the number of pairs. Use the one-particle witness on page 2 and coordinate typical projectors. The physical diagonal coefficient is only $1.078066\ldots$ [1].}
+On that example the initial signal and reservoir entropies coincide. The extra accepted gain belongs to the relaxation alone.
+
+\newpage
+\head{The Sparse Certificate Theorem}
+For the unrestricted two-factor formulation consider a Hermitian signal certificate $G$ satisfying
+\[
+ J(G\otimes I+c\E)J\succeq0,\qquad \tr e^G\le r.                 \tag{1}
+\]
+It gives $S(A)-\ln r\le cE$ by Gibbs. Repetition and typical projection on $B$ then give the entropy difference bound. With arbitrary $G$ this is the dual approach of [2]. The following concerns the number of terms in the fixed Clifford monomial basis, equivalently a Pauli basis under Jordan--Wigner ordering.
+\panel{The least asymptotic coefficient for (1) using $\exp(o(n))$ terms uniformly over all even $P$ is $\cp$. Terms may be chosen after seeing $P$.}
+The scalar $G=-dI$ works at $\cp$ by the ground energy argument. Conversely fix $0<c<\cp$ and a pure witness with deficit $d_0>ce$. Repeat it $N$ times and project as on page 3, without appended pairs. Then $n=Nk$, $d=Nd_0+o(N)$ and energy $Ne+o(N)$.
+
+In the Clifford realization $H=\tfrac12\sum_j g_j\otimes f_j$ [2]. Conjugating by matching monomials preserves $H$ since the signs agree. Uniform such conjugations erase every nonidentity signal coefficient, as each nontrivial word anticommutes with some generator. Mix $\lceil e^{Rn}\rceil$ independently sampled conjugates, where $0<R<(d_0-ce)/k$. For any $0<2\beta<R$, some sample has every nonidentity signal expectation at most $e^{-\beta n}$ in absolute value. Indeed the failure probability is bounded by
+$2\cdot4^n\exp[-e^{(R-2\beta)n}/2]$
+by the bounded-variable exponential bound. Use the span of the conjugate reservoir supports. Its deficit $d'$ is at least $d-Rn-o(n)$. The mixture has $d'-cE\ge\gamma n$ for some $\gamma>0$.
+
+Equation (1) implies $\tr G/D\le-d'$ and $\langle G\rangle\ge-cE$. Moreover $-2cnI\preceq G\preceq n\ln2\,I$ by testing product vectors and using the trace budget. Parseval and Cauchy--Schwarz imply $\gamma n\le e^{-\beta n}\sqrt{K}\,n\max(2c,\ln2)$ for $K$ nonidentity terms. This forces exponential size.
+
+\newpage
+\head{The Hopping 0.60 Theorem}
+At the chosen hopping density one can keep the reservoir diagonal and work on the fixed total number $n$ sector of [2]. Start with $n$ copies of the single-particle witness with $q=0.1$. The mean hopping per pair is exactly $0.6$. Project onto reservoir strings of weight within $n^{3/4}$ of $0.1n$. The normalized state has limiting hopping $0.6$, diagonal signal marginal, and reservoir support rate $h(0.1)$ in nats.
+
+Apply random bit masks to both occupations at the same sites. In site order exchange $|10\rangle$ and $|01\rangle$ on those pairs, fixing the equal-occupation vectors. These unitaries preserve total number and commute with hopping. Inside the singly occupied space every signal string has a unique complementary reservoir string, so the new marginal distribution is an ordinary translate. Use $R=0.060$, $\beta=0.029$ in the preceding sampling argument for diagonal Walsh characters. Add one reservoir basis string at each missing count so every signal number sector occurs. This costs at most $n+1$ extra dimensions.
+
+\panel{There exist diagonal supports with limiting hopping $0.6$ on the witness sequence for which every fixed-number certificate at $c=0.748$ needs at least $\exp(0.058n-O(1))$ nonzero diagonal Pauli coefficients.}
+Indeed
+\[
+ \ln2-h(0.1)-0.060-0.4(0.748)>0.00886 .
+\]
+The trace budget bounds every diagonal entry from above by $n\ln2$. Testing each signal basis string against a complementary-count reservoir basis string gives the lower bound $-cn$ since diagonal hopping vanishes. Apply the Parseval argument on page 4 to the diagonal entries. No off-diagonal term contributes to the expectation. The same result holds for the smaller occupation optimum since a certificate there works also at $0.748$.
+
+The witness is not a better code. Its role is to test certificates on a support where the sharp inequality is already known. In particular the number of Pauli terms does not lower bound the running time of every possible representation.
+
+\newpage
+\head{The Recursive Diagonal Certificate Theorem}
+For every diagonal reservoir support there is an explicit full-space diagonal solution of (1) at the occupation optimum $c=\co$. Start with weights $w(b)=1$ on the support and a small positive $\epsilon$ elsewhere. Replace one reservoir bit at a time by a signal bit, keeping the other labels fixed. Given positive input weights $w_0,w_1$, choose output weights $v_0,v_1$ so that
+\[
+ \log v_{A_i}-\log w_{B_i}+c(I-H_i)\succeq0,\qquad
+ v_0+v_1\le w_0+w_1 ,
+\]
+where $H_i=A_i^\dagger B_i+B_i^\dagger A_i$. For equal occupations the constraints are $v_j\ge e^{-c}w_j$. For the two other states set
+\[
+ v_0=w_1 e^{u-c},\qquad v_1=w_0 e^{c^2/u-c},\qquad u>0 .
+\]
+Minimize their sum over $u$ satisfying both equal-occupation constraints. This is a scalar convex minimization. The opposite-occupation block has determinant zero for either hopping sign.
+
+\sub{Why the cost cannot increase}
+Minimize $\ln\sum_j e^{g_j}$ over the two real output logs subject to the displayed matrix inequality. Strict feasibility holds for large logs. The Lagrange multiplier is positive with trace one by constant shifts. Minimization over the logs gives the dual maximum over two-bit densities $\rho$ of
+\[
+ H(A_{\rm diag})+\langle\ln w_B\rangle-c(1-\langle H_i\rangle).
+\]
+Here $H(A_{\rm diag})$ denotes classical entropy. Strong duality follows by separating the strictly feasible convex epigraph from smaller objective values. The one-bit occupation bound [1, p. 7] gives $H(A_{\rm diag})-H(B_{\rm diag})\le c(1-\langle H_i\rangle)$ after relabeling one bit. Classical Gibbs bounds the maximum by $\ln(w_0+w_1)$. At a minimum the opposite block can be taken singular since both equal constraints cannot simultaneously be tight (the opposite diagonal entries would sum to zero).
+
+The local log differences telescope on the full space. Fermionic parity strings only change the off-diagonal sign. Let $\epsilon\to0$ along a subsequence. The output logs are uniformly bounded above by the total weight and below by $-cn$ by testing against a supported string. This proves (1) with $G$ the final diagonal log table.
+
+[1] \emph{A variational formula for joint Majorana memory}. [2] \emph{Composing Clifford memory bounds}. Both are included in the archive.
+\input{diagonal.tex}
+\input{coherent.tex}
+\end{document}

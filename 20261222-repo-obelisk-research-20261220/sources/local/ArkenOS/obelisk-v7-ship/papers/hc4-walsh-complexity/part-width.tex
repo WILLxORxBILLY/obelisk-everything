@@ -1,0 +1,738 @@
+\section{Width: several outputs and a free decoder}\label{w-sec:width}
+
+This section determines $\J_w$ exactly for two families: functions of degree at most two
+(Theorem~\ref{w-thm:quadratic}) and the disjoint cubics
+$F_m=\bigoplus_{i=1}^m a_ib_ic_i$ (Theorems~\ref{w-thm:scalar}, \ref{w-thm:two},
+\ref{w-thm:three} and~\ref{w-thm:curve}).  In both cases extra transmitted bits save AND
+gates only at a fixed linear rate: one gate per two extra bits for quadratics, two gates per
+three extra bits for disjoint cubics.  All proofs are complete written proofs.  The finite
+computations recorded in the certificates corroborate them; no proof depends on a
+computation.
+
+\emph{Panels.}  Let $f\colon\F^n\to\F$.  A \emph{panel} of width $w$ with $s$ gates for $f$
+consists of a circuit in normal form with $s$ AND gates (Definition~\ref{t-def:circuit},
+with matrices $R,C$ and vector $d$), affine forms $Q_1,\dots,Q_w$ of $(x,y(x))$, called the
+\emph{transmitted bits}, and an arbitrary function $h\colon\F^w\to\F$, the \emph{decoder},
+with $f=h\circ Q$ for $Q=(Q_1,\dots,Q_w)$.  We write the transmitted word as
+$Q(x)=Lx+Ny(x)+c$ with $L\in\F^{w\times n}$, $N\in\F^{w\times s}$, $c\in\F^w$.  By
+Definition~\ref{t-def:Jw}, $\J_w(f)$ is the least $s$ for which a panel of width $w$
+exists.  Transmitting constants pads a panel to a larger width, and an unused gate pads it to
+more gates; hence $\J_w(f)$ is nonincreasing in $w$, and a panel with fewer than $w$
+transmitted bits counts as a panel of width $w$.  For $w=1$ the decoder is constant, the
+identity or the negation, so $\J_1$ is the multiplicative complexity of $f$.
+
+\emph{Sinks.}  Gate $j$ \emph{feeds} gate $i$ if some row of block $i$ of $C$ has a $1$ in
+column $j$; gate $j$ is a \emph{sink} if it feeds no gate, that is, if column $j$ of $C$ is
+zero.  This is a property of the matrices, not of the computed functions; every statement
+below about sinks holds for every choice of matrices representing the circuit.  We write
+$e_j$ for the $j$-th unit vector of $\F^s$, $\mathbf 1\in\F^s$ for the all-ones vector,
+$q(\lambda)=\sum_i\lambda_{i,1}\lambda_{i,2}$ for $\lambda\in\F^{2s}$, and
+$\omega(\lambda,\mu)=\sum_i(\lambda_{i,1}\mu_{i,2}+\lambda_{i,2}\mu_{i,1})$ for its polar
+form, a nondegenerate alternating form of rank $2s$ on $\F^{2s}$.  The \emph{period space}
+of $f$ is $\Pi(f)=\{u:f(x+u)=f(x)\text{ for all }x\}$, a linear subspace; $f$ is
+\emph{aperiodic} if $\Pi(f)=0$.
+
+\subsection{Available functions and two translation lemmas}
+
+The formally verified version of Theorem~\ref{w-thm:quadratic} is stated for pools of
+available functions rather than for circuits.  The next lemma shows that the two
+formulations coincide.
+
+\begin{lemma}\label{w-lem:pool}
+Let $V$ be a finite $\F$-vector space.  Let $S_0$ be the set of affine functions
+$V\to\F$, and call a set $S$ \emph{reachable in $s$ steps} if there is a chain
+$S_0,S_1,\dots,S_s=S$ in which $S_i=\{u+\gamma\, ab: u\in S_{i-1},\gamma\in\F\}$ for some
+$a,b\in S_{i-1}$.  Fix a basis of $V$, so $V=\F^n$.  Then the sets reachable in $s$ steps are
+exactly the sets of functions $x\mapsto p\cdot x+b\cdot y(x)+e$ ($p\in\F^n$, $b\in\F^s$,
+$e\in\F$) for circuits in normal form with $s$ gates.  Consequently $f$ has a panel of width
+$w$ with $s$ gates if and only if there are a set $S$ reachable in $s$ steps, at most $w$
+functions $Q_1,\dots,Q_{w'}\in S$ and a function $h$ with $f=h(Q_1,\dots,Q_{w'})$.
+\end{lemma}
+
+\begin{proof}
+By induction on $s$.  For $s=0$ both sets are the affine functions.  Suppose the claim holds
+for $s-1$, with $S_{s-1}$ the set of affine forms of $(x,y_1,\dots,y_{s-1})$ for a circuit
+with $s-1$ gates.  $S_{s-1}$ is an $\F$-linear space containing the constants.  Given
+$a,b\in S_{s-1}$, write them as affine forms of $(x,y_{<s})$ and use these as the two
+operands of a new gate $y_s=ab$; this is a circuit in normal form, and
+$\{u+\gamma ab\}=S_{s-1}+\F y_s$ is the set of affine forms of $(x,y_{\le s})$.
+Conversely the last gate of a circuit with $s$ gates multiplies two elements of $S_{s-1}$.
+\end{proof}
+
+Thus the pool model is the model of Definition~\ref{t-def:circuit} with $w$ affine outputs
+and a free decoder: one paid step multiplies two arbitrary available functions (constant,
+equal or dependent operands allowed), the transmitted bits are arbitrary available
+functions, the decoder is an arbitrary truth table on at most $w$ bits, and only the steps
+are counted.
+
+\begin{lemma}\label{w-lem:kernel}
+Let a circuit in normal form have raw operand matrix $R\in\F^{2s\times n}$ and put
+$K=\ker R$, so $\dim K\ge n-2s$.  Then $y(x+u)=y(x)$ for all $x\in\F^n$ and $u\in K$.
+Consequently every panel built on the circuit satisfies $Q(x+u)=Q(x)+Lu$ for $u\in K$.
+\end{lemma}
+
+\begin{proof}
+Induction on the gate index: the operands of gate $i$ are
+$z_{i,k}(x)=R_{i,k}x+C_{i,k}y(x)+d_{i,k}$; for $u\in K$ we have $R_{i,k}u=0$ and, by
+induction, $y_j(x+u)=y_j(x)$ for $j<i$, so $z_{i,k}(x+u)=z_{i,k}(x)$ and
+$y_i(x+u)=y_i(x)$.  The second statement follows from $Q(x)=Lx+Ny(x)+c$.
+\end{proof}
+
+\begin{lemma}\label{w-lem:zero}
+$\J_w(f)=0$ if and only if $\operatorname{codim}\Pi(f)\le w$.
+\end{lemma}
+
+\begin{proof}
+A panel without gates has $Q(x)=Lx+c$; if $f=h\circ Q$ then $\ker L\subseteq\Pi(f)$ and
+$\operatorname{codim}\ker L\le w$.  Conversely, if $\operatorname{codim}\Pi(f)\le w$, choose
+$L$ with at most $w$ rows and $\ker L=\Pi(f)$; then $f$ is constant on the fibres of $L$,
+hence $f=h\circ L$ for some $h$.
+\end{proof}
+
+\subsection{Quadratic functions}
+
+Let $V$ be a finite $\F$-vector space, $\dim V=n$.  For $f\colon V\to\F$ put
+$B_f(x,y)=f(x+y)+f(x)+f(y)+f(0)$.  We call $f$ \emph{quadratic} if $B_f$ is bilinear; then
+$B_f$ is symmetric and alternating ($B_f(x,x)=0$), so its rank is even, $\rk B_f=2k$.
+(Bilinearity is equivalent to $\deg f\le 2$, because $\deg f\le2$ exactly when every second
+derivative $f(x+a+b)+f(x+a)+f(x+b)+f(x)$ is independent of $x$, and this derivative equals
+$B_f(x+a,b)+B_f(x,b)$, whose value at $x=0$ is $B_f(a,b)$.)  The rank is also determined by counting: the
+functions $B_f(x,\cdot)$, $x\in V$, form a linear space with exactly $2^{2k}$ elements.
+Write $\operatorname{rad}B_f$ for the radical and, for a subspace $Y\le V$,
+$Y^\perp=\{x:B_f(x,y)=0\text{ for all }y\in Y\}$.
+
+\begin{lemma}\label{w-lem:forms}
+Let $\Omega$ be an alternating form on a finite $\F$-space $X$ and $Y\le X$.
+\begin{enumerate}
+\item $\dim Y^\perp=\dim X-\dim Y+\dim(Y\cap\operatorname{rad}\Omega)$.
+\item If $Y$ has codimension $c$ then $\rk(\Omega|_Y)\ge\rk\Omega-2c$.
+\item If $\phi\colon Z\to X$ is linear, then $\rk(\phi^*\Omega)=\rk(\Omega|_{\phi(Z)})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $Y^\perp$ is the kernel of $X\to Y^*$, $x\mapsto\Omega(x,\cdot)|_Y$, whose rank equals
+the rank of its transpose $Y\to X^*$, $y\mapsto\Omega(\cdot,y)$, whose kernel is
+$Y\cap\operatorname{rad}\Omega$.  (2) $\rk(\Omega|_Y)=\dim Y-\dim(Y\cap Y^\perp)\ge\dim
+Y-\dim Y^\perp$, and by (1) this is at least $2\dim Y-\dim X-\dim\operatorname{rad}\Omega
+=\rk\Omega-2c$.  (3) The radical of $\phi^*\Omega$ is the preimage under $\phi$ of the
+radical of $\Omega|_{\phi(Z)}$, so both ranks equal $\dim\phi(Z)-\dim\operatorname{rad}
+(\Omega|_{\phi(Z)})$.
+\end{proof}
+
+\begin{lemma}\label{w-lem:quadfacts}
+Let $f$ be quadratic with $\rk B_f=2k$.
+\begin{enumerate}
+\item $\Pi(f)=\{u\in\operatorname{rad}B_f: f(u)=f(0)\}$ and
+$\operatorname{codim}\Pi(f)=2k+\epsilon(f)$, where $\epsilon(f)=1$ if $f$ is not constant
+on $\operatorname{rad}B_f$ and $\epsilon(f)=0$ otherwise.
+\item (Splitting.)  If $k\ge1$ there are linear $a,b\colon V\to\F$ and a quadratic $g$ with
+$\rk B_g=2k-2$ and $f=g+ab$.  Hence $f=\ell+\sum_{j=1}^k a_jb_j$ with $\ell$ affine and
+$a_j,b_j$ linear.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $f(x+u)+f(x)=B_f(x,u)+f(u)+f(0)$.  If $u$ is a period, the right side vanishes for all
+$x$; at $x=0$ this gives $f(u)=f(0)$, and then $B_f(\cdot,u)=0$.  The converse is clear.
+On $\operatorname{rad}B_f$ the map $u\mapsto f(u)+f(0)$ is linear (its polar form vanishes
+there), and $\Pi(f)$ is its kernel; $\dim\operatorname{rad}B_f=n-2k$.
+
+(2) Choose $u,v$ with $B_f(u,v)=1$ and put $a=B_f(\cdot,u)$, $b=B_f(\cdot,v)$, $g=f+ab$.
+Since $B_{ab}(x,y)=a(x)b(y)+a(y)b(x)$, $g$ is quadratic.  As $a(u)=b(v)=0$ and
+$a(v)=b(u)=1$, $V=\langle u,v\rangle\oplus W$ with $W=\ker a\cap\ker b$, and $W$ is
+$B_f$-orthogonal to $\langle u,v\rangle$; hence $\rk B_f=2+\rk(B_f|_W)$.  Now
+$B_g(u,\cdot)=B_f(u,\cdot)+a=0$, $B_g(v,\cdot)=B_f(v,\cdot)+b=0$, and $B_g=B_f$ on
+$W\times W$; so $\rk B_g=\rk(B_f|_W)=2k-2$.  Iterating ends with a function whose polar form
+vanishes, i.e.\ $x\mapsto\ell(x)+\ell(0)$ is additive, so $\ell$ is affine.
+\end{proof}
+
+\begin{theorem}\label{w-thm:quadratic}
+Let $V$ be a finite $\F$-vector space and $f\colon V\to\F$ quadratic with $\rk B_f=2k$.
+For every $w$ with $1\le w<2k$,
+\[
+\J_w(f)=k-\left\lfloor\frac{w-1}{2}\right\rfloor .
+\]
+\end{theorem}
+
+For $w=1$ this is the theorem of \cite{mirwaldschnorr}, $\J_1(f)=k$.  The statement is
+exactly the formally verified one: there, gates are counted in the pool model of
+Lemma~\ref{w-lem:pool}, a panel transmits at most $w$ available functions to an arbitrary
+decoder, ``optimal'' means that a panel with this number of steps exists and every panel has
+at least as many steps, the rank hypothesis is $\#\{B_f(x,\cdot):x\in V\}=2^{2k}$, and the
+range is $1\le w<2k$.  Proposition~\ref{w-prop:wide} below treats $w\ge 2k$, which the formal
+statement does not cover.
+
+\begin{lemma}\label{w-lem:quadlower}
+Let $f$ be quadratic with $\rk B_f=2k$ and suppose that $f$ has a panel of width $w$ with
+$s$ gates.  Then $2k\le 2s+w$, and if $w<2k$ then $2k\le 2s+w-1$.
+\end{lemma}
+
+\begin{proof}
+Let $K=\ker R$ as in Lemma~\ref{w-lem:kernel}, so $\dim K\ge n-2s$ and
+$Q(x+u)=Q(x)+Lu$ for $u\in K$, and let $P=K^\perp$ (with respect to $B=B_f$).
+
+\emph{Step 1: each fibre of $Q$ lies in a coset of $P$.}  If $Q(x)=Q(x')$ then for every
+$u\in K$ we get $Q(x+u)=Q(x')+Lu=Q(x'+u)$, hence $f(x+u)=f(x'+u)$, and also $f(x)=f(x')$.
+Therefore $B(x,u)=f(x+u)+f(x)+f(u)+f(0)=B(x',u)$, i.e.\ $x+x'\in P$.
+
+\emph{Step 2: counting.}  By Step 1 the number of distinct values of $Q$ is at least the
+number of cosets of $P$, which by Lemma~\ref{w-lem:forms}(1) is
+$2^{\dim K-\dim(K\cap\operatorname{rad}B)}\ge 2^{(n-2s)-(n-2k)}=2^{2k-2s}$.  Since $Q$ takes
+at most $2^w$ values, $2k-2s\le w$.
+
+\emph{Step 3: strictness.}  Suppose $w<2k$ and $2k-2s=w$.  Then all inequalities in Step 2
+are equalities: $Q$ takes exactly as many values as there are cosets of $P$, namely $2^w$,
+and since each fibre lies in a coset and the fibres partition $V$, every coset of $P$ is a
+single fibre of $Q$.  So $f=h\circ Q$ is constant on the cosets of $P$, i.e.\
+$P\subseteq\Pi(f)\subseteq\operatorname{rad}B$ by Lemma~\ref{w-lem:quadfacts}(1), and
+$\dim P\le n-2k$.  But $P$ has $2^w$ cosets, so $\dim P=n-w>n-2k$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{w-thm:quadratic}]
+\emph{Lower bound.}  By Lemma~\ref{w-lem:quadlower}, $2s\ge 2k-w+1$, so $s\ge k-(w-1)/2$
+and, $s$ being an integer, $s\ge k-\lfloor(w-1)/2\rfloor$.
+
+\emph{Upper bound.}  Write $f=\ell+\sum_{j=1}^k a_jb_j$ (Lemma~\ref{w-lem:quadfacts}(2)) and
+put $t=\lfloor(w-1)/2\rfloor$; then $t\le k-1$ and $2t+1\le w$.  Compute the $k-t$ gates
+$y_j=a_jb_j$, $j\le k-t$, whose operands are linear forms of $x$.  Transmit the accumulator
+$Q_0=\ell+\sum_{j\le k-t}y_j$ and the $2t$ linear forms $a_j,b_j$ for $j>k-t$, and decode
+by $h(z)=z_0+\sum_{j>k-t}z_{a_j}z_{b_j}$.  This is a panel of width $2t+1\le w$ with
+$k-t$ gates.
+\end{proof}
+
+The lower bound is a statement about the raw operand kernel only: it uses nothing about the
+circuit except that all gate values are invariant under a subspace of codimension at most
+$2s$ along which the transmitted word shifts additively.  In the formal proof the same
+argument appears as a count of the $2^{2k}$ polar rows against the $2^{2s}\cdot2^w$ values of
+the pair (raw operand record, transmitted word), with the equality case excluded as in
+Step~3.
+
+\begin{proposition}\label{w-prop:wide}
+Let $f$ be quadratic with $\rk B_f=2k$ and $\epsilon(f)$ as in
+Lemma~\ref{w-lem:quadfacts}.  Then $\J_w(f)=0$ for $w\ge 2k+\epsilon(f)$, and if
+$\epsilon(f)=1$ then $\J_{2k}(f)=1$.  Hence for every $w\ge1$,
+$\J_w(f)=\max\bigl(0,k-\lfloor(w-1)/2\rfloor\bigr)$, except that $\J_{2k}(f)=0$ when $k\ge1$
+and $\epsilon(f)=0$.
+\end{proposition}
+
+\begin{proof}
+The first claim and $\J_{2k}(f)\ge1$ for $\epsilon(f)=1$ follow from
+Lemmas~\ref{w-lem:zero} and~\ref{w-lem:quadfacts}(1).  For $k\ge1$ the construction in the
+proof of Theorem~\ref{w-thm:quadratic} with $t=k-1$ is a panel of width $2k-1$ with one gate,
+so $\J_{2k}(f)\le1$.  The formula combines this with Theorem~\ref{w-thm:quadratic}; for
+$k=0$, $f$ is affine and $\J_w(f)=0$ for all $w\ge1$.
+\end{proof}
+
+\subsection{Restriction types}
+
+For a subspace $U\le V$ and $x\in V$, the \emph{type} of $x$ is the set of tables
+\[
+\tau_U(x)=\bigl\{\,(u\mapsto f(x+v+u))_{u\in U}\;:\;v\in U\,\bigr\}\subseteq\F^U,
+\]
+the restriction of $f$ to the coset $x+U$ read from every origin in that coset.  The type
+depends only on $x+U$.
+
+\begin{proposition}\label{w-prop:coset}
+Let $f\colon V\to\F$ be aperiodic, $Q\colon V\to\F^w$, $h\colon\F^w\to\F$ with $f=h\circ Q$,
+and let $U\le V$ be a subspace and $L\colon U\to\F^w$ a linear map with $Q(x+u)=Q(x)+L(u)$
+for all $x\in V$, $u\in U$.  Then
+\[
+\#\{\tau_U(x):x\in V\}\cdot 2^{\dim U}\le 2^w ;
+\]
+in particular $\dim U\le w$ and the number of types is at most $2^{w-\dim U}$.
+\end{proposition}
+
+\begin{proof}
+Choose representatives $x_1,\dots,x_T$ of the distinct types and consider the map
+$(i,a)\mapsto Q(x_i+a)$ on $\{1,\dots,T\}\times U$.  It is injective.  Indeed, suppose
+$Q(x_i+a)=Q(x_j+b)$.  For every $z\in U$, $Q(x_i+a+z)=Q(x_i+a)+L(z)=Q(x_j+b+z)$, hence
+$f(x_i+a+z)=f(x_j+b+z)$; so the table of $f$ on $x_i+U$ read from origin $x_i+a+v$ equals the
+table on $x_j+U$ read from origin $x_j+b+v$, for every $v\in U$, and the two types are
+equal: $i=j$.  Then $Q(x_i+a)=Q(x_i+b)$ gives $L(a)=L(b)$, so
+$Q(x+a+b)=Q(x)+L(a+b)=Q(x)$ for all $x$, and $a+b\in\Pi(f)=0$.  Comparing cardinalities
+gives the claim.
+\end{proof}
+
+\begin{corollary}\label{w-cor:aperiodic}
+If $f\colon\F^n\to\F$ is aperiodic and has a panel of width $w$ with $s$ gates, then for
+every subspace $U\subseteq\ker R$ the number of types is at most $2^{w-\dim U}$, and
+$n-2s\le w$.  Thus $\J_w(f)\ge\lceil(n-w)/2\rceil$ for aperiodic $f$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{w-lem:kernel} supplies $L$ on $U$; apply Proposition~\ref{w-prop:coset} with
+$U=\ker R$, which has dimension at least $n-2s$.
+\end{proof}
+
+For quadratics Corollary~\ref{w-cor:aperiodic} is weaker than
+Lemma~\ref{w-lem:quadlower}; it is recorded because it holds for every aperiodic target.
+
+\subsection{Disjoint cubics: the scalar cost and the sink structure}
+
+From now on $n=3m$, the inputs are $x=(a_1,b_1,c_1,\dots,a_m,b_m,c_m)$, and
+$F_m(x)=\sum_{i=1}^m a_ib_ic_i$.  For $t\in\F^{3m}$ write $t=(t_1,\dots,t_m)$ with
+$t_i\in\F^3$ and $|t|$ for the Hamming weight.
+
+\begin{lemma}\label{w-lem:Fspec}
+$\W_{F_m}(t)=2^m\prod_{i=1}^m\varepsilon(t_i)$ with $\varepsilon(0)=3$ and
+$\varepsilon(\tau)=(-1)^{|\tau|+1}$ for $\tau\ne0$.  Hence $D(t)=\W_{F_m}(t)/2^m$ is odd and
+$D(t)\equiv(-1)^{m+|t|}\pmod 4$ for every $t$.  Moreover $F_m$ is aperiodic.
+\end{lemma}
+
+\begin{proof}
+For one block, $(-1)^{abc}=1-2[abc=1]$, so $\W(0)=8-2=6$ and $\W(\tau)=-2(-1)^{|\tau|}$ for
+$\tau\ne0$.  The blocks use disjoint variables, so the transform of the sum is the product of
+the transforms.  Each factor is odd and $\equiv(-1)^{|t_i|+1}\pmod 4$ (also for $t_i=0$, as
+$3\equiv-1$).  For aperiodicity, if $u\ne0$ has $u_i\ne0$, the derivative
+$F_m(x+u)+F_m(x)$ contains the nonzero quadratic part
+$u_{i,1}b_ic_i+u_{i,2}a_ic_i+u_{i,3}a_ib_i$ of block $i$, which no other block can cancel.
+\end{proof}
+
+\begin{theorem}\label{w-thm:scalar}
+$\J_1(F_m)=2m$ for every $m\ge1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{w-lem:Fspec}, $\min_t\vtwo(\W_{F_m}(t))=m$, so
+Corollary~\ref{t-cor:valuation} gives $\J_1(F_m)\ge 3m-m=2m$.  Two gates per block,
+$y=a_ib_i$ and $y'=y\,c_i$, and a free XOR of the $m$ values $y'$ attain it.
+\end{proof}
+
+The next theorem is stated for general $f$; for $F_m$ it applies to every circuit with
+exactly $2m$ gates.  We use Theorem~\ref{t-thm:expansion} and
+Proposition~\ref{t-prop:top} in the form stated there; the mod-$4$ part of
+Proposition~\ref{t-prop:digits} is rederived in the proof.
+
+\begin{theorem}\label{w-thm:sink}
+Let a circuit in normal form with $s$ gates compute $f=p\cdot x+b\cdot y+e\colon\F^n\to\F$.
+Assume that $3s\le 2n$, that $D(t)=\W_f(t)/2^{n-s}$ is an odd integer for every $t$, and
+that $D(t)\equiv(-1)^{\delta_0(t)}\pmod 4$ for an affine function $\delta_0$.  Put $r=2s-n$
+and $I=\{i:e_i\in\im C^T\}$.  Then:
+\begin{enumerate}
+\item $\rk C=r$, $|I|=r$, and $\{e_i:i\in I\}$ is a basis of the row space $\im C^T$ of $C$;
+\item gate $j$ is a sink if and only if $j\notin I$, so exactly $s-r=n-s$ gates are sinks;
+\item $b_j=1$ for every sink $j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{t-prop:top}, $M$ is injective, $\im M=\F^n\times\im C^T$ with
+$\dim\im C^T=2s-n=r$, and for each $t$ there is exactly one $\lambda(t)$ with
+$M\lambda(t)=(t+p,\mathbf 1+b)$; moreover $\lambda(t)=\lambda(0)+At$ with $A$ injective and
+$\im A=\ker C^T$.
+
+\emph{The mod-$4$ identity.}  By Theorem~\ref{t-thm:expansion},
+$D(t)=\sum_{m'}2^{|m'|}L_{m'}(t)$.  Modulo $4$ only $m'=\emptyset$ and the singletons
+survive.  $L_\emptyset(t)=(-1)^{P(\lambda(t))}$.  The layer $L_{\{i\}}(t)$ sums over the
+$\lambda$ with $M\lambda=(t+p,\mathbf 1+b+e_i)$ and $\lambda_i=0$; such $\lambda$ exist only
+if $(0,e_i)\in\im M$, i.e.\ $i\in I$, and then the only candidate is $\lambda(t)+v_i$ with
+$Mv_i=(0,e_i)$, which qualifies iff $A_i(t)=\prod_{k=1,2}(1+\lambda_{i,k}(t)+v_{i;i,k})$
+equals $1$, where $v_{i;i,k}$ denotes coordinate $(i,k)$ of $v_i$.  Since $2\cdot(\pm1)\equiv2\pmod4$ and $(-1)^a+2c\equiv(-1)^{a+c}\pmod 4$ for
+integers $a,c$,
+\[
+P(\lambda(t))+\sum_{i\in I}A_i(t)=\delta_0(t)\qquad\text{for all }t\in\F^n,
+\]
+as functions to $\F$.
+
+\emph{Ranks.}  $P(\lambda(t))=e+d\cdot\lambda(t)+q(\lambda(t))$ is quadratic in $t$ with
+polar form $\omega(At,At')$, whose rank is $\rk(\omega|_{\ker C^T})$ by
+Lemma~\ref{w-lem:forms}(3).  As $\ker C^T$ has codimension $r$ in $\F^{2s}$,
+Lemma~\ref{w-lem:forms}(2) gives rank at least $2s-2r=2(n-s)\ge 2r$, using $3s\le 2n$.  Each
+$A_i$ is a product of two affine functions of $t$, so its polar form has rank at most $2$, and
+$\delta_0$ is affine.  Taking polar forms in the identity and using subadditivity of rank,
+$2r\le 2|I|$.  On the other hand the vectors $e_i$, $i\in I$, are independent in the
+$r$-dimensional space $\im C^T$, so $|I|\le r$.  This proves (1), and $\rk C=\dim\im
+C^T=r$.
+
+(2) Since the rows of $C$ span $\langle e_i:i\in I\rangle$, every column $j\notin I$ is zero,
+and for $j\in I$ some row has a $1$ in column $j$.  (3) $(t+p,\mathbf 1+b)\in\im M$ gives
+$\mathbf 1+b\in\im C^T=\langle e_i:i\in I\rangle$, so $b_j=1$ for $j\notin I$.
+\end{proof}
+
+\begin{corollary}\label{w-cor:sinkF}
+Let $m\ge1$.  Every circuit in normal form with exactly $2m$ gates computing $F_m$ as
+$p\cdot x+b\cdot y+e$ has exactly $m$ sinks, every sink $j$ has $b_j=1$, the other $m$ gates
+are the set $I$, and $\rk C=m$.  In particular $|\supp b|\ge m$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{w-lem:Fspec} gives the hypotheses of Theorem~\ref{w-thm:sink} with $s=2m$,
+$n=3m$, $3s=2n$ and $\delta_0(t)=m+|t|$.
+\end{proof}
+
+Corollary~\ref{w-cor:sinkF} concerns circuits with exactly $2m$ gates; ``sink'' means a zero
+column of $C$, and the statement holds for every matrix representation of such a circuit.  It
+does not say which $m$ gates are sinks.
+
+\subsection{Two and three transmitted bits}
+
+\begin{lemma}\label{w-lem:dec}
+Every $h\colon\F^2\to\F$ is affine or of the form $(z_1+\gamma_2)(z_2+\gamma_1)+\gamma_0$.
+Every $h\colon\F^3\to\F$ is of one of the forms: affine; $\ell_1(z)\ell_2(z)+\ell_3(z)$ with
+$\ell_1,\ell_2,\ell_3$ affine; $(z_1+\delta_1)(z_2+\delta_2)(z_3+\delta_3)+\ell(z)$ with
+$\delta_i\in\F$ and $\ell$ affine.
+\end{lemma}
+
+\begin{proof}
+If $\deg h=2$ on two bits, $h=z_1z_2+\gamma_1z_1+\gamma_2z_2+\gamma$, which is
+$(z_1+\gamma_2)(z_2+\gamma_1)$ plus a constant.  On three bits, if $\deg h=2$ then $h$ is
+quadratic, $B_h\ne0$ (its entry at $(e_i,e_j)$ is the coefficient of $z_iz_j$), and
+$\rk B_h\le 2$ (an alternating form on $\F^3$), so $\rk B_h=2$ and
+Lemma~\ref{w-lem:quadfacts}(2) applies once.  If $\deg h=3$,
+$h=z_1z_2z_3+\gamma_{12}z_1z_2+\gamma_{13}z_1z_3+\gamma_{23}z_2z_3+(\text{affine})$; the choice
+$\delta_3=\gamma_{12}$, $\delta_2=\gamma_{13}$, $\delta_1=\gamma_{23}$ makes the quadratic part
+of $(z_1+\delta_1)(z_2+\delta_2)(z_3+\delta_3)$ equal to that of $h$, so the difference is
+affine.
+\end{proof}
+
+\begin{theorem}\label{w-thm:two}
+$\J_2(F_m)=2m$ for $m\ge2$, and $\J_2(F_1)=1$.
+\end{theorem}
+
+\begin{proof}
+$\J_2\le\J_1=2m$.  Suppose $m\ge2$ and a panel of width $2$ with $s\le 2m-1$ gates computes
+$F_m=h(Q_1,Q_2)$.  If $h$ is affine, $F_m$ is an affine form of $(x,y)$ and $s\ge 2m$ by
+Theorem~\ref{w-thm:scalar}.  Otherwise, by Lemma~\ref{w-lem:dec},
+$F_m=(Q_1+\gamma_2)(Q_2+\gamma_1)+\gamma_0$.  Append the gate
+$y_{s+1}=(Q_1+\gamma_2)(Q_2+\gamma_1)$, whose operands are affine forms of $(x,y_{\le s})$.
+The new circuit is in normal form, has $s+1$ gates and computes $F_m=y_{s+1}+\gamma_0$, that
+is $p=0$ and $b=e_{s+1}$.  By Theorem~\ref{w-thm:scalar}, $s+1\ge 2m$, so $s+1=2m$, and
+Corollary~\ref{w-cor:sinkF} gives $1=|\supp b|\ge m$, a contradiction.  For $m=1$, send
+$(a_1b_1,c_1)$ and decode by the product; no panel without gates exists by
+Lemma~\ref{w-lem:zero}, since $F_1$ is aperiodic on $3>2$ bits.
+\end{proof}
+
+The argument does not depend on which gates enter $Q_1$ or $Q_2$, on whether $Q_1,Q_2$
+coincide or are constant, or on padding: a panel with fewer than $2m-1$ gates is excluded by
+Theorem~\ref{w-thm:scalar} before Corollary~\ref{w-cor:sinkF} is used, and the corollary is
+applied to a circuit with exactly $2m$ gates in normal form.
+
+\begin{theorem}\label{w-thm:three}
+$\J_3(F_m)=2m-1$ for $m\ge2$, and $\J_3(F_1)=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.}  Compute $F_{m-1}$ on the first $m-1$ blocks with $2m-2$ gates and
+$y=a_mb_m$ with one more gate; send $(F_{m-1},y,c_m)$ and decode by $z_1+z_2z_3$.  For
+$m=1$ send $(a_1,b_1,c_1)$.
+
+\emph{Lower bound.}  Let $m\ge2$ and suppose a panel of width $3$ with $s\le 2m-2$ gates
+computes $F_m=h(Q_1,Q_2,Q_3)$.  By Lemma~\ref{w-lem:dec} there are three cases.  If $h$ is
+affine, $F_m$ is an affine form of $(x,y)$ with $s<2m$ gates.  If
+$h=\ell_1\ell_2+\ell_3$, append the gate $\ell_1(Q)\ell_2(Q)$; the output is this gate plus
+the affine form $\ell_3(Q)$, a scalar circuit with $s+1<2m$ gates.  Both contradict
+Theorem~\ref{w-thm:scalar}.  In the remaining case
+$h=(z_1+\delta_1)(z_2+\delta_2)(z_3+\delta_3)+\alpha\cdot z+\alpha_0$.  Append
+\[
+y_{s+1}=(Q_1+\delta_1)(Q_2+\delta_2),\qquad y_{s+2}=y_{s+1}\,(Q_3+\delta_3),
+\]
+both in normal form; the new circuit computes
+$F_m=y_{s+2}+\sum_i\alpha_iQ_i+\alpha_0$.  By Theorem~\ref{w-thm:scalar}, $s+2=2m$.  In the
+new circuit gate $s+1$ feeds gate $s+2$, so it is not a sink.  Let $j\le s$ be a sink of the
+new circuit.  Then column $j$ of the new $C$ is zero; in particular the coefficient of $y_j$
+in each of $Q_1+\delta_1$, $Q_2+\delta_2$, $Q_3+\delta_3$ is zero (these are operands of the
+appended gates), so the output coefficient $b_j=\sum_i\alpha_i(Q_i)_{y_j}$ is zero.  By
+Corollary~\ref{w-cor:sinkF} every sink has $b_j=1$, so no $j\le s$ is a sink, and the only
+sink is gate $s+2$.  The corollary demands $m\ge2$ sinks, a contradiction.  For $m=1$,
+$\J_3(F_1)=0$ by the upper bound.
+\end{proof}
+
+Here, too, the coefficients $(Q_i)_{y_j}$ are those of the chosen affine forms, and the same
+forms are the operands of the appended gates; the cancellation of a gate between the three
+terms of the affine residual cannot remove its occurrence in an operand.  The three cases of
+Lemma~\ref{w-lem:dec} exhaust all $256$ decoders (Certificate~\ref{w-cert:decoders}).
+
+\subsection{The full width curve for disjoint cubics}
+
+\begin{theorem}\label{w-thm:curve}
+For $m\ge1$ and $1\le w\le 3m$,
+\[
+\J_w(F_m)=\begin{cases}
+2m-\left\lfloor\dfrac{2(w-1)}{3}\right\rfloor & 1\le w\le 3m-2,\\[1ex]
+1 & w=3m-1,\\
+0 & w=3m.
+\end{cases}
+\]
+\end{theorem}
+
+For $m=1,2,3,4$ the values are $(2,1,0)$, $(4,4,3,2,1,0)$, $(6,6,5,4,4,3,2,1,0)$ and
+$(8,8,7,6,6,5,4,4,3,2,1,0)$.  Theorems~\ref{w-thm:two} and~\ref{w-thm:three} are the cases
+$w=2,3$; the proof below gives a second proof of them.  For $1\le j\le 2m-2$ the least width
+that saves $j$ gates over $\J_1$ is therefore $1+\lceil 3j/2\rceil$.
+
+We need three lemmas.  For an affine space $A$ and $g\colon A\to\F$ let
+$\beta_A(g)=|A|^{-1}\sum_{x\in A}(-1)^{g(x)}$ and
+$\eta_A(g)=\max(0,-\vtwo(\beta_A(g)))$ (with $\vtwo(0)=\infty$), the exponent of the
+denominator of the bias.  For $F_m$ on $\F^{3m}$, $\beta=(3/4)^m$ and $\eta=2m$.
+
+\begin{lemma}\label{w-lem:div}
+If $g\colon\F^k\to\F$ has degree at most $3$, then $2^{\lceil k/3\rceil}$ divides
+$\W_g(t)$ for every $t$.  Hence $\eta(g)\le\lfloor 2k/3\rfloor$, and the same holds on any
+affine space of dimension $k$.
+\end{lemma}
+
+\begin{proof}
+$g+t\cdot x$ has degree at most $3$, so it suffices to treat $t=0$.  Write
+$g=\gamma+\sum_{\mu\in\mathcal M}\mu$ with $\mathcal M$ a set of monomials of degrees $1$ to
+$3$.  As integers, $(-1)^{g(x)}=(-1)^\gamma\prod_{\mu}(1-2\mu(x))
+=(-1)^\gamma\sum_{\mathcal S\subseteq\mathcal M}(-2)^{|\mathcal S|}\prod_{\mu\in\mathcal
+S}\mu(x)$, and $\sum_x\prod_{\mu\in\mathcal S}\mu(x)=2^{k-u}$ where $u\le\min(k,3|\mathcal
+S|)$ is the number of variables occurring in $\mathcal S$.  With $j=|\mathcal S|$ the term has
+valuation at least $j+k-\min(k,3j)$; if $3j\le k$ this is $k-2j\ge k-2\lfloor
+k/3\rfloor\ge\lceil k/3\rceil$, and if $3j>k$ it is at least $j\ge\lceil k/3\rceil$.  So
+$\vtwo(\W_g(0))\ge\lceil k/3\rceil$, and $\beta(g)=\W_g(0)/2^k$ has
+$\eta\le k-\lceil k/3\rceil=\lfloor 2k/3\rfloor$.  Affine bijections preserve degree.
+\end{proof}
+
+This is a special case of a classical divisibility theorem for Reed--Muller codes; we
+include the proof for completeness.
+
+\begin{lemma}\label{w-lem:bias}
+Let a panel of width $w$ with $s$ gates compute $f\colon\F^n\to\F$.  There is an affine
+subspace $A\subseteq\F^n$ on which every $y_i$, hence every $Q_j$, is affine, and with
+$\eta_A(f)\ge\eta_{\F^n}(f)-s$.  The image $Q(A)$ is an affine subspace of some dimension
+$k\le w$, $\beta_A(f)=\beta_{Q(A)}(h)$, and $h|_{Q(A)}=f\circ\sigma$ for an affine map
+$\sigma\colon Q(A)\to A$.
+\end{lemma}
+
+\begin{proof}
+Build $\F^n=A_0\supseteq A_1\supseteq\dots\supseteq A_s$ with $y_1,\dots,y_i$ affine on
+$A_i$ and $\eta_{A_i}(f)\ge\eta_{A_0}(f)-i$.  On $A_{i-1}$ both operands of gate $i$ are
+affine.  If the first operand $z$ is constant on $A_{i-1}$ put $A_i=A_{i-1}$.  Otherwise
+$A_{i-1}$ is the disjoint union of the halves $B_\gamma=\{z=\gamma\}$, and
+$\beta_{A_{i-1}}=(\beta_{B_0}+\beta_{B_1})/2$; hence
+$\vtwo(\beta_{A_{i-1}})\ge\min_\gamma\vtwo(\beta_{B_\gamma})-1$, so some $B_\gamma$ has
+$\eta_{B_\gamma}(f)\ge\eta_{A_{i-1}}(f)-1$; put $A_i=B_\gamma$, on which
+$y_i=\gamma\cdot(\text{second operand})$ is affine.  On $A=A_s$, $Q$ is affine, so $Q(A)$ is
+an affine subspace and all fibres of $Q|_A$ have the same size; thus
+$\beta_A(f)=\beta_A(h\circ Q)=\beta_{Q(A)}(h)$.  For $\sigma$ take an affine section of $Q|_A$.
+\end{proof}
+
+\begin{lemma}\label{w-lem:digit}
+Let $w\ge2$ with $w\not\equiv1\pmod 3$, $\ell=\lceil w/3\rceil$, and let $h\colon\F^w\to\F$
+have degree at most $3$ and $\vtwo(\W_h(0))=\ell$.  Then $\Theta(\beta)=\W_h(\beta)/2^\ell$ is an
+odd integer for every $\beta\in\F^w$, and $\Theta(\beta)\equiv(-1)^{p_h(\beta)}\pmod4$ for a
+function $p_h$ with $\deg p_h\le1$ if $w\equiv0$ and $\deg p_h\le2$ if $w\equiv2\pmod3$.
+\end{lemma}
+
+\begin{proof}
+For $\beta,z\in\{0,1\}^w$, $(-1)^{\beta\cdot z}=\prod_i(1-2\beta_iz_i)$, so
+$\W_h(\beta)=\sum_{J\subseteq[w]}(-2)^{|J|}c_J\prod_{i\in J}\beta_i$ with
+$c_J=\sum_{z:z_J=1}(-1)^{h(z)}$, the bias numerator of the restriction of $h$ to a face of
+dimension $w-|J|$, which still has degree at most $3$.  By Lemma~\ref{w-lem:div},
+$a_J=(-2)^{|J|}c_J/2^\ell$ is an integer with $\vtwo(a_J)\ge\phi(|J|)$,
+$\phi(j)=j+\lceil(w-j)/3\rceil-\lceil w/3\rceil$, and $a_\emptyset=\W_h(0)/2^\ell$ is odd.
+Since $\lceil w/3\rceil\le\lceil(w-j)/3\rceil+\lceil j/3\rceil$, $\phi(j)\ge
+j-\lceil j/3\rceil\ge2$ for $j\ge3$.  Directly: for $w=3q$, $\phi(1)=1$ and $\phi(2)=2$; for
+$w=3q+2$, $\phi(1)=\phi(2)=1$.  So $\Theta\equiv a_\emptyset+2G\pmod 4$ with $G=\sum_J(a_J/2)
+\prod_{i\in J}\beta_i$ over $1\le|J|\le1$ (resp.\ $\le2$).  Hence $\Theta$ is odd, and
+$\Theta\equiv a_\emptyset(1+2G)\equiv(-1)^{(a_\emptyset-1)/2+G}\pmod 4$; reducing the integer
+polynomial $(a_\emptyset-1)/2+G$ modulo $2$ gives $p_h$ of the stated degree.
+\end{proof}
+
+\begin{lemma}\label{w-lem:panelexp}
+For a panel with transmitted word $Q(x)=Lx+Ny(x)+c$ and decoder $h$, and every $t\in\F^n$,
+\[
+2^{w}\,\W_f(t)=2^{n-s}\sum_{\beta\in\F^w}\W_h(\beta)(-1)^{\beta\cdot c}
+\sum_{m'\subseteq[s]}2^{|m'|}\sum_{\lambda}(-1)^{d\cdot\lambda+q(\lambda)},
+\]
+the inner sum over $\lambda\in\F^{2s}$ with $R^T\lambda+L^T\beta=t$,
+$C^T\lambda+N^T\beta=\mathbf 1+\mathbf 1_{m'}$ and $\lambda_i=0$ for $i\in m'$.
+\end{lemma}
+
+\begin{proof}
+Fourier inversion gives $(-1)^{h(z)}=2^{-w}\sum_\beta\W_h(\beta)(-1)^{\beta\cdot z}$, and
+$\beta\cdot Q(x)=g_\beta(x)+\beta\cdot c$ with
+$g_\beta(x)=(L^T\beta)\cdot x+(N^T\beta)\cdot y(x)$, the output of the same circuit with
+$p=L^T\beta$, $b=N^T\beta$, $e=0$.  Summing $(-1)^{f(x)+t\cdot x}$ over $x$ gives
+$2^w\W_f(t)=\sum_\beta\W_h(\beta)(-1)^{\beta\cdot c}\W_{g_\beta}(t)$, and
+Theorem~\ref{t-thm:expansion} applied to each $g_\beta$ gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{w-thm:curve}]
+\emph{Upper bound.}  For $w\le3m-2$ write $w-1=3q+\rho$ with $\rho\in\{0,1,2\}$.  Transmit
+the inputs of blocks $1,\dots,q$; if $\rho=2$ also transmit $a_{q+1}b_{q+1}$ (one gate) and
+$c_{q+1}$; compute the remaining blocks with two gates each and transmit their XOR as one
+accumulator.  This uses $3q+1+[\rho=2]\cdot2\le w$ bits and $2(m-q)-[\rho=2]=2m-\lfloor
+2(w-1)/3\rfloor$ gates, and at least one block remains for the accumulator because $w\le
+3m-2$.  Decode by XORing the accumulator, the products of the transmitted triples and the
+product of the transmitted pair.  At $w=3m-1$ transmit all inputs except that $a_mb_m$ (one
+gate) replaces $a_m,b_m$; at $w=3m$ transmit all inputs.
+
+\emph{Lower bound at $w\ge 3m-1$.}  $F_m$ is aperiodic, so $\J_{3m-1}(F_m)\ge1$ by
+Lemma~\ref{w-lem:zero}.
+
+\emph{The bias bound.}  Take a panel of width $w$ with $s$ gates.  By
+Lemma~\ref{w-lem:bias} with $f=F_m$, $\eta_{Q(A)}(h)\ge 2m-s$, and $h|_{Q(A)}=F_m\circ\sigma$
+has degree at most $3$ on a space of dimension $k\le w$, so by Lemma~\ref{w-lem:div}
+\[
+2m-s\le\lfloor 2k/3\rfloor\le\lfloor 2w/3\rfloor .\tag{$*$}
+\]
+For $w\equiv1\pmod3$, $\lfloor 2w/3\rfloor=\lfloor2(w-1)/3\rfloor$, which proves the lower
+bound.
+
+\emph{The equality case for $w\equiv0,2\pmod 3$, $2\le w\le 3m-2$.}  Here
+$\lfloor2(w-1)/3\rfloor=\lfloor2w/3\rfloor-1$, so we must exclude a panel with
+$s=2m-\lfloor2w/3\rfloor$ gates; fewer gates are excluded by $(*)$.  For such a panel all
+inequalities in $(*)$ are equalities.  As $k\mapsto\lfloor2k/3\rfloor$ is nondecreasing and
+$\lfloor2(w-1)/3\rfloor<\lfloor2w/3\rfloor$, we get $k=w$: $Q(A)=\F^w$, so the decoder $h$
+itself has degree at most $3$, and $\eta(h)=\lfloor2w/3\rfloor$, i.e.\
+$\vtwo(\W_h(0))=w-\lfloor 2w/3\rfloor=\lceil w/3\rceil=\ell$.  By Lemma~\ref{w-lem:digit},
+$\Theta(\beta)=\W_h(\beta)/2^\ell$ is odd and $\equiv(-1)^{p_h(\beta)}\pmod 4$.  Since
+$n-s-w+\ell=3m-2m+\lfloor 2w/3\rfloor-w+\lceil w/3\rceil=m$, Lemma~\ref{w-lem:panelexp}
+reads
+\[
+D(t)=\frac{\W_{F_m}(t)}{2^m}=\sum_{m'\subseteq[s]}2^{|m'|}\sum_{(\lambda,\beta)}
+\Theta(\beta)(-1)^{d\cdot\lambda+q(\lambda)+\beta\cdot c},
+\]
+the inner sum over $(\lambda,\beta)$ with $\widetilde M(\lambda,\beta)=(t,\mathbf
+1+\mathbf 1_{m'})$ and $\lambda_i=0$ for $i\in m'$, where $\widetilde
+M(\lambda,\beta)=(R^T\lambda+L^T\beta,\;C^T\lambda+N^T\beta)$.
+
+\emph{Modulo $2$.}  Only $m'=\emptyset$ survives and every summand is odd, so the solution
+set of $\widetilde M(\lambda,\beta)=(t,\mathbf 1)$, an affine space or empty, has odd size
+by Lemma~\ref{w-lem:Fspec}; it is a single point $(\lambda(t),\beta(t))$.  Hence
+$\widetilde M$ is injective, its image contains $\F^n\times\{0\}$ (differences of
+$(t,\mathbf 1)$), so $\im\widetilde M=\F^n\times\mathcal W$ with
+$\mathcal W=\im[C^T\,N^T]\ni\mathbf 1$, $r:=\dim\mathcal W=2s+w-n$, and
+$(\lambda(t),\beta(t))=(\lambda(0),\beta(0))+At$ with $A$ injective and
+$\im A=H_0:=\ker[C^T\,N^T]$, of codimension $r$ in $\F^{2s}\times\F^w$.
+
+\emph{Modulo $4$.}  Only $|m'|\le1$ survives.  For $m'=\{i\}$ a solution exists only if
+$e_i\in\mathcal W$; put $I=\{i:e_i\in\mathcal W\}$.  For $i\in I$ the only candidate is the
+top solution plus the unique $v_i$ with $\widetilde Mv_i=(0,e_i)$, and it qualifies iff the
+$i$-th $\lambda$-block of $\lambda(t)+v_i$ vanishes, an event whose indicator $A_i(t)$ is a
+product of two affine functions of $t$.  Each qualifying term contributes $2\cdot(\text{odd})
+\equiv2\pmod4$.  With $\delta_0(t)=m+|t|$ (Lemma~\ref{w-lem:Fspec}) and
+$P^*(t)=p_h(\beta(t))+q(\lambda(t))+d\cdot\lambda(t)+c\cdot\beta(t)$ we obtain, as in the
+proof of Theorem~\ref{w-thm:sink},
+\[
+P^*(t)+\sum_{i\in I}A_i(t)=\delta_0(t)\qquad(t\in\F^n).
+\]
+Hence $\rk\pol(P^*)\le2|I|$.  The polar form of $P^*$ is the pullback along $A$ of
+$\Omega=\omega\oplus\pol(p_h)$ on $\F^{2s}\times\F^w$, so $\rk\pol(P^*)=\rk(\Omega|_{H_0})$.
+
+\emph{Claim: $\rk(\Omega|_{H_0})\ge2r$.}
+If $w=3q$ then $s=2m-2q$ and $r=2s+3q-3m=m-q$, so $s=2r$; and $r\ge1$ because $w\le3m-2$.
+Since $\rk\Omega\ge\rk\omega=2s$, Lemma~\ref{w-lem:forms}(2) gives
+$\rk(\Omega|_{H_0})\ge2s-2r=2r$.
+If $w=3q+2$ then $s=2m-2q-1$ and $r=m-q$, so $s=2r-1$; and $r\ge2$ because $w\le3m-2$ forces
+$w\le3m-4$.  If $\pol(p_h)\ne0$ then $\rk\Omega\ge2s+2$ and the restriction has rank at least
+$2s+2-2r=2r$.  If $\pol(p_h)=0$, then $\Omega|_{H_0}$ is the pullback of $\omega$ along the
+projection $\pi\colon H_0\to\F^{2s}$, and by Lemma~\ref{w-lem:forms}(3) its rank is
+$\rk(\omega|_{\pi(H_0)})$.  The kernel of $\pi$ is $\{(0,\beta):N^T\beta=0\}$, of dimension
+$w-\rk N$, so $\pi(H_0)$ has codimension $2s-n+w-\rk N=r-\rk N$ and the rank is at least
+$2s-2r+2\rk N$.  Finally $N\ne0$: otherwise $Q(x)=Lx+c$ and $F_m$ would be constant on the
+cosets of $\ker L\ne0$ ($\rk L\le w<n$), contradicting aperiodicity.  So the rank is at
+least $2s-2r+2=2r$.
+
+\emph{Conclusion.}  From $2r\le\rk\pol(P^*)\le2|I|$ and the independence of the $e_i$,
+$i\in I$, in $\mathcal W$ we get $|I|=r$ and $\mathcal W=\langle e_i:i\in I\rangle$.  As
+$\mathbf 1\in\mathcal W$, $I=[s]$ and $s=r$.  But $s=2r>r$ for $w=3q$ and $s=2r-1>r$ for
+$w=3q+2$, a contradiction.  Hence $\J_w(F_m)\ge 2m-\lfloor 2w/3\rfloor+1=2m-\lfloor
+2(w-1)/3\rfloor$.
+\end{proof}
+
+\subsection{Finite checks}
+
+\begin{certificate}\label{w-cert:spectrum}
+Enumerated: the truth tables of $F_m$, $m=1,\dots,5$, and all $2^{3m}$ Walsh coefficients
+(butterfly transform, exact integers).  For every $m$: $\W_{F_m}(0)=6^m$
+($6,36,216,1296,7776$), $\min_t\vtwo(\W_{F_m}(t))=m$, $D=\W/2^m$ is odd everywhere,
+$D(t)\equiv(-1)^{m+|t|}\pmod 4$, and $D$ equals the product formula of
+Lemma~\ref{w-lem:Fspec} at every $t$.  All $2^{3m}-1$ nonzero shifts were tested for
+$m\le4$: none is a period.  Program \texttt{w\_check.py}, part [1].
+\end{certificate}
+
+\begin{certificate}\label{w-cert:panels}
+For $m=1,2,3,4$ and every $w=1,\dots,3m$, the panel of the proof of
+Theorem~\ref{w-thm:curve} was built as an explicit normal-form circuit (operand masks over
+constant, inputs and earlier gates), evaluated on all $2^{3m}$ inputs together with its
+decoder, and found to compute $F_m$ with at most $w$ transmitted bits and exactly the gate
+count of Theorem~\ref{w-thm:curve}.  For $116$ random quadratics on $3$ to $8$ variables the
+splitting of Lemma~\ref{w-lem:quadfacts}(2) was run to the end (each step lowers the polar
+rank by exactly $2$; the remainder is affine), the panels of
+Theorem~\ref{w-thm:quadratic} were checked on all inputs for every $1\le w<2k$, and
+$\operatorname{codim}\Pi(f)=2k+\epsilon(f)$ was confirmed.  Program \texttt{w\_check.py},
+parts [2] and [6].
+\end{certificate}
+
+\begin{certificate}\label{w-cert:decoders}
+Enumerated: all functions reachable by circuits with at most two AND gates on two and on
+three inputs.  All $16$ two-bit functions are reached; their multiplicative complexities
+are $0$ for $8$ and $1$ for $8$.  All $256$ three-bit functions are reached; their
+multiplicative complexities are $0$ for $16$, $1$ for $112$ and $2$ for $128$, and in every
+case the complexity is $\max(0,\deg h-1)$.  The explicit forms of Lemma~\ref{w-lem:dec} were
+verified for all $112$ quadratic and all $128$ cubic three-bit decoders.  Program
+\texttt{w\_check.py}, part [3].
+\end{certificate}
+
+\begin{certificate}\label{w-cert:expansion}
+Theorem~\ref{t-thm:expansion} (in the indexing of the conventions: omitted set $m'$, layer
+constraint $M\lambda=(t+p,\mathbf 1+b+\mathbf 1_{m'})$) agrees exactly with the direct
+transform for $400$ random circuits with shared wires and dense $C$ ($n=2..6$, $s=1..4$),
+and Lemma~\ref{w-lem:panelexp} for $150$ random panels ($w=1..3$, random decoders).  For
+$2m$-gate circuits computing $F_m$: all $262144$ normal-form circuits with two gates on
+three inputs were enumerated; $16128$ pairs (circuit, output form) compute $F_1$, and each
+has exactly one sink, with output coefficient $1$.  For $m=1,2,3$, $300$, $1500$ and $300$
+circuits obtained from the standard one by random function-preserving rewrites (operand
+substitutions $u\mapsto u+v+1$, $u\mapsto u+1$ and $u\mapsto u+v$ with compensation in
+later forms, operand and gate swaps, symmetries of $F_m$), of which $99$, $828$ and $210$
+have more than $m$ nonzero entries in $C$: in every one $M$ is injective, $\rk C=|I|=m$, the identity
+$P(\lambda(t))+\sum_{i\in I}A_i(t)=m+|t|$ holds at every $t$, the sinks are exactly the
+gates outside $I$, there are $m$ of them, and each has $b_j=1$.  These rewrites are evidence
+for Corollary~\ref{w-cor:sinkF}, not a proof.  Program \texttt{w\_check.py}, parts [4], [5].
+\end{certificate}
+
+\begin{certificate}\label{w-cert:search}
+Exact search, program \texttt{w\_search.py}.  Fix the gate values; with
+$\phi(x)=(x,y(x))\in\F^{n+s}$, a panel of width $w$ exists iff some subspace of
+$\F^{n+s}$ of dimension $n+s-w$ avoids $\{\phi(x)+\phi(x'):f(x)\ne f(x')\}$; this is decided
+by a complete depth-first search over increasing bases.  The first gate depends, up to
+affine terms, only on the plane spanned by the linear parts of its operands (planes are
+reduced modulo input permutations preserving the target), and the second gate is
+enumerated over all products of two available functions modulo the span of the available
+ones.  Results.  $F_2$: no panel with $(w,s)=(5,0)$; none with $(4,1)$ ($651$ planes in $40$
+orbits); none with $(3,2)$ ($93800$ pairs of a plane orbit and a second-gate class).  With
+Theorem~\ref{w-thm:scalar} and Certificate~\ref{w-cert:panels} this reproduces
+$\J_w(F_2)=4,\ast,3,2,1,0$ for $w=1,\dots,6$, the entry $w=2$ excepted.  $F_3$: no panel with
+$(8,0)$ and none with $(7,1)$ ($43435$ planes in $289$ orbits), so $\J_7(F_3)=2$.
+Quadratics: $x_0x_1+x_2x_3$ has no panel with $(3,0)$ or $(2,1)$;
+$x_0x_1+x_2x_3+x_4x_5$ has none with $(5,0)$, $(4,1)$ ($44$ orbits) or $(2,2)$ ($103180$
+classes); on $\F^5$, $x_0x_1+x_2x_3+x_4$ has no panel with $(4,0)$ but one with $(4,1)$, and
+$x_0x_1+x_2x_3$ has one with $(4,0)$, as Proposition~\ref{w-prop:wide} predicts.  Positive
+controls: the search finds the known panels at $(w,s)=(1,4),(3,3),(4,2),(5,1),(6,0)$ for
+$F_2$, $(7,2),(8,1)$ for $F_3$ and $(3,2),(5,1),(6,0)$ for $x_0x_1+x_2x_3+x_4x_5$.
+\end{certificate}
+
+The case $(w,s)=(2,3)$ for $F_2$ is beyond exhaustive search by this method.  As evidence
+only, \texttt{w\_search.py} tests every third gate (modulo the available span) over
+$10$ two-gate prefixes, four structured and six random, $81056$ cases in all, and
+finds no panel of width $2$; the value $\J_2(F_2)=4$ rests on the proofs of
+Theorems~\ref{w-thm:two} and~\ref{w-thm:curve}.
+
+\begin{remark}\label{w-rem:status}
+Status.  Proved, with complete written proofs: Theorem~\ref{w-thm:quadratic} for all finite
+$V$ and $1\le w<2k$; Proposition~\ref{w-prop:wide} for $w\ge 2k$;
+Proposition~\ref{w-prop:coset} and Corollary~\ref{w-cor:aperiodic};
+Theorem~\ref{w-thm:scalar} for $m\ge1$; Theorem~\ref{w-thm:sink} and
+Corollary~\ref{w-cor:sinkF} for every circuit with exactly $2m$ gates, $m\ge1$;
+Theorems~\ref{w-thm:two} and~\ref{w-thm:three} for $m\ge2$ (and the values $1$, $0$ at
+$m=1$); Theorem~\ref{w-thm:curve} for all $m\ge1$ and $1\le w\le3m$.  These proofs use from
+the general theory only Theorem~\ref{t-thm:expansion}, Corollary~\ref{t-cor:valuation} and
+Proposition~\ref{t-prop:top}, in the forms stated there; the mod-$4$ digit is rederived.
+Nothing stated in this section as a theorem is unverified.  The only computation that is not
+exhaustive is the evidence run for $(w,s)=(2,3)$ on $F_2$ above, which no proof uses.
+\end{remark}
+
+\begin{remark}\label{w-rem:calibration}
+Calibration.  The results are exact linear costs for explicit families.  For quadratics of
+polar rank $2k$, each further pair of transmitted bits saves exactly one gate until the
+width reaches $2k$; for $F_m$, each further three bits save exactly two gates until the
+width reaches $3m-2$, and the decoder may be an arbitrary truth table.  Extra output bits
+therefore do not amortize AND gates beyond the stated curves: no choice of encoder sharing,
+transmitted affine forms or nonlinear decoding beats transmitting the inputs of whole blocks
+(resp. whole product pairs), one partial product and one accumulator.  All costs here are at most the number of inputs; nothing in
+this section gives, or bears on, a superlinear lower bound.
+\end{remark}

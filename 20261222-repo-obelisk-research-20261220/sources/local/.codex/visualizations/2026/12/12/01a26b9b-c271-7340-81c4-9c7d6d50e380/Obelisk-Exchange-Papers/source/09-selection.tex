@@ -1,0 +1,44 @@
+\def\papertitle{Selecting the filling and erasing rule}
+\def\code{Note 09}
+\def\field{Symmetry and minimality}
+\input{layout.tex}
+\opening{Least support theorem}{We search all additive integral operators respecting two record symmetries. At a specified label, two inequalities on one real reading force a unique least pattern of nonzero coefficients. Only two operators attain it, related by overall sign. We identify the additional assumptions that make the selection possible.}
+\sect{Reversal without a designated partner}
+Let $\sim$ be symmetric and irreflexive on $P$. The set of encounters $E=\{(x,y):x\sim y\}$ has reversal $\tau(x,y)=(y,x)$ and projection $\pi(x,y)=x$. For an involution $J$ on $B$ and $p:B\to P$ satisfying $p(b)\sim p(Jb)$ there is a unique $f:B\to E$ with $\pi f=p$ and $fJ=\tau f$. Indeed both coordinates are forced, $f(b)=(p(b),p(Jb))$. This construction makes no global choice of partner. The projection is bijective exactly when every point has one neighbour.
+
+Choose one encounter. In each of two slots take one endpoint or both. Discard the double-whole mark and identify simultaneous reversal with negation in free commutative sums. Four opposite pairs give four independent generators. Use the coordinates of Note 08 and the two signed actions
+\[
+ X(a,b,s,t)=(b,a,s,-t),\quad Z(a,b,s,t)=(a,-b,t,s).
+\]
+\sect{A criterion for selection}
+Allow exactly additive $T:\Z^4\to\Z^4$ commuting with $X$ and $Z$. Support means the set of nonzero matrix positions. A qualifying operator is \emph{least} if its support is contained in the support of every qualifying operator. Write $z=e_1+e_3$, $v=e_2+e_4$. Require one real function $w$ satisfying
+\[
+ \begin{gathered}
+ w(x+y)+w(x-y)=w(z+Tx)+w(Ty)\quad\text{for all }x,y,\\
+ w(e_1)\ne w(0),\qquad w(v)\ne w(0).
+ \end{gathered} \tag{S}
+\]
+\thm{Theorem 1}{The least operators in (S) are exactly $H$ and $-H$, where
+\[
+ H(a,b,s,t)=(-s-t,t-s,a+b,a-b).
+\]}
+There is no coefficient cutoff. The ordering is by support inclusion, with no cost assigned to an observed inequality or an assumed symmetry.
+\cont{Proof of the selection criterion}
+\prf Equating the four columns in each commutation relation gives
+\[
+ T(a,b,s,t)=(pa+e(s+t),pb+e(s-t),qs+f(a+b),qt+f(a-b))
+\]
+for integers $p,q,e,f$. Subtract the baseline and write the reading as $Q+L$, its even and odd parts. Evaluating the equation with either input zero gives $w(z)=w(0)$, $w(Ty)-w(0)=2Q(y)$ and $w(z+Tx)-w(0)=2(Q+L)(x)$. Taking parity in the two-input equation now gives the parallelogram law for $Q$ and $L(x+y)+L(x-y)=2L(x)$. Interchanging $x,y$ and using oddness yields additivity of $L$. Thus $Q$ is quadratic by polarization and $L T=0$, $Q(Tx)=2Q(x)$.
+
+If $pq=2ef$, direct multiplication gives $T^2=(p+q)T$. Then $4Q=2(p+q)^2Q$ forces $Q=0$. Since $LT=0$ the shifted equation would give $L=0$ as well. Thus $T$ is nonsingular. Its image has finite index, forcing $L=0$. Comparing $z+Tx$ with $Tx$ shows that $z$ is in the kernel of the symmetric form of $Q$.
+
+If $f=0$, $e_1$ is an integral eigenvector. Its value must vanish since no integer squares to two. If $e=0$ the same holds for $e_3$, and $Q(e_1)=Q(-e_3)$ by the kernel condition. Thus both off-diagonal blocks must be present. The count of Note 08 gives $Q(e_1)=1$ and $Q(v)=8$ for $H$ and $-H$. Least support therefore requires $p=q=0$. Then $T^2=2efI$, so $(ef)^2=1$. Equal signs give $Tz=\pm(z+v)$, forcing $Q(v)=0$. Only the two opposite signs remain.\done
+
+\sect{The cost of one inequality}
+For any label $z$, let $H_+$ denote the same-sign choice $e=f=1$, $p=q=0$. Write $D=\op{diag}(1,1,2,2)$. The count $N_z(u)$ of Note 08 splits into readings for $H_+$ and $D$. The second is
+\[
+ 8(z_1u_2-z_2u_1)(z_3u_4-z_4u_3).
+\]
+Substitution verifies its rule and the $H_+$ rule for the remainder. If the count separates a single pair, a rival does too. Thus one inequality alone cannot select $\pm H$. With an added global minimum at the empty input, the mixed probe alone suffices.
+\evidence{See \file{forcing/bridges/Partners.lean}, \file{Collections.lean}, \file{Fewest.lean}, \file{Minimum.lean} and \file{Floor.lean}.}{The block argument is a written proof of the checked criterion. The last minimum-at-zero variant uses the separate theorem \file{least_one}.}
+\end{document}

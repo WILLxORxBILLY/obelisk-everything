@@ -1,0 +1,1053 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Lines}{\mathcal{L}}
+\newcommand{\Quads}{\mathcal{Q}}
+\newcommand{\Hyp}{\mathcal{Q}^{+}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Odd-radius edit supersaturation for hyperbolic quadrics]{Odd-Radius Edit Supersaturation and Unique Decoding of Hyperbolic Quadrics over $\F_2^{2m}$}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 51E20; Secondary 05B25, 05D99, 94B35, 81P45}
+\keywords{Symplectic polar space, hyperbolic quadric, hyperbolic lines, supersaturation, second-order Reed--Muller code, Pauli operators, unique decoding}
+
+\begin{document}
+
+\begin{abstract}
+Let $V=\F_2^{2m}$ carry a nondegenerate alternating form $B$, put
+$q=2^m$, and call a triple $\{x,y,x+y\}$ with $B(x,y)=1$ a
+\emph{hyperbolic line}. The nonzero singular vectors of a hyperbolic
+quadratic form $Q$ with polar form $B$ make up a set $Z_Q$ of
+$M=(q+2)(q-1)/2$ vectors containing no hyperbolic line, and $M$ is the
+largest size of such a set. We study sets $S$ of $M+1$ nonzero vectors
+and count the hyperbolic lines $T(S)$ that they contain. For every
+$m\ge2$ and every $1\le k\le q/4$ we prove that if $S$ is at symmetric
+difference at least $2k-1$ from every hyperbolic singular set $Z_Q$,
+then
+\[
+ T(S)\ \ge\ kT_1-k(k-1),\qquad T_1=\frac{q(q+2)}{8}.
+\]
+The bound is sharp for every such $k$. Equality holds exactly for sets
+obtained from some $Z_Q$ by $k$ insertions and $k-1$ deletions in a
+prescribed incidence pattern, and $Q$ and the edits are then uniquely
+determined. The proof is a localization theorem: any $S$ with at most
+$kT_1-k(k-1)$ hyperbolic lines lies within distance $2k-1$ of a unique
+hyperbolic singular set. It combines a Walsh-transform square identity,
+three incidence estimates and a descent in which each step toggles one
+point. For $q=4$ and for $(q,k)=(8,3)$, which lie outside the range
+$k\le q/4$, we determine the minima separately. In the symplectic
+model of $m$-qubit Pauli operators, $T(S)$ counts the triples of
+pairwise anticommuting operators in $S$ whose product is a scalar. The
+main results have been formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, $m\ge1$, $q=2^m$ and $N=q^2$. Let $V=\F_2^{2m}$ and let
+$B$ be a nondegenerate alternating bilinear form on $V$; write
+$b(x,y)=(-1)^{B(x,y)}$. A \emph{hyperbolic line} is a set
+$\{x,y,x+y\}$ with $B(x,y)=1$. These are the projective lines of
+$\mathrm{PG}(2m-1,2)$ that are not totally isotropic for the
+symplectic polarity, written here as triples of vectors. Let $\Lines$
+be the set of hyperbolic lines.
+
+A \emph{quadratic form with polar form $B$} is a map $Q\colon V\to\F_2$
+with $Q(x+y)=Q(x)+Q(y)+B(x,y)$. Let $\Quads$ be the set of all such
+forms. For $Q\in\Quads$ put $\sigma_Q=(-1)^Q$ and
+$s(Q)=\sum_{x}\sigma_Q(x)$. Then $s(Q)\in\{q,-q\}$, and $Q$ is
+\emph{hyperbolic} (Arf invariant $0$, Witt index $m$) when $s(Q)=q$ and
+\emph{elliptic} otherwise
+\cite{arf,dickson,taylor,hirschfeldthas,macwilliamssloane}. For
+hyperbolic $Q$ the set
+\[
+ Z_Q=\{x\in V\setminus\{0\}: Q(x)=0\}
+\]
+is the point set of the hyperbolic quadric $\mathcal Q^+(2m-1,2)$,
+written as vectors. It has
+\[
+ M=\frac{(q+2)(q-1)}{2}
+\]
+elements. Because $Q(x)+Q(y)+Q(x+y)=B(x,y)$, every hyperbolic line
+contains one or three nonsingular points of $Q$. In particular $Z_Q$
+contains no hyperbolic line. Let $\Hyp\subset\Quads$ denote the
+hyperbolic forms.
+
+For $S\subseteq V\setminus\{0\}$ we write
+\[
+ T(S)=\#\{L\in\Lines: L\subseteq S\},\qquad
+ \delta(S)=\min_{Q\in\Hyp}|S\,\triangle\,Z_Q|.
+\]
+The quantity $|S\,\triangle\,Z_Q|$ is the edit distance from $S$ to
+$Z_Q$: the number of insertions and deletions turning $Z_Q$ into $S$.
+
+\subsection{The extremal problem and its supersaturation}
+The largest subsets of $V\setminus\{0\}$ that contain no hyperbolic line
+have $M$ elements and are exactly the sets $Z_Q$ with $Q\in\Hyp$
+(Proposition~\ref{prop:extremal}). The statement is a blocking-set
+statement for the hyperbolic lines of the symplectic polar space
+$W(2m-1,2)$: the complement of a line-free set meets every hyperbolic
+line. The underlying geometry of quadrics, their singular points and
+their blocking properties is classical
+\cite{taylor,hirschfeldthas,debeulemetschstorme}. We include a short
+proof because the identity behind it drives everything that follows.
+We make no priority claim for this case.
+
+Supersaturation asks how many forbidden configurations a set must
+contain once it exceeds the extremal size \cite{erdossimonovits}. Here
+the size is $M+1$. A single insertion into some $Z_Q$ already forces
+exactly
+\[
+ T_1=\frac{q(q+2)}{8}
+\]
+hyperbolic lines (Lemma~\ref{lem:quad}). The present paper determines the
+minimum of $T(S)$ in successive shells of the edit distance $\delta(S)$.
+Because $|S|=|Z_Q|+1$, every distance $|S\triangle Z_Q|$ is odd.
+
+\subsection{Main results}
+
+\begin{maintheorem}[Odd-radius supersaturation]\label{thm:A}
+Let $m\ge2$ and $1\le k\le q/4$. Let $S\subseteq V\setminus\{0\}$
+satisfy $|S|=M+1$ and $\delta(S)\ge 2k-1$. Then
+\begin{equation}\label{eq:main}
+ T(S)\ \ge\ kT_1-k(k-1).
+\end{equation}
+Equality holds if and only if there are $Q\in\Hyp$, a set $P$ of $k$
+nonsingular vectors of $Q$ and a set $R\subseteq Z_Q$ of $k-1$ vectors
+such that $S=(Z_Q\setminus R)\cup P$ and
+\begin{enumerate}
+\item[(E1)] $B(p,r)=1$ for all $p\in P$ and $r\in R$;
+\item[(E2)] no hyperbolic line consists of one point of $P$ and two points of $R$;
+\item[(E3)] no hyperbolic line is contained in $P$.
+\end{enumerate}
+In the equality case $Q$, $P$ and $R$ are uniquely determined by $S$.
+For every $m\ge2$ and every $1\le k\le q/4$ equality is attained.
+\end{maintheorem}
+
+For $k=1$ the hypothesis on $\delta$ is empty. Theorem~\ref{thm:A}
+then says that every set of $M+1$ nonzero vectors contains at least
+$T_1$ hyperbolic lines, with equality exactly for $Z_Q\cup\{p\}$, $p$
+nonsingular. The engine of the proof is the following localization
+theorem, a unique-decoding statement for hyperbolic quadrics.
+
+\begin{maintheorem}[Localization and unique decoding]\label{thm:B}
+Let $m\ge2$ and $1\le k\le q/4$. If $S\subseteq V\setminus\{0\}$ has
+$|S|=M+1$ and $T(S)\le kT_1-k(k-1)$, then there is exactly one $Q\in\Hyp$
+with $|S\triangle Z_Q|\le 2k-1$.
+\end{maintheorem}
+
+Uniqueness in Theorem~\ref{thm:B} is cheap: distinct $Z_Q$ are at
+distance $N/2$. The content is existence. A small number of hyperbolic
+lines forces proximity to a quadric, with an explicit radius that grows
+linearly with the line budget.
+
+The range $k\le q/4$ excludes two boundary situations of interest. We
+treat them separately.
+
+\begin{maintheorem}[Small ranks]\label{thm:C}
+\begin{enumerate}
+\item For $m=2$ ($q=4$, $T_1=3$): every $S$ with $|S|=10$ and
+$\delta(S)\ge3$ has $T(S)\ge 4=2T_1-2$, and every $S$ with
+$\delta(S)\ge5$ also has $T(S)\ge4$. Both bounds are attained, so the
+value $3T_1-6=3$ is not attained at distance at least five.
+\item For $m=3$ ($q=8$, $T_1=10$): every $S$ with $|S|=36$ and
+$\delta(S)\ge5$ has $T(S)\ge 24=3T_1-6$. Equality holds exactly in the
+configurations of Theorem~\ref{thm:A} with $k=3$, and $Q$, $P$, $R$ are
+unique.
+\end{enumerate}
+\end{maintheorem}
+
+Combining the three theorems gives the first boundary values for all
+ranks.
+
+\begin{corollary}\label{cor:first}
+Let $m\ge2$ and $|S|=M+1$.
+\begin{enumerate}
+\item $T(S)\ge T_1$, with equality if and only if $\delta(S)=1$.
+\item If $T(S)>T_1$ then $T(S)\ge 2T_1-2$. When $\delta(S)=3$, write
+$S=(Z_Q\setminus\{a\})\cup\{p,r\}$; then $T(S)=2T_1-B(a,p)-B(a,r)$.
+\item If $m\ge3$ and $\delta(S)\ge5$, then $T(S)\ge 3T_1-6$, and this is sharp.
+\end{enumerate}
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\caption{The sharp minima $kT_1-k(k-1)$ of Theorem~\ref{thm:A}. An entry
+with $k>q/4$ is covered by Theorem~\ref{thm:C} where indicated.}
+\label{tab:values}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $q$ & $k=1$ & $k=2$ & $k=3$ & $k=4$\\
+\midrule
+2 & 4  & 3   & 4 (Thm.~\ref{thm:C}) & (minimum 4) & ---\\
+3 & 8  & 10  & 18   & 24 (Thm.~\ref{thm:C}) & ---\\
+4 & 16 & 36  & 70   & 102  & 132\\
+5 & 32 & 136 & 270  & 402  & 532\\
+6 & 64 & 528 & 1054 & 1578 & 2100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretations}
+\emph{Reed--Muller codes.} The forms in $\Quads$ make up the coset
+of $Q_0$ modulo the linear functionals, which is a coset of the first-order Reed--Muller
+code inside the second-order Reed--Muller code $\mathrm{RM}(2,2m)$
+\cite[Ch.~15]{macwilliamssloane}. Write $f_S$ for the Boolean function
+vanishing exactly on $S\cup\{0\}$. Then $|S\triangle Z_Q|$ is the Hamming
+distance between $f_S$ and $Q$. Distinct members of $\Quads$ are at
+distance $N/2$, so unique decoding is possible up to radius just below
+$N/4$. Theorem~\ref{thm:B} replaces the distance hypothesis by a count
+of hyperbolic lines: few lines on which $f_S$ vanishes imply that $f_S$
+lies within a prescribed odd radius of a unique hyperbolic quadratic
+form.
+
+\emph{Pauli operators.} Identify $x=(u,v)\in\F_2^m\times\F_2^m$ with the
+$m$-qubit Pauli operator $X^uZ^v$ up to phase, and use the standard
+symplectic form, so that $B(x,y)=1$ exactly when the operators
+anticommute \cite{crss}. A hyperbolic line is then a triple of pairwise
+anticommuting Pauli operators whose product is a scalar, such as
+$\{X,Y,Z\}$ on one qubit. For $Q_0(u,v)=u\cdot v$ the set $Z_{Q_0}$
+consists of the non-identity Pauli operators with an even number of $Y$
+factors, that is, the symmetric ones. Theorem~\ref{thm:A} therefore
+bounds from below the number of such triples in any family of $M+1$
+Pauli operators, in terms of the family's edit distance to the symmetric
+operators of some symplectic frame. For $m=4$ the set $Z_Q$ is the
+four-qubit hyperbolic quadric $\mathcal Q^+(7,2)$ with $135$ points. Its
+totally isotropic lines, a different family from the hyperbolic lines
+counted here, are the contexts studied in \cite{lgg}.
+
+\emph{Related work.} The binary codes generated by the hyperbolic
+quadrics of $W(2n-1,q)$, $q$ even, are studied in \cite{ddss}. Small
+blocking sets of the polar spaces $\mathcal Q^+(2n+1,2)$ are
+characterized in \cite{debeulemetschstorme}. Neither concerns the edit
+distance or the count of hyperbolic lines treated here.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects facts about hyperbolic lines,
+quadratic forms and the Walsh transform. Section~\ref{sec:edits} proves
+the exact count of lines after edits of a quadric.
+Section~\ref{sec:incidence} proves a square identity, three incidence
+estimates and a recognition lemma for quadrics.
+Section~\ref{sec:proofs} proves Theorems~\ref{thm:B} and~\ref{thm:A}.
+Section~\ref{sec:small} proves Theorem~\ref{thm:C},
+Section~\ref{sec:example} gives an example at $m=4$ and
+Section~\ref{sec:formal} describes the formal verification.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}[Hyperbolic lines]\label{lem:lines}
+\begin{enumerate}
+\item Every $x\ne0$ lies on exactly $N/4$ hyperbolic lines, and
+$|\Lines|=N(N-1)/12$.
+\item Two distinct hyperbolic lines meet in at most one point.
+\item For every $Q\in\Quads$ and $L\in\Lines$, $\sum_{x\in L}Q(x)=1$. Hence $L$ contains $0$ or $2$ zeros of $Q$, and no hyperbolic line consists of zeros of $Q$.
+\item For $x\ne0$ and any hyperbolic line $C$ not through $x$, exactly $0$ or $2$ points $y\in C$ satisfy $B(x,y)=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The vectors $y$ with $B(x,y)=1$ form a coset of $x^\perp$, of size
+$N/2$, avoiding $0$ and $x$. The vectors $y$ and $x+y$ give the same
+line. Counting incidences, $3|\Lines|=(N-1)N/4$. (2) Two points of a
+line determine it. (3) Polarization gives
+$Q(x)+Q(y)+Q(x+y)=B(x,y)$. (4) $B(x,\cdot)$ is additive, so its values
+on the three points of $C$ sum to $0$.
+\end{proof}
+
+For $f\colon V\to\mathbb R$ define the transform
+\[
+ W_f(x)=\sum_{y\in V}f(y)\,b(x,y).
+\]
+Since $B$ is nondegenerate, the maps $b(x,\cdot)$, $x\in V$, are the
+$N$ characters of $V$. Hence $\sum_x b(x,y)=N\one[y=0]$.
+
+\begin{lemma}[Fourier identities]\label{lem:fourier}
+For $f,g\colon V\to\mathbb R$ and $x\in V$:
+\begin{align*}
+&\textstyle\sum_x W_f(x)=Nf(0),\qquad \sum_x W_f(x)^2=N\sum_x f(x)^2,\qquad
+\sum_x g(x)W_f(x)=\sum_x f(x)W_g(x),\\
+&\textstyle\sum_x W_f(x)^3=N\sum_{y,z}f(y)f(z)f(y+z),\qquad
+2\sum_{y:\,B(x,y)=1}f(y)=\sum_y f(y)-W_f(x).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Expand the sums and use character orthogonality. For the last identity
+use $1-b(x,y)=2\one[B(x,y)=1]$.
+\end{proof}
+
+\begin{lemma}[Quadratic forms]\label{lem:quad}
+Let $Q\in\Quads$, $\sigma=\sigma_Q$ and $s=s(Q)$.
+\begin{enumerate}
+\item $\sigma(x)\sigma(y)\sigma(x+y)=b(x,y)$, $W_\sigma(x)=s\,\sigma(x)$ and $s^2=N$.
+\item $\Quads=\{Q+B(c,\cdot):c\in V\}$, so $|\Quads|=N$. Distinct members of $\Quads$ differ on exactly $N/2$ vectors. If $Q$ is hyperbolic, then $Q+B(c,\cdot)$ is hyperbolic if and only if $Q(c)=0$. Hence $|\Hyp|=(N+q)/2$.
+\item $\#\{x:Q(x)=0\}=(N+s)/2$. If $Q$ is hyperbolic, then $|Z_Q|=M$.
+\item For $x\ne0$, $\#\{y:B(x,y)=1,\ Q(y)=0\}=\tfrac14\bigl(N+s-s\sigma(x)\bigr)$. Consequently a nonsingular $p$ lies on exactly $(N+2s)/8$ hyperbolic lines whose other two points are zeros of $Q$. For hyperbolic $Q$ this number is $T_1$.
+\item $2W_{\one[Q=0]}(x)=N\one[x=0]+s\,\sigma(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The first identity is polarization. Then
+$W_\sigma(x)=\sum_y\sigma(x)\sigma(x+y)=\sigma(x)s$. Parseval gives
+$s^2N=\sum_xW_\sigma(x)^2=N\cdot N$.
+
+(2) The difference of two forms in $\Quads$ is additive, so it is
+$B(c,\cdot)$ for a unique $c$. A nonzero functional takes the value $1$
+on $N/2$ vectors. Moreover
+$\sum_x(-1)^{Q(x)+B(c,x)}=W_\sigma(c)=s\sigma(c)$.
+
+(3) $\#\{Q=0\}=\sum_x(1+\sigma(x))/2$.
+
+(4) Expand $\tfrac14\sum_y(1-b(x,y))(1+\sigma(y))$ using (1). If
+$Q(p)=1$ and $B(p,y)=1$, then $Q(p+y)=Q(y)$. So the zeros $y$ with
+$B(p,y)=1$ come in pairs $\{y,p+y\}$ of zeros on hyperbolic lines
+through $p$, and there are $(N+2s)/4$ such $y$. When $s=q$ the number of
+lines is $(N+2q)/8=T_1$.
+
+(5) Write $\one[Q=0]=(1+\sigma)/2$ and use (1).
+\end{proof}
+
+By Lemma~\ref{lem:quad}(2), for distinct $Q,Q'\in\Hyp$ we have
+$|Z_Q\triangle Z_{Q'}|=N/2$. Hence for every $S$,
+\begin{equation}\label{eq:separation}
+ |S\triangle Z_Q|+|S\triangle Z_{Q'}|\ \ge\ N/2 .
+\end{equation}
+
+\section{Edits of a quadric}\label{sec:edits}
+
+\begin{lemma}[Edit formula]\label{lem:edit}
+Let $Q\in\Quads$ with $s=s(Q)$. Let $Z=\{x\ne0:Q(x)=0\}$, let $P$ be a
+set of nonsingular vectors and let $R\subseteq Z$. Put
+$S=(Z\setminus R)\cup P$. Then
+\[
+ T(S)=|P|\,\frac{N+2s}{8}-e(P,R)+c(P,R)+T(P),
+\]
+where $e(P,R)$ is the number of pairs $(p,r)\in P\times R$ with
+$B(p,r)=1$, and $c(P,R)$ is the number of hyperbolic lines consisting
+of one point of $P$ and two points of $R$.
+\end{lemma}
+
+\begin{proof}
+Classify the lines $L\subseteq S$ by $|L\cap P|$.
+
+By Lemma~\ref{lem:lines}(3), no line consists of zeros, and no line
+has exactly two nonsingular points. The lines with three points in $P$
+number $T(P)$.
+
+Fix $p\in P$. By Lemma~\ref{lem:quad}(4), $p$ lies on $(N+2s)/8$ lines
+whose other two points are zeros. Such a line lies in $S$ unless it
+meets $R$. A point $r\in R$ lies on one of them exactly when
+$B(p,r)=1$, and then on exactly one, namely $\{p,r,p+r\}$. By
+inclusion--exclusion, the number of these lines meeting $R$ is
+$\#\{r\in R:B(p,r)=1\}$ minus the number of them meeting $R$ twice.
+Sum over $p$.
+\end{proof}
+
+\begin{corollary}\label{cor:edit}
+Let $Q\in\Hyp$, $|P|=k$, $|R|=k-1$ and $S=(Z_Q\setminus R)\cup P$. Then
+$|S|=M+1$, $|S\triangle Z_Q|=2k-1$ and
+\[
+ T(S)=kT_1-e(P,R)+c(P,R)+T(P)\ \ge\ kT_1-k(k-1).
+\]
+Equality holds if and only if (E1)--(E3) hold. If $k\ge2$, then (E1)
+implies (E3).
+\end{corollary}
+
+\begin{proof}
+The formula is Lemma~\ref{lem:edit} with $s=q$, and
+$e(P,R)\le k(k-1)$ while $c,T(P)\ge0$.
+
+For the last claim, suppose $\{p,p',p+p'\}\subseteq P$ with
+$B(p,p')=1$ and let $r\in R$. Then (E1) and additivity of $B(\cdot,r)$
+give $B(p+p',r)=0$, contradicting (E1).
+\end{proof}
+
+\begin{remark}\label{rem:sizes}
+If $|S|=M+1$ and $Q\in\Hyp$, then $P=S\setminus Z_Q$ and
+$R=Z_Q\setminus S$ satisfy $|P|=|R|+1$. Hence $|S\triangle Z_Q|=2|R|+1$
+is odd. In particular, $|S\triangle Z_Q|=2k-1$ forces $|P|=k$ and
+$|R|=k-1$.
+\end{remark}
+
+\section{Sign functions and incidence estimates}\label{sec:incidence}
+
+Fix $S\subseteq V\setminus\{0\}$. Its \emph{sign function} $h=h_S$
+equals $+1$ on $S\cup\{0\}$ and $-1$ elsewhere. Put
+$H=\sum_xh(x)=2|S|+2-N$; thus $|S|=M+1$ exactly when $H=q+2$.
+
+Since $0$ lies on no hyperbolic line, a line $L$ meets $S$ in an odd
+number of points exactly when $\prod_{x\in L}h(x)=1$. Call such lines
+\emph{odd} and the others \emph{even}. Let $D=D(S)$ be the number of
+odd lines and, for $x\ne0$, let $d(x)$ be the number of odd lines
+through $x$.
+
+\begin{lemma}[Parity of closed families]\label{lem:parity}
+Let $L_1,\dots,L_t$ be hyperbolic lines such that every vector lies on
+an even number of them. Then an even number of the $L_i$ are even.
+\end{lemma}
+
+\begin{proof}
+$\prod_i\prod_{x\in L_i}h(x)=1$, because each $h(x)$ occurs an even
+number of times. An even line contributes the factor $-1$.
+\end{proof}
+
+\begin{lemma}[Square identity]\label{lem:square}
+For every $S\subseteq V\setminus\{0\}$, with $h=h_S$ and $T=T(S)$,
+\begin{equation}\label{eq:square}
+ \sum_{x\in V}\bigl(W_h(x)-q\,h(x)\bigr)^2+16q\,(D-4T)
+ =2q\,(q-H)\,(q^2+q+H).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x\ne0$ let $f(x)$ (resp.\ $e(x)$) be the number of lines through
+$x$ whose two other points both lie in $S$ (resp.\ both lie outside
+$S$). By Lemma~\ref{lem:fourier},
+$2\bigl(W_h(x)-H\bigr)=\sum_y\bigl(b(x,y)-1\bigr)\bigl(h(y)+h(x+y)\bigr)$.
+Only $y$ with $B(x,y)=1$ contribute. Grouping $y$ with $x+y$, a line
+through $x$ contributes $-4\bigl(h(y)+h(x+y)\bigr)\in\{-8,0,8\}$. Hence
+\begin{equation}\label{eq:local}
+ W_h(x)-H=4\bigl(e(x)-f(x)\bigr)\qquad(x\ne0).
+\end{equation}
+Every line contained in $S$ is counted three times in
+$\sum_{x\in S}f(x)$, so this sum is $3T$. Every line meeting $S$ in
+exactly one point is counted once in $\sum_{x\in S}e(x)$. A line is odd
+exactly when it meets $S$ in one or three points, so this sum is $D-T$.
+Since $W_h(0)=H$,
+\[
+ 2q\sum_x\bigl(h(x)+1\bigr)\bigl(W_h(x)-H\bigr)
+ =4q\sum_{x\in S}\bigl(W_h(x)-H\bigr)=16q\,(D-4T).
+\]
+Now put $\Gamma=\sum_xh(x)W_h(x)$. Lemma~\ref{lem:fourier} gives
+$\sum_xW_h^2=N^2$ and $\sum_xW_h=N$. Therefore
+$\sum_x(W_h-qh)^2=N^2-2q\Gamma+q^2N$ and
+$2q\sum_x(h+1)(W_h-H)=2q(\Gamma+N-HN-H^2)$. Adding, the terms in
+$\Gamma$ cancel. With $N=q^2$ the sum is
+$2q(q^3+q^2-q^2H-H^2)=2q(q-H)(q^2+q+H)$.
+\end{proof}
+
+\begin{corollary}\label{cor:square}
+If $|S|=M+1$, then
+\[
+ 16\,T(S)-4\,D(S)\ =\ N+2q+2+\frac1{4q}\sum_x\bigl(W_h(x)-qh(x)\bigr)^2\ \ge\ N+2q+2 .
+\]
+\end{corollary}
+
+\begin{proof}
+Put $H=q+2$ in \eqref{eq:square}. The right side becomes $-4q(N+2q+2)$.
+\end{proof}
+
+\begin{lemma}[Sparsity]\label{lem:sparsity}
+If $D(S)>0$, then $D(S)\ge N/4$.
+\end{lemma}
+
+\begin{proof}
+Let $L_0=\{x,y,z\}$ be odd, with $z=x+y$. Let
+$A=\{w:B(x,w)=1,\ B(y,w)=0\}$. Since $x$ and $y$ are independent,
+$|A|=N/4$. Also $y\in A$, while $0,x,z\notin A$. For $w\in A\setminus\{y\}$
+consider
+\[
+ L_x(w)=\{x,w,w+x\},\quad L_y(w)=\{y,w+x,w+z\},\quad L_z(w)=\{z,w,w+z\}.
+\]
+These are hyperbolic lines, because $B(x,w)=1$, $B(y,w+x)=B(y,w)+B(y,x)=1$
+and $B(z,w)=B(x,w)+B(y,w)=1$.
+
+Together with $L_0$ they cover every vector twice. By
+Lemma~\ref{lem:parity} an odd number of $L_x(w)$, $L_y(w)$, $L_z(w)$ are odd.
+The point $w$ is determined by each of these lines. In $L_x(w)$, $w$
+is the point lying in $A$. In $L_y(w)$, $w=x+u$, where $u\ne y$ is the
+point with $B(x,u)=1$. In $L_z(w)$, $w$ is the point $u\ne z$ with
+$B(y,u)=0$. Lines in different
+families are distinct and differ from $L_0$, because a line other than
+$L_0$ contains at most one of $x,y,z$. Hence $D\ge(|A|-1)+1=N/4$.
+\end{proof}
+
+\begin{lemma}[Three-point degree]\label{lem:three}
+If $\{a,b,c\}$ is an odd line, then $d(a)+d(b)+d(c)\ge N/4+2$. In
+particular some $p\ne0$ satisfies $12\,d(p)\ge N+8$.
+\end{lemma}
+
+\begin{proof}
+Let $A'=\{w:B(a,w)=B(b,w)=1\}$. Then $|A'|=N/4$ and $c\in A'$. For
+$w\in A'\setminus\{c\}$ the sets
+\[
+ \{a,w,a+w\},\qquad\{b,w,b+w\},\qquad\{c,a+w,b+w\}
+\]
+are hyperbolic lines, since $B(c,a+w)=B(a,w)+B(b,a)+B(b,w)=1$.
+Together with $\{a,b,c\}$ they cover every vector twice. Hence an odd
+number of them are odd.
+
+The first line passes through $a$, the second through $b$ and the third
+through $c$, and none of them is $\{a,b,c\}$. Each determines $w$: in
+the first two, $w$ is the point lying in $A'$, and in the third,
+$w=a+u$ where $u$ is the point with $B(b,u)=0$. So the odd lines through
+$a$, $b$ or $c$ other than $\{a,b,c\}$ number at least $N/4-1$. The
+line $\{a,b,c\}$ itself contributes $1$ to each of $d(a),d(b),d(c)$.
+\end{proof}
+
+\begin{lemma}[Cut estimate]\label{lem:cut}
+For every $x\ne0$, $d(x)\bigl(N/4-d(x)+1\bigr)\le D(S)$.
+\end{lemma}
+
+\begin{proof}
+Of the $N/4$ lines through $x$, $d=d(x)$ are odd. Let $L_1=\{x,u,u+x\}$
+be odd and $L_2=\{x,v,v+x\}$ even. Since $B(u,v)+B(u,v+x)=B(u,x)=1$, we
+may label $v$ so that $B(u,v)=1$. Then $C_1=\{u,v,u+v\}$ and
+$C_2=\{u+x,v+x,u+v\}$ are hyperbolic lines, because
+$B(u+x,v+x)=B(u,v)+B(u,x)+B(x,v)=1$.
+
+The four lines $L_1,L_2,C_1,C_2$ cover each of their points twice. By
+Lemma~\ref{lem:parity} exactly one of $C_1,C_2$ is odd. Neither passes
+through $x$. By Lemma~\ref{lem:lines}(4), a line $C$ not through $x$
+has exactly two points $y$ with $B(x,y)=1$ or none. For $C_1$ these
+points are $u$ and $v$, and for $C_2$ they are $u+x$ and $v+x$. In each
+case they recover the pair $\{L_1,L_2\}$. Hence distinct pairs give
+distinct odd lines not through $x$, and
+$D\ge d\,(N/4-d)+d$.
+\end{proof}
+
+\begin{lemma}[Recognition of quadrics]\label{lem:clean}
+Let $m\ge1$ and let $h\colon V\to\{\pm1\}$ satisfy $h(0)=1$ and
+$\prod_{x\in L}h(x)=-1$ for every $L\in\Lines$. If $\sum_xh(x)>2$, then
+$h=\sigma_Q$ for some $Q\in\Hyp$.
+\end{lemma}
+
+\begin{proof}
+The hypothesis says $h(x+y)=h(x)h(y)b(x,y)$ whenever $B(x,y)=1$. Call
+$a$ \emph{good} if $h(a+x)=h(a)h(x)b(a,x)$ for all $x$. The vector $0$
+is good. A direct computation shows that sums of good vectors are good.
+
+\emph{Every $a$ with $h(a)=1$ is good.} We must show $h(a+x)=h(x)$
+whenever $B(a,x)=0$; the case $B(a,x)=1$ is the hypothesis.
+
+Suppose first that $h(a+y)=-h(y)$ for every $y\notin\{0,a\}$. Group
+$V$ into the pairs $\{y,a+y\}$. Every pair other than $\{0,a\}$
+contributes $0$ to $\sum_yh(y)$, and $\{0,a\}$ contributes $2$. So
+$\sum h=2$, contradicting $\sum h>2$. So fix $y\notin\{0,a\}$ with $h(a+y)=h(y)$. The hypothesis
+forces $B(a,y)=0$.
+
+If $x\perp a$ and $B(x,y)=1$, evaluate $h(x+a+y)$ in two ways. Since
+$B(x+a,y)=1$, it equals $-h(x+a)h(y)$. Since $B(x,a+y)=1$, it equals
+$-h(x)h(a+y)=-h(x)h(y)$. Hence $h(x+a)=h(x)$.
+
+Now let $x\perp a$ with $x\notin\{0,a,y,y+a\}$. The functionals
+$B(\cdot,y)$ and $B(\cdot,x)$ are independent on $a^\perp$, whose
+radical is $\{0,a\}$. When $m\ge2$ there is therefore $y'\perp a$ with
+$B(y',y)=B(y',x)=1$. By the previous step applied to $y$, we get
+$h(y'+a)=h(y')$. Applying the step again with $y'$ in place of $y$
+gives $h(x+a)=h(x)$. The four excluded $x$ are immediate, and for
+$m=1$ we have $a^\perp=\{0,a\}$.
+
+\emph{Every vector is good.} The number of $y$ with $y,x+y\in S\cup\{0\}$
+is $\tfrac14\sum_y(1+h(y))(1+h(x+y))\ge\tfrac14(N+2\sum h-N)>0$, so every
+$x$ is a sum of two good vectors.
+
+Hence $Q(x)=\one[h(x)=-1]$ belongs to $\Quads$ and $h=\sigma_Q$. By
+Lemma~\ref{lem:quad}(1), $\sum h=\pm q$. Since $\sum h>2$, $Q$ is
+hyperbolic.
+\end{proof}
+
+\begin{proposition}[Line-free sets]\label{prop:extremal}
+If $S\subseteq V\setminus\{0\}$ contains no hyperbolic line, then
+$|S|\le M$. Equality holds if and only if $S=Z_Q$ for some $Q\in\Hyp$,
+and $Q$ is then unique.
+\end{proposition}
+
+\begin{proof}
+For $m=1$, $|V\setminus\{0\}|=3$ and the only hyperbolic line is
+$V\setminus\{0\}$; the three $2$-subsets are the three sets $Z_Q$.
+
+Let $m\ge2$. If $T=0$, then \eqref{eq:square} has nonnegative left side,
+so $H\le q$, that is $|S|\le M$. If $H=q$, both terms on the left
+vanish. So $D=0$, and Lemma~\ref{lem:clean} applies since $q>2$. Hence
+$h=\sigma_Q$ and $S=Z_Q$. Uniqueness follows from
+Lemma~\ref{lem:quad}(2).
+\end{proof}
+
+\section{\texorpdfstring{Proofs of Theorems~\ref{thm:B} and~\ref{thm:A}}{Proofs of Theorems B and A}}\label{sec:proofs}
+
+\begin{proposition}[Descent]\label{prop:descent}
+Let $m\ge2$, let $r\ge1$ with $N\ge 12r+4$, and set
+\[
+ \rho_j=(j+1)N-4j^2-4r-2\qquad(0\le j\le r).
+\]
+Let $S\subseteq V\setminus\{0\}$ satisfy $4D(S)\le\rho_j$. Then toggling
+the membership of at most $j$ nonzero vectors turns $S$ into a set
+$S''$ with $D(S'')=0$.
+\end{proposition}
+
+\begin{proof}
+Induction on $j$. For $j=0$ we have $4D\le N-4r-2<N$, so
+Lemma~\ref{lem:sparsity} forces $D=0$.
+
+Let $j\ge1$ and $D(S)>0$. Lemmas~\ref{lem:three} and~\ref{lem:cut} give
+$p\ne0$ with $12d\ge N+8$ and $d(N+4-4d)\le 4D\le\rho_j$, where
+$d=d(p)$. From $N\ge 12r+4$ we get $d\ge r+1\ge j+1$. One checks the
+identity
+\[
+ (N-4j-4d)(2d-2-2j)=2d(N+4-4d)-(N-4j)(2+2j).
+\]
+Its right side is at most $2\rho_j-(N-4j)(2+2j)=-8(r-j)-4<0$. Since
+$2d-2-2j\ge0$, we conclude $N-4j-4d<0$. As $4\mid N$, this gives
+$4d\ge N-4j+4$.
+
+Toggling $p$ reverses the parity of exactly the $N/4$ lines through
+$p$. The new set $S'$ therefore has $D(S')=D-d+(N/4-d)$, and
+\[
+ 4D(S')=4D+N-8d\le\rho_j+N-2(N-4j+4)=\rho_{j-1}-4.
+\]
+Apply the induction hypothesis to $S'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Put $r=2k-1$. Since $k\le q/4$, we have
+$N=q^2\ge16k^2\ge 24k-8=12r+4$.
+
+By Corollary~\ref{cor:square} and $T\le kT_1-k(k-1)$,
+\[
+ 4D\le 16kT_1-16k(k-1)-(N+2q+2)=rN+2rq-4r^2+2 .
+\]
+A computation gives
+$\rho_r-(rN+2rq-4r^2+2)=N-2rq-4r-4=(q-4k)(q+2)\ge0$. Hence
+$4D\le\rho_r$.
+
+By Proposition~\ref{prop:descent}, at most $r$ toggles produce $S''$
+with $D(S'')=0$. Each toggle changes $\sum h$ by $\pm2$, and toggles at
+nonzero vectors keep $h(0)=1$. Thus
+$\sum h_{S''}\ge q+2-2r\ge4$, because $r\le q/2-1$.
+Lemma~\ref{lem:clean} gives $S''=Z_Q$ for some $Q\in\Hyp$, and
+$|S\triangle Z_Q|\le r$.
+
+Uniqueness follows from \eqref{eq:separation}, because $4r<N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Assume $\delta(S)\ge2k-1$ and $T(S)\le kT_1-k(k-1)$. By
+Theorem~\ref{thm:B} there is $Q\in\Hyp$ with $|S\triangle Z_Q|\le2k-1$,
+hence $|S\triangle Z_Q|=2k-1$. Remark~\ref{rem:sizes} gives $|P|=k$
+and $|R|=k-1$. Corollary~\ref{cor:edit} then gives
+$T(S)\ge kT_1-k(k-1)$. So \eqref{eq:main} holds in all cases, and
+equality forces (E1)--(E3).
+
+Conversely, let $S$ be given by (E1)--(E3) from some $Q$. Then
+$T(S)=kT_1-k(k-1)$ by Corollary~\ref{cor:edit}. By
+\eqref{eq:separation}, every other $Q'\in\Hyp$ has
+$|S\triangle Z_{Q'}|\ge N/2-(2k-1)\ge 2k-1$, so $\delta(S)=2k-1$.
+
+Uniqueness of $Q$ is part of Theorem~\ref{thm:B}, and then
+$P=S\setminus Z_Q$ and $R=Z_Q\setminus S$.
+
+Attainment follows from Proposition~\ref{prop:attain}.
+\end{proof}
+
+\begin{proposition}[Isotropic pool construction]\label{prop:attain}
+Let $m\ge2$, $Q\in\Hyp$ and $1\le k\le q/2$. There exist $P$ and $R$
+with $|P|=k$ and $|R|=k-1$ satisfying (E1)--(E3).
+\end{proposition}
+
+\begin{proof}
+Pick $e\in Z_Q$. By Lemma~\ref{lem:quad}(4) there are $N/4\ge1$
+vectors $f\in Z_Q$ with $B(e,f)=1$; fix one. Let $V'=\{e,f\}^\perp$, so
+$V=\langle e,f\rangle\oplus V'$ orthogonally.
+
+For $x\in\langle e,f\rangle$ and $y\in V'$ we have
+$\sigma_Q(x+y)=\sigma_Q(x)\sigma_Q(y)$. Hence
+$q=\sum_{\langle e,f\rangle}\sigma_Q\cdot\sum_{V'}\sigma_Q=2\sum_{V'}\sigma_Q$,
+and $Q|_{V'}$ is hyperbolic on a space of dimension $2m-2$. It
+therefore has a totally singular subspace $U$ of dimension $m-1$, so
+$|U|=q/2$ \cite{taylor}.
+
+Choose distinct $u_1,\dots,u_k\in U$ and distinct
+$u'_1,\dots,u'_{k-1}\in U$, and put
+\[
+ P=\{e+f+u_i\},\qquad R=\{e+u'_j\}.
+\]
+Then $Q(e+f+u)=Q(e+f)=1$ and $Q(e+u')=0$. Moreover
+$B(e+f+u,e+u')=B(f,e)+B(u,u')=1$, which is (E1). (E2) and (E3) hold
+because $B(e+u',e+u'')=B(u',u'')=0$ and $B(e+f+u,e+f+u')=B(u,u')=0$.
+\end{proof}
+
+\begin{remark}[Number of extremal configurations]\label{rem:count}
+For $k\ge2$, (E3) follows from (E1). So for fixed $Q$ the equality
+configurations correspond to choices of a $(k-1)$-set $R\subseteq Z_Q$
+together with a $k$-subset of the \emph{pool}
+\[
+ \{x:Q(x)=1,\ B(x,r)=1\ \forall r\in R\}\setminus\{r+r':r,r'\in R,\ B(r,r')=1\}.
+\]
+
+For $k=2$ the pool around $a\in Z_Q$ has $N/4$ elements, giving
+$M\binom{N/4}{2}$ configurations per quadric.
+
+For $k=3$, a twisted Gauss sum shows that the pool of $\{a,b\}\subseteq Z_Q$
+has $N/8$ elements if $B(a,b)=0$ and $N/8+q/4-1$ if $B(a,b)=1$. The
+number of pairs with $B(a,b)=1$ is $C_1=MN/8$. Hence there are
+\[
+ \Bigl(\tbinom{M}{2}-C_1\Bigr)\tbinom{N/8}{3}+C_1\tbinom{N/8+q/4-1}{3}
+\]
+configurations per quadric. At $m=3$ this gives $4200$ for $k=2$ and
+$41{,}160$ for $k=3$. Both counts agree with direct enumeration.
+Theorem~\ref{thm:C}(2) supplies uniqueness at $m=3$, so there are
+$36\cdot41{,}160=1{,}481{,}760$ minimizing sets for $k=3$ at $m=3$.
+\end{remark}
+
+\section{Small ranks}\label{sec:small}
+
+\subsection{\texorpdfstring{Rank four ($m=2$)}{Rank four (m = 2)}}
+Here $N=16$, there are $15$ nonzero vectors, $20$ hyperbolic lines, ten
+hyperbolic forms and six elliptic forms. Write $C$ for the complement
+of $S$ in $V\setminus\{0\}$, so $|C|=5$. Each point lies on four lines
+and two points lie on a common line exactly when they are paired to
+$1$. Inclusion--exclusion therefore gives
+\[
+ T(S)=20-5\cdot4+E-F=E-F,
+\]
+where $E$ is the number of pairs in $C$ with $B=1$ and $F=T(C)$.
+
+An exhaustive computation over all $\binom{15}{10}=3003$ sets gives the
+following. The $60$ sets with $\delta=1$ all have $T=3$. The $1350$
+sets with $\delta=3$ have minimum $T=4$, attained by $540$ of them. The
+$1587$ sets with $\delta=5$ have minimum $T=4$, attained by $45$ of
+them. The six sets with
+$\delta=7$ are the nonsingular sets of the six elliptic forms, each with
+$T=10$. This proves Theorem~\ref{thm:C}(1). It also shows that the
+uniqueness in Theorem~\ref{thm:A} fails for $(m,k)=(2,2)$: the value
+$2T_1-2$ is attained at distance $5$ as well.
+
+\subsection{\texorpdfstring{Rank six and $k=3$ ($m=3$)}{Rank six and k = 3 (m = 3)}}
+Let $N=64$ and $q=8$. Assume throughout that $|S|=36$, so $H=10$, and
+$T(S)\le24$. We show that some $Q\in\Hyp$ has $|S\triangle Z_Q|\le5$.
+Theorem~\ref{thm:C}(2) then follows exactly as Theorem~\ref{thm:A}
+follows from Theorem~\ref{thm:B}, using \eqref{eq:separation} with
+$N/2=32>10$.
+
+The descent of Proposition~\ref{prop:descent} does not reach radius
+five here. We replace it by a spectral argument. Write $h=h_S$.
+
+\begin{lemma}[Mixing inequality]\label{lem:mix}
+Let $g\colon V\to\{\pm1\}$ satisfy $\prod_{x\in L}g(x)=-1$ for every
+$L\in\Lines$. Put $G=\{g=1\}$, $I=\{x\ne0:h(x)=1,\ g(x)=-1\}$ and
+$R=\{h=-1,\ g=1\}$, and let $a=|I|$, $b=|R|$, $c=|G|$ and $j=N-c$.
+Assume $c\ge2b$, $j>0$, and $W_{\one_G}(x)\le-d$ for all $x\in I$. Put
+$X=c\one_R-b\one_G$ and $\epsilon=\sum_{x\notin G}W_X(x)$. Then for
+every $\kappa>0$,
+\[
+ \kappa j\bigl((c-2b)(c+d)a-4cT\bigr)\ \le\ Ncb(c-b)+\kappa^2ja(j-a)-2\kappa a\epsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\in I$ and let $\{x,y,x+y\}$ be a line. Since $g(x)=-1$ and the
+line product is $-1$, we have $g(x+y)=g(y)$. Apply
+Lemma~\ref{lem:fourier} to $\one_G$ and to $\one_R$ (twice, once after
+the substitution $y\mapsto x+y$), and group $y$ with $x+y$. This gives
+\[
+ c-W_{\one_G}(x)-2b+2W_{\one_R}(x)
+ =2\!\!\sum_{L\ni x}\!\bigl[\one_G(y)+\one_G(x+y)-2\one_R(y)-2\one_R(x+y)\bigr],
+\]
+where $L=\{x,y,x+y\}$. A bracket is at most $2$, and it is positive
+only if $y,x+y\in G\setminus R$, in which case $L\subseteq S$. A line
+contained in $S$ has an odd number of points with $g=-1$. If $x$ is
+such a point and the other two points lie in $G$, then $x$ is the only
+one. Hence
+\[
+ \sum_{x\in I}\bigl(c-W_{\one_G}(x)-2b+2W_{\one_R}(x)\bigr)\le4T .
+\]
+
+For $x\in I$ we have $W_X=cW_{\one_R}-bW_{\one_G}$. The hypothesis
+$W_{\one_G}(x)\le-d$ gives
+$(c-2b)(c+d)+2W_X(x)\le c\bigl(c-W_{\one_G}(x)-2b+2W_{\one_R}(x)\bigr)$,
+the difference being $(c-2b)(-d-W_{\one_G}(x))\ge0$. Summing over $I$,
+\[
+ (c-2b)(c+d)a+2\sum_{x\in I}W_X(x)\le4cT .
+\]
+
+Let $Y=j\one_I-a\one_{V\setminus G}$. Using $R\subseteq G$,
+$I\subseteq V\setminus G$ and Lemma~\ref{lem:fourier},
+$\sum W_X^2=N\sum X^2=Ncb(c-b)$ and $\sum Y^2=ja(j-a)$. Moreover
+$\sum_x W_X Y=j\sum_IW_X-a\epsilon$. Expanding
+$0\le\sum_x(W_X+\kappa Y)^2$ and inserting the previous bound gives the
+claim.
+\end{proof}
+
+\begin{lemma}\label{lem:nolinear}
+$W_h(p)\ge-26$ for every $p\in V$.
+\end{lemma}
+
+\begin{proof}
+$W_h(0)=10$. Let $p\ne0$, put $g=-b(p,\cdot)$ and use the notation of
+Lemma~\ref{lem:mix}. Every line has $g$-product $-1$. Here
+$G=\{B(p,\cdot)=1\}$, so $c=j=32$. Writing
+$\one_G=(1-b(p,\cdot))/2$ gives
+$W_{\one_G}(x)=32\one[x=0]-32\one[x=p]\le0$ on $I$, so $d=0$.
+
+Moreover $W_h(p)=-64+2\,\#\{h\ne g\}$ and $\#\{h\ne g\}=a+b+1$. Counting
+the $37$ vectors with $h=1$ gives $a=b+4$.
+
+Every $W_h(x)$ is congruent to $2$ modulo $4$: by Lemma~\ref{lem:fourier},
+$W_h(x)=10-2\sum_{B(x,y)=1}h(y)$, a sum of $32$ signs. So
+$W_h(p)<-26$ would give $W_h(p)\le-30$, hence $a+b\le16$ and
+$0\le b\le6$.
+
+By Lemma~\ref{lem:fourier},
+$\epsilon=\sum_xW_X(x)-\sum_x\one_G(x)W_X(x)=NX(0)-\sum_xX(x)W_{\one_G}(x)$.
+This vanishes, because $W_{\one_G}$ is supported on $\{0,p\}$ and
+$X(0)=X(p)=0$. Since $c=32\ge2b$, Lemma~\ref{lem:mix} applies. With
+$\kappa=7$ and $T\le24$ it yields
+$-335b^2+2152b+1680\le0$. This fails on $[0,6]$.
+\end{proof}
+
+\begin{lemma}\label{lem:spectrum}
+For every $Q_0\in\Quads$ there is $p$ with $W_{h\sigma_{Q_0}}(p)>26$.
+\end{lemma}
+
+\begin{proof}
+For $t\in\{\pm1\}$ and integers $w\ge-26$ with $w\equiv2\pmod4$,
+\[
+ 9\bigl(w^3+12(w-8t)^2\bigr)-\bigl(4520-1664t+868w-158w^2\bigr)
+ =\begin{cases}(w-6)(w-2)(9w+338),&t=1,\\(w+2)(w+26)(9w+14),&t=-1,\end{cases}
+\]
+which is nonnegative. Apply this with $w=W_h(x)$ and $t=h(x)$, using
+Lemma~\ref{lem:nolinear}, and sum over $x$.
+
+Lemma~\ref{lem:fourier} gives $\sum W_h=64$ and $\sum W_h^2=4096$, so
+\[
+ 9\sum_xW_h^3+108\sum_x(W_h-8h)^2\ \ge\ -318976 .
+\]
+By \eqref{eq:square} with $q=8$ and $H=10$,
+$\sum(W_h-8h)^2=128(4T-D)-2624$.
+
+Put $f=h\sigma_{Q_0}$. Lemmas~\ref{lem:fourier} and~\ref{lem:quad}(1)
+give
+\[
+ \sum_x W_f^3-\sum_x W_h^3=N\!\!\sum_{y,z}h(y)h(z)h(y+z)\bigl(b(y,z)-1\bigr)=64(4032-24D),
+\]
+because the ordered pairs with $B(y,z)=1$ group into lines six at a
+time and $|\Lines|=336$.
+
+If $W_f\le26$ everywhere, then $\sum W_f^3\le26\sum W_f^2=26\cdot4096$.
+Combining the three displays gives $-318976\le-1647360+55296T$. With
+$T\le24$ this is false.
+\end{proof}
+
+\begin{lemma}\label{lem:sixclose}
+Some $Q\in\Hyp$ satisfies $|S\triangle Z_Q|\le5$.
+\end{lemma}
+
+\begin{proof}
+Fix any $Q_0\in\Quads$, take $p$ from Lemma~\ref{lem:spectrum} and put
+$Q'=Q_0+B(p,\cdot)\in\Quads$. Then
+$\sum_xh\sigma_{Q'}=W_{h\sigma_{Q_0}}(p)>26$. Hence $h$ and
+$\sigma_{Q'}$ differ on at most $18$ vectors, none of them $0$. Let $P$
+and $R$ be the inserted and deleted points relative to the zero set of
+$Q'$.
+
+Write $b=|R|$.
+
+\emph{$Q'$ elliptic.} The zero set has $27$ nonzero points, so
+$|P|=b+9$, and $|P|+|R|\le18$ forces $b\le4$. The bound
+$T\ge|P|\bigl((N+2s)/8-|R|\bigr)$ from Lemma~\ref{lem:edit}, with
+$(N+2s)/8=6$, gives $8T\ge(b+9)(48-8b)\ge208>192$, a contradiction.
+
+\emph{$Q'$ hyperbolic.} Now $|P|=b+1$ and $2b+1\le18$, so $b\le8$.
+Apply Lemma~\ref{lem:mix} with $g=\sigma_{Q'}$ (so $I=P$), $c=36\ge2b$,
+$j=28$ and $\kappa=10$. Every line has $g$-product $-1$ by
+Lemma~\ref{lem:lines}(3). By Lemma~\ref{lem:quad}(5),
+$W_{\one_G}(0)=36$, $W_{\one_G}=-4$ on $I$ and $W_{\one_G}=4$ on
+$G\setminus\{0\}$, so $d=4$. Since $\sum_xX(x)=0$ and $X(0)=-b$, we get
+$\sum_xX(x)W_{\one_G}(x)=36X(0)+4\bigl(0-X(0)\bigr)=-32b$. Hence
+$\epsilon=NX(0)+32b=-32b$. With $T\le24$ the inequality
+becomes $-4484b^2+56104b-160020\le0$, which fails for $5\le b\le8$.
+
+Finally Lemma~\ref{lem:edit} gives $8T\ge(b+1)(80-8b)$, which exceeds
+$192$ for $b\in\{3,4\}$. Hence $b\le2$ and $|S\triangle Z_{Q'}|=2b+1\le5$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:first}]
+(1) is Theorem~\ref{thm:A} with $k=1$.
+
+(2) If $\delta(S)\ge3$, use Theorem~\ref{thm:A} with $k=2$ when
+$m\ge3$, and Theorem~\ref{thm:C}(1) when $m=2$. If $\delta(S)=1$, then
+$T=T_1$. The formula for $\delta(S)=3$ is Lemma~\ref{lem:edit}.
+
+(3) Use Theorem~\ref{thm:A} with $k=3$ when $m\ge4$ and
+Theorem~\ref{thm:C}(2) when $m=3$.
+\end{proof}
+
+\section{An example at rank eight}\label{sec:example}
+
+Take $m=4$, $q=16$, $T_1=36$ and $k=4$, so the bound of
+Theorem~\ref{thm:A} is $4\cdot36-12=132$. Write $x=u+16v$ with
+$u,v\in\{0,\dots,15\}$ read as vectors of $\F_2^4$. Put
+$B(x,x')=u\cdot v'+u'\cdot v$ and $Q(x)=u\cdot v$, which is hyperbolic.
+
+Let $P=\{17,19,21,23\}$, that is $v=1$ and $u\in\{1,3,5,7\}$. These
+points are nonsingular, and $T(P)=0$. Table~\ref{tab:example} lists
+several deletion sets $R$ of three singular points, each with all
+twelve products $B(p,r)=1$. The value of $T$ follows from
+Corollary~\ref{cor:edit}: $T=144-12+c(P,R)$.
+
+\begin{table}[ht]
+\centering
+\caption{Sets $S=(Z_Q\setminus R)\cup P$ at $m=4$, with $P=\{17,19,21,23\}$.
+The last two columns give the distances to the nearest and second-nearest
+hyperbolic singular sets.}
+\label{tab:example}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$R$ & $e(P,R)$ & $c(P,R)$ & $T(S)$ & nearest & second\\
+\midrule
+$\{1,3,5\}$    & 12 & 0 & 132 & 7 & 121\\
+$\{1,9,129\}$  & 12 & 0 & 132 & 7 & 121\\
+$\{1,9,16\}$   & 12 & 1 & 133 & 7 & 123\\
+$\{1,16,18\}$  & 12 & 2 & 134 & 7 & 123\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $R=\{1,9,16\}$ the line $\{1,16,17\}$ meets $R$ twice. For
+$R=\{1,16,18\}$ both $\{1,16,17\}$ and $\{1,18,19\}$ do. All four sets
+satisfy $\delta(S)=7$, so they lie in the range of
+Theorem~\ref{thm:A}. The first two attain the bound, and the other two
+show that the edit distance alone does not determine $T$.
+
+\section{Formal verification}\label{sec:formal}
+
+The main results have been formalized in the Lean~4 proof assistant
+\cite{lean4}, version 4.36.0, using the Mathlib library \cite{mathlib}.
+Every theorem listed below is checked by the Lean kernel and depends
+only on the three standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. No proof uses
+\texttt{sorry}, \texttt{native\_decide} or any additional axiom.
+
+The formal statements are phrased for a symmetric $0/1$ matrix with
+zero diagonal whose rank over $\F_2$ is $2m$ and which has $M+1$
+distinct nonzero rows. The row space with the induced form realizes
+$(V,B)$, and the distinct nonzero rows form $S$. Conversely, a spanning set $S$
+yields its Gram matrix $(B(x,y))_{x,y\in S}$, whose rows are distinct
+by nondegeneracy. Since a set of more than $N/2$ vectors spans $V$, this
+is equivalent to the setting used here. The formal development defines
+hyperbolicity by $s(Q)=q$ and proves it equivalent to recursive
+splitting into hyperbolic planes. Inequalities are stated after
+multiplying by $8$.
+\begingroup\raggedright
+\begin{itemize}
+\item Proposition~\ref{prop:extremal}:
+\nolinkurl{QB.ProfileTable.participation_threshold_and_quadratic_boundary}.
+\item Theorem~\ref{thm:A}, $k=1$: \nolinkurl{QB.ProfileTable.onePast} and \nolinkurl{QB.ProfileTable.sharpOnePast}.
+\item Corollary~\ref{cor:first}(2), all $m\ge2$: \nolinkurl{QB.ProfileTable.participationGap},
+\nolinkurl{QB.secondAttained}, \nolinkurl{QB.ProfileTable.planeOnly}.
+\item The case $k=3$, all $m\ge2$, including Theorem~\ref{thm:C}: \nolinkurl{QB.ProfileTable.fiveEditBoundary},
+\nolinkurl{QB.ProfileTable.intrinsicFive}, \nolinkurl{QB.allWitnesses},
+\nolinkurl{QB.ProfileTable.noSmallRank}, with \nolinkurl{QB.Space.sixClose} for
+Lemma~\ref{lem:sixclose} and \nolinkurl{QB.Space.outsideFour} for the
+bound $T\ge4$ at $m=2$.
+\item Theorems~\ref{thm:A} and~\ref{thm:B} for all $m$ and all
+$1\le k\le q/4$: \nolinkurl{QB.ProfileTable.allK} (bound, equality
+characterization and attainment), \nolinkurl{QB.ProfileTable.intrinsicLaw}
+(uniqueness of $Q$ and of the edits), \nolinkurl{QB.witnesses}
+(Proposition~\ref{prop:attain}) and \nolinkurl{QB.Space.radiusClose}
+(existence in Theorem~\ref{thm:B}). Uniqueness in Theorem~\ref{thm:B}
+is the separation step used inside \nolinkurl{QB.ProfileTable.intrinsicLaw}.
+\end{itemize}
+
+The following are \emph{not} part of the formal development:
+\begin{itemize}
+\item the enumeration counts of Section~\ref{sec:small} at $m=2$
+($60$, $540$ and $45$);
+\item the counts in Remark~\ref{rem:count};
+\item the identification of the six sets at distance $7$ with elliptic nonsingular sets;
+\item the example of Section~\ref{sec:example}.
+\end{itemize}
+\endgroup
+These were computed by an independent short program, supplied as
+\texttt{checks.py}, which also tests Lemmas~\ref{lem:sparsity},
+\ref{lem:three} and~\ref{lem:cut} and identity~\eqref{eq:square} on
+random sets for $m=2,3$.
+
+The written proofs in this paper were prepared independently of the
+formal proofs. They follow the same strategy but are organized
+differently; for example, they use unordered line degrees.
+
+\section{Concluding remarks}
+The restriction $k\le q/4$ enters only through
+$\rho_r\ge rN+2rq-4r^2+2$, whose slack is exactly $(q-4k)(q+2)$. The
+configurations of Proposition~\ref{prop:attain} exist up to $k=q/2$.
+Whether \eqref{eq:main} remains the minimum for $q/4<k\le q/2$, or other
+configurations compete, is open. The case $(m,k)=(3,3)$ shows that the
+law can persist beyond $q/4$. The case $(m,k)=(2,3)$ shows that it can
+fail there.
+
+\begin{thebibliography}{99}
+
+\bibitem{arf} C.~Arf, Untersuchungen \"uber quadratische Formen in
+K\"orpern der Charakteristik 2 (Teil~I), \emph{J. Reine Angew. Math.}
+\textbf{183} (1941), 148--167, doi:10.1515/crll.1941.183.148.
+
+\bibitem{crss} A.~R.~Calderbank, E.~M.~Rains, P.~W.~Shor and
+N.~J.~A.~Sloane, Quantum error correction via codes over $\mathrm{GF}(4)$,
+\emph{IEEE Trans. Inf. Theory} \textbf{44} (1998), 1369--1387,
+doi:10.1109/18.681315.
+
+\bibitem{ddss} D.~Das, B.~De Bruyn, B.~K.~Sahoo and N.~S.~N.~Sastry,
+Binary code generated by the hyperbolic quadrics of $W(2n-1,q)$, $q$
+even, \emph{Des. Codes Cryptogr.} \textbf{94} (2026), no.~4, Paper 79,
+doi:10.1007/s10623-026-01803-3.
+
+\bibitem{debeulemetschstorme} J.~De Beule, K.~Metsch and L.~Storme,
+Characterization results on small blocking sets of the polar spaces
+$\mathcal Q^+(2n+1,2)$ and $\mathcal Q^+(2n+1,3)$, \emph{Des. Codes
+Cryptogr.} \textbf{44} (2007), 197--207,
+doi:10.1007/s10623-007-9087-0.
+
+\bibitem{dickson} L.~E.~Dickson, \emph{Linear Groups with an Exposition
+of the Galois Field Theory}, Teubner, Leipzig, 1901.
+
+\bibitem{erdossimonovits} P.~Erd\H{o}s and M.~Simonovits, Supersaturated
+graphs and hypergraphs, \emph{Combinatorica} \textbf{3} (1983),
+181--192, doi:10.1007/BF02579292.
+
+\bibitem{hirschfeldthas} J.~W.~P.~Hirschfeld and J.~A.~Thas,
+\emph{General Galois Geometries}, Oxford University Press, Oxford, 1991.
+
+\bibitem{lgg} Z.~Li, A.~Gupta and V.~Ganesh, Contextuality degrees of
+the four-qubit Pauli space and its quadrics, preprint (2026),
+arXiv:2610.26465.
+
+\bibitem{lean4} L.~de Moura and S.~Ullrich, The Lean~4 theorem prover
+and programming language, in \emph{Automated Deduction -- CADE~28},
+Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021,
+625--635, doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{macwilliamssloane} F.~J.~MacWilliams and N.~J.~A.~Sloane,
+\emph{The Theory of Error-Correcting Codes}, North-Holland, Amsterdam,
+1977.
+
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library,
+in \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs
+(CPP 2020)}, 2020, 367--381, doi:10.1145/3372885.3373824.
+
+\bibitem{taylor} D.~E.~Taylor, \emph{The Geometry of the Classical
+Groups}, Sigma Series in Pure Mathematics~9, Heldermann, Berlin, 1992.
+
+\end{thebibliography}
+
+\end{document}

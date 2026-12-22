@@ -1,0 +1,37 @@
+\def\papertitle{Exact recovery and generic disagreement}
+\def\code{Note 02}
+\def\field{Logic and information}
+\input{layout.tex}
+\opening{Factorization theorem}{For an arbitrary observation and target, failure of exact decoding produces a projection onto finite binary assignments. The projection requires independent copies. Applications separate relative signs from absolute signs and give a minimality test for calibrated qubit tomography.}
+\sect{The finite obstruction}
+Let $r:X\to Y$ be the retained record and $t:X\to Z$ a target. Say that $r$ recovers $t$ if there is a map $d:r(X)\to Z$ with $d(r(x))=t(x)$. Put
+\[
+ W=\{(x,x')\in X^2:r(x)=r(x')\},\quad
+ \delta(x,x')=\one_{\{t(x)\ne t(x')\}}.
+\]
+\thm{Theorem 1}{Either $t$ factors through $r$, or $\delta$ maps $W$ onto both bits. In the second case the coordinatewise map from finite partial assignments $\mathbb N\rightharpoonup W$ to finite partial binary assignments lifts every extension.}
+\prf A factorization makes $\delta$ identically zero. If every compatible pair agrees, assign the common value on each nonempty fibre to its record. This defines the required map. Otherwise choose a disagreeing pair $(u,v)$. The pairs $(u,u)$ and $(u,v)$ witness both bits at the same retained record. Keep all old choices upstairs. For each new index downstairs choose its witnessing pair. This lifts the extension with exactly the requested domain.\done
+
+\sect{The countable conclusion}
+Order partial assignments by extension. A requirement is dense when every assignment has an extension in it. Start from any finite assignment. List countably many dense requirements upstairs and downstairs, and countably many old binary sequences. Successively meet each requirement, using the lifting property downstairs. For each old sequence prescribe its opposite at one fresh coordinate. Interleave tasks filling every coordinate. The union is total, meets each dense requirement through a finite restriction, and has a disagreement sequence outside the entire list.
+
+This proves a countable dense-family statement. The witness pair alone already defeats any decoder. Genericity enters through independent repetition. Constraints between sites can destroy the lifting property.
+\cont{What the record determines}
+\sect{Minimal sufficient information}
+For a family $(t_j)_{j\in J}$ put $x\sim x'$ if all targets agree. The map $x\mapsto[x]$ recovers all targets. If $r$ recovers each target, two inputs with the same $r$ are equivalent. Hence $r$ determines $[x]$. The quotient is therefore least in the preorder of exact decoding. This assertion concerns retained distinctions. It sets no universal bound on the length of a description.
+
+\thm{Proposition 2}{Pairwise disagreement of binary readings determines the readings up to simultaneous complementation.}
+\prf Suppose $g_i+g_j=h_i+h_j$ in $\F_2$ for every $i,j$. Fixing one index $j$ gives $h_i=g_i+(g_j+h_j)$ everywhere. Both constant offsets work. The empty family is immediate.\done
+In the two-preparation crossing experiment the initial response is constant and the crossed responses have opposite certain signs. The proposition identifies precisely the missing calibration. Finite bit complementation also preserves extension, so one may meet each dense set and its inverse image to obtain complementary generic readings.
+
+\sect{An application to three calibrated questions}
+In the complex two-state model fix the signs of the three Pauli matrices $X,Y,Z$. For a trace-one Hermitian state put $r_j=\op{tr}(\rho j)$. Direct multiplication gives
+\[
+ \rho=\tfrac12\begin{pmatrix}1+r_Z&r_X-i r_Y\\
+ r_X+i r_Y&1-r_Z\end{pmatrix}.
+\]
+Consequently the three expectations recover all functions of the state. If the reading $j$ is deleted, the two states $(1\pm j)/2$ agree on both surviving expectations while having opposite deleted answers. Theorem 1 applies to each omission. This minimality concerns subsets of these calibrated questions and exact expectations.
+
+\scope{The matrices and experimental contexts are additional inputs. This projection supplies no physical sampling law and asserts no independence from ZFC.}
+\evidence{\file{forcing/Cohen.lean}, \file{RecoveryForcing.lean}, \file{Context.lean} and \file{Minimal.lean} contain the factorization, countable projection, crossing and deletion results.}{The finite-condition method follows P. J. Cohen, \src{https://doi.org/10.1073/pnas.50.6.1143}{\textit{The independence of the continuum hypothesis}}, PNAS 50 (1963), 1143--1148.}
+\end{document}

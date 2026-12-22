@@ -1,0 +1,44 @@
+\def\papertitle{Three products determine a generator}
+\def\code{Note 12}
+\def\field{Mathematical physics}
+\input{layout.tex}
+\opening{Conditional dynamics}{A differentiable action on the real quaternion algebra preserves three cyclic products and the unit. These tests force a unique purely imaginary generator of conjugation. Sampling a quarter-turn at whole ticks loses the winding number. Positive contrast at all dyadic subdivisions selects one continuous interpolation.}
+\sect{Anticommuting units}
+In $\HH$ let $A^2=B^2=C^2=-1$ and $AB=C$, $BC=A$, $CA=B$. For each real $t$ let $T_t$ be real-linear with $T_0=I$, $T_t1=1$, and $T_{s+t}=T_sT_t$. Assume differentiability at zero. Impose
+\[
+ (T_t A)(T_t B)=T_t C,\quad (T_t B)(T_t C)=T_t A,\quad
+ (T_t C)(T_t A)=T_t B .
+\]
+\thm{Theorem 1}{There is a unique $K\in\op{span}_{\R}\{A,B,C\}$ such that
+\[
+ T_t x=e^{tK}x e^{-tK}\qquad(t\in\R,\ x\in\HH).
+\]}
+\prf Write $D=T'_0$, $u=DA$, $v=DB$, $w=DC$. Differentiating gives $uB+Av=w$ and its two cyclic permutations. In components, $w_0=-u_B-v_A$ and $u_B=w_0-v_A$. Thus $w_0=0$ and $u_B=-v_A$. Cycling kills the remaining scalar parts and makes the off-diagonal coefficients skew. The diagonal conditions are $w_C=u_A+v_B$ and its cycles, so all three diagonal terms vanish. Hence
+\[
+ K=\tfrac12(v_C A-u_C B+u_B C),\qquad Dx=Kx-xK .
+\]
+This is checked on the three generators by multiplication and on $1$ by $D1=0$. Two pure generators agreeing there differ by a central pure quaternion, necessarily zero. The action law gives $(T_t x)'=D(T_t x)$. Differentiating $e^{-tK}(T_t x)e^{tK}$ gives zero, proving the assertion.\done
+
+The twelve component variables have three free rates after these tests. Direct exact elimination gives ranks four, seven and nine for any one, two and three of the cyclic derivative tests, respectively. These are infinitesimal ranks.
+\cont{The Hamiltonian and the unresolved clock}
+\sect{Correspondence with a complex column}
+Choose the signed lift $A=i\sigma_x$, $B=i\sigma_z$, $C=i\sigma_y$. The pure generator becomes a traceless anti-Hermitian matrix. Put $\mathcal H=i\hbar K$. Conjugation preserves norm since $e^{tK}$ is unitary. A lifted column and a density matrix then satisfy
+\[
+ i\hbar\,\dot\psi=\mathcal H\psi,\qquad
+ i\hbar\,\dot\rho=\mathcal H\rho-\rho\mathcal H.
+\]
+Adding a scalar multiple of the identity to the Hamiltonian changes only the global phase of a column. This identification supplies neither a physical value of $\hbar$ nor a clock.
+
+For continuous actions one can recover differentiability here by averaging. The map $M_h=\int_0^hT_s\,ds$ is invertible for sufficiently small positive $h$ since $M_h/h\to I$. Then $T_t M_h=\int_t^{t+h}T_s\,ds$ is differentiable. This is a written extension of the hypotheses in the recorded proof.
+
+\sect{A whole tick and its halves}
+Let $F$ fix $A$, carry $B$ to $C$ and $C$ to $-B$. The lifts $e^{\pi tA/4}$ and $e^{5\pi tA/4}$ agree up to central sign at every integer tick. At a half tick the two conditional return probabilities for an initially certain $B$ answer are
+\[
+ \frac{2+\sqrt2}{4}\quad\text{and}\quad\frac{2-\sqrt2}{4}.
+\]
+\thm{Proposition 2}{Among proper rotations $R_0=F$, $R_{n+1}^2=R_n$, requiring $\ang{B,R_nB}>0$ for every $n\ge1$ selects a unique sequence.}
+\prf Each $R_n$ commutes with $F$, so it fixes its signed axis and acts on the perpendicular plane by a unit complex number. The first multiplier is $i$. Of the opposite square roots the positive real part selects exactly one at every step. Induction gives $\exp(i\pi/2^{n+1})$. Powers fix every dyadic time and continuity fixes the extension.\done
+
+At any finite depth $N$, adding $2\pi\,2^N$ to the angular speed per tick leaves every tested dyadic time unchanged. The sign rule is an infinite hypothesis. A physical duration still needs calibration.
+\evidence{See \file{forcing/dynamics/Lifted.lean}, \file{Tangent.lean}, \file{Flow.lean}, \file{Derivation.lean} and \file{Clock.lean}. The exact rank and winding checks are in \file{verify.py}.}{For the physical convention compare MIT OpenCourseWare, \src{https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/b5106a499ae03e36b5a2e002355668f9_MIT22_02S12_lec_ch6.pdf}{22.02, Chapter 6, Time evolution}.}
+\end{document}

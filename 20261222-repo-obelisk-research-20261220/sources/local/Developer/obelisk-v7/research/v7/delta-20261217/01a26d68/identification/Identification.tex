@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={When can one charge be recognized early?},pdfsubject={Probe costs, two matched tables and a four-probe test},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Cost}\quad /\quad\hyperlink{pg2.1}{Example}\quad /\quad\hyperlink{pg3.1}{Test}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad PROBE COST}
+\headline{Can one charge be recognized early?}{1}
+\textbf{Charge and otherness alone allow a probe to single out one charge while leaving the others indistinguishable.} A precise test of when this can happen reduces a condition on every possible set of probes to a comparison of two minimum costs.
+
+\secx{The smallest failure}
+Take three charges $A,B,C$, each other to both of the others. Comparison is symmetric, and self-comparison gives no. Probe with $A$. The answers are $0,1,1$. A no identifies $A$ uniquely. A yes leaves $B,C$ unresolved. All permutations of the charges preserve the table, so even complete symmetry among their names permits the failure.
+
+\secx{An exact reduction}
+Use a finite nonempty population of $N$ distinct answer rows. Measurements are binary questions about a fixed record. Count distinct probes. A set identifies a row when no other row matches its answers. Define
+\entry{$e$ \quad One}{The fewest probes with which \emph{some} answer pattern identifies a single row.}
+\entry{$d$ \quad All}{The fewest probes in one fixed set whose answers distinguish all $N$ rows.}
+The identification principle says that any set identifying even one row must distinguish every row. The following statements are equivalent.
+\band{\text{Identification}\quad\Longleftrightarrow\quad e=d
+ \quad\Longleftrightarrow\quad N=2^e.}
+The two minima can be achieved by different probe sets. The theorem says their numerical equality already forces the original universal statement.
+
+\secx{Why the equality case is rigid}
+At any stage with several distinct candidates, ask a question that splits them and follow the smaller nonempty side. This isolates some row in at most $\lfloor\log_2 N\rfloor$ probes. Conversely $d$ binary readings encode at most $2^d$ distinct rows. Thus
+\[
+                  2^e\le N\le 2^d .
+\]
+Identification gives $e=d$ immediately. Now suppose $N=2^e$. For $e>0$, each side of \emph{any} live question still needs at least $e-1$ probes to isolate one candidate, since the first question can be prefixed. Each side therefore has at least $2^{e-1}$ rows. Both must attain equality. Repeat inside each resulting set. A question with only one possible answer leaves the set unchanged.
+
+To see why this forces identification, take a shortest subset of the chosen probes still isolating a given row $x$. For any other row $y$, choose a retained probe $p$ on which they differ. Omitting $p$ leaves $x$ with a rival. Restoring $p$ splits this group equally, so the rival is unique. On the side of $p$ containing $y$, the remaining probes now isolate that rival. Induction on the number of probes shows they isolate $y$ too.
+\source{\sa{Lean}\quad \texttt{Cost.cost\_iff}, \texttt{Cost.tight\_iff} and \texttt{Cost.costs\_and\_changes}. The singleton population starts the induction with $e=d=0$. This theorem requires only a finite binary table with distinct rows.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad TWO TABLES}
+\headline{The same 512 walks, two answers}{2}
+The earlier experiment prepared 512 records. Nine answers encoded nine moves on an eight-site cycle. Can that experiment establish identification? We can keep each walk fixed, preserve all statistics of up to three probes on a uniformly chosen record, and change the answer.
+
+\secx{An explicit pair}
+Label a record $x=(b,u,v)$ and a probe $t=(c,r,w)$ by a bit and two four-bit words. Sums and dot products use arithmetic modulo two. Consider
+\[
+\begin{aligned}
+ B_0(x,t)&=b+c+u\cdot w+r\cdot v,\\
+ B_1(x,t)&=B_0(x,t)+g(v+w),\qquad g(z)=[z=1111].
+\end{aligned}
+\]
+The first table is the earlier ten-bit comparison restricted to the preparation with first bit fixed at one, after grouping the remaining bits. The second is a constructed rival under the bare comparison assumptions. Both are symmetric, both vanish on the diagonal, and all charges are interchangeable by symmetries within each table.
+
+\secx{What can be kept exactly the same}
+Use nine probes with $c=0$ and $(r,w)$ either zero or one of the eight unit vectors. In each table the first answer and its disagreements with the other eight recover the record, with a reversible change of labels in the second table. Match records by these nine answers. This matching fixes the nine probe names themselves. The supplement gives its formula.
+\[
+\renewcommand{\arraystretch}{1.22}
+\begin{array}{lcc}
+ &B_0&B_1\\\hline
+ \text{Distinct rows}&512&512\\
+ \text{Yes answers per probe}&256&256\\
+ \text{Smallest cost } e \text{ for one row}&9&7\\
+ \text{Smallest cost } d \text{ for all rows}&9&9\\
+ \text{Identification holds}&\text{yes}&\text{no}
+\end{array}
+\]
+For two probes, opposite probes always disagree. Otherwise two distinct probes have four joint answers equally often. If the $w$ coordinates differ, the difference varies evenly with $u$. If only the $r$ coordinates differ apart from $c$, it varies evenly with $v$. The free bit $b$ balances each pattern against its complement. Complement pairing also fixes every triple distribution from the pair distributions.
+
+\secx{The earlier response is unchanged}
+Read the nine calibrated bits as moves, store the latest departure from the origin and append $2j$ moves in the $Z$ direction. For both tables, the excess of final $X$ readings between the two first-move groups is
+\band{(C_4(0),C_4(1),C_4(2),C_4(3),C_4(4))=(68,54,26,6,0).}
+These counts depend only on the chosen nine readings and the walk rule. They cannot tell us how every other subset of probes behaves.
+\source{\sa{Evidence}\quad The Python checker compares the nine readings record by record and verifies all 130,816 unordered pairs of distinct probes in each table. Triple agreement follows by the complement argument.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad A SEPARATING TEST}
+\headline{A difference visible at four probes}{3}
+Ask the same record four questions. Use $c=0$, $r=0$ throughout, and let the four-bit word $w$ take the decimal values $0,1,2,3$. Count how often the answers contain an odd number of yeses.
+\band{\begin{array}{lcc}
+ & B_0 & B_1\\\hline
+ \text{Odd parity} & 0/512 & 128/512
+\end{array}}
+All linear terms cancel in the four-way sum. In the second table the remaining term is one precisely when the high two bits of $v$ are both one. Thus four readings suffice to distinguish these tables by their exact joint distributions. Three cannot.
+
+\secx{Seven questions isolate one record}
+Add probes $4,8,12$ with the same $c,r$. The parity on $0,4,8,12$ tests whether the low two bits of $v$ are both one. Both parities being odd forces $v=1111$. With $v$ known, the answers at $0,1,2,4,8$ determine $b,u$. In the second table, in the order $0,1,2,3,4,8,12$,
+\[
+\renewcommand{\arraystretch}{1.22}
+\begin{array}{lcc}
+\text{Answers}&\text{Compatible rows}&\text{Conclusion}\\\hline
+1000000 & 1 &\text{identified}\\
+0000000 & 9 &\text{ambiguous}
+\end{array}
+\]
+The same probe set identifies some rows and leaves others unresolved. All 32 singleton answer patterns have both parities odd. The other 96 patterns have either three or nine compatible rows.
+
+\secx{Why six questions cannot do it}
+Fix $v$. Each answer is a linear constraint on five bits $(b,u)$ after moving a known term to the other side. If the rank is below five, any solution has a second solution. At rank five, five independent probes determine $(b,u)$ for every possible $v$. A sixth probe supplies one consistency check on $v$.
+
+That check combines an even number of answers because the coefficient of $b$ must cancel. Each shifted $g$ is one at just one of the sixteen possible values of $v$. Their even sum has even support. The remaining affine function has zero, eight or sixteen ones. Hence the check succeeds on an even number of values of $v$. It cannot isolate one. The minimum is exactly seven.
+
+\secx{What this leaves open}
+The cost equality gives a criterion for identification. The bare comparison law selects neither table. To force identification one needs a reason that a single answer pattern cannot specify a record more cheaply than a universal set of readings. The observed walk alone supplies no such reason.
+\source{\sa{Scope}\quad The seven-probe lower bound is a written argument. The program checks the displayed multiplicities directly. The supplement gives an exact test for the entire calibrated comparison table using four-probe parities.}
+\end{document}

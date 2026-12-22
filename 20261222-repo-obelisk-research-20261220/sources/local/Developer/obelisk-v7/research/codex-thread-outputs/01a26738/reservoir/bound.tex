@@ -1,0 +1,83 @@
+\input{style.tex}
+\head{The Product Moment Theorem}
+All entropies use natural logs. Work in the two-factor realization of the hopping Hamiltonian from the Hopping Theorem [1]. There are $2n$ Clifford generators on each factor. Write
+\[
+ D_j=g_j\otimes f_j,\qquad H=\tfrac12\sum_jD_j .
+\]
+Each family consists of anticommuting Hermitian involutions. The $D_j$ commute. In occupation coordinates $H=K+K^\dagger$, $K=\sum A_i^\dagger B_i$. The local generators are odd in local parity, including in the transposed realization.
+
+\panel{For any product of locally parity invariant states and any real $s_j$,
+\[
+ \left\langle\exp\left(\tfrac12\sum_j s_jD_j\right)\right\rangle
+ \le \prod_j\sqrt{\cosh s_j}.
+\]
+At common $s$ the bound is $\cosh^n s$, attained by filling $A$ and emptying $B$.}
+Set $t_j=\tanh(s_j/2)$. After dividing by $\prod_j\cosh(s_j/2)$, expand in ordered subsets $J$. Odd terms vanish. For $|J|=2k$, $g_J$ is Hermitian up to the phase $\mathrm i^k$, so its expectation squared is $(-1)^k$ times its squared modulus. Thus on two identical copies of the first marginal,
+\[
+ \sum_{J\ {\rm even}}\prod_{j\in J}|t_j|\,|\langle g_J\rangle|^2
+ =\left\langle\prod_j(I+\mathrm i|t_j|g_j\otimes g_j)\right\rangle
+ \le\prod_j\sqrt{1+t_j^2}.
+\]
+Every factor on the right inside the expectation is a scalar times a unitary. The second marginal has the same bound. Weighted Cauchy--Schwarz in the subset expansion gives the claim since $\cosh^2(s/2)(1+\tanh^2(s/2))=\cosh s$. For the equality example, the single-particle hopping on each occupied pair acts as a bit flip, independently on all pairs.
+
+\newpage
+\head{The Reservoir Entropy Theorem}
+Set $h(p)=-p\ln p-(1-p)\ln(1-p)$ and $I(v)=\ln2-h((1-v)/2)$. Let $v_j=\langle D_j\rangle$, $z=\langle H\rangle/n$.
+\panel{For any joint state commuting with total parity,
+\[
+ \min\{S(A),S(B)\}\ \ge\ \tfrac12\sum_{j=1}^{2n} I(v_j)
+                         \ \ge\ nI(z).
+\]
+The first bound also holds with the singular values of the real matrix $[\langle g_i\otimes f_j\rangle]$ in place of the $v_j$.}
+First take a pure parity eigenvector. Its Schmidt decomposition can be chosen in local parity eigenvectors, by decomposing into the two compatible blocks. Delete the cross terms in this decomposition to form the separable state $\sigma$. Its relative entropy from the original pure state, in the order $D(\rho\Vert\sigma)$, is exactly the Schmidt entropy. For $T=\frac12\sum_j s_jD_j$, measuring the eigenbasis of $T$ cannot increase relative entropy. Tilting the resulting classical comparison distribution by $e^T$ gives
+\[
+ D(\rho\Vert\sigma)\ge\tr\rho T-\ln\tr\sigma e^T
+ \ge \tfrac12\sum_j(s_j v_j-\ln\cosh s_j).
+\]
+The supremum in each coordinate is $I(v_j)$ by $s_j=\operatorname{atanh}v_j$ with endpoint limits. For a mixed state use an ensemble of pure parity eigenvectors, entropy concavity on each marginal and convexity of $I$ twice. Independent real orthogonal changes of the generators keep the Clifford and oddness identities. Taking a singular value decomposition proves the refinement.
+
+\sub{Finite support test}
+For a parity eigenvector of Schmidt rank $r$, $\rho\preceq r\sigma$ by Cauchy--Schwarz. For $0\le v\le1$ this gives
+$\Pr(H\ge nv)\le r\exp[-nI(v)]$
+by the common tilt. This also holds for a parity invariant mixture supported on a fixed $r$-dimensional space on side $B$, by its spectral decomposition.
+
+\newpage
+\head{The Shell Dimension Theorem}
+On a single shell $N_A=p,N_B=q$ let $X=K^\dagger K/n^2$ and $W=|K|+|K^\dagger|$. Write $r=\operatorname{rank}\rho_B$ and $u=\|\rho_A\|_{\rm op}$, using $\operatorname{rank}$ for rank. Suppose $p/n\to a$ and $\langle W\rangle/n\to z$.
+\panel{For arbitrary reservoir subspaces,
+\[
+ \liminf_n\frac{\ln r}{n}\ge I(z),\qquad
+ \limsup_n\frac{-\ln(ru)}n\le h(a)-I(z).
+\]
+If $\tr\rho(X-xI)^2\to0$ then $z=2\sqrt x$.}
+The shell itself has zero hopping. Apply the Coherent Lift Theorem [2, pp. 3--4] to obtain states of the same total parity with mean hopping $nz+o(n)$ and both entropies changed by $o(n)$. Concretely the lift uses regularized powers $C^j[(C^\dagger)^j C^j+\eta I]^{-1/2}$ of $C=K/n$, normalized together on the shell. For fixed width and regularizer they have approximants of polynomial operator Schmidt rank at each fixed accuracy. Taking size first, regularizer to zero second and width to infinity last gives the stated diagonal sequence. Only entropy transport is needed. The exact rank of a lifted state may change.
+
+Apply page 2 to this sequence and return to the initial shell. Now $\ln r\ge S(B)$, $-\ln u\le S(A)\le\ln\binom np\le nh(p/n)$. This proves both bounds. For the last assertion the two squared moduli divided by $n^2$ differ by a scalar of absolute value at most $1/n$ on the shell. Continuity of the square root and the concentration hypothesis suffice.
+
+\sub{A necessary condition for a violation}
+If the Rank and Peak criterion [2] fails by a positive density along a subsequence, pass to convergent densities. Necessarily
+\[
+ I(z)\le\liminf\frac{\ln r}{n}
+ \le\limsup\frac{\ln r}{n}<h(a)-c_0(1-z).
+\]
+Here $c_0$ denotes the occupation optimum in nats.
+
+\newpage
+\head{Exclusions and numerical scope}
+For actual finite states, $a=\langle N_A\rangle/n$ gives $S(A)\le nh(a)$ by subadditivity and concavity. For shells the same estimates below apply in the limit. In bits the new bound on the entropy difference per mode is
+\[
+      h_2(a)+h_2((1-z)/2)-1 .
+\]
+For $0\le z<1$ divide by $1-z$ to compare savings multipliers. Maximizing the numerator over $a$ gives $h_2((1-z)/2)$. The quotient strictly increases since $h(p)/p$ has derivative $\ln(1-p)/p^2<0$.
+
+\panel{At every occupation the candidate coefficient suffices for $0\le z\le0.0763$. At $z=0.4$ and $a=0.8$ the bound is below $1.006$ in bits per unit loss.}
+The all-occupation crossover solves $h((1-z)/2)=c_0(1-z)$ and is approximately $0.076314$. Against the earlier finite bound $1.91227328896(1-z)(1-(1-z)/6)$ in bits [3], the new all-occupation bound is stronger up to the first crossing near $0.587985$. This comparison does not optimize over alternative decompositions or imply a smaller global coefficient.
+
+\sub{What remains}
+For example $a=1/2,z=0.4$ gives an upper multiplier near $1.469$, leaving a gap above $1.078066\ldots$. The actual rank cost could exceed $I(z)$, or the signal peak could rise when the rank is small. No construction achieving the upper bound is asserted.
+
+\sub{Earlier notes in the archive}
+[1] \emph{Composing Clifford memory bounds}, pp. 3--4.\\
+{ }[2] \emph{The single shell reduction}, pp. 3--4 and 7--8.\\
+{ }[3] \emph{A variational formula for joint Majorana memory}, pp. 8--11.
+\end{document}

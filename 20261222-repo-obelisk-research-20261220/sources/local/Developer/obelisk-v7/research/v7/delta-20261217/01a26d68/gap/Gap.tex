@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={One charge and the whole space},pdfsubject={The sharp gap and the role of fixed probes},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Gap}\quad /\quad\hyperlink{pg2.1}{Symmetry}\qquad\textbf{\thepage}\enspace /\enspace 2}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad THE GAP}
+\headline{One charge and the whole space}{1}
+\textbf{The costs can be as far apart as the size of the system allows.} A probe can be excellent at confirming a particular charge and give the same answer for every other charge.
+
+\secx{What each cost measures}
+Use a finite symmetric yes/no comparison with a false diagonal and $N\ge2$ distinct answer rows. A probe reads one column. Let $e$ be the fewest probes for which some answer pattern singles out one charge. Let $d$ be the fewest probes in a fixed set distinguishing every charge. We count readings. Choosing the probes is free in this model.
+
+\band{0\le d-e\le N-2\qquad\text{and the upper bound is attained.}}
+A single answer pattern needs at least one probe. Starting with all rows together, add any probe separating a pair still in the same group. This increases the number of groups by at least one. At most $N-1$ probes are needed.
+
+Now let every distinct pair be other. A no identifies the probe itself. Two unasked charges give identical yes answers throughout, so one must ask about all but one charge. This attains $e=1$ and $d=N-1$. Every permutation preserves the comparison.
+
+\secx{Even balanced readings allow a large gap}
+Give each of $m\ge5$ names two versions. Let a charge be $(i,b)$, where $b$ is a bit. Use
+\band{B((i,b),(j,c))=b\oplus c\oplus[i\ne j].}
+Every probe gives $m$ yes and $m$ no answers. Name permutations and flipping all version bits preserve the table and can take any charge to any other. The two probes for a name are complements, so using both gives no additional information.
+
+\sa{Three suffice for one.} Ask about three different names with version bit zero. An exceptional answer among the three tells us the name and its value tells us the version. With only two names, unequal answers admit two candidates with opposite versions, and equal answers leave several unqueried names. Thus $e=3$.
+
+\sa{All but one name are needed for the space.} Two unasked names of the same version cannot be told apart. Testing $m-1$ names suffices. A constant pattern identifies the omitted name. Otherwise the unique exceptional answer identifies the name. Both patterns also reveal the version. Hence $d=m-1$.
+
+\band{m=256\quad\Longrightarrow\quad N=512,\qquad e=3,\quad d=255.}
+This is a separate comparison table at the scale of the earlier experiment. Its readings are not assumed to reproduce those nine calibrated walk probes.
+\source{\sa{Proof checks}\quad \texttt{Gap.lean} checks individual certificates, complementarity and both global lower bounds. The other bounds are proved in the text. The program verified all 512 individual certificates and 32,640 omitted pairs.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad FIXED PROBES}
+\headline{Which symmetry forces equality?}{2}
+A relabeling may carry a charge to another and take its distinguishing probes along with it. That explains why every charge can be equally easy to certify while one common set of probes needs to be large.
+
+\secx{Keep each probe in place}
+For every $x,y$, require a permutation $f$ of charges taking $x$ to $y$ such that for every pair of charges $u,v$ and every fixed probe $p$,
+\band{B(fu,p)=B(fv,p)\quad\Longleftrightarrow\quad B(u,p)=B(v,p).}
+The two answers at a probe may both flip. What must survive is which pairs the probe separates. No probe can be exchanged for a different one.
+\band{\text{Such permutations connect all charges}\quad\Longleftrightarrow\quad e=d.}
+
+\sa{Forward.} If some set of probes isolates $x$, the same set isolates $f(x)$. Indeed, a rival for $f(x)$ would pull back under $f^{-1}$ to a rival for $x$. As $f(x)$ can be any charge, every individually successful set already distinguishes everyone.
+
+\sa{Reverse.} The earlier cost theorem proves that $e=d$ implies identification and closure of the answer rows under three-way disagreement. Write $r_x$ for the row of $x$. For any desired $x,y$, define the new row of $z$ by
+\[
+                 r_{f(z)}=r_z\oplus r_x\oplus r_y.
+\]
+This is an existing row by that theorem. It takes $x$ to $y$, undoes itself on repetition and changes any one column in the same way for all rows. It gives exactly the required permutation. The proof archive includes the full cost and transport arguments.
+
+\secx{A direct diagnostic for the 512-charge example}
+In the paired table, retain one probe of version zero for each name. The possible rows are the $m$ words with a single one and the $m$ words with a single zero. A fixed-probe permutation must flip the same set of bits in every row, since each binary column retains its two groups.
+
+A mask taking a single-one word to another such word has weight zero or two. A mask taking it to a single-zero word is the complement of such a mask. A weight-two mask fails on a single-one word outside its two positions, producing three ones. For $m\ge5$ that word is absent. The complementary mask fails as well. Only the empty mask and the full flip remain.
+
+\textbf{Each charge can reach just two charges with the probes held fixed, including itself.} It can reach all 512 if the probes move with it. The distinction is observable in the comparison table. The stronger symmetry is an additional condition equivalent to the requested equality.
+\source{\sa{Lean}\quad \texttt{Fixed.exactCost} proves both implications. The statement concerns mathematical permutations of records. It makes no claim about which operations a physical system can execute.}
+\end{document}

@@ -1,0 +1,158 @@
+\input{style.tex}
+\newcommand{\occ}{C_{\rm occ}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\GJ}{\mathcal G}
+\head{The Rotated Continuation Theorem}
+Take $p$ prefix pairs and $m$ tail pairs of fermionic modes. Name the signal systems $A,R$ and the reservoir systems $B,T$ in that order within each side. Assume total parity invariance. Hopping is the sum of $a_i^\dagger b_i+b_i^\dagger a_i$ over matched pairs. Energy is the pair count minus mean hopping. Write $F=S(AR)-S(BT)$ in nats and $c=(\ln2)\occ=0.747258528103\ldots$ [1].
+
+Measure the two prefix occupations $X,Y$ in matched bases. At label $i=(x,y)$ of probability $p_i>0$, let $\omega_i$ be the conditional tail, with marginals $R_i,T_i$. Put $F_i=S(R_i)-S(T_i)$ and let $E_i$ be its energy. Write $d_A,d_B$ for entropy increases from dephasing the respective prefixes in their own marginals.
+
+\sub{Hypotheses on the conditional marginals}
+Let $\sigma_q(J)$ denote the product of identical occupation-$q$ fermionic states in a Majorana frame of orientation $J$, a real orthogonal complex structure, defined on page 3. Suppose
+\[
+ R_i=\sigma_a(J_i),\qquad T_i=\sigma_b(J_i),\qquad
+ |1-2a|\le0.072,\quad |1-2b|\ge0.96 .
+\]
+In each fixed row $x$ and each fixed column $y$ require at most two distinct orientations. This is automatic for $p=1$, allowing four independently chosen orientations. The tail joint states may differ.
+
+\panel{\[
+ F-cE\le\sum_i p_i(F_i-cE_i)+d_B-d_A-\mathcal M, \qquad
+ \mathcal M\ge0 .                                                    \tag{1}
+\]
+Page 5 gives the explicit margin. No tail entropy deficit is charged twice.}
+In particular when the tail branches meet the occupation inequality and $d_B\le d_A$, the whole state meets it. Page 7 gives exact optimal branches with noncommuting marginals. This theorem places restrictions on states, not an assumption that all physical encoders obey them.
+
+\newpage
+\head{The Gaussian Comparison Theorem}
+Use the auxiliary classical observation
+\[
+ Z=J_i/5+G,\qquad i=(X,Y),
+\]
+where all entries of the real $2m$ by $2m$ matrix $G$ are independent standard normals. This is a mathematical variable in an entropy inequality. No measurement of the full orientation or communication of $Z$ is required.
+
+\panel{For any binary prior on any two orientations $J_0,J_1$, with label $U$,
+\[
+ I(U:R)\le I(U:Z)\le I(U:T).
+\]
+Also for root fidelity $\ff(P,Q)=\|\sqrt P\sqrt Q\|_1$,
+\[
+ \ff(T_0,T_1)
+ \le e^{-0.02\|J_0-J_1\|_F^2}\int\sqrt{g_0 g_1},
+\]
+where $g_i$ is the density of $Z$ given $i$ and the norm is Frobenius.}
+The information quantities on the two quantum systems are Holevo informations, i.e. entropy of the mixture minus mean entropy. Pages 3--4 prove the comparison. Its use here requires only binary priors individually. The same Gaussian law works on every row, column and hopping edge.
+
+\sub{Composition of the entropy terms}
+Writing the two pinched entropies in classical blocks gives the exact identity
+\[
+ F=\sum_i p_i F_i+H(X)-H(Y)+I(Y:R|X)-I(X:T|Y)+d_B-d_A .
+\]
+Replace the positive conditional information by its Gaussian upper bound row by row and the negative term by the negative of the Gaussian lower bound column by column. Repeated identical orientations can be merged since the corresponding states coincide. The classical chain rule now gives
+\[
+ F\le\sum_i p_i F_i+H(X|Z)-H(Y|Z)+d_B-d_A .                    \tag{2}
+\]
+The remaining issue is hopping. Conditioning on an invented classical variable without bounding its effect on the hopping would leave a gap. Page 5 handles this by the fidelity inequality.
+
+\newpage
+\head{The Two Orientation Decomposition}
+A complex structure is a real skew matrix $J$ with $J^2=-I$. In an orthonormal frame where its blocks are the standard oriented planes, use the product thermal state of occupation $q$. Equivalently, for real Majoranas $\gamma_j$ let
+\[
+ Q(J)=\sum_{i<j}J_{ij}(-\mathrm i\gamma_i\gamma_j).
+\]
+With the standard blocks having upper entry $+1$, the one-mode density is $(I+\mu Q(J))/2$, $\mu=1-2q$. The product density is independent of the adapted frame because it is proportional to $\exp(\operatorname{atanh}(\mu)Q(J))$ for interior $q$. Use limits at the endpoints.
+
+For two structures $J,K$, diagonalize the symmetric matrix $-(JK+KJ)/2$, which commutes with both. On an eigenspace with eigenvalue $v$ the identity $(J-K)^\top(J-K)=2(1-v)I$ and its plus counterpart give $|v|\le1$. If $v=\pm1$ use common planes with $K=\pm J$. Otherwise $L=(K-vJ)/\sqrt{1-v^2}$ is a complex structure anticommuting with $J$. A unit vector $e$ generates an orthonormal invariant quartet $e,Je,Le,JLe$. Iterate on its orthogonal complement. The thermal states factor into the same blocks since the quadratic terms on distinct blocks commute and are even.
+
+\sub{Four real dimensions}
+Here $J,K$ have equal Pfaffian sign $\epsilon$ by continuity in their common circle. With $\Pi$ the two-mode parity, expanding the product gives
+\[
+ \sigma_q(J)=(I+\mu Q(J)+\mu^2\epsilon\Pi)/4 .
+\]
+In an adapted frame $Q(J)$ has eigenvalues $2,-2$ on one parity sector and zero on the other. As $(J-K)/(2s)$ is also a complex structure on the same circle for $s=\sqrt{(1-v)/2}>0$, the density difference has nonzero eigenvalues $\pm\mu s$ when $\mu s\ne0$. Also $\|J-K\|_F^2=16s^2$. On an opposite two-dimensional plane the difference has eigenvalues $\pm\mu$ and squared frame distance eight. Identical planes need no comparison.
+
+\newpage
+\head{The Binary Channel Sandwich}
+Use $s$ from page 3, taking $s=1$ on an opposite plane. In each differing block the two Gaussian means have separation $D=0.8s$ for a quartet or $\sqrt8/5$ for a plane. Orthogonal frame change leaves the independent standard Gaussian law invariant. Only the coordinate along the difference is informative. All remaining coordinates, including off-block entries, have identical laws.
+
+\sub{Preparing the signal}
+The midpoint sign of this Gaussian coordinate is a binary symmetric observation of bias $k=2\Phi(D/2)-1$, where $\Phi$ is the standard normal distribution function. Integrating the density on $[-D/2,D/2]$ gives $k\ge0.20s$ since $\sqrt8/5\le D/s\le0.8$. On the two signs prepare
+\[
+ (R_0+R_1)/2\ \pm\ (R_0-R_1)/(2k).
+\]
+Their traces are one. Their least eigenvalues are nonnegative since the mean has least eigenvalue at least $0.464^2$ and the perturbation has norm at most $0.072/0.40=0.18$. The conditional averages reproduce $R_0,R_1$. Independent preparation on all blocks proves the first information inequality.
+
+\sub{Reading the reservoir}
+On $T$ measure the sign of $T_0-T_1$, assigning its kernel by fair coin. The resulting binary symmetric observation has bias $l=|1-2b|s\ge0.96s$. Indeed the difference is traceless with eigenvalues $\pm l$ on the active sector, and its sign has zero expectation in the mean, by equal purities. For label prior $u$, entropy curvature $h''\le-4$ gives mutual information at least $2u(1-u)l^2$. For the Gaussian observation the upper bound is $u(1-u)D^2/2$, by comparing both normals to the normal of their weighted mean and unit variance. Thus the bit dominates for every prior. Replace one bit by a Gaussian at a time conditioning on all other outputs. Conditional independence given the label makes each replacement valid.
+
+Measurement increases fidelity. The bit affinity is $\sqrt{1-l^2}\le e^{-l^2/2}$, while the Gaussian affinity is $e^{-D^2/8}$ by completing the square. Their ratio is at most $e^{-D^2/2}$ since $l\ge1.2D$. Multiply across blocks to obtain page 2.
+
+\newpage
+\head{The Hopping Margin Theorem}
+Join labels $i,j$ by an undirected edge if they differ exactly by exchanging $10$ and $01$ at a single prefix pair. Count each edge once. Set
+\[
+ D_{ij}=\|J_i-J_j\|_F/5,\qquad
+ W_{ij}=2\sqrt{p_i p_j}\exp(-D_{ij}^2/8).
+\]
+The total prefix hopping is at most $\sum_{i\sim j} W_{ij}\exp(-D_{ij}^2/2)$. Indeed purify the state and expand by prefix strings, ordering all prefix modes first. Hopping between two such strings has modulus one and acts as identity on the rest up to a sign. The normalized remaining vectors purify the two $T$ marginals, so the absolute overlap is at most their root fidelity. Conditional marginals here are even, so regrouping the fermionic modes gives the same conditional spectra and frame descriptions. Apply page 2.
+
+For a fixed $Z$ use the classical prefix law conditioned on $Z$. Telescope $H(X|Z)-H(Y|Z)$ replacing one bit at a time. At coordinate $k$ condition also on $Y_{<k},X_{>k}$. Write $p_{10},p_{01}$ for the local conditional probabilities. The occupation bound [1, p. 7] gives
+\[
+ h(\Pr(X_k=1))-h(\Pr(Y_k=1))\le c(1-2\sqrt{p_{10}p_{01}})
+\]
+with all probabilities conditional. The sum of square roots over matched edges at that coordinate is bounded above by the corresponding square root of the two sums by Cauchy--Schwarz. Integrating restores the Gaussian affinity on every edge. Hence
+\[
+ H(X|Z)-H(Y|Z)\le c\left(p-\sum_{i\sim j}W_{ij}\right).
+\]
+Combining with (2) and additivity of mean tail hopping under prefix measurement proves (1) with
+\panel{\[
+ \mathcal M=c\sum_{i\sim j}W_{ij}(1-e^{-D_{ij}^2/2}).
+\]
+Every positive-weight hopping edge with distinct orientations contributes strictly. This margin can absorb some prefix coherence or approximation error.}
+
+\newpage
+\head{The Stability Theorem}
+Use ideal orientations satisfying the row and column condition of page 1, with the actual label probabilities. Suppose the actual conditional signal and reservoir marginals each have trace distance at most $\delta\le1$ from their respective ideal states, using half trace norm. The actual joint tails need not be close to any fixed joint model. Then (1) holds with the following additional term on its right:
+\[
+ 2g_p(\delta)+2cp\sqrt{2\delta},\qquad
+ g_p(\delta)=2\delta p\ln2+(1+\delta)h(\delta/(1+\delta)).
+\]
+The continuation surpluses $F_i-cE_i$ remain the actual ones. The bound is independent of the tail size.
+
+For the two information comparisons use conditional entropy continuity with the classical label as the small system. At fixed row or column the states with the label included have trace distance at most $\delta$. For two such states at distance $d$, the positive and negative parts of their difference give a common state as a mixture of either one with a correction of weight $d/(1+d)$. Conditional entropy of the label lies within $\pm p\ln2$ and differs from the mixture average by between zero and the mixing entropy, by strong subadditivity. Rearranging gives $g_p(d)\le g_p(\delta)$. The classical priors do not change.
+
+For each actual purification choose an ideal purification within vector norm $\sqrt{2\delta}$ after enlarging the purifying space. This follows from the maximum-overlap formula and $1-\ff\le d$. The latter inequality also follows by measuring both states in an eigenbasis of the positive $C$ solving $C\rho C=\sigma$ for invertible densities. Their classical affinity is then $\tr C\rho=\ff$, and classical total variation is at least one minus the affinity. Use limits for singular densities. Thus each edge overlap can increase by at most $2\sqrt{2\delta}$. The sum of $2\sqrt{p_i p_j}$ over all edges is at most $p$ by arithmetic--geometric mean, proving the claim.
+
+Closeness in objective alone has not been shown to imply these trace distance hypotheses.
+
+\newpage
+\head{The Optimal Tail Theorem}
+Take a maximizing occupation pair $a,b$ from [1], approximately $0.53555819,0.01946846$. In an adapted frame the elementary continuation is
+\[
+ (1-a-b)|00\rangle\langle00|+|\psi\rangle\langle\psi|,
+ \qquad |\psi\rangle=\sqrt a|10\rangle+\sqrt b|01\rangle .
+\]
+It has mean hopping $2\sqrt{ab}$ and entropy difference $h(a)-h(b)=c(1-2\sqrt{ab})$. Products on any number of modes attain equality. A common real orthogonal change in the two matched Majorana frames preserves hopping and entropy. In the convention $A_i=(\xi_{2i-1}+\mathrm i\xi_{2i})/2$ and $B_i=-\mathrm i(\eta_{2i-1}+\mathrm i\eta_{2i})/2$, hopping is $-\mathrm i\sum_j \xi_j\eta_j/2$ [2]. Thus the same rotation on $\xi,\eta$ leaves it invariant and gives both marginals the required common orientation.
+
+The optimizer lies inside the wider page 1 bounds. To check this independently of the last decimal, stationarity [2, p. 4] gives $\ln(a/(1-a))=c\sqrt{b/a}$ and $\ln((1-b)/b)=c\sqrt{a/b}$. Writing $u=\sqrt{b/a}$ one has $a=(1+e^{-cu})^{-1}$ and $b=au^2$. At $u=0.19,0.193$ the function $\ln((1-b)/b)-c/u$ changes from negative to positive for $0.74725<c<0.74727$. The root gives a local maximum of the optimized excess (the derivative in $b$ changes from positive to negative). Uniqueness of the interior maximum follows from [1, p. 11]. These endpoints imply $a<0.536$ and $b<0.020$.
+
+\panel{With one arbitrary prefix pair, four independently rotated optimal product tails and $d_B\le d_A$, the best multiplier is exactly $\occ$.}
+The upper bound follows from (1). Equality uses the elementary state at the prefix independent of an optimal tail. The earlier matched flag model with prefix coherence gains zero is included. The same proof works for longer prefixes under the binary row and column restriction.
+
+\newpage
+\head{Scope and verification}
+\sub{What the comparison does}
+It uses a single common probability law for all labels. The binary preparations and reservoir measurements in the proof may depend on the two labels being compared. They need not be physically compatible across different comparisons. Conditional mutual information is a sum over separate rows or columns, so this dependence is allowed. The hopping estimate only compares two labels at a time. There is no uncharged classical channel across the memory cut.
+
+\sub{What is still missing}
+An arbitrary continuation need not have rotated thermal marginals. Even for those marginals a longer prefix may contain more than two orientations in a row or column. Uncompensated reservoir prefix coherence contributes $d_B-d_A$ in (1). The present theorem cannot remove these conditions. In particular a nearly optimal value of a tail is not a classification of that tail.
+
+\sub{Reproducing the checks}
+The numerical script builds rotated fermionic density matrices directly in small dimensions. It compares both Holevo informations to the Gaussian mutual information and checks the root fidelity bound. These are controls for the proof, not a substitute for the dimension-independent argument. The Lean file checks scalar implications with hypotheses. The operator and entropy arguments are analytical.
+
+\sub{Earlier notes included in the archive}
+[1] \emph{A variational formula for joint Majorana memory}, pp. 6--8, 11.\\
+{}[2] \emph{Composing Clifford memory bounds}, pp. 3--4.\\
+{}[3] \emph{Mixed quantum flags}, pp. 1--4.
+\input{many.tex}
+\end{document}

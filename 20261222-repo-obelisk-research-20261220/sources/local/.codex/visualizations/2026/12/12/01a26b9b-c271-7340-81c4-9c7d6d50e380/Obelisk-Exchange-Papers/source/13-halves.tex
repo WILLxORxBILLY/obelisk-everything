@@ -1,0 +1,48 @@
+\def\papertitle{A binary obstruction to exact subdivision}
+\def\code{Note 13}
+\def\field{Group theory and control}
+\input{layout.tex}
+\opening{Equivalence theorem}{For a signed quarter-turn in a group of available rotations, all candidates for exact subdivision lie in a locally cyclic subgroup. Its quotient by squares has at most two elements. It distinguishes a first square root from a coherent tower and gives a test using just two involutions.}
+\sect{The smaller group that contains every root}
+In an oriented orthonormal frame $(A,B,C)$ let $F(x,y,z)=(x,-z,y)$ and $G(x,y,z)=(-y,x,z)$. Let $\Gamma\le\so$ contain $F,G$. Use
+\[
+ K=\{x\in\Gamma:xF=Fx,\ x^m=1\text{ for some }m\ge1\}.
+\]
+An element commuting with $F$ preserves its axis. Reversing that axis would conjugate $F$ to $F^{-1}\ne F$. Thus it fixes $A$ and acts by a rotation on $A^\perp$. Any two finite-order rotations there lie in the cyclic group of roots of unity of order the product of their orders. The subgroup they generate is cyclic, with a generator in $K$. In particular $K$ is an abelian group. Every $2^j$-th root of $F$ commutes with $F$ and has finite order.
+
+\thm{Theorem 1}{At most one homomorphism $b:K\to\F_2$ is nonzero. Moreover
+\[
+\begin{aligned}
+ \exists R\in\Gamma,\ R^2=F
+ &\iff b(F)=0\ \text{for every such }b,\\
+ \exists (R_j)_{j\ge0},\ R_0=F,\ R_{j+1}^2=R_j
+ &\iff \op{Hom}(K,\F_2)=0 .
+\end{aligned}
+\]}
+\prf Every binary homomorphism kills squares. The product of two nonsquares is a square since both are odd powers of a common generator. Thus $K/K^2$ has at most two elements, and marking exactly the nonsquares gives a homomorphism. If a nonsquare exists every nonzero homomorphism has to be this one. This proves the first test.
+
+If no nonzero character exists then every member is a square and successive choice gives a tower. Conversely a tower contains elements of arbitrarily high power-of-two order. Any $x\in K$ generates with a sufficiently deep root a finite cyclic group whose order has strictly larger two-part than the order of $x$. Thus $x$ is an even power and has a half in $K$.\done
+\cont{Reading the obstruction without choosing a bit}
+\sect{Depth and the action on reversals}
+Write $M=\sup_{x\in K}\nu_2(\op{ord}(x))$. The greatest depth of an exact root of $F$ is $M-2$ when bounded, and infinite otherwise. Indeed a depth-$j$ root has order $2^{j+2}$. Conversely an element of period divisible by that number generates the full subgroup of that order on this axis. The cyclic subgroup contains a root of either oriented quarter-turn.
+
+Put $P=GF^2G^{-1}$. This half-turn fixes $B$ and reverses $A,C$, so $PxP=x^{-1}$ for $x\in K$. Consequently
+\[
+ xPx^{-1}=x^2P,\qquad xPx^{-1}=FP\ \Longleftrightarrow\ x^2=F.
+\]
+Conjugation is transitive on $KP$ precisely when every element of $K$ is a square. Hence the comparison can be made entirely within the action on reversals.
+
+\sect{A sufficient coherent operation}
+A unit quaternion $U$ acts by conjugation. Suppose $U\ne\pm1$ and that a reversible operation represented by $a+bU$ is executable. Use equal-scale representatives for the identity and $U$. Assume the nonzero real coefficient pair is unchanged projectively when its entries are exchanged.
+
+\thm{Proposition 2}{Either swap-invariant line implements an exact half of the action of $U$.}
+\prf From $(b,a)=c(a,b)$ obtain $c^2=1$ and $a=\pm b$. Since $U+U^{-1}=2\op{Re}U$, the two possible representatives satisfy
+\[
+ (1+U)^2=(2+2\op{Re}U)U,\qquad
+ (1-U)^2=-(2-2\op{Re}U)U .
+\]
+The real factors are nonzero and cancel in conjugation.\done
+
+\scope{This uses access to a coherent linear combination of lifts. A probabilistic mixture of two actions generally loses reversibility. Repetition of the construction requires access at each new level. Uniqueness of the possible nonzero obstruction refers to $K$, not to all of $\Gamma$.}
+\evidence{See \file{forcing/bisection} for the abstract group results, the orbit criterion and the lift construction. The passage from real rotations to the common cyclic generator property is a written argument.}{The exact checks in \file{verify.py} include all cyclic orders through 256 divisible by four. The abstract proof has no finite cutoff.}
+\end{document}

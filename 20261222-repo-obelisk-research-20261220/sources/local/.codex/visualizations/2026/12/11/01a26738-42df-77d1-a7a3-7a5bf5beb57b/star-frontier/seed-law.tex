@@ -1,0 +1,347 @@
+\documentclass[12pt,letterpaper]{article}
+\linespread{1.045}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{192F45}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{tint}{HTML}{E9F5F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Sharp memory thresholds for Majorana stars}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5.5pt}
+\setlength\emergencystretch{2em}
+\newcommand{\lead}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\head}[1]{{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries\large #1\par}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\G}{\Gamma}
+\newcommand{\av}{\overline{\Gamma}}
+\begin{document}
+\color{ink}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{4pt}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont
+Sharp memory thresholds\\for Majorana stars\par}
+Choose a fixed parity sector of $2m\ge6$ Majoranas. A star is the list of $r$ records
+$P_i=\ii\gamma_0\gamma_i$, $1\le i\le r\le 2m-1$, all sharing one endpoint. Assume $r\ge3$. Each value $a$ of a finite shared classical seed selects arbitrary channels $\mathcal E_a$ into one qubit and $\mathcal D_a$ back. The seed is independent of the input. There is no shared entanglement. We evaluate the same average channel on every record,
+\[
+ \av=\sum_a p_a\G_a,\qquad \G_a=\mathcal D_a\circ\mathcal E_a,\qquad
+ e=\max_i\norm{\av^*(P_i)-P_i}_{\op}.
+\]
+\panel{\lead{The Odd Arm Theorem.} The least error is $1-2/r$. Among protocols attaining it, one distribution simultaneously minimizes support and Shannon entropy,
+\[
+ s_{\min}=\left\lceil r/2\right\rceil,\qquad
+ H_{\min}=\log_2(r/2)+{\bf1}_{r\ {\rm odd}}\,\frac3r\log_2(4/3).
+\]
+Pair the arms if $r$ is even. If $r$ is odd, leave a triple and pair the rest. Give each pair weight $2/r$ and each of the two orientations of the triple weight $3/(2r)$.}
+
+For five arms this gives $(0.4,0.3,0.3)$ and $1.57095$ bits. The candidate $(0.4,0.4,0.2)$ uses fewer bits. An orientation constraint rules it out even for coherent encoders.
+
+\panel{\lead{The Seed Crossover Theorem.} For three arms, fix only the largest seed probability $p$. For $1/2\le p\le1$, with $q=1-p$, the minimum satisfies
+\[
+ e_*^2(p)=\min\left\{\frac{4p^2}{9},\frac{p^2+q^2/2}{3}\right\}.
+\]
+The first strategy favors opposite orientations. The second keeps planes. The switch is at $p=3-\sqrt6$. For $0<p\le1/2$, the optimum is $1/3$.}
+
+\sub{Which resource is being counted}
+The seed above is available at both ends and priced separately. Sending its value as an orthogonal flag costs dimension $2s$ including the qubit, for $s$ outcomes.
+
+\panel{\lead{The Antipodal Qutrit Theorem.} With all information charged to one memory, the exact three-arm worst errors in dimensions $1,2,3,4$ are
+\[
+          1,\qquad 1/\sqrt3,\qquad \sqrt{2/3}\,(1-1/\sqrt2),\qquad 0 .
+\]
+Pages 7--11 give the qutrit code and converse. The high-order asymptotic coefficient for all Majorana moments stays open.}
+
+\newpage
+\head{The two orientations of a triple}
+Write $\tau$ for normalized trace. The relations $\{P_i,P_j\}=2\delta_{ij}I$ imply that $P(v)=\sum_i v_i P_i$ has norm $|v|$ for real $v$. Every orthonormal three-frame $U$ gives $Q_i=P(Ue_i)$ and a central involution for this triple,
+\[
+ C_U=-\ii Q_1Q_2Q_3,\qquad C_U Q_i=-\ii Q_j Q_k
+ \quad((i,j,k)\ {\rm cyclic}).
+\]
+A fourth orthogonal arm anticommutes with $C_U$, so the two sectors have equal dimension. When $r=3$, use an unused endpoint. On the two sectors choose bases with $Q_i=\pm\sigma_i\otimes I$ respectively. Indeed the first two involutions exchange each other's eigenspaces and hence realize a Pauli pair with multiplicity. The sign of $C_U$ then fixes the third. Here $\sigma_i$ are the ordered Pauli matrices.
+
+\sub{A one-qubit bound}
+Define the real transfer matrix $T_{ij}=\tau(P_j\G^*(P_i))$ for a single branch. The decoder maps a Bloch vector $x$ to $b+Rx$ in the unit record ball, by the norm identity above. Thus $R$ is contractive. Use a proper rotation of the qubit axes and an orthogonal change of record axes to write
+\[
+ R=U\,\mathrm{diag}(s_1,s_2,d),\qquad 1\ge s_1\ge s_2\ge d\ge0.
+\]
+The freedom to orient $U$ absorbs a possible reflection. Zero directions can be completed arbitrarily. Restrict the encoder to either sector with any fixed multiplicity state. This gives a qubit channel with linear Bloch part $M_\pm$. In coordinates of the actual records the input is $\pm x$, so use $O_+=M_+$ and $O_-=-M_-$.
+
+The linear part of any qubit channel is in $\operatorname{conv} SO(3)$. To see this, diagonalize it with two proper rotations, allowing signed diagonal entries $\lambda_i$. Average the diagonalized channel under simultaneous input and output Pauli conjugation. This removes translation. The four Bell eigenvalues of its normalized Choi matrix are $(1+\sum_i a_i\lambda_i)/4$ for $a_i=\pm1$ with $\prod_i a_i=1$, by expanding in the Pauli basis. They are nonnegative and sum to one. They express the diagonal as a mixture of the corresponding proper sign rotations. Undo both rotations.
+
+Consequently $O_\pm$ are mixtures of orthogonal matrices of determinant $\pm1$. Their diagonal entries $(x,y,z)$ obey $x+y\le1\pm z$, by the same sign inequalities, reflecting the last column in the improper case. Hence
+\[
+ s_1 x+s_2 y+d z\le s_1+s_2\pm d .
+\]
+For the minus case use $s_1x+s_2y\le s_1-s_2 z$ and $z\ge-1$. Averaging with maximally mixed multiplicity and equal sectors yields $\tr T\le s_1+s_2\le2$. All rows exterior to $U$ have zero linear part. Thus $r(1-e)\le\tr\bar T\le2$.
+
+\newpage
+\head{What equality forces on a channel}
+At $e=1-2/r$ every positive-weight branch has $\tr T=2$, so $s_1=s_2=1$. The decoder bias vanishes since both $b+Ue_1$ and $b-Ue_1$ lie in the unit ball. Also
+\[
+ \av^*(P_i)=(2/r)P_i \qquad (1\le i\le r).
+\]
+Indeed $\tau(P_i(P_i-\av^*(P_i)))=e$ for every $i$ and the normalized Hilbert--Schmidt norm of the difference is at most $e$. Cauchy--Schwarz forces the identity.
+
+Fix any branch. All sector trace bounds on page 2 hold with equality for every pure multiplicity vector. This follows by including that vector in an orthonormal basis. In the plus sector equality forces $O_+=I$, including when $d=0$ since a proper rotation fixing two axes fixes the third. Translation is then zero. The compression of $\mathcal E^*(\sigma_i)$ to this sector is exactly $Q_i$ by polarization in the multiplicity vector. Its norm is at most one, so it has no off-diagonal sector blocks. In fact each unit vector where the compression has norm one leaves zero norm available in the other sector.
+
+\sub{If the third singular value is below one}
+On the minus sector equality in $x+y+d z\le1-(1-d)z$ forces $z=-1$ and $x=y=1$. Thus $O_-=\mathrm{diag}(1,1,-1)$, with zero translation. The first two images are $Q_1,Q_2$ globally. The third image under $\mathcal E^*$ is $C_U Q_3$ by the sector signs. Set $H=e_3e_3\T$.
+
+\sub{If the third singular value equals one}
+The minus sector satisfies $\tr O_-=1$. An improper orthogonal matrix of trace one is a plane reflection, by its eigenvalues. Thus after averaging over multiplicity, $O_-=I-2H$ with $H\succeq0$ and $\tr H=1$. Moreover each pure multiplicity restriction has $\tr M_-=-1$. Its Choi overlap with the normalized identity Bell vector is $(1+\tr M_-)/4=0$. This is $\sum_j|\tr K_j|^2/4$ for its Kraus operators, so each $K_j$ is traceless. For any traceless two-by-two matrix $K$, direct multiplication gives
+$KK^\dagger+K^\dagger K=\tr(K^\dagger K)I$. Trace preservation now implies unitality. By polarization the restricted adjoint Pauli images have zero partial trace over the qubit, even as operators on multiplicity.
+
+\sub{The identities needed below}
+In both cases exterior generators switch sectors, and the decoder has no exterior rows. Adding and subtracting the two sector transfers gives
+\[
+ \boxed{\, T=U(I-H)U\T,\qquad
+ \tau(C_U Q_j\,\G^*(Q_i))=dH_{ij}.\,} \tag{1}
+\]
+In particular $T$ has rank two or three. Rank three requires $d=1$.
+
+\newpage
+\head{The Odd Arm Theorem}
+For a second oriented three-frame $W$, write $F_i=P(We_i)$ and measure the signed overlap and the transfer trace in this frame,
+\[
+ \ell_W=\sum_{i=1}^3\tau(C_W F_i\,\G^*(F_i)),\qquad
+ b_W=\tr(W\T T W).
+\]
+\lead{The Orientation Volume Theorem.} For every branch at the optimum, with $X=W\T U$,
+\[
+       \ell_W=d\det X,\qquad b_W\ge 2|\ell_W|.                         \tag{2}
+\]
+To verify the first identity expand $C_W F_i=-\ii F_jF_k$. A term with one exterior factor switches sectors. The antisymmetric product of two exterior factors commutes with each $Q_i$, and on each sector acts only on multiplicity. Its pairing with $\G^*(F_i)$ vanishes by the zero partial traces on page 3. Scalar parts cancel by orthogonality. The interior bivector coefficients are exactly row $i$ of the cofactor matrix of $X$, by the two-by-two minors. The output coefficients are row $i$ of $X$. Equation (1) and $X\T\operatorname{cof}(X)=(\det X)I$ give the result. For singular values $1\ge a\ge b\ge c\ge0$ of $X$,
+\[
+ b_W=\tr(X(I-H)X\T)\ \ge\ b^2+c^2\ \ge\ 2abc.
+\]
+
+\sub{A full three-dimensional branch has a smaller cap}
+Put $w_j=rp_j/2$. Then $\sum_j w_jT_j=I$ and $\sum_j w_j\ell_W(\G_j)=0$ for every $W$, since $\tau(C_W)=0$. A rank-two $T_j$ is a plane projection, hence $w_j\le1$. For rank three take $W=U_j$. This branch contributes $2w_j$ to the trace budget of three and $w_j$ to signed overlap. Cancellation costs at least another $2w_j$ of trace by (2). Therefore $w_j\le3/4$.
+
+\sub{The largest possible partial sums}
+Arrange the weights in decreasing order. For $r=2l$ the list of $l$ ones majorizes them since each is at most one and the total is $l$. For $r=2l+1$ the first $l$ weights sum to at most $l-1/4$. Indeed if any has rank three, use its cap. Otherwise their planes span at most $2l$ dimensions. A unit vector orthogonal to all those planes requires at least one unit of remaining weight because $0\preceq T_j\preceq I$.
+
+Thus in the odd case the list of $l-1$ ones followed by $3/4,3/4$ majorizes every feasible list. Normalizing by $2/r$ proves both minima on page 1 once attained. For the entropy step, moving probability from a larger entry to a smaller one until equalization can only increase $-\sum p_j\log_2 p_j$, by concavity. Equivalently apply the majorization inequality for this concave function. Page 6 realizes both lists.
+
+\newpage
+\head{The Seed Crossover Theorem}
+Now $r=3$ and $p\ge1/2$. Use the singular frame of a branch of weight $p$, with no assumption of trace equality. On each sector, with maximally mixed multiplicity, let $L_\pm$ be $I$ minus the averaged linear transfer in record coordinates. In the original axes each row of $L_\pm$ has Euclidean norm at most $e$, because the corresponding error on a qubit is a scalar plus a Pauli vector of norm at most $e$ in its vector part. Frobenius norm survives the change of frame. Thus
+\[
+ E=3e^2\ge \max\{\norm{L_+}_{\rm F}^2,\norm{L_-}_{\rm F}^2\}.
+\]
+All branches have nonnegative diagonal losses by contraction. Their individual trace losses summed over sectors are at least two by page 2. For three arms the sectors stay fixed up to a swap under any orthogonal change of frame.
+
+Put $z=-(O_-)_{33}$ for the dominant branch. If $z<0$, its minus-sector trace is at most $s_1+(s_2-d)z\le1$ by the improper sign inequality. Hence $\tr L_-\ge2p$, giving $E\ge4p^2/3$. Suppose $0\le z\le1$. The same branch loses $1+dz$ on the minus axis and at least $1-z$ on the two transverse directions combined, since their retained sum is at most $s_1+s_2z$. Its plus axial loss is at least $1-d$. Thus
+\[
+ E\ge p^2 f(d,z),\qquad f(d,z)=(1+dz)^2+(1-z)^2/2.                      \tag{3}
+\]
+Let $A$ be the mean over sectors of the axial loss and $B$ the mean of the summed transverse losses for the full average. Cauchy--Schwarz and the other branches' trace bounds give
+\[
+ E\ge A^2+B^2/2,\quad A\ge p-pd(1-z)/2,\quad
+ A+B\ge1+p(1-d)(1-z)/2.                                                   \tag{4}
+\]
+\sub{Three scalar cases}
+If $d\ge1/5$, then $f(d,z)\ge f(1/5,z)=4/3+(9z-5)^2/150$.
+
+If $d\le1/5$ and $q\le2pd$, Cauchy--Schwarz gives
+$f(d,z)\ge(1+d)^2/(1+2d^2)\ge1+2d^2$. Thus (3) gives $E\ge p^2+q^2/2$.
+
+In the remaining case $q\ge2pd$. The tangent inequality at $(p,q)$ and (4) give
+\begin{align*}
+ A^2+B^2/2-p^2-q^2/2
+ &\ge (2p-q)(A-p)+q(A+B-1)\\
+ &\ge p(1-z)(q-2pd)/2\ \ge0.
+\end{align*}
+Consequently $3e^2\ge\min\{4p^2/3,p^2+q^2/2\}$. Equality of the two alternatives is equivalent to $(3-p)^2=6$. The unique crossing in the interval is $3-\sqrt6$.
+
+\newpage
+\head{How to build both codes}
+\sub{The plane}
+For any orthonormal pair $Q_1,Q_2$ identify its algebra with a qubit tensored with the identity. The encoder traces out multiplicity. The decoder restores maximally mixed multiplicity. The adjoint of their composition is
+\[
+  A\longmapsto\sum_{B\in\{I,Q_1,Q_2,-\ii Q_1Q_2\}}\tau(BA) B.
+\]
+It keeps the two directions and erases every orthogonal arm. The last assertion follows by the zero trace of a triple. For even $r$, uniform selection of disjoint pairs therefore realizes $\av^*(P_i)=2P_i/r$.
+
+\sub{The oriented triple}
+Choose a sign $s$. The encoder measures $C_U$, ignores multiplicity and sends the qubit unchanged on sector $s$. On the other sector it sends the result of the physical channel
+$\mathcal N(\rho)=\sum_{i=1}^3\sigma_i\rho\sigma_i/3$, whose Bloch matrix is $-I/3$. The decoder prepares sector $s$ with maximally mixed multiplicity. No measurement result crosses the cut. The triple and all exterior arms obey
+\[
+  \G_s^*(Q_i)=\frac{2I+sC_U}{3}Q_i,\qquad \G_s^*(P(v))=0
+     \quad (v\perp U).
+\]
+This follows from the opposite Pauli signs in the two sectors. Equal weighting gives transfer $2/3$ on the triple. Its total probability $3/r$ in the odd construction restores $2/r$ on every arm. This completes the Odd Arm Theorem.
+
+\sub{The two ways to spend a dominant probability}
+With three arms select $s=+1,-1$ with probabilities $p,q$. The two sector errors are $2q/3$ and $2p/3$ on every record. If $p<1/2$, split each half of a fair distribution into atoms at most $p$, with one atom exactly $p$.
+
+Alternatively take orthonormal normals $n_1,n_2,n_3$, with $n_1=(1,1,1)/\sqrt3$. Keep the plane perpendicular to each with probabilities $p,q/2,q/2$. The error on $P_i$ has norm $|Le_i|$ where $L=p n_1n_1\T+(q/2)(I-n_1n_1\T)$. Its square is $(p^2+q^2/2)/3$ on each arm. This completes the Seed Crossover Theorem.
+
+\panel{\lead{Verification boundary.} The accompanying Lean file proves the scalar bounds in (2)--(4) given their channel hypotheses, the switch and the two weight estimates. The channel reductions are proved here by hand. The numerical program checks both parity choices for 6, 8 and 10 endpoints. The peak-probability curve optimizes over all choices of the smaller probabilities. It leaves the full Shannon-entropy versus error curve undetermined.}
+\newpage
+\head{The Qutrit Trace Theorem}
+Return to three arms. The two input sectors carry opposite Pauli orientations. Let the memory now have dimension three, called a qutrit. Consider first a single encoder and decoder. There is no external random seed.
+
+\panel{\lead{Sharp mean retention.} Every qutrit branch satisfies
+\[
+             \tr T\le 1+\sqrt2.
+\]
+Equality is attainable. Every equality branch has $T=cI+(1-c)nn\T$ for some unit $n$, where $c=1/\sqrt2$.}
+
+\sub{Use both channel normalizations}
+Take one input sector with maximally mixed multiplicity. Write $A_i$ for the Kraus matrices of its encoder, so $\sum A_i^\dagger A_i=I_2$. At the decoder measure the output sector and trace out multiplicity. This leaves all three record means unchanged. Write $C_j$ and $D_j$ for the Kraus families to the same and opposite sectors, in the $\pm\sigma$ coordinates on page 2. Put
+\[
+ M=\sum C_j^\dagger C_j,\qquad I_3-M=\sum D_j^\dagger D_j.
+\]
+For $K=C_j A_i$ and $L=D_j A_i$, sum over both indices. The trace $t$ of this sector's relative Bloch transfer is
+\[
+ t=\sum_K\left(|\tr K|^2-\tfrac12\norm K_{\rm F}^2\right)
+   -\sum_L\left(|\tr L|^2-\tfrac12\norm L_{\rm F}^2\right)
+ \le 1+2\sum_K|\det K|.
+\]
+Indeed $\sum_a \sigma_a K \sigma_a=2\tr(K)I-K$, and $|\tr K|^2\le\norm K_{\rm F}^2+2|\det K|$ by singular values. The squared norms of all $K,L$ sum to two.
+
+Let $u\ge v\ge w$ be the eigenvalues of $M$. For fixed $A=A_i$ put $G=A^\dagger M A$. Then
+\[
+ \sum_j|\det C_j A|\le \sqrt{\det G}
+ \le\sqrt{uv}\,\sqrt{\det(A^\dagger A)}
+ \le \tfrac12\sqrt{uv}\,\tr(A^\dagger A).                             \tag{5}
+\]
+For the first step normalize $C_j A$ on the right by $G^{-1/2}$, then bound the determinant by half the squared Frobenius norm and sum. If $G$ is singular every determinant vanishes. The middle step follows by expanding the two-by-two minors in an eigenbasis of $M$. Summing (5) gives $t\le1+2\sqrt{uv}$. The other sector uses $I-M$. Consequently
+\[
+ \tr T\le 1+\sqrt{uv}+\sqrt{(1-v)(1-w)}
+       \le 1+\sqrt v+\sqrt{1-v}\le1+\sqrt2 .
+\]
+
+\newpage
+\head{The Three Axis Theorem}
+Equality on page 7 forces $(u,v,w)=(1,1/2,0)$. For either sector, equality in (5) forces each nonzero $A_i$ to be a positive multiple of an isometry onto the top two-dimensional eigenspace of its matching effect. Indeed the two singular values coincide and only the maximal minor can contribute. The two planes have one common memory vector $h$, the eigenvector of the middle eigenvalue.
+
+\sub{Why an axis is fixed}
+On its plane write $A_i=a_i U_i$ with $U_i$ unitary from the input qubit onto the plane. Factor $C_j=L_j\sqrt M$ there. Then $\sum L_j^\dagger L_j=I_2$ on that plane. Equality in the determinant sum implies $\sum_j|\det L_j|=1$, hence each nonzero $L_j$ is proportional to a unitary. Also $|\tr(C_jA_i)|$ equals the sum of its singular values. Because the matrix is invertible when both factors are nonzero, its polar unitary is scalar. Thus the unitary part of $L_j$ times $U_i$ is scalar for every nonzero pair. Up to phases there is a common $U$ for the sector.
+
+In input coordinates put $v_0=U^\dagger h$. The matching part acts by the single Kraus matrix $I-(1-c)|v_0\rangle\langle v_0|$. The opposite part vanishes on $v_0^\perp$, and each of its Kraus matrices is traceless by equality in the trace bound. It therefore sends $v_0$ to the orthogonal ray in the opposite Pauli representation, with total probability $1/2$. In record coordinates this is the same pole. Both input sectors give the identical decoder output on $h$, hence their poles agree. The two transverse directions are multiplied by $c$, proving the equality assertion on page 7.
+
+\sub{An explicit charged protocol}
+Take a common pole $n$. In a positively oriented frame with last axis $n$, use sector bases with observables $(X,sY,Z)$ for $s=\pm1$. Ignore multiplicity. Encode sector $s$ by sending $|0_s\rangle$ to $h$ and $|1_s\rangle$ to $b_s$, with $(h,b_+,b_-)$ orthonormal. The two decoder Kraus matrices are
+\[
+      B_s=c\,|0_s\rangle\langle h|+|1_s\rangle\langle b_s|.
+\]
+They satisfy $\sum_sB_s^\dagger B_s=I_3$. Restore any fixed multiplicity state. The resulting channel preserves $Z$ and multiplies $X,sY$ by $c$ on the records.
+
+\panel{\lead{With a pre-shared seed}, the optimal qutrit error is $(2-\sqrt2)/3$. The trace bound forces equality in every branch and $\sum p_a n_an_a\T=I/3$. Each weight is at most $1/3$, hence support at least three and entropy at least $\log_2 3$. Uniform choice of three orthogonal poles attains all bounds.}
+
+\newpage
+\head{The Antipodal Qutrit Theorem}
+Use a single three-dimensional memory, with no other information available to the decoder. For the three individual operator errors $e_i$ every such protocol satisfies
+\[
+        \boxed{\displaystyle \sum_{i=1}^3 e_i^2\ge 2(1-c)^2,\qquad c=1/\sqrt2.}
+\]
+The code on page 8 gives $e_i=(1-c)\sqrt{1-n_i^2}$. Its diagonal pole equalizes the three errors. We use fixed representations $P_i=s\sigma_i$ on sectors $s=\pm1$, with multiplicity suppressed. In particular we use the \emph{same} qubit coordinates on both input sectors throughout the proof.
+
+\sub{One plane must lose at least a fraction $1-c$}
+Let $\mathcal E_s$ first insert the input qubit into sector $s$ with maximally mixed multiplicity and then encode. Let $T_s$ be the linear part of the output record means versus the actual input record coordinates $s x$, where $x$ is the Bloch vector. By the row bound on page 5,
+\[
+ \norm{I-T_s}_{\rm F}^2\le\sum e_i^2.
+\]
+We prove the stronger assertion that some sector and orthonormal pair have average diagonal transfer at most $c$. This implies the squared-error bound by Cauchy--Schwarz on the two diagonal losses. Suppose instead that for both sectors and every orthonormal pair $a,b$,
+\[
+       (a\T T_s a+b\T T_s b)/2>c.                                      \tag{6}
+\]
+\sub{A dominant Kraus operator in each sector}
+Sum (6) on the three coordinate planes to get $t_s=\tr T_s>3c>19/9$. Use $M,A_i,C_j,D_j,K,L$ as on page 7 for this sector. The opposite sector has trace above $19/9$ too, so $(1-v)(1-w)>25/81$ by page 7. Arithmetic--geometric mean gives $v+w<8/9$ and $\tr M<17/9$.
+
+Take orthogonal Kraus operators for $\mathcal E_s$ by diagonalizing its Choi matrix. Put $\lambda_s=\max_i \norm{A_i}_{\rm F}^2/2$, the top normalized eigenvalue, and fix one such Kraus operator $A_s$. Using the expression for $t_s$ on page 7 and $\norm K_{\rm F}^2\ge|\tr K|^2/2$ gives
+\begin{align*}
+ t_s &\le 1+\sum_K (|\tr K|^2-\norm K_{\rm F}^2)\\
+     &\le 1+\tfrac12\sum_{i,j}|\tr(C_j A_i)|^2
+       \le 1+\lambda_s\tr M.
+\end{align*}
+The last inequality is Bessel's inequality applied to $C_j^\dagger$ and the normalized nonzero $A_i$, using $\norm{A_i}_{\rm F}^2\le2\lambda_s$. Therefore $\lambda_s>10/17$ in both sectors. The fixed operators $A_+,A_-$ will give a complex ratio on the sphere.
+
+\newpage
+\head{The phase of the dominant term}
+For a unit vector $n$ complete a positive frame $(a,b,n)$. Pick orthonormal spinors $x,y$ such that $(\sigma_a+\ii\sigma_b)/2=|x\rangle\langle y|$. Their rays are the positive and negative eigenspaces of $\sigma_n$. Set
+\[
+   F=(P(a)+\ii P(b))/2,\qquad B=\mathcal D^*(F).
+\]
+The transverse transfer (6) gives opposite signs for the same matrix element,
+\[
+ s\,\operatorname{Re}\langle x|\mathcal E_s^*(B)|y\rangle
+        =(a\T T_s a+b\T T_s b)/2>c.                                     \tag{7}
+\]
+Indeed the input observables on sector $s$ have the sign $s$ on all three axes. Scalar terms have zero off-diagonal element. Changing the transverse frame multiplies $F$ by a phase, leaving its singular lines after decoding unchanged.
+
+\sub{A constraint specific to dimension three}
+Let $\alpha\ge\beta$ be the two largest singular values of $B$. From (7) and contraction, $c<\alpha\le1$. Since $F$ is a partial isometry with complementary initial and final projections, the decoder isometry $V$ gives $B=U^\dagger W$ with $U^\dagger U+W^\dagger W=I_3$. Indeed take $U=(FF^\dagger\otimes I)V$ and $W=(F\otimes I)V$. For eigenvalues $d_1\ge d_2\ge d_3$ of $U^\dagger U$, take second exterior powers. Their norms are products of the largest two singular values by singular value decomposition. This gives
+\[
+  \alpha\beta\le\sqrt{d_1d_2(1-d_2)(1-d_3)}\le1/2.
+\]
+In particular the leading singular lines are unique. Choose linked unit vectors $l,r$ with $B=\alpha|l\rangle\langle r|+B_0$, where $\norm{B_0}=\beta$, $B_0r=B_0^\dagger l=0$.
+
+\sub{The remaining terms cannot supply the sign}
+For sector $s$, write $g_s=\overline{\langle l|A_s x\rangle}\langle r|A_s y\rangle$. Let $X,Y$ be the sums of $|\langle l|A_i x\rangle|^2,|\langle r|A_i y\rangle|^2$ respectively over the other Kraus operators. Put $z=(X+Y)/2\le1-\lambda_s<7/17$. The remaining leading-line terms are bounded by $\alpha\sqrt{XY}$. All $B_0$ terms together are bounded by $\beta\sqrt{(1-X)(1-Y)}$ by projecting off the leading lines and using trace preservation. Thus
+\[
+ |\langle x|\mathcal E_s^*(B)|y\rangle-\alpha g_s|
+ \le \alpha z+\beta(1-z)\le(7\alpha+10\beta)/17\le c.
+\]
+The last inequality follows from $(\alpha-c)(10c-7\alpha)\ge0$ and $\alpha\beta\le c^2$. Equation (7) forces $\operatorname{Re} g_+>0$ and $\operatorname{Re} g_-<0$ everywhere.
+
+\newpage
+\head{Opposite directions force equality}
+For every $n\in S^2$ define
+\[
+         f(n)=\frac{\langle l|A_- x\rangle}{\langle l|A_+ x\rangle}.
+\]
+Both numerator and denominator are nonzero by the signs on page 10. The phases of $x$ and $l$ cancel in the ratio. More explicitly, let $P_x,P_l$ be their rank-one projections. Then
+\[
+ f(n)=\frac{\tr(P_x A_+^\dagger P_l A_-)}
+                {\tr(P_x A_+^\dagger P_l A_+)} .
+\]
+The projections are continuous since $P_x=(I+\sigma_n)/2$ and $P_l$ is the simple top spectral projection of $BB^\dagger$, defined in any local transverse frame. This also proves that $f$ is continuous across changes of frame.
+
+At $-n$ use the positive frame $(a,-b,-n)$. This exchanges $x,y$ and replaces $B$ by $B^\dagger$, exchanging its left and right singular lines. Consequently
+\[
+     f(-n)=\frac{\langle r|A_- y\rangle}{\langle r|A_+ y\rangle},
+     \qquad g_-=\overline{f(n)}f(-n)\,g_+ .                              \tag{8}
+\]
+If $f(n)=f(-n)$, (8) contradicts the opposite real signs. Such a pair must exist.
+
+\sub{The winding argument}
+Otherwise $h(n)=(f(n)-f(-n))/|f(n)-f(-n)|$ is a continuous odd map from the sphere to the circle. Its restriction to the equator has a continuous real argument $\theta(t)$, $0\le t\le 2\pi$. One obtains this by subdividing into short arcs and choosing successive local arguments to agree at the joins. Oddness makes $\theta(t+\pi)-\theta(t)$ a constant odd multiple of $\pi$ for $0\le t\le\pi$. Thus its winding number is odd.
+
+But shrinking the equator through the northern hemisphere to a point gives winding zero. Indeed sufficiently close loops have pointwise ratio avoiding $-1$, with a continuous principal argument, hence the same winding. Compactness gives finitely many such steps in the shrinkage. This contradiction proves the theorem.
+
+\panel{\lead{Exact charged threshold.} For three star arms and $0\le\varepsilon<1/2$, the least dimension is four for $\varepsilon<\sqrt{2/3}(1-c)$ and three otherwise. Dimension four stores the two orientation qubits as a direct sum. A qubit has error $1/\sqrt3$ by page 5. In dimension one every output is constant, and zero record means are optimal. If a specified arm must be exact, the squared-error bound gives qutrit optimum $1-c$, attained by protecting that arm.}
+\newpage
+\head{The Three Error Theorem}
+Put $\delta=1-1/\sqrt2$. Allow different error tolerances $b_1,b_2,b_3$ for the three records, always with the same charged qutrit.
+
+\panel{Inside the cube $0\le b_i\le\delta$, the exact feasibility condition is
+\[
+                         b_1^2+b_2^2+b_3^2\ge 2\delta^2 .
+\]
+Every point on the bounding sphere inside this cube is attained by the explicit code on page 8.}
+
+Necessity is page 9. For sufficiency set $n_i^2\ge1-(b_i/\delta)^2$. The three nonnegative lower bounds sum to at most one, so we can distribute any slack to obtain a unit vector. The resulting errors $\delta\sqrt{1-n_i^2}$ work simultaneously. This does not characterize budgets outside the cube.
+
+\sub{Where the proof becomes tight}
+Choose axes with the protected pole last. In a memory basis consisting of $h$, $(b_++b_-)/\sqrt2$ and $\ii(b_+-b_-)/\sqrt2$, the decoder observables are the real symmetric couplings of the first vector to the second and third respectively, and $\mathrm{diag}(1,-1,-1)$. For a plane normal at angle $\theta$ to the protected pole, rotate about the pole to give it coordinates $(u,0,v)$ with $u=\sin\theta$, $v=\cos\theta$. Taking transverse axes $(v,0,-u)$ and $(0,1,0)$ in the definition on page 10 gives
+\[
+ B=\frac12\begin{pmatrix}-u&v&\ii\\ v&u&0\\ \ii&0&u\end{pmatrix},
+ \qquad \alpha,\beta=\frac{\sqrt{8+u^2}\ \pm u}{4}.
+\]
+Indeed the determinant is zero, the sum of squared moduli of the two-by-two minors is $1/4$ and $\norm B_{\rm F}^2=1+u^2/4$. Thus $\alpha\beta=1/2$ and the leading singular lines cease to be unique at the two poles. The average transverse transfer is $c+(1-c)u^2/2$ and reaches $c$ at exactly those directions. The strict inequality (6) would exclude both coincidences.
+
+\sub{Verification and scope}
+The proof uses finite-dimensional channels, the Clifford identities and the winding argument given here. The Lean file checks scalar implications under the stated hypotheses, including the dominant-weight and remainder estimates. The matrix tests check small instances, singular lines and phases. The full analytical argument has not been formalized. All sharp charged dimension claims here concern three star records in a fixed parity sector with $2m\ge6$.
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=51bp,right=51bp,top=60bp,bottom=58bp,headheight=19pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{rust}{HTML}{A84721}
+\definecolor{mid}{HTML}{425B69}
+\definecolor{paper}{HTML}{EDF5F3}
+\definecolor{line}{HTML}{B8CECE}
+\hypersetup{pdftitle={When does otherness force equal multiplicity?},pdfsubject={Distinct profiles, occurrence weights and live comparisons},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\inner}[2]{\langle #1\mid #2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sa}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\secx}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\headline}[2]{\pdfbookmark[1]{#1}{pg#2}{\fontsize{26}{30}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\band}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\color{ink}$\displaystyle #1$\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .55pt}\vspace{3pt}{\sffamily\footnotesize\raggedright\color{mid}#1\par}}
+\newcommand{\entry}[2]{\par\vspace{1.6pt}\noindent\begin{minipage}[t]{.227\linewidth}\raggedright\sffamily\bfseries\color{teal}#1\end{minipage}\hfill\begin{minipage}[t]{.759\linewidth}\raggedright #2\end{minipage}\par}
+\newcommand{\category}{THEORY}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{teal}OBELISK\quad{\mdseries\color{mid}QUANTUM MECHANICS}\hfill\color{rust}\category}\vskip6pt\color{line}\hrule height .65pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{mid}Charge and otherness\hfill\hyperlink{pg1.1}{Criterion}\quad /\quad\hyperlink{pg2.1}{Symmetry}\quad /\quad\hyperlink{pg3.1}{Histories}\qquad\textbf{\thepage}\enspace /\enspace 3}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\category}{01\quad /\quad CRITERION}
+\headline{When do the two sides have to tie?}{1}
+\textbf{There is an exact test using only which answers are possible.} It determines when every question that can still go either way has equally many distinct records on each side. How often those records occur is a separate question.
+
+\secx{The smallest obstruction}
+Start with charge and otherness. Give the comparison $B$ a symmetric yes-or-no table with a false diagonal. Take three charges $A,B,C$ that are each other to both of the others. Ask a hidden charge whether it is other to $A$, then whether it is other to $B$.
+\[
+\renewcommand{\arraystretch}{1.22}
+\begin{array}{lccc}
+\text{hidden charge}&A&B&C\\\hline
+\text{answer pair}&01&10&11
+\end{array}
+\]
+All six renamings preserve the table. The first question still splits the charges $1$ against $2$. The missing pair $00$ diagnoses the failure. Equal standing of the three charges does not imply equally many answers on either side.
+
+\secx{An exact test for every finite table}
+Represent a charge by its full row of answers. Count identical rows once. Fix any attainable set of earlier answers and keep all rows compatible with them. A query is live if both answers remain possible. Test every pair of queries in that remaining set.
+\band{\begin{gathered}
+ \text{Every live split is equal after every conditioning}\\
+ \Updownarrow\\
+ \text{No pair of queries ever has exactly three possible answer pairs.}
+\end{gathered}}
+The empty conditioning counts. All queries concern the same record. Their order may be chosen from the preceding answers.
+
+\textbf{In words,} learning one answer can settle another question. Whether it settles that question must be independent of which answer was learned. A three-corner table violates precisely this condition.
+
+\sa{Why necessary.} Three occupied corners make both questions live. In the $2\times2$ table of counts, equal rows and equal columns imply equal opposite entries. An empty corner must have an empty opposite, contradicting the other three.
+
+\sa{Why sufficient.} Induct on the number of remaining rows. Split by a live question $q$. If both sides are singletons we are done. Otherwise pick two distinct rows on one side and a question $t$ separating them. The other side supplies a third corner. The test forces the fourth. Now split by $t$ first. In each smaller set $q$ is live, so by induction it divides that set equally. Adding the counts proves the original split equal.
+
+\secx{What this rules out}
+A failure is decisive even if each row is allowed a different positive weight. The same opposite-corner argument still applies. Conversely, when the test passes, counting distinct rows once already works.
+\source{\sa{Lean}\quad \texttt{Balance.criterion} proves both directions for finite sets separated by their questions. The singleton argument uses separation. Uniform frequencies of duplicate records are addressed on page 2.}
+\clearpage
+\renewcommand{\category}{02\quad /\quad SYMMETRY}
+\headline{What a positive comparison buys}{2}
+The completed binary charge model adds a law. For any two charges there is a charge whose answers express exactly where the first two disagree. Write it as $x+y$.
+\band{B(x+y,t)=B(x,t)\oplus B(y,t)\qquad\text{for every probe }t.}
+Here $\oplus$ is disagreement of bits. Identify charges with identical answer rows. This makes the sum unique and $x+x=0$, the all-silent row. The closure law is an extra premise relative to a bare comparison table.
+
+\secx{Why every live split is balanced}
+Take witnesses $u,v$ with identical past answers and opposite answers to the next question. For every compatible $x$, form
+\band{x\longmapsto x+u+v.}
+This map keeps every past answer, flips the next answer and undoes itself on a second application. It pairs the two sides exactly. Equivalently, the row $x+u+v$ supplies the missing fourth corner whenever the other three exist.
+
+\secx{Why actual frequencies can still differ}
+In the four-charge model $0,X,Z,X+Z$, two distinct nonzero charges are other. Ask about $X$. The no side is $\{0,X\}$ and the yes side is $\{Z,X+Z\}$. Give $0$ two occurrences and every other charge one. Every relabeling that preserves the comparison table preserves these multiplicities, since $0$ is uniquely silent. The totals are $3$ and $2$. The pairing above preserves the recorded answers of the past but need not preserve the entire comparison table.
+
+\secx{One symmetry of the preparation}
+Prepare charges other to one reference $p$, so $B(x,p)=1$. Suppose the preparation gives the same multiplicity after every comparison-preserving relabeling fixing $p$. This condition mentions no future questions. It forces the same multiplicity on the entire prepared set.
+
+For each charge $h$, put $T_h(x)=x+B(x,h)h$, where a zero coefficient adds nothing. Expanding both arguments shows $B(T_hx,T_hy)=B(x,y)$ since the two cross terms cancel and $B(h,h)=0$. Each $T_h$ undoes itself.
+
+For prepared $x,y$ with $B(x,y)=1$, the map $T_{x+y}$ fixes $p$ and takes $x$ to $y$. If $B(x,y)=0$, first apply $T_p$ to get $x+p$. This remains prepared and is other to $y$, so the first case finishes. Thus any two prepared charges have equal occurrence counts.
+
+\textbf{Consequence.} The pairing at the top now balances occurrence counts as well, at every later live question. The symmetry is an additional assumption. A positive answer by itself places no constraint on the relative weights.
+\source{\sa{Lean}\quad \texttt{Balance.fusion}, \texttt{Balance.invariant} and \texttt{Positive.equalMass} check the closure implication, the neutral counterexample and the reference-preserving symmetry argument.}
+\clearpage
+\renewcommand{\category}{03\quad /\quad HISTORIES}
+\headline{How equal histories follow}{3}
+Take a prepared set with $N>0$ occurrences as on page 2. Ask $n$ questions of the same hidden charge. A later question can depend on earlier answers. Require it to remain live at every reached prefix. Each split halves the remaining mass, so
+\band{\text{multiplicity of each length-}n\text{ answer history}=\frac{N}{2^n}.}
+This requires enough distinct records. Repeating an answered question gives a forced branch, even when its first use split the population perfectly.
+
+\secx{A realization of all 512 nine-move walks}
+Take ten bits grouped into five pairs. For records $x,y$ use the comparison
+\[
+B(x,y)=\bigoplus_{i=0}^{4}
+  (x_{2i}y_{2i+1}\oplus x_{2i+1}y_{2i}).
+\]
+Probing with the partner of a coordinate reads that coordinate. Require bit zero to be 1 by one positive comparison. The other nine bits are free. Read them in order, calling a 1 an $X$ move and a 0 a $Z$ move. Each nine-move history has exactly one compatible charge. With one copy per charge this gives 256 walks per first move. Any common multiplicity scales both sides alike.
+
+\secx{The earlier walk measurement}
+Move on eight sites from a marked origin. At each departure from the origin store its direction. Append $2j$ moves in direction $Z$ and ask whether the stored direction is other to $Z$. For the 512 distinct prepared charges the full enumeration gives
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{lrrrrr}
+ \text{added moves}&0&2&4&6&8\\\hline
+ \text{yes, first }X&162&91&35&7&0\\
+ \text{yes, first }Z&94&37&9&1&0\\
+ \text{excess}&68&54&26&6&0
+\end{array}
+\]
+Repeating the eighth question as the ninth instead gives 256 possible histories with two records each. Keeping the nine original questions but tripling the weight when the first two moves agree gives a $384$ to $128$ split following $X$. The table is unchanged. The altered preparation breaks the required symmetry.
+
+\secx{The remaining boundary}
+The construction replaces equal weighting at every prefix with a single symmetry of the prepared population, together with closure and live queries. A finite set of $K$ distinct prepared records permits at most $\lfloor\log_2 K\rfloor$ consecutive levels of full branching. The long-walk limit requires increasing capacity or a further source of fresh distinctions.
+
+The original words alone select neither this source nor a law of occurrence. These results concern counting in a model. A wave function, its phase and its time evolution require further deductions.
+\source{\sa{Checks}\quad \texttt{audit.py} tests all 65,535 nonempty sets of four-bit profiles, all 262,144 ordered transports in the prepared set and the exact walk counts. See the supplement for the affine characterization and proof boundaries.}
+\end{document}

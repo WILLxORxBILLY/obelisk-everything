@@ -1,0 +1,67 @@
+\def\papertitle{Six comparisons for a complex qubit}
+\def\code{Note 06}
+\def\field{Quantum reconstruction}
+\input{layout.tex}
+\opening{Classification and calibration}{On the real contrasts of eight signed records, six homogeneous linear comparisons select the Hermitian two-by-two forms among quadratic readings. An unnamed impossible preparation and one certain preparation give the squared overlap. A dimension argument establishes optimality for a fixed class of tests.}
+\sect{From an encounter to signed records}
+Take an involution interchanging two partners. Each of two slots may specify a partner or the whole pair. Omit the double-whole record. Let $X$ swap slots, $Z$ reverse the second mark, and $C$ reverse both. Direct substitution gives
+\[
+ X^2=Z^2=1,\qquad XZ=CZX,\qquad (XZ)^2=C.
+\]
+Modulo $C$ the four patterns are singleton--whole, whole--singleton, equal singletons and opposite singletons. These are called \emph{is}, \emph{isn't}, \emph{both}, \emph{neither}. The two resulting permutations exchange the first and last pairs respectively. Eight is minimal for a surjection to four such names if the square of the lifted turn moves every underlying record and preserves its name. Each fibre must then have at least two members.
+
+\sect{The additional real representation}
+Take all real contrasts $g(p)=f(p)-f(Cp)$. They are exactly the odd functions, since $f=g/2$ realizes any such function. Use representatives with first singleton equal to the first partner whenever present, choosing that partner also in the whole--singleton case. Write their values as $(a,b,s,t)$ in the order above. Take the counting inner product, summing once per pair. Pullback by $X,Z$ gives $(b,a,s,-t)$ and $(a,-b,t,s)$.
+
+Set $c=(s+t)/\sqrt2$, $d=(s-t)/\sqrt2$. This is an orthogonal change of coordinates. For $v=(a,b,c,d)$ the actions become
+\[
+ Xv=(b,a,d,c),\quad Zv=(a,-b,c,-d),\quad Cv=-v .
+\]
+Hence $XZ=-ZX$. This representation introduces real linear structure and a pairing. The combinatorial action alone chooses neither a detector nor its probabilities.
+
+\cont{What six comparisons select}
+\sect{The hypotheses on a reading}
+Put $n(v)=v\cdot v$. A real function $w$ on all of $\R^4$ satisfies
+\[
+ 0\le w(v)\le n(v),\qquad w(v+t)+w(v-t)=2w(v)+2w(t). \tag{1}
+\]
+For each of the following three pairs $(s,t)$ check $w(s)=w(t)$ and $w(s+t)=2w(s)$, where the $e_j$ form the aligned coordinate basis.
+\[
+\begin{array}{c|ccc}
+ & Z=+1 & Z=-1 & X=+1\\ \hline
+ s&e_1&e_2&e_1+e_2\\
+ t&e_3&e_4&e_3+e_4
+\end{array}
+\]
+\thm{Theorem 1}{Under (1), these six equalities hold exactly for the forms $w(v)=v^t Mv$ with $0\le M\le I$ and
+\[
+ M=\begin{pmatrix}
+ p&x&0&y\\x&q&-y&0\\0&-y&p&x\\y&0&x&q
+ \end{pmatrix}
+ \quad\longleftrightarrow\quad
+ \begin{pmatrix}p&x-iy\\x+iy&q\end{pmatrix}
+ \quad\text{on }\psi_v=(a+ic,b+id)^t .
+\]}
+\prf Polarize using $B(v,t)=(w(v+t)-w(v-t))/4$. The parallelogram identity gives $B(v+h,t)+B(v-h,t)=2B(v,t)$. Since $B(0,t)=0$, doubling and substitution give additivity. Symmetry follows from evenness. The bound gives local boundedness on every real line, so the additive maps on these lines are linear. Also $B(v,v)=w(v)$. Hence a unique symmetric matrix represents $w$.
+
+Each row-pair check makes the corresponding two-dimensional restriction a scalar multiple of the squared norm, with equal diagonal entries and zero cross term in an orthogonal basis of equal lengths. The two $Z$ planes give $M_{11}=M_{33}$, $M_{22}=M_{44}$, $M_{13}=M_{24}=0$. The $X$ plane gives $M_{12}=M_{34}$ and $M_{14}=-M_{23}$. Expansion proves the converse and the complex correspondence.\done
+
+\sect{A unique third direction}
+A symmetric operator anticommuting with $Z$ has zero diagonal blocks in the $Z$ decomposition. Anticommutation with $X$ forces its off-diagonal block to be a skew two-by-two matrix. Squaring to the identity leaves just $\pm Y$, where $Yv=(d,-c,-b,a)$. The product $K=ZXY$ sends $v$ to $(-c,-d,a,b)$, multiplication by $i$. The earlier turn $XZ$ also squares to $-I$, but anticommutes with the two questions.
+\cont{Calibration, sharpness and the missing sign}
+\thm{Theorem 2}{For a fixed unit input $u$, conditions (1), the six comparisons, $w(u)=1$ and $w(r)=0$ for some unit $r$ hold exactly when
+\[
+ w(v)=(u\cdot v)^2+(Ku\cdot v)^2=|\ang{\psi_u,\psi_v}|^2.
+\]}
+\prf The Hermitian matrix from Theorem 1 has spectrum in $[0,1]$. The two attained endpoints must be its two eigenvalues. The certain column spans its one-eigenspace, so the matrix is its orthogonal projector. Conversely this projector satisfies every hypothesis, with any perpendicular unit column supplying the zero.\done
+
+\thm{Proposition 3 (written lower bound)}{Six is minimal among fixed homogeneous scalar linear equalities on values of $w$, independent of the calibration, that accept every such transition and suffice under (1) and calibration.}
+\prf The projectors span all four Hermitian parameters. Antipodal sums give $I$, and their differences along the three axes give $X,Y,Z$. Fewer than six equations on ten-dimensional real symmetric forms leave dimension at least five. Choose a surviving form $f$ outside the Hermitian subspace. Its minimum $m$ and maximum $M$ on the unit sphere differ. Since $n$ survives, $(f-mn)/(M-m)$ passes the same equations, obeys (1) and attains both endpoints, yet lies outside the required subspace.\done
+
+\sect{What can be observed}
+For unit $v$ the expectations are $r(v)=(2(ab+cd),2(ad-bc),a^2+c^2-b^2-d^2)$. Direct expansion gives $|r|=1$ and $2w_u(v)=1+r(u)\cdot r(v)$. Every sphere point $(x,y,z)$ with $z\ne-1$ comes from normalizing $(1+z,x,0,y)$, and $e_2$ gives the missing pole. Convex mixing gives the full ball by mixing antipodes. Keeping only $X,Z$ gives the disk.
+
+The inputs $(1,\pm i)^t/\sqrt2$ have equal squared values on every original record and equal $X,Z$ expectations. Their $Y$ values are opposite. A detector calibrated at the first gives one and zero. This supplies the disagreement witness in Note 02.
+
+\evidence{\file{forcing/reconstruction} contains \file{Odd}, \file{Axes}, \file{Sectors}, \file{Pooling}, \file{ComplexForm}, \file{Reconstruct}, \file{Ball} and \file{Phase}. The spectral proof above shortens a separately checked real-coordinate proof.}{For a different measurement premise see Caves, Fuchs, Manne and Renes, \src{https://arxiv.org/abs/quant-ph/0306179}{\textit{Gleason-type derivations of the quantum probability rule for generalized measurements}} (2004).}
+\end{document}

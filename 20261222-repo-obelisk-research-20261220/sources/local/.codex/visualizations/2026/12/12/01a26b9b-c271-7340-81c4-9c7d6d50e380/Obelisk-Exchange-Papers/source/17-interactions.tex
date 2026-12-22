@@ -1,0 +1,40 @@
+\def\papertitle{The first interaction that permits a signal}
+\def\code{Note 17}
+\def\field{Functional equations}
+\input{layout.tex}
+\opening{Minimality and obstruction}{A symmetric reading with terms of order at most two descends to signed records precisely when three local tests hold. This explains when one variable suffices to force squared overlap. Without the structural bound, a finite family of linear tests in one input admits a prime-dependent deformation.}
+\sect{Local cancellation on finite lists}
+Let $R$ be an involution on a set of letters and $G$ an additive abelian group. For a list $X=(x_i)$, suppose
+\[
+ w(X)=c+\sum_i f(x_i)+\sum_{i<j}k(x_i,x_j),\qquad k(x,y)=k(y,x).
+\]
+Use concatenation for addition of lists and apply $R$ letter by letter. Put $Q=w-c$. We call a reading valid if inserting or deleting $x,Rx$ anywhere and reversing every letter preserve it.
+
+\thm{Theorem 1}{Validity is equivalent to the tests
+\[
+ w(x,Rx)=c,\quad w(x,Rx,y)=w(y),\quad w(Rx)=w(x)
+\]
+for all letters. They imply $Q(XY)+Q(X\,RY)=2Q(X)+2Q(Y)$.}
+\prf Necessity follows by specialization. Subtracting the first equality from the second after expansion gives $k(Rx,y)=-k(x,y)$. The last gives $f(Rx)=f(x)$, so the first gives $k(x,x)=2f(x)$. These identities cancel all contributions from an inserted pair and preserve all terms upon total reversal. The cross terms between $X$ and $Y$ change sign upon reversing $Y$ alone. Adding the two expansions proves pooling.\done
+
+\thm{Corollary 2}{If doubling in $G$ is injective, every valid reading with $k=0$ is constant. A free pair of letters suffices for a nonconstant real reading of order two.}
+\prf For $k=0$ we have $2f=0$. For the second claim assign opposite signs $\epsilon=\pm1$ on a free orbit and zero elsewhere. Squaring $\sum_i\epsilon(x_i)$ gives the required reading with $k(x,y)=2\epsilon(x)\epsilon(y)$.\done
+
+The qualification on $G$ is sharp. Length modulo two is a valid, nonconstant sum of singleton terms on any nonempty alphabet.
+\cont{How much can one input determine?}
+Take the eight letters $\pm e_j$ generating $L=\Z^4$, with reversal by negation. Write $v$ for their sum. Fix $z\ne0$ and take the operator $H(a,b,s,t)=(-s-t,t-s,a+b,a-b)$ from Note 08.
+
+\thm{Theorem 3}{Within the valid real pair readings of Theorem 1 the single rule
+\[
+ w(z+Hv)+w(0)=2w(v) \tag{D}
+\]
+is equivalent to the bracket identity (B) of Note 08.}
+\prf Validity and symmetry allow passage to $L$ by cancelling opposite letters. Set $Q=w-w(0)$. Rule (D) gives $Q(z)=0$. Add the equations at $v$ and $-v$ and apply pooling at $z,Hv$ to obtain $Q(Hv)=2Q(v)$. Together with (D), pooling now gives (B). Conversely (B) gives (D) by setting the second variable to zero. Theorem 2 of Note 08 gives a quadratic form plus a constant. Expansion on sums of letters yields a valid symmetric pair reading.\done
+
+\sect{Why the structural bound matters}
+In the complex coordinates of Note 08 set $N(v)=2|\ang{\psi_{\Pi z},\psi_v}|^2$. This is an integer by the count formula there. Allow terms constructed from one variable $v$ and the constant $z$ by addition, reversal and $H$.
+
+\thm{Theorem 4}{No finite collection of homogeneous real linear equalities in the values of these terms, holding for $N$ at every $v$, isolates $N$ up to scale and offset among all real readings.}
+\prf Since $H^2=-2I$, a term has form $T=av+bHv+cz+dHz$ with integer coefficients. The label and its image disappear in the overlap. Multiplication by $a+i\sqrt2 b$ gives $N(T)=(a^2+2b^2)N(v)$. Choose a prime $p$ dividing neither $N(\Pi z)>0$ nor any positive factor in the finite family. Define $W(v)=2N(v)$ if $p$ divides $N(v)$ and $W(v)=N(v)$ otherwise. At each $v$ the entire vector of tested values is multiplied by the same factor, with zero terms unaffected. But $W$ agrees with $N$ at zero and at $\Pi z$, and doubles it at $p\Pi z$.\done
+\evidence{See \file{forcing/bridges/Interactions.lean}, \file{OneInput.lean}, \file{Terms.lean} and \file{Unary.lean}.}{The last result allows finitely many term patterns universally quantified over one input. Extra constants, a second independent input, or nonlinear comparisons change the problem.}
+\end{document}

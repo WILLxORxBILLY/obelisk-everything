@@ -1,0 +1,70 @@
+\def\papertitle{When exchanges act on operations}
+\def\code{Note 15}
+\def\field{Recursion and expressibility}
+\input{layout.tex}
+\opening{Squaring and resource bounds}{The port axiom induces a squaring law for a family of reversible operations. A condition on the range supplies a tower of halves. In ordered-field models this condition is Pythagorean closure. On the rational line two uses of a live argument implement a swap that has no fixed port.}
+\sect{An intrinsic law}
+Fix distinct $i,o,e$ in a model of (E) from Note 03. Set
+\[
+ J=S_{io}S_{e,S_{io}e},\qquad M_x=S_{x,Jx},\quad
+ E(x)=M_xo,\quad T_x=M_xM_o .
+\]
+Note 05 gives $J^2=\id$, $Ji=o$, $Je=S_{io}e$, and no fixed port. The letter $E$ here denotes the reply map.
+
+\thm{Theorem 1}{On the entire carrier one has
+\[
+ T_e=J,\qquad T_xo=E(x),\qquad \boxed{T_x^2=T_{E(x)}} .
+\]
+Moreover $T_x=T_y$ exactly when $y=x$ or $y=Jx$.}
+\prf The first two equations use reciprocity and $M_oo=o$. Transport by $J$ interchanges the anchors of $M_x$, so $J$ commutes with $M_x$. Conjugation gives
+\[
+ M_xM_oM_x=S_{M_xo,M_xJo}=S_{E(x),JE(x)}=M_{E(x)}.
+\]
+Append $M_o$. Finally $T_xM_o$ recovers $M_x$, whose exact fixed set is $\{x,Jx\}$. Symmetry proves the converse.\done
+
+\sect{A sufficient range condition}
+Require $\forall x\ \exists y:\ S_{i,x}o=E(y)$. This is equivalent to surjectivity of $E$. The centre lemma in Note 03 gives every target other than $i$ on the left, and $E(e)=i$.
+
+Starting from $u_0=e$, choose $E(u_{n+1})=u_n$. Then $R_n=T_{u_n}$ satisfies $R_0=J$ and $R_{n+1}^2=R_n$. Every port has exact period $2^{n+1}$ under $R_n$, since its $2^n$th iterate is the fixed-point-free $J$. Surjectivity supplies many choices. Neither a preferred root nor a physical duration is selected.
+\cont{Replies on a projective operation line}
+Let $K$ be an ordered field. Use projective pairs $[a:b]$, identified with $a+b\mathbf i$ modulo nonzero real-field scale, where $\mathbf i^2=-1$. Multiplication is well defined. In slope coordinates $b/a$ put $o=0$, $i=\infty$, $e=1$. Harmonic exchange satisfies (E) by the normalization of Note 05, since an ordered field admits no sum of squares equal to $-1$.
+
+Here $J$ is multiplication by $i$ as a port and $M_x(g)=x^2g^{-1}$. Indeed the latter is projective, fixes $x,Jx$ and is a nonidentity involution. Such an involution is unique by conjugation to a diagonal map fixing zero and infinity. Thus $T_x$ is multiplication by $x^2$ and $E(x)=x^2$ in this group. In slopes $E(s)=2s/(1-s^2)$, with projective values at exceptional inputs.
+
+\thm{Theorem 2}{The following conditions are equivalent in this realization.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Every port is in the image of $E$.
+\item Replies are closed under $S_{i,E(x)}E(y)$ for all $x,y$.
+\item Every sum of two squares in $K$ is a square.
+\end{enumerate}}
+\prf Surjectivity gives closure. For $t\ne0$ the reply of $[1+t:1-t]$ is $g(t)=(1-t^2)/(2t)$. Hence
+\[
+ S_{\infty,g(2t)}g(t)=2g(2t)-g(t)=-3t/2 .
+\]
+Every finite nonzero target occurs this way, and zero and infinity already occur. Finally a half for $[a:b]$ with $b\ne0$ has finite slope $t$ satisfying $b(1-t^2)=2at$. Equivalently $(a+bt)^2=a^2+b^2$. For $b=0$ use the identity. This proves all implications.\done
+
+\sect{A rational witness}
+Over $\Q$, $E(-7)=7/24$ and $E(5)=-5/12$. Reflection of the latter in the former gives $1$. Yet $E(t)=1$ requires $(t+1)^2=2$. Thus closure fails despite the exact squaring identity. The implication from reply closure to surjectivity in arbitrary abstract exchange systems is left open here.
+\cont{How many occurrences of the argument are needed?}
+A term uses the primitive table $S$, fixed ports, and a live argument. Count its leaves labelled by that argument after expanding all abbreviations. There are no branches on equality or other primitives.
+
+\thm{Lemma 3}{A bijective term with one occurrence of the argument is a word of fixed-anchor exchanges.}
+\prf Along the path from its only live leaf, every use as probe is a bijection. At a first use as anchor the effective map is $x\mapsto S_{x,b}c$. It identifies $b$ with $c$ when distinct, since $S_{b,b}c=c$ and $S_{c,b}c=c$. If $b=c$ it is constant. Subsequent functions preserve the collision. Thus only probe positions can occur, and any such word is bijective.\done
+
+\thm{Theorem 4}{On the ordered-field operation line, either multiplication $L_g(h)=gh$ or the swap $W_g(h)=gh^{-1}$ can be realized with one occurrence exactly when $g$ has a half. On the rational line each of $L_e,W_e$ requires exactly two occurrences.}
+\prf Every unequal-anchor exchange has determinant minus a square up to projective scaling, since it is conjugate to negation. The identity contributes a square. Thus the absolute determinant of any word is a square. Representatives for $L_g,W_g$ with $g=[a:b]$ are
+\[
+ \begin{pmatrix}a&-b\\ b&a\end{pmatrix},\qquad
+ \begin{pmatrix}a&b\\ b&-a\end{pmatrix}.
+\]
+Both have absolute determinant $a^2+b^2$. Maps agreeing projectively differ by a scalar, as seen on $0,\infty,1$. The square condition gives a half by page 2. Conversely if $x^2=g$, then $W_g=M_x$ and $L_g=M_xM_o$.
+
+Over $\Q$ take $r_c(z)=S_{\infty,c}z$, $j_c(z)=S_{c,-c}z$ for the nonzero $j$ indices below. These send $z$ to $2c-z$ and $c^2/z$. Set
+\[
+ D(z)=r_0\big(S_{\infty,z}(j_2(j_1(z)))\big),\qquad
+ L_e=r_{-1/2}r_0 D j_1 r_{1/2},\quad W_e=L_e r_0 .
+\]
+Then $D(z)=2z$ including infinity by the diagonal convention, and substitution gives $L_e(z)=(1+z)/(1-z)$. The two occurrences in $D$ suffice. The rational witness rules out one.\done
+\evidence{The ten modules in \file{forcing/recursion} include \file{Tower}, \file{Closure}, \file{Linear}, \file{Bound}, \file{Twice} and \file{Inverse}. The change of projective frame is a written argument.}{Occurrence counts concern classical terms. They give no procedure to duplicate an unknown physical quantum state.}
+\end{document}

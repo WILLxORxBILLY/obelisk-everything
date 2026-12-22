@@ -1,0 +1,468 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.99in,right=0.99in,top=0.99in,bottom=0.98in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152E42}
+\definecolor{sea}{HTML}{006956}
+\definecolor{copper}{HTML}{A54626}
+\definecolor{muted}{HTML}{41586A}
+\definecolor{pale}{HTML}{E9F4F1}
+\definecolor{cream}{HTML}{FBF3E9}
+\hypersetup{pdftitle={What Obelisk recovers},pdfsubject={A formula atlas from comparisons to qubit dynamics},pdfpagemode=UseOutlines,colorlinks=true,urlcolor=sea,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.23}\renewcommand{\baselinestretch}{1.055}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\qquad\color{muted}\mdseries FORMULA ATLAS\hfill\hyperlink{toc}{Index}\quad /\quad\hyperlink{rules}{Premises}\quad /\quad\hyperlink{refs}{Sources}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research companion\quad /\quad December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad18}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont\raggedright #3\par}\vspace{4pt}}
+\newcommand{\hsub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[3]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{#2}#3}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{ink}{\centering$\displaystyle #1$\par}}
+\newcommand{\bound}[1]{\panel{cream}{ink}{\small{\color{copper}\sffamily\bfseries Scope.\enspace}#1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof trail.}}\enspace #1\par}}
+\newcommand{\file}[1]{{\ttfamily\small\detokenize{#1}}}
+\newcommand{\go}[2]{\hyperlink{#1}{#2}}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbf P^1}\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\mathrm{id}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\svec}{\vec{\sigma}}\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\bra}[1]{\langle #1|}\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\route}[4]{\noindent\hbox to\linewidth{\sffamily\small\makebox[26pt][l]{\go{#1}{\textbf{#2}}}\makebox[187pt][l]{\go{#1}{\textbf{#3}}}\color{ink}#4\hfill}\vskip 5.3pt}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[0]{What Obelisk recovers}{front}
+{\color{copper}\sffamily\bfseries\small MATHEMATICS\quad /\quad LOGIC\quad /\quad QUANTUM THEORY\par}
+\vspace{13pt}
+{\sffamily\bfseries\fontsize{33}{38}\selectfont What Obelisk recovers\par}
+\vspace{2pt}
+{\sffamily\large\color{sea}How discrete exchanges give rise to familiar equations\par}
+\vspace{11pt}
+
+Take four kinds of mark. Keep two copies of the first, one of the second, one of the third and none of the fourth. A detector can now be evaluated by signed addition and multiplication alone.
+
+\panel{ink}{white}{\sffamily\textbf{One preparation, two complementary readings}\par\vspace{3pt}
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+  v=(2,1,1,0)&\longrightarrow& 2(2)^2+(1+0)^2=9\\
+  & &2(1)^2+(1-0)^2=3
+ \end{array}
+\]
+\color{white}\hrule height .35pt\vspace{6pt}
+\centering$\displaystyle\frac9{9+3}=\frac34
+ =\left|\left\langle (1,0),\frac{(2+\ii/\sqrt2,\ 1+\ii/\sqrt2)}{\sqrt6}
+ \right\rangle\right|^2$\par}
+
+The left side uses integer counts and a normalization. The right side is the Born transition formula for a complex qubit. Why do they agree for every nonempty signed preparation? The answer turns on a local exchange of two collections and a law for the readings it preserves. \go{count}{Page 9 proves the identity.}
+
+\hsub{Three meanings of recovery}
+\key{Discrete deduction.} A rule about comparisons, exchanges or records forces an identity. A change of labels leaves the underlying result intact.
+
+\key{Representation.} A map into familiar coordinates expresses that identity as a standard formula. The map and its domain matter.
+
+\key{Additional assumption.} A probability, metric, continuous clock or composite system requires a further choice. Each appears at its first use.
+
+\hsub{A second route through the same data}
+The same four multiplicities give the integer equality $5^2+2(1)^2+3^2=6^2$. In Bloch coordinates the detector reads $(1+3/6)/2$. \go{bloch}{Page 11} shows why the two calculations must agree.
+\vfill
+{\color{sea}\hrule height .6pt}
+{\small\color{muted}Companion to \emph{Exchange and reconstruction}. The numbered notes cited throughout refer to that collection. The \go{toc}{formula index} links to each calculation. The \go{rules}{premise sheet} specifies which starting laws are independent.\par}
+\head{toc}{02}{Formula index}{Read by result}
+The right column gives the shortest route to each formula. Follow a title to see the algebra. Each page ends with a source or a derivation in this volume.
+\hsub{Discrete rules and projective geometry}
+\route{fusion}{03}{XOR, parity and NAND}{Changes of comparison and graph colouring}
+\route{harmonic}{04}{Harmonic cross ratio}{An exchange in its generated rational frame}
+\route{double}{05}{Double angle and Pythagoras}{Conjugation of partner exchanges}
+\route{cone}{06}{Lorentz cone and curvature}{Real forms, then a chosen metric}
+\hsub{Signed records and one qubit}
+\route{records}{07}{Anticommutation and phase}{Swap, reversal, filling and erasure}
+\route{pool}{08}{Parallelogram and polarization}{A preserved sum of bracket readings}
+\route{count}{09}{Born's squared overlap}{One excluded label and two integer squares}
+\route{paths}{10}{Two-path interference}{Quadratic expansion and a three-path test}
+\route{bloch}{11}{Bloch sphere and trace rule}{Three integer expressions and normalization}
+\route{variance}{12}{Spin uncertainty}{Pauli multiplication and a determinant}
+\hsub{Rotations, time and composition}
+\route{quaternion}{13}{Four squares and Rodrigues}{The signed lift and quaternion multiplication}
+\route{time}{14}{Schr\"odinger and von Neumann}{A differentiable group preserving products}
+\route{copy}{15}{Copying and no-cloning}{Which tests survive composite operations?}
+\route{bell}{16}{The CHSH bound}{An extension requiring a two-system rule}
+\vspace{3pt}
+\bound{For the shortest route to the qubit formula read \go{records}{07}, \go{pool}{08} and \go{count}{09}. For the consequences of the port sentence alone read \go{rules}{17}, \go{harmonic}{04} and the first half of \go{double}{05}. The two-system calculation on \go{bell}{16} deliberately lies beyond the single-system reconstruction.}
+\trail{The \go{rules}{premise sheet on page 17} defines the exchange sentence and the record law. Page 18 gives \go{refs}{literature references and a verification guide}.}
+\head{fusion}{03}{XOR, parity and a universal gate}{Finite comparisons}
+Compare unordered pairs of endpoints with a fixed reference pair. They can coincide ($I$), overlap at one endpoint ($O$) or be disjoint ($D$). All three occur if all pairs on four distinct endpoints are available. Record which of these tests flip when the profile changes from $r$ to $s$.
+\law{\Delta(r,s)=\{r\}\triangle\{s\},\qquad
+ \Delta(r,s)\triangle\Delta(s,t)=\Delta(r,t)}
+The middle profile is counted twice and cancels. Every two nonempty changes share a profile, so they can always be placed consecutively. Repeating a profile handles the empty change. Thus the endpoint requirement fixes every entry of the composition table.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\hline
+Change & $\varnothing$ & $\{I,O\}$ & $\{O,D\}$ & $\{D,I\}$\\
+Membership in $I,O,D$ & $000$ & $110$ & $011$ & $101$\\
+Bits in order $D,I$ & $00$ & $01$ & $10$ & $11$\\
+Charge name & neither & isn't & is & both\\\hline
+\end{tabular}
+\end{center}
+These are exactly the even-parity words. In the two-bit description the group is $\F_2^2$ under XOR. Intersection parity for $u=(a,b),v=(c,d)$ becomes
+\[
+ B(u,v)=bd+(a+b)(c+d)+ac=ad+bc\pmod2 .
+\]
+It is one exactly for distinct nonzero charges. This is also the sign test for the \go{variance}{Pauli commutator on page 12}.
+
+\hsub{How otherness implements NAND}
+Use $B=1$ on edges. Fix a triangle of colours $F,T,U$. Constrain terminals $x,y,z$ to differ from $U$. Add helpers $a,b,c,d$ and edges
+\[
+ Ua,\ za,\ Fb,\ xb,\ ab,\ Tc,\ xc,\ bc,\ yd,\ ad,\ bd .
+\]
+For $x=F$, the triangle $xbc$ forces $b=T,c=U$, so $a=F$ and $z=T$. For $x=T$ it forces $b=U,c=F$, so $a,d$ are opposite Boolean colours and $yd$ makes $a=y$. Hence $z=\neg(x\land y)$. Joining the inputs gives negation, and negating the output gives AND. These generate all Boolean truth tables.
+\trail{Notes 01 and 11. See \file{second/Changes.lean} and \file{computation/ChargeCircuit.lean}. Fixed colours and existentially hidden helpers are part of the circuit model. The graph has an \go{refs}{OR-gate antecedent}.}
+\head{harmonic}{04}{The harmonic cross ratio}{Port exchange}
+Let $S_{ab}x$ be the exchange with anchors $a,b$. Start with the \go{rules}{port sentence} and three distinct ports. The generation theorem identifies their closure with the rational projective line. Label the three starting ports $\infty,0,1$. In the frame of the first two, exchange sends $x$ to $-x$.
+
+\hsub{How arithmetic enters}
+Write $r_a=S_{\infty,a}$. Reciprocity gives the centre of $x,y$ as $S_{xy}\infty$ for distinct finite inputs. Reflection in this centre interchanges them. Combining the centre of $0,a$ with reflection at zero gives a displacement $T_a$. Its $n$-fold action at zero defines $[n]a$.
+
+The port theorem excludes finite returns. In brief, a least return would give an odd prime cycle. The exclusion in the sentence would separate the squares from their images under $j\mapsto-1-j$. Each set has $(p+1)/2$ members in a cycle of size $p$, so they meet. Reciprocal exchange then supplies division by positive integers. These are the ingredients of the rational coordinates. Note 03 gives the progression and closure proof.
+
+\hsub{Change the frame, keep the operation}
+For distinct finite $a,b$ put $f(x)=(x-a)/(x-b)$. Then $f$ sends the anchors to $0,\infty$. For $y=S_{ab}x$ and $x$ off the anchors,
+\law{ \frac{f(x)}{f(y)}=-1,\qquad
+ y=\frac{(a+b)x-2ab}{2x-a-b} .}
+The first statement is the harmonic cross-ratio condition. The second follows by solving $f(y)=-f(x)$, using the projective convention at a pole. In particular,
+\[
+ S_{\infty,a}x=2a-x,\qquad S_{ab}\infty=\frac{a+b}{2},\qquad
+ S_{1,-1}x=\frac1x .
+\]
+For example $S_{1,3}(4)=5/2$. Here $f(4)=3$ and $f(5/2)=-3$.
+
+\trail{Note 03. See \file{axiom/Prime.lean}, \file{axiom/Free.lean} and \file{universal/Generated.lean}. The passage from the verified arithmetic lemmas to the full signed projective closure is a written argument.}
+\head{double}{05}{Squaring, double angle and Pythagoras}{Operations on operations}
+Fix distinct ports $i,o,e$, set $d=S_{io}e$, and compose right to left. The derived partner $J=S_{io}S_{ed}$ pairs $o$ with $i$ and $e$ with $d$. It has no fixed port. Use that pairing to define three operations,
+\[
+ M_x=S_{x,Jx},\qquad E(x)=M_xo,\qquad T_x=M_xM_o .
+\]
+Partner transport gives $JM_x=M_xJ$. Conjugating $M_o$ by $M_x$ carries both its anchors along. Thus $M_xM_oM_x=S_{E(x),JE(x)}=M_{E(x)}$. Multiply on the right by $M_o$.
+\law{T_x^2=T_{E(x)}}
+This calculation uses only the exchange identities. The $T_x$ here are products of partner exchanges, distinct from the displacements on page 4.
+
+\hsub{A coordinate formula for the same reply}
+Take $o=0,i=\infty,e=1$. Write $[a:b]$ for a direction of slope $t=b/a$. The partner has slope $-1/t$. Applying the formula on page 4 to $0$ with these anchors gives
+\law{ E([a:b])=[a^2-b^2:2ab],\qquad E(t)=\frac{2t}{1-t^2}.}
+The second expression is the tangent double-angle identity when $t=\tan\theta$. Before introducing angles, the first already gives the polynomial identity
+\[
+ (a^2-b^2)^2+(2ab)^2=(a^2+b^2)^2 .
+\]
+Expansion cancels the mixed terms against the square on the right. Input $[2:1]$ gives the triple $(3,4,5)$. This is Euclid's parametrization of Pythagorean triples.
+
+\bound{Doubling is available on the rational line. Halving the particular reply $1$ requires $(t+1)^2=2$, which has no rational solution. The identity does not ensure that all inverse operations exist.}
+\trail{Notes 13--15. See \file{consequences/Partner.lean}, \file{recursion/Tower.lean} and \file{recursion/Field.lean}. The Pythagorean identity is a polynomial consequence displayed here.}
+\head{cone}{06}{A cone and a curvature calculation}{Real representation}
+In the real harmonic model a partner sends each line to its orthogonal line for a positive definite binary form, unique up to positive scale. In the frame $0,\infty$ the partner $s\mapsto-t^2/s$ has exactly this description for $t^2u^2+v^2$. Changing the basis gives all positive definite forms. This step assumes the full real projective line.
+
+\hsub{The Lorentz cone is a determinant}
+Write a symmetric form as
+\[
+ G=\begin{pmatrix}T+X&Y\\Y&T-X\end{pmatrix}.
+\]
+Its eigenvalues are $T\pm\sqrt{X^2+Y^2}$. Consequently
+\law{\det G=T^2-X^2-Y^2,\qquad G>0\iff T>\sqrt{X^2+Y^2}.}
+The positive rays have a unique slice at $T=1$. This is the open disk $X^2+Y^2<1$. For a pair $c,d$ separated from $0,\infty$, the partner condition $cd=-t^2$ has a real solution exactly when $cd<0$. It recovers the crossing test for chords in the Klein disk.
+
+\hsub{The step that assigns curvature}
+Instead select the slice $\det G=1$ and equip it with $g=\dd X^2+\dd Y^2-\dd T^2$ on tangent directions. For $v>0$ set
+\[
+ (T,X,Y)=\left(\frac{u^2+v^2+1}{2v},\frac{u}{v},
+ \frac{u^2+v^2-1}{2v}\right).
+\]
+Substitution gives $g=(\dd u^2+\dd v^2)/v^2$. For a conformal metric $e^{2f}(\dd u^2+\dd v^2)$ the Gaussian curvature is $-e^{-2f}\Delta f$. Here $f=-\log v$, giving
+\[
+ K=-v^2(1/v^2)=-1 .
+\]
+\bound{Scaling the metric to $\ell^2g$ gives $K=-1/\ell^2$. Neither the scale nor a spacetime interpretation follows from the port table. The determinant and the selected metric play different roles.}
+\trail{Note 05 and \file{incidence/README.md} give the incidence and form model. The determinant coordinates and metric calculation are written extensions. See \go{refs}{the hyperbolic geometry reference}.}
+\head{records}{07}{How a sign becomes a phase}{Signed records}
+Take two partners $+,-$. A slot may contain either partner or the whole pair $*$. Make two slots and discard $(*,*)$. Reversing both slots, denoted $C$, pairs the eight remaining records. In a collection, cancel each record against its reversal. The resulting signed multiplicities are $v=(a,b,s,t)\in\Z^4$.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\hline
+Representative & $(+,*)$ & $(*,+)$ & $(+,+)$ & $(+,-)$\\
+Name & is & isn't & both & neither\\
+Generator & $e_1$ & $e_2$ & $e_3$ & $e_4$\\\hline
+\end{tabular}
+\end{center}
+
+Swap the slots by $X$ and reverse the second slot by $Z$. After identifying partners under joint reversal, $X$ exchanges \emph{is} with \emph{isn't} and $Z$ exchanges \emph{both} with \emph{neither}. On signed records,
+\[
+ Xv=(b,a,s,-t),\qquad Zv=(a,-b,t,s).
+\]
+The two orders differ by joint reversal. Cancellation represents that reversal as a minus sign, so $X^2=Z^2=I$ and $XZ=-ZX$.
+
+\hsub{A local algorithm for multiplication by a phase}
+Fill a whole slot both ways and keep both records. For a fully filled pair, erase each slot in turn and reverse the two results. Apply this rule $H$ to every record. For example $He_1=e_3+e_4$ and $He_3=-e_1-e_2$. The full rule is
+\law{ H(a,b,s,t)=(-s-t,t-s,a+b,a-b),\qquad H^2=-2I .}
+The second application cancels the cross terms. Over the reals $H/\sqrt2$ thus squares to $-I$. The following coordinates make its action explicit,
+\[
+ \psi_v=\left(a+\ii\,\frac{s+t}{\sqrt2},\ b+\ii\,\frac{s-t}{\sqrt2}\right)^{\!t},
+ \qquad \psi_{Hv}=\ii\sqrt2\,\psi_v .
+\]
+Here the superscript denotes transpose. The arithmetic on the left of the boxed identity needed only signed copies. The complex unit is a representation of the real rescaled action.
+
+\trail{Notes 06, 08 and 09. See \file{reduction/IncidenceH.lean} and \file{reduction/Copies.lean}. Selecting the least support $\pm H$ uses extra symmetry and separation tests. The port sentence alone does not specify the rule.}
+\head{pool}{08}{Why the exponent is two}{A preserved sum}
+A bracket $[v]$ denotes one merged preparation. A plus sign \emph{inside} it combines signed collections. A plus sign \emph{between} brackets adds the results of two separate readings. Fix a nonzero excluded label $z$. Require every exchange below to preserve the total real reading,
+\law{[x+y]+[x-y]\quad\longleftrightarrow\quad[z+Hx]+[Hy].}
+Use the version containing $z$ once. Set $Q(v)=w(v)-w(0)$. We derive the scaling exponent without assuming a norm or a probability law.
+
+\hsub{Three substitutions remove the label}
+Set $(x,y)$ successively to $(0,0),(x,0),(0,y)$. The rule gives
+\[
+ Q(z)=0,\quad Q(z+Hx)=2Q(x),\quad Q(Hy)=Q(y)+Q(-y).
+\]
+The last equation gives $Q(-Hx)=Q(Hx)$ and, using $H^2=-2I$, also $Q(-2x)=2Q(Hx)$. Substitution of $(-x,x)$ in the original rule now gives $Q(z-Hx)=Q(Hx)$. Changing the sign of $x$ proves
+\[
+ Q(z+Hx)=Q(Hx)=2Q(x),\qquad Q(-x)=Q(x).
+\]
+The bracket law therefore becomes the parallelogram identity,
+\law{Q(x+y)+Q(x-y)=2Q(x)+2Q(y).}
+
+\hsub{Copies and cross terms}
+Putting $x=nv,y=v$ in this identity gives the recurrence $q_{n+1}-2q_n+q_{n-1}=2q_1$ for $q_n=Q(nv)$. With $q_0=0$ its unique solution is
+\[
+ Q(nv)=n^2Q(v)\qquad(n\in\Z).
+\]
+Polarization gives $B(x,y)=Q(x+y)-Q(x)-Q(y)$. The parallelogram identity implies $B(x+h,y)+B(x-h,y)=2B(x,y)$ and oddness in $x$. Exchange $h,x$ and add the equations. Dividing by two proves additivity in $x$, and symmetry gives it in $y$. Thus $Q$ is quadratic on the integer lattice.
+\trail{Notes 08 and 17. See \file{bridges/Mixed.lean} for the one-label rule. The two-label version of \file{reduction/Key.lean} gives the same real readings. Page 9 derives their remaining freedom.}
+\head{count}{09}{The Born formula in two integer squares}{One qubit}
+Use $D(u,v)=\sum_j u_jv_j$ and $\Pi(a,b,s,t)=(-b,a,-t,s)$. The first is a count in the record basis. The second is an signed permutation of coordinates. Set
+\law{ N_z(v)=2D(\Pi z,v)^2+D(H\Pi z,v)^2 .}
+This evaluates the detector using only signed arithmetic. In the coordinates of page 7, $\psi_{\Pi z}=(-\overline{\psi_{z,2}},\overline{\psi_{z,1}})^t$ is perpendicular to $\psi_z$. The two integer pairings are the real part and $\sqrt2$ times the imaginary part of $\ang{\psi_{\Pi z},\psi_v}$. Hence $N_z(v)=2|\ang{\psi_{\Pi z},\psi_v}|^2$.
+
+\hsub{Why this count is forced up to scale}
+Page 8 gives a symmetric quadratic form. Its values on the four basis vectors and their pairwise sums determine a unique real quadratic extension. The equality $Q(Hv)=2Q(v)$ makes that form invariant under $H/\sqrt2$, hence Hermitian in the complex coordinates. Also $Q(z+Hx)=Q(Hx)$ and $Q(z)=0$ force $B(z,Hx)=0$. Since $H$ has full real rank, the excluded label lies in the kernel.
+
+A Hermitian form on two complex coordinates with that kernel has just one free coefficient on the perpendicular line. Thus every reading is $w(v)=c+\lambda N_z(v)$. Conversely this expression satisfies the exchange, by orthogonality and the parallelogram identity.
+
+\hsub{The extra step from count to probability}
+The complementary count gives $N_z(v)+N_{\Pi z}(v)=2D(z,z)D(v,v)$ by expansion in the two orthogonal directions. With $v,z\ne0$, normalize these two counts together,
+\law{ p_z(v)=\frac{N_z(v)}{N_z(v)+N_{\Pi z}(v)}
+  =\frac{|\ang{\psi_{\Pi z},\psi_v}|^2}{\|\psi_z\|^2\|\psi_v\|^2}. }
+For $z=e_2$ the counts are $2a^2+(s+t)^2$ and $2b^2+(s-t)^2$. At $(2,1,1,0)$ they give $9$ and $3$. The predicted fraction is $3/4$.
+\trail{Note 08. See \file{reduction/Count.lean}, \file{Key.lean} and \file{Names.lean}. Calibration removes baseline and scale. Interpreting the fraction as an outcome probability requires a preparation and detection rule.}
+\head{paths}{10}{Interference without a third-order term}{A quadratic consequence}
+Take the count $N=N_z$ on page 9 with the same label in every term. For the signed preparation $x+y$, subtract the readings of $x$ and $y$ taken separately. Put $A(v)=D(\Pi z,v)$ and $B(v)=D(H\Pi z,v)$. Expansion gives
+\law{ I_2(x,y)=N(x+y)-N(x)-N(y)=4A(x)A(y)+2B(x)B(y). }
+The two terms can add or cancel. Reversing $y$ flips their joint sign. In complex notation the same cross term is $4\operatorname{Re}(\overline{\alpha_x}\alpha_y)$, where $\alpha_v=\ang{\psi_{\Pi z},\psi_v}$.
+
+\hsub{Exact cancellation of third-order interference}
+On merging a third input $u$, bilinearity gives $I_2(x+y,u)=I_2(x,u)+I_2(y,u)$. Rearranging yields the third-order interference identity,
+\law{\begin{aligned}
+ I_3(x,y,u)={}&N(x+y+u)-N(x+y)-N(x+u)\\
+              &-N(y+u)+N(x)+N(y)+N(u)=0.
+\end{aligned}}
+This is the vanishing of the Sorkin third-order term for these readings. If an offset is retained, subtract the empty-input reading once more.
+
+\hsub{An integer example}
+Keep $z=e_2$ and use $x=e_3,y=e_4,u=e_1$. The seven readings are
+\begin{center}\small
+\begin{tabular}{c|ccccccc}
+Input & $x$ & $y$ & $u$ & $x+y$ & $x+u$ & $y+u$ & $x+y+u$\\\hline
+Count & $1$ & $1$ & $2$ & $4$ & $3$ & $3$ & $6$
+\end{tabular}
+\end{center}
+Thus $I_2(x,y)=2$ while $I_3=6-4-3-3+1+1+2=0$. Changing $y$ to $-y$ makes $N(x-y)=0$ despite both single counts being one.
+\bound{All terms use one common scale. Renormalizing each subset separately changes the identity. A physical slit experiment would also require a model connecting slit settings to these sums.}
+\trail{Written corollary of the count on page 9. The algebra assumes additive merging inside brackets. See the \go{refs}{triple-slit reference} for the physical comparison.}
+\head{bloch}{11}{A sphere from four signed counts}{Pure and mixed states}
+For $v=(a,b,s,t)\ne0$, calculate the following four integers,
+\[
+ n=a^2+b^2+s^2+t^2,\quad A=2ab+s^2-t^2,\quad
+ B=a(s-t)-b(s+t),\quad C=a^2-b^2+2st .
+\]
+Expansion gives an exact identity before any division,
+\law{A^2+2B^2+C^2=n^2 .}
+Indeed, for $\psi_v=(\alpha,\beta)^t$, $A+\ii\sqrt2B=2\bar\alpha\beta$ and $C=|\alpha|^2-|\beta|^2$. Now use $(p-q)^2+4pq=(p+q)^2$.
+
+\hsub{The Bloch and trace formulas}
+Let $r_v=(A,\sqrt2B,C)/n$. The identity gives $|r_v|=1$. The matrix for the normalized preparation is
+\[
+ \rho_v=\frac{\psi_v\psi_v^\dagger}{n}
+ =\frac12\begin{pmatrix}1+r_z&r_x-\ii r_y\\r_x+\ii r_y&1-r_z\end{pmatrix}.
+\]
+Here $r_x,r_y,r_z$ denote components of $r_v$. For another preparation $u$, matrix multiplication gives
+\law{ \tr(\rho_u\rho_v)=\frac{1+r_u\cdot r_v}{2}
+  =\cos^2\!\left(\frac{\theta}{2}\right). }
+The angle $\theta$ describes the unit vectors after representation. For the detector excluding $z$ on page 9 choose $u=\Pi z$. The dot product form also shows why the three exact components determine every such transition.
+
+\hsub{The running example}
+For $(2,1,1,0)$ the integer identity reads $25+2+9=36$. The Bloch vector is $(5,\sqrt2,3)/6$. The first coordinate state has direction $(0,0,1)$, so the transition is $(1+3/6)/2=3/4$.
+\bound{Integer records yield a countable set of directions. Allowing all real contrasts yields the full sphere. Convex mixing then fills the closed ball, since each interior point lies between two antipodes.}
+\trail{Notes 02 and 06. See \file{reconstruction/Ball.lean}, \file{Phase.lean} and \file{Reconstruct.lean}. The displayed integer identity comes from substituting page 7 into the real-coordinate result.}
+\head{variance}{12}{Pauli multiplication and spin uncertainty}{A matrix representation}
+In the complex coordinates of page 7, slot swap and reversal become $\sigma_x$ and $\sigma_z$. Define $\sigma_y=\ii\sigma_x\sigma_z$. Their matrices are
+\[
+ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Each squares to $I$. Distinct matrices anticommute, and $\sigma_x\sigma_y=\ii\sigma_z$ cyclically. Thus the sign for exchanging two charge representatives is $(-1)^{B(u,v)}$ from page 3. Here $(0,1)$ maps to $\sigma_x$ and $(1,0)$ to $\sigma_z$. The parity test fixes commutation. Choosing representatives fixes the phase of each product.
+
+\hsub{One product, two familiar operations}
+For $S_a=a\cdot\svec$ with $a\in\R^3$, expand all nine products,
+\law{ S_a S_b=(a\cdot b)I+\ii S_{a\times b}. }
+Adding the two orders gives $\{S_a,S_b\}=2(a\cdot b)I$. Subtracting gives $[S_a,S_b]=2\ii S_{a\times b}$. In particular for angular momentum $J_j=\hbar\sigma_j/2$ this gives $[J_x,J_y]=\ii\hbar J_z$. The physical choice of units enters only in $J_j$.
+
+\hsub{An exact uncertainty remainder}
+Use the qubit state $\rho=(I+r\cdot\svec)/2$ and the expectation $\ang{A}=\tr(\rho A)$. For $X=\sigma_x,Y=\sigma_y$ the variances are $1-r_x^2,1-r_y^2$ and the symmetrized covariance is $-r_xr_y$. Hence
+\law{\begin{aligned}
+ (\Delta X)^2(\Delta Y)^2-\operatorname{Cov}(X,Y)^2
+ -\tfrac14|\ang{[X,Y]}|^2
+ &=1-|r|^2\\&=4\det\rho\ \ge 0 .
+\end{aligned}}
+This is the Schr\"odinger--Robertson inequality for this pair. All pure qubit states attain equality. Dropping the covariance term gives $\Delta X\,\Delta Y\ge |r_z|$. For the running example the right side is $1/2$.
+\trail{Notes 01 and 07. See \file{second/Pauli.lean} for the signed lift. The vector product and uncertainty remainder are written consequences of the matrix and state representations.}
+\head{quaternion}{13}{Four squares and rotations}{The signed lift}
+Choose $A=\ii\sigma_x,B=\ii\sigma_z,C=\ii\sigma_y$. The order $x,z,y$ fixes the orientation. The multiplication table of page 12 gives
+\[
+ A^2=B^2=C^2=-I,\qquad AB=C,\quad BC=A,\quad CA=B .
+\]
+Reversing any distinct pair negates the product. In this ordered basis write a quaternion as a scalar and three coefficients $q=(s,u)$. Expanding by the table gives
+\law{ (s,u)(t,v)=(st-u\cdot v,\ sv+tu+u\times v). }
+
+\hsub{Euler's four-square identity}
+Conjugation $\overline{(s,u)}=(s,-u)$ reverses product order by the table. Therefore $(qp)\overline{(qp)}=q(p\bar p)\bar q$. Since $q\bar q=s^2+|u|^2$ is scalar,
+\law{(s^2+|u|^2)(t^2+|v|^2)=(st-u\cdot v)^2+|sv+tu+u\times v|^2 .}
+Each side uses four squares per norm. Integer coefficients suffice. Setting $s=t=0$ gives Lagrange's identity $|u\times v|^2=|u|^2|v|^2-(u\cdot v)^2$.
+
+\hsub{Rodrigues' rotation formula}
+For a unit quaternion $q$, multiply $q(0,w)\bar q$ twice by the same table. Its scalar part vanishes. Its vector part is
+\[
+ (s^2-|u|^2)w+2(u\cdot w)u+2s(u\times w).
+\]
+Only now put $s=\cos(\theta/2)$ and $u=n\sin(\theta/2)$ with $|n|=1$. The vector becomes
+\law{ R_n(\theta)w=w\cos\theta+(n\times w)\sin\theta
+                 +n(n\cdot w)(1-\cos\theta). }
+Both $q$ and $-q$ give the same conjugation. For example $(I+A)/\sqrt2$ sends $B$ to $C$ and $C$ to $-B$. These formulas describe a rotation algebra. They do not specify how long an operation takes.
+\trail{Notes 01 and 12 and \file{dynamics/Lifted.lean} supply the signs. The norm and rotation identities are derived here from the table. See \go{refs}{Euler and Rodrigues references}.}
+\head{time}{14}{Schr\"odinger and von Neumann evolution}{A conditional dynamics}
+Suppose a real-linear action $U_t$ on the quaternion algebra fixes the unit, satisfies $U_{s+t}=U_sU_t$, $U_0=I$, and is differentiable at zero. Require just the three cyclic product tests
+\[
+ (U_tA)(U_tB)=U_tC,\quad (U_tB)(U_tC)=U_tA,\quad
+ (U_tC)(U_tA)=U_tB .
+\]
+These are assumptions about how a continuous action respects the finite table.
+
+\hsub{Why a commutator appears}
+Let $D=U'_0$ and $u=DA,v=DB,w=DC$. Differentiation gives $uB+Av=w$ and its cyclic companions. For example $w_0=-u_B-v_A$ and $u_B=w_0-v_A$, so $w_0=0$ and $u_B=-v_A$. Cycling removes the remaining scalar parts. The diagonal relations $w_C=u_A+v_B$ and its cycles force zero diagonal.
+
+Only three independent rates remain. Multiplying by the quaternion table verifies
+\[
+ K=\tfrac12(v_C A-u_C B+u_B C),\qquad Dx=Kx-xK .
+\]
+The action law gives $(U_t x)'=D(U_t x)$. Differentiating $e^{-tK}(U_t x)e^{tK}$ gives zero. Thus $U_t x=e^{tK}x e^{-tK}$.
+
+\hsub{The two familiar equations}
+In the matrix representation $K^\dagger=-K$. Choose $\hbar>0$, put $\mathcal H=\ii\hbar K$ and $V_t=e^{tK}$. Differentiate $\psi_t=V_t\psi_0$ and $\rho_t=V_t\rho_0 V_t^\dagger$,
+\law{\ii\hbar\,\dot\psi_t=\mathcal H\psi_t,\qquad
+ \ii\hbar\,\dot\rho_t=[\mathcal H,\rho_t].}
+The lift selects a traceless Hamiltonian. Adding a real scalar times $I$ to it leaves the density evolution unchanged and changes the column by a global phase.
+\bound{This is a time-independent, closed, two-level evolution. Whole ticks can hide extra turns. Neither a physical clock, a value of $\hbar$, nor a particular Hamiltonian is fixed by the discrete table.}
+\trail{Note 12. See \file{dynamics/Tangent.lean}, \file{Flow.lean}, \file{Derivation.lean} and \file{Clock.lean}. The physical equations use the matrix interpretation of the algebraic theorem.}
+\head{copy}{15}{When copying is possible}{Three operational settings}
+In the frame $o,i,e,d=S_{io}e$, let a possible outcome on a pair mean that at least one member permits it. For every fixed $p$ the test $Q_p(x)=[x\ne p]$ succeeds on either pair $\{o,i\}$ or $\{e,d\}$. This equality can fail after a single input-dependent exchange.
+\law{ S_{i,x}o\ne o\quad\Longleftrightarrow\quad x\ne i\ \land\ x\ne o .}
+For $x=i$ the diagonal rule does nothing. For $x=o$ the target is fixed. Otherwise the target differs from both anchors and must move.
+\begin{center}\small
+\begin{tabular}{l|cccc}
+Input & is $(o)$ & isn't $(i)$ & both $(e)$ & neither $(d)$\\\hline
+Direct $x\ne o$ & no & yes & yes & yes\\
+Target changed & no & no & yes & yes\\
+Reply $E(x)$ from page 5 & $o$ & $o$ & $i$ & $i$
+\end{tabular}
+\end{center}
+
+\hsub{Port registers and signed tests}
+For registers that allow the controlled update $(b,t)\mapsto(b,S_{a,b}t)$ with fixed reference $a$, ten reversible steps implement
+\[
+ (x,o,i,o,e)\longmapsto(x,x,i,o,e).
+\]
+The verification script gives the exact circuit. A different operational requirement can exclude it. Require the crossed test on the outputs, ``first differs from $i$ and second differs from $o$'', to give equal possibilities on the two input pairs. A perfect copy would give the second row above and fail this requirement. Such balance holds if each composite test $Q$ extends to a signed test satisfying $Q(a+b)\lor Q(a-b)\iff Q(z+Ha)\lor Q(z+Hb)$ for every $a,b$ with a fixed $z$. Admissibility of that extension is extra.
+
+\hsub{The quantum no-cloning argument}
+Assume instead a product space with an inner-product-preserving evolution taking $\ket{\psi}\ket{0}$ to $\ket{\psi}\ket{\psi}$ for every input. A second state $\phi$ gives, on taking overlap magnitudes,
+\law{ c=|\ang{\phi,\psi}|=|\ang{\phi,\psi}|^2=c^2 . }
+Only $c=0$ or $1$ works. Including normalized residual machine states gives $c\le c^2$ with the same conclusion. The product rule for overlaps is an extra assumption.
+\trail{Newer studies \file{duplication/Copy.lean}, \file{duplication/Names.lean} and \file{composition/Local.lean}. The final argument concerns the standard quantum model. See \go{refs}{IBM's treatment of no-cloning}.}
+\head{bell}{16}{Where the single-qubit result stops}{A two-system extension}
+\bound{This page is a comparison outside the established Obelisk reconstruction. It asks what one obtains by adding the standard tensor product, entangled states and the joint trace rule. No derivation of those assumptions from one port exchange is asserted.}
+
+\hsub{A classical bound from signs}
+For fixed answers $a_0,a_1,b_0,b_1\in\{-1,1\}$ exactly one of $b_0+b_1$ and $b_0-b_1$ vanishes. Thus
+\[
+ |a_0(b_0+b_1)+a_1(b_0-b_1)|=2.
+\]
+Averaging over one common distribution of such assignments gives the CHSH bound $2$.
+
+\hsub{What the Pauli signs can do after composition}
+Take Hermitian observables squaring to $I$ on each system. Define
+\[
+ \mathcal B=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1).
+\]
+Expanding, the diagonal terms contribute $4I$. The mixed terms have opposite orders, giving
+\law{\mathcal B^2=4I-[A_0,A_1]\otimes[B_0,B_1].}
+Each commutator has operator norm at most two since it is a difference of unitary products. Hence $\|\mathcal B\|^2\le8$. The expectation in any normalized state has absolute value at most $2\sqrt2$, the Tsirelson bound.
+
+\hsub{An exact attaining example}
+Choose $A_0=Z,A_1=X$ from page 12, $B_0=(Z+X)/\sqrt2$ and $B_1=(Z-X)/\sqrt2$. Anticommutation makes both $B$ observables square to $I$. Then
+\[
+ \mathcal B=\sqrt2(Z\otimes Z+X\otimes X).
+\]
+Both products fix $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$, so $\bra{\Phi}\mathcal B\ket{\Phi}=2\sqrt2$. The single-system calculation supplies the local signs. The choice of joint state and tensor multiplication supplies the rest.
+\trail{Written comparison using \go{variance}{page 12} and the additional two-system premises. The \go{refs}{CHSH reference} describes the corresponding game. This page is excluded from the claims of direct combinatorial recovery.}
+\head{rules}{17}{The premises behind the formulas}{Dependency guide}
+\hsub{A. Comparing pairs}
+Page 3 begins with all two-element subsets of a set with at least four elements, a reference pair and the rule that changes must compose to the endpoint change. The XOR table is unique under these hypotheses. The particular assignment of names to its active elements is conventional.
+
+\hsub{B. One port type and one exchange table}
+Use a ternary table on a set $P$. Write $S_{ab}z$ for the table at unequal anchors and use $S_{aa}z=z$. Fix $a\ne b,a\ne c$. Choose either order at each pair independently, so $F$ is $S_{ab}$ or $S_{ba}$ and $G$ is $S_{ac}$ or $S_{ca}$. A sample is $b$ or any value $S_{t,Ft}(Gb)\ne a$ with $t\ne a,b$. For a sample $p\ne b$ put
+\[
+ M_p=S_{a,S_{bp}a},\quad L_p=S_{ab}M_p,\quad R_p=M_pS_{ab},
+ \qquad L_b=R_b=\id .
+\]
+Here $M_p$ abbreviates a term local to this sentence. For every allowed choice, every two samples $p,q$ and all $x,y,z$ impose
+\law{ F S_{xy}G L_p(z)=S_{Fx,Fy}R_q(z)
+ \quad\Longleftrightarrow\quad b=c\ \lor\ z=a . }
+Take three distinct starting ports. Setting $x=y,p=q=b$ first with $b=c$ gives involution and independence of anchor order. Restoring $x,y$ gives transport. The unequal case supplies the exclusion used on \go{harmonic}{page 4}. No real field, probability or metric is an input to this sentence.
+
+\hsub{C. An additional law on signed collections}
+A partner pair permits the eight records of page 7. Take their free signed sums and the stated filling and erasing rule. For fixed $z\ne0$ require the real reading to obey
+\[
+ w(x+y)+w(x-y)=w(z+Hx)+w(Hy).
+\]
+The resulting family $w=c+\lambda N_z$ includes constant readings. A calibrated nonconstant reading and complementary normalization give the qubit result. The port sentence has no variable for a detector or its response.
+\trail{Notes 01, 03 and 08. Exact definitions are in \file{axiom/Axiom.lean}, \file{axiom/One.lean} and \file{bridges/Mixed.lean}. Those sources state separate requirements on their stated domains.}
+\head{refs}{18}{Sources and verification}{Reading the evidence}
+The proof trails refer to the Obelisk \file{forcing/} directory. Note numbers refer to the 17-paper collection \emph{Exchange and reconstruction}. Page 15 incorporates the subsequent copying and composition studies. Algebraic consequences derived here are marked separately from the repository proofs.
+
+\hsub{External references for the named formulas}
+{\small
+\key{03.}\quad Jack Doerner, \href{https://jackdoerner.net/exposition/2026/05/CSAT2G3C/}{A Simple, Direct Reduction from Circuit SAT to Graph 3-Coloring}. Its OR wiring gives the NAND graph by duality and an output complement.
+
+\key{04--06.}\quad Wolfram MathWorld, \href{https://mathworld.wolfram.com/CrossRatio.html}{Cross Ratio}. John Milnor, \href{https://legacy-www.math.harvard.edu/archive/118r_spring_05/docs/milnor.pdf}{Dynamics in One Complex Variable}, introductory lectures on the Poincar\'e metric.
+
+\key{07--09.}\quad Daniel Gottesman, \href{https://arxiv.org/abs/quant-ph/9705052}{Stabilizer Codes and Quantum Error Correction}, chapter 3. Caves, Fuchs, Manne and Renes, \href{https://arxiv.org/abs/quant-ph/0306179}{Gleason-type derivations of the quantum probability rule}. The latter uses different measurement assumptions.
+
+\key{10--11.}\quad Sinha et al., \href{https://arxiv.org/abs/0811.2068}{Testing Born's Rule in Quantum Mechanics with a Triple Slit Experiment}. IBM Quantum Learning, \href{https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere}{Bloch sphere}.
+
+\key{12--13.}\quad MIT OpenCourseWare, \href{https://live.ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf}{Two-level systems}. Stanford Encyclopedia of Philosophy, \href{https://plato.stanford.edu/entries/qt-uncertainty/}{The Uncertainty Principle}. Wolfram MathWorld, \href{https://mathworld.wolfram.com/EulerFour-SquareIdentity.html}{Euler Four-Square Identity} and \href{https://mathworld.wolfram.com/RodriguesRotationFormula.html}{Rodrigues' Rotation Formula}.
+
+\key{14--16.}\quad MIT OpenCourseWare, \href{https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/b5106a499ae03e36b5a2e002355668f9_MIT22_02S12_lec_ch6.pdf}{Time evolution}. IBM Quantum Learning, \href{https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information}{Limitations on quantum information} and \href{https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game}{CHSH game}.\par}
+\hsub{What was checked}
+The accompanying source bundle includes the editable document, an independent formula checker, sample results and a map to the original proofs. The checker uses exact arithmetic and symbolic identities. Its finite examples test the formulas as printed. Lean proof records belong to the original studies. This edition did not run new Lean builds.
+
+\bound{The strongest discrete quantum result here is a classification of readings on signed collections. Establishing that a physical detector implements the bracket law would be a further empirical and theoretical step.}
+\trail{Research draft dated 12 December 2026. References identify mathematical conventions and earlier results. They do not establish originality or empirical validation of Obelisk.}
+\end{document}

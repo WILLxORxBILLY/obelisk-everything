@@ -1,0 +1,131 @@
+\input{style.tex}
+\newcommand{\C}{C_{\rm Q}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\HH}{\mathcal H}
+\head{The Single Shell Theorem}
+Use natural logarithms. In the hopping formulation of the shared-memory problem let each of $A,B$ have $n$ fermionic modes and write
+\[
+ K=\sum_i A_i^\dagger B_i,\qquad H=K+K^\dagger,\qquad
+ F=S(A)-S(B),\quad W=|K|+|K^\dagger|.
+\]
+Here $|K|=\sqrt{K^\dagger K}$. A shell fixes \emph{both} counts $N_A=p$ and $N_B=q$. In particular every state in a shell has zero mean hopping. The replacement for hopping is the mean singular strength $W$, with both directions included.
+\panel{For every fixed $c>0$, define
+\[
+ L_n(c)=\max_{p,q,\rho\ {\rm on\ one\ shell}}
+          \{F(\rho)+c\langle W\rangle_\rho-cn\}.
+\]
+Then the limit exists and
+\[
+ \lim_n L_n(c)/n=\sup_{n,\rho}
+       \frac{F(\rho)+c\langle H\rangle_\rho-cn}{n} .                 \tag{1}
+\]
+On the right only total parity invariance is required. Thus the occupation value $c_0=0.747258528103\ldots$ is sharp exactly if $L_n(c_0)=o(n)$.}
+The right side is nonnegative by filling all the symmetric modes and leaving the antisymmetric modes empty. Its zero threshold in $c$ is $\C\ln 2$ by the earlier variational reduction [1,2]. That reduction counts all physical flags. Equation (1) removes the need to optimize coherences between neighboring levels. Within each level arbitrary quantum correlations remain allowed.
+\sub{An important warning}
+A finite positive $L_n(c_0)$ need not beat the code. Only an extensive positive excess suffices on the left. For instance, taking $p=q=n/2$ at even $n$ in the highest spin gives $W=\sqrt{n(n+2)}$ and one can use a pure vector with $F=0$. Pages 2--4 prove (1). Page 5 solves its upper edge. The unrestricted sharp numerical coefficient is still open.
+
+\newpage
+\head{From a band to one shell}
+The canonical anticommutation relations give
+\[
+ [K,K^\dagger]=N_A-N_B,\qquad [N_A-N_B,K]=2K .
+\]
+Both moduli preserve the shells. On any vector $v$, write $K=U|K|$ by polar decomposition. The scalar inequality $2\operatorname{Re}\langle x,y\rangle\le\|x\|^2+\|y\|^2$, applied to $|K|^{1/2}U^\dagger v$ and $|K|^{1/2}v$, proves
+\[
+                        H\preceq W.                                \tag{2}
+\]
+Dephase the two local counts, and condition on their joint outcome. There are at most $(n+1)^2$ labels. The mean $W$ is unchanged. The mean conditioned $S(A)$ is at least its original value minus $2\ln(n+1)$, since the unconditioned pinching increases entropy and the mixing entropy is bounded by the label entropy. The mean conditioned $S(B)$ is at most its original value plus $\ln(n+1)$ by concavity and the representation of number pinching as a uniform average of $n+1$ phases. Consequently
+\[
+           F+c\langle H\rangle-cn\le L_n(c)+3\ln(n+1).
+\]
+For a state in the bounded band of [2], fixed total number makes the two count labels equivalent. The marginals are already number diagonal and the same mixing entropy occurs on both sides. In this case the extra cost is zero.
+
+\sub{Recover every system size}
+Repeat any fixed parity-invariant witness on disjoint groups of modes. The regrouped marginal states are products and the mean hopping adds. Indeed every term of hopping is even on its own group and each marginal has vanishing odd moments. The signs from regrouping consequently leave the even local moments unchanged. On leftover modes use the pure one-particle state $(|10\rangle+|01\rangle)/\sqrt2$ per pair, with $F=0$ and hopping one. Dividing the preceding inequality by the total mode count proves that the liminf in (1) is at least the stated supremum.
+
+\sub{Why the reverse direction needs care}
+The formal polar shift on the shell can have exponentially large operator Schmidt rank. Pages 3--4 instead approximate a regularized shift by polynomials of fixed degree for each fixed accuracy. No small-rank assumption is placed on $\rho$.
+
+\newpage
+\head{The Entropy Transport Theorem}
+Suppose a partial isometry is approximated globally in operator norm to accuracy $\epsilon\le1/4$ by a sum $M$ of $D$ product operators. Take inputs supported on its initial subspace. The same approximation bound holds for the adjoint.
+\panel{On any input state supported in the subspace the change of either marginal entropy in absolute value is at most
+\[
+       \ln D+2\epsilon\ln d+ h(2\epsilon)
+\]
+for $2\epsilon\le1/2$, where $d$ is that marginal dimension and $h$ is binary entropy in nats.}
+For the upper bound purify, placing the purifying register on the opposite side of the cut. Truncate the input vector to its first $k$ Schmidt terms. Applying the exact contraction to the discarded part gives norm at most the square root of its discarded weight. Applying $M$ to the kept part gives Schmidt rank at most $Dk$. Thus for decreasing input and output Schmidt probabilities $x,y$,
+\[
+            \sqrt{\sum_{i>Dk}y_i}\le\sqrt{\sum_{i>k}x_i}+\epsilon .
+\]
+Let $Q$ project on the left support of the approximate kept image. Then
+$\|(I-Q)\psi_{\rm out}\|^2\le(\sqrt{\sum_{i>k}x_i}+\epsilon)^2$.
+The squared excess is at most $2\epsilon$ since either the upper square is at most one or the probability itself is at most one.
+
+Split each entry of $x$ into $D$ equal entries, giving $x'$. At multiples of $D$ the partial sums of $y$ dominate those of $x'$ up to $2\epsilon$. Concavity of the decreasing partial sums extends this to every index. Move at most $2\epsilon$ mass from the tail of $y$ to its first entry. The new list majorizes $x'$ after zero padding. Concavity gives entropy at most $S(x)+\ln D$. Undoing the move costs at most $h(2\epsilon)+2\epsilon\ln d$ by coupling the two classical lists. Apply the same argument to the adjoint to obtain the lower bound.
+
+\newpage
+\head{The Coherent Lift Theorem}
+Put $C=K/n$, $X=C^\dagger C$ and fix a width $w\ge2$. Then $\|C\|\le1$ and $\|[C,C^\dagger]\|\le1/n$. On a shell with $z=(p-q)/2$ one has
+\[
+ P_j=(C^\dagger)^j C^j=\prod_{d=0}^{j-1}
+     \left(X-\frac{d(2z+d+1)}{n^2}I\right),\qquad P_0=I.
+\]
+This follows by commuting $C^\dagger C$ past each raising operator. In particular $P_j=X^j+O_w(1/n)$ uniformly. For $\eta>0$ define
+\[
+ R_j=C^j(P_j+\eta I)^{-1/2},\quad
+ M=\sum_{j=0}^{w-1}R_j^\dagger R_j,\qquad
+ L=w^{-1/2}\sum_{j=0}^{w-1}R_j(M/w)^{-1/2}.
+\]
+Extend $L$ by zero outside the input shell. Its summands land in orthogonal shells, so $L$ is a partial isometry. The $j=0$ term ensures $M\ge I/(1+\eta)$. On the input shell
+\[
+ L^\dagger C L=M^{-1}\sum_{j=0}^{w-2}
+      \frac{P_{j+1}}{\sqrt{(P_j+\eta I)(P_{j+1}+\eta I)}}.
+\]
+For fixed $w,\eta$, the limiting scalar function of $x\in[0,1]$ is obtained by replacing $P_j$ by $x^j$. Put $u_j=\sqrt{x^j/(x^j+\eta)}$. The result is $\sqrt{x}\sum_{j<w-1}u_ju_{j+1}/\sum_{j<w}u_j^2$. It converges uniformly to $(1-1/w)\sqrt{x}$ as $\eta\downarrow0$, by separating a small interval at zero. Also $W/n=2\sqrt X+O(n^{-1/2})$ since the two squares differ by at most $1/n$ and commute.
+
+For each fixed accuracy, $L$ admits a global polynomial approximation times the input shell projector. Indeed all inverse roots are uniformly away from their singularities for fixed $\eta,w$, so use polynomial approximation on compact intervals. The shell projector is a product and $C$ is a sum of $n$ products including the fermionic parity strings. The rank of the approximant is polynomial in $n$. Page 3 therefore gives entropy change $o(n)$ at fixed $w,\eta$ by taking arbitrary accuracy. Taking $n\to\infty$, then $\eta\downarrow0$, then $w\to\infty$ proves the remaining direction of (1).
+
+\newpage
+\head{The Saturated Hopping Theorem}
+Consider any sequence of shell states with $p/n\to a$, $q/n\to b$, $b\le a$, $a+b\le1$. Suppose
+\[
+                  \langle W\rangle/n\longrightarrow2\sqrt{ab}.
+\]
+This is the largest possible limit. On occupation vectors the raising matrix has at most $q$ nonzero entries per column and $p+1$ per row, all of modulus one. The reverse matrix interchanges $p,q$. The row and column norm bound proves the claim.
+\panel{Even for arbitrary correlations on these shells,
+\[
+             \limsup F/n\le h(a)-h(b).
+\]
+The bound is sharp. Consequently no improvement of the occupation coefficient at positive gap density occurs along this edge.}
+Choose a diagonal sequence of lifts from page 4 with hopping approaching $2n\sqrt{ab}$ to $o(n)$, width $o(n)$ and entropy change $o(n)$. The two limiting occupations remain $a,b$. For $a+b>0$ put $t=b/(a+b)$ and define $V=-\sqrt t A+\sqrt{1-t}B$ and the orthogonal signal $U$. Then
+\[
+       \langle N_V\rangle/n\to ta+(1-t)b-2\sqrt{t(1-t)ab}=0.
+\]
+For $a=b=0$ the assertion follows from the entropy bound at low occupation. Otherwise, replace each $V_i$ by vacuum, one at a time, before undoing the rotation. For local occupation $v_i$ the trace distance of that replacement is at most $\min(1,2\sqrt{v_i})$ by projecting onto vacuum and tracing. On either output only the conditional entropy of mode $i$ relative to its other modes can change, since the remaining marginal is unchanged. Ordering that mode last in the fermionic tensor product makes this an ordinary qubit conditional entropy. Evenness ensures that the marginal entropy is unchanged by this ordering. Page 6 bounds the summed cost by $o(n)$.
+
+With vacuum restored, $B$ is an attenuation of $A$ of transmissivity $b/a$ by the Coherent Input Theorem [2]. Apply relative entropy contraction to the pair consisting of $A$ and the thermal product state of occupation $a$. Its image comparison state has occupation $b$. Since the mean occupations still converge to $a,b$, the result is $F/n\le h(a)-h(b)+o(1)$. Boundary cases follow by the entropy bound for a marginal with vanishing particle or hole density.
+
+\newpage
+\head{Sharpness and the unresolved interior}
+\sub{The cost of replacing the reservoir}
+For two states at trace distance $d$ the change in qubit conditional entropy is bounded by
+$2d\ln2+(1+d)h(d/(1+d))$. To see this, use the positive and negative parts of the difference to write a common state as a mixture of either state with a correction of weight $d/(1+d)$. Conditional entropy lies between the average conditional entropy and that average plus the binary mixing entropy, by strong subadditivity and the entropy of mixing. Its absolute value is at most $\ln2$. These facts give the bound. Since $\sum v_i=o(n)$, all but $o(n)$ of the occupations fall below any fixed positive threshold. Continuity at zero gives the asserted $o(n)$ total cost. The reset is an even channel, so on the algebra of the untouched modes it acts as the identity.
+
+\sub{Exact extremizers on the upper edge}
+For each subset of $p+q$ of the $n$ sites, put one particle at each chosen site. Take an equal superposition over which $p$ of those particles are on $A$, in site order, with the remaining $q$ on $B$. In this ordering hopping within a site has positive sign. The normalized uniform vectors with counts $(p,q)$ and $(p+1,q-1)$ are linked by the coefficient $\sqrt{q(p+1)}$, by counting the incoming and outgoing edges. The reverse direction has coefficient $\sqrt{p(q+1)}$. Mix the initial vectors uniformly over chosen subsets. The two marginals are uniform on their respective number sectors, since distinct choices within a vector leave orthogonal complementary configurations. Hence
+\[
+ F=\ln\binom np-\ln\binom nq,\quad
+ \langle W\rangle=\sqrt{q(p+1)}+\sqrt{p(q+1)} .
+\]
+This gives sharpness in the limit. Maximizing the boundary ratio for $a+b\le1$, $b\le a$ gives the occupation value in [1].
+
+\sub{The remaining question}
+To establish $\C=1.078066172756\ldots$ one still needs $L_n(c_0)=o(n)$ for all shell states. The upper-edge calculation does not control the loss of entropy on $B$ away from maximal hopping. No uniform bound on the finite size needed to find a violation follows from (1).
+
+[1] \emph{A variational formula for joint Majorana memory}, pp. 1--5, 11.
+[2] \emph{Composing Clifford memory bounds}, pp. 3--5, 9--10. Both are in the companion archive.
+\input{flat.tex}
+\end{document}

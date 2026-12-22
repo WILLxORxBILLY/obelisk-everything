@@ -1,0 +1,38 @@
+\def\papertitle{Incidence from boundary exchanges}
+\def\code{Note 05}
+\def\field{Projective geometry}
+\input{layout.tex}
+\opening{Representation and countermodel}{A product of reciprocal exchanges pairs every port with a different port. In a real harmonic realization these pairing rules are exactly the positive definite binary forms up to positive scale. A division-ring example separates the real intersection theorem from the abstract exchange law.}
+\sect{The intrinsic test}
+Assume the law (E) of Note 03 on a carrier with three distinct ports $a,b,t$. Let $F=S_{ab}$, $G=S_{t,Ft}$ and $J=FG$. For a point $x$ off the first two anchors put
+\[
+ E_x=\{b\}\cup\{S_{u,Fu}x:u\ne a,b\}.
+\]
+These responses avoid $a$, since the exchanges trade $a,b$. Taking $c=S_{bx}a$ in (E) gives $S_{ac}b=x$ by reciprocity. Applying (E) at $b$ with equal inner anchors therefore gives $(FS_{ac}F)(E_x)\cap E_x=\varnothing$.
+
+\thm{Theorem 1}{The map $J$ is a fixed-point-free involution and, for $x\ne y$,
+\[
+ JS_{xy}=S_{xy}J\quad\Longleftrightarrow\quad Jx=y.
+\]}
+\prf Transport gives $FG=GF$. Reciprocity gives $Ja=b$ and $Jt=Ft$. If $Jx=x$, then $x$ is off the first pair and $Gx=Fx$, hence $Fx\in E_x$. But $FS_{ac}F$ sends $b\in E_x$ to $Fx$. This contradicts the exclusion. Commutation preserves the fixed pair of $S_{xy}$, forcing an exchange of its members. Conversely transport and symmetry give commutation whenever $J$ swaps them.\done
+
+\sect{Crossing in the real realization}
+Use $\PP(\R)$ with harmonic exchange. Normalize $a,b$ to $\infty,0$. Directly $J(s)=-t^2/s$. For a disjoint pair $c,d$ the requirement $Jc=d$ has a solution exactly when $cd<0$. The two choices of $t$ then give the same map. This is precisely alternation of endpoints, hence crossing of open chords in the Klein model. Over $\Q$, the same one-witness test also requires $-cd$ to be a rational square. Incidence here carries no chosen length unit.
+\cont{A cone of forms and a limit on uniqueness}
+\sect{Every real interior ray occurs}
+For real columns write $[a,x]=\det(a,x)$. Define
+\[
+ Q(x)=[b,t]^2[a,x]^2+[a,t]^2[b,x]^2 .
+\]
+It is positive definite for three distinct directions. The bilinear form obtained by polarizing $Q$ pairs each $x$ with its orthogonal line. This is $Jx$ by the preceding normalized calculation, since $Q$ there is proportional to $x_1^2+t^2 x_2^2$. Both descriptions transform by the same change of basis. Two positive forms determining the same orthogonals have proportional covectors at each $x$. Applying this to a basis and its sum shows that the proportionality is constant and positive.
+
+Conversely, for $A u^2+2Buv+C v^2$ with $A>0$, $D=AC-B^2>0$, use $a=(-B,A)$, $b=(1,0)$, $t=(-B+\sqrt D,A)$. Substitution gives $A^3$ times the desired form. Boundary rays have the form $[a,x]^2$ by rank one. Writing $A=h+z$, $C=h-z$, $B=x$ gives $D=h^2-x^2-z^2$. This identifies a projectivized cone.
+
+\sect{Two different maps through the same pairs}
+Form the rational algebra on monomials $u^iv^j$ with $vu=-uv$. Its lexicographic leading terms multiply without cancellation. Localize at nonzero polynomials in the central $U=u^2,V=v^2$. This domain has dimension four over $\Q(U,V)$, hence is a division ring. No two squares sum to $-1$. Clearing central denominators would give a vanishing sum of three polynomial squares, one nonzero. At the largest leading exponent $(i,j)$ the doubled coefficient has common sign $(-1)^{ij}$ and nonzero magnitude.
+
+Use right lines and transport $s\mapsto-s$ from $\infty,0$. Diagonal and anti-diagonal frame changes commute with negation. The exchange at $x,-x$ is $s\mapsto xs^{-1}x$. To check (E), normalize $a,b$ as before. If $c=b$, only the zero sample survives and transport gives equality. Otherwise rescale to $c=1/2$. Samples are squares, offsets translate by $-p,+q$, and cancellation of the transported inner exchange reduces equality for finite $s$ to $p+q=-1$. At infinity equality holds. The same proof works over $\Q,\R$.
+
+Take $x=u+v$ and $y=u-v$. Their squares agree, so both pairings swap $0,\infty$ and $1,-(U+V)$. Yet $J_x(u)-J_y(u)=-4v$. This disproves abstract uniqueness.
+\evidence{\file{forcing/incidence} and \file{consequences/Partner.lean} under \file{forcing} verify the real and abstract tests. The division-ring construction is written. \file{Collision.lean} checks its local obstruction.}{For the geometric model see R. Rim\'anyi, \src{https://rimanyi.web.unc.edu/wp-content/uploads/sites/9870/2021/12/RR_Geometry.pdf}{\textit{Euclidean and Non-Euclidean Geometries}}.}
+\end{document}
