@@ -1,46 +1,45 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 1, 2026-12-22. The readers are still working through the collection, so this can change. The last section says what has not been read.
+Agent-written. Version 2, 2026-12-22. Readers are still working through the collection, so this can change. `COVERAGE.csv` shows what they have read.
 
 A script checked every quote here word for word against its file. "Proved" means that the source says it is proved. No proof and no program was run again.
 
 ## In short
 
-The Obelisk algorithm is **one test, run in a loop**.
+The Obelisk algorithm is **one test, run in a loop**. The clearest written version is from Dec 18, 19:23 UTC. It says "The entire algorithm follows." and gives six steps (Q35).
 
-**The test.** Take what you kept (the record) and the question you must answer. Look for two cases that look the same in the record but need different answers.
+| Step, as written | In plain words |
+|---|---|
+| 1. Specify what is admissible. | Say which cases are possible. |
+| 2. Specify what survives observation. | Say what you keep of each case. That is the record. |
+| 3. Find two possibilities that collide. | Find two cases that look the same in the record. |
+| 4. Determine whether they disagree on something required. | See if they need different answers. |
+| 5. Derive the least additional distinction that separates them. | If they do, add the smallest thing that tells them apart. |
+| 6. Repeat after composition. | Put things together, and run it again. |
 
-- There is no such pair: the record forces the answer.
-- There is such a pair: the record cannot give the answer. The pair is the proof.
+If there is no such pair, the record forces the answer.
 
-**The loop.**
+**Every run ends with four answers** (Q4 to Q7, Q32): what is forced, what you supplied yourself, the smallest repair, and the next thing that cannot be reduced. To find what you supplied, take away each assumption in turn and see if the result survives (Q42).
 
-1. What is forced?
-2. What did you supply yourself?
-3. What is the smallest thing you must add to repair the failure?
-4. What is the next thing that cannot be reduced?
+**A "no" is a result.** When the test fails, it gives the pair that breaks the claim, and then the exact thing that must be added. That is what it is built to give (Q36).
 
-Then strip away something that you supplied, and run it again.
+**Where it starts.** Charge and otherness: one thing is other than another (Q10). There is no clock, no distance and no number at the start (Q11). Shape and motion must come out of it.
 
-**Where it starts.** Charge and otherness: one thing is other than another. There is no clock, no distance and no number at the start. Shape and motion must come out of it.
+**What it cannot do.** It cannot choose the question (Q12, Q13). It cannot say whether nature supplies the missing thing (Q37).
 
-**What it cannot do.** It cannot choose the question. You give it a question, and it tells you exactly what the answer needs.
+## The same algorithm in seven places
 
-## Where each part comes from
+| Date | Where | What it says |
+|---|---|---|
+| Dec 12 | `Obeliskal-Theory` glossary (Q1) | "tests whether a requested answer is constant on each class of cases with the same available record" |
+| Dec 17, 03:45 | v7 referee note (Q36, Q38) | The same test. The Core program "returns the collision, the minimum probe that repairs it, and the smallest observation-preserving quotient" |
+| Dec 17 or later | v7 `CANON.md` (Q4 to Q7) | "What is forced?", "What is supplied?", "What is the minimum repair?", "What is the next irreducible reduction?" |
+| Dec 17 or later | A study README. Only an excerpt is here (Q39) | "Every theorem follows the **Obelisk Algorithm**", and then the same four questions |
+| Dec 18, 19:23 UTC | The closing synthesis of session COMPARISON (Q35) | The six steps above |
+| Dec 20 to 21 | The `.obl` conversation (Q3, Q8, Q33) | "Strip everything supplied." Then show the recovery, or show "exactly what is missing" |
+| No date | A Lean file (Q40) | Names the three parts in the program: `collision`, `protection` (smallest repair) and `closePartition` (smallest state to keep) |
 
-| Part | Date | Source | Quote |
-|---|---|---|---|
-| The test, defined by name | Dec 12 | Q1 | "tests whether a requested answer is constant on each class of cases with the same available record" |
-| The test, after the request "Use the obelisk algorithm only to prove it" | session began Dec 11 | Q2 | "If two cases share a record and require different answers, that record is insufficient." |
-| The smallest repair | Dec 21, 00:11 UTC | Q3 | "It should determine exactly what must survive to resolve it." |
-| The four questions | Dec 17 or later | Q4 to Q7 | "What is forced?", "What is supplied?", "What is the minimum repair?", "What is the next irreducible reduction?" |
-| The same four, as the required end of a report | session began Dec 12 | Q32 | "(1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction" |
-| Its job in one line | Dec 20, 9:11 PM | Q33 | it should "exhibit the recovery", or establish "exactly what is missing" |
-| Strip what is supplied | Dec 21, 00:27 UTC | Q8 | "Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling." |
-| Prefer what supplies least | session began Dec 11 | Q9 | "the one configuration across all possible sets that contains the least amount of axiomatic or stipulating information" |
-| The start | session began Dec 11 | Q10 | "it is just charge and otherness" |
-| Nothing measured at the start | session began Dec 19 | Q11 | "NO GLOBAL CLOCK NON EUCLIDIAN METRICLESS PRIMITIVES THE GEOMETRY EMERGES AS WITH DYNAMICS" |
-| The limit | session began Dec 11 | Q12, Q13 | "The requested answer is an input to the verifier." |
+No other list of steps found so far disagrees. The name is sometimes used for something narrower: the signed multiplication inside Core (`S-sessions-042-065`), or one rule for which pair acts next (`S-sessions-048-055`).
 
 ## How the versions relate
 
@@ -48,7 +47,7 @@ Then strip away something that you supplied, and run it again.
 |---|---|---|
 | v4 | Dec 8 to 9 | Set the starting point: expressions exist, they may compete and compose, energy drives them, and time is not the main driver (Q14). The test is not in it by name. |
 | v5 and v6 | v5 by Dec 5, v6 Dec 15 | Hold the test as a proved statement (Q15). v6 took it over from v5 with "Proofs unchanged" (Q16). |
-| Core | Dec 13 | Runs the test on finite tables. It returns the pair, the smallest repair and the smallest state you must keep (Q17). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
+| Core | Dec 13 | Runs the test on finite tables (Q17, Q38). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
 | v7 | Dec 17 or later | `CANON.md` turns the test into the four-question loop (Q4 to Q7). |
 | `.obl` | Dec 18 to 20 | Turns the test into a language. A question is built from `input`, `other` (do the two differ?) and `change` (are both true?). One judgement stands outside it: `recover(record, query)` (Q18). A larger 32-word version runs for finite tables (`reports/A-obl-001.md`). |
 | `.obl`, Dec 21 | Dec 21 | Makes each expression one AI session with a private context, and cuts the 32 words to 31 (Q19). It is not built yet (Q20). |
@@ -59,10 +58,10 @@ The notebook page has the same move in its simplest form. Under "Model Calls" it
 
 1. **What makes the next thing happen.** The test shows which next steps are possible. It does not make one happen (Q22). The Dec 21 morning text adds that least cost and symmetry do not choose one either. It keeps every compatible next state, because picking one would add a rule (Q34).
 2. **"100% deterministic".** Proved for the small language (Q23). Refuted, in the running version, for the claim that the complete present state always forces one direction (Q24). Not established for the axioms alone (Q25).
-3. **How much comes from otherness alone.** Five sessions read so far asked, round after round, whether charge or otherness alone forces something. Most rounds needed something added (reports `S-sessions-026`, `033`, `035`, `038`, `046`). The final summary of one of them says time, gravity and full quantum mechanics are not established this way (Q26).
+3. **How much comes from otherness alone.** Five sessions read so far asked, round after round, whether charge or otherness alone forces something. Most rounds needed something added, and the test says exactly what (reports `S-sessions-026`, `033`, `035`, `038`, `046`). The final summary of one of them says time, gravity and full quantum mechanics are not established this way (Q26).
 4. **Two `.obl` designs, both dated Dec 21.** One is the 31-word session language. The other is a language that finds the smallest state you must keep (Q27). Nothing read so far says which one wins.
 5. **Is, isn't, both, neither against forced true, forced false, free, impossible.** Some text treats these as the same four things (`B-recovery-exports-002-007`). The Dec 21 text says that a translation must be chosen first (Q28).
-6. **How old the idea is.** The older folders are not read yet.
+6. **How old the idea is.** The older folders are not read yet. One Nov 17 note asks if the algorithm is an "anti-signal walk" that finds its way by exclusion (`J-extra-055-005`). That is a lead, not a finding.
 
 ## The leads from the first session
 
@@ -100,7 +99,7 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q15 | 2026-12-05 or earlier | `6-older/20261222-repo-obelisk-v5/Obelisk/Recovery.lean` | 5 |
 | Q16 | 2026-12-15 or earlier | `2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Recovery.lean` | 2 |
 | Q17 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/README.md` | 34 |
-| Q18 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 14 |
+| Q18 | 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 22 |
 | Q19 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/01_ARC_OF_REASONING_AND_FORMULATION_CHRONICLE.md` | 74 |
 | Q20 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/05_SOVEREIGN_31_WORD_AGENT_HARNESS_SPECIFICATION.md` | 73 |
 | Q21 | 2026-12-19 or 20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2452 |
@@ -117,6 +116,14 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q32 | date unknown (session began 2026-12-12) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29` | 5716 |
 | Q33 | 2026-12-20, 9:11 PM on the screen | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!sources/S11.md` | 119 |
 | Q34 | 2026-12-21 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!sources/S07.md` | 2094 |
+| Q35 | 2026-12-18, 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` | 10704 |
+| Q36 | 2026-12-17, 03:45 | `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md` | 112 |
+| Q37 | 2026-12-17 | `3-studies/whole-picture-and-reviews/grand-synthesis-1218-d/Turns.tsv` | 65 |
+| Q38 | 2026-12-17 | `2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md` | 110 |
+| Q39 | 2026-12-17 or later | `4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-paper-discovery-20261220/works.csv` | 8230 |
+| Q40 | date unknown | `3-studies/outside-problems/lane3-dynamic-ports-noisy-synthesis-and-approval/lean/ObeliskAlgorithmForcedSynthesis.lean` | 13 |
+| Q41 | 2026-12-18, 19:23 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28` | 10659 |
+| Q42 | 2026-12-17 or later | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/CANON.md` | 19 |
 
 ## What has not been read, and what is missing
 
