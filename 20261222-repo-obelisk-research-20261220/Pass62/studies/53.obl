@@ -1,0 +1,17 @@
+model PendingAndFirstPair {
+  case [silentTie,silentEmit,pendingATie,pendingAEmit,pendingBTie,pendingBEmit]
+}
+read emittedFirstIsB = [0,0,0,0,0,0]
+read emittedSecondIsB = [0,0,0,0,0,0]
+read pendingA = [0,0,1,1,0,0]
+read pendingB = [0,0,0,0,1,1]
+read firstIsB = [1,0,0,0,1,0]
+read secondIsB = [1,1,0,1,1,1]
+read pending = other(pendingA,pendingB)
+read emittedFirstPair = other(firstIsB,secondIsB)
+refute covers([emittedFirstIsB,emittedSecondIsB,pendingA,pendingB],emittedFirstPair)
+refute covers(pendingA,pending)
+prove covers([pendingA,pendingB],pending)
+refute covers(firstIsB,emittedFirstPair)
+refute covers(secondIsB,emittedFirstPair)
+prove covers([firstIsB,secondIsB],emittedFirstPair)

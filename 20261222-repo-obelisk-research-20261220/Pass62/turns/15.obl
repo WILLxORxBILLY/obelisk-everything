@@ -1,0 +1,30 @@
+model Inquiry { case [t01a28369u1,t01a28369u2,t01a28369u3,t01a28369u4,t01a28369u5,t01a28369u6,t01a28369u7,t01a28369u8,t01a28369u9,t01a28369u10,t01a28369u11,t01a28369u12,t01a28369u13,t01a28369u14,t01a28369u15,t01a28369u16,t01a28369u17,t01a28369u18,t01a28369u19,t01a28369u20,t01a28369u21,t01a28369u22,t01a28369u23,t01a28369u24,t01a28369u25,t01a28369u26,t01a28369u27,t01a28369u28,t01a28369u29,t01a28369u30,t01a28369u31,t01a28369u32,t01a28369u33,t01a28369u34,t01a28369u35,t01a28369u36] }
+read user = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read final = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1]
+read hidden = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptRevision = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1]
+read responseRevision = [1,1,1,0,1,1,0,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,0,1,1,0,0,1,1,1,0,1]
+read promptClaim = [1,1,1,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0]
+read responseClaim = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1]
+read promptTest = [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseTest = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1]
+read promptExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,1,1,0]
+read responseExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,1,1,1,1]
+read promptLimitation = [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]
+read responseLimitation = [0,0,0,0,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read visible = other(one,hidden)
+read paired = change(user,final)
+read completePair = change(visible,paired)
+read unlinked = change(responseClaim,other(one,responseExpression))
+read revisit = change(responseRevision,responseClaim)
+read unqualified = change(responseTest,other(one,responseLimitation))
+refute covers(responseClaim,unlinked)
+refute covers(responseTest,unqualified)
+refute covers(responseRevision,revisit)
+prove covers(final,completePair)
+refute covers(promptClaim,responseClaim)
+refute covers(responseExpression,responseTest)
+prove covers([responseClaim,responseExpression],unlinked)
+prove covers([responseTest,responseLimitation],unqualified)
+prove covers([responseRevision,responseClaim],revisit)

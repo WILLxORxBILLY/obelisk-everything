@@ -1,0 +1,7 @@
+# Local statements fixed before external searches
+
+- MS145. Minimize violated signed isotropic triples in the nondegenerate binary Pauli elliptic or hyperbolic quadrics and the full symplectic polar space, normalize by total lines. Threshold 1/5. New claims also include 5/17 irreducibility on Q⁻(7,2), unique optimum orbits and gap to 1/2 of order 2⁻ᴺᐟ².
+- MS147. Positive generator of a primitive Heisenberg QMS on M₂, KMS self-adjoint for faithful nontracial σ. At p=4 and positive X test the weighted inequality E₂(I₂,₄ X) ≤ E₄(X), with Eₚ normalized by pp′/4. Published definition and exact GKSL/KMS constraints need independent checks.
+- MS148. In the (4,4,2,2) scenario the full behavior given by C=I₄ and zero marginals does not certify four mutually anticommuting reflections. Distinct claims involve minimal realization dimension, a full 4×8 hypercube XOR test, a 4×7 test minimal within a specified SOS model, and robustness.
+- MS149. Physical permutation automorphisms of strictly self-dual binary CSS codes induce the full logical bilinear O(6,2), Sp(6,2), O(7,2), O(8,2) on C⊥/C. Retain exact code assumptions, distances and the all-ones criterion.
+- MS150. Exact equality and repair for the auxiliary-variable mixed Lᵣ(Pᵤ) ratio for Sibson information, using inner Lᵝ(Pₓ) norm with β conjugate to α. Distinguish conditional-PMF and Radon–Nikodym arrays, the phase boundary r=β and equality at r=∞.

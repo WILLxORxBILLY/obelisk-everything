@@ -1,0 +1,63 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{certificate}[theorem]{Certificate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\title[A stabilizer ceiling for public readout]{A Stabilizer Ceiling for Publicly Recorded Qubits}
+\author{Anonymous preprint}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+A device must publish a noisy copy of an unknown even-weight basis state of
+eight qubits, each bit flipped with probability $1/5$, and only afterwards
+estimate the relative phase of a random pair of positions. Because the report
+law is fixed exactly, every instrument under comparison has the same public
+statistics. How much contrast can the later phase estimate still achieve?
+Every instrument whose Kraus operators are flat on an affine support, and in
+particular every instrument with stabilizer Choi vectors, has average contrast
+at most $13148/78125$. The bound is attained by a stabilizer instrument. An
+explicit three-qubit instrument with unequal amplitudes publishes the same
+report and reaches
+$929987528063646/62500000^2$. The proof averages a coset bound for one Kraus
+operator against the report law.
+\end{abstract}
+
+\maketitle
+
+\input{part-intro}
+\input{part-ceiling}
+\input{part-formal-ceiling}
+\input{bib}
+
+\end{document}

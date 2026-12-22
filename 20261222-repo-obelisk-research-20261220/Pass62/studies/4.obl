@@ -1,0 +1,13 @@
+model ProductiveContact { case [none,delayFour,delaySeven,delayNine,delaySeventeen] }
+read pooled = [1,1,1,1,1]
+read participantOne = [0,0,0,0,1]
+read participantTwo = [0,0,0,1,0]
+read participantFourOutput = [0,0,0,0,0]
+read contact = change(participantOne,participantTwo)
+prove force(pooled,1,participantOne,"free")
+prove force(pooled,1,participantTwo,"free")
+prove force(pooled,1,contact,0)
+prove force(pooled,1,participantFourOutput,0)
+prove covers(pooled,contact)
+refute covers(pooled,participantOne)
+refute covers(pooled,participantTwo)

@@ -1,0 +1,10 @@
+model OwnershipAfterPooling { case [firstOnly, secondOnly, bothOwners] }
+read pooledAnswer = [1,1,1]
+read firstCanAnswer = [1,0,1]
+read secondCanAnswer = [0,1,1]
+read bothCanAnswer = change(firstCanAnswer,secondCanAnswer)
+prove covers([firstCanAnswer,secondCanAnswer],bothCanAnswer)
+refute covers(pooledAnswer,firstCanAnswer)
+refute covers(pooledAnswer,secondCanAnswer)
+refute covers(firstCanAnswer,bothCanAnswer)
+refute covers(secondCanAnswer,bothCanAnswer)

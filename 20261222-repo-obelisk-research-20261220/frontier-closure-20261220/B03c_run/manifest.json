@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "claim_id": "B03c",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3.12",
+    "-B",
+    "B03c_check.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Two-seven-cycle fixed CSS pairs with active logical action at n=14,15 and k=3. Distance at least four survivors are covered by the two printed representatives. Logical group orders, coset spectra and distinguishing coefficients match.",
+    "coefficient_domain": "F2 via integer masks, exact integers for counts",
+    "conventions": "low bit first, global X/Z exchange, physical site permutations",
+    "inputs": [
+      "Witness rows and logical bases hardcoded from POST.md lines 38-39,47"
+    ],
+    "bounds": {
+      "n_min": 14,
+      "n_max": 15,
+      "k": 3
+    },
+    "non_claims": [
+      "No enumeration of signed generators or non-CSS stabilizers"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-20T19:56:09.753838+00:00",
+    "runtime_seconds": 2.285845,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 120.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "B03c_check.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "B03c_check.py",
+      "sha256": "d9197e468713ad98f3e21db6d56dd6a7fd9abc49d2676c9f0acb7be6454d5ba4",
+      "sha256_after": "d9197e468713ad98f3e21db6d56dd6a7fd9abc49d2676c9f0acb7be6454d5ba4"
+    }
+  ],
+  "output_directory": "B03c_run",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "B03c_run/stdout.txt",
+      "sha256": "eb3ec640d89988bbeec4de6f22abd2b73c455cc006ce2fa938ec86274515a1a4",
+      "kind": "log"
+    },
+    {
+      "path": "B03c_run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

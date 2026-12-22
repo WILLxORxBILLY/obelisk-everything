@@ -1,0 +1,30 @@
+model Inquiry { case [t01a290dbu1,t01a290dbu2,t01a290dbu3,t01a290dbu4,t01a290dbu5,t01a290dbu6,t01a290dbu7,t01a2913bu1,t01a2913bu2,t01a2913bu3,t01a2913bu4,t01a2913bu5,t01a2913bu6,t01a2913bu7,t01a2913bu8,t01a2913bu9,t01a2913bu10,t01a2913bu11,t01a2913bu12,t01a2913bu13,t01a2913bu14,t01a2913bu15,t01a2913bu16,t01a2913bu17,t01a2913bu18,t01a2913bu19,t01a2913bu20,t01a2913bu21,t01a2913bu22,t01a2913bu23,t01a2913bu24,t01a2913bu25] }
+read user = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read final = [1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1]
+read hidden = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptRevision = [0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0]
+read responseRevision = [1,1,0,1,0,1,0,0,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,0,0,1,1,1,1,1]
+read promptClaim = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+read responseClaim = [1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1]
+read promptTest = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseTest = [1,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1]
+read promptExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,1,1,0,1]
+read responseExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptLimitation = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,1,0,1,0,1,0,1,0,0,0,1,0,0]
+read responseLimitation = [1,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read visible = other(one,hidden)
+read paired = change(user,final)
+read completePair = change(visible,paired)
+read unlinked = change(responseClaim,other(one,responseExpression))
+read revisit = change(responseRevision,responseClaim)
+read unqualified = change(responseTest,other(one,responseLimitation))
+refute covers(responseClaim,unlinked)
+refute covers(responseTest,unqualified)
+prove covers(responseRevision,revisit)
+prove covers(final,completePair)
+refute covers(promptClaim,responseClaim)
+refute covers(responseExpression,responseTest)
+prove covers([responseClaim,responseExpression],unlinked)
+prove covers([responseTest,responseLimitation],unqualified)
+prove covers([responseRevision,responseClaim],revisit)

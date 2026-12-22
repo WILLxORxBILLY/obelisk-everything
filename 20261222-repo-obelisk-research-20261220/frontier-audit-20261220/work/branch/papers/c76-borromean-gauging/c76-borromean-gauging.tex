@@ -1,0 +1,547 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\addtolength{\textheight}{3pt}
+\usepackage{microtype}
+\allowdisplaybreaks
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title[Abelian-invisible cocycles and Borromean signs]
+{Abelian-Invisible 4-Cocycles and Borromean Three-Loop
+Sign Inversion in $(3+1)$D $Q_8\times C_2$ Gauge Theory}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 81T45; Secondary 20J06, 57R56}
+\keywords{Dijkgraaf--Witten theory, group cohomology, loop braiding,
+Borromean rings, finite gauge theory}
+\begin{document}
+\begin{abstract}
+Topological $(3+1)$-dimensional Dijkgraaf--Witten theories, classified by
+$H^4(G,U(1))$, can carry multi-loop braiding phases that vanish for every
+particle-particle statistic and every two-loop statistic. Concrete
+finite-group realizations that isolate a pure three-loop obstruction are
+scarce. For the order-$16$ group $G=Q_8\times C_2$ we construct an explicit
+$\frac12\mathbb Z/\mathbb Z$-valued $4$-cocycle $\omega$ representing a
+nontrivial class in $H^4(G,U(1))$ that is invisible to every proper subgroup
+and every two-flux slant: its restriction is a coboundary on all $18$ proper
+subgroups, and its double slant is the coboundary of an explicit $1$-cochain
+for every ordered pair of fluxes, in particular for all $160$ commuting
+pairs. Up to coboundaries, $[\omega]$ is the unique nontrivial class that
+trivializes on every abelian subset. The class is detected by its single
+slant along the central factor $t$, which is nontrivial in $H^3(Q_8,U(1))$
+and reverses the gauge-invariant spin-$+1$ Borromean trace on the fluxes
+$i,j,k$ from $+8$ in the untwisted theory to $-8$ in the twisted theory.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Dijkgraaf--Witten theory assigns to a finite group and a class in its
+fourth cohomology a topological gauge theory in dimension $3+1$
+\cite{DW}. Loop excitations in such theories have braiding data that are
+invisible to particle braiding
+\cite{WL,JMR,WW,PWY}. The same cohomology class is the associator of a
+group-theoretical fusion $2$-category
+\cite{KPY,LWZ}. The calculation below separates those two layers for one
+group of order $16$.
+
+Write $G=Q_8\times C_2$. The cocycle $\omega$ defined in
+Section~\ref{cocycle} is nontrivial on $G$, but its restriction to every
+proper subgroup is a coboundary, and every double slant is a coboundary.
+Thus no proper subgroup detects the class, and no double slant does.
+The single slant along the central flux $t$ is nontrivial in
+$H^3(Q_8,U(1))$, and the three-loop sign below is detected through that
+slant. The same class reverses the sign of one Borromean three-loop
+trace, with the three fluxes labeled by $i$, $j$ and $k$ and with spin
+$+1$ on each line. The trace is $+8$ without the twist and $-8$ with it.
+
+
+\section{The group and the cocycle}
+\label{cocycle}
+Write $G=Q_8\times C_2$, with elements pairs $(q,a)$, $q\in Q_8$ and
+$a\in\{0,1\}$. The product is quaternion multiplication in $q$ and addition
+modulo $2$ in $a$. Write $t$ for the generator of the second factor. The
+cocycle is built from three homomorphisms to $\mathbb Z/2$. For the formulas,
+label a quaternion by $4s+u\in\{0,\ldots,7\}$, where $s\in\{0,1\}$ is the sign
+and $u\in\{0,1,2,3\}$ labels $1,i,j,k$, and label $(q,a)$ by $8a+q$. Write
+$q(g)$ for that quaternion coordinate. The characters are
+\begin{align*}
+x(4s+u)&=1\text{ if }u\in\{1,3\},\quad 0\text{ otherwise},\\
+y(4s+u)&=1\text{ if }u\in\{2,3\},\quad 0\text{ otherwise},
+\end{align*}
+extended to $G$ through $q(g)$, and $\alpha(8b+q)=b$.
+All three take values in $\mathbb Z/2$ and are homomorphisms.
+
+\begin{definition}
+\label{omega}
+The normalized representative of the class under study is
+\[
+\omega(g,h,k,l)=\frac12\, x(g)\,x(h)\,y(k)\,\alpha(l)
+\in\tfrac12\mathbb Z/\mathbb Z.
+\]
+The associated $U(1)$-valued cochain is $\exp(2\pi i\,\omega)$.
+\end{definition}
+
+The inhomogeneous coboundary of a $3$-cochain $\eta$, with trivial
+action, is
+\begin{equation}
+\label{cob3}
+\begin{aligned}
+(\delta\eta)(g,h,k,l)
+&=\eta(h,k,l)-\eta(gh,k,l)+\eta(g,hk,l)\\
+&\qquad-\eta(g,h,kl)+\eta(g,h,k).
+\end{aligned}
+\end{equation}
+The coboundary of a rational $4$-cochain $f$ is
+\begin{equation}
+\label{cob4}
+\begin{aligned}
+(\delta f)(g,h,k,l,m)
+&=f(h,k,l,m)-f(gh,k,l,m)+f(g,hk,l,m)\\
+&\qquad-f(g,h,kl,m)+f(g,h,k,lm)-f(g,h,k,l).
+\end{aligned}
+\end{equation}
+A $4$-cochain with values in $\mathbb Q/\mathbb Z$ is a \emph{coboundary
+on a subset} $A$ when, for some rational $3$-cochain $\eta$, it differs
+from $\delta\eta$ by an integer on every quadruple from $A$. It is a
+cocycle when $\delta f$ is integral on $G$.
+
+\begin{lemma}
+\label{c3}
+On $Q_8$, the cochain $c_3(g,h,k)=x(g)x(h)y(k)$ satisfies
+\[
+c_3(h,k,l)+c_3(gh,k,l)+c_3(g,hk,l)+c_3(g,h,kl)+c_3(g,h,k)=0
+\]
+in $\mathbb Z/2$.
+\end{lemma}
+\begin{proof}
+Since $x$ and $y$ are homomorphisms to $\mathbb Z/2$,
+\begin{align*}
+c_3(h,k,l)+c_3(gh,k,l)
+&=x(k)y(l)\bigl(x(h)+x(gh)\bigr)=x(g)x(k)y(l),\\
+c_3(g,hk,l)
+&=x(g)y(l)\bigl(x(h)+x(k)\bigr),\\
+c_3(g,h,kl)+c_3(g,h,k)
+&=x(g)x(h)y(l).
+\end{align*}
+The sum is $2x(g)x(k)y(l)+2x(g)x(h)y(l)=0$ in $\mathbb Z/2$.
+\end{proof}
+
+\begin{theorem}
+\label{cocyclethm}
+The cochain $\omega$ is a $4$-cocycle with values in
+$\frac12\mathbb Z/\mathbb Z$. Equivalently, $\exp(2\pi i\,\omega)$ is a
+$4$-cocycle with values in $U(1)$.
+\end{theorem}
+\begin{proof}
+Write $X,Y,\alpha$ for the three characters of Definition~\ref{omega}, and
+write products in $G$. The six-term sum for $2\omega$, reduced modulo
+$2$, is
+\begin{align*}
+&X(h)X(k)Y(l)\alpha(m)+X(gh)X(k)Y(l)\alpha(m)\\
+&+X(g)X(hk)Y(l)\alpha(m)+X(g)X(h)Y(kl)\alpha(m)\\
+&+X(g)X(h)Y(k)\alpha(lm)+X(g)X(h)Y(k)\alpha(l).
+\end{align*}
+If $\alpha(l)=\alpha(m)=0$, every term vanishes. If $\alpha(l)=1$ and $\alpha(m)=0$, only
+the last two terms survive, and they are equal, so their sum is even.
+If $\alpha(m)=1$, the first five terms, or the first four together with the
+last, reproduce the sum in Lemma~\ref{c3} on the quaternion coordinates,
+according as $\alpha(l)$ is $0$ or $1$. In every case the sum is even. Thus
+the alternating sum of the halves $\omega$ is an integer. Exponentiating gives the $U(1)$ cocycle identity.
+\end{proof}
+
+The same six-term sum was compared on all $16^5$ tuples by the
+certificate recorded with this article.
+
+\section{The class is nontrivial}
+\label{class}
+An integral $4$-chain is a finite formal sum of quadruples with integer
+coefficients. Its boundary is the alternating sum of the five faces, as
+in the coboundary \eqref{cob3}. The chain is \emph{closed} when those
+faces cancel in pairs. The pairing of a rational $4$-cochain with a
+chain is the corresponding finite sum.
+
+\begin{lemma}
+\label{integral}
+If a real $4$-cochain differs from the coboundary of a real
+$3$-cochain by an integer-valued cochain on the support of a closed
+integral chain, then its pairing with that chain is an integer. Consequently the exponential of the pairing is
+$1$ whenever the cochain is a $U(1)$ coboundary.
+\end{lemma}
+\begin{proof}
+The pairing is linear. An integer-valued cochain pairs with an integral
+chain to an integer. It remains to treat a coboundary $\delta\eta$.
+Expanding the definition, the pairing of $\delta\eta$ with a chain
+equals the pairing of $\eta$ with the boundary. On a closed chain the
+boundary is a sum of pairs $(F,-F)$, so that pairing vanishes.
+Exponentiating an integer gives $1$.
+\end{proof}
+
+Let $c$ be the integral $3$-chain of $Q_8$ with the eleven terms
+\begin{align*}
+&(-1;0,0,2),\;(-1;1,0,0),\;(-1;1,1,2),\;(1;1,2,1),\\
+&(-1;1,2,2),\;(-1;1,3,2),\;(-1;1,4,2),\;(-1;1,5,2),\\
+&(-1;1,6,2),\;(1;2,1,2),\;(1;2,3,1).
+\end{align*}
+The chain $c$ is closed in $Q_8$: its four-term boundary cancels, as the
+certificate records. The shuffle product with the circle $[t]$ is therefore
+a closed $4$-chain. That product is the chain $C$ of length
+$44$ whose four slots, for each term $(s;g,h,k)$ of $c$, are
+\[
+(-s;t,g,h,k),\;(s;g,t,h,k),\;(-s;g,h,t,k),\;(s;g,h,k,t).
+\]
+
+\begin{theorem}
+\label{nontrivial}
+The chain $C$ is closed, and its pairing with $\omega$ equals $-3/2$.
+Hence $\omega$ is not a coboundary on $G$, and $\exp(2\pi i\,\omega)$
+represents a nontrivial class in $H^4(G,U(1))$.
+\end{theorem}
+\begin{proof}
+Only the slot $(s;g,h,k,t)$ can contribute, and it contributes
+$s\,c_3(g,h,k)/2$. The three such terms are $(1,1,2)$, $(1,3,2)$ and
+$(1,5,2)$, each with $s=-1$. The pairing is $-3/2$. The same three terms
+give $\langle\iota_t\omega,c\rangle=+3/2$, so the single slant along $t$
+is nontrivial in $H^3(Q_8,U(1))$.
+
+The boundary of $C$ cancels in pairs. This is a finite identity on the
+$220$ faces, recorded by the certificate. Lemma~\ref{integral} then
+excludes a coboundary: $-3/2$ is not an integer, and
+$\exp(2\pi i(-3/2))=-1\neq 1$.
+\end{proof}
+
+The same certificate checks that the coboundary of each of eight
+explicit $3$-cochains changes the pairing of $C$ by an integer. The
+cohomology class, as opposed to the cochain, is therefore stable under
+those gauges.
+
+\section{Invisibility on proper subgroups}
+\label{blind}
+A subset of $G$ that contains the identity and is closed under the
+product is a subgroup: $G$ is finite, so some positive power of each
+element is the identity, and that power supplies the inverse.
+
+\begin{proposition}
+\label{census}
+The group $G$ has exactly $19$ subgroups, of which $18$ are proper.
+Every proper subgroup is contained in one of the three abelian axes
+$M_i,M_j,M_k$ defined below, or is one of the four sections $H_\phi$ of the
+projection $G\to Q_8$. Eleven proper subgroups have order at most $4$, and
+seven have order $8$.
+\end{proposition}
+\begin{proof}
+A finite monoid in which every element has finite order is a group, so the
+subgroups are the subsets that contain the identity and are closed under the
+product. The certificate enumerates them. The eleven subgroups of order at
+most $4$ lie in the axes, the three axes and the four sections $H_\phi$
+account for the seven subgroups of order $8$, and there is no further proper
+subgroup. The characteristic integers of these eighteen subsets, in the
+coordinate chart of Section~\ref{cocycle}, are recorded in
+Section~\ref{formal}.
+\end{proof}
+
+The three abelian axes are
+\begin{align*}
+M_i&=\{g:q(g)\bmod 4\in\{0,1\}\},\\
+M_j&=\{g:q(g)\bmod 4\in\{0,2\}\},\\
+M_k&=\{g:q(g)\bmod 4\in\{0,3\}\}.
+\end{align*}
+Each is isomorphic to $C_4\times C_2$ and has order $8$. On $M_i$ the
+character $y$ vanishes, so $\omega$ vanishes. On $M_j$ the character $x$
+vanishes, so $\omega$ vanishes. On $M_k$ the $3$-cochain
+\[
+e_k(g,h,\ell)=\frac12\,\lfloor q(g)/4\rfloor\,x(h)\,\alpha(\ell)
+\]
+trivializes $\omega$ modulo integers. Indeed, on every quadruple from
+$M_k$ the unsigned six-term sum of $2\omega$ and $2e_k$ is even, which
+is the certificate's identity, and the same lifting used for
+Theorem~\ref{cocyclethm} converts that parity into the rational coboundary
+equation.
+
+The four nonabelian subgroups of order $8$ are the graphs
+\[
+H_\phi=\{8\chi_\phi(q)+q:q\in Q_8\},
+\]
+where $\chi_0=0$, $\chi_1=x$, $\chi_2=y$ and $\chi_3=x+y$. Each is a
+homomorphic section of the projection $G\to Q_8$. On $H_\phi\cong Q_8$, $\omega=\frac12 x^2 y\chi_\phi$. In
+$H^*(Q_8;\mathbb F_2)=\mathbb F_2[x,y,e]/(x^2+xy+y^2,x^2y+xy^2)$
+every degree-$4$ monomial in $x,y$ vanishes, so $\omega|_{H_\phi}$ is a
+coboundary. The certificate checks the same unsigned equation on every
+graph.
+
+\begin{theorem}
+\label{proper}
+The restriction of $\omega$ to every proper subgroup of $G$ is a
+coboundary in $\mathbb Q/\mathbb Z$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{census} it is enough to treat the eighteen proper subgroups.
+The eleven subgroups of order at most $4$ are contained in one of the
+three axes; the certificate checks the containment. They inherit the
+axis trivializations. The three axes themselves were treated above, as
+were the four graphs. There is no further proper subgroup.
+\end{proof}
+
+The same vanishing on abelian subsets is the input of a uniqueness
+statement. If a $4$-cocycle of $G$ is a coboundary on every abelian
+subset, then either it is a coboundary on $G$ or it represents the class
+of $\omega$. The written argument gives the explicit class, its
+nontriviality, and the eighteen restrictions. Uniqueness among classes
+that vanish on every abelian subset is recorded in Section~\ref{formal}.
+
+\section{Commuting two-flux slants}
+\label{slants}
+The slant of $\omega$ along a flux $g$, and the double slant along an
+ordered pair $(g,h)$, are
+\begin{align*}
+\iota_g(a,b,c)
+&=\omega(g,a,b,c)-\omega(a,g,b,c)+\omega(a,b,g,c)-\omega(a,b,c,g),\\
+\tau_{g,h}(a,b)
+&=\iota_g(h,a,b)-\iota_g(a,h,b)+\iota_g(a,b,h).
+\end{align*}
+Define
+\[
+\pi_{g,h}(u)=\frac14\bigl(y(g)\alpha(h)-y(h)\alpha(g)\bigr)x(u).
+\]
+
+\begin{theorem}
+\label{two}
+For every $g,h,a,b\in G$,
+\[
+\tau_{g,h}(u,v)
+=\pi_{g,h}(v)-\pi_{g,h}(uv)+\pi_{g,h}(u).
+\]
+Thus $\tau_{g,h}$ is a coboundary as a cochain on $G$; for commuting
+$g,h$ its restriction to the joint centralizer is a trivial class.
+There are exactly $160$ ordered pairs with $gh=hg$. The count is the
+enumeration recorded in Section~\ref{formal}. The cochain $\tau$ itself need not vanish.
+\end{theorem}
+\begin{proof}
+Substitute Definition~\ref{omega}. The first two terms of $\iota_g$
+cancel, and
+\[
+\iota_g(p,w,r)=\frac12\, x(p)x(w)\bigl(y(g)\alpha(r)-y(r)\alpha(g)\bigr).
+\]
+The first two terms of $\tau_{g,h}$ therefore cancel as well, and
+\[
+\tau_{g,h}(u,v)
+=\frac12\, x(u)x(v)\bigl(y(g)\alpha(h)-y(h)\alpha(g)\bigr).
+\]
+On the other side, the integer identity
+$x(uv)=x(u)+x(v)-2x(u)x(v)$ gives
+\[
+x(v)-x(uv)+x(u)=2x(u)x(v).
+\]
+Multiplying by the coefficient of $\pi_{g,h}$ produces the same value.
+The count of commuting ordered pairs is the finite comparison
+$gh=hg$, which the certificate records as $160$. Vanishing of the class
+is the displayed coboundary equation, whether or not the pair commutes.
+\end{proof}
+
+A companion identity, recorded in Section~\ref{formal}, is narrower. The
+eleven subgroups of order at most $4$ sit in the three axes, every
+abelian axis element commutes with the inserted flux after a possible
+inversion in the axis coordinate, and the resulting axis loop
+differences are coboundaries modulo $16$. The certificate checks the
+containment. The loop identity itself is the one in Section~\ref{formal}.
+
+\section{Borromean three-loop sign inversion}
+\label{borromean}
+The Borromean comparison uses three lines, labeled by the quaternion
+fluxes $i$, $j$ and $k$, each carrying a charge in $\mathbb Z/4$ and an
+internal coset representative. For a flux $a\in\{1,2,3\}$ the two
+representatives are $0$ and the least element of $Q_8$ outside the
+cyclic set $\{0,a,a^2,a^{-1}\}$. A joint state is a triple of such
+decorated lines. There are eight joint states.
+
+Transport of a decorated line $(a,m,r)$ by an element $g\in Q_8$ is the
+unique pair $(\rho,\ell)$, with $\rho$ one of the two representatives of $a$
+and $\ell\in\{0,1,2,3\}$, such that $g\cdot r=\rho\cdot a^\ell$. The
+transported line is $(a,m,\rho)$, and the phase, in units of a quarter
+turn, is
+\[
+m\ell+s\,x(g)\,y(a)\pmod 4.
+\]
+The base holonomy is the central flux $t$. The formulas in the proof of
+Theorem~\ref{two} give
+\begin{align*}
+\pi_{a,t}(g)&=\frac14 y(a)x(g),&
+4\pi_{a,t}(g)&=x(g)y(a),\\
+\iota_t(d_1,d_2,d_3)&=-\frac12 x(d_1)x(d_2)y(d_3),&
+4\iota_t\omega&\equiv 2x(d_1)x(d_2)y(d_3)\pmod 4.
+\end{align*}
+The first line is the quarter-turn term and the second is the triple phase.
+Here $s\in\{0,1\}$ is the twist bit: $s=0$ is the untwisted vacuum and
+$s=1$ is the theory twisted by $\omega$. A crossing of two adjacent
+lines applies this transport, or its inverse, and adds the difference of
+the triple phases
+\[
+2s\,x(d_1)x(d_2)y(d_3)
+\]
+evaluated on the three line degrees before and after the crossing. The
+Borromean word is the length-$6$ sequence that crosses the first pair,
+then inversely crosses the second pair, three times. The trace retains
+the states that return to themselves, with weight $i^{\varphi}$ for
+total phase $\varphi$. Every phase arising here is $0$ or $2$, so those
+weights are $+1$ and $-1$.
+
+Spin $+1$ means that the self-transport phase of each line vanishes. For
+the twist bit $s$ this fixes the charges
+\[
+\bigl(i,0\bigr),\;\bigl(j,0\bigr),\;\bigl(k,(-s)\bmod 4\bigr).
+\]
+
+\begin{theorem}
+\label{trace}
+For these labels and this word, every one of the eight joint states
+returns to itself. The total phase is $0$ when $s=0$ and $2$ when
+$s=1$. The trace is therefore $+8$ in the untwisted theory and $-8$ in
+the theory twisted by $\omega$.
+\end{theorem}
+\begin{proof}
+The state space, the transport rule and the word are finite. The
+certificate evaluates all eight states in both theories. Each state is
+fixed, and the phases are constant on the state space, equal to $0$ or
+$2$ according to the twist. A phase of $2$ quarter-turns is the sign
+$-1$. The traces are $8\cdot 1$ and $8\cdot(-1)$.
+\end{proof}
+
+\begin{remark}
+\label{inversion}
+For fixed charges the two traces coincide and the triple phase telescopes
+on fixed states. The inversion is carried by the quarter-turn shift
+$s\,x(k)y(k)$ of the $k$-line's self-transport phase, that is, by the
+spin-$+1$ labelling.
+\end{remark}
+
+The same evaluation was repeated after the listed rephasings of the
+triple phase. The traces remained $+8$ and $-8$. This checks invariance
+under those rephasings; a full gauge check would transport
+$\omega\mapsto\omega+\delta\eta$ through this section.
+
+The labels are part of the statement. A different assignment of fluxes,
+or a different spin, is a different braiding question. The calculation
+is a compactified three-strand closure with a base holonomy. It is not
+identified here with every spacetime triple link.
+
+\section{Formal verification and computational certificates}
+\label{formal}
+The kernel-checked statements are Lean~4.36.0 declarations
+\cite{Lean4,Mathlib}. Their proofs use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. They contain no
+incomplete proof. The written arguments above are the mathematical
+content. The declarations record the same conclusions, together with
+the uniqueness dichotomy and the axis loop identity, which are not
+re-derived as written proofs. Theorem~\ref{trace} and the count $160$ are finite enumerations,
+recorded with the source of this article.
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+Declaration & Statement \\
+\midrule
+\texttt{C76Gauging.census} &
+Proposition~\ref{census} \\
+\texttt{C76Gauging.complete} &
+every proper subgroup is one of the eighteen \\
+\texttt{C76Gauging.proper\_blind} &
+Theorem~\ref{proper} \\
+\texttt{C76Gauging.two\_exact} &
+the identity in Theorem~\ref{two}; the count $160$ is not in this declaration \\
+\texttt{C76Gauging.all\_abelian\_loops} &
+axis form of the abelian vanishing \\
+\texttt{C76Gauging.blind\_dichotomy} &
+abelian-blind cocycles match $0$ or $\omega$ \\
+\texttt{C76Gauging.\allowbreak C76GaugingSeparation} &
+cocycle, nontriviality on $G$, and triviality on abelian subsets and proper subgroups \\
+\texttt{ObeliskV6.\allowbreak Bridges.\allowbreak QuaternionFourClass.\allowbreak not\_coboundary} &
+Theorem~\ref{nontrivial} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+A single-threaded program using only the standard library checks seven
+families of identities. Its output matches the seven lines recorded with
+the source of this article.
+\begin{itemize}
+\item The six-term cocycle sum is even on all $16^5$ tuples.
+\item The chain $C$ is closed and pairs with $\omega$ to $-3/2$.
+\item There are exactly eighteen proper subgroups. In the coordinate chart
+their characteristic integers are
+$1,17,257,4097,51,85,153,4369,8721,17425,34833,255,43605,52275,26265,13107,21845,39321$.
+\item The two vanishing axes, the cochain $e_k$ on $M_k$, and the four
+graph tables satisfy the coboundary equation.
+\item There are $160$ commuting ordered pairs, and every double slant
+equals the coboundary of $\pi$.
+\item Eight explicit $3$-cochain coboundaries change the pairing of $C$
+by an integer.
+\item The spin-$+1$ Borromean trace is $+8$ and $-8$, and remains so
+under the six listed rephasings of the triple phase.
+\end{itemize}
+
+\begin{thebibliography}{10}
+\bibitem{DW}
+R.~Dijkgraaf and E.~Witten,
+\newblock Topological gauge theories and group cohomology,
+\newblock Comm.\ Math.\ Phys.\ 129 (1990), 393--429.
+
+\bibitem{WL}
+C.~Wang and M.~Levin,
+\newblock Braiding statistics of loop excitations in three dimensions,
+\newblock Phys.\ Rev.\ Lett.\ \textbf{113} (2014), 080403.
+
+\bibitem{JMR}
+S.~Jiang, A.~Mesaros and Y.~Ran,
+\newblock Generalized modular transformations in $(3+1)$D topologically
+ordered phases and triple linking invariant of loop braiding,
+\newblock Phys.\ Rev.\ X \textbf{4} (2014), 031048.
+
+\bibitem{WW}
+J.~Wang and X.-G.~Wen,
+\newblock Non-Abelian string and particle braiding in topological order:
+modular $\mathrm{SL}(3,\mathbb Z)$ representation and
+$(3+1)$-dimensional twisted gauge theory,
+\newblock Phys.\ Rev.\ B \textbf{91} (2015), 035134.
+
+\bibitem{PWY}
+P.~Putrov, J.~Wang and S.-T.~Yau,
+\newblock Braiding statistics and link invariants of bosonic/fermionic
+topological quantum matter in $2+1$ and $3+1$ dimensions,
+\newblock Ann.\ Physics \textbf{384} (2017), 254--287.
+
+\bibitem{KPY}
+R.~Kobayashi, A.~Prem and M.~Yu,
+\newblock Realizing braided fusion $2$-categories as $(3+1)$D mixed-state
+topological orders,
+\newblock arXiv:2610.03864v2, 2026.
+
+\bibitem{LWZ}
+H.~Lin, Q.-R.~Wang and H.~Zheng,
+\newblock Fusion rules for group-theoretical fusion $2$-categories,
+\newblock arXiv:2611.40806, 2026.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\newblock The Lean~4 theorem prover and programming language,
+\newblock in Automated Deduction---CADE~28,
+\newblock Lecture Notes in Computer Science, vol.~12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\newblock The Lean mathematical library,
+\newblock in Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs,
+\newblock ACM, 2020, pp.~367--381.
+\end{thebibliography}
+\end{document}

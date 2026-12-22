@@ -1,0 +1,85 @@
+% Removed from c76-borromean-gauging.tex. Not part of that article.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\title{Sign-action detection for an involution}
+\author{Anonymous preprint}
+\begin{abstract}
+Let an involution act on a finite abelian group. The fixed characters modulo
+equivalence form the dual of a vector space $V$ over $\mathbb F_2$, and the
+shortest list of elements that separates them has length equal to the rank
+of $V$. The same rank bounds the probes that recover a labeled state whose
+conflicts are avoided by a subspace.
+\end{abstract}
+\maketitle
+\section{Sign-action detection}
+\label{signs}
+Let $B$ be an abelian group and let $f\colon B\to B$ be a homomorphism
+with $f\circ f=\mathrm{id}$. Set $K=\ker(f+1)$ and let $D$ be the image
+of $f-1$, which lands in $K$. The quotient $V=K/D$ is a vector space
+over $\mathbb F_2$. Its dimension is the rank of the action. A character
+$q\colon B\to\mathbb Q/\mathbb Z$ is \emph{fixed} when $q\circ f=q$.
+Two fixed characters are \emph{equivalent} when their difference factors
+through $f+1$. Equivalently, since $\mathbb Q/\mathbb Z$ is divisible,
+they agree on $K$.
+
+A finite list of elements of $K$ \emph{separates} the action when any
+two fixed characters that agree on the list are equivalent. A transcript
+is a list of binary readings of a dual vector on $V$. It recovers the
+dual vector when equal transcripts come from equal vectors.
+
+\begin{theorem}
+\label{signinv}
+Let $q$ and $r$ be equivalent fixed characters, and let $c\in K$. For
+any slide, cap and endpoint values $u,v,w,a,b,d$,
+\begin{align*}
+&\bigl(u+v+q(c)\bigr)+(a-b)+b+d\\
+&\qquad-\bigl((u+v-w)+(w+a)+d\bigr)
+=r(c).
+\end{align*}
+\end{theorem}
+\begin{proof}
+The displayed combination equals $q(c)$ by cancellation in the abelian
+group of values. Equivalence on $K$ replaces $q(c)$ by $r(c)$.
+\end{proof}
+
+\begin{theorem}
+\label{minimum}
+Assume $B$ is finite. There is a separating list of length equal to the
+rank, and every separating list is at least that long.
+\end{theorem}
+\begin{proof}
+Every $\lambda\in V^*$ is induced by a fixed character: extend $\lambda$
+from $K$ to $B$ by divisibility of $\mathbb Q/\mathbb Z$; the extension
+vanishes on $\mathrm{im}(f-1)$, hence is fixed. A basis of $V$ separates. Agreement of two fixed characters on a basis
+is agreement of the induced linear forms on $V$, hence agreement on
+$K$, which is equivalence. Conversely, a separating list induces an
+injective linear map from the dual of $V$ to $\mathbb F_2^n$. The
+domain has dimension equal to the rank, so $n$ is at least the rank.
+\end{proof}
+
+Now let $X$ be a finite set of labeled inputs, with a visible label
+$r(x)$ and a hidden dual vector $s(x)\in V^*$. A subspace $U$ of $V^*$ is \emph{avoided} when $r(x)=r(y)$ and $s(x)-s(y)\in U$
+imply $x=y$. A list of linear probes \emph{works} when the pair
+consisting of the visible label and the probe readings recovers $x$.
+
+\begin{theorem}
+\label{restricted}
+Assume $B$ is finite. For each budget $n$, some working list has length
+at most $n$ if and only if some avoided subspace has quotient rank at
+most $n$.
+\end{theorem}
+\begin{proof}
+If $k\le n$ probes work, their common kernel $U$ is avoided: equal
+labels and a difference in $U$ give equal probe readings, hence equal
+inputs. The quotient by $U$ has rank at most $k$. Conversely, if $U$ is
+avoided and the quotient has rank $k\le n$, take a basis of the
+annihilator $U^\circ\subset V$, lifted to $K$. Equal labels and equal readings put the state
+difference in $U$, so the inputs agree.
+\end{proof}
+
+The three theorems identify that minimum with $\dim V$.
+
+
+\end{document}

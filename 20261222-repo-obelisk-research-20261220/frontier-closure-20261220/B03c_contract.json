@@ -1,0 +1,14 @@
+{
+  "claim_id":"B03c",
+  "mathematics":{
+    "assertion_tested":"Two-seven-cycle fixed CSS pairs with active logical action at n=14,15 and k=3. Distance at least four survivors are covered by the two printed representatives. Logical group orders, coset spectra and distinguishing coefficients match.",
+    "coefficient_domain":"F2 via integer masks, exact integers for counts",
+    "conventions":"low bit first, global X/Z exchange, physical site permutations",
+    "inputs":["Witness rows and logical bases hardcoded from POST.md lines 38-39,47"],
+    "bounds":{"n_min":14,"n_max":15,"k":3},
+    "non_claims":["No enumeration of signed generators or non-CSS stabilizers"]
+  },
+  "execution_artifacts":["B03c_check.py"],
+  "software":[{"name":"CPython","version":"3.12.16"}],
+  "randomness":{"used":false,"generator":"","seed":null}
+}

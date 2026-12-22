@@ -1,0 +1,23 @@
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Fintype.card_prod.{u_3, u_4} (α : Type u_3) (β : Type u_4) [Fintype α] [Fintype β] :
+  Fintype.card (α × β) = Fintype.card α * Fintype.card β
+Fintype.card_sum.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] :
+  Fintype.card (α ⊕ β) = Fintype.card α + Fintype.card β
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  #({i ∈ s | p i}) = ∑ i ∈ s, if p i then 1 else 0
+Fintype.sum_ite_eq.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [Fintype ι] [DecidableEq ι] (i : ι)
+  (f : ι → M) : (∑ j, if i = j then f j else 0) = f i
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑(#({x ∈ s | p x}))
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Phantom.Product.z_lower {Q M S R T : Type} [Fintype Q] [Fintype S] [Fintype R] (C : Base S R T) (B : Matrix M Q F)
+  [Fintype M] {b : ℕ} (hb : ∀ (z : S → F), (∀ (t : R → F), z ⬝ᵥ C.A *ᵥ t = 0) → z ⬝ᵥ C.u ≠ 0 → b ≤ wt z)
+  {z : Word Q M S R} (hz : ZLogical C B z) : b ≤ weight z
+Phantom.Product.project_permute {Q M S R T : Type} [Fintype S] [Fintype R] (C : Base S R T) (σ : Equiv.Perm Q)
+  (τ : Equiv.Perm M) (p : Word Q M S R) : project C (permute σ τ p) = project C p ∘ ⇑σ

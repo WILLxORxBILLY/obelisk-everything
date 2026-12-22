@@ -1,0 +1,85 @@
+\section{Formal verification and computational certificates}\label{f-sec:formal}
+The collapse criterion and the doubled-cube separation rest on kernel checks,
+written arguments, and exact finite computations.
+
+\subsection{Kernel-checked statements}
+The declarations below are checked in Lean~4.36.0 with Mathlib~\cite{lean4,mathlib}.
+\emph{Collapse and the finite separation (Section~\ref{k-sec}).}
+\begin{itemize}
+\item \nolinkurl{Collapse.identity} (Theorem~\ref{k-thm-identity}, in a more
+general form), \nolinkurl{Collapse.lower}, \nolinkurl{Collapse.upper} and
+\nolinkurl{Collapse.countNorm} (Corollary~\ref{k-cor-sandwich}, with $\lvert
+C_L\rvert$ in place of $C_L$), \nolinkurl{Collapse.exactThreshold}
+(Theorem~\ref{k-thm-threshold}, with $\lvert C_L\rvert$),
+\nolinkurl{Collapse.forwards} and \nolinkurl{Collapse.backwards}
+(Proposition~\ref{k-prop-crit}), and \nolinkurl{Collapse.collapse_iff}
+(Theorem~\ref{k-thm-collapse}). These hold for systems in any nontrivial
+C$^*$-algebra with its star order.
+\item \nolinkurl{Host.independence} (Lemma~\ref{k-lem-indep}),
+\nolinkurl{Host.tailBound} (Lemma~\ref{k-lem-tail}),
+\nolinkurl{Separate.block} (Lemma~\ref{k-lem-block}) and
+\nolinkurl{Separate.spectralPower} (Lemma~\ref{k-lem-expand}).
+\item \nolinkurl{Lift.finite}: the bound $m\norm{H(u,s)}\le6b$ of
+Theorem~\ref{k-thm-ceiling}, for any symmetric $\pm1$ matrix with orthogonal
+rows of order $m^{2m}$. \nolinkurl{Lift.floorLift}: the lower bound
+$W(F_p)\ge1/2$ through the explicit vectors of
+Proposition~\ref{k-prop-floor}. \nolinkurl{Lift.upperLift},
+\nolinkurl{Lift.simpleLift} and \nolinkurl{Lift.separation}:
+Theorem~\ref{k-thm-separation} with $W\ge1/2$ in place of $W=1/2$, under the
+hypothesis $6k\cdot27^p\le32^p$.
+\item \nolinkurl{Shell.sharp} and \nolinkurl{Shell.sharpFull}: the inequality
+of Theorem~\ref{k-thm-sharp} for vectors in a finite-dimensional real space,
+under weaker hypotheses on the form.
+\end{itemize}
+The hypothesis $6k\cdot27^p\le32^p$ holds at the odd primes $11$ and $13$ only
+for $k=1$, and first holds for $k=2$ at $p=17$. The statement that the uniform
+weights certify the threshold $k=9$ at $p=11$ combines \nolinkurl{Lift.finite}
+with the integer comparison $54b\le8^{11}$ for $b=150676186$, which is checked
+by program and not in Lean.
+
+
+\emph{The doubled cube (Section~\ref{p-sec:pair}).}
+\begin{itemize}
+\item \nolinkurl{Cube.regular}, \nolinkurl{Cube.codegree} and
+\nolinkurl{Cube.mixed} (Lemma~\ref{p-lem:cube}(a), (b) and the four-term
+comparison of (e)); \nolinkurl{Cube.edgeDot} (Lemma~\ref{p-lem:incident});
+\nolinkurl{Cube.freq} and \nolinkurl{Cube.separate}
+(Lemma~\ref{p-lem:tags}); \nolinkurl{Cube.vectorCertificate} (the vector
+family of Theorem~\ref{p-thm:floor} with a direction of squared norm $29$);
+and \nolinkurl{Cube.Wfloor} ($1\le29\norm{\sum_iq_iv_i}^2$ for every finite
+weighted list of pair representatives).
+\item \nolinkurl{PairShell.nuclear}, \nolinkurl{PairShell.interpolation} and
+\nolinkurl{PairShell.fourth} (Lemmas~\ref{p-lem:nuclear}--\ref{p-lem:fourth}),
+and \nolinkurl{PairShell.collapse}, the matrix bound
+$\bigl((\sum_{i,j}\lvert M_{ij}\rvert)/(nr)\bigr)^4r\le3$ under $P\pm M\ge0$
+and $\tr P=n$.
+\item \nolinkurl{Cube.signedEstimate}: Proposition~\ref{p-prop:single} for the
+neighbourhoods of $B_r$ and a \emph{single} unit vector in a real inner
+product space, with isometries in place of the realization. Its hypotheses
+are shown to be satisfiable by \nolinkurl{Cube.signed_witness}, an example in
+which all operators commute and the bounded quantity is zero; it is a
+consistency check, not an extremal example.
+\item \nolinkurl{Shell.pairToLists}: the tensor lift from weight two to an
+even weight $d$, in the version over ordered pairs, which gives the exponent
+$d^2$ instead of $\binom d2$ (Remark~\ref{p-rem:ordered}).
+\end{itemize}
+The vector floor and the tensor lift use different encodings of pairs and are
+not joined formally. The passage from \nolinkurl{Cube.signedEstimate} to the
+operator norm $G_2(B_r)$ of a complex realization, through the supremum over
+unit vectors, and from there to operator norms of fixed even weight, is
+proved in writing only.
+
+
+\subsection{Written proofs}
+Representation independence, the comparison $G\le W$, the upper bound
+$W(F_p)\le 1/2$, the equality $W_d=1/\sqrt{N+1}$, the operator bound on the
+doubled cube, and the passage from weight two to higher even weights are
+written in the text.
+
+\subsection{Computations}
+The program \texttt{checks.py} in the accompanying source recomputes the
+doubled-cube trace identities for $r\le 8$, the thresholds
+$3\cdot 29^2=2523$ and $3\cdot 3^4=243$, the largest $k$ with
+$6k\cdot 27^p\le 32^p$ for odd primes $p\le 59$, and the Gram identities
+for $N=2,4,8,16$. The programs \texttt{k\_check.py}, \texttt{k\_indep.py},
+and \texttt{p\_check.py} repeat the certificates at greater depth.

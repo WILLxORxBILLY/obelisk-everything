@@ -1,0 +1,14 @@
+'Phantom.Product.b03a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.joint_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Physical.physical_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Physical.strings_coordinates' depends on axioms: [propext, Quot.sound]
+'Phantom.Product.Physical.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Phantom.Product.b03a (pk : B03a.Gauge.PK) (hll : B03a.Gauge.HLL) {ε : ℝ} (he : 0 < ε) (he' : ε < 1) :
+  ∃ L U,
+    0 < L ∧
+      0 < U ∧
+        ∀ᶠ (k : ℕ) in Filter.atTop,
+          ∃ n d,
+            Phantom.Product.PhantomCSS k n d ∧
+              2 ^ k ^ 2 ≤ n ∧ 8 < d ∧ L * ↑k ≤ √(Real.log ↑n) ∧ √(Real.log ↑n) ≤ U * ↑k ∧ ↑n ^ (1 - ε) ≤ ↑d

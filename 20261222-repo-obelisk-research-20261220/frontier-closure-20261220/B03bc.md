@@ -1,0 +1,91 @@
+# Independent audit of B03b and B03c
+
+**B03b — proved as written for the minimum length.** The mixed-Pauli converse works under the arithmetic hypotheses below. CSS attains both minima. No finite classification of the optimizers is needed for this conclusion.
+
+**B03c — proved as written by a finite reduction and exhaustive computation.** At length 15, encoding three logical qubits and distance at least four, exactly one binary CSS row-space pair up to coordinate permutations and simultaneous X/Z exchange realizes all ordered logical CNOTs by physical permutations. The minimum length was already known. The uniqueness step survived an independent enumeration.
+
+Reviewed 2026-12-20. In this report, relative proof paths use [the phantom-code project](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes) as root. The relevant proofs are siblings of `frontier/`. The separate hypergraph-product theorem in `frontier/POST.md` supplies neither conclusion.
+
+## B03b. Minimum length for a specified weight budget
+
+[Claim and assumptions](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/sharp/POST.md#L3) · [Point construction](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/sharp/POST.md#L145) · [Line construction and converse](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/sharp/POST.md#L157) · [Earlier formulation](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/symplectic/POST.md#L7)
+
+Let \(S\subseteq\mathbb F_2^{2n}\) be isotropic of dimension \(n-k\) with symplectic form \(x\cdot z'+z\cdot x'\). In one logical symplectic frame the image of site permutations preserving \(S\) contains \((g,g^{-T})\) for all \(g\in GL(k,2)\). The distance is the least site weight in \(S^\perp\setminus S\), required to be at least \(d\). There must exist a spanning set of \(S\) of weight at most \(W\). Y occupies one site. The checks need not be invariant or independent. There is no incidence bound.
+
+Take integers \(k\ge7,\ d\ge2,\ W\ge 2d,\ 2^{k-1}\ge d\). Set \(N=2^k-1,\ D=2^{k-1}-1,\ L=ND/3,\ c=\lceil d/2\rceil,\ b=(W-1)^2\) and \(R=\prod_{p>b}p^{v_p(|GL(k,2)|)}\) over primes. Then, under **\(R>M\)**, the minimum length for either CSS or general stabilizers is
+
+\[
+ M=\begin{cases}
+ cND&2d\le W<3d,\\
+ dN&W\ge3d.
+ \end{cases}
+\]
+
+The proof actually gives \(n\ge\min(R,M)\), so equality \(R=M\) suffices for the length result alone. Strict inequality excludes the large-orbit alternative when studying the structure of minimizers.
+
+### Proof dependencies and adversarial checks
+
+1. **Restriction to cells passed** (sharp lines 175–181). Cut by the fixed sites of each permutation automorphism of prime-power order \(p^a\) with \(p>b\). If the fixed part of a weight-\(\le W\) normalizer paired to one with a light generator, this pairing would persist for every translate of that generator. The moved part must then overlap every translate. Both words already use a fixed site. Each of at most \((W-1)^2\) ordered moved-site pairs hits at most \(p^{a-1}\) shifts, strictly too few. Both restrictions are therefore normalizers. Iteration works even when the defining permutations do not commute because support only decreases and the normalizer property persists. The cells of equal fixed-site signatures are permuted by conjugation. By linearity, the projection \(A_C\) of the whole stabilizer onto each cell extends by zero into \(S^\perp\). Pair that extension with an original stabilizer to obtain local isotropy.
+
+2. **Logical splitting and maximality passed** (181–185). Use the preimage of the specified GL, with no assumption of a group section. The sum of the logical images of the \(A_C\) is invariant and isotropic, hence zero or one logical half by [Mao–Sun–Zhang, Lemma 5.11](https://arxiv.org/html/2609.16542v1#S5.Thmtheorem11). In the zero case the code splits. The logical kernel fixes each nonzero summand as a subspace. GL acts on at most \(k\) summands, trivially by simplicity and order, so there is one active cell carrying all logical operators. This uses the same elementary group step as [Lemma 5.14](https://arxiv.org/html/2609.16542v1#S5.Thmtheorem14), without importing that lemma's distance assumption. In the other case call the half \(V\). Every label of \(V\) can be represented off any one cell, using the other projections of the same stabilizer. A local vector in \(A_C^\perp\) thus extends to a normalizer with label in \(V^\perp=V\). Cancel this label off the cell to realize the vector as a projected stabilizer. Thus \(A_C=A_C^\perp\), and the shortening \(B_C\) is exactly the kernel of its label map.
+
+3. **Prime multiplicities and orbit costs passed** (187–189). At any site in the cell, every \(p\)-element of its stabilizer for \(p>b\) fixes the cell pointwise by definition. The image of a Sylow subgroup is Sylow in the stabilizer's logical image, so this tests full prime powers. With \(s\ge k-2\) independent labels carried there, their pointwise stabilizer has order \(2^{s(k-s)}|GL(k-s,2)|\), with no primes above three. The site orbit index is a multiple of the logical image index and hence of \(R\). The split case uses \(s=k\) from the active logical half, even though the projections of checks themselves have zero label. Otherwise the cell orbit covers the Grassmannian of \(s\)-spaces in equal fibres. Each nonzero cell costs at least \(d\) sites. This gives the point bound since every relevant Grassmannian has at least \(N\) elements.
+
+4. **Why a line is forced passed** (191–197). Below \(3d\), the nonzero projected labels of any light check form an equal pair or are absent. If each cell's set of distinct such labels were independent, choose single-cell representatives from this set for \(a,b,a+b\), available by transitivity. Their sum lies in \(S\). Expanding in light checks and comparing the coefficient of \(a\) cell by cell gives odd versus even total parity. Hence some cell has a dependence and \(s\ge2\). For \(3\le s\le k-3\), the ratio of its minimum orbit size to \(L\) is at least \((2^{k-2}-1)/7>2\). Two or more cells per line already cost \(2dL\ge3cL\), including \(d=3\). At that tie two independent full-weight three-site words with full-weight sum would anticommute. The remaining orbit has one cell per line. Its setwise stabilizer acts as all of \(GL(2,2)\) on the quotient because every line automorphism extends and the fibre is unique.
+
+5. **Mixed-Pauli pivot passed** (199–211). Take the 3-primary part of a lift of the label cycle. Averaging over its cube subgroup is self-adjoint, preserves labels and maps the Lagrangian to a Lagrangian in the fixed sector. Each cycle of size \(3q\) gives a triple repeated \(q\) times, with \(q\) odd. Removing the invariant part of the residual order-three action leaves a moving Lagrangian of dimension \(2m\) for \(m\) triples, still surjecting onto the labels. Each axis is a copy of the irreducible even-triple plane, with nondegenerate dot product. Project jointly and surjectively onto a maximal selection of at most one axis per triple. If the kernel had any nonzero projection at an unused triple, irreducibility would give a further surjective plane while the old data stayed zero. The kernel lives only on the complementary axes of selected triples, where isotropy against arbitrary selected data forces zero. Dimension gives one selected axis at every triple. Lift a basis with only one selected coordinate plane active at a time. Off this pivot every triple uses one axis and pairs to zero with its shift. At the pivot, weight three requires X, Y, Z in some order. Pairing with its shift gives one, unchanged by the odd repetition count, contradicting isotropy. Some basis lift has nonzero label, so \(d\le 2\sum q\) and the cell has at least \(3\sum q\ge3c\) sites. This also handles lifts of order nine or higher.
+
+6. **CSS upper bounds passed** (145–147, 161–173). In both constructions the surviving labels have the point presentation \([a]+[b]=[a+b]\), with \([0]=0\). The inverse to evaluation is additive, giving dimension exactly \(k\). Whole-block permutations and the natural within-block relabellings induce GL and its contragredient. For points, paths of X pairs leave one full Z word per block and the line relations cost \(3d\). The distances are \(d,2^{k-1}\). For lines, the three pair groups of size \(\lfloor d/2\rfloor\) plus three private sites for odd \(d\) cost \(3c\). The three ports have minimum weight \(d\) modulo their sum. The local orthogonal checks cost at most three and links equating occurrences cost \(2d\). A nonzero dual functional hits exactly \(2^{k-2}D\) lines, with one pair site sufficient per affected line, giving distances \(d,2^{k-2}D\). These cover \(d=2\) and both budget endpoints. Mixed logical weight cannot undercut the pure distances in a CSS code because the support contains each pure component's support.
+
+### Arithmetic and remaining scope
+
+For fixed \(W\), [Mao–Sun–Zhang, Lemma 5.6 and proof](https://arxiv.org/html/2609.16542v1#S5.Thmtheorem6) give the required valuation bound. The odd product \(\prod_{i=1}^k(2^i-1)\) has log base two \(k(k+1)/2+O(1)\). For each removed odd prime \(p\), put \(r=\mathrm{ord}_p(2)\) and \(h=\lfloor k/r\rfloor\). Its exponent is \(h v_p(2^r-1)+v_p(h!)=O_p(k)\). Thus \(\log_2 R=k(k+1)/2-O_W(k)\), eventually larger than \(\log_2 M\le 2k+O_W(1)\). This establishes eventual validity for fixed budgets.
+
+**A first passing dimension is unsafe as a permanent cutoff.** For \(d=3,W=10\), the bound removes primes through 81. At \(k=11\), \(R=127\cdot89=11303>6141=M\). At \(k=12\), the new odd factor \(4095=3^2\cdot5\cdot7\cdot13\) leaves \(R\) unchanged, while \(M=12285\). This is a failure of the sufficient test alone. No gap found for the stated length result. The optimizer counts, general LC classification, budgets below \(2d\) and a uniform threshold with growing \(W\) are outside this review.
+
+## B03c. Uniqueness at length 15
+
+[Claim, conventions and reduction](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/POST.md#L3) · [Witness masks and logical bases](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/POST.md#L32) · [Original census](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/reproduce_finding.py#L185)
+
+For an orthogonal binary pair \(X,Z\) the X logical space is \(Z^\perp/X\) and the Z space is its paired dual. Six ordered CNOTs in a common CSS basis generate \(GL(3,2)\). The equivalence here concerns row spaces under physical permutation and global X/Z interchange. Signs, arbitrary local Clifford equivalences, non-CSS codes and hardware realizations lie outside the statement.
+
+**Reduction passed** (root POST lines 13–30). A lifted order-seven logical element has a 7-primary power still acting nontrivially, necessarily of order seven on at most 15 sites. For a single cycle the complement of averaging projects onto its six-dimensional nondegenerate even space. If both projected check spaces are nonzero each has dimension at least three, so they are mutual annihilators in this space. Normalizer differences under the cycle are then checks. If one projection vanishes, all two-site pairs in the opposite sector commute, and distance forces these into the stabilizer. They span the even space. Either way, duality gives trivial action, including for degenerate codes.
+
+Two cycles leave a fixed part of dimension \(n-12\). The two irreducible cubics of \(t^7+1\) give moving parts each isomorphic to a plane over \(\mathbb F_8\). All invariant subspaces split because the three factors are coprime. Each plane has 11 subspaces. All moving simple constituents have binary dimension three. A nontrivial action on the three-dimensional logical quotient therefore uses the whole quotient, forcing moving check dimensions to sum to nine and fixed dimensions to sum to \(n-12\).
+
+**Finite check passed.** I inspected the original program's masks, module generators, dual-space tests and group reduction (lines 185–374). I wrote [an independent checker](B03c_check.py) using polynomial annihilators, explicit subspace sets and the full cycle-normalizer transformations on the printed witnesses. It imports no project code. In each moving plane, the nonzero orbits partition the 63 nonzero vectors into nine lines. The checker pairs the moving choices separately from the fixed choices, tests orthogonality, and tests every support of sizes one through three in both sectors, allowing low-weight stabilizers.
+
+| Length | Invariant subspaces | Fixed pairs × moving pairs | Active ordered pairs | Distances 1 / 2 / 3 / ≥4 |
+|---|---:|---:|---:|---:|
+|14|605|5 × 396|1,980|260 / 880 / 840 / 0|
+|15|1,936|16 × 396|6,336|664 / 2,592 / 2,856 / 224|
+
+The two witness orbits under independent rotations, common nonzero multiplier modulo seven, cycle swap and global X/Z swap have sizes 56 and 168. Their disjoint union equals the survivor set **as row spaces**. For each witness the weight-eight Z words plus zero form a four-space with all 15 distinct nonzero columns. Together with all ones they generate Z. Images of an ordered basis therefore determine every possible site permutation preserving Z. The checker tests all 20,160 invertible basis changes, retains X-preservers and computes their action via the printed dual logical bases.
+
+| Labelled orbit | Physical group | Logical image | Sector distances | Disjoint weight-four pairs in sectors (1,2) / (1,4) |
+|---:|---:|---:|---:|---:|
+|56|168|168|4 / 4|12 / 12|
+|168|7|7|4 / 4|14 / 15|
+
+The differing logical orders prevent any merger by unrestricted permutations or duality. Only the first realizes all \(168=7\cdot6\cdot4\) logical matrices. The checker also scanned all \(2^{15}\) masks per normalizer, verified the paired bases, and confirmed equality of all 64 labelled ordinary Pauli spectra and both complete stabilizer spectra. The differing mixed counts are an independent obstruction for the second witness.
+
+**Remaining gap.** None for the stated finite theorem under ordinary computer-assisted proof standards. The row-space census is outside the scope of the two Lean files as recorded in [root POST line 69](/Users/will/open-probs/existence-and-constraints-of-additional-phantom-codes/POST.md#L69). I did not run Lean. The exact computation can be rerun in this study directory with `python3.12 -B B03c_check.py`. The [contract](B03c_contract.json), [validated manifest](B03c_run/manifest.json) and [output](B03c_run/stdout.txt) record a completed deterministic run under CPython 3.12.16 on macOS arm64, 2.29 s, no truncation or sampling. The original checker was read, the independent checker executed.
+
+## Prior art and scope of the search
+
+- **Known verbatim for the minimum lengths.** Jin Ming Koh et al., *Entangling logical qubits without physical operations*, arXiv:2601.20927v1, [§§III.1–III.2 and Table 2](https://arxiv.org/html/2601.20927v1#S3.T2), give 14 and 15 for three qubits and distances three and four. The catalogue ends at 14 and the larger-code SAT search establishes parameter results. Its length-15 entry supplies no uniqueness count.
+- **Partial or adjacent result only for B03b.** Rui Mao, Weixiao Sun and Shengyu Zhang, *Phantom Codes: Hardness, Rate Optimal qLDPC Constructions, and Distance Limits*, arXiv:2609.16542v1, [Definitions 2.1–2.2](https://arxiv.org/html/2609.16542v1#S2.Thmtheorem1), use precisely these logical actions. [Theorem 1.2](https://arxiv.org/html/2609.16542v1#S1.Thmtheorem2) gives fixed-distance qLDPC families with logarithmic logical dimension. Their [Lemma 5.15](https://arxiv.org/html/2609.16542v1#S5.Thmtheorem15) assumes actual distance strictly above the weight budget. It cannot supply the two minima. B03b does not answer the high-distance attainability question in [Problem 6.2](https://arxiv.org/html/2609.16542v1#S6.Thmtheorem2).
+- **Partial or adjacent results only for both.** Arthur S. Morris and Daniel Malz, *Constraints on phantom codes from automorphism group bounds*, arXiv:2604.15111v1, [Theorems 2 and 4](https://arxiv.org/html/2604.15111v1#Thmtheorem2), bound length and classify CSS equality at \(2^k-1\), which for \(k=3\) is seven. [Koh et al., *Achieving the limits of automorphism gates*, arXiv:2609.19250v1, Theorem 13](https://arxiv.org/html/2609.19250v1#Thmtheorem13), give the stabilizer permutation bound \(2^k-1\). [He et al., arXiv:2607.12948v1, Theorem 3](https://arxiv.org/html/2607.12948v1#Thmtheorem3), concern hypergraph products.
+
+I found no exact prior statement of the two-regime minimum or the length-15 uniqueness result in this bounded sweep. I searched English web and arXiv full-text results for combinations of “phantom codes”, “logical CNOT”, “15,3,4”, “CSS”, “uniqueness”, “permutation”, “classification”, “minimum length”, “projective lines”, “check weight” and “qLDPC”, including a post-September pass. A second pass screened the titles of [36 OpenAlex citations of Koh](https://api.openalex.org/works?filter=cites:W7126182563&per_page=100) and [one of Mao](https://api.openalex.org/works?filter=cites:W7213412706&per_page=100). The latter [explicitly uses multiple blocks](https://arxiv.org/html/2609.37699v1#S1). Selected other leads included [small-code optimization](https://arxiv.org/abs/2604.01282v1), [SAT design](https://arxiv.org/html/2608.23460v1) and [automorphism algorithms](https://arxiv.org/html/2612.29357v1). This was a title screen with targeted primary-source checks. Index lag, terminology and unread papers limit any priority inference.
+
+### Revision record
+
+Independent subagent review of the live local files, with SHA-256 revisions below. The mathematical reduction is shared with the submitted proof. The independent implementation tests its finite consequences.
+
+| File | SHA-256 |
+|---|---|
+| sharp/POST.md | `d87dc1fd6a2694cc715bc04280fa61a165911b6f3aec82c8cbeda8e7cff88a4f` |
+| symplectic/POST.md | `11525ba254550b065e40c02e79f17a14ef2a86f8e2d6e46642dff151ff6ff1ed` |
+| POST.md | `f8a4fe8047c0e894219135c24044645b0560ef68f52e655fd8d1d2491a2f2f78` |
+| reproduce_finding.py | `d9b75bd208f7686199d455d5c2cd9d237beda81a3b5a4ef5be654b7d92f95a0c` |

@@ -1,0 +1,77 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\J}{J}
+\newcommand{\W}{W}
+\newcommand{\Wsp}{\mathcal{W}}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\pol}[1]{B_{#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vtwo}{v_2}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{certificate}[theorem]{Certificate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\title[2-adic Walsh divisibility and small cycle polynomials]{2-adic Walsh
+divisibility and the multiplicative complexity of small cycle polynomials}
+\author{Anonymous preprint}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Proving explicit lower bounds on multiplicative complexity, the minimum
+number $J_1(f)$ of AND gates needed to compute a Boolean function
+$f\colon\F^n\to\F$ over $\{\wedge,\oplus,1\}$ when intermediate products may
+be combined and reused, is difficult for low-degree polynomials: Schnorr's
+degree bound gives only $J_1(f)\ge\deg f-1$. We introduce a spectral lower
+bound from a character-omission expansion of the Walsh transform $W_f$.
+Whenever an $s$-gate circuit with $s\le n$ computes $f$, every Walsh
+coefficient is divisible by $2^{n-s}$. In the tight regime where
+$W_f(t)/2^{n-s}$ is odd at every frequency, the operand matrix has full rank,
+and the next two $2$-adic digits of $W_f(t)/2^{n-s}$ modulo $8$ are a
+quadratic and a quartic polynomial in the frequency, governed by the
+symplectic geometry of the gate operands. For the directed Hamiltonian cycle
+parity $\HC_m$, where the degree bound yields only $m-1$, this gives
+$9\le J_1(\HC_4)\le 15$ and $J_1(\HC_5)\ge 16$, together with the multi-output
+bounds $J_2(\HC_4)\ge 8$ and $J_2(\HC_5)\ge 15$. For circuits that feed $w$
+affine outputs into an arbitrary uncounted decoder $\F^w\to\F$, the same
+method determines the exact gate-versus-width curves for every quadratic form
+and for every sum of disjoint cubic monomials. While divisibility by
+$2^{n-s}$ saturates at $s=n$, in the regime $s<n$ it passes degree barriers
+against unrestricted reuse of products.
+\end{abstract}
+
+\maketitle
+
+\input{part-intro}
+\input{part-theory}
+\input{part-hc4}
+\input{part-hc5}
+\input{part-width}
+\input{part-formal}
+\input{bib}
+
+\end{document}

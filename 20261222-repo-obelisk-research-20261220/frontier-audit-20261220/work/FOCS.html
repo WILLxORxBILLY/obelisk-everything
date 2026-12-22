@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<title>Accepted Papers &#8211; FOCS 2026</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="FOCS 2026 &raquo; Feed" href="https://focs.computer.org/2026/feed/" />
+<link rel="alternate" type="application/rss+xml" title="FOCS 2026 &raquo; Comments Feed" href="https://focs.computer.org/2026/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://focs.computer.org/2026/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffocs.computer.org%2F2026%2Faccepted-papers%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://focs.computer.org/2026/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffocs.computer.org%2F2026%2Faccepted-papers%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='hello-elementor-css' href='https://focs.computer.org/2026/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.5.2' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://focs.computer.org/2026/wp-content/themes/hello-elementor/assets/css/theme.css?ver=3.5.2' media='all' />
+<link rel='stylesheet' id='hello-elementor-header-footer-css' href='https://focs.computer.org/2026/wp-content/themes/hello-elementor/assets/css/header-footer.css?ver=3.5.2' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://focs.computer.org/2026/wp-content/uploads/sites/5/elementor/css/custom-frontend.min.css?ver=1796808064' media='all' />
+<link rel='stylesheet' id='elementor-post-1554-css' href='https://focs.computer.org/2026/wp-content/uploads/sites/5/elementor/css/post-1554.css?ver=1796808064' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://focs.computer.org/2026/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-nav-menu-css' href='https://focs.computer.org/2026/wp-content/uploads/sites/5/elementor/css/custom-pro-widget-nav-menu.min.css?ver=1796808064' media='all' />
+<link rel='stylesheet' id='e-sticky-css' href='https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css?ver=4.4.3' media='all' />
+<link rel='stylesheet' id='widget-gallery-css' href='https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/css/widget-gallery.min.css?ver=4.4.3' media='all' />
+<link rel='stylesheet' id='elementor-gallery-css' href='https://focs.computer.org/2026/wp-content/plugins/elementor/assets/lib/e-gallery/css/e-gallery.min.css?ver=1.2.0' media='all' />
+<link rel='stylesheet' id='e-transitions-css' href='https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/css/conditionals/transitions.min.css?ver=4.4.3' media='all' />
+<link rel='stylesheet' id='elementor-post-1653-css' href='https://focs.computer.org/2026/wp-content/uploads/sites/5/elementor/css/post-1653.css?ver=1796808349' media='all' />
+<link rel='stylesheet' id='elementor-post-1577-css' href='https://focs.computer.org/2026/wp-content/uploads/sites/5/elementor/css/post-1577.css?ver=1796808065' media='all' />
+<link rel='stylesheet' id='elementor-post-1579-css' href='https://focs.computer.org/2026/wp-content/uploads/sites/5/elementor/css/post-1579.css?ver=1796808065' media='all' />
+<link rel='stylesheet' id='eael-general-css' href='https://focs.computer.org/2026/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/css/view/general.min.css?ver=6.8.13' media='all' />
+<link rel='stylesheet' id='elementor-gf-montserrat-css' href='https://fonts.googleapis.com/css?family=Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=auto' media='all' />
+<link rel='stylesheet' id='elementor-gf-opensans-css' href='https://fonts.googleapis.com/css?family=Open+Sans:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=auto' media='all' />
+<script id="jquery-core-js" src="https://focs.computer.org/2026/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://focs.computer.org/2026/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel="https://api.w.org/" href="https://focs.computer.org/2026/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://focs.computer.org/2026/wp-json/wp/v2/pages/1653" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://focs.computer.org/2026/xmlrpc.php?rsd" />
+<link rel="canonical" href="https://focs.computer.org/2026/accepted-papers/" />
+<link rel='shortlink' href='https://focs.computer.org/2026/?p=1653' />
+<meta name="generator" content="Elementor 4.4.2; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+<!-- v ieee cookie banner v -->
+<script src="https://cmp.osano.com/AzyzptTmRlqVd2LRf/78dca441-ab26-4baf-b932-67f0e7c3a099/osano.js"></script>
+<link rel="stylesheet" href="https://cookie-consent.ieee.org/ieee-cookie-banner.css" type="text/css"/>
+<!-- ^ ieee cookie banner ^ -->
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs-150x150.gif" sizes="32x32" />
+<link rel="icon" href="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs.gif" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs.gif" />
+<meta name="msapplication-TileImage" content="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs.gif" />
+<style id="wp-custom-css">
+.unclickable &gt; a:hover {
+  cursor: default;
+}
+</style>
+</head>
+<body class="wp-singular page-template-default page page-id-1653 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-1554 elementor-page elementor-page-1653">
+
+
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<header data-elementor-type="header" data-elementor-id="1577" class="elementor elementor-1577 elementor-location-header" data-elementor-post-type="elementor_library">
+					<section data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-top-section elementor-element elementor-element-764eed4 elementor-section-height-min-height elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="764eed4" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-66 elementor-top-column elementor-element elementor-element-296d926" data-id="296d926" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-33a8a5fd elementor-widget elementor-widget-theme-site-logo elementor-widget-image" data-id="33a8a5fd" data-element_type="widget" data-e-type="widget" data-widget_type="theme-site-logo.default">
+				<div class="elementor-widget-container">
+											<a href="https://focs.computer.org/2026">
+			<img fetchpriority="high" width="1050" height="233" src="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs26-site-logo-full-year.png" class="attachment-full size-full wp-image-1717" alt="" srcset="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs26-site-logo-full-year.png 1050w, https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs26-site-logo-full-year-300x67.png 300w, https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs26-site-logo-full-year-1024x227.png 1024w, https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/focs26-site-logo-full-year-768x170.png 768w" sizes="(max-width: 1050px) 100vw, 1050px" />				</a>
+											</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-15dfee38" data-id="15dfee38" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-inner-section elementor-element elementor-element-39a23e3b elementor-hidden-phone elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="39a23e3b" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-5288e515" data-id="5288e515" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-4b0e4f98 elementor-widget elementor-widget-text-editor" data-id="4b0e4f98" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h2 align="center">November 8-11, 2026</h2>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-71f79812" data-id="71f79812" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-73a2d027 elementor-widget elementor-widget-text-editor" data-id="73a2d027" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h2 align="center">New York City, USA</h2>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<nav data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-top-section elementor-element elementor-element-6b21780a elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6b21780a" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;sticky&quot;:&quot;top&quot;,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0,&quot;sticky_anchor_link_offset&quot;:0}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-62f1aca9" data-id="62f1aca9" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-522fe446 elementor-nav-menu--stretch elementor-nav-menu__align-center elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="522fe446" data-element_type="widget" data-e-type="widget" data-settings="{&quot;full_width&quot;:&quot;stretch&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;svg aria-hidden=\&quot;true\&quot; class=\&quot;fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down\&quot; viewBox=\&quot;0 0 448 512\&quot; xmlns=\&quot;http:\/\/www.w3.org\/2000\/svg\&quot;&gt;&lt;path d=\&quot;M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z\&quot;&gt;&lt;\/path&gt;&lt;\/svg&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;layout&quot;:&quot;horizontal&quot;,&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-background e--animation-fade">
+				<ul id="menu-1-522fe446" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1378"><a href="https://focs.computer.org/2026/" class="elementor-item">Conference Info</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1865"><a href="https://focs.computer.org/2026/main-program/" class="elementor-item">Program &amp; Events<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1916"><a href="https://focs.computer.org/2026/main-program/" class="elementor-sub-item">Main Program</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1917"><a href="https://focs.computer.org/2026/graduating-bits/" class="elementor-sub-item">Graduating Bits</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1948"><a href="https://focs.computer.org/2026/junior-senior-lunches/" class="elementor-sub-item">Junior/Senior Lunches</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1915"><a href="https://focs.computer.org/2026/jane-street-estimathon/" class="elementor-sub-item">Jane Street Estimathon</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-1653 current_page_item current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-1812"><a href="https://focs.computer.org/2026/accepted-papers/" aria-current="page" class="elementor-item elementor-item-active">Papers<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-1653 current_page_item menu-item-1737"><a href="https://focs.computer.org/2026/accepted-papers/" aria-current="page" class="elementor-sub-item elementor-item-active">Accepted Papers</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1707"><a href="https://focs.computer.org/2026/call-for-papers-2/" class="elementor-sub-item">Call For Papers</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1813"><a href="https://focs.computer.org/2026/workshop-program/" class="elementor-item">Workshops<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1729"><a href="https://focs.computer.org/2026/call-for-workshops/" class="elementor-sub-item">Call for workshops</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1814"><a href="https://focs.computer.org/2026/workshop-program/" class="elementor-sub-item">Workshop Program</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1845"><a href="https://focs.computer.org/2026/registration-2/" class="elementor-item">Register</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1711"><a href="https://focs.computer.org/2026/venue/" class="elementor-item">Venue and Travel Info<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1752"><a href="https://focs.computer.org/2026/travel-support/" class="elementor-sub-item">Travel Support</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1767"><a href="https://focs.computer.org/2026/hotel-travel/" class="elementor-sub-item">Hotel and Travel Info</a></li>
+</ul>
+</li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<svg aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open e-font-icon-svg e-eicon-menu-bar" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M104 333H896C929 333 958 304 958 271S929 208 896 208H104C71 208 42 237 42 271S71 333 104 333ZM104 583H896C929 583 958 554 958 521S929 458 896 458H104C71 458 42 487 42 521S71 583 104 583ZM104 833H896C929 833 958 804 958 771S929 708 896 708H104C71 708 42 737 42 771S71 833 104 833Z"></path></svg><svg aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close e-font-icon-svg e-eicon-close" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"></path></svg>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-522fe446" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1378"><a href="https://focs.computer.org/2026/" class="elementor-item" tabindex="-1">Conference Info</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1865"><a href="https://focs.computer.org/2026/main-program/" class="elementor-item" tabindex="-1">Program &amp; Events<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1916"><a href="https://focs.computer.org/2026/main-program/" class="elementor-sub-item" tabindex="-1">Main Program</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1917"><a href="https://focs.computer.org/2026/graduating-bits/" class="elementor-sub-item" tabindex="-1">Graduating Bits</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1948"><a href="https://focs.computer.org/2026/junior-senior-lunches/" class="elementor-sub-item" tabindex="-1">Junior/Senior Lunches</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1915"><a href="https://focs.computer.org/2026/jane-street-estimathon/" class="elementor-sub-item" tabindex="-1">Jane Street Estimathon</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-1653 current_page_item current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-1812"><a href="https://focs.computer.org/2026/accepted-papers/" aria-current="page" class="elementor-item elementor-item-active" tabindex="-1">Papers<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-1653 current_page_item menu-item-1737"><a href="https://focs.computer.org/2026/accepted-papers/" aria-current="page" class="elementor-sub-item elementor-item-active" tabindex="-1">Accepted Papers</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1707"><a href="https://focs.computer.org/2026/call-for-papers-2/" class="elementor-sub-item" tabindex="-1">Call For Papers</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1813"><a href="https://focs.computer.org/2026/workshop-program/" class="elementor-item" tabindex="-1">Workshops<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1729"><a href="https://focs.computer.org/2026/call-for-workshops/" class="elementor-sub-item" tabindex="-1">Call for workshops</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1814"><a href="https://focs.computer.org/2026/workshop-program/" class="elementor-sub-item" tabindex="-1">Workshop Program</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1845"><a href="https://focs.computer.org/2026/registration-2/" class="elementor-item" tabindex="-1">Register</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1711"><a href="https://focs.computer.org/2026/venue/" class="elementor-item" tabindex="-1">Venue and Travel Info<span class="sub-arrow"><svg aria-hidden="true" class="fa-svg-chevron-down e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path></svg></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1752"><a href="https://focs.computer.org/2026/travel-support/" class="elementor-sub-item" tabindex="-1">Travel Support</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1767"><a href="https://focs.computer.org/2026/hotel-travel/" class="elementor-sub-item" tabindex="-1">Hotel and Travel Info</a></li>
+</ul>
+</li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</nav>
+				</header>
+				<div data-elementor-type="wp-page" data-elementor-id="1653" class="elementor elementor-1653" data-elementor-post-type="page">
+				<div data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-element elementor-element-589ea36a e-flex e-con-boxed e-con e-parent" data-id="589ea36a" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-76cd683d elementor-widget elementor-widget-text-editor" data-id="76cd683d" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h2><strong>FOCS 2026 Accepted Papers</strong></h2>
+
+<div class="paper-list-wrap">
+<table class="paper-list-table" aria-label="Paper titles and authors">
+<tbody>
+<tr>
+<td><span class="paper-title">$\tilde{O}(1)$-Depth Parallel Reachability Faster than Transitive Closure</span><span class="paper-authors">Shimon Kogan, Merav Parter (Weizmann)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">$L_1$-distortion of Earth Mover Distances and Transportation Cost Spaces on High Dimensional Grids</span><span class="paper-authors">Chris Gartland (UNC Charlotte); Mikhail Ostrovskii (St. John&#8217;s University); Yuval Rabani (The Hebrew University of Jerusalem); Robert Young (New York University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">3SUM Is Really Hard: A Real-to-Integer Reduction</span><span class="paper-authors">Nick Fischer (Max Planck Institute for Informatics); Adam Polak, Jonas Schmidt (Bocconi University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A coarse Menger&#8217;s Theorem for planar graphs</span><span class="paper-authors">Václav Blažej, Michał Pilipczuk, Evangelos Protopapas (Faculty of Mathematics, Informatics and Mechanics, University of Warsaw, Poland)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A computational phase transition for learning-to-sample from Ising models</span><span class="paper-authors">Andrej Risteski (Carnegie Mellon University); Thuy-Duong (June) Vuong (UC San Diego)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Constant Approximation for Non-Uniform k-Center</span><span class="paper-authors">Tanmay Inamdar (Indian Institute of Technology Jodhpur); William Lochet (CNRS, LIRMM); Fahad Panolan (School of Computer Science, University of Leeds)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A general framework for geometric problems: Low-dimensionality implies a PTAS</span><span class="paper-authors">Alon Hovav, Yair Bartal (Hebrew University); Lee-Ad Gottlieb (Ariel University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Lower Bound for Non-Commutative Circuits</span><span class="paper-authors">Ran Raz (Princeton University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Polynomial Coreset for Furthest Neighbor in Planar Metrics</span><span class="paper-authors">Kacper Kluk (University of Warsaw); Hung Le (University of Massachusetts, Amherst, USA); Wojciech Nadara, Marcin Pilipczuk (University of Warsaw); Hector Tierno, Vinayak Vinayak (University of Massachusetts, Amherst)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Polynomial-Time Algorithm for the Next-to-Shortest Path Problem on Positively Weighted Directed Graphs</span><span class="paper-authors">Kuowen Chen (Tsinghua University); Nicole Wein (University of Michigan, Ann Arbor, USA); Yiran Zhang (Tsinghua University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Polynomial-Time Algorithm for Variational Inequalities under the Minty Condition</span><span class="paper-authors">Ioannis Anagnostides (Carnegie Mellon University); Gabriele Farina (MIT); Tuomas Sandholm (Carnegie Mellon University); Brian Hu Zhang (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A PTAS for Euclidean Capacitated Vehicle Routing</span><span class="paper-authors">Zachary Friggstad (University of Alberta); Fabrizio Grandoni, Ramin Mousavi (IDSIA, USI-SUPSI); Kinter Ren, Mohammad R. Salavatipour (University of Alberta)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A quasipolynomial-time classical algorithm for SYK thermal expectations</span><span class="paper-authors">Alexander Zlokapa (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Shortest Augmenting Path Algorithm for Linear Matroid Parity</span><span class="paper-authors">Kou Hamada, Satoru Iwata (University of Tokyo)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">A Unifying Framework for Quasi-Polynomial Optimization of Fixed-degree Polynomials</span><span class="paper-authors">Martino Bernasconi (Bocconi Univeristy); Matteo Castiglioni (Politecnico di Milano); Andrea Celli (Bocconi University); Gabriele Farina (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Adversarial Robustness for Small Frequency Moments and a Weak Equivalence Theorem for Turnstile Streams</span><span class="paper-authors">Elena Gribelyuk (Princeton University); Honghao Lin, David P. Woodruff (Carnegie Mellon University); Huacheng Yu (Princeton University); Samson Zhou (Texas A&amp;M University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Almost Optimal Multiple Source Shortest Paths and Reachability</span><span class="paper-authors">Barna Saha, Yinzhan Xu, Christopher Ye (University of California, San Diego)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">An $\Omega ( (\log n / \log \log n)^2 )$ Cell-Probe Lower Bound for Dynamic Boolean Data Structures</span><span class="paper-authors">Young Kun Ko (Pennsylvania State University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">An O(log log n)-Approximation Algorithm for Submodular Unsplittable Flow on a Path</span><span class="paper-authors">Alexander Armbruster (Technical University of Munich); Fabrizio Grandoni (IDSIA, USI-SUPSI); Andreas Wiese (Technical University of Munich); Ruilong Zhang (City University of Hong Kong (Dongguan))</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Approximate polymorphisms of predicates</span><span class="paper-authors">Yuval Filmus, Yaroslav Alekseev (Technion)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Approximate Spanning Tree Counting from Uncorrelated Edge Sets</span><span class="paper-authors">Yang Liu, Richard Peng, Junzhao Yang (Carnegie Mellon University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Approximately Efficient Multidimensional Bilateral Trade</span><span class="paper-authors">Aviad Rubinstein (Stanford University, USA); Xizhi Tan, Zixin Zhou (Stanford University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Approximating the Permanent of a Random Matrix with Polynomially Small Mean: Zeros and Universality</span><span class="paper-authors">Frederic Koehler, Pui Kuen Leung (University of Chicago)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Approximation Algorithms for Matroid-Intersection Coloring with Applications to Rota&#8217;s Basis Conjecture</span><span class="paper-authors">Stephen Arndt, Benjamin Moseley (Carnegie Mellon University); Kirk Pruhs (University of Pittsburgh); Chaitanya Swamy (University of Waterloo); Michael Zlatin (Pomona College)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Bellman-Ford in Almost-Linear Time for Dense Graphs</span><span class="paper-authors">George Li (Carnegie Mellon University); Jason Li (CMU); Junkai Zhang (Tsinghua University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Better Bounds For Graph Reconstruction</span><span class="paper-authors">Antoni Buraczewski, Paweł Gawrychowski (University of Wrocław)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Beyond odd characteristic: Faster isomorphism testing of 2-groups of Frattini class 2</span><span class="paper-authors">Joshua A. Grochow (University of Colorado—Boulder); Gabor Ivanyos (Hungarian Academy of Sciences); Youming Qiao (University of New South Wales); Xiaorui Sun (University of Illinois Chicago)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Branch-width of connectivity functions is fixed-parameter tractable</span><span class="paper-authors">Tuukka Korhonen (University of Copenhagen); Sang-il Oum (Institute for Basic Science)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Breaking the Barrier of 2 for Approximating Weighted Throughput Maximization via the Sherali-Adams Hierarchy</span><span class="paper-authors">Alexander Armbruster (Technical University of Munich); Fabrizio Grandoni (IDSIA, USI-SUPSI); Andreas Wiese (Technical University of Munich)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Can We Break Fine-Grained and NP-Hardness Barriers if We&#8217;ve Seen the Graph Before? The Isomorphic-Priors Model</span><span class="paper-authors">Dani Dorfman, Simon Döring, Martin Herold, Danupon Nanongkai (Max Planck Institute for Informatics, Saarland Informatics Campus); Daniel Neuen (TU Dresden); Joachim Spoerhase (University of Liverpool); Zihang Wu (Max Planck Institute for Informatics, Saarland Informatics Campus)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Certified Randomness without Structure Against Shallow-Query Adversaries</span><span class="paper-authors">Dakshita Khurana (UIUC and NTT Research); Bhaskar Roberts, Avishay Tal (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Circuit Diameter of Polyhedra is Strongly Polynomial</span><span class="paper-authors">Bento Natura (Columbia University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Classical Adversarial Fault-Tolerance and PCPs</span><span class="paper-authors">Anurag Anshu (Harvard University); Nikolas Breuckmann (University of Bristol); Louis Golowich (UC Berkeley); Quynh T Nguyen (Harvard University); Umesh Vazirani (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Classical Obfuscation of Quantum Circuits via Publicly-Verifiable QFHE</span><span class="paper-authors">James Bartusek (Columbia); Aparna Gupte (MIT CSAIL); Saachi Mutreja (Columbia); Omri Shmueli (NTT Research)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Combinatorial Minimum Cost Flow in Almost-Linear Time on Dense Graphs</span><span class="paper-authors">Bernhard Haeupler (INSAIT, Sofia University &#8220;St. Kliment Ohridski&#8221; and ETH Zurich); Yonggang Jiang (MPIINF); Thatchaphol Saranurak (University of Michigan)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Composing Low-Space Algorithms</span><span class="paper-authors">Edward Pyne (MIT); Roei Tell (University of Toronto)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Compressed Inverse Suffix Arrays</span><span class="paper-authors">Sharma V. Thankachan (North Carolina State University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Connectivity augmentation is fixed-parameter tractable</span><span class="paper-authors">Tuukka Korhonen, Mikkel Thorup (University of Copenhagen)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Conservative Maltsev Constraint Satisfaction Problems</span><span class="paper-authors">Andrew Moorhead, Manuel Bodirsky (TU Dresden)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Constructive counterexamples to the additivity of minimum output Rényi entropy of quantum channels for all p &gt; 1</span><span class="paper-authors">Harm Derksen (Northeastern University); Benjamin Lovitz (Concordia University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Dense Subset Sum in Multi-Dimension</span><span class="paper-authors">Lin Chen, Tingwei Hu, Yuchen Mao, Guochuan Zhang (Zhejiang University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Derandomized Sunflowers and Radical Lower Bounds</span><span class="paper-authors">Bruno Cavalar (University of Oxford); Théo Fabris (University of Copenhagen); Partha Mukhopadhyay (Chennai Mathematical Institute); Srikanth Srinivasan, Amir Yehudayoff (University of Copenhagen)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Deterministic Hardness of Approximation For SVP in all Finite $\ell_p$ Norms</span><span class="paper-authors">Isaac Hair (UCSB, UCLA); Amit Sahai (UCLA)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Direct-product testers and PCPs from coset complexes</span><span class="paper-authors">Ryan O&#8217;Donnell, Noah G. Singer (Carnegie Mellon University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Distances in Planar Graphs are Almost for Free!</span><span class="paper-authors">Shay Mozes, Daniel Prigan (Reichman University, Israel)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">DNF formulas are efficiently testable with relative error</span><span class="paper-authors">William Pires (Columbia); Xi Chen, Toniann Pitassi, Rocco A. Servedio (Columbia University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Doubly-Efficient Interactive Arguments for Bounded-Space from One-Way Functions</span><span class="paper-authors">Guy Rothblum (Apple)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">DQC1-completeness of normalized trace estimation for functions of log-local Hamiltonians</span><span class="paper-authors">Zhengfeng Ji (Tsinghua University); Tongyang Li (Peking University); Changpeng Shao (Academy of Mathematics and System Sciences, Chinese Academy of Sciences); Xinzhao Wang (Peking University); Yuxin Zhang (Academy of Mathematics and Systems Science, Chinese Academy of Sciences)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Dynamic Connectivity, Minimum Spanning Tree, and 2-Edge Connectivity with Polylogarithmic Worst-Case Update Time</span><span class="paper-authors">Simon Meierhans, Maximilian Probst Gutenberg, Yu-Cheng Yeh (ETH Zurich)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Dynamic Entropy-Encoded Arrays in O(1) Time with Nearly Optimal Space</span><span class="paper-authors">Guy E. Blelloch (Carnegie Mellon University); Yang Hu (Tsinghua University); William Kuszmaul (Carnegie Mellon University); Tianxiao Li (Independent Researcher); Renfei Zhou (Carnegie Mellon University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Dynamic Time Warping in the Low-Distance Regime</span><span class="paper-authors">Itai Boneh (University of Wrocław); Shay Golan (Ariel University); Tomasz Kociumaka (Max Planck Institute for Informatics)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Efficient and Private Property Testing via Indistinguishability</span><span class="paper-authors">Cynthia Dwork, Pranay Tankala (Harvard University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Efficient and rate-optimal list-decoding in the presence of minimal feedback: Weldon and Slepian-Wolf in sheep&#8217;s clothing</span><span class="paper-authors">Pranav Joshi (California Institute of Technology); Daniel McMorrow (National University of Singapore); Yihan Zhang (University of Bristol); Amitalok J. Budkuley (Indian Institute of Technology Kharagpur); Sidharth Jaggi (University of Bristol)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Efficient quantum circuits for high-dimensional representations of SU(n) and Ramanujan quantum expanders</span><span class="paper-authors">Vishnu Iyer, Siddhartha Jain (UT Austin); Stephen Jordan, Rolando D. Somma (Google)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Efficiently Listing Projected Trees, and Equivalence of Listing and Enumeration</span><span class="paper-authors">Karl Bringmann (ETH Zurich); Nick Fischer (Max Planck Institute for Informatics); Yanheng Wang (ETH Zürich)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Error-Correction of Matrix Multiplication Algorithms over Integers</span><span class="paper-authors">Shuichi Hirahara (National Institute of Informatics); Nobutaka Shimizu (Institute of Science Tokyo)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Expanders Meet Reed&#8211;Muller: Easy Instances of Noisy k-XOR</span><span class="paper-authors">Jarosław Błasiok, Paul Lou, Alon Rosen (Bocconi University); Madhu Sudan (Harvard University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Explicit Almost-Optimal ε-Balanced Codes via Free Expander Walks</span><span class="paper-authors">Jun-Ting Hsieh (Massachusetts Institute of Technology); Sidhanth Mohanty (Northwestern University); Rachel Yun Zhang (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Explicit Constant-Alphabet Subspace Design Codes</span><span class="paper-authors">Rohan Goyal (MIT); Venkatesan Guruswami (UC Berkeley); Jun-Ting Hsieh (Massachusetts Institute of Technology)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Explicit Rank Extractors and Subspace Designs via Function Fields, with Applications to Strong Blocking Sets</span><span class="paper-authors">Zeyu Guo, Roshan Raj (The Ohio State University); Chong Shangguan (Shandong University); Zihan Zhang (The Ohio State University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Explicit Separations for One-Query Unitary Synthesis</span><span class="paper-authors">Fangqi Dong, Alex Lombardi (Princeton University); Fermi Ma (New York University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Exponential lower bounds for depth-3 circuits in small characteristic</span><span class="paper-authors">Michael A. Forbes (University of Illinois at Urbana-Champaign)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Exponential Separation of Quantum and Classical One-Way Numbers-on-Forehead Communication</span><span class="paper-authors">Guangxu Yang, Jiapeng Zhang (University of Southern California)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Fast Convergene of Gradient Descent on Random $\ell_{p}$-Norm Regression</span><span class="paper-authors">Yang Liu, Richard Peng, Weina Wang, Junzhao Yang (Carnegie Mellon University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Fast Insertion for Bucketized Cuckoo Hashing</span><span class="paper-authors">Tolson Bell, William Kuszmaul (Carnegie Mellon University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Faster Approximate Fixed Points of $\ell_\infty$-Contractions</span><span class="paper-authors">Andrei Feodorov, Sebastian Haslebacher (ETH Zurich)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Fault-Tolerant Quantum Computation with Adversarial Errors</span><span class="paper-authors">Nikolas Breuckmann (University of Bristol); Louis Golowich, Umesh Vazirani (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Fixed-Parameter Tractability and Hardness for Steiner Rooted and Locally Connected Orientations</span><span class="paper-authors">Kristóf Bérczi (Eötvös Loránd University); Florian Hörsch (CISPA Helmholtz Center for Information Security); András Imolay (Eötvös Loránd University); Tamás Schwarcz (London School of Economics and Political Science)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Flip Distance Between Triangulations of Convex Polygons is NP-Complete</span><span class="paper-authors">Joseph Dorfer (Graz University of Technology)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">FPT Approximation Schemes for Min-Sum Radii and Min-Sum Diameters</span><span class="paper-authors">Fabrizio Grandoni (IDSIA, USI-SUPSI); Anupam Gupta (New York University, USA); Jatin Yadav (Indian Institute Of Technology, Delhi)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Fully Dynamic Euclidean k-Means</span><span class="paper-authors">Sayan Bhattacharya (University of Warwick, UK); Martin Costa, Ermiya Farokhnejad (University of Warwick); Shaofeng Jiang (Peking University); Yaonan Jin (Huawei); Jianing Lou (Peking University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Gap Amplification for Local Hamiltonians with Combinatorial Soundness</span><span class="paper-authors">Mitali Bafna (University of Washington); Quynh T Nguyen (Harvard University); Tina Zhang (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Gap-Majority Lemmas in Communication Complexity</span><span class="paper-authors">Pachara Sawettamalya, Huacheng Yu (Princeton University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Graph k-Coloring in Sublinear Average Time</span><span class="paper-authors">Cassandra Marcussen (Harvard University); Edward Pyne, Ronitt Rubinfeld (MIT); Asaf Shapira, Shlomo Tauber (Tel Aviv University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Hard CNF Instances for Ideal Proof Systems: The ROABP Case</span><span class="paper-authors">Tuomas Hakoniemi (University of Helsinki); Nutan Limaye (IT University of Copenhagen); Iddo Tzameret (Imperial College London)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Hereditary 2-WQO Graph Classes Have Bounded Clique-Width</span><span class="paper-authors">Julien Duron, Nikolas Mählmann, Szymon Toruńczyk (University of Warsaw)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Hilbert&#8217;s Nullstellensatz is in the Counting Hierarchy</span><span class="paper-authors">Robert Andrews, Abhibhav Garg, Éric Schost (University of Waterloo)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Improved space-time tradeoff for TSP via extremal set systems</span><span class="paper-authors">Justin Dallant, László Kozma (Dresden University of Technology)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Improved Space-Time Tradeoffs for Permutation Problems via Extremal Combinatorics</span><span class="paper-authors">Afrouz Jabal Ameli, Jesper Nederlof, Shengzhe Wang (Utrecht University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Improved Upper Bounds for the Directed Flow-Cut Gap</span><span class="paper-authors">Greg Bodwin, Luba Samborska (University of Michigan)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Instance-Optimality of Bidirectional PageRank Estimation</span><span class="paper-authors">Mikkel Thorup (University of Copenhagen); Hanzhi Wang (The University of Melbourne)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">k-Clustering via Iterative Randomized Rounding</span><span class="paper-authors">Jarosław Byrka (University of Wrocław); Yuhao Guo, Yang Hu (Tsinghua University); Shi Li (Nanjing University); Chengzhang Wan (Tsinghua University); Zaixuan Wang (Nanjing University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Learning Confidence Ellipsoids and Applications to Robust Subspace Recovery</span><span class="paper-authors">Chao Gao (University of Chicago); Liren Shan (Toyota Technological Institute at Chicago); Vaidehi Srinivas, Aravindan Vijayaraghavan (Northwestern University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Limit on the computational power of C-random strings</span><span class="paper-authors">Alexey Milovanov (University of Lisbon)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Linear-Time Encodable and Decodable Quantum Error-Correcting Codes</span><span class="paper-authors">Adam Wills (Center for Theoretical Physics &#8212; a Leinweber Institute, Massachusetts Institute of Technology, Cambridge, MA; Hon Hai (Foxconn) Research Institute, Taipei, Taiwan); Ting-Chun Lin (Department of Physics, University of California at San Diego, La Jolla, CA; Hon Hai (Foxconn) Research Institute, Taipei, Taiwan); Rachel Yun Zhang (CSAIL, Massachusetts Institute of Technology, Cambridge, MA); Min-Hsiu Hsieh (Hon Hai (Foxconn) Research Institute, Taipei, Taiwan)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Local Node Differential Privacy</span><span class="paper-authors">Sofya Raskhodnikova, Adam Smith, Connor Wagaman, Anatoly Zavyalov (Boston University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Lower Bounds for Learning Hamiltonians from Time Evolution</span><span class="paper-authors">Ziyun Chen, Jerry Li, Joe Slote (University of Washington)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Lower Bounds for PIR with Preprocessing from Blackbox Cryptography</span><span class="paper-authors">Alexander Hoover (Stevens Institute of Technology); Giuseppe Persiano (Università di Salerno); Kevin Yeo (Google)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Many Proof Complexity Generators Inside One Demi-Bits Generator</span><span class="paper-authors">Xin Li (Johns Hopkins University); Hanlin Ren (Institute for Advanced Study); Yan Zhong (Johns Hopkins University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Min-Plus Convolution Lower Bounds via a Higher-Order BSG Theorem</span><span class="paper-authors">Nick Fischer (Max Planck Institute for Informatics); Ce Jin (UC Berkeley); Yinzhan Xu (University of California, San Diego)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Mixed state tomography reduces to pure state tomography</span><span class="paper-authors">Angelos Pelecanos, Jack Spilecki, Ewin Tang (UC Berkeley); John Wright (The University of California, Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Near-Maximum Circuit Lower Bounds for Exponential Time with Merlin-Arthur Queries</span><span class="paper-authors">Hanlin Ren (Institute for Advanced Study); Ryan Williams (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Near-Optimal Space Lower Bounds for Streaming CSPs</span><span class="paper-authors">Yumou Fei, Dor Minzer, Shuo Wang (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Nearly Time-Optimal Pure State Tomography with Pauli Measurements</span><span class="paper-authors">Sabee Grewal (UT Austin); Meghal Gupta (UC Berkeley); William He (Carnegie Mellon University); Aniruddha Sen (UT Austin); Mihir Singhal (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">No Constant-Cost Protocol for Point–Line Incidence</span><span class="paper-authors">Mika Göös (EPFL); Nathaniel Harms (UBC); Florian K. Richter, Anastasia Sofronova (EPFL)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Non-existence probabilities and lower tails in the critical regime via Belief Propagation</span><span class="paper-authors">Matthew Jenssen (King&#8217;s College London); Will Perkins (Georgia Institute of Technology); Aditya Potukuchi (Max Planck Institute for Software Systems); Michael Simkin (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">NP-Hardness and a PTAS for the Pinwheel Problem</span><span class="paper-authors">Robert Kleinberg, Ahan Mishra (Cornell University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Obfuscation of Arbitrary Quantum Circuits (via Subspace-Preserving Pseudorandom Unitary)</span><span class="paper-authors">Er-Cheng Tang (University of Washington); Mi-Ying Miryam Huang (University of Southern California)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">On Sampling Lower Bounds for Polynomials</span><span class="paper-authors">Mohammad Mahdi Khodabandeh, Igor Shinkar (Simon Fraser University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">On the Complexity of Learning Nash Equilibria</span><span class="paper-authors">Oliver Biggar (Columbia University); Christos Papadimitriou (Columbia U); Georgios Piliouras (Google DeepMind / SUTD)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">On the Existence of Fair Allocations for Goods and Chores under Dissimilar Preferences</span><span class="paper-authors">Egor Gagushin, Marios Mertzanidis (Purdue University); Alexandros Psomas (Purdue University and Google Research)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">On the Hardness of LWE with Trapdoor Hints and Applications to Fuzzy Cryptography</span><span class="paper-authors">Divesh Aggarwal (National University of Singapore); Aayush Jain (CMU); Huijia (Rachel) Lin (University of Washington); Yuetian Wu (Peking University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">On the undecidability of quantum channel capacities</span><span class="paper-authors">Archishna Bhattacharyya, Arthur Mehta (University of Ottawa); Yuming Zhao (University of Copenhagen)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Online Algorithms via Minimax and Posterior Matching</span><span class="paper-authors">Thomas Kesselheim (University of Bonn); Marco Molinaro (Microsoft Research); Kalen Patton, Sahil Singla (Georgia Institute of Technology)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Online Graph Balancing and the Power of Two Choices</span><span class="paper-authors">Nikhil Bansal, Milind Prabhu (University of Michigan); Sahil Singla (Georgia Institute of Technology); Siddharth Meenachi Sundaram (Georgia Tech)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Online Submodular Welfare Maximization: Computation is not the Bottleneck</span><span class="paper-authors">Rajan Udwani (UC Berkeley); David Wajc (Technion)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal algorithm for 2-Approximate All Pair Shortest Paths &#8212; almost</span><span class="paper-authors">Manoj Gupta, Mrigankashekhar Shandilya (IIT Gandhinagar)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal Bounds for the k-Disjoint Paths Problem</span><span class="paper-authors">Maximilian Gorsky (Institute for Basic Science); Dario Giuliano Cavallaro, Stephan Kreutzer (TU Berlin); Dimitrios Thilikos (LIRMM, Univ Montpellier, CNRS, Montpellier, France); Sebastian Wiederrecht (KAIST)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal FPT-Approximability for Modular Linear Equations</span><span class="paper-authors">Konrad K. Dabrowski (Newcastle University); Peter Jonsson (Linköping University); Sebastian Ordyniak (University of Leeds, UK); George Osipov (University of Oxford); Magnus Wahlstrom (Royal Holloway, University of London, UK)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal Lower Bounds for Online Multicalibration</span><span class="paper-authors">Natalie Collina, Jiuyao Lu, Georgy Noarov, Aaron Roth (University of Pennsylvania)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal Online Bin Packing under Prophet, Random-Order, and Learning-from-Samples Models</span><span class="paper-authors">Kailash Gopal Darmasubramanian (Indian Institute of Technology, Madras); Samyak Jha, Arindam Khan, K. V. N. Sreenivas (Indian Institute of Science, Bengaluru)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal PSPACE-hardness of Approximating $q$-CSP Reconfiguration</span><span class="paper-authors">Shuichi Hirahara (National Institute of Informatics); Naoto Ohsaka (CyberAgent, Inc.)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Optimal Single-Pass Streaming Lower Bounds for Approximating CSPs</span><span class="paper-authors">Noah G. Singer (Carnegie Mellon University); Madhur Tulsiani (Toyota Technological Institute at Chicago); Santhoshini Velusamy (University of Waterloo)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Overcoming Padding in Cryptography via the Hardness of Certifying Random Strings</span><span class="paper-authors">Yao-Ching Hsieh (University of Washington); Abhishek Jain (NTT Research and Johns Hopkins); Jiatu Li (Massachusetts Institute of Technology); Surya Mathialagan (NTT Research)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Parallel Small Vertex Connectivity in Near-Linear Work and Polylogarithmic Depth</span><span class="paper-authors">Yonggang Jiang (MPIINF); Changki Yun (Seoul National University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Parity ∉ QAC⁰ ⇔ QAC⁰ is Fourier-Concentrated</span><span class="paper-authors">Lucas Gretta, Meghal Gupta, Malvika Raj Joshi (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Pigeonhole Equal Subset Sum: Subexponential Algorithm, Tight Lower Bounds, and Average-Case Analysis</span><span class="paper-authors">Deepak Bhati (CISPA Helmholtz Center for Information Security); Pranjal Dutta (Nanyang Technological University, Singapore); Antoine Joux, Mahesh Sreekumar Rajasree (CISPA Helmholtz Center for Information Security); Karol Węgrzycki (Max Planck Institute for Informatics)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Polynomial $\chi$-boundedness for excluding $P_5$</span><span class="paper-authors">Tung Nguyen (University of Oxford)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">PTF Lower Bounds from Low-Degree Testing Lower Bounds in Additive Noise Models</span><span class="paper-authors">Ilias Diakonikolas (UW Madison); Daniel M. Kane (University of California, San Diego); Sihan Liu (UCSD); Trung Tran (University of California, San Diego)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">QAC^0 contains TC^0 (with many copies of the input)</span><span class="paper-authors">Daniel Grier, Jackson Morris (University of California, San Diego); Kewen Wu (Institute for Advanced Study)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Quality control in sublinear time: a case study via random graphs</span><span class="paper-authors">Cassandra Marcussen (Harvard University); Ronitt Rubinfeld (MIT); Madhu Sudan (Harvard University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Quantum channel tomography: optimal bounds and a Heisenberg-to-classical phase transition</span><span class="paper-authors">Kean Chen (University of Pennsylvania); Filippo Girardi (Scuola Normale Superiore); Aadil Oufkir (University Mohammed VI Polytechnic); Nengkun Yu (Stony Brook University); Zhicheng Zhang (Griffith University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Quantum oracles, weak and strong</span><span class="paper-authors">John Wright (The University of California, Berkeley); Ewin Tang (UC Berkeley); Mark Zhandry (Stanford)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Quantum Speedups Require Structure or Depth</span><span class="paper-authors">Guy Blanc, Jordan Docter, Carmen Strassle, Li-Yang Tan (Stanford University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Rapid mixing in positively weighted restricted Boltzmann machines</span><span class="paper-authors">Weiming Feng (The University of Hong Kong); Heng Guo (University of Edinburgh); Minji Yang (The University of Hong Kong)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Rational degree is polynomially related to degree</span><span class="paper-authors">Robin Kothari (Google); Matt Kovacs-Deak (University of Maryland); Daochen Wang, Rain Zimin Yang (University of British Columbia)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Recovering Polynomials over Finite Fields from Noisy Character Values</span><span class="paper-authors">Swastik Kopparty (University of Toronto)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Robust Learning of Multi-Index Models under Logconcave Distributions via Weak Partial Learners</span><span class="paper-authors">Ilias Diakonikolas (UW Madison); Daniel M. Kane (University of California, San Diego); Mingchen Ma (UW-Madison)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Robust Learning with Optimal Error</span><span class="paper-authors">Guy Blanc (Stanford University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Sample Complexity of Autoregressive Reasoning: Chain-of-Thought vs. End-to-End</span><span class="paper-authors">Steve Hanneke (Purdue University); Idan Mehalel (The Hebrew University); Shay Moran (Technion and Google Research)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Sample-efficient black-box reductions in Bayesian mechanism design with independent items</span><span class="paper-authors">Arya Maheshwari (Carnegie Mellon University); S. Matthew Weinberg, Eric Xue (Princeton University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Schur complements for tensors and multilinear commutative rank</span><span class="paper-authors">Guy Moshkovitz (City University of New York); Daniel G. Zhu (Princeton University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Separating Quantum and Classical Advice with Good Codes</span><span class="paper-authors">Andrew Huang (MIT); John Bostanci (Columbia University); Vinod Vaikuntanathan (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Separating RAM and Multitape Turing Machines with Short Random Oracles</span><span class="paper-authors">Lijie Chen, Yichuan Wang (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Sharp Lovasz-Theta Bounds on Random Graphs</span><span class="paper-authors">Aaron Potechin (University of Chicago); Jeff Xu (TTIC)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Short and Sweet: Computationally Efficient Collaborative Communication Through Indistinguishability and Coarsening</span><span class="paper-authors">Mark Bedaywi, Scott Emmons, Nika Haghtalab, Stuart Russell (UC Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Shortest Paths with Linear Edge Weights</span><span class="paper-authors">Suryajith Chillara, Kshitij Gajjar (International Institute of Information Technology, Hyderabad); Nithish Raja (Eindhoven University of Technology)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Single-Source Shortest Paths and Almost Exact Diameter in Pseudodisk Graphs</span><span class="paper-authors">Mark de Berg (TU Eindhoven); Bart Jansen (TU Eindhoven, the Netherlands); Jeroen S.K. Lamme (TU Eindhoven)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Singleton algorithms for the Constraint Satisfaction Problem</span><span class="paper-authors">Dmitriy Zhuk (Charles University, Prague)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Sorting under Partial Information with Optimal Preprocessing Time via Unified Bound Heaps</span><span class="paper-authors">Daniel Rutschmann (Institute of Science and Technology Austria (ISTA))</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Space-Efficient Simulations Beyond Multitape Turing Machines</span><span class="paper-authors">Danil Sibgatullin, Ryan Williams (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Stable algorithms cannot reliably find isolated perceptron solutions</span><span class="paper-authors">Shuyang Gong (Peking University); Brice Huang (Stanford University); Shuangping Li (Yale University); Mark Sellke (Harvard University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Stochastic Gradient Meets Randomized Rounding: New Algorithms for Node-Weighted Steiner Problems</span><span class="paper-authors">Joseph Koutsoutis, Jesse Lerner, Roie Levin, Jiawei Yu (Rutgers University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Strassen&#8217;s support functionals coincide with the quantum functionals: a general classical-quantum correspondence for optimization on entanglement polytopes and beyond</span><span class="paper-authors">Keiya Sakabe, Mahmut Levent Doğan, Michael Walter (LMU Munich)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Strong Low Degree Hardness for Stable Local Optima in Spin Glasses</span><span class="paper-authors">Brice Huang (Stanford); Mark Sellke (Harvard)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Stronger Memory-Query Tradeoffs for Convex Optimization: The Limitations of Subquadratic Memory</span><span class="paper-authors">Michael Menart (University of Toronto, Vector Institute); Sasho Nikolov (University of Toronto); Ohad Shamir (Weizmann Institute and University of Toronto)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Strongly Refuting Random CSP without Literals</span><span class="paper-authors">Siu On Chan (Unaffiliated); Tommaso D&#8217;Orsi (Bocconi University); Jeff Xu (TTIC)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Subquadratic Counting via Perfect Marginal Sampling</span><span class="paper-authors">Xiaoyu Chen (MIT); Zongchen Chen (Georgia Institute of Technology); Kuikui Liu (MIT); Xinyuan Zhang (Nanjing University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Superpolynomial Length Lower Bounds for Tree-Like Semantic Proof Systems with Bounded Line Size</span><span class="paper-authors">Susanna F. de Rezende, David Engström (Lund University); Yassine Ghannane (University of Copenhagen); Kilian Risse (Lund University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Testing Properties of Edge Distributions</span><span class="paper-authors">Yumou Fei (MIT)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The communication complexity of distributed estimation</span><span class="paper-authors">Parikshit Gopalan (Apple); Raghu Meka (UCLA); Prasad Raghavendra, Mihir Singhal (UC Berkeley); Avi Wigderson (Institute for Advanced Study)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Complexity of Computing a Unique Nash Equilibrium</span><span class="paper-authors">Abheek Ghosh (Technical University of Munich); Paul W. Goldberg, Alexandros Hollender (University of Oxford)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The edge of the asymptotic spectrum of tensors</span><span class="paper-authors">Josh Alman, Baitian Li, Kevin Pratt (Columbia University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Four Color Theorem with Linearly Many Reducible Configurations and Near-Linear Time Coloring</span><span class="paper-authors">Yuta Inoue (The University of Tokyo); Ken-ichi Kawarabayashi (National Institute of Informatics, Tokyo); Atsuyuki Miyashita (The University of Tokyo); Bojan Mohar (Simon Fraser University, Burnaby, Canada); Carsten Thomassen (Technical University of Denmark); Mikkel Thorup (University of Copenhagen)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Instability of all Backoff Protocols</span><span class="paper-authors">Leslie Ann Goldberg (University of Oxford); John Lapinskas (University of Bristol)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Keyl&#8211;Werner algorithm is not optimal for spectrum estimation</span><span class="paper-authors">Angelos Pelecanos, Jack Spilecki, Ewin Tang (UC Berkeley); John Wright (The University of California, Berkeley)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Lov\&#8217;asz conjecture holds for moderately dense Cayley graphs</span><span class="paper-authors">Benjamin Bedert (Univeversity of Cambridge); Nemanja Draganic, Alp Muyesser (University of Oxford); Matias Pavez-Signe (University of Chile)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Mystery Deepens: On the Query Complexity of Tarski Fixed Points</span><span class="paper-authors">Xi Chen, Yuhao Li, Mihalis Yannakakis (Columbia University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The optimal information complexity of VC learning</span><span class="paper-authors">Steve Hanneke, Juexiao Wang (Purdue University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Power of Two-Choice Linear Probing</span><span class="paper-authors">Amir Azarmehr (Northeastern University); Michael Bender (Stony Brook University); William Kuszmaul, Rose Silver (Carnegie Mellon University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Price of Anarchy for Selfish Load Balancing</span><span class="paper-authors">Xihan Deng (Shanghai Jiao Tong University); Yaonan Jin (Hong Kong University of Science and Technology); Wenqian Wang, Yuhao Zhang (Shanghai Jiao Tong University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Proof Analysis Problem for Constant-Depth Frege</span><span class="paper-authors">Noel Arteche (Lund University &amp; University of Copenhagen); Susanna de Rezende (Lund University); Erfan Khaniki (University of Oxford); Kilian Risse (Lund University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Richness of CSP Non-redundancy</span><span class="paper-authors">Joshua Brakensiek (University of California, Berkeley); Venkatesan Guruswami (UC Berkeley); Bart Jansen (TU Eindhoven, the Netherlands); Victor Lagerkvist (Linköpings universitet); Magnus Wahlstrom (Royal Holloway, University of London, UK)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">The Sample Complexity of Membership Inference and Privacy Auditing</span><span class="paper-authors">Mahdi Haghifam (TTIC); Adam Smith (Boston University); Jonathan Ullman (Northeastern University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Tight Bounds for Learning Polyhedra with a Margin</span><span class="paper-authors">Shyamal Patel (Columbia University); Santosh Vempala (Georgia Tech)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Tight Quantum Lower Bound for k-Distinctness</span><span class="paper-authors">Aleksandrs Belovs (University of Latvia)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Towards a Unified Algorithmic Framework for Shannon&#8217;s Theorem</span><span class="paper-authors">Sayan Bhattacharya (University of Warwick, UK); Martin Costa (University of Warwick); Shay Solomon (Tel Aviv University); Tianyi Zhang (Nanjing University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Truthful-in-Expectation Mechanisms for MMS Approximation</span><span class="paper-authors">Moshe Babaioff (The Hebrew University of Jerusalem); Uriel Feige (Weizmann Institute of Science); Noam Manaker Morag (The Hebrew University of Jerusalem)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Turnstile Streaming Algorithms Might (Still) as Well Be Linear Sketches, for Polynomial-Length Streams</span><span class="paper-authors">Cheng Jiang (MIT); Yinchen Liu (Tsinghua University); Huacheng Yu (Princeton University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Undetectable Conversations Between AI Agents via Pseudorandom Noise-Resilient Key Exchange</span><span class="paper-authors">Vinod Vaikuntanathan (MIT CSAIL); Or Zamir (Tel Aviv University)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Vertex-Failure Distance Oracles and Labeling Schemes: Compact and Constant-Approximate</span><span class="paper-authors">Yaowei Long (University of Michigan)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Weighted Treewidth on Minor-Free Graphs: Combinatorics and Approximation</span><span class="paper-authors">Dániel Marx (CISPA Helmholtz Center for Information Security); Michał Pilipczuk (University of Warsaw, Poland); Karol Węgrzycki (Max Planck Institute for Informatics)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Worst-case depth hierarchy for shallow quantum circuits</span><span class="paper-authors">Min-Hsiu Hsieh, Michael de Oliveira (Hon Hai (Foxconn) Quantum Computing Research Center); Sathyawageeswar Subramanian (University of Oxford); Xingjian Zhang (University of Technology Sydney)</span></td>
+</tr>
+<tr>
+<td><span class="paper-title">Zero-error information equals amortized communication complexity</span><span class="paper-authors">Daiki Suruga (CFT PAN)</span></td>
+</tr>
+</tbody>
+</table>
+</div>								</div>
+				</div>
+					</div>
+				</div>
+				</div>
+				<footer data-elementor-type="footer" data-elementor-id="1579" class="elementor elementor-1579 elementor-location-footer" data-elementor-post-type="elementor_library">
+					<section data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-top-section elementor-element elementor-element-7c7f769a elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7c7f769a" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-1af7e570" data-id="1af7e570" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-64f9a1a3 elementor-widget elementor-widget-gallery" data-id="64f9a1a3" data-element_type="widget" data-e-type="widget" data-settings="{&quot;gallery_layout&quot;:&quot;masonry&quot;,&quot;gap&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;37&quot;,&quot;sizes&quot;:[]},&quot;lazyload&quot;:&quot;yes&quot;,&quot;columns&quot;:4,&quot;columns_tablet&quot;:2,&quot;columns_mobile&quot;:1,&quot;gap_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;gap_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;content_hover_animation&quot;:&quot;fade-in&quot;}" data-widget_type="gallery.default">
+				<div class="elementor-widget-container">
+								<div class="elementor-gallery__titles-container e--pointer-none" aria-label="Gallery filter">
+				
+									<a class="elementor-item elementor-gallery-title" role="button" tabindex="0" data-gallery-index="0">
+											</a>
+								</div>
+					<div class="elementor-gallery__container">
+							<div class="e-gallery-item elementor-gallery-item elementor-animated-content" data-e-gallery-tags="0">
+					<div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/ieeecs-logo-600x160-1-300x80.png" data-width="300" data-height="80" aria-label="" role="img" ></div>
+														</div>
+							<div class="e-gallery-item elementor-gallery-item elementor-animated-content" data-e-gallery-tags="0">
+					<div class="e-gallery-image elementor-gallery-item__image" data-thumbnail="https://focs.computer.org/2026/wp-content/uploads/sites/5/2026/03/ieee-logo-1000-300x88.png" data-width="300" data-height="88" aria-label="" role="img" ></div>
+														</div>
+					</div>
+					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<footer data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-top-section elementor-element elementor-element-6dd81b0c elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6dd81b0c" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6c8db692" data-id="6c8db692" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-inner-section elementor-element elementor-element-40b1a8c9 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="40b1a8c9" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-narrow">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-16cd306a" data-id="16cd306a" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-4edaee5b elementor-widget__width-auto elementor-widget elementor-widget-text-editor" data-id="4edaee5b" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<div class="footerInfo col-lg-12 col-md-12 col-sm-12 col-xs-12 text-center">
+<div class="footerInfo col-lg-12 col-md-12 col-sm-12 col-xs-12 text-center"><a class="footerInfoLink" href="https://www.ieee.org/security-privacy.html" target="_blank" rel="noopener" data-feathr-click-track="true">Privacy Policy</a></div>
+<div></div>
+<div class="footerInfo col-lg-12 col-md-12 col-sm-12 col-xs-12 text-center"></div>
+<div></div>
+<div class="footerInfo col-lg-12 col-md-12 col-sm-12 col-xs-12 text-center"><a class="footerInfoLink" href="https://www.ieee.org/nondiscrimination" target="_blank" rel="noopener" data-feathr-click-track="true">IEEE Nondiscrimination Policy</a></div>
+<div></div>
+<div><a class="footerInfoLink" href="https://www.ieee.org/accessibility-statement.html" target="_blank" rel="noopener" data-feathr-click-track="true">Accessibility Statement</a></div>
+</div>								</div>
+				</div>
+				<div class="elementor-element elementor-element-5ace287 elementor-widget elementor-widget-text-editor" data-id="5ace287" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><a class="footerInfoLink" href="http://www.ieee.org/site_terms_conditions.html" target="_blank" rel="noopener" data-feathr-click-track="true">Use of this website signifies your agreement to the IEEE Terms and Conditions</a><br /><br /> <br /><a class="footerInfoLink" href="https://www.computer.org/copyright" data-feathr-click-track="true">© 2023 IEEE – All rights reserved. </a></p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section data-particle_enable="false" data-particle-mobile-disabled="false" class="elementor-section elementor-inner-section elementor-element elementor-element-37e61791 elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="37e61791" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-285bd5cc" data-id="285bd5cc" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1ac3f060 elementor-widget elementor-widget-text-editor" data-id="1ac3f060" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><span class="footerInfoLink">A public charity, IEEE is the world’s largest technical professional organization dedicated to advancing technology for the benefit of humanity.</span></p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</footer>
+				</footer>
+		
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/2026/*"},{"not":{"href_matches":["/2026/wp-*.php","/2026/wp-admin/*","/2026/wp-content/uploads/sites/5/*","/2026/wp-content/*","/2026/wp-content/plugins/*","/2026/wp-content/themes/hello-elementor/*","/2026/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<script id="hello-theme-frontend-js" src="https://focs.computer.org/2026/wp-content/themes/hello-elementor/assets/js/hello-frontend.js?ver=3.5.2"></script>
+<script id="elementor-webpack-runtime-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-modules-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://focs.computer.org/2026/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="elementor-frontend-js-extra">
+var EAELImageMaskingConfig = {"svg_dir_url":"https://focs.computer.org/2026/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/img/image-masking/svg-shapes/"};
+//# sourceURL=elementor-frontend-js-extra
+</script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":1022,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":1021,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":true},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/focs.computer.org\/2026\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/focs.computer.org\/2026\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/focs.computer.org\/2026\/wp-content\/uploads\/sites\/5"},"nonces":{"floatingButtonsClickTracking":"ea63e792ce","atomicFormsSendForm":"17e286e0e0"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"body_background_background":"classic","viewport_mobile":"1021","active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"logo","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":1653,"title":"Accepted%20Papers%20%E2%80%93%20FOCS%202026","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="smartmenus-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1"></script>
+<script id="e-sticky-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/lib/sticky/jquery.sticky.min.js?ver=4.4.3"></script>
+<script id="elementor-gallery-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor/assets/lib/e-gallery/js/e-gallery.min.js?ver=1.2.0"></script>
+<script id="eael-general-js-extra">
+var localize = {"ajaxurl":"https://focs.computer.org/2026/wp-admin/admin-ajax.php","nonce":"78ffef8a7e","i18n":{"added":"Added ","compare":"Compare","loading":"Loading..."},"eael_translate_text":{"required_text":"is a required field","invalid_text":"Invalid","billing_text":"Billing","shipping_text":"Shipping","fg_mfp_counter_text":"of"},"page_permalink":"https://focs.computer.org/2026/accepted-papers/","cart_redirectition":"","cart_page_url":"","el_breakpoints":{"mobile":{"label":"Mobile Portrait","value":1021,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"ParticleThemesData":{"default":"{\"particles\":{\"number\":{\"value\":160,\"density\":{\"enable\":true,\"value_area\":800}},\"color\":{\"value\":\"#ffffff\"},\"shape\":{\"type\":\"circle\",\"stroke\":{\"width\":0,\"color\":\"#000000\"},\"polygon\":{\"nb_sides\":5},\"image\":{\"src\":\"img/github.svg\",\"width\":100,\"height\":100}},\"opacity\":{\"value\":0.5,\"random\":false,\"anim\":{\"enable\":false,\"speed\":1,\"opacity_min\":0.1,\"sync\":false}},\"size\":{\"value\":3,\"random\":true,\"anim\":{\"enable\":false,\"speed\":40,\"size_min\":0.1,\"sync\":false}},\"line_linked\":{\"enable\":true,\"distance\":150,\"color\":\"#ffffff\",\"opacity\":0.4,\"width\":1},\"move\":{\"enable\":true,\"speed\":6,\"direction\":\"none\",\"random\":false,\"straight\":false,\"out_mode\":\"out\",\"bounce\":false,\"attract\":{\"enable\":false,\"rotateX\":600,\"rotateY\":1200}}},\"interactivity\":{\"detect_on\":\"canvas\",\"events\":{\"onhover\":{\"enable\":true,\"mode\":\"repulse\"},\"onclick\":{\"enable\":true,\"mode\":\"push\"},\"resize\":true},\"modes\":{\"grab\":{\"distance\":400,\"line_linked\":{\"opacity\":1}},\"bubble\":{\"distance\":400,\"size\":40,\"duration\":2,\"opacity\":8,\"speed\":3},\"repulse\":{\"distance\":200,\"duration\":0.4},\"push\":{\"particles_nb\":4},\"remove\":{\"particles_nb\":2}}},\"retina_detect\":true}","nasa":"{\"particles\":{\"number\":{\"value\":250,\"density\":{\"enable\":true,\"value_area\":800}},\"color\":{\"value\":\"#ffffff\"},\"shape\":{\"type\":\"circle\",\"stroke\":{\"width\":0,\"color\":\"#000000\"},\"polygon\":{\"nb_sides\":5},\"image\":{\"src\":\"img/github.svg\",\"width\":100,\"height\":100}},\"opacity\":{\"value\":1,\"random\":true,\"anim\":{\"enable\":true,\"speed\":1,\"opacity_min\":0,\"sync\":false}},\"size\":{\"value\":3,\"random\":true,\"anim\":{\"enable\":false,\"speed\":4,\"size_min\":0.3,\"sync\":false}},\"line_linked\":{\"enable\":false,\"distance\":150,\"color\":\"#ffffff\",\"opacity\":0.4,\"width\":1},\"move\":{\"enable\":true,\"speed\":1,\"direction\":\"none\",\"random\":true,\"straight\":false,\"out_mode\":\"out\",\"bounce\":false,\"attract\":{\"enable\":false,\"rotateX\":600,\"rotateY\":600}}},\"interactivity\":{\"detect_on\":\"canvas\",\"events\":{\"onhover\":{\"enable\":true,\"mode\":\"bubble\"},\"onclick\":{\"enable\":true,\"mode\":\"repulse\"},\"resize\":true},\"modes\":{\"grab\":{\"distance\":400,\"line_linked\":{\"opacity\":1}},\"bubble\":{\"distance\":250,\"size\":0,\"duration\":2,\"opacity\":0,\"speed\":3},\"repulse\":{\"distance\":400,\"duration\":0.4},\"push\":{\"particles_nb\":4},\"remove\":{\"particles_nb\":2}}},\"retina_detect\":true}","bubble":"{\"particles\":{\"number\":{\"value\":15,\"density\":{\"enable\":true,\"value_area\":800}},\"color\":{\"value\":\"#1b1e34\"},\"shape\":{\"type\":\"polygon\",\"stroke\":{\"width\":0,\"color\":\"#000\"},\"polygon\":{\"nb_sides\":6},\"image\":{\"src\":\"img/github.svg\",\"width\":100,\"height\":100}},\"opacity\":{\"value\":0.3,\"random\":true,\"anim\":{\"enable\":false,\"speed\":1,\"opacity_min\":0.1,\"sync\":false}},\"size\":{\"value\":50,\"random\":false,\"anim\":{\"enable\":true,\"speed\":10,\"size_min\":40,\"sync\":false}},\"line_linked\":{\"enable\":false,\"distance\":200,\"color\":\"#ffffff\",\"opacity\":1,\"width\":2},\"move\":{\"enable\":true,\"speed\":8,\"direction\":\"none\",\"random\":false,\"straight\":false,\"out_mode\":\"out\",\"bounce\":false,\"attract\":{\"enable\":false,\"rotateX\":600,\"rotateY\":1200}}},\"interactivity\":{\"detect_on\":\"canvas\",\"events\":{\"onhover\":{\"enable\":false,\"mode\":\"grab\"},\"onclick\":{\"enable\":false,\"mode\":\"push\"},\"resize\":true},\"modes\":{\"grab\":{\"distance\":400,\"line_linked\":{\"opacity\":1}},\"bubble\":{\"distance\":400,\"size\":40,\"duration\":2,\"opacity\":8,\"speed\":3},\"repulse\":{\"distance\":200,\"duration\":0.4},\"push\":{\"particles_nb\":4},\"remove\":{\"particles_nb\":2}}},\"retina_detect\":true}","snow":"{\"particles\":{\"number\":{\"value\":450,\"density\":{\"enable\":true,\"value_area\":800}},\"color\":{\"value\":\"#fff\"},\"shape\":{\"type\":\"circle\",\"stroke\":{\"width\":0,\"color\":\"#000000\"},\"polygon\":{\"nb_sides\":5},\"image\":{\"src\":\"img/github.svg\",\"width\":100,\"height\":100}},\"opacity\":{\"value\":0.5,\"random\":true,\"anim\":{\"enable\":false,\"speed\":1,\"opacity_min\":0.1,\"sync\":false}},\"size\":{\"value\":5,\"random\":true,\"anim\":{\"enable\":false,\"speed\":40,\"size_min\":0.1,\"sync\":false}},\"line_linked\":{\"enable\":false,\"distance\":500,\"color\":\"#ffffff\",\"opacity\":0.4,\"width\":2},\"move\":{\"enable\":true,\"speed\":6,\"direction\":\"bottom\",\"random\":false,\"straight\":false,\"out_mode\":\"out\",\"bounce\":false,\"attract\":{\"enable\":false,\"rotateX\":600,\"rotateY\":1200}}},\"interactivity\":{\"detect_on\":\"canvas\",\"events\":{\"onhover\":{\"enable\":true,\"mode\":\"bubble\"},\"onclick\":{\"enable\":true,\"mode\":\"repulse\"},\"resize\":true},\"modes\":{\"grab\":{\"distance\":400,\"line_linked\":{\"opacity\":0.5}},\"bubble\":{\"distance\":400,\"size\":4,\"duration\":0.3,\"opacity\":1,\"speed\":3},\"repulse\":{\"distance\":200,\"duration\":0.4},\"push\":{\"particles_nb\":4},\"remove\":{\"particles_nb\":2}}},\"retina_detect\":true}","nyan_cat":"{\"particles\":{\"number\":{\"value\":150,\"density\":{\"enable\":false,\"value_area\":800}},\"color\":{\"value\":\"#ffffff\"},\"shape\":{\"type\":\"star\",\"stroke\":{\"width\":0,\"color\":\"#000000\"},\"polygon\":{\"nb_sides\":5},\"image\":{\"src\":\"http://wiki.lexisnexis.com/academic/images/f/fb/Itunes_podcast_icon_300.jpg\",\"width\":100,\"height\":100}},\"opacity\":{\"value\":0.5,\"random\":false,\"anim\":{\"enable\":false,\"speed\":1,\"opacity_min\":0.1,\"sync\":false}},\"size\":{\"value\":4,\"random\":true,\"anim\":{\"enable\":false,\"speed\":40,\"size_min\":0.1,\"sync\":false}},\"line_linked\":{\"enable\":false,\"distance\":150,\"color\":\"#ffffff\",\"opacity\":0.4,\"width\":1},\"move\":{\"enable\":true,\"speed\":14,\"direction\":\"left\",\"random\":false,\"straight\":true,\"out_mode\":\"out\",\"bounce\":false,\"attract\":{\"enable\":false,\"rotateX\":600,\"rotateY\":1200}}},\"interactivity\":{\"detect_on\":\"canvas\",\"events\":{\"onhover\":{\"enable\":false,\"mode\":\"grab\"},\"onclick\":{\"enable\":true,\"mode\":\"repulse\"},\"resize\":true},\"modes\":{\"grab\":{\"distance\":200,\"line_linked\":{\"opacity\":1}},\"bubble\":{\"distance\":400,\"size\":40,\"duration\":2,\"opacity\":8,\"speed\":3},\"repulse\":{\"distance\":200,\"duration\":0.4},\"push\":{\"particles_nb\":4},\"remove\":{\"particles_nb\":2}}},\"retina_detect\":true}"},"eael_login_nonce":"c0682b24a7","eael_register_nonce":"009d400342","eael_lostpassword_nonce":"b8b40d0768","eael_resetpassword_nonce":"11189dc60b"};
+//# sourceURL=eael-general-js-extra
+</script>
+<script id="eael-general-js" src="https://focs.computer.org/2026/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/js/view/general.min.js?ver=6.8.13"></script>
+<script id="wp-hooks-js" src="https://focs.computer.org/2026/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://focs.computer.org/2026/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/focs.computer.org\/2026\/wp-admin\/admin-ajax.php","nonce":"416b535aa5","urls":{"assets":"https:\/\/focs.computer.org\/2026\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/focs.computer.org\/2026\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/focs.computer.org\/2026\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.3"></script>
+<script id="pro-elements-handlers-js" src="https://focs.computer.org/2026/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.3"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://focs.computer.org/2026/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://focs.computer.org/2026/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+</body>
+</html>

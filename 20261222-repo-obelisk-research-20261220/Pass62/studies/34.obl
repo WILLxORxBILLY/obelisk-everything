@@ -1,0 +1,9 @@
+model PersistentHistory { case [empty, aabbcc, aa, acbacbacbcc, abcabcabccc] }
+read rivalEndpoint = [0,0,1,0,0]
+read quaternionEndpoint = [0,1,1,2,3]
+read immediateRepeat = [0,0,1,0,0]
+read quaternionSign = [0,1,1,0,1]
+refute covers(rivalEndpoint, quaternionSign)
+refute covers(quaternionEndpoint, immediateRepeat)
+prove covers([rivalEndpoint,quaternionEndpoint], immediateRepeat)
+prove covers([rivalEndpoint,quaternionEndpoint], quaternionSign)

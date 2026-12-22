@@ -1,0 +1,16 @@
+model TwelveLossOutcomes { case [lostSigns,stalledProduction,hiddenState,fullAccess] }
+read calibration = [0,1,1,1]
+read production = [0,0,1,1]
+read singleTurn = [1,1,0,1]
+read calibratedProduction = change(calibration,production)
+read visibleProduction = change(production,singleTurn)
+refute covers(calibration,production)
+refute covers([calibration,production],singleTurn)
+refute covers([production,singleTurn],calibration)
+prove covers(calibratedProduction,production)
+prove covers([production,singleTurn],visibleProduction)
+read stalled = change(calibration,other(calibration,production))
+prove covers([calibration,production],stalled)
+read hidden = change(production,other(production,visibleProduction))
+refute covers([calibration,production],hidden)
+prove covers([calibration,production,singleTurn],hidden)

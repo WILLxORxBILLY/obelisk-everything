@@ -1,0 +1,37 @@
+\section{Introduction}\label{sec:intro}
+A device receives an unknown even-weight basis state of eight qubits. It must
+publish, at once, a classical report distributed as a noisy copy of that
+state, each bit flipped independently with probability $1/5$, and it may keep
+quantum memory. Only afterwards is it asked, for a random ordered pair of
+positions, for the relative phase between the state and its image under the
+corresponding pair of Pauli operators. The figure of merit is the average
+bias of the answer, the contrast. Because the report law is fixed, the
+devices compared below have identical public statistics. They differ only in
+what the private memory retains.
+
+Stabilizer operations are efficiently simulable classically
+\cite{gottesman,aaronsongottesman}. The only property used here is that a
+stabilizer Choi vector is flat on an affine support
+(Lemma~\ref{c-lem:affine}). The theorem is an exact separation at fixed
+public statistics.
+
+\begin{maintheorem}\label{thm:A}
+In the readout task above:
+\begin{enumerate}
+\item every instrument that publishes the prescribed report and whose Kraus
+operators are flat on an affine support, in particular every instrument whose
+Kraus operators have stabilizer Choi vectors, has contrast at most
+$13148/78125$, and this value is attained by a stabilizer instrument
+(Theorem~\ref{c-thm:ceiling}, Proposition~\ref{c-prop:attain});
+\item an explicit instrument with three output qubits and unequal amplitudes
+publishes the same report and has contrast exactly
+$929987528063646/62500000^2$
+(Proposition~\ref{c-prop:witness}, Theorem~\ref{c-thm:separation}).
+\end{enumerate}
+\end{maintheorem}
+
+The ceiling reduces the contrast of one Kraus operator to a sum over the
+cosets of its support, bounds each coset by a finite inequality on set
+partitions of the eight positions, and averages over the report law. The two
+values differ by more than $0.0697$. Throughout, $\F$ is the field with two elements
+and $\wt$ is Hamming weight. In this article the letter $C$ is the contrast.

@@ -1,0 +1,3 @@
+# Spin claim cards
+
+MS153 December 19 original and December 20 Reconciliation. For either fixed parity sector of ΛC^6 and normalized pure ψ, let B = exp[(π/8) Σ_j γ_j P ⊗ γ_j] on two ordinary tensor copies and purify one output marginal. The minimum purity is 23/128, hence the maximum of negative natural log purity is ln(128/23). In even parity the complete minimizer set modulo phase is Spin(12) times (|0⁶⟩+|1⁶⟩)/√2 and in odd parity its single-Majorana image. Finite certificate concerns five real nonnegative magnitudes and one phase, purporting to cover all spin orbits through stationarity of maximal vacuum overlap and the skew normal form of the Hodge dual four-form. MS146 and CONV-20 historical source stops at this family's lower bound.

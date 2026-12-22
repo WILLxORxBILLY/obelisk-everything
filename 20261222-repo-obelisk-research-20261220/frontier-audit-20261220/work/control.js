@@ -1,0 +1,7 @@
+const t=document.querySelector('#ranking table'),b=t.tBodies[0],rows=Array.from(b.rows),q=document.querySelector('#filter'),w=document.querySelector('#wave'),shown=document.querySelector('#shown');
+let sorted=-1,dir=1;
+function apply(){let count=0;for(const r of rows){r.hidden=!(r.textContent.toLowerCase().includes(q.value.toLowerCase())&&r.cells[11].textContent.startsWith(w.value));if(!r.hidden)count++}shown.textContent=count+' of '+rows.length+' · Select a column to sort'}
+function sort(i){dir=sorted===i?-dir:1;sorted=i;rows.sort((r,s)=>dir*r.cells[i].textContent.localeCompare(s.cells[i].textContent,'en',{numeric:true}));if(i===9)rows.sort((r,s)=>dir*(Number(r.cells[i].textContent)-Number(s.cells[i].textContent)));rows.forEach(r=>b.appendChild(r));Array.from(t.tHead.rows[0].cells).forEach((c,j)=>{c.textContent=c.dataset.label+(i===j?(dir===1?' ↑':' ↓'):'');c.setAttribute('aria-sort',i===j?(dir===1?'ascending':'descending'):'none')})}
+const headers=['Rank','Program and canonical title','Verdict','Novelty','Hardness','Domain importance','Obelisk importance','Scoop risk','Supersession risk','Value of waiting','Proof readiness','Action and venue'];
+Array.from(t.tHead.rows[0].cells).forEach((c,i)=>{c.title=headers[i];c.tabIndex=0;c.dataset.label=c.textContent;c.onclick=()=>sort(i);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sort(i)}}})
+q.oninput=w.onchange=apply;document.querySelector('#clear').onclick=()=>{q.value=w.value='';sorted=-1;sort(0);apply()};apply()

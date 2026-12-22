@@ -1,0 +1,12 @@
+model DefinedTurn { case [emptyHubA,emptyHubB,emptyRim,realHubA,realHubB,realRim] }
+read sourceIsHubA = [1,0,0,1,0,0]
+read sourceIsHubB = [0,1,0,0,1,0]
+read turnEndsAtHubA = [0,1,0,0,1,0]
+read movesUnderTurn = other(sourceIsHubA,turnEndsAtHubA)
+read occurrenceEnabled = [0,0,0,1,1,1]
+read movingEvent = change(movesUnderTurn,occurrenceEnabled)
+refute covers(sourceIsHubA,movesUnderTurn)
+prove covers([sourceIsHubA,sourceIsHubB],movesUnderTurn)
+refute covers([sourceIsHubA,sourceIsHubB],movingEvent)
+refute covers(occurrenceEnabled,movingEvent)
+prove covers([movesUnderTurn,occurrenceEnabled],movingEvent)

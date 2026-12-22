@@ -1,0 +1,15 @@
+model BalancedRecurrence {
+  case [oldOldFreshFresh, oldFreshFreshOld, freshOldOldFresh, freshOldFreshOld]
+}
+read graphAndTotals = [0,0,0,0]
+read countLow = [0,1,1,0]
+read countHigh = [0,0,0,1]
+read lastFresh = [1,0,1,0]
+read carry = change(countLow,lastFresh)
+read appendOldLow = other(countLow,lastFresh)
+read appendOldHigh = other(countHigh,carry)
+refute covers(graphAndTotals,countLow)
+refute covers([countLow,countHigh],appendOldLow)
+prove covers([countLow,countHigh,lastFresh],appendOldLow)
+prove covers([countLow,countHigh,lastFresh],appendOldHigh)
+prove covers([countLow,appendOldLow],lastFresh)

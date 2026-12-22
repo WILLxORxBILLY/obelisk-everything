@@ -1,0 +1,1322 @@
+Large1.lean:130:2: error: 'change' tactic failed, pattern
+  (m 4 ^^ (m 5 ^^ (m 6 ^^ (m 7 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin12 (maskOfBits 12 240) m = false
+Large1.lean:138:2: error: 'change' tactic failed, pattern
+  (m 8 ^^ (m 9 ^^ (m 10 ^^ (m 11 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin12 (maskOfBits 12 3840) m = false
+Large1.lean:147:2: error: 'change' tactic failed, pattern
+  (m 0 ^^ (m 2 ^^ (m 6 ^^ (m 7 ^^ (m 8 ^^ (m 11 ^^ false)))))) = false
+is not definitionally equal to target
+  dotList flatFin12 (maskOfBits 12 2501) m = false
+Large1.lean:158:2: error: 'change' tactic failed, pattern
+  (m 0 ^^ (m 3 ^^ (m 4 ^^ (m 6 ^^ (m 10 ^^ (m 11 ^^ false)))))) = false
+is not definitionally equal to target
+  dotList flatFin12 (maskOfBits 12 3161) m = false
+Large1.lean:169:2: error: 'change' tactic failed, pattern
+  (m 0 ^^ (m 1 ^^ (m 5 ^^ (m 7 ^^ (m 8 ^^ (m 11 ^^ false)))))) = false
+is not definitionally equal to target
+  dotList flatFin12 (maskOfBits 12 2467) m = false
+Large1.lean:180:2: error: 'change' tactic failed, pattern
+  (m 0 ^^ (m 3 ^^ (m 4 ^^ (m 5 ^^ (m 9 ^^ (m 11 ^^ false)))))) = false
+is not definitionally equal to target
+  dotList flatFin12 (maskOfBits 12 2617) m = false
+Large1.lean:244:2: error: 'change' tactic failed, pattern
+  (m 1 ^^ (m 2 ^^ (m 5 ^^ (m 8 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 294) m = false
+Large1.lean:252:2: error: 'change' tactic failed, pattern
+  (m 2 ^^ (m 3 ^^ (m 6 ^^ (m 9 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 588) m = false
+Large1.lean:260:2: error: 'change' tactic failed, pattern
+  (m 3 ^^ (m 4 ^^ (m 5 ^^ (m 7 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 184) m = false
+Large1.lean:269:2: error: 'change' tactic failed, pattern
+  (m 4 ^^ (m 6 ^^ (m 8 ^^ false))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 368) m = false
+Large1.lean:278:2: error: 'change' tactic failed, pattern
+  (m 0 ^^ (m 3 ^^ (m 6 ^^ (m 7 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 201) m = false
+Large1.lean:286:2: error: 'change' tactic failed, pattern
+  (m 1 ^^ (m 4 ^^ (m 7 ^^ (m 8 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 402) m = false
+Large1.lean:295:2: error: 'change' tactic failed, pattern
+  (m 2 ^^ (m 8 ^^ (m 9 ^^ false))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 804) m = false
+Large1.lean:304:2: error: 'change' tactic failed, pattern
+  (m 1 ^^ (m 3 ^^ (m 5 ^^ (m 9 ^^ false)))) = false
+is not definitionally equal to target
+  dotList flatFin10 (maskOfBits 10 554) m = false
+Large1.lean:316:69: error: Application type mismatch: The argument
+  hcomm 3
+has type
+  dot (t10ZCheck 3) ox = false
+but is expected to have type
+  dot (maskOfBits 10 368) ox = false
+in the application
+  dot10_t10z3 ox (hcomm 3)
+Large1.lean:328:2: error: Tactic `decide` proved that the proposition
+  ∀ (b0 b1 b2 b3 b4 b5 : Bool),
+    inT10X
+          (mkMask10 b0 b1 b2 b3 b4 b5 (b1 ^^ b2 ^^ b4 ^^ b5) (b3 ^^ b4 ^^ b5) (b1 ^^ b2 ^^ b5)
+            (b2 ^^ b3 ^^ (b1 ^^ b2 ^^ b4 ^^ b5))) =
+        true ∨
+      activeBlocks10
+          (mkMask10 b0 b1 b2 b3 b4 b5 (b1 ^^ b2 ^^ b4 ^^ b5) (b3 ^^ b4 ^^ b5) (b1 ^^ b2 ^^ b5)
+            (b2 ^^ b3 ^^ (b1 ^^ b2 ^^ b4 ^^ b5))) ≥
+        3
+is false
+Large1.lean:336:69: error: Application type mismatch: The argument
+  hcomm 2
+has type
+  dot (t10XCheck 2) oz = false
+but is expected to have type
+  dot (maskOfBits 10 804) oz = false
+in the application
+  dot10_t10x2 oz (hcomm 2)
+Large1.lean:350:2: error: Tactic `decide` proved that the proposition
+  ∀ (b0 b1 b2 b3 b4 b7 : Bool),
+    inT10Z
+          (mkMask10 b0 b1 b2 b3 b4 (b1 ^^ b3 ^^ (b1 ^^ b2 ^^ b4 ^^ b7)) (b0 ^^ b3 ^^ b7) b7 (b1 ^^ b4 ^^ b7)
+            (b1 ^^ b2 ^^ b4 ^^ b7)) =
+        true ∨
+      activeBlocks10
+          (mkMask10 b0 b1 b2 b3 b4 (b1 ^^ b3 ^^ (b1 ^^ b2 ^^ b4 ^^ b7)) (b0 ^^ b3 ^^ b7) b7 (b1 ^^ b4 ^^ b7)
+            (b1 ^^ b2 ^^ b4 ^^ b7)) ≥
+        3
+is false
+Large1.lean:383:4: error: unsolved goals
+case pos
+b : Fin 5
+c : Mask 12
+m : Mask 60
+f : Fin 12 → Fin 60 := fun q => ⟨12 * ↑b + ↑q, ⋯⟩
+i : Fin 60
+hi : ↑i = 12 * (↑i / 12) + ↑i % 12
+hfold :
+  ∀ (l : List (Fin 12)),
+    List.foldr (fun q acc => BinarySign.xor (condMask (c q) (unitMask (f q))) acc) (zeroMask 60) l i =
+      List.foldr (fun q acc => c q && decide (i = f q) ^^ acc) false l
+hdiv : ↑i / 12 = ↑b
+qi : Fin 12 := ⟨↑i % 12, ⋯⟩
+huniq : ∀ (q : Fin 12), decide (i = f q) = decide (q = qi)
+hfr :
+  ∀ (l : List (Fin 12)),
+    l.Nodup → List.foldr (fun q acc => c q && decide (i = f q) ^^ acc) false l = if qi ∈ l then c qi else false
+⊢ c ⟨↑i % 12, ⋯⟩ = c qi
+Large1.lean:468:13: error: Tactic `apply` failed: could not unify the conclusion of `@Fin.ext`
+  ?a = ?b
+with the goal
+  m i =
+    ((if h : 0 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 0 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 0 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 0 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 0 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+
+Note: The full type of `@Fin.ext` is
+  ∀ {n : Nat} {a b : Fin n}, ↑a = ↑b → a = b
+
+case inl
+m : Mask 60
+i : Fin 60
+hi : ↑i < 60
+hrem : 12 * (↑i / 12) + ↑i % 12 = ↑i
+h0 : ↑i / 12 = 0
+⊢ m i =
+    ((if h : 0 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 0 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 0 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 0 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 0 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+Large1.lean:471:13: error: Tactic `apply` failed: could not unify the conclusion of `@Fin.ext`
+  ?a = ?b
+with the goal
+  m i =
+    ((if h : 1 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 1 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 1 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 1 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 1 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+
+Note: The full type of `@Fin.ext` is
+  ∀ {n : Nat} {a b : Fin n}, ↑a = ↑b → a = b
+
+case inr.inl
+m : Mask 60
+i : Fin 60
+hi : ↑i < 60
+hrem : 12 * (↑i / 12) + ↑i % 12 = ↑i
+h1 : ↑i / 12 = 1
+⊢ m i =
+    ((if h : 1 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 1 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 1 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 1 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 1 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+Large1.lean:474:13: error: Tactic `apply` failed: could not unify the conclusion of `@Fin.ext`
+  ?a = ?b
+with the goal
+  m i =
+    ((if h : 2 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 2 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 2 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 2 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 2 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+
+Note: The full type of `@Fin.ext` is
+  ∀ {n : Nat} {a b : Fin n}, ↑a = ↑b → a = b
+
+case inr.inr.inl
+m : Mask 60
+i : Fin 60
+hi : ↑i < 60
+hrem : 12 * (↑i / 12) + ↑i % 12 = ↑i
+h2 : ↑i / 12 = 2
+⊢ m i =
+    ((if h : 2 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 2 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 2 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 2 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 2 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+Large1.lean:477:13: error: Tactic `apply` failed: could not unify the conclusion of `@Fin.ext`
+  ?a = ?b
+with the goal
+  m i =
+    ((if h : 3 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 3 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 3 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 3 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 3 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+
+Note: The full type of `@Fin.ext` is
+  ∀ {n : Nat} {a b : Fin n}, ↑a = ↑b → a = b
+
+case inr.inr.inr.inl
+m : Mask 60
+i : Fin 60
+hi : ↑i < 60
+hrem : 12 * (↑i / 12) + ↑i % 12 = ↑i
+h3 : ↑i / 12 = 3
+⊢ m i =
+    ((if h : 3 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 3 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 3 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 3 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 3 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+Large1.lean:480:13: error: Tactic `apply` failed: could not unify the conclusion of `@Fin.ext`
+  ?a = ?b
+with the goal
+  m i =
+    ((if h : 4 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 4 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 4 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 4 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 4 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+
+Note: The full type of `@Fin.ext` is
+  ∀ {n : Nat} {a b : Fin n}, ↑a = ↑b → a = b
+
+case inr.inr.inr.inr
+m : Mask 60
+i : Fin 60
+hi : ↑i < 60
+hrem : 12 * (↑i / 12) + ↑i % 12 = ↑i
+h4 : ↑i / 12 = 4
+⊢ m i =
+    ((if h : 4 = ↑0 then m ⟨12 * ↑0 + ↑i % 12, ⋯⟩ else false) ^^
+      ((if h : 4 = ↑1 then m ⟨12 * ↑1 + ↑i % 12, ⋯⟩ else false) ^^
+        ((if h : 4 = ↑2 then m ⟨12 * ↑2 + ↑i % 12, ⋯⟩ else false) ^^
+          ((if h : 4 = ↑3 then m ⟨12 * ↑3 + ↑i % 12, ⋯⟩ else false) ^^
+            if h : 4 = ↑4 then m ⟨12 * ↑4 + ↑i % 12, ⋯⟩ else false))))
+Large1.lean:466:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, (by omega : (0 : Nat) ≠ 1), (by omega : (0 : Nat) ≠ 2), (by omega : (0 : Nat) ≠ 3),
+    (by omega : (0 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:466:32: warning: This simp argument is unused:
+  (by omega : (0 : Nat) ≠ 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, ↓reduceDIte, (by omega : (0 : Nat) ≠ 2), (by omega : (0 : Nat) ≠ 3),
+    (by omega : (0 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:466:60: warning: This simp argument is unused:
+  (by omega : (0 : Nat) ≠ 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, ↓reduceDIte, (by omega : (0 : Nat) ≠ 1), (by omega : (0 : Nat) ≠ 3),
+    (by omega : (0 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:467:6: warning: This simp argument is unused:
+  (by omega : (0 : Nat) ≠ 3)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, ↓reduceDIte, (by omega : (0 : Nat) ≠ 1), (by omega : (0 : Nat) ≠ 2),
+    (by omega : (0 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:467:34: warning: This simp argument is unused:
+  (by omega : (0 : Nat) ≠ 4)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, ↓reduceDIte, (by omega : (0 : Nat) ≠ 1), (by omega : (0 : Nat) ≠ 2),
+    (by omega : (0 : Nat) ≠ 3), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:467:62: warning: This simp argument is unused:
+  Bool.xor_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, ↓reduceDIte, (by omega : (0 : Nat) ≠ 1), (by omega : (0 : Nat) ≠ 2),
+    (by omega : (0 : Nat) ≠ 3), (by omega : (0 : Nat) ≠ 4)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:469:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, (by omega : (1 : Nat) ≠ 0), (by omega : (1 : Nat) ≠ 2), (by omega : (1 : Nat) ≠ 3),
+    (by omega : (1 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:469:32: warning: This simp argument is unused:
+  (by omega : (1 : Nat) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, ↓reduceDIte, (by omega : (1 : Nat) ≠ 2), (by omega : (1 : Nat) ≠ 3),
+    (by omega : (1 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:469:60: warning: This simp argument is unused:
+  (by omega : (1 : Nat) ≠ 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, ↓reduceDIte, (by omega : (1 : Nat) ≠ 0), (by omega : (1 : Nat) ≠ 3),
+    (by omega : (1 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:470:6: warning: This simp argument is unused:
+  (by omega : (1 : Nat) ≠ 3)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, ↓reduceDIte, (by omega : (1 : Nat) ≠ 0), (by omega : (1 : Nat) ≠ 2),
+    (by omega : (1 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:470:34: warning: This simp argument is unused:
+  (by omega : (1 : Nat) ≠ 4)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, ↓reduceDIte, (by omega : (1 : Nat) ≠ 0), (by omega : (1 : Nat) ≠ 2),
+    (by omega : (1 : Nat) ≠ 3), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:470:62: warning: This simp argument is unused:
+  Bool.false_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, ↓reduceDIte, (by omega : (1 : Nat) ≠ 0), (by omega : (1 : Nat) ≠ 2),
+    (by omega : (1 : Nat) ≠ 3), (by omega : (1 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:470:78: warning: This simp argument is unused:
+  Bool.xor_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, ↓reduceDIte, (by omega : (1 : Nat) ≠ 0), (by omega : (1 : Nat) ≠ 2),
+    (by omega : (1 : Nat) ≠ 3), (by omega : (1 : Nat) ≠ 4), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:472:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, (by omega : (2 : Nat) ≠ 0), (by omega : (2 : Nat) ≠ 1), (by omega : (2 : Nat) ≠ 3),
+    (by omega : (2 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:472:32: warning: This simp argument is unused:
+  (by omega : (2 : Nat) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, ↓reduceDIte, (by omega : (2 : Nat) ≠ 1), (by omega : (2 : Nat) ≠ 3),
+    (by omega : (2 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:472:60: warning: This simp argument is unused:
+  (by omega : (2 : Nat) ≠ 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, ↓reduceDIte, (by omega : (2 : Nat) ≠ 0), (by omega : (2 : Nat) ≠ 3),
+    (by omega : (2 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:473:6: warning: This simp argument is unused:
+  (by omega : (2 : Nat) ≠ 3)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, ↓reduceDIte, (by omega : (2 : Nat) ≠ 0), (by omega : (2 : Nat) ≠ 1),
+    (by omega : (2 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:473:34: warning: This simp argument is unused:
+  (by omega : (2 : Nat) ≠ 4)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, ↓reduceDIte, (by omega : (2 : Nat) ≠ 0), (by omega : (2 : Nat) ≠ 1),
+    (by omega : (2 : Nat) ≠ 3), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:473:62: warning: This simp argument is unused:
+  Bool.false_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, ↓reduceDIte, (by omega : (2 : Nat) ≠ 0), (by omega : (2 : Nat) ≠ 1),
+    (by omega : (2 : Nat) ≠ 3), (by omega : (2 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:473:78: warning: This simp argument is unused:
+  Bool.xor_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h2, ↓reduceDIte, (by omega : (2 : Nat) ≠ 0), (by omega : (2 : Nat) ≠ 1),
+    (by omega : (2 : Nat) ≠ 3), (by omega : (2 : Nat) ≠ 4), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:475:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, (by omega : (3 : Nat) ≠ 0), (by omega : (3 : Nat) ≠ 1), (by omega : (3 : Nat) ≠ 2),
+    (by omega : (3 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:475:32: warning: This simp argument is unused:
+  (by omega : (3 : Nat) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, ↓reduceDIte, (by omega : (3 : Nat) ≠ 1), (by omega : (3 : Nat) ≠ 2),
+    (by omega : (3 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:475:60: warning: This simp argument is unused:
+  (by omega : (3 : Nat) ≠ 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, ↓reduceDIte, (by omega : (3 : Nat) ≠ 0), (by omega : (3 : Nat) ≠ 2),
+    (by omega : (3 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:476:6: warning: This simp argument is unused:
+  (by omega : (3 : Nat) ≠ 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, ↓reduceDIte, (by omega : (3 : Nat) ≠ 0), (by omega : (3 : Nat) ≠ 1),
+    (by omega : (3 : Nat) ≠ 4), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:476:34: warning: This simp argument is unused:
+  (by omega : (3 : Nat) ≠ 4)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, ↓reduceDIte, (by omega : (3 : Nat) ≠ 0), (by omega : (3 : Nat) ≠ 1),
+    (by omega : (3 : Nat) ≠ 2), Bool.false_xor, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:476:62: warning: This simp argument is unused:
+  Bool.false_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, ↓reduceDIte, (by omega : (3 : Nat) ≠ 0), (by omega : (3 : Nat) ≠ 1),
+    (by omega : (3 : Nat) ≠ 2), (by omega : (3 : Nat) ≠ 4), Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:476:78: warning: This simp argument is unused:
+  Bool.xor_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h3, ↓reduceDIte, (by omega : (3 : Nat) ≠ 0), (by omega : (3 : Nat) ≠ 1),
+    (by omega : (3 : Nat) ≠ 2), (by omega : (3 : Nat) ≠ 4), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:478:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4, (by omega : (4 : Nat) ≠ 0), (by omega : (4 : Nat) ≠ 1), (by omega : (4 : Nat) ≠ 2),
+    (by omega : (4 : Nat) ≠ 3), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:478:32: warning: This simp argument is unused:
+  (by omega : (4 : Nat) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4, ↓reduceDIte, (by omega : (4 : Nat) ≠ 1), (by omega : (4 : Nat) ≠ 2),
+    (by omega : (4 : Nat) ≠ 3), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:478:60: warning: This simp argument is unused:
+  (by omega : (4 : Nat) ≠ 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4, ↓reduceDIte, (by omega : (4 : Nat) ≠ 0), (by omega : (4 : Nat) ≠ 2),
+    (by omega : (4 : Nat) ≠ 3), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:479:6: warning: This simp argument is unused:
+  (by omega : (4 : Nat) ≠ 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4, ↓reduceDIte, (by omega : (4 : Nat) ≠ 0), (by omega : (4 : Nat) ≠ 1),
+    (by omega : (4 : Nat) ≠ 3), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:479:34: warning: This simp argument is unused:
+  (by omega : (4 : Nat) ≠ 3)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4, ↓reduceDIte, (by omega : (4 : Nat) ≠ 0), (by omega : (4 : Nat) ≠ 1),
+    (by omega : (4 : Nat) ≠ 2), Bool.false_xor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:479:62: warning: This simp argument is unused:
+  Bool.false_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h4, ↓reduceDIte, (by omega : (4 : Nat) ≠ 0), (by omega : (4 : Nat) ≠ 1),
+    (by omega : (4 : Nat) ≠ 2), (by omega : (4 : Nat) ≠ 3)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:618:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  c - d - e + f ≤ -1
+where
+ c := ↑(List.countP q rest)
+ d := ↑(List.countP p rest)
+ e := ↑(if false = true then 1 else 0)
+ f := ↑(if true = true then 1 else 0)
+Large1.lean:634:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  c - d - e + f ≤ -1
+where
+ c := ↑(List.countP q rest)
+ d := ↑(List.countP p rest)
+ e := ↑(if false = true then 1 else 0)
+ f := ↑(if true = true then 1 else 0)
+Large1.lean:650:59: error: unsolved goals
+w : Word 60
+p : Fin 60 → Bool := fun i => w.x i || w.z i
+hidx :
+  List.finRange 60 =
+    List.map (fun q => ⟨↑q, ⋯⟩) flatFin12 ++ List.map (fun q => ⟨12 + ↑q, ⋯⟩) flatFin12 ++
+          List.map (fun q => ⟨24 + ↑q, ⋯⟩) flatFin12 ++
+        List.map (fun q => ⟨36 + ↑q, ⋯⟩) flatFin12 ++
+      List.map (fun q => ⟨48 + ↑q, ⋯⟩) flatFin12
+⊢ List.map (p ∘ fun q => ⟨↑q, ⋯⟩) flatFin12 ++
+      (List.map (p ∘ fun q => ⟨12 + ↑q, ⋯⟩) flatFin12 ++
+        (List.map (p ∘ fun q => ⟨24 + ↑q, ⋯⟩) flatFin12 ++
+          (List.map (p ∘ fun q => ⟨36 + ↑q, ⋯⟩) flatFin12 ++ List.map (p ∘ fun q => ⟨48 + ↑q, ⋯⟩) flatFin12))) =
+    List.map (fun q => p ⟨↑q, ⋯⟩) flatFin12 ++
+      (List.map (fun q => p ⟨12 + ↑q, ⋯⟩) flatFin12 ++
+        (List.map (fun q => p ⟨24 + ↑q, ⋯⟩) flatFin12 ++
+          (List.map (fun q => p ⟨36 + ↑q, ⋯⟩) flatFin12 ++ List.map (fun q => p ⟨48 + ↑q, ⋯⟩) flatFin12)))
+Large1.lean:662:24: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Large1.lean:658:41: warning: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.map_append, List.map_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:673:35: error: unsolved goals
+case false.false.false.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.false.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.false.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.false.true.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.true.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.true.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.true.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+        if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.false.true.true.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.false.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.false.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.false.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) +
+        if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.false.true.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.true.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+        if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.true.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.true.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case false.true.true.true.true
+w0 w1 w2 w3 w4 : Nat
+h0 : false = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+      if false = true then 1 else 0) ≥
+    3
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.false.false.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this : w0 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.false.false.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this : w0 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.false.false.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) +
+        if false = true then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝ : w0 ≥ 4
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.false.true.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+        if false = true then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this : w0 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.false.true.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+        if false = true then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this : w0 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.false.true.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : false = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+        if false = true then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝ : w0 ≥ 4
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.true.false.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if True then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝ : w0 ≥ 4
+this : w1 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.true.false.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if false = true then 1 else 0) +
+        if True then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝ : w0 ≥ 4
+this : w1 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.true.false.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : false = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if false = true then 1 else 0) +
+        if True then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝¹ : w0 ≥ 4
+this✝ : w1 ≥ 4
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.true.true.false.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) +
+        if True then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝¹ : w0 ≥ 4
+this✝ : w1 ≥ 4
+this : w2 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.true.true.false.true
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : false = true → w3 ≥ 4
+h4 : true = true → w4 ≥ 4
+hcnt :
+  (((((0 + if True then 1 else 0) + if false = true then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝¹ : w0 ≥ 4
+this✝ : w1 ≥ 4
+this : w2 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+
+case true.true.true.true.false
+w0 w1 w2 w3 w4 : Nat
+h0 : true = true → w0 ≥ 4
+h1 : true = true → w1 ≥ 4
+h2 : true = true → w2 ≥ 4
+h3 : true = true → w3 ≥ 4
+h4 : false = true → w4 ≥ 4
+hcnt :
+  (((((0 + if false = true then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) + if True then 1 else 0) +
+      if True then 1 else 0) ≥
+    3
+this✝² : w0 ≥ 4
+this✝¹ : w1 ≥ 4
+this✝ : w2 ≥ 4
+this : w3 ≥ 4
+⊢ w0 + w1 + w2 + w3 + w4 ≥ 12
+Large1.lean:710:12: error(lean.unknownIdentifier): Unknown identifier `forall_fin29_of_flat`
+Large1.lean:711:6: error: No goals to be solved
+Large1.lean:714:12: error(lean.unknownIdentifier): Unknown identifier `forall_fin29_of_flat`
+Large1.lean:715:6: error: No goals to be solved
+Large1.lean:776:4: error: Tactic `rfl` failed: The left-hand side
+  crossing (u 0) (v 0) ^^
+    (crossing (u (Fin.succ 0)) (v (Fin.succ 0)) ^^
+      (crossing (u (Fin.succ 0).succ) (v (Fin.succ 0).succ) ^^
+        (crossing (u (Fin.succ 0).succ.succ) (v (Fin.succ 0).succ.succ) ^^
+          (crossing (u (Fin.succ 0).succ.succ.succ) (v (Fin.succ 0).succ.succ.succ) ^^
+            (crossing (u (Fin.succ 0).succ.succ.succ.succ) (v (Fin.succ 0).succ.succ.succ.succ) ^^
+              (crossing (u (Fin.succ 0).succ.succ.succ.succ.succ) (v (Fin.succ 0).succ.succ.succ.succ.succ) ^^
+                (crossing (u (Fin.succ 0).succ.succ.succ.succ.succ.succ)
+                    (v (Fin.succ 0).succ.succ.succ.succ.succ.succ) ^^
+                  (crossing (u (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ)
+                      (v (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ) ^^
+                    crossing (u (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ)
+                      (v (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ)))))))))
+is not definitionally equal to the right-hand side
+  u 0 && v 0 ^^
+    (u 1 && v 1 ^^
+      (u 2 && v 2 ^^
+        (u 3 && v 3 ^^ (u 4 && v 4 ^^ (u 5 && v 5 ^^ (u 6 && v 6 ^^ (u 7 && v 7 ^^ (u 8 && v 8 ^^ u 9 && v 9))))))))
+
+hlog_cent : Centralizer60 logX0_60 ∧ ¬modStab60 logX0_60 (Iw 60) ∧ sympWeight60 logX0_60 = 12
+w : Word 60
+hc : Centralizer60 w
+hnotstab : ¬(inCodeX w.x = true ∧ inCodeZ w.z = true)
+hraw : (∀ (i : Fin 30), dot (chRawXMask i) w.z = false) ∧ ∀ (i : Fin 30), dot (chRawZMask i) w.x = false
+hinner_z_eq : ∀ (b j : Fin 5), embed12 b (c12ZCheck j) = chRawZMask ⟨5 * ↑b + ↑j, ⋯⟩
+hinner_x_eq : ∀ (b j : Fin 5), embed12 b (c12XCheck j) = chRawXMask ⟨5 * ↑b + ↑j, ⋯⟩
+hcomm_bx : ∀ (b j : Fin 5), dot (c12ZCheck j) (slice12 w.x b) = false
+hcomm_bz : ∀ (b j : Fin 5), dot (c12XCheck j) (slice12 w.z b) = false
+houter_z_decomp : ∀ (j : Fin 5), chRawZMask ⟨25 + ↑j, ⋯⟩ = liftOuterZMask (t10ZCheck j)
+houter_x_decomp : ∀ (j : Fin 5), chRawXMask ⟨25 + ↑j, ⋯⟩ = liftOuterXMask (t10XCheck j)
+hperm10 :
+  ∀ (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : Bool),
+    (a0 ^^ (a5 ^^ (a1 ^^ (a6 ^^ (a2 ^^ (a7 ^^ (a3 ^^ (a8 ^^ (a4 ^^ a9))))))))) =
+      (a0 ^^ (a1 ^^ (a2 ^^ (a3 ^^ (a4 ^^ (a5 ^^ (a6 ^^ (a7 ^^ (a8 ^^ a9)))))))))
+u v : Mask 10
+⊢ (crossing (u 0) (v 0) ^^
+      (crossing (u (Fin.succ 0)) (v (Fin.succ 0)) ^^
+        (crossing (u (Fin.succ 0).succ) (v (Fin.succ 0).succ) ^^
+          (crossing (u (Fin.succ 0).succ.succ) (v (Fin.succ 0).succ.succ) ^^
+            (crossing (u (Fin.succ 0).succ.succ.succ) (v (Fin.succ 0).succ.succ.succ) ^^
+              (crossing (u (Fin.succ 0).succ.succ.succ.succ) (v (Fin.succ 0).succ.succ.succ.succ) ^^
+                (crossing (u (Fin.succ 0).succ.succ.succ.succ.succ) (v (Fin.succ 0).succ.succ.succ.succ.succ) ^^
+                  (crossing (u (Fin.succ 0).succ.succ.succ.succ.succ.succ)
+                      (v (Fin.succ 0).succ.succ.succ.succ.succ.succ) ^^
+                    (crossing (u (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ)
+                        (v (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ) ^^
+                      crossing (u (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ)
+                        (v (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ)))))))))) =
+    (u 0 && v 0 ^^
+      (u 1 && v 1 ^^
+        (u 2 && v 2 ^^
+          (u 3 && v 3 ^^ (u 4 && v 4 ^^ (u 5 && v 5 ^^ (u 6 && v 6 ^^ (u 7 && v 7 ^^ (u 8 && v 8 ^^ u 9 && v 9)))))))))
+Large1.lean:783:4: error: `simp` made no progress
+Large1.lean:791:4: error: `simp` made no progress
+Large1.lean:848:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p0 ^^ q0 ^^ ?c
+in the target expression
+  (s0 ^^ (s1 ^^ (s2 ^^ (s3 ^^ s4)))) =
+    (s0 ^^ (p0 ^^ q0) ^^ (s1 ^^ (p1 ^^ q1) ^^ (s2 ^^ (p2 ^^ q2) ^^ (s3 ^^ (p3 ^^ q3) ^^ (s4 ^^ (p4 ^^ q4))))) ^^
+      (condMask (if h : ↑0 < 5 then dot c12LogX0 (slice12 w.z ⟨↑0, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑0 - 5, ⋯⟩))
+          (if h : ↑0 < 5 then embed12 ⟨↑0, h⟩ c12LogZ0 else embed12 ⟨↑0 - 5, ⋯⟩ c12LogZ1) i ^^
+        (condMask (if h : ↑5 < 5 then dot c12LogX0 (slice12 w.z ⟨↑5, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑5 - 5, ⋯⟩))
+            (if h : ↑5 < 5 then embed12 ⟨↑5, h⟩ c12LogZ0 else embed12 ⟨↑5 - 5, ⋯⟩ c12LogZ1) i ^^
+          (condMask (if h : ↑1 < 5 then dot c12LogX0 (slice12 w.z ⟨↑1, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑1 - 5, ⋯⟩))
+              (if h : ↑1 < 5 then embed12 ⟨↑1, h⟩ c12LogZ0 else embed12 ⟨↑1 - 5, ⋯⟩ c12LogZ1) i ^^
+            (condMask
+                (if h : ↑6 < 5 then dot c12LogX0 (slice12 w.z ⟨↑6, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑6 - 5, ⋯⟩))
+                (if h : ↑6 < 5 then embed12 ⟨↑6, h⟩ c12LogZ0 else embed12 ⟨↑6 - 5, ⋯⟩ c12LogZ1) i ^^
+              (condMask
+                  (if h : ↑2 < 5 then dot c12LogX0 (slice12 w.z ⟨↑2, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑2 - 5, ⋯⟩))
+                  (if h : ↑2 < 5 then embed12 ⟨↑2, h⟩ c12LogZ0 else embed12 ⟨↑2 - 5, ⋯⟩ c12LogZ1) i ^^
+                (condMask
+                    (if h : ↑7 < 5 then dot c12LogX0 (slice12 w.z ⟨↑7, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑7 - 5, ⋯⟩))
+                    (if h : ↑7 < 5 then embed12 ⟨↑7, h⟩ c12LogZ0 else embed12 ⟨↑7 - 5, ⋯⟩ c12LogZ1) i ^^
+                  (condMask
+                      (if h : ↑3 < 5 then dot c12LogX0 (slice12 w.z ⟨↑3, h⟩)
+                      else dot c12LogX1 (slice12 w.z ⟨↑3 - 5, ⋯⟩))
+                      (if h : ↑3 < 5 then embed12 ⟨↑3, h⟩ c12LogZ0 else embed12 ⟨↑3 - 5, ⋯⟩ c12LogZ1) i ^^
+                    (condMask
+                        (if h : ↑8 < 5 then dot c12LogX0 (slice12 w.z ⟨↑8, h⟩)
+                        else dot c12LogX1 (slice12 w.z ⟨↑8 - 5, ⋯⟩))
+                        (if h : ↑8 < 5 then embed12 ⟨↑8, h⟩ c12LogZ0 else embed12 ⟨↑8 - 5, ⋯⟩ c12LogZ1) i ^^
+                      (condMask
+                          (if h : ↑4 < 5 then dot c12LogX0 (slice12 w.z ⟨↑4, h⟩)
+                          else dot c12LogX1 (slice12 w.z ⟨↑4 - 5, ⋯⟩))
+                          (if h : ↑4 < 5 then embed12 ⟨↑4, h⟩ c12LogZ0 else embed12 ⟨↑4 - 5, ⋯⟩ c12LogZ1) i ^^
+                        condMask
+                          (if h : ↑9 < 5 then dot c12LogX0 (slice12 w.z ⟨↑9, h⟩)
+                          else dot c12LogX1 (slice12 w.z ⟨↑9 - 5, ⋯⟩))
+                          (if h : ↑9 < 5 then embed12 ⟨↑9, h⟩ c12LogZ0 else embed12 ⟨↑9 - 5, ⋯⟩ c12LogZ1) i))))))))))
+
+hlog_cent : Centralizer60 logX0_60 ∧ ¬modStab60 logX0_60 (Iw 60) ∧ sympWeight60 logX0_60 = 12
+w : Word 60
+hc : Centralizer60 w
+hnotstab : ¬(inCodeX w.x = true ∧ inCodeZ w.z = true)
+hraw : (∀ (i : Fin 30), dot (chRawXMask i) w.z = false) ∧ ∀ (i : Fin 30), dot (chRawZMask i) w.x = false
+hinner_z_eq : ∀ (b j : Fin 5), embed12 b (c12ZCheck j) = chRawZMask ⟨5 * ↑b + ↑j, ⋯⟩
+hinner_x_eq : ∀ (b j : Fin 5), embed12 b (c12XCheck j) = chRawXMask ⟨5 * ↑b + ↑j, ⋯⟩
+hcomm_bx : ∀ (b j : Fin 5), dot (c12ZCheck j) (slice12 w.x b) = false
+hcomm_bz : ∀ (b j : Fin 5), dot (c12XCheck j) (slice12 w.z b) = false
+houter_z_decomp : ∀ (j : Fin 5), chRawZMask ⟨25 + ↑j, ⋯⟩ = liftOuterZMask (t10ZCheck j)
+houter_x_decomp : ∀ (j : Fin 5), chRawXMask ⟨25 + ↑j, ⋯⟩ = liftOuterXMask (t10XCheck j)
+hperm10 :
+  ∀ (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : Bool),
+    (a0 ^^ (a5 ^^ (a1 ^^ (a6 ^^ (a2 ^^ (a7 ^^ (a3 ^^ (a8 ^^ (a4 ^^ a9))))))))) =
+      (a0 ^^ (a1 ^^ (a2 ^^ (a3 ^^ (a4 ^^ (a5 ^^ (a6 ^^ (a7 ^^ (a8 ^^ a9)))))))))
+hdot10 :
+  ∀ (u v : Mask 10),
+    dot u v =
+      (u 0 && v 0 ^^
+        (u 1 && v 1 ^^
+          (u 2 && v 2 ^^
+            (u 3 && v 3 ^^
+              (u 4 && v 4 ^^ (u 5 && v 5 ^^ (u 6 && v 6 ^^ (u 7 && v 7 ^^ (u 8 && v 8 ^^ u 9 && v 9)))))))))
+hdot_liftZ : ∀ (oz : Mask 10), dot (liftOuterZMask oz) w.x = dot oz (extractOuterX w.x)
+hdot_liftX : ∀ (ox : Mask 10), dot (liftOuterXMask ox) w.z = dot ox (extractOuterZ w.z)
+hcomm_ox : ∀ (j : Fin 5), dot (t10ZCheck j) (extractOuterX w.x) = false
+hcomm_oz : ∀ (j : Fin 5), dot (t10XCheck j) (extractOuterZ w.z) = false
+hwx : inCodeX w.x = true
+hwz : inCodeZ w.z = false
+hinZ : inT10Z (extractOuterZ w.z) = true
+hresZ :
+  ∀ (b : Fin 5),
+    inCodeZ
+        (embed12 b
+          (BinarySign.xor (slice12 w.z b)
+            (BinarySign.xor (condMask (dot c12LogX0 (slice12 w.z b)) c12LogZ0)
+              (condMask (dot c12LogX1 (slice12 w.z b)) c12LogZ1)))) =
+      true
+i : Fin 60
+hb0 : ∀ (a l : Bool), (a ^^ l ^^ decide (l = a)) = true
+s0 s1 s2 s3 s4 p0 q0 p1 q1 p2 q2 p3 q3 p4 q4 : Bool
+hxor_pair : ∀ (x a b : Bool), (x ^^ (a ^^ b)) = (x ^^ a ^^ b)
+h5 :
+  ∀ (s0 s1 s2 s3 s4 u0 u1 u2 u3 u4 : Bool),
+    (s0 ^^ decide ((s1 ^^ (s2 ^^ (s3 ^^ s4))) = (s0 ^^ u0 ^^ (s1 ^^ u1 ^^ (s2 ^^ u2 ^^ (s3 ^^ u3 ^^ (s4 ^^ u4)))))) ^^
+        (u0 ^^ (u1 ^^ (u2 ^^ (u3 ^^ u4))))) =
+      true
+hgrp : ∀ (a b c : Bool), (a ^^ (b ^^ c)) = (a ^^ b ^^ c)
+⊢ (s0 ^^ (s1 ^^ (s2 ^^ (s3 ^^ s4)))) =
+    (s0 ^^ (p0 ^^ q0) ^^ (s1 ^^ (p1 ^^ q1) ^^ (s2 ^^ (p2 ^^ q2) ^^ (s3 ^^ (p3 ^^ q3) ^^ (s4 ^^ (p4 ^^ q4))))) ^^
+      (condMask (if h : ↑0 < 5 then dot c12LogX0 (slice12 w.z ⟨↑0, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑0 - 5, ⋯⟩))
+          (if h : ↑0 < 5 then embed12 ⟨↑0, h⟩ c12LogZ0 else embed12 ⟨↑0 - 5, ⋯⟩ c12LogZ1) i ^^
+        (condMask (if h : ↑5 < 5 then dot c12LogX0 (slice12 w.z ⟨↑5, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑5 - 5, ⋯⟩))
+            (if h : ↑5 < 5 then embed12 ⟨↑5, h⟩ c12LogZ0 else embed12 ⟨↑5 - 5, ⋯⟩ c12LogZ1) i ^^
+          (condMask (if h : ↑1 < 5 then dot c12LogX0 (slice12 w.z ⟨↑1, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑1 - 5, ⋯⟩))
+              (if h : ↑1 < 5 then embed12 ⟨↑1, h⟩ c12LogZ0 else embed12 ⟨↑1 - 5, ⋯⟩ c12LogZ1) i ^^
+            (condMask
+                (if h : ↑6 < 5 then dot c12LogX0 (slice12 w.z ⟨↑6, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑6 - 5, ⋯⟩))
+                (if h : ↑6 < 5 then embed12 ⟨↑6, h⟩ c12LogZ0 else embed12 ⟨↑6 - 5, ⋯⟩ c12LogZ1) i ^^
+              (condMask
+                  (if h : ↑2 < 5 then dot c12LogX0 (slice12 w.z ⟨↑2, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑2 - 5, ⋯⟩))
+                  (if h : ↑2 < 5 then embed12 ⟨↑2, h⟩ c12LogZ0 else embed12 ⟨↑2 - 5, ⋯⟩ c12LogZ1) i ^^
+                (condMask
+                    (if h : ↑7 < 5 then dot c12LogX0 (slice12 w.z ⟨↑7, h⟩) else dot c12LogX1 (slice12 w.z ⟨↑7 - 5, ⋯⟩))
+                    (if h : ↑7 < 5 then embed12 ⟨↑7, h⟩ c12LogZ0 else embed12 ⟨↑7 - 5, ⋯⟩ c12LogZ1) i ^^
+                  (condMask
+                      (if h : ↑3 < 5 then dot c12LogX0 (slice12 w.z ⟨↑3, h⟩)
+                      else dot c12LogX1 (slice12 w.z ⟨↑3 - 5, ⋯⟩))
+                      (if h : ↑3 < 5 then embed12 ⟨↑3, h⟩ c12LogZ0 else embed12 ⟨↑3 - 5, ⋯⟩ c12LogZ1) i ^^
+                    (condMask
+                        (if h : ↑8 < 5 then dot c12LogX0 (slice12 w.z ⟨↑8, h⟩)
+                        else dot c12LogX1 (slice12 w.z ⟨↑8 - 5, ⋯⟩))
+                        (if h : ↑8 < 5 then embed12 ⟨↑8, h⟩ c12LogZ0 else embed12 ⟨↑8 - 5, ⋯⟩ c12LogZ1) i ^^
+                      (condMask
+                          (if h : ↑4 < 5 then dot c12LogX0 (slice12 w.z ⟨↑4, h⟩)
+                          else dot c12LogX1 (slice12 w.z ⟨↑4 - 5, ⋯⟩))
+                          (if h : ↑4 < 5 then embed12 ⟨↑4, h⟩ c12LogZ0 else embed12 ⟨↑4 - 5, ⋯⟩ c12LogZ1) i ^^
+                        condMask
+                          (if h : ↑9 < 5 then dot c12LogX0 (slice12 w.z ⟨↑9, h⟩)
+                          else dot c12LogX1 (slice12 w.z ⟨↑9 - 5, ⋯⟩))
+                          (if h : ↑9 < 5 then embed12 ⟨↑9, h⟩ c12LogZ0 else embed12 ⟨↑9 - 5, ⋯⟩ c12LogZ1) i))))))))))
+Large1.lean:913:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p0 ^^ q0 ^^ ?c
+in the target expression
+  (s0 ^^ (s1 ^^ (s2 ^^ (s3 ^^ s4)))) =
+    (s0 ^^ (p0 ^^ q0) ^^ (s1 ^^ (p1 ^^ q1) ^^ (s2 ^^ (p2 ^^ q2) ^^ (s3 ^^ (p3 ^^ q3) ^^ (s4 ^^ (p4 ^^ q4))))) ^^
+      (condMask (if h : ↑0 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑0, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑0 - 5, ⋯⟩))
+          (if h : ↑0 < 5 then embed12 ⟨↑0, h⟩ c12LogX0 else embed12 ⟨↑0 - 5, ⋯⟩ c12LogX1) i ^^
+        (condMask (if h : ↑5 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑5, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑5 - 5, ⋯⟩))
+            (if h : ↑5 < 5 then embed12 ⟨↑5, h⟩ c12LogX0 else embed12 ⟨↑5 - 5, ⋯⟩ c12LogX1) i ^^
+          (condMask (if h : ↑1 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑1, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑1 - 5, ⋯⟩))
+              (if h : ↑1 < 5 then embed12 ⟨↑1, h⟩ c12LogX0 else embed12 ⟨↑1 - 5, ⋯⟩ c12LogX1) i ^^
+            (condMask
+                (if h : ↑6 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑6, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑6 - 5, ⋯⟩))
+                (if h : ↑6 < 5 then embed12 ⟨↑6, h⟩ c12LogX0 else embed12 ⟨↑6 - 5, ⋯⟩ c12LogX1) i ^^
+              (condMask
+                  (if h : ↑2 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑2, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑2 - 5, ⋯⟩))
+                  (if h : ↑2 < 5 then embed12 ⟨↑2, h⟩ c12LogX0 else embed12 ⟨↑2 - 5, ⋯⟩ c12LogX1) i ^^
+                (condMask
+                    (if h : ↑7 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑7, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑7 - 5, ⋯⟩))
+                    (if h : ↑7 < 5 then embed12 ⟨↑7, h⟩ c12LogX0 else embed12 ⟨↑7 - 5, ⋯⟩ c12LogX1) i ^^
+                  (condMask
+                      (if h : ↑3 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑3, h⟩)
+                      else dot c12LogZ1 (slice12 w.x ⟨↑3 - 5, ⋯⟩))
+                      (if h : ↑3 < 5 then embed12 ⟨↑3, h⟩ c12LogX0 else embed12 ⟨↑3 - 5, ⋯⟩ c12LogX1) i ^^
+                    (condMask
+                        (if h : ↑8 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑8, h⟩)
+                        else dot c12LogZ1 (slice12 w.x ⟨↑8 - 5, ⋯⟩))
+                        (if h : ↑8 < 5 then embed12 ⟨↑8, h⟩ c12LogX0 else embed12 ⟨↑8 - 5, ⋯⟩ c12LogX1) i ^^
+                      (condMask
+                          (if h : ↑4 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑4, h⟩)
+                          else dot c12LogZ1 (slice12 w.x ⟨↑4 - 5, ⋯⟩))
+                          (if h : ↑4 < 5 then embed12 ⟨↑4, h⟩ c12LogX0 else embed12 ⟨↑4 - 5, ⋯⟩ c12LogX1) i ^^
+                        condMask
+                          (if h : ↑9 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑9, h⟩)
+                          else dot c12LogZ1 (slice12 w.x ⟨↑9 - 5, ⋯⟩))
+                          (if h : ↑9 < 5 then embed12 ⟨↑9, h⟩ c12LogX0 else embed12 ⟨↑9 - 5, ⋯⟩ c12LogX1) i))))))))))
+
+hlog_cent : Centralizer60 logX0_60 ∧ ¬modStab60 logX0_60 (Iw 60) ∧ sympWeight60 logX0_60 = 12
+w : Word 60
+hc : Centralizer60 w
+hnotstab : ¬(inCodeX w.x = true ∧ inCodeZ w.z = true)
+hraw : (∀ (i : Fin 30), dot (chRawXMask i) w.z = false) ∧ ∀ (i : Fin 30), dot (chRawZMask i) w.x = false
+hinner_z_eq : ∀ (b j : Fin 5), embed12 b (c12ZCheck j) = chRawZMask ⟨5 * ↑b + ↑j, ⋯⟩
+hinner_x_eq : ∀ (b j : Fin 5), embed12 b (c12XCheck j) = chRawXMask ⟨5 * ↑b + ↑j, ⋯⟩
+hcomm_bx : ∀ (b j : Fin 5), dot (c12ZCheck j) (slice12 w.x b) = false
+hcomm_bz : ∀ (b j : Fin 5), dot (c12XCheck j) (slice12 w.z b) = false
+houter_z_decomp : ∀ (j : Fin 5), chRawZMask ⟨25 + ↑j, ⋯⟩ = liftOuterZMask (t10ZCheck j)
+houter_x_decomp : ∀ (j : Fin 5), chRawXMask ⟨25 + ↑j, ⋯⟩ = liftOuterXMask (t10XCheck j)
+hperm10 :
+  ∀ (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : Bool),
+    (a0 ^^ (a5 ^^ (a1 ^^ (a6 ^^ (a2 ^^ (a7 ^^ (a3 ^^ (a8 ^^ (a4 ^^ a9))))))))) =
+      (a0 ^^ (a1 ^^ (a2 ^^ (a3 ^^ (a4 ^^ (a5 ^^ (a6 ^^ (a7 ^^ (a8 ^^ a9)))))))))
+hdot10 :
+  ∀ (u v : Mask 10),
+    dot u v =
+      (u 0 && v 0 ^^
+        (u 1 && v 1 ^^
+          (u 2 && v 2 ^^
+            (u 3 && v 3 ^^
+              (u 4 && v 4 ^^ (u 5 && v 5 ^^ (u 6 && v 6 ^^ (u 7 && v 7 ^^ (u 8 && v 8 ^^ u 9 && v 9)))))))))
+hdot_liftZ : ∀ (oz : Mask 10), dot (liftOuterZMask oz) w.x = dot oz (extractOuterX w.x)
+hdot_liftX : ∀ (ox : Mask 10), dot (liftOuterXMask ox) w.z = dot ox (extractOuterZ w.z)
+hcomm_ox : ∀ (j : Fin 5), dot (t10ZCheck j) (extractOuterX w.x) = false
+hcomm_oz : ∀ (j : Fin 5), dot (t10XCheck j) (extractOuterZ w.z) = false
+hwx : ¬inCodeX w.x = true
+hinX : inT10X (extractOuterX w.x) = true
+hresX :
+  ∀ (b : Fin 5),
+    inCodeX
+        (embed12 b
+          (BinarySign.xor (slice12 w.x b)
+            (BinarySign.xor (condMask (dot c12LogZ0 (slice12 w.x b)) c12LogX0)
+              (condMask (dot c12LogZ1 (slice12 w.x b)) c12LogX1)))) =
+      true
+i : Fin 60
+s0 s1 s2 s3 s4 p0 q0 p1 q1 p2 q2 p3 q3 p4 q4 : Bool
+h5 :
+  ∀ (s0 s1 s2 s3 s4 u0 u1 u2 u3 u4 : Bool),
+    (s0 ^^ decide ((s1 ^^ (s2 ^^ (s3 ^^ s4))) = (s0 ^^ u0 ^^ (s1 ^^ u1 ^^ (s2 ^^ u2 ^^ (s3 ^^ u3 ^^ (s4 ^^ u4)))))) ^^
+        (u0 ^^ (u1 ^^ (u2 ^^ (u3 ^^ u4))))) =
+      true
+hgrp : ∀ (a b c : Bool), (a ^^ (b ^^ c)) = (a ^^ b ^^ c)
+⊢ (s0 ^^ (s1 ^^ (s2 ^^ (s3 ^^ s4)))) =
+    (s0 ^^ (p0 ^^ q0) ^^ (s1 ^^ (p1 ^^ q1) ^^ (s2 ^^ (p2 ^^ q2) ^^ (s3 ^^ (p3 ^^ q3) ^^ (s4 ^^ (p4 ^^ q4))))) ^^
+      (condMask (if h : ↑0 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑0, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑0 - 5, ⋯⟩))
+          (if h : ↑0 < 5 then embed12 ⟨↑0, h⟩ c12LogX0 else embed12 ⟨↑0 - 5, ⋯⟩ c12LogX1) i ^^
+        (condMask (if h : ↑5 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑5, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑5 - 5, ⋯⟩))
+            (if h : ↑5 < 5 then embed12 ⟨↑5, h⟩ c12LogX0 else embed12 ⟨↑5 - 5, ⋯⟩ c12LogX1) i ^^
+          (condMask (if h : ↑1 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑1, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑1 - 5, ⋯⟩))
+              (if h : ↑1 < 5 then embed12 ⟨↑1, h⟩ c12LogX0 else embed12 ⟨↑1 - 5, ⋯⟩ c12LogX1) i ^^
+            (condMask
+                (if h : ↑6 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑6, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑6 - 5, ⋯⟩))
+                (if h : ↑6 < 5 then embed12 ⟨↑6, h⟩ c12LogX0 else embed12 ⟨↑6 - 5, ⋯⟩ c12LogX1) i ^^
+              (condMask
+                  (if h : ↑2 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑2, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑2 - 5, ⋯⟩))
+                  (if h : ↑2 < 5 then embed12 ⟨↑2, h⟩ c12LogX0 else embed12 ⟨↑2 - 5, ⋯⟩ c12LogX1) i ^^
+                (condMask
+                    (if h : ↑7 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑7, h⟩) else dot c12LogZ1 (slice12 w.x ⟨↑7 - 5, ⋯⟩))
+                    (if h : ↑7 < 5 then embed12 ⟨↑7, h⟩ c12LogX0 else embed12 ⟨↑7 - 5, ⋯⟩ c12LogX1) i ^^
+                  (condMask
+                      (if h : ↑3 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑3, h⟩)
+                      else dot c12LogZ1 (slice12 w.x ⟨↑3 - 5, ⋯⟩))
+                      (if h : ↑3 < 5 then embed12 ⟨↑3, h⟩ c12LogX0 else embed12 ⟨↑3 - 5, ⋯⟩ c12LogX1) i ^^
+                    (condMask
+                        (if h : ↑8 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑8, h⟩)
+                        else dot c12LogZ1 (slice12 w.x ⟨↑8 - 5, ⋯⟩))
+                        (if h : ↑8 < 5 then embed12 ⟨↑8, h⟩ c12LogX0 else embed12 ⟨↑8 - 5, ⋯⟩ c12LogX1) i ^^
+                      (condMask
+                          (if h : ↑4 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑4, h⟩)
+                          else dot c12LogZ1 (slice12 w.x ⟨↑4 - 5, ⋯⟩))
+                          (if h : ↑4 < 5 then embed12 ⟨↑4, h⟩ c12LogX0 else embed12 ⟨↑4 - 5, ⋯⟩ c12LogX1) i ^^
+                        condMask
+                          (if h : ↑9 < 5 then dot c12LogZ0 (slice12 w.x ⟨↑9, h⟩)
+                          else dot c12LogZ1 (slice12 w.x ⟨↑9 - 5, ⋯⟩))
+                          (if h : ↑9 < 5 then embed12 ⟨↑9, h⟩ c12LogX0 else embed12 ⟨↑9 - 5, ⋯⟩ c12LogX1) i))))))))))
+Large1.lean:780:15: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dot_left, dot_condMask_left, dot_embed12_slice12, dot_zero_left, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:780:57: warning: This simp argument is unused:
+  dot_embed12_slice12
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceDIte, dot_left, dot_condMask_left, dot_zero_left, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:788:15: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dot_left, dot_condMask_left, dot_embed12_slice12, dot_zero_left, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:788:57: warning: This simp argument is unused:
+  dot_embed12_slice12
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceDIte, dot_left, dot_condMask_left, dot_zero_left, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:821:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [embed12_xor, embed12_condMask, BinarySign.xor, zeroMask]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:868:26: warning: This simp argument is unused:
+  hsub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlt, hge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:891:19: warning: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [embed12_xor, embed12_condMask, BinarySign.xor, zeroMask]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Large1.lean:931:26: warning: This simp argument is unused:
+  hsub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlt, hge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

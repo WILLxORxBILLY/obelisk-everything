@@ -1,0 +1,111 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{certificate}[theorem]{Certificate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\title[Operator value and vector value on Pauli shells]
+{Operator Value, Vector Value, and the Doubled Cube}
+\author{Anonymous preprint}
+\date{}
+\begin{document}
+\begin{abstract}
+For a family of pairwise commuting or anticommuting Pauli operators, the
+operator value $G$ is the best state-independent bound on a weighted mean of
+absolute expectations, and the vector value $W$ is its relaxation to
+orthogonal unit vectors. Always $G\le W$. When does $G$ tend to zero, and
+does $W$ detect the vanishing? An exact integer criterion on signed paired
+words decides the norm of every signed combination, and hence decides whether
+$G\to 0$ along a sequence of commutation graphs. Full fixed-weight shells that
+contain a Walsh block pair of order $N$ satisfy $G_d\le W_d\le 1/\sqrt{N+1}$,
+so the two values vanish together. Finite graphs nevertheless separate them:
+for every $k$ there is a graph with $W=1/2$ and $G\le 1/k$. On the doubled
+cube the separation survives completion to a full shell. Its weight-two shell
+has vector value at least $1/\sqrt{29}$ and operator value at most
+$(3/r)^{1/4}$, and the gap extends to every even weight. The mechanism is a
+fourth-moment bound coming from the codegree of the cube, which the Walsh
+block pairs do not satisfy.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $(U_i)$ be Hermitian involutions that pairwise commute or anticommute, and
+record the anticommuting pairs in a graph. The operator value $G$ is the
+smallest, over probability weights, of the largest norm of a signed average of
+the $U_i$. The vector value $W$ is the relaxation in which anticommuting
+operators are replaced by orthogonal real unit vectors. Always $G\le W$. The
+question is when $G$ tends to zero, and whether $W$ notices.
+
+The applications are full shells: all products of a fixed number of generators
+from a fixed set of Pauli generators. Two regimes appear. If the generators
+contain a Walsh block pair of growing order, then $G$ and $W$ tend to zero
+together. On the doubled cube they separate, and the ratio becomes arbitrary.
+
+\begin{maintheorem}\label{thm:B}
+\begin{enumerate}
+\item The norm of every signed integer combination of the $U_i$ is decided,
+including ties, by a sequence of integer counts of signed paired words. Along
+any sequence of graphs, $G\to 0$ if and only if a bounded integer criterion
+eventually holds for every threshold
+(Theorems~\ref{k-thm-threshold} and~\ref{k-thm-collapse}).
+\item If the generators contain a Walsh block pair of order $N$, then the full
+weight-$d$ shell has $G_d\le W_d\le 1/\sqrt{N+1}$, with equality
+$W_d=1/\sqrt{N+1}$ for two Sylvester blocks and neutral padding
+(Theorems~\ref{k-thm-sharp} and~\ref{k-thm-sharp-eq}).
+\item For every $k\ge 1$ there is a finite commutation graph with $W=1/2$ and
+$G\le 1/k$ (Theorem~\ref{k-thm-separation}).
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:C}
+For $r\ge 1$ let $B_r$ be the doubled cube. For its full weight-two shell,
+\[
+W_2(B_r)\ge\frac1{\sqrt{29}},\qquad
+G_2(B_r)\le\min\Bigl\{1,\Bigl(\frac3r\Bigr)^{1/4}\Bigr\},
+\]
+so $G_2(B_r)<W_2(B_r)$ for $r\ge 2524$ and $W_2/G_2\to\infty$. For every even
+$d\ge 4$, $W_d(B_r)\ge 29^{-d(d-1)/4}$ while $G_d(B_r)\to 0$
+(Theorems~\ref{p-thm:floor}, \ref{p-thm:ceiling} and~\ref{p-thm:sep}).
+\end{maintheorem}
+
+The upper bound is the inequality $\tr M^4\le 3r\,\tr M^2$ for symmetric
+matrices supported on the incident pairs of $B_r$, which holds because two
+coordinates have at most two common neighbours. The doubled cube contains no
+Walsh block pair of order above $8$ (Remark~\ref{p-rem:walsh}), so
+Theorem~\ref{thm:B}(2) does not force $W$ to collapse. In this article the
+letter $C$ is a count of signed words. Section~\ref{f-sec:formal} records the
+checked statements. Throughout, $\F$ is the field with two elements.
+
+\input{../stabilizer-pair-shell-ceiling/part-collapse}
+\input{../stabilizer-pair-shell-ceiling/part-pair}
+\input{../stabilizer-pair-shell-ceiling/part-formal}
+\input{../stabilizer-pair-shell-ceiling/bib}
+\end{document}

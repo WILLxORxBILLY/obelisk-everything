@@ -1,0 +1,11 @@
+model EndpointKernelBandInversion { case [straightPairing,crossedPairing,onlyFirstFirst,onlyFirstSecond,onlySecondFirst,onlySecondSecond] }
+read firstEndpoint = [1,1,2,2,0,0]
+read secondEndpoint = [1,1,2,0,2,0]
+read shuffledCoincidence = [1,1,4,0,0,0]
+read pairedCoincidence = [1,0,2,0,0,0]
+read pairingTable = [0,1,2,3,4,5]
+prove covers([firstEndpoint,secondEndpoint],shuffledCoincidence)
+refute covers([firstEndpoint,secondEndpoint],pairedCoincidence)
+refute covers([firstEndpoint,secondEndpoint,shuffledCoincidence],pairingTable)
+refute covers(pairedCoincidence,pairingTable)
+prove covers([firstEndpoint,secondEndpoint,pairedCoincidence],pairingTable)

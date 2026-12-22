@@ -1,0 +1,68 @@
+--- CarbonHelixProbe.lean
++++ joined.lean
+@@ -2372,8 +2372,8 @@
+     | cons k rest ih =>
+       dsimp only [List.foldr, spanFoldG, projCoeffsX]
+       cases hc : getBTree 6 tr (rrefXPivot k).val
+-      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih]
+-      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefXBTree_eq, ih]
++      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih] <;> rfl
++      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefXBTree_eq, ih] <;> rfl
+   funext i
+   rw [eqBTree_imp_get 6 tr _ h i.val (fin60_lt_pow2B6 i), hspan rrefList29 i]
+   rfl
+@@ -2392,8 +2392,8 @@
+     | cons k rest ih =>
+       dsimp only [List.foldr, spanFoldG, projCoeffsZ]
+       cases hc : getBTree 6 tr (rrefZPivot k).val
+-      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih]
+-      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefZBTree_eq, ih]
++      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih] <;> rfl
++      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefZBTree_eq, ih] <;> rfl
+   funext i
+   rw [eqBTree_imp_get 6 tr _ h i.val (fin60_lt_pow2B6 i), hspan rrefList29 i]
+   rfl
+@@ -5499,7 +5499,7 @@
+     fastCl2ToCl2 (compFastCl2 c1 c2) = compCl2 (fastCl2ToCl2 c1) (fastCl2ToCl2 c2) := by
+   dsimp only [fastCl2ToCl2, compFastCl2, compCl2]
+   rw [fastW2ToWord_evalFastCl2, fastW2ToWord_evalFastCl2,
+-      fastW2ToWord_evalFastCl2, fastW2ToWord_evalFastCl2]
++      fastW2ToWord_evalFastCl2, fastW2ToWord_evalFastCl2] <;> rfl
+ 
+ def idFastCl2 : FastCl2 :=
+   ⟨⟨true, false, false, false, 0⟩, ⟨false, true, false, false, 0⟩,
+@@ -6779,7 +6779,7 @@
+   | some code =>
+     have hchk := verifyCyclicTrie_sound cyclicWitnessTrie [] (tok4SympBits (cl2ToTok4 c)) code
+       cyclicWitnessTrie_verified hlk
+-    simp only [List.nil_reverse, List.nil_append, checkCyclicLeaf] at hchk
++    simp only [List.reverse_nil, List.nil_append, checkCyclicLeaf] at hchk
+     let sg := sign4OfIdx (code % 16)
+     let ord := code / 16
+     have hbt : bits16AndSignsToTok4 (tok4SympBits (cl2ToTok4 c)) sg.s0 sg.s1 sg.s2 sg.s3 =
+@@ -6788,7 +6788,7 @@
+       have h00 := bits16AndSignsToTok4_tok4SympBits (withSigns4 (cl2ToTok4 c) ⟨false, false, false, false⟩)
+       have hbs : tok4SympBits (withSigns4 (cl2ToTok4 c) ⟨false, false, false, false⟩) = tok4SympBits (cl2ToTok4 c) := rfl
+       rw [hbs] at h00
+-      dsimp only at h00
++      change bits16AndSignsToTok4 (tok4SympBits (cl2ToTok4 c)) false false false false = some (withSigns4 (cl2ToTok4 c) ⟨false, false, false, false⟩) at h00
+       rw [h00]
+       rfl
+     change (match bits16AndSignsToTok4 (tok4SympBits (cl2ToTok4 c)) sg.s0 sg.s1 sg.s2 sg.s3 with
+@@ -7129,13 +7129,14 @@
+   have hbs : tok4SympBits (cl2ToTok4 c1.1) = tok4SympBits (cl2ToTok4 c2.1) :=
+     tok4SympBits_eq_of_same_symp c1.1 c2.1 c1.2 c2.2 hsymp
+   unfold optPenaltyCH at hrank
+-  unfold optQecCostCH optUnsignedCostCH lookupTok4 at hrank ⊢
++  unfold optQecCostCH lookupTok4 at hrank ⊢
++  unfold optUnsignedCostCH at hrank
+   rw [← hbs] at hrank ⊢
+   cases hlk : lookupTrie16 chTrie16 (tok4SympBits (cl2ToTok4 c1.1)) with
+   | none => rfl
+   | some packed =>
+     rw [hlk] at hrank
+-    dsimp only at hrank ⊢
++    try dsimp only at hrank ⊢
+     have hinj := trieAllLeaves2BitInjective_lookup chTrie16 _ packed chTrie16_leaves_2bit_injective hlk
+     unfold leaf2BitInjective at hinj
+     rw [List.all_eq_true] at hinj

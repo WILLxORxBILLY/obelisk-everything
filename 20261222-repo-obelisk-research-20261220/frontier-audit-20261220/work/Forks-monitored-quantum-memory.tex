@@ -1,0 +1,472 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{microtype}
+\allowdisplaybreaks
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Carrier undercut and index locking]
+{Carrier-Algebra Undercut and Fusion-Index Locking}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 81P45; Secondary 46L53, 81P16}
+\keywords{quantum memory, stochastic divisibility, fusion index, hidden entropy}
+\begin{document}
+\begin{abstract}
+A quantum model of a classical process is informative only when the visible
+stochastic law and the carrier algebra are kept apart. For a monitored
+schedule on a finite alphabet whose rows separate inputs, when is the
+schedule divisible, and when does a larger carrier lower the hidden entropy
+of a fixed task? Divisibility is equivalent to recovery of successive
+probability columns. On one unbalanced binary return whose display is
+four-dimensional, the carrier spanned by the display basis, two blocks of
+size two, costs one bit, while the single block $M_4$ costs exactly the
+binary entropy $h_2(1/4)$, an $18.87$ percent reduction. A balanced
+Tambara--Yamagami defect of cyclic order $n$ attains the logarithm of its
+complete index, so the same enlargement does not undercut that task. The
+column criterion is a factorization of stochastic matrices, and the lock is
+the complete index of the duality line.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Quantum computational mechanics compares the memory needed to generate a
+classical process with the memory of a quantum model of the same statistics
+\cite{TGVG,GLTVG,EG,TGMCVG,Elliott,Wolff,Poem,Barandes}.
+Elliott identifies the minimum memory entropy of a finite-dimensional
+primitive generator with an entanglement entropy \cite{Elliott}. Barandes
+formulates the visible law as an indivisible stochastic process, in which a
+later transition matrix need not factor through an earlier one
+\cite{Barandes}, and Poem-Kalogerakis bounds that indivisibility by hidden
+information \cite{Poem}.
+
+The question here is narrower. For a schedule whose rows separate inputs,
+divisibility is equivalent to recovery of successive columns. On one
+unbalanced binary return, enlarging the carrier from two blocks of size two
+to a single block of size four lowers the hidden entropy from one bit to
+$h_2(1/4)$. A balanced Tambara--Yamagami defect of cyclic order $n$ meets the
+logarithm of its complete index, so the same enlargement does not undercut
+that task.
+
+\section{Separated schedules}
+\label{sched}
+Let $n\ge 1$ and let a table be a function $a\colon\{0,\ldots,n-1\}^2
+\to\mathbb R$. It is \emph{stochastic} when its entries are nonnegative
+and each column sums to one. The \emph{column} of input $x$ is the
+vector $y\mapsto a(y,x)$. A table is \emph{separated} when every nonzero
+row has a representative input whose whole column equals the column of
+every input that charges that row. Equivalently, there is a function
+$\rho$ from rows to inputs such that $a(j,x)\ne 0$ implies
+$a(i,\rho(j))=a(i,x)$ for every row $i$.
+
+A family $(T_t)_{t\ge 0}$ of stochastic tables is \emph{divisible} when,
+for all $s\le t$, there is a stochastic table $D$ with $T_t=DT_s$.
+Here $(DT)(i,x)=\sum_j D(i,j)T(j,x)$. A function $f$ \emph{recovers} a
+function $g$, on the same finite domain, when $g$ is constant on the
+fibres of $f$. For columns, this is the existence of a decoder from the
+observed earlier column to the later column.
+
+\begin{lemma}
+\label{pair}
+Let $a$ and $b$ be stochastic $n\times n$ tables, and assume $a$ is
+separated. Then $b=Da$ for some stochastic $D$ if and only if the
+columns of $a$ recover the columns of $b$.
+\end{lemma}
+\begin{proof}
+Recovery means that equal columns of $a$ have equal columns of $b$.
+If $b=Da$ and two inputs have the same $a$-column, they have the same
+$b$-column, so recovery holds.
+
+Conversely, choose row representatives $\rho$ from separation. Define
+$D(i,j)=b(i,\rho(j))$. Nonnegativity and column sums pass from $b$ to
+$D$, so $D$ is stochastic. For each input $x$ and row $i$,
+\[
+b(i,x)=b(i,x)\sum_j a(j,x)
+=\sum_j b(i,x)\,a(j,x),
+\]
+because $a$ is stochastic. If $a(j,x)=0$ the summand vanishes. If not,
+separation and recovery give $b(i,\rho(j))=b(i,x)$. Thus
+$b(i,x)=\sum_j D(i,j)a(j,x)$.
+\end{proof}
+
+\begin{theorem}
+\label{schedule}
+Let $(T_t)_{t\ge 0}$ be stochastic $n\times n$ tables, each separated.
+The family is divisible if and only if, for every $t$, the columns of
+$T_t$ recover the columns of $T_{t+1}$.
+\end{theorem}
+\begin{proof}
+Divisibility at consecutive times and Lemma~\ref{pair} give one
+direction. Conversely, assume successive recovery. For $s\le u$,
+recovery is transitive along the chain $s,s+1,\ldots,u$: equal columns
+at time $s$ remain equal at time $u$. Lemma~\ref{pair}, applied to the
+separated table $T_s$ and the stochastic table $T_u$, supplies the
+divider.
+\end{proof}
+
+The separation hypothesis is necessary for the construction of $D$ from
+row representatives. Without it, recovery of columns is still necessary
+for divisibility, because a divider cannot split equal earlier columns,
+but it need not be sufficient.
+
+\begin{proposition}
+\label{pairing}
+Let
+\[
+M=\frac12\begin{pmatrix}
+0&1&1&0\\ 1&0&0&1\\ 1&0&0&1\\ 0&1&1&0
+\end{pmatrix},
+\quad
+N=\frac12\begin{pmatrix}
+1&0&0&1\\ 0&1&1&0\\ 0&1&1&0\\ 1&0&0&1
+\end{pmatrix},
+\]
+and let $S$ be the permutation matrix of the reversal
+$(0,1,2,3)\mapsto(3,2,1,0)$. Then $M$ and $N$ are stochastic,
+$M^2=N$, $MN=M$ and $SN=N$. The transposition $(1\ 2)$ also satisfies
+$SN=N$, so either works. The schedule $T_t=M^t$, with $M^0=I$, is
+divisible.
+\end{proposition}
+\begin{proof}
+These matrix identities are finite rational calculations. The
+standard-library checker recorded with this article confirms them,
+including $SN=N$ for both permutations. For
+$s\le t$, the divider $M^{t-s}$ satisfies $T_t=M^{t-s}T_s$.
+\end{proof}
+
+This is a finite-alphabet Markov schedule. Its classical state space
+has four points, so its statistical complexity is finite. The
+divisibility statement is the corresponding four-outcome
+monitored family, not a one-qubit renewal.
+
+\section{Carrier undercut}
+\label{undercut}
+Let $d=4$ and write $M_4(\mathbb C)$ for the full matrix algebra. A
+\emph{contest} consists of effects $E_0,E_1$ and states $X_0,X_1$ such
+that each $E_b$ and $X_b$ is positive semidefinite, $E_0+E_1=I$,
+$\tr X_b=1$, $E_b X_b=X_b$, and every diagonal entry of $X_b$ equals
+$1/4$. The prior is $p(0)=1/4$ and $p(1)=3/4$. The \emph{mean cost} is
+\[
+\operatorname{mean}(X,E)
+=\sum_{b\in\{0,1\}} p(b)\,
+\bigl(2-S(X_b)/\ln 2\bigr),
+\]
+where $S(\rho)=-\tr(\rho\ln\rho)$ is the von Neumann entropy in nats.
+The diagonal of each $X_b$ is uniform, so its Shannon entropy is
+$2$ bits; the summand is that entropy minus the von Neumann entropy in
+bits. Write
+\[
+h_2(q)=-q\log_2 q-(1-q)\log_2(1-q)
+\]
+for $q\in(0,1)$, and $h_2(0)=h_2(1)=0$.
+
+\begin{lemma}
+\label{budget}
+Let $E$ and $\rho$ be positive semidefinite, with $\tr\rho=1$ and
+$E\rho=\rho$. For every $c>0$,
+\[
+S(\rho)\le c\,\tr(E)-1-\ln c.
+\]
+\end{lemma}
+\begin{proof}
+On every eigenvector of $\rho$ with positive eigenvalue $\lambda$, the
+identity $E\rho=\rho$ forces eigenvalue $1$ for $E$. In that eigenbasis
+the corresponding diagonal entry of $E$ is $1$. Off the support, $E$
+has nonnegative diagonal because $E$ is positive semidefinite. Thus
+$\tr(E)$ is at least the number of positive eigenvalues.
+
+For $x>0$ and $c>0$, the function $x\ln x-x+1$ has derivative $\ln x$
+and second derivative $1/x$, so its minimum on $(0,\infty)$ is $0$ at
+$x=1$. Hence $-x\ln x\le 1-x$. Substituting $x=\lambda/c$ gives
+\[
+-\lambda\ln(\lambda/c)\le c-\lambda,
+\]
+and therefore $-\lambda\ln\lambda\le c-\lambda-\lambda\ln c$. Summing
+over the positive eigenvalues yields
+\[
+S(\rho)\le c\cdot r-1-\ln c,
+\]
+where $r$ is the number of those eigenvalues. Since $c>0$ and
+$\tr(E)\ge r$, the claim follows.
+\end{proof}
+
+\begin{lemma}
+\label{flat}
+For every contest, $\operatorname{mean}(X,E)\ge h_2(1/4)$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{budget} to each label $b$, with
+$c=1/(4p(b))$. Then
+\[
+S(X_b)\le \frac{\tr(E_b)}{4p(b)}-1+\ln\bigl(4p(b)\bigr).
+\]
+Multiply by $p(b)>0$ and rearrange:
+\[
+p(b)\bigl(\ln 4-S(X_b)\bigr)
+\ge -p(b)\ln p(b)+p(b)-\tr(E_b)/4.
+\]
+Sum over $b$. The prior sums to $1$, and $\tr(E_0)+\tr(E_1)=\tr(I)=4$,
+so the linear terms cancel. The left side becomes the mean cost times
+$\ln 2$, and the right side is the Shannon entropy of $p$ in nats.
+That entropy is $h_2(1/4)\ln 2$.
+\end{proof}
+
+\begin{lemma}
+\label{realizations}
+There is a contest of mean cost $1$, realized by two orthogonal blocks
+of size two. There is a contest of mean cost $h_2(1/4)$, realized by
+one block of size four. The second cost is strictly smaller.
+\end{lemma}
+\begin{proof}
+Let $J_2$ be the $2\times 2$ all-ones matrix and set
+$P=\operatorname{diag}(J_2/2,J_2/2)$. Then $P$ is an orthogonal
+projector of trace $2$ with constant diagonal $1/2$. The states
+$P/2$ and $(I-P)/2$ are positive semidefinite of trace one, fixed by
+$P$ and $I-P$ respectively, and have diagonal $1/4$. Each has
+eigenvalues $1/2,1/2,0,0$, hence von Neumann entropy $\ln 2$. The mean
+cost is $2-1=1$.
+
+Let $Q=J_4/4$. This is the rank-one projector onto the uniform vector,
+with diagonal $1/4$. The rare state $Q$ has entropy $0$. The common
+state $(I-Q)/3$ has eigenvalues $0,1/3,1/3,1/3$, hence entropy
+$\ln 3$. Both are fixed by the complementary effects $Q$ and $I-Q$,
+and both have diagonal $1/4$. The mean cost is
+\begin{align*}
+\frac14(2-0)+\frac34\bigl(2-\log_2 3\bigr)
+&=2-\frac34\log_2 3\\
+&=-\frac14\log_2\frac14-\frac34\log_2\frac34
+=h_2(1/4).
+\end{align*}
+Since $3^3=27>16=2^4$, one has $\log_2 3>4/3$, hence
+$h_2(1/4)=2-(3/4)\log_2 3<1$.
+\end{proof}
+
+\begin{theorem}
+\label{sharp}
+Every contest costs at least $h_2(1/4)$. The two-block realization costs
+$1$ bit and the one-block realization costs $h_2(1/4)$. The second is a
+strict undercut of the first. To two decimal places the reduction is
+$18.87$ percent, and the first six digits of $h_2(1/4)$ are $0.811278$.
+\end{theorem}
+\begin{proof}
+The comparison is Lemma~\ref{flat}. The two costs and the strict
+inequality are Lemma~\ref{realizations}. The decimal statements are
+enclosures of the same closed form, proved by partial sums of
+$\ln(3/2)$ and $\ln 2$ with explicit tails. The checker records
+\[
+0.811278<h_2(1/4)<0.811279
+\]
+and a reduction strictly between $18.872$ and $18.873$ percent.
+\end{proof}
+
+The operational reading is an unbalanced return on four equally likely
+inputs. The first display is uniform. The second display reports one
+rare label on a single input and one common label on the other three.
+Two blocks of size two, spanned by display basis vectors (equivalently,
+containing the display's diagonal algebra), are a minimum-index carrier
+for that return: a singleton block would be charged by both labels, and
+their supports would meet. At index two the restrictions occupy
+orthogonal lines in each block, so this carrier costs one bit. The same
+sentence is not claimed for an arbitrary $M_2\oplus M_2$ carrier. The
+four-dimensional block is a larger carrier, not a smaller index. Its
+cost lies below that one-bit cost and still respects the universal
+bound by the logarithm of its own index, which is $2$. The undercut is
+therefore not a violation of the index inequality in the next section.
+
+\section{Fusion-index locking}
+\label{fusion}
+Let a finite-dimensional inclusion be presented by positive-dimensional
+blocks, with positive trace weights. Its complete index is the largest
+block dimension. For a positive-semidefinite family of block states
+whose traces sum to one, the coherence relative to the diagonal
+(maximal abelian) subalgebra is at most the base-two logarithm of that
+index. Relative to the block-diagonal algebra the same comparison would
+be zero. This is the index bound. Equality is available: a pure state of
+equal amplitude in a largest block saturates the corresponding block
+estimate.
+
+For the Tambara--Yamagami fusion ring of cyclic order $n\ge 1$, the
+duality line has complete index $n$ at the Frobenius--Perron data, and
+at least $n$ for every positive weight. Every non-line object has complete
+index $1$. More generally, a fusion ring is pointed if and only if
+every object has complete index $1$, and it fails to be pointed if and
+only if some object has inclusion index at least $2$ for every positive
+weight. Together they lock the index of
+a balanced non-invertible defect: the index cannot be removed by a
+change of weights.
+
+The entropy lock is the matching lower bound on a uniform-prior
+recovery task. Consider $N\ge 2$ sites over $\mathbb Z/q$, with
+$q\ge 2$, display dimension $d=q^N$ and residual label count
+$h=q^{N-1}$. The prior is uniform on the $d$ inputs, and the labels at
+a fixed offset are equiprobable. A recovery assigns to each residual
+label $b$ an effect $E_b$ and a state $X_b$ with $E_b X_b=X_b$. The
+hidden entropy of a state is its diagonal Shannon entropy minus its
+von Neumann entropy. The minimum ranges over admissible carriers:
+unital subalgebras of the display algebra that contain the states of
+the recovery.
+
+The cyclic Fourier defect is the following pair of tables. The first
+table is flat. The second is uniform on the orbits of a cyclic rotation
+of one coordinate. Offset coordinates split an input into an offset in
+$\mathbb Z/q$ and a residual label of length $N-1$. A cut state is the
+state of one label at one fixed offset. Perfect recovery of the $h$
+labels at a fixed offset means those cut states have mutually
+orthogonal supports. In these coordinates the cut states of the defect
+are a complete dephasing of the offset tensored with pure Fourier
+columns on the label. The residual algebra has $q$ blocks of size $h$,
+so its complete index is $h$ and the construction has hidden entropy
+$\log_2 h$.
+
+\begin{proposition}
+\label{lock}
+For this cyclic defect, the minimum hidden entropy equals $\log_2 h$.
+In particular it equals the logarithm of the complete index of the
+residual algebra. There is no undercut.
+\end{proposition}
+\begin{proof}
+The construction attains $\log_2 h$, so the minimum is at most that
+value. For a lower bound, fix an input offset. Perfect recovery of the
+$h$ labels forces the corresponding cut states to have mutually
+orthogonal supports. Their dimensions sum to at most $d$, so the
+average von Neumann entropy is at most $\log_2(d/h)=\log_2 q$. Every
+input diagonal has entropy $\log_2 d$. The hidden entropy, diagonal
+entropy minus state entropy, is therefore at least $\log_2 h$ on
+average. Combined with the index bound, the largest block is at least
+$h$. The construction has largest block $h$, so both minima are
+attained and the gap is zero.
+\end{proof}
+
+At two sites one has $h=q$, so the residual index agrees with the
+duality-line index. At longer lengths the two indices differ by the
+factor $q^{N-2}$, and the entropy lock follows the residual index, not
+the line index. A non-Clifford deformation of the ternary label gate,
+with the same second table, has minimum hidden entropy strictly between
+$1$ and $\log_2 3$. Equality of the two minima can therefore fail at a
+fixed index. The separation does not disturb
+Proposition~\ref{lock}, whose defect is balanced.
+
+The contrast with Theorem~\ref{sharp} is then exact. The unbalanced
+return can be moved from the one-bit cost of the display-basis
+two-block carrier to a strictly smaller cost by enlarging the carrier.
+The balanced cyclic defect
+cannot: every admissible carrier pays at least the logarithm of the
+index that the construction attains.
+
+\section{Scope relative to existing memory models}
+\label{scope}
+Quantum models can use less memory than the classical statistical
+complexity of the process they generate
+\cite{TGVG,GLTVG,EG,TGMCVG}. Elliott identifies the memory entropy of a
+finite-dimensional primitive generator with an entanglement entropy
+\cite{Elliott}. The results of this article are the divisibility
+criterion of Theorem~\ref{schedule}, the carrier comparison of
+Theorem~\ref{sharp}, and the index lock of Proposition~\ref{lock}.
+A monitored schedule on a separated alphabet is divisible exactly when
+successive columns recover one another. Proposition~\ref{pairing} is a
+divisible example with finite classical memory. On the four-dimensional
+return, two blocks of size two spanned by the display basis cost one bit
+and $M_4$ costs $h_2(1/4)$. On a balanced Tambara--Yamagami defect the
+same enlargement does not lower the cost: the minimum is the logarithm
+of the index.
+
+
+\section{Formal verification and computational certificates}
+\label{formal}
+The column criterion, the two entropy values, and the index comparison are
+checked in Lean~4.36.0 with Mathlib~\cite{Lean4,Mathlib}. The declarations
+are \texttt{MonitoredSchedule.scheduleIff} (Theorem~\ref{schedule}),
+\texttt{SignedRelay.monitoredDivisible},
+\texttt{SaturationRigidity.rival\_lower},
+\texttt{SaturationRigidity.restricted\_cost},
+\texttt{SaturationRigidity.expanded\_cost},
+\texttt{SaturationRigidity.sharp\_undercut},
+\texttt{IndexEntropy.relativeEntropy\_le\_log\_index},
+\texttt{IndexEntropy.tyBridge},
+\texttt{IndexEntropy.ternarySeparation}, and the two complete-index
+statements in \texttt{Obelisk.Substrate.OperationalFusionIndex}.
+The operational reading of the four-input return and the entropy
+identification in Proposition~\ref{lock} are written in the text.
+The binary-entropy enclosure and the pairing identities are recomputed by
+the program shipped with this source.
+
+\begin{thebibliography}{10}
+\bibitem{TGVG}
+J.~Thompson, A.~J.~P.~Garner, V.~Vedral and M.~Gu,
+\newblock Using quantum theory to simplify input--output processes,
+\newblock npj Quantum Information \textbf{3} (2017),
+\newblock doi:10.1038/s41534-016-0001-3.
+
+\bibitem{GLTVG}
+A.~J.~P.~Garner, Q.~Liu, J.~Thompson, V.~Vedral and M.~Gu,
+\newblock Provably unbounded memory advantage in stochastic simulation
+using quantum mechanics,
+\newblock New Journal of Physics \textbf{19} (2017), 103009,
+\newblock doi:10.1088/1367-2630/aa82df.
+
+\bibitem{EG}
+T.~J.~Elliott and M.~Gu,
+\newblock Superior memory efficiency of quantum devices for the
+simulation of continuous-time stochastic processes,
+\newblock npj Quantum Information \textbf{4} (2018),
+\newblock doi:10.1038/s41534-018-0064-4.
+
+\bibitem{TGMCVG}
+J.~Thompson, A.~J.~P.~Garner, J.~R.~Mahoney, J.~P.~Crutchfield,
+V.~Vedral and M.~Gu,
+\newblock Causal asymmetry in a quantum world,
+\newblock Physical Review X \textbf{8} (2018), 031013,
+\newblock doi:10.1103/PhysRevX.8.031013.
+
+\bibitem{Elliott}
+T.~J.~Elliott,
+\newblock Causal memory and structural complexity of correlated quantum
+sequences,
+\newblock arXiv:2610.06519v2, 2026.
+
+\bibitem{Wolff}
+L.~H.~Wolff, M.~Christandl, B.~Durhuus, C.~Hirche and A.~Winter,
+\newblock Incompressible quantum information,
+\newblock arXiv:2611.28361v1, 2026.
+
+\bibitem{Poem}
+E.~Poem-Kalogerakis,
+\newblock Hidden information in indivisible stochastic processes: a
+bound on indivisibility and a limit on redundant exposure,
+\newblock arXiv:2612.14608v1, 2026.
+
+\bibitem{Barandes}
+J.~A.~Barandes,
+\newblock Quantum systems as indivisible stochastic processes,
+\newblock Studies in History and Philosophy of Science \textbf{119}
+(2026), 102213,
+\newblock doi:10.1016/j.shpsa.2026.102213.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\newblock The Lean~4 theorem prover and programming language,
+\newblock in Automated Deduction---CADE~28,
+\newblock Lecture Notes in Computer Science, vol.~12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\newblock The Lean mathematical library,
+\newblock in Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs,
+\newblock ACM, 2020, pp.~367--381.
+\end{thebibliography}
+
+\end{document}

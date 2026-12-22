@@ -1,0 +1,58 @@
+\section{Formal verification and computational certificates}\label{f-sec:formal}
+The ceiling and the three-qubit separation rest on kernel checks, written
+arguments, and exact finite computations.
+
+\subsection{Kernel-checked statements}
+The declarations below are checked in Lean~4.36.0 with Mathlib~\cite{lean4,mathlib}.
+\emph{The ceiling and the witness (Sections~\ref{c-sec:task}
+and~\ref{c-sec:ceiling}).} The following declarations lie in the namespace
+\nolinkurl{RecordFuture.Histogram}.
+\begin{itemize}
+\item \nolinkurl{publicCeiling}: for any number of output qubits, any finite
+flag set, any reports, any nonempty set of admissible inputs and any readers
+obeying the contraction condition, a family of Kraus operators with stabilizer
+Choi vectors that satisfies the publication constraint has contrast at most
+$13148/78125$. This is the second statement of Theorem~\ref{c-thm:ceiling}
+for stabilizer Kraus operators. \nolinkurl{ceiling} is the same bound stated
+in error coordinates. Ingredients: \nolinkurl{affine}
+(Lemma~\ref{c-lem:affine}, for a class of monomial symmetries that contains
+the stabilizer one), \nolinkurl{entry_bound}, \nolinkurl{branchBound},
+\nolinkurl{translated}, and \nolinkurl{eight} (Certificate~\ref{c-cert:blocks}).
+\item \nolinkurl{attained} checks the arithmetic of the attaining mixture of
+Proposition~\ref{c-prop:attain}: the nine histogram identities, the total mass
+and the objective value.
+\item The three-qubit instrument of Definition~\ref{c-def:witness}:
+\nolinkurl{total3} and \nolinkurl{column_orthogonal} (it is an instrument on the
+even sector), \nolinkurl{publish3} (publication constraint),
+\nolinkurl{swap_contract} (its readers obey the contraction condition),
+\nolinkurl{measured3} and \nolinkurl{edgeSum} (every aligned sum equals
+$N/62500000^2$ with $N=\sum_k\binom6k\Phi(k)$), \nolinkurl{threeQubit} (a
+strict lower bound $2380078/10^7$ per input and pair) and
+\nolinkurl{contrast3} (the contrast equals $N/62500000^2$).
+\item \nolinkurl{separation3}: the even sector has $128$ elements; the
+three-qubit instrument satisfies the publication constraint and has contrast
+$N/62500000^2$, which lies strictly between $238076805/10^9$ and
+$238076815/10^9$; every stabilizer family with the same publication law has
+contrast at most $13148/78125$; and $13148/78125$ is strictly smaller than
+the three-qubit contrast. \nolinkurl{basis_comparator} and
+\nolinkurl{pure_atom} cover the basis-measurement instrument of
+Proposition~\ref{c-prop:comparator}.
+\end{itemize}
+The exact value $N=929987528063646$ is evaluated by the kernel inside the
+proof of \nolinkurl{separation3}. The statements themselves expose only the
+interval above, which does not determine $N$; the exact value is also
+recomputed by the program described below.
+
+
+\subsection{Written proofs}
+The extension of the ceiling from stabilizer Choi vectors to Kraus operators
+that are flat on an affine support, the coset inequality, the attaining
+instrument, the rounding rule for the witness, and the sign test are written
+in the text.
+
+\subsection{Computations}
+The program \texttt{checks.py} recomputes the publication law, the value
+$13148/78125$, Certificate~\ref{c-cert:blocks}, the attaining mixture, the
+witness tables, and the comparison with the three-qubit contrast.
+\texttt{c\_check.py} repeats the subspace enumeration of
+Certificate~\ref{c-cert:subspaces}.

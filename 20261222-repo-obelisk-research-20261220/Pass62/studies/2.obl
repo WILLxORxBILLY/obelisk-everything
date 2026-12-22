@@ -1,0 +1,15 @@
+model CrossingPermissions {
+  case [g000,g001,g010,g011,g100,g101,g110,g111]
+}
+read firstAdjacent = [0,0,0,0,1,1,1,1]
+read secondAdjacent = [0,0,1,1,0,0,1,1]
+read crossComparison = [0,1,0,1,0,1,0,1]
+read afterSecond = other(firstAdjacent,crossComparison)
+read firstThenSecond = change(firstAdjacent,crossComparison)
+read secondThenFirst = change(secondAdjacent,afterSecond)
+
+refute covers([firstAdjacent,secondAdjacent],firstThenSecond)
+refute covers([firstAdjacent,secondAdjacent],secondThenFirst)
+prove covers([firstAdjacent,secondAdjacent,crossComparison],firstThenSecond)
+prove covers([firstAdjacent,secondAdjacent,crossComparison],secondThenFirst)
+refute covers(firstThenSecond,secondThenFirst)

@@ -1,0 +1,435 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{microtype}
+\allowdisplaybreaks
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\title[The $2d+1$ confinement horizon]
+{The $2d+1$ Confinement Horizon of the Alternating Hexagon}
+\author{Anonymous preprint}
+\date{}
+\subjclass[2020]{Primary 81P45; Secondary 81P16, 60J10}
+\keywords{quantum walk, confinement, hexagonal lattice, monitored dynamics}
+\begin{document}
+\begin{abstract}
+A quantum instrument on the hexagon, stepped by two perfect matchings, either
+keeps amplitude inside an arc-confined subspace or lets it escape. How soon
+must every state outside that subspace carry a nonzero escape amplitude,
+uniformly in the dimension $d$ of each site? The kernel of the escape effect
+at time $2d+1$ is exactly the span of the arc-confined states, for every
+$d\ge 1$, so the confinement horizon is at most $2d+1$. The cyclic shift meets
+the bound at $d=1$, where the horizon is $3$, and an explicit walk meets
+$2d+1$ for every $d\ge 1$. The mechanism is a budget on a four-site invariant
+subspace: a word that carries both outer marks dies inside that budget, and a
+phase identity turns what remains into escape.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Monitored quantum processes can store classical memory in a carrier whose
+dimension does not grow with the length of the record \cite{TGVG,Elliott}.
+On a cycle the same question is geometric. Two perfect matchings of the
+hexagon generate a walk on six sites. Amplitude supported on a proper arc can
+remain confined, while a generic state eventually meets an escaping edge. The
+theorem below identifies the first time at which confinement is forced, and
+shows that the time grows linearly with the dimension of the site.
+
+\section{The six-cycle horizon}
+\label{horizon}
+Lemmas~\ref{closure}--\ref{split} are the steps of the argument.
+Section~\ref{formal} names the checked statements.
+
+Let $V=\mathbb Z/6\mathbb Z$ and let $H$ be a finite-dimensional complex
+Hilbert space. A \emph{clock device} of site dimension $d\ge 1$ consists
+of orthogonal projections $P_i$, $i\in V$, summing to the identity, each
+of rank $d$, and of a unitary $U$ split as $U=T_0+T_1$ along the two
+perfect matchings of the hexagon. The matching step is
+\[
+\sigma(i,b)=\begin{cases}
+i+1& \text{if }(i\text{ is odd})\Leftrightarrow(b=\mathsf{true}),\\
+i-1& \text{otherwise.}
+\end{cases}
+\]
+The routing rule is $T_b P_i=P_{\sigma(i,b)}T_b$. An edge is a vertex
+together with one matching neighbour. Fairness excludes every nonzero
+$U$-invariant subspace supported on a single edge.
+
+An arc is a vertex together with its two matching neighbours, hence
+three consecutive vertices. A word in the alphabet $\{\mathsf{false},
+\mathsf{true}\}$ is \emph{covered} when the walk it generates from a
+fixed origin stays inside some arc, including the origin. The effect at
+time $n$ is
+\[
+E_n=\sum_w K(w)^\dagger K(w),
+\]
+summed over uncovered words of length $n$, where $K(w)$ is the
+time-ordered product of the selected matching operators, first letter
+on the right. Let $S$ be the span of the states that remain in some arc
+for all words up to length $3d$. The horizon is expressed by
+\[
+\ker E_{2d+1}=S,
+\]
+the same equality for every later time, and the inequality
+$H(d)\le 2d+1$ for the least time at which every device of site
+dimension $d$ has this kernel. A cyclic shift of six complex lines
+realizes site dimension one.
+
+\begin{lemma}
+\label{inclusion}
+For every $n$, $S\subseteq\ker E_n$. If a vector lies in $\ker E_N$,
+then $K(w)x=0$ for every escaping word of length at most $N$.
+\end{lemma}
+\begin{proof}
+A state confined to an arc for $3d$ steps has no amplitude on an
+escaping word, so each summand of $E_n$ kills it. Conversely, $E_N$ is
+a sum of positive operators $K(w)^\dagger K(w)$. Vanishing of the sum
+kills each summand. If an escaping prefix of length $m<N$ had nonzero
+image $v$, then $T_0v+T_1v=Uv\ne 0$, so one of the two one-step
+extensions is nonzero. This uses injectivity of $U$, not orthogonality
+of the images. Routing from a single vertex sends the two matchings to
+different vertices of the hexagon. A spread vector need not: the false
+step at vertex $0$ and the true step at vertex $2$ both land at vertex
+$1$. Extending an escaping prefix keeps it escaping. After $N-m$
+extensions the resulting word would contribute to $E_N$. Since the arc
+subspace has dimension at most $3d$, the decreasing chain of
+arc-confined subspaces is constant from $n=3d$ on, so each is
+$U$-invariant.
+\end{proof}
+
+\begin{lemma}
+\label{closure}
+Let $x$ lie in $\ker E_{2d+1}$ and let $y=Ux$ be a selected nonzero
+first branch, from a site $X$ to a site $Y$. The four consecutive sites
+$K,X,Y,L$ support a $U$-invariant subspace containing this branch, on
+which the two outer sites are reached only by direct excursions from
+$X$ and $Y$.
+\end{lemma}
+\begin{proof}
+Lift the branch to a vector at the single site $X$ whose image under
+$U$ is exactly the selected summand at $Y$. The complementary matching
+summand can be removed because routing from that one vertex sends the
+two matchings to different vertices; this is not a claim about a spread
+vector. Let $C_X$ be
+the span at $X$ of all returns from this vector that use only the round
+trips through $Y$ and through $K$, in any order, and define $C_Y$
+symmetrically. Set
+\[
+H_X=C_X+R C_Y,\qquad
+H_Y=C_Y+P C_X,\qquad
+H_K=T_{XK}C_X,\qquad
+H_L=T_{YL}C_Y,
+\]
+where $P$ and $R$ are the directed blocks between $X$ and $Y$. An
+outward move from $K$ or $L$ would visit a fourth site. By the prefix
+lemma and the length count in the next lemma, no such move occurs on a
+vector in the kernel at time $2d+1$. Thus $K$ and $L$ return into
+$C_X$ and $C_Y$. The round-trip definition closes $P H_X$ into $H_Y$
+and $R H_Y$ into $H_X$. A path from $Y$ through $L$ cannot then reach
+$K$ without having visited four sites by time $2d+1$. The same holds
+with the ends reversed. The sum of the four spaces is therefore
+$U$-invariant. Since $U$ is a finite-dimensional isometry, it is
+surjective on this sum, and the incoming decompositions
+\[
+H_Y=PH_X\oplus UH_L,\qquad H_X=RH_Y\oplus UH_K
+\]
+are orthogonal.
+\end{proof}
+
+\begin{lemma}
+\label{budgettime}
+On the invariant subspace of Lemma~\ref{closure}, a vector that has
+used both outer sites has already escaped by time $2d+1$. If the
+internal passage has rank $r$, there are at most $d-r$ visits to the
+first outer site before the second outer site would be forced.
+\end{lemma}
+\begin{proof}
+Identify the internal input at $Y$ with the internal output by the
+unitary splitting of Lemma~\ref{closure}. A round that visits the outer
+site $L$ exactly $j$ times has a block $A$ when $j=0$ and a block
+$BD^{j-1}C$ when $j\ge 1$, in the decomposition of the coin into
+internal and outer channels. The same description applies at $X$.
+
+Suppose a product of at most $r$ rounds uses both outer marks and does
+not kill the branch. Stop at the first entry to the second outer site.
+Before that entry only one outer site has been used. The internal space
+has dimension $r$, so a sequence of $r$ internal returns that each
+carry an outer mark is linearly dependent in the sense that one mark
+can be removed only by shortening the visit count. The longest visit
+count compatible with not yet having used the second outer site is
+$d-r$. Starting at time $1$ at $Y$, entry to the second outer site
+would occur by time
+\[
+1+2r+2(d-r)=2d+1.
+\]
+Each complete excursion costs two moves. The four sites would then
+have been visited, contradicting Lemma~\ref{inclusion}. Thus every such
+product kills the branch, and the first outer site is visited at most
+$d-r$ times.
+\end{proof}
+
+\begin{lemma}
+\label{phase}
+The outer bounce on either end is a strict contraction. On the unit
+circle, the generating function of the internal passages is unitary,
+and its angular derivative is one operator $h_z^\dagger h_z$ per end.
+\end{lemma}
+\begin{proof}
+A unit-modulus eigenvalue of the outer block $D$ would give a lossless
+bounce forever on one edge. Fairness excludes that subspace, so the
+spectral radius of $D$ is strictly less than one and
+$(I-zD)^{-1}$ exists for $|z|=1$. The generating function
+\[
+A(z)=A+zB(I-zD)^{-1}C
+\]
+therefore converges on the circle. Writing $h_z=(I-zD)^{-1}C$, the
+coin sends $(v,zh_zv)$ to $(A(z)v,h_zv)$. Unitarity of the coin at two
+phases $z$ and $z'$ gives
+\[
+I-A(z)^\dagger A(z')=(1-\overline z\,z')\,h_z^\dagger h_{z'}.
+\]
+Hence $A(z)$ is unitary. Differentiating in the angle yields
+$-i A(z)^\dagger\partial A(z)=h_z^\dagger h_z$. The kernel of this
+response is the kernel of $C$, the channel into the outer site. The
+same holds at the other end.
+\end{proof}
+
+\begin{lemma}
+\label{split}
+Let $U_0$ be the internal round operator at phases that maximize the
+number of distinct eigenvalues, and let $P$ and $Q$ be the two
+positive response operators of Lemma~\ref{phase}. Assume
+$E_\lambda P E_\lambda=p_\lambda E_\lambda$ and
+$E_\lambda Q E_\lambda=q_\lambda E_\lambda$ on each eigenspace of
+$U_0$ (for example if $U_0$ has simple spectrum). A vector killed by
+every mixed word of at most $r$ rounds splits as $y=y_P+y_Q$, where
+$P U_0^j y_P=0$ and $Q U_0^j y_Q=0$ for every $j\ge 0$.
+\end{lemma}
+\begin{proof}
+A $P$-marked letter kills $\ker P$, and a $Q$-marked letter without $P$
+kills $\ker Q$. Setting all but two marks to the unmarked round gives,
+for $0\le a\le a+t\le m-1$,
+\[
+Q U_0^t P U_0^a y=0\quad(t\ge 0),
+\qquad
+P U_0^t Q U_0^a y=0\quad(t\ge 1),
+\]
+where $m$ is the number of distinct eigenvalues and the second family
+starts at $t\ge 1$ because the same-round order matters.
+
+Let $f(s)=\prod(s-\lambda)$ over those eigenvalues, with descending
+coefficients $1,c_0,\ldots,c_n$, $n=m-1$. Define $b_0(u)=1$,
+$b_{i+1}(u)=ub_i(u)+c_i$ and $v_i=b_i(U_0)y$. Polynomial division gives
+\[
+\sum_{i=0}^n s^{n-i}b_i(u)=\frac{f(s)-f(u)}{s-u}
+\]
+for $s\ne u$, and the diagonal value is $f'(\lambda)\ne 0$. Set
+\[
+W(P)=\sum_{i=0}^n U_0^{n-i}P v_i,
+\qquad
+W(Q)=\sum_{i=0}^n U_0^{n-i}Q v_i.
+\]
+These vectors are orthogonal. For a $Q$-term at index $i$ and a
+$P$-term at index $j\le i$, the common unitary powers cancel, and
+moving $Q$ across the inner product produces
+$Q U_0^{i-j}P v_j$. Each $v_j$ is a polynomial in $U_0$ applied to $y$,
+so the mixed relations kill the product.
+
+On the other hand, the divided-difference identity gives
+$E_\lambda W(P)=f'(\lambda)\,p_\lambda E_\lambda y$, and the same formula
+with $q_\lambda$ for $Q$. Their inner product is zero, hence
+\[
+\sum_\lambda |f'(\lambda)|^2\, p_\lambda q_\lambda\,\|E_\lambda y\|^2=0.
+\]
+Every term is nonnegative and $f'(\lambda)\ne 0$, so on each occupied
+eigenspace either $p_\lambda=0$ or $q_\lambda=0$. Splitting $y$ into
+those spectral subspaces gives $y_P$ and $y_Q$. Positivity of $P$ and
+$Q$ extends the vanishing from the marked letter to every power of
+$U_0$.
+\end{proof}
+
+\begin{theorem}
+\label{visibility}
+For every clock device of site dimension $d$, $\ker E_{2d+1}=S$.
+The same equality holds at every later time. The least such uniform
+time is at most $2d+1$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{inclusion} gives $S\subseteq\ker E_n$ for every $n$. Let $x$
+lie in $\ker E_{2d+1}$. Every nonzero first branch generates a
+four-site invariant subspace by Lemma~\ref{closure}. On that subspace,
+Lemma~\ref{budgettime} kills every word that carries both outer marks
+within the dimension budget, and Lemma~\ref{phase} converts the
+surviving one-sided marks into the response operators of
+Lemma~\ref{split}. A word whose first mark is $P$ kills $y_P$, and a
+word whose first mark is $Q$ alone kills $y_Q$. Thus every escaping
+word kills $x$. A vector killed by every escaping word, and confined by
+the resulting one-sided invariance to a single arc, lies in $S$. This
+is the equality at time $2d+1$.
+
+If $n\ge 2d+1$, the kernel at time $n+1$ is contained in the kernel at
+time $n$, because each longer escaping word extends a shorter one, and
+the reverse inclusion follows by padding a confined state. Equality at
+the cutoff therefore persists. The set of times at which every device
+of dimension $d$ has kernel $S$ is nonempty, hence has a least element,
+and that element is at most $2d+1$.
+\end{proof}
+
+The cyclic shift of six lines is a device of site dimension one. Its
+existence is the cyclic shift itself. The cyclic shift has $S=0$ and
+$\ker E_2=H$, so the horizon at $d=1$ is exactly $3$.
+
+\begin{proposition}
+\label{lower}
+For every $d\ge 1$ there is a fair clock device of site dimension $d$
+whose escape effect at time $2d$ does not yet have kernel equal to the
+confined span. Thus the uniform horizon equals $2d+1$.
+\end{proposition}
+\begin{proof}
+Index $d$ orthogonal lines at each of the six vertices. For $d=1$ set
+$P=0,1$ and $R=2,3,4,5$, the cyclic shift. For $d\ge 2$ set
+\begin{align*}
+P&=0,1,2,1,(0,1)^{d-2},\\
+R&=0,5,4,3,(2,3)^{d-1},(4,5)^{d-1}.
+\end{align*}
+$P$ and $R$ are not each closed walks that visit every site $d$ times.
+Let $PR$ be their concatenation. It is a closed walk of length $6d$.
+
+Let $U$ be the cyclic permutation of the $6d$ lines along the closed
+walk $PR$; each site occurs $d$ times in $PR$, so its $d$ lines are
+assigned bijectively to its visits. Consecutive sites, including the
+junction from $P$ to $R$ and the return from the end of $R$ to the
+start of $P$, differ by one matching step. The resulting $U$ is a
+permutation of an orthonormal basis, hence unitary, and it splits along
+the matchings by construction.
+
+$U$ is a single $6d$-cycle, so every nonzero $U$-invariant subspace
+contains an eigenvector of that cycle, which is nonzero on all $6d$
+lines; hence none is supported on one edge.
+
+In a permutation device $E_n$ is the coordinate projector onto lines
+whose length-$n$ word is uncovered; the first line of $P$ has a covered
+word of length $2d$ and an uncovered word of length $2d+1\le 3d$, so it
+lies in $\ker E_{2d}$ but not in $S$. The kernels decrease in $n$, by
+the prefix half of Lemma~\ref{inclusion}, so failure at $2d$ implies
+failure at every $n\le 2d$. The checker computes these kernels from the
+walk for every $d$ from $1$ through $8$ and finds $S=0$,
+$\ker E_{2d}\ne S$ and $\ker E_{2d+1}=S$.
+
+Theorem~\ref{visibility} supplies $\ker E_{2d+1}=S$ for every device
+and places the uniform horizon at most $2d+1$. The device just built
+shows that the horizon is not smaller, so it equals $2d+1$.
+\end{proof}
+
+The word prefixes at $d=2$ and $d=3$, and the site counts from $d=2$
+through $100$, are integer checks. They do not replace the kernel
+computation of the permutation device.
+
+For $d=2$ the bound is also attained with a nontrivial branch. Lines
+are numbered by their position along $PR$, starting at line $0$.
+Replace the columns of lines $1$ and $3$ by
+\[
+U|1\rangle=(3|4\rangle+4|2\rangle)/5,
+\qquad
+U|3\rangle=(-4|4\rangle+3|2\rangle)/5.
+\]
+These columns are orthonormal because $3^2+4^2=5^2$ and
+$3\cdot(-4)+4\cdot 3=0$. Starting at line $0$, the three fifth-step
+histories have probabilities $144/625$, $256/625$ and $9/25$, on lines
+$3$, $5$ and $7$ respectively, and they sum to one. The checker derives
+those weights from this numbering. It does not replace the permutation
+construction of Proposition~\ref{lower}.
+
+
+\section{Formal verification and computational certificates}
+\label{formal}
+The four horizon statements are checked in Lean~4.36.0 with
+Mathlib~\cite{Lean4,Mathlib}: \texttt{twoPortVisibility} gives
+$\ker E_{2d+1}=S$, \texttt{visibilityAfter} gives the same kernel at every
+later time, \texttt{twoPortHorizon} bounds the first such time by $2d+1$,
+and \texttt{clock\_witness} realizes site dimension one by a cyclic shift.
+They are the advertised theorems of the comparator package
+\texttt{two-port-visibility}. The word counts, the permutation device for
+$d=1,\ldots,8$, and the fifth-step weights are integer checks recorded with
+the source.
+
+\begin{thebibliography}{10}
+\bibitem{TGVG}
+J.~Thompson, A.~J.~P.~Garner, V.~Vedral and M.~Gu,
+\newblock Using quantum theory to simplify input--output processes,
+\newblock npj Quantum Information \textbf{3} (2017),
+\newblock doi:10.1038/s41534-016-0001-3.
+
+\bibitem{GLTVG}
+A.~J.~P.~Garner, Q.~Liu, J.~Thompson, V.~Vedral and M.~Gu,
+\newblock Provably unbounded memory advantage in stochastic simulation
+using quantum mechanics,
+\newblock New Journal of Physics \textbf{19} (2017), 103009,
+\newblock doi:10.1088/1367-2630/aa82df.
+
+\bibitem{EG}
+T.~J.~Elliott and M.~Gu,
+\newblock Superior memory efficiency of quantum devices for the
+simulation of continuous-time stochastic processes,
+\newblock npj Quantum Information \textbf{4} (2018),
+\newblock doi:10.1038/s41534-018-0064-4.
+
+\bibitem{TGMCVG}
+J.~Thompson, A.~J.~P.~Garner, J.~R.~Mahoney, J.~P.~Crutchfield,
+V.~Vedral and M.~Gu,
+\newblock Causal asymmetry in a quantum world,
+\newblock Physical Review X \textbf{8} (2018), 031013,
+\newblock doi:10.1103/PhysRevX.8.031013.
+
+\bibitem{Elliott}
+T.~J.~Elliott,
+\newblock Causal memory and structural complexity of correlated quantum
+sequences,
+\newblock arXiv:2610.06519v2, 2026.
+
+\bibitem{Wolff}
+L.~H.~Wolff, M.~Christandl, B.~Durhuus, C.~Hirche and A.~Winter,
+\newblock Incompressible quantum information,
+\newblock arXiv:2611.28361v1, 2026.
+
+\bibitem{Poem}
+E.~Poem-Kalogerakis,
+\newblock Hidden information in indivisible stochastic processes: a
+bound on indivisibility and a limit on redundant exposure,
+\newblock arXiv:2612.14608v1, 2026.
+
+\bibitem{Barandes}
+J.~A.~Barandes,
+\newblock Quantum systems as indivisible stochastic processes,
+\newblock Studies in History and Philosophy of Science \textbf{119}
+(2026), 102213,
+\newblock doi:10.1016/j.shpsa.2026.102213.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\newblock The Lean~4 theorem prover and programming language,
+\newblock in Automated Deduction---CADE~28,
+\newblock Lecture Notes in Computer Science, vol.~12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\newblock The Lean mathematical library,
+\newblock in Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs,
+\newblock ACM, 2020, pp.~367--381.
+\end{thebibliography}
+
+\end{document}

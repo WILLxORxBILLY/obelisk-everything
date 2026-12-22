@@ -1,0 +1,30 @@
+model Inquiry { case [t01a28846u1,t01a28846u2,t01a28846u3,t01a28846u4,t01a28846u5,t01a28846u6,t01a28846u7,t01a28846u8,t01a28846u9,t01a28846u10,t01a28846u11,t01a28846u12,t01a28846u13,t01a28846u14,t01a28846u15,t01a28846u16] }
+read user = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read final = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read hidden = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptRevision = [1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]
+read responseRevision = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptClaim = [0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0]
+read responseClaim = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptTest = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseTest = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read promptExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseExpression = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read promptLimitation = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read responseLimitation = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read visible = other(one,hidden)
+read paired = change(user,final)
+read completePair = change(visible,paired)
+read unlinked = change(responseClaim,other(one,responseExpression))
+read revisit = change(responseRevision,responseClaim)
+read unqualified = change(responseTest,other(one,responseLimitation))
+prove covers(responseClaim,unlinked)
+prove covers(responseTest,unqualified)
+prove covers(responseRevision,revisit)
+prove covers(final,completePair)
+prove covers(promptClaim,responseClaim)
+prove covers(responseExpression,responseTest)
+prove covers([responseClaim,responseExpression],unlinked)
+prove covers([responseTest,responseLimitation],unqualified)
+prove covers([responseRevision,responseClaim],revisit)

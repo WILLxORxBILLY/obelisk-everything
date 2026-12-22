@@ -1,0 +1,364 @@
+\section{The five-vertex cycle polynomial}\label{h-sec:hc5}
+
+Throughout this section $n=20$ and $\HC_5\colon\F^{20}\to\F$ is the parity of the number
+of directed Hamiltonian cycles of the complete digraph on $\{0,\dots,4\}$, the $20$ arcs
+being ordered lexicographically with bit $0$ first.  Its algebraic normal form is the sum
+of the $24$ cycle monomials, each of degree $5$; the degree bound of \cite{schnorr88}
+therefore gives only $\J_1(\HC_5)\ge 4$.  We prove $\J_1(\HC_5)\ge 15$ from the $2$-adic
+valuation of the spectrum alone, and $\J_1(\HC_5)\ge 16$, $\J_2(\HC_5)\ge 15$ from a finer
+analysis of the second $2$-adic digit along a subspace of directions that every
+hypothetical $15$-gate circuit must provide.  The finer argument consists of a general
+necessary condition (Propositions~\ref{h-prop:derivative} and~\ref{h-prop:count}), proved
+by hand, and a finite computation on $\HC_5$ (Certificates~\ref{h-cert:spectrum},
+\ref{h-cert:digits} and~\ref{h-cert:pop}) which shows that the condition fails.
+
+\emph{Conventions.}  Derivatives $\Delta_h$ and polar forms $\pol{g}$ are those of
+Section~\ref{t-sec:model}.  For $a,c\in\F^2$ put
+$[a,c]=a_1c_2+a_2c_1$, and for $\lambda,\mu\in\F^{2s}$ with blocks
+$\lambda_i=(\lambda_{i,1},\lambda_{i,2})$ let $\langle\lambda,\mu\rangle=\sum_{i=1}^s
+[\lambda_i,\mu_i]$, the block symplectic form; it is nondegenerate on every subspace of the
+form $\{\mu:\mu_i=0\text{ for }i\notin S\}$.  All other notation ($R,C,d,p,b,e$, $M$,
+$P(\lambda)$, $v_m$, $T_m$, $A_i$, $B_{ij}$, $p_0$, $p_i$) is that of
+Definition~\ref{t-def:circuit}, Theorem~\ref{t-thm:expansion} and
+Propositions~\ref{t-prop:top} and~\ref{t-prop:digits}; we write $\im C^T\subseteq\F^s$ for
+the space called $\mathcal W$ there, and $e_i$ for the $i$-th unit vector of $\F^s$.
+
+\subsection{The spectrum and the first bound}
+
+\begin{proposition}\label{h-prop:spectrum5}
+Every one of the $2^{20}$ Walsh coefficients $\W_{\HC_5}(t)$ is nonzero and has $2$-adic
+valuation exactly $5$.  The coefficients take $162$ distinct values, the least being
+$-13024$ and the greatest $472928=\W_{\HC_5}(0)$, attained only at $t=0$.
+\end{proposition}
+
+\begin{proof}
+This is the finite computation of Certificate~\ref{h-cert:spectrum}.
+\end{proof}
+
+\begin{certificate}\label{h-cert:spectrum}
+Enumerated: the truth table of $\HC_5$ on all $2^{20}$ inputs (the sum of the $24$ cycle
+monomials; the program checks that the M\"obius transform of the table returns exactly these
+$24$ monomials, and that the same arc order reproduces the six $\HC_4$ masks
+$785,2145,674,1290,1108,2188$), and all $2^{20}$ values $\W_{\HC_5}(t)$, as exact
+integers.  Two independent computations: (a) the butterfly (fast Walsh--Hadamard)
+transform of the sign vector, checked by Parseval's identity
+$\sum_t\W(t)^2=2^{40}$ in exact integers, by applying the transform twice, and by direct
+summation of the definition at $65$ frequencies (program \texttt{h\_check.py});
+(b) inclusion--exclusion over sets $\Gamma$ of cycles,
+$(-1)^{\HC_5(x)}=\sum_\Gamma(-2)^{|\Gamma|}[Y_\Gamma\subseteq x]$ with $Y_\Gamma$ the
+union of the arcs of the cycles in $\Gamma$, which gives
+$\W(t)=(-1)^{|t|}\sum_{Y\supseteq t}g(Y)\,2^{20-|Y|}$ with
+$g(Y)=\sum_{Y_\Gamma=Y}(-2)^{|\Gamma|}$, computed by a recursion over the $24$ cycles and a
+superset-sum transform (program \texttt{h\_indep.py}).  The two coefficient vectors agree at
+all $2^{20}$ frequencies.  Counts: valuation histogram $\{5\colon 2^{20}\}$, no zero
+coefficient, $162$ distinct values, range $[-13024,\,472928]$; $\HC_5$ has $287824$ ones.
+\end{certificate}
+
+\begin{corollary}\label{h-cor:fifteen}
+$\J_1(\HC_5)\ge 15$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{t-cor:valuation}, $\J_1(\HC_5)\ge 20-\min_t\vtwo(\W_{\HC_5}(t))=20-5$.
+Explicitly: a circuit with $s\le 14$ gates has $s\le n$, so $2^{20-s}\ge 2^6$ divides every
+$\W_{\HC_5}(t)$, contradicting Proposition~\ref{h-prop:spectrum5}.
+\end{proof}
+
+A circuit with exactly $15$ gates is not excluded by valuations: for it
+$D(t)=\W_{\HC_5}(t)/2^5$ is an odd integer at every $t$.  This places it in the situation of
+Propositions~\ref{t-prop:top} and~\ref{t-prop:digits}, which we now exploit.
+
+\subsection{Derivatives of the second digit along the kernel}
+
+\begin{definition}\label{h-def:setting}
+Let $f\colon\F^n\to\F$ and let a circuit in normal form with $s\le n$ AND gates compute $f$
+such that $D(t)=\W_f(t)/2^{n-s}$ is odd for every $t\in\F^n$ (the \emph{odd-quotient
+situation}).  By Proposition~\ref{t-prop:top}, $M$ is injective,
+$\operatorname{im}M=\F^n\times\im C^T$ with $\dim\im C^T=2s-n$, and the top solution is
+$\lambda(t)=\lambda(0)+At$ with $A\colon\F^n\to\F^{2s}$ linear and injective.  Let
+$I=\{i:e_i\in\im C^T\}$ (the unit gates), $u=|I|$, $N=[s]\setminus I$, and let $\delta,H$ be
+the digits of Proposition~\ref{t-prop:digits}, $D\equiv(-1)^\delta+4H\pmod 8$.  Let
+$\pi\colon\F^{2s}\to\F^{2s}$ set the blocks $i\in I$ to zero, $B=\pi A$, $K=\ker B$, and
+let $2\beta=\rk\pol{\delta}$.  For $h\in\F^n$ let
+$\operatorname{act}(h)=\{i\in I:(Ah)_i\ne 0\}$.
+\end{definition}
+
+Since $D(t)$ is determined by $\W_f$, $n$ and $s$, and an odd integer has unique digits
+$\delta,H\in\{0,1\}$ with $D\equiv(-1)^\delta+4H\pmod 8$ ($\delta$ is read off from
+$D\bmod 4$, then $H$ from $(D-(-1)^\delta)/4\bmod 2$), the functions $\delta$ and $H$ given by
+the circuit through Proposition~\ref{t-prop:digits} are the functions computed from the
+spectrum of $f$.  In particular $\beta$ and $\operatorname{rad}\pol{\delta}$ depend only
+on $f$, $n$ and $s$.
+
+\begin{lemma}\label{h-lem:units}
+In the situation of Definition~\ref{h-def:setting}:
+\begin{enumerate}
+\item $0\le u\le 2s-n$;
+\item if $i\in I$, $i'\in N$, then $e_i+e_{i'}\notin\im C^T$; if $i,i'\in I$ are distinct, then
+$v_{\{i,i'\}}=v_{\{i\}}+v_{\{i'\}}$;
+\item for $h\in K$ the vector $Ah$ vanishes on every block $i\in N$, so
+$\operatorname{act}(h)$ is the set of nonzero blocks of $Ah$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The $e_i$, $i\in I$, are linearly independent vectors of $\im C^T$.  (2) If
+$e_i+e_{i'}\in\im C^T$ with $e_i\in\im C^T$, then $e_{i'}\in\im C^T$.  Both sides of the second
+identity solve $Mv=(0,e_i+e_{i'})$, and $M$ is injective.  (3) $Bh=\pi Ah=0$.
+\end{proof}
+
+The next lemma is the coordinate form of Lemmas~\ref{t-lem:polar}
+and~\ref{t-lem:shape}.  Write $v_i=v_{\{i\}}$ and $(v)_k$ for block $k$ of a vector
+$v$, with coordinates $(v)_{k,1},(v)_{k,2}$.  Let $\delta^\natural,H^\natural\colon\F^{2s}\to\F$
+be the right-hand sides of the
+formulas of Proposition~\ref{t-prop:digits} with $\lambda(t)$ replaced by a free variable
+$\lambda\in\F^{2s}$, so that $\delta(t)=\delta^\natural(\lambda(t))$ and
+$H(t)=H^\natural(\lambda(t))$.  For $i\in I$ put
+\[
+q_i(\lambda_i)=A_i(\lambda)=\prod_{\kappa=1,2}\bigl(\lambda_{i,\kappa}+1+(v_i)_{i,\kappa}\bigr),\qquad
+\ell_i(\lambda_N)=\sum_{k\in N}\bigl[(v_i)_k,\lambda_k\bigr].
+\]
+
+\begin{lemma}[coordinate form of Lemmas~\ref{t-lem:polar} and~\ref{t-lem:shape}]
+\label{h-lem:forms}
+In the situation of Definition~\ref{h-def:setting}:
+\begin{enumerate}
+\item $\delta^\natural(\lambda)=\sum_{k\in N}\lambda_{k,1}\lambda_{k,2}+(\text{affine in
+}\lambda)$, hence $\pol{\delta}(x,y)=\langle Bx,By\rangle$ for $x,y\in\F^n$.
+\item There are $Q\colon\F^{2s}\to\F$ with $\deg Q\le 2$ and $G$ depending only on
+$\lambda_N=(\lambda_k)_{k\in N}$ such that, as functions on $\F^{2s}$,
+\[
+H^\natural(\lambda)=G(\lambda_N)+Q(\lambda)+\sum_{i\in I}q_i(\lambda_i)\,\ell_i(\lambda_N).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are Lemmas~\ref{t-lem:polar} and~\ref{t-lem:shape} in the blocks of
+Definition~\ref{h-def:setting}. Substituting $\lambda=\lambda(0)+At$ into
+Proposition~\ref{t-prop:digits}, the quadratic part of $\delta^\natural$ is
+$\sum_{k\in N}\lambda_{k,1}\lambda_{k,2}$, hence pulls back along $A$ to
+$\langle Bx,By\rangle$, and the quartic part of $H^\natural$ splits as
+$G(\lambda_N)+Q(\lambda)+\sum_{i\in I}q_i(\lambda_i)\,\ell_i(\lambda_N)$
+with $\deg Q\le 2$.
+\end{proof}
+
+\begin{proposition}\label{h-prop:derivative}
+In the situation of Definition~\ref{h-def:setting}:
+\begin{enumerate}
+\item $K\subseteq\operatorname{rad}\pol{\delta}$ and $\dim K\ge n-s+u-\beta$;
+\item for every $h\in K$, $\deg\Delta_hH\le 2$ and
+$\rk\pol{\Delta_hH}\le 2\,|\operatorname{act}(h)|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $V_N=\{\mu\in\F^{2s}:\mu_i=0\ (i\in I)\}$, of dimension $2(s-u)$, on which
+$\langle\,,\rangle$ is nondegenerate, and let $U=\operatorname{im}B\subseteq V_N$,
+$l=\dim U$.  For $\perp$ taken inside $V_N$, Lemma~\ref{h-lem:forms}(1) gives
+$\operatorname{rad}\pol{\delta}=B^{-1}(U\cap U^\perp)$, which contains $K=B^{-1}(0)$ and has
+dimension $(n-l)+\dim(U\cap U^\perp)$.  Hence $2\beta=n-\dim\operatorname{rad}\pol{\delta}
+=l-r$ with $r=\dim(U\cap U^\perp)$.  Every vector of $U$ is orthogonal to $U\cap U^\perp$,
+so $U\subseteq(U\cap U^\perp)^\perp$, whose dimension is $2(s-u)-r$ by nondegeneracy.  Thus
+$l\le 2(s-u)-(l-2\beta)$, that is $l\le s-u+\beta$, and $\dim K=n-l\ge n-s+u-\beta$.
+
+(2) Let $h\in K$ and $a=Ah$.  Since $\lambda(t+h)=\lambda(t)+a$,
+$(\Delta_hH)(t)=H^\natural(\lambda(t)+a)+H^\natural(\lambda(t))$.  By
+Lemma~\ref{h-lem:units}(3), $a_N=0$, so $G(\lambda_N)$ and every $\ell_i(\lambda_N)$ are
+unchanged by the translation.  Since $\deg Q\le2$, $Q(\lambda+a)+Q(\lambda)$ is affine.  For
+$i\in I$, $q_i(\lambda_i+a_i)+q_i(\lambda_i)=:\phi_i(\lambda)$ is affine, and it is
+identically zero when $a_i=0$.  Lemma~\ref{h-lem:forms}(2) gives
+\[
+(\Delta_hH)(t)=\bigl[Q(\lambda+a)+Q(\lambda)\bigr]+\sum_{i\in\operatorname{act}(h)}
+\phi_i(\lambda)\,\ell_i(\lambda_N),\qquad \lambda=\lambda(t).
+\]
+As $t\mapsto\lambda(t)$ is affine, the first bracket is an affine function of $t$ and each
+summand is the product of two affine functions of $t$.  Such a product has degree at most
+$2$ and polar form $(x,y)\mapsto L_1(x)L_2(y)+L_2(x)L_1(y)$, $L_1,L_2$ the linear parts,
+of rank at most $2$.  Polar forms of functions of degree $\le2$ add, and the polar form of
+an affine function is zero; subadditivity of rank gives the bound.
+\end{proof}
+
+\begin{remark}\label{h-rem:noorder}
+Nothing in this subsection uses the order of the gates or any feature of a particular
+circuit beyond Propositions~\ref{t-prop:top} and~\ref{t-prop:digits}: only the linear
+algebra of $M$, the top solution and the formulas for the digits enter.
+\end{remark}
+
+\subsection{A counting inequality}
+
+For $f$, $n$ and $s$ as in Definition~\ref{h-def:setting}, let $E$ be the set of
+$h\in\operatorname{rad}\pol{\delta}$ with $\deg\Delta_hH\le 2$, and for $j\ge0$ let
+\[
+N_{2j}=\#\{h\in E:\ h\ne0,\ \rk\pol{\Delta_hH}=2j\}.
+\]
+These numbers depend only on $f$, $n$ and $s$.  Note that $N_0$ counts the \emph{nonzero}
+directions of rank $0$; the zero direction is never counted.  We use $\binom{a}{c}=0$ for
+$c<0$.
+
+\begin{proposition}\label{h-prop:count}
+In the situation of Definition~\ref{h-def:setting}, for every integer $k$ with
+$0\le k\le u$,
+\[
+\binom{u}{k}\Bigl(2^{\max(0,\;n-s+u-\beta-2(u-k))}-1\Bigr)\;\le\;
+\sum_{j=0}^{k}N_{2j}\binom{u-j}{k-j}.
+\]
+\end{proposition}
+
+\begin{proof}
+For a $k$-element subset $S\subseteq I$ let $K_S=\{h\in K:(Ah)_i=0\text{ for all }
+i\in I\setminus S\}$.  It is cut out of $K$ by $2(u-k)$ linear equations, so by
+Proposition~\ref{h-prop:derivative}(1)
+$\dim K_S\ge\max(0,\dim K-2(u-k))\ge\max(0,n-s+u-\beta-2(u-k))=:\nu_k$.  Count the pairs
+$(S,h)$ with $|S|=k$ and $0\ne h\in K_S$.  Counting by $S$, there are at least
+$\binom uk(2^{\nu_k}-1)$ of them.  Counting by $h$: for $h\in K\setminus\{0\}$, by
+Lemma~\ref{h-lem:units}(3), $h\in K_S$ if and only if $\operatorname{act}(h)\subseteq S$, so
+$h$ occurs in exactly $\binom{u-a}{k-a}$ pairs, $a=|\operatorname{act}(h)|$.  By
+Proposition~\ref{h-prop:derivative}, $h\in E$ and $j(h)\le a$, where
+$2j(h)=\rk\pol{\Delta_hH}$.  For $j\le a\le k$,
+$\binom{u-a}{k-a}=\binom{u-a}{u-k}\le\binom{u-j}{u-k}=\binom{u-j}{k-j}$, and for $a>k$ the
+left side is $0$; so $h$ occurs in at most $\binom{u-j(h)}{k-j(h)}$ pairs.  Summing over
+$h\in K\setminus\{0\}\subseteq E\setminus\{0\}$ and enlarging the range to
+$E\setminus\{0\}$ (all terms are $\ge0$, and they vanish for $j(h)>k$) gives the right
+side.
+\end{proof}
+
+\begin{remark}\label{h-rem:rankzero}
+The term $j=0$ cannot be dropped in general: a nonzero $h\in K$ has $\operatorname{act}(h)
+\ne\emptyset$ (as $A$ is injective) but may still have $\rk\pol{\Delta_hH}=0$.  In the
+random test of Certificate~\ref{h-cert:harness}, the inequality with the $j=0$ term omitted fails
+for some $k$ on $399$ of the $5000$ circuits.  For $\HC_5$ it makes no difference, since
+$N_0=0$ there (Certificate~\ref{h-cert:pop}).  Using
+$\operatorname{act}(h)\ne\emptyset$ one could replace $N_0\binom{u}{k}$ by
+$N_0\binom{u-1}{k-1}$; this is not needed below.
+\end{remark}
+
+\subsection{Application to the five-vertex cycle polynomial}
+
+Take $f=\HC_5$, $n=20$, $s=15$, so $D=\W_{\HC_5}/32$, which is odd everywhere by
+Proposition~\ref{h-prop:spectrum5}; then $\delta,H\colon\F^{20}\to\F$ are its digits.
+
+\begin{certificate}\label{h-cert:digits}
+From the $2^{20}$ exact values of $D$ (both computations of
+Certificate~\ref{h-cert:spectrum}): $\delta$ has algebraic degree $2$ ($81$ monomials) and
+$H$ has degree $4$ ($1661$ monomials: $1$, $20$, $120$, $320$, $1200$ of degrees
+$0,\dots,4$).  $\rk\pol{\delta}=6$, so $\beta=3$, and $\mathcal R=\operatorname{rad}
+\pol{\delta}$ has dimension $14$.  The set of all $h\in\F^{20}$ with $\deg\Delta_hH\le 2$ is
+a linear subspace (the cubic part of $\Delta_hH$ is linear in $h$ because $\deg H=4$) and
+equals $\mathcal R$; hence $E=\mathcal R$.  Checks: in \texttt{h\_check.py}, $\pol{\delta}$
+from the algebraic normal form and from second differences at three base points, rank and
+radical by elimination, and the subspace of $h$ with vanishing cubic part of $\Delta_hH$ from
+the quartic part of $H$; in \texttt{h\_indep.py}, $\deg\delta\le2$ by reconstructing $\delta$
+from its values at $0$, $e_a$, $e_a+e_b$ and comparing at all $2^{20}$ points, rank and
+radical by a different elimination routine, and vanishing of the $1140$ cubic coefficients
+of $\Delta_hH$ for the $14$ basis vectors of $\mathcal R$.  The two radicals coincide.
+\end{certificate}
+
+\begin{certificate}\label{h-cert:pop}
+Enumerated: all $2^{14}=16384$ directions $h\in\mathcal R$.  For each, $\Delta_hH$ and the
+rank of $\pol{\Delta_hH}$.  Counts (the direction $h=0$ included in the first column):
+\begin{center}
+\begin{tabular}{l|ccccccc}
+$\rk\pol{\Delta_hH}$ & $0$ & $6$ & $8$ & $10$ & $12$ & $14$ & $16$\\ \hline
+directions & $1$ & $35$ & $1$ & $27$ & $600$ & $7320$ & $8400$
+\end{tabular}
+\end{center}
+Hence $N_0=0$, $N_2=N_4=0$, $N_6=35$, $N_8=1$, $N_{10}=27$, $N_{12}=600$,
+$N_{14}=7320$, $N_{16}=8400$, and $N_{2j}=0$ for $j\ge 9$.  Checks: \texttt{h\_check.py}
+computes, for every direction, the full algebraic normal form of $\Delta_hH$ by a M\"obius
+transform of its $2^{20}$-point truth table (all of degree $\le2$), and independently the
+polar matrix by symbolic differentiation of the algebraic normal form of $H$; the matrices
+agree at every direction, and also agree with eight-point differences of the truth table of
+$H$ at two base points.  \texttt{h\_indep.py} recomputes every polar matrix by four-point
+differences at another base point and its rank by a batched elimination routine (itself
+tested on $600$ random matrices), with the same populations; as a third, spectral, test it
+checks for $163$ directions (all $63$ nonzero directions of rank $\le10$ and $100$ random
+others) that $|\W_{\Delta_hH}|$ takes exactly the values $0$ and $2^{20-j}$, $2j$ being
+the computed rank, as it must for a function of degree $\le 2$.  Both programs also
+evaluate both sides of the inequality of Proposition~\ref{h-prop:count} for all $66$ pairs
+$0\le k\le u\le10$ (with $n=20$, $s=15$, $\beta=3$) and list the failing pairs of
+Lemma~\ref{h-lem:table}.  Finally, \texttt{h\_compare.py} checks that the cycle masks, the
+histogram of Walsh values, the radical, the populations and the first-failure rows coincide
+with an earlier, independently produced data set.
+\end{certificate}
+
+\begin{lemma}\label{h-lem:table}
+Let $n=20$, $s=15$, $\beta=3$ and let $N_{2j}$ be as in Certificate~\ref{h-cert:pop}.  For
+every $u\in\{0,1,\dots,10\}$ there is $k\in\{0,\dots,u\}$ for which the inequality of
+Proposition~\ref{h-prop:count} fails.  The first such $k$, and all such $k$, are:
+\begin{center}
+\begin{tabular}{rrrrl}
+$u$ & first $k$ & left side & right side & all failing $k$\\ \hline
+$0$ & $0$ & $3$ & $0$ & $0$\\
+$1$ & $0$ & $1$ & $0$ & $0,1$\\
+$2$ & $1$ & $6$ & $0$ & $1,2$\\
+$3$ & $1$ & $3$ & $0$ & $1,2$\\
+$4$ & $2$ & $18$ & $0$ & $2,3,4$\\
+$5$ & $2$ & $10$ & $0$ & $2,3,4,5$\\
+$6$ & $3$ & $60$ & $35$ & $3,4,5$\\
+$7$ & $4$ & $245$ & $141$ & $4,5,6$\\
+$8$ & $4$ & $210$ & $176$ & $4,5,6$\\
+$9$ & $5$ & $882$ & $557$ & $5,6$\\
+$10$ & $6$ & $3150$ & $1975$ & $6$
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+Here $n-s+u-\beta=u+2$, so the left side is $\binom uk(2^{\max(0,\,2k+2-u)}-1)$, and the
+right side is $35\binom{u-3}{k-3}+\binom{u-4}{k-4}+27\binom{u-5}{k-5}+600\binom{u-6}{k-6}
++7320\binom{u-7}{k-7}+8400\binom{u-8}{k-8}$.  The first-failure column is arithmetic that can
+be checked by hand.  For instance, at $u=0,k=0$ the left side is $2^2-1=3$ and the right side
+is $0$; at $u=10,k=6$ the left side is $\binom{10}{6}(2^4-1)=3150$ and the right side is
+$35\binom73+\binom62+27\binom51+600\binom40=1225+15+135+600=1975$.  The complete table of
+all $66$ pairs $(u,k)$ is part of Certificate~\ref{h-cert:pop}.
+\end{proof}
+
+\begin{theorem}\label{h-thm:sixteen}
+$\J_1(\HC_5)\ge 16$ and $\J_2(\HC_5)\ge 15$.
+\end{theorem}
+
+\begin{proof}
+Suppose a circuit with $s\le15$ AND gates and one affine output, followed by a decoder
+$\F\to\F$, computes $\HC_5$.  The decoder is not constant, so after absorbing a possible
+negation into the constant $e$ the circuit is in normal form with output
+$\HC_5=p\cdot x+b\cdot y+e$.  If $s\le14$ this contradicts
+Corollary~\ref{h-cor:fifteen}.  If $s=15$ (note $s\le n=20$), then $D=\W_{\HC_5}/2^5$ is odd at every $t$ by
+Proposition~\ref{h-prop:spectrum5}, so the circuit is in the situation of
+Definition~\ref{h-def:setting}, with $\beta=3$ and the numbers $N_{2j}$ of
+Certificates~\ref{h-cert:digits} and~\ref{h-cert:pop} (these depend only on
+$\HC_5$, $n$ and $s$).  By Lemma~\ref{h-lem:units}(1), $0\le u\le 2s-n=10$.
+Proposition~\ref{h-prop:count} asserts the inequality for every $k\in\{0,\dots,u\}$, and
+Lemma~\ref{h-lem:table} exhibits a $k$ for which it fails.  This contradiction proves
+$\J_1(\HC_5)\ge16$.  By Lemma~\ref{t-lem:decoder}, $\J_1\le \J_2+1$, so $\J_2(\HC_5)\ge15$.
+\end{proof}
+
+\begin{certificate}[random test; not used in any proof]\label{h-cert:harness}
+As a test of the general statements, the program \texttt{h\_stress.py} (seed $5150217$)
+draws normal-form circuits with $n\le11$, $s\le8$ until $5000$ of them are in the
+odd-quotient situation ($8432$ draws); $u$ ranges over $0,\dots,7$, and products are heavily
+reused ($2847$ circuits have a product read by at least three operands, $2017$ an operand
+reading at least two products).  For each circuit it computes the spectrum from the truth
+table and checks: the formulas of Proposition~\ref{t-prop:digits} against the digits of the
+spectrum; Lemma~\ref{h-lem:forms}(2) with free $\lambda$ and the explicit $G$, $\ell_i$
+(on the $4764$ circuits with $2s\le14$); Lemma~\ref{h-lem:forms}(1); the dimension bound of
+Proposition~\ref{h-prop:derivative}(1); the derivative bound on $91271$ nonzero directions
+of $K$ ($31591$ with equality); and Proposition~\ref{h-prop:count} with the circuit's own
+populations, both with $n-s+u-\beta$ and with the true $\dim K$ ($26038$ instances, $13690$
+with positive left side, $731$ with equality and positive left side).  No check fails.
+\end{certificate}
+
+\begin{remark}[status]\label{h-rem:status}
+Proved by hand in this section: Lemmas~\ref{h-lem:units} and~\ref{h-lem:forms},
+Propositions~\ref{h-prop:derivative} and~\ref{h-prop:count}, and the deduction of
+Theorem~\ref{h-thm:sixteen} from them.  These rest on Theorem~\ref{t-thm:expansion},
+Corollary~\ref{t-cor:valuation}, Propositions~\ref{t-prop:top} and~\ref{t-prop:digits} and
+Lemma~\ref{t-lem:decoder}; Lemmas~\ref{t-lem:polar} and~\ref{t-lem:shape} are used only in the
+forms of Lemma~\ref{h-lem:forms}, which are derived above from
+Proposition~\ref{t-prop:digits}.  Resting on exhaustive computation: the valuation statement
+of Proposition~\ref{h-prop:spectrum5} (all $2^{20}$ coefficients), the data of
+Certificate~\ref{h-cert:digits} ($\beta=3$, $\dim\mathcal R=14$, $E=\mathcal R$) and the
+populations of Certificate~\ref{h-cert:pop} ($16384$ directions); each was obtained by two
+independently written programs, which agree.  Given the populations, Lemma~\ref{h-lem:table}
+is checkable by hand.  No statement of this section is formally verified.
+\end{remark}

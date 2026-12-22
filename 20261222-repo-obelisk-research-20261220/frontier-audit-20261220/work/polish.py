@@ -1,0 +1,17 @@
+from pathlib import Path as P
+import re
+s=P('Audit.md').read_text()
+s=s.replace('with the parent conducting the last-48-hour listing screen','with the 48-hour screen described in the search chapter')
+s=s.replace('The four items are revisions of two local manuscripts.', 'The [second review](#eCube) strengthens the comparisons in this first pass. For BR13, even the public report alone suffices at the unrestricted optimum.\n\nThe four items are revisions of two local manuscripts.')
+s=s.replace('**Promote MS149 for an independent certificate audit.**','**MS149 passed the subsequent [independent certificate check](#eCSS).**')
+s=s.replace('Before promotion to submission, the certificate must take actual check matrices','The independent check above takes actual check matrices')
+s=s.replace('**Scores** for RX33–RX34','**Component scores** for RX33–RX34')
+s=re.sub(r'(?m)^\*\*(?:Preliminary scores|Scores)\*\* [^\n]*?\*\*([0-9][0-9 ,/−+]+)\*\*\. ',r'**Route.** ',s)
+s=re.sub(r'(?m)^\*\*Scores and route\.\*\* Novelty [^\n]*?wait [−+0-9]+\. *','**Route.** ',s)
+s=re.sub(r'(?m)^\*\*Disposition\.\*\* [^\n]*?in the order [^.]+\. *','**Disposition.** ',s)
+s=re.sub(r'(?m)^\*\*Disposition\.\*\* [^\n]*?earn \*\*[0-9 /−+]+\*\*\. ','**Disposition.** ',s)
+s=re.sub(r'(?m)^Main pure-state theorem scores .*?publication timing\. ','',s)
+s=re.sub(r'(?m)^- \*\*Triage\.\*\* \x60[\d, +−-]+\x60\. ','- **Triage.** ',s)
+s=re.sub(r'\*\*\d{1,2}, \d{1,2}, \d{1,2}, \d{1,2}, \d{1,2}, \d{1,2}, [−+0-9]+[.]*\*\*','',s)
+s=s.replace('**Recency qualification.**','**Review process.** Twenty specialist assignments ran in successive groups of up to three alongside the integrating review. The same model reviewing a claim twice does not provide the independence of an external referee. The strongest evidence here comes from explicit reductions, primary-source matches and new calculations. [Code verifier](work/css.py) · [Bounded checks](Checks.txt) · [Branch comparison](BranchChecks.csv) · [Evidence files](SourceChecks.csv)\n\n**Recency qualification.**')
+P('Audit.md').write_text(s)

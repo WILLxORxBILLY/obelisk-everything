@@ -1,0 +1,25 @@
+model ReturnDisagreement {
+  case [uniformPositive,uniformNegative,secondLeftDissents,thirdLeftDissents,secondRightDissents,thirdRightDissents]
+}
+read leftFirst = [0,1,0,0,0,0]
+read leftSecond = [0,1,1,0,0,0]
+read leftThird = [0,1,0,1,0,0]
+read rightFirst = [0,1,0,0,0,0]
+read rightSecond = [0,1,0,0,1,0]
+read rightThird = [0,1,0,0,0,1]
+read firstReturn = other(leftFirst,rightFirst)
+read secondLeftReturn = other(leftSecond,rightFirst)
+read thirdLeftReturn = other(leftThird,rightFirst)
+read secondRightReturn = other(leftFirst,rightSecond)
+read thirdRightReturn = other(leftFirst,rightThird)
+read spanningReturns = [firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn]
+read secondLeftSecondRight = other(leftSecond,rightSecond)
+read secondLeftThirdRight = other(leftSecond,rightThird)
+read thirdLeftSecondRight = other(leftThird,rightSecond)
+read thirdLeftThirdRight = other(leftThird,rightThird)
+read otherReturns = [secondLeftSecondRight,secondLeftThirdRight,thirdLeftSecondRight,thirdLeftThirdRight]
+read unanimous = [1,1,0,0,0,0]
+refute covers(firstReturn,unanimous)
+prove covers(spanningReturns,unanimous)
+prove covers(spanningReturns,otherReturns)
+refute covers(spanningReturns,leftFirst)
