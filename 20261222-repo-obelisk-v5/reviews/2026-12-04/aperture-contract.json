@@ -1,0 +1,40 @@
+{
+  "claim_id": "calibrated-shared-pad-apertures",
+  "mathematics": {
+    "assertion_tested": "Rim/center amplitude interval for the cone excludes both named homogeneous flat fixtures under common receive gain. Independent quadrature agrees with the bounds.",
+    "coefficient_domain": "Exact rational bounds, binary64 midpoint quadrature.",
+    "conventions": "Identical developed-area masks within the same original shared pad, common calibrated gain, same nonzero return.",
+    "inputs": [
+      "Mask half-side 2^-20, rim offset 2^-11, cone widths 1/512 and 1/16, flat energy enclosures from e8fd4de."
+    ],
+    "bounds": {
+      "grid_orders": [
+        32,
+        64
+      ],
+      "flat_angular_bracket": [
+        "0.002762",
+        "0.002763"
+      ]
+    },
+    "non_claims": [
+      "No proof for all homogeneous profiles.",
+      "No unknown inter-mask gain immunity, physical hardware, bulk read or two-field identification."
+    ]
+  },
+  "execution_artifacts": [
+    "reviews/2026-12-04/aperture.py",
+    "reviews/2026-12-04/aperture.md"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

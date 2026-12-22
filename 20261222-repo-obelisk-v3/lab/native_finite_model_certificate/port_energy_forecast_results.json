@@ -1,0 +1,94 @@
+{
+  "status": "FAILED_SUFFICIENT_BOUND",
+  "package_zip_sha256": "2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90",
+  "scope": "Composed drop {10}, 62 to 60. The floor is on the existing positive mean comparison.",
+  "event_y": [
+    [
+      0.2952982498495923,
+      0.38386203330308943
+    ],
+    [
+      0.25223786791219294,
+      0.020737121549807336
+    ]
+  ],
+  "replayed_innovation_norms": [
+    0.16374525627784733,
+    0.3501708567642027
+  ],
+  "first_port_forcing_oracle": [
+    {
+      "step_size": 0.005,
+      "X_port_charge": 0.00013393156167622945,
+      "off_port_transfer_charge": 3.226994288062515e-05,
+      "memory_charge": 4.724401089882414e-09,
+      "total": 0.0001662062289579445,
+      "port_transfer_in_squared_Frobenius_derivative": -2.563155135731385e-08
+    },
+    {
+      "step_size": 0.0025,
+      "X_port_charge": 0.00013393328457737111,
+      "off_port_transfer_charge": 3.227066253412445e-05,
+      "memory_charge": 4.724495207755772e-09,
+      "total": 0.00016620867160670332,
+      "port_transfer_in_squared_Frobenius_derivative": -2.5631555096516818e-08
+    }
+  ],
+  "mean_comparison_floor": {
+    "beta_lower": {
+      "numerator": "11753",
+      "denominator": "20000",
+      "lower": 0.5876499999999999,
+      "upper": 0.58765
+    },
+    "first_jump_eta": 1.006031209148003,
+    "port_embedding_factor_at_least_one": true,
+    "observations": [
+      {
+        "t": 0.5,
+        "retained_mean_lower": {
+          "numerator": "1231021242463",
+          "denominator": "2000000000000000",
+          "lower": 0.0006155106212314999,
+          "upper": 0.0006155106212315
+        },
+        "omitted_mean_lower": {
+          "numerator": "4550531865989",
+          "denominator": "1000000000000000",
+          "lower": 0.004550531865988999,
+          "upper": 0.004550531865989
+        }
+      },
+      {
+        "t": 1.0,
+        "retained_mean_lower": {
+          "numerator": "10742075031087",
+          "denominator": "10000000000000000",
+          "lower": 0.0010742075031086999,
+          "upper": 0.0010742075031087
+        },
+        "omitted_mean_lower": {
+          "numerator": "1512962545583",
+          "denominator": "250000000000000",
+          "lower": 0.0060518501823319994,
+          "upper": 0.006051850182332
+        }
+      }
+    ]
+  },
+  "centered_omit_floating_forecast": [
+    {
+      "t": 0.5,
+      "pre_retained_covariance": 0.0001862704169249979,
+      "pre_retained_mean": 0.0006325416093936317,
+      "post_retained_mean": 0.0008841772354502889
+    },
+    {
+      "t": 1.0,
+      "pre_retained_covariance": 0.00015085990922200773,
+      "pre_retained_mean": 0.0013169758896910185,
+      "post_retained_mean": 0.0017713529767409333
+    }
+  ],
+  "diagnostic_trajectory_max_port_mean": 0.0004638412292626584
+}

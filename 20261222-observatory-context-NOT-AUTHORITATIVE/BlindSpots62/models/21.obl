@@ -1,0 +1,18 @@
+model LinkedPopulationFrequency { case [bothZero,secondOnly,firstOnly,bothOne] }
+read firstDetector = [0,0,1,1]
+read secondDetector = [0,1,0,1]
+read parityFrequency = [0,1,1,0]
+read linkedParity = other(firstDetector,secondDetector)
+refute covers(firstDetector,parityFrequency)
+refute covers(secondDetector,parityFrequency)
+prove covers([firstDetector,secondDetector],parityFrequency)
+prove covers(linkedParity,parityFrequency)
+prove covers(parityFrequency,linkedParity)
+read sharedLabel = [0,1,1,0]
+prove covers([firstDetector,sharedLabel],parityFrequency)
+prove covers([secondDetector,sharedLabel],parityFrequency)
+prove covers([firstDetector,secondDetector],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([firstDetector,secondDetector,acquired],[parityFrequency])
+prove covers([firstDetector,secondDetector,parityFrequency],acquired)
+prove covers([firstDetector,secondDetector,acquired],sharedLabel)

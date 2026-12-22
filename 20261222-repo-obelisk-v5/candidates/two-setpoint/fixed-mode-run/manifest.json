@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "claim_id": "V5_FIXED_ZERO_MODE",
+  "repository": {
+    "commit": "4d4e5edfc6fcfd5af969143409a71a88024f89fe",
+    "dirty": true
+  },
+  "command": [
+    "/Users/will/Developer/obelisk-v3/.venv/bin/python",
+    "-B",
+    "candidates/two-setpoint/fixed_mode.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.18.1"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Bracket a negative root of the fixed zero-parameter Weyl function, measure the signed overlaps and full mode weights on both patch pairs, and check normalization and exact cancellation for the coincident pair.",
+    "coefficient_domain": "real float64",
+    "conventions": "unit tip charge; positive mode amplitude near tip; unit-integral Euclidean Gaussian patches; radial,vertical order",
+    "inputs": [
+      "unit flat-based cone with Neumann side and base",
+      "alpha=0",
+      "sigma=0.1",
+      "cells (0.75,0.5) and (0.5,0.5)"
+    ],
+    "bounds": {
+      "mesh": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "energy_bracket": [
+        -2,
+        -0.5
+      ]
+    },
+    "non_claims": [
+      "No rigorous continuum enclosure or primitive coupling law"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T04:54:24.387330+00:00",
+    "runtime_seconds": 4.160854,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 300.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "candidates/two-setpoint/run.py",
+    "candidates/two-setpoint/fixed_mode.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "candidates/two-setpoint/run.py",
+      "sha256": "140b222139e6d2ce22a9f7879090c9aeeb025ea3cda4f7a79061f591d58abbe5",
+      "sha256_after": "140b222139e6d2ce22a9f7879090c9aeeb025ea3cda4f7a79061f591d58abbe5"
+    },
+    {
+      "path": "candidates/two-setpoint/fixed_mode.py",
+      "sha256": "62ae0a5dd96a1245d8e19ec72df72803852d5edc531aa2996bc29a99d2c5804f",
+      "sha256_after": "62ae0a5dd96a1245d8e19ec72df72803852d5edc531aa2996bc29a99d2c5804f"
+    }
+  ],
+  "output_directory": "candidates/two-setpoint/fixed-mode-run",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "candidates/two-setpoint/fixed-mode-run/stdout.txt",
+      "sha256": "56890cada0edf0610d2a21ad440ab3d6aa5982f25a76e86486362fbbe9228dc4",
+      "kind": "log"
+    },
+    {
+      "path": "candidates/two-setpoint/fixed-mode-run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

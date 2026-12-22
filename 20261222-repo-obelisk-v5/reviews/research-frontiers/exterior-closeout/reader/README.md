@@ -1,0 +1,17 @@
+# Six-profile cap readout
+
+The unknown preparation is a real superposition of six normalized November profiles with unit norm in their physical volume Gram matrix G. In the order 12, 13, 14, 23, 24, 34, the true normalized cap mass is c14²/972. All six initial velocities use the same even angular hat of half-width π/2. The two collar gains are 1/4, the initially empty oscillators have unit frequency, and the unit-speed cone wave has Dirichlet boundary data.
+
+Apply the detector reference in reference.csv to the odd input of the non-loading 50:50 mixer. It is zero outside the second bin [1/512,1/4]. The two mean powers in that bin yield y=(Pplus−Pminus)/2. Clip y/1e-4 to [−1.85149884,1.85149884] and square it, then divide by 972. The remaining six raw readings in the four-bin acquisition receive zero weight. Simulations stop at 1/4.
+
+## Calibration and verification
+
+Wave.cpp uses centered radial and depth differences on grid-aligned triangular meridional sections and cosine Fourier modes in azimuth. Radial finite-volume weights are r dr dD. The hat supplies the explicitly integrated squared angular Fourier weights. Native and collar norms are fixed by their continuum integrals. A unit exterior initial velocity produces the six linear time kernels by reciprocity. Differences of projected displacement at chip endpoints give bin integrals of velocity. Six pure-mode voltage traces are the calibration inputs in simulation. A physical calibration would need phase-resolved traces or equivalent repeated probe acquisitions. The eight-reading budget applies to each subsequent unknown.
+
+The reference solves a weighted minimum-norm linear system on a 384-grid-per-unit discretization, using 16 predetermined levels and target gain 1e-4. Tested resolutions are 512, 768, and 1024 per unit with maximum angular indices 20, 24, and 28. The meridional domain is cropped to r>1/64 and D<19/32. The artificial boundaries are farther than 1/4 from the collar, the last used observation time. Finite propagation justifies that crop in the continuum. Mesh comparisons are numerical. They provide no certified continuum truncation error.
+
+For sensitivity row a=y/GAIN in coefficient coordinates, the maximum coefficient error on the native unit sphere is ||a−e14|| in the inverse Gram norm, plus 1e-6/GAIN for read noise. The maximum physically possible absolute coefficient is C=sqrt((G inverse)[14,14])=1.85149884. Squaring the clipped estimate gives a mass error at most 2C/972 times the coefficient error. The finest-grid result is 6.8818e-5 against target 1/7776. A real calibrated raw sensitivity row must be within 2.37564e-6 of GAIN*e14 in the inverse Gram norm, including calibration uncertainty, to pass this sufficient criterion with the specified unknown-read noise.
+
+Forward.py separately launches pure 13 and its norm-preserving reflection along 14+23−13−24 on the 768 grid. It accumulates the individual squared output velocities with the injected reference at every time step. These preparations have identical endpoint totals and cap masses 0 and about 0.00071621946. The file forward.csv gives label, Pplus, Pminus, and their half-difference. The forward launch and the adjoint calibration share a spatial stencil. This is an independent propagation direction, not an independent continuum solver.
+
+To reproduce, run `sh replay.sh` with a C++17 compiler and Python with NumPy. The environment variables CXX and PYTHON may name the desired executables. No random inputs are used.

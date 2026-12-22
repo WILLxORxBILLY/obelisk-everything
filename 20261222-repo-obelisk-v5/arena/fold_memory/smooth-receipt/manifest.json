@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "claim_id": "fixed-smooth-drive-refinement",
+  "repository": {
+    "commit": "944b75f8026de29a4fd0b7bed06aae23178ea094",
+    "dirty": false
+  },
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "arena/fold_memory/smooth.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Volume-scaled hidden and visible derivative energies for fixed polynomial and compact radial profiles reproduce on every host; exact continuum energies integrate independently of the mesh.",
+    "coefficient_domain": "Rational powers, heat rows, projection energies, polynomial integrals and error comparisons.",
+    "conventions": "Midpoint samples, sealed generator N²L, site masses v/N²; sum, product and compact radial control as frozen before the mesh run.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/fold_memory/continuum-forecast.md",
+      "arena/fold_memory/ranks.py",
+      "arena/fold_memory/smooth.py",
+      "arena/fold_memory/smooth.json"
+    ],
+    "bounds": {
+      "hosts": 8,
+      "sizes": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "drives": 3
+    },
+    "non_claims": [
+      "Positive-time kernel, convergence of ranks and single-port experimental access."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T21:26:20.190565+00:00",
+    "runtime_seconds": 3.655533,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 240.0,
+    "max_output_bytes": 16384,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": 200,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/fold_memory/continuum-forecast.md",
+    "arena/fold_memory/ranks.py",
+    "arena/fold_memory/smooth.py",
+    "arena/fold_memory/smooth.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/hosts.py",
+      "sha256": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665",
+      "sha256_after": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665"
+    },
+    {
+      "path": "arena/fold_memory/continuum-forecast.md",
+      "sha256": "83330cf71ab22868224dd1b0ed26c1c7921c8c980d373ad84db4edc4a6ff8b84",
+      "sha256_after": "83330cf71ab22868224dd1b0ed26c1c7921c8c980d373ad84db4edc4a6ff8b84"
+    },
+    {
+      "path": "arena/fold_memory/ranks.py",
+      "sha256": "e75063150b0f611751c8b1caafd2e43883ed25651b5d80b0ae28fa946c7fd57e",
+      "sha256_after": "e75063150b0f611751c8b1caafd2e43883ed25651b5d80b0ae28fa946c7fd57e"
+    },
+    {
+      "path": "arena/fold_memory/smooth.py",
+      "sha256": "20ad8b5960e99de63a9fd13ff0f3bbd8595860d0e98f3c0302985dfd4bbf4e6f",
+      "sha256_after": "20ad8b5960e99de63a9fd13ff0f3bbd8595860d0e98f3c0302985dfd4bbf4e6f"
+    },
+    {
+      "path": "arena/fold_memory/smooth.json",
+      "sha256": "4297ae649b2ca8ef0ee8e48c443f140c08559c27dba60903e97f80f3b1bcfba1",
+      "sha256_after": "4297ae649b2ca8ef0ee8e48c443f140c08559c27dba60903e97f80f3b1bcfba1"
+    }
+  ],
+  "output_directory": "arena/fold_memory/smooth-receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "arena/fold_memory/smooth-receipt/stdout.txt",
+      "sha256": "9f2c56454bbd737647337f9cba1af95f921890474468b99fd3806a0a71698b9e",
+      "kind": "log"
+    },
+    {
+      "path": "arena/fold_memory/smooth-receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

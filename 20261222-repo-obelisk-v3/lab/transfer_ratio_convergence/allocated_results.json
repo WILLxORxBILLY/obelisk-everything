@@ -1,0 +1,145 @@
+{
+  "resolved_space": true,
+  "budget_reads": 96,
+  "pilot_reads_if_used": 16,
+  "decision_reads": 8,
+  "declared_bounds": {
+    "abs_w_max": 8.0,
+    "a0_floor": 1.0
+  },
+  "allocation_rule": "N_fe/N_ff \u2248 |w_pilot|, pilot counted, |w| projected onto the declared disk",
+  "alphas": {
+    "-2.0": {
+      "resolved_w": {
+        "re": -1.6393330602202958,
+        "im": -0.4848687091608906,
+        "abs": 1.709535184620249,
+        "arg_deg": -163.52326160900787
+      },
+      "resolved_alpha_fe": {
+        "re": -0.11024183585340216,
+        "im": 0.13192817131439907,
+        "abs": 0.17192528830480377,
+        "arg_deg": 129.8828097469402
+      },
+      "resolved_alpha_ff": {
+        "re": 0.2446909282610308,
+        "im": -0.16282139616433539,
+        "abs": 0.29391232948304225,
+        "arg_deg": -33.64045186206766
+      },
+      "energy_at_resolved_w_a0_1": 6.686806766742216,
+      "energy_cap_abs_w_8_a0_1": 89.68389338066319,
+      "ratio": {
+        "repeats": 20,
+        "classification_error": 0.425,
+        "classification_error_std": 0.23084512921915967,
+        "normalized_intensity_error": 1.263165667480191,
+        "normalized_intensity_error_std": 1.0953249904744051,
+        "w_mean": {
+          "re": -1.272743149767875,
+          "im": -0.6848995462546442,
+          "abs": 1.4453243628130223,
+          "arg_deg": -151.71403255349145
+        },
+        "w_rms_radius": 2.3286665851043113,
+        "w_chord_to_resolved": 0.41761285688295297,
+        "mean_n_fe": 40.9,
+        "mean_n_ff": 31.1,
+        "mean_a0": 1.0,
+        "clip_rate": 0.05,
+        "mean_realized_energy": 11.992125381605527,
+        "energy_cap": 89.68389338066319,
+        "fraction_within_energy_cap": 1.0
+      },
+      "equal": {
+        "repeats": 20,
+        "classification_error": 0.525,
+        "classification_error_std": 0.2677882116818989,
+        "normalized_intensity_error": 1.7746043687185504,
+        "normalized_intensity_error_std": 1.9038432859005452,
+        "w_mean": {
+          "re": -0.9174248999130412,
+          "im": -0.29535021454382315,
+          "abs": 0.9637946857145125,
+          "arg_deg": -162.15487079768235
+        },
+        "w_rms_radius": 2.5061882857876414,
+        "w_chord_to_resolved": 0.7463703180862193,
+        "mean_n_fe": 44.0,
+        "mean_n_ff": 44.0,
+        "mean_a0": 1.0,
+        "clip_rate": 0.05,
+        "mean_realized_energy": 11.225075179878477,
+        "energy_cap": 89.68389338066319,
+        "fraction_within_energy_cap": 1.0
+      }
+    },
+    "2.0": {
+      "resolved_w": {
+        "re": 0.997753523755086,
+        "im": -6.311411801423874,
+        "abs": 6.389791156314754,
+        "arg_deg": -81.0166136885445
+      },
+      "resolved_alpha_fe": {
+        "re": 0.0251295960230477,
+        "im": 0.03573956880952662,
+        "abs": 0.04368996881404772,
+        "arg_deg": 54.88776170443817
+      },
+      "resolved_alpha_ff": {
+        "re": 0.25064027934478456,
+        "im": -0.12294394818768516,
+        "abs": 0.2791697763476696,
+        "arg_deg": -26.12885198410633
+      },
+      "energy_at_resolved_w_a0_1": 50.94039881002161,
+      "energy_cap_abs_w_8_a0_1": 89.68389338066319,
+      "ratio": {
+        "repeats": 20,
+        "classification_error": 0.4625,
+        "classification_error_std": 0.18628995509264865,
+        "normalized_intensity_error": 1.756815265233421,
+        "normalized_intensity_error_std": 2.0525787799760584,
+        "w_mean": {
+          "re": -0.7129114883854937,
+          "im": -1.0295321359433658,
+          "abs": 1.2522696232090471,
+          "arg_deg": -124.70111493400678
+        },
+        "w_rms_radius": 2.936630231293132,
+        "w_chord_to_resolved": 5.551993118185433,
+        "mean_n_fe": 38.7,
+        "mean_n_ff": 33.3,
+        "mean_a0": 1.0,
+        "clip_rate": 0.1,
+        "mean_realized_energy": 14.709701387214244,
+        "energy_cap": 89.68389338066319,
+        "fraction_within_energy_cap": 1.0
+      },
+      "equal": {
+        "repeats": 20,
+        "classification_error": 0.5375,
+        "classification_error_std": 0.25999746962331444,
+        "normalized_intensity_error": 1.826722735852504,
+        "normalized_intensity_error_std": 3.9361015522303666,
+        "w_mean": {
+          "re": 0.42132103587351716,
+          "im": -1.6550249021223749,
+          "abs": 1.707811125948859,
+          "arg_deg": -75.71753971911427
+        },
+        "w_rms_radius": 3.964527337456254,
+        "w_chord_to_resolved": 4.691930665416099,
+        "mean_n_fe": 44.0,
+        "mean_n_ff": 44.0,
+        "mean_a0": 1.0,
+        "clip_rate": 0.05,
+        "mean_realized_energy": 23.962456508161473,
+        "energy_cap": 89.68389338066319,
+        "fraction_within_energy_cap": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "fem_energy_check",
+  "title": "Independent scikit-fem check of the gradient-budget energies (metric from the 3D embedding, P2 elements)",
+  "date_utc": "2026-11-22",
+  "track": "geometry-audit",
+  "status": "explore",
+  "time_indexing": "instantaneous",
+  "breaks_ceilings": [],
+  "verdict": "PASS",
+  "notes": "Shares only the cells with lab/gradient_budget_probe. Per-ring energies match surface_gradient_energy to 2.7e-6 over 15 cases (mesh error); twin max energy 122.4 cone vs 5290.0 cylinder with FEM Grams equal to 1e-12 and matching density_gram to 2.8e-7; Result 10 spreads 2.62/1.60/1.07/3.23/16.76 and cylinder alpha=0 spread 1.00 confirmed. Does not re-check field capture or prove the leading-order argument."
+}

@@ -1,0 +1,25 @@
+# Ordered-gap result: global upper endpoint 10.001416 and residual domain
+
+> [!NOTE]
+> Proof stage artifact. For the complete proof of exact equality $F_4(3) = F_3(3) = Q^*$, see [`theory/acquisition/eta3-four-mode-equality.md`](../../../../theory/acquisition/eta3-four-mode-equality.md) (`[R-048]`).
+
+At diameter three the attained full-pair maxima satisfy `F3 ≤ F4 < 10.001416`; the upper bound has improved by exactly `.000010` but no equality proof or certified four-mode winner is obtained. The three-mode comparison value is the attained maximum, strictly between `10.001174053854020` and `10.001174053854021`. A regional proof of strict upper bound by the *lower* endpoint beats it without substituting a rounded decimal for the exact maximizer. Compactness suffices to make the strict global endpoint strict for the supremum.
+
+## Exact residual completion problem (not a relaxed reconstruction)
+
+Reorder the weak responses once so `d=q−p>0`, let `b=1−k`, `p=(−b−d)/2`, `q=(−b+d)/2`, `a=(1+k)y` and `H=k+a²`. Gauge only `G12=iy`. With `K=[[k,a],[a,−1]]` the exact weak block is `B†KB/H`; its diagonal must be `(p,q)` and its off-diagonal fixes **complex** `G34=−i(b_p†Kb_q)/(H d)`. For each complex `B` there are exactly four free real generator entries. Off-diagonal anchor-weak entries in column `s` are `i B1s/(1−s)` and `−i B2s/(k+s)`. `ordered_gap_pencils.py` constructs the two polynomial Hermitian matrices
+
+```
+T(hI + G), T(hI − G),    T=H d (1−p)(1−q)(k+p)(k+q),     h=3/2.
+```
+
+Every factor is strictly positive on the residual domain, even if `q` changes sign. Use all 15 nonempty principal minors of each pencil with ≥0, **not** positive leading minors. Equivalently, with generator anchor `C` and rectangular generator coupling `J`, impose both `(I−M± M±⁺)J=0`, `M±=hI±C`, and both weak Schur PSD inequalities with pseudoinverses on singular anchors. The polynomial pencils retain these conditions without dividing by either anchor determinant. Both pencils use the same four real diagonal values. In particular no weak-edge phase has been optimized independently. On this domain, exact feasibility with the two rank equations, together with `4τ² > F3(4ℓ²τ+j²)`, is equivalent to a physical winner: `Q/√τ` is a signed rank-two symbol. Here `τ=Tr(Q²)/2>0, ℓ=Tr(D²)/2, j=Tr(DQ²)`. A relaxed box surviving is not a witness.
+
+## What remains and what was covered
+
+- The previously certified strip `d≤.0005` and exterior localization are inputs. No new ball about an embedded triple was discarded.
+- `ordered_gap_slabs.py` proves all five listed *closed* boxes at `U=10.001174053854020` using both weak-index orderings, weighted diagonal Schur constraints and `w=pq+|det B|²/H≤pq+1.03⁴ f²/9`. The two Bernstein tests are exactly the rotated Schur inequalities derived in `joint_four_bound.md`, with the two separate multipliers in `schur_feasible_tight.md`. The hypotheses on `1.03` and `H` need hold only at physical candidates; positivity is verified on enclosing rectangles. Each sign: sign-test leaves `1,1,1,1,1`; score-test leaves `4,18,2,1,4` in file order (maximum depth 9). The tangent upper estimate for `−j²/(4τ)` retains common power, so these exclude wins on the actual objective. Together the leaves imply strict inequalities `.0005<d<.0065`, `.002<b<.014`, `1.480<y<1.5` for a possible winner; `y=1.5` collapses the anchor and forces `J=0`. Retain `b≤√10 d`, both original weak level bounds and `|j|/(2ℓ√τ)<.02995` from the inputs.
+- On that scalar domain retain the exact pencils and rank equations above; subtract the complex box specified in `stage2_regions.md` and the largest box in `ordered_gap_perplexity_box.py` (plus their weak-column phase rotations). The latter has closed half-widths `(.00003,.00003,.0014)` in `(p,q,y)` and `.0018` in each real/imaginary component of `B` about the original rational center. The original source prescribes its phase gauge. This is a zero-completion region, not merely low score. All diagonals are covered. The two smaller concentric boxes in the checker additionally certify high formal full-pair scores; they are not extra deletions.
+- The improved global upper certificate uses necessary consequences of the *same* exact pencils, not the assertion that those consequences suffice for completion. For the derivation see `ordered_gap_global.md` and run `ordered_gap_global.py`. Its four y-slabs cover the entire old localized range without using the deletions; its two tests use 16 and 50 total positive leaves (maximum depth 11). The symbolic multidegrees are checked before rational interpolation. It does not exhaust the exact pencils over the residual region.
+
+Replay with Python 3, SymPy and mpmath, assertions enabled: run `ordered_gap_global.py`, `ordered_gap_slabs.py`, `ordered_gap_pencils.py`, `ordered_gap_perplexity_box.py`, then `stage2_closed_lens.py`, `stage2_regions.py`, `priority_a_completion.py`, and `perplexity_original/03_certified_rational_cut_verifier.py`. The transcript is `ordered_gap_verified.txt`.

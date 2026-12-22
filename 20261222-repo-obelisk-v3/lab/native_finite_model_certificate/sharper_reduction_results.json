@@ -1,0 +1,102 @@
+{
+  "task": "sharper_reduction_below_r62",
+  "verdict": "NO_SHARPER_CERTIFIED_FINITE_MODEL_AT_1e-3_FROBENIUS",
+  "configuration": "same fixed native ConstitutiveMemorySystem / ApexReference as results.json (N=96 even r=62 previously CERTIFIED_FINITE_MODEL)",
+  "package_zip_sha256": "2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90",
+  "metzler_threshold_sqrt_kappa_gamma": 2.29128784747792,
+
+  "what_was_tried": {
+    "krylov_depth6_N96_to_r56": {
+      "beta_frobenius_upper": 1.990683,
+      "clears_metzler": true,
+      "validated_status": "REFUSED_BOUND_EXCEEDS_TOLERANCE",
+      "public_port_mean_upper": 0.08877339317124669,
+      "conditional_KL_sum_upper": 0.028742313156129077,
+      "failed_sufficient_bound": "Whole-horizon public Frobenius tolerances (1e-3 / KL 1e-4). Metzler beta_F < sqrt(kappa*gamma) holds; proved reduction account does not.",
+      "what_this_does_not_decide": "Does not prove useful reduction at r=56 is impossible."
+    },
+    "even_mode_drop_N96_to_r58_modes_10_18": {
+      "dropped_abs_H": [3.5277449075018477, 6.232306357763904],
+      "beta_frobenius_upper": 1.119775,
+      "clears_metzler": true,
+      "diagnostic_true_port_mean_error": 0.0009139638231567966,
+      "validated_status": "REFUSED_BOUND_EXCEEDS_TOLERANCE",
+      "public_port_mean_upper": 0.019645478143888204,
+      "note": "True trajectory error is below 1e-3; Frobenius certificate overestimates by ~20x."
+    },
+    "even_mode_drop_N96_to_r60_mode_10": {
+      "dropped_abs_H": [3.5277449075018477],
+      "beta_frobenius_upper": 0.831064,
+      "clears_metzler": true,
+      "diagnostic_true_port_mean_error": 0.00046384122926265833,
+      "validated_status": "REFUSED_BOUND_EXCEEDS_TOLERANCE",
+      "public_port_mean_upper": 0.008730334096906364,
+      "note": "Best single-mode drop for true error; still refused by Frobenius whole-horizon bound."
+    },
+    "composed_even_ambient_62_to_58": {
+      "argument": "Port/write/memory observables are even; odd sector is J_A-invariant and invisible to them. So |O_96-O_r| <= |O_96-O_62| + |O_62-O_r| with the first term already CERTIFIED_FINITE_MODEL. Certify the second in the 62D even chart (omit prior d*sqrt(4) instead of d*sqrt(38)).",
+      "beta_frobenius_upper": 1.119775,
+      "omit_prior_frobenius": 0.04,
+      "diagnostic_true_port_mean_error": 0.0009139638231567966,
+      "validated_status": "REFUSED_BOUND_EXCEEDS_TOLERANCE",
+      "public_port_mean_upper": 0.012037753230912877,
+      "conditional_KL_sum_upper": 0.0005368396629359557,
+      "failed_sufficient_bound": "Public Frobenius port-mean / write / memory / KL tolerances on the 62->58 step."
+    },
+    "composed_even_ambient_62_to_60": {
+      "beta_frobenius_upper": 0.831064,
+      "omit_prior_frobenius": 0.0282842712474619,
+      "diagnostic_true_port_mean_error": 0.00046384122926265833,
+      "validated_status": "REFUSED_BOUND_EXCEEDS_TOLERANCE",
+      "public_port_mean_upper": 0.004871372167923595,
+      "public_port_cov_upper": 0.000983881526923433,
+      "public_write_upper": 0.0015569053527559429,
+      "public_memory_upper": 0.0005099414926992183,
+      "conditional_KL_sum_upper": 8.98546122032656e-05,
+      "note": "Closest attempt: KL and memory and cov pass; port-mean (4.87e-3) and write (1.56e-3) miss 1e-3. True mean error 4.64e-4 is inside tolerance. Certificate/true ratio ~10.5 on port mean.",
+      "failed_sufficient_bound": "Public Frobenius port-mean and write-statistic tolerances (1e-3) on the composed 62->60 step, under the packaged Frobenius-beta Metzler comparison.",
+      "what_this_does_not_decide": "Does not prove useful reduction at r=60 is impossible. Diagnostic true errors are already below 1e-3. A spectral-norm validated path (matching Case 1 prefix diagnostic's spectral mode) or a structured omitted-covariance comparison tighter than Frobenius-beta is not claimed here and remains open."
+    }
+  },
+
+  "explicit_combined_argument_if_62_to_60_had_certified": {
+    "statement": "Were the 62->60 step CERTIFIED_FINITE_MODEL at the same tolerances, the triangle |O_96(t)-O_60(t)| <= E_96to62(t) + E_62to60(t) would be a combined finite-model guarantee on [0,1], still separate from underlying resolved-space error.",
+    "status": "NOT_AVAILABLE — 62->60 step refused the public Frobenius tolerances."
+  },
+
+  "spectral_diagnostic_note": {
+    "krylov_depth4_r40": {
+      "diagnostic_beta_spectral": 2.246713,
+      "clears_spectral_metzler_diagnostic": true,
+      "beta_frobenius_upper": 4.818672,
+      "clears_frobenius_metzler": false,
+      "failed_sufficient_bound": "beta_frobenius_upper vs sqrt(kappa*gamma) for the packaged Frobenius checker",
+      "what_this_does_not_decide": "Spectral Metzler clearance is not a CERTIFIED_FINITE_MODEL verdict; the packaged validated path is Frobenius throughout."
+    }
+  },
+
+  "spectral_composed_62_to_60": {
+    "status": "REFUSED_BOUND_EXCEEDS_TOLERANCE",
+    "beta_spectral_upper": 0.587651115467999,
+    "omit_prior_spectral": 0.02,
+    "Q_nuclear": 1.0,
+    "public_port_mean_upper": 0.0028761203710338428,
+    "public_write_upper": 0.001066050472124844,
+    "public_cov_upper": 0.0005203535321935745,
+    "public_memory_upper": 0.0004164486049257025,
+    "conditional_KL_sum_upper": 3.0028416112045e-05,
+    "diagnostic_true_port_mean_error": 0.00046384122926265833,
+    "vs_frobenius_composed": "mean 4.87e-3 -> 2.88e-3 (~1.7x tighter); write 1.56e-3 -> 1.07e-3; KL/cov/memory pass",
+    "failed_sufficient_bound": "Public spectral/Frobenius-measured port-mean (2.88e-3) and write (1.07e-3) tolerances under spectral-beta Metzler comparison on 62->60. Observation jumps amplify the reduction account (mean 1.71e-3 -> 2.88e-3 across the second event).",
+    "what_this_does_not_decide": "Useful reduction at r=60 remains possible — true mean error 4.64e-4 < 1e-3. Exploratory hybrid (spectral beta/omit + Frobenius write dual, not a cert) still has mean 2.87e-3, so nuclear write dual is not the mean blocker.",
+    "artifact": "spectral_62_to_60_results.json"
+  },
+
+  "bottom_line": {
+    "certified_at_1e-3": "N=96 -> r=62 reflection-even only (prior run)",
+    "sharper_certified": null,
+    "trajectory_fact": "Useful reduction below r=62 exists on this trajectory: even-mode drop {10} gives r=60 with true port-mean error 4.64e-4 < 1e-3.",
+    "certificate_gap": "Frobenius composed 62->60: mean 4.87e-3. Spectral composed 62->60: mean 2.88e-3. Both refuse 1e-3.",
+    "open_next": "Tighter observation-jump / spectral-residual arithmetic on 62->60 (the post-event mean jump is the remaining gap), or accept r=62 as the certified floor at these tolerances."
+  }
+}

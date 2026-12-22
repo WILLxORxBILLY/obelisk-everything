@@ -1,0 +1,15 @@
+name = "obelisk"
+defaultTargets = ["Obelisk", "compass"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Obelisk"
+
+[[lean_exe]]
+name = "compass"
+root = "Obelisk.Meta.Compass"
+supportInterpreter = true

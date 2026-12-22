@@ -1,0 +1,21 @@
+# Experiment 2 bulk-core B = {x >= 1/8, y <= 7/8, y - x >= 1/8}; limits of the address-uniform
+# max and RMS (evaluated on bin centres of a 4096 grid; continuum to about 4 digits)
+m=  0  eps(h1=1)                  max|.| 5.21296   RMS 1.71748
+m=  0  eps(h2=cos cos)            max|.| 3.66251   RMS 0.74950
+m=  0  |eps(h3=checker)|          max|.| 5.21296   RMS 1.71748
+m=  0  row l1 of n^2 D_alpha R    max|.| 8.27091   RMS 2.26030
+m=1/2  eps(h1=1)                  max|.| 0.00000   RMS 0.00000
+m=1/2  eps(h2=cos cos)            max|.| 0.00000   RMS 0.00000
+m=1/2  |eps(h3=checker)|          max|.| 10.42592   RMS 3.43496
+m=1/2  row l1 of n^2 D_alpha R    max|.| 13.23087   RMS 3.95647
+m=3/2  eps(h1=1)                  max|.| 41.70369   RMS 13.73982
+m=3/2  eps(h2=cos cos)            max|.| 29.30006   RMS 5.99601
+m=3/2  |eps(h3=checker)|          max|.| 52.12962   RMS 17.17478
+m=3/2  row l1 of n^2 D_alpha R    max|.| 53.95411   RMS 17.67461
+m=1/2  n^2 * eps(h1) leading coefficient: max|.| 114.036   RMS 24.564
+# boundary-core leading coefficients (h1 = 1), core = middle half of the boundary, [1/4, 3/4]
+Gamma-core: max|eps| ~ n / y_min = 4 n (every m)
+apex-plane/axis-core m=0: max|eps| ~ sqrt(2) (sqrt3 - 1 + 4 m^2) n^1.5 = 1.0353 n^1.5
+apex-plane/axis-core m=1/2: max|eps| ~ sqrt(2) (sqrt3 - 1 + 4 m^2) n^1.5 = 2.4495 n^1.5
+apex-plane/axis-core m=3/2: max|eps| ~ sqrt(2) (sqrt3 - 1 + 4 m^2) n^1.5 = 13.7632 n^1.5
+outer-wall/base-core: max|eps| ~ alpha beta n/2 at x = 3/4 = 0.2321 n (every m)

@@ -1,0 +1,18 @@
+{
+  "id": "native_cell_rival_geometry",
+  "title": "Native cells (R-034 peaks) on four geometries: exact 3D G, stiffness, K_H, gate and reciprocal observer, synthetic identifiability",
+  "date_utc": "2026-11-22",
+  "track": "geometry-audit",
+  "status": "completed",
+  "time_indexing": "classical-time",
+  "breaks_ceilings": ["cylinder-transplant-equivalence"],
+  "rival_geometries_equal_budget": [
+    "cone 30 deg carrying the same abstract cells",
+    "cone 60 deg carrying the same abstract cells",
+    "volume-preserving cylinder twin of the 45-degree cone (identical G)",
+    "sqrt(G) bridge alone (geometry-blind; G is identical on every host)"
+  ],
+  "replay_html": "replay.html",
+  "verdict": "PASS",
+  "notes": "Synthetic identifiability test only: each host generates data with its own Galerkin law i a' = (L/med L) a. G is identical on all four hosts (<= 1.1e-15); stiffness differs (rings: 1.12, 0.37, 40 relative). The generating host's model wins 5/5 seeds for every truth on both layouts (40/40). Rings: own-host NMSE 0.0062 vs best rival 0.056-0.475. Placed: 0.0064-0.0065 for cones; twin 0.38 mean because its own fit missed the scale in 2/5 seeds (spectrum spans 11 decades), still winning 5/5. sqrt(G) bridge is worst in every row. K_H W = W H to 5e-14; silent and coalesced cells write exactly nothing. Not evidence about real data."
+}

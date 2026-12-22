@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Obelisk v3 Lab Experiment Manifest (Lightweight)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "status",
+    "verdict"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "date_utc": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["explore", "draft", "sealed", "completed"]
+    },
+    "time_indexing": {
+      "type": "string",
+      "enum": ["classical-time", "ordered-moments", "instantaneous"]
+    },
+    "breaks_ceilings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "rival_geometries_equal_budget": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "seal_sha256": {
+      "type": ["string", "null"]
+    },
+    "replay_html": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PENDING", "PASS", "NULL", "FAIL", "MIXED"]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

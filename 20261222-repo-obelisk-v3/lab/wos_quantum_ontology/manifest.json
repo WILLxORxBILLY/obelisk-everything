@@ -1,0 +1,16 @@
+{
+  "id": "wos_quantum_ontology",
+  "title": "Web of Science (WOS-5736) quantum ontology: 14-cell apex cone, 11-mode moving-frame homodyne routing, matched-extraction test, and byte-span retrieval",
+  "date_utc": "2026-11-23",
+  "track": "quantum-ontology",
+  "status": "sealed",
+  "time_indexing": "ordered-moments",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [
+    "same ObeliskSystem preparation and 3-homodyne budget: best val-selected fixed schedule, HDLTex-style hard parent tree collapse, Gaussianized moment filter; LP matched-extraction two-read cap; grep-top-3 whole-abstract retrieval baseline"
+  ],
+  "seal_sha256": "bf460d215635cf7883c56866ed3ff6f16c77ea67097b9e5fe312a13670a88f79",
+  "replay_html": "replay.html",
+  "verdict": "PASS",
+  "notes": "Sealed WOS-5736 test (1,148 held-out papers, 3 parents -> 11 subfields; construction_audit valid with a_realization apex_extension and placement_source recorded as learned). Three-round physical homodyne inquiry: adaptive_quantum 51.4% leaf acc (NLL 1.515) beats fixed_schedule 42.6% (NLL 1.564), hard_tree_hdltex 46.4% (NLL 4.933; seam subset 46.7% vs 35.3%), and gaussianized_moment 37.5% (NLL 1.634). Two-round matched-extraction test resolves +0.0917 nats (+/-0.0004 grid refinement) while extracting 7.3% less signal energy than the fixed winner (1.102 vs 1.189). Byte-span routed_order beats hard-tree routing at an equal ~84-token headline budget with the same lexical scores (64.3% vs 51.3% leaf hit@3; 64.7% vs 39.3% on the shared n=323 seam subset). Corrected 2026-12-05: the earlier '70.7% skipped / 91.9% fewer tokens / 12.4x' comparison with grep-top-3 was an artifact. Both routed arms receive grep's full-corpus term-overlap scores (run.py:654-685), so the 70.7% exclusion follows full-corpus lexical scoring, and grep's 87.3% leaf hit@3 depends only on its top-3 ranking while its 1,043.6 tokens charge whole abstracts. Serving the headlines of grep's same top 3 would keep 87.3% at roughly the same ~84 tokens; this is an inference from the ranking, not a separate run. The seal was rewritten after scoring for the prose and docstring correction disclosed in protocol.md section 2. 10->11 unseen-subfield insertion conserves trace to 8.9e-16."
+}

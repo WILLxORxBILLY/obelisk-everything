@@ -1,0 +1,24 @@
+model LastBit { case [xLeft,yLeft,yRight,zRight,constant] }
+read leftReceipt = [1,1,0,0,0]
+read rightReceipt = [0,0,1,1,0]
+read previouslyDifferent = [1,1,1,1,0]
+read producerReturnsZero = [1,0,0,0,0]
+read producerReturnsTwo = [0,0,0,1,0]
+read receiptDistinction = other(leftReceipt,rightReceipt)
+refute covers(leftReceipt,previouslyDifferent)
+refute covers(rightReceipt,previouslyDifferent)
+refute covers([leftReceipt,rightReceipt],producerReturnsZero)
+refute covers([leftReceipt,rightReceipt],producerReturnsTwo)
+prove covers([leftReceipt,rightReceipt],previouslyDifferent)
+prove covers(receiptDistinction,previouslyDifferent)
+prove covers(previouslyDifferent,receiptDistinction)
+read sharedLabel = [1,2,1,2,0]
+prove covers([leftReceipt,sharedLabel],previouslyDifferent)
+prove covers([rightReceipt,sharedLabel],previouslyDifferent)
+prove covers([leftReceipt,rightReceipt,sharedLabel],producerReturnsZero)
+prove covers([leftReceipt,rightReceipt,sharedLabel],producerReturnsTwo)
+refute covers([leftReceipt,rightReceipt],sharedLabel)
+read acquired = [0,1,0,1,0]
+prove covers([leftReceipt,rightReceipt,acquired],[previouslyDifferent,producerReturnsTwo,producerReturnsZero])
+prove covers([leftReceipt,rightReceipt,previouslyDifferent,producerReturnsTwo,producerReturnsZero],acquired)
+prove covers([leftReceipt,rightReceipt,acquired],sharedLabel)

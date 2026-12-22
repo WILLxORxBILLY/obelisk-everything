@@ -1,0 +1,54 @@
+model OwnershipAfterPooling { case [firstOnly, secondOnly, bothOwners] }
+read pooledAnswer = [1,1,1]
+read firstCanAnswer = [1,0,1]
+read secondCanAnswer = [0,1,1]
+read bothCanAnswer = change(firstCanAnswer,secondCanAnswer)
+prove covers([firstCanAnswer,secondCanAnswer],bothCanAnswer)
+refute covers(pooledAnswer,firstCanAnswer)
+refute covers(pooledAnswer,secondCanAnswer)
+refute covers(firstCanAnswer,bothCanAnswer)
+refute covers(secondCanAnswer,bothCanAnswer)
+read sharedLabel = [0,1,2]
+prove covers([pooledAnswer,sharedLabel],firstCanAnswer)
+prove covers([pooledAnswer,sharedLabel],secondCanAnswer)
+prove covers([firstCanAnswer,sharedLabel],bothCanAnswer)
+prove covers([secondCanAnswer,sharedLabel],bothCanAnswer)
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer],sharedLabel)
+read acquired = [0,0,0]
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,acquired],[bothCanAnswer,firstCanAnswer,secondCanAnswer])
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,bothCanAnswer,firstCanAnswer,secondCanAnswer],acquired)
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,acquired],sharedLabel)
+read fixed = [0,1,2]
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer],fixed)
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,acquired],fixed)
+read fixedOutput0 = [0,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([pooledAnswer,fixedOutput0],firstCanAnswer)
+prove covers([pooledAnswer,firstCanAnswer],fixedOutput0)
+prove covers([secondCanAnswer,fixedOutput0],bothCanAnswer)
+prove covers([secondCanAnswer,bothCanAnswer],fixedOutput0)
+read fixedOutput1 = [0,1,1]
+prove covers(fixed,fixedOutput1)
+prove covers([pooledAnswer,fixedOutput1],secondCanAnswer)
+prove covers([pooledAnswer,secondCanAnswer],fixedOutput1)
+prove covers([firstCanAnswer,fixedOutput1],bothCanAnswer)
+prove covers([firstCanAnswer,bothCanAnswer],fixedOutput1)
+read split = [0,1,2]
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer],split)
+prove covers([firstCanAnswer,pooledAnswer,secondCanAnswer,acquired],split)
+read splitOutput0 = [0,1,0]
+prove covers(split,splitOutput0)
+prove covers([pooledAnswer,splitOutput0],firstCanAnswer)
+prove covers([pooledAnswer,firstCanAnswer],splitOutput0)
+read splitOutput1 = [0,1,1]
+prove covers(split,splitOutput1)
+prove covers([pooledAnswer,splitOutput1],secondCanAnswer)
+prove covers([pooledAnswer,secondCanAnswer],splitOutput1)
+read splitOutput2 = [0,1,1]
+prove covers(split,splitOutput2)
+prove covers([firstCanAnswer,splitOutput2],bothCanAnswer)
+prove covers([firstCanAnswer,bothCanAnswer],splitOutput2)
+read splitOutput3 = [0,1,0]
+prove covers(split,splitOutput3)
+prove covers([secondCanAnswer,splitOutput3],bothCanAnswer)
+prove covers([secondCanAnswer,bothCanAnswer],splitOutput3)

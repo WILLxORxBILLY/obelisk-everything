@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "claim_id": "write-reset-return-four-depths-four-sectors",
+  "repository": {
+    "commit": "63085da95efa656e76e1835a0e2f4e5f6563fff5",
+    "dirty": true
+  },
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "arena/write_reset/propagation.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "All signs, raw-reading hashes, retained energies, depth-reversal contrasts and dimensions match at four depths on all eight named hosts.",
+    "coefficient_domain": "Rational amplitudes, integer-scaled operators and rational second moments.",
+    "conventions": "Four write ticks, complete exterior and flight-slot reset, twelve read ticks, q=0 or q=y-x, coherent and equal-mixture preparations.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/write_reset/baseline.py",
+      "arena/write_reset/baseline.json",
+      "arena/write_reset/contract.md",
+      "arena/write_reset/propagation.py",
+      "arena/write_reset/propagation.json"
+    ],
+    "bounds": {
+      "depths": 4,
+      "sectors": 4,
+      "hosts": 8,
+      "write_ticks": 4,
+      "read_ticks": 12
+    },
+    "non_claims": [
+      "No continuum wavefront, unique geometry, lab measurement or independently fixed physical contact."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T19:20:36.954156+00:00",
+    "runtime_seconds": 0.896969,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 45.0,
+    "max_output_bytes": 65536,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": 35,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/write_reset/baseline.py",
+    "arena/write_reset/baseline.json",
+    "arena/write_reset/contract.md",
+    "arena/write_reset/propagation.py",
+    "arena/write_reset/propagation.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/hosts.py",
+      "sha256": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665",
+      "sha256_after": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665"
+    },
+    {
+      "path": "arena/write_reset/baseline.py",
+      "sha256": "b3fe42626aeeefd99b1d9ae640ae2c016132e0da702ad7eecd764a04d7ccde76",
+      "sha256_after": "b3fe42626aeeefd99b1d9ae640ae2c016132e0da702ad7eecd764a04d7ccde76"
+    },
+    {
+      "path": "arena/write_reset/baseline.json",
+      "sha256": "a4731f86f65d3c9a43782f26efbf50e2cec954977f5f8050b0187d7a071dba79",
+      "sha256_after": "a4731f86f65d3c9a43782f26efbf50e2cec954977f5f8050b0187d7a071dba79"
+    },
+    {
+      "path": "arena/write_reset/contract.md",
+      "sha256": "28cdcd1cb32714a4aef6d22ec887ca773a2a055ed4de46470cb55939b3fbdf58",
+      "sha256_after": "28cdcd1cb32714a4aef6d22ec887ca773a2a055ed4de46470cb55939b3fbdf58"
+    },
+    {
+      "path": "arena/write_reset/propagation.py",
+      "sha256": "326b2ca619ceb9ab8189ac511389696c90696ef7fd7a7e63b37c075655db189a",
+      "sha256_after": "326b2ca619ceb9ab8189ac511389696c90696ef7fd7a7e63b37c075655db189a"
+    },
+    {
+      "path": "arena/write_reset/propagation.json",
+      "sha256": "a537d3379102f0f90d170a7e13325e9c86633c0aec60f0c7fe932ec97f199bb6",
+      "sha256_after": "a537d3379102f0f90d170a7e13325e9c86633c0aec60f0c7fe932ec97f199bb6"
+    }
+  ],
+  "output_directory": "arena/write_reset/receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "arena/write_reset/receipt/stdout.txt",
+      "sha256": "9b139f86ddb0f869e2c10c4b9b438a64afe0f10b99bcbf0a0b6c25fb7a680a5b",
+      "kind": "log"
+    },
+    {
+      "path": "arena/write_reset/receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

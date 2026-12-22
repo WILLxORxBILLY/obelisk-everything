@@ -1,0 +1,27 @@
+# Unseen Pluto packet · source-only release
+
+Give blinded readers **only** [packet.jsonl](packet.jsonl) and the permitted rubric. The packet SHA-256 is `01aefc894af5ba37a2ec7793990460d7cdd7f48ec53512a970510205bea0c2bf`. It contains 30 authentic targets from 17 distinct English Wikipedia page IDs: 11 articles and six talk threads. Eleven groups have multiple targets; 20 targets have nonempty context. No model output, labels or keys were consulted in curation; no predictions were made. No human was contacted. No synthetic rows or external-publisher fallback were needed.
+
+## Sampling and exclusions
+
+On December 2, 2026, five read-only MediaWiki search requests combined Pluto with “ninth planet”, “9th planet”, “former planet” or reclassification/planet; the fifth searched talk pages for Pluto and “ninth planet”. The five complete stored result windows (up to 35 hits apiece) contain 109 hits, 96 distinct page IDs, including 15 distinct barred pages. Search is dynamic: [receipts](receipts.jsonl) and the raw captures preserve the exact query and returned ranking. [Search dispositions](search-dispositions.jsonl) cover every returned hit, not every matching page on Wikipedia.
+
+I selected 16 pages across discovery, popular culture, biography and discussion, and added seven from the same returned results after several older snapshots lacked ordinal wording. [The plan](acquisition-plan.json) identifies all 23, including the six not used. Each capture takes the last available revision at or before the stated cutoff, either August 1, 2006 (a pre-vote contrast) or November 1, 2026. Revision timestamps are neither sentence authorship dates nor proof of earlier occurrence. I inspected source prose, not the search snippets, and included nearby status-only, other-object and popular-culture wording rather than requiring every target to assert the fixed proposition. This is a purposive convenience sample, not a prevalence sample or a role-balanced test. One article or one top-level discussion thread per group; subsections of the same thread are kept together. Group order is not a historical clock.
+
+[Excluded proposals](excluded-proposals.json) gives the four dropped spans and reasons. The practice inventory combines all activity/revision pages, passage/archival clause ledgers, immediate-parent captures and calibration manifests (21 distinct barred pages). The screen checks both text and context against 601 normalized whole passages, lines or sentences built from the shared passages, archival clauses, calibration prose and original lead excerpts. It also checks 12-token runs against 46 full practice/parent revision bodies. Normalization casefolds via lowercase, normalizes Unicode/links/punctuation and maps 9th to ninth. Within the held-out set it checks target and context against all prior segments, including same-page neighbors. [Exact thresholds](leakage.py) include contiguous reuse and a token-sequence similarity screen. In manual comparison, two rank-clause near copies escaped the whole-sentence threshold and were excluded. One more was removed by the practice check; a fourth would have mixed two separate talk threads under one group. The retained rows produced zero flags. Short shared topical phrases, names and the proposition itself can recur. This is not exhaustive semantic decontamination: distinct pages do not certify independent authors, factual events or general-model pretraining.
+
+## Provenance and offline verification
+
+[Group membership](groups.jsonl) lists member IDs, page IDs, top-level thread if applicable, revision IDs and revision UTC. [Per-row provenance](provenance.jsonl) links the exact `oldid` and the saved parse response; hashes cover target/context UTF-8, normalized article text and raw response bytes. The `target` and `context` locators are **zero-based Unicode character offsets, end exclusive**, in the normalized rendered revision—not original wikitext or raw HTML. The verifier names the removed HTML elements and uses Beautiful Soup 4.15.0 with the standard Python `html.parser`, `.get_text()`, then Unicode-whitespace collapse and trim. `block` indexes the filtered prose blocks, from zero. Unmarked target and context are separate, each a contiguous slice of that document. The MediaWiki renderer can expand templates differently on a future fetch; the downloaded bytes, not a fresh rendering, define this release.
+
+[SHA256SUMS](SHA256SUMS) seals the reader packet, offsets, code, dispositions, manifests and 51 raw captures (five searches, 23 metadata responses and 23 rendered revisions). Raw SHA-256 in each receipt is over decompressed HTTP response bytes; the checksum list hashes the actual stored gzip files. No raw source is required by readers. Attribution: English Wikipedia contributors to the titled revisions linked in provenance, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), subject to Wikipedia's terms and separate rights in quotations. Excerpts remove markup and normalize whitespace; preserve attribution and source links when sharing permitted material.
+
+From repository root with the project Python:
+
+```sh
+D=.arkenos/runs/pluto-blind-reading/source
+(cd "$D" && shasum -a 256 -c SHA256SUMS)
+python -B "$D/verify.py"
+```
+
+The offline verifier does not use network access. It re-extracts all spans, checks page ID/title exclusions, ordering and discussion grouping, reruns the lexical screen, and checks byte equality of the regenerated packet, groups, provenance and [audit](audit.json).

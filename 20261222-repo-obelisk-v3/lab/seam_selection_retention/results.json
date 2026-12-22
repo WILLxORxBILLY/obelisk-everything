@@ -1,0 +1,198 @@
+{
+  "protocol_seal": "3128f3f42772cf81b6370623ec2ce0aa679e8815f24cf95cfbc66b5d9f1aec3d",
+  "episodes": 4096,
+  "selected": {
+    "phase": 1.5707963267948966,
+    "guard": {
+      "retained": "both reads",
+      "refused_cut": "context cut discards 0.0020531712618 bits, above 0.001"
+    },
+    "reads_per_episode": 3,
+    "actual_passive_reads": 12288,
+    "construction_audit": {
+      "valid_obelisk_run": true,
+      "missing": [],
+      "a_realization": "apex_extension",
+      "uses_apex_dynamics": true,
+      "a_status": {
+        "axiom_label": "A",
+        "reference_declared": {
+          "apex_alpha": -2.0,
+          "provenance": "Fixed Apex phase-retention fixture",
+          "resolution": [
+            3,
+            6
+          ],
+          "cutoff": [
+            0.45,
+            0.9
+          ],
+          "window": 40,
+          "rank_tol": 1e-12,
+          "quadrature": [
+            64,
+            48,
+            128
+          ],
+          "realization": "apex_self_adjoint_extension",
+          "convention": "psi(x) = q / (Omega rho) + p + o(1) as rho = |x - apex| -> 0, p = apex_alpha * q; Omega = pi (2 - sqrt 2); canon units (unit-height 45-degree cone); apex_alpha = inf is q = 0 (Friedrichs / Neumann)"
+        },
+        "realization_selected": "apex_self_adjoint_extension",
+        "installed": true,
+        "installed_condition": "finite_apex_alpha",
+        "engaged": {
+          "singular_coefficient_sq": 2.0795892670494953,
+          "non_cell_intensity": 0.5097984554639685,
+          "total_intensity": 0.6237475515074968
+        }
+      },
+      "state_dim": 48,
+      "n_interior": 40,
+      "placement_source": "declared",
+      "propagations": 4098,
+      "process_noise_steps": 0,
+      "last_process_noise_source": "",
+      "interior_queries": 1,
+      "exterior_queries": 1,
+      "reciprocal_updates": 0,
+      "instrument_updates": 0,
+      "passive_port_reads": 12288,
+      "unread_taps": 4,
+      "classical_port_reads": 0,
+      "coherent_writes": 0,
+      "first_moment_resets": 0,
+      "adaptations": 0,
+      "l3_readouts": 0,
+      "wide_span_cells": 4,
+      "activation_reads": 2,
+      "cell_firings": 0,
+      "silent_writes_blocked": 0,
+      "max_pairing_leakage": 2.4839301861845773e-15,
+      "max_phase_imag_norm": 0.7071067811865475,
+      "max_vphys_violation": 0.0
+    },
+    "preprobe_extraction_by_sign": [
+      0.3750000000000001,
+      0.3750000000000001
+    ],
+    "mean_bits": {
+      "guarded": 0.9899257890520421,
+      "full_history": 0.9899257890520421,
+      "forced_cut": 0.9907069772701007,
+      "snapshot_only": 0.992763206401924
+    }
+  },
+  "fixed": {
+    "phase": 0.7853981633974483,
+    "guard": {
+      "retained": "both reads",
+      "refused_cut": "context cut discards 0.00270965316731 bits, above 0.001"
+    },
+    "reads_per_episode": 3,
+    "actual_passive_reads": 12288,
+    "construction_audit": {
+      "valid_obelisk_run": true,
+      "missing": [],
+      "a_realization": "apex_extension",
+      "uses_apex_dynamics": true,
+      "a_status": {
+        "axiom_label": "A",
+        "reference_declared": {
+          "apex_alpha": -2.0,
+          "provenance": "Fixed Apex phase-retention fixture",
+          "resolution": [
+            3,
+            6
+          ],
+          "cutoff": [
+            0.45,
+            0.9
+          ],
+          "window": 40,
+          "rank_tol": 1e-12,
+          "quadrature": [
+            64,
+            48,
+            128
+          ],
+          "realization": "apex_self_adjoint_extension",
+          "convention": "psi(x) = q / (Omega rho) + p + o(1) as rho = |x - apex| -> 0, p = apex_alpha * q; Omega = pi (2 - sqrt 2); canon units (unit-height 45-degree cone); apex_alpha = inf is q = 0 (Friedrichs / Neumann)"
+        },
+        "realization_selected": "apex_self_adjoint_extension",
+        "installed": true,
+        "installed_condition": "finite_apex_alpha",
+        "engaged": {
+          "singular_coefficient_sq": 2.0795892670494953,
+          "non_cell_intensity": 0.5097984554639685,
+          "total_intensity": 0.6237475515074968
+        }
+      },
+      "state_dim": 48,
+      "n_interior": 40,
+      "placement_source": "declared",
+      "propagations": 4098,
+      "process_noise_steps": 0,
+      "last_process_noise_source": "",
+      "interior_queries": 1,
+      "exterior_queries": 1,
+      "reciprocal_updates": 0,
+      "instrument_updates": 0,
+      "passive_port_reads": 12288,
+      "unread_taps": 4,
+      "classical_port_reads": 0,
+      "coherent_writes": 0,
+      "first_moment_resets": 0,
+      "adaptations": 0,
+      "l3_readouts": 0,
+      "wide_span_cells": 4,
+      "activation_reads": 2,
+      "cell_firings": 0,
+      "silent_writes_blocked": 0,
+      "max_pairing_leakage": 2.4839301861845773e-15,
+      "max_phase_imag_norm": 0.7071067811865475,
+      "max_vphys_violation": 0.0
+    },
+    "preprobe_extraction_by_sign": [
+      0.3750000000000001,
+      0.3750000000000001
+    ],
+    "mean_bits": {
+      "guarded": 0.9904564013953859,
+      "full_history": 0.9904564013953859,
+      "forced_cut": 0.9915340480185638,
+      "snapshot_only": 0.992763206401924
+    }
+  },
+  "seam_effect": {
+    "mean_bits": -0.000530612343343795,
+    "se_bits": 0.0006545915794069627,
+    "normal_95_interval_bits": [
+      -0.0018136118389814417,
+      0.0007523871522938518
+    ]
+  },
+  "guard_cost": {
+    "mean_bits": 0.0,
+    "se_bits": 0.0,
+    "normal_95_interval_bits": [
+      0.0,
+      0.0
+    ]
+  },
+  "forced_cut_cost": {
+    "mean_bits": 0.0007811882180586973,
+    "se_bits": 0.001208657447843505,
+    "normal_95_interval_bits": [
+      -0.0015877803797145723,
+      0.003150156815831967
+    ]
+  },
+  "retention_effect": {
+    "mean_bits": -0.002837417349881837,
+    "se_bits": 0.0019778340519625514,
+    "normal_95_interval_bits": [
+      -0.006713972091728438,
+      0.0010391373919647635
+    ]
+  }
+}

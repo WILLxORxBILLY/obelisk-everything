@@ -1,0 +1,25 @@
+# Quantitative regular insertion exclusion (diameter 3, zero coupling)
+
+Let `(G*,Q*)` denote the stationary attaining triple in the response gauge, with signed port frame Q* (columns the ±1 eigenvectors of T). Let the four-mode generator in an energy-reducing decomposition be `H ⊕ x`, centered in [-3/2,3/2]. Write its port isometry as `[A;b]`, with a complex row b, and set `Q=A(I-b†b)^(-1/2)` (right polar projection). Define
+
+    t=asin(||b||₂),     k=.01 x²(2.25-x²),     r=.01,     M=100.
+
+Choose any unitary W on the triple taking Q* to Q, and put `s=||W† H W-G*||op`. Column phase gauges may be chosen consistently on both frames. One can minimize s over the residual stabilizer. Thus s allows *all* triple parameters to vary: it is precisely a generator distance after aligning the compressed signed ports; locally a close pair of frames admits a close unitary extension. Symmetries of the optimum can first be applied.
+
+**Claim.** For k>0, if
+
+    s ≤ k r³/(16 M),          ||b||₂ ≤ sin(r² sqrt(k/(16 M))),
+
+then `R4 ≤ R3(H,Q) - (k/2)t² ≤ F3 - (k/2)t²`, with F3 the attained maximum. The conditions are independent of the complex row direction. For a closed regular band at distance at least δ>0 from each of -1.5,0,1.5 one may replace k throughout by `.015 δ³`, since `x²≥δ²` and `(1.5-|x|)(1.5+|x|)≥1.5δ`. No assertion at collision. For instance δ=1/4 allows uniform s≤1.46484375e-13 and t≤3.827e-8 (rounded down for t).
+
+## Proof
+
+Work in the W-aligned frame. Put `H0=G*⊕x`, `H(s)=H0+sD` with D Hermitian, zero on the fourth mode, of operator norm ≤1. Write `u=Q* b†/||b||` for nonzero b. Let J send u to e4, e4 to -u and annihilate their perpendicular space. The full signed drive T(t) and projector P(t) are the conjugates of `T*⊕0,P*⊕0` by exp(tJ); this is exact because the top factor of the rotated port frame acts by cos(t) in the u direction and the bottom row is b. Below, `s,t` are complex variables and conjugation is analytically continued by using exp(-tJ) on the right. All estimates are uniform in D,u,x.
+
+1. **Coefficient at s=0.** Use the second-order relative score in `all-insertions.md` with unit input u (the coefficient of t², not the second derivative). In basis columns `(P*±T*)e1`, let Hrel denote its matrix and L the positive clearing denominator. The exact identities and contact divisibility from that note apply. The accompanying checker replays its interval interpolation, additionally bounding `98 < tr(-L Hrel) < 600` and `det(-L Hrel)>280 x²(2.25-x²)` in the regular band using one Bernstein leaf each. Hence `λmin(-L Hrel)≥det/tr`. The two basis columns are orthogonal, with norms ≤2, so a unit physical input has squared coordinate norm ≥1/4. L<110: the factors for center and nearest endpoint are ≤3.25, and the far endpoint factor is ≤10. Finally F3>10, giving the absolute coefficient `a02 ≤ -k`.
+
+2. **Uniform holomorphic bounds.** Use HS norms on matrices and induced norms on superoperators. On the closed bidisc |s|,|t|≤r, `X=(I+i ad_H(s))^-1 T(t)` exists: the unperturbed inverse is a contraction by diagonalizing H0, the perturbation is ≤2r. With subscript 0 denoting (0,0), `||T(t)-T0||, ||P(t)-P0|| ≤ dP = 1.415·2r/(1-2r)<.03` by the exponential series for ad_J. `||X-X0||≤dX=(dP+2r·.45)/(1-2r)<.04` by the resolvent identity. Here `||X0||=sqrt(S0)<.45`, `S0 in (.2,.202)`, `|C0|<.002`. The simple positive eigenvalue m of X0 lies in (.31,.32), all others ≤0. On its circle of radius .05 the X0 resolvent has op norm ≤20. The Neumann bound keeps the Riesz projector holomorphic of rank one on the bidisc, defining a single eigenvalue λ with |λ|<.37. Define the holomorphic extension `f=4λ²/(S²+C²)` with `S=Tr X²,C=Tr(PX)` (no conjugations in these traces). By trace Cauchy-Schwarz, `|S-S0|≤dS=dX(.9+dX)` and `|C-C0|≤dC=dP(.45+dX)+1.415dX`. Thus `|S²+C²|≥.2²-dS(.404+dS)-dC(.004+dC)>.015` and |f|≤M. For real parameters in the claimed neighborhood |s|,|t|<1e-5 (k≤.013). Repeating the dX estimate at 1e-5 gives dX<.0001, so Weyl's inequality and the certified absolute gap >.0014 keep λ dominant in absolute value. Therefore f is the actual score there, including at t=0.
+
+3. **Cauchy remainder including triple variation.** Reflection in the fourth coordinate swaps t and -t, preserving f, even off the real slice. Taylor coefficients satisfy `|aij|≤M r^(-i-j)` and vanish for odd j. Subtract f(s,0) exactly. For |s|,|t|≤r/2 the change of the quadratic coefficient from its value at 0 is ≤2M|s|/r³ by summing the geometric series. After division by t², terms of t-degree ≥4 are ≤4M t²/r⁴ by summing both series. Under the stated thresholds these errors total ≤3k/8, proving the asserted weaker k/2 loss. When t=0 there is equality with the comparison triple. Feasibility of this triple follows by restriction of the original generator; no error in F3 or assumed score deficit for the triple is used.
+
+Replay: `python3 -B /tmp/eta3regular/check.py [mini_repo_dir]` (mpmath). This supplements, not replaces, the stationary root and exact divisibility proofs in the mini repo. No optimization searches or finite-difference derivatives are used.

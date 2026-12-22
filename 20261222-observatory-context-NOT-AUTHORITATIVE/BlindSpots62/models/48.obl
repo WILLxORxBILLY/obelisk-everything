@@ -1,0 +1,20 @@
+model NecessaryCarrier { case [w000,w001,w010,w011,w100,w101,w110,w111] }
+read left_mark = [0,0,0,0,1,1,1,1]
+read right_mark = [0,0,1,1,0,0,1,1]
+read carrier_before = [0,1,0,1,0,1,0,1]
+read required_comparison = other(left_mark,right_mark)
+read carrier_after = other(carrier_before,required_comparison)
+read endpoint_comparison = other(carrier_before,carrier_after)
+refute covers(carrier_after,required_comparison)
+refute covers(carrier_before,required_comparison)
+prove covers(endpoint_comparison,required_comparison)
+prove covers([carrier_before,carrier_after],required_comparison)
+prove covers([carrier_before,required_comparison],carrier_after)
+read sharedLabel = [0,0,1,1,1,1,0,0]
+prove covers([carrier_after,sharedLabel],required_comparison)
+prove covers([carrier_before,sharedLabel],required_comparison)
+prove covers([carrier_after,carrier_before],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0]
+prove covers([carrier_after,carrier_before,acquired],[required_comparison])
+prove covers([carrier_after,carrier_before,required_comparison],acquired)
+prove covers([carrier_after,carrier_before,acquired],sharedLabel)

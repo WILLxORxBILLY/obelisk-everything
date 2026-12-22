@@ -1,0 +1,191 @@
+{
+  "m": 8,
+  "c": "1/4",
+  "omega": 1,
+  "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "precision_bits": 200,
+  "eigenvalues_exact": [
+    "3/2+0*sqrt2",
+    "1+1/4*sqrt2",
+    "1+0*sqrt2",
+    "1+-1/4*sqrt2",
+    "1/2+0*sqrt2"
+  ],
+  "eigenvalues_distinct": true,
+  "cases": {
+    "one sensor {0}": {
+      "sensors": [
+        0
+      ],
+      "claimed_rank": 10,
+      "blind_eigenvectors": [
+        {
+          "k": 1,
+          "lambda": "1+1/4*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "0+1/2*sqrt2",
+            "1+0*sqrt2",
+            "0+1/2*sqrt2",
+            "0+0*sqrt2",
+            "0+-1/2*sqrt2",
+            "-1+0*sqrt2",
+            "0+-1/2*sqrt2"
+          ]
+        },
+        {
+          "k": 2,
+          "lambda": "1+0*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "1+0*sqrt2",
+            "0+0*sqrt2",
+            "-1+0*sqrt2",
+            "0+0*sqrt2",
+            "1+0*sqrt2",
+            "0+0*sqrt2",
+            "-1+0*sqrt2"
+          ]
+        },
+        {
+          "k": 3,
+          "lambda": "1+-1/4*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "0+1/2*sqrt2",
+            "-1+0*sqrt2",
+            "0+1/2*sqrt2",
+            "0+0*sqrt2",
+            "0+-1/2*sqrt2",
+            "1+0*sqrt2",
+            "0+-1/2*sqrt2"
+          ]
+        }
+      ],
+      "upper_bound_exact": 10,
+      "lower_bound_certified": 10,
+      "gram_det_midpoint": "5.37390066853804e-20",
+      "gram_det_radius": 5.02886722085624e-69,
+      "rows_used": 10,
+      "rows_available": 12,
+      "certified": true
+    },
+    "opposite {0, 4}": {
+      "sensors": [
+        0,
+        4
+      ],
+      "claimed_rank": 10,
+      "blind_eigenvectors": [
+        {
+          "k": 1,
+          "lambda": "1+1/4*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "0+1/2*sqrt2",
+            "1+0*sqrt2",
+            "0+1/2*sqrt2",
+            "0+0*sqrt2",
+            "0+-1/2*sqrt2",
+            "-1+0*sqrt2",
+            "0+-1/2*sqrt2"
+          ]
+        },
+        {
+          "k": 2,
+          "lambda": "1+0*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "1+0*sqrt2",
+            "0+0*sqrt2",
+            "-1+0*sqrt2",
+            "0+0*sqrt2",
+            "1+0*sqrt2",
+            "0+0*sqrt2",
+            "-1+0*sqrt2"
+          ]
+        },
+        {
+          "k": 3,
+          "lambda": "1+-1/4*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "0+1/2*sqrt2",
+            "-1+0*sqrt2",
+            "0+1/2*sqrt2",
+            "0+0*sqrt2",
+            "0+-1/2*sqrt2",
+            "1+0*sqrt2",
+            "0+-1/2*sqrt2"
+          ]
+        }
+      ],
+      "upper_bound_exact": 10,
+      "lower_bound_certified": 10,
+      "gram_det_midpoint": "0.000453192540096306",
+      "gram_det_radius": 7.212064370917755e-59,
+      "rows_used": 10,
+      "rows_available": 24,
+      "certified": true
+    },
+    "cells {0, 2}": {
+      "sensors": [
+        0,
+        2
+      ],
+      "claimed_rank": 14,
+      "blind_eigenvectors": [
+        {
+          "k": 2,
+          "lambda": "1+0*sqrt2",
+          "w": [
+            "0+0*sqrt2",
+            "1+0*sqrt2",
+            "0+0*sqrt2",
+            "-1+0*sqrt2",
+            "0+0*sqrt2",
+            "1+0*sqrt2",
+            "0+0*sqrt2",
+            "-1+0*sqrt2"
+          ]
+        }
+      ],
+      "upper_bound_exact": 14,
+      "lower_bound_certified": 14,
+      "gram_det_midpoint": "4.01396323044101e-14",
+      "gram_det_radius": 3.4441680153006234e-66,
+      "rows_used": 14,
+      "rows_available": 24,
+      "certified": true
+    },
+    "adjacent {0, 1}": {
+      "sensors": [
+        0,
+        1
+      ],
+      "claimed_rank": 16,
+      "blind_eigenvectors": [],
+      "upper_bound_exact": 16,
+      "lower_bound_certified": 16,
+      "gram_det_midpoint": "2.09848958314562e-21",
+      "gram_det_radius": 1.5563160982436189e-72,
+      "rows_used": 16,
+      "rows_available": 24,
+      "certified": true
+    }
+  },
+  "all_certified": true
+}

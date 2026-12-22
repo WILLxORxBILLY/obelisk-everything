@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six-profile cap readout in Hilbert space</title>
+<style>
+body{background:#f4f2ed;color:#182723;font:16px system-ui;margin:0}
+main{max-width:760px;margin:auto;padding:23px}
+canvas{display:block;width:100%;height:auto;background:white;border-radius:12px}
+label,select{margin:.8em .4em .8em 0}
+p{line-height:1.55}
+</style>
+<main>
+<h1>Six-profile cap readout</h1>
+<select hidden id="test"><option value="native">Six native profiles</option></select>
+<label>View angle <input type="range" min="-60" max="60" value="0"></label>
+<canvas width="720" height="390" aria-label="Three orthonormal Hilbert directions with two preparation vectors"></canvas>
+<p id="result"></p>
+<h2>Detector reference</h2><p>Sixteen signed levels in the second bin. The other bins use zero reference.</p><canvas id="chips" width="720" height="220"></canvas></main>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const test=document.querySelector('#test'), angle=document.querySelector('input'), result=document.querySelector('#result');
+function project([x,y,z]) {
+  const a=Number(angle.value)*Math.PI/180;
+  const u=y*Math.cos(a)-z*Math.sin(a), v=y*Math.sin(a)+z*Math.cos(a);
+  return [335+175*u-105*v, 254-166*x+47*u+65*v];
+}
+function line(p,q,color,width=1.6) {
+  ctx.beginPath();ctx.moveTo(...project(p));ctx.lineTo(...project(q));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+}
+function draw() {
+  ctx.clearRect(0,0,720,390);
+  const origin=[0,0,0], odd=test.value==='odd';
+  const directions=odd?['Common even write','Cap packet','Outside packet']:['Common midpoint direction','Endpoint-kernel direction','Perpendicular direction'];
+  const axes=[[1.2,0,0],[0,1.2,0],[0,0,1.2]];
+  ctx.font='16px system-ui';
+  axes.forEach((end,i)=>{
+    line(origin,end,'#9daaa2');
+    const [x,y]=project(end);ctx.fillStyle='#23382e';
+    ctx.fillText(directions[i],x+(i===2?-115:8),y-8);
+  });
+  if(!odd) line(origin,[0,-1.2,0],'#9daaa2');
+  const dComponent=.3247383529/Math.sqrt(.7784081732);
+  const commonComponent=Math.sqrt(1-dComponent*dComponent);
+  const u=Math.sqrt(.999), v=Math.sqrt(.001);
+  const states=odd?[[u,v,0],[u,0,v]]:[[commonComponent,-dComponent,0],[commonComponent,dComponent,0]];
+  states.forEach((state,i)=>{
+    const color=i?'#6451a4':'#087a61';line(origin,state,color,2.6);
+    const [x,y]=project(state);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill();
+  });
+  ctx.fillStyle='#087a61';ctx.fillText(odd?'Cap packet: mass 0.001':'Pure 13: cap mass 0',35,333);
+  ctx.fillStyle='#6451a4';ctx.fillText(odd?'Outside packet: mass 0':'Reflected 13: cap mass above 0.0007162',35,361);
+  result.textContent=odd?
+    'The packet directions depend on the frozen reference. Their linear terms vanish on both detector outputs; the common reference-offset record fits both preparations.' :
+    'The direct wave simulation gives half-differences 0.0000000538 and 0.0000837571 for two preparations with equal endpoint totals. Green shows pure 13 and purple its reflection.';
+}
+angle.addEventListener('input',draw);test.addEventListener('change',draw);draw();
+</script>
+
+<script>const chips=document.getElementById("chips").getContext("2d");chips.strokeStyle="#80948c";chips.beginPath();chips.moveTo(8,137);chips.lineTo(712,137);chips.stroke();
+chips.fillStyle="#087a61";chips.fillRect(8.000,108.856,37.803,28.144);
+chips.fillStyle="#087a61";chips.fillRect(46.803,45.232,43.346,91.768);
+chips.fillStyle="#087a61";chips.fillRect(91.150,20.075,43.346,116.925);
+chips.fillStyle="#087a61";chips.fillRect(135.496,66.247,43.346,70.753);
+chips.fillStyle="#6451a4";chips.fillRect(179.843,137.000,43.346,21.022);
+chips.fillStyle="#6451a4";chips.fillRect(224.189,137.000,43.346,56.289);
+chips.fillStyle="#6451a4";chips.fillRect(268.535,137.000,43.346,13.520);
+chips.fillStyle="#087a61";chips.fillRect(312.882,114.382,43.346,22.618);
+chips.fillStyle="#087a61";chips.fillRect(357.228,109.639,43.346,27.361);
+chips.fillStyle="#087a61";chips.fillRect(401.575,129.901,43.346,7.099);
+chips.fillStyle="#6451a4";chips.fillRect(445.921,137.000,43.346,14.777);
+chips.fillStyle="#6451a4";chips.fillRect(490.268,137.000,43.346,14.277);
+chips.fillStyle="#087a61";chips.fillRect(534.614,131.866,43.346,5.134);
+chips.fillStyle="#087a61";chips.fillRect(578.961,121.547,43.346,15.453);
+chips.fillStyle="#6451a4";chips.fillRect(623.307,137.000,43.346,7.562);
+chips.fillStyle="#087a61";chips.fillRect(667.654,136.754,43.346,0.246);
+</script>

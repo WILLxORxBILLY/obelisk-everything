@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "claim_id": "sealed-mirror-heat-kernel",
+  "repository": {
+    "commit": "d5bb3d2780d14a7f21f2f181f683572132f9e55e",
+    "dirty": true
+  },
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "-c",
+    "import subprocess,sys; subprocess.run([sys.executable,'-B','arena/fold_memory/ranks.py'],check=True); subprocess.run([sys.executable,'-B','arena/fold_memory/residues.py','--convex'],check=True)"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Exact host ranks and corner ratios; Bessel determinant residues, coefficient identities, convex cofactor checks and both counterexample conventions.",
+    "coefficient_domain": "Rational and integer arithmetic; rank lower bounds modulo 65537 with characteristic-zero upper bounds.",
+    "conventions": "Sealed observable generator, volume-weighted unordered pair fold, unit corner indicators.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/fold_memory/forecast.md",
+      "arena/fold_memory/ranks.py",
+      "arena/fold_memory/ranks.json",
+      "arena/fold_memory/residues.py",
+      "arena/fold_memory/polynomial.md"
+    ],
+    "bounds": {
+      "host_sizes": [
+        2,
+        3,
+        4,
+        8,
+        16,
+        32
+      ],
+      "equal_half_residue_sizes": [
+        4,
+        8,
+        16,
+        32,
+        33,
+        64,
+        128,
+        256
+      ],
+      "convex_symbolic_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "non_claims": [
+      "Full nonconstant rank at untested equal-half sizes; experimental observability of every hidden direction."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T21:20:42.105117+00:00",
+    "runtime_seconds": 4.56297,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 300.0,
+    "max_output_bytes": 65536,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": 250,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/fold_memory/forecast.md",
+    "arena/fold_memory/ranks.py",
+    "arena/fold_memory/ranks.json",
+    "arena/fold_memory/residues.py",
+    "arena/fold_memory/polynomial.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/hosts.py",
+      "sha256": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665",
+      "sha256_after": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665"
+    },
+    {
+      "path": "arena/fold_memory/forecast.md",
+      "sha256": "aa95e1b5449a1db1127154611819ca5c5449a38f1e1553f6f8e5e1f2fba08d9e",
+      "sha256_after": "aa95e1b5449a1db1127154611819ca5c5449a38f1e1553f6f8e5e1f2fba08d9e"
+    },
+    {
+      "path": "arena/fold_memory/ranks.py",
+      "sha256": "e75063150b0f611751c8b1caafd2e43883ed25651b5d80b0ae28fa946c7fd57e",
+      "sha256_after": "e75063150b0f611751c8b1caafd2e43883ed25651b5d80b0ae28fa946c7fd57e"
+    },
+    {
+      "path": "arena/fold_memory/ranks.json",
+      "sha256": "bbee6a554e7ef5790851a3e644aab6a7a914a05b75a4e04ee59609acca5009a4",
+      "sha256_after": "bbee6a554e7ef5790851a3e644aab6a7a914a05b75a4e04ee59609acca5009a4"
+    },
+    {
+      "path": "arena/fold_memory/residues.py",
+      "sha256": "e637faefb29883c6b33b1a59b6b79270f3e93b42920e1e6289e2b0522e87d88f",
+      "sha256_after": "e637faefb29883c6b33b1a59b6b79270f3e93b42920e1e6289e2b0522e87d88f"
+    },
+    {
+      "path": "arena/fold_memory/polynomial.md",
+      "sha256": "ca8458d80fcf1c9f79be48914dc8ca830381f62e5a166ea8b429ad17fdc7de5e",
+      "sha256_after": "ca8458d80fcf1c9f79be48914dc8ca830381f62e5a166ea8b429ad17fdc7de5e"
+    }
+  ],
+  "output_directory": ".lake/scaling-receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": ".lake/scaling-receipt/stdout.txt",
+      "sha256": "ae4d3fabe5986d746d3b728c98b4c94ee7b2dbfe1f56828dafd21307ed229523",
+      "kind": "log"
+    },
+    {
+      "path": ".lake/scaling-receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

@@ -1,0 +1,19 @@
+# Finite four-mode primal certificate: F4 < 10.0015
+
+Assume a candidate scores at least Q=10.0015. By the finite dual-cost localization in `lab/eta3-finite-challenge/eta3_dual_tail_compression.md`, represent the normalized response D as diag(1,-k,p,q), b=1-k in [0,.02445], p,q=-b/2 ± w with 0<=w<=.02995. Center G to norm <=h=1.5, and rephase G12=i y, 1.456<=y<=h. Write δ=h²-y². If the candidate does not exceed the threshold used by that localization it is already below Q.
+
+U=D+i[G,D], d=Tr(U²)/2, ell=Tr(D²)/2, j=Tr(DU²). The drive is U/sqrt(d), rank two, and the score is d/(ell²+j²/(4d)). Let K_s be the real Gram (outer product real part) of (G1s,G2s), with s identified by its response p or q. These are positive, and sum K_s<=δ I by testing G on a real unit vector on the anchor coordinates. The two anchor outputs contain imaginary ±y times the other coordinate and real diagonal terms; their squared norm is >=y². This budget is joint, not one separate full budget per tail.
+
+The anchor block of U is [[1,(1+k)y],[(1+k)y,-k]] with determinant -L=-(k+(1+k)²y²). Hence the full primal Schur residual vanishes (rank two); both its diagonal equations, for weak coordinates s=p,q individually, read
+
+    -Ls + k(1-s)² K11_s -(k+s)² K22_s -2(1+k)y(1-s)(k+s)K12_s = 0.
+
+Also d=ell+sum_(i<j) (Di-Dj)² |Gij|², j=sum Di³+sum_(i<j)(Di+Dj)(Di-Dj)² |Gij|². Choose t=.00502, l=Qt/2, A=1+Qt²/4, g_s=g+ga*s, g=.9532, ga=-.815. From j²/d>=2tj-t²d and Q<=score, A d-Q ell²-l j>=0. Subtract both zero residuals with respective weights g_s. Bound |G34|²<=h² (its coefficient (A+l*b)(p-q)² is positive). This gives
+
+    0 <= O + δ S + sum_s Tr(N_s K_s).
+
+O,S are the exact polynomials in lines 7-8 of `/tmp/eta3_primal_rot.py`, obtained by splitting y²=h²-δ. N_s has entries (1-s)²(A-l(1+s)-g_s*k), (k+s)²(A+l(k-s)+g_s), and offdiag g_s*(2-b)*y*(1-s)*(k+s). The script represents the offdiag initially at h and then subtracts g_s*(2-b)*(1-s)*(k+s)*δ/(h+y) with rational outward bounds.
+
+Uniform majorization on each closed rational box: in the fixed orthonormal basis proportional to (.716,1),(1,-.716) let N'_s=[[a,z],[z,m]]. The script proves m<0, bounds a+z²/(-m) from above and takes the nonnegative maximum B over both tails. Then N'_s<=diag(B,0) by the Schur criterion, whence sum Tr(N_s K_s)<=δ B. For the s=-b/2-w branch the sign of odd w powers flips. Each monomial in the nonnegative box variables b,w is bounded by the appropriate endpoints; y is handled via h+y in [2.956,3]. The recursion accepts only when O+δ(S+B)<0 everywhere. It covers all boxes by exact bisection: `python /tmp/eta3_primal_rot.py 10.0015` (SymPy available in repo root's shared venv) gave 18195 nodes, max depth 26. This proves strict exclusion of every configuration scoring Q or more. Compactness makes the bound strict also for the maximum. It does not exclude scores between F3 and 10.0015.
+
+A separate actual-vs-dual residual estimate (not needed by the numerical cover): let B be the unit normalized dual probe, rho=-B*X B, m=||X||, n=-lambda_min X. For aligned port u0 (top Riccati eigenvector) compute X0 by the original finite linear resolvent, and R0=||(I-BB*)X0 B||. Then (n-rho)(m+rho)>=||(I-BB*)X B||² by positivity of (X+nI)(mI-X). With a=sin(angle(u,u0)), resolvent contractivity (average of unitary conjugations) gives ||X-X0||<=a. Meanwhile rho C>=1+(1+r)gap(Y)*a² by the exact Rayleigh dual identity. In the competing localization (1+r)gap(Y)>.9, C>3.16, m+rho<=2m<.65 since k>.97555 and n<1/sqrt(Q0). Thus n C-1 >= .9a²+4.86(R0-a)_+² >= .75 R0². This is uniform and finite, but not a claim that R0 has a positive lower bound on the whole box.

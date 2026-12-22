@@ -1,0 +1,20 @@
+{
+  "id": "umpire_zone_field",
+  "title": "Umpire zone field: bridge-propagated 3D interior field read at pitch locations, cone vs 30/60-degree cones, cylinder twin and flat, with real A (rulebook zone)",
+  "date_utc": "2026-11-22",
+  "track": "competitive-benchmark",
+  "status": "explore",
+  "time_indexing": "classical-time",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [
+    "cone 30 deg, same abstract cells, native profiles",
+    "cone 60 deg, same abstract cells, native profiles",
+    "volume-preserving cylinder twin (identical G and point readings; stiffness differs)",
+    "flat meridional triangle (no taper)"
+  ],
+  "seal_sha256": null,
+  "verdict": "INVALID",
+  "notes": "INVALID as a test of Obelisk (Will, 2026-11-22): the construction was not properly invoked (no apex/A role, one field, nominal bridge with no joint state or informative phase, no R-025 cast-footprint feedback, no L2 gating or L3 readouts, thin hand-laid cells, hand-declared chart, Obelisk only a residual on a league logistic). Rival hosts were derived from the canon cone, so they are construction-relative. Results describe this feature map only. Design only (claude:1b1b474a). Built to close the four gaps found in oscillator_network_benchmark: bridge does the forecasting, field read at physical locations, rival hosts through the same pipeline, real A. 2024 dev, 2025 one look, 2026 sealed blind. See protocol.md. Dev 2024 + 2025 look done: gate H0 FAILS (propagation = static; tuned lam, th1 ~ 0), so geometry-through-dynamics is untestable here; cone45 ties the twin (same G/readings) but beats cone30, cone60 and the flat slab on 2025 (CI excl. 0); the flat perimeter kernel reader is best overall and H2 noninferiority fails on the look (+0.00027, upper +0.00067). GBT not run (hook). 2026 sealed and untouched. The earlier cylinder-transplant-equivalence ceiling entry was removed: an INVALID manifest claims no ceiling break (the cone45 vs twin tie remains a reduced-model finding only).",
+  "invalidated_by": "Will, 2026-11-22",
+  "invalid_reason": "INVALID as a test of Obelisk (Will, 2026-11-22): the construction was not properly invoked (no apex/A role, one field, nominal bridge with no joint state or informative phase, no R-025 cast-footprint feedback, no L2 gating or L3 readouts, thin hand-laid cells, hand-declared chart, Obelisk only a residual on a league logistic). Rival hosts were derived from the canon cone, so they are construction-"
+}

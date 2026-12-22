@@ -1,0 +1,19 @@
+# Pluto source recovery — evidence acquisition
+
+The [source packet](../../../lab/pluto_reference/data/README.md) reproduces offline: 4,361 public revision-metadata rows, 46 complete historical wikitexts (43 selected plus 3 immediate parents), and 47 located passages. The packet distinguishes what the sources say from the 13 candidate admission decisions. No same-request Trends series was recovered. [Verification](verification.json) · [clean-copy challenge](portability.json).
+
+Fixed target: “Pluto is the ninth planet”. Recover and authenticate the prior independently pinned Wikipedia observations and a Google Trends *same-request* export, if any. The historical package, not a plot or transcript, is the candidate inventory. Scope is source evidence; no coordinates, color, interpolation, stance from edit counts, or non-request substitute.
+
+Expected before retrieval: many of the quoted passages should reproduce in fixed MediaWiki revisions; the original archive does not include a Trends timeline. Test both with read-only requests and named local searches. Search budget: the original package, local Downloads/export candidates and prior workspace records, then the documented official same-request route. Stop once the exact series is recovered or bounded searches and official access are exhausted. Keep transport errors separate from data.
+
+Run input: `~/Downloads/obelisk-pluto-A-research.zip`, SHA-256 `ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b`. Deterministic extraction; no stochastic seed. The [manifest](../../../lab/pluto_reference/data/source_manifest.json) records exact file and archive-member hashes.
+
+## Decisions and evidence
+
+- The Nov 27 prior record named the ZIP. Its 20 Pluto lead extracts and nine contextual passages all match freshly pinned revision identities, UTC times and source text. The 4,361 metadata records match the new pagination; they are not a corpus of 4,361 stance judgments. [Coverage](../../../lab/pluto_reference/data/coverage.json).
+- A TLS timeout interrupted the main acquisition after the pinned text and three metadata responses. Nothing partial was called complete. The resumed collector verified saved URLs and body SHA-256 before reuse, then finished all 16 page/windows. [Initial log](capture.log) · [resumed log](capture-resumed.log) · [per-request receipts](../../../lab/pluto_reference/data/raw/http/requests.jsonl).
+- The archive has no index CSV; a five-item Explore GET returned 429. [Original receipt](explore-receipt.json) · [bounded local inventory](local-export-search.json). Fresh Google acquisition belongs to Starscream's [separate record](../pluto-trends-recovery/README.md). I reran the [offline companion test](companion-trends-verification.json); distinct rank and count bounds stay annotations, not search-index points or stance.
+- The [47-key passage ledger](../../../lab/pluto_reference/data/passages.jsonl) was frozen before integration. A subsequent exact-parent check strengthened three flyby non-writes without changing it: July 13, 14 and 18 retained the same historical rank clause verbatim. [Direct pairs](../../../lab/pluto_reference/data/flyby_parent_checks.jsonl). The actual body replacement and restoration in 2006 were 45 seconds apart; [comparison edges](../../../lab/pluto_reference/data/adjacent_edits.jsonl) distinguish adjacent revisions from mere snapshots.
+- [Portability test code](check_portability.py) copied 49 files to an empty temporary workspace with no real HOME, model or network access, rebuilt the six tables byte-for-byte, recovered the embedded question from its raw locator, and rejected five altered copies. Different original sources or undisclosed history could change coverage; deterministic checks do not establish agreement between human coders.
+
+For questions about a judgment, use the stable passage ID; comments here can point to the exact words without relying on a whole-article label.

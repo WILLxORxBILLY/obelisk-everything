@@ -1,0 +1,16 @@
+{
+  "id": "gradient_budget_probe",
+  "title": "Same-physical-budget geometry test: cone vs cylinder gradient-energy budgets select the layout exponent",
+  "date_utc": "2026-11-22",
+  "track": "geometry-audit",
+  "status": "explore",
+  "time_indexing": "instantaneous",
+  "breaks_ceilings": ["cylinder-transplant-equivalence"],
+  "rival_geometries_equal_budget": [
+    "cylinder-native cells under the cylinder's own gradient budget",
+    "cone cells transplanted to the area-matched cylinder (exact twin: same G)",
+    "freely learned layout exponent over the same search grid"
+  ],
+  "verdict": "PASS",
+  "notes": "Synthetic mechanism test only. Same G (2e-16), different physical energy (122 vs 5290). Cone budget selects alpha=1 (m ~ D), cylinder budget alpha=0. Capture-optimal alpha is 1.00 on cone-physical fields and 0.00 on the cylinder-homogeneous field; Theorem 5's alpha=2 is worst everywhere. Positive controls obey the cone metric by construction; real held-out data still required."
+}

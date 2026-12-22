@@ -1,0 +1,20 @@
+{
+  "claim_id": "obelisk-stationary-port-likelihood-bounded-comparison",
+  "mathematics": {
+    "assertion_tested": "Paired finite-budget estimation and likelihood-ratio set comparison on one commuting control and one fixed noncommuting engine fixture.",
+    "coefficient_domain": "Exact centered-Gaussian and Gamma-difference likelihood formulas evaluated in floating point.",
+    "conventions": "Signed g in engine damping-rate units, circular complex process noise, real phase-zero homodyne on independent stationary copies.",
+    "inputs": ["H=0 with the reference ports", "three_mode_family(4,0.35) selected by |Tr(PX)|/Tr(X^2)>1/2", "k0=1, D_complex=I, vacuum and added detector variance 0.5 each"],
+    "bounds": {"g_true": 0.12, "g_domain": [-0.75, 0.75], "trials_per_fixture": 400, "readings_per_dataset": 4096, "grid_points": [321, 1281]},
+    "non_claims": ["No exact global optimization certificate.", "No finite-sample coverage guarantee, physical calibration claim, or general risk ordering."]
+  },
+  "execution_artifacts": [
+    "lab/port_likelihood_comparison/run.py",
+    "engine/coherent_bridge/coactivity_acquisition.py",
+    "engine/coherent_bridge/coactivity_overhead.py",
+    "engine/coherent_bridge/obelisk_system.py",
+    "engine/coherent_bridge/smooth_profiles.py"
+  ],
+  "software": [{"name": "Python", "version": "3.12.16"}, {"name": "NumPy", "version": "2.5.5"}, {"name": "SciPy", "version": "1.18.1"}],
+  "randomness": {"used": true, "generator": "NumPy PCG64 with SeedSequence children per fixture and readout arm", "seed": 42}
+}

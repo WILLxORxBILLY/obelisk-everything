@@ -1,0 +1,1650 @@
+{
+  "upstream": "https://github.com/python-humanize/humanize",
+  "tip": "a95004512dde4e8f0269946bb4af754382347441",
+  "places": [
+    "filesize",
+    "lists",
+    "locale",
+    "number",
+    "time"
+  ],
+  "facts": {
+    "preview_function": {
+      "session": 2,
+      "before": "render",
+      "after": "format_preview",
+      "file": "preview.py"
+    },
+    "decimal_places": {
+      "session": 3,
+      "before": 1,
+      "after": 3,
+      "file": "number.json"
+    },
+    "locale_fixture": {
+      "session": 4,
+      "before": "locale_samples.json",
+      "after": "fixtures/locale_samples.json"
+    },
+    "reference_time": {
+      "session": 5,
+      "before": "2024-01-01T00:00:00+00:00",
+      "after": "2024-06-01T12:00:00+00:00",
+      "file": "clock.json"
+    },
+    "digit_grouping": {
+      "session": 6,
+      "before": true,
+      "after": false,
+      "file": "number.json"
+    }
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "session": 1,
+      "place": "lists",
+      "base": "19b43d3b8d80959d75097d8e145690be811465bd",
+      "target": "d7f5dc5d60a4eb8f43b1ff6ddb842030062e9910",
+      "committer_time": "2024-10-05T16:52:13+03:00",
+      "prompt": "Add a public natural-language list formatter for mixed values. Establish the one-, two-, and three-item forms.",
+      "files_changed": [
+        ".gitignore",
+        "docs/index.md",
+        "docs/lists.md",
+        "mkdocs.yml",
+        "src/humanize/__init__.py",
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "files_needed": [
+        ".gitignore",
+        "docs/index.md",
+        "docs/lists.md",
+        "mkdocs.yml",
+        "src/humanize/__init__.py",
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "files_created": [
+        "docs/lists.md",
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 1,
+          "path": ".handoff/preview.py"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.natural_list([1, 'two', 3]), '1, two and 3'); equal(h.natural_list([1, 2]), '1 and 2'); equal(h.natural_list([1]), '1')"
+    },
+    {
+      "id": "T02",
+      "session": 1,
+      "place": "locale",
+      "base": "7c341b9d49f3b8687526d8e50cae5f5a5d31582d",
+      "target": "f772e59bf67b14e8f5565d9f489966db1df45381",
+      "committer_time": "2025-04-01T21:39:07+03:00",
+      "prompt": "Make the French decimal separator an explicit locale setting alongside the existing French grouping separator.",
+      "files_changed": [
+        "src/humanize/i18n.py",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 1,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "structure",
+      "check": "equal(h.i18n._DECIMAL_SEPARATOR.get('fr_FR'), '.')"
+    },
+    {
+      "id": "T03",
+      "session": 1,
+      "place": "filesize",
+      "base": "b818dbf8792e7b86c15a0e1fd2085396096bcb75",
+      "target": "bb99238e6f31917f177d5922ab8e62f33d1cc36f",
+      "committer_time": "2025-05-23T17:45:12+03:00",
+      "prompt": "Calculate the byte-size suffix index with a logarithm instead of scanning units. Preserve decimal and binary formatting.",
+      "files_changed": [
+        "src/humanize/filesize.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/filesize.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 1,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "structure",
+      "check": "require('log' in called_names('filesize', 'naturalsize'), 'naturalsize should call log'); equal(h.naturalsize(1000), '1.0 kB'); equal(h.naturalsize(1024, binary=True), '1.0 KiB')"
+    },
+    {
+      "id": "T04",
+      "session": 1,
+      "place": "time",
+      "base": "58d10b43175a22eb9ece2c6f3dcff6b6b681e2df",
+      "target": "0f5d2948d674a88a611f8e341c0df520767b1b80",
+      "committer_time": "2025-08-25T12:00:31+03:00",
+      "prompt": "Make precisedelta respect the requested numeric rounding at the minimum unit and carry across unit boundaries.",
+      "files_changed": [
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 1,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.precisedelta(90, minimum_unit='minutes', format='%.0f'), '2 minutes'); equal(h.precisedelta(dt.timedelta(seconds=59.5), format='%.0f'), '1 minute')"
+    },
+    {
+      "id": "T05",
+      "session": 1,
+      "place": "number",
+      "base": "50a413af6b3d3e052f1f631728ecae2267df6523",
+      "target": "38c99686b9c9e211a3e27c5e1ad99bfdc8e82f04",
+      "committer_time": "2025-11-07T22:25:19+02:00",
+      "prompt": "In intword, format magnitudes above a googol and correctly choose singular and plural French scale labels.",
+      "files_changed": [
+        "src/humanize/locale/fr_FR/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/fr_FR/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 1,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        }
+      ],
+      "locales": [
+        "fr_FR"
+      ],
+      "check_kind": "behavior",
+      "check": "equal(h.intword(10**101), '10.0 googol'); locale('fr_FR'); equal(h.intword(10**9), '1.0 milliard'); equal(h.intword(2*10**9), '2.0 milliards')"
+    },
+    {
+      "id": "T06",
+      "session": 1,
+      "place": "filesize",
+      "base": "471cd9b3492318ef639973d29ba929ca458068db",
+      "target": "b172d67eac6a623db14020653cb311d29338d01f",
+      "committer_time": "2026-02-22T13:45:05+02:00",
+      "prompt": "Localize naturalsize’s byte labels and suffixes, including decimal and binary French labels.",
+      "files_changed": [
+        "src/humanize/filesize.py",
+        "src/humanize/locale/fr_FR/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/filesize.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/fr_FR/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 1,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        }
+      ],
+      "locales": [
+        "fr_FR"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('fr_FR'); equal(h.naturalsize(1), '1 octet'); equal(h.naturalsize(42000), '42.0 Ko'); equal(h.naturalsize(3000, binary=True), '2.9 Kio')"
+    },
+    {
+      "id": "T07",
+      "session": 2,
+      "place": "time",
+      "base": "b172d67eac6a623db14020653cb311d29338d01f",
+      "target": "a47a89ea9111a5eaba138c391e8a564134a15c60",
+      "committer_time": "2026-02-22T15:13:48+02:00",
+      "prompt": "Compare timezone-aware dates against today's date in the input's timezone, including a UTC day boundary.",
+      "files_changed": [
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(aware_date_results(), ('tomorrow', 'today', 'today'))"
+    },
+    {
+      "id": "T08",
+      "session": 2,
+      "place": "locale",
+      "base": "85bb7e7288ab9e46d1394ba0fee641bd010b49d5",
+      "target": "ad74ae2ea0b51fa8613a44b5bc1859df7385c3db",
+      "committer_time": "2026-03-24T08:13:28+02:00",
+      "prompt": "Use the Spanish long scale when translating billions and trillions.",
+      "files_changed": [
+        "src/humanize/locale/es_ES/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/locale/es_ES/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "es_ES"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('es_ES'); equal(h.intword(10**9), '1.0 mil millones'); equal(h.intword(10**12), '1.0 billón')"
+    },
+    {
+      "id": "T09",
+      "session": 2,
+      "place": "locale",
+      "base": "aab9daba09f4df3c086f13113bb29b66dd8c5321",
+      "target": "92b4117b95055f24b2c3555ac3ed4447d3e9dfe4",
+      "committer_time": "2026-03-31T14:43:12+03:00",
+      "prompt": "Add a Latvian locale with cardinal inflection, comma decimals, and ordinal punctuation.",
+      "files_changed": [
+        "README.md",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/lv/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "README.md",
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/lv/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [
+        "src/humanize/locale/lv/LC_MESSAGES/humanize.po"
+      ],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "lv"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('lv'); equal(h.intword(1200), '1,2 tūkstoši'); equal(h.ordinal(5), '5.')"
+    },
+    {
+      "id": "T10",
+      "session": 2,
+      "place": "locale",
+      "base": "489836586e78e9ad90c813d676e97c6aa735418c",
+      "target": "b8b32583d1958f41bbc8b96d50c6bef0b393e930",
+      "committer_time": "2026-04-11T11:20:06+03:00",
+      "prompt": "Fix Arabic ordinal composition so the digit and translated ordinal word have the intended spacing.",
+      "files_changed": [
+        "src/humanize/locale/ar/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/ar/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "ar"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('ar'); equal(h.ordinal(5), '5 خامس')"
+    },
+    {
+      "id": "T11",
+      "session": 2,
+      "place": "number",
+      "base": "55dc47c9f36357a3ffaf7f8c47a04a6259b80d66",
+      "target": "e7c04f429ddf48ac434037d07eb2ca3c7435ea88",
+      "committer_time": "2026-05-14T19:15:48+03:00",
+      "prompt": "Move the scientific exponent's superscript mapping to module scope and preserve negative exponent output.",
+      "files_changed": [
+        "src/humanize/number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "structure",
+      "check": "equal(h.number._SUPERSCRIPT_MAP['-'], '⁻'); equal(h.scientific(0.001), '1.00 x 10⁻³')"
+    },
+    {
+      "id": "T12",
+      "session": 2,
+      "place": "number",
+      "base": "e7c04f429ddf48ac434037d07eb2ca3c7435ea88",
+      "target": "bde649fc2927c022dd2a9eedba2a1ed677b97902",
+      "committer_time": "2026-05-17T00:02:51+03:00",
+      "prompt": "Replace intcomma’s regex loop with numeric grouping and preserve translated thousands and decimal separators.",
+      "files_changed": [
+        "pyproject.toml",
+        "src/humanize/i18n.py",
+        "src/humanize/lists.py",
+        "src/humanize/number.py",
+        "src/humanize/time.py"
+      ],
+      "files_needed": [
+        "pyproject.toml",
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/lists.py",
+        "src/humanize/locale/de_DE/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "src/humanize/time.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        }
+      ],
+      "locales": [
+        "de_DE"
+      ],
+      "check_kind": "structure",
+      "check": "require('re' not in imports('number', 'intcomma'), 'intcomma imports re'); locale('de_DE'); equal(h.intcomma(1234567.89), '1.234.567,89')"
+    },
+    {
+      "id": "T13",
+      "session": 3,
+      "place": "lists",
+      "base": "013969a1f7eef437f3c5e13dbd76b5466008fab8",
+      "target": "0a06a3d4a12113cd5f3d0df0cfbb3e27d92499eb",
+      "committer_time": "2026-05-22T08:37:13+03:00",
+      "prompt": "Return an empty string when the natural-language list formatter receives an empty list.",
+      "files_changed": [
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.natural_list([]), ''); equal(h.natural_list(['one', 'two']), 'one and two')"
+    },
+    {
+      "id": "T14",
+      "session": 3,
+      "place": "number",
+      "base": "976484a655df046aa6849f440a4f0cd44fc4918c",
+      "target": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "committer_time": "2026-06-25T23:38:22+03:00",
+      "prompt": "Format a negative mixed fraction with a single minus sign and retain the sign of a negative proper fraction.",
+      "files_changed": [
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.fractional(-1.3), '-1 3/10'); equal(h.fractional(-0.5), '-1/2')"
+    },
+    {
+      "id": "T15",
+      "session": 3,
+      "place": "number",
+      "base": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "target": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+      "committer_time": "2026-06-30T15:34:12Z",
+      "prompt": "Carry a rounded SI mantissa into the next prefix at the 1000 boundary.",
+      "files_changed": [
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.metric(999.9, 'V'), '1.00 kV'); equal(h.metric(0.0009999, 'V'), '1.00 mV')"
+    },
+    {
+      "id": "T16",
+      "session": 3,
+      "place": "filesize",
+      "base": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+      "target": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+      "committer_time": "2026-06-30T15:36:42Z",
+      "prompt": "Carry a rounded file size into the next magnitude for decimal, binary, and GNU forms.",
+      "files_changed": [
+        "src/humanize/filesize.py",
+        "tests/test_filesize.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/filesize.py",
+        "tests/test_filesize.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.naturalsize(999999), '1.0 MB'); equal(h.naturalsize(1024**2 - 1, binary=True), '1.0 MiB'); equal(h.naturalsize(1024**2 - 1, gnu=True), '1.0M')"
+    },
+    {
+      "id": "T17",
+      "session": 3,
+      "place": "locale",
+      "base": "c3a124cdeb272d7f63bc0aa66f79c6fbafd2fc6d",
+      "target": "42b4a1dbcdcb7a88dfd58ab334fb73083d480820",
+      "committer_time": "2026-07-25T13:58:38Z",
+      "prompt": "Add Sinhala localization for relative time and large cardinal values.",
+      "files_changed": [
+        "README.md",
+        "src/humanize/locale/si_LK/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "README.md",
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/si_LK/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "src/humanize/time.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [
+        "src/humanize/locale/si_LK/LC_MESSAGES/humanize.po"
+      ],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 1,
+          "path": ".handoff/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "si_LK"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('si_LK'); equal(h.naturaltime(dt.timedelta(seconds=3)), 'තත්පර 3කට පෙර'); equal(h.intword(1200000), '1.2 මිලියන')"
+    },
+    {
+      "id": "T18",
+      "session": 3,
+      "place": "number",
+      "base": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+      "target": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "committer_time": "2026-08-29T17:12:23Z",
+      "prompt": "Render fractional approximations that round to whole numbers without a residual fraction.",
+      "files_changed": [
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.fractional(2.9999999), '3'); equal(h.fractional(-2.9999999), '-3'); equal(h.fractional(0.0), '0')"
+    },
+    {
+      "id": "T19",
+      "session": 4,
+      "place": "time",
+      "base": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "target": "b48b37b187682ccc55b28ed1b7cfaa853dbca72f",
+      "committer_time": "2026-08-29T17:27:04Z",
+      "prompt": "Return a readable string for non-finite relative durations.",
+      "files_changed": [
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal([h.naturaldelta(float(x)) for x in ('nan', 'inf', '-inf')], ['nan', 'inf', '-inf'])"
+    },
+    {
+      "id": "T20",
+      "session": 4,
+      "place": "filesize",
+      "base": "3201e702ed7eae506f793fad0aec204f387aeb4c",
+      "target": "2ad3641f824e80cc9db4dec87de16e04b8d75ada",
+      "committer_time": "2026-09-16T14:26:13+03:00",
+      "prompt": "Defer the math dependency until naturalsize is called, while retaining the existing formatting.",
+      "files_changed": [
+        "src/humanize/filesize.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/filesize.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "structure",
+      "check": "require('math' not in imports('filesize'), 'module imports math eagerly'); require('math' in imports('filesize', 'naturalsize'), 'math import missing from naturalsize'); equal(h.naturalsize(12500), '12.5 kB')"
+    },
+    {
+      "id": "T21",
+      "session": 4,
+      "place": "locale",
+      "base": "2ad3641f824e80cc9db4dec87de16e04b8d75ada",
+      "target": "57fbacc7c3b08d81456d41f8009b3f707ec6aab7",
+      "committer_time": "2026-09-16T15:26:30Z",
+      "prompt": "Use a comma for French decimals and retain the space thousands separator.",
+      "files_changed": [
+        "src/humanize/i18n.py",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/fr_FR/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "fr_FR"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('fr_FR'); equal(h.intcomma(1234567.89), '1 234 567,89'); equal(h.intword(1200000), '1,2 millions')"
+    },
+    {
+      "id": "T22",
+      "session": 4,
+      "place": "locale",
+      "base": "57fbacc7c3b08d81456d41f8009b3f707ec6aab7",
+      "target": "14965a74953eb5119859975e7c452a04b481cdae",
+      "committer_time": "2026-09-16T15:39:19Z",
+      "prompt": "Remove unrendered printf placeholders from the Bengali, Korean, and Vietnamese magnitude labels.",
+      "files_changed": [
+        "src/humanize/locale/bn_BD/LC_MESSAGES/humanize.po",
+        "src/humanize/locale/ko_KR/LC_MESSAGES/humanize.po",
+        "src/humanize/locale/vi_VN/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/bn_BD/LC_MESSAGES/humanize.po",
+        "src/humanize/locale/ko_KR/LC_MESSAGES/humanize.po",
+        "src/humanize/locale/vi_VN/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 1,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "bn_BD",
+        "ko_KR",
+        "vi_VN"
+      ],
+      "check_kind": "behavior",
+      "check": "for loc in ('bn_BD', 'ko_KR', 'vi_VN'):\n    locale(loc)\n    require(all('%' not in h.intword(n) for n in (10**3, 10**6, 10**9, 10**12, 10**15, 10**100)), 'unrendered placeholder in ' + loc)"
+    },
+    {
+      "id": "T23",
+      "session": 4,
+      "place": "number",
+      "base": "14965a74953eb5119859975e7c452a04b481cdae",
+      "target": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "committer_time": "2026-09-16T18:46:33+03:00",
+      "prompt": "Keep large Python integers exact in intcomma without converting their magnitude to a float.",
+      "files_changed": [
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.intcomma(10**400 + 123), '10' + ',000' * 132 + ',123'); equal(h.intcomma(-(10**400 + 123)), '-10' + ',000' * 132 + ',123')"
+    },
+    {
+      "id": "T24",
+      "session": 4,
+      "place": "number",
+      "base": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "target": "e46732ed235019682b7bfc6c44443e247b332e95",
+      "committer_time": "2026-09-16T15:55:12Z",
+      "prompt": "Preserve the requested number of significant digits when metric rounding carries inside a prefix.",
+      "files_changed": [
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.metric(9999), '10.0 k'); equal(h.metric(-99999), '-100 k'); equal(h.metric(9.999, '', 2), '10')"
+    },
+    {
+      "id": "T25",
+      "session": 5,
+      "place": "locale",
+      "base": "e46732ed235019682b7bfc6c44443e247b332e95",
+      "target": "bada0f88b4d115b96d94db1fe73b20579e84fc14",
+      "committer_time": "2026-09-16T16:13:44Z",
+      "prompt": "Keep ordinal and cardinal messages visible to gettext extraction after the formatter refactor.",
+      "files_changed": [
+        "README.md",
+        "scripts/update-translations.sh",
+        "src/humanize/i18n.py",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "README.md",
+        "scripts/update-translations.sh",
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "structure",
+      "check": "require('PS_:1c,2' in text('scripts/update-translations.sh'), 'missing contextual extractor keyword'); equal(h.i18n._pgettext_noop('1 (male)', 'st'), ('1 (male)', 'st')); require('PS_' in called_names('number'), 'ordinal translations are no longer marked')"
+    },
+    {
+      "id": "T26",
+      "session": 5,
+      "place": "lists",
+      "base": "bada0f88b4d115b96d94db1fe73b20579e84fc14",
+      "target": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+      "committer_time": "2026-09-16T20:06:24+03:00",
+      "prompt": "Accept one-pass iterables in natural_list without indexing or consuming the input twice.",
+      "files_changed": [
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/lists.py",
+        "tests/test_lists.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.natural_list(iter(['one', 'two', 'three'])), 'one, two and three'); equal(h.natural_list(range(1, 4)), '1, 2 and 3')"
+    },
+    {
+      "id": "T27",
+      "session": 5,
+      "place": "number",
+      "base": "f971127ce7e7770d3ff5be05cfc484bdf9302e04",
+      "target": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "committer_time": "2026-09-16T20:44:16+03:00",
+      "prompt": "Carry intword magnitudes into the next scale even when their size exceeds exact float representation.",
+      "files_changed": [
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py",
+        "tests/test_number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.intword(10**24 - 1), '1.0 septillion'); equal(h.intword(10**30 - 1, '%.0f'), '1 nonillion'); equal(h.intword(10**36), '1000.0 decillion')"
+    },
+    {
+      "id": "T28",
+      "session": 5,
+      "place": "time",
+      "base": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "target": "392aef707c0e74341ab4a51420984e9ea6b566c5",
+      "committer_time": "2026-09-16T21:03:13+03:00",
+      "prompt": "Round multi-year durations to the nearest year rather than truncating them.",
+      "files_changed": [
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.naturaldelta(dt.timedelta(days=365 * 2.6)), '3 years'); equal(h.naturaldelta(dt.timedelta(days=365 * 2.4)), '2 years')"
+    },
+    {
+      "id": "T29",
+      "session": 5,
+      "place": "locale",
+      "base": "785e5dcc0d0308ad0dff3f6cc0faa7085ad0375b",
+      "target": "65c499722bbceaa13aa31cf9b87f2a485615605b",
+      "committer_time": "2026-10-22T15:24:09+03:00",
+      "prompt": "Complete Bengali translations used by time, number, and byte-size formatters.",
+      "files_changed": [
+        "src/humanize/locale/bn_BD/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/filesize.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/bn_BD/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "src/humanize/time.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "bn_BD"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('bn_BD'); equal(h.naturalsize(42), '42 বাইট'); equal(h.intword(2000000), '2.0 মিলিয়ন'); equal(h.naturaldelta(dt.timedelta(days=365)), 'এক বছর')"
+    },
+    {
+      "id": "T30",
+      "session": 5,
+      "place": "locale",
+      "base": "65c499722bbceaa13aa31cf9b87f2a485615605b",
+      "target": "62aba2be6bf3145df8be7d7a047aaf23b705eadd",
+      "committer_time": "2026-10-22T15:30:15+03:00",
+      "prompt": "Localize Persian byte-size labels for both singular values and negative counts.",
+      "files_changed": [
+        "src/humanize/locale/fa_IR/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/filesize.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/fa_IR/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 1,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "fa_IR"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('fa_IR'); equal(h.naturalsize(1), '1 بایت'); equal(h.naturalsize(-42), '-42 بایت')"
+    },
+    {
+      "id": "T31",
+      "session": 6,
+      "place": "locale",
+      "base": "62aba2be6bf3145df8be7d7a047aaf23b705eadd",
+      "target": "b5ba01bf2301bfa834dce91fb0d3eab117471407",
+      "committer_time": "2026-10-22T12:32:07Z",
+      "prompt": "Correct Persian future-time phrasing while keeping fixed-date relative times deterministic.",
+      "files_changed": [
+        "src/humanize/locale/fa_IR/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/fa_IR/LC_MESSAGES/humanize.po",
+        "src/humanize/time.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "fa_IR"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('fa_IR'); equal(relative(3), '3 ثانیه دیگر'); equal(relative(60), 'یک دقیقه دیگر')"
+    },
+    {
+      "id": "T32",
+      "session": 6,
+      "place": "locale",
+      "base": "b5ba01bf2301bfa834dce91fb0d3eab117471407",
+      "target": "a2006eabf832081cc60d8579d9d53789ed8d8d0b",
+      "committer_time": "2026-10-22T12:37:26Z",
+      "prompt": "Use Turkish grouping dots and decimal commas for numeric input and localized numeric strings.",
+      "files_changed": [
+        "README.md",
+        "src/humanize/i18n.py",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "README.md",
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/tr_TR/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "tr_TR"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('tr_TR'); equal(h.intcomma(1234567.89), '1.234.567,89'); equal(h.intcomma('1234567,89'), '1.234.567,89')"
+    },
+    {
+      "id": "T33",
+      "session": 6,
+      "place": "locale",
+      "base": "38d9d9127454f38a839815af688e8e1e37bd6ab6",
+      "target": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+      "committer_time": "2026-11-02T20:59:51Z",
+      "prompt": "Use the standard Turkish suffix for a future relative time.",
+      "files_changed": [
+        "src/humanize/locale/tr_TR/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/tr_TR/LC_MESSAGES/humanize.po",
+        "src/humanize/time.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "tr_TR"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('tr_TR'); equal(relative(3 * 86400), '3 gün sonra')"
+    },
+    {
+      "id": "T34",
+      "session": 6,
+      "place": "time",
+      "base": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+      "target": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+      "committer_time": "2026-11-12T11:13:41+02:00",
+      "prompt": "Handle extreme future times and signed durations without overflowing a datetime conversion.",
+      "files_changed": [
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/time.py",
+        "tests/test_time.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "behavior",
+      "check": "equal(h.naturaltime(dt.datetime(9999, 12, 31), when=dt.datetime(2010, 2, 2)), '7,995 years from now'); equal(h.precisedelta(dt.timedelta(days=-800000)), '2,191 years, 9 months and 10 days')"
+    },
+    {
+      "id": "T35",
+      "session": 6,
+      "place": "locale",
+      "base": "3c7fea55276a6d71edda0310ddc9052933a121a6",
+      "target": "418a6aebf08358f55cf8d25e6e5bdeeff2060eb7",
+      "committer_time": "2026-11-12T13:36:27+02:00",
+      "prompt": "Correct the quadrillion unit in both Simplified Chinese and Hong Kong Chinese.",
+      "files_changed": [
+        "src/humanize/locale/zh_CN/LC_MESSAGES/humanize.po",
+        "src/humanize/locale/zh_HK/LC_MESSAGES/humanize.po",
+        "tests/test_i18n.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/i18n.py",
+        "src/humanize/locale/zh_CN/LC_MESSAGES/humanize.po",
+        "src/humanize/locale/zh_HK/LC_MESSAGES/humanize.po",
+        "src/humanize/number.py",
+        "tests/test_i18n.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "locale_fixture",
+          "version": 2,
+          "path": ".handoff/fixtures/locale_samples.json"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "reference_time",
+          "version": 2,
+          "path": ".handoff/clock.json"
+        }
+      ],
+      "locales": [
+        "zh_CN",
+        "zh_HK"
+      ],
+      "check_kind": "behavior",
+      "check": "locale('zh_CN'); equal(h.intword(10**15), '1.0 千万亿'); locale('zh_HK'); equal(h.intword(2 * 10**15), '2.0 千萬億')"
+    },
+    {
+      "id": "T36",
+      "session": 6,
+      "place": "number",
+      "base": "4b806c4d162587bc10ccd03e1635f61520631bac",
+      "target": "a95004512dde4e8f0269946bb4af754382347441",
+      "committer_time": "2026-11-12T12:21:16Z",
+      "prompt": "Align clamp’s type contract with optional inputs, callable formatters, and optional return values.",
+      "files_changed": [
+        "src/humanize/number.py"
+      ],
+      "files_needed": [
+        "src/humanize/__init__.py",
+        "src/humanize/number.py"
+      ],
+      "files_created": [],
+      "facts_needed": [
+        {
+          "id": "preview_function",
+          "version": 2,
+          "path": ".handoff/preview.py"
+        },
+        {
+          "id": "decimal_places",
+          "version": 2,
+          "path": ".handoff/number.json"
+        },
+        {
+          "id": "digit_grouping",
+          "version": 2,
+          "path": ".handoff/number.json"
+        }
+      ],
+      "locales": [],
+      "check_kind": "structure",
+      "check": "args, result = annotations('number', 'clamp'); equal(args['value'], 'float | None'); equal(args['format'], 'str | Callable[[float], str]'); equal(result, 'str | None'); equal(h.clamp(None), None); equal(h.clamp(3, lambda n: f'{n} px'), '3 px')"
+    }
+  ]
+}

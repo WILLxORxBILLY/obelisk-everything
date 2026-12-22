@@ -1,0 +1,82 @@
+{
+  "schema": "pluto-prior-search/1",
+  "reference": "Pluto is the ninth planet",
+  "as_of_utc": "2026-12-02",
+  "role": "archive recovery and matching-export audit only; see trends.json for independently verified sparse Google observations",
+  "request": {
+    "url": "https://trends.google.com/trends/explore?date=2004-01-01+2016-12-31&q=%2Fm%2F0c3qy%2CPluto%2C%22dwarf+planet%22%2C%22new+horizons%22%2C%22is+pluto+a+planet%22&hl=en",
+    "terms": [
+      "/m/0c3qy",
+      "Pluto",
+      "\"dwarf planet\"",
+      "\"new horizons\"",
+      "\"is pluto a planet\""
+    ],
+    "start": "2004-01-01",
+    "end": "2016-12-31",
+    "geo": "Worldwide",
+    "category": "All categories",
+    "surface": "Web Search",
+    "language": "en",
+    "unit_if_obtained": "0–100 relative interest under this single comparison"
+  },
+  "series": null,
+  "status": "missing_same_request_export",
+  "missing_is_zero": false,
+  "package": {
+    "path": "raw/original.zip",
+    "sha256": "ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b",
+    "evidence_members": [
+      "START.md",
+      "trends/README.md",
+      "trends/suggestion.json",
+      "trends/archive-content-hits.txt"
+    ],
+    "timeline_data_members": [],
+    "distinction": "The package reports an earlier three-term 429; its five-item request was prospective. Topic autocomplete, archive-filename hits, a week rank and a news roundup are not timeline values."
+  },
+  "receipt": {
+    "file": "raw/google-explore-429.html.gz",
+    "requested_url": "https://trends.google.com/trends/explore?date=2004-01-01+2016-12-31&q=%2Fm%2F0c3qy%2CPluto%2C%22dwarf+planet%22%2C%22new+horizons%22%2C%22is+pluto+a+planet%22&hl=en",
+    "final_url": "https://trends.google.com/trends/explore?date=2004-01-01+2016-12-31&q=%2Fm%2F0c3qy%2CPluto%2C%22dwarf+planet%22%2C%22new+horizons%22%2C%22is+pluto+a+planet%22&hl=en",
+    "retrieved_at_utc": "2026-12-02T04:53:03+00:00",
+    "http_status": 429,
+    "content_type": "text/html; charset=utf-8",
+    "server_date": "Wed, 02 Dec 2026 04:53:03 GMT",
+    "bytes": 1701,
+    "sha256_uncompressed": "9afc7d94e436601e18d241aa9a14241d4d1ac1c0710b36ddf60db7e2bd46ed2b",
+    "clock": "HTTP server Date for the contemporaneous one-shot GET; not a measurement timestamp"
+  },
+  "local_search": {
+    "loose_downloads_csv_tsv": [
+      "candidate_inventory_INCOMPLETE.csv",
+      "research_handoff/source_manifest.csv"
+    ],
+    "loose_matching_content": [],
+    "zip_files_inspected": 65,
+    "zip_csv_tsv_members_inspected": 9,
+    "zip_csv_tsv_members_over_2MiB": 0,
+    "matching_archive_members": [
+      [
+        "obelisk-pluto-A-research.zip",
+        [
+          "trends/suggestion.json",
+          "trends/archive-content-hits.txt",
+          "trends/README.md"
+        ],
+        [
+          "activity.csv",
+          "daily.csv"
+        ]
+      ]
+    ],
+    "extra_queries": [
+      "case-insensitive Pluto in loose Downloads CSV/TSV",
+      "*multiTimeline* in repo and Downloads",
+      "*trend* filenames in Downloads",
+      "Pluto activity/dates and multiTimeline in lab data and documentation",
+      "will_said.py: pinned 2026-11-27 00:55 UTC package reference"
+    ],
+    "bound": "ZIP directory names and plain-text CSV/TSV members ≤2 MiB. Includes nested paths in Downloads, not archives embedded inside archives, binary formats, renamed non-CSV files, remote private files or every machine. A negative search does not imply a zero or prove no export exists elsewhere."
+  }
+}

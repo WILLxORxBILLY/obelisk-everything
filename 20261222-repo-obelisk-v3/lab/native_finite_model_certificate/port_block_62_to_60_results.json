@@ -1,0 +1,107 @@
+{
+  "task": "port_supported_lemma_and_operable_floor",
+  "breakthrough": "Port-supported boundary + port-mean jump lemma + operable CERTIFIED r=62 API (engine/coherent_bridge/certified_finite_model.py). Composed 62\u219260 remains an open sufficient Metzler bound; true trajectory error already < 1e-3.",
+  "repo_commit": "41c93098fe0fa7f23780dcb27b68a82d1b4cee49",
+  "package_zip_sha256": "2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90",
+  "port_supported_boundary": {
+    "port_boundary_defect": 1.3398651811858946e-14,
+    "beta_port_spectral": 0.587651115467866,
+    "beta_full_spectral": 0.587651115467866,
+    "ports_d": 8,
+    "Vr_is_embedded_eye": true,
+    "port_supported": true
+  },
+  "port_jump_lemma_diagnostic": {
+    "events": [
+      {
+        "time": 0.5,
+        "||e_port||": 0.00035123229441743985,
+        "||e_off||": 0.000199967534503512,
+        "||E_pi||_2": 7.392230803405683e-05,
+        "||E||_F": 0.0001325937028296108,
+        "||E w||": 3.452363635642036e-05,
+        "||E_pi w_p||": 3.2543077152236934e-05,
+        "port_update_identity_residual": 1.4071968184680796e-20
+      },
+      {
+        "time": 1.0,
+        "||e_port||": 0.0004562238276400886,
+        "||e_off||": 0.000211721115263546,
+        "||E_pi||_2": 4.502326959838654e-05,
+        "||E||_F": 0.0001044947525176462,
+        "||E w||": 3.048781803220604e-05,
+        "||E_pi w_p||": 2.0769606245684463e-05,
+        "port_update_identity_residual": 5.421672566532815e-20
+      }
+    ]
+  },
+  "diagnostic_true_errors_r60": {
+    "max_port_mean_error": 0.00046384122926265833,
+    "max_port_cov_error": 8.92670982309357e-05,
+    "max_write_error": 1.801840310428071e-05,
+    "max_memory_error": 4.391708068318678e-06
+  },
+  "operable_certified_r62": {
+    "status": "CERTIFIED_FINITE_MODEL",
+    "budget": {
+      "port_mean": 1.4821931475048143e-06,
+      "port_covariance": 2.917180094973089e-07,
+      "write_statistic": 5.938366332969448e-07,
+      "shared_memory": 2.9488477999197905e-07,
+      "conditional_KL_sum": 9.855792271027128e-12
+    },
+    "clears_public_1e-3": true,
+    "smoke_operate_ok": true,
+    "smoke": {
+      "budget": {
+        "port_mean": 1.4821931475048143e-06,
+        "port_covariance": 2.917180094973089e-07,
+        "write_statistic": 5.938366332969448e-07,
+        "shared_memory": 2.9488477999197905e-07,
+        "conditional_KL_sum": 9.855792271027128e-12
+      },
+      "clears_1e-3": true,
+      "r": 62,
+      "n_samples": 51,
+      "final_memory": -0.12529441042519104,
+      "meta": {
+        "certificate": "/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/results.json",
+        "status": "CERTIFIED_FINITE_MODEL",
+        "N": 96,
+        "public_error_budget": {
+          "port_mean": 1.4821931475048143e-06,
+          "port_covariance": 2.917180094973089e-07,
+          "write_statistic": 5.938366332969448e-07,
+          "shared_memory": 2.9488477999197905e-07,
+          "conditional_KL_sum": 9.855792271027128e-12
+        },
+        "operable": true,
+        "sharper_r60_certificate": "open \u2014 trajectory inside 1e-3, Metzler tube refuses",
+        "theory": "theory/dynamics/port-supported-finite-model.md"
+      }
+    },
+    "certificate": "/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/results.json"
+  },
+  "open_sufficient_bound_r60": {
+    "spectral_jump_tightened_public": {
+      "port_mean": 0.0023081445868580047,
+      "port_covariance": 0.00046724309354534486,
+      "write_statistic": 0.0009075307036294916,
+      "shared_memory": 0.0003727460984814864
+    },
+    "failed_sufficient_bound": "Public port-mean 2.308145e-03 exceeds tolerance 0.001 under spectral-beta Metzler comparison with tightened observation jump on composed 62->60. Write/cov/memory/KL clear; mean still refuses (true diagnostic 4.638412e-04). First-event post mean 1.238901e-03 already exceeds tolerance; remaining gap is continuous s11 fattening into eta*||H^T Sr^-1 nu||*s11, not further algebraic jump slack.",
+    "true_mean_inside_tol": true,
+    "what_this_does_not_decide": "Useful reduction at r=60 is not disproved; the Metzler E_\u03c0 tube is the open gap."
+  },
+  "triangle_operable_today": {
+    "argument": "Operate the CERTIFIED r=62 reduced model with public budgets from results.json. |O_96 - O_62| \u2264 budget \u226a 1e-3 on the public class. Sharper r=60 is optional.",
+    "E_96_to_62": {
+      "port_mean": 1.4821931475048143e-06,
+      "port_covariance": 2.917180094973089e-07,
+      "write_statistic": 5.938366332969448e-07,
+      "shared_memory": 2.9488477999197905e-07
+    }
+  },
+  "theory": "theory/dynamics/port-supported-finite-model.md",
+  "elapsed_seconds": 7.403258875012398
+}

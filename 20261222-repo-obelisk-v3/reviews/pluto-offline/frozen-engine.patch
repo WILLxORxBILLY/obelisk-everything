@@ -1,0 +1,97 @@
+diff --git a/engine/coherent_bridge/l3_mpc.py b/engine/coherent_bridge/l3_mpc.py
+index 2e7401e..ea88e03 100644
+--- a/engine/coherent_bridge/l3_mpc.py
++++ b/engine/coherent_bridge/l3_mpc.py
+@@ -36,7 +36,7 @@ def center_hamiltonian(H: np.ndarray) -> np.ndarray:
+     return h
+ 
+ 
+-def spectral_pinch(rho: np.ndarray, H: np.ndarray, rel_tol: float = 0.0) -> np.ndarray:
++def spectral_pinch(rho: np.ndarray, H: np.ndarray, rel_tol: float = 1e-5) -> np.ndarray:
+     """Lüders pinch in the energy basis, grouping levels within numerical tolerance."""
+     rho_h = 0.5 * (np.asarray(rho, dtype=complex) + np.asarray(rho, dtype=complex).conj().T)
+     tr = float(np.trace(rho_h).real)
+@@ -51,7 +51,7 @@ def spectral_pinch(rho: np.ndarray, H: np.ndarray, rel_tol: float = 0.0) -> np.n
+     start = 0
+     d = len(evals)
+     spread = float(evals[-1] - evals[0])
+-    tol = max(rel_tol, 1e-12) * spread
++    tol = max(rel_tol * spread, 1e-12 * max(1.0, spread))
+     while start < d:
+         end = start + 1
+         while end < d and abs(float(evals[end] - evals[start])) <= tol:
+@@ -69,12 +69,9 @@ def energy_coherence(rho: np.ndarray, H: np.ndarray) -> float:
+     tr = float(np.trace(rho_h).real)
+     if tr <= 1e-24:
+         return 0.0
+-    h = center_hamiltonian(H)
+-    if not np.any(h):
+-        return 0.0
+     rho_h = rho_h / tr
+     s = _von_neumann_entropy(rho_h)
+-    s_pinch = _von_neumann_entropy(spectral_pinch(rho_h, h))
++    s_pinch = _von_neumann_entropy(spectral_pinch(rho_h, H))
+     return max(0.0, s_pinch - s)
+ 
+ 
+diff --git a/engine/coherent_bridge/state_io.py b/engine/coherent_bridge/state_io.py
+index f50b924..83d0a73 100644
+--- a/engine/coherent_bridge/state_io.py
++++ b/engine/coherent_bridge/state_io.py
+@@ -73,7 +73,6 @@ def _construction(system) -> Dict[str, object]:
+         "placement_source": system.placement_source,
+         "tol": system.tol,
+         "activation_tol": system.activation_tol,
+-        "excitation_capacity": system.excitation_capacity,
+         "roughness_scale": system.roughness_scale,
+         "reference": None if ref is None else ref.as_dict(),
+         "reference_fingerprint": None if ref is None else ref.fingerprint(),
+@@ -106,7 +105,6 @@ def _rebuild_kwargs(d: Dict[str, object]) -> Dict[str, object]:
+         "placement_source": d["placement_source"],
+         "tol": d["tol"],
+         "activation_tol": d["activation_tol"],
+-        "excitation_capacity": d.get("excitation_capacity"),
+         "roughness_scale": rs,
+         "reference": ref,
+     }
+@@ -121,23 +119,7 @@ def _check_rebuilt(system, d: Dict[str, object]) -> None:
+ 
+ def system_state(system) -> Dict[str, object]:
+     return {"format": FORMAT, "kind": "ObeliskSystem", "construction": _construction(system),
+-            "mean": _c(system.mean), "P_cl": np.asarray(system.P_cl, float).tolist(),
+-            "running_H": _c(system._running_H)}
+-
+-
+-def _restore_running_hamiltonian(system, state: Dict[str, object]) -> None:
+-    if "running_H" not in state:
+-        return  # Earlier obelisk_state/1 files used the construction default.
+-    saved = state["running_H"]
+-    real = np.asarray(saved["re"], dtype=float)
+-    imaginary = np.asarray(saved["im"], dtype=float)
+-    shape = (system.dim, system.dim)
+-    if real.shape != shape or imaginary.shape != shape:
+-        raise ValueError("saved running_H must match the rebuilt representation")
+-    h = real + 1j * imaginary
+-    if not np.isfinite(h).all() or not np.allclose(h, h.conj().T, rtol=1e-12, atol=1e-12):
+-        raise ValueError("saved running_H must be a finite Hermitian matrix")
+-    system._running_H = h
++            "mean": _c(system.mean), "P_cl": np.asarray(system.P_cl, float).tolist()}
+ 
+ 
+ def load_system(d: Dict[str, object]):
+@@ -147,7 +129,6 @@ def load_system(d: Dict[str, object]):
+     s = ObeliskSystem(**_rebuild_kwargs(d["construction"]))
+     _check_rebuilt(s, d["construction"])
+     s.set_gaussian_state(_uc(d["mean"]), np.asarray(d["P_cl"], float))
+-    _restore_running_hamiltonian(s, d)
+     return s
+ 
+ 
+@@ -185,7 +166,6 @@ def load_memory(d: Dict[str, object]):
+         **_rebuild_kwargs(d["construction"]))
+     _check_rebuilt(s, d["construction"])
+     s.set_gaussian_state(_uc(d["mean"]), np.asarray(d["P_cl"], float))
+-    _restore_running_hamiltonian(s, d)
+     s.z = np.asarray(mem["z"], float)
+     s.z_min = np.asarray(mem["z_min"], float)
+     s.z_max = np.asarray(mem["z_max"], float)

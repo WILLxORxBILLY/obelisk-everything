@@ -1,0 +1,771 @@
+diff --git a/engine/coherent_bridge/coactivity_overhead.py b/engine/coherent_bridge/coactivity_overhead.py
+--- a/engine/coherent_bridge/coactivity_overhead.py
++++ b/engine/coherent_bridge/coactivity_overhead.py
+@@ -125,6 +125,37 @@
+ def two_mode_law(g: float, h: float, nu: float, *, k0: float = 1.0, c: float = 1.0) -> float:
+     """Largest two-mode overhead under spectral diameter ``2 h``: ``rho = sqrt(1 + h^2 / k0^2)``."""
+     return two_mode_overhead(g, math.sqrt(1.0 + (h / k0) ** 2), nu / c, k0=k0)
++
++
++def commuting_overhead(g: float, *, noise: str = "infinite", k0: float = 1.0) -> float:
++    """Overhead when ``[H, T] = 0``, any dimension. The spectrum of ``H`` cancels.
++
++    Zero noise: ``((1+γ)/(1+γ²))²``. Infinite noise: ``((1+γ)²/(1+γ²))²``, with ``γ = |g|/k0``.
++    Every finite noise ratio sits between them, so the value is strictly less than 4.
++    """
++    x = abs(g) / k0
++    if not 0.0 <= x < 1.0:
++        raise ValueError("commuting overhead needs |g| < k0")
++    if noise == "zero":
++        return ((1.0 + x) / (1.0 + x * x)) ** 2
++    if noise == "infinite":
++        return ((1.0 + x) ** 2 / (1.0 + x * x)) ** 2
++    raise ValueError("noise must be 'zero' or 'infinite'")
++
++
++def ancilla_wall(h: float, *, k0: float = 1.0) -> float:
++    """Infinite-noise overhead of ``ancilla_family`` as ``g → k₀``.
++
++    ``16 (4η⁴ + 3η² + 1 + √(16η⁶ + 17η⁴ + 6η² + 1))² / (9η⁴ + 8η² + 4)²``,
++    ``η = h/k₀``. Equals 4 at ``η = 0`` and stays under ``5(1+η²)``.
++    """
++    if h < 0.0:
++        raise ValueError("h must be nonnegative")
++    z = (h / k0) ** 2
++    rad = math.sqrt(((16.0 * z + 17.0) * z + 6.0) * z + 1.0)
++    num = (4.0 * z + 3.0) * z + 1.0 + rad
++    den = (9.0 * z + 8.0) * z + 4.0
++    return 16.0 * num * num / (den * den)
+ 
+ 
+ def two_mode_uniform(g_star: float, h: float, nu: float, *, k0: float = 1.0, c: float = 1.0,
+diff --git a/engine/coherent_bridge/test_coactivity_overhead.py b/engine/coherent_bridge/test_coactivity_overhead.py
+--- a/engine/coherent_bridge/test_coactivity_overhead.py
++++ b/engine/coherent_bridge/test_coactivity_overhead.py
+@@ -3,6 +3,7 @@
+ 
+ import math
+ import unittest
++from fractions import Fraction
+ 
+ try:
+     import numpy as np
+@@ -10,6 +11,48 @@
+     HAVE = True
+ except ImportError:
+     HAVE = False
++
++
++def _mul(p, q):
++    out = [0] * (len(p) + len(q) - 1)
++    for i, left in enumerate(p):
++        for j, right in enumerate(q):
++            out[i + j] += left * right
++    return out
++
++
++def _ancilla_five_bound_signs() -> bool:
++    """``P < 0`` termwise and ``P² − (32a)² r²`` has every coefficient positive.
++
++    ``a = 1 + 3z + 4z²``, ``d = 4 + 8z + 9z²``, ``r² = 1 + 6z + 17z² + 16z³``,
++    ``P = 16(a² + r²) − 5(1+z)d²``.
++    """
++    a, d, r2 = [1, 3, 4], [4, 8, 9], [1, 6, 17, 16]
++    aa, dd = _mul(a, a), _mul(d, d)
++    mixed = _mul([1, 1], dd)
++    width = max(len(aa), len(r2), len(mixed))
++    P = [16 * (aa[i] if i < len(aa) else 0) + 16 * (r2[i] if i < len(r2) else 0)
++         - 5 * (mixed[i] if i < len(mixed) else 0) for i in range(width)]
++    factored = _mul([-1, -1], [48, 160, 296, 464, 405])
++    if P != factored:
++        return False
++    Q = [32 * c for c in a]
++    diff = _mul(P, P)
++    subtract = _mul(_mul(Q, Q), r2)
++    gap = [diff[i] - (subtract[i] if i < len(subtract) else 0) for i in range(len(diff))]
++    return all(c < 0 for c in P) and all(c > 0 for c in gap)
++
++
++def _ancilla_covariance(g: float, h: float):
++    den = (2.0 - g) * (1.0 + h * h - g)
++    C = np.zeros((3, 3), dtype=complex)
++    C[0, 0] = (2.0 - g + 2.0 * h * h) / den
++    C[1, 1] = 1.0 / (1.0 + g)
++    C[2, 2] = (g * g - 3.0 * g + 2.0 + 2.0 * h * h) / den
++    coupling = g * h / den
++    C[0, 2] = 1j * coupling
++    C[2, 0] = -1j * coupling
++    return C
+ 
+ 
+ def _poly(coeffs, x: float) -> float:
+@@ -254,6 +297,33 @@
+ 
+ @unittest.skipUnless(HAVE, "NumPy/SciPy required")
+ class GeneralCouplingTests(unittest.TestCase):
++    def test_two_mode_budget_stays_under_four_up_to_the_damping_wall(self) -> None:
++        # Theorem 4b. The factor 4 is approached at zero detuning, large noise, g near k0.
++        for h in (0.0, 0.4, 1.5):
++            for g in (0.0, 0.5, 0.9, 0.99):
++                for nu in (0.0, 1.0, 100.0):
++                    got = co.two_mode_law(g, h, nu)
++                    self.assertLess(got, 4.0 * (1.0 + h * h))
++                    self.assertGreaterEqual(got, 1.0 - 1e-9)
++        near = co.two_mode_law(0.999, 0.0, 1.0e6)
++        self.assertGreater(near, 3.9)
++
++    def test_decoupled_slow_mode_overhead_falls_to_one(self) -> None:
++        # F3 is saturated, u†Cu = 1/(1-g), and the overhead still tends to 1.
++        H = np.diag([0.5, -0.5]).astype(complex)
++        u = np.array([1.0, 0.0], complex)
++        v = np.array([0.0, 1.0], complex)
++        e = (u + v) / np.sqrt(2.0)
++        f = (u - v) / np.sqrt(2.0)
++        previous = 2.0
++        for g in (0.9, 0.99, 0.999):
++            _T, C, _dC = co.stationary_pair(H, g, e, f)
++            self.assertAlmostEqual(float(np.real(C[0, 0])), 1.0 / (1.0 - g), places=8)
++            got = co.overhead(H, g, e, f, nu=0.5)["L"]
++            self.assertLess(got, previous)
++            previous = got
++        self.assertLess(previous, 1.01)
++
+     def test_soft_mode_ancilla_beats_the_two_mode_law(self) -> None:
+         H, e, f = co.ancilla_family(0.3)
+         got = co.overhead(H, 0.9, e, f, nu=100.0)["L"]
+@@ -261,6 +331,299 @@
+         self.assertLess(co.two_mode_law(0.9, 0.3, 100.0), 4.05)
+         ev = np.linalg.eigvalsh(H)
+         self.assertAlmostEqual(ev[-1] - ev[0], 0.6, places=12)
++
++    def test_commuting_hamiltonian_stays_under_four_in_every_dimension(self) -> None:
++        # Theorem 4c. Frequencies cancel, dark modes do not enter, dimension does not enter.
++        omega = [2.0, -1.0, 0.4, -0.7, 1.1]
++        H = np.diag(omega).astype(complex)
++        u = np.zeros(5, complex)
++        v = np.zeros(5, complex)
++        u[0] = 1.0
++        v[1] = 1.0
++        e, f = (u + v) / np.sqrt(2.0), (u - v) / np.sqrt(2.0)
++        for g in (0.2, 0.5, 0.9):
++            zero = co.overhead(H, g, e, f, nu=1.0e-8)["L"]
++            infinite = co.overhead(H, g, e, f, nu=1.0e8)["L"]
++            self.assertAlmostEqual(zero, co.commuting_overhead(g, noise="zero"), places=6)
++            self.assertAlmostEqual(infinite, co.commuting_overhead(g, noise="infinite"), places=6)
++            self.assertLess(infinite, 4.0)
++            self.assertLess(zero, infinite)
++
++    def test_ancilla_wall_is_exact_and_between_four_and_five(self) -> None:
++        # Theorem 4d. The closed covariance, its wall, and 4(1+η²) < L∞(3/10) < 5(1+η²).
++        for g, h in ((0.4, 0.3), (0.9, 0.7), (0.99, 1.5)):
++            H, e, f = co.ancilla_family(h)
++            T = co.coupling_template(e, f)
++            A = np.eye(3) - g * T + 1j * H
++            C = _ancilla_covariance(g, h)
++            residual = A @ C + C @ A.conj().T - 2.0 * np.eye(3)
++            self.assertLess(np.linalg.norm(residual), 1e-9)
++            _T, solved, dC = co.stationary_pair(H, g, e, f)
++            self.assertLess(np.linalg.norm(solved - C), 1e-8)
++        self.assertAlmostEqual(co.ancilla_wall(0.0), 4.0, places=12)
++        # At η² = 9/100, A + B√r² has A < 0 and B² r² − A² = 5121769327836519325239 / 10^20.
++        z = Fraction(9, 100)
++        a = 4 * z * z + 3 * z + 1
++        d = 9 * z * z + 8 * z + 4
++        r2 = 16 * z ** 3 + 17 * z * z + 6 * z + 1
++        A = 4 * (a * a + r2) - (1 + z) * d * d
++        gap = (8 * a) ** 2 * r2 - A * A
++        self.assertLess(A, 0)
++        self.assertEqual(gap, Fraction(5121769327836519325239, 10 ** 20))
++        self.assertGreater(co.ancilla_wall(0.3), 4.0 * 1.09)
++        # L∞ < 5(1+η²) because P is negative termwise and P² − (32a)² r² has every coefficient positive.
++        self.assertTrue(_ancilla_five_bound_signs())
++        for h in (0.0, 0.3, 0.57, 1.0, 3.0):
++            self.assertLess(co.ancilla_wall(h), 5.0 * (1.0 + h * h))
++        H, e, f = co.ancilla_family(0.57)
++        got = co.overhead(H, 0.999, e, f, nu=1.0e8)["L"]
++        self.assertAlmostEqual(got, co.ancilla_wall(0.57), delta=0.01)
++
++    def test_small_diameter_wall_scalar_certificate(self) -> None:
++        try:
++            import sympy as sp
++        except ImportError:
++            self.skipTest("SymPy required for the polynomial certificate")
++
++        x, v = sp.symbols("x v")
++        for y, t, count in ((3 + v + x, 4 + v, 40), (3 + v, 4 + v + x, 42)):
++            left = y * (y**2 + t**2) * (t + 1) - t * (y + 1)**2
++            gap = left**2 - t**2 * (y + 1)**2 * (y**2 + y + 1) * (y**2 + t**2)
++            for expression, terms in ((left, 14), (gap, count)):
++                polynomial = sp.Poly(expression, x, v)
++                self.assertEqual(len(polynomial.terms()), terms)
++                self.assertEqual(min(polynomial.coeffs()), 1)
++                self.assertGreater(polynomial.TC(), 0)
++
++    def test_full_frequency_wall_identity_with_complex_dark_couplings(self) -> None:
++        from scipy.integrate import quad_vec
++
++        # Fixed five-mode, nonreciprocal instance. Reconstruct the full readout
++        # space from the 2x2 port Schur complement, including dark input noise.
++        port_h = np.array([[0.2, 0.3j], [-0.3j, -0.1]])
++        dark_h = np.array([[0.5, 0.2j, 0.1], [-0.2j, -0.4, 0.3], [0.1, 0.3, 0.2]])
++        coupling = np.array([[0.7, 0.2j, -0.1], [0.2 + 0.3j, 0.4, 0.1j]])
++        H = np.block([[port_h, coupling], [coupling.conj().T, dark_h]])
++        J = np.diag([1, -1])
++        K = np.diag([0, 2, 1, 1, 1])
++
++        def port_response(omega):
++            dark_response = np.linalg.solve(
++                (1 + 1j * omega) * np.eye(3) + 1j * dark_h, coupling.conj().T
++            )
++            schur = (1 + 1j * omega) * np.eye(2) - J + 1j * port_h + coupling @ dark_response
++            U = np.linalg.solve(schur, np.eye(2))
++            V = np.vstack([U, -1j * dark_response @ U])
++            return U, V
++
++        def integrand(omega):
++            U, V = port_response(omega)
++            shift = V @ J @ V.conj().T
++            positive = V @ J @ (U + U.conj().T) @ J @ V.conj().T
++            return np.stack((shift, positive)) / math.pi
++
++        omega, xi = -0.75, 0.625
++        U, V = port_response(omega)
++        other_U, other_V = port_response(xi)
++        kernel = (U.conj().T + other_U + 2 * U.conj().T @ J @ other_U) / (2 + 1j * (xi - omega))
++        np.testing.assert_allclose(kernel, V.conj().T @ other_V, atol=1e-12)
++
++        (X, P), error = quad_vec(integrand, -np.inf, np.inf, epsabs=1e-11, epsrel=1e-11)
++        self.assertLess(error, 1e-8)
++        C = np.eye(5) + X
++        D = X + P
++        Z = np.linalg.inv(C)
++        A = K + 1j * H
++        T = np.eye(5) - K
++        np.testing.assert_allclose(A @ C + C @ A.conj().T, 2 * np.eye(5), atol=1e-10)
++        np.testing.assert_allclose(A @ D + D @ A.conj().T, T @ C + C @ T, atol=1e-10)
++        self.assertGreaterEqual(np.linalg.eigvalsh(P - X @ X / 2).min(), -1e-11)
++        np.testing.assert_allclose(np.trace(P), np.trace(T @ D), atol=1e-10)
++        np.testing.assert_allclose(np.trace(Z @ P @ Z), np.trace((np.eye(5)-Z) @ (np.eye(5)-Z)),
++                                   atol=1e-10)
++
++        u, v = np.eye(5)[:2]
++        e, f = (u + v) / math.sqrt(2), (u - v) / math.sqrt(2)
++        noise = 1.5
++        q_prime = np.trace(P).real / 2
++        mean = (C[0, 0] + C[1, 1]).real / 2
++        eigenvalues = np.linalg.eigvals(np.linalg.solve(C + noise * np.eye(5), D))
++        wall = ((mean + noise) * max(abs(eigenvalues)) / q_prime)**2
++        got = co.overhead(H, 1 - 1e-10, e, f, nu=noise)
++        self.assertAlmostEqual(got["L"], wall, places=8)
++
++    def test_two_dark_wall_exceeds_every_soft_ancilla_wall(self) -> None:
++        # Theorem 4e at t=2. This polynomial is for C' itself, before division by q'.
++        coeffs = [116654054592, -290090235756, 29473813321, 40004536552, 2941480128]
++        q_prime = Fraction(585725, 788768)
++        points = [-1, Fraction(-1, 5), 0, Fraction(9, 4), Fraction(5, 2)]
++        self.assertEqual([sum(c*x**k for k, c in enumerate(reversed(coeffs))) > 0 for x in points],
++                         [True, False, True, False, True])
++        self.assertGreater(Fraction(9, 4), 3 * q_prime)
++        root = max(np.roots(coeffs).real)
++        wall = (root / float(q_prime)) ** 2
++        self.assertAlmostEqual(wall, 9.6868759069, places=8)
++
++        coupling = np.array([[2, 0], [2, 2]])
++        zero = np.zeros((2, 2))
++        H = np.block([[zero, -1j * coupling], [1j * coupling.T, zero]])
++        u, v = np.eye(4)[:2]
++        got = co.overhead(H, 1 - 1e-10, (u + v) / math.sqrt(2),
++                          (u - v) / math.sqrt(2), nu=1e12)
++        self.assertAlmostEqual(got["q_prime"], float(q_prime), places=8)
++        self.assertAlmostEqual(got["L"], wall, places=7)
++
++    def test_two_dark_wall_lyapunov_and_budget_certificate(self) -> None:
++        try:
++            import sympy as sp
++        except ImportError:
++            self.skipTest("SymPy required for the polynomial certificate")
++
++        t = sp.Symbol("t")
++        z = t**2
++        identity = sp.eye(4)
++        T = sp.diag(1, -1, 0, 0)
++        A = sp.Matrix([[0, 0, t, 0], [0, 2, t, t], [-t, -t, 1, 0], [0, -t, 0, 1]])
++        a, b, c, d = 4, 5 + 3*z, 2 + 5*z, z*(2 + z)
++        w = (2*d*(a*b*c - a*a*d - c*c)).expand()
++        powers = [identity]
++        for coefficient in (a, b, c):
++            powers.append((coefficient*identity - A*powers[-1]).expand())
++        powers.reverse()  # Coefficients of adj(sI+A), constant first.
++        weights = sp.Matrix([[a*b-c, 0, -a*d, 0], [0, a*d, 0, -c*d],
++                             [-a*d, 0, c*d, 0], [0, -c*d, 0, d*(b*c-a*d)]])
++
++        def numerator(forcing):
++            return sum((weights[j, k] * powers[j] * forcing * powers[k].T
++                        for j in range(4) for k in range(4) if weights[j, k]),
++                       sp.zeros(4)).expand()
++
++        N = numerator(2*identity)
++        E = numerator(T*N + N*T)
++        self.assertEqual((A*N + N*A.T - 2*w*identity).expand(), sp.zeros(4))
++        self.assertEqual((A*E + E*A.T - w*(T*N + N*T)).expand(), sp.zeros(4))
++        slope = (E[0, 0] - E[1, 1]) / 2
++        intensity = (N[0, 0] + N[1, 1]) / 2
++        endpoint = E.subs(t, 2) / w.subs(t, 2)**2
++        self.assertEqual((endpoint[0, 0] - endpoint[1, 1]) / 2, sp.Rational(585725, 788768))
++        _, primitive = endpoint.charpoly().as_poly().clear_denoms(convert=True)
++        self.assertEqual(primitive.primitive()[1].all_coeffs(),
++                         [116654054592, -290090235756, 29473813321, 40004536552, 2941480128])
++        for metric, scale, degree, minima in ((identity, 1, 18, (2056, 5336)),
++                                               (N, intensity, 26, (97024, 228224))):
++            for sign, expected_minimum in zip((-1, 1), minima):
++                margin = (11*(1+2*z)*slope*metric + sign*5*(1+z)*scale*E).expand()
++                minimum_by_order = []
++                for k in range(1, 5):
++                    minor = sp.Poly(margin[:k, :k].det(method="domain-ge"), t)
++                    self.assertEqual(minor.degree(), degree*k)
++                    minimum_by_order.append(min(minor.coeffs()))
++                self.assertEqual(min(minimum_by_order), expected_minimum)
++
++        # Compare the closed endpoint matrices with the engine from the stable side.
++        u, v = np.eye(4)[:2]
++        e, f = (u + v) / math.sqrt(2), (u - v) / math.sqrt(2)
++        for strength, noise in ((0.5, 0), (1, 3), (2, 1e12)):
++            weight = float(w.subs(t, strength))
++            C = np.array(N.subs(t, strength), dtype=float) / weight
++            D = np.array(E.subs(t, strength), dtype=float) / weight**2
++            H = -1j * np.array(A.subs(t, strength) - identity + T, dtype=float)
++            got = co.overhead(H, 1 - 1e-10, e, f, nu=noise)
++            np.testing.assert_allclose(got["C"], C, atol=1e-8, rtol=1e-8)
++            np.testing.assert_allclose(got["dC"], D, atol=1e-8, rtol=1e-8)
++            # Whiten the endpoint pencil before taking its four real roots.
++            lower = np.linalg.cholesky(C + noise*np.eye(4))
++            left = np.linalg.solve(lower, D)
++            pencil = np.linalg.solve(lower, left.T).T
++            radius = max(abs(np.linalg.eigvalsh(pencil)))
++            wall = ((C[0, 0] + C[1, 1] + 2*noise)*radius / (D[0, 0] - D[1, 1]))**2
++            self.assertAlmostEqual(got["L"], wall, places=7)
++
++    def test_ancilla_infinite_noise_exceeds_four_times_one_plus_eta_squared(self) -> None:
++        # At g=9/10, h=3/10 the block derivative gives
++        # ||C'||_op / q' = (15655 + sqrt(241518121)) / 14543,
++        # and 25 (15655 + sqrt(K))^2 - 109 * 14543^2 > 0, so L(∞) > 4(1+h^2).
++        A, K, B = 15655, 241518121, 14543
++        constant = 25 * (A * A + K) - 109 * B * B
++        self.assertLess(constant, 0)
++        gap = (50 * A) ** 2 * K - (-constant) ** 2
++        self.assertGreater(gap, 0)
++        H, e, f = co.ancilla_family(0.3)
++        _T, _C, dC = co.stationary_pair(H, 0.9, e, f)
++        op = float(np.max(np.abs(np.linalg.eigvalsh(dC))))
++        qp = float(np.real(np.vdot(e, dC @ f)))
++        self.assertAlmostEqual(op / qp, (A + math.sqrt(K)) / B, places=9)
++        self.assertGreater((op / qp) ** 2, 4.0 * (1.0 + 0.09))
++
++    def test_ancilla_middle_factor_stays_inside_three_quarters(self) -> None:
++        for g, h in ((0.2, 0.3), (0.9, 0.3), (0.99, 0.5005), (0.5, 2.0)):
++            H, e, f = co.ancilla_family(h)
++            T, C, dC = co.stationary_pair(H, g, e, f)
++            Z = np.linalg.inv(C)
++            M = Z @ (C + g * dC) @ Z
++            M = 0.5 * (M + M.conj().T)
++            got = np.linalg.eigvalsh(M)
++            dev = (g ** 2) * h / ((2.0 - g) ** 2 + 4.0 * h * h)
++            expect = np.array([1.0 - dev, 1.0, 1.0 + dev])
++            self.assertLess(np.max(np.abs(np.sort(got) - expect)), 1e-8)
++            self.assertGreater(float(got.min()), 0.75)
++            self.assertLess(float(got.max()), 1.25)
++            A = np.eye(3) - g * T + 1j * H
++            P = Z - A.conj().T / 2
++            right = 0.5 * (Z @ (Z + g * T) + (Z + g * T) @ Z)
++            self.assertLess(np.linalg.norm(P @ M + M @ P.conj().T - right), 1e-8)
++        # The AM-GM value is attained at h = (2-g)/2.
++        g = 0.9
++        h = 0.5 * (2.0 - g)
++        H, e, f = co.ancilla_family(h)
++        T, C, dC = co.stationary_pair(H, g, e, f)
++        Z = np.linalg.inv(C)
++        M = Z @ (C + g * dC) @ Z
++        dev = float(np.max(np.abs(np.linalg.eigvalsh(0.5 * (M + M.conj().T)) - 1.0)))
++        self.assertAlmostEqual(dev, g * g / (4.0 * (2.0 - g)), places=8)
++
++    def test_middle_factor_exceeds_ancilla_cap_on_third_mode(self) -> None:
++        g = Fraction(1, 5)
++        s = g * g
++        defect = 7 * s * (5 - s) * (3 * s + 10) / (s * s - 5 * s + 50) ** 2
++        cap = g * g / (4 * (2 - g))
++        self.assertEqual(defect, Fraction(1372525, 242206969))
++        self.assertEqual(defect - cap, Fraction(4847531, 43597254420))
++        self.assertGreater(defect, cap)
++
++        e, f, w = np.eye(3)
++        H = 1j * (np.outer(w, e) - np.outer(e, w))
++        _, C, dC = co.stationary_pair(H, float(g), e, f)
++        Zw = np.linalg.solve(C, w)
++        observed = np.vdot(Zw, (C + float(g) * dC) @ Zw).real - 1
++        self.assertAlmostEqual(observed, float(defect), places=12)
++        self.assertGreater(observed, float(cap))
++
++    def test_middle_factor_defect_identity_and_ancilla_cap(self) -> None:
++        rng = np.random.default_rng(7)
++
++        def defects(H, e, f, g):
++            T, C, dC = co.stationary_pair(H, g, e, f)
++            Z = np.linalg.inv(C)
++            M = Z @ (C + g * dC) @ Z
++            ev, vec = np.linalg.eigh(0.5 * (M + M.conj().T))
++            cap = g * g / (4.0 * (2.0 - g))
++            for k in range(len(e)):
++                v = vec[:, k]
++                z = float(np.real(np.vdot(v, Z @ v)))
++                t = float(np.real(np.vdot(v, T @ v)))
++                imag = float(np.imag(np.vdot(Z @ v, H @ v)))
++                den = 2.0 * z - 1.0 + g * t
++                num = 1.0 - z - g * t - imag
++                self.assertAlmostEqual(float(ev[k] - 1.0), num / den, places=8)
++                self.assertLessEqual(abs(float(ev[k] - 1.0)), cap + 1e-8)
++
++        for n in (2, 3, 4):
++            for _ in range(8):
++                h = float(10 ** rng.uniform(-1.0, 1.0))
++                H = co.random_hamiltonian(n, h, rng)
++                Q, _ = np.linalg.qr(rng.normal(size=(n, 2)) + 1j * rng.normal(size=(n, 2)))
++                defects(H, Q[:, 0], Q[:, 1], float(rng.uniform(0.05, 0.97)))
+ 
+     def test_universal_bound_and_its_two_lemmas_on_random_instances(self) -> None:
+         rng = np.random.default_rng(3)
+diff --git a/theory/acquisition/coactivity-overhead-bound.md b/theory/acquisition/coactivity-overhead-bound.md
+--- a/theory/acquisition/coactivity-overhead-bound.md
++++ b/theory/acquisition/coactivity-overhead-bound.md
+@@ -24,7 +24,7 @@
+ 1. **Two modes: exact.** Every two-mode instance has `𝓛(g) = ρ² φ(γ/ρ, μ)²` with one number `ρ ∈ [1, √s]` read off `H`. The worst case is the pure detuning `H = h(eeᴴ − ffᴴ)`, and at `g = 0` it is `𝓛 = 1 + h²/k₀²`.
+ 2. **That law is not dimension-free.** A third mode beats it. At `g = 0` it does so as soon as `h > 2√2 k₀`, and to second order not before. At `g ≠ 0` an ancilla on the soft mode beats it at small `h` and large `ν/c`.
+ 3. **`g = 0`, every dimension, coactivity only: sharp.** `1 + η² ≤ sup 𝓛(0) ≤ U(s)`, with `U` explicit, and `sup 𝓛(0) / η² → c_∞ = (3 + 2√2)/4 ≈ 1.45710678` as `η → ∞`. An explicit comb of levels attains that constant. Founder-verified compression: [`sharp-coactivity-asymptotic.md`](sharp-coactivity-asymptotic.md). This is the overhead of the coactivity-only statistic. The full two-port likelihood also uses the common-power slope, which this statistic drops. On the comb that slope carries most of the information, so the factor `1.457` is not a per-instance penalty and does not apply to the full likelihood. Retaining the total changes the leading worst-case coefficient from `c_∞` to `1` and does not remove the quadratic cost. The comparison is against the best direction in the whole space. For the full-pair ratio `R`, [`probability-fold.md`](probability-fold.md) §5 proves failure of `1 + η²` for every `η > 2√2`, the asymptotic lower envelope `R*(η) ≥ η² + 2 − 4√2/η + O(η⁻¹)`, the declared-plane bound `< 2 + η²`, and the unconditional bound `< 2(1 + η²)`. The global ceiling `R ≤ η² + 2` is proved in [`full-pair-ceiling.md`](full-pair-ceiling.md). On `0 ≤ η ≤ 2√2` the opposite-endpoint pair maximizes both ratios in every finite dimension ([`small-gap-ratio.md`](small-gap-ratio.md)).
+-4. **Every `g`, every dimension:** `𝓛` is bounded by an explicit function of `(g*/k₀, h/k₀, ν/c)` alone, of order exactly `1 + h²/k₀²`. That bound is far from sharp in `g*/k₀`.
++4. **Every `g`, every dimension:** `𝓛` is bounded by an explicit function of `(g*/k₀, h/k₀, ν/c)` alone, of order exactly `1 + h²/k₀²`. That bound is far from sharp in `g*/k₀`. When `H` commutes with `T` the detuning drops out and `𝓛 < 4` in every dimension, up to the wall (Theorem 4c). One leaked mode has an exact wall: `𝓛_∞(η) < 5(1+η²)`, and `4(1+η²)` already fails there (Theorem 4d). Two coupled dark modes can exceed every value of that ancilla formula. Theorem 4e gives their exact wall on an explicit family and proves the factor 5 there for every noise ratio. For arbitrary finite dark space, the full frequency-dependent port response proves the factor 5 for `η ≤ 1/2` and `η ≥ 27` (Theorem 4f).
+ 
+ The sharp floor `λ_min(X) ≤ −1/√(1+η²)` holds for every complex port in every finite dimension through `2√2`, including repeated eigenvalues of `G` and the endpoint. One proof prescribes the leading eigenvector of a pure-state adjoint resolvent. An independent proof builds a dual Riccati probe and bounds its cost by `√(1+η²)`; the same cost also yields both ratios. The cubic trace argument proves the ratios without the floor. [Floor proof](negative-eigenvalue-floor.md) · [Riccati certificate](unrestricted-threshold.md) · [Ratio proof](small-gap-ratio.md)
+ 
+@@ -570,6 +570,300 @@
+ 
+ **Checked.** `test_universal_bound_and_its_two_lemmas_on_random_instances` (Steps 2–3 and the final bound), `test_noise_ratio_endpoint_principle`.
+ 
++**Theorem 4b (two modes, up to the damping wall).** For every two-mode system, every noise ratio, and every `|g| < k₀`,
++
++```
++𝓛(g) < 4 (1 + η²).
++```
++
++The constant 4 is sharp. It is approached as `η → 0`, `ν/c → ∞`, and `g → k₀`. The reading budget therefore stays finite all the way to the damping wall, and the wall costs at most a factor 4 over the zero-detuning, zero-noise law `𝓛 = 1`.
++
++*Proof.* Theorem 1 gives `𝓛 = ρ² φ(x, μ)²` with `ρ² ≤ 1+η²` and `x = |g|/(k₀ ρ) < 1`. The noise fraction satisfies `(1+μ(1−x²))/(1+μ(1−x)) ≤ 1+x`, because the difference of `(1+x)` times the denominator and the numerator is `x ≥ 0`. Hence `φ ≤ (1+x)²/(1+x²)`. For `x < 1`, `(1+x)² < 2(1+x²)`, since the difference is `(1−x)² > 0`. Thus `φ < 2` and `𝓛 < 4ρ² ≤ 4(1+η²)`. Sending `μ → ∞` makes the noise inequality an equality, and sending `x → 1` makes `(1+x)²/(1+x²) → 2`. Reaching `x → 1` forces `ρ → 1`, hence `η → 0`. ∎
++
++**Theorem 4c (the Hamiltonian commutes with the port).** If `[H, T] = 0`, then in every dimension, for every spectrum of `H`, and for every noise ratio,
++
++```
++𝓛(g) ≤ ((1+γ)² / (1+γ²))² < 4.
++```
++
++Zero noise is the smaller endpoint `((1+γ)/(1+γ²))²`. The detuning does not appear.
++
++*Proof.* `k₀ = c = 1`. Then `T = |u⟩⟨u| − |v⟩⟨v|`, and commuting forces `Hu = ω_u u`, `Hv = ω_v v`, with `H` preserving the dark complement. The generator is diagonal in that basis. A diagonal entry with damping `α` and frequency `ω` solves `(α+iω)C + C(α−iω) = 2`, so `C = 1/α`: the frequency cancels. Hence `u†Cu = 1/(1−γ)`, `v†Cv = 1/(1+γ)`, and every dark mode has `C = 1`. Differentiating the same way, `u†C′u = 1/(1−γ)²`, `v†C′v = −1/(1+γ)²`, and `C′` vanishes on the dark complement, so those modes contribute no Fisher information. Then `q = γ/(1−γ²)` and `q′ = (1+γ²)/(1−γ²)²`. At zero noise the best Rayleigh quotient of `C′` against `C` is `1/(1−γ)`, the mean port intensity is `1/(1−γ²)`, and `𝓛 = ((1+γ)/(1+γ²))²`. At infinite noise `‖C′‖_op = 1/(1−γ)²` and `𝓛 = ((1+γ)²/(1+γ²))²`. The noise-endpoint principle puts every finite ratio in between, and the infinite-noise value is the larger one. Finally `2(1+γ²) − (1+γ)² = (1−γ)² > 0` for `γ < 1`, so the square is strictly less than 4. ∎
++
++**Theorem 4d (one leaked mode, at the wall).** The constant 4 does not survive a leak. On the soft ancilla of Theorem 2(b), `k₀ = c = 1`, the stationary covariance in the `(u₊, u₋, w)` basis is diagonal in the port modes plus one imaginary coupling,
++
++```
++C₀₀ = (2 − g + 2η²)/((2−g)(1+η²−g)),    C₁₁ = 1/(1+g),
++C₂₂ = (g² − 3g + 2 + 2η²)/((2−g)(1+η²−g)),    C₀₂ = i g η/((2−g)(1+η²−g)).
++```
++
++As `g → 1` the infinite-noise overhead tends to the finite value
++
++```
++𝓛_∞(η) = 16 (4η⁴ + 3η² + 1 + √(16η⁶ + 17η⁴ + 6η² + 1))² / (9η⁴ + 8η² + 4)²
++```
++
++for `η > 0`, and `𝓛_∞(0) = 4`. At `η² = 9/100` this already exceeds `4(1+η²)`. For every `η`,
++
++```
++𝓛_∞(η) < 5(1+η²).
++```
++
++*Proof.* The displayed `C` is the unique solution of the Lyapunov equation; substituting it back is a 3×3 identity, checked in `test_ancilla_wall_is_exact_and_between_four_and_five`. Differentiating and setting `g = 1` gives `q′ = (9η⁴ + 8η² + 4)/(8η⁴)` and a `C′` whose largest eigenvalue is `(4η⁴ + 3η² + 1 + √Δ)/(2η⁴)` with `Δ = 16η⁶ + 17η⁴ + 6η² + 1`. The ratio of those two is the displayed `𝓛_∞`. At `η² = 9/100` write `𝓛_∞ − 4(1+η²)` through the isolated square root as `A + B√r²` with `A < 0`. Then `B² r² − A² = 5121769327836519325239 / 10²⁰ > 0`.
++
++For the factor 5, set `z = η²`, `a = 4z² + 3z + 1`, `d = 9z² + 8z + 4`, `r² = 16z³ + 17z² + 6z + 1`, and `P = 16(a² + r²) − 5(1+z)d²`. Then `P = −(z+1)(405z⁴ + 464z³ + 296z² + 160z + 48)`, negative for `z ≥ 0`, and
++
++```
++P² − (32a)² r² = 164025z¹⁰ + 703890z⁹ + 1370761z⁸ + 1428096z⁷ + 866864z⁶
++  + 298880z⁵ + 49440z⁴ + 12800z³ + 15360z² + 7680z + 1280,
++```
++
++every coefficient positive. Hence `P + 32a √r² < 0`, which is `𝓛_∞ < 5(1+z)`. ∎
++
++**Theorem 4e (two dark modes coupled to the port plane).** A scalar effective damping does not determine the wall. In units `k₀ = c = 1`, take the basis `(u₊, u₋, w₁, w₂)` and the Hermitian Hamiltonian
++
++```
++B = t [[1, 0], [1, 1]],     H = [[0, −iB], [iBᵀ, 0]],     t > 0.
++```
++
++Both dark modes participate since `B` has rank two. The spectral half-diameter is `η = (1+√5)t/2`, the largest singular value of `B`. At `t = 2` the infinite-noise wall is
++
++```
++𝓛∞ = (788768 λ / 585725)² = 9.686875906974…,
++```
++
++where `λ` is the unique root in `(9/4, 5/2)` of
++
++```
++116654054592 λ⁴ − 290090235756 λ³ + 29473813321 λ² + 40004536552 λ + 2941480128 = 0.
++```
++
++Every value of the soft-ancilla formula in Theorem 4d is strictly below 9. Along this entire four-mode family the wall nevertheless satisfies, for every noise ratio and `z = t²`,
++
++```
++lim_{g ↑ 1} 𝓛(g) < [11(1+2z)/(5(1+z))]² < 5(1+η²).
++```
++
++*Eliminating the dark modes.* Write `A = I − T + iH` for the drift at the wall. The dark block of `sI+A` is `(s+1)I`. Its Schur complement on the port plane is
++
++```
++S(s) = diag(s, s+2) + z [[1, 1], [1, 2]]/(s+1).
++```
++
++The shared dark mode couples the slow and fast ports through `z/(s+1)`. At zero frequency, eliminating the fast port as well gives the positive scalar `z − z²/(2+2z)`, equal to `12/5` at the witness. The covariance integrates the transfer over frequency, including the noise entering through the eliminated modes. The following wall calculation retains that dependence.
++
++*Closed Lyapunov solution.* All eigenvalues of `A` have positive real part. Indeed, an eigenvector with zero real part would lie in the kernel of `I−T`, spanned by `u₊`, and `Bᵀu₊ ≠ 0` in port coordinates. Thus the covariance and its derivative extend continuously to `g = 1`. At the wall they uniquely solve
++
++```
++AC + CAᵀ = 2I,                 AD + DAᵀ = TC + CT,       D = ∂_g C|₁.
++```
++
++The determinant of `sI+A` is `(s+1)⁴ + (3z−1)(s+1)² − z(s+1) + z²`. Write its coefficients in descending order as `(1,a,b,c₁,d) = (1,4,5+3z,2+5z,z(z+2))`. Define the four coefficients of its adjugate by
++
++```
++J₃ = I,   J₂ = aI − AJ₃,   J₁ = bI − AJ₂,   J₀ = c₁I − AJ₁.
++w = 2d(abc₁ − a²d − c₁²) = 2d(19z² + 72z + 36),
++     ⎛ ab−c₁   0   −ad       0       ⎞
++W =  ⎜   0     ad    0      −c₁d     ⎟
++     ⎜  −ad    0    c₁d      0       ⎟
++     ⎝   0   −c₁d    0   d(bc₁−ad)   ⎠
++G(V) = Σ_{j,k=0}³ W_jk J_j V J_kᵀ,     N = G(2I),     E = G(TN+NT).
++```
++
++These matrix polynomials give `C = N/w` and `D = E/w²`. Indeed, in the list `(J₀,J₁,J₂,J₃)`, left multiplication by `A` has coefficient matrix `F` with superdiagonal `−1`, last row `(d,c₁,b,a)` and all other entries zero. This follows from `AJ₀ = dI` and the three adjugate recurrences. Multiplication gives `FW+WFᵀ = diag(0,0,0,w)`. Since `J₃ = I`, this yields `AG(V)+G(V)Aᵀ = wV`. Equivalently, the two numerator identities are `AN+NAᵀ = 2wI` and `AE+EAᵀ = w(TN+NT)`.
++
++This gives the exact wall at any strength and noise. Put `p = (E₀₀−E₁₁)/2`, `m = (N₀₀+N₁₁)/2`. For finite `μ`, take `(V,f) = (N+μwI,m+μw)`. For infinite noise take `(V,f) = (I,1)`. The wall is the square of the largest absolute root of the explicit quartic `det(x p V − f E)`, by the Rayleigh quotient in §1.
++
++<details>
++<summary>Scalar closed form for the four-root expression</summary>
++
++Make the quartic monic and set `x = ℓ+y`, choosing `ℓ` to remove its cubic term. Write the result as `y⁴+P y²+Q y+R`. Put `a₂=2P`, `a₁=P²−4R`, `a₀=−Q²`, and `s=√(a₂²−3a₁)`. Define
++
++```
++v = [−a₂ + 2s cos(⅓ arccos((9a₂a₁−2a₂³−27a₀)/(2s³)))]/3,     u = √v.
++```
++
++At `s=0` use `v=−a₂/3`. This is the largest root of `v(v+P)²−4Rv−Q²=0`. Its three roots are the squared pair sums of the four real centered roots, one per pairing. Factoring the depressed quartic into quadratics with linear coefficients `±u` gives
++
++```
++√𝓛_wall = max_{σ=±1} ( |ℓ+σu/2| + ½√(−2P−v−2σQ/u) ).
++```
++
++At `u=0` all four centered roots vanish and the expression is `|ℓ|`.
++
++</details>
++
++At `t=2`, substitution gives `q′ = p/w² = 585725/788768` and the displayed integer quartic for the eigenvalues of `D` itself. Its signs at `−1, −1/5, 0, 9/4, 5/2` alternate starting with positive. Hence its largest absolute root exceeds `9/4 > 3q′`, giving `𝓛∞ > 9`. To compare with every possible ancilla parameter, write `y = η_eff²` and use `a₀ = 4y²+3y+1`, `d₀ = 9y²+8y+4`, `r₀² = 16y³+17y²+6y+1` from Theorem 4d. Then `3d₀−4a₀ = 11y²+12y+8 > 0` and
++
++```
++(3d₀−4a₀)² − 16r₀² = 121y⁴ + 8y³ + 48y² + 96y + 48 > 0.
++```
++
++Thus the ancilla has `4(a₀+r₀)/d₀ < 3`, as claimed.
++
++*Budget for the family.* It suffices to bound the zero- and infinite-noise pencils by the noise-endpoint principle below. For each endpoint `(V,f)`, form
++
++```
++M± = 11(1+2z)pV ± 5(1+z)fE.
++```
++
++Both matrices are positive definite for every `t > 0`. For each sign and each leading minor of order `k=1,…,4`, expand its determinant in `t` using the integer polynomials above. The table gives the degree of each expansion and the smallest nonzero coefficient across its four minor orders.
++
++| Endpoint | Degree | Minimum for `M+` | Minimum for `M−` |
++|---|---:|---:|---:|
++| Infinite noise | `18k` | 5336 | 2056 |
++| Zero noise | `26k` | 228224 | 97024 |
++
++Sylvester's criterion now gives the claimed strict bound on both endpoint pencils (`p > 0` also follows by adding the two infinite-noise margins). Finally `121(1+2z) < 125(1+z)²` and `2z < η²`. This proves the budget on the stated family. ∎
++
++**Checked.** `test_two_dark_wall_lyapunov_and_budget_certificate` verifies both Lyapunov identities and all sixteen minor signs over the integer polynomials. It also compares the wall with `overhead()` at three noise levels. `test_two_dark_wall_exceeds_every_soft_ancilla_wall` checks the isolated root against the large-noise, near-wall evaluator.
++
++**Theorem 4f (full port response, two dimension-free ranges).** For every finite dark space and every noise ratio, the wall obeys
++`limsup_{g ↑ k₀} 𝓛(g) < 5(1+η²)` if `η ≤ 1/2` or `η ≥ 27`. For all `η`, the same limsup is at most `max{3600, 5(1+η²)}`. The factor 5 on the intervening interval remains open.
++
++*Full-frequency identity.* Use the units of F1. Write `B = [u₊,u₋]`, `J = diag(1,−1)`, `T = BJBᴴ`, `K = I−T`, and `A = K+iH` at the wall. If `Hu₊` is not proportional to `u₊`, all eigenvalues of `A` have positive real part by the kernel argument of Theorem 4e. Both Lyapunov solves then extend analytically to the wall. In port and dark coordinates, for `s=iω` put
++
++```
++G = ((1+s)I + iH_dd)⁻¹,
++S = sI + I−J + iH_pp + H_pd G H_dp,
++U = S⁻¹,              V = [ I ; −iG H_dp ] U.
++```
++
++Here `U=Bᴴ(sI+A)⁻¹B` and `V=(sI+A)⁻¹B`. The lower rows restore the response of a readout in the dark space. Write `∫` for integration over the entire real frequency axis with measure `dω/π`, and `Re U=(U+Uᴴ)/2`. The endpoint covariance shift `X=C−I`, slope `D=C′`, and measured slope `q′` satisfy
++
++```
++X = ∫ V J Vᴴ,          D = X + P,          P = 2 ∫ V J (Re U) J Vᴴ ⪰ 0,
++Tr P = 2q′,            Tr(C⁻¹ P C⁻¹) = Tr(I−C⁻¹)² ≤ 2.
++```
++
++Indeed, for the interior drift write `R=(sI+A_g)⁻¹`. Since `Re R = R K_g Rᴴ = Rᴴ K_g R` and `C_g=∫RRᴴ`, one has `C_g−I=g∫ R T Rᴴ` (the Lyapunov equation for the shift has forcing `2gT`). Differentiate using `R′=RTR`, then set `g=1`. This yields the two integrals, with `Re U=VᴴKV`. On a stable neighborhood of the wall the differentiated integrands have an integrable majorant by the resolvent expansion at infinity. Taking traces of the stationary equation gives `Tr(C_g−I)=g Tr(TC_g)`. Differentiation at the wall gives `Tr(D−X)=2q′`.
++
++Put `Z=C⁻¹`. The Riccati identity `Z A_g + A_gᴴ Z=2Z²`, with `Z=C_g⁻¹` in the interior, gives `Tr Z=Tr K_g=n` after multiplication by `Z⁻¹`. Hence `Tr ZDZ=0` at the wall. Subtracting `ZXZ=Z−Z²` gives the second trace identity. In a covariance eigenbasis, `1/c_j=1−⟨T⟩_j` by the diagonal stationary equation, so `Tr(I−Z)²=Σ⟨T⟩_j² ≤ Tr T²=2`.
++
++The optimal readout, including its dark component, can also be recovered from the two-by-two function `U` alone. On `L²(dω/π; ℂ²)`, define `Ff=∫V(ω)f(ω)` and `G₀=FᴴF`. Its integral kernel is
++```
++G₀(ω,ξ) = [U(ω)ᴴ + U(ξ) + 2U(ω)ᴴ J U(ξ)] / [2+i(ξ−ω)].
++```
++This follows by sandwiching `R(ω)⁻ᴴ+R(ξ)⁻¹=[2+i(ξ−ω)]I−2T` between `V(ω)ᴴ` and `V(ξ)`. In particular `q′=∫Tr[J(Re U)J G₀(ω,ω)]` and `m=1+½∫Tr(UJUᴴ)`. By polar decomposition of `F`, the covariance shift and slope on its range are unitarily equivalent to `G₀^{1/2} J G₀^{1/2}` and `G₀^{1/2}(J+2J(Re U)J)G₀^{1/2}` on the support of `G₀`, with the middle factors acting by pointwise multiplication. On the orthogonal complement both shifts vanish. Thus the two-frequency kernel retains the information needed for the Fisher optimum.
++
++*Two estimates for all readouts.* Set `k=√q′`, `m=Tr(BᴴCB)/2`, and let `r∞=‖D‖/q′` and `r₀=m‖Z^{1/2} D Z^{1/2}‖/q′` be the square roots of the two noise-endpoint overheads. Unsubscripted norms here are operator norms. Writing `𝒜(Y)=AY+YAᴴ`, one has `𝒜(X)=2T` and `𝒜(D)=TC+CT`. Multiplying out `𝒜(X²)` gives
++`P=X²/2+𝒜⁻¹(XKX) ⪰ X²/2`. In particular `‖X‖_F ≤ 2k`, and `k>0` since `T≠0`. The two trace identities yield
++
++```
++r∞ ≤ 2 + ‖X‖/k²,             r₀ ≤ m(1+2k)/k²,             m ≤ 1+√2 k.
++```
++
++For the middle estimate, `ZX=I−Z` has norm at most 1. The positive matrix `Z^{1/2}PZ^{1/2}` has norm at most its trace, and `Tr ZP ≤ √(Tr P · Tr ZPZ) ≤ 2k`. The last estimate is Cauchy–Schwarz against the rank-two port projection. Monotonicity of the noise factor on each fixed readout bounds every noise ratio by the larger endpoint.
++
++*Small diameter.* Let `c` be the largest covariance eigenvalue, `w` an associated unit eigenvector, and `y=c−1`. The soft diagonal of the stationary equation gives `1 ≤ η‖(I−u₊u₊ᴴ)Cu₊‖`. Also `|⟨w,u₊⟩|² ≥ ⟨w,Tw⟩ = 1−1/c`. The variance of `C` on `u₊` is at most `‖(C−cI)u₊‖² ≤ (c−1/2)²/c < c`, using `C ⪰ I/2`. Thus `y > η⁻²−1 ≥ 3` for `0<η≤1/2`, and `‖X‖=y`.
++
++Set `W=P−X²/2 ⪰ 0`. The soft diagonal of `𝒜(W)=XKX` gives a second variance constraint. Its right side on `u₊` is at least `‖(I−u₊u₊ᴴ)Xu₊‖² ≥ η⁻²`, since `K ≥ I−u₊u₊ᴴ`. The absolute value of the left side is at most `2η √Var_{u₊}(W) ≤ η Tr W` (center the spectrum of the positive matrix `W` at its midpoint). Consequently `Tr W ≥ η⁻³`. Write `t=√(2/η³) ≥ 4`. Taking the trace of `P=X²/2+W` gives `4k² ≥ y²+t²`, and therefore `r∞ ≤ 2+4y/(y²+t²) ≤ 2+2/t`. The first bound on `4k²` is strict since `Tr Z=n` and `X≠0` force both signs in `X`.
++
++The positive diagonal entries of `T` in any basis sum to at most 1 since `T≤u₊u₊ᴴ`; the absolute values of its negative entries likewise sum to at most 1. The entry of `w` in the covariance eigenbasis is `y/(1+y)`. The remaining positive entries thus sum to at most `1/(1+y)`, giving a second covariance eigenvalue at most `1+1/y` and
++`Tr(I−Z)² ≤ 1+(y²+1)/(1+y)²`. Hence `m≤(1+y)²/(2y)`. Retain this bound on the second trace in the zero-noise estimate to obtain
++```
++r₀/2 ≤ (y+1)²/[y(y²+t²)] + (y+1)√(y²+y+1)/[y√(y²+t²)] < 1+1/t.
++```
++For the scalar inequality, put `a=y(y²+t²)(t+1)−t(y+1)²`. Clearing the denominator and squaring requires `a>0` and `a²−t²(y+1)²(y²+y+1)(y²+t²)>0`. To check on the entire quadrant `y≥3, t≥4`, substitute `(y,t)=(3+v+x,4+v)` and `(3+v,4+v+x)` with `v,x≥0`. In both expansions each polynomial has positive constant term and smallest nonzero coefficient 1. The numbers of nonzero coefficients are respectively `(14,40)` and `(14,42)`. Finally `2/t=√(2η³)≤η` in this range and `5(1+η²)−(2+η)²=(1−2η)²`. Both noise endpoints satisfy the strict budget.
++
++*Small slope.* Suppose `k≤1/24` and put `a=2k≤1/12`. Since `‖X‖≤a`, the spectrum of `C` lies in `[1−a,1+a]`. Write `P=X²/2+W` with `W⪰0`. The second trace identity gives `Tr ZWZ=Tr(ZX)²/2`, hence `Tr W ≥ (1−a)²‖X‖_F²/[2(1+a)²]`. Using `Tr P=2k²` gives
++`‖X‖_F ≤ Fk` with `F=√2(1+a)/√(1+a²)`.
++
++Stationarity gives `TC+CT = 2X+i[H,X]`. The two summands on the right are orthogonal in the Frobenius inner product. Their squared norms sum to at most `4(1+η²)‖X‖_F²`. In a covariance eigenbasis the left side has Frobenius norm at least `2(1−a)‖T‖_F = 2√2(1−a)`. Consequently `1/k ≤ F√(1+η²)/[√2(1−a)]`. On any readout, the noise factor relative to infinite noise is at most `(1+a/√2)/(1−a)`, using the bound on `m`. Combining with `r∞≤(F+a)/k` gives
++
++```
++√𝓛 / √(1+η²) ≤ (1+a/√2) F(F+a) / [√2(1−a)²]
++              ≤ (17/16) · 13(13√2+1)/121 < √5.
++```
++
++Here `1+a/√2 ≤ 17/16` and `F≤13√2/12`; the final strict inequality also follows with `√2<17/12`.
++
++*Remaining slopes.* For `1/24 ≤ k ≤ 1/4`, the noise factor relative to infinite noise is at most `(1+2k)/(1−2k)`, while `r∞≤2+2/k`. Their product is at most 60 because `−124k²+54k−2 ≥ 0` by concavity and the two endpoints. For `k≥1/4`, the initial estimates give `r∞≤10` and `r₀≤(1/k+2)²≤36`. Hence `√𝓛≤60` throughout the remaining slopes, and `60² < 5(1+27²)`.
++
++If `Hu₊` is proportional to `u₊`, including `η=0`, the soft variance and slope are `(1−g)⁻¹` and `(1−g)⁻²`. The complementary drift has damping at least 1, so its covariance and slope stay bounded, and its covariance stays above `I/2`. The soft port thus gives the leading eigenvalue at both noise endpoints. Their overheads tend to 1 and 4, respectively. This completes the endpoint cases. ∎
++
++**Checked.** `test_full_frequency_wall_identity_with_complex_dark_couplings` integrates the full-frequency Schur response on a fixed complex five-mode leak and compares its wall with `overhead()`. `test_small_diameter_wall_scalar_certificate` checks both polynomial identities on their full quadrants.
++
++**The factor `(1−γ)⁻⁵` is not the cost.** If the slow mode is an eigenvector of `H`, F3 is saturated on that mode. As shown in Theorem 4f, the overhead tends to 1 for fixed finite noise even when the fast mode couples to the dark space. The powers of `1−γ` in Theorem 4 come from comparing the Frobenius norm of `C′` with a lower bound on `q′` that does not grow. They are not the shot count.
++
++**The middle factor.** Let `Z = C⁻¹` and `M = Z (C + g ∂_g C) Z`, which is also `Z − g ∂_g Z`. With `A = I − g T + iH`,
++
++```
++(Z − A†/2) M + M (Z − A/2) = ½ {Z, Z + g T}.
++```
++
++Equivalently, for `D = M − I` and `R = Z − I + (g/2) T`,
++
++```
++(R + (I + iH)/2) D + D (R + (I − iH)/2) = R² − (g²/4) Π,
++```
++
++where `Π = T²` is the port projector. The powers of `1 − γ` in Theorem 4 are the norm of `𝒩⁻¹`. They are not the spectrum of `M`.
++
++*Proof.* `AC + CA† = 2I` gives `ZA + A†Z = 2Z²`. Differentiate in `g`, using `∂_g A = −T` and `∂_g Z = −Z (∂_g C) Z`:
++
++```
++(∂_g Z) A + A† (∂_g Z) − {T, Z} = 2 {Z, ∂_g Z}.
++```
++
++Set `∂_g Z = (Z − M)/g`. Clear the factor `g` and replace `ZA + A†Z` by `2Z²`:
++
++```
++2{Z, M} − (MA + A†M) − 2Z² = g {T, Z}.
++```
++
++Insert `A = I − gT + iH`, so `MA + A†M = 2M − g{M, T} + i[M, H]`. Divide by 2:
++
++```
++{Z, M} − M + (g/2){M, T} − (i/2)[M, H] − Z² = (g/2){T, Z}.
++```
++
++The first four terms are `{Z + (g/2)T − I/2, M} − (i/2)[M, H]`, which is `PM + MP†` for `P = Z − A†/2`. Moving `Z²` to the right gives `Z² + (g/2){T, Z} = ½{Z, Z + gT}`. For the defect, `P + P† = 2Z − K` with `K = I − gT`, and
++
++```
++½{Z, Z + gT} − (2Z − K) = (Z − I)² + (g/2){Z − I, T} = R² − (g²/4)Π. ∎
++```
++
++On the soft ancilla of Theorem 2(b), the eigenvalues of `M` are exactly
++
++```
++1 ± g² h / ((2 − g)² + 4h²),
++```
++
++with `1` on the untouched mode. By AM–GM the deviation is at most `g² / (4(2 − g))`, and `g² < 2 − g` on `[0, 1)`, so every eigenvalue lies in `(3/4, 5/4)`. The value `g² / (4(2 − g))` is attained at `h = (2 − g)/2`.
++
++**The defect identity.** Let `D = M − I`, let `v` be a unit eigenvector with eigenvalue `λ`, and write `z = ⟨v, Z v⟩`, `t = ⟨v, T v⟩`. The quadratic form of the defect equation gives `2λ ⟨X⟩ = ‖R v‖² − (g²/4)⟨Π⟩` with `X = R + I/2`. Substituting `R = Z − (I + K)/2` and the Riccati identity `‖Z v‖² = Re⟨Z v, K v⟩ − Im⟨Z v, H v⟩` cancels the port term and leaves
++
++```
++λ = (1 − z − g t − Im⟨Z v, H v⟩) / (2z − 1 + g t),
++```
++
++whenever the denominator is positive. It is positive for every `λ > 0`: otherwise `⟨X⟩ ≤ 0`, while the same substitution gives a strictly positive right-hand side for `g < 1`. On the ancilla the right-hand side equals `± g² h / ((2−g)² + 4h²)`.
++
++**Counterexample to the general middle-factor cap.** In the orthonormal basis `(e,f,w)`, take `T = ef† + fe†` and `H = i(we† − ew†)`. This couples the third mode directly to the port `e`. At `g = 1/5` the Rayleigh quotient of `D = M − I` on `w` exceeds `g²/(4(2−g))` by exactly `4847531/43597254420`.
++
++*Proof.* Keep `H` fixed, write `s = g²` and `p = (2−s)(5−s)`. The real drift and the numerator of the covariance are
++
++```
++    ⎛ 1  −g   1 ⎞          ⎛ 2(5−s)   g(8−s)       3s      ⎞
++A = ⎜−g   1   0 ⎟,     N = ⎜ g(8−s)   10+s       g(s+4)    ⎟.
++    ⎝−1   0   1 ⎠          ⎝   3s     g(s+4)    s²−4s+10   ⎠
++```
++
++Multiplication gives `AN + NAᵀ = 2pI`, so uniqueness of the stationary covariance gives `C = N/p`. The leading two-by-two minor of `N` is `(2−s)(s²−12s+50)` and its determinant is `p(2−s)(s²−5s+50)`. The cofactor formula therefore gives
++
++```
++z_w(s) = ⟨w, Z w⟩ = (s²−12s+50)/(s²−5s+50) = 1 − 7s/(s²−5s+50).
++```
++
++Since `g ∂_g = 2s ∂_s`, the definition of `M` gives
++
++```
++⟨w, D w⟩ = z_w(s) − 2s z_w′(s) − 1 = 7s(5−s)(3s+10)/(s²−5s+50)².
++```
++
++At `s = 1/25` this yields `‖D‖_op ≥ ⟨w, D w⟩ = 1372525/242206969 = 1/180 + 4847531/43597254420`. The proposed cap at `g = 1/5` is `1/180`. ∎
++
+ ## 6. Dependence on the three controls
+ 
+ | control | proved | sharp? |
+@@ -583,7 +877,7 @@
+ 1. **The prescribed direction `Xξ`.** The floor itself is proved, by the pure-state readout and independently by the [dual Riccati probe](unrestricted-threshold.md). Whether `Xξ` itself meets the floor for arbitrary levels and complex ports remains open. The [three-level witness](three-level-witness.md) covers the endpoints and midpoint. Theorem 13 covers an off-center third level when `v` has equal endpoint masses and `u` is supported on those endpoints. The [endpoint coherence certificate](three-level-witness.md#coherence-confined-to-the-endpoints) allows unequal endpoint masses and one interior level of the negative port whose projection is orthogonal to the positive port there. The positive port may occupy further levels. [Disjoint port supports](three-level-witness.md#disjoint-port-supports-on-arbitrary-levels) also give the prescribed sign. General coherent interior mass stays open. The three-mode lean at `η = 2.9`, `ε = 0.05` is past the threshold: the floor has already failed while `𝓛(0) < s`. The lean at `η = 3.2`, `ε = 0.07` has `𝓛(0) > s` and `R < s`.
+ 2. **The exact coactivity-only supremum for `2√2 < η < ∞`.** It lies strictly between `s` and `U(s)`. The gap closes only as `η → ∞`, where the limit ratio against `η²` is the proved constant `c_∞`.
+ 3. **Full-pair global ceiling.** `R ≤ η² + 2` is proved in every dimension, for a readout anywhere in the ambient space ([`full-pair-ceiling.md`](full-pair-ceiling.md)). The constant `2` is sharp from below. The argument is the trace inequality there. It does not imply `R ≤ 1 + η²` on `[0, 2√2]`, and it does not imply the joint estimate `‖X‖_op ≤ |a'| + √s |q'|`. `R > 1 + η²` for every `η > 2√2` remains the separate fact from [`probability-fold.md`](probability-fold.md) §5. The coactivity-only constant `c_∞` does not transfer.
+-4. **`g ≠ 0`.** The bound of Theorem 4 is loose by orders of magnitude at moderate `g` (at `g = 0.5k₀`, `h = k₀`, `ν = c/2` it gives `930` against `3.42` for the two-mode law). On the searched grid the largest excess over the two-mode law is the factor `1.071` at `(g/k₀, η, ν/c) = (0.9, 0.3, 100)`, the ancilla family. `comb_family` at `η = 10³`, `m = 63` is about `1.436` times the two-mode law at `g/k₀ ∈ {0, 0.5, 0.9}` with `ν = c`. Whether `sup 𝓛` stays bounded as `g*/k₀ → 1` at fixed `h/k₀` is not proved.
++4. **`g ≠ 0`.** The bound of Theorem 4 is loose by orders of magnitude at moderate `g` (at `g = 0.5k₀`, `h = k₀`, `ν = c/2` it gives `930` against `3.42` for the two-mode law). The constant `4(1 + η²)` is the two-mode wall and does not extend: Theorem 4d gives the exact ancilla limit `g → k₀`, finite, above `4(1+η²)` at `η² = 9/100`, and under `5(1+η²)` for every `η`. Theorem 4c is the case with no leak, where the same limit is 4 and the detuning cancels in every dimension. Theorem 4e rules out reducing all leaks to a scalar effective ancilla. Its two-dark-mode family stays under the factor 5 for every coupling strength at the wall. For arbitrary finite dark space, Theorem 4f proves the factor 5 for `η ≤ 1/2` and `η ≥ 27`. The interval `1/2 < η < 27` remains open for `q′ > 1/576` in normalized units. The ancilla at large noise still beats the two-mode law by the factor `1.071` at `(0.9, 0.3, 100)`. `comb_family` at `η = 10³`, `m = 63` is about `1.436` times the two-mode law at `g/k₀ ∈ {0, 0.5, 0.9}` with `ν = c`. On this ancilla the middle factor stays inside `(3/4, 5/4)` for every `g` and `h`, so the powers of `1 − γ` are not the size of `M`.
+ 
+ A search gives lower bounds on a supremum. Agreement with the two-mode law is evidence, not proof.
+ 
+@@ -597,6 +891,13 @@
+ | Theorem 3 (upper bound `U`, sharp constant `c_∞`, comb) | hand proof, founder-verified ([`sharp-coactivity-asymptotic.md`](sharp-coactivity-asymptotic.md)); bound checked on 300 random instances and against every maximum the lab search found; comb checked to `η = 10⁴` |
+ | full-pair global ceiling `R ≤ η² + 2` | proved ([`full-pair-ceiling.md`](full-pair-ceiling.md)); coactivity-only `c_∞` does not transfer |
+ | Theorem 4 (all `g`) | hand proof; Steps 2–3 and the bound checked on 150 random instances |
++| Theorem 4b (two modes, `𝓛 < 4(1+η²)` up to the wall) | hand proof from `φ < 2`; the factor 4 is approached at `η → 0`, `ν/c → ∞`, `g → k₀` |
++| Theorem 4c (`[H, T] = 0`, `𝓛 < 4` in every dimension) | hand proof; the frequency cancels and dark modes drop out. Checked at dimension 5 against both noise endpoints |
++| Theorem 4d (ancilla wall) | closed covariance and `𝓛_∞`; `4(1+η²)` fails at `η² = 9/100` by the integer `5121769327836519325239`; `𝓛_∞ < 5(1+η²)` by a degree-10 polynomial with positive coefficients |
++| Theorem 4e (two dark modes at the wall) | exact four-mode Lyapunov solution exceeds every effective soft-ancilla wall at `t=2`. Polynomial minor certificates give `𝓛 < 5(1+η²)` on the full family at every noise ratio |
++| Theorem 4f (full-frequency wall) | positive port integral and two trace identities. The factor 5 holds in every finite dimension for `η ≤ 1/2`, `η ≥ 27`, or normalized wall slope `q′ ≤ 1/576` |
++| middle factor `M = Z − g ∂_g Z` | The soft ancilla attains `g²/(4(2−g))` at `h=(2−g)/2`. The general cap is false. At `g=1/5` a three-mode symbol exceeds it on the third basis vector by `4847531/43597254420`. |
++| `𝓛(∞) ≤ 4(1+η²)` | **false.** Ancilla at `g=9/10`, `h=3/10`: `(15655+√241518121)²/14543² > 109/25` |
+ | Theorem 5 (at most two eigenvalues) | hand proof by the crossing split and `y ≥ M² + t²`; the same split gives the floor `μ_min ≤ −1/√(1+η²)`. The rank-two formula `𝓛 = 1/x₁²` is false (`spec(X) = {1, −3/4, −1/4}`, `𝓛 = 256/169`) |
+ | Theorem 6 (only the open window can beat `s`) | hand proof from `y ≥ λ²` and `y ≥ 2/s`; quartic coefficient `-384` checked by Richardson extrapolation on `three_mode_family` |
+ | Proposition (global floor ⇒ `sup R_q = sup R = 1+η²`) | hand proof from the sign flip `f ↦ −f` and `y ≥ m² + a²`; endpoint `Tr(PX) = 0` checked. The ceiling `R ≤ η² + 2` is not this argument |

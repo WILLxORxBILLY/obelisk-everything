@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Three-Axis Boundary Theorem · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071120;color:#e1eefb;font:16px/1.5 system-ui,sans-serif}main{max-width:1900px;margin:auto}svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}svg:active{cursor:grabbing}
+.controls{display:grid;grid-template-columns:repeat(5,minmax(105px,1fr));gap:22px;padding:16px 4%;border-block:1px solid #2e4659;background:#0c1b2b}
+input{width:100%;accent-color:var(--accent);margin:0}label{display:grid;grid-template-columns:1fr auto;gap:8px;font-weight:500;color:var(--accent)}label input{grid-column:span 2}
+output{font:16px/1.5 ui-monospace,monospace;color:#e3eef8}footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:20px 4%}footer span{flex:1 1 400px;color:#b4c6da}
+button{color:#e4f1ff;font:inherit;padding:.65em 1em;background:#13283c;border:1px solid #334a60;border-radius:8px;cursor:pointer}
+button:hover{background:#264560}button:focus-visible{outline:2px solid #74efd7}#status{font-weight:600}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr;gap:16px}footer{padding-block:12px;font-size:14px}button{font-size:14px}}
+</style>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1125" role="img" aria-label="A rotated view of the three allowed coefficients and a cone that shows how their maximum length depends on the scalar coefficient." id="scene"></svg>
+<div class="controls">
+<label style="--accent:#6deae0">X <output id="vx"></output><input id="x" aria-label="X coefficient" type="range" min="-100" max="100" value="48"></label>
+<label style="--accent:#ffb96d">Y <output id="vy"></output><input id="y" aria-label="Y coefficient" type="range" min="-100" max="100" value="60"></label>
+<label style="--accent:#acafff">Z <output id="vz"></output><input id="z" aria-label="Z coefficient" type="range" min="-100" max="100" value="36"></label>
+<label style="--accent:#f3f8ff">τ <output id="vt"></output><input id="t" aria-label="Scalar coefficient" type="range" min="0" max="100" value="80"></label>
+<label style="--accent:#bccee4">View <output id="va"></output><input id="a" aria-label="Camera angle" type="range" min="-180" max="180" value="-22"></label>
+</div>
+<footer><span><strong id="status" aria-live="polite"></strong> · Drag horizontally to rotate. The wireframe joins neighboring real values. All decisions use exact hundredths.</span>
+<button id="slice">Set y to zero</button><button id="edge">Exact boundary</button><button id="out">Outside example</button><button id="svg">Save vector</button><button id="png">Save 8K</button></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), scene=el('scene'), pi=Math.PI, sin=Math.sin,cos=Math.cos
+const sky='#e7f2ff',muted='#abc0d7',cyan='#68e9dc',amber='#ffbc72',lilac='#aeadff',pink='#ff8092',blue='#79b9ff'
+const fmt=(v,n=2)=>(v<0?'−':'')+Math.abs(v).toFixed(n)
+const monos='ui-monospace,Menlo,monospace',serif='Georgia,serif',font='system-ui,sans-serif'
+function render(){
+  const [X,Y,Z,T,A]=['x','y','z','t','a'].map(k=>Number(el(k).value))
+  const [x,y,z,t]=[X,Y,Z,T].map(p=>p/100)
+  for(const [k,v] of Object.entries({x,y,z,t}))el('v'+k).value=fmt(v)
+  el('va').value=A+'°'
+  const d0=T*T-X*X-Z*Z,dd=d0-Y*Y, r=Math.hypot(x,z),len=Math.hypot(x,y,z)
+  const verdict=dd<0?'OUTSIDE':dd===0?'ON BOUNDARY':'INSIDE', ink=dd<0?pink:dd===0?amber:cyan,base=d0<0?pink:d0===0?amber:cyan
+  el('status').textContent=verdict+' · det = '+fmt(dd/10000,4);el('status').style.color=ink
+  let g='<title>The Three-Axis Boundary Theorem</title><desc>On the left the sphere has radius '+t+'. The full point has length '+len.toFixed(4)+'. On the right the height is the scalar coefficient. The determinant is '+fmt(dd/10000,4)+'.</desc>'
+  g+='<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0c2231"/><stop offset=".46" stop-color="#071322"/><stop offset="1" stop-color="#0d1025"/></linearGradient><radialGradient id="orb" cx=".42" cy=".34" r=".68"><stop stop-color="#1b6070" stop-opacity=".12"/><stop offset=".65" stop-color="#1f5076" stop-opacity=".23"/><stop offset="1" stop-color="#77d7ff" stop-opacity=".05"/></radialGradient><linearGradient id="shade" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#4779da" stop-opacity=".25"/><stop offset="1" stop-color="#559ccb" stop-opacity=".04"/></linearGradient></defs>'
+  const add=s=>g+=s
+  function text(x,y,word,size,color=sky,f=font,anchor='start',weight=400,track=0){
+    add('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="font-family:'+f+';font-size:'+size+'px;fill:'+color+';font-weight:'+weight+';letter-spacing:'+track+'px">'+word+'</text>')
+  }
+  function path(pts,col,w=1,op=1,fill='none',dash=''){
+    add('<path d="M'+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'" opacity="'+op+'" stroke-linecap="round" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>')
+  }
+  function circle(p,r,c,opacity=1,fill='none',w=1){
+    add('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" opacity="'+opacity+'"/>')
+  }
+  function dot(p,c,R=8){circle(p,R*2.5,'none',.11,c);circle(p,R*1.55,'none',.2,c);circle(p,R,c,1,'#081320',3);circle(p,R*.56,'none',1,c)}
+  const seq=(N,f)=>Array.from({length:N+1},(_,i)=>f(i*2*pi/N))
+  const az=A*pi/180,tilt=.38
+  function proj(cx,cy,s,az,tilt){
+    return (x,y,z)=>{let f=x*sin(az)+z*cos(az);return [cx+s*(x*cos(az)-z*sin(az)),cy+s*(f*sin(tilt)-y*cos(tilt)),f*cos(tilt)+y*sin(tilt)]}
+  }
+  function mesh(P,curve,c){
+    let line=[],front=true
+    for(let i=0;i<=112;i++){
+      const p=P(...curve(2*pi*i/112)),f=p[2]>=0
+      if(i>0&&f!==front){line.push(p);path(line,c,front?1.35:1,front?.5:.13);line=[]}
+      line.push(p);front=f
+    }
+    if(line.length>1)path(line,c,front?1.35:1,front?.5:.13)
+  }
+  const W=1800,H=1125
+  add('<rect width="1800" height="1125" fill="url(#bg)"/>')
+  text(60,55,'OBELISK    /    WITNESS ALGEBRA',20,cyan,monos,'start',600,2.8)
+  text(60,129,'The Three-Axis Boundary Theorem',60,sky,serif,'start',600)
+  text(60,179,'Rational linear combinations of the three gates and the identity give the v6 Hermitian form.',23,muted)
+  text(1738,77,verdict,23,ink,monos,'end',600,2)
+  text(1738,129,'det = '+fmt(dd/10000,4),34,ink,monos,'end')
+  path([[60,211],[1740,211]],'#385065');path([[900,240],[900,921]],'#2b4054')
+  text(60,253,'01   FIXED SCALAR  τ = '+fmt(t),20,cyan,monos,'start',500,1.5)
+  text(940,253,'02   VARYING THE SCALAR',20,cyan,monos,'start',500,1.5)
+  const size=Math.min(276,298/Math.max(1.15,len+.09))
+  const L=proj(470,600,size,az,tilt)
+  const O=L(0,0,0), B=L(x,0,z), M=L(x,y,z)
+  const rad=t*size
+  if(t>0){
+    circle(O,rad,blue,.74,'url(#orb)',1.6)
+    for(let j=-8;j<=8;j++){
+      const v=j*pi/18
+      mesh(L,u=>[t*cos(v)*cos(u),t*sin(v),t*cos(v)*sin(u)],j===0?cyan:blue)
+    }
+    for(let j=0;j<14;j++){
+      const v=j*pi/14
+      mesh(L,u=>[t*cos(u)*cos(v),t*sin(u),t*cos(u)*sin(v)],blue)
+    }
+    const ring=seq(160,u=>L(t*cos(u),0,t*sin(u)))
+    path(ring,cyan,2,.65,'#153838')
+    if(Math.abs(y)<t){
+      const width=Math.sqrt(t*t-y*y)
+      path(seq(160,u=>L(width*cos(u),y,width*sin(u))),amber,1.8,.75,'none','5 6')
+    }
+  }
+  for(let [i,name,c] of [[0,'X',cyan],[1,'Y',amber],[2,'Z',lilac]]){
+    let positive=[0,0,0];positive[i]=1.12
+    const end=L(...positive),beg=L(...positive.map(v=>-v))
+    path([beg,end],c,1.6,.8)
+    text(end[0]+(end[0]-470)*.08,end[1]+(end[1]-600)*.08+6,name,23,c,monos,'middle',600)
+  }
+  path([O,B],base,3.6,.95);path([B,M],amber,3,.92,'none','7 5');path([O,M],ink,4.25)
+  dot(O,sky,4);dot(B,base,6);dot(M,ink,9)
+  const scale=Math.min(265,325/Math.max(1.32,len+.12))
+  const C=proj(1330,852,scale,.72-az*.28,.39)
+  const Q=(u,v,s)=>C(u,s*1.95,v)
+  const peak=Q(0,0,0),center=Q(0,0,t)
+  const slice=s=>seq(148,u=>Q(s*cos(u),s*sin(u),s))
+  const cap=slice(1)
+  const left=cap.reduce((u,v)=>u[0]<v[0]?u:v),right=cap.reduce((u,v)=>u[0]>v[0]?u:v)
+  path([left,peak,right],'none',0,.7,'url(#shade)')
+  for(let j=1;j<=16;j++)path(slice(j/16),blue,1.2,j===16?.65:.24)
+  for(let j=0;j<36;j++)path([peak,Q(cos(j*pi/18),sin(j*pi/18),1)],blue,1,.3)
+  path([left,peak,right],lilac,1.8,.76)
+  path([peak,Q(0,0,1.13)],sky,1.4,.68,'none','5 6')
+  text(peak[0],peak[1]+34,'0',20,muted,monos,'middle')
+  text(1330,Q(0,0,1.07)[1]-8,'τ',24,sky,monos,'middle',600)
+  path(slice(t),cyan,2.8,.91,'#124752')
+  const baseR=Q(r,0,t), full=Q(r,y,t)
+  const unit=Math.max(t,1.04)
+  for(const [u,v,lab,c] of [[unit,0,'ξ',cyan],[0,unit,'Y',amber]]){
+    path([Q(-u,-v,t),Q(u,v,t)],c,1.7)
+    const p=Q(u*1.09,v*1.09,t)
+    text(p[0],p[1]+5,lab,24,c,monos,'middle',600)
+  }
+  path([center,baseR],base,3);path([baseR,full],amber,3,1,'none','6 6');path([center,full],ink,4)
+  dot(center,sky,4);dot(baseR,base,6);dot(full,ink,9)
+  text(60,926,'x = '+fmt(x)+'  ·  y = '+fmt(y)+'  ·  z = '+fmt(z),20,sky,monos)
+  text(940,926,'ξ runs along the XZ projection. The point has ξ = '+fmt(r)+'.',20,muted)
+  path([[60,950],[1740,950]],'#385065')
+  for(const [left,label,value,c,caption] of [
+    [60,'XZ PROJECTION','τ² − x² − z² = '+fmt(d0/10000,4),base,'Small marker · the two-axis reading'],
+    [640,'THREE AXES','τ² − x² − y² − z² = '+fmt(dd/10000,4),ink,'Large marker · the full reading'],
+    [1300,'GATE FORM','τ 𝟙 + xX + yY + zZ',sky,'Positive semidefinite in or on the cone']
+  ]){
+    text(left,993,label,18,muted,monos,'start',500,1.5)
+    text(left,1043,value,28,c,monos)
+    text(left,1086,caption,19,muted)
+  }
+  scene.innerHTML=g
+}
+for(const inp of document.querySelectorAll('input'))inp.oninput=render
+const set=(x,y,z,t)=>{Object.entries({x,y,z,t}).forEach(([k,v])=>el(k).value=v);render()}
+el('slice').onclick=()=>{el('y').value=0;render()}
+el('edge').onclick=()=>set(48,45,36,75)
+el('out').onclick=()=>set(48,60,36,80)
+let drag=null
+scene.onpointerdown=e=>{drag=[e.clientX,Number(el('a').value)];scene.setPointerCapture(e.pointerId)}
+scene.onpointermove=e=>{if(drag){el('a').value=((drag[1]+(e.clientX-drag[0])*.55+540)%360)-180;render()}}
+scene.onpointerup=scene.onpointercancel=()=>drag=null
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function vector(){let copy=scene.cloneNode(true);copy.setAttribute('width','8192');copy.setAttribute('height','5120');return new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'})}
+el('svg').onclick=()=>save(vector(),'three-axis-boundary.svg')
+el('png').onclick=()=>{const img=new Image(),url=URL.createObjectURL(vector());img.onload=()=>{const can=document.createElement('canvas');can.width=8192;can.height=5120;can.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);can.toBlob(b=>save(b,'three-axis-boundary-8k.png'))};img.src=url}
+render()
+</script>
+</html>

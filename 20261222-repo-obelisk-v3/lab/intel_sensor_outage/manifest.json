@@ -1,0 +1,16 @@
+{
+  "id": "intel_sensor_outage",
+  "title": "Intel Berkeley lab 52-mote temperature: whole-mote outage recovery and 10/30-min forecasts, ObeliskSystem (bridge, reciprocal observer, state-derived activation, interior read) vs spatial-kernel, GP/graph Kalman, per-mote Kalman, untied ablation",
+  "date_utc": "2026-11-22",
+  "track": "competitive-benchmark",
+  "status": "sealed",
+  "time_indexing": "classical-time",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [
+    "not run: ObeliskSystem builds only the 45-degree canon cone (no host parameter); a separate wrapper was ruled out",
+    "matched budget (40 configs each): static spatial-kernel interpolation, GP / graph-Laplacian Kalman, per-mote Kalman, untied write ablation, H=0 Obelisk ablation"
+  ],
+  "seal_sha256": "f955b5e05d7e427de532bf13e35486a2a7faa80889b8d4d3d67f9c7bbb9e361f",
+  "verdict": "FAIL",
+  "notes": "Real data (MIT CSAIL labdata, sha256 in protocol.md). Gate H0 fails on dev-val (obelisk J 1.649 vs static kernel 0.921). Sealed test (10 days, once): obelisk J 1.485 vs gp_kalman 0.883 (+0.60, 99% CI [0.32, 0.86]), static_kernel 0.973 (+0.51 [0.23, 0.79]), diag_kalman 1.251 (+0.23 [0.08, 0.42]). Within Obelisk: propagation beats H=0 on J (-0.48) and outages but loses on 10/30-min forecasts; reciprocal tying beats untied (-0.35). construction_audit valid for obelisk and obelisk_H0 on every scenario. Activation (R-037) almost never switched a cell off. Rival geometries not run (ObeliskSystem is 45-degree only). Engine obelisk_system.py was uncommitted at run time; its sha256 is in results.json. No Hilbert replay yet."
+}

@@ -1,0 +1,164 @@
+{
+  "dataset": {
+    "name": "WOS-5736",
+    "zip_sha256": "b787d484bff88b0dcdb3fa291d06ec9d2f025dc2a67ce1045d0c688cd96ccf8a",
+    "n_test": 1148
+  },
+  "selected_on_val": {
+    "dpl_atoms": 8,
+    "dpl_lam": 0.01,
+    "amp_scale": 2.4,
+    "zeta": 0.55
+  },
+  "construction_audit": {
+    "valid_obelisk_run": true,
+    "a_realization": "apex_extension",
+    "placement_source": "learned",
+    "state_dim": 54
+  },
+  "dpl_leakage_ratio_test": 0.06367054535280618,
+  "test_comparison": {
+    "dpl_cow_stack": {
+      "leaf_accuracy": 0.5653310104529616,
+      "parent_accuracy": 0.8414634146341463,
+      "seam_leaf_accuracy": 0.4854111405835544,
+      "n_seam": 377,
+      "leaf_nll": 1.4566061467870959,
+      "mean_final_entropy": 0.8790640765514944,
+      "mean_active_bitset_popcount": 2.9346689895470384,
+      "shared_vacuum_buffer_steps": 3444,
+      "atom_history_len": 9,
+      "routed_order": {
+        "leaf_hit_at_3": 0.6742160278745645,
+        "parent_hit_at_3": 0.8736933797909407,
+        "seam_leaf_hit_at_3": 0.6286472148541115,
+        "avg_tokens_per_query": 84.10975609756098,
+        "avg_corpus_skipped_pct": 72.0943237268965
+      }
+    },
+    "ridge_cow_baseline": {
+      "leaf_accuracy": 0.5182926829268293,
+      "parent_accuracy": 0.8205574912891986,
+      "seam_leaf_accuracy": 0.45,
+      "n_seam": 380,
+      "leaf_nll": 1.5515512476492552,
+      "mean_final_entropy": 0.922529043296588,
+      "mean_active_bitset_popcount": 3.0601045296167246,
+      "shared_vacuum_buffer_steps": 3444,
+      "atom_history_len": 9,
+      "routed_order": {
+        "leaf_hit_at_3": 0.622822299651568,
+        "parent_hit_at_3": 0.85801393728223,
+        "seam_leaf_hit_at_3": 0.6105263157894737,
+        "avg_tokens_per_query": 83.87543554006969,
+        "avg_corpus_skipped_pct": 70.82304289227972
+      }
+    }
+  },
+  "gaussian_zx_compilation": {
+    "n_diagrams_verified": 40,
+    "max_homodyne_mean_error": 3.1086244689504383e-15,
+    "max_homodyne_var_error": 0.0,
+    "avg_boxes_before": 8.0,
+    "avg_boxes_after": 4.0,
+    "avg_evolve_calls_before": 2.0,
+    "avg_evolve_calls_after": 1.0,
+    "avg_prep_energy_before": 5.759999999999993,
+    "avg_prep_energy_after_O_A_prune": 5.2613765419559835,
+    "prep_energy_saved_pct": 8.656657257708499
+  },
+  "placement_meta": {
+    "optimizer_converged": true,
+    "train_affinity_mse_before": 2.3989915288436587,
+    "train_affinity_mse_after": 0.5238498843830135,
+    "parent_sites": [
+      {
+        "parent": "ECE",
+        "a": 0.8622395401129,
+        "b": 0.6322395401129001,
+        "theta": 0.4808403324591225
+      },
+      {
+        "parent": "Psychology",
+        "a": 0.86560948238314,
+        "b": 0.63560948238314,
+        "theta": 4.765317007487661
+      },
+      {
+        "parent": "Biochemistry",
+        "a": 0.8657514290422079,
+        "b": 0.6357514290422079,
+        "theta": 3.3174877337800277
+      }
+    ],
+    "leaf_sites": [
+      {
+        "leaf": "ECE:Electricity",
+        "a": 0.6622395401129001,
+        "b": 0.2704450460744831,
+        "theta": 6.0572141429635336
+      },
+      {
+        "leaf": "ECE:Digital_control",
+        "a": 0.6622395401129001,
+        "b": 0.24601902761068906,
+        "theta": 0.5223295034358398
+      },
+      {
+        "leaf": "ECE:Operational_amplifier",
+        "a": 0.6622395401129001,
+        "b": 0.22000000000000003,
+        "theta": 1.134297719755776
+      },
+      {
+        "leaf": "Psych:Social_cognition",
+        "a": 0.66560948238314,
+        "b": 0.2874766953261696,
+        "theta": 5.431254415575155
+      },
+      {
+        "leaf": "Psych:Child_abuse",
+        "a": 0.66560948238314,
+        "b": 0.254633697793607,
+        "theta": 3.89528291714091
+      },
+      {
+        "leaf": "Psych:Depression",
+        "a": 0.66560948238314,
+        "b": 0.30778270684522774,
+        "theta": 4.633146729626171
+      },
+      {
+        "leaf": "Psych:Attention",
+        "a": 0.66560948238314,
+        "b": 0.34,
+        "theta": 5.047382588786561
+      },
+      {
+        "leaf": "Bio:Molecular_biology",
+        "a": 0.665751429042208,
+        "b": 0.3365822178290271,
+        "theta": 4.234985160087557
+      },
+      {
+        "leaf": "Bio:Immunology",
+        "a": 0.665751429042208,
+        "b": 0.32941886898962014,
+        "theta": 3.490137344672567
+      },
+      {
+        "leaf": "Bio:PCR",
+        "a": 0.665751429042208,
+        "b": 0.30946479373001756,
+        "theta": 3.0520060755330602
+      },
+      {
+        "leaf": "Bio:Northern_blotting",
+        "a": 0.665751429042208,
+        "b": 0.2865159374704746,
+        "theta": 2.537174444290341
+      }
+    ]
+  },
+  "elapsed_s": 26.83
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "claim_id": "blind-pairing-and-emittance-inverse-fixture",
+  "repository": {
+    "commit": "cde94f3584718f92a9d96a931c20db78f4909981",
+    "dirty": true
+  },
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "-c",
+    "import subprocess,sys; [subprocess.run([sys.executable,'-B','arena/write_reset/'+name+'.py'],check=True) for name in ('blind','band')]"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "The two ordered quartets, six single-write powers, coherent observed ties, PSD tests and coherent exclusions reproduce from the base walk on every host.",
+    "coefficient_domain": "Exact rational powers, determinant signs, outward dyadic bounds for reciprocal square roots.",
+    "conventions": "Instantaneous arms. Sector 0 write, four write ticks. Primary blind quartet at sector 0 cell 12; spatial quartet at tick 1. The band test reads sector 1 cell 12 one tick after reset.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/write_reset/contract.md",
+      "arena/write_reset/blind-contract.md",
+      "arena/write_reset/baseline.py",
+      "arena/write_reset/propagation.py",
+      "arena/write_reset/blind.py",
+      "arena/write_reset/band.py",
+      "arena/write_reset/blind.json",
+      "arena/write_reset/band.json"
+    ],
+    "bounds": {
+      "hosts": 8,
+      "depths": 4,
+      "sectors": 4,
+      "strip_energy_calibrations": 3
+    },
+    "non_claims": [
+      "Unique geometry, physical realization of the historical profile, robustness to nearly identical batches, and continuum limits are outside this calculation."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T19:37:15.749050+00:00",
+    "runtime_seconds": 0.678869,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 40.0,
+    "max_output_bytes": 131072,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/write_reset/contract.md",
+    "arena/write_reset/blind-contract.md",
+    "arena/write_reset/baseline.py",
+    "arena/write_reset/propagation.py",
+    "arena/write_reset/blind.py",
+    "arena/write_reset/band.py",
+    "arena/write_reset/blind.json",
+    "arena/write_reset/band.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/hosts.py",
+      "sha256": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665",
+      "sha256_after": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665"
+    },
+    {
+      "path": "arena/write_reset/contract.md",
+      "sha256": "28cdcd1cb32714a4aef6d22ec887ca773a2a055ed4de46470cb55939b3fbdf58",
+      "sha256_after": "28cdcd1cb32714a4aef6d22ec887ca773a2a055ed4de46470cb55939b3fbdf58"
+    },
+    {
+      "path": "arena/write_reset/blind-contract.md",
+      "sha256": "6275d7512d8cb34356e4c2cfca9c0d1d99df279519157961f3a2b03a0fba7746",
+      "sha256_after": "6275d7512d8cb34356e4c2cfca9c0d1d99df279519157961f3a2b03a0fba7746"
+    },
+    {
+      "path": "arena/write_reset/baseline.py",
+      "sha256": "b3fe42626aeeefd99b1d9ae640ae2c016132e0da702ad7eecd764a04d7ccde76",
+      "sha256_after": "b3fe42626aeeefd99b1d9ae640ae2c016132e0da702ad7eecd764a04d7ccde76"
+    },
+    {
+      "path": "arena/write_reset/propagation.py",
+      "sha256": "326b2ca619ceb9ab8189ac511389696c90696ef7fd7a7e63b37c075655db189a",
+      "sha256_after": "326b2ca619ceb9ab8189ac511389696c90696ef7fd7a7e63b37c075655db189a"
+    },
+    {
+      "path": "arena/write_reset/blind.py",
+      "sha256": "52c5179e260cc330243049d9be2389cfa8a8cb9b1530edd62108c08993308470",
+      "sha256_after": "52c5179e260cc330243049d9be2389cfa8a8cb9b1530edd62108c08993308470"
+    },
+    {
+      "path": "arena/write_reset/band.py",
+      "sha256": "b69ddbfbaf5ef07e749f38bd68ea03e168e32006dc618ac7092124329108a6ec",
+      "sha256_after": "b69ddbfbaf5ef07e749f38bd68ea03e168e32006dc618ac7092124329108a6ec"
+    },
+    {
+      "path": "arena/write_reset/blind.json",
+      "sha256": "26cb4a7994e2260cf94ed29945836d4beaf7a57694a205589cd3644af19c385c",
+      "sha256_after": "26cb4a7994e2260cf94ed29945836d4beaf7a57694a205589cd3644af19c385c"
+    },
+    {
+      "path": "arena/write_reset/band.json",
+      "sha256": "9a4398b2e5038d7282bbf881f55ac94051d933e7b87a6ed451112e14f14b6398",
+      "sha256_after": "9a4398b2e5038d7282bbf881f55ac94051d933e7b87a6ed451112e14f14b6398"
+    }
+  ],
+  "output_directory": "arena/write_reset/inverse-receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "arena/write_reset/inverse-receipt/stdout.txt",
+      "sha256": "260fb461200de032704d24b2b51a10632e0dd6db5bf8d5131b6235632adcd097",
+      "kind": "log"
+    },
+    {
+      "path": "arena/write_reset/inverse-receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

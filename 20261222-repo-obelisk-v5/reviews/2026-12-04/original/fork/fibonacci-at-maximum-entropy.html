@@ -1,0 +1,814 @@
+<title>Fibonacci at Maximum Entropy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<style>
+/* Layout: one instrument. A control strip, two matched 3D views of the same state, a readout rail,
+   then the evidence chart and a short ledger of what is proved, published, computed here and unreviewed. */
+:root {
+  --bg: #f5f6f9; --surface: #ffffff; --ink: #161b26; --ink-2: #4a5263; --ink-3: #7b8394;
+  --line: #d6dae3; --line-2: #e8ebf1;
+  --s1: #2f4fa8;  /* Fibonacci order: lapis */
+  --s2: #b7791f;  /* closed orders: ochre */
+  --s3: #1a936f;  /* coin flips: green earth */
+  --s4: #a8456b;  /* golden step: madder */
+  --focus: #2f4fa8;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1218; --surface: #14171f; --ink: #e8ebf2; --ink-2: #b3bac8; --ink-3: #7f8798;
+    --line: #2b313e; --line-2: #1f242e; --s1: #5f86ea; --s2: #b97f24; --s3: #27a57f; --s4: #d0729a;
+    --focus: #5f86ea; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #14171f; --ink: #e8ebf2; --ink-2: #b3bac8; --ink-3: #7f8798;
+  --line: #2b313e; --line-2: #1f242e; --s1: #5f86ea; --s2: #b97f24; --s3: #27a57f; --s4: #d0729a;
+  --focus: #5f86ea; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 30px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1 { font: 400 clamp(2.1rem, 5vw, 3.1rem)/1.04 var(--font-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font: 600 1.06rem/1.3 var(--font-body); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.dek { max-width: 66ch; color: var(--ink-2); margin-top: 10px; font-size: 1.03rem; }
+.lede { max-width: 72ch; color: var(--ink-2); margin-top: 6px; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.strip { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 8px 14px; cursor: pointer; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--line-2); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--ink-3); }
+.btn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+select { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 8px; }
+.field { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.92rem; }
+.field output { font: 500 0.9rem var(--font-data); color: var(--ink); min-width: 4.6em; display: inline-block; font-variant-numeric: tabular-nums; }
+.field input[type="range"] { width: 150px; max-width: 42vw; accent-color: var(--ink-2); }
+.moves { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .views { grid-template-columns: 1fr; } }
+.view { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; overflow: hidden; }
+.view figcaption { padding: 12px 14px 0; font-size: 0.86rem; color: var(--ink-2); }
+.view figcaption b { display: block; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+.view canvas { display: block; width: 100%; aspect-ratio: 1 / 0.94; max-width: 100%; touch-action: pan-y; cursor: grab; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--ink-2); }
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.k-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.k-avg { width: 9px; height: 9px; border-radius: 50%; background: var(--s1); }
+.k-cloud { width: 12px; height: 9px; background: radial-gradient(circle, var(--ink-3) 1px, transparent 1.4px) 0 0 / 4px 4px; }
+.k-arm { width: 16px; height: 0; border-top: 1.5px solid var(--ink-2); }
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.readouts > div { padding: 10px 14px 12px 0; min-width: 0; }
+.readouts .wide { grid-column: span 2; }
+@media (max-width: 420px) { .readouts .wide { grid-column: span 1; } }
+dt { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+dd { margin: 2px 0 0; font: 500 0.98rem/1.4 var(--font-data); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+dd small { display: block; font: 400 0.8rem var(--font-body); color: var(--ink-3); }
+.evidence { display: flex; flex-direction: column; gap: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; color: var(--ink-2); }
+.sw { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.chartbox { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+#chart { display: block; width: 100%; height: 390px; touch-action: pan-y; }
+.tip { position: absolute; top: 34px; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); min-width: 200px; z-index: 2; }
+.tip b { display: block; margin-bottom: 4px; }
+.tip div { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tip span.v { font-family: var(--font-data); }
+.foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; color: var(--ink-2); font-size: 0.88rem; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font: 400 0.82rem/1.4 var(--font-data); font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 16px 4px 0; text-align: right; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+th { font-weight: 500; color: var(--ink-2); }
+th:first-child, td:first-child { text-align: left; }
+.ledger ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.ledger li { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: 14px; max-width: 92ch; }
+@media (max-width: 560px) { .ledger li { grid-template-columns: 1fr; gap: 2px; } }
+.tag { font: 500 0.72rem/1.9 var(--font-data); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+.ledger a { color: inherit; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+code { font: 0.86em var(--font-data); }
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Fibonacci at Maximum Entropy</h1>
+    <p class="dek">One qubit and two fixed moves, A and B. Nothing changes except the order they are applied in. The question is which orders make the record of the path spread evenly over every state, so that its average comes to rest at the apex with one full bit of entropy.</p>
+  </header>
+
+  <section aria-label="Controls">
+    <div class="strip">
+      <div class="seg" role="group" aria-label="Order of the two moves">
+        <button type="button" id="mode-fib" aria-pressed="true">Fibonacci order</button>
+        <button type="button" id="mode-closed" aria-pressed="false">Closed order</button>
+        <button type="button" id="mode-coin" aria-pressed="false">Coin flips</button>
+        <button type="button" id="mode-golden" aria-pressed="false">Golden step</button>
+      </div>
+      <label class="field" for="period">closes after
+        <select id="period">
+          <option>2</option><option>3</option><option>5</option><option>8</option><option selected>13</option><option>21</option><option>34</option><option>55</option><option>89</option><option>144</option><option>233</option>
+        </select> steps</label>
+      <button type="button" class="btn" id="play">Pause</button>
+      <button type="button" class="btn" id="step">Step</button>
+      <button type="button" class="btn" id="reset">Reset</button>
+      <label class="field" for="speed">Speed <input type="range" id="speed" min="0" max="5" step="1" value="2"><output id="o-speed">60 a second</output></label>
+      <span class="field" id="motion-note" hidden>Paused because this device asks for reduced motion. Press Play to run it.</span>
+    </div>
+    <div class="moves">
+      <div class="strip" role="group" aria-label="Published settings for the two moves">
+        <button type="button" class="btn" id="pre-i" aria-pressed="false">Setting i</button>
+        <button type="button" class="btn" id="pre-ii" aria-pressed="true">Setting ii</button>
+        <button type="button" class="btn" id="pre-iii" aria-pressed="false">Setting iii</button>
+      </div>
+      <label class="field" for="mv-a">A turns by <output id="o-a"></output><input type="range" id="mv-a" min="1" max="359" step="0.1" value="93.6"></label>
+      <label class="field" for="mv-b">B turns by <output id="o-b"></output><input type="range" id="mv-b" min="1" max="359" step="0.1" value="140.4"></label>
+      <label class="field" for="mv-t">Angle between their axes <output id="o-t"></output><input type="range" id="mv-t" min="1" max="90" step="0.5" value="90"></label>
+    </div>
+  </section>
+
+  <section class="views" aria-label="The state in two pictures">
+    <figure class="view">
+      <figcaption><b>State space</b>Every one-qubit state is a point of this ball. It is drawn pole-down so heights match the cone.</figcaption>
+      <canvas id="ball" role="img" aria-label="The ball of one-qubit states with the path, a sample of visited states and the running average."></canvas>
+    </figure>
+    <figure class="view">
+      <figcaption><b>The cone</b>The same state through the chart: r is the state's length and h is 1 minus its height. The dashed upper half is the mirror sheet, outside the chart.</figcaption>
+      <canvas id="cone" role="img" aria-label="The cone inside its cylinder, with the same state shown as a cell and its two arms to the setpoints."></canvas>
+    </figure>
+  </section>
+  <div class="key" aria-hidden="true">
+    <span><i class="k-dot"></i>state now</span>
+    <span><i class="k-avg" id="k-avg"></i>running average and its path</span>
+    <span><i class="k-cloud"></i>states visited, a sample of 3,600</span>
+    <span><i class="k-arm"></i>equal arms to the two setpoints</span>
+    <span>Drag either picture to turn it.</span>
+  </div>
+
+  <dl class="readouts">
+    <div><dt>Step</dt><dd id="ro-step">0</dd></div>
+    <div class="wide"><dt id="ro-word-label">Order so far</dt><dd id="ro-word"></dd></div>
+    <div><dt id="ro-ratio-label">A to B so far</dt><dd id="ro-ratio"></dd></div>
+    <div><dt>State now</dt><dd id="ro-state"></dd></div>
+    <div><dt id="ro-avg-label">Running average</dt><dd id="ro-avg"></dd></div>
+    <div><dt id="ro-ent-label">Entropy of the average</dt><dd id="ro-ent"></dd></div>
+    <div><dt id="ro-un-label">Distance from an even spread</dt><dd id="ro-un"></dd></div>
+  </dl>
+
+  <section class="evidence">
+    <div>
+      <h2>How far the record is from an even spread</h2>
+      <p class="lede">Each line follows one order from the same start with the same two moves. A closed order repeats the first steps of the Fibonacci order forever. It follows the open order exactly until it closes, then settles on a floor. The open order has no step at which it closes.</p>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--s1)"></i>Fibonacci order, never closes</span>
+      <span><i class="sw" style="background:var(--s2)"></i>Closed orders, labelled by the step they close at</span>
+      <span><i class="sw" style="background:var(--s3)"></i>Coin flips, seed 7</span>
+    </div>
+    <div class="chartbox">
+      <canvas id="chart" role="img" aria-label="Log-log chart of the distance from an even spread against steps taken, one line per order. The same numbers are in the table below."></canvas>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn" id="extend">Run ten times longer</button>
+      <button type="button" class="btn" id="tabletoggle" aria-expanded="false" aria-controls="tablewrap">Show the numbers</button>
+      <span id="chart-status" role="status"></span>
+    </div>
+    <div class="tablewrap" id="tablewrap" hidden><table id="tbl"></table></div>
+  </section>
+
+  <section class="ledger">
+    <h2>What stands behind each piece</h2>
+    <ul>
+      <li><span class="tag">Proved in Lean</span><span>The chart. A cell (r, θ, h) is read as the one-qubit state of length r at height D = 1 − h. <code>lean/Lenses/QubitChart.lean</code> in v3 proves the squared-form identities: 2 tr ρ² = 1 + r², 4|ρ₀₁|² = (r − D)(r + D), full dephasing gives the radial setpoint, the diagonal state of length r gives the vertical setpoint, and scaling is the contraction toward the apex. The file states that the assignment itself is declared and not derived from the geometry.</span></li>
+      <li><span class="tag">Classical</span><span>The whole ball. A cylinder of height 2 with a double cone removed has the same slices as the unit ball, which is Archimedes' comparison of sphere, cone and cylinder. Lean charts the lower half only. The upper half is drawn as a mirror sheet so that a full qubit fits in the picture.</span></li>
+      <li><span class="tag">Published</span><span>The order. The Fibonacci word ABAABABAABAAB… has n + 1 distinct pieces of length n, the fewest any order that never repeats can have (<a href="https://doi.org/10.2307/2371431">Morse and Hedlund, 1940</a>). Coin flips have 2ⁿ. This page checks the count up to n = 13.</span></li>
+      <li><span class="tag">Published</span><span>The claim. <a href="https://arxiv.org/abs/2306.11792">Pilatowsky-Cameo, Dağ, Ho and Choi, Phys. Rev. Lett. 131, 250401 (2023)</a>: for almost all pairs of moves, the long-run record under the Fibonacci order is an even spread over all states, given that the long-run limit exists, which they prove only for a related family. No unchanging or repeating rule can do it. Settings i, ii and iii are the three in their Figure 3.</span></li>
+      <li><span class="tag">Published</span><span>How slowly. <a href="https://arxiv.org/abs/2502.06936">The same group, Phys. Rev. Lett. 135, 140402 (2025)</a>, proves the result outright for a sister order, Thue–Morse, and shows that such orders imitate a repeating one for arbitrarily long stretches, so the even spread arrives only after very long times. Setting iii shows that here.</span></li>
+      <li><span class="tag">Computed here</span><span>Everything drawn. The order is generated with whole-number arithmetic, the turns in double precision, and the distance is the trace distance between the two-copy record and an even spread, the measure the 2023 paper plots. Coin flips come from a seeded generator, so that run also repeats exactly.</span></li>
+      <li><span class="tag">Unreviewed</span><span>The golden step. Contract toward the apex by 1/φ and turn by the golden angle, the rule recorded on 17 November in v2's <code>2031/golden-agent-reaches.md</code>. Through the chart it shrinks the state to 1/φ of its length and turns it about the axis. Since 1/φ + 1/φ² = 1, each step removes exactly 1/φ of what is left of r². That reading was worked out for this page and has not been checked by anyone else.</span></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+/* If anything below fails, say so on the page instead of going quiet. */
+(function () {
+  function show(msg) {
+    var box = document.getElementById("page-error");
+    if (!box) {
+      box = document.createElement("div"); box.id = "page-error"; box.setAttribute("role", "alert");
+      box.style.cssText = "padding:10px 14px;border:1px solid var(--ink-3);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px/1.5 var(--font-data);white-space:pre-wrap;overflow-wrap:anywhere";
+      var wrap = document.querySelector(".wrap");
+      if (wrap) wrap.insertBefore(box, wrap.firstChild); else document.body.insertBefore(box, document.body.firstChild);
+      box.textContent = "This page hit an error, so the pictures and chart may not run.";
+    }
+    box.textContent += "\n" + msg;
+  }
+  window.addEventListener("error", function (e) { show((e.message || "Script error") + (e.lineno ? " (line " + e.lineno + ")" : "")); });
+  window.addEventListener("unhandledrejection", function (e) { show("Unhandled: " + (e.reason && e.reason.message ? e.reason.message : String(e.reason))); });
+})();
+</script>
+
+<script>
+/* CORE-START */
+/* Pure math, no page access. The same functions are run under node before publishing. */
+const PHI = (1 + Math.sqrt(5)) / 2, Q = 1 / PHI, GOLDEN_ANGLE = (2 * Math.PI) / (PHI * PHI);
+
+/* Fibonacci word 0100101001001..., exact: a rotation by F74/F75 in whole numbers. Symbol for t = 1, 2, 3, ... */
+function fibIter() {
+  let a = 1, b = 1;
+  for (let i = 3; i <= 75; i++) { const c = a + b; a = b; b = c; }
+  const p = a, q = b;
+  let rem = 0;
+  return function () { rem += p; if (rem >= q) rem -= q; return rem + p >= q ? 0 : 1; };
+}
+function closedIter(n) {
+  const it = fibIter(), w = new Uint8Array(n);
+  for (let i = 0; i < n; i++) w[i] = it();
+  let k = 0;
+  return function () { const s = w[k]; k++; if (k === n) k = 0; return s; };
+}
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function coinIter(seed) { const r = mulberry(seed); return function () { return r() < 0.5 ? 0 : 1; }; }
+
+/* Rotation about unit axis n by angle a, as a row-major 3x3. */
+function rotMat(n, a) {
+  const c = Math.cos(a), s = Math.sin(a), k = 1 - c, x = n[0], y = n[1], z = n[2];
+  return [c + k * x * x, k * x * y - s * z, k * x * z + s * y,
+          k * y * x + s * z, c + k * y * y, k * y * z - s * x,
+          k * z * x - s * y, k * z * y + s * x, c + k * z * z];
+}
+function applyMat(R, v) {
+  return [R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] + R[4] * v[1] + R[5] * v[2], R[6] * v[0] + R[7] * v[1] + R[8] * v[2]];
+}
+/* Keep 1/phi of the vector and turn by the golden angle about the axis. */
+function goldenStep(v) {
+  const c = Math.cos(GOLDEN_ANGLE), s = Math.sin(GOLDEN_ANGLE);
+  return [Q * (c * v[0] - s * v[1]), Q * (s * v[0] + c * v[1]), Q * v[2]];
+}
+function fromCell(r, theta, h) {
+  const D = 1 - h, t = Math.sqrt(Math.max(0, r * r - D * D));
+  return [t * Math.cos(theta), t * Math.sin(theta), D];
+}
+function h2(p) { return p <= 0 || p >= 1 ? 0 : -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p)); }
+function entropyBits(len) { return h2((1 + Math.min(1, len)) / 2); }
+
+/* sums = [x, y, z, xx, yy, zz, xy, xz, yz] over n states.
+   Trace distance between the two-copy record and an even spread: half the sum of |eigenvalues|
+   of the traceless Hermitian 3x3  (1/2)[ -(M - I/3) + i [mean]x ]. */
+function uneven(s, n) {
+  if (!n) return 0;
+  const ax = s[0] / (2 * n), ay = s[1] / (2 * n), az = s[2] / (2 * n);
+  const a = -(s[3] / n - 1 / 3) / 2, b = -(s[4] / n - 1 / 3) / 2, c = -(s[5] / n - 1 / 3) / 2;
+  const d = -s[6] / (2 * n), e = -s[7] / (2 * n), f = -s[8] / (2 * n);
+  const trH2 = a * a + b * b + c * c + 2 * (d * d + e * e + f * f) + 2 * (ax * ax + ay * ay + az * az);
+  const detS = a * (b * c - f * f) - d * (d * c - f * e) + e * (d * f - b * e);
+  const aSa = ax * (a * ax + d * ay + e * az) + ay * (d * ax + b * ay + f * az) + az * (e * ax + f * ay + c * az);
+  const q = detS - aSa, p = trH2 / 2;
+  if (p < 1e-300) return 0;
+  const k = Math.sqrt(p / 3);
+  const cc = Math.max(-1, Math.min(1, q / (2 * k * k * k)));
+  const th = Math.acos(cc) / 3;
+  let sum = 0;
+  for (let j = 0; j < 3; j++) sum += Math.abs(2 * k * Math.cos(th - (2 * Math.PI * j) / 3));
+  return sum / 2;
+}
+/* CORE-END */
+
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEEDS = [2, 10, 60, 600, 6000, 60000];
+  const PERIODS_SHOWN = [3, 13, 89];
+  const FLOOR_ONE_MOVE = 1 / 3 - 1 / Math.sqrt(12); // Eq. (3) of the 2023 paper for a qubit
+
+  /* ---------- theme ---------- */
+  let K = {};
+  function readTheme() {
+    const s = getComputedStyle(document.documentElement), g = (n) => s.getPropertyValue(n).trim();
+    K = { bg: g("--bg"), surface: g("--surface"), ink: g("--ink"), ink2: g("--ink-2"), ink3: g("--ink-3"), line: g("--line"), line2: g("--line-2"), s1: g("--s1"), s2: g("--s2"), s3: g("--s3"), s4: g("--s4") };
+  }
+  function rgba(hex, a) {
+    let h = hex.replace("#", "");
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    const n = parseInt(h, 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+
+  /* ---------- the two moves ---------- */
+  const M = { a: 93.6, b: 140.4, tau: 90 };
+  let RA, RB, AXA, AXB, ANGA, ANGB;
+  function setMoves() {
+    const t = (M.tau * Math.PI) / 180;
+    AXA = [1, 0, 0]; AXB = [Math.cos(t), 0, Math.sin(t)];
+    ANGA = (M.a * Math.PI) / 180; ANGB = (M.b * Math.PI) / 180;
+    RA = rotMat(AXA, ANGA);
+    RB = rotMat(AXB, ANGB);
+  }
+
+  /* ---------- the live run ---------- */
+  const RESN = 3600, RECENT = 12;
+  const L = { mode: "fib", period: 13, seed: 7, playing: !reduceMotion, speed: 2, acc: 0 };
+  function resetLive() {
+    L.t = 0; L.s = new Float64Array(9); L.res = new Float32Array(RESN * 3); L.resCount = 0; L.rnd = mulberry(12345);
+    L.recent = []; L.avg = []; L.nextAvg = 1; L.word = []; L.nA = 0; L.nB = 0; L.acc = 0;
+    if (L.mode === "golden") { L.v = fromCell(1, 0, 0.5); L.gold = [L.v.slice()]; }
+    else { L.v = [0, 0, 1]; L.sym = L.mode === "fib" ? fibIter() : L.mode === "closed" ? closedIter(L.period) : coinIter(L.seed); }
+  }
+  function stepLive() {
+    if (L.mode === "golden") {
+      if (Math.hypot(L.v[0], L.v[1], L.v[2]) < 2e-6) return false;
+      L.v = goldenStep(L.v); L.t++; L.gold.push(L.v.slice());
+      return true;
+    }
+    const v = L.v, s = L.s;
+    s[0] += v[0]; s[1] += v[1]; s[2] += v[2]; s[3] += v[0] * v[0]; s[4] += v[1] * v[1]; s[5] += v[2] * v[2];
+    s[6] += v[0] * v[1]; s[7] += v[0] * v[2]; s[8] += v[1] * v[2];
+    const i = L.resCount++;
+    let slot = -1;
+    if (i < RESN) slot = i; else { const j = Math.floor(L.rnd() * (i + 1)); if (j < RESN) slot = j; }
+    if (slot >= 0) { L.res[3 * slot] = v[0]; L.res[3 * slot + 1] = v[1]; L.res[3 * slot + 2] = v[2]; }
+    L.t++;
+    const sym = L.sym();
+    if (sym === 0) L.nA++; else L.nB++;
+    L.word.push(sym); if (L.word.length > 30) L.word.shift();
+    let nv = applyMat(sym === 0 ? RA : RB, v);
+    if ((L.t & 4095) === 0) { const n = Math.hypot(nv[0], nv[1], nv[2]); nv = [nv[0] / n, nv[1] / n, nv[2] / n]; }
+    L.v = nv;
+    L.recent.push({ v: v, s: sym }); if (L.recent.length > RECENT) L.recent.shift();
+    if (L.t >= L.nextAvg) {
+      L.avg.push([s[0] / L.t, s[1] / L.t, s[2] / L.t]);
+      L.nextAvg = Math.max(L.t + 1, Math.ceil(L.t * 1.03));
+      if (L.avg.length > 900) L.avg.splice(0, L.avg.length - 900);
+    }
+    return true;
+  }
+  const meanNow = () => (L.t ? [L.s[0] / L.t, L.s[1] / L.t, L.s[2] / L.t] : L.v);
+  const modeColor = () => (L.mode === "fib" ? K.s1 : L.mode === "closed" ? K.s2 : L.mode === "coin" ? K.s3 : K.s4);
+
+  /* ---------- 3D drawing ---------- */
+  const cam = { yaw: -0.62, pitch: 0.3 };
+  const dprNow = () => Math.min(2.5, window.devicePixelRatio || 1);
+  function fit(cv) {
+    const r = cv.getBoundingClientRect(), d = dprNow();
+    const w = Math.max(10, Math.round(r.width * d)), h = Math.max(10, Math.round(r.height * d));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const c = cv.getContext("2d");
+    c.setTransform(d, 0, 0, d, 0, 0);
+    return [c, r.width, r.height];
+  }
+  function proj(X, Y, Z) {
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const x1 = X * cy - Y * sy, d1 = X * sy + Y * cy;
+    return [x1, Z * cp - d1 * sp, d1];
+  }
+  function seg(c, a, b, col, lw, dash) {
+    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);
+    c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]);
+  }
+  function ring(c, P, Z, rad, colFront, colBack, lw, dash) {
+    const N = 96;
+    let prev = P(rad, 0, Z);
+    for (let i = 1; i <= N; i++) {
+      const u = (i / N) * 2 * Math.PI, cur = P(rad * Math.cos(u), rad * Math.sin(u), Z);
+      const front = prev[2] + cur[2] >= 0;
+      seg(c, prev, cur, front ? colFront : colBack, front ? lw : Math.max(0.75, lw - 0.25), front ? dash : [2, 3]);
+      prev = cur;
+    }
+  }
+  function path(c, pts, col, lw) {
+    if (pts.length < 2) return;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = "round"; c.stroke();
+  }
+  function dot(c, p, r, col, ringed) {
+    if (ringed) { c.beginPath(); c.arc(p[0], p[1], r + 2, 0, 2 * Math.PI); c.fillStyle = K.surface; c.fill(); }
+    c.beginPath(); c.arc(p[0], p[1], r, 0, 2 * Math.PI); c.fillStyle = col; c.fill();
+  }
+  function hollow(c, p, r, col) {
+    c.beginPath(); c.arc(p[0], p[1], r, 0, 2 * Math.PI); c.fillStyle = K.surface; c.fill();
+    c.strokeStyle = col; c.lineWidth = 1.25; c.stroke();
+  }
+  function label(c, text, x, y, align) {
+    c.font = '12px "IBM Plex Sans", system-ui, sans-serif'; c.fillStyle = K.ink3; c.textAlign = align || "left"; c.textBaseline = "middle";
+    c.fillText(text, x, y);
+  }
+  /* Turn v about unit axis n by angle a (Rodrigues). Used only to draw a move as an arc. */
+  function turn(v, n, a) {
+    const c = Math.cos(a), s = Math.sin(a), d = n[0] * v[0] + n[1] * v[1] + n[2] * v[2];
+    return [v[0] * c + (n[1] * v[2] - n[2] * v[1]) * s + n[0] * d * (1 - c),
+            v[1] * c + (n[2] * v[0] - n[0] * v[2]) * s + n[1] * d * (1 - c),
+            v[2] * c + (n[0] * v[1] - n[1] * v[0]) * s + n[2] * d * (1 - c)];
+  }
+  /* Shared marks: the sample of visited states, the recent path, the average and its path, the state. */
+  function drawRecord(c, map) {
+    if (L.mode === "golden") {
+      const pts = L.gold.map(map);
+      path(c, pts, rgba(K.s4, 0.7), 1.25);
+      for (const p of pts) dot(c, p, 2, K.s4, false);
+      dot(c, map(L.v), 4.5, K.ink, true);
+      return;
+    }
+    const n = Math.min(L.resCount, RESN), res = L.res;
+    const front = rgba(K.ink, 0.5), back = rgba(K.ink, 0.16);
+    for (let i = 0; i < n; i++) {
+      const p = map([res[3 * i], res[3 * i + 1], res[3 * i + 2]]);
+      c.fillStyle = p[2] >= 0 ? front : back;
+      c.fillRect(p[0] - 0.9, p[1] - 0.9, 1.8, 1.8);
+    }
+    if (SPEEDS[L.speed] <= 60) {
+      /* the last few moves, drawn as the turns they are */
+      const m = L.recent.length;
+      for (let i = 0; i < m; i++) {
+        const it = L.recent[i], ax = it.s === 0 ? AXA : AXB, ang = it.s === 0 ? ANGA : ANGB;
+        const steps = Math.max(6, Math.min(32, Math.ceil(ang / 0.2))), pts = [];
+        for (let j = 0; j <= steps; j++) pts.push(map(turn(it.v, ax, (ang * j) / steps)));
+        path(c, pts, rgba(K.ink, 0.1 + (0.45 * (i + 1)) / m), 1.1);
+      }
+    }
+    const col = modeColor();
+    if (L.avg.length > 1) path(c, L.avg.map(map), col, 1.6);
+    dot(c, map(L.v), 3.5, K.ink, true);
+    dot(c, map(meanNow()), 4.5, col, true);
+  }
+  const focusVec = () => (L.mode === "golden" ? L.v : meanNow());
+
+  const cvBall = $("ball"), cvCone = $("cone");
+  /* one scale for both pictures, small enough that the tilted cylinder and its labels always fit */
+  function viewRadius(W, H) { return Math.min(W * 0.36, (H - 56) / (2 * (Math.cos(cam.pitch) + Math.abs(Math.sin(cam.pitch))))); }
+  function drawBall() {
+    const [c, W, H] = fit(cvBall);
+    c.clearRect(0, 0, W, H);
+    const R = viewRadius(W, H), cx = W / 2, cy = H / 2 + 2;
+    const P = (X, Y, Z) => { const p = proj(X, Y, Z); return [cx + p[0] * R, cy - p[1] * R, p[2]]; };
+    const D = (v) => P(v[0], -v[1], -v[2]);
+    c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.strokeStyle = K.ink3; c.lineWidth = 1.25; c.stroke();
+    ring(c, P, 0, 1, K.ink3, K.line, 1, []);
+    seg(c, P(0, 0, -1), P(0, 0, 1), K.line, 1, [3, 3]);
+    const f = focusVec(), fl = Math.hypot(f[0], f[1], f[2]);
+    if (fl > 1e-9) {
+      const pf = D(f), pr = D([0, 0, f[2]]), pv = D([0, 0, f[2] >= 0 ? fl : -fl]);
+      seg(c, pf, pr, K.ink2, 1.25); seg(c, pr, pv, K.ink2, 1, [2, 3]);
+      hollow(c, pr, 3, K.ink2); hollow(c, pv, 3, K.ink2);
+    }
+    drawRecord(c, D);
+    const pole = P(0, 0, -1), top = P(0, 0, 1), mid = P(0, 0, 0);
+    dot(c, mid, 2.5, K.ink2, false); dot(c, pole, 2.5, K.ink2, false); dot(c, top, 2, K.ink3, false);
+    label(c, "centre", mid[0] + 9, mid[1] - 9, "left");
+    label(c, "pole, the base rim", cx, cy + R + 15, "center");
+    label(c, "opposite pole", cx, cy - R - 13, "center");
+  }
+  function drawCone() {
+    const [c, W, H] = fit(cvCone);
+    c.clearRect(0, 0, W, H);
+    const R = viewRadius(W, H), cx = W / 2, cy = H / 2 + 2;
+    const P = (X, Y, Z) => { const p = proj(X, Y, Z); return [cx + p[0] * R, cy - p[1] * R, p[2]]; };
+    const cyw = Math.cos(cam.yaw), syw = Math.sin(cam.yaw);
+    const W3 = (x1, d1, Z) => [x1 * cyw + d1 * syw, -x1 * syw + d1 * cyw, Z];
+    const C = (v) => {
+      const r = Math.hypot(v[0], v[1], v[2]), t = Math.hypot(v[0], v[1]);
+      const ct = t > 1e-12 ? v[0] / t : 1, st = t > 1e-12 ? v[1] / t : 0;
+      return P(r * ct, -r * st, -v[2]);
+    };
+    for (const sg of [-1, 1]) {
+      seg(c, P(...W3(sg, 0, -1)), P(...W3(sg, 0, 0)), K.ink3, 1.25);
+      seg(c, P(...W3(sg, 0, 0)), P(...W3(sg, 0, 1)), K.line, 1, [4, 4]);
+    }
+    ring(c, P, -1, 1, K.ink3, K.line, 1.25, []);
+    ring(c, P, 0, 1, K.line, K.line, 1, [2, 3]);
+    ring(c, P, 1, 1, K.line, K.line, 1, [4, 4]);
+    const tn = Math.tan(cam.pitch);
+    if (Math.abs(tn) < 0.98) {
+      /* a faint body for the charted cone, between its two outline generators */
+      const ua = Math.asin(-tn), a0 = P(0, 0, 0);
+      c.beginPath(); c.moveTo(a0[0], a0[1]);
+      for (let j = 0; j <= 40; j++) { const u = ua + ((Math.PI - 2 * ua) * j) / 40, p = P(...W3(Math.cos(u), Math.sin(u), -1)); c.lineTo(p[0], p[1]); }
+      c.closePath(); c.fillStyle = rgba(K.ink, 0.05); c.fill();
+      for (const Zb of [-1, 1]) {
+        const u1 = Math.asin(Zb < 0 ? -tn : tn);
+        for (const u of [u1, Math.PI - u1]) {
+          seg(c, P(0, 0, 0), P(...W3(Math.cos(u), Math.sin(u), Zb)), Zb < 0 ? K.ink2 : K.line, Zb < 0 ? 1.25 : 1, Zb < 0 ? [] : [4, 4]);
+        }
+      }
+    }
+    const f = focusVec(), fr = Math.hypot(f[0], f[1], f[2]);
+    if (fr > 1e-9) {
+      const t = Math.hypot(f[0], f[1]), ct = t > 1e-12 ? f[0] / t : 1, st = t > 1e-12 ? f[1] / t : 0;
+      const Zf = -f[2], rad = Math.abs(f[2]), Zv = f[2] >= 0 ? -fr : fr;
+      const pf = P(fr * ct, -fr * st, Zf), pr = P(rad * ct, -rad * st, Zf), pv = P(fr * ct, -fr * st, Zv);
+      seg(c, pr, pv, K.ink3, 1, [2, 3]);
+      seg(c, pf, pr, K.ink2, 1.5); seg(c, pf, pv, K.ink2, 1.5);
+      hollow(c, pr, 3, K.ink2); hollow(c, pv, 3, K.ink2);
+    }
+    drawRecord(c, C);
+    const apex = P(0, 0, 0), base = P(0, 0, -1), top = P(0, 0, 1);
+    dot(c, apex, 2.5, K.ink2, false);
+    label(c, "apex", apex[0] + 9, apex[1] - 9, "left");
+    label(c, "base", base[0], base[1] + R * Math.abs(Math.sin(cam.pitch)) + 15, "center");
+    label(c, "mirror sheet", top[0], top[1] - R * Math.abs(Math.sin(cam.pitch)) - 13, "center");
+  }
+  function drawViews() { drawBall(); drawCone(); }
+
+  /* ---------- readouts ---------- */
+  const deg = (r) => ((((r * 180) / Math.PI) % 360) + 360) % 360;
+  const fmtN = (n) => n.toLocaleString("en-US");
+  function fmtV(x) {
+    if (!isFinite(x)) return "–";
+    if (x >= 0.01) return x.toFixed(3);
+    if (x === 0) return "0";
+    return Number(x.toPrecision(2)).toString();
+  }
+  function updateReadouts() {
+    $("ro-step").textContent = fmtN(L.t);
+    const v = L.v, r = Math.hypot(v[0], v[1], v[2]), h = 1 - v[2];
+    if (L.mode === "golden") {
+      $("ro-word-label").textContent = "The step";
+      $("ro-word").innerHTML = "keep 1/φ of the length, turn 137.5°";
+      $("ro-ratio-label").textContent = "Reach r";
+      $("ro-ratio").textContent = r < 1e-4 ? r.toExponential(2) : r.toFixed(6);
+      $("ro-state").innerHTML = "h " + h.toFixed(4) + " &nbsp;θ " + deg(Math.atan2(v[1], v[0])).toFixed(1) + "°";
+      $("ro-avg-label").textContent = "Departure, both arms";
+      $("ro-avg").textContent = (r - Math.abs(v[2])).toFixed(6);
+      $("ro-ent-label").textContent = "Entropy of the state";
+      $("ro-ent").innerHTML = entropyBits(r).toFixed(6) + " <small>bits</small>";
+      $("ro-un-label").textContent = "Of r² removed each step";
+      $("ro-un").innerHTML = (100 * Q).toFixed(4) + "% <small>exactly 1/φ</small>";
+      return;
+    }
+    $("ro-word-label").textContent = "Order so far";
+    $("ro-word").textContent = (L.t > L.word.length ? "…" : "") + L.word.map((s) => (s === 0 ? "A" : "B")).join("");
+    $("ro-ratio-label").textContent = "A to B so far";
+    $("ro-ratio").innerHTML = L.nB ? (L.nA / L.nB).toFixed(6) + (L.mode === "fib" ? " <small>tends to φ = 1.618034</small>" : "") : "–";
+    $("ro-state").innerHTML = "r " + r.toFixed(3) + " &nbsp;h " + h.toFixed(3) + (h > 1 ? " <small>mirror sheet</small>" : "");
+    const m = meanNow(), mr = Math.hypot(m[0], m[1], m[2]);
+    $("ro-avg-label").textContent = "Running average";
+    $("ro-avg").innerHTML = "r " + mr.toFixed(4) + " &nbsp;h " + (1 - m[2]).toFixed(3) + "<small>" + (mr < 0.02 ? "at the apex to two places" : "r 0 and h 1 is the apex") + "</small>";
+    $("ro-ent-label").textContent = "Entropy of the average";
+    $("ro-ent").innerHTML = entropyBits(mr).toFixed(6) + " <small>bits</small>";
+    $("ro-un-label").textContent = "Distance from an even spread";
+    $("ro-un").textContent = L.t ? fmtV(uneven(L.s, L.t)) : "–";
+  }
+
+  /* ---------- the evidence chart ---------- */
+  const cvChart = $("chart");
+  const CH = { Tmax: 1e6, per: 12, series: [], times: [], hover: -1, gen: 0, busy: false };
+  function sampleTimes(Tmax) {
+    const out = [], n = Math.round((Math.log10(Tmax) - 1) * CH.per);
+    for (let i = 0; i <= n; i++) out.push(Math.round(Math.pow(10, 1 + i / CH.per)));
+    return out;
+  }
+  function buildSeries() {
+    const closed = Array.from(new Set(PERIODS_SHOWN.concat(L.mode === "closed" ? [L.period] : []))).sort((a, b) => a - b);
+    CH.series = [{ key: "coin", label: "Coin flips", col: "s3", mk: () => coinIter(L.seed), cap: Infinity, lw: 2 }]
+      .concat(closed.map((p) => ({ key: "c" + p, label: "Closed after " + p, col: "s2", mk: () => closedIter(p), cap: 1e6, lw: 1.5, period: p })))
+      .concat([{ key: "fib", label: "Fibonacci order", col: "s1", mk: () => fibIter(), cap: Infinity, lw: 2.5 }]);
+    CH.times = sampleTimes(CH.Tmax);
+    for (const s of CH.series) { s.sym = s.mk(); s.x = 0; s.y = 0; s.z = 1; s.t = 0; s.k = 0; s.sum = new Float64Array(9); s.ys = []; }
+    CH.gen++;
+    startPump();
+  }
+  function advance(s, n) {
+    const end = Math.min(CH.Tmax, s.cap), T = CH.times, sum = s.sum, A = RA, B = RB, sym = s.sym;
+    let x = s.x, y = s.y, z = s.z, t = s.t, k = s.k, target = T[k];
+    n = Math.min(n, end - t);
+    for (let i = 0; i < n; i++) {
+      sum[0] += x; sum[1] += y; sum[2] += z; sum[3] += x * x; sum[4] += y * y; sum[5] += z * z; sum[6] += x * y; sum[7] += x * z; sum[8] += y * z;
+      t++;
+      const Rm = sym() === 0 ? A : B;
+      const nx = Rm[0] * x + Rm[1] * y + Rm[2] * z, ny = Rm[3] * x + Rm[4] * y + Rm[5] * z, nz = Rm[6] * x + Rm[7] * y + Rm[8] * z;
+      x = nx; y = ny; z = nz;
+      if (t === target) { s.ys.push(uneven(sum, t)); k++; target = T[k]; }
+      if ((t & 65535) === 0) { const m = Math.hypot(x, y, z); x /= m; y /= m; z /= m; }
+    }
+    s.x = x; s.y = y; s.z = z; s.t = t; s.k = k;
+  }
+  const unfinished = () => CH.series.filter((s) => s.t < Math.min(CH.Tmax, s.cap));
+  function startPump() {
+    if (CH.busy) return;
+    CH.busy = true;
+    const tick = () => {
+      const t0 = performance.now();
+      let left = unfinished();
+      while (left.length && performance.now() - t0 < 12) {
+        for (const s of left) advance(s, 50000);
+        left = unfinished();
+      }
+      drawChart(); updateTable();
+      if (left.length) {
+        const fib = CH.series.find((s) => s.key === "fib");
+        $("chart-status").textContent = "Computing: " + fmtN(fib.t) + " of " + fmtN(CH.Tmax) + " steps.";
+        setTimeout(tick, 0);
+      } else {
+        CH.busy = false;
+        $("chart-status").textContent = "Computed to " + fmtN(CH.Tmax) + " steps. Closed orders are run to 1,000,000.";
+        $("extend").disabled = CH.Tmax >= 1e8;
+      }
+    };
+    setTimeout(tick, 0);
+  }
+  const geom = { l: 54, r: 46, t: 30, b: 46 };
+  function chartScales(W, H) {
+    const x0 = 1, x1 = Math.log10(CH.Tmax);
+    let lo = -4;
+    for (const s of CH.series) for (const y of s.ys) if (y > 0) lo = Math.min(lo, Math.floor(Math.log10(y)));
+    lo = Math.max(lo, -9);
+    const X = (t) => geom.l + ((Math.log10(t) - x0) / (x1 - x0)) * (W - geom.l - geom.r);
+    const Y = (v) => geom.t + ((0 - Math.log10(Math.max(v, 1e-12))) / (0 - lo)) * (H - geom.t - geom.b);
+    return { x0, x1, lo, X, Y };
+  }
+  const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const yTick = (e) => (e >= -3 ? String(Number(Math.pow(10, e).toFixed(3))) : "10" + String(e).split("").map((ch) => SUP[ch]).join(""));
+  const xTick = (e) => ["1", "10", "100", "1k", "10k", "100k", "1M", "10M", "100M"][e] || "10^" + e;
+  function drawChart() {
+    const [c, W, H] = fit(cvChart);
+    c.clearRect(0, 0, W, H);
+    const sc = chartScales(W, H), { X, Y } = sc;
+    c.font = '12px "IBM Plex Sans", system-ui, sans-serif'; c.textBaseline = "middle";
+    for (let e = 0; e >= sc.lo; e--) {
+      const y = Y(Math.pow(10, e));
+      seg(c, [geom.l, y], [W - geom.r, y], K.line2, 1);
+      c.fillStyle = K.ink3; c.textAlign = "right"; c.fillText(yTick(e), geom.l - 8, y);
+    }
+    for (let e = sc.x0; e <= sc.x1 + 1e-9; e++) {
+      const x = X(Math.pow(10, e));
+      seg(c, [x, H - geom.b], [x, H - geom.b + 5], K.line, 1);
+      c.fillStyle = K.ink3; c.textAlign = "center"; c.fillText(xTick(e), x, H - geom.b + 17);
+    }
+    seg(c, [geom.l, H - geom.b], [W - geom.r, H - geom.b], K.line, 1);
+    c.fillStyle = K.ink2; c.textAlign = "left"; c.fillText("distance from an even spread, 0 is perfectly even", geom.l, 14);
+    c.textAlign = "center"; c.fillText("steps taken", (geom.l + W - geom.r) / 2, H - 10);
+    const yf = Y(FLOOR_ONE_MOVE);
+    seg(c, [geom.l, yf], [W - geom.r, yf], K.ink3, 1, [5, 4]);
+    c.fillStyle = K.ink3; c.textAlign = "right"; c.fillText(W > 520 ? "no single unchanging move gets below this line" : "floor for one unchanging move", W - geom.r - 8, yf - 9);
+    const ends = [];
+    for (const s of CH.series) {
+      if (s.ys.length < 2) continue;
+      const pts = s.ys.map((y, i) => [X(CH.times[i]), Y(y)]);
+      path(c, pts, K[s.col], s.period && L.mode === "closed" && s.period === L.period ? 2.25 : s.lw);
+      if (s.period) ends.push({ p: pts[pts.length - 1], text: String(s.period) });
+    }
+    ends.sort((a, b) => a.p[1] - b.p[1]);
+    let lastY = -1e9;
+    for (const e of ends) {
+      const y = Math.max(e.p[1], lastY + 13); lastY = y;
+      c.fillStyle = K.ink2; c.textAlign = "left"; c.fillText(e.text, Math.min(e.p[0] + 7, W - 24), y);
+    }
+    if (L.mode !== "golden" && L.t >= 10 && L.t <= CH.Tmax) {
+      const p = [X(L.t), Y(uneven(L.s, L.t))];
+      dot(c, p, 4.5, modeColor(), true);
+    }
+    if (CH.hover >= 0 && CH.hover < CH.times.length) {
+      const x = X(CH.times[CH.hover]);
+      seg(c, [x, geom.t], [x, H - geom.b], K.ink3, 1);
+      for (const s of CH.series) if (CH.hover < s.ys.length) dot(c, [x, Y(s.ys[CH.hover])], 3.5, K[s.col], true);
+    }
+  }
+  function onChartMove(ev) {
+    const r = cvChart.getBoundingClientRect(), W = r.width, H = r.height, sc = chartScales(W, H);
+    const px = ev.clientX - r.left;
+    const lt = sc.x0 + ((px - geom.l) / (W - geom.l - geom.r)) * (sc.x1 - sc.x0);
+    const i = Math.max(0, Math.min(CH.times.length - 1, Math.round((lt - 1) * CH.per)));
+    CH.hover = i;
+    const rows = CH.series.filter((s) => i < s.ys.length).map((s) => ({ s, v: s.ys[i] })).sort((a, b) => b.v - a.v);
+    const tip = $("tip");
+    tip.innerHTML = "<b>After " + fmtN(CH.times[i]) + " steps</b>" + rows.map((o) => '<div><span><i class="sw" style="background:var(--' + o.s.col + ')"></i>' + o.s.label + '</span><span class="v">' + fmtV(o.v) + "</span></div>").join("");
+    tip.hidden = false;
+    const tw = tip.offsetWidth || 210;
+    tip.style.left = Math.max(6, px + 16 + tw > W ? px - tw - 12 : px + 16) + "px";
+    drawChart();
+  }
+  function updateTable() {
+    const wrap = $("tablewrap");
+    if (wrap.hidden) return;
+    const cols = CH.series.slice().reverse();
+    let html = "<thead><tr><th>Steps</th>" + cols.map((s) => "<th>" + s.label + "</th>").join("") + "</tr></thead><tbody>";
+    for (let e = 2; Math.pow(10, e) <= CH.Tmax; e++) {
+      const i = (e - 1) * CH.per;
+      html += "<tr><td>" + fmtN(Math.pow(10, e)) + "</td>" + cols.map((s) => "<td>" + (i < s.ys.length ? fmtV(s.ys[i]) : "") + "</td>").join("") + "</tr>";
+    }
+    $("tbl").innerHTML = html + "</tbody>";
+  }
+
+  /* ---------- wiring ---------- */
+  function setMode(m) {
+    const closedSetChanged = (m === "closed") !== (L.mode === "closed");
+    L.mode = m;
+    for (const k of ["fib", "closed", "coin", "golden"]) $("mode-" + k).setAttribute("aria-pressed", String(k === m));
+    $("k-avg").style.background = "var(--" + (m === "fib" ? "s1" : m === "closed" ? "s2" : m === "coin" ? "s3" : "s4") + ")";
+    resetLive();
+    if (closedSetChanged && PERIODS_SHOWN.indexOf(L.period) < 0) buildSeries(); else drawChart();
+    updateReadouts();
+  }
+  function setPlaying(p) { L.playing = p; $("play").textContent = p ? "Pause" : "Play"; if (p) $("motion-note").hidden = true; }
+  function syncMoveLabels() {
+    $("o-a").textContent = M.a.toFixed(1) + "°"; $("o-b").textContent = M.b.toFixed(1) + "°"; $("o-t").textContent = M.tau.toFixed(1) + "°";
+    const near = (x, y) => Math.abs(x - y) < 0.05;
+    $("pre-i").setAttribute("aria-pressed", String(near(M.a, 46.8) && near(M.b, 140.4) && near(M.tau, 90)));
+    $("pre-ii").setAttribute("aria-pressed", String(near(M.a, 93.6) && near(M.b, 140.4) && near(M.tau, 90)));
+    $("pre-iii").setAttribute("aria-pressed", String(near(M.a, 140.4) && near(M.b, 140.4) && near(M.tau, 90)));
+  }
+  let movesTimer = 0;
+  function movesChanged(immediate) {
+    setMoves(); syncMoveLabels(); resetLive(); updateReadouts();
+    clearTimeout(movesTimer);
+    movesTimer = setTimeout(() => { CH.Tmax = 1e6; buildSeries(); }, immediate ? 0 : 220);
+  }
+  function preset(a) { M.a = a; M.b = 140.4; M.tau = 90; $("mv-a").value = a; $("mv-b").value = 140.4; $("mv-t").value = 90; movesChanged(true); }
+
+  $("mode-fib").addEventListener("click", () => setMode("fib"));
+  $("mode-closed").addEventListener("click", () => setMode("closed"));
+  $("mode-coin").addEventListener("click", () => setMode("coin"));
+  $("mode-golden").addEventListener("click", () => setMode("golden"));
+  $("period").addEventListener("change", (e) => {
+    L.period = Number(e.target.value);
+    if (L.mode !== "closed") { setMode("closed"); return; }
+    resetLive(); buildSeries(); updateReadouts();
+  });
+  $("play").addEventListener("click", () => setPlaying(!L.playing));
+  $("step").addEventListener("click", () => { setPlaying(false); stepLive(); updateReadouts(); drawViews(); drawChart(); });
+  $("reset").addEventListener("click", () => { resetLive(); updateReadouts(); drawViews(); drawChart(); });
+  $("speed").addEventListener("input", (e) => { L.speed = Number(e.target.value); $("o-speed").textContent = fmtN(SPEEDS[L.speed]) + " a second"; });
+  $("mv-a").addEventListener("input", (e) => { M.a = Number(e.target.value); movesChanged(false); });
+  $("mv-b").addEventListener("input", (e) => { M.b = Number(e.target.value); movesChanged(false); });
+  $("mv-t").addEventListener("input", (e) => { M.tau = Number(e.target.value); movesChanged(false); });
+  $("pre-i").addEventListener("click", () => preset(46.8));
+  $("pre-ii").addEventListener("click", () => preset(93.6));
+  $("pre-iii").addEventListener("click", () => preset(140.4));
+  $("extend").addEventListener("click", () => {
+    if (CH.Tmax >= 1e8) return;
+    CH.Tmax *= 10; CH.times = sampleTimes(CH.Tmax); $("extend").disabled = true; startPump();
+  });
+  $("tabletoggle").addEventListener("click", () => {
+    const wrap = $("tablewrap"); wrap.hidden = !wrap.hidden;
+    $("tabletoggle").setAttribute("aria-expanded", String(!wrap.hidden));
+    $("tabletoggle").textContent = wrap.hidden ? "Show the numbers" : "Hide the numbers";
+    updateTable();
+  });
+  cvChart.addEventListener("pointermove", onChartMove);
+  cvChart.addEventListener("pointerdown", onChartMove);
+  cvChart.addEventListener("pointerleave", () => { CH.hover = -1; $("tip").hidden = true; drawChart(); });
+
+  for (const cv of [cvBall, cvCone]) {
+    let drag = null;
+    cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (err) {} cv.style.cursor = "grabbing"; });
+    cv.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      cam.yaw += (e.clientX - drag[0]) * 0.01;
+      cam.pitch = Math.max(-0.6, Math.min(0.6, cam.pitch + (e.clientY - drag[1]) * 0.008));
+      drag = [e.clientX, e.clientY];
+      if (!L.playing) drawViews();
+    });
+    const end = () => { drag = null; cv.style.cursor = "grab"; };
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  }
+
+  function onTheme() { readTheme(); drawViews(); drawChart(); }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", onTheme);
+  new MutationObserver(onTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  addEventListener("resize", () => { drawViews(); drawChart(); });
+  /* redraw when the frame first gets a size, or changes size without a window resize */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { drawViews(); drawChart(); }); for (const cv of [cvBall, cvCone, cvChart]) ro.observe(cv); }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { last = performance.now(); drawViews(); drawChart(); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawViews(); drawChart(); });
+
+  /* ---------- start ---------- */
+  let last = performance.now(), lastRead = 0, lastChart = 0;
+  readTheme(); setMoves(); syncMoveLabels(); resetLive();
+  for (let i = 0; i < 400; i++) stepLive();
+  $("play").textContent = L.playing ? "Pause" : "Play";
+  $("motion-note").hidden = !reduceMotion;
+  updateReadouts(); drawViews(); buildSeries();
+
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (L.playing) {
+      const rate = L.mode === "golden" ? Math.min(SPEEDS[L.speed], 3) : SPEEDS[L.speed];
+      L.acc += dt * rate;
+      let n = Math.floor(L.acc); L.acc -= n;
+      for (let i = 0; i < n; i++) if (!stepLive()) { setPlaying(false); break; }
+      drawViews();
+      if (now - lastRead > 80) { updateReadouts(); lastRead = now; }
+      if (now - lastChart > 200 && !CH.busy) { drawChart(); lastChart = now; }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four blind preparations</title>
+<style>body{max-width:720px;margin:2em auto;padding:0 16px;font:16px system-ui;color:#1a312d}canvas{width:100%;background:#f2f5f2}input{vertical-align:middle}</style><h1>Four blind preparations</h1>
+<p>These three orthonormal directions contain all four physical states. Each line joins preparations with identical endpoint totals. Their displacement is along the endpoint-kernel axis.</p><canvas width="720" height="420"></canvas><p><label>Rotate <input type="range" min="-180" max="180" value="-22"></label></p><script>
+const points=[[0.5101599468439375, 0.8600795478536798, -1.297875279116811e-16], [0.17776429784305994, -0.1198503987585505, 0.9767475294720639], [-0.17776429784305992, -0.11985039875855054, 0.9767475294720641], [-0.5101599468439378, 0.8600795478536798, -2.198401268464959e-16]], ctx=document.querySelector('canvas').getContext('2d'), knob=document.querySelector('input');
+function draw(){let a=+knob.value*Math.PI/180; const pix=([x,y,z])=>[330+174*(x*Math.cos(a)-z*Math.sin(a)),237-146*y+55*(x*Math.sin(a)+z*Math.cos(a))];
+ctx.clearRect(0,0,720,420);ctx.font='16px system-ui';const line=(p,q,c)=>{ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(...pix(p));ctx.lineTo(...pix(q));ctx.stroke()};
+const axisLabels=['Endpoint kernel','First midpoint','Orthogonal midpoint component'];
+[[1,0,0],[0,1,0],[0,0,1]].forEach((p,i)=>{line([0,0,0],p,'#b1bdb8');let [u,v]=pix(p);ctx.fillStyle='#375049';ctx.fillText(axisLabels[i],u+5,v+17)});
+[[0,3],[1,2]].forEach(([i,j],k)=>{let color=k?'#75498b':'#037b69';line(points[i],points[j],color);for(let n of [i,j]){let [x,y]=pix(points[n]);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fill();ctx.fillText('ABCD'[n],x+8,y-4)}})}
+knob.oninput=draw;draw()</script>

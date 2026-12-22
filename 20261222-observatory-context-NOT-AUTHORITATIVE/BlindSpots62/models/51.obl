@@ -1,0 +1,26 @@
+model LinkedReturnAtThirtyPairs {
+  case [allPairsReverse,silentReturn,tenPairsReverse,sixPairsReverse]
+}
+read atThirty = [1,0,1,1]
+read atTen = [0,0,1,0]
+read atSix = [0,0,0,1]
+read fullReversal = [1,0,0,0]
+read one = [1,1,1,1]
+read shorterCycle = other(atTen,atSix)
+read fullCyclePattern = change(atThirty,other(shorterCycle,one))
+refute covers(atThirty,fullReversal)
+refute covers([atTen,atSix],fullReversal)
+refute covers([atThirty,atSix],fullReversal)
+refute covers([atThirty,atTen],fullReversal)
+prove covers([atThirty,atTen,atSix],fullReversal)
+prove covers(fullCyclePattern,fullReversal)
+read sharedLabel = [0,1,1,1]
+prove covers([atThirty,sharedLabel],fullReversal)
+prove covers([atTen,atSix,sharedLabel],fullReversal)
+prove covers([atThirty,atSix,sharedLabel],fullReversal)
+prove covers([atThirty,atTen,sharedLabel],fullReversal)
+prove covers([atSix,atTen,atThirty],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([atSix,atTen,atThirty,acquired],[fullReversal])
+prove covers([atSix,atTen,atThirty,fullReversal],acquired)
+prove covers([atSix,atTen,atThirty,acquired],sharedLabel)

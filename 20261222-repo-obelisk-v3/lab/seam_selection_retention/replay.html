@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seam selection and phase retention replay</title>
+<style>
+:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif }
+body { margin: 2rem auto; padding: 0 1rem; max-width: 56rem }
+canvas { width: 100%; height: auto; border: 1px solid #888; border-radius: .5rem; touch-action: none }
+label, output { display: block; margin-block: .75rem }
+input { width: min(65%, 24rem); vertical-align: middle }
+</style>
+<main>
+<h1>Seam selection and phase retention</h1>
+<p>The first held-out episode of each preparation, projected onto three real coordinates of the coherent mean. Drag to rotate.</p>
+<label>Stage <input type="range" id="stage" min="0" max="4" value="0"><span id="when"></span></label>
+<output id="reading"></output>
+<canvas id="space" width="850" height="440" aria-label="Three-dimensional projection of two coherent state trajectories"></canvas>
+<p>Blue shows negative phase. Orange shows positive phase. Lines connect the recorded states.</p>
+</main>
+<script id="model-data" type="application/json">[{"sign": -1, "episode": 2, "frames": [{"stage": "Preparation", "xyz": [0.7071067811865475, 7.632783294297951e-17, -0.7071067811865475], "eta": 0.9999999999999998, "observed": null, "forecast": null, "omitted_energy": 0.0}, {"stage": "Acquisition read 1", "xyz": [0.7071067811865472, 7.632783294297951e-17, -0.49999999999999994], "eta": 0.7499999999999996, "observed": -0.6938812735446003, "forecast": null, "omitted_energy": 0.0}, {"stage": "Acquisition read 2", "xyz": [0.7071067811865472, 7.979727989493313e-17, -0.3535533905932737], "eta": 0.6249999999999994, "observed": 0.193320763437128, "forecast": null, "omitted_energy": 0.0}, {"stage": "After Apex wait", "xyz": [-0.08730285928364387, -0.03216388853300021, -0.038345550712424986], "eta": 0.6249999999999978, "observed": null, "forecast": 0.48185972480553746, "omitted_energy": 0.6148733137758956}, {"stage": "Scoring probe", "xyz": [-0.08730285928364385, -0.02274330369101267, -0.02711439893708832], "eta": 0.6237475515074968, "observed": 0.7537025721001963, "forecast": null, "omitted_energy": 0.6148733137758959}]}, {"sign": 1, "episode": 1, "frames": [{"stage": "Preparation", "xyz": [0.7071067811865475, 7.632783294297951e-17, 0.7071067811865475], "eta": 0.9999999999999998, "observed": null, "forecast": null, "omitted_energy": 0.0}, {"stage": "Acquisition read 1", "xyz": [0.7071067811865472, 7.632783294297951e-17, 0.49999999999999994], "eta": 0.7499999999999996, "observed": -0.005646917044338062, "forecast": null, "omitted_energy": 0.0}, {"stage": "Acquisition read 2", "xyz": [0.7071067811865472, 7.979727989493313e-17, 0.3535533905932737], "eta": 0.6249999999999994, "observed": 0.9438598284835698, "forecast": null, "omitted_energy": 0.0}, {"stage": "After Apex wait", "xyz": [-0.06492270847526375, 0.20904305553716082, -0.006414750904336257], "eta": 0.624999999999998, "observed": null, "forecast": 0.6162442518603044, "omitted_energy": 0.5770448938267567}, {"stage": "Scoring probe", "xyz": [-0.06492270847526367, 0.1478157621302825, -0.0045359138640786905], "eta": 0.6031299259512595, "observed": 0.7307860005867977, "forecast": null, "omitted_energy": 0.5770448938267567}]}]</script>
+<script>
+const traces = JSON.parse(document.getElementById("model-data").textContent);
+const canvas = document.getElementById("space"), ctx = canvas.getContext("2d");
+const stage = document.getElementById("stage"), colors = ["#2984df", "#da6719"];
+const axes = ["Re ⟨u,m⟩", "Re ⟨v,m⟩", "Im ⟨v,m⟩"];
+let yaw = .7, pitch = .42;
+function project([x,y,z]) {
+  const a = Math.cos(yaw)*x - Math.sin(yaw)*z;
+  const b = Math.sin(yaw)*x + Math.cos(yaw)*z;
+  return [canvas.width/2 + 190*a, canvas.height/2 - 190*(Math.cos(pitch)*y - Math.sin(pitch)*b)];
+}
+function path(points, color, width) {
+  ctx.beginPath();
+  points.forEach((point, i) => ctx[i ? "lineTo" : "moveTo"](...project(point)));
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+}
+function draw() {
+  const i = Number(stage.value);
+  document.getElementById("when").textContent = " " + traces[0].frames[i].stage;
+  document.getElementById("reading").textContent = traces.map(({sign, episode, frames}) => {
+    const f = frames[i];
+    const detail = f.forecast !== null ? " · next positive-read forecast " + f.forecast.toFixed(5)
+      : f.observed !== null ? " · observed " + f.observed.toFixed(5) : "";
+    return `Phase ${sign > 0 ? "+" : "−"}, episode ${episode} · energy ${f.eta.toFixed(3)} · omitted ${f.omitted_energy.toFixed(3)}${detail}`;
+  }).join(" | ");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  axes.forEach((label, j) => {
+    const tip = [0,0,0], back = [0,0,0]; tip[j] = .85; back[j] = -.85;
+    path([back,tip], "#888", 1);
+    ctx.fillStyle = "#888"; ctx.font = "15px system-ui"; ctx.fillText(label, ...project(tip));
+  });
+  traces.forEach(({frames}, j) => {
+    path(frames.slice(0, i+1).map(f => f.xyz), colors[j], 2);
+    ctx.beginPath(); ctx.arc(...project(frames[i].xyz), 6, 0, 2*Math.PI);
+    ctx.fillStyle = colors[j]; ctx.fill();
+  });
+}
+stage.addEventListener("input", draw);
+canvas.addEventListener("pointerdown", e => canvas.setPointerCapture(e.pointerId));
+canvas.addEventListener("pointermove", e => {
+  if (!canvas.hasPointerCapture(e.pointerId)) return;
+  yaw += e.movementX/150; pitch += e.movementY/150; draw();
+});
+draw();
+</script>

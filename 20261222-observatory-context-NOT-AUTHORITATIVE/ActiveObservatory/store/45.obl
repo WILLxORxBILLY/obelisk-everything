@@ -1,0 +1,62 @@
+model FourthCellSilence {
+  case [aAgainstST, sAgainstAB, asAgainstBT, aAgainstBBS, aAgainstT]
+}
+read selectedU = [0,0,1,1,0]
+read selectedV = [0,0,0,1,1]
+read flippedU = [0,0,0,1,0]
+read selectedSound = other(other(selectedU,selectedV),change(selectedU,selectedV))
+read flippedSound = other(other(flippedU,selectedV),change(flippedU,selectedV))
+read disagreement = other(selectedSound,flippedSound)
+read fourCellWitness = [0,0,1,0,0]
+refute covers(selectedU,selectedSound)
+refute covers(selectedV,selectedSound)
+prove covers([selectedU,selectedV],selectedSound)
+refute covers(selectedSound,disagreement)
+refute covers(flippedSound,disagreement)
+prove covers([selectedSound,flippedSound],disagreement)
+prove covers(disagreement,fourCellWitness)
+prove covers(fourCellWitness,disagreement)
+read sharedLabel = [2,2,0,1,1]
+prove covers([selectedU,sharedLabel],selectedSound)
+prove covers([selectedV,sharedLabel],selectedSound)
+prove covers([selectedSound,sharedLabel],disagreement)
+prove covers([flippedSound,sharedLabel],disagreement)
+prove covers([flippedSound,selectedSound,selectedU,selectedV],sharedLabel)
+read acquired = [0,0,0,0,0]
+prove covers([flippedSound,selectedSound,selectedU,selectedV,acquired],[disagreement,selectedSound])
+prove covers([flippedSound,selectedSound,selectedU,selectedV,disagreement,selectedSound],acquired)
+prove covers([flippedSound,selectedSound,selectedU,selectedV,acquired],sharedLabel)
+read fixed = [0,0,1,0,2]
+prove covers([flippedSound,selectedSound,selectedU,selectedV],fixed)
+prove covers([flippedSound,selectedSound,selectedU,selectedV,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([selectedU,fixedOutput0],selectedSound)
+prove covers([selectedU,selectedSound],fixedOutput0)
+read fixedOutput1 = [1,1,0,1,1]
+prove covers(fixed,fixedOutput1)
+prove covers([selectedV,fixedOutput1],selectedSound)
+prove covers([selectedV,selectedSound],fixedOutput1)
+prove covers([selectedSound,fixedOutput1],disagreement)
+prove covers([selectedSound,disagreement],fixedOutput1)
+prove covers([flippedSound,fixedOutput1],disagreement)
+prove covers([flippedSound,disagreement],fixedOutput1)
+read split = [0,0,1,0,2]
+prove covers([flippedSound,selectedSound,selectedU,selectedV],split)
+prove covers([flippedSound,selectedSound,selectedU,selectedV,acquired],split)
+read splitOutput0 = [0,0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([selectedU,splitOutput0],selectedSound)
+prove covers([selectedU,selectedSound],splitOutput0)
+read splitOutput1 = [1,1,0,1,1]
+prove covers(split,splitOutput1)
+prove covers([selectedV,splitOutput1],selectedSound)
+prove covers([selectedV,selectedSound],splitOutput1)
+read splitOutput2 = [1,1,0,1,1]
+prove covers(split,splitOutput2)
+prove covers([selectedSound,splitOutput2],disagreement)
+prove covers([selectedSound,disagreement],splitOutput2)
+read splitOutput3 = [1,1,0,1,1]
+prove covers(split,splitOutput3)
+prove covers([flippedSound,splitOutput3],disagreement)
+prove covers([flippedSound,disagreement],splitOutput3)

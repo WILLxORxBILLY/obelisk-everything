@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WOS-5736 DPL + Gaussian ZX + Value-Semantic Stack Replay</title>
+<style>
+  body { margin:0; background:#12151b; color:#e8ecf2; font:14px/1.5 system-ui,-apple-system,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 40px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .card { background:#1a1f28; border:1px solid #2d3646; border-radius:10px; padding:14px; }
+  h1 { font-size:20px; margin:0 0 6px; } h2 { font-size:14px; margin:0 0 8px; }
+  .muted { color:#93a0b4; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:5px 8px; border-bottom:1px solid #2d3646; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  canvas { width:100%; height:auto; display:block; cursor:grab; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WOS-5736 Full Stack: DPL (D, P) + Gaussian ZX + COW Snapshots</h1>
+  <p class="muted" id="sub"></p>
+  <div class="grid">
+    <section class="card">
+      <h2>3D Learned 14-Cell Cone Geometry (drag to orbit)</h2>
+      <canvas id="cone" width="500" height="360"></canvas>
+    </section>
+    <section class="card">
+      <h2>Held-Out Test Comparison (n = 1,148 papers)</h2>
+      <table id="tbl"></table>
+      <h2 style="margin-top:14px">Gaussian ZX Diagram Compiler (O_A Pruning)</h2>
+      <p class="muted" id="zx"></p>
+    </section>
+  </div>
+</main>
+<script type="application/json" id="d">{"dataset":{"name":"WOS-5736","zip_sha256":"b787d484bff88b0dcdb3fa291d06ec9d2f025dc2a67ce1045d0c688cd96ccf8a","n_test":1148},"selected_on_val":{"dpl_atoms":8,"dpl_lam":0.01,"amp_scale":2.4,"zeta":0.55},"construction_audit":{"valid_obelisk_run":true,"a_realization":"apex_extension","placement_source":"learned","state_dim":54},"dpl_leakage_ratio_test":0.06367054535280618,"test_comparison":{"dpl_cow_stack":{"leaf_accuracy":0.5653310104529616,"parent_accuracy":0.8414634146341463,"seam_leaf_accuracy":0.4854111405835544,"n_seam":377,"leaf_nll":1.4566061467870959,"mean_final_entropy":0.8790640765514944,"mean_active_bitset_popcount":2.9346689895470384,"shared_vacuum_buffer_steps":3444,"atom_history_len":9,"routed_order":{"leaf_hit_at_3":0.6742160278745645,"parent_hit_at_3":0.8736933797909407,"seam_leaf_hit_at_3":0.6286472148541115,"avg_tokens_per_query":84.10975609756098,"avg_corpus_skipped_pct":72.0943237268965}},"ridge_cow_baseline":{"leaf_accuracy":0.5182926829268293,"parent_accuracy":0.8205574912891986,"seam_leaf_accuracy":0.45,"n_seam":380,"leaf_nll":1.5515512476492552,"mean_final_entropy":0.922529043296588,"mean_active_bitset_popcount":3.0601045296167246,"shared_vacuum_buffer_steps":3444,"atom_history_len":9,"routed_order":{"leaf_hit_at_3":0.622822299651568,"parent_hit_at_3":0.85801393728223,"seam_leaf_hit_at_3":0.6105263157894737,"avg_tokens_per_query":83.87543554006969,"avg_corpus_skipped_pct":70.82304289227972}}},"gaussian_zx_compilation":{"n_diagrams_verified":40,"max_homodyne_mean_error":3.1086244689504383e-15,"max_homodyne_var_error":0.0,"avg_boxes_before":8.0,"avg_boxes_after":4.0,"avg_evolve_calls_before":2.0,"avg_evolve_calls_after":1.0,"avg_prep_energy_before":5.759999999999993,"avg_prep_energy_after_O_A_prune":5.2613765419559835,"prep_energy_saved_pct":8.656657257708499},"placement_meta":{"optimizer_converged":true,"train_affinity_mse_before":2.3989915288436587,"train_affinity_mse_after":0.5238498843830135,"parent_sites":[{"parent":"ECE","a":0.8622395401129,"b":0.6322395401129001,"theta":0.4808403324591225},{"parent":"Psychology","a":0.86560948238314,"b":0.63560948238314,"theta":4.765317007487661},{"parent":"Biochemistry","a":0.8657514290422079,"b":0.6357514290422079,"theta":3.3174877337800277}],"leaf_sites":[{"leaf":"ECE:Electricity","a":0.6622395401129001,"b":0.2704450460744831,"theta":6.0572141429635336},{"leaf":"ECE:Digital_control","a":0.6622395401129001,"b":0.24601902761068906,"theta":0.5223295034358398},{"leaf":"ECE:Operational_amplifier","a":0.6622395401129001,"b":0.22000000000000003,"theta":1.134297719755776},{"leaf":"Psych:Social_cognition","a":0.66560948238314,"b":0.2874766953261696,"theta":5.431254415575155},{"leaf":"Psych:Child_abuse","a":0.66560948238314,"b":0.254633697793607,"theta":3.89528291714091},{"leaf":"Psych:Depression","a":0.66560948238314,"b":0.30778270684522774,"theta":4.633146729626171},{"leaf":"Psych:Attention","a":0.66560948238314,"b":0.34,"theta":5.047382588786561},{"leaf":"Bio:Molecular_biology","a":0.665751429042208,"b":0.3365822178290271,"theta":4.234985160087557},{"leaf":"Bio:Immunology","a":0.665751429042208,"b":0.32941886898962014,"theta":3.490137344672567},{"leaf":"Bio:PCR","a":0.665751429042208,"b":0.30946479373001756,"theta":3.0520060755330602},{"leaf":"Bio:Northern_blotting","a":0.665751429042208,"b":0.2865159374704746,"theta":2.537174444290341}]},"elapsed_s":26.83}</script>
+<script>
+const R = JSON.parse(document.getElementById('d').textContent);
+document.getElementById('sub').textContent =
+  `Apex A (alpha = -2.0, dim = ${R.construction_audit.state_dim}), DPL out-of-class leakage ratio = ${R.dpl_leakage_ratio_test.toFixed(3)}.`;
+const dpl = R.test_comparison.dpl_cow_stack, rdg = R.test_comparison.ridge_cow_baseline;
+document.getElementById('tbl').innerHTML =
+  '<tr><th>Encoder + Stack</th><th>3-Read Leaf Acc</th><th>Seam Acc</th><th>Leaf NLL</th><th>Hit@3 (84 tok)</th></tr>' +
+  `<tr><td>DPL (D_k, P_k) + COW</td><td><b>${(100*dpl.leaf_accuracy).toFixed(1)}%</b></td><td><b>${(100*dpl.seam_leaf_accuracy).toFixed(1)}%</b></td><td><b>${dpl.leaf_nll.toFixed(3)}</b></td><td><b>${(100*dpl.routed_order.leaf_hit_at_3).toFixed(1)}%</b></td></tr>` +
+  `<tr><td>Ridge + COW</td><td>${(100*rdg.leaf_accuracy).toFixed(1)}%</td><td>${(100*rdg.seam_leaf_accuracy).toFixed(1)}%</td><td>${rdg.leaf_nll.toFixed(3)}</td><td>${(100*rdg.routed_order.leaf_hit_at_3).toFixed(1)}%</td></tr>`;
+const z = R.gaussian_zx_compilation;
+document.getElementById('zx').textContent =
+  `Boxes: ${z.avg_boxes_before.toFixed(0)} -> ${z.avg_boxes_after.toFixed(0)} | ` +
+  `Evolve calls: ${z.avg_evolve_calls_before.toFixed(0)} -> ${z.avg_evolve_calls_after.toFixed(0)} | ` +
+  `O_A prep energy saved: ${z.prep_energy_saved_pct.toFixed(1)}% | ` +
+  `Max homodyne error: ${z.max_homodyne_mean_error.toExponential(2)}.`;
+
+const view = { yaw: 0.65, pitch: 0.38 };
+const cv = document.getElementById('cone'), ctx = cv.getContext('2d');
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, view.yaw, view.pitch]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; view.yaw = drag[2] + (e.clientX - drag[0])*0.008; view.pitch = Math.max(-1, Math.min(1.1, drag[3] + (e.clientY - drag[1])*0.008)); draw(); });
+cv.addEventListener('pointerup', () => { drag = null; });
+function proj([x,y,z]) {
+  const cy=Math.cos(view.yaw), sy=Math.sin(view.yaw), cp=Math.cos(view.pitch), sp=Math.sin(view.pitch);
+  const x1=cy*x-sy*y, y1=sy*x+cy*y, y2=cp*y1-sp*z, z2=sp*y1+cp*z, p=440/(3.4+y2*0.45);
+  return [250+x1*p, 210-z2*p];
+}
+function draw() {
+  ctx.clearRect(0,0,500,360);
+  ctx.strokeStyle='rgba(147,160,180,0.22)';
+  for (const hz of [0,0.3,0.6,0.85]) {
+    const rad=1-hz; ctx.beginPath();
+    for (let k=0;k<=44;k++) { const th=(k/44)*Math.PI*2, [px,py]=proj([rad*Math.cos(th),rad*Math.sin(th),hz-0.35]); if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py); }
+    ctx.stroke();
+  }
+  const cols={ECE:'#38bdf8',Psychology:'#c084fc',Biochemistry:'#34d399'};
+  R.placement_meta.leaf_sites.forEach((s) => {
+    const parentName = s.leaf.startsWith('ECE') ? 'ECE' : (s.leaf.startsWith('Psych') ? 'Psychology' : 'Biochemistry');
+    const rm=1-0.5*(s.a+s.b), zm=0.5*(s.a+s.b)-0.35, [px,py]=proj([rm*Math.cos(s.theta),rm*Math.sin(s.theta),zm]);
+    ctx.fillStyle=cols[parentName]; ctx.beginPath(); ctx.arc(px,py,5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#e8ecf2'; ctx.fillText(s.leaf.split(':')[1], px+7, py+3);
+  });
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "claim_id": "two-slope-flat-aperture-rival",
+  "repository": {
+    "commit": "b3455a9fc3b12a915fd002825545bf9ffe9ada69",
+    "dirty": true
+  },
+  "command": [
+    "/Users/will/Developer/obelisk-v3/.venv/bin/python",
+    "reviews/2026-12-04/aperture_rival.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "For the complete cone ratio enclosure the angular slope is positive below 35; the continuous Rayleigh-energy bracket encloses all fitted energies; numerical illustration at energy 393170 returns the target ratio.",
+    "coefficient_domain": "Rational inequalities and an illustrative binary64 bisection.",
+    "conventions": "Even continuous piecewise-linear angular profile with common relative response on the two submasks. Original two-pad gains retain their original freedom.",
+    "inputs": [
+      "Cone bounds and the earlier two shared-setpoint certificates."
+    ],
+    "bounds": {
+      "tail_lower": "1/1000",
+      "tail_upper": "1/32",
+      "bisections": 60
+    },
+    "non_claims": [
+      "No claim about the separately cross-calibrated full pad versus central mask, arbitrary modes, or physical realizability."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T18:14:46.703178+00:00",
+    "runtime_seconds": 0.040732,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "reviews/2026-12-04/aperture_rival.py",
+    "reviews/2026-12-04/aperture.py",
+    "arena/shared_setpoint/certificate.json",
+    "arena/shared_setpoint/surface-certificate.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "reviews/2026-12-04/aperture_rival.py",
+      "sha256": "6d12790b906cb15af2401a76a3fb30d89f7e7e565edc00271d3bcbef83eb20fc",
+      "sha256_after": "6d12790b906cb15af2401a76a3fb30d89f7e7e565edc00271d3bcbef83eb20fc"
+    },
+    {
+      "path": "reviews/2026-12-04/aperture.py",
+      "sha256": "c36d1647c9305f1420691b54361ecaa87d9fa6ff9f3b5ea2ae53bdf3d1b567ca",
+      "sha256_after": "c36d1647c9305f1420691b54361ecaa87d9fa6ff9f3b5ea2ae53bdf3d1b567ca"
+    },
+    {
+      "path": "arena/shared_setpoint/certificate.json",
+      "sha256": "275427d4e3cb1bea1a11cc9260e6262c92c9383ace432b55ed3002dd7b0af93a",
+      "sha256_after": "275427d4e3cb1bea1a11cc9260e6262c92c9383ace432b55ed3002dd7b0af93a"
+    },
+    {
+      "path": "arena/shared_setpoint/surface-certificate.json",
+      "sha256": "96dc17c736f3d5af19243f6831cca7907f2dc70b7e191e69962a448e1ff5a4d9",
+      "sha256_after": "96dc17c736f3d5af19243f6831cca7907f2dc70b7e191e69962a448e1ff5a4d9"
+    }
+  ],
+  "output_directory": "reviews/2026-12-04/rival-receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "reviews/2026-12-04/rival-receipt/stdout.txt",
+      "sha256": "470016915fbfb47d77e31d71b36ace834830ab87887ad26fd60126810bcd97ef",
+      "kind": "log"
+    },
+    {
+      "path": "reviews/2026-12-04/rival-receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

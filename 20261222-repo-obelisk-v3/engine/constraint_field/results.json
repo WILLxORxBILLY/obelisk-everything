@@ -1,0 +1,470 @@
+{
+ "seed": 20261121,
+ "checks": [
+  {
+   "item": "3.3",
+   "check": "two-patch layout: modes a, b and c = (a + b)/sqrt 2 on actual cone footprints",
+   "error": 0.0,
+   "tolerance": 1e-14,
+   "passed": true,
+   "tiles": 2
+  },
+  {
+   "item": "3.1",
+   "check": "no earlier observation, then A = 1: field settles at (1/2, 0)",
+   "error": 1.3877787807814457e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "no earlier observation: C never emits and patch B never moves",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "C = 0 leaves both means at zero",
+   "error": 0.0,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "C = 0 makes the covariance [[3/4, -1/4], [-1/4, 3/4]]",
+   "error": 0.0,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "common mode variance halves, contrast variance stays 1",
+   "error": 2.220446049250313e-16,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "the zero observation carries half a bit: entropy drop and 1/2 log2(1 + Sigma_cc/R)",
+   "error": 1.1102230246251565e-16,
+   "tolerance": 1e-14,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "earlier C = 0, then A = 1: field settles at (3/7, -1/7)",
+   "error": 1.3322676295501878e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.1",
+   "check": "the path: A writes, C's return rises, C emits negative, and B moves only through C's write",
+   "error": 0.0,
+   "tolerance": 1e-15,
+   "passed": true,
+   "min_emission_C": -0.21384022052871585,
+   "time_of_min_emission_C": 1.25,
+   "n_C_unchanged": 1.0
+  },
+  {
+   "item": "3.6",
+   "check": "expected squared error at B: 3/4 before, 5/7 after, reduction 1/28",
+   "error": 0.0,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "3.6",
+   "check": "Monte Carlo of the 1/28 reduction at B (400,000 draws)",
+   "error": 0.0002829362351306347,
+   "tolerance": 0.002,
+   "passed": true,
+   "measured": 0.03599722194941635
+  },
+  {
+   "item": "3.6",
+   "check": "every positive gain to B makes its expected error worse; the correct gain is -1/7",
+   "error": 0.0,
+   "tolerance": 1e-15,
+   "passed": true,
+   "best_positive_gain_benefit": -0.00050175
+  },
+  {
+   "item": "3.5",
+   "check": "Corr(A, B | n observations of C) = -n/(n + 2) for n = 0 to 12",
+   "error": 2.220446049250313e-16,
+   "tolerance": 1e-14,
+   "passed": true
+  },
+  {
+   "item": "3.2",
+   "check": "write-once residuals: the C = 0 observation leaves no trace, B stays exactly 0",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true,
+   "write_once_field": [
+    0.6330421782738325,
+    0.0
+   ]
+  },
+  {
+   "item": "3.1",
+   "check": "same current mean, same next input, different correct next state",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true,
+   "history_without": [
+    0.4999999999999986,
+    0.0
+   ],
+   "history_with": [
+    0.4285714285714272,
+    -0.14285714285714152
+   ]
+  },
+  {
+   "item": "3.3",
+   "check": "footprint areas: exact formula against quadrature of sqrt(2)(1 - t) dt dtheta",
+   "error": 4.440892098500626e-16,
+   "tolerance": 0.002,
+   "passed": true
+  },
+  {
+   "item": "3.3",
+   "check": "every footprint is exactly a union of tiles",
+   "error": 2.7755575615628914e-16,
+   "tolerance": 1e-14,
+   "passed": true,
+   "footprints": 24,
+   "tiles": 200
+  },
+  {
+   "item": "3.3",
+   "check": "K = B*B equals shared area over the geometric mean of the areas",
+   "error": 1.1308638867425838e-15,
+   "tolerance": 1e-14,
+   "passed": true
+  },
+  {
+   "item": "3.3",
+   "check": "the same K by integrating the interior modes over the cone's interior",
+   "error": 0.00021702051162708624,
+   "tolerance": 0.003,
+   "passed": true
+  },
+  {
+   "item": "3.3",
+   "check": "K is positive semidefinite with nonnegative entries; V has dimension 24",
+   "error": 0.0,
+   "tolerance": 1e-12,
+   "passed": true,
+   "min_eigenvalue": 0.13496535262452053,
+   "max_eigenvalue": 2.2019675764570508
+  },
+  {
+   "item": "2.4",
+   "check": "reciprocity a_i T_ij = a_j T_ji",
+   "error": 1.3877787807814457e-17,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "2.4",
+   "check": "D T = area overlaps = T^T D",
+   "error": 1.3877787807814457e-17,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "2.4",
+   "check": "around every closed three-cell cycle the forward/reverse ratios multiply to 1",
+   "error": 2.2204460492503128e-16,
+   "tolerance": 1e-13,
+   "passed": true,
+   "cycles": 40
+  },
+  {
+   "item": "3.3",
+   "check": "smallest field change for an admissible return change is dr^T K^+ dr",
+   "error": 4.973799150320701e-14,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.7",
+   "check": "on V the returns determine the field: x = B K^+ r",
+   "error": 1.2490009027033011e-15,
+   "tolerance": 1e-13,
+   "passed": true
+  },
+  {
+   "item": "3.9",
+   "check": "full field against the reduced return recurrence, along all 96 arrivals",
+   "error": 1.1102230246251565e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "local loop's final distance from the exact equilibrium",
+   "error": 5.329070518200751e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "local loop against the exact propagator m + exp(-Qt)(x0 - m) over 2 time units",
+   "error": 1.705191543521778e-12,
+   "tolerance": 1e-09,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "posterior mean: direct solve against sequential Kalman inference",
+   "error": 2.6645352591003757e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "posterior covariance: direct inverse against sequential inference",
+   "error": 1.7763568394002505e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "the loop is the gradient flow: rhs = -grad E",
+   "error": 1.887379141862766e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "grad E by finite differences of E",
+   "error": 2.1674183781072998e-08,
+   "tolerance": 1e-06,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "E never increases during relaxation",
+   "error": 0.0,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "contraction: |x(t) - m| <= exp(-lam t) |x(0) - m|",
+   "error": 0.0,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "relaxing 20 more time units adds no evidence and leaves P unchanged",
+   "error": 7.216449660063518e-16,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.4",
+   "check": "by contrast, counting one observation twice does shrink P (the distinction is real)",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true,
+   "trace_drop": 0.04468536644856158
+  },
+  {
+   "item": "3.4",
+   "check": "one observation: the field settles at 1/2, while blind re-emission claims 1",
+   "error": 1.3877787807814457e-15,
+   "tolerance": 1e-12,
+   "passed": true,
+   "blind_recirculation": 0.9999999999999944
+  },
+  {
+   "item": "3.7",
+   "check": "the exterior belief recovers the interior: m = L mu, P_V = L Sigma L*",
+   "error": 2.886579864025407e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.5",
+   "check": "a small source h phi_i moves every return by h Sigma_ji at equilibrium",
+   "error": 2.8771945763395035e-12,
+   "tolerance": 1e-09,
+   "passed": true
+  },
+  {
+   "item": "3.5",
+   "check": "Sigma has negative entries though every overlap is >= 0; some disjoint pairs couple",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true,
+   "min_sigma": -0.021926423235097726,
+   "disjoint_pairs_with_negative_sigma": 123
+  },
+  {
+   "item": "3.6",
+   "check": "transfer rule mu_j + Sigma_ji / S nu equals the full update at every cell",
+   "error": 8.881784197001252e-16,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.6",
+   "check": "expected reduction Sigma_ji^2 / S by Monte Carlo at all cells (200,000 draws)",
+   "error": 0.0002114866446890351,
+   "tolerance": 0.0012493558177630022,
+   "passed": true
+  },
+  {
+   "item": "3.7",
+   "check": "information gain 1/2 log2(1 + Sigma_ii / R_i) equals the entropy drop",
+   "error": 1.709743457922741e-14,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "3.7",
+   "check": "the decision bit p = Phi((mu_j - theta) / sqrt Sigma_jj) is calibrated",
+   "error": 0.0019310778110473992,
+   "tolerance": 0.003,
+   "passed": true,
+   "p": 0.3820885778110474
+  },
+  {
+   "item": "2.6",
+   "check": "the fold to (mu, Sigma) commutes with the update: pi o F = F-bar o pi",
+   "error": 8.881784197001252e-16,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "1.9",
+   "check": "earlier loop: the overlap recurrence reproduces the explicit field exactly, with a nonlinear emission",
+   "error": 1.0408340855860843e-16,
+   "tolerance": 1e-13,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "binary law: the loop settles at the Newton MAP",
+   "error": 1.4432899320127035e-15,
+   "tolerance": 1e-10,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "the same MAP from an independent optimizer (L-BFGS)",
+   "error": 8.659150674272809e-09,
+   "tolerance": 1e-06,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "the binary emission is -grad of the regularized cumulative logistic loss",
+   "error": 1.9662494965544397e-08,
+   "tolerance": 1e-06,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "one equilibrium from every starting field",
+   "error": 1.5543122344752192e-15,
+   "tolerance": 1e-09,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "implicit (proximal) steps on the whole evidence objective reach the same MAP",
+   "error": 1.1102230246251565e-16,
+   "tolerance": 1e-10,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "Laplace covariance is the inverse Hessian at the MAP (an approximation, see next)",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true
+  },
+  {
+   "item": "3.8",
+   "check": "MAP is not the posterior mean for binary evidence (5 of 5 successes)",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true,
+   "map": 1.17750526415356,
+   "posterior_mean": 1.2383381645185736
+  },
+  {
+   "item": "3.8",
+   "check": "a newest-observation-only update is a different algorithm: it does not reach the MAP",
+   "error": 0.0,
+   "tolerance": 0.0,
+   "passed": true,
+   "distance": 0.1391220224324674
+  },
+  {
+   "item": "1.7",
+   "check": "Bell state and mixture: same <ZZ> = 1; <XX> is 1 against 0; coherence 1/2 against 0",
+   "error": 0.0,
+   "tolerance": 1e-15,
+   "passed": true
+  },
+  {
+   "item": "1.2",
+   "check": "paired states stay paired; a mismatch decays at gamma + 2 kappa; memory differs by gamma",
+   "error": 1.5654144647214707e-14,
+   "tolerance": 1e-12,
+   "passed": true,
+   "memory_gamma0": 1.2327371913825338,
+   "memory_gamma05": 0.5398769126188186
+  },
+  {
+   "item": "1.6",
+   "check": "smallest change onto a linear subspace is its orthogonal projection; a weighted norm chooses another",
+   "error": 1.2212453270876722e-15,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  {
+   "item": "1.9",
+   "check": "two arrangements with equal pairwise overlaps: a linear interior cannot tell them apart, a squaring interior can",
+   "error": 4.440892098500626e-16,
+   "tolerance": 1e-15,
+   "passed": true,
+   "triple_I": 1.4142135623730947,
+   "triple_II": 0.7071067811865474
+  },
+  {
+   "item": "2.7",
+   "check": "p moves 0.1 to 0.2 on a strike: squared error falls 0.81 to 0.64, entropy rises",
+   "error": 1.1102230246251565e-16,
+   "tolerance": 1e-15,
+   "passed": true,
+   "entropy_before": 0.4689955935892812,
+   "entropy_after": 0.7219280948873623
+  },
+  {
+   "item": "2.2",
+   "check": "with the field already at p* = 0.75, E[y - p_t] is 0 but E[y - p_0] stays 0.15 (and one strike leaves 0.25 against 0.40)",
+   "error": 0.0005450000000000177,
+   "tolerance": 0.003,
+   "passed": true
+  },
+  {
+   "item": "2.3",
+   "check": "every umpire figure the second answer cites appears in lab/PRIOR_RUNS_LEDGER.md",
+   "error": 0.0,
+   "tolerance": 0,
+   "passed": true,
+   "missing": []
+  }
+ ]
+}

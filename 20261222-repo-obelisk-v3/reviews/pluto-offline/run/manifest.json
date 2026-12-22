@@ -1,0 +1,1090 @@
+{
+  "schema_version": 2,
+  "claim_id": "pluto-offline-replay",
+  "repository": {
+    "commit": "92db9d5f24ba33ec379b85dbce348ae5e81484bb",
+    "dirty": false
+  },
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/Users/will/Developer/obelisk-v3/lab\") (subpath \"/Users/will/Developer/obelisk-v3/engine\") (subpath \"/Users/will/Developer/obelisk-v3/.arkenos\") (subpath \"/Users/will/.codex/worktrees/pluto-offline-replay/obelisk-v3\"))",
+    "/Users/will/Developer/obelisk-v3/.venv/bin/python",
+    "reviews/pluto-offline/verify.py",
+    "/Users/will/Developer/obelisk-replay-archives/sha256/92c8b2a811d962c6fb0f58ade824001280584f2fea88aa3555f522f72d98f2b9.tar.gz",
+    "/tmp/pluto-preserve.ot3wAFr0/build1"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "beautifulsoup4",
+        "version": "4.15.0"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.8.0"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Regenerate the historical and withheld reference simulations, both HTML releases, frozen agent predictions and the full score file with identical SHA-256 digests.",
+    "coefficient_domain": "Recorded UTF-8 and binary data, bounded numerical model",
+    "conventions": "Fixed source packet and three frozen reader arms under original engine freeze",
+    "inputs": [
+      "39 reference revision IDs; 30 blind passages; two agent keys; hashed capture archive"
+    ],
+    "bounds": {
+      "reference_steps": 70,
+      "blind_targets": 30
+    },
+    "non_claims": [
+      "General reading accuracy, human agreement, convergence or population belief."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-03T17:29:27.813433+00:00",
+    "runtime_seconds": 13.9751,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 3600.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "engine/__init__.py",
+    "engine/canon_geom/obelisk_canon/__init__.py",
+    "engine/canon_geom/obelisk_canon/canon_model.py",
+    "engine/canon_geom/obelisk_canon/measurement_model.py",
+    "engine/canon_geom/obelisk_canon/orientation_design.py",
+    "engine/canon_geom/obelisk_canon/sampling_law.py",
+    "engine/canon_geom/obelisk_canon/scale_model.py",
+    "engine/canon_geom/obelisk_canon/synchronized_cuts.py",
+    "engine/coherent_bridge/__init__.py",
+    "engine/coherent_bridge/apex_engine.py",
+    "engine/coherent_bridge/apex_reference.py",
+    "engine/coherent_bridge/apex_resolved.py",
+    "engine/coherent_bridge/bridge.py",
+    "engine/coherent_bridge/code_interface.py",
+    "engine/coherent_bridge/l3_mpc.py",
+    "engine/coherent_bridge/obelisk_system.py",
+    "engine/coherent_bridge/roughness.py",
+    "engine/coherent_bridge/smooth_profiles.py",
+    "engine/coherent_bridge/state_io.py",
+    "engine/hilbert_viewer/projective-geometry.mjs",
+    "engine/hilbert_viewer/replay-fidelity.mjs",
+    "lab/pluto_blind_reading/HUMAN_REVIEW.md",
+    "lab/pluto_blind_reading/README.md",
+    "lab/pluto_blind_reading/evidence/final-verification.json",
+    "lab/pluto_blind_reading/evidence/heldout-replay/comparison.json",
+    "lab/pluto_blind_reading/evidence/human/blank.jsonl",
+    "lab/pluto_blind_reading/evidence/independent-reader-fixture.log",
+    "lab/pluto_blind_reading/evidence/key-a/labels.jsonl",
+    "lab/pluto_blind_reading/evidence/key-b/labels.jsonl",
+    "lab/pluto_blind_reading/evidence/predictions-fingerprint.json",
+    "lab/pluto_blind_reading/evidence/predictions/audit.jsonl",
+    "lab/pluto_blind_reading/evidence/predictions/context.jsonl",
+    "lab/pluto_blind_reading/evidence/predictions/keyword.jsonl",
+    "lab/pluto_blind_reading/evidence/predictions/lag.jsonl",
+    "lab/pluto_blind_reading/evidence/predictions/summary.json",
+    "lab/pluto_blind_reading/evidence/scores-0.json",
+    "lab/pluto_blind_reading/evidence/source/README.md",
+    "lab/pluto_blind_reading/evidence/source/SHA256SUMS",
+    "lab/pluto_blind_reading/evidence/source/acquire.py",
+    "lab/pluto_blind_reading/evidence/source/acquisition-plan.json",
+    "lab/pluto_blind_reading/evidence/source/audit.json",
+    "lab/pluto_blind_reading/evidence/source/excluded-proposals.json",
+    "lab/pluto_blind_reading/evidence/source/extract.py",
+    "lab/pluto_blind_reading/evidence/source/groups.jsonl",
+    "lab/pluto_blind_reading/evidence/source/leakage.py",
+    "lab/pluto_blind_reading/evidence/source/packet.jsonl",
+    "lab/pluto_blind_reading/evidence/source/provenance.jsonl",
+    "lab/pluto_blind_reading/evidence/source/receipts.jsonl",
+    "lab/pluto_blind_reading/evidence/source/search-dispositions.jsonl",
+    "lab/pluto_blind_reading/evidence/source/selection.json",
+    "lab/pluto_blind_reading/evidence/source/verify.py",
+    "lab/pluto_blind_reading/evidence/support-audit.jsonl",
+    "lab/pluto_blind_reading/forecast.md",
+    "lab/pluto_blind_reading/human_packet.py",
+    "lab/pluto_blind_reading/manifest.json",
+    "lab/pluto_blind_reading/protocol.md",
+    "lab/pluto_blind_reading/readers/README.md",
+    "lab/pluto_blind_reading/readers/SHA256SUMS",
+    "lab/pluto_blind_reading/readers/fixtures/invented.jsonl",
+    "lab/pluto_blind_reading/readers/make_manifest.py",
+    "lab/pluto_blind_reading/readers/native.py",
+    "lab/pluto_blind_reading/readers/run.py",
+    "lab/pluto_blind_reading/readers/test_readers.py",
+    "lab/pluto_blind_reading/readers/text.py",
+    "lab/pluto_blind_reading/replay.html",
+    "lab/pluto_blind_reading/replay/FREEZE.sha256",
+    "lab/pluto_blind_reading/replay/README.md",
+    "lab/pluto_blind_reading/replay/compare.py",
+    "lab/pluto_blind_reading/replay/fixture.py",
+    "lab/pluto_blind_reading/replay/view.py",
+    "lab/pluto_blind_reading/replay/viewer.html.in",
+    "lab/pluto_blind_reading/run.py",
+    "lab/pluto_blind_reading/scoring/README.md",
+    "lab/pluto_blind_reading/scoring/fixture.py",
+    "lab/pluto_blind_reading/scoring/test_score.py",
+    "lab/pluto_blind_reading/seal.sha256",
+    "lab/pluto_reference/README.md",
+    "lab/pluto_reference/build_replay.py",
+    "lab/pluto_reference/check_replay.cjs",
+    "lab/pluto_reference/data/README.md",
+    "lab/pluto_reference/data/activity.csv",
+    "lab/pluto_reference/data/adjacent_edits.jsonl",
+    "lab/pluto_reference/data/calibration/collect.py",
+    "lab/pluto_reference/data/calibration/lines.jsonl",
+    "lab/pluto_reference/data/calibration/manifest.json",
+    "lab/pluto_reference/data/capture.py",
+    "lab/pluto_reference/data/coverage.json",
+    "lab/pluto_reference/data/flyby_parent_checks.jsonl",
+    "lab/pluto_reference/data/passages.jsonl",
+    "lab/pluto_reference/data/passages_source.py",
+    "lab/pluto_reference/data/raw/.gitignore",
+    "lab/pluto_reference/data/raw/google-explore-429.html.gz",
+    "lab/pluto_reference/data/raw/http/requests.jsonl",
+    "lab/pluto_reference/data/raw/ordinal-parents.json.gz",
+    "lab/pluto_reference/data/raw/ordinal-parents.receipt.json",
+    "lab/pluto_reference/data/raw/original.zip",
+    "lab/pluto_reference/data/revisions.jsonl",
+    "lab/pluto_reference/data/source_manifest.json",
+    "lab/pluto_reference/data/trends.json",
+    "lab/pluto_reference/data/trends/archive-notes.md",
+    "lab/pluto_reference/data/trends/explore-get.txt",
+    "lab/pluto_reference/data/trends/pluto-autocomplete.txt",
+    "lab/pluto_reference/data/trends/search-roundup-2015-07-17.html.gz",
+    "lab/pluto_reference/data/trends/zeitgeist-2006-08.html.gz",
+    "lab/pluto_reference/data/trends_prior.json",
+    "lab/pluto_reference/data/verify.py",
+    "lab/pluto_reference/data/wikipedia/README.md",
+    "lab/pluto_reference/data/wikipedia/activity_links.csv.gz",
+    "lab/pluto_reference/data/wikipedia/clauses.jsonl",
+    "lab/pluto_reference/data/wikipedia/manifest.json",
+    "lab/pluto_reference/data/wikipedia/offline.py",
+    "lab/pluto_reference/data/wikipedia/review.py",
+    "lab/pluto_reference/field_probes.py",
+    "lab/pluto_reference/frozen-input-manifest.json",
+    "lab/pluto_reference/frozen_input.py",
+    "lab/pluto_reference/manifest.json",
+    "lab/pluto_reference/model.json",
+    "lab/pluto_reference/model_checks.py",
+    "lab/pluto_reference/model_contract.md",
+    "lab/pluto_reference/model_fields/alpha_plus_one-0000-62068805ff42.f64z",
+    "lab/pluto_reference/model_fields/alpha_plus_one-0024-a8385a71c25f.f64z",
+    "lab/pluto_reference/model_fields/alpha_plus_one-0048-3327afba16a0.f64z",
+    "lab/pluto_reference/model_fields/historical-0000-859d9ee28966.f64z",
+    "lab/pluto_reference/model_fields/historical-0024-268e53130000.f64z",
+    "lab/pluto_reference/model_fields/historical-0048-16958c8fe084.f64z",
+    "lab/pluto_reference/model_fields/no_drive-0000-caf8ac0ba5b6.f64z",
+    "lab/pluto_reference/model_fields/no_drive-0024-acfd5b85d257.f64z",
+    "lab/pluto_reference/model_fields/no_drive-0048-4c8c2081bcb3.f64z",
+    "lab/pluto_reference/model_fields/plus_one_blind-0000-2869547d1ee8.f64z",
+    "lab/pluto_reference/model_fields/plus_one_blind-0024-df96ab7ce97a.f64z",
+    "lab/pluto_reference/model_fields/plus_one_blind-0048-0e31c909295f.f64z",
+    "lab/pluto_reference/model_fields/plus_one_no_drive-0000-81177e22ed17.f64z",
+    "lab/pluto_reference/model_fields/plus_one_no_drive-0024-b75e547b0e7b.f64z",
+    "lab/pluto_reference/model_fields/plus_one_no_drive-0048-4a9a4eb13f3b.f64z",
+    "lab/pluto_reference/model_fields/semantic_blind-0000-ebb542268264.f64z",
+    "lab/pluto_reference/model_fields/semantic_blind-0024-5f955bf16a06.f64z",
+    "lab/pluto_reference/model_fields/semantic_blind-0048-5245b76cf723.f64z",
+    "lab/pluto_reference/model_inputs.py",
+    "lab/pluto_reference/model_io.py",
+    "lab/pluto_reference/model_results.md",
+    "lab/pluto_reference/model_smoke.py",
+    "lab/pluto_reference/placement.json",
+    "lab/pluto_reference/placement.md",
+    "lab/pluto_reference/placement.py",
+    "lab/pluto_reference/placement_checks.py",
+    "lab/pluto_reference/placement_tests.py",
+    "lab/pluto_reference/replay.html",
+    "lab/pluto_reference/simulate.py",
+    "lab/pluto_reference/test_field_probes.py",
+    "lab/pluto_reference/test_flyby_parent_replay.py",
+    "lab/pluto_reference/test_frozen_input.py",
+    "lab/pluto_reference/test_simulate.py",
+    "lab/pluto_reference/verify_replay.py",
+    "lab/pluto_reference/viewer.js",
+    "lab/pluto_reference/viewer.template.html",
+    "reviews/pluto-offline/README.md",
+    "reviews/pluto-offline/archive.json",
+    "reviews/pluto-offline/archive.md",
+    "reviews/pluto-offline/frozen-engine.patch",
+    "reviews/pluto-offline/reference-release.json",
+    "reviews/pluto-offline/verify.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "engine/__init__.py",
+      "sha256": "3827e703e3821ba5287e2adbc4158651cc4c1b041b55a716e7b52f422f713168",
+      "sha256_after": "3827e703e3821ba5287e2adbc4158651cc4c1b041b55a716e7b52f422f713168"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/__init__.py",
+      "sha256": "a2d8a983499d201f650ea7de5edec75042db6da4c9166e4b40ed2549f7d90ac5",
+      "sha256_after": "a2d8a983499d201f650ea7de5edec75042db6da4c9166e4b40ed2549f7d90ac5"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/canon_model.py",
+      "sha256": "049025326d21913c15b8ca89064dc76fc3fa7aa3c0f4378575c7e5e09ebea58a",
+      "sha256_after": "049025326d21913c15b8ca89064dc76fc3fa7aa3c0f4378575c7e5e09ebea58a"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/measurement_model.py",
+      "sha256": "615aa946149be59dee9b81f445085c1ed7af9c4c1f5c2dc1d0e87f2b4bccf8cd",
+      "sha256_after": "615aa946149be59dee9b81f445085c1ed7af9c4c1f5c2dc1d0e87f2b4bccf8cd"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/orientation_design.py",
+      "sha256": "af18033c37c4290d1240502b11c13a0e94e237d61a41eb7c3e53b9710c08816d",
+      "sha256_after": "af18033c37c4290d1240502b11c13a0e94e237d61a41eb7c3e53b9710c08816d"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/sampling_law.py",
+      "sha256": "d0bad9b016baac20e0f2d317056abecee90815d29f227bcf0458839d0ee7426e",
+      "sha256_after": "d0bad9b016baac20e0f2d317056abecee90815d29f227bcf0458839d0ee7426e"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/scale_model.py",
+      "sha256": "7689f2f80a95b76614a8a70ba2eba8d79bcde7d3b3bdc0426e71565442563997",
+      "sha256_after": "7689f2f80a95b76614a8a70ba2eba8d79bcde7d3b3bdc0426e71565442563997"
+    },
+    {
+      "path": "engine/canon_geom/obelisk_canon/synchronized_cuts.py",
+      "sha256": "2cc6e981c279ec348c5e61f3dbada445b516274778cfbd6ccdfa165c8074d86c",
+      "sha256_after": "2cc6e981c279ec348c5e61f3dbada445b516274778cfbd6ccdfa165c8074d86c"
+    },
+    {
+      "path": "engine/coherent_bridge/__init__.py",
+      "sha256": "ada3815a68c0067b661c989b19e59352aa0906c67c378b79c19459d3801bd5d9",
+      "sha256_after": "ada3815a68c0067b661c989b19e59352aa0906c67c378b79c19459d3801bd5d9"
+    },
+    {
+      "path": "engine/coherent_bridge/apex_engine.py",
+      "sha256": "e28283dade4c4128ca706d9f14d9bb9231a17695f68df6b77c1baf470b41382f",
+      "sha256_after": "e28283dade4c4128ca706d9f14d9bb9231a17695f68df6b77c1baf470b41382f"
+    },
+    {
+      "path": "engine/coherent_bridge/apex_reference.py",
+      "sha256": "7a48ba37c454679629832d2ab76253be3230cdc3613878683ad1f0a170f22e3b",
+      "sha256_after": "7a48ba37c454679629832d2ab76253be3230cdc3613878683ad1f0a170f22e3b"
+    },
+    {
+      "path": "engine/coherent_bridge/apex_resolved.py",
+      "sha256": "77a5ce06c2203e40660b11f15b73121b90606016c797207131f23d45c094c674",
+      "sha256_after": "77a5ce06c2203e40660b11f15b73121b90606016c797207131f23d45c094c674"
+    },
+    {
+      "path": "engine/coherent_bridge/bridge.py",
+      "sha256": "62a80106acdc47373579b727c9f8b611c7f2cda0d64219f32785a0c21b10b54b",
+      "sha256_after": "62a80106acdc47373579b727c9f8b611c7f2cda0d64219f32785a0c21b10b54b"
+    },
+    {
+      "path": "engine/coherent_bridge/code_interface.py",
+      "sha256": "079a1aec4ef3324c126ea3080a5f7f724b963739cca3ac0e396de4f67589c1f0",
+      "sha256_after": "079a1aec4ef3324c126ea3080a5f7f724b963739cca3ac0e396de4f67589c1f0"
+    },
+    {
+      "path": "engine/coherent_bridge/l3_mpc.py",
+      "sha256": "b6b39a3b42b1fdb7365f778ca6f0e37e63cf7606e032de11543b6b6c069565e8",
+      "sha256_after": "b6b39a3b42b1fdb7365f778ca6f0e37e63cf7606e032de11543b6b6c069565e8"
+    },
+    {
+      "path": "engine/coherent_bridge/obelisk_system.py",
+      "sha256": "b2ad57851d77706f6a572bedac398631c102536651f59689968d117733738249",
+      "sha256_after": "b2ad57851d77706f6a572bedac398631c102536651f59689968d117733738249"
+    },
+    {
+      "path": "engine/coherent_bridge/roughness.py",
+      "sha256": "79af73d9acff1669c9e37f392ddca1061073b0c5177d9d73dfed23df92718593",
+      "sha256_after": "79af73d9acff1669c9e37f392ddca1061073b0c5177d9d73dfed23df92718593"
+    },
+    {
+      "path": "engine/coherent_bridge/smooth_profiles.py",
+      "sha256": "7accf5bacf904fc766209f09905c63d08e6eefd14026e53cf3eefff6b2d7b56a",
+      "sha256_after": "7accf5bacf904fc766209f09905c63d08e6eefd14026e53cf3eefff6b2d7b56a"
+    },
+    {
+      "path": "engine/coherent_bridge/state_io.py",
+      "sha256": "06907c7315bb4f702a9a30254f57c8c24df37c59726d095130f0d096a7253395",
+      "sha256_after": "06907c7315bb4f702a9a30254f57c8c24df37c59726d095130f0d096a7253395"
+    },
+    {
+      "path": "engine/hilbert_viewer/projective-geometry.mjs",
+      "sha256": "6e3c090f7df2065a4a6f6432870b2a7a39d025aff6892c379187ef989f43a34d",
+      "sha256_after": "6e3c090f7df2065a4a6f6432870b2a7a39d025aff6892c379187ef989f43a34d"
+    },
+    {
+      "path": "engine/hilbert_viewer/replay-fidelity.mjs",
+      "sha256": "a9c098ab7c2c7dc5b0475995f45b85040e7c1c7a6030acd98e1ac4631d65c466",
+      "sha256_after": "a9c098ab7c2c7dc5b0475995f45b85040e7c1c7a6030acd98e1ac4631d65c466"
+    },
+    {
+      "path": "lab/pluto_blind_reading/HUMAN_REVIEW.md",
+      "sha256": "618c8bc2901287e9792c748582cd01edb78282bd351a9190ba20ad72c6c194ab",
+      "sha256_after": "618c8bc2901287e9792c748582cd01edb78282bd351a9190ba20ad72c6c194ab"
+    },
+    {
+      "path": "lab/pluto_blind_reading/README.md",
+      "sha256": "7874538d7b9953f79ed40d979483268f668a6691d3cc9df4bb77da6710e2d17d",
+      "sha256_after": "7874538d7b9953f79ed40d979483268f668a6691d3cc9df4bb77da6710e2d17d"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/final-verification.json",
+      "sha256": "a3830525e9a14b402b78fa1218a454d9d134b7f7044c4343917198c752363a5a",
+      "sha256_after": "a3830525e9a14b402b78fa1218a454d9d134b7f7044c4343917198c752363a5a"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/heldout-replay/comparison.json",
+      "sha256": "640413ba4496038ec6e9da30cb2adf79042a95ec3653b84d2db53465ce8efb98",
+      "sha256_after": "640413ba4496038ec6e9da30cb2adf79042a95ec3653b84d2db53465ce8efb98"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/human/blank.jsonl",
+      "sha256": "9a14e32f656c7a9d791fb01c45a9badf33f6aecbb7288311ba122672c911245d",
+      "sha256_after": "9a14e32f656c7a9d791fb01c45a9badf33f6aecbb7288311ba122672c911245d"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/independent-reader-fixture.log",
+      "sha256": "04dd1420d6368fc31080279ac0ba54cb82a24d66373bc93234324a8e41fcad2d",
+      "sha256_after": "04dd1420d6368fc31080279ac0ba54cb82a24d66373bc93234324a8e41fcad2d"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/key-a/labels.jsonl",
+      "sha256": "3981aafc50292ebfcc1d8e2c22ff746eed37e96ef310e27492dc6c69c5cf01eb",
+      "sha256_after": "3981aafc50292ebfcc1d8e2c22ff746eed37e96ef310e27492dc6c69c5cf01eb"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/key-b/labels.jsonl",
+      "sha256": "159f74b33c8ca0c04f19e1bc1b9185bbdb06b22befce5c284bd9a62015a7a7ed",
+      "sha256_after": "159f74b33c8ca0c04f19e1bc1b9185bbdb06b22befce5c284bd9a62015a7a7ed"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/predictions-fingerprint.json",
+      "sha256": "ae882f018b82217c8a76ed81a26c8d1684313a7cbeaca58ea8d1e775a787041d",
+      "sha256_after": "ae882f018b82217c8a76ed81a26c8d1684313a7cbeaca58ea8d1e775a787041d"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/predictions/audit.jsonl",
+      "sha256": "a6336d3a9f73f78d26fe5350a89f71498ab7271da139f1d32ec97fd50c409d4a",
+      "sha256_after": "a6336d3a9f73f78d26fe5350a89f71498ab7271da139f1d32ec97fd50c409d4a"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/predictions/context.jsonl",
+      "sha256": "d406592fed15acbcc45385306df30d267ba5fc43692a02096ca506330e56b358",
+      "sha256_after": "d406592fed15acbcc45385306df30d267ba5fc43692a02096ca506330e56b358"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/predictions/keyword.jsonl",
+      "sha256": "36b748c06f430e43aa25aeac42f8b9d4db4590d857c637c5dede936f75d2a8c1",
+      "sha256_after": "36b748c06f430e43aa25aeac42f8b9d4db4590d857c637c5dede936f75d2a8c1"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/predictions/lag.jsonl",
+      "sha256": "d406592fed15acbcc45385306df30d267ba5fc43692a02096ca506330e56b358",
+      "sha256_after": "d406592fed15acbcc45385306df30d267ba5fc43692a02096ca506330e56b358"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/predictions/summary.json",
+      "sha256": "362411b21facf8f5386a451e0d7a6334067b9b0f4ffcbec3b8f2108fb464ee15",
+      "sha256_after": "362411b21facf8f5386a451e0d7a6334067b9b0f4ffcbec3b8f2108fb464ee15"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/scores-0.json",
+      "sha256": "5939ad18bfb891ed32302ed3935c0c46a2f0b79755b1af789f6186509917ae44",
+      "sha256_after": "5939ad18bfb891ed32302ed3935c0c46a2f0b79755b1af789f6186509917ae44"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/README.md",
+      "sha256": "2d02eaab3618245dd3232af5f98873f105b932bb74dd6d9c7262632cdb2857ad",
+      "sha256_after": "2d02eaab3618245dd3232af5f98873f105b932bb74dd6d9c7262632cdb2857ad"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/SHA256SUMS",
+      "sha256": "3a9e661b16a60aa622b30c9a6af160d13697e1675183c62283152bba161035cf",
+      "sha256_after": "3a9e661b16a60aa622b30c9a6af160d13697e1675183c62283152bba161035cf"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/acquire.py",
+      "sha256": "95701ef26aa96c13c1bd1f95c55a0655fc2e00b3e0e425398f429fe8757c9a2b",
+      "sha256_after": "95701ef26aa96c13c1bd1f95c55a0655fc2e00b3e0e425398f429fe8757c9a2b"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/acquisition-plan.json",
+      "sha256": "3f684f0962c3c0fb9c287224b4451fe7c572609d8a7e20d06163a0f5337258b7",
+      "sha256_after": "3f684f0962c3c0fb9c287224b4451fe7c572609d8a7e20d06163a0f5337258b7"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/audit.json",
+      "sha256": "220101797c85761bef12e0d672a7a4359d76a45dcfd72302a6693819e53cf156",
+      "sha256_after": "220101797c85761bef12e0d672a7a4359d76a45dcfd72302a6693819e53cf156"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/excluded-proposals.json",
+      "sha256": "b189ba767c3d118c1a1397fbc09c8bf3e4a70a16318bf5539d749bf6981022b5",
+      "sha256_after": "b189ba767c3d118c1a1397fbc09c8bf3e4a70a16318bf5539d749bf6981022b5"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/extract.py",
+      "sha256": "874eb947d99d9f0aa4b29eeea3ecda72b017c647822e47afe1aca1fc003b6b8f",
+      "sha256_after": "874eb947d99d9f0aa4b29eeea3ecda72b017c647822e47afe1aca1fc003b6b8f"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/groups.jsonl",
+      "sha256": "f293949b00ca8cd150ef5c852453fb80471a55800c378bab085bcdcfea246d2e",
+      "sha256_after": "f293949b00ca8cd150ef5c852453fb80471a55800c378bab085bcdcfea246d2e"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/leakage.py",
+      "sha256": "b83b2c31e1dd222feaddb28da9c6fb28168c1d90ba9c2058b4b6ee5dfbce0359",
+      "sha256_after": "b83b2c31e1dd222feaddb28da9c6fb28168c1d90ba9c2058b4b6ee5dfbce0359"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/packet.jsonl",
+      "sha256": "01aefc894af5ba37a2ec7793990460d7cdd7f48ec53512a970510205bea0c2bf",
+      "sha256_after": "01aefc894af5ba37a2ec7793990460d7cdd7f48ec53512a970510205bea0c2bf"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/provenance.jsonl",
+      "sha256": "5d83dadd626cefd060c1b3a3a74d1973a150486b969f8d7e7f838ca0aedf8835",
+      "sha256_after": "5d83dadd626cefd060c1b3a3a74d1973a150486b969f8d7e7f838ca0aedf8835"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/receipts.jsonl",
+      "sha256": "23cf96196ee70a9b2c0af2f9e3020ce31f4b30bfa12c7473a8d1929430f0e07f",
+      "sha256_after": "23cf96196ee70a9b2c0af2f9e3020ce31f4b30bfa12c7473a8d1929430f0e07f"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/search-dispositions.jsonl",
+      "sha256": "a634116377550c594dd69a92a0196bae05c01ef657764ddeebd2730f886de086",
+      "sha256_after": "a634116377550c594dd69a92a0196bae05c01ef657764ddeebd2730f886de086"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/selection.json",
+      "sha256": "7cb5e34a65338b7ee0d2d6f18e09fc73657882c9af92df95f340c2eb244ae715",
+      "sha256_after": "7cb5e34a65338b7ee0d2d6f18e09fc73657882c9af92df95f340c2eb244ae715"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/source/verify.py",
+      "sha256": "fedb7644d63ba0883b4179f6ccaf62095ee77babd71aeed35c0185476a8eae6e",
+      "sha256_after": "fedb7644d63ba0883b4179f6ccaf62095ee77babd71aeed35c0185476a8eae6e"
+    },
+    {
+      "path": "lab/pluto_blind_reading/evidence/support-audit.jsonl",
+      "sha256": "4cd84bab80cdbd970b9ca6bfa1719d698a8449c3442dc10e8635bee4cb3ed09f",
+      "sha256_after": "4cd84bab80cdbd970b9ca6bfa1719d698a8449c3442dc10e8635bee4cb3ed09f"
+    },
+    {
+      "path": "lab/pluto_blind_reading/forecast.md",
+      "sha256": "b611289afcc0b368712ae4587ffe6b472f16855207f1d58805ba9b52db79f032",
+      "sha256_after": "b611289afcc0b368712ae4587ffe6b472f16855207f1d58805ba9b52db79f032"
+    },
+    {
+      "path": "lab/pluto_blind_reading/human_packet.py",
+      "sha256": "49a344ea257df26ee7755eaf47c4c1f7a6fb6715d2358205a9f83f148efb8e5b",
+      "sha256_after": "49a344ea257df26ee7755eaf47c4c1f7a6fb6715d2358205a9f83f148efb8e5b"
+    },
+    {
+      "path": "lab/pluto_blind_reading/manifest.json",
+      "sha256": "dd641ee0961ef843c398ae563e98d067db1ee14ab7bcac095c787168dc18c32f",
+      "sha256_after": "dd641ee0961ef843c398ae563e98d067db1ee14ab7bcac095c787168dc18c32f"
+    },
+    {
+      "path": "lab/pluto_blind_reading/protocol.md",
+      "sha256": "5fbde008f4000217ee2627f9d780fa349dda912e2ef0dcd8eb5826912fb1d7b6",
+      "sha256_after": "5fbde008f4000217ee2627f9d780fa349dda912e2ef0dcd8eb5826912fb1d7b6"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/README.md",
+      "sha256": "7c0612f254f04964e17f6455e39650f5f2480519692e5b2d3814ca00e37f3b55",
+      "sha256_after": "7c0612f254f04964e17f6455e39650f5f2480519692e5b2d3814ca00e37f3b55"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/SHA256SUMS",
+      "sha256": "db2ae15e2de07c05e37fa87249a280b04f30a58bf2b5cfbe76418fa721e7457d",
+      "sha256_after": "db2ae15e2de07c05e37fa87249a280b04f30a58bf2b5cfbe76418fa721e7457d"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/fixtures/invented.jsonl",
+      "sha256": "73795deee50b1f2c5e673746b8bf9a7b705461778066edf53ea2a3506124a67c",
+      "sha256_after": "73795deee50b1f2c5e673746b8bf9a7b705461778066edf53ea2a3506124a67c"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/make_manifest.py",
+      "sha256": "970b40723b56993b34e9cbea06590ca9a83b45e27b30668c398f56cdf4bc2d5f",
+      "sha256_after": "970b40723b56993b34e9cbea06590ca9a83b45e27b30668c398f56cdf4bc2d5f"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/native.py",
+      "sha256": "80545c041108f7b260dd22f1352f06583b9d7fc41b1652ec99175699b8f26aeb",
+      "sha256_after": "80545c041108f7b260dd22f1352f06583b9d7fc41b1652ec99175699b8f26aeb"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/run.py",
+      "sha256": "c7e3dd73f901629fb7f6a0363da55eb66f7494f05b49e0fe9b1841e94b8cf12e",
+      "sha256_after": "c7e3dd73f901629fb7f6a0363da55eb66f7494f05b49e0fe9b1841e94b8cf12e"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/test_readers.py",
+      "sha256": "d41a7d4fb92f6e73c18094370fc2c7384c901e8a25b0c89db8a9ce45d404d5e1",
+      "sha256_after": "d41a7d4fb92f6e73c18094370fc2c7384c901e8a25b0c89db8a9ce45d404d5e1"
+    },
+    {
+      "path": "lab/pluto_blind_reading/readers/text.py",
+      "sha256": "fe857ca35e8f102e166bb98d5bbd1d5a9e252ccdf1df66143bd24efdc59a8d0e",
+      "sha256_after": "fe857ca35e8f102e166bb98d5bbd1d5a9e252ccdf1df66143bd24efdc59a8d0e"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay.html",
+      "sha256": "7ab6aa46af5f1fde77ed787ba02e3c2255e19dcb0bc844a600c091fa1608d328",
+      "sha256_after": "7ab6aa46af5f1fde77ed787ba02e3c2255e19dcb0bc844a600c091fa1608d328"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay/FREEZE.sha256",
+      "sha256": "401b6400ccf52855919a402da34c7f3490e036b1f18015ccbeead803dca8f284",
+      "sha256_after": "401b6400ccf52855919a402da34c7f3490e036b1f18015ccbeead803dca8f284"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay/README.md",
+      "sha256": "8d86f6d4895c2681b0c428c9c8906ed17b2f759a556be6324f33f3c4592bdcae",
+      "sha256_after": "8d86f6d4895c2681b0c428c9c8906ed17b2f759a556be6324f33f3c4592bdcae"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay/compare.py",
+      "sha256": "7c24f54bb81d5fc673b10f12ed85fd7fd20cc88da66479176161cba4bc8388ee",
+      "sha256_after": "7c24f54bb81d5fc673b10f12ed85fd7fd20cc88da66479176161cba4bc8388ee"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay/fixture.py",
+      "sha256": "e4a56203e3941688b4ccdf4bb3ee90ad81c7e5d80c66340777b493c01c24d0e9",
+      "sha256_after": "e4a56203e3941688b4ccdf4bb3ee90ad81c7e5d80c66340777b493c01c24d0e9"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay/view.py",
+      "sha256": "a679081e3490d4558631039b0bf9e029330fc33a6481ff7bc1ac863ceffd9045",
+      "sha256_after": "a679081e3490d4558631039b0bf9e029330fc33a6481ff7bc1ac863ceffd9045"
+    },
+    {
+      "path": "lab/pluto_blind_reading/replay/viewer.html.in",
+      "sha256": "fafe9e5b65c1bfa908b34ad5da8b18d8a341d77e44244ab9924f380005b689ea",
+      "sha256_after": "fafe9e5b65c1bfa908b34ad5da8b18d8a341d77e44244ab9924f380005b689ea"
+    },
+    {
+      "path": "lab/pluto_blind_reading/run.py",
+      "sha256": "1d35bea3c418598f608cdcb3fcb2161a583e5a088ff8f52cbab96a9454b8dc44",
+      "sha256_after": "1d35bea3c418598f608cdcb3fcb2161a583e5a088ff8f52cbab96a9454b8dc44"
+    },
+    {
+      "path": "lab/pluto_blind_reading/scoring/README.md",
+      "sha256": "efec10231079fbf193b30c263f943cc71c83ef3b5e268f2e327a5f9077d4754f",
+      "sha256_after": "efec10231079fbf193b30c263f943cc71c83ef3b5e268f2e327a5f9077d4754f"
+    },
+    {
+      "path": "lab/pluto_blind_reading/scoring/fixture.py",
+      "sha256": "b263d54db6c77efec9a91a0557a6785529e3b9a2564679a98f949c2fc087f6c5",
+      "sha256_after": "b263d54db6c77efec9a91a0557a6785529e3b9a2564679a98f949c2fc087f6c5"
+    },
+    {
+      "path": "lab/pluto_blind_reading/scoring/test_score.py",
+      "sha256": "77dda158cec40f7f2a13ca21229d90cfb8c319908c192009bc7eed561a00374c",
+      "sha256_after": "77dda158cec40f7f2a13ca21229d90cfb8c319908c192009bc7eed561a00374c"
+    },
+    {
+      "path": "lab/pluto_blind_reading/seal.sha256",
+      "sha256": "f13c009f5e5d242f5c516da9be2b1274ebdf2918e1dfdcf924411bfcfddd8e75",
+      "sha256_after": "f13c009f5e5d242f5c516da9be2b1274ebdf2918e1dfdcf924411bfcfddd8e75"
+    },
+    {
+      "path": "lab/pluto_reference/README.md",
+      "sha256": "496b15865ae115495f9dd71d016e4ea38cff64cf399ebdd75792f06db98b43bf",
+      "sha256_after": "496b15865ae115495f9dd71d016e4ea38cff64cf399ebdd75792f06db98b43bf"
+    },
+    {
+      "path": "lab/pluto_reference/build_replay.py",
+      "sha256": "48c268e853b2cb9072452c8264e349c055b6db1184f6bdce83b10d3c082f5e03",
+      "sha256_after": "48c268e853b2cb9072452c8264e349c055b6db1184f6bdce83b10d3c082f5e03"
+    },
+    {
+      "path": "lab/pluto_reference/check_replay.cjs",
+      "sha256": "8e7147de3d7fbb8e4eba1b1efacfb6d05755fba860ef7b7fc07107e96d922421",
+      "sha256_after": "8e7147de3d7fbb8e4eba1b1efacfb6d05755fba860ef7b7fc07107e96d922421"
+    },
+    {
+      "path": "lab/pluto_reference/data/README.md",
+      "sha256": "a88b7cf6f7fae094375716aa7c835d2d0b90c976acbfc9fb3a3705f35491d89c",
+      "sha256_after": "a88b7cf6f7fae094375716aa7c835d2d0b90c976acbfc9fb3a3705f35491d89c"
+    },
+    {
+      "path": "lab/pluto_reference/data/activity.csv",
+      "sha256": "44a77bf4080869ee4b4920ea9d682975dfbb2c1be3ed42b8b288d1925e8a2868",
+      "sha256_after": "44a77bf4080869ee4b4920ea9d682975dfbb2c1be3ed42b8b288d1925e8a2868"
+    },
+    {
+      "path": "lab/pluto_reference/data/adjacent_edits.jsonl",
+      "sha256": "6bb2ee9e9f2547f9d39460ed85fb77b629d81a464755fa32b9387a941e60e076",
+      "sha256_after": "6bb2ee9e9f2547f9d39460ed85fb77b629d81a464755fa32b9387a941e60e076"
+    },
+    {
+      "path": "lab/pluto_reference/data/calibration/collect.py",
+      "sha256": "31f589cd48c610b333dc68dbb0973ad2aac7c338706109c2bf6fca42e4c1f6ff",
+      "sha256_after": "31f589cd48c610b333dc68dbb0973ad2aac7c338706109c2bf6fca42e4c1f6ff"
+    },
+    {
+      "path": "lab/pluto_reference/data/calibration/lines.jsonl",
+      "sha256": "d3ed55c7737faeea28dea6ad40978d27fc8f257c8dd84ca10d0ac16715ccd1dc",
+      "sha256_after": "d3ed55c7737faeea28dea6ad40978d27fc8f257c8dd84ca10d0ac16715ccd1dc"
+    },
+    {
+      "path": "lab/pluto_reference/data/calibration/manifest.json",
+      "sha256": "19c925b654dd7e752ed52f0cd536bc737229f4311af414c58bab79e1a3bca5b3",
+      "sha256_after": "19c925b654dd7e752ed52f0cd536bc737229f4311af414c58bab79e1a3bca5b3"
+    },
+    {
+      "path": "lab/pluto_reference/data/capture.py",
+      "sha256": "963de70cb4e4060812b0e27da12fc66ca8bcb997eafe018ab1f95ef478da1ebe",
+      "sha256_after": "963de70cb4e4060812b0e27da12fc66ca8bcb997eafe018ab1f95ef478da1ebe"
+    },
+    {
+      "path": "lab/pluto_reference/data/coverage.json",
+      "sha256": "2afe342a9cd5479b23d44f7cb38a1f866bceac0fd98ee29f6074baa1afef95f7",
+      "sha256_after": "2afe342a9cd5479b23d44f7cb38a1f866bceac0fd98ee29f6074baa1afef95f7"
+    },
+    {
+      "path": "lab/pluto_reference/data/flyby_parent_checks.jsonl",
+      "sha256": "05dab716de115d1eec57cc24eccdd76b8caea2cda48fe4336898f7a383372445",
+      "sha256_after": "05dab716de115d1eec57cc24eccdd76b8caea2cda48fe4336898f7a383372445"
+    },
+    {
+      "path": "lab/pluto_reference/data/passages.jsonl",
+      "sha256": "7291ea10a757de155fe88eba72a3e53ce02ac79a38e8ca14b1d088c72bdf9a3b",
+      "sha256_after": "7291ea10a757de155fe88eba72a3e53ce02ac79a38e8ca14b1d088c72bdf9a3b"
+    },
+    {
+      "path": "lab/pluto_reference/data/passages_source.py",
+      "sha256": "33e10919dd445f9365a75d9b15711389b77904c9f4451bac962e68c9d1993a46",
+      "sha256_after": "33e10919dd445f9365a75d9b15711389b77904c9f4451bac962e68c9d1993a46"
+    },
+    {
+      "path": "lab/pluto_reference/data/raw/.gitignore",
+      "sha256": "5e3e9e91b22a585b7829ae8b8052d842a3753b9b06eda9843d5d60184d5e2310",
+      "sha256_after": "5e3e9e91b22a585b7829ae8b8052d842a3753b9b06eda9843d5d60184d5e2310"
+    },
+    {
+      "path": "lab/pluto_reference/data/raw/google-explore-429.html.gz",
+      "sha256": "7297fe3b46e2a75cd6d8c851aaf85c33eb3226656e4da9357932b14782d6625a",
+      "sha256_after": "7297fe3b46e2a75cd6d8c851aaf85c33eb3226656e4da9357932b14782d6625a"
+    },
+    {
+      "path": "lab/pluto_reference/data/raw/http/requests.jsonl",
+      "sha256": "40767d1c7663ef099dafafffab5b9d38dd209e3ca0243cd019136f7238e3ecb9",
+      "sha256_after": "40767d1c7663ef099dafafffab5b9d38dd209e3ca0243cd019136f7238e3ecb9"
+    },
+    {
+      "path": "lab/pluto_reference/data/raw/ordinal-parents.json.gz",
+      "sha256": "f03f10a4835154ee71492fe15988f1e3d8b0d73cf89cc9687330f936e721c4eb",
+      "sha256_after": "f03f10a4835154ee71492fe15988f1e3d8b0d73cf89cc9687330f936e721c4eb"
+    },
+    {
+      "path": "lab/pluto_reference/data/raw/ordinal-parents.receipt.json",
+      "sha256": "7b04924900b6f574d9c64a7f35578be72d3eb35fa4eff6b218755de3f46f885a",
+      "sha256_after": "7b04924900b6f574d9c64a7f35578be72d3eb35fa4eff6b218755de3f46f885a"
+    },
+    {
+      "path": "lab/pluto_reference/data/raw/original.zip",
+      "sha256": "ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b",
+      "sha256_after": "ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b"
+    },
+    {
+      "path": "lab/pluto_reference/data/revisions.jsonl",
+      "sha256": "faba39a8374370593faf1d9f44f15d5b2c5b00aa52f95841f5c0070110734fd5",
+      "sha256_after": "faba39a8374370593faf1d9f44f15d5b2c5b00aa52f95841f5c0070110734fd5"
+    },
+    {
+      "path": "lab/pluto_reference/data/source_manifest.json",
+      "sha256": "88102823afea483eea4dc0a8730da8e12c9ca240ed0ed103520d8c9c45fdfac7",
+      "sha256_after": "88102823afea483eea4dc0a8730da8e12c9ca240ed0ed103520d8c9c45fdfac7"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends.json",
+      "sha256": "fb89281eb1929d367342193de895b1cbcc7a3893ca266eb41b3310e8c1fc1655",
+      "sha256_after": "fb89281eb1929d367342193de895b1cbcc7a3893ca266eb41b3310e8c1fc1655"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends/archive-notes.md",
+      "sha256": "60ac9e1b22d1fb7ce21159d0f56dd0455d12084e58fbca5aeb9f77a1453cc9a8",
+      "sha256_after": "60ac9e1b22d1fb7ce21159d0f56dd0455d12084e58fbca5aeb9f77a1453cc9a8"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends/explore-get.txt",
+      "sha256": "dd1b52656e6c00ced24a567688bc5dbbd26aa89d7a54ba134e97d1432c62622f",
+      "sha256_after": "dd1b52656e6c00ced24a567688bc5dbbd26aa89d7a54ba134e97d1432c62622f"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends/pluto-autocomplete.txt",
+      "sha256": "fcc6bfd15612f6b33835c67bc8321f06e001964d6a04e0e098403535e1d23d75",
+      "sha256_after": "fcc6bfd15612f6b33835c67bc8321f06e001964d6a04e0e098403535e1d23d75"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends/search-roundup-2015-07-17.html.gz",
+      "sha256": "85ff7101ba19404a3cc8e16f968fb925338ffaac7ff00ea0fe211dc8c524fcbc",
+      "sha256_after": "85ff7101ba19404a3cc8e16f968fb925338ffaac7ff00ea0fe211dc8c524fcbc"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends/zeitgeist-2006-08.html.gz",
+      "sha256": "e5937115ca6533227002b7c6aeac619c552ac2efcaedd9a3e1baa658f9c9d359",
+      "sha256_after": "e5937115ca6533227002b7c6aeac619c552ac2efcaedd9a3e1baa658f9c9d359"
+    },
+    {
+      "path": "lab/pluto_reference/data/trends_prior.json",
+      "sha256": "b801fb600f6b4a176a9e6e4a57609d7547e2ba3ed659d12eb046b113663939cb",
+      "sha256_after": "b801fb600f6b4a176a9e6e4a57609d7547e2ba3ed659d12eb046b113663939cb"
+    },
+    {
+      "path": "lab/pluto_reference/data/verify.py",
+      "sha256": "721963c12d0121343bc0bd44336f143ed30c0defaf7fdea450afb701ed7c85ec",
+      "sha256_after": "721963c12d0121343bc0bd44336f143ed30c0defaf7fdea450afb701ed7c85ec"
+    },
+    {
+      "path": "lab/pluto_reference/data/wikipedia/README.md",
+      "sha256": "517f1f322b017d7146fd23083945e189ab90085dd01abecd847b0620f87c04fa",
+      "sha256_after": "517f1f322b017d7146fd23083945e189ab90085dd01abecd847b0620f87c04fa"
+    },
+    {
+      "path": "lab/pluto_reference/data/wikipedia/activity_links.csv.gz",
+      "sha256": "4f82537b1b2ed79b2ab19d40d1827e54e08f17a0653a120aae39bbb1c16a4927",
+      "sha256_after": "4f82537b1b2ed79b2ab19d40d1827e54e08f17a0653a120aae39bbb1c16a4927"
+    },
+    {
+      "path": "lab/pluto_reference/data/wikipedia/clauses.jsonl",
+      "sha256": "11f7650325fce66cfe497ee55ee12ec16270faa50614835bdba67f8565ab8a56",
+      "sha256_after": "11f7650325fce66cfe497ee55ee12ec16270faa50614835bdba67f8565ab8a56"
+    },
+    {
+      "path": "lab/pluto_reference/data/wikipedia/manifest.json",
+      "sha256": "2f521ef24a7b1e9af62d0a0a5ac5fa44f6691019de6c4067ced29ca3484b36e9",
+      "sha256_after": "2f521ef24a7b1e9af62d0a0a5ac5fa44f6691019de6c4067ced29ca3484b36e9"
+    },
+    {
+      "path": "lab/pluto_reference/data/wikipedia/offline.py",
+      "sha256": "34afba1379e13c4bfb65973034b02c497a14c5a592144ec5afc6bac8565a97e0",
+      "sha256_after": "34afba1379e13c4bfb65973034b02c497a14c5a592144ec5afc6bac8565a97e0"
+    },
+    {
+      "path": "lab/pluto_reference/data/wikipedia/review.py",
+      "sha256": "471758c404006720f1248add032879ccefe426d9ce602f40e1d3adad3fbf5718",
+      "sha256_after": "471758c404006720f1248add032879ccefe426d9ce602f40e1d3adad3fbf5718"
+    },
+    {
+      "path": "lab/pluto_reference/field_probes.py",
+      "sha256": "bba8e1ae8d81ac615e8fb8df2cf64332dbfe469f4d97b95d65e3c517c4850d22",
+      "sha256_after": "bba8e1ae8d81ac615e8fb8df2cf64332dbfe469f4d97b95d65e3c517c4850d22"
+    },
+    {
+      "path": "lab/pluto_reference/frozen-input-manifest.json",
+      "sha256": "c2fc962b96d35fdbe197210f30a7358082d628a831d8d91b97c3812ccfdd6c05",
+      "sha256_after": "c2fc962b96d35fdbe197210f30a7358082d628a831d8d91b97c3812ccfdd6c05"
+    },
+    {
+      "path": "lab/pluto_reference/frozen_input.py",
+      "sha256": "ffedc16c120ee48e5d6e5e8a060e910931c02f57df3a48421d4459d1b48bd008",
+      "sha256_after": "ffedc16c120ee48e5d6e5e8a060e910931c02f57df3a48421d4459d1b48bd008"
+    },
+    {
+      "path": "lab/pluto_reference/manifest.json",
+      "sha256": "bfdaf557f2f7b16532500424ef122b5d96d0a136cbe6b4e961a0310676722769",
+      "sha256_after": "bfdaf557f2f7b16532500424ef122b5d96d0a136cbe6b4e961a0310676722769"
+    },
+    {
+      "path": "lab/pluto_reference/model.json",
+      "sha256": "f9788918f5e112f1234eee6463ad7c166af11782591fc27e5164052bdd42b1f2",
+      "sha256_after": "f9788918f5e112f1234eee6463ad7c166af11782591fc27e5164052bdd42b1f2"
+    },
+    {
+      "path": "lab/pluto_reference/model_checks.py",
+      "sha256": "6d3ed4b3b3cb4b48bbeb5e7f55f35b093c630f0a30889bb53be886929f8b6f1d",
+      "sha256_after": "6d3ed4b3b3cb4b48bbeb5e7f55f35b093c630f0a30889bb53be886929f8b6f1d"
+    },
+    {
+      "path": "lab/pluto_reference/model_contract.md",
+      "sha256": "f362e172a63176b4702a596f0851eeb77f9bf964bdd9d8c84cfcaf0bcd1df77d",
+      "sha256_after": "f362e172a63176b4702a596f0851eeb77f9bf964bdd9d8c84cfcaf0bcd1df77d"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/alpha_plus_one-0000-62068805ff42.f64z",
+      "sha256": "62068805ff422aba4246bcfe8279b08575217fc799247efeb933fc1edb9ebfca",
+      "sha256_after": "62068805ff422aba4246bcfe8279b08575217fc799247efeb933fc1edb9ebfca"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/alpha_plus_one-0024-a8385a71c25f.f64z",
+      "sha256": "a8385a71c25f69459e86349e71da2e924435f503be7d45b701a79dec04cb55ba",
+      "sha256_after": "a8385a71c25f69459e86349e71da2e924435f503be7d45b701a79dec04cb55ba"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/alpha_plus_one-0048-3327afba16a0.f64z",
+      "sha256": "3327afba16a0024c577bc2471b47a2af32c14ad7d5caac1abd4699b2472bfdef",
+      "sha256_after": "3327afba16a0024c577bc2471b47a2af32c14ad7d5caac1abd4699b2472bfdef"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/historical-0000-859d9ee28966.f64z",
+      "sha256": "859d9ee2896631fb7693aafca9777f3d35b1a2a023acad174d4598d7c90e0211",
+      "sha256_after": "859d9ee2896631fb7693aafca9777f3d35b1a2a023acad174d4598d7c90e0211"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/historical-0024-268e53130000.f64z",
+      "sha256": "268e5313000033b9718696dc27258a068a036df0e0d1d980dfbc70960e897234",
+      "sha256_after": "268e5313000033b9718696dc27258a068a036df0e0d1d980dfbc70960e897234"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/historical-0048-16958c8fe084.f64z",
+      "sha256": "16958c8fe08467c406c200f5bcd33808bf16a5a717cf94f6775e837c96300285",
+      "sha256_after": "16958c8fe08467c406c200f5bcd33808bf16a5a717cf94f6775e837c96300285"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/no_drive-0000-caf8ac0ba5b6.f64z",
+      "sha256": "caf8ac0ba5b68995469723e91c5f7f78d8a6bee93bc58a8a546809ddcde977e6",
+      "sha256_after": "caf8ac0ba5b68995469723e91c5f7f78d8a6bee93bc58a8a546809ddcde977e6"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/no_drive-0024-acfd5b85d257.f64z",
+      "sha256": "acfd5b85d257774280167a75f371c92d396640009d7b237fb9aa287c550039a3",
+      "sha256_after": "acfd5b85d257774280167a75f371c92d396640009d7b237fb9aa287c550039a3"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/no_drive-0048-4c8c2081bcb3.f64z",
+      "sha256": "4c8c2081bcb33057bcc546e18927a3623703ef4be0c0c39b50a0cc7af8da3bc7",
+      "sha256_after": "4c8c2081bcb33057bcc546e18927a3623703ef4be0c0c39b50a0cc7af8da3bc7"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/plus_one_blind-0000-2869547d1ee8.f64z",
+      "sha256": "2869547d1ee8b3203c4e38cab2fb610c27c8bb0349fd49cc9967df5d5b6ee8b4",
+      "sha256_after": "2869547d1ee8b3203c4e38cab2fb610c27c8bb0349fd49cc9967df5d5b6ee8b4"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/plus_one_blind-0024-df96ab7ce97a.f64z",
+      "sha256": "df96ab7ce97a45a60971f226268bfc4c543714f8cca1dbf1ef7eb17c5d17ad4d",
+      "sha256_after": "df96ab7ce97a45a60971f226268bfc4c543714f8cca1dbf1ef7eb17c5d17ad4d"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/plus_one_blind-0048-0e31c909295f.f64z",
+      "sha256": "0e31c909295f926a866e79cc8df9638cf051a178a7cf91d29e0eea06ee23ac68",
+      "sha256_after": "0e31c909295f926a866e79cc8df9638cf051a178a7cf91d29e0eea06ee23ac68"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/plus_one_no_drive-0000-81177e22ed17.f64z",
+      "sha256": "81177e22ed17efb50ea4c04f36adc59dc4d4f287ea8fca7c79f7fc928c1e4980",
+      "sha256_after": "81177e22ed17efb50ea4c04f36adc59dc4d4f287ea8fca7c79f7fc928c1e4980"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/plus_one_no_drive-0024-b75e547b0e7b.f64z",
+      "sha256": "b75e547b0e7be4ec91306551316da6920a0c8f14ccad98e4e8da5d103add8288",
+      "sha256_after": "b75e547b0e7be4ec91306551316da6920a0c8f14ccad98e4e8da5d103add8288"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/plus_one_no_drive-0048-4a9a4eb13f3b.f64z",
+      "sha256": "4a9a4eb13f3b12e4e4f21ac76facee54e9c2c0a1e882166060f6acfd82dcd3f2",
+      "sha256_after": "4a9a4eb13f3b12e4e4f21ac76facee54e9c2c0a1e882166060f6acfd82dcd3f2"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/semantic_blind-0000-ebb542268264.f64z",
+      "sha256": "ebb542268264fdd12e6c43f0eb036063c3c1d6d062ccbe8e33ba131f77874954",
+      "sha256_after": "ebb542268264fdd12e6c43f0eb036063c3c1d6d062ccbe8e33ba131f77874954"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/semantic_blind-0024-5f955bf16a06.f64z",
+      "sha256": "5f955bf16a06e497b671087b76a5cfdfa5820eb147655679daf8499c7d12363a",
+      "sha256_after": "5f955bf16a06e497b671087b76a5cfdfa5820eb147655679daf8499c7d12363a"
+    },
+    {
+      "path": "lab/pluto_reference/model_fields/semantic_blind-0048-5245b76cf723.f64z",
+      "sha256": "5245b76cf723f31c9e6b51ea39247de7bab3c2dbbdd5b90fc2f5422f0641d2bd",
+      "sha256_after": "5245b76cf723f31c9e6b51ea39247de7bab3c2dbbdd5b90fc2f5422f0641d2bd"
+    },
+    {
+      "path": "lab/pluto_reference/model_inputs.py",
+      "sha256": "a5b9b68d94128cb7c1294f3df7d39c6cac8a79f7108ce6e969b9acb8f5488ddf",
+      "sha256_after": "a5b9b68d94128cb7c1294f3df7d39c6cac8a79f7108ce6e969b9acb8f5488ddf"
+    },
+    {
+      "path": "lab/pluto_reference/model_io.py",
+      "sha256": "ecb773eff66784a7b506e959866fd0c4f693a375d1ff5a0cb5b5576f421f3a9c",
+      "sha256_after": "ecb773eff66784a7b506e959866fd0c4f693a375d1ff5a0cb5b5576f421f3a9c"
+    },
+    {
+      "path": "lab/pluto_reference/model_results.md",
+      "sha256": "3b9cb10131a03cc712c55c514c92bacd77fbe4555263e378164cd6fade527f3c",
+      "sha256_after": "3b9cb10131a03cc712c55c514c92bacd77fbe4555263e378164cd6fade527f3c"
+    },
+    {
+      "path": "lab/pluto_reference/model_smoke.py",
+      "sha256": "f3a76e38121bac08d9dfb04d8bd04bdee81f10bf526d34b5f32eb59c8a8d8a1f",
+      "sha256_after": "f3a76e38121bac08d9dfb04d8bd04bdee81f10bf526d34b5f32eb59c8a8d8a1f"
+    },
+    {
+      "path": "lab/pluto_reference/placement.json",
+      "sha256": "c4099db826725de57b089d5804047dff29f9c699ba89748f2e866f72b7b68f28",
+      "sha256_after": "c4099db826725de57b089d5804047dff29f9c699ba89748f2e866f72b7b68f28"
+    },
+    {
+      "path": "lab/pluto_reference/placement.md",
+      "sha256": "a01706bedf2523b5a2f11824dbf14884c4b9fefe3746c90c5e9f3a545fb9be30",
+      "sha256_after": "a01706bedf2523b5a2f11824dbf14884c4b9fefe3746c90c5e9f3a545fb9be30"
+    },
+    {
+      "path": "lab/pluto_reference/placement.py",
+      "sha256": "63fc618b302e0fefcde483b3fd013163566258ba66b5e57746df9d832e8850a0",
+      "sha256_after": "63fc618b302e0fefcde483b3fd013163566258ba66b5e57746df9d832e8850a0"
+    },
+    {
+      "path": "lab/pluto_reference/placement_checks.py",
+      "sha256": "1b051da3ee97b07eb520e1f7d01fb4bfacc06ecd5d7f60b7ff96c45f01a761b5",
+      "sha256_after": "1b051da3ee97b07eb520e1f7d01fb4bfacc06ecd5d7f60b7ff96c45f01a761b5"
+    },
+    {
+      "path": "lab/pluto_reference/placement_tests.py",
+      "sha256": "d1a36367b55a2402598240a7f37995d33cf4c1aef1ced3fb70cc736c9a42fe38",
+      "sha256_after": "d1a36367b55a2402598240a7f37995d33cf4c1aef1ced3fb70cc736c9a42fe38"
+    },
+    {
+      "path": "lab/pluto_reference/replay.html",
+      "sha256": "b4177b723ce3414c166fe7f8f023fa2dc14f81f45d5d0cee62bca3e3d1a1d839",
+      "sha256_after": "b4177b723ce3414c166fe7f8f023fa2dc14f81f45d5d0cee62bca3e3d1a1d839"
+    },
+    {
+      "path": "lab/pluto_reference/simulate.py",
+      "sha256": "1fefd658d5cc52e7bf3e55e4ca8f95235788bee0abbe9f1034b82223786bca2e",
+      "sha256_after": "1fefd658d5cc52e7bf3e55e4ca8f95235788bee0abbe9f1034b82223786bca2e"
+    },
+    {
+      "path": "lab/pluto_reference/test_field_probes.py",
+      "sha256": "6f5762c08cc5e488ba86ee81b0c10bbb325431e1b1198af8910072f1849354ff",
+      "sha256_after": "6f5762c08cc5e488ba86ee81b0c10bbb325431e1b1198af8910072f1849354ff"
+    },
+    {
+      "path": "lab/pluto_reference/test_flyby_parent_replay.py",
+      "sha256": "a56bf802ecaf1d72891369bb669940f82c5da1c422514928c4d095f83dcb6a44",
+      "sha256_after": "a56bf802ecaf1d72891369bb669940f82c5da1c422514928c4d095f83dcb6a44"
+    },
+    {
+      "path": "lab/pluto_reference/test_frozen_input.py",
+      "sha256": "ba7d3f4f4993a890bd689daa070662a076291281035cde5a2a35e475e2ecbcda",
+      "sha256_after": "ba7d3f4f4993a890bd689daa070662a076291281035cde5a2a35e475e2ecbcda"
+    },
+    {
+      "path": "lab/pluto_reference/test_simulate.py",
+      "sha256": "f59d4a93f3f2c73cda206f1a06a8bc58b4ab7317de760ed01effe5fad445f981",
+      "sha256_after": "f59d4a93f3f2c73cda206f1a06a8bc58b4ab7317de760ed01effe5fad445f981"
+    },
+    {
+      "path": "lab/pluto_reference/verify_replay.py",
+      "sha256": "2e49e7d91f57ae620cd9e917b876dddb3753702f28cef310e75ee3d64e0d423c",
+      "sha256_after": "2e49e7d91f57ae620cd9e917b876dddb3753702f28cef310e75ee3d64e0d423c"
+    },
+    {
+      "path": "lab/pluto_reference/viewer.js",
+      "sha256": "ce1390bd9702512f75c3abd85a828bed07bb203109a263f32a81a53a31214cf6",
+      "sha256_after": "ce1390bd9702512f75c3abd85a828bed07bb203109a263f32a81a53a31214cf6"
+    },
+    {
+      "path": "lab/pluto_reference/viewer.template.html",
+      "sha256": "06f781d60ea963cee8de3873abe2f1363adb7d27cb6359b74ea877b272c047e9",
+      "sha256_after": "06f781d60ea963cee8de3873abe2f1363adb7d27cb6359b74ea877b272c047e9"
+    },
+    {
+      "path": "reviews/pluto-offline/README.md",
+      "sha256": "0f903d526a24d9bbfaa3d530a9bf7d2c495b1434c8d2ce997c82bc6538552da6",
+      "sha256_after": "0f903d526a24d9bbfaa3d530a9bf7d2c495b1434c8d2ce997c82bc6538552da6"
+    },
+    {
+      "path": "reviews/pluto-offline/archive.json",
+      "sha256": "eb972d9b596746e03d8d86df8c812a97eba75742e27c939052a5a03dacd0c4be",
+      "sha256_after": "eb972d9b596746e03d8d86df8c812a97eba75742e27c939052a5a03dacd0c4be"
+    },
+    {
+      "path": "reviews/pluto-offline/archive.md",
+      "sha256": "5a7fb20834a28a1dcb347177daf7a58a1fc0908d9fe7128bf697dbc41a1683ce",
+      "sha256_after": "5a7fb20834a28a1dcb347177daf7a58a1fc0908d9fe7128bf697dbc41a1683ce"
+    },
+    {
+      "path": "reviews/pluto-offline/frozen-engine.patch",
+      "sha256": "54aa6bdef8764375fb391f679932277e1b31afd362a7101cfd7a2f60a5573eaa",
+      "sha256_after": "54aa6bdef8764375fb391f679932277e1b31afd362a7101cfd7a2f60a5573eaa"
+    },
+    {
+      "path": "reviews/pluto-offline/reference-release.json",
+      "sha256": "8b0980fa1a4af7b2c8dafe0cae7cc5822bb9cbe2e14463f5f580eb4815400de4",
+      "sha256_after": "8b0980fa1a4af7b2c8dafe0cae7cc5822bb9cbe2e14463f5f580eb4815400de4"
+    },
+    {
+      "path": "reviews/pluto-offline/verify.py",
+      "sha256": "16c0369761b41d0add6acb96f7650cfc2fe6ef78a1717121ead54b03c0949dba",
+      "sha256_after": "16c0369761b41d0add6acb96f7650cfc2fe6ef78a1717121ead54b03c0949dba"
+    }
+  ],
+  "output_directory": "reviews/pluto-offline/run",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "reviews/pluto-offline/run/stdout.txt",
+      "sha256": "bc2de8e3943bc46bff5e3c1b98d9a66da0b6fa4b153ff5f225bdca9b0fc8b602",
+      "kind": "log"
+    },
+    {
+      "path": "reviews/pluto-offline/run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

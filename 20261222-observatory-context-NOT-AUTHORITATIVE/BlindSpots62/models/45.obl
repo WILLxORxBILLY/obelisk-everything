@@ -1,0 +1,28 @@
+model FourthCellSilence {
+  case [aAgainstST, sAgainstAB, asAgainstBT, aAgainstBBS, aAgainstT]
+}
+read selectedU = [0,0,1,1,0]
+read selectedV = [0,0,0,1,1]
+read flippedU = [0,0,0,1,0]
+read selectedSound = other(other(selectedU,selectedV),change(selectedU,selectedV))
+read flippedSound = other(other(flippedU,selectedV),change(flippedU,selectedV))
+read disagreement = other(selectedSound,flippedSound)
+read fourCellWitness = [0,0,1,0,0]
+refute covers(selectedU,selectedSound)
+refute covers(selectedV,selectedSound)
+prove covers([selectedU,selectedV],selectedSound)
+refute covers(selectedSound,disagreement)
+refute covers(flippedSound,disagreement)
+prove covers([selectedSound,flippedSound],disagreement)
+prove covers(disagreement,fourCellWitness)
+prove covers(fourCellWitness,disagreement)
+read sharedLabel = [2,2,0,1,1]
+prove covers([selectedU,sharedLabel],selectedSound)
+prove covers([selectedV,sharedLabel],selectedSound)
+prove covers([selectedSound,sharedLabel],disagreement)
+prove covers([flippedSound,sharedLabel],disagreement)
+prove covers([flippedSound,selectedSound,selectedU,selectedV],sharedLabel)
+read acquired = [0,0,0,0,0]
+prove covers([flippedSound,selectedSound,selectedU,selectedV,acquired],[disagreement,selectedSound])
+prove covers([flippedSound,selectedSound,selectedU,selectedV,disagreement,selectedSound],acquired)
+prove covers([flippedSound,selectedSound,selectedU,selectedV,acquired],sharedLabel)

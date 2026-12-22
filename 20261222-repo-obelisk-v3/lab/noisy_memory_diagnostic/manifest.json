@@ -1,0 +1,12 @@
+{
+  "id": "noisy_memory_diagnostic",
+  "title": "Bounded native diagnostic: noisy constitutive memory, stationary-noise centering, and model-A retention certificates",
+  "date_utc": "2026-11-22",
+  "track": "dynamics-mechanism",
+  "status": "explore",
+  "time_indexing": "classical-time",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [],
+  "verdict": "MIXED",
+  "notes": "Mechanism diagnostic, not a benchmark; no data, no replay. Engine (moment model B): only the stationary-noise reference keeps both wells at +-1 (to 1e-9) under q Re(G) noise with a noncommuting H; none/fixed shift the right well outward (up to +0.024 at q = 0.3); a fixed reference calibrated at -1 destabilizes -1 exactly at q = 100 (Jacobian max Re +0.19). Model-A certificates are informative at q <= 0.04 over horizon 20 and uninformative at q = 0.3; after a write with only a mean reset they are unavailable for q > 0. 12 seeded model-A paths per arm showed no switches: counts, not probabilities. See theory/dynamics/noisy-memory-contract.md."
+}

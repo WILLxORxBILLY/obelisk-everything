@@ -1,0 +1,12 @@
+4 OrderedTable: separates 2 ['1/4', '-1/4', '-1/4', '1/4'] | half-diagonal copy: tie exact: the two pooled readings are equal at every time, because the reading evolves on its own from equal starts
+   half-diagonal table generator == FlatMeridian exterior block: True
+   sites whose volume differs: [(0, 0), (1, 1), (2, 2), (3, 3)] ; links identical: True
+8 OrderedTable: separates 3 ['1/8', '-1/8', '-1/8', '1/8'] | half-diagonal copy: tie exact: the two pooled readings are equal at every time
+   half-diagonal table generator == FlatMeridian exterior block: True
+   sites whose volume differs: [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7)] ; links identical: True
+n=8 certificate exact block reproduced: True (6s)
+n=8 floats in cert vs rerun, max abs diff: 1.6046192152785466e-17
+FlatMeridian {'0': ('tie', False, 'exact: the two pooled readings are equal at every time'), '1': ('tie', False, 'exact: the two pooled readings are equal at every time')}
+MatchedCylinder {'0': ('tie', False, 'exact: the two pooled readings are equal at every time'), '1': ('n/a', None, 'the host has no mirror partner to exchange with')}
+MonotoneNull {'0': ('tie', True, 'exact: the generator is zero and the two pooled readings start equal'), '1': ('tie', True, 'exact: the two pooled readings are equal at every time, because the reading evolves on its own from equal starts')}
+{'OrderedTable': {'0': 3, '1/4': None, '1': None, '4': None}, 'FlatMeridian': {'0': None, '1/4': None, '1': None, '4': None}, 'MatchedCylinder': {'0': None, '1/4': None, '1': None, '4': None}, 'Cone3D': {'0': 2, '1/4': 2, '1': 2, '4': 2}, 'MonotoneNull': {'0': None, '1/4': None, '1': None, '4': None}, 'WeightedTable': {'0': 1, '1/4': None, '1': None, '4': None}, 'OrderedTableHalfDiagonal': {'0': None, '1/4': None, '1': None, '4': None}, 'Cone3DExactArea': {'0': 2, '1/4': 2, '1': 2, '4': 2}}

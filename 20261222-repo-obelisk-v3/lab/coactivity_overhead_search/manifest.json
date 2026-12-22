@@ -1,0 +1,11 @@
+{
+  "id": "coactivity_overhead_search",
+  "title": "Random-restart search for the worst-case sampling overhead of sum/difference coactivity reconstruction (two-mode law vs three or more modes)",
+  "date_utc": "2026-11-23",
+  "track": "proof-certificate",
+  "status": "explore",
+  "time_indexing": "instantaneous",
+  "breaks_ceilings": [],
+  "verdict": "MIXED",
+  "notes": "Search over the declared matrix class only; no data, no Obelisk arm, no replay. g = 0: with 3, 4 and 6 modes the best L(0)/(1+eta^2) is 1.000000 at eta = 1, 2, 2.5, 2.8 and exceeds 1 from eta = 2.9 on (1.0011 at 3.2, 1.226 at 30), matching the proved second-order threshold 2 sqrt 2. g != 0, four modes: the two-mode law is matched in 23 of 27 grid cells; largest excess 1.071 at (g, eta, nu/c) = (0.9, 0.3, 100), the soft-mode ancilla family. A search bounds a supremum from below only. See theory/acquisition/coactivity-overhead-bound.md."
+}

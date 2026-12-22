@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "claim_id": "lane3_reference_obstruction_and_six_native_certificate",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "certify.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Check exact cone profile overlap integrals, an equal-endpoint qualifying pair, energy residual bounds, and uniform short-reference separation and estimator error bounds",
+    "coefficient_domain": "Rational arithmetic with enclosing square root intervals",
+    "conventions": "Same two reciprocal Dirichlet collar modes, normalized real native profile span, fixed absolute power error, detector-only balanced mixing",
+    "inputs": [
+      "Six piecewise affine November tapers",
+      "Frozen collar and support boxes",
+      "Single rectangular reference pulse"
+    ],
+    "bounds": {
+      "read_window": "1/2",
+      "scalar_readings": 8,
+      "epsilon": "1e-6",
+      "minimum_cap_gap": "1/3888"
+    },
+    "non_claims": [
+      "No shot-noise or detector dynamic-range model",
+      "No wave discretization"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T22:29:26.111881+00:00",
+    "runtime_seconds": 0.343129,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 15.0,
+    "max_output_bytes": 65536,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "certify.py",
+    "gram.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "certify.py",
+      "sha256": "8c1262ce5be1d5ef033900ff3c852a934634ea8b0218f09cf8a3e9fbf009d14f",
+      "sha256_after": "8c1262ce5be1d5ef033900ff3c852a934634ea8b0218f09cf8a3e9fbf009d14f"
+    },
+    {
+      "path": "gram.py",
+      "sha256": "236e143205be9d239bdeec3bda392e79ae3015dd15eb3d24b3a801dfe81c0226",
+      "sha256_after": "236e143205be9d239bdeec3bda392e79ae3015dd15eb3d24b3a801dfe81c0226"
+    }
+  ],
+  "output_directory": "verified",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "verified/stdout.txt",
+      "sha256": "68130c16fc8eb606909e530573f56b9ab51fef47c356f2edee65f5d85d4ee57a",
+      "kind": "log"
+    },
+    {
+      "path": "verified/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

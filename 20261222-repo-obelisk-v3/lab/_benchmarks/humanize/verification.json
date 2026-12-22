@@ -1,0 +1,499 @@
+{
+  "tasks": [
+    {
+      "task": "T01",
+      "base": {
+        "passed": false,
+        "reason": "AttributeError: module 'humanize' has no attribute 'natural_list'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T02",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '.', got None"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T03",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: naturalsize should call log"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T04",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1 minute', got '60 seconds'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T05",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '10.0 googol', got '100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T06",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1 octet', got '1 Byte'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T07",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected ('tomorrow', 'today', 'today'), got ('tomorrow', 'tomorrow', 'today')"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T08",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1.0 mil millones', got '1.0 billón'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T09",
+      "base": {
+        "passed": false,
+        "reason": "FileNotFoundError: [Errno 2] No translation file found for domain: 'humanize'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T10",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '5 خامس', got '5خامس'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T11",
+      "base": {
+        "passed": false,
+        "reason": "AttributeError: module 'humanize.number' has no attribute '_SUPERSCRIPT_MAP'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T12",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: intcomma imports re"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T13",
+      "base": {
+        "passed": false,
+        "reason": "IndexError: list index out of range"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T14",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '-1 3/10', got '-1 -3/10'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T15",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1.00 kV', got '1000 V'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T16",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1.0 MB', got '1000.0 kB'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T17",
+      "base": {
+        "passed": false,
+        "reason": "FileNotFoundError: [Errno 2] No translation file found for domain: 'humanize'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T18",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '3', got '2 1/1'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T19",
+      "base": {
+        "passed": false,
+        "reason": "OverflowError: cannot convert float infinity to integer"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T20",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: module imports math eagerly"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T21",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1 234 567,89', got '1 234 567.89'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T22",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: unrendered placeholder in bn_BD"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T23",
+      "base": {
+        "passed": false,
+        "reason": "OverflowError: int too large to convert to float"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T24",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '10.0 k', got '10.00 k'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T25",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: missing contextual extractor keyword"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T26",
+      "base": {
+        "passed": false,
+        "reason": "TypeError: object of type 'list_iterator' has no len()"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T27",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1.0 septillion', got '1000.0 sextillion'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T28",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '3 years', got '2 years'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T29",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '42 বাইট', got '42 Bytes'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T30",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1 بایت', got '1 Byte'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T31",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '3 ثانیه دیگر', got '3 ثانیه تا به اکنون'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T32",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1.234.567,89', got '1,234,567.89'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T33",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '3 gün sonra', got 'şu andan itibaren 3 gün'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T34",
+      "base": {
+        "passed": false,
+        "reason": "OverflowError: date value out of range"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T35",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected '1.0 千万亿', got '1.0 万亿'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    },
+    {
+      "task": "T36",
+      "base": {
+        "passed": false,
+        "reason": "AssertionError: expected 'float | None', got 'float'"
+      },
+      "target": {
+        "passed": true
+      },
+      "fresh_handoff": {
+        "passed": true
+      }
+    }
+  ],
+  "stale_controls": {
+    "preview_function": {
+      "task": "T07",
+      "passed": false,
+      "reason": "missing or stale handoff fact: preview_function"
+    },
+    "decimal_places": {
+      "task": "T14",
+      "passed": false,
+      "reason": "missing or stale handoff fact: decimal_places"
+    },
+    "locale_fixture": {
+      "task": "T21",
+      "passed": false,
+      "reason": "missing or stale handoff fact: locale_fixture"
+    },
+    "reference_time": {
+      "task": "T25",
+      "passed": false,
+      "reason": "missing or stale handoff fact: reference_time"
+    },
+    "digit_grouping": {
+      "task": "T31",
+      "passed": false,
+      "reason": "missing or stale handoff fact: digit_grouping"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+model Participation {
+  case [holdZero,holdOne,flipZero,flipOne,resetZero,resetOne]
+}
+
+read start = [0,1,0,1,0,1]
+read flipReported = [0,0,1,1,0,0]
+read nonResetReported = [1,1,1,1,0,0]
+read next = change(nonResetReported,other(start,flipReported))
+
+refute covers(start,next)
+prove covers([start,flipReported,nonResetReported],next)
+refute covers([flipReported,nonResetReported,next],start)
+read sharedLabel = [0,0,1,1,0,1]
+prove covers([start,sharedLabel],next)
+prove covers([flipReported,nonResetReported,next,sharedLabel],start)
+prove covers([flipReported,next,nonResetReported,start],sharedLabel)
+read acquired = [0,0,0,0,0,0]
+prove covers([flipReported,next,nonResetReported,start,acquired],[next,start])
+prove covers([flipReported,next,nonResetReported,start,next,start],acquired)
+prove covers([flipReported,next,nonResetReported,start,acquired],sharedLabel)
+read fixed = [0,0,1,1,0,1]
+prove covers([flipReported,next,nonResetReported,start],fixed)
+prove covers([flipReported,next,nonResetReported,start,acquired],fixed)
+read fixedOutput0 = [0,0,1,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([start,fixedOutput0],next)
+prove covers([start,next],fixedOutput0)
+prove covers([flipReported,nonResetReported,next,fixedOutput0],start)
+prove covers([flipReported,nonResetReported,next,start],fixedOutput0)
+read split = [0,0,1,1,0,1]
+prove covers([flipReported,next,nonResetReported,start],split)
+prove covers([flipReported,next,nonResetReported,start,acquired],split)
+read splitOutput0 = [0,0,1,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([start,splitOutput0],next)
+prove covers([start,next],splitOutput0)
+read splitOutput1 = [0,0,1,1,0,1]
+prove covers(split,splitOutput1)
+prove covers([flipReported,nonResetReported,next,splitOutput1],start)
+prove covers([flipReported,nonResetReported,next,start],splitOutput1)

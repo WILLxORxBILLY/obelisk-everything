@@ -1,0 +1,29 @@
+Paired native finite-model certificate composition and operating replay
+Clean code checkout: 1f8c7ce483764be75d39e7a78f237345ced7678c
+
+529d3ba810d8f96d273872da50855d928d4d07b5d62be24b9966b1e1f16cd988  run_paired_witness_62_to_60.py
+08395543f28a6b74221a255bc833bcdb5af65e9bf5b05bdc2264725e1326c3e5  paired_witness_62_to_60_results.json
+a7a81c31c74383a3df2f656643f631bb7833451623565821f86d3ed4721a4c3c  results.json
+
+Recomputed both witness fingerprints, Bernstein differences and composed bounds with --compose-parent using the recorded parent replay. The recomposed certificate was byte-identical to the preserved certificate. This pass reused the full-horizon interval enclosures in that certificate.
+
+Forecast {'port_mean': 0.00046977000179237213, 'port_covariance': 9.043607625701765e-05, 'write_statistic': 2.0393890794269622e-05, 'shared_memory': 5.57124715826183e-06} KL 3.0661126266161652e-06
+CERTIFIED_FINITE_MODEL
+
+Command: PYTHONPATH=. python -m unittest engine.coherent_bridge.test_certified_finite_model_runtime -v
+test_rank60_schedule_and_witness_fingerprint (engine.coherent_bridge.test_certified_finite_model_runtime.CertifiedRuntimeTests.test_rank60_schedule_and_witness_fingerprint) ... ok
+test_rank62_requires_certified_schedule (engine.coherent_bridge.test_certified_finite_model_runtime.CertifiedRuntimeTests.test_rank62_requires_certified_schedule) ... ok
+test_rank62_smoke_uses_both_observations (engine.coherent_bridge.test_certified_finite_model_runtime.CertifiedRuntimeTests.test_rank62_smoke_uses_both_observations) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.783s
+
+OK
+
+Certified exact-model composed public upper bounds:
+port_mean: 0.00046946810087669882
+port_covariance: 9.043587999642146e-05
+write_statistic: 2.0314521442137183e-05
+shared_memory: 5.5561950596311728e-06
+conditional_KL_sum: 3.0630171715397746e-06
+Resolved-space error remains a distinct diagnostic.

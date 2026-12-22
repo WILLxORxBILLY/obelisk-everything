@@ -1,0 +1,4 @@
+Read lab/eta3-finite-challenge/negative_normalized.md. The established prior inputs are as in NONZERO-REPLAY.txt. Replay new proof plus dependencies from extracted root, assertions enabled, Python 3, mpmath and SymPy:
+set -e
+D=lab/eta3-finite-challenge
+for f in nonzero_curvature nonzero_tangent nonzero_signed negative_normalized negative_normalized_alt; do python3 -B "$D/$f.py" "$D"; done

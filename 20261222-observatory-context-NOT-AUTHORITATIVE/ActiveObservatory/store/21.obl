@@ -1,0 +1,38 @@
+model LinkedPopulationFrequency { case [bothZero,secondOnly,firstOnly,bothOne] }
+read firstDetector = [0,0,1,1]
+read secondDetector = [0,1,0,1]
+read parityFrequency = [0,1,1,0]
+read linkedParity = other(firstDetector,secondDetector)
+refute covers(firstDetector,parityFrequency)
+refute covers(secondDetector,parityFrequency)
+prove covers([firstDetector,secondDetector],parityFrequency)
+prove covers(linkedParity,parityFrequency)
+prove covers(parityFrequency,linkedParity)
+read sharedLabel = [0,1,1,0]
+prove covers([firstDetector,sharedLabel],parityFrequency)
+prove covers([secondDetector,sharedLabel],parityFrequency)
+prove covers([firstDetector,secondDetector],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([firstDetector,secondDetector,acquired],[parityFrequency])
+prove covers([firstDetector,secondDetector,parityFrequency],acquired)
+prove covers([firstDetector,secondDetector,acquired],sharedLabel)
+read fixed = [0,1,1,0]
+prove covers([firstDetector,secondDetector],fixed)
+prove covers([firstDetector,secondDetector,acquired],fixed)
+read fixedOutput0 = [0,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([firstDetector,fixedOutput0],parityFrequency)
+prove covers([firstDetector,parityFrequency],fixedOutput0)
+prove covers([secondDetector,fixedOutput0],parityFrequency)
+prove covers([secondDetector,parityFrequency],fixedOutput0)
+read split = [0,1,1,0]
+prove covers([firstDetector,secondDetector],split)
+prove covers([firstDetector,secondDetector,acquired],split)
+read splitOutput0 = [0,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([firstDetector,splitOutput0],parityFrequency)
+prove covers([firstDetector,parityFrequency],splitOutput0)
+read splitOutput1 = [0,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([secondDetector,splitOutput1],parityFrequency)
+prove covers([secondDetector,parityFrequency],splitOutput1)

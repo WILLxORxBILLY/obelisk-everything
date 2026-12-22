@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five flips, fifteen directions · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173636;--muted:#4d6462;--teal:#006552;--wash:#e1f2eb;--line:#ced9d3;--rust:#9f3e1b}
+body{margin:0;color:var(--ink);background:#f6f5ee;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1010px;margin:auto;padding:36px 24px 54px}
+h1,h2,p{margin:0}
+header{border-top:3px solid var(--ink);padding:15px 0 22px}
+.kicker,small{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}
+.kicker{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--teal)}
+h1{font:normal clamp(35px,5vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:16px 0 10px}
+header p{max-width:760px;color:var(--muted)}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afc0b9;border-radius:7px;background:#fffef9}
+nav button{font-size:14px;min-height:42px;padding:7px 13px}
+nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover{border-color:var(--ink);box-shadow:0 2px 6px #17363620}
+button:focus-visible,summary:focus-visible{outline:3px solid #c25d25;outline-offset:3px}
+.sheet{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+article,aside{background:#fffef9;border:1px solid var(--line);padding:21px;border-radius:13px}
+h2{font-size:17px;line-height:1.3}
+.key{font-size:13px;color:var(--muted);margin:5px 0 14px}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#grid button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:82px;padding:6px 1px;font:700 18px/1 ui-monospace,monospace;color:var(--muted)}
+#grid .derived{background:var(--wash);color:var(--teal);border:1px dashed var(--teal)}
+#grid .chosen{background:var(--teal);color:white;border-color:var(--teal)}
+#grid em{font:500 11px/1.3 system-ui,sans-serif}
+.dots{display:flex;gap:4px}
+.dots i{display:block;width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
+.dots .on{background:currentColor}
+#hits{margin-top:15px;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.stats small{letter-spacing:.03em}
+.number{display:block;font:normal 48px/1.3 Georgia,serif}
+.number span{font:16px system-ui,sans-serif;color:var(--muted)}
+#left{color:var(--rust)}
+#rules{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:17px 0 0}
+#rules i{display:grid;place-items:center;min-height:26px;background:#f2eee9;color:#866c60;font:15px/1 system-ui;border-radius:4px}
+#rules i.yes{background:var(--teal);color:white}
+#status{margin-top:15px;font:normal 23px/1.2 Georgia,serif}
+#why{font-size:14px;margin-top:9px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+details:first-of-type{margin-top:10px}
+summary{font-weight:650;cursor:pointer}
+details p{max-width:850px;margin-top:10px;font-size:15px}
+code{font: .94em ui-monospace,monospace}
+@media(max-width:770px){.sheet{grid-template-columns:1fr}main{padding:22px 14px 44px}article,aside{padding:16px}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){#grid{gap:4px}#grid button{font-size:15px;min-height:74px}.dots{gap:3px}.dots i{width:6px;height:6px}article{padding:12px}nav button{padding:5px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker"><span>Obelisk &nbsp; / &nbsp; Comparison</span><span>Two cells · rank four</span></div>
+<h1>Five flips, fifteen directions</h1>
+<p>Four adjacent flips reach every pair of labels. Add 1235 and they reach all fifteen directions. Try removing a test to see which flips still follow and which square signs survive.</p>
+</header>
+<nav aria-label="Choose an example" id="presets"></nav>
+<div class="sheet">
+<article>
+<h2 id="title">Choose the flips to require</h2>
+<p class="key">Solid tiles are inputs. Dashed tiles follow by conjugation. Tap either to change the inputs.</p>
+<div id="grid" role="group" aria-labelledby="title"></div>
+<p id="hits"></p>
+</article>
+<aside role="status" aria-live="polite" aria-atomic="true">
+<div class="stats">
+<div><small>Directions</small><strong class="number"><b id="total"></b><span> / 15</span></strong></div>
+<div><small>Sign rules</small><strong class="number"><b id="left"></b><span> / 16</span></strong></div>
+</div>
+<div id="rules" aria-hidden="true"></div>
+<p class="key">Each ✓ marks a surviving square-sign rule.</p>
+<h2 id="status"></h2>
+<p id="why"></p>
+</aside>
+</div>
+<details open>
+<summary>How a flip generates another flip</summary>
+<p>Each direction is an even, nonempty subset of five labels. For example, 1235 contains labels 1, 2, 3 and 5. Two directions witness one another when their overlap is odd. Write that bit as <code>B(a,b)</code>. Addition keeps labels present in exactly one set.</p>
+<p>The flip <code>Tₐ</code> adds <code>a</code> to a direction only when they witness one another. Repeating a flip undoes it, so these transformations generate a reversible group. Order matters. Starting at 12, applying 12 then 23 gives 13. Reversing the order gives 23.</p>
+<p>Conjugating the flip at <code>b</code> by the flip at <code>a</code> gives the flip at <code>Tₐ(b)</code>. The display repeats this step until no direction is added. Five is the minimum for all fifteen. Of the 3,003 five-test sets, 1,296 succeed.</p>
+</details>
+<details>
+<summary>What the sixteen sign rules count</summary>
+<p>A rule assigns a square sign to every direction, encoded as 0 for positive or 1 for negative. It must satisfy <code>q(a+b) = q(a) ⊕ q(b) ⊕ B(a,b)</code>. A flip preserves it exactly when <code>q(a) = 1</code> at its direction. One solution is half the size of the subset, reduced modulo two. Adding any of the sixteen linear readings gives all solutions.</p>
+<p>The four adjacent tests are independent. The local example instead uses all three flips of each separate cell, grouped as {12, 23, 13} and {45, 1234, 1235}. The crossing test 1245 joins 12 and 45. The three-test example shows that eliminating every square-sign rule can happen well before generating all flips.</p>
+</details>
+<details>
+<summary>Where the phase-group theorem begins</summary>
+<p>The display checks comparisons and binary square signs. The theorem asks for a finite group of records projecting onto the profiles under addition. At least one product must change when its order is reversed. Each required flip must lift to a group automorphism. When all fifteen flips follow, the smallest group has four records per profile and the commutator recovers the comparison bit. Composing and inverting them supplies lifts of the generated flips. This does not require that every relation among flips also hold among their chosen lifts.</p>
+<p>Zero surviving signs rules out an invariant binary square rule. That count alone gives no minimum group size. The phase-group argument separately analyzes the kernel of the projection and how conjugation acts on it.</p>
+</details>
+<noscript>Enable JavaScript to change the selected directions. All calculations run locally.</noscript>
+</main>
+<script>
+"use strict";
+const bits = n => n.toString(2).split("1").length-1;
+const mask = label => [...label].reduce((a,x)=>a|(1<<(Number(x)-1)),0);
+const label = d => [..."12345"].filter(x=>d & mask(x)).join("");
+const hit = (a,b) => bits(a & b) % 2;
+const V = Array.from({length:32},(_,i)=>i).filter(i=>bits(i)%2===0);
+const D = V.slice(1).sort((a,b)=>bits(a)-bits(b)||Number(label(a))-Number(label(b)));
+const q = (w,a) => (bits(a)/2 % 2) ^ hit(w,a);
+const examples = [
+  ["Five witnesses","12 23 34 45 1235"],
+  ["Four adjacent","12 23 34 45"],
+  ["Local only","12 23 13 45 1234 1235"],
+  ["Local + crossing","12 23 13 45 1234 1235 1245"],
+  ["Three commuting","12 34 1234"],
+  ["Clear",""]
+].map(([name,words])=>[name,new Set(words ? words.split(" ").map(mask):[])]);
+function calculate(chosen){
+  const seen = new Set(chosen), queue = [...seen];
+  for(let i=0;i<queue.length;i++){
+    const a=queue[i];
+    for(let j=0;j<i;j++){
+      const b=queue[j],d=a^b;
+      if(hit(a,b) && !seen.has(d)){seen.add(d);queue.push(d)}
+    }
+  }
+  return {seen, survivors:V.filter(w=>queue.every(a=>q(w,a)===1)),
+          witnesses:[...chosen].filter(x=>hit(x,mask("24"))).length};
+}
+</script>
+<script>
+const el = id=>document.getElementById(id);
+let chosen = new Set(examples[0][1]);
+const tiles = D.map(d=>{
+  const b=document.createElement("button");
+  b.innerHTML='<span class="dots" aria-hidden="true">'+[..."12345"].map(x=>'<i class="'+(mask(x)&d?'on':'')+'"></i>').join("")+'</span>'+label(d)+'<em></em>';
+  b.onclick=()=>{if(chosen.has(d))chosen.delete(d);else chosen.add(d);render()};
+  el("grid").append(b);return b;
+});
+const presets=examples.map(([name,S])=>{
+  const b=document.createElement("button");b.textContent=name;
+  b.onclick=()=>{chosen=new Set(S);render()};el("presets").append(b);return b;
+});
+function render(){
+  const {seen,survivors,witnesses}=calculate(chosen);
+  const n=chosen.size,m=seen.size,k=survivors.length;
+  const active=examples.findIndex(([,S])=>n===S.size&&[...S].every(d=>chosen.has(d)));
+  presets.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===active)));
+  tiles.forEach((b,i)=>{
+    const d=D[i],on=chosen.has(d),txt=on?"Input":seen.has(d)?"Follows":"Outside";
+    b.className=on?"chosen":seen.has(d)?"derived":"";
+    b.setAttribute("aria-pressed",String(on));b.querySelector("em").textContent=txt;
+    b.setAttribute("aria-label","Flip "+label(d)+", "+txt+(hit(d,mask("24"))?", witnesses 24":""));
+  });
+  el("hits").textContent=n===0?"Choose a direction to begin.":witnesses+" of "+n+" selected flips witness 24. "+(m-n)+" more follow.";
+  el("total").textContent=m;el("left").textContent=k;
+  el("rules").innerHTML=V.map(w=>survivors.includes(w)?'<i class="yes">✓</i>':'<i>×</i>').join("");
+  el("status").textContent=m===15?"Every flip follows.":k===0?"No signs survive.":k===1?"One rule survives.":k+" rules survive.";
+  el("why").textContent=[
+    "The first four tests generate ten pairs. The fifth reaches the four-label directions and rules out the last square-sign assignment.",
+    "Every pair acquires a negative square. All five four-label directions have positive squares. Adding any one of them eliminates this rule.",
+    "The two cells act separately. Each has three negative squares. A sum across the cells has a positive square.",
+    "The crossing direction 1245 is the sum of 12 and 45. Its required negative square conflicts with the positive square forced by those two.",
+    "No two tests overlap oddly. Their sum relation forces a positive square at 1234, contradicting that test. Twelve directions remain out of reach.",
+    "With no required flips every assignment consistent with the comparison law survives."
+  ][active] || (m===15?"All directions would need negative squares. Two disjoint pairs force their sum to have a positive square.":k===0?"Some flips remain outside the generated set even though no binary square rule meets all the tests.":"The surviving rules assign negative squares to every selected and generated direction.");
+}
+render();
+</script>
+</body>
+</html>

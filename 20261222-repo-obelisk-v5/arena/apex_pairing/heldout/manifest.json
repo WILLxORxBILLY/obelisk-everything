@@ -1,0 +1,35 @@
+{
+ "decision": "Conditional on decision 1",
+ "state": "completed",
+ "forecast_commit": "e92eeca08697a2fa6faeb4172467d1dbb40e2e47",
+ "software": {
+  "Python": "3.12.16",
+  "NumPy": "2.5.4",
+  "SciPy": "1.18.1",
+  "backend": "Accelerate Cholesky"
+ },
+ "inputs": {
+  "arena/apex_pairing/heldout/forecast.md": "1f05ae3caea8735547289b25fa07873debc04bdbe754bea182d381c7ac9125e1",
+  "arena/apex_pairing/heldout/registration.json": "6c3bf1fd6a71f862335b2d320ab9077eae0e4ed6eea57bfa0d4bdd8b3793a0f2",
+  "arena/apex_pairing/heldout/evaluate.py": "b37f5190e2196c1af1d87c2d65b6fa38314445856601eec93f5f73574eff547e",
+  "arena/apex_pairing/heldout/check.py": "001f9cf200e864c8a390f22a657333bd5a9f37c6a34c481b945151603a104d74"
+ },
+ "outputs": {
+  "raw/H79-E.jsonl": "afe1d70ae9af68285b64a1f377592c60db641d62a38b07fd82d90b3c54f17c75",
+  "raw/H79-I.jsonl": "3613defc23040ca258460a9a87169cf80b8644986d334a185f19d464ef75ec4b",
+  "raw/M21-E.jsonl": "0b74033ce2afdf3dfde64f9b3029c53315ab8d579235cbd4617e1aa37ae7dfba",
+  "raw/M21-I.jsonl": "48d9a2abae713915c5368d5065323b1fd47169588f5a09b2bf3668656e13b76e",
+  "predictions.json": "19b4cd0851e1eac287601d0c3fe5188a36c099a1421330ce2cf7eec72053247d",
+  "labels.json": "cd5bf84bb7bf0328072259bea31f92db38cd2d91d4614e0eef44657af8c26783",
+  "scored.json": "8e6052d9daa0fcba96ef349b9cf0b05ca3d86dc4cf51d63688b563c8f96640c9"
+ },
+ "chronology_utc": {
+  "predictions.json": "2026-12-05T10:44:27.349197+00:00",
+  "labels.json": "2026-12-05T10:44:27.393743+00:00",
+  "scored.json": "2026-12-05T10:44:27.573312+00:00"
+ },
+ "run_notes": "Two interrupted workers were resumed from flushed records at unchanged settings. Prediction and scoring replay byte for byte. The two M21 workers terminated after writing m=0; an uncommitted resume.py (10:39:44Z) wrote the remaining rows at unchanged settings, and an independent SciPy re-solve of three M21 rows matched to 2.7e-11 (5 December review).",
+ "result": "Exterior 4/4, interior 0/4, joint 0/4 on registered rule. All angular errors less than 0.15 degrees. Each constant or fixed-angle rival covers zero records.",
+ "base_commit_pr47": "879e62f",
+ "first_push_utc": "2026-12-05T10:39:58Z (e92eeca, 390e8c7, cb56369; GitHub activity API), before any held-out record was complete (10:41:31Z)"
+}

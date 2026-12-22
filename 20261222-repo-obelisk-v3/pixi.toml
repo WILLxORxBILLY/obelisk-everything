@@ -1,0 +1,486 @@
+# Obelisk toolbox: the optional modeling / ML / CAD / geometry tools, one isolated environment each.
+# Generated from the ArkenOS install on 2026-11-25; pixi.lock pins every transitive package.
+#   pixi run -e pyvista python script.py      (first use downloads that one environment into .pixi/)
+#   python3 tools/toolbox.py list
+# These are never engine/ dependencies. Not migrated: see tools/toolbox.py NOT_MIGRATED.
+
+[workspace]
+name = "obelisk-toolbox"
+channels = ["conda-forge"]
+# Some wheels here are built for macOS 15 or 26; this Mac runs 26.
+platforms = [{ name = "mac-arm64", platform = "osx-arm64", macos = "26.0" }]
+
+[feature.ampligraph.dependencies]
+python = "3.11.*"
+[feature.ampligraph.pypi-dependencies]
+ampligraph = "==2.2.0"
+
+[feature.ase.dependencies]
+python = "3.12.*"
+[feature.ase.pypi-dependencies]
+ase = "==3.29.0"
+
+[feature.build123d.dependencies]
+python = "3.12.*"
+[feature.build123d.pypi-dependencies]
+build123d = "==0.13.0"
+
+[feature.deeplake.dependencies]
+python = "3.12.*"
+[feature.deeplake.pypi-dependencies]
+deeplake = "==4.7.5"
+
+[feature.dreimac.dependencies]
+python = "3.12.*"
+[feature.dreimac.pypi-dependencies]
+dreimac = "==0.3.2"
+
+[feature.galgebra.dependencies]
+python = "3.12.*"
+[feature.galgebra.pypi-dependencies]
+galgebra = "==0.6.1rc4"
+
+[feature.gdsfactory.dependencies]
+python = "3.12.*"
+[feature.gdsfactory.pypi-dependencies]
+gdsfactory = "==9.51.0"
+ipyevents = "==2.0.4"
+ipytree = "==0.2.2"
+
+[feature.geomstats.dependencies]
+python = "3.12.*"
+[feature.geomstats.pypi-dependencies]
+# geomstats 2.8.0 uses numpy.trapz, removed in numpy 2
+geomstats = "==2.8.0"
+numpy = "==1.26.4"
+
+[feature.gmsh.dependencies]
+python = "3.12.*"
+[feature.gmsh.pypi-dependencies]
+gmsh = "==4.15.2"
+
+[feature.gudhi.dependencies]
+python = "3.12.*"
+[feature.gudhi.pypi-dependencies]
+gudhi = "==3.13.0"
+numpy = "==2.5.5"
+
+[feature.gym.dependencies]
+python = "3.12.*"
+[feature.gym.pypi-dependencies]
+# gym 0.26.2 uses np.bool8, removed in numpy 2
+gym = "==0.26.2"
+numpy = "==1.26.4"
+
+[feature.gymnasium.dependencies]
+python = "3.12.*"
+[feature.gymnasium.pypi-dependencies]
+gymnasium = "==1.4.0"
+pygame-ce = "==2.5.8"
+
+[feature.hilbertcurve.dependencies]
+python = "3.12.*"
+[feature.hilbertcurve.pypi-dependencies]
+hilbertcurve = { git = "https://github.com/galtay/hilbertcurve.git", rev = "58c59c4979a9e8f2882f369821e63a34e6ac4efb" }
+
+[feature.hilbertsfc.dependencies]
+python = "3.12.*"
+[feature.hilbertsfc.pypi-dependencies]
+hilbertsfc = { git = "https://github.com/remcofl/HilbertSFC.git", rev = "210215f0a0bc4f1fb476da7afe36be6e4ddc72e5" }
+
+[feature.hyperbolic.dependencies]
+python = "3.12.*"
+[feature.hyperbolic.pypi-dependencies]
+hyperbolic-world-model = { git = "https://github.com/ATaylorAerospace/Hyperbolic-World-Model.git", rev = "a470a6d2c0fee715e8a5e7cc4d1cbee02d0504a8" }
+
+[feature.jepa.dependencies]
+python = "3.12.*"
+[feature.jepa.pypi-dependencies]
+jepa = { git = "https://github.com/keon/jepa.git", rev = "d55bab7b712d4dfa8bcfb1afc9196e454a56dde7" }
+
+[feature.kanren.dependencies]
+python = "3.12.*"
+[feature.kanren.pypi-dependencies]
+minikanren = "==1.0.5"
+
+[feature.kwant.dependencies]
+# PyPI has no macOS arm64 wheel and the source build fails; conda-forge has a prebuilt one (with MUMPS)
+python = "3.12.*"
+kwant = "==1.5.0"
+[feature.kwant.pypi-dependencies]
+cython = "==3.3.1"
+
+[feature.meshio.dependencies]
+python = "3.12.*"
+[feature.meshio.pypi-dependencies]
+meshio = "==5.3.5"
+
+[feature.meshplex.dependencies]
+# meshplex >= 0.21 on PyPI is closed-source and needs a paid licence; 0.15.14 is the last open release.
+# Older API: meshplex.MeshTri(points, cells).
+python = "3.12.*"
+meshplex = "==0.15.14"
+numpy = "<2"
+
+[feature.mlpack.dependencies]
+python = "3.12.*"
+[feature.mlpack.pypi-dependencies]
+# the 4.7.0 and 4.8.0 macOS arm64 wheels ship empty binding modules
+mlpack = "==4.6.2"
+
+[feature.modesolverpy.dependencies]
+python = "3.12.*"
+[feature.modesolverpy.pypi-dependencies]
+# 0.4.4 (2019) imports six without declaring it and needs pre-2.0 numpy and scipy < 1.12
+modesolverpy = "==0.4.4"
+six = "==1.17.0"
+numpy = "==1.26.4"
+scipy = "==1.11.4"
+
+[feature.neuroglancer.dependencies]
+python = "3.12.*"
+[feature.neuroglancer.pypi-dependencies]
+neuroglancer = "==2.41.2"
+
+[feature.nicole.dependencies]
+python = "3.12.*"
+[feature.nicole.pypi-dependencies]
+nicole = "==0.5.1"
+
+[feature.niivue.dependencies]
+python = "3.12.*"
+[feature.niivue.pypi-dependencies]
+ipyniivue = "==2.4.4"
+
+[feature.numpy-hilbert-curve.dependencies]
+python = "3.12.*"
+[feature.numpy-hilbert-curve.pypi-dependencies]
+numpy = "==2.5.5"
+numpy-hilbert-curve = { git = "https://github.com/PrincetonLIPS/numpy-hilbert-curve.git", rev = "e8712a74cb22953b341f9b3e0a275145c0d19102" }
+
+[feature.openbb.dependencies]
+python = "3.12.*"
+[feature.openbb.pypi-dependencies]
+a2wsgi = "==1.10.10"
+aiofile = "==3.12.3"
+authlib = "==1.9.10"
+cyclopts = "==5.5.3"
+email-validator = "==2.4.0"
+exceptiongroup = "==1.3.2"
+flask = "==3.1.3"
+griffelib = "==2.4.1"
+jsonref = "==1.1.0"
+jsonschema-path = "==0.5.0"
+mcp = "==2.3.0"
+openapi-pydantic = "==0.6.0"
+openbb = "==5.0.0"
+py-key-value-aio = "==0.5.0"
+pyperclip = "==1.11.0"
+pywry = "==2.0.6"
+uncalled-for = "==0.6.2"
+watchfiles = "==1.3.0"
+
+[feature.opencascade.dependencies]
+python = "3.12.*"
+[feature.opencascade.pypi-dependencies]
+cadquery-ocp = "==8.0.1.1.0"
+
+[feature.oqupy.dependencies]
+python = "3.12.*"
+[feature.oqupy.pypi-dependencies]
+oqupy = "==0.5.0"
+
+[feature.ortho-numerics.dependencies]
+python = "3.12.*"
+[feature.ortho-numerics.pypi-dependencies]
+cvxpy = "==1.9.3"
+pot = "==0.9.7.post1"
+pylops = "==2.9.0"
+python-flint = "==0.9.0"
+salib = "==1.6.0"
+
+[feature.phate.dependencies]
+python = "3.12.*"
+[feature.phate.pypi-dependencies]
+phate = "==2.0.0"
+
+[feature.phonopy.dependencies]
+python = "3.12.*"
+[feature.phonopy.pypi-dependencies]
+phonopy = "==4.11.0"
+
+[feature.photonic.dependencies]
+python = "3.12.*"
+[feature.photonic.pypi-dependencies]
+aiofile = "==3.12.3"
+authlib = "==1.9.10"
+cyclopts = "==5.5.3"
+email-validator = "==2.4.0"
+exceptiongroup = "==1.3.2"
+griffelib = "==2.4.1"
+jsonref = "==1.1.0"
+jsonschema-path = "==0.5.0"
+openapi-pydantic = "==0.6.0"
+py-key-value-aio = "==0.5.0"
+pyperclip = "==1.11.0"
+sin-photonic-mcp-agent = { git = "https://github.com/ATaylorAerospace/Photonic-Waveguide.git", rev = "7ad082a782f1bddea827687629f37a7c618f1e96", extras = ["physics"] }
+uncalled-for = "==0.6.2"
+watchfiles = "==1.3.0"
+
+[feature.pot.dependencies]
+python = "3.12.*"
+[feature.pot.pypi-dependencies]
+pot = "==0.9.7.post1"
+
+[feature.primme.dependencies]
+python = "3.12.*"
+[feature.primme.pypi-dependencies]
+primme = "==3.2.3"
+
+[feature.pyamg.dependencies]
+python = "3.12.*"
+[feature.pyamg.pypi-dependencies]
+pyamg = "==5.4.1"
+
+[feature.pygmsh.dependencies]
+python = "3.12.*"
+[feature.pygmsh.pypi-dependencies]
+pygmsh = "==7.1.17"
+
+[feature.pygsti.dependencies]
+python = "3.12.*"
+[feature.pygsti.pypi-dependencies]
+pygsti = "==0.10.2"
+
+[feature.pyhamsys.dependencies]
+python = "3.12.*"
+[feature.pyhamsys.pypi-dependencies]
+pyhamsys = "==0.90"
+
+[feature.pymatgen.dependencies]
+python = "3.12.*"
+[feature.pymatgen.pypi-dependencies]
+pymatgen = "==2026.10.24"
+
+[feature.pymor.dependencies]
+python = "3.12.*"
+[feature.pymor.pypi-dependencies]
+pymor = "==2026.1.1"
+
+[feature.pyro-ppl.dependencies]
+python = "3.12.*"
+[feature.pyro-ppl.pypi-dependencies]
+pyro-ppl = "==1.9.2"
+
+[feature.pytensor.dependencies]
+python = "3.12.*"
+[feature.pytensor.pypi-dependencies]
+pytensor = "==3.3.8"
+
+[feature.pyvista.dependencies]
+python = "3.12.*"
+[feature.pyvista.pypi-dependencies]
+pyvista = "==0.49.2"
+
+[feature.pyzx.dependencies]
+python = "3.12.*"
+[feature.pyzx.pypi-dependencies]
+pyzx = "==0.10.8"
+
+[feature.qgit.dependencies]
+python = "3.12.*"
+[feature.qgit.pypi-dependencies]
+numpy = "==1.26.4"
+scipy = "==1.13.1"
+
+[feature.quimb.dependencies]
+python = "3.12.*"
+[feature.quimb.pypi-dependencies]
+quimb = "==1.16.0"
+
+[feature.replay-bridge.dependencies]
+python = "3.12.*"
+[feature.replay-bridge.pypi-dependencies]
+hypothesis = "==6.170.17"
+pydantic = "==2.14.4"
+pythtb = "==2.0.2"
+scikit-fem = "==12.0.2"
+xarray = "==2026.9.0"
+zarr = "==3.4.2"
+
+[feature.rerun.dependencies]
+python = "3.12.*"
+[feature.rerun.pypi-dependencies]
+rerun-sdk = "==0.43.2"
+
+[feature.sax.dependencies]
+python = "3.12.*"
+[feature.sax.pypi-dependencies]
+sax = "==0.18.2"
+
+[feature.scientific-qutip.dependencies]
+python = "3.12.*"
+[feature.scientific-qutip.pypi-dependencies]
+matplotlib = "==3.11.2"
+qutip = "==5.3.1"
+
+[feature.seekpath.dependencies]
+python = "3.12.*"
+[feature.seekpath.pypi-dependencies]
+seekpath = "==2.2.2"
+
+[feature.semantica.dependencies]
+python = "3.12.*"
+[feature.semantica.pypi-dependencies]
+semantica = "==0.7.0"
+
+[feature.sentence-transformers.dependencies]
+python = "3.12.*"
+[feature.sentence-transformers.pypi-dependencies]
+sentence-transformers = "==6.3.0"
+
+[feature.sfepy.dependencies]
+python = "3.12.*"
+[feature.sfepy.pypi-dependencies]
+h2 = "==4.4.1"
+sfepy = "==2026.3"
+
+[feature.sklearn.dependencies]
+python = "3.12.*"
+[feature.sklearn.pypi-dependencies]
+scikit-learn = "==1.9.1"
+
+[feature.skopt.dependencies]
+python = "3.12.*"
+[feature.skopt.pypi-dependencies]
+scikit-optimize = "==0.10.2"
+
+[feature.spglib.dependencies]
+python = "3.12.*"
+[feature.spglib.pypi-dependencies]
+spglib = "==2.8.0"
+
+[feature.symbolica.dependencies]
+python = "3.12.*"
+[feature.symbolica.pypi-dependencies]
+symbolica = "==3.0.3"
+
+[feature.symforce.dependencies]
+python = "3.12.*"
+[feature.symforce.pypi-dependencies]
+symforce = "==0.12.0"
+
+[feature.symmray.dependencies]
+python = "3.12.*"
+[feature.symmray.pypi-dependencies]
+cotengra = "==0.8.4"
+numpy = "==2.5.5"
+symmray = "==0.5.0"
+
+[feature.sympy.dependencies]
+python = "3.12.*"
+[feature.sympy.pypi-dependencies]
+sympy = { git = "https://github.com/sympy/sympy.git", rev = "e3aef0df27a0676abeb7dc2e13abef26e4c0cf64" }
+
+[feature.tensorgrad.dependencies]
+python = "3.12.*"
+[feature.tensorgrad.pypi-dependencies]
+tensorgrad = { git = "https://github.com/thomasahle/tensorgrad.git", rev = "59c85e4b34bc7f217383e9116d445c60e1b69ccf" }
+
+[feature.toqito.dependencies]
+python = "3.12.*"
+[feature.toqito.pypi-dependencies]
+toqito = "==1.3.1"
+
+[feature.torch.dependencies]
+python = "3.12.*"
+[feature.torch.pypi-dependencies]
+numpy = "==2.5.5"
+torch = "==2.15.0"
+
+[feature.torchdr.dependencies]
+python = "3.12.*"
+[feature.torchdr.pypi-dependencies]
+matplotlib = "==3.11.2"
+torchdr = "==0.5"
+
+[feature.transformers.dependencies]
+python = "3.12.*"
+[feature.transformers.pypi-dependencies]
+torch = "==2.15.0"
+transformers = "==5.24.1"
+
+[feature.yastn.dependencies]
+python = "3.12.*"
+[feature.yastn.pypi-dependencies]
+yastn = { git = "https://github.com/yastn/yastn.git", rev = "f006becc09fc76baeed4dee2536e349b73a2ca97" }
+
+[environments]
+ampligraph = { features = ["ampligraph"], no-default-feature = true }
+ase = { features = ["ase"], no-default-feature = true }
+build123d = { features = ["build123d"], no-default-feature = true }
+deeplake = { features = ["deeplake"], no-default-feature = true }
+dreimac = { features = ["dreimac"], no-default-feature = true }
+galgebra = { features = ["galgebra"], no-default-feature = true }
+gdsfactory = { features = ["gdsfactory"], no-default-feature = true }
+geomstats = { features = ["geomstats"], no-default-feature = true }
+gmsh = { features = ["gmsh"], no-default-feature = true }
+gudhi = { features = ["gudhi"], no-default-feature = true }
+gym = { features = ["gym"], no-default-feature = true }
+gymnasium = { features = ["gymnasium"], no-default-feature = true }
+hilbertcurve = { features = ["hilbertcurve"], no-default-feature = true }
+hilbertsfc = { features = ["hilbertsfc"], no-default-feature = true }
+hyperbolic = { features = ["hyperbolic"], no-default-feature = true }
+jepa = { features = ["jepa"], no-default-feature = true }
+kanren = { features = ["kanren"], no-default-feature = true }
+kwant = { features = ["kwant"], no-default-feature = true }
+meshio = { features = ["meshio"], no-default-feature = true }
+meshplex = { features = ["meshplex"], no-default-feature = true }
+mlpack = { features = ["mlpack"], no-default-feature = true }
+modesolverpy = { features = ["modesolverpy"], no-default-feature = true }
+neuroglancer = { features = ["neuroglancer"], no-default-feature = true }
+nicole = { features = ["nicole"], no-default-feature = true }
+niivue = { features = ["niivue"], no-default-feature = true }
+numpy-hilbert-curve = { features = ["numpy-hilbert-curve"], no-default-feature = true }
+openbb = { features = ["openbb"], no-default-feature = true }
+opencascade = { features = ["opencascade"], no-default-feature = true }
+oqupy = { features = ["oqupy"], no-default-feature = true }
+ortho-numerics = { features = ["ortho-numerics"], no-default-feature = true }
+phate = { features = ["phate"], no-default-feature = true }
+phonopy = { features = ["phonopy"], no-default-feature = true }
+photonic = { features = ["photonic"], no-default-feature = true }
+pot = { features = ["pot"], no-default-feature = true }
+primme = { features = ["primme"], no-default-feature = true }
+pyamg = { features = ["pyamg"], no-default-feature = true }
+pygmsh = { features = ["pygmsh"], no-default-feature = true }
+pygsti = { features = ["pygsti"], no-default-feature = true }
+pyhamsys = { features = ["pyhamsys"], no-default-feature = true }
+pymatgen = { features = ["pymatgen"], no-default-feature = true }
+pymor = { features = ["pymor"], no-default-feature = true }
+pyro-ppl = { features = ["pyro-ppl"], no-default-feature = true }
+pytensor = { features = ["pytensor"], no-default-feature = true }
+pyvista = { features = ["pyvista"], no-default-feature = true }
+pyzx = { features = ["pyzx"], no-default-feature = true }
+qgit = { features = ["qgit"], no-default-feature = true }
+quimb = { features = ["quimb"], no-default-feature = true }
+replay-bridge = { features = ["replay-bridge"], no-default-feature = true }
+rerun = { features = ["rerun"], no-default-feature = true }
+sax = { features = ["sax"], no-default-feature = true }
+scientific-qutip = { features = ["scientific-qutip"], no-default-feature = true }
+seekpath = { features = ["seekpath"], no-default-feature = true }
+semantica = { features = ["semantica"], no-default-feature = true }
+sentence-transformers = { features = ["sentence-transformers"], no-default-feature = true }
+sfepy = { features = ["sfepy"], no-default-feature = true }
+sklearn = { features = ["sklearn"], no-default-feature = true }
+skopt = { features = ["skopt"], no-default-feature = true }
+spglib = { features = ["spglib"], no-default-feature = true }
+symbolica = { features = ["symbolica"], no-default-feature = true }
+symforce = { features = ["symforce"], no-default-feature = true }
+symmray = { features = ["symmray"], no-default-feature = true }
+sympy = { features = ["sympy"], no-default-feature = true }
+tensorgrad = { features = ["tensorgrad"], no-default-feature = true }
+toqito = { features = ["toqito"], no-default-feature = true }
+torch = { features = ["torch"], no-default-feature = true }
+torchdr = { features = ["torchdr"], no-default-feature = true }
+transformers = { features = ["transformers"], no-default-feature = true }
+yastn = { features = ["yastn"], no-default-feature = true }

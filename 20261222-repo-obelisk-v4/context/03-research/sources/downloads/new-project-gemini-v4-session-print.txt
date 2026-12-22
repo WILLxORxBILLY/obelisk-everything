@@ -1,0 +1,950 @@
+go back to the first instance of talking about v4 buildout this morning with gemini. we'll start
+back from that point
+Reset to 10:49 CST this morning (Obelisk V4 Architecture Briefing, right after hydrating
+obelisk-v4):
+Everything in obelisk-v4 is up for discussion (the One Rule, the 12 tags, the 6
+folders, expressions/dyads, two-level simulation, origin-free crossing, Markov kernel,
+plasticity, ingress/ egress, blind LLMs, democratizing research/idea
+formalization).
+Starting premise on the table: running on Pijul, with WILLxORxBILLY/formalgen as
+the proof-of-concept starting point, weaving in your existing work toward v4's ultimate
+vision.
+Everything after that point today (the 2031 manifesto, the red-team gameplan, my spec,
+killing Pijul on paper, pivoting the product to FEA) is in the trash.
+What's actually live on disk if we want to touch real code instead of theorizing:
+/Users/will/Developer/obelisk-v4 (untouched at 156e33f + your Dec 3–6
+uncommitted edits)
+/tmp/fg/formalgen-main ( sunflower, bamboo, coupling, physics, fem_lite,
+Category.lean — 8/8 tests passing)
+A working pijul 1.0.0-beta.26 binary already compiled locally so we can run real
+Pijul channels, patches, pushouts, conflicts, and unrecords whenever we want.
+From that 10:49 starting line, how do you want to take the first step — work through how
+formalgen + Pijul + your Obelisk work weave into v4's vision (and what in v4 should
+bend or change), or immediately stand up a raw Pijul + formalgen evolutionary loop
+and watch what breaks?
+work through how formalge… yes precisely this. start with where the theory all composes
+elegantly
+Here is where the four pieces — Obelisk ( Primitives.lean + core theorems),
+formalgen, Pijul (+ HoTT patch theory), and obelisk-v4 — genuinely fit together
+without forcing metaphors, followed by the four exact places where the math pulls against
+v4 as currently written.
+Part I. Where the Theory Composes Elegantly
+
+1. An expression is a two-setpoint exterior cell
+In Obelisk (Primitives.lean, ThreeOrders.lean), an exterior cell is not an isolated
+point — it is defined by two setpoints (x,y)(x, y)(x,y) on the lateral interface
+Γ0\Gamma_0Γ0 (0<x≤y≤10 < x \le y \le 10<x≤y≤1). The external reference A lies in
+neither field ( Apex.lean).
+In formalgen, a mechanism is not an isolated text block — it is a morphism f:
+(X,DX)→(Y,DY)f : (X, D_X) \to (Y, D_Y)f:(X,DX )→(Y,DY ) defined by two typed
+interfaces with PreservesDomain (f(DX)⊆DYf(D_X) \subseteq D_Yf(DX )⊆DY ).
+In obelisk-v4, an expression has ingress and egress boundaries, and no
+expression or person ever owns canon.
+The composition: A singular expression in v4 is an exterior cell (x,y)(x, y)(x,y) whose two
+setpoints are its (ingress, egress) ports on Γ0\Gamma_0Γ0 . It lives strictly in the
+exterior ( germs/ →\to→ foundational/); A sits outside the field (no expression
+becomes the gatekeeper or owns ground truth). And ScaleGauge.lean /
+ScaleCone.lean give scale self-similarity with A infinitely many steps away — matching
+v4's two-level simulation and multi-scale maturation without any finite terminal horizon.
+2. Compete and compose are two faces of the same 2-cell (plaquette)
+Once expressions are cells (x,y)(x, y)(x,y) between typed ports on Γ0\Gamma_0Γ0 :
+Two expressions sharing the same outer pair (x,y)(x, y)(x,y) are parallel arrows —
+they compete (e.g., formalgen's coupling_bonded vs. coupling_free, both
+mapping BendAngle -> WallRadiiModuli).
+Two expressions sharing an intermediate port — (x,k)(x, k)(x,k) and (k,y)(k, y)(k,y) —
+are serial arrows — they compose across (x,y)(x, y)(x,y) (e.g., sunflower →\to→
+coupling →\to→ bamboo), with FormalGen.Category.preserves_comp carrying
+domain validity across the wire automatically.
+Put them together and you get a closed square (plaquette): two distinct paths from
+xxx to yyy (direct vs. factored, or factored through two rival bridges).
+Why Obelisk's math matters directly here: EndpointKernel.lean and
+Plaquette.lean prove that endpoint totals alone (testing x and y marginally) cannot fix
+how weight is paired between them — what marginals miss is spanned exactly by unit
+squares (plaquettes), and EndpointGains.lean shows the 2×22 \times 22×2 cross-ratio
+cancels unknown endpoint scaling gains. In formalgen + v4, checking sunflower alone
+and bamboo alone cannot validate a coupling; the plaquette is the single geometric object
+that grades both rivalry and composition.
+3. Timeless higher-order tiling (no global clock)
+
+All four frameworks independently reject a linear chronological tape:
+Obelisk/Primitives.lean has no time coordinate — only partial order on setpoints
+and scale.
+obelisk-v4 (TAGS.md): "tags are not a timely status. they are fundamental."
+Pijul comes directly out of algorithmic DNA tile self-assembly (aTAM) (Meunier &
+Becker): local boundary-matching tiles attach asynchronously with no global clock, and
+the state of a channel is an unordered set of commuting patches (a categorical
+pushout), invariant to arrival order.
+formalgen wires string diagrams by boundary-type compatibility, invariant to the
+chronological order in which laws were discovered.
+The composition: Time mediates local execution (an agent running a plastic repair inside
+an expression), never global identity or repository truth. The system's state is a timeless
+boundary-glued complex.
+4. Retiring "rulings" = first-class obstructions (never erased, never
+resurrecting)
+obelisk-v4 retires "rulings" because a ruling "connotes a lack of counterfactuality."
+In Pijul (Mimram & Di Giusto), embedding linear orders into their free finite
+cocompletion makes pushouts always exist: a conflict (order incomparability, cycle,
+zombie vertex) is not a merge crash or an authority deleting one branch — it is a valid,
+first-class graph state that stays openly counterfactual until a resolution patch
+resolves it, after which it never resurrects.
+In Obelisk, a non-zero plaquette (or odd component under the mirror swap Φ\PhiΦ) is
+an exact structural obstruction without declaring either side void.
+The composition: Contradictions between expressions don't trigger a courtroom ruling.
+They materialize as persistent, counterfactual obstruction states that either provoke within-
+unit plasticity or invite a bridging expression (the way coupling.py bridges
+sunflower and bamboo).
+5. Exterior expressions vs. sealed interior system/ across
+Γ0\Gamma
+0Γ0
+_
+In Obelisk ( Primitives.lean, SwapFields.lean), exterior cells (0<x≤y≤10 < x \le y
+\le 10<x≤y≤1) and strict interior (0≤y<x≤10 \le y < x \le 10≤y<x≤1) are two distinct
+domains that communicate only across Γ0\Gamma_0Γ0 (x=yx = yx=y).
+In obelisk-v4:
+Singular expressions live strictly on the exterior ( germs/ →\to→
+foundational/).
+
+system/ (the basis) sits on the interior — holding the sealed probes, boundary
+constraints, and evaluators that expressions cannot read ("predict something
+unbeknownst to either expression", blind LLM sessions).
+works/ ("expressions of expressions") are the pasted exterior constructions
+wired across shared ports on Γ0\Gamma_0Γ0 (like stem_design), where HoTT-
+style invariant transport ( Category.lean's PreservesDomain) certifies structural
+wiring while the interior ( system/) tests whether the wired construction actually
+survives contact with reality.
+Part II. Where the Theory Pulls Against Be Decided)
+v4 (What Should Bend or
+Four real mathematical seams show up the moment you actually try to lock those pieces
+together. None of them is plumbing — each forces a real choice:
+1. Pijul provenance vs. Levin origin-free crossing
+Pijul's pushout algebra works because every vertex carries permanent causal origin
+(change_hash, byte_interval).
+v4 says two meeting expressions stay two, and what crosses between them
+carries zero origin metadata.
+The clean bend: Keep Pijul's patch algebra where shared causal lineage actually
+belongs — within each expression's plastic channel (parallel sub-sessions
+commuting, selective pijul unrecord of bad adaptations) and inside works/
+(pushouts of compatible modules with first-class conflict states) — while keeping
+between-expression meetings behind a strict origin-free Markov blanket (only
+stripped boundary discrepancies/constraints cross; neither expression pulls the
+other's patches). (The alternative bend is dropping origin-free crossing so
+expressions directly exchange patches and form reticulate pushout lineages.)
+2. Byte-level Pijul conflicts vs. semantic/epistatic conflicts
+Pijul's graph is over byte intervals. Two expressions in separate files always
+commute in Pijul even when their laws contradict ( f(D_X) ⊄ D_Y); conversely, two
+independent laws appending to the same registry/import file falsely collide.
+The clean bend: Pijul alone cannot be the semantic referee. Either (a) typed
+ingress/ egress port definitions sit as shared Pijul anchor files so changing a port
+contract enters the causal dependency cone of every expression wired to it, and/or
+(b) a thin formalgen-style typed wiring/plaquette checker computes
+domain/empirical obstructions and records them as first-class objects on Pijul
+channels.
+
+3. Obelisk/Readings/CellTouching.lean directly breaks v4's literal "share ≥ 1
+tag" gate
+v6 already proved a theorem about this: if cells "touch" whenever they share any
+single coordinate, every two cells are at most two steps apart and the cone
+collapses (zero locality).
+In v4, every persisted expression holds heritable — so literal "two
+expressions meet when they share at least one tag" creates the exact
+same all-to-all collapse (every germ meets every foundational law).
+The clean bend in v4: Keep all 12 tags as fundamental attributes, but require
+boundary/port locality for meetings (sharing an ingress/ egress port or scale-
+compatible interface — the exact move ScaleCone.lean makes to restore locality
+on the cone). Tags then tell you what kind of meeting an expression is capable of
+( heritable = within-unit persistence; indexable = empirical port meetings;
+localizable = formal wiring/plaquette meetings), rather than throwing every pair
+into a single soup.
+4. The germs/ →\to→ formalgen ramp (and foundational/ + chiral)
+formalgen begins at formal/ (typed SI laws with PreservesDomain). v4's
+vision (democratizing formalization of research and ideas) begins at germs/ (raw
+human-LLM sessions with no formal types yet).
+The clean bend: The four folders are progressive boundary hardening of the
+exact same cell:
+germs/ ( irreducible, heritable, teleonomic): unstructured session
+output that persists, can't be trimmed without losing its point, and aims at a
+target — evolves within-unit.
+conceptual/ ( coherent, falsifiable, indexable): internal parts fit, can
+be contradicted, and grows its first typed ingress/ egress port ( indexable)
+— this is the seam where an ordinary idea enters formalgen's morphism
+world.
+formal/ ( parameterizable, corrigible, localizable): separates fixed
+law from varying parameters, repairs from counterexamples while keeping
+identity, and certifies PreservesDomain across its applicability boundary.
+foundational/ ( covariant, coaxial, chiral): keeps form under
+frame/scale transformations ( ScaleGauge), stays aligned along one axis
+across scales ( ScaleCone), and when the system has a handedness / non-
+invertible symmetry, selects the system's hand ( chiral). (One small bend
+here: symmetric foundational laws like Hooke's law are achiral, so chiral
+shouldn't block an achiral law from reaching foundational/ .)
+
+Which of those seams feels sharpest to you — or where does the composition above still
+feel off from what you're seeing for v4?
+this is too much at once. you must start with our invariants as always. let's start just with
+theoretical notions. expressions exist. they may compete and compose. generative growth
+and decay and evolution of expressions is mediated by a litany of energy inputs: kinetic,
+thermodynamic, potential, structural, etc. in this case that implies that time is not the sole or
+necessarily the primary driver of evolution thus fitness adaptation etc may be causally
+driven computationally polycausally. now, walk with me here, what naturally follows?
+Staying strictly at the theoretical level and walking only from your four premises
+(expressions exist; they compete and compose; growth/decay/evolution are mediated by
+multiple energy inputs; time is neither the sole nor primary driver, so evolution is
+polycausal), five things follow immediately:
+1. No single scalar fitness and no global clock. If multiple distinct energy inputs drive
+evolution, there is no single number that ranks expressions universally. An expression
+can be strongly favored along one gradient (e.g., structural stability) while starved or
+costly along another (e.g., kinetic activation or thermodynamic flux). Likewise, nothing
+has to evolve simply because a tick elapsed — change happens where and when a
+gradient acts, not because time passed.
+2. An expression must have an inside and a boundary. To absorb kinetic kicks, hold
+potential, dissipate waste, or lock structurally onto another expression, an expression
+cannot be a structureless point. It must have an internal configuration and an interface
+where inputs enter and outputs leave. That immediately forces two distinct scales of
+dynamics: internal reorganization (how an expression absorbs or relieves tension while
+remaining itself) and boundary interaction (how expressions couple to inputs and to
+each other).
+3. Compete and compose are two faces of the same energetic contact.
+Two expressions compete when they draw across the same gradient or contest the
+same boundary slot — contact raises tension/dissipation between them.
+Two expressions compose when one's output or structural overhang becomes a
+driving input for the other — contact lowers tension or opens a gradient neither
+could tap alone. Neither requires an external referee handing down verdicts; both
+are consequences of what happens energetically when two boundaries meet.
+4. Persistence is a property of configuration, not chronology — and decay is not
+erasure. Time can mediate local generation (the steps of a perturbation or
+reorganization), but whether an expression grows or decays depends on the balance of
+gradients acting on its current configuration, not its age or the order in which
+independent inputs arrived. And decay isn't a permanent ruling or deletion; it's loss of
+
+driving flux. Change the surrounding gradients or introduce a new partner, and a
+dormant expression can reactivate.
+5. Polycausality guarantees non-zero residual tension — and that residual is what
+drives adaptation. Because kinetic, thermodynamic, potential, and structural drivers
+are incommensurable (they don't collapse onto one common axis), meeting and
+composing will routinely leave an unresolved tension or mismatch. That residual isn't
+noise to throw away — it is the exact locus where adaptation has to occur: either an
+expression reshapes internally to relieve it, or a new bridging expression emerges to
+carry it.
+Does that five-step chain hold as a clean starting floor, or did any step smuggle in an
+assumption we should cut or sharpen before taking the next step?
+good. now lets make this compose and compile combinatorially. rigorous
+Here is the minimal combinatorial calculus that makes all five invariants compose and
+compile cleanly, with no clock, no scalar fitness, and no unstated assumptions.
+1. The Primitives (Combinatorial Alphabet & Polycausal Space)
+1. Boundary Species (Σ\SigmaΣ): A discrete set of typed port species. Each species
+σ∈Σ\sigma \in \Sigmaσ∈Σ carries a discrete domain of boundary states DσD_\sigmaDσ .
+Any boundary is a finite multiset X∈NΣX \in \mathbb{N}^\SigmaX∈NΣ, with state
+space D(X)=∏σ∈XDσD(X) = \prod{\sigma \in X} D\sigmaD(X)=∏σ∈X Dσ .
+Boundaries combine by multiset union ⊕\oplus⊕ with empty boundary 000
+(symmetric monoidal).
+2. Polycausal Energy Space (E\mathcal{E}E): Let C={c1,…,cm}\mathcal{C} = {c1, \dots,
+c_m}C={c1 ,…,cm } be the finite set of distinct causal/energy channels (kinetic,
+thermodynamic, potential, structural, etc.). Each channel ccc has an ordered
+commutative monoid (Vc,+c,0c,≤c)(V_c, +_c, 0_c, \le_c)(Vc ,+c ,0c ,≤c ). The joint space
+is the product E=∏c∈ CVc\mathcal{E} = \prod{c \in \mathcal{C}} V_cE=c∈C∏ Vc with
+the componentwise (Pareto) partial order u v ⟺ ∀c, uc≤cvc\vec{u} \preceq
+\vec{v} \iff \forall c,; u_c \le_c v_cuv⟺∀c,uc ≤c vc .
+Why this is forced: No total order is imposed across channels, so two expressions
+can be genuinely incomparable across different causal drivers.
+3. An Expression (1-Cell): e=(id(e), ∂−(e), ∂+(e), S(e), R(e), εe)e = \big(\mathrm{id}
+(e),; \partial^-(e),; \partial^+(e),; S(e),; R(e),; \vec{\varepsilon}_e\big)e=(id(e),∂−(e),∂+
+(e),S(e),R(e),εe )
+id(e)\mathrm{id}(e)id(e): permanent, non-chronological identity.
+
+∂−(e),∂+(e)∈NΣ\partial^-(e), \partial^+(e) \in \mathbb{N}^\Sigma∂−(e),∂+(e)∈NΣ:
+ingress and egress port multisets.
+S(e)S(e)S(e): internal configuration, opaque across the boundary (no other
+expression or wiring rule may inspect S(e)S(e)S(e)).
+R(e)⊆D(∂−(e))×D(∂+(e))R(e) \subseteq D(\partial^-(e)) \times D(\partial^+
+(e))R(e)⊆D(∂−(e))×D(∂+(e)): boundary transfer relation (specializes to a function
+fe:D(∂−(e))→D(∂+(e))f_e : D(\partial^-(e)) \to D(\partial^+(e))fe :D(∂−(e))→D(∂+(e))
+when deterministic).
+εe:R(e)→E\vec{\varepsilon}_e : R(e) \to \mathcal{E}εe :R(e)→E: polycausal
+energy/flux vector per valid boundary transition.
+2. Combinatorial Composition (Symmetric Monoidal Wiring /
+PROP)
+Every finite composite assembly is generated by two primitive operations on 1-cells:
+1. Parallel Juxtaposition (e1⊗e2e_1 \otimes e_2e1 ⊗e2 ): Side-by-side placement with
+no wire: ∂±(e1⊗e2)=∂±(e1)⊕∂±
+(e2),R(e1⊗e2)=R(e1)×R(e2),εe1⊗e2=εe1+εe2.\partial^\pm(e1 \otimes e_2) =
+\partial^\pm(e_1) \oplus \partial^\pm(e_2), \qquad R(e_1 \otimes e_2) = R(e_1) \times
+R(e_2), \qquad \vec{\varepsilon}{e1 \otimes e_2} = \vec{\varepsilon}{e1} +
+\vec{\varepsilon}{e_2}.∂±(e1
+⊗e2 )=∂±(e1 )⊕∂±(e2 ),R(e1
+⊗e2 )=R(e1 )×R(e2 ),εe1
+⊗e2 =εe1
++εe2 .
+2. Serial Wiring / Contraction (e2∘Ke1e_2 \circ_K e_1e2 ∘K e1 along shared port
+multiset K⊆∂+(e1)∩∂−(e2)K \subseteq \partial^+(e_1) \cap \partial^-(e_2)K⊆∂+(e1
+)∩∂−(e2 )): Connect the KKK-ports of e1e1e1 's egress to the KKK-ports of e2e_2e2 's
+ingress, leaving unmatched ports open: ∂−(e2∘Ke1)=∂−(e1)⊕ (∂−(e2)∖ K),∂+(e2∘Ke1)=
+(∂+(e1)∖ K)⊕ ∂+(e2).\partial^-(e_2 \circ_K e_1) = \partial^-(e_1) \oplus (\partial^-(e_2)
+\setminus K), \qquad \partial^+(e_2 \circ_K e_1) = (\partial^+(e_1) \setminus K) \oplus
+\partial^+(e_2).∂−(e2
+∘K e1 )=∂−(e1 )⊕ (∂−(e2 )∖ K),∂+(e2
+∘K e1 )=(∂+(e1 )∖ K)⊕ ∂+(e2 ). Its
+boundary relation compiles by combinatorial pullback (join) over D(K)D(K)D(K):
+R(e2∘Ke1)={(x1,x2′; y1′,y2) ∣ ∃ k∈ D(K), (x1,(y1′,k))∈ R(e1) ∧ ((k,x2′),y2)∈ R(e2)}R(e_2
+\circ_K e_1) = \Big{(x_1, x_2';; y_1', y_2) ;\Big|; \exists k \in D(K),; \big(x_1,(y_1',k)\big)
+\in R(e_1) ;\wedge; \big((k,x_2'), y_2\big) \in R(e_2)\Big}R(e2
+∘K e1 )={(x1 ,x2′ ;y1′ ,y2 )
+∃ k∈ D(K),(x1 ,(y1′ ,k))∈ R(e1 )∧ ((k,x2′ ),y2 )∈ R(e2 )} with polycausal balance
+ε(e2∘Ke1)=εe1+εe2+ηwire(K)\vec{\varepsilon}(e_2 \circ_K e_1) =
+\vec{\varepsilon}{e1} + \vec{\varepsilon}{e2} + \vec{\eta}{\mathrm{wire}}(K)ε(e2
+∘K e1
+)=εe1 +εe2 +η wire (K) where ηwire(K)∈E\vec{\eta}_{\mathrm{wire}}(K) \in \mathcal{E}η
+
+wire (K)∈E is the boundary-coupling term (e.g., negative structural strain when binding
+relieves overhang, positive coupling overhead when wiring is costly).
+Order-Independence Theorems (immediate from ⊗\otimes⊗ and ∘K\circ_K∘K ):
+Associativity: (e3∘e2)∘e1≅e3∘(e2∘e1)(e_3 \circ e_2) \circ e_1 \cong e_3 \circ (e_2 \circ
+e_1)(e3
+∘e2 )∘e1
+≅e3
+∘(e2
+∘e1 ).
+Interchange (2D Tiling): (e2∘e1)⊗(e4∘e3)≅(e2⊗e4)∘(e1⊗e3)(e_2 \circ e_1) \otimes
+(e_4 \circ e_3) \cong (e_2 \otimes e_4) \circ (e_1 \otimes e_3)(e2
+∘e1 )⊗(e4
+∘e3 )≅(e2
+⊗e4
+)∘(e1
+⊗e3 ).
+Therefore, any wired assembly A=(E,W)\mathcal{A} = (E, W)A=(E,W) compiles to an object
+that depends only on the isomorphism class of its combinatorial wiring graph —
+never on the chronological order in which 1-cells arrived or attached.
+3. Competition = Parallel 2-Cells (Plaquettes)
+Two (atomic or composite) 1-cells P1,P2P_1, P_2P1 ,P2 compete iff they share the exact
+same outer boundary: ∂−(P1)=∂−(P2)=X,∂+(P1)=∂+(P2)=Y.\partial^-(P_1) = \partial^-(P_2) =
+X, \qquad \partial^+(P_1) = \partial^+(P_2) = Y.∂−(P1 )=∂−(P2 )=X,∂+(P1 )=∂+(P2 )=Y.
+Together they form a combinatorial 2-cell (plaquette) □=(P1⇒P2):X→Y\square = (P_1
+\Rightarrow P_2) : X \to Y□=(P1
+⇒P2 ):X→Y.
+Notice how compete and compose unify strictly: if P1=edirectP1 = e{\mathrm{direct}}P1
+=edirect and P2=eb∘KeaP2 = e_b \circ_K e_aP2 =eb
+∘K ea , or if P1=eb1∘K1ea1P_1 =
+e{b1} \circ{K1} e{a1}P1 =eb1
+∘K1 ea1 and P2=eb2∘K2ea2P_2 = e{b2} \circ{K2} e{a_2}P2
+=eb2
+∘K2 ea2 , both rivalry and factored composition are graded on the same 2-cell
+□\square□.
+4. Combinatorial Compilation (Decidable Judgments & Exact
+Obstructions)
+Given a candidate assembly A=(E,W)\mathcal{A} = (E, W)A=(E,W) (and any closed 2-cells
+□\square□ inside it), compilation is a deterministic judgment producing either a compiled
+cell or an explicit combinatorial obstruction — never a vague score or a deletion ruling:
+1. Gate 1 — Port Typing (0-cell match): Every wire in WWW pairs an egress port of
+species σ\sigmaσ with an ingress port of the identical species σ∈Σ\sigma \in
+\Sigmaσ∈Σ.
+
+Failure ⟹ \implies⟹ Type Obstruction (σ+,σ−)(\sigma^+, \sigma^-)(σ+,σ−).
+2. Gate 2 — Pullback Feasibility (1-cell domain closure): Every wired port KKK
+satisfies domain closure:
+Deterministic case: imK(e1)⊆domK(e2)\mathrm{im}_K(e_1) \subseteq
+\mathrm{dom}_K(e_2)imK (e1 )⊆domK (e2 ) on D(X)D(X)D(X).
+Relational case: R(A)R(\mathcal{A})R(A) is non-empty on the ingress set.
+Failure ⟹ \implies⟹ Boundary Obstruction ω1=(K,x∗,k∗)\omega_1 = (K, x^,
+k^)ω1 =(K,x∗,k∗) witnessing a concrete ingress state x∗x^x∗ whose egress k∗ k^k∗
+falls outside the downstream domain.
+3. Gate 3 — 2-Cell Coherence & Polycausal Viability (Plaquette closure): On every
+closed 2-cell □=(P1,P2):X→Y\square = (P_1, P_2) : X \to Y□=(P1 ,P2 ):X→Y, compare
+outputs via a species-typed disagreement relation δY(P1(x),P2(x))\delta_Y(P_1(x),
+P_2(x))δY (P1 (x),P2 (x)) and compare energy vectors in (E,⪯)(\mathcal{E}, \preceq)(E,⪯):
+Glued (δY=0\delta_Y = 0δY =0 on D(X)D(X)D(X)): The 2-cell closes. If
+ε(P1)≺ε(P2)\vec{\varepsilon}(P_1) \prec \vec{\varepsilon}(P_2)ε(P1 )≺ε(P2 ) on
+D(X)D(X)D(X), P1P_1P1 captures the flux; if ε(P1)\vec{\varepsilon}(P_1)ε(P1 ) and
+ε(P2)\vec{\varepsilon}(P_2)ε(P2 ) are Pareto-incomparable, both coexist across
+distinct polycausal niches.
+Regime Split (δY=0\delta_Y = 0δY =0 on D1⊂D(X)D_1 \subset D(X)D1 ⊂D(X),
+≠0\neq 0=0 on D2D_2D2 ): Compiles on D1D_1D1 and emits a boundary
+restriction witness on D2D_2D2 (partitioning domains rather than erasing either
+expression).
+Open Plaquette Obstruction (δY(P1(x∗),P2(x∗))≠0\delta_Y(P_1(x^), P_2(x^))
+\neq 0δY (P1 (x∗),P2 (x∗))=0): Emits a first-class 2-cell obstruction ω2=
+(X,Y,x∗,δY)\omega_2 = (X, Y, x^*, \delta_Y)ω2 =(X,Y,x∗,δY ) that remains in the
+complex until discharged.
+5. Polycausal Evolution as Asynchronous Rewriting (No Global
+Clock)
+The state of the whole system is a finite combinatorial 2-complex K=(Σ, K1, K2,
+ϕ)\mathcal{K} = (\Sigma,; \mathcal{K}_1,; \mathcal{K}_2,; \vec{\phi})K=(Σ,K1 ,K2 ,ϕ ),
+where:
+K1\mathcal{K}1K1 is the set of active 1-cells (expressions), each carrying a channel-
+activation/flux vector ϕ(e)∈ E≥0\vec{\phi}(e) \in \mathcal{E}{\ge 0}ϕ (e)∈E≥0 ,
+K2\mathcal{K}_2K2 is the set of compiled 2-cells (glued compositions) and open
+obstructions ω1,ω2\omega_1, \omega_2ω1 ,ω2 .
+
+Evolution is an asynchronous local rewrite system on K\mathcal{K}K (a higher-order
+Petri net / tile-assembly dynamics — no global tick):
+1. Composition Firing (Growth): Two 1-cells sharing a compatible port KKK whose
+wiring passes Gates 1–2 with a favorable gradient on at least one active channel c∈Cc
+\in \mathcal{C}c∈C attach into a composite 1-cell + witnessing 2-cell. Both constituent
+1-cells remain intact (two stay two).
+2. Obstruction-Driven Plasticity (Internal Rewrite): When an obstruction ω\omegaω
+touches an expression eee's boundary, eee receives only its local boundary residual
+(x∗,δ)(x^*, \delta)(x∗,δ) (never the rival's internal state S(e′)S(e')S(e′)) and may rewrite
+S(e)↦S′(e)S(e) \mapsto S'(e)S(e)↦S′(e) (keeping id(e)\mathrm{id}(e)id(e)) to discharge
+ω\omegaω.
+3. Gap-Driven Bridge Creation: A Boundary Obstruction ω1\omega_1ω1 between ∂+
+(e1)\partial^+(e_1)∂+(e1 ) and ∂−(e2)\partial^-(e_2)∂−(e2 ) defines a typed hole H:∂+
+(e1)→∂−(e2)H : \partial^+(e_1) \to \partial^-(e_2)H:∂+(e1 )→∂−(e2 ) — an open structural
+potential that any newly arriving expression can fill.
+4. Flux Starvation (Non-Destructive Decay): When a channel's flux ϕc(e)→0\phi_c(e)
+\to 0ϕc (e)→0 (drained by a Pareto-dominating rival or blocked by undischarged
+obstructions), eee becomes quiescent (ϕ(e)=0\vec{\phi}(e) = \vec{0}ϕ (e)=0) rather
+than erased; new gradients or partners can re-energize it.
+One Forced Mathematical Necessity (Exogenous Boundary Condition): If every 0-cell
+in Σ\SigmaΣ and every channel in C\mathcal{C}C is purely internal to K\mathcal{K}K, any
+self-consistent cycle of expressions satisfies δY=0\delta_Y = 0δY =0 vacuously (zero
+obstruction, closed fantasy loop). Therefore, for compilation to carry non-trivial selective
+force, at least one boundary port or 2-cell constraint must be pinned to an exogenous
+source/sink outside K\mathcal{K}K's rewrite rules.
+Before we take the next step, two crisp mathematical forks sit directly on top of this
+calculus:
+1. Acyclic vs. Traced (Feedback) Wiring: Should valid wirings WWW be strictly acyclic
+DAGs (clean one-pass pullback compilation), or traced monoidal (allowing closed
+feedback loops Y→XY \to XY→X, which requires a fixed-point / equilibrium compilation
+check)?
+2. How the Exogenous Boundary Enters K\mathcal{K}K: Is the external source/sink
+modeled as pinned 1-cells (unmodifiable ground-truth morphisms g:X→Yg : X \to
+Yg:X→Y that form 2-cells against internal expressions) or as boundary potentials
+(fixed flux/constraint sinks on 0-cells)?
+
+Where do you want to tighten or push next?
+i don't want to phrase it as "energy" per se. how should we think about this in the abstract
+such that the logic is basically symmetric to how energy is in the physical world?
+In physics, "energy" is not a substance — it is an accounting invariant over admissible
+transitions. The reason kinetic, potential, structural (bond), and thermal energy share one
+word in nature is not that they look alike, but that they convert into one another across
+couplings, subject to strict conservation, directional irreversibility, gauge invariance,
+and sector constraints.
+Notice that this immediately sharpens our previous step: modeling polycausality as a bare
+Cartesian product ∏cVc\prodc V_c∏c Vc of disconnected channels actually _missed half of
+physical energy's logic, because in a disconnected product one mode can never convert
+into or pay for another.
+If you strip away every physical noun (Joules, mass, heat, springs), the exact abstract
+structure that has the identical logic is Resource Theory (a symmetric monoidal
+convertibility preorder) paired with Discrete Cohomology on the cell complex.
+Here is how it works in pure abstract terms:
+1. The Four Canonical Modes (Already Native to the
+Combinatorial Complex)
+You don't need to import physical metaphors — any combinatorial 2-complex of relations
+R(e)⊆D(X)×D(Y)R(e) \subseteq D(X) \times D(Y)R(e)⊆D(X)×D(Y) already has four intrinsic
+structural quantities that correspond 1-to-1 with physical energy modes:
+Physical Analog Pure Combinatorial / Abstract Quantity Potential Mismatch / Tension (dϕ,δ□d\phi,
+\delta_\squaredϕ,δ□ ): Unresolved
+difference across a boundary or non-closing
+2-cell loop
+Kinetic Flux / Activity (JJJ): Rate/volume of active
+state transitions or rewrites traversing a
+morphism
+Structural (Bond) Constraint (CCC): Reduction of free
+degrees of freedom — how tightly
+R(e)R(e)R(e) or a wiring e2∘Ke1e_2 \circ_K
+Where It Lives on
+K\mathcal{K}K
+0-cell
+coboundaries & 2-
+cell plaquettes
+1-cell currents
+Sub-relations /
+locked interfaces
+
+Physical Analog Pure Combinatorial / Abstract Quantity Where It Lives on
+K\mathcal{K}K
+Thermodynamic
+(Heat)
+e_1e2
+∘K e1 narrows D(X)×D(Y)D(X) \times
+D(Y)D(X)×D(Y)
+Slack / Multiplicity (SSS): Remaining
+indeterminacy ($\log
+R
+2. The Four Abstract Laws (Exact Symmetry to Physical Energy)
+What makes those four quantities behave with the exact logic of energy are four axioms:
+1. Transduction & Closure (First-Law Logic — Convertibility, Not Creation): Inside
+any closed sub-complex, total accounting is conserved across juxtaposition (⊗\otimes⊗)
+and wiring (∘K\circ_K∘K ). Modes transduce into one another across couplings: you pay
+for higher Constraint (sharpening an expression or locking two expressions into a
+composition) by consuming an open Mismatch/Tension and exhausting Slack, or by
+converting Mismatch into active Flux (plastic search/rewriting). Nothing is minted from
+nothing.
+2. Asymmetric Grade / Monotonicity (Second-Law Logic — Resource Preorder
+⪰\succeq⪰): Following Lieb–Yngvason / Coecke–Fritz–Spekkens resource theory,
+configurations carry a directed convertibility preorder A⪰BA \succeq BA⪰B ("AAA can
+transform into BBB without external input"):
+Constraint →\to→ Slack is always free (an expression can always loosen its
+domain, drop structure, or decay into tautology/noise).
+Slack →\to→ Constraint is strictly forbidden in a closed complex. Tightening
+structure requires coupling to an open external Mismatch across the boundary of
+K\mathcal{K}K.
+3. Gauge Invariance & Cohomological Driving (Field Logic — Only Differences Move
+Anything): Absolute levels on 0-cells are pure gauge (ϕ↦ϕ+const\phi \mapsto \phi +
+\text{const}ϕ↦ϕ+const changes nothing). A uniform level everywhere is stasis. Flux and
+rewriting occur if and only if:
+there is a non-zero boundary difference (dϕ≠0d\phi \neq 0dϕ=0 across a 1-cell), or
+there is non-zero 2-cell curvature (δ□≠0\delta_\square \neq 0δ□ =0) around a
+plaquette — a non-exact loop where no static potential assignment ϕ\phiϕ on 0-cells
+can balance the square, forcing persistent circulation or internal plastic rewrite.
+4. Protected Sectors (Noether / Superselection Logic — Why It Remains
+Polycausal): Why doesn't inter-convertibility collapse everything back into one scalar
+"fitness"? For the exact same reason physics doesn't collapse into Joules alone:
+
+conversions only occur across admissible transducers (1-cells), and independent
+symmetries / port species carry distinct conserved charges (sectors). Surplus
+capacity in Sector A cannot buy away a boundary obstruction in an uncoupled Sector B
+unless a valid 1-cell actually bridges them.
+In One Sentence
+Instead of "energy," think of the dynamics as graded resource transduction over a
+cohomological cell complex: Mismatch (dϕ,δ□d\phi, \delta_\squaredϕ,δ□ ) drives Flux
+(JJJ) to lock in Constraint (CCC) while exhausting Slack (SSS), conserved within closed
+loops, asymmetric in grade, and partitioned into incommensurable symmetry/port
+sectors so evolution stays genuinely polycausal.
+Does Mismatch / Flux / Constraint / Slack across protected sectors hit the exact
+abstract symmetry you're after — and if so, should we write the exact combinatorial
+transition law (the rewrite condition for when a step fires) directly in those four terms?
+yes, beautiful. Acyclic vs. Traced (Feedb… how does all of obeliskal prior art treat this
+question? Levin? the quantum evolutionary game theorists? Across all three — Obelisk’s
+own codebase/notes, Levin, and quantum evolutionary game theory — nobody stays purely
+acyclic, and nobody allows raw unguarded loops either. All three hit the exact same split
+between stateless feed-forward composition and boundary- or fixed-point-guarded
+feedback. 1. Obeliskal Prior Art (v6, v5, v3, formalgen, Pijul) Obelisk actually splits cleanly
+by layer: Exterior 1-cells are ordered (acyclic); crossing Γ 0 Γ 0 introduces feedback and
+breaks global time-DAGs: In ThreeOrders.lean, every exterior cell satisfies 0 < 𝑥 ≤ 𝑦 ≤ 1
+0<x≤y≤1. Serial wiring ( 𝑥 , 𝑘 ) (x,k) with ( 𝑘 , 𝑦 ) (k,y) forces 𝑥 ≤ 𝑘 ≤ 𝑦 x≤k≤y — a strict
+partial order with no non-trivial exterior directed cycle (any step with 𝑦 < 𝑥 y<x crosses Γ 0 Γ
+0 into the interior). Likewise, formalgen’s StringDiagram (/tmp/fg/formalgen-
+main/src/formalgen/core/diagram.py) is a strictly feed-forward list of laws. Feedback lives
+across the exterior ↔ ↔ interior boundary: SetpointSignal.lean explicitly defines a closed
+feedback operator coupledTick : E × I → E × I ("exterior law plus feedback, interior law
+driven by the port"), noting the midpoint solvability condition required when stepping
+implicitly (Cayley fixed-point solvability). No global causal DAG: Obstructions.lean
+(swap_breaks_time_order) proves the setpoint swap Φ : ( 𝑥 , 𝑦 ) ↦ ( 𝑦 , 𝑥 ) Φ:(x,y)↦(y,x)
+destroys any global time-order DAG reading, while Plaquette.lean and
+ObeliskV6/Cocycles/OrderThree.lean treat closed undirected/oriented loops not as
+execution paradoxes, but as holonomy / cocycle observables. Unresolved stateless cycles
+= first-class obstructions, not crashes: Pijul allows directed cycles in its graph ( 𝑢 ⇝ 𝑣 ⇝ 𝑢
+u⇝v⇝u) and classifies them as a Cyclic Conflict — a valid, persistent obstruction state until
+a patch resolves it. obelisk-v3 claim graphs (crosscut-claimgraphs.md, auditing Lara,
+
+arXiv:2609.25421): support trees are acyclic, while attack graphs permit cycles and compile
+them deterministically via Dung’s grounded semantics (least fixed point) — leaving an
+unbroken mutual cycle labeled contested rather than throwing a type error or picking an
+arbitrary winner. 2. Michael Levin (TAME, Bioelectricity & Multi-Scale Competency) For
+Levin, strictly acyclic wiring cannot even express agency (teleonomic): The atom of
+competency is a closed feedback loop (TOTE): In TAME (arXiv:2201.10346) and Fields &
+Levin (2022, audited in S2-simulation-two-levels.md), goal-directedness (teleonomic) is
+literally a Test–Operate–Test–Exit homeostatic feedback loop around a stored setpoint. A
+pure DAG is passive feed-forward physics; feedback is what lets a system absorb
+perturbations and reach equifinality. Tissue composition is cyclic and "compiles" via
+attractors: Gap-junction bioelectric networks are bidirectional cyclic graphs ( 𝑉 m e m ↔ V
+mem ↔ ion channels ↔ ↔ neighbors). A cellular collective "compiles" into a stable
+morphology when that cyclic network has a contractive attractor (pattern memory) — e.g.,
+the two-headed planarian setpoint stored latently in bioelectrics. Runaway positive
+feedback or failure to settle into the collective attractor is morphogenetic breakdown
+(cancer). Where acyclicity survives: Only in epistemic isolation across scales — subunits
+interact strictly across Markov blankets ("knowing nothing of the higher problem space"),
+while higher scales deform the energy/setpoint landscape downward rather than forming
+arbitrary cross-scale spaghetti wires. 3. Quantum Evolutionary Game Theorists (&
+Quantum Process Theory) This literature (audited in depth in Q2-quantum-evolutionary-
+games.md) surfaces three sharp theorems on loops vs. DAGs: Pure unbroken unitary loops
+kill evolutionary dynamics (Flitney & Abbott quant-ph/0408070 §4, Q2 L1216): Single-shot
+quantum games (Eisert–Wilkens–Lewenstein, Marinatto–Weber, Iqbal & Toor quant-
+ph/0106135 v3 Nov 2026 / arXiv:2607.21103) are acyclic circuits. If you try to wire repeated
+plays into one unbroken coherent unitary loop without intermediate
+measurement/decoherence, "maintaining coherence throughout the game removes the
+dynamic aspect since the players can get no information on the success of previous
+moves." Feedback must pass through an observable boundary/record step. Feedback
+loops in quantum evolutionary learning generally cycle (recur) rather than converge to a
+static fixed point: In matrix multiplicative weights / quantum replicator dynamics (Jain,
+Piliouras & Sim 2022, arXiv:2211.01681, Q2 L270–300; Lotidis, Mertikopoulos & Bambos
+2023, arXiv:2302.02333, Q2 L310–358), closing the payoff-gradient feedback loop over
+density matrices in zero-sum games with interior equilibria yields Poincaré recurrence with
+conserved quantum relative entropy 𝑆 ( 𝜌 ∗ ∥ 𝜌 ( 𝑡 ) ) + 𝑆 ( 𝜎 ∗ ∥ 𝜎 ( 𝑡 ) ) S(ρ ∗ ∥ρ(t))+S(σ ∗
+∥σ(t)) — never static point convergence. Even in quantum common-interest games (Lin,
+Piliouras, Sim & Varvitsiotis 2025, arXiv:2302.04789, Q2 L364–375), classical convergence
+to Nash breaks down because of non-commutative eigenvector rotation. Implication: If
+traced compilation demanded convergence to a single static fixed point, it would wrongly
+reject conservative/recurrent quantum-game equilibria! Traced Monoidal Categories &
+Indefinite Causal Order (Joyal–Street–Verity 1996; Abramsky–Coecke 2004; Oreshkov–
+
+Costa–Brukner 2012 process matrices): Categorical quantum mechanics uses traced
+monoidal categories ( T r 𝑋 , 𝑌 𝑈 : 𝐶 ( 𝑋 ⊗ 𝑈
+, 𝑌 ⊗ 𝑈 ) → 𝐶 ( 𝑋 , 𝑌 ) Tr X,Y U
+:C(X⊗U,Y⊗U)→C(X,Y)) to close feedback wires. In quantum process matrices ( 𝑝 ( 𝑎 𝑏 ∣ 𝑥
+𝑦 ) = T r [ 𝑊 ( 𝑀 𝑎 𝑥 ⊗ 𝑀 𝑏 𝑦 ) ] p(ab∣xy)=Tr[W(M a x ⊗M b y )]), dropping a global causal
+DAG permits indefinite causal order (like the quantum switch, which beats every acyclic
+circuit on causal games) — iff the loop operator 𝑊 W passes a linear/SDP consistency
+check ( T r [ 𝑊 𝑀 ] = 1 Tr[WM]=1 for all local CPTP maps) that rules out grandfather-
+paradox blowups. What All Three Imply Together for That Fork A strict DAG-only rule is too
+weak (it bans Levin’s TOTE homeostatic loops, SetpointSignal’s boundary feedback, and
+non-DAG causal/process composition), while unguarded instantaneous loops with naive
+point-fixpoint compilation are unsound (they either blow up or reject conservative/recurrent
+quantum-game orbits). The clean mathematical answer all three point to is Guarded Traced
+Monoidal Compilation: Stateless / instantaneous wires default to acyclic pullback; closing
+an instantaneous loop compiles only if it carries a consistency/fixed-point witness
+(Conway/contraction/Cayley solvability or grounded least-fixpoint), and otherwise compiles
+to a first-class Cyclic Obstruction / contested cell (Pijul / Lara). Boundary- or state-mediated
+trace (Tr across an explicit state/record port, as in SetpointSignal.coupledTick, Levin’s
+TOTE loop, and measured quantum-game rounds) is always well-typed, and compilation
+classifies the closed loop into one of three exact regimes instead of assuming a single point
+limit: contractive attractor (Levin homeostasis), conservative/recurrent orbit (Jain–Piliouras
+quantum replicator invariant), or divergent obstruction. so do some research on markovian
+blankets and "quantum babbling" as well on this. my instinct is that levin is right about
+everything lol. my instinct is also that these "traces" are really mediated by the compiling
+and composing as well Both instincts hold up remarkably well under the actual math — with
+two sharp technical refinements on Levin that explain why compilation has to mediate the
+trace rather than letting wires loop freely. (Note: your own repos already have two deep
+primary-source audits and an executed experiment directly on this:
+free_energy_blankets.md, mind_meld_boundaries.md, and obelisk-v2’s boundary_babbling
+lab.) 1. Markov Blankets & Cycles: Why Levin Is Right — and Where Classical Graph
+Blankets Break Why a raw cyclic graph does NOT give you a Markov blanket for free:
+Pearl’s Markov blanket works automatically only on acyclic DAGs. In cyclic perception–
+action loops ( 𝜂 → 𝑠 → 𝜇 → 𝑎 → 𝜂 η→s→μ→a→η), Biehl, Pollock & Kanai (2021), Aguilera
+et al. (arXiv:2105.11203), and Heins & Da Costa (arXiv:2205.10190) proved that missing
+direct arrows between internal ( 𝜇 μ) and external ( 𝜂 η) states do not guarantee conditional
+independence ( 𝜇 ⊥ 𝜂 ∣ 𝑏 μ⊥η∣b): non-reversible solenoidal flow ( 𝑄 ≠ 0 Q  =0) across a
+cycle induces hidden cross-couplings unless specific orthogonality conditions ( 𝑄 𝜂 𝑠 𝐻 𝑠 𝜇
+= 0 Q ηs H sμ =0, 𝐻 𝜂 𝑎 𝑄 𝑎 𝜇 = 0 H ηa Q aμ =0) hold (free_energy_blankets.md). And
+Pearson (Oct 2026, arXiv:2610.27235) showed empirically on self-replicating reaction–
+diffusion spots that conditioning on an uncompiled boundary flux actually increases
+interior–exterior mutual information by +73% instead of screening it. How Fields, Friston,
+
+Glazebrook & Levin (arXiv:2112.15242) fix it: Instead of hoping a cyclic state graph
+happens to decouple, they replace the blanket with an explicit boundary register (a
+holographic screen 𝐵 B of discrete ports/qubits) that the two sides alternately write (active /
+egress) and read (sensory / ingress) (mind_meld_boundaries.md). That matches Obelisk’s
+SetpointSignal.lean (coupledTick + return_after_exterior_reset): conditional independence
+holds by construction because interaction is forced to factor through explicit typed setpoint
+ports. The two places to watch Levin’s biology carefully: Nested blankets vs. entanglement
+collapse: In Kirchhoff et al. (2018), composed agents form "Markov blankets of Markov
+blankets" (parts keep autonomy inside a larger blanket). In Levin’s TAME
+(arXiv:2201.10346), gap junctions strip origin metadata to create a partial "mind meld", and
+in Fields–Friston–Glazebrook–Levin (arXiv:2112.15242 Result 3), unbounded isolated
+coupling drives ∣ 𝐴 𝐵 ⟩ ∣AB⟩ to full entanglement — dissolving the individual blankets
+completely. Because Obelisk enforces "two stay two", composition must build a nested
+outer blanket (works/), never dissolve the inner ones. Competency masking (Shreesha &
+Levin 2023): Local homeostatic feedback loops inside a blanket can mask a broken internal
+law on familiar inputs, requiring exogenous perturbations to expose it. 2. "Quantum
+Babbling": How Uncalibrated Blankets Learn Boundaries Three exact threads meet in
+"quantum babbling": Unshared Reference Frames Look Like Noise (Fields & Marcianò
+arXiv:1911.09331 Theorem 1; PMC8327199): Sharing a Markov blanket screen 𝐵 B does
+not mean two agents share a Quantum Reference Frame (QRF) (the coordinate/semantic
+interpretation of the ports), and no finite bit string sent across 𝐵 B can prove two frames
+match. Before calibration, an unshared frame across a blanket presents operationally as
+classical noise / decoherence. Motor / Boundary Babbling + Interferometric Memory
+(arXiv:2610.17322): Just as developmental "motor babbling" wiggles actuators randomly to
+discover sensorimotor invariants before goal-directed control exists, quantum/boundary
+babbling sends exploratory action pulses across ports and reads the anonymous replies to
+discover hidden structure behind a noisy boundary. In Mukherjee et al. (Oct 2026,
+arXiv:2610.17322) — the interferometric memory paper you flagged — purely memoryless
+Markovian channels force visibility to decay monotonically, so any phase/visibility revival
+across sequential probes is an operational witness of non-Markovian memory (information
+backflow from the hidden interior). What obelisk-v2 Already Proved Empirically
+(boundary_babbling): In results.md, shared-results.md, and reply-learning-results.md:
+Single-port marginals are pure 50/50 noise (0.2500 Brier). The signal lives entirely in the
+non-commutative loop of (port pulsed → → interior state rotation → → subsequent port
+pulsed → → reply) (Radial → vertical gives 74.1% coherent vs. 59.9% dephased classical).
+When evolving populations share that interior anonymously and learn only from public port
+choices and their own sampled replies, selection spontaneously discovers port-alternating
+(76.6%–83.9% opposite-port) probe policies — learning the shape of the boundary without
+ever seeing inside it. 3. Why Your Second Instinct Is the Exact Mathematical Key: Traces
+Are Mediated by Composing & Compiling In applied category theory (Toby St. Clere
+
+Smithe’s Compositional Active Inference, arXiv:2109.04461 / 2208.12173, using Bayesian
+lenses & statistical games; Spivak’s Polynomial Functors Poly; and Fields, Glazebrook &
+Marcianò’s Cone–Cocone Diagrams → → TQFT cobordisms, arXiv:2205.13184), a
+feedback trace (Tr) is not a standalone wire drawn from a box back to itself — it is
+generated by composition and gated by compilation: Every expression is inherently
+bidirectional at its blanket (a Lens / Open Interface): An expression doesn’t just map
+ingress → egress one way; its Markov blanket is a pair (forward active output / prediction
+going out; backward sensory reply / residual / free-energy gradient coming back). On a
+single isolated expression, that loop is open — there is no self-loop yet. Composing two
+blankets is what closes the trace: When you compose Expression 𝑒 1 e 1 with Expression 𝑒
+2 e 2 (or compose an expression 𝑒 e across Γ 0 Γ 0 with the interior substrate), 𝑒 1 e 1 ’s
+active egress drives 𝑒 2 e 2 ’s sensory ingress and 𝑒 2 e 2 ’s response/residual flows back
+into 𝑒 1 e 1 ’s sensory ingress across the shared port 𝐾 K. Internalizing that shared
+boundary 𝐾 K inside the outer composite blanket B l a n k e t ( 𝑒 2 ∘ 𝐾 𝑒 1 ) Blanket(e 2 ∘ K
+e 1 ) is the categorical trace T r 𝐾 Tr K ! At the outer diagram level, expressions assemble
+cleanly as nested blankets (no arbitrary spaghetti cycles). Inside every compiled junction 𝐾
+K, bidirectional action–reply feedback runs automatically. Compiling is the phase transition
+from Babbling to a Valid Trace: Pre-compilation (Babbling): Two blankets touch at a
+candidate interface with unaligned frames. Exploratory pulses and replies cross 𝐾 K to test
+whether predictive mutual information / invariant alignment emerges above noise.
+Compilation check: The compiler verifies blanket integrity (interactions factor strictly through
+typed port 𝐾 K, preventing Aguilera/Pearson blanket leakage and preserving "two stay two")
+and classifies the resulting closed trace across 𝐾 K: Homeostatic / contractive trace ⟹
+⟹ compiles into a stable nested blanket (Levin’s TOTE / Cone–Cocone commutativity).
+Conservative / coherent recurrent trace ⟹ ⟹ compiles as a persistent
+oscillatory/interferometric coupling (quantum game / boundary_babbling memory mode).
+Frame-incoherent or divergent trace ⟹ ⟹ fails to compile as a composite blanket and
+emits a 2-cell obstruction (Fields–Glazebrook contextuality / non-commuting square),
+driving local plasticity or decoupling. Bottom line for the main thread’s fork: You don’t have
+to choose between "strictly acyclic DAG" and "arbitrary cyclic wiring graphs." If every
+expression is a Markov-blanket lens, then outer structural composition is clean nesting of
+blankets, and every feedback trace is strictly the compiled bidirectional handshake across a
+composed boundary port. --- see this as well. this is your in no uncertain terms answer to
+the previous question 1 as well.
+That locks Question 1 completely — and once you upgrade 1-cells from one-way relations
+to stateful Markov-blanket lenses, Question 2 collapses automatically into the exact
+same primitive.
+Look at what drops out when you put Poly / Bayesian lenses together with
+SetpointSignal.lean's coupledTick and our four transduction modes (Mismatch, Flux,
+
+Constraint, Slack):
+1. Upgrading the 0-Cells and 1-Cells (Polarized Screens & Stateful
+Lenses)
+1. 0-Cell Screen (σ∈Σ\sigma \in \Sigmaσ∈Σ): Every boundary port is an explicit
+holographic register ( Fields–Friston–Glazebrook–Levin) split into a forward–
+backward pair: σ=(Aσ, Rσ)\sigma = (A\sigma,; R\sigma)σ=(Aσ ,Rσ ) where
+AσA\sigmaAσ is the discrete set of active / outgoing writes and RσR\sigmaRσ is the
+discrete set of sensory / incoming replies. (For a multiset boundary XXX,
+AX=∏σ∈XAσAX = \prod{\sigma \in X} A\sigmaAX =∏σ∈ X Aσ and RX=∏σ∈ XRσR_X =
+\prod{\sigma \in X} R_\sigmaRX =∏σ∈X Rσ .)
+2. 1-Cell Expression (e:X⇆Ye : X \leftrightarrows Ye:X⇆Y): An expression is a stateful
+lens over its opaque internal state space S(e)S(e)S(e):
+acte:S(e)×AX→AY,upde:S(e)×AX×RY→RX×S(e).\mathrm{act}_e : S(e) \times A_X \to
+A_Y, \qquad \mathrm{upd}_e : S(e) \times A_X \times R_Y \to R_X \times S(e).acte
+:S(e)×AX →AY ,upde :S(e)×AX ×RY →RX ×S(e).
+Blanket integrity holds by construction (preventing Aguilera/Biehl solenoidal
+leakage and Pearson's +73%+73%+73% uncompiled flux bleed): nothing outside
+eee ever reads or writes S(e)S(e)S(e); interaction factors strictly through (AX,RX)
+(A_X, R_X)(AX ,RX ) and (AY,RY)(A_Y, R_Y)(AY ,RY ), carrying zero origin metadata.
+2. Why Composing Generates the Trace (and Preserves "Two
+Stay Two")
+When e1:X⇆Ke_1 : X \leftrightarrows Ke1 :X⇆K and e2:K⇆Ye_2 : K \leftrightarrows Ye2
+:K⇆Y compose across a shared screen K=(AK,RK)K = (A_K, R_K)K=(AK ,RK ):
+The outer internal state space is the factored product S(e2∘Ke1)=S(e1)×S(e2)S(e_2
+\circ_K e_1) = S(e_1) \times S(e_2)S(e2
+∘K e1 )=S(e1 )×S(e2 ) — creating a nested outer
+Markov blanket ( Kirchhoff) while preserving individual internal boundaries (two
+stay two, blocking Fields–Friston Result 3 entanglement dissolution).
+Inside KKK, the feedback trace TrK\mathrm{Tr}_KTrK closes automatically in one
+coupled step: k+=acte1(s1,x+),y+=acte2(s2,k+)k^+ = \mathrm{act}{e_1}(s_1, x^+),
+\qquad y^+ = \mathrm{act}{e2}(s_2, k^+)k+=acte1 (s1 ,x+),y+=acte2 (s2 ,k+)
+(k−,s2′)=upde2(s2,k+,y−),(x−,s1′)=upde1(s1,x+,k−).(k^-, s_2') = \mathrm{upd}{e2}(s_2,
+
+k^+, y^-), \qquad (x^-, s_1') = \mathrm{upd}{e_1}(s_1, x^+, k^-).(k−,s2′ )=upde2 (s2
+,k+,y−),(x−,s1′ )=upde1 (s1 ,x+,k−).
+There are zero ad-hoc feedback wires at the outer diagram level: outer structure is clean
+hierarchical blanket nesting, and every trace is strictly the bidirectional handshake across
+an internalized screen KKK.
+3. Question 2 Resolves Automatically: The Exogenous Interior Is
+a Sealed Lens Across Γ0\Gamma
+0Γ0
+_
+Look at coupledTick in SetpointSignal.lean: coupledTick(sE,sI)=(add(ext sE)(back sI),
+inside sI (port sE)).\mathrm{coupledTick}(s_E, s_I) = \big(\mathrm{add}(\mathrm{ext}, s_E)
+(\mathrm{back}, s_I),; \mathrm{inside}, s_I, (\mathrm{port}, s_E)\big).coupledTick(sE ,sI )=
+(add(extsE )(backsI ),insidesI (portsE )). That is literally lens composition across
+Γ0\Gamma_0Γ0 against a stateful interior III whose internal update law inside is sealed
+outside K\mathcal{K}K's rewrite rules!
+We don't need separate machinery for "pinned 1-cells" vs. "0-cell potentials":
+horizontal composition (e2∘Ke1e2 \circ_K e_1e2
+∘K e1 ) wires expressions into nested
+blankets, and boundary composition (e∘Γ0Ie \circ{\Gamma_0} Ie∘Γ0 I) couples any
+blanket to the exogenous world.
+And this explains mathematically why I must be stateful rather than a static lookup
+table: as SetpointSignal.swapped_writes_return_after_reset and
+boundary_babbling proved, static endpoint totals are blind to 2×22 \times 22×2
+pairing swaps ( 0.2500 Brier single-port marginals), whereas sequential non-
+commutative pulse–reply loops across two ports ( radial -> vertical) expose the
+hidden pairing via interferometric memory backflow ( Mukherjee).
+4. Compiling as the Exact Phase Transition: Babbling →\to→
+Classified Trace
+Across any candidate junction KKK (or Γ0\Gamma_0Γ0 ), our four resource modes
+(Mismatch, Flux, Constraint, Slack) now govern an exact three-stage combinatorial
+lifecycle:
+1. Pre-Compiled Regime — Quantum / Boundary Babbling (Unaligned Frames): Two
+blankets touch at KKK without a shared reference frame ( Fields & Marcianò QRF
+theorem). Single-step marginals present as pure Slack (50/50 noise). Exploratory
+
+pulse–reply Flux (k1+,k1−,k2+,k2−,… )(k^+_1, k^-_1, k^+_2, k^-_2, \dots)(k1+ ,k1− ,k2+
+,k2− ,…) probes whether sequential mutual information / visibility revival exceeds the
+memoryless decay bound — discovering a frame map τK\tau_KτK on (AK,RK)(A_K,
+R_K)(AK ,RK ) before any formal commitment.
+2. Trace Compilation Check (TrK\mathrm{Tr}_KTrK Judgment): Given candidate
+frame alignment on KKK, compilation checks blanket factorization
+(S(e1)⊥S(e2)∣KS(e_1) \perp S(e_2) \mid KS(e1 )⊥S(e2 )∣K) + domain closure on
+(AK,RK)(A_K, R_K)(AK ,RK ), and classifies the closed trace orbit on S(e1)×S(e2)S(e_1)
+\times S(e_2)S(e1 )×S(e2 ) into three exact combinatorial verdicts:
+Compiled — Contractive / Homeostatic ( Levin TOTE): Mismatch contracts along
+the orbit (Δδ<0\Delta \delta < 0Δδ<0) onto an invariant attractor set, converting
+open Mismatch + Slack into locked Constraint.
+Compiled — Coherent / Conservative ( Jain–Piliouras / boundary_babbling):
+Zero net dissipation (ΔS=0\Delta S = 0ΔS=0) with a conserved relative-entropy /
+interferometric invariant along a bounded recurrent orbit (preserving legitimate
+quantum-game and non-Markovian memory dynamics that naive point-fixpoint
+compilers would reject).
+Uncompiled — First-Class Obstruction: Frame incoherence, domain escape
+(k+∉AKk^+ \notin A_Kk+∈/AK ), unbroken stateless mutual attack ( Pijul cyclic
+conflict / Dung contested), or unbounded divergence ( Levin morphogenetic
+breakdown). Emits a persistent 2-Cell / Trace Obstruction ωK\omega_KωK
+without deleting either expression.
+3. Post-Compilation Anti-Masking ( Shreesha–Levin Lock): Because local homeostatic
+contraction inside S(e)S(e)S(e) can mask a broken structural law on familiar inputs,
+compiled blankets remain subject to multi-port / out-of-setpoint perturbations
+across Γ0\Gamma_0Γ0 — testing whether Constraint actually transferred or local
+plasticity merely absorbed a single point defect.
+Everything now sits on one mathematical object (stateful lenses over polarized screens)
+and one operation (screen-mediated trace compilation driven by
+Mismatch/Flux/Constraint/Slack transduction).
+Where do we walk next from this core:
+1. Map the 12 tags and the One Rule directly onto invariants of this lens–trace lifecycle
+(seeing which tags are exact mathematical properties of a lens/trace vs. where the
+4×34 \times 34×3 grid itself bends), or
+2. Map how patch algebra / persistent cell state (the Pijul / combinatorial substrate
+question) represents stateful lenses, nested blankets, and first-class trace obstructions?
+
+we checkpoint here. this must be airtight and i mean perfection. these are our core
+invariants, the actual source code. there's no going back. do you understand how serious
+this is? it needs to be rigorously shown combinatorially, logically, geometrically.
+Understood — prose isn't enough for a constitutional floor, so I formalized and kernel-
+checked the entire three-pillar core directly in Lean 4.36.0 core (zero Mathlib) alongside an
+exact rational ( Fraction / int) rival-control testbench.
+Constitutional Checkpoint Spec: obelisk_v4_core_invariants_checkpoint.md
+Lean 4.36.0 Kernel Source ( SHA-256:
+10a649d786c517067d445f1ac55d9b1a33bcbf49aa7deae2be5c1193ccacf561):
+CoreInvariants.lean
+Exact Rational Rival-Control Engine: core_invariants_verify.py
+Verification Status
+Kernel Purity: 35 theorems and inhabitance/non-vacuity witnesses compile with 0
+errors, 0 warnings, 0 sorry/ admit, 0 native_decide, 0 custom axioms, and 0
+Classical.choice (100% constructive: 11 theorems depend on zero axioms at all;
+the remaining 24 use only [propext] / [propext, Quot.sound] from Int
+arithmetic).
+Rival Controls: All 9 exact Fraction/ int rival comparisons pass ( EXIT = 0).
+Three Cracks Caught & Sealed by Kernel-Checking It
+1. Backward-reply screen closure (Combinatorial): A bidirectional Markov-blanket lens
+can pass forward domain checks while its backward reply k−∈RKk^- \in R_Kk−∈RK
+escapes upstream admissibility. PreservesScreen now enforces bidirectional closure
+( validA + validR + state invariant) and proves transport across serial ∘l\circ_l∘l ,
+parallel ⊗l\otimes_l⊗l , and partial contraction ∘K\circ_K∘K ( wireK).
+2. Signed cocycle pasting vs. premature ∣⋅∣|\cdot|∣⋅∣ (Geometric): Taking ∣⋅∣|\cdot|∣⋅∣ on
+a 2-cell plaquette breaks pasting additivity across adjacent squares ( |5| + |-3| ≠
+|2|). Keeping signed holonomy Ω(P1,P2)\Omega(P_1, P_2)Ω(P1 ,P2 ) preserves the
+exact 1-cocycle law Ω(P1,P3)=Ω(P1,P2)+Ω(P2,P3)\Omega(P_1, P_3) = \Omega(P_1,
+P_2) + \Omega(P_2, P_3)Ω(P1 ,P3 )=Ω(P1 ,P2 )+Ω(P2 ,P3 ) across pasted lens
+plaquettes.
+3. Cross-pillar unification of scale cones and feedback traces (Combinatorial ×
+Logical × Geometric): Proved ( closed_multiscale_feedback_must_cross_gamma0
++ lens_comp_eq_setpointCoupledTick) that exterior expressions paste acyclically
+upward in scale (0<x≤k≤y≤L0 < x \le k \le y \le L0<x≤k≤y≤L), closing any non-trivial two-
+scale feedback loop (x≠yx \neq yx=y) necessarily crosses Γ0\Gamma_0Γ0 into a
+
+strict interior dual cell (y,x)(y, x)(y,x), and Obelisk.coupledTick is definitionally
+equal ( rfl) to Lens.comp across Γ0\Gamma_0Γ0 .
+Inspect CoreInvariants.lean and obelisk_v4_core_invariants_checkpoint.md. Holding right
+at this checkpoint until you confirm the constitutional invariants are locked or call out any
+axiom/definition to tighten further.
+Obelisk V4 Core Invariants Checkpoint
+now let's circle back to how it must be treated and applied in a computational software etc
+sense
+Translating CoreInvariants.lean faithfully into software forces five concrete architectural
+rules. Every time standard AI/software tooling violates one of these five, it breaks one of the
+theorems we just proved.
+1. An Expression in Software Is an Isolated Process/Package
+Behind a Two-Function ABI (Never Loose Shared Files)
+From Lens X Y & markov_blanket_screen_factorization: If two expressions can
+import each other's internal helpers, read global repo docs, or share mutable memory,
+you get off-screen solenoidal leakage and the Markov blanket collapses.
+Software rule: Every expression is a self-contained directory/sandbox with opaque
+private state SSS and only two public boundary hooks bound to declared 0-cell screen
+schemas (A,R,validA,validR)(A, R, \mathrm{validA}, \mathrm{validR})
+(A,R,validA,validR):
+act(state, a_in) -> a_out
+upd(state, a_in, r_out) -> (r_in, state_next)
+Why this generalizes cleanly: The engine inside that directory can be deterministic
+Python/Rust/Lean, a numerical solver, or a human+LLM session rewriting internal code
+during upd. To the outer system, all of them expose the identical lens ABI — and an
+LLM working inside one expression's sandbox literally sees only its own local files and
+typed screen packets (a_in, r_out).
+2. The Core Engine Is a Combinatorial Compiler, Not a Round-
+Based Orchestrator Loop
+From interchange_law, two_stay_two_factorization, preservesScreen_comp,
+& compilePlaquetteAt: A for epoch in range(T): loop bakes chronological
+execution order into state, violating 2D interchange.
+
+Software rule: Treat the runtime like an incremental build system / compiler over a
+2-complex:
+0-cells ( screens): Immutable, content-addressed schemas defining (A, R),
+bidirectional validators validA/ validR, and an abelian comparison chart z for
+defects.
+1-cell check: Verifies bidirectional screen closure ( validA forward and validR
+backward) before allowing a wire to attach.
+Compositions ( works): Never text-merge two expressions into one file
+( two_stay_two). A work is a declarative wiring manifest (canonical DAG of
+nested blankets) holding the product state (S1,S2,… )(S_1, S_2, \dots)(S1 ,S2 ,…).
+By interchange_law, its canonical hash depends solely on the wiring topology
+— zero timestamps, zero build-order sensitivity.
+Trace & Plaquette diagnostics (non-destructive):
+Internalized junctions KKK run classify_trace →\to→
+COMPILED_CONTRACTIVE, COMPILED_COHERENT, or a persistent Trace
+Obstruction object.
+Parallel paths (P1,P2):X⇆Y(P_1, P_2) : X \leftrightarrows Y(P1 ,P2 ):X⇆Y run
+compilePlaquetteAt →\to→ GLUED, domain split, or a persistent signed 2-
+Cell Obstruction object (X, Y, x*, signed_defect) — retaining both
+P1P_1P1 and P2P_2P2 intact ("no rulings").
+3. system/ (Γ0\Gamma
+_
+0Γ0 Interior) Must Sit Across an OS /
+Permission Boundary and Be Stateful
+From lens_comp_eq_setpointCoupledTick,
+exogenous_necessity_for_constraint_growth,
+lens_plaquette_cocycle_and_H0_necessity,
+shreesha_levin_masking_and_unmasking, &
+quantum_babbling_noncommutative_memory:
+1. Hard read/write boundary: system/ is literally the sealed interior lens coupled to
+exterior blankets only through coupledTick across Γ0\Gamma_0Γ0 . Expression
+sandboxes must have zero filesystem/env read access to system/'s held-out
+probes and state; if they can read system/, Γ0\Gamma_0Γ0 vanishes.
+2. Multi-regime / switched probes (not static unit tests): Static test suites fail
+shreesha_levin_masking_and_unmasking (local plastic offsets mask broken laws
+at a familiar setpoint x0x0x0 ). system/ must issue burn-on-use, out-of-setpoint
+perturbations (x1≠x0x_1 \neq x_0x1 =x0 ) across regimes — and catches
+H0H^0H0 common-mode errors where two wrong expressions agree
+(δ□=0\delta\square = 0δ□ =0).
+
+3. Babbling protocol for uncalibrated germs/: Before a raw expression has locked
+onto a formal screen, it interacts across candidate ports via sequential pulse–reply
+babbling ( act →\to→ reply →\to→ act →\to→ reply), testing whether non-
+Markovian predictive mutual information emerges above marginal noise before
+committing to a compiled interface.
+4. Scheduling & The One Rule Are Driven by Resource
+Accounting ( M, J, C, S Across Protected Sectors)
+From zero_drive_stasis, no_spontaneous_slack_to_constraint, &
+polycausal_sector_isolation:
+Reactive, gradient-driven execution (no global clock): Nothing wakes up
+unless local Mismatch (M>0M > 0M>0) touches its boundary (an open 2-cell
+plaquette defect, an unfilled typed port gap, or a new Γ0\Gamma_0Γ0 probe
+residual). At M=0M = 0M=0, compute allocation ( Flux JJJ) is strictly zero.
+The One Rule = the discrete Second-Law gate: Every LLM call, mutation trial,
+or burned Γ0\Gamma_0Γ0 probe spends Flux into Slack (ΔS≥0\Delta S \ge
+0ΔS≥0). Plastic churn stays local and uncommitted; a state transition is promoted
+into the shared complex if and only if consumed Mismatch + Flux locks in a
+discrete step of Constraint (CCC) (reflected as ≥1\ge 1≥1 fundamental
+tag/invariant bit flipping).
+Protected sectors = non-fungible checks: High accuracy on one dataset sector
+cannot buy away a broken domain invariant, irreducibility failure, or symmetry
+violation in another sector ( polycausal_sector_isolation).
+Decay = quiescence (J=0J = 0J=0), never deletion: Stalled or Pareto-dominated
+expressions simply stop receiving Flux; they remain content-addressed on disk
+and wake back up automatically if a new partner or Γ0\Gamma_0Γ0 gradient
+creates Mismatch across their ports.
+5. Two-Scope Persistence & Pluggable Substrate (Letting the Arc
+Test Pijul vs. Git/ jj)
+Our invariants cleanly split storage into two scopes:
+Lineage ID vs. State Hash: Permanent, clock-free ID for an expression's ongoing
+identity across plastic updates (S→S′S \to S'S→S′), paired with a timeless, order-
+independent content hash for each compiled lens/work/obstruction snapshot.
+Within-blanket scratch vs. One-Rule shared complex: Inside an expression's plastic
+workspace, sub-sessions need cheap branching and selective counterfactual
+rollback (stripping a masked hack and its causal dependents when Γ0\Gamma_0Γ0
+
+catches it); at the shared complex level, promotions are One-Rule gated and
+obstructions persist as first-class non-resurrecting states.
+Because we shouldn't guess on paper whether Pijul (native patch-set pushouts,
+unrecord, first-class graph conflicts) or Git/ jj handles a multi-generation
+evolutionary arc better, we put those operations behind a thin ~40-line Substrate
+adapter and run the actual evolutionary arc across real backends ( pijul 1.0.0-
+beta.26 is already compiled locally alongside jj and git).
+

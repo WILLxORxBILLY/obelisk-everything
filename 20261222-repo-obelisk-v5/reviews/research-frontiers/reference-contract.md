@@ -1,0 +1,3 @@
+# A cheaper six-depth forecast
+
+The full Gram forecast and all normalized held-out powers are known. Before inspecting the powers of any reference button, fix the first anonymous training button from the original shuffle as the only interference reference. Use fourteen single writes and thirteen reference doubles. Reconstruct the full tickwise Gram assuming one reproducible real scalar amplitude per tick, and use it to predict the same missing write. A zero reference on any active tick fails the proposed schedule on that host. Report every host, including the null. This is a cost follow-up on the original fixtures.

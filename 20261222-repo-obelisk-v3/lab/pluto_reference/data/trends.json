@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "channel": "Google search attention",
+  "reference": "Pluto is the ninth planet",
+  "status": "sparse_primary_witnesses_only",
+  "windows": [
+    {"id": "vote", "start_utc": "2006-08-14T00:00:00Z", "end_exclusive_utc": "2006-09-04T00:00:00Z"},
+    {"id": "flyby", "start_utc": "2015-07-10T00:00:00Z", "end_exclusive_utc": "2015-07-19T00:00:00Z"}
+  ],
+  "request": {
+    "product": "Google Trends Explore: Interest over time",
+    "url": "https://trends.google.com/trends/explore?date=2004-01-01%202016-12-31&q=%2Fm%2F0c3qy,Pluto,%22dwarf%20planet%22,%22new%20horizons%22,%22is%20pluto%20a%20planet%22&hl=en",
+    "date_start": "2004-01-01", "date_end_inclusive": "2016-12-31",
+    "geography": "Worldwide", "surface": "Web Search", "category": "All categories", "ui_language": "en",
+    "items": [
+      {"selector": "/m/0c3qy", "type": "topic", "label": "Pluto (Dwarf planet)"},
+      {"selector": "Pluto", "type": "term"},
+      {"selector": "\"dwarf planet\"", "type": "quoted_term"},
+      {"selector": "\"new horizons\"", "type": "quoted_term"},
+      {"selector": "\"is pluto a planet\"", "type": "quoted_term"}
+    ],
+    "requested_unit": "normalized relative search interest (0–100), not searches",
+    "comparison": "All five selectors together over one date range. Topic and bare term may overlap; the terms are not a spacecraft topic or the fixed proposition.",
+    "download_documentation": "https://support.google.com/trends/answer/4365538?hl=en",
+    "unit_documentation": "https://support.google.com/trends/answer/4365533?hl=en",
+    "configuration_source_ids": ["archive-notes", "archive-autocomplete"]
+  },
+  "attempts": [
+    {
+      "id": "supplied-zip", "method": "local ZIP inventory and member inspection",
+      "file": "~/Downloads/obelisk-pluto-A-research.zip", "bytes": 170660,
+      "sha256": "ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b", "member_count": 13,
+      "result": "No Interest over time data or historical publisher HTML in this ZIP; START.md says temporary provider HTML/headers were not redistributed. Windows from FIELD-GUIDE.md and collect_activity.py. The Trends members are trends/README.md, trends/suggestion.json and trends/archive-content-hits.txt. The archive notes are leads, not numerical inputs."
+    },
+    {
+      "id": "previous-explore-as-reported", "method": "prior GET as reported in archive-notes", "timestamp": null,
+      "url": "https://trends.google.com/trends/explore?date=2004-01-01%202016-12-31&q=Pluto,Pluto%20planet,New%20Horizons&hl=en",
+      "reported_http_status": 429, "source_id": "archive-notes",
+      "result": "Different, three-term request. No CSV reported; the historical response is not in the ZIP. Not counted as a fresh acquisition."
+    },
+    {
+      "id": "prior-team-export-search", "method": "existing local scan; not repeated",
+      "workspace_receipt": ".arkenos/runs/pluto-source-recovery/local-export-search.json",
+      "receipt_sha256": "184623bc4a4925dff328e7b8983c5fc29f717488fabecfcdd924071469684cf4",
+      "result": "Earlier Downloads ZIP scan found no matching timeline (65 archives; nine CSV/TSV members, no nested ZIP recursion). Bounded search, not evidence that no export exists elsewhere."
+    },
+    {
+      "id": "prior-team-explore", "method": "existing receipt of separate GET", "retrieved_at": "2026-12-02T04:53:03+00:00", "http_status": 429,
+      "workspace_receipt": ".arkenos/runs/pluto-source-recovery/explore-receipt.json",
+      "receipt_sha256": "d0bfda7b5d5682a0ce824ff7c2bff0baab7703ca042ff2d37914b66f7faf17fb",
+      "result": "Skyfire had already issued the same five-item comparison (equivalent URL encoding). The earlier receipt was reported after my fresh navigation; neither response contained an index. No further request."
+    },
+    {
+      "id": "fresh-explore", "method": "GET", "url_field": "request.url", "started_at": "2026-12-02T04:59:27.848Z",
+      "http_status": 429, "request_log_path": "trends/explore-get.txt",
+      "request_log_sha256": "dd1b52656e6c00ced24a567688bc5dbbd26aa89d7a54ba134e97d1432c62622f",
+      "result": "One public Explore navigation. Too Many Requests before the chart loaded; the documented chart Download control could not be used. No retry, alternate endpoint, index value or CSV."
+    },
+    {"id": "get-zeitgeist", "method": "GET", "http_status": 200, "source_id": "zeitgeist-2006-08", "result": "Archived weekly ranking table; not the Explore series."},
+    {"id": "get-roundup", "method": "GET", "http_status": 200, "source_id": "search-roundup-2015-07-17", "result": "Contemporary Google Search editorial report of two search-count bounds; not the Explore series."}
+  ],
+  "sources": [
+    {
+      "id": "zeitgeist-2006-08", "role": "primary_observation", "publisher": "Google Press Center",
+      "title": "Google Press Center: Zeitgeist Archive", "url": "https://archive.google/press/zeitgeist/weeks-aug06.html",
+      "published_at": null, "retrieved_at": "2026-12-02T05:00:15.625Z", "path": "trends/zeitgeist-2006-08.html.gz",
+      "storage": "gzip of full HTML response", "sha256": "e5937115ca6533227002b7c6aeac619c552ac2efcaedd9a3e1baa658f9c9d359",
+      "sha256_uncompressed": "3c21c9e593ffe815e383541fe45863811d1afc62ace8c11a7e9f50f290395129"
+    },
+    {
+      "id": "search-roundup-2015-07-17", "role": "primary_observation", "publisher": "Google", "author": "Megan Slack",
+      "title": "Through the Google lens: Search trends July 10-16",
+      "url": "https://blog.google/products-and-platforms/products/search/through-google-lens-search-trends-july_17/",
+      "publication_date": "2015-07-17", "json_ld_datePublished": "2015-07-17T00:00:00+00:00",
+      "json_ld_dateModified": "2016-09-09T21:02:25.388920+00:00",
+      "retrieved_at": "2026-12-02T05:00:15.544Z", "path": "trends/search-roundup-2015-07-17.html.gz",
+      "storage": "gzip of full HTML response", "sha256": "85ff7101ba19404a3cc8e16f968fb925338ffaac7ff00ea0fe211dc8c524fcbc",
+      "sha256_uncompressed": "2d5e27b62a7bea6d65213727968172d840b501bc51b7946ab163f5505dc2d739",
+      "locator": "Heading ‘To Pluto and Beyond’, following paragraph, last sentence. Normalize whitespace across inline links, retaining punctuation.",
+      "quote": "Searches for news about the mission topped 5 million, plus another 100,000+ searches for photos.",
+      "news_anchor_href": "http://www.google.com/trends/hottrends?stt=Pluto&std=20150713&pn=p1#a=20150713-Pluto",
+      "limits": "Both bounds are from this one sentence, not independent confirmations. Its news anchor is dated July 13; a link parameter and article publication time are not count interval boundaries. The article introduces ‘what the world wanted to know’ but does not specify a geography, exact queries, search vertical, unique-user count or deduplication rule for either bound."
+    },
+    {
+      "id": "archive-notes", "role": "acquisition_lead_only", "title": "Pluto Google search evidence", "url": null,
+      "archive_member": "trends/README.md", "retrieved_at": null, "path": "trends/archive-notes.md",
+      "sha256": "60ac9e1b22d1fb7ce21159d0f56dd0455d12084e58fbca5aeb9f77a1453cc9a8"
+    },
+    {
+      "id": "archive-autocomplete", "role": "configuration_only", "title": "Archived Google Trends autocomplete response for Pluto",
+      "url": "https://trends.google.com/trends/api/autocomplete/Pluto?hl=en-US", "url_provenance": "archive-notes",
+      "archive_member": "trends/suggestion.json", "retrieved_at": null, "path": "trends/pluto-autocomplete.txt",
+      "sha256": "fcc6bfd15612f6b33835c67bc8321f06e001964d6a04e0e098403535e1d23d75",
+      "parsing": "Remove Google's first prefix line, then parse JSON. Matching title Pluto and type Dwarf planet identifies the requested topic only."
+    }
+  ],
+  "series": null,
+  "witnesses": [
+    {
+      "id": "vote-pluto-gaining-rank", "window": "vote", "source_id": "zeitgeist-2006-08",
+      "period": {"kind": "week_ending", "label": "Week Ending August 28, 2006", "end_date_inclusive": "2006-08-28", "timezone": null},
+      "geography": null, "label": "pluto", "measure": "gaining_query_rank", "value": 1, "operator": "=", "unit": "ordinal position in Top 15 Gaining Queries",
+      "locator": "Week Ending August 28, 2006 → Top 15 Gaining Queries → row ‘1. pluto’.",
+      "limits": "Bare search query, not a disambiguated Pluto topic. First in gaining queries, not first in volume; neither gain nor number of searches is published in this table. No precise clock time or geography is given."
+    },
+    {
+      "id": "flyby-mission-news-bound", "window": "flyby", "source_id": "search-roundup-2015-07-17",
+      "period": {"kind": "editorial_roundup", "label": "July 10-16, 2015 roundup", "start_date": "2015-07-10", "end_date_inclusive": "2015-07-16", "timezone": null, "count_interval": null},
+      "geography": null, "label": "news about NASA’s New Horizons mission to Pluto", "measure": "reported_search_count_lower_bound",
+      "value": 5000000, "operator": ">", "unit": "searches", "wording": "Searches for news about the mission topped 5 million",
+      "limits": "Bound on reported searches for mission news, not an exact count, Google News product count, or single-day value. Roundup period is contextual; search aggregation interval is unspecified."
+    },
+    {
+      "id": "flyby-mission-photos-bound", "window": "flyby", "source_id": "search-roundup-2015-07-17",
+      "period": {"kind": "editorial_roundup", "label": "July 10-16, 2015 roundup", "start_date": "2015-07-10", "end_date_inclusive": "2015-07-16", "timezone": null, "count_interval": null},
+      "geography": null, "label": "photos in the New Horizons/Pluto report", "measure": "reported_search_count_lower_bound",
+      "value": 100000, "operator": ">=", "unit": "searches", "wording": "plus another 100,000+ searches for photos",
+      "limits": "Publisher’s ‘100,000+’ retained as an inclusive floor, not an exact count or a Google Images product count. Roundup period is contextual; search aggregation interval is unspecified."
+    }
+  ],
+  "list_checks": [
+    {
+      "window": "vote", "source_id": "zeitgeist-2006-08", "week_ending": "2006-08-21", "list": "Top 15 Gaining Queries", "query": "pluto",
+      "listed": false, "published_rows_checked": 15, "rank": null, "search_count": null,
+      "interpretation": "The exact query does not appear in the 15 published positions. This checks list membership only: it gives no rank outside the list, no search count and no baseline of zero."
+    }
+  ],
+  "coverage": {
+    "vote": {"series": "not_acquired", "attention": "weekly_gaining_query_rank", "witness_ids": ["vote-pluto-gaining-rank"]},
+    "flyby": {"series": "not_acquired", "attention": "editorial_count_bounds_only", "witness_ids": ["flyby-mission-news-bound", "flyby-mission-photos-bound"]}
+  },
+  "replay_use": {"mode": "annotations_only", "comparable_amplitude": false, "stance": null},
+  "use": "Display as separate source-labeled annotations at the stated precision. Null means unavailable, not zero. Neither the rank nor the bounds is a normalized index point, belief or stance. Do not interpolate, add bounds, compute cross-event ratios or use these witness values as comparable model amplitudes. Source paths are relative to this JSON."
+}

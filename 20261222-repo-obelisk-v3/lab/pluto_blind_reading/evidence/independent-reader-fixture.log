@@ -1,0 +1,35 @@
+test_context_gate_and_neutral_ablation (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_context_gate_and_neutral_ablation) ... ok
+test_no_future_read_and_no_cross_group_state (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_no_future_read_and_no_cross_group_state) ... ok
+test_packet_fails_closed (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_packet_fails_closed) ... ok
+test_read_precedes_current_write (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_read_precedes_current_write) ... FAIL
+test_schema_and_base_roles (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_schema_and_base_roles) ... ok
+test_summary_reconciles_to_predictions (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_summary_reconciles_to_predictions) ... FAIL
+
+======================================================================
+FAIL: test_read_precedes_current_write (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_read_precedes_current_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk-v3/lab/pluto_blind_reading/readers/test_readers.py", line 36, in test_read_precedes_current_write
+    self.assertGreater(second[1]['prior']['phase_predictions']['affirm'],0.)
+AssertionError: -0.015211972960913131 not greater than 0.0
+
+======================================================================
+FAIL: test_summary_reconciles_to_predictions (lab.pluto_blind_reading.readers.test_readers.ReadersTest.test_summary_reconciles_to_predictions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/will/Developer/obelisk-v3/lab/pluto_blind_reading/readers/test_readers.py", line 78, in test_summary_reconciles_to_predictions
+    self.assertEqual(report['changed_ids'],actual); self.assertEqual(actual,['f02'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['f02']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'f02'
+
+- []
++ ['f02']
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.012s
+
+FAILED (failures=2)

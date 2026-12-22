@@ -1,0 +1,36 @@
+{
+  "claim_id": "two-slope-flat-aperture-rival",
+  "mathematics": {
+    "assertion_tested": "For the complete cone ratio enclosure the angular slope is positive below 35; the continuous Rayleigh-energy bracket encloses all fitted energies; numerical illustration at energy 393170 returns the target ratio.",
+    "coefficient_domain": "Rational inequalities and an illustrative binary64 bisection.",
+    "conventions": "Even continuous piecewise-linear angular profile with common relative response on the two submasks. Original two-pad gains retain their original freedom.",
+    "inputs": [
+      "Cone bounds and the earlier two shared-setpoint certificates."
+    ],
+    "bounds": {
+      "tail_lower": "1/1000",
+      "tail_upper": "1/32",
+      "bisections": 60
+    },
+    "non_claims": [
+      "No claim about the separately cross-calibrated full pad versus central mask, arbitrary modes, or physical realizability."
+    ]
+  },
+  "execution_artifacts": [
+    "reviews/2026-12-04/aperture_rival.py",
+    "reviews/2026-12-04/aperture.py",
+    "arena/shared_setpoint/certificate.json",
+    "arena/shared_setpoint/surface-certificate.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

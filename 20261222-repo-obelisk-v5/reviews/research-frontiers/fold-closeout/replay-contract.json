@@ -1,0 +1,14 @@
+{
+  "claim_id": "fixed-aperture-held-out-cone-return",
+  "mathematics": {
+    "assertion_tested": "With both diffusivity rivals calibrated on aperture A, check whether any admissible parameters predict both held-out aperture B returns at the finite receiver budget.",
+    "coefficient_domain": "Pinned rational heat stencils evaluated in float64 with a Chebyshev truncation bound and cross-checks",
+    "conventions": "Normalized heat returned to the transverse-pair window union, with one unit-norm thermal drive and two reads per aperture",
+    "inputs": ["48e62f5b20c4cd48e28fc3539557b8083be3fe37:arena/hosts.py", "Chat-frozen protocol", "Frozen forecast SHA-256 07885a66c05e7ae7c62e8e3f2f4f1b644064a6c68a4ac5683146b45e4053357f"],
+    "bounds": {"n": [16, 32, 64, 128, 256], "t": [0.03125, 2], "diffusivity": [0.25, 4], "receiver_noise": 0.001, "numerical_allowance": 1e-8, "parameter_box_width": 0.0025},
+    "non_claims": ["Observed mesh shifts are estimates of spatial uncertainty", "The receiver is a pooled pair-address heat receiver", "The experiment is not a proof of a lower bound on hidden dimension or a test of freely varying rival material fields"]
+  },
+  "execution_artifacts": ["folding_forecast.py", "forecast.json", "score.json"],
+  "software": [{"name":"Python","version":"3.12.16"},{"name":"NumPy","version":"2.5.4"},{"name":"SciPy","version":"1.18.1"}],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

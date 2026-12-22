@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operable Dynamism Probe</title>
+<style>
+  :root { --bg:#fbfaf7; --panel:#ffffff; --ink:#1d232b; --muted:#5f6b78; --line:#d9dde3; --accent:#7c3aed; --green:#158258; --orange:#da6719; --blue:#2984df; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f26; --ink:#e7eaee; --muted:#9aa5b1; --line:#323944; --accent:#a78bfa; --green:#2dd4bf; --orange:#fb923c; --blue:#60a5fa; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  p { margin:6px 0 12px; }
+  .muted { color:var(--muted); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  canvas { width:100%; height:auto; display:block; touch-action:none; cursor:grab; border-radius:8px; border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin-top:8px; }
+  th, td { padding:6px 10px; border-bottom:1px solid var(--line); text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:hover { background:rgba(124,58,237,0.06); }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0; }
+  button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 14px; font:inherit; cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Operable Dynamism Probe</h1>
+  <p class="muted">ApexReference fixture at <code>apex_alpha = -2.0</code>, with <code>D = L2 * (1 - L3)</code>. <a href="apex_results.json">Recorded readouts and construction audit</a></p>
+
+  <div class="card">
+    <h2>Three-dimensional mode projection</h2>
+    <div class="bar" id="state-buttons"></div>
+    <canvas id="hilbert-canvas" width="850" height="420" aria-label="Three-dimensional plot of coherent-mean mode intensities"></canvas>
+    <p class="muted">Axes show squared overlaps of the coherent mean with the three lowest computed eigenmodes of H<sub>A</sub>. The controls select prepared states and stages of the observe–write loop. Drag to rotate.</p>
+    <output id="projection-detail" aria-live="polite"></output>
+  </div>
+
+  <div class="card">
+    <h2>Operability & Dynamism Event Strip</h2>
+    <table class="obelisk-operability-strip" data-contract="R-042,R-045,R-046">
+      <thead>
+        <tr><th>State</th><th>L1</th><th>Q*</th><th>L2</th><th>L3</th><th>D</th><th>Motion</th><th>Purity</th><th>Connectivity</th></tr>
+      </thead>
+      <tbody id="readouts"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="replay-data.js"></script>
+<script>
+const colors = ["#9aa5b1", "#2984df", "#da6719", "#7c3aed", "#c2410c"];
+const preps = [...dynamismReplay.preparations, ...dynamismReplay.loop_stages];
+const stateButtons = document.getElementById("state-buttons");
+const buttons = preps.map((state, i) => {
+  const button = document.createElement("button");
+  button.textContent = state.label.replaceAll("_", " ");
+  button.addEventListener("click", () => selectPrep(i));
+  stateButtons.append(button);
+  return button;
+});
+const readouts = document.getElementById("readouts");
+const detail = document.getElementById("projection-detail");
+const format = value => value === null ? "— (rest)" : Number(value).toFixed(3);
+preps.forEach((prep, i) => {
+  const row = readouts.insertRow();
+  const {L2, L3, D, motion, purity, connectivity} = prep;
+  const values = [dynamismReplay.capacity, L2, L3, D, motion, purity, connectivity];
+  [buttons[i].textContent, dynamismReplay.L1, ...values.map(format)].forEach(value => {
+    row.insertCell().textContent = value;
+  });
+});
+
+let selectedIndex = 0;
+let yaw = 0.75, pitch = 0.45;
+const canvas = document.getElementById("hilbert-canvas");
+const ctx = canvas.getContext("2d");
+
+function selectPrep(idx) {
+  selectedIndex = idx;
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === idx)));
+  const prep = preps[idx];
+  detail.textContent = `${buttons[idx].textContent} · (${prep.coordinates.map(format).join(", ")}) · intensity outside the three modes ${format(prep.omitted_intensity)}`;
+  draw();
+}
+
+function project([x, y, z]) {
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const scale = 180;
+  const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+  const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+  const rotX = cosY * x - sinY * z;
+  const rotZ = sinY * x + cosY * z;
+  const rotY = cosP * y - sinP * rotZ;
+  return [cx + scale * rotX, cy - scale * rotY];
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Axes
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(154, 165, 177, 0.4)";
+  const origin = project([0, 0, 0]);
+  const style = getComputedStyle(document.documentElement);
+  ctx.fillStyle = style.getPropertyValue("--muted").trim();
+  ctx.font = "12px system-ui";
+  [[1.03, 0, 0], [0, 1.03, 0], [0, 0, 1.03]].forEach((pt, i) => {
+    const p = project(pt);
+    ctx.beginPath();
+    ctx.moveTo(origin[0], origin[1]);
+    ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+    ctx.fillText(`Mode ${i + 1}`, p[0] + 3, p[1] - 5);
+  });
+
+  // Render the selected point last so nearby projected states do not cover it.
+  const order = preps.map((_, i) => i).filter(i => i !== selectedIndex);
+  order.push(selectedIndex);
+  order.forEach(idx => {
+    const prep = preps[idx];
+    const pt = project(prep.coordinates);
+    const isSel = idx === selectedIndex;
+
+    // Line to origin
+    ctx.beginPath();
+    ctx.moveTo(origin[0], origin[1]);
+    ctx.lineTo(pt[0], pt[1]);
+    ctx.strokeStyle = colors[idx % colors.length];
+    ctx.lineWidth = isSel ? 3 : 1.2;
+    ctx.stroke();
+
+    // Node
+    ctx.beginPath();
+    ctx.arc(pt[0], pt[1], isSel ? 9 : 5, 0, 2 * Math.PI);
+    ctx.fillStyle = colors[idx % colors.length];
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Label
+    if (isSel) {
+      ctx.fillStyle = style.getPropertyValue("--ink").trim();
+      ctx.font = "bold 13px system-ui";
+      ctx.fillText(`${buttons[idx].textContent} (D=${format(prep.D)})`, pt[0] + 10, pt[1] - 6);
+    }
+  });
+}
+
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener("pointerdown", e => {
+  canvas.setPointerCapture(e.pointerId);
+  dragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+canvas.addEventListener("lostpointercapture", () => dragging = false);
+canvas.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lastX) * 0.008;
+  pitch += (e.clientY - lastY) * 0.008;
+  lastX = e.clientX; lastY = e.clientY;
+  draw();
+});
+
+selectPrep(0);
+</script>
+</body>
+</html>

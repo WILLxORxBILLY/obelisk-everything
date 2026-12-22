@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "claim_id": "obelisk-stationary-port-likelihood-bounded-comparison",
+  "repository": {
+    "commit": "9ff9a88df10e114b3c2a930d96d7cfb4c8512ec8",
+    "dirty": true
+  },
+  "command": [
+    ".venv/bin/python",
+    "-u",
+    "-m",
+    "lab.port_likelihood_comparison.run",
+    "--output",
+    "lab/port_likelihood_comparison/execution/engine_results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.18.1"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Paired finite-budget estimation and likelihood-ratio set comparison on one commuting control and one fixed noncommuting engine fixture.",
+    "coefficient_domain": "Exact centered-Gaussian and Gamma-difference likelihood formulas evaluated in floating point.",
+    "conventions": "Signed g in engine damping-rate units, circular complex process noise, real phase-zero homodyne on independent stationary copies.",
+    "inputs": [
+      "H=0 with the reference ports",
+      "three_mode_family(4,0.35) selected by |Tr(PX)|/Tr(X^2)>1/2",
+      "k0=1, D_complex=I, vacuum and added detector variance 0.5 each"
+    ],
+    "bounds": {
+      "g_true": 0.12,
+      "g_domain": [
+        -0.75,
+        0.75
+      ],
+      "trials_per_fixture": 400,
+      "readings_per_dataset": 4096,
+      "grid_points": [
+        321,
+        1281
+      ]
+    },
+    "non_claims": [
+      "No exact global optimization certificate.",
+      "No finite-sample coverage guarantee, physical calibration claim, or general risk ordering."
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "NumPy PCG64 with SeedSequence children per fixture and readout arm",
+    "seed": 42
+  },
+  "run": {
+    "started_at": "2026-11-24T08:22:46.400204+00:00",
+    "runtime_seconds": 31.939336,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "lab/port_likelihood_comparison/run.py",
+    "engine/coherent_bridge/coactivity_acquisition.py",
+    "engine/coherent_bridge/coactivity_overhead.py",
+    "engine/coherent_bridge/obelisk_system.py",
+    "engine/coherent_bridge/smooth_profiles.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "lab/port_likelihood_comparison/run.py",
+      "sha256": "50e90b859f7c747b36040298f71a4950cd3a0201bdf229edde224d299781fc0a",
+      "sha256_after": "50e90b859f7c747b36040298f71a4950cd3a0201bdf229edde224d299781fc0a"
+    },
+    {
+      "path": "engine/coherent_bridge/coactivity_acquisition.py",
+      "sha256": "5dcd45eddeaa54353008024c4e74ac4f1e9a4c6f0eedc35d685dc1e056290677",
+      "sha256_after": "5dcd45eddeaa54353008024c4e74ac4f1e9a4c6f0eedc35d685dc1e056290677"
+    },
+    {
+      "path": "engine/coherent_bridge/coactivity_overhead.py",
+      "sha256": "eae1b76044eb1c98d57d1df0d79356d01dbf2c523d0990eea343d11943457f2d",
+      "sha256_after": "eae1b76044eb1c98d57d1df0d79356d01dbf2c523d0990eea343d11943457f2d"
+    },
+    {
+      "path": "engine/coherent_bridge/obelisk_system.py",
+      "sha256": "f404b95bb193db004995f854e9bc5c85980195e0c41c4a624cf16651d855bab2",
+      "sha256_after": "f404b95bb193db004995f854e9bc5c85980195e0c41c4a624cf16651d855bab2"
+    },
+    {
+      "path": "engine/coherent_bridge/smooth_profiles.py",
+      "sha256": "7accf5bacf904fc766209f09905c63d08e6eefd14026e53cf3eefff6b2d7b56a",
+      "sha256_after": "7accf5bacf904fc766209f09905c63d08e6eefd14026e53cf3eefff6b2d7b56a"
+    }
+  ],
+  "output_directory": "lab/port_likelihood_comparison/execution",
+  "declared_results": [
+    "lab/port_likelihood_comparison/execution/engine_results.json"
+  ],
+  "outputs": [
+    {
+      "path": "lab/port_likelihood_comparison/execution/stdout.txt",
+      "sha256": "4f4bbaee417a68761ef3ae8d7ef12ba90d229bc1494d62d1ae111399d7557755",
+      "kind": "log"
+    },
+    {
+      "path": "lab/port_likelihood_comparison/execution/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "lab/port_likelihood_comparison/execution/engine_results.json",
+      "sha256": "5441a80a001143c9230675c5cee5589f4845081de36e177c51d39db6c0259ca5",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

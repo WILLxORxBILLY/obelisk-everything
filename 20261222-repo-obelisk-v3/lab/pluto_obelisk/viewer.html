@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pluto obelisk</title>
+<style>
+  :root {
+    --bg: #100e0c;
+    --panel: rgba(16, 14, 12, 0.82);
+    --line: rgba(232, 224, 210, 0.16);
+    --ink: #e8e0d2;
+    --dim: #a3988c;
+    --warn: #d8c7a4;
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { font: 15px/1.45 "Iowan Old Style", Palatino, Georgia, serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #pluto-banner {
+    position: fixed; left: 50%; top: 18px; transform: translateX(-50%);
+    width: min(640px, calc(100vw - 40px)); text-align: center; pointer-events: none; z-index: 3;
+  }
+  #pluto-banner .sentence { margin: 0; font-size: 28px; letter-spacing: 0.01em; }
+  #pluto-banner .windows { margin: 6px 0 0; color: var(--warn); font: 13px/1.35 system-ui, sans-serif; }
+  .panel {
+    position: fixed; top: 14px; width: min(320px, calc(100vw - 28px));
+    max-height: calc(100vh - 28px); overflow: auto;
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 16px 18px 18px; backdrop-filter: blur(10px);
+  }
+  .left { left: 14px; }
+  .right { right: 14px; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 2px; letter-spacing: 0.01em; }
+  .sub { color: var(--dim); margin: 0 0 14px; }
+  .k { display: block; margin: 12px 0 4px; color: var(--dim); font: 11px/1.2 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+  dl { display: grid; grid-template-columns: 92px 1fr; gap: 4px 8px; margin: 0; }
+  dt { color: var(--dim); }
+  dd { margin: 0; }
+  label { display: block; margin: 10px 0 0; color: var(--dim); font: 12px/1.3 system-ui, sans-serif; }
+  input[type="range"] { width: 100%; accent-color: #cfc6b8; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font: 12px/1.3 system-ui, sans-serif; color: var(--dim); }
+  button, input[type="search"] {
+    background: transparent; color: var(--ink); border: 1px solid var(--line);
+    font: 13px/1.3 system-ui, sans-serif; padding: 6px 8px;
+  }
+  input[type="search"] { width: 100%; box-sizing: border-box; margin-top: 8px; }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  li { border-top: 1px solid var(--line); padding: 7px 0; }
+  .muted { color: var(--dim); }
+  #banner { display: none; margin-top: 10px; color: var(--warn); }
+  #fallback { display: none; position: fixed; inset: 0; padding: 48px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pluto-banner">
+  <p class="sentence">Pluto is the ninth planet</p>
+  <p class="windows">2006 ring: classification pages. 2015 ring: the mission. Same sentence. Marks sit outside the cone. They are not cells.</p>
+</div>
+<div id="fallback">
+  <h1>WebGL is unavailable</h1>
+  <p>The ledger is still in this page. The geometry check is in the banner once the script runs.</p>
+</div>
+<aside class="panel left">
+  <h1>Pluto</h1>
+  <p class="sub">The sentence is held fixed. These passages are not on the solid.</p>
+  <dl>
+    <dt>A</dt><dd>Pluto is the ninth planet</dd>
+    <dt>color</dt><dd>the relationship, not a hue</dd>
+    <dt>L1</dt><dd>0</dd>
+    <dt>placement</dt><dd>withheld</dd>
+    <dt>interior</dt><dd>sampled, not a field</dd>
+    <dt>envelope</dt><dd>derived, not a wall</dd>
+  </dl>
+  <span class="k">Inspect a cell</span>
+  <label>a <output id="oa">0.62</output></label>
+  <input id="sa" type="range" min="0" max="0.98" step="0.002" value="0.62"/>
+  <label>b <output id="ob">0.28</output></label>
+  <input id="sb" type="range" min="0" max="0.62" step="0.002" value="0.28"/>
+  <label>θ <output id="ot">0.80</output></label>
+  <input id="st" type="range" min="0" max="6.283185" step="0.002" value="0.8"/>
+  <label>cutaway <output id="oc">1.15</output></label>
+  <input id="sc" type="range" min="0" max="3.14" step="0.01" value="1.15"/>
+  <div class="row"><input id="cloud" type="checkbox" checked/> cell-domain samples</div>
+  <div class="row"><input id="wires" type="checkbox" checked/> unit envelope</div>
+  <div class="row"><input id="interior" type="checkbox" checked/> domain I samples</div>
+  <label>domain sample spacing <output id="oi">24</output></label>
+  <input id="si" type="range" min="8" max="40" step="1" value="24"/>
+  <p id="inote" class="muted"></p>
+  <p id="cell" class="muted"></p>
+  <p id="banner"></p>
+</aside>
+<aside class="panel right">
+  <span class="k">Passages, not placed</span>
+  <p class="sub" id="src"></p>
+  <input id="q" type="search" placeholder="Filter the dock"/>
+  <ul id="list"></ul>
+</aside>
+<script>
+const LEDGER = {"status":"explore","A":"Pluto is the ninth planet","A_role":"test case, held fixed. Not an operative apex parameter.","color":null,"L1":0,"placement":null,"apex_alpha":null,"sources":{"wiki_edits":{"n":9,"http_status":null},"google_trends":{"n":0,"http_status":null}},"atoms":[{"source":"wiki_edits","subject":"those nine bodies traditionally labelled as such, ending with Pluto","channel":"historical convention","clock":"2005-01-29T16:00:47Z","magnitude":1,"polarity":"Solar System","missing":false,"lower_bound":false,"provenance":{"oldid":9872967,"url":"https://en.wikipedia.org/w/index.php?oldid=9872967"}},{"source":"wiki_edits","subject":"some astronomers question whether Pluto is the ninth planet","channel":"attributed question","clock":"2011-12-31T15:36:31Z","magnitude":1,"polarity":"Wikipedia talk:Verifiability","missing":false,"lower_bound":false,"provenance":{"oldid":468784369,"url":"https://en.wikipedia.org/w/index.php?oldid=468784369"}},{"source":"wiki_edits","subject":"i think pluto should be a planet, and so should eris and ceres","channel":"advocacy, no ordinal","clock":"2010-10-12T17:30:35Z","magnitude":1,"polarity":"Talk:Pluto","missing":false,"lower_bound":false,"provenance":{"oldid":390325340,"url":"https://en.wikipedia.org/w/index.php?oldid=390325340"}},{"source":"wiki_edits","subject":"a debate over whether Pluto should remain a planet","channel":"reports a debate","clock":"2016-12-13T16:11:13Z","magnitude":1,"polarity":"Planets beyond Neptune","missing":false,"lower_bound":false,"provenance":{"oldid":754613195,"url":"https://en.wikipedia.org/w/index.php?oldid=754613195"}},{"source":"wiki_edits","subject":"millions of Californians being taught that Pluto was the ninth planet","channel":"quoted instruction","clock":"2010-10-12T17:21:53Z","magnitude":1,"polarity":"Talk:Pluto","missing":false,"lower_bound":false,"provenance":{"oldid":390323300,"url":"https://en.wikipedia.org/w/index.php?oldid=390323300"}},{"source":"wiki_edits","subject":"Pluto is indeed the ninth planet (or was)","channel":"qualified","clock":"2010-10-12T16:19:07Z","magnitude":1,"polarity":"Talk:Pluto","missing":false,"lower_bound":false,"provenance":{"oldid":390308721,"url":"https://en.wikipedia.org/w/index.php?oldid=390308721"}},{"source":"wiki_edits","subject":"2 Pallas, considered the ninth planet in discovery order","channel":"ordinal is not Pluto","clock":"2016-04-08T00:15:15Z","magnitude":1,"polarity":"Ninth planet","missing":false,"lower_bound":false,"provenance":{"oldid":714156260,"url":"https://en.wikipedia.org/w/index.php?oldid=714156260"}},{"source":"wiki_edits","subject":"My Very Educated Mother Just Served Us Nine Pizzas","channel":"taught order","clock":"2014-01-29T20:55:36Z","magnitude":1,"polarity":"Planetary mnemonic","missing":false,"lower_bound":false,"provenance":{"oldid":593013098,"url":"https://en.wikipedia.org/w/index.php?oldid=593013098"}},{"source":"wiki_edits","subject":"originally considered a planet, reclassified as an asteroid","channel":"negative control","clock":"2016-12-30T15:41:44Z","magnitude":1,"polarity":"Ceres","missing":false,"lower_bound":false,"provenance":{"oldid":757414686,"url":"https://en.wikipedia.org/w/index.php?oldid=757414686"}},{"source":"wiki_edits","subject":"Pluto \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":1105,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Planet \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":649,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Solar System \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":508,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Dwarf planet \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":358,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Definition of planet \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":329,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Ceres \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":246,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Eris \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":190,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"New Horizons \u00b7 vote window","channel":"revision count","clock":"2006-08-24","magnitude":27,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"New Horizons \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":443,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Pluto \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":345,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Eris \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":66,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Dwarf planet \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":41,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Ceres \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":24,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Planet \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":23,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Solar System \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":5,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}},{"source":"wiki_edits","subject":"Definition of planet \u00b7 flyby window","channel":"revision count","clock":"2015-07-14","magnitude":2,"polarity":"count, not a stance","missing":false,"lower_bound":false,"provenance":{}}]};
+const CHECKS = {"samples":[]};
+
+const TAU = Math.PI * 2;
+function toXYZ(r, th, h) { return [r * Math.cos(th), r * Math.sin(th), h]; }
+function departure(r, h) { return r + h - 1; }
+
+function checkGeometry() {
+  const bad = [];
+  for (const s of CHECKS.samples || []) {
+    const p = toXYZ(s.r, s.theta, s.h);
+    for (let i = 0; i < 3; i++) if (Math.abs(p[i] - s.xyz[i]) > 1e-9) bad.push("xyz");
+    if (s.is_cell && Math.abs(departure(s.r, s.h) - s.d) > 1e-9) bad.push("d");
+  }
+  return bad;
+}
+
+const banner = document.getElementById("banner");
+const mismatches = checkGeometry();
+if (mismatches.length) {
+  banner.style.display = "block";
+  banner.textContent = "Geometry check failed against the engine samples.";
+} else if ((CHECKS.samples || []).length) {
+  banner.style.display = "block";
+  banner.textContent = "Formula check passed against " + CHECKS.samples.length + " engine samples. Pixels were not graded.";
+}
+
+const src = document.getElementById("src");
+const wiki = (LEDGER.sources && LEDGER.sources.wiki_edits) || {};
+const trends = (LEDGER.sources && LEDGER.sources.google_trends) || {};
+src.textContent = "Nine pinned passages in the dock. No Trends series. Nothing is placed on the solid.";
+
+const list = document.getElementById("list");
+const query = document.getElementById("q");
+function renderList() {
+  const q = query.value.trim().toLowerCase();
+  const rows = (LEDGER.atoms || []).filter(a => !q || String(a.subject).toLowerCase().includes(q) || a.channel.includes(q));
+  list.innerHTML = "";
+  const shown = rows.slice(0, 80);
+  for (const a of shown) {
+    const li = document.createElement("li");
+    li.innerHTML = "<div>" + escapeHtml(a.subject || "") + "</div><div class='muted'>" +
+      escapeHtml(a.channel) + " · " + (a.missing ? "missing" : (a.lower_bound ? (a.provenance && a.provenance.raw) || (a.magnitude + "+") : a.magnitude)) +
+      (a.polarity ? " · " + escapeHtml(a.polarity) : "") + "</div><div class='muted'>" +
+      escapeHtml(a.clock || "") + " · not placed</div>";
+    list.appendChild(li);
+  }
+  if (rows.length > shown.length) {
+    const li = document.createElement("li");
+    li.className = "muted";
+    li.textContent = (rows.length - shown.length) + " more in the ledger file.";
+    list.appendChild(li);
+  }
+  if (!rows.length) {
+    const li = document.createElement("li");
+    li.className = "muted";
+    li.textContent = "No atoms in view.";
+    list.appendChild(li);
+  }
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+}
+query.addEventListener("input", renderList);
+renderList();
+
+const sa = document.getElementById("sa");
+const sb = document.getElementById("sb");
+const st = document.getElementById("st");
+const sc = document.getElementById("sc");
+function readCell() {
+  const a = Number(sa.value);
+  sb.max = String(a);
+  if (Number(sb.value) > a) sb.value = String(a);
+  const b = Number(sb.value);
+  const th = Number(st.value);
+  document.getElementById("oa").textContent = a.toFixed(3);
+  document.getElementById("ob").textContent = b.toFixed(3);
+  document.getElementById("ot").textContent = th.toFixed(3);
+  document.getElementById("oc").textContent = Number(sc.value).toFixed(2);
+  const r = 1 - b;
+  const h = a;
+  const d = a - b;
+  document.getElementById("cell").textContent =
+    "P = (" + r.toFixed(3) + ", θ, " + h.toFixed(3) + "), d = " + d.toFixed(3) +
+    ". Axle to Φ(P) = (" + (1 - a).toFixed(3) + ", θ, " + b.toFixed(3) + ").";
+  return {a, b, th, r, h, d, cut: Number(sc.value)};
+}
+[sa, sb, st, sc].forEach(el => el.addEventListener("input", () => { readCell(); dirty = true; }));
+
+const canvas = document.getElementById("c");
+const gl = canvas.getContext("webgl", {antialias: true, alpha: false, powerPreference: "high-performance"});
+if (!gl) document.getElementById("fallback").style.display = "block";
+
+function compile(type, src) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+  return sh;
+}
+function program(vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+let solidProg, lineProg, pointProg, meshes = {}, yaw = 0.7, pitch = 0.38, dist = 2.7, dirty = true;
+const target = [0, 0, 0.42];
+let dragging = false, lastX = 0, lastY = 0;
+
+if (gl) {
+  solidProg = program(
+    "attribute vec3 aPos; attribute vec3 aNrm; uniform mat4 uMvp; varying vec3 vN; varying vec3 vW; void main(){ vN=aNrm; vW=aPos; gl_Position=uMvp*vec4(aPos,1.0); }",
+    "precision mediump float; varying vec3 vN; varying vec3 vW; uniform vec3 uBase; uniform vec3 uEye; uniform float uCut; void main(){ float ang=atan(vW.y,vW.x); if(ang<0.0) ang+=6.2831853; if(uCut>0.02 && ang<uCut) discard; vec3 N=normalize(vN); vec3 V=normalize(uEye-vW); if(dot(N,V)<0.0) N=-N; vec3 L=normalize(vec3(0.42,-0.62,0.72)); float ndl=max(dot(N,L),0.0); vec3 H=normalize(L+V); float spec=pow(max(dot(N,H),0.0), 42.0); vec3 col=uBase*(0.16+0.84*ndl)+vec3(spec*0.18); gl_FragColor=vec4(col,1.0); }"
+  );
+  lineProg = program(
+    "attribute vec3 aPos; uniform mat4 uMvp; void main(){ gl_Position=uMvp*vec4(aPos,1.0); }",
+    "precision mediump float; uniform vec3 uBase; uniform float uCut; void main(){ gl_FragColor=vec4(uBase,1.0); }"
+  );
+  pointProg = program(
+    "attribute vec3 aPos; uniform mat4 uMvp; uniform float uPoint; varying vec3 vW; void main(){ vW=aPos; gl_Position=uMvp*vec4(aPos,1.0); gl_PointSize=uPoint; }",
+    "precision mediump float; varying vec3 vW; uniform vec3 uBase; uniform float uCut; void main(){ float ang=atan(vW.y,vW.x); if(ang<0.0) ang+=6.2831853; if(uCut>0.02 && ang<uCut) discard; vec2 p=gl_PointCoord*2.0-1.0; if(dot(p,p)>1.0) discard; gl_FragColor=vec4(uBase,1.0); }"
+  );
+  gl.enable(gl.DEPTH_TEST);
+  gl.disable(gl.CULL_FACE);
+  buildStatic();
+}
+
+function buf(data, usage) {
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), usage || gl.STATIC_DRAW);
+  return b;
+}
+function ibuf(data) {
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(data), gl.STATIC_DRAW);
+  return b;
+}
+function mesh(pos, nrm, idx) {
+  return {pos: buf(pos), nrm: nrm ? buf(nrm) : null, idx: idx ? ibuf(idx) : null, n: idx ? idx.length : pos.length / 3, draw: idx ? gl.TRIANGLES : gl.LINES};
+}
+
+function coneMesh(nTh, nH) {
+  const pos = [], nrm = [], idx = [];
+  const s = Math.SQRT1_2;
+  for (let i = 0; i <= nH; i++) {
+    const h = i / nH * 0.999;
+    const r = 1 - h;
+    for (let j = 0; j < nTh; j++) {
+      const th = j / nTh * TAU;
+      pos.push(r * Math.cos(th), r * Math.sin(th), h);
+      nrm.push(Math.cos(th) * s, Math.sin(th) * s, s);
+    }
+  }
+  for (let i = 0; i < nH; i++) {
+    for (let j = 0; j < nTh; j++) {
+      const j2 = (j + 1) % nTh;
+      const a = i * nTh + j, b = i * nTh + j2, c = (i + 1) * nTh + j, d = (i + 1) * nTh + j2;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const center = pos.length / 3;
+  pos.push(0, 0, 0);
+  nrm.push(0, 0, 1);
+  for (let j = 0; j < nTh; j++) idx.push(center, (j + 1) % nTh, j);
+  if (center + 1 > 65535) throw new Error("cone mesh exceeds uint16");
+  return mesh(pos, nrm, idx);
+}
+function cloudMesh() {
+  const pos = [];
+  const nH = 48, nR = 14, nTh = 120;
+  for (let i = 0; i < nH; i++) {
+    const h = (i + 0.5) / nH * 0.96;
+    for (let k = 0; k < nR; k++) {
+      const u = (k + 0.5) / nR;
+      const r = (1 - h) + u * h;
+      for (let j = 0; j < nTh; j++) {
+        const th = (j + 0.17) / nTh * TAU;
+        pos.push(r * Math.cos(th), r * Math.sin(th), h);
+      }
+    }
+  }
+  const m = {pos: buf(pos), n: pos.length / 3};
+  m.countLabel = m.n;
+  return m;
+}
+function wireMesh() {
+  const pos = [];
+  const nTh = 96, nH = 24;
+  for (let j = 0; j < nTh; j += 3) {
+    const th = j / nTh * TAU;
+    pos.push(Math.cos(th), Math.sin(th), 0, Math.cos(th), Math.sin(th), 0.999);
+  }
+  for (let i = 0; i <= nH; i += 3) {
+    const h = i / nH * 0.999;
+    for (let j = 0; j < nTh; j++) {
+      const th = j / nTh * TAU, th2 = (j + 1) / nTh * TAU;
+      pos.push(Math.cos(th), Math.sin(th), h, Math.cos(th2), Math.sin(th2), h);
+    }
+  }
+  for (const c of [0.25, 0.5, 0.75]) {
+    const h = 1 - c, r = c;
+    for (let j = 0; j < nTh; j++) {
+      const th = j / nTh * TAU, th2 = (j + 1) / nTh * TAU;
+      pos.push(r * Math.cos(th), r * Math.sin(th), h, r * Math.cos(th2), r * Math.sin(th2), h);
+    }
+  }
+  pos.push(0, 0, 0, 0, 0, 1);
+  return {pos: buf(pos), n: pos.length / 3};
+}
+function gammaWire() {
+  const pos = [];
+  const nTh = 72, nH = 18;
+  for (let j = 0; j < nTh; j += 3) {
+    const th = j / nTh * TAU;
+    pos.push(Math.cos(th), Math.sin(th), 0, 0.004 * Math.cos(th), 0.004 * Math.sin(th), 0.996);
+  }
+  for (let i = 0; i <= nH; i += 1) {
+    const h = i / nH * 0.996;
+    const r = 1 - h;
+    for (let j = 0; j < nTh; j++) {
+      const th = j / nTh * TAU, th2 = (j + 1) / nTh * TAU;
+      pos.push(r * Math.cos(th), r * Math.sin(th), h, r * Math.cos(th2), r * Math.sin(th2), h);
+    }
+  }
+  return {pos: buf(pos), n: pos.length / 3};
+}
+function interiorPositions(nH) {
+  const nR = Math.max(4, Math.round(nH / 3));
+  const nTh = nH * 2;
+  const pos = [];
+  for (let i = 0; i < nH; i++) {
+    const h = (i + 0.5) / nH * 0.96;
+    const rMax = (1 - h) * 0.92;
+    for (let k = 0; k < nR; k++) {
+      const r = ((k + 0.5) / nR) * rMax;
+      for (let j = 0; j < nTh; j++) {
+        const th = (j + 0.31) / nTh * TAU;
+        pos.push(r * Math.cos(th), r * Math.sin(th), h);
+      }
+    }
+  }
+  return pos;
+}
+function setInterior(nH) {
+  const pos = interiorPositions(nH);
+  if (!meshes.interior) {
+    meshes.interior = {pos: buf(pos, gl.DYNAMIC_DRAW), n: pos.length / 3};
+  } else {
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshes.interior.pos);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.DYNAMIC_DRAW);
+    meshes.interior.n = pos.length / 3;
+  }
+  const out = document.getElementById("oi");
+  if (out) out.textContent = String(nH);
+  const note = document.getElementById("inote");
+  if (note) note.textContent = meshes.interior.n + " samples of the domain I. Not the interior field. Not a density.";
+}
+function interiorSlice(th) {
+  const pos = [];
+  const nH = 12, nR = 8;
+  for (let i = 1; i < nH; i++) {
+    const h = i / nH * 0.96;
+    const rMax = (1 - h) * 0.92;
+    pos.push(0.012 * Math.cos(th), 0.012 * Math.sin(th), h, rMax * Math.cos(th), rMax * Math.sin(th), h);
+  }
+  for (let k = 1; k < nR; k++) {
+    const u = k / nR;
+    const h0 = 0.03;
+    const h1 = Math.min(0.94, 1 - u - 0.03);
+    pos.push(u * (1 - h0) * 0.92 * Math.cos(th), u * (1 - h0) * 0.92 * Math.sin(th), h0, u * (1 - h1) * 0.92 * Math.cos(th), u * (1 - h1) * 0.92 * Math.sin(th), h1);
+  }
+  return pos;
+}
+function plutoMarks() {
+  const pos = [];
+  const vote = [1105, 649, 508, 358, 329, 246, 190, 27];
+  const flyby = [443, 345, 66, 41, 24, 23, 5, 2];
+  function ring(counts, h, r0) {
+    counts.forEach((n, i) => {
+      const th = (i + 0.5) / counts.length * Math.PI * 2;
+      const reach = r0 + Math.log10(n) * 0.22;
+      pos.push(r0 * Math.cos(th), r0 * Math.sin(th), h, reach * Math.cos(th), reach * Math.sin(th), h);
+    });
+  }
+  ring(vote, 0.72, 1.18);
+  ring(flyby, 0.28, 1.18);
+  for (let i = 0; i < 9; i++) {
+    const th = (i + 0.15) / 9 * Math.PI * 2;
+    pos.push(1.05 * Math.cos(th), 1.05 * Math.sin(th), 0.5, 1.16 * Math.cos(th), 1.16 * Math.sin(th), 0.5);
+  }
+  return {pos: buf(pos), n: pos.length / 3};
+}
+function buildStatic() {
+  meshes.gamma = gammaWire();
+  meshes.cloud = cloudMesh();
+  meshes.wires = wireMesh();
+  meshes.square = {pos: buf([0, 0, 0, 1, 0, 0], gl.DYNAMIC_DRAW), n: 2};
+  meshes.islice = {pos: buf([0, 0, 0, 1, 0, 0], gl.DYNAMIC_DRAW), n: 2};
+  meshes.pluto = plutoMarks();
+}
+
+function squareLines(cell) {
+  const th = cell.th, a = cell.a, b = cell.b;
+  const P = toXYZ(1 - b, th, a);
+  const Pr = toXYZ(1 - a, th, a);
+  const Pv = toXYZ(1 - b, th, b);
+  const Phi = toXYZ(1 - a, th, b);
+  const lines = [...P, ...Pr, ...Pr, ...Phi, ...Phi, ...Pv, ...Pv, ...P, ...P, ...Phi];
+  gl.bindBuffer(gl.ARRAY_BUFFER, meshes.square.pos);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lines), gl.DYNAMIC_DRAW);
+  meshes.square.n = lines.length / 3;
+}
+
+function lookAt(eye, tgt, up) {
+  let zx = eye[0] - tgt[0], zy = eye[1] - tgt[1], zz = eye[2] - tgt[2];
+  let len = Math.hypot(zx, zy, zz) || 1;
+  zx /= len; zy /= len; zz /= len;
+  let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+  len = Math.hypot(xx, xy, xz) || 1;
+  xx /= len; xy /= len; xz /= len;
+  const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+  return [
+    xx, yx, zx, 0,
+    xy, yy, zy, 0,
+    xz, yz, zz, 0,
+    -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+    -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+    -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+    1
+  ];
+}
+function perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+}
+function mul(a, b) {
+  const o = new Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  }
+  return o;
+}
+function eyeFrom() {
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  return [
+    target[0] + dist * cp * Math.cos(yaw),
+    target[1] + dist * cp * Math.sin(yaw),
+    target[2] + dist * sp
+  ];
+}
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const w = Math.floor(canvas.clientWidth * dpr);
+  const h = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w; canvas.height = h; dirty = true;
+  }
+}
+function bindAttrib(prog, name, buffer, size) {
+  const loc = gl.getAttribLocation(prog, name);
+  if (loc < 0) return;
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+}
+function drawLines(progName, m, mvp, base) {
+  const prog = progName;
+  gl.useProgram(prog);
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog, "uMvp"), false, mvp);
+  gl.uniform3fv(gl.getUniformLocation(prog, "uBase"), base);
+  bindAttrib(prog, "aPos", m.pos, 3);
+  gl.drawArrays(m.draw || gl.LINES, 0, m.n);
+}
+function frame() {
+  if (!gl) return;
+  resize();
+  if (!dragging) { yaw += 0.0016; dirty = true; }
+  if (!dirty) { requestAnimationFrame(frame); return; }
+  dirty = false;
+  const cell = readCell();
+  squareLines(cell);
+  const eye = eyeFrom();
+  const view = lookAt(eye, target, [0, 0, 1]);
+  const proj = perspective(0.72, canvas.width / Math.max(canvas.height, 1), 0.05, 20);
+  const mvp = mul(proj, view);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0.063, 0.055, 0.047, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (document.getElementById("interior").checked) {
+    const slice = interiorSlice(cell.th);
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshes.islice.pos);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(slice), gl.DYNAMIC_DRAW);
+    meshes.islice.n = slice.length / 3;
+    drawLines(lineProg, meshes.islice, mvp, [0.78, 0.74, 0.68]);
+    gl.useProgram(pointProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(pointProg, "uMvp"), false, mvp);
+    gl.uniform3fv(gl.getUniformLocation(pointProg, "uBase"), [0.55, 0.52, 0.47]);
+    gl.uniform1f(gl.getUniformLocation(pointProg, "uCut"), cell.cut);
+    gl.uniform1f(gl.getUniformLocation(pointProg, "uPoint"), 1.15);
+    bindAttrib(pointProg, "aPos", meshes.interior.pos, 3);
+    gl.drawArrays(gl.POINTS, 0, meshes.interior.n);
+  }
+  drawLines(lineProg, meshes.gamma, mvp, [0.86, 0.82, 0.74]);
+  if (document.getElementById("wires").checked) drawLines(lineProg, meshes.wires, mvp, [0.48, 0.45, 0.41]);
+  if (document.getElementById("cloud").checked) {
+    gl.useProgram(pointProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(pointProg, "uMvp"), false, mvp);
+    gl.uniform3fv(gl.getUniformLocation(pointProg, "uBase"), [0.62, 0.58, 0.52]);
+    gl.uniform1f(gl.getUniformLocation(pointProg, "uCut"), cell.cut);
+    gl.uniform1f(gl.getUniformLocation(pointProg, "uPoint"), 1.7);
+    bindAttrib(pointProg, "aPos", meshes.cloud.pos, 3);
+    gl.drawArrays(gl.POINTS, 0, meshes.cloud.n);
+  }
+  drawLines(lineProg, meshes.square, mvp, [0.93, 0.89, 0.82]);
+  drawLines(lineProg, meshes.pluto, mvp, [0.93, 0.78, 0.42]);
+  requestAnimationFrame(frame);
+}
+canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointerup", () => { dragging = false; });
+canvas.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  yaw -= (e.clientX - lastX) * 0.005;
+  pitch = Math.max(-1.05, Math.min(1.15, pitch + (e.clientY - lastY) * 0.004));
+  lastX = e.clientX; lastY = e.clientY; dirty = true;
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  dist = Math.max(1.15, Math.min(6.5, dist * Math.exp(e.deltaY * 0.001)));
+  dirty = true;
+}, {passive: false});
+document.getElementById("cloud").addEventListener("change", () => { dirty = true; });
+document.getElementById("wires").addEventListener("change", () => { dirty = true; });
+document.getElementById("interior").addEventListener("change", () => { dirty = true; });
+document.getElementById("si").addEventListener("input", () => { setInterior(Number(document.getElementById("si").value)); dirty = true; });
+window.addEventListener("resize", () => { dirty = true; });
+readCell();
+if (gl) requestAnimationFrame(frame);
+</script>
+</body>
+</html>

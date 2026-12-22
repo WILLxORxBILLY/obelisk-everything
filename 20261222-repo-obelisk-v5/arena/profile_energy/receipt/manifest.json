@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "claim_id": "four-bin-static-profile-energy",
+  "repository": {
+    "commit": "b7ac93b8d907fafaa5003a92bd466a4087560336",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-B",
+    "arena/profile_energy/replay.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Four cell energies and their two preparation means and ratios agree with the original v3 entries and the calibrated 45 degree rival for each of three angles and two angular profiles.",
+    "coefficient_domain": "Exact rationals for the ring and binary64 quadrature for the hat.",
+    "conventions": "Unit height and unit squared norm, equal incoherent preparation weights, fixed azimuth, hat half-width pi/6.",
+    "inputs": [
+      "depth numerators (4,5,6,7) over 12",
+      "13,24 vs 14,23"
+    ],
+    "bounds": {
+      "angles_deg": [
+        30,
+        45,
+        60
+      ],
+      "angular_profiles": [
+        "hat",
+        "ring"
+      ],
+      "simpson_panels": [
+        512,
+        1024
+      ],
+      "v3_relative_tolerance": 1e-08
+    },
+    "non_claims": [
+      "No exterior read or write operation is demonstrated."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T17:34:44.347603+00:00",
+    "runtime_seconds": 0.076139,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 10.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "arena/profile_energy/replay.py",
+    "arena/profile_energy/v3_entries.csv"
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/profile_energy/replay.py",
+      "sha256": "a4bc8ab28600709863ea24161b586cfe5c68ee65926fb9b054da024bba9041ac",
+      "sha256_after": "a4bc8ab28600709863ea24161b586cfe5c68ee65926fb9b054da024bba9041ac"
+    },
+    {
+      "path": "arena/profile_energy/v3_entries.csv",
+      "sha256": "8df4ebf5cac5bdef8c7c50d885667eb756352b207afec10277b97deca75e82d3",
+      "sha256_after": "8df4ebf5cac5bdef8c7c50d885667eb756352b207afec10277b97deca75e82d3"
+    }
+  ],
+  "output_directory": "arena/profile_energy/receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "arena/profile_energy/receipt/stdout.txt",
+      "sha256": "0d907c720ffe7f107d6edd8d973fb21731647efc3e8e3fe73e5d28bac263b97f",
+      "kind": "log"
+    },
+    {
+      "path": "arena/profile_energy/receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

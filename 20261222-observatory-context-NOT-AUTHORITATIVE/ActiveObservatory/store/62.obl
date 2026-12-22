@@ -1,0 +1,46 @@
+model EndpointKernelBandInversion { case [straightPairing,crossedPairing,onlyFirstFirst,onlyFirstSecond,onlySecondFirst,onlySecondSecond] }
+read firstEndpoint = [1,1,2,2,0,0]
+read secondEndpoint = [1,1,2,0,2,0]
+read shuffledCoincidence = [1,1,4,0,0,0]
+read pairedCoincidence = [1,0,2,0,0,0]
+read pairingTable = [0,1,2,3,4,5]
+prove covers([firstEndpoint,secondEndpoint],shuffledCoincidence)
+refute covers([firstEndpoint,secondEndpoint],pairedCoincidence)
+refute covers([firstEndpoint,secondEndpoint,shuffledCoincidence],pairingTable)
+refute covers(pairedCoincidence,pairingTable)
+prove covers([firstEndpoint,secondEndpoint,pairedCoincidence],pairingTable)
+read sharedLabel = [1,0,0,1,2,3]
+prove covers([firstEndpoint,secondEndpoint,sharedLabel],pairedCoincidence)
+prove covers([firstEndpoint,secondEndpoint,shuffledCoincidence,sharedLabel],pairingTable)
+prove covers([pairedCoincidence,sharedLabel],pairingTable)
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence],sharedLabel)
+read acquired = [0,0,0,0,0,0]
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence,acquired],[pairedCoincidence,pairingTable])
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence,pairedCoincidence,pairingTable],acquired)
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence,acquired],sharedLabel)
+read fixed = [0,1,1,0,2,3]
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence],fixed)
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence,acquired],fixed)
+read fixedOutput0 = [1,0,0,1,2,3]
+prove covers(fixed,fixedOutput0)
+prove covers([firstEndpoint,secondEndpoint,fixedOutput0],pairedCoincidence)
+prove covers([firstEndpoint,secondEndpoint,pairedCoincidence],fixedOutput0)
+prove covers([firstEndpoint,secondEndpoint,shuffledCoincidence,fixedOutput0],pairingTable)
+prove covers([firstEndpoint,secondEndpoint,shuffledCoincidence,pairingTable],fixedOutput0)
+prove covers([pairedCoincidence,fixedOutput0],pairingTable)
+prove covers([pairedCoincidence,pairingTable],fixedOutput0)
+read split = [0,1,1,0,2,3]
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence],split)
+prove covers([firstEndpoint,pairedCoincidence,secondEndpoint,shuffledCoincidence,acquired],split)
+read splitOutput0 = [1,0,0,1,2,3]
+prove covers(split,splitOutput0)
+prove covers([firstEndpoint,secondEndpoint,splitOutput0],pairedCoincidence)
+prove covers([firstEndpoint,secondEndpoint,pairedCoincidence],splitOutput0)
+read splitOutput1 = [1,0,0,1,2,3]
+prove covers(split,splitOutput1)
+prove covers([firstEndpoint,secondEndpoint,shuffledCoincidence,splitOutput1],pairingTable)
+prove covers([firstEndpoint,secondEndpoint,shuffledCoincidence,pairingTable],splitOutput1)
+read splitOutput2 = [1,0,0,1,2,3]
+prove covers(split,splitOutput2)
+prove covers([pairedCoincidence,splitOutput2],pairingTable)
+prove covers([pairedCoincidence,pairingTable],splitOutput2)

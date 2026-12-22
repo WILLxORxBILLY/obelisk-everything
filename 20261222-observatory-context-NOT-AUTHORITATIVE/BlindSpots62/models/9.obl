@@ -1,0 +1,30 @@
+model PairedErasure {
+  case [e00,e01,e02,e03,e10,e11,e12,e13,e20,e21,e22,e23,e30,e31,e32,e33]
+}
+read leftLow = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read leftHigh = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read rightLow = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read rightHigh = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read bothLossesMatch = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+read lowMismatch = other(leftLow,rightLow)
+read highMismatch = other(leftHigh,rightHigh)
+read disagreement = other(other(lowMismatch,highMismatch),change(lowMismatch,highMismatch))
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read live = other(disagreement,one)
+prove force(live,1,bothLossesMatch,1)
+prove force(live,0,bothLossesMatch,0)
+prove covers([lowMismatch,highMismatch],bothLossesMatch)
+refute covers(lowMismatch,bothLossesMatch)
+refute covers(highMismatch,bothLossesMatch)
+refute covers([leftLow,leftHigh],bothLossesMatch)
+refute covers([rightLow,rightHigh],bothLossesMatch)
+read sharedLabel = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers([lowMismatch,sharedLabel],bothLossesMatch)
+prove covers([highMismatch,sharedLabel],bothLossesMatch)
+prove covers([leftLow,leftHigh,sharedLabel],bothLossesMatch)
+prove covers([rightLow,rightHigh,sharedLabel],bothLossesMatch)
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,acquired],[bothLossesMatch])
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,bothLossesMatch],acquired)
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,acquired],sharedLabel)

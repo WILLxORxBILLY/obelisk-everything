@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "claim_id": "two-routes-three-readings",
+  "repository": {
+    "commit": "d9dc8e561914017d3e3feccb8ba24951f8513963",
+    "dirty": true
+  },
+  "command": [
+    "/Users/will/Developer/obelisk-v3/.venv/bin/python",
+    "reviews/2026-12-04/route_check.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Disk and centroid volumes, squared ray distances and equal-marginal pairing identities agree on the declared grid. Exterior log-ratio integral agrees with 1 to absolute tolerance 1e-8.",
+    "coefficient_domain": "Rational arithmetic except binary64 quadrature for the integral.",
+    "conventions": "Full revolution, unit speed, equal mixture weights, normalized exterior volume.",
+    "inputs": [
+      "positive depths i/16, i=1..16"
+    ],
+    "bounds": {
+      "cells": 136,
+      "rectangles": 2380,
+      "quadrature_panels_per_dyadic_bin": 2048,
+      "dyadic_bins": 16
+    },
+    "non_claims": [
+      "No boundary instrument or field law is derived.",
+      "Finite checks alone do not prove the integral."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T18:08:54.037637+00:00",
+    "runtime_seconds": 0.078205,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "reviews/2026-12-04/route_check.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "reviews/2026-12-04/route_check.py",
+      "sha256": "b71facefd3d91efedf9da10e552fa0af41c8ac334ec2e92b1565184ed8a1a9a0",
+      "sha256_after": "b71facefd3d91efedf9da10e552fa0af41c8ac334ec2e92b1565184ed8a1a9a0"
+    }
+  ],
+  "output_directory": "reviews/2026-12-04/receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "reviews/2026-12-04/receipt/stdout.txt",
+      "sha256": "36f46404ae8db97c8d44d41aaa0f8ee437428a94cece96db244fc0f94c2d3856",
+      "kind": "log"
+    },
+    {
+      "path": "reviews/2026-12-04/receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

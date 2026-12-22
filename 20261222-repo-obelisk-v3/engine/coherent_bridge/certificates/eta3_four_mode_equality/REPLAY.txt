@@ -1,0 +1,10 @@
+From the extracted root, with SymPy and mpmath and assertions enabled:
+D=lab/eta3-finite-challenge
+python3 -B "$D/equality_embedding.py" "$PWD"
+python3 -B "$D/equality_regular.py" "$D"
+python3 -B "$D/equality_collisions.py" "$D"
+python3 -B "$D/equality_tube.py"
+python3 -B "$D/equality_nonremovable_face.py"
+python3 -B "$D/equality_complement.py" --trees /tmp/eta3-complement.tree
+cmp /tmp/eta3-complement.tree "$D/equality_complement.tree"
+Start with equality_tube.md. Old /tmp paths in component notes refer to scratch originals; the commands above use the bundled files.

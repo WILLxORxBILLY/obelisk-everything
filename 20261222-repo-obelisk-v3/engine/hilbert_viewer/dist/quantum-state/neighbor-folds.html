@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local coupling and Shannon folds · Obelisk</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><a href="./">← 3D unit model</a><a href="../">Entropy Atlas</a></header>
+<main>
+  <h1>Local coupling and Shannon folds</h1>
+  <p>Mean incident ZZ angle per field is 0.385 rad per active update. All runs use a 1 rad exterior pulse at step 4, continuous coupling and zero dephasing. The nested layouts use six reaches. The volume fill uses seed 1711.</p>
+  <section class="fold-panel" aria-labelledby="neighbor-heading">
+    <h2 id="neighbor-heading">Small Shannon folds</h2>
+    <div class="fold-controls"><label>Experiment <select id="neighbor-experiment"><option value="original">Fixed pair vs nearest neighbors</option><option value="partners">Nearest vs shuffled partners</option></select></label>
+      <label>Inspect split <select id="neighbor-region"></select></label>
+      <label for="neighbor-step">Simulation step <output for="neighbor-step" id="neighbor-step-value">4 / 60</output>
+        <input type="range" id="neighbor-step" min="0" max="60" value="4"></label></div>
+    <div class="fold-controls" id="partner-controls" hidden>
+      <label>Starting state assignment <select id="state-assignment">
+        <option value="azimuth">Azimuth order</option><option value="paired">Shuffle reflected pairs together</option>
+        <option value="independent">Shuffle each field separately</option></select></label>
+      <label id="state-seed-control" hidden>State assignment seed <input type="number" id="state-seed" min="0" max="4294967295" step="1" value="31415" required></label>
+      <label for="state-variation">Starting Z variation <output id="variation-value" for="state-variation">0.30</output>
+        <input type="range" id="state-variation" min="0" max="0.35" step="0.05" value="0.30"></label>
+      <label>Partner swap seed <input type="number" id="rewire-seed" min="0" max="4294967295" step="1" value="2718" required></label>
+      <label>Measurement rotation <select id="measurement-rotation">
+        <option value="0">0°</option><option value="45">45°</option><option value="90">90°</option><option value="135">135°</option>
+        <option value="180">180°</option><option value="225">225°</option><option value="270">270°</option><option value="315">315°</option>
+      </select></label>
+      <label>Rotate <select id="rotation-target">
+        <option value="both">Kernels and angular bins</option><option value="kernels">Kernels only</option>
+        <option value="bins">Angular bins only</option>
+      </select></label>
+    </div>
+    <p id="experiment-description"></p><p id="rewire-summary" hidden></p><p id="physical-fold" hidden></p>
+    <p>Left and right masses are shares of the full display. Change is the second row’s contribution minus the first row’s for that placement.</p>
+    <div class="table-wrap"><table><thead><tr><th>Placement</th><th>Coupling</th><th>Left mass</th><th>Right mass</th><th>Conditional entropy (bits)</th><th>Contribution (bits)</th><th>Change (bits)</th><th>All folds (bits)</th></tr></thead><tbody id="neighbor-results"></tbody></table></div>
+  </section>
+</main>
+<script type="module" src="./neighbor-folds-app.mjs"></script>
+</body></html>

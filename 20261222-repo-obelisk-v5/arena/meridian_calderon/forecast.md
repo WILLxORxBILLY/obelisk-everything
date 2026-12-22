@@ -1,0 +1,5 @@
+# Forecast for all diagonal ports on one meridian
+
+Use exact rational DC response matrices with every Γ vertex a separate ideal clamp, at n = 4 and 8. The sealed traces are distinct. Compare the four named hosts, and keep a pooled-trace version for the cylinder comparison. Examine enough fixed-host fixtures to distinguish a block-diagonal response from a connected one and ring weights from unit weights under a free global scale.
+
+I expect no original graph to be fully recoverable at DC because the unobserved far corner has two links in series. I expect the area variants to tie at DC and split at positive Laplace frequency. I expect independently addressable traces to separate a sealed host from the open cylinder under an explicit terminal map, and expect pooled clamps to lose that separation. Record whether a circular planar embedding is possible with the stipulated ports before using critical-graph theorems. The frequency test assumes diagonal capacity is physical, and the whole analysis is conditional on decisions 1, 11 and 12.

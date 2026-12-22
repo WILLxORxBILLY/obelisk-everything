@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native cell replay 3D</title>
+<style>
+  :root { --bg:#fbfaf7; --panel:#ffffff; --ink:#1d232b; --muted:#5f6b78; --line:#d9dde3;
+          --pos:#c2410c; --neg:#1d4ed8; --cf:#0f766e; --wo:#9a9aa5; --accent:#7c3aed; --surface:#c9ced6;
+          --m0:#0f766e; --m1:#c2410c; --m2:#1d4ed8; --m3:#a16207; --m4:#9a9aa5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+          --bg:#14171c; --panel:#1b1f26; --ink:#e7eaee; --muted:#9aa5b1; --line:#323944;
+          --pos:#fb923c; --neg:#60a5fa; --cf:#2dd4bf; --wo:#6b7280; --accent:#a78bfa; --surface:#3a4250;
+          --m0:#2dd4bf; --m1:#fb923c; --m2:#60a5fa; --m3:#facc15; --m4:#9aa5b1; } }
+  :root[data-theme="dark"] { --bg:#14171c; --panel:#1b1f26; --ink:#e7eaee; --muted:#9aa5b1; --line:#323944;
+          --pos:#fb923c; --neg:#60a5fa; --cf:#2dd4bf; --wo:#6b7280; --accent:#a78bfa; --surface:#3a4250;
+          --m0:#2dd4bf; --m1:#fb923c; --m2:#60a5fa; --m3:#facc15; --m4:#9aa5b1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:22px; margin:0 0 4px; } p { margin:6px 0; } .muted { color:var(--muted); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+  button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:5px 11px; font:inherit; font-size:14px; cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+  input[type=range] { flex:1 1 240px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; min-width:0; }
+  .card h2 { font-size:15px; margin:0 0 6px; }
+  .view { position:relative; width:100%; overflow:hidden; border-radius:8px; }
+  .view canvas { display:block; touch-action:none; cursor:grab; }
+  .labels { position:absolute; inset:0; pointer-events:none; }
+  .labels span { position:absolute; left:0; top:0; font-size:12px; color:var(--ink); white-space:nowrap;
+                 text-shadow:0 0 3px var(--panel), 0 0 3px var(--panel); }
+  .labels span.small { color:var(--muted); }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:6px; }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:4px; }
+  .sw.cyc { background:conic-gradient(oklch(0.68 0.13 0), oklch(0.68 0.13 90), oklch(0.68 0.13 180), oklch(0.68 0.13 270), oklch(0.68 0.13 360)); border-radius:50%; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; font-size:13px; width:100%; } td,th { padding:3px 6px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th:first-child,td:first-child { text-align:left; } td.best { font-weight:700; color:var(--accent); }
+  .note { font-size:13px; }
+  .nogl { padding:24px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Native cells on four geometries (3D)</h1>
+  <p class="muted">Synthetic identifiability run. Each geometry generates readings with its own law; every model sees the same cells, footprints, gate and observer. This is a mechanism test, not evidence about any real domain. Prototype three.js replay; the 2D <a href="replay.html">replay.html</a> is the reference.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>Interior: one cell's native density p = φ²</h2>
+      <div class="bar" role="group" aria-label="Geometry" id="hostbar"></div>
+      <div class="bar"><button id="zoom" aria-pressed="true">Zoom to the cell</button><span class="muted note">drag to orbit · scroll or pinch to zoom · right-drag to pan</span></div>
+      <div class="view" id="cone" data-aspect="0.95"></div>
+      <div class="legend" id="cone-legend"></div>
+    </section>
+    <section class="card">
+      <h2>Hilbert space: held-out returns S a, top three directions</h2>
+      <div class="bar" role="group" aria-label="Models" id="modelbar"></div>
+      <div class="bar"><button id="play">Play</button><input id="slider" type="range" min="0" value="0" aria-label="Event"><span id="where" class="muted"></span></div>
+      <div class="view" id="hil" data-aspect="0.85"></div>
+      <div class="legend" id="hil-legend"></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:14px"><h2>Held-out one-step forecast error (NMSE, mean over seeds)</h2>
+    <p class="note muted">Rows: the geometry that generated the data. Columns: the geometry the model uses. Bold: lowest error in the row. Ring layout first, then cells placed by the learned map.</p>
+    <div class="tablewrap" id="tables"></div></section>
+  <section class="card" style="margin-top:14px"><h2>Construction checks (ring layout)</h2><div class="tablewrap" id="checks"></div></section>
+  <p class="note muted" id="basis"></p>
+  <p class="note muted">Built with three.js /*THREE_VERSION*/ (MIT) by engine/hilbert_viewer/three/build-replay3d.mjs; everything is inlined, so the page needs no network.</p>
+</main>
+<script type="application/json" id="model-data">/*DATA*/</script>
+<script>
+(function(){ var c=document.createElement('canvas'); if(!(c.getContext('webgl2')||c.getContext('webgl'))){
+  document.querySelectorAll('.view').forEach(function(v){ v.innerHTML='<p class="nogl">This view needs WebGL. Open replay.html for the 2D version.</p>'; }); window.__NOGL=1; } })();
+</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "claim_id":"lane3_coherent_mixer_noise_obstruction",
+  "mathematics":{
+    "assertion_tested":"Enclose signed correlation and raw mixer powers from continuum radial trace and oscillator energy estimates",
+    "coefficient_domain":"Rationals with outward-rounded square root bounds",
+    "conventions":"Previous Dirichlet wave and empty reciprocal oscillators. Real coherent 50:50 mixer. Unit volume norm. Independent bounded absolute errors.",
+    "inputs":["Previously fixed odd support rectangles and weights","Four fixed bins","Poincare estimate and radial trace constants"],
+    "bounds":{"bins":4,"readings":8,"window":"1/2","per_reading_error":"1/1000000"},
+    "non_claims":["No arbitrary smooth taper selected. Bounds hold for every taper satisfying the fixed support and parity constraints."]
+  },
+  "execution_artifacts":["check.py"],
+  "software":[{"name":"Python","version":"3.9.6"}],
+  "randomness":{"used":false,"generator":"","seed":null}
+}

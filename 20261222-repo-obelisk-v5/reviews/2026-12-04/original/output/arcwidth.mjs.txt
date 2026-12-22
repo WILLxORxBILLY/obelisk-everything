@@ -1,0 +1,52 @@
+
+harmonics 1..100   (worst |sin(m a)|, and worst m*||m x|| where ||.|| is distance to nearest integer)
+  golden 1/phi       worst |sin| 1.58e-2 at m=89      worst m*dist 0.3820
+  sqrt2 - 1          worst |sin| 1.59e-2 at m=70      worst m*dist 0.3431
+  sqrt3 - 1          worst |sin| 1.62e-2 at m=56      worst m*dist 0.2679
+  1/e                worst |sin| 1.73e-2 at m=87      worst m*dist 0.1955
+  cube root 2 - 1    worst |sin| 1.24e-2 at m=50      worst m*dist 0.1587
+  1/pi               worst |sin| 8.85e-3 at m=22      worst m*dist 0.0620
+  pi - 3             worst |sin| 2.78e-2 at m=7       worst m*dist 0.0620
+  rational 3/8       worst |sin| 3.67e-16 at m=8       worst m*dist 0.0000
+  rational 13/21     worst |sin| 1.96e-15 at m=21      worst m*dist 0.0000
+  0.6 (rational)     worst |sin| 3.67e-16 at m=5       worst m*dist 0.0000
+
+harmonics 1..1000   (worst |sin(m a)|, and worst m*||m x|| where ||.|| is distance to nearest integer)
+  golden 1/phi       worst |sin| 1.42e-3 at m=987     worst m*dist 0.3820
+  sqrt2 - 1          worst |sin| 1.13e-3 at m=985     worst m*dist 0.3431
+  sqrt3 - 1          worst |sin| 1.16e-3 at m=780     worst m*dist 0.2679
+  1/e                worst |sin| 2.30e-3 at m=193     worst m*dist 0.1413
+  cube root 2 - 1    worst |sin| 6.57e-4 at m=504     worst m*dist 0.1054
+  1/pi               worst |sin| 3.01e-5 at m=355     worst m*dist 0.0034
+  pi - 3             worst |sin| 9.47e-5 at m=113     worst m*dist 0.0034
+  rational 3/8       worst |sin| 3.67e-16 at m=8       worst m*dist 0.0000
+  rational 13/21     worst |sin| 9.56e-16 at m=903     worst m*dist 0.0000
+  0.6 (rational)     worst |sin| 3.67e-16 at m=5       worst m*dist 0.0000
+
+harmonics 1..10000   (worst |sin(m a)|, and worst m*||m x|| where ||.|| is distance to nearest integer)
+  golden 1/phi       worst |sin| 2.08e-4 at m=6765    worst m*dist 0.3820
+  sqrt2 - 1          worst |sin| 1.93e-4 at m=5741    worst m*dist 0.3431
+  sqrt3 - 1          worst |sin| 2.28e-4 at m=7953    worst m*dist 0.2679
+  1/e                worst |sin| 1.27e-4 at m=2721    worst m*dist 0.1104
+  cube root 2 - 1    worst |sin| 4.13e-5 at m=4813    worst m*dist 0.0633
+  1/pi               worst |sin| 3.01e-5 at m=355     worst m*dist 0.0034
+  pi - 3             worst |sin| 9.47e-5 at m=113     worst m*dist 0.0034
+  rational 3/8       worst |sin| 3.67e-16 at m=8       worst m*dist 0.0000
+  rational 13/21     worst |sin| 9.56e-16 at m=903     worst m*dist 0.0000
+  0.6 (rational)     worst |sin| 3.67e-16 at m=5       worst m*dist 0.0000
+
+harmonics 1..100000   (worst |sin(m a)|, and worst m*||m x|| where ||.|| is distance to nearest integer)
+  golden 1/phi       worst |sin| 1.87e-5 at m=75025   worst m*dist 0.3820
+  sqrt2 - 1          worst |sin| 1.37e-5 at m=80782   worst m*dist 0.3431
+  sqrt3 - 1          worst |sin| 2.24e-5 at m=40545   worst m*dist 0.2679
+  1/e                worst |sin| 5.78e-6 at m=49171   worst m*dist 0.0905
+  cube root 2 - 1    worst |sin| 3.64e-6 at m=76504   worst m*dist 0.0633
+  1/pi               worst |sin| 3.01e-5 at m=355     worst m*dist 0.0034
+  pi - 3             worst |sin| 9.11e-6 at m=99532   worst m*dist 0.0034
+  rational 3/8       worst |sin| 3.67e-16 at m=8       worst m*dist 0.0000
+  rational 13/21     worst |sin| 9.56e-16 at m=903     worst m*dist 0.0000
+  0.6 (rational)     worst |sin| 3.67e-16 at m=5       worst m*dist 0.0000
+
+Hurwitz constant 1/sqrt(5) = 0.4472 ; next best class (sqrt 2 type) 1/sqrt(8) = 0.3536
+grid sweep, M=2000: best worst m*dist found = 0.3078 at x=0.41980 ; golden values: 1/phi=0.61803, 1/phi^2=0.38197 ; count of grid points >= 0.3: 8
+top few: 0.41980:0.3078  0.57980:0.3078  0.42020:0.3078  0.58020:0.3078  0.61980:0.3073  0.37980:0.3072

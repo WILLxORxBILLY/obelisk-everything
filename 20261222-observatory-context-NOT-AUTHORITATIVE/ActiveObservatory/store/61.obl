@@ -1,0 +1,60 @@
+model TwelveLossOutcomes { case [lostSigns,stalledProduction,hiddenState,fullAccess] }
+read calibration = [0,1,1,1]
+read production = [0,0,1,1]
+read singleTurn = [1,1,0,1]
+read calibratedProduction = change(calibration,production)
+read visibleProduction = change(production,singleTurn)
+refute covers(calibration,production)
+refute covers([calibration,production],singleTurn)
+refute covers([production,singleTurn],calibration)
+prove covers(calibratedProduction,production)
+prove covers([production,singleTurn],visibleProduction)
+read stalled = change(calibration,other(calibration,production))
+prove covers([calibration,production],stalled)
+read hidden = change(production,other(production,visibleProduction))
+refute covers([calibration,production],hidden)
+prove covers([calibration,production,singleTurn],hidden)
+read sharedLabel = [1,0,1,2]
+prove covers([calibration,sharedLabel],production)
+prove covers([calibration,production,sharedLabel],singleTurn)
+prove covers([production,singleTurn,sharedLabel],calibration)
+prove covers([calibration,production,sharedLabel],hidden)
+prove covers([calibration,production,singleTurn],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([calibration,production,singleTurn,acquired],[calibration,hidden,production,singleTurn])
+prove covers([calibration,production,singleTurn,calibration,hidden,production,singleTurn],acquired)
+prove covers([calibration,production,singleTurn,acquired],sharedLabel)
+read fixed = [0,1,0,2]
+prove covers([calibration,production,singleTurn],fixed)
+prove covers([calibration,production,singleTurn,acquired],fixed)
+read fixedOutput0 = [0,1,0,0]
+prove covers(fixed,fixedOutput0)
+prove covers([calibration,fixedOutput0],production)
+prove covers([calibration,production],fixedOutput0)
+read fixedOutput1 = [0,1,0,1]
+prove covers(fixed,fixedOutput1)
+prove covers([calibration,production,fixedOutput1],singleTurn)
+prove covers([calibration,production,singleTurn],fixedOutput1)
+prove covers([production,singleTurn,fixedOutput1],calibration)
+prove covers([production,singleTurn,calibration],fixedOutput1)
+prove covers([calibration,production,fixedOutput1],hidden)
+prove covers([calibration,production,hidden],fixedOutput1)
+read split = [0,1,0,2]
+prove covers([calibration,production,singleTurn],split)
+prove covers([calibration,production,singleTurn,acquired],split)
+read splitOutput0 = [0,1,0,0]
+prove covers(split,splitOutput0)
+prove covers([calibration,splitOutput0],production)
+prove covers([calibration,production],splitOutput0)
+read splitOutput1 = [0,1,0,1]
+prove covers(split,splitOutput1)
+prove covers([calibration,production,splitOutput1],singleTurn)
+prove covers([calibration,production,singleTurn],splitOutput1)
+read splitOutput2 = [0,1,0,1]
+prove covers(split,splitOutput2)
+prove covers([production,singleTurn,splitOutput2],calibration)
+prove covers([production,singleTurn,calibration],splitOutput2)
+read splitOutput3 = [0,1,0,1]
+prove covers(split,splitOutput3)
+prove covers([calibration,production,splitOutput3],hidden)
+prove covers([calibration,production,hidden],splitOutput3)

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stationary port likelihood replay</title>
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif }
+body { margin: 2rem auto; padding: 0 1rem; max-width: 55rem }
+canvas { width: 100%; height: auto; border: 1px solid #888; border-radius: .5rem; touch-action: none }
+label, output { display: block; margin-block: .7rem }
+input { width: 65%; vertical-align: middle }
+</style>
+<main>
+<h1>Port likelihood trial replay</h1>
+<p>Three mode coordinates of the fitted covariance, projected onto the diagonal Hilbert–Schmidt basis
+<var>E</var><sub>11</sub>, <var>E</var><sub>22</sub>, <var>E</var><sub>33</sub> after subtracting the nominal covariance. Drag to rotate.</p>
+<label>Trial <input type="range" id="trial" min="1" value="1"><span id="index"></span></label>
+<output id="reading"></output>
+<canvas id="space" width="850" height="450" aria-label="Rotating three-dimensional covariance projection"></canvas>
+<p>Blue full pair · Orange exact contrast · Green frozen best direction · Gray truth and fitted model curve.</p>
+</main>
+<script id="model-data" type="application/json">/*DATA*/</script>
+<script>
+const data = JSON.parse(document.getElementById("model-data").textContent);
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d"), trial = document.getElementById("trial");
+trial.max = data.frames.length;
+let yaw = .7, pitch = .42;
+const extent = Math.max(...data.curve.flat().map(Math.abs));
+const scale = 160 / extent;
+const colors = ["#2984df", "#da6719", "#158258"];
+function project([x,y,z]) {
+  const a = Math.cos(yaw)*x - Math.sin(yaw)*z;
+  const b = Math.sin(yaw)*x + Math.cos(yaw)*z;
+  return [canvas.width/2 + scale*a, canvas.height/2 - scale*(Math.cos(pitch)*y - Math.sin(pitch)*b)];
+}
+function path(points, color, width) {
+  ctx.beginPath();
+  points.forEach((point, i) => ctx[i ? "lineTo" : "moveTo"](...project(point)));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function marker(point, color, size) {
+  ctx.beginPath();
+  ctx.arc(...project(point), size, 0, 2*Math.PI);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+}
+function draw() {
+  const frame = data.frames[Number(trial.value) - 1];
+  document.getElementById("index").textContent = " " + trial.value + " / " + trial.max;
+  document.getElementById("reading").textContent =
+    "U " + frame.u.toFixed(2) + " · V " + frame.v.toFixed(2) +
+    " · Fitted g (pair, contrast, frozen direction) " + frame.g.map(g => g.toFixed(4)).join(", ");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < 3; i++) {
+    const axis = [0,0,0], back = [0,0,0];
+    axis[i] = extent;
+    back[i] = -extent;
+    path([back, axis], "#888", 1);
+    ctx.fillStyle = "#888";
+    ctx.font = "15px system-ui";
+    ctx.fillText("E" + (i+1) + (i+1), ...project(axis));
+  }
+  path(data.curve, "#888", 2);
+  marker(data.truth, "#777", 11);
+  frame.points.forEach((p, i) => marker(p, colors[i], 9 - 2*i));
+}
+trial.addEventListener("input", draw);
+canvas.addEventListener("pointerdown", event => canvas.setPointerCapture(event.pointerId));
+canvas.addEventListener("pointermove", event => {
+  if (!canvas.hasPointerCapture(event.pointerId)) return;
+  yaw += event.movementX / 150;
+  pitch += event.movementY / 150;
+  draw();
+});
+draw();
+</script>
+</html>

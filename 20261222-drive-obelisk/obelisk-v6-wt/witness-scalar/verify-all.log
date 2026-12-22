@@ -1,0 +1,183 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checked Terms
+Checked Identity
+Checked Origin
+Checked Span
+Checked Family
+Checked Cells
+Checked OneCell
+Checked Sign
+Checked Root
+Checked Gates
+Checked Common
+Checked Reciprocity
+Checked Symmetry
+Checked Ports
+Checked Encoding
+Checked Queries
+Checked Pauli
+Checked Interface
+Checked ObeliskV6/Forms/Gauss
+Checked ObeliskV6/Forms/HarmonicQuadruple
+Checked ObeliskV6/Forms/BinaryForm
+Checked ObeliskV6/Forms/Traceless
+Checked ObeliskV6/Forms/SharedPort
+Checked ObeliskV6/Forms/PortCrossRatio
+ObeliskV6/Forms/ComplexChange.lean:154:28: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Checked ObeliskV6/Forms/ComplexChange
+ObeliskV6/Forms/Hermitian.lean:81:22: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pauliWord, sgn, Xc, Zc, Ic, smulM, M2.mul, M2.mk.injEq, Bool.and_true, Bool.and_false,
+    Bool.false_and, Bool.xor_true, Bool.xor_false, Bool.not_true, Bool.not_false, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ObeliskV6/Forms/Hermitian.lean:81:37: warning: This simp argument is unused:
+  Bool.false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pauliWord, sgn, Xc, Zc, Ic, smulM, M2.mul, M2.mk.injEq, Bool.and_true, Bool.and_false,
+    Bool.true_and, Bool.xor_true, Bool.xor_false, Bool.not_true, Bool.not_false, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ObeliskV6/Forms/Hermitian.lean:82:32: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pauliWord, sgn, Xc, Zc, Ic, smulM, M2.mul, M2.mk.injEq, Bool.and_true, Bool.and_false,
+    Bool.true_and, Bool.false_and, Bool.xor_true, Bool.xor_false, Bool.not_true, Bool.not_false, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ObeliskV6/Forms/Hermitian.lean:148:36: warning: This simp argument is unused:
+  GQ.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ObeliskV6/Forms/Hermitian.lean:153:84: warning: This simp argument is unused:
+  GQ.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Checked ObeliskV6/Forms/Hermitian
+Checked V6
+'Response.Algebra.flip_sign' depends on axioms: [propext]
+'Response.Algebra.sign_orthogonal' depends on axioms: [propext]
+'Response.Algebra.sign_iff_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.witness_flips' depends on axioms: [propext]
+'Response.Algebra.witness_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.witness_sign_iff_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.paired_laws' depends on axioms: [propext]
+'Response.Algebra.order_probe' depends on axioms: [propext]
+'WitnessPhase.correction_square' does not depend on any axioms
+'Response.Algebra.extra_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.step_squared' depends on axioms: [propext]
+'Response.Algebra.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.fourth_return' does not depend on any axioms
+'Response.Algebra.root_contrast' does not depend on any axioms
+'Response.Algebra.windows_iff' does not depend on any axioms
+'Response.Algebra.root_iff_no_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.odd_operator' does not depend on any axioms
+'Response.Algebra.witness_contrast' does not depend on any axioms
+'Response.Algebra.fixed_bound' does not depend on any axioms
+'Response.Algebra.fixed_exact' depends on axioms: [propext]
+'Response.Algebra.order_bit' depends on axioms: [propext]
+'Response.Algebra.scalar_turn' depends on axioms: [propext]
+'Response.Algebra.product_axis' depends on axioms: [propext]
+'Response.Algebra.third_axis' depends on axioms: [propext]
+'Response.Algebra.flip_join_flip' depends on axioms: [propext]
+'Response.Algebra.two_flips_needed' depends on axioms: [propext]
+'Response.Algebra.shared_displacement' depends on axioms: [propext]
+'Response.Algebra.shared_step' depends on axioms: [propext]
+'Response.Algebra.shared_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.asymmetric_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.asymmetric_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.step_covariant' depends on axioms: [propext]
+'Response.Algebra.flip_step_reverse' depends on axioms: [propext]
+'Response.Algebra.root_breaks_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.no_universal_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPorts.common_square' does not depend on any axioms
+'WitnessPorts.fromTriple' does not depend on any axioms
+'WitnessPorts.Frame.faithful' does not depend on any axioms
+'WitnessPorts.Frame.execute' depends on axioms: [propext]
+'WitnessPorts.Frame.attainable' depends on axioms: [Quot.sound]
+'WitnessPorts.Frame.minimal' depends on axioms: [propext]
+'Response.Algebra.register_probe' depends on axioms: [propext]
+'Response.Algebra.register_onto' depends on axioms: [propext]
+'Response.Algebra.register_action' depends on axioms: [propext]
+'Response.Algebra.port_action' depends on axioms: [propext]
+'Response.Algebra.rebuild' depends on axioms: [propext]
+'Response.Algebra.residual_zero' depends on axioms: [propext]
+'Response.Algebra.residual_fixed' depends on axioms: [propext]
+'WitnessQueries.no_fixed_word' does not depend on any axioms
+'WitnessQueries.absolute_two' depends on axioms: [propext]
+'WitnessQueries.absolute_min' depends on axioms: [propext, Quot.sound]
+'WitnessQueries.relative_three' depends on axioms: [propext]
+'WitnessQueries.relative_min' depends on axioms: [propext, Quot.sound]
+'WitnessPorts.Pauli.faithful' depends on axioms: [propext, Quot.sound]
+'WitnessPorts.Pauli.actions' depends on axioms: [propext, Quot.sound]
+'WitnessPorts.Pauli.execute' depends on axioms: [propext]
+'Response.Algebra.witness_register_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPorts.Pauli.columns_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPorts.Pauli.form_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPorts.Pauli.gate_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 witnesses: 0 roots, formula realizes all
+8 witnesses: 12 roots, formula realizes all
+0100 -> 0110   probe 0100 reads 00
+0110 -> 1100   probe 0100 reads 01
+1100 -> 1110   probe 0100 reads 11
+1110 -> 0100   probe 0100 reads 10
+PASS
+8 witnesses, 24 ordered pairs, 12 roots, 2 presentations per root
+Roots commuting with both / X only / Z only / neither = 2 / 2 / 2 / 6
+Both choices I and JI give involutions X,Y,Z with XYZ equal to the chosen root
+Group orders <X,Z> = 8, <X,Z,I> = 16, <all roots> = 32
+Odd readings: dimension 4 over Q. Gate algebra: 8 over Q, 4 over Q(i). Center = Q[i]
+PASS including reversible circuits, signed matrix products and negative controls
+Rank 4: 12 roots, 24 marked pairs, 16,777,216 subsets, 14 distinct records
+  Subsets with 0 common roots: 16,777,125
+  Subsets with 2 common roots: 90
+  Subsets with 12 common roots: 1
+Rank 6, n=1: common root tested on all 32 witnesses
+Rank 6, n=2: common root tested on all 32 witnesses
+Rank 6, n=3: common root tested on all 32 witnesses
+Rank 6, n=4: all 32 possible initial images ruled out
+PASS shared scalar criterion
+Rank 4: counts match all 14 records
+Rank 6, n=1: 1680 distinct common permutation roots
+Rank 6, n=2: 12 distinct common permutation roots
+Rank 6, n=3: 2 distinct common permutation roots
+Rank 6, n=4: 0 distinct common permutation roots
+PASS common-root counts
+Rank 4: full=16, skew=6, records=1, subsets=1
+Rank 4: full=4, skew=1, records=6, subsets=90
+Rank 4: full=2, skew=0, records=6, subsets=1,350
+Rank 4: full=1, skew=0, records=1, subsets=16,775,775
+Rank 6, n=1: full=64, skew=28
+Rank 6, n=2: full=16, skew=6
+Rank 6, n=3: full=4, skew=1
+Rank 6, n=4: full=1, skew=0
+PASS exact real commutant and skew dimensions in both signed bases
+PASS 768 certificate checks, 7 malformed inputs, rank 6/64/256 limits
+rank 2: 16 group elements, 4096 associative triples, 3 flips, 6 order-four lifts, 1536 lifted product checks
+rank 2: 4 refinements, 1 fully invariant, 1 locally invariant
+  preserved flips -> number of refinements {1: 3, 3: 1}
+rank 4: 64 group elements, 262144 associative triples, 15 flips, 30 order-four lifts, 122880 lifted product checks
+rank 4: 16 refinements, 0 fully invariant, 1 locally invariant
+  preserved flips -> number of refinements {6: 10, 10: 6}
+  local flips plus X1+X2 preserve 0 refinements
+PASS
+12, 23, 34, 45, 1235 witness 24 and generate 15 directions
+All 1,941 sets of at most four directions admit smaller covers {'C3': 1101, 'C2': 840}
+Five-direction sets generating every direction: 1296 of 3003
+64 distinct matrices, all products verified on 4 columns, 16 orthogonal basis matrices
+PASS

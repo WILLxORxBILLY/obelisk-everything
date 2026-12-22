@@ -1,0 +1,23 @@
+model SameTitleArchiveRecords {
+  case [s56User1,s56Answer1,s56User21,s56Answer21,s3User1,s3Answer1,s3User21,s3Answer21]
+}
+read sharedTitle = [0,0,0,0,0,0,0,0]
+read sourceSession = [56,56,56,56,3,3,3,3]
+read localTurn = [1,1,21,21,1,1,21,21]
+read finalAnswer = [0,1,0,1,0,1,0,1]
+read physicalLine = [13,390,5790,5823,11,147,4242,4485]
+refute covers(sharedTitle,sourceSession)
+refute covers([sharedTitle,localTurn,finalAnswer],physicalLine)
+refute covers([sourceSession,finalAnswer],physicalLine)
+refute covers([sourceSession,localTurn],physicalLine)
+prove covers([sourceSession,localTurn,finalAnswer],physicalLine)
+read sharedLabel = [0,1,1,0,2,3,3,2]
+prove covers([sharedTitle,sharedLabel],sourceSession)
+prove covers([sharedTitle,localTurn,finalAnswer,sharedLabel],physicalLine)
+prove covers([sourceSession,finalAnswer,sharedLabel],physicalLine)
+prove covers([sourceSession,localTurn,sharedLabel],physicalLine)
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0]
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,acquired],[physicalLine,sourceSession])
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,physicalLine,sourceSession],acquired)
+prove covers([finalAnswer,localTurn,sharedTitle,sourceSession,acquired],sharedLabel)

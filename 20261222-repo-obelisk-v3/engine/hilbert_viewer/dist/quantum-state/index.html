@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk — 3D unit model</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><a href="../">OBELISK / Entropy Atlas</a><a href="../golden-reaches/">Golden reaches</a></header>
+<main>
+  <div class="heading"><div><p class="eyebrow">ENTROPY ATLAS</p><h1>Obelisk unit model</h1><p>Explore cell configurations, interacting quantum fields, and local Shannon folds.</p></div><button id="export">Export this run</button></div>
+  <div class="scenario-row" role="group" aria-label="Quantum scenarios">
+    <button data-preset="recovery" aria-pressed="false">Dissipative recovery</button><button data-preset="damped" aria-pressed="false">Damped routing</button><button data-preset="reversible" aria-pressed="true">Reversible oscillation</button><button data-preset="lossy" aria-pressed="false">Lossy routing</button>
+  </div>
+  <div class="workspace">
+    <aside>
+      <h2>Cell configuration</h2>
+      <label for="placement">Placement</label>
+      <select id="placement"><option value="golden">Golden reaches</option><option value="dyadic">Dyadic · quarter turn</option><option value="custom">Custom reaches</option><option value="volume">Seeded volume sample</option></select>
+      <div id="nested-controls" class="controls-stack">
+        <label for="reach-count">Number of reaches <output id="count-value"></output></label>
+        <input id="reach-count" type="range" min="1" max="13" value="6">
+        <div id="custom-controls" class="controls-stack" hidden>
+          <label for="contraction">Contraction <output id="contraction-value"></output></label>
+          <input id="contraction" type="range" min="0.4" max="0.95" step="0.01" value="0.78">
+          <label for="turn">Turn per reach <output id="turn-value"></output></label>
+          <input id="turn" type="range" min="0" max="359" step="1" value="72">
+        </div>
+        <label for="reach-index">Inspect reach <output id="reach-value"></output></label>
+        <input id="reach-index" type="range" min="0" max="5" value="0">
+      </div>
+      <label id="seed-control" hidden>Sample seed <input id="sample-seed" type="number" min="0" max="999999" value="1711"></label>
+      <p id="layout-note" class="small"></p>
+      <h2>Preparation & coupling</h2>
+      <label for="preparation">Joint preparation</label><select id="preparation"><option value="encoded">Encoded product states</option><option value="independent">Independent · matching marginals</option><option value="classical">Classical · matching marginals</option><option value="entangled">Entangled · matching marginals</option></select>
+      <label for="l2">L2 candidate · exterior engagement <output id="l2-value">0.70</output></label><input id="l2" type="range" min="0" max="1" step="0.05" value="0.7">
+      <label for="coupling">ZZ coupling / update <output id="coupling-value">0.55 rad</output></label><input id="coupling" type="range" min="0" max="1.5" step="0.05" value="0.55">
+      <label class="check"><input id="placement-coupling" type="checkbox" aria-describedby="effective-coupling"> Weight coupling by cell-pair proximity</label>
+      <p class="small" id="effective-coupling"></p>
+      <a href="./neighbor-folds.html">Compare nearest-cell coupling at the same mean angle →</a>
+      <a href="./neighbor-folds.html?experiment=partners">Test shuffled partners with varied cell states →</a>
+      <label for="pulse">Exterior phase pulse at step 4 <output id="pulse-value">1.00 rad</output></label><input id="pulse" type="range" min="0" max="3.14" step="0.05" value="1">
+      <label for="damping">Physical dephasing / update <output id="damping-value">0%</output></label><input id="damping" type="range" min="0" max="0.4" step="0.01" value="0">
+      <label for="mappingLoss">Route B mapping dephasing <output id="mappingLoss-value">0%</output></label><input id="mappingLoss" type="range" min="0" max="0.5" step="0.01" value="0">
+      <label class="check"><input id="continuous" type="checkbox" checked> Continue coupling after pulse</label>
+      <label for="probe">Displayed conditional state</label><select id="probe"><option value="0">Preparation y = 0</option><option value="1">Preparation y = 1</option></select>
+      <p class="small">Equal field display masses: ½ + ½. Brightness comes from Born probabilities. L2 is an independent control.</p>
+      <p class="small">L3 candidate: strength of connected Pauli correlations. No enclosing-volume model.</p>
+    </aside>
+    <section class="instrument">
+      <div class="metrics" aria-live="polite"><div><span>L3 · organization</span><strong id="l3">—</strong></div><div><span>Entanglement · negativity</span><strong id="negativity">—</strong></div><div><span>Mapping loss · bits</span><strong id="loss">—</strong></div></div>
+      <div id="scene" role="img" aria-label="Canonical 3D Obelisk cone: unit radius and height, orange exterior and blue interior probability clouds, joint-correlation links, reach sections and equal arms. Drag to orbit or click a field site to inspect its exterior cell."><span class="scene-label" id="cell-label">Cell</span><span class="scene-label" id="apex-label">A · h = 1</span><span class="scene-label" id="base-label">r = 1 · h = 0</span><span class="scene-label" id="e-label">Exterior</span><span class="scene-label" id="i-label">Interior</span><span class="scene-label" id="route-label">Route A</span></div>
+      <div class="legend"><span><i class="orange"></i>Exterior · unfalsifiable</span><span><i class="blue"></i>Interior · falsifiable</span><span><i class="purple"></i>Joint correlations</span><span><i class="arm-key"></i>Equal arms</span><span id="reach-key"><i class="reach-key"></i>Reach section</span></div>
+      <div class="cell-readout">
+        <label for="cell-index">Inspect cell <output id="cell-number"></output></label>
+        <input id="cell-index" type="range" min="0" value="120" aria-describedby="arm-values">
+        <p class="small" id="arm-values"></p>
+      </div>
+      <div class="playback"><button id="play" class="primary">Play</button><button id="previous">Previous frame</button><button id="next">Next frame</button><button id="rotate">Rotate view</button><span id="step-label">Step 0 / 60</span></div>
+      <input id="step" aria-label="Quantum update step" type="range" min="0" max="60" step="1" value="0">
+      <div id="keyframes" role="group" aria-label="Ten keyframes"></div>
+      <p id="status" role="status">Calculating the density-matrix trajectory…</p>
+      <section class="fold-panel" aria-labelledby="fold-heading">
+        <h2 id="fold-heading">Small Shannon folds</h2>
+        <p>Each bar is the field mass in one angular sector. Select a pair to inspect its split.</p>
+        <div class="fold-controls"><label>Sectors per field <select id="sectors"><option>4</option><option selected>8</option><option>16</option></select></label>
+        <label>Inspect split <select id="fold-node"></select></label></div>
+        <label class="check"><input type="checkbox" id="highlight-fold"> Highlight this split in the cone</label>
+        <div id="fold-bars" aria-label="Mass by field and angle"></div>
+        <div class="fold-labels"><span>Exterior · 0–360°</span><span>Interior · 0–360°</span></div>
+        <p id="fold-masses"></p><p id="fold-entropy"></p><p id="fold-total" class="small"></p>
+        <details><summary>Local qubit encoding</summary><p id="fold-qubit"></p></details>
+      </section>
+      <canvas id="history" role="img" aria-label="Time histories of L3 organization, retained Holevo information, fixed-measurement Shannon information, and trace-distance change."></canvas>
+      <p class="small">Information: solid blue = retained χ; dashed green = fixed-measurement Shannon I(Y;Z).</p>
+      <p class="small" id="accounting"></p>
+    </section>
+  </div>
+  <div class="lower">
+    <section><h2>Joint state Ω</h2><p class="small">Basis |00⟩, |01⟩, |10⟩, |11⟩ · exterior ⊗ interior registers</p><div class="table-wrap"><table id="matrix" aria-label="Joint complex density matrix"></table></div><p id="state-check" class="small"></p></section>
+    <section><h2>Stateless numerical-worker audit</h2><p class="small">Same packets, three harnesses. Three identical requests per update. These are numerical mapping calls—not LLM calls or answer-quality measurements.</p><div class="table-wrap"><table><thead><tr><th>Harness</th><th>Calls</th><th>Skipped</th><th>Max state error</th></tr></thead><tbody id="benchmark"></tbody></table></div><p id="audit-note" class="small"></p></section>
+  </div>
+  <details><summary>State, measurement, and routing definitions</summary>
+    <p>The existing cell chart supplies Q(P) = (I + R·σ)/2 with R = (√(r²−D²) cos θ, √(r²−D²) sin θ, D). This implementation declares two register factors, their joint 4×4 density matrix, and diagonal ZZ coupling. The interior register uses an abstract copy of the same chart; an interior geometric point is not passed into the exterior cell chart.</p>
+    <p>L2 is the chosen externally supplied engagement scalar. It scales the coupling angle. L3 is the Frobenius norm of Cᵢⱼ = ⟨σᵢ⊗σⱼ⟩ − ⟨σᵢ⊗I⟩⟨I⊗σⱼ⟩. This measures classical and quantum connected organization; negativity separately detects entanglement. Neither is a canonical universal L3 definition.</p>
+    <p>The baseline uses a fixed ZZ angle. The optional placement experiment multiplies that angle by the mean of 1 − d over occupied exterior/interior pairs, where d = r + h − 1 is the common arm length in the unit cone. Each pair counts equally. Shorter arms give stronger coupling. Rotating a pair at fixed r and h preserves its contribution.</p>
+    <p>Each field cloud displays six POVM outcome probabilities using smooth spatial kernels on the selected sites. Nested configurations sample the shells between successive reach bounds with equal-volume bins within each shell. Each shell’s spokes start at its indexed meridian. The seeded configuration samples the full admissible volume. Their separate display masses are ½. Correlation links show departures from the product of the two outcome marginals. Cloud shape and branch entropy do not determine the joint state.</p>
+    <p>The binary preparation label Y is encoded in two density matrices with equal priors. Retained quantum information is the Holevo quantity χ. Each channel’s information loss is χ(before)−χ(after). Physical and mapping losses are tracked separately and telescope. The fixed POVM’s Shannon I(Y;Z) is also shown; it can change under reversible basis rotations and is not used as a monotone loss.</p>
+    <p>Routing uses the interior X expectation of the average preparation, with a ±0.12 deadband. Route A has an identity mapping; route B applies configured exterior dephasing. The router never reads Y. Route geometry uses the selected cell configuration. Paths illustrate packet flow, not cell motion. A controller owns full-state/version cache keys; the stateless numerical worker receives a self-contained operation packet and no key.</p>
+    <p>This is a finite quantum-state simulator grounded in the repo’s operational completion. It is not a QFT solver, a simulation of LLM hidden states, or evidence of an LLM orchestration advantage.</p>
+  </details>
+</main>
+<dialog id="export-dialog"><h2>Export quantum trajectory</h2><p id="export-summary"></p><label for="export-data">Complete JSON · copyable if this browser does not support downloads</label><textarea id="export-data" readonly spellcheck="false"></textarea><div class="playback"><a id="export-download" download="obelisk-quantum-state.json">Download JSON</a><button id="close-export">Close</button></div></dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>

@@ -1,0 +1,277 @@
+{
+  "dataset": {
+    "name": "WOS-5736 (Kowsari et al. 2017/2019)",
+    "zip_sha256": "b787d484bff88b0dcdb3fa291d06ec9d2f025dc2a67ce1045d0c688cd96ccf8a",
+    "n_total": 5736,
+    "n_train": 3441,
+    "n_val": 1147,
+    "n_test": 1148
+  },
+  "selected_on_val": {
+    "amp_scale": 2.4,
+    "zeta": 0.55,
+    "fixed_schedule": [
+      "parent_ece_vs_bio",
+      "parent_psych_vs_rest",
+      "sub_bio_79_vs_810"
+    ]
+  },
+  "construction_audit": {
+    "valid_obelisk_run": true,
+    "a_realization": "apex_extension",
+    "placement_source": "learned",
+    "state_dim": 54,
+    "ontology_rank": 11
+  },
+  "placement_meta": {
+    "optimizer_converged": true,
+    "train_affinity_mse_before": 2.3989915288436587,
+    "train_affinity_mse_after": 0.5238498843830135,
+    "parent_sites": [
+      {
+        "parent": "ECE",
+        "a": 0.8622395401129,
+        "b": 0.6322395401129001,
+        "theta": 0.4808403324591225
+      },
+      {
+        "parent": "Psychology",
+        "a": 0.86560948238314,
+        "b": 0.63560948238314,
+        "theta": 4.765317007487661
+      },
+      {
+        "parent": "Biochemistry",
+        "a": 0.8657514290422079,
+        "b": 0.6357514290422079,
+        "theta": 3.3174877337800277
+      }
+    ],
+    "leaf_sites": [
+      {
+        "leaf": "ECE:Electricity",
+        "a": 0.6622395401129001,
+        "b": 0.2704450460744831,
+        "theta": 6.0572141429635336
+      },
+      {
+        "leaf": "ECE:Digital_control",
+        "a": 0.6622395401129001,
+        "b": 0.24601902761068906,
+        "theta": 0.5223295034358398
+      },
+      {
+        "leaf": "ECE:Operational_amplifier",
+        "a": 0.6622395401129001,
+        "b": 0.22000000000000003,
+        "theta": 1.134297719755776
+      },
+      {
+        "leaf": "Psych:Social_cognition",
+        "a": 0.66560948238314,
+        "b": 0.2874766953261696,
+        "theta": 5.431254415575155
+      },
+      {
+        "leaf": "Psych:Child_abuse",
+        "a": 0.66560948238314,
+        "b": 0.254633697793607,
+        "theta": 3.89528291714091
+      },
+      {
+        "leaf": "Psych:Depression",
+        "a": 0.66560948238314,
+        "b": 0.30778270684522774,
+        "theta": 4.633146729626171
+      },
+      {
+        "leaf": "Psych:Attention",
+        "a": 0.66560948238314,
+        "b": 0.34,
+        "theta": 5.047382588786561
+      },
+      {
+        "leaf": "Bio:Molecular_biology",
+        "a": 0.665751429042208,
+        "b": 0.3365822178290271,
+        "theta": 4.234985160087557
+      },
+      {
+        "leaf": "Bio:Immunology",
+        "a": 0.665751429042208,
+        "b": 0.32941886898962014,
+        "theta": 3.490137344672567
+      },
+      {
+        "leaf": "Bio:PCR",
+        "a": 0.665751429042208,
+        "b": 0.30946479373001756,
+        "theta": 3.0520060755330602
+      },
+      {
+        "leaf": "Bio:Northern_blotting",
+        "a": 0.665751429042208,
+        "b": 0.2865159374704746,
+        "theta": 2.537174444290341
+      }
+    ]
+  },
+  "test_three_round_inquiry": {
+    "n_test": 1148,
+    "n_seam_cases": 323,
+    "arms": {
+      "adaptive_quantum": {
+        "leaf_accuracy": 0.5139372822299652,
+        "parent_accuracy": 0.8353658536585366,
+        "leaf_nll": 1.514750012313546,
+        "mean_final_leaf_entropy": 0.9257545295975996,
+        "mean_extracted_energy": 1.5982501963266535,
+        "seam_subset_leaf_accuracy": 0.4674922600619195
+      },
+      "hard_tree_hdltex": {
+        "leaf_accuracy": 0.4642857142857143,
+        "parent_accuracy": 0.6951219512195121,
+        "leaf_nll": 4.932623303293235,
+        "mean_final_leaf_entropy": 0.4542710264510496,
+        "mean_extracted_energy": 1.327340482454898,
+        "seam_subset_leaf_accuracy": 0.35294117647058826
+      },
+      "fixed_schedule": {
+        "leaf_accuracy": 0.4259581881533101,
+        "parent_accuracy": 0.8554006968641115,
+        "leaf_nll": 1.5637562535833005,
+        "mean_final_leaf_entropy": 1.0970649306824727,
+        "mean_extracted_energy": 1.535556045833871,
+        "seam_subset_leaf_accuracy": 0.4024767801857585
+      },
+      "gaussianized_moment": {
+        "leaf_accuracy": 0.37543554006968644,
+        "parent_accuracy": 0.789198606271777,
+        "leaf_nll": 1.6336562405675492,
+        "mean_final_leaf_entropy": 1.4400263596132543,
+        "mean_extracted_energy": 1.535556045833871,
+        "seam_subset_leaf_accuracy": 0.30340557275541796
+      }
+    }
+  },
+  "two_round_matched_extraction": {
+    "signal_energy_before_reads": 5.55632809046279,
+    "best_fixed": {
+      "first": "parent_ece_vs_bio",
+      "second": "parent_psych_vs_rest",
+      "leaf_entropy": 1.4182978422076415,
+      "parent_entropy": 0.30644317787189224,
+      "within_parent_entropy": 1.1118546643357492,
+      "extracted": 1.1886237025941757,
+      "remaining": 4.3677043878686135
+    },
+    "best_adaptive": {
+      "first": "parent_ece_vs_bio",
+      "penalty": 0.0,
+      "leaf_entropy": 1.3266257009442757,
+      "parent_entropy": 0.38248790817051453,
+      "within_parent_entropy": 0.9441377927737611,
+      "extracted": 1.1019747873528785,
+      "remaining": 4.4543533031099125,
+      "second_mass": {
+        "pass": 0.0,
+        "parent_ece_vs_bio": 0.0,
+        "parent_psych_vs_rest": 0.4970596158571372,
+        "sub_ece_1_vs_02": 0.11851205532556508,
+        "sub_psych_34_vs_56": 4.0012824290888084e-13,
+        "sub_bio_78_vs_910": 0.3844283288168976
+      }
+    },
+    "unconstrained_gain": 0.09167214126336587,
+    "unconstrained_refinement": 0.00038823030412493686,
+    "extraction_cap": 1.1886237025941757,
+    "fixed_at_cap": {
+      "leaf_entropy": 1.4182978422076415,
+      "parent_entropy": 0.30644317787189224,
+      "within_parent_entropy": 1.1118546643357492,
+      "extracted": 1.1886237025941757,
+      "remaining": 4.3677043878686135
+    },
+    "adaptive_at_cap": {
+      "leaf_entropy": 1.3266257009442763,
+      "parent_entropy": 0.3824879081705113,
+      "within_parent_entropy": 0.9441377927737651,
+      "extracted": 1.1019747873525023,
+      "remaining": 4.454353303110288
+    },
+    "capped_gain": 0.0916721412633652,
+    "capped_refinement": 0.000388230304125603,
+    "capped_benefit_resolved": true
+  },
+  "precision_retrieval": {
+    "n_queries": 1148,
+    "menu_front_door_tokens_once": 14,
+    "quantum_ontology_order": {
+      "leaf_hit_at_3": 0.6428571428571429,
+      "parent_hit_at_3": 0.8736933797909407,
+      "seam_leaf_hit_at_3": 0.6470588235294118,
+      "avg_tokens_per_query": 84.2595818815331,
+      "avg_corpus_skipped_pct": 70.66090199449759
+    },
+    "hard_tree_routed_order": {
+      "leaf_hit_at_3": 0.5130662020905923,
+      "parent_hit_at_3": 0.6951219512195121,
+      "seam_leaf_hit_at_3": 0.3931888544891641,
+      "avg_tokens_per_query": 84.0287456445993
+    },
+    "grep_top_3_whole_abstract": {
+      "leaf_hit_at_3": 0.872822299651568,
+      "parent_hit_at_3": 0.9695121951219512,
+      "avg_tokens_per_query": 1043.5688153310105
+    },
+    "read_all_ceiling_tokens": 897510,
+    "token_reduction_vs_grep_pct": 91.925824090977,
+    "compression_ratio_vs_grep": 12.385164891967333
+  },
+  "unseen_distinction_refinement": {
+    "setitem_refused_undeclared_key": true,
+    "rank_before": 10,
+    "rank_after_mode_refinement": 11,
+    "mode_added": true,
+    "occupied_leakage_before": 0.5311548283132101,
+    "occupied_leakage_after": 9.29718744304728e-16,
+    "cells_before_insert": 13,
+    "cells_after_insert": 14,
+    "indices_after_insert": 11,
+    "trace_conserved_error": 8.881784197001252e-16
+  },
+  "blast_radius_digital_control": {
+    "source": "ECE:Digital_control",
+    "source_parent": "ECE",
+    "same_parent_coupled": [
+      {
+        "key": "ECE:Operational_amplifier",
+        "parent": "ECE",
+        "coupling": 0.1328558480256077
+      },
+      {
+        "key": "ECE:Electricity",
+        "parent": "ECE",
+        "coupling": 0.13253975694170217
+      }
+    ],
+    "cross_parent_bridges": [
+      {
+        "key": "Psych:Depression",
+        "parent": "Psychology",
+        "coupling": 0.18979079260485812
+      },
+      {
+        "key": "Psych:Child_abuse",
+        "parent": "Psychology",
+        "coupling": 0.1564222619977679
+      },
+      {
+        "key": "Psych:Social_cognition",
+        "parent": "Psychology",
+        "coupling": 0.13712064943439334
+      }
+    ]
+  },
+  "elapsed_s": 32.94
+}

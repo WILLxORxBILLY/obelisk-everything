@@ -1,0 +1,18 @@
+model ExchangeOrbitMemory { case [forward,reverse,mixture] }
+read presentNinths = [6,6,6]
+read nextNinths = [1,9,5]
+read nextAboveHalf = [0,1,1]
+read nextAboveThreeQuarters = [0,1,0]
+refute covers(presentNinths,nextNinths)
+refute covers([presentNinths,nextAboveHalf],nextNinths)
+refute covers([presentNinths,nextAboveThreeQuarters],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters],nextNinths)
+read sharedLabel = [0,1,2]
+prove covers([presentNinths,sharedLabel],nextNinths)
+prove covers([presentNinths,nextAboveHalf,sharedLabel],nextNinths)
+prove covers([presentNinths,nextAboveThreeQuarters,sharedLabel],nextNinths)
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths],sharedLabel)
+read acquired = [0,0,0]
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,acquired],[nextNinths])
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,nextNinths],acquired)
+prove covers([nextAboveHalf,nextAboveThreeQuarters,presentNinths,acquired],sharedLabel)

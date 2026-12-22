@@ -1,0 +1,18 @@
+model SwitchingDiagnostic { case [firstRepeat,secondRepeat,firstSwitch,secondSwitch] }
+read implementation = [1,0,1,0]
+read alternating = [0,0,1,1]
+read repeatRecord = [1,1,1,1]
+read lostSignal = change(implementation,alternating)
+refute covers(repeatRecord,lostSignal)
+refute covers(implementation,lostSignal)
+refute covers(alternating,lostSignal)
+prove covers([implementation,alternating],lostSignal)
+read sharedLabel = [1,1,0,1]
+prove covers([repeatRecord,sharedLabel],lostSignal)
+prove covers([implementation,sharedLabel],lostSignal)
+prove covers([alternating,sharedLabel],lostSignal)
+prove covers([alternating,implementation,repeatRecord],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([alternating,implementation,repeatRecord,acquired],[lostSignal])
+prove covers([alternating,implementation,repeatRecord,lostSignal],acquired)
+prove covers([alternating,implementation,repeatRecord,acquired],sharedLabel)

@@ -1,0 +1,57 @@
+model RepeatedObservation {
+  case [onceFalse,onceTrue,twiceFalse,twiceTrue]
+}
+read firstEvidence = [0,1,0,1]
+read duplicateEvidence = [0,1,0,1]
+read compatibility = change(firstEvidence,duplicateEvidence)
+read repeatedOccurrence = [0,0,1,1]
+prove covers(firstEvidence,compatibility)
+prove covers(compatibility,firstEvidence)
+refute covers(compatibility,repeatedOccurrence)
+refute covers(repeatedOccurrence,compatibility)
+read jointContrast = other(compatibility,repeatedOccurrence)
+refute covers(compatibility,jointContrast)
+refute covers(repeatedOccurrence,jointContrast)
+prove covers([compatibility,repeatedOccurrence],jointContrast)
+read sharedLabel = [0,1,1,0]
+prove covers([compatibility,sharedLabel],repeatedOccurrence)
+prove covers([repeatedOccurrence,sharedLabel],compatibility)
+prove covers([compatibility,sharedLabel],jointContrast)
+prove covers([repeatedOccurrence,sharedLabel],jointContrast)
+prove covers([compatibility,repeatedOccurrence],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([compatibility,repeatedOccurrence,acquired],[compatibility,jointContrast,repeatedOccurrence])
+prove covers([compatibility,repeatedOccurrence,compatibility,jointContrast,repeatedOccurrence],acquired)
+prove covers([compatibility,repeatedOccurrence,acquired],sharedLabel)
+read fixed = [0,1,1,0]
+prove covers([compatibility,repeatedOccurrence],fixed)
+prove covers([compatibility,repeatedOccurrence,acquired],fixed)
+read fixedOutput0 = [0,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([compatibility,fixedOutput0],repeatedOccurrence)
+prove covers([compatibility,repeatedOccurrence],fixedOutput0)
+prove covers([repeatedOccurrence,fixedOutput0],compatibility)
+prove covers([repeatedOccurrence,compatibility],fixedOutput0)
+prove covers([compatibility,fixedOutput0],jointContrast)
+prove covers([compatibility,jointContrast],fixedOutput0)
+prove covers([repeatedOccurrence,fixedOutput0],jointContrast)
+prove covers([repeatedOccurrence,jointContrast],fixedOutput0)
+read split = [0,1,1,0]
+prove covers([compatibility,repeatedOccurrence],split)
+prove covers([compatibility,repeatedOccurrence,acquired],split)
+read splitOutput0 = [0,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([compatibility,splitOutput0],repeatedOccurrence)
+prove covers([compatibility,repeatedOccurrence],splitOutput0)
+read splitOutput1 = [0,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([repeatedOccurrence,splitOutput1],compatibility)
+prove covers([repeatedOccurrence,compatibility],splitOutput1)
+read splitOutput2 = [0,1,1,0]
+prove covers(split,splitOutput2)
+prove covers([compatibility,splitOutput2],jointContrast)
+prove covers([compatibility,jointContrast],splitOutput2)
+read splitOutput3 = [0,1,1,0]
+prove covers(split,splitOutput3)
+prove covers([repeatedOccurrence,splitOutput3],jointContrast)
+prove covers([repeatedOccurrence,jointContrast],splitOutput3)

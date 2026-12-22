@@ -1,0 +1,13 @@
+{
+  "id": "oscillator_network_benchmark",
+  "title": "Independent 12-oscillator hierarchical network benchmark (Obelisk smooth 3D cone vs graph SSM, complex latent SSM, scrambled, untied, phase-erased, learned placement, matched-budget controls, decoupled network)",
+  "date_utc": "2026-11-22",
+  "track": "competitive-benchmark",
+  "status": "explore",
+  "time_indexing": "ordered-moments",
+  "breaks_ceilings": [],
+  "verdict": "INVALID",
+  "notes": "INVALID as a test of Obelisk (Will, 2026-11-22): only two native-cell 12x12 matrices were invoked; no A/apex, two fields, R, R-025 feedback or L2/L3; learned readout did the forecasting; rivals derived from the canon cone. Protocol from chatgpt:6b0321a0 Turn 244. Independent 12-oscillator 3-tier damped mechanical network (not generated from Obelisk profiles or G). Run via PYTHONPATH=. .venv/bin/python lab/_invalid/oscillator_network_benchmark/run.py. Arm 7 (obelisk_learned_place, claude:1b1b474a): heights learned from training episodes with tiers hidden (A as objective); reports tier recovery. Full run (5 seeds x N 25/100/400), original seven arms: learned placement beats hand tiers 14/15 (h3 NMSE 0.50/0.30/0.24 vs 0.66/0.59/0.51) and was best of those seven at N=25 and tied complex_latent_ssm at 100/400, but this ranking is superseded by the matched-budget control below. Hierarchy not recovered: hubs widest-span only at N=25; reverses at 100/400. Tier and frequency are confounded in this simulator. The original seven-arm table was not search-matched; the matched-budget follow-up below supplies the control. No replay yet. Matched-budget follow-up (claude:1b1b474a): searched_diag_ssm (no geometry, same 24 params / CV objective / 301 CMA evals) is the best arm in 30/30 runs on both tiered and decoupled networks (e.g. decoupled N=400: 0.194 vs learned place 0.245), so the learned-placement gain came from search, not the cone. Stiffness L beats sqrt(G) 24/30 under identical placement search. Decoupled network (tier vs omega Spearman 0.04): learned span does not track hub rank (rho -0.04 to -0.12); FAIL for the geometry claim.",
+  "invalidated_by": "Will, 2026-11-22",
+  "invalid_reason": "INVALID as a test of Obelisk (Will, 2026-11-22): only two native-cell 12x12 matrices were invoked; no A/apex, two fields, R, R-025 feedback or L2/L3; learned readout did the forecasting; rivals derived from the canon cone."
+}

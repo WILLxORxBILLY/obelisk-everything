@@ -1,0 +1,317 @@
+{
+  "orders": [
+    18,
+    14,
+    36
+  ],
+  "cell_count": 18,
+  "capacity": 1.0,
+  "generator": "build_hamiltonian() = H_A with roughness_scale='none'",
+  "prepared_evolution_time": 0.0,
+  "L1": 1,
+  "rows": [
+    {
+      "label": "rest",
+      "L2": 0.0,
+      "L3": null,
+      "D": 0.0,
+      "motion": 0.0,
+      "purity": 1.0,
+      "connectivity": 0.0
+    },
+    {
+      "label": "stationary_ground",
+      "L2": 1.0,
+      "L3": 0.9999999999999998,
+      "D": 2.220446049250313e-16,
+      "motion": 1.2212453270876722e-15,
+      "purity": 1.0,
+      "connectivity": 0.15602848061776417
+    },
+    {
+      "label": "moving_superposition",
+      "L2": 0.9999999999999989,
+      "L3": 0.8087392442707316,
+      "D": 0.19126075572926815,
+      "motion": 0.4999999999999999,
+      "purity": 0.9999999999999997,
+      "connectivity": 0.382521511458537
+    },
+    {
+      "label": "contiguous_arc",
+      "L2": 0.9999999999999996,
+      "L3": 0.33014182311094653,
+      "D": 0.6698581768890531,
+      "motion": 0.8572091318148518,
+      "purity": 0.9999999999999997,
+      "connectivity": 0.7814407850169007
+    },
+    {
+      "label": "three_separated_blobs",
+      "L2": 1.0,
+      "L3": 0.9635243569395725,
+      "D": 0.0364756430604275,
+      "motion": 0.8278094876856971,
+      "purity": 0.9999999999999998,
+      "connectivity": 0.044062847313338066
+    }
+  ],
+  "propagation_control": {
+    "label": "contiguous_arc",
+    "evolution_time": 0.05,
+    "before": {
+      "singular_coefficient_sq": 1.459457033013209e-25,
+      "non_cell_intensity": 0.0,
+      "total_intensity": 0.9999999999999993
+    },
+    "after": {
+      "singular_coefficient_sq": 0.14243997516863818,
+      "non_cell_intensity": 0.373551626991313,
+      "total_intensity": 0.9999999999999996
+    },
+    "D_after": 0.5414541342564996
+  },
+  "construction_audit": {
+    "valid_obelisk_run": false,
+    "missing": [
+      "interior field x(q) = Q m was never queried",
+      "exterior field at cell sites was never read",
+      "no observation was assimilated (passive port, classical port, instrument, or reciprocal update)"
+    ],
+    "a_realization": "apex_extension",
+    "uses_apex_dynamics": true,
+    "a_status": {
+      "axiom_label": "Declared apex sensitivity probe",
+      "reference_declared": {
+        "apex_alpha": -2.0,
+        "provenance": "Declared sensitivity value in theory/dynamics/apex-reference-extension.md \u00a75",
+        "resolution": [
+          3,
+          6
+        ],
+        "cutoff": [
+          0.45,
+          0.9
+        ],
+        "window": 40,
+        "rank_tol": 1e-12,
+        "quadrature": [
+          64,
+          48,
+          128
+        ],
+        "realization": "apex_self_adjoint_extension",
+        "convention": "psi(x) = q / (Omega rho) + p + o(1) as rho = |x - apex| -> 0, p = apex_alpha * q; Omega = pi (2 - sqrt 2); canon units (unit-height 45-degree cone); apex_alpha = inf is q = 0 (Friedrichs / Neumann)"
+      },
+      "realization_selected": "apex_self_adjoint_extension",
+      "installed": true,
+      "installed_condition": "finite_apex_alpha",
+      "engaged": {
+        "singular_coefficient_sq": 0.14243997516863818,
+        "non_cell_intensity": 0.373551626991313,
+        "total_intensity": 0.9999999999999996
+      }
+    },
+    "state_dim": 58,
+    "n_interior": 40,
+    "placement_source": "declared",
+    "propagations": 6,
+    "process_noise_steps": 0,
+    "last_process_noise_source": "",
+    "interior_queries": 0,
+    "exterior_queries": 0,
+    "reciprocal_updates": 0,
+    "instrument_updates": 0,
+    "passive_port_reads": 0,
+    "unread_taps": 0,
+    "classical_port_reads": 0,
+    "coherent_writes": 0,
+    "first_moment_resets": 0,
+    "adaptations": 0,
+    "l3_readouts": 7,
+    "wide_span_cells": 0,
+    "activation_reads": 7,
+    "cell_firings": 0,
+    "silent_writes_blocked": 0,
+    "max_pairing_leakage": 4.072525993312241e-15,
+    "max_phase_imag_norm": 0.7071067811865477,
+    "max_vphys_violation": 0.0
+  },
+  "observe_write_loop": {
+    "stages": [
+      {
+        "label": "Prepared mixture",
+        "L2": 0.9500000000000008,
+        "L3": 0.5333269246481358,
+        "D": 0.44333942158427136,
+        "motion": 0.893491613631531,
+        "purity": 0.7780227060980104,
+        "connectivity": 0.6713206288344514,
+        "coordinates": [
+          0.0006435503499752727,
+          0.08309338840854369,
+          0.03856519291907268
+        ],
+        "omitted_intensity": 0.6776978683224091
+      },
+      {
+        "label": "Propagated",
+        "L2": 0.9500000000000017,
+        "L3": 0.5824440105228421,
+        "D": 0.39667819000330073,
+        "motion": 0.8934916136315313,
+        "purity": 0.7780227060980096,
+        "connectivity": 0.6006644999136601,
+        "coordinates": [
+          0.0006435503499752632,
+          0.08309338840854359,
+          0.03856519291907253
+        ],
+        "omitted_intensity": 0.6776978683224099
+      },
+      {
+        "label": "Assimilated homodyne",
+        "L2": 0.9248462903877548,
+        "L3": 0.5881684326630631,
+        "D": 0.38088089731614094,
+        "motion": 0.8990463626366187,
+        "purity": 0.8021874381079321,
+        "connectivity": 0.5710336320513675,
+        "coordinates": [
+          0.0006243316237482677,
+          0.07434479811691429,
+          0.03856519291699528
+        ],
+        "omitted_intensity": 0.6819503008141229
+      },
+      {
+        "label": "After coherent write",
+        "L2": 0.9728480624438476,
+        "L3": 0.6008278336695811,
+        "D": 0.3883338685960612,
+        "motion": 0.8965067994347579,
+        "purity": 0.8084696362795846,
+        "connectivity": 0.5507353450339626,
+        "coordinates": [
+          0.0006343507634436275,
+          0.08090341507510798,
+          0.040558107375206154
+        ],
+        "omitted_intensity": 0.7213905223141157
+      }
+    ],
+    "interior_integrated_intensity": 0.9499387060378757,
+    "exterior_cell_intensity": 0.6051541394123654,
+    "homodyne_outcome": 0.4316438069566975,
+    "retained_power": 0.5,
+    "observation": {
+      "y_pred": 0.2316438069566975,
+      "innovation": 0.2,
+      "predictive_var": 0.5177408175944503,
+      "log_likelihood": -0.6284276430634735,
+      "port_intensity": 0.044932405476127125,
+      "eta_before": 0.9500000000000017,
+      "eta_after": 0.9248462903877548,
+      "delta_mean_norm": 0.06940072926467616,
+      "delta_P_norm": 0.06489922925672056
+    },
+    "coherent_write": {
+      "delta_eta": 0.048001772056092795,
+      "predicted_delta_eta": 0.048001772056092365
+    },
+    "construction_audit": {
+      "valid_obelisk_run": true,
+      "missing": [],
+      "a_realization": "apex_extension",
+      "uses_apex_dynamics": true,
+      "a_status": {
+        "axiom_label": "Declared apex sensitivity probe",
+        "reference_declared": {
+          "apex_alpha": -2.0,
+          "provenance": "Declared sensitivity value in theory/dynamics/apex-reference-extension.md \u00a75",
+          "resolution": [
+            3,
+            6
+          ],
+          "cutoff": [
+            0.45,
+            0.9
+          ],
+          "window": 40,
+          "rank_tol": 1e-12,
+          "quadrature": [
+            64,
+            48,
+            128
+          ],
+          "realization": "apex_self_adjoint_extension",
+          "convention": "psi(x) = q / (Omega rho) + p + o(1) as rho = |x - apex| -> 0, p = apex_alpha * q; Omega = pi (2 - sqrt 2); canon units (unit-height 45-degree cone); apex_alpha = inf is q = 0 (Friedrichs / Neumann)"
+        },
+        "realization_selected": "apex_self_adjoint_extension",
+        "installed": true,
+        "installed_condition": "finite_apex_alpha",
+        "engaged": {
+          "singular_coefficient_sq": 0.04653362379544061,
+          "non_cell_intensity": 0.35222647316788347,
+          "total_intensity": 0.9728480624438474
+        }
+      },
+      "state_dim": 58,
+      "n_interior": 40,
+      "placement_source": "declared",
+      "propagations": 1,
+      "process_noise_steps": 0,
+      "last_process_noise_source": "",
+      "interior_queries": 1,
+      "exterior_queries": 1,
+      "reciprocal_updates": 0,
+      "instrument_updates": 0,
+      "passive_port_reads": 1,
+      "unread_taps": 0,
+      "classical_port_reads": 0,
+      "coherent_writes": 1,
+      "first_moment_resets": 0,
+      "adaptations": 0,
+      "l3_readouts": 4,
+      "wide_span_cells": 0,
+      "activation_reads": 5,
+      "cell_firings": 0,
+      "silent_writes_blocked": 0,
+      "max_pairing_leakage": 2.948107300121676e-15,
+      "max_phase_imag_norm": 0.6949955187461095,
+      "max_vphys_violation": 1.1358274821066794e-16
+    },
+    "final_connectivity_quadrature": [
+      {
+        "orders": [
+          18,
+          14,
+          36
+        ],
+        "kappa_conn": 0.5507353450339482,
+        "mu1": 2.800991619780122,
+        "lambda_max_cov": 0.1966215611445424
+      },
+      {
+        "orders": [
+          24,
+          20,
+          48
+        ],
+        "kappa_conn": 0.5507934210190754,
+        "mu1": 2.800984589614595,
+        "lambda_max_cov": 0.19664278877552213
+      },
+      {
+        "orders": [
+          32,
+          26,
+          64
+        ],
+        "kappa_conn": 0.5507963108246855,
+        "mu1": 2.80099062128082,
+        "lambda_max_cov": 0.1966433970324473
+      }
+    ]
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "layouts": {
+    "pyramid": [
+      [
+        0.03703703703703705,
+        0.11111111111111113,
+        1
+      ],
+      [
+        0.06415002990995844,
+        0.1924500897298753,
+        3
+      ],
+      [
+        0.11111111111111113,
+        0.33333333333333337,
+        9
+      ],
+      [
+        0.1924500897298753,
+        0.5773502691896257,
+        27
+      ],
+      [
+        0.33333333333333337,
+        1.0,
+        81
+      ]
+    ],
+    "constant": [
+      [
+        0.03703703703703705,
+        0.5781417024181775,
+        25
+      ],
+      [
+        0.4096459264947422,
+        0.7075915990571408,
+        25
+      ],
+      [
+        0.5781417024181775,
+        0.8167765386184243,
+        25
+      ],
+      [
+        0.7075915990571408,
+        0.9129961429374974,
+        25
+      ],
+      [
+        0.8167765386184243,
+        1.0,
+        25
+      ]
+    ],
+    "m_proportional_to_D": [
+      [
+        0.03703703703703705,
+        0.35802469135802467,
+        11
+      ],
+      [
+        0.19753086419753085,
+        0.5185185185185185,
+        17
+      ],
+      [
+        0.35802469135802467,
+        0.6790123456790123,
+        25
+      ],
+      [
+        0.5185185185185185,
+        0.8395061728395061,
+        33
+      ],
+      [
+        0.6790123456790124,
+        1.0,
+        41
+      ]
+    ]
+  },
+  "D1": {
+    "rows": [
+      {
+        "config": "Arm3 vs Arm2: constant layout, flat cells",
+        "cells": 125,
+        "natural_map_max_gap": {
+          "identity": 0.08035714054314258,
+          "area": 3.3306690738754696e-16,
+          "volume": 0.03008156098895365
+        },
+        "fitted_map_max_gap": 6.106226635438361e-16,
+        "fitted_radius": 0.8225790954704657,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": null,
+        "seconds": 0.37
+      },
+      {
+        "config": "Route A alone: pyramid, flat cells",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.03246921340594894,
+          "area": 2.220446049250313e-16,
+          "volume": 0.04341464588666771
+        },
+        "fitted_map_max_gap": 3.885780586188048e-16,
+        "fitted_radius": 7.892134873285456,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": null,
+        "seconds": 0.13
+      },
+      {
+        "config": "pyramid, Fejer + ramp + relative-radius shell",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.06254348341251466,
+          "area": 0.028575531717573252,
+          "volume": 2.220446049250313e-16
+        },
+        "fitted_map_max_gap": 1.2212453270876722e-15,
+        "fitted_radius": 1.5134145218366941,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": {
+          "power": 2.0000000000000013,
+          "max_gap": 2.220446049250313e-16
+        },
+        "seconds": 0.15
+      },
+      {
+        "config": "pyramid, Fejer + twin + relative-radius shell",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.04978308045685373,
+          "area": 0.03713335373326271,
+          "volume": 4.440892098500626e-16
+        },
+        "fitted_map_max_gap": 4.440892098500626e-16,
+        "fitted_radius": 1.371428801447491,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 44,
+        "single_power_law": null,
+        "seconds": 0.25
+      },
+      {
+        "config": "Arm 1: pyramid, Fejer + ramp + partner Gaussian",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.007728472066401357,
+          "area": 0.019032970440278754,
+          "volume": 0.04147068050749027
+        },
+        "fitted_map_max_gap": 3.885780586188048e-16,
+        "fitted_radius": 0.9732033186089797,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": {
+          "power": 0.2711265320210075,
+          "max_gap": 3.3306690738754696e-16
+        },
+        "seconds": 0.46
+      },
+      {
+        "config": "pyramid, Fejer + ramp + partner triangle",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.09697991261991776,
+          "area": 0.06305865228958268,
+          "volume": 0.0345223996719749
+        },
+        "fitted_map_max_gap": 4.0245584642661925e-16,
+        "fitted_radius": 0.6974376761929113,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": {
+          "power": 3.574241937673223,
+          "max_gap": 9.913374505177153e-07
+        },
+        "seconds": 0.18
+      },
+      {
+        "config": "pyramid, Fejer + twin + partner Gaussian",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.03994331101411641,
+          "area": 0.04987596610724446,
+          "volume": 0.07903333868476917
+        },
+        "fitted_map_max_gap": 2.498001805406602e-16,
+        "fitted_radius": 0.9402678803580229,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 44,
+        "single_power_law": null,
+        "seconds": 0.44
+      },
+      {
+        "config": "pyramid, Fejer + flat + partner Gaussian",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.015839570334569564,
+          "area": 0.04706451006547252,
+          "volume": 0.08881543529735184
+        },
+        "fitted_map_max_gap": 2.220446049250313e-16,
+        "fitted_radius": 1.6697037031464745,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": null,
+        "seconds": 0.22
+      },
+      {
+        "config": "pyramid, Fejer + ledger + partner Gaussian",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.008309742613992754,
+          "area": 0.03905931507769245,
+          "volume": 0.08255039587502036
+        },
+        "fitted_map_max_gap": 1.0820489475815709e-06,
+        "fitted_radius": 1.985029732582178,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": null,
+        "seconds": 0.24
+      },
+      {
+        "config": "constant layout, Fejer + ramp + partner Gaussian",
+        "cells": 125,
+        "natural_map_max_gap": {
+          "identity": 0.006995047525989367,
+          "area": 0.0043146930437667486,
+          "volume": 0.010279487160556378
+        },
+        "fitted_map_max_gap": 3.3306690738754696e-16,
+        "fitted_radius": 4.014913714924099,
+        "ring_pairs_to_match": 4,
+        "free_map_parameters": 24,
+        "single_power_law": null,
+        "seconds": 0.24
+      },
+      {
+        "config": "nested bands, Fejer + flat + partner Gaussian",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.053045771259891406,
+          "area": 0.009098685533825646,
+          "volume": 0.03020961853644022
+        },
+        "fitted_map_max_gap": 0.003235679184543261,
+        "fitted_radius": 0.621355725125449,
+        "ring_pairs_to_match": 10,
+        "free_map_parameters": 20,
+        "single_power_law": {
+          "power": 1.6312370484927894,
+          "max_gap": 0.020270619182192695
+        },
+        "seconds": 0.97
+      },
+      {
+        "config": "nested bands, Fejer + ramp + partner Gaussian",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.005952902426014484,
+          "area": 0.007175474353123268,
+          "volume": 0.016112126507456914
+        },
+        "fitted_map_max_gap": 3.624041178346138e-06,
+        "fitted_radius": 0.9423298696299605,
+        "ring_pairs_to_match": 10,
+        "free_map_parameters": 20,
+        "single_power_law": {
+          "power": 1.1389179938660177,
+          "max_gap": 0.008594197401475101
+        },
+        "seconds": 1.9
+      },
+      {
+        "config": "nested bands, Fejer + flat + partner triangle",
+        "cells": 121,
+        "natural_map_max_gap": {
+          "identity": 0.027915014589589726,
+          "area": 0.02263017620010843,
+          "volume": 0.05605798886014424
+        },
+        "fitted_map_max_gap": 3.3306690738754696e-16,
+        "fitted_radius": 0.7789873931342505,
+        "ring_pairs_to_match": 10,
+        "free_map_parameters": 20,
+        "single_power_law": {
+          "power": 0.4594008461966162,
+          "max_gap": 0.08536214215080662
+        },
+        "seconds": 0.13
+      },
+      {
+        "config": "repo's earlier 3-band Mechanism-B example",
+        "cells": 3,
+        "natural_map_max_gap": {
+          "identity (the only map it tested)": 0.045215897953058914
+        },
+        "fitted_map_max_gap": 3.2959746043559335e-15,
+        "fitted_radius": 1.023367797579946,
+        "ring_pairs_to_match": 3,
+        "free_map_parameters": 5,
+        "single_power_law": null
+      }
+    ]
+  },
+  "arm1_power_law": {
+    "power": 0.27112653202100884,
+    "max_entry_gap": 3.3306690738754696e-16,
+    "target_coherence": 0.15443014312650158
+  },
+  "D2": {
+    "Arm 1 (pyramid, Fejer partner)": {
+      "cells": 121,
+      "within_ring_offdiag_after_dft": 2.530021546568191e-14,
+      "block_sizes": [
+        5,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        "..."
+      ],
+      "n_blocks": 81,
+      "cost_ratio_sum_block3_over_m3": 0.00034602251912296556,
+      "kappa_G": 1986.553143235925,
+      "ring_kappa": [
+        1.0,
+        3.9999999999999982,
+        24.99999999999986,
+        196.0000000000438,
+        1680.9999999980414
+      ],
+      "matches_predicted_pyramid": true,
+      "rings_per_harmonic": {
+        "k=0": 5,
+        "|k|=1": 4,
+        "|k|=2..4": 3,
+        "|k|=5..13": 2,
+        "|k|=14..40": 1
+      }
+    },
+    "pyramid, flat indicator cells": {
+      "cells": 121,
+      "within_ring_offdiag_after_dft": 1.2680226194749646e-14,
+      "block_sizes": [
+        41,
+        40,
+        40
+      ],
+      "n_blocks": 3,
+      "cost_ratio_sum_block3_over_m3": 0.1111567707801199,
+      "kappa_G": 6.710298495038311,
+      "ring_kappa": [
+        1.0,
+        1.9999999999999998,
+        2.8293682179441424,
+        2.9798513114498153,
+        2.997745552963938
+      ]
+    },
+    "Arm 3 (constant, flat indicator)": {
+      "cells": 125,
+      "within_ring_offdiag_after_dft": 2.5441510138345175e-15,
+      "block_sizes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        "..."
+      ],
+      "n_blocks": 25,
+      "cost_ratio_sum_block3_over_m3": 0.0016,
+      "kappa_G": 41.457703317352944,
+      "ring_kappa": [
+        2.976529178382266,
+        2.9765291783822665,
+        2.9765291783822665,
+        2.976529178382266,
+        2.9765291783822665
+      ]
+    },
+    "constant, Fejer partner": {
+      "cells": 125,
+      "within_ring_offdiag_after_dft": 3.303596326291233e-15,
+      "block_sizes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        "..."
+      ],
+      "n_blocks": 25,
+      "cost_ratio_sum_block3_over_m3": 0.0016,
+      "kappa_G": 396.39520122883624,
+      "ring_kappa": [
+        168.99999999996675,
+        168.99999999996675,
+        168.9999999999671,
+        168.9999999999671,
+        168.99999999996675
+      ]
+    }
+  },
+  "D3": {
+    "bridge_identities_arm1": {
+      "rank": 121.0,
+      "b_eq_qs": 3.897965030144076e-14,
+      "kw_eq_ws": 8.953632189753925e-14,
+      "r2_eq_pi": 0.0,
+      "rk_commute": 9.15585353256082e-14,
+      "ising_n2": 9.424795812516995e-15,
+      "kernel_dim": 7.0,
+      "kappa_G": 1986.5531432360954
+    },
+    "max_cell_probability_tv_over_s_0_to_20": {
+      "cylinder identity map": 0.027261849151114168,
+      "cylinder volume map": 0.14022220026672763,
+      "cylinder power law D^0.2711": 2.5210011216168088e-14,
+      "Arm 3 vs Arm 2": 7.055242349542079e-15
+    }
+  },
+  "C1_C2": {
+    "noise_variance": 0.01,
+    "pairs": {
+      "Arm 1 cone vs cylinder identity map": {
+        "max_entry_gap": 0.007728472066401357,
+        "kl_nats_per_snapshot": [
+          0.0020531902369924637,
+          0.002042681918872802
+        ],
+        "snapshots_for_kl_of_3_nats": 1468.6574411230251,
+        "lrt_accuracy_by_snapshots": {
+          "1": 0.5072207708741467,
+          "10": 0.5228228659022156,
+          "100": 0.5718192606412049,
+          "1000": 0.7164734152963983
+        },
+        "kriging_excess_mse_data_from_cone": [
+          4.5257964247552576e-05,
+          5.632477458861196e-05
+        ],
+        "kriging_excess_mse_data_from_cylinder": 4.5189706269788134e-05
+      },
+      "Arm 1 cone vs cylinder area map": {
+        "max_entry_gap": 0.019032970440278754,
+        "kl_nats_per_snapshot": [
+          0.011049962653501666,
+          0.011173536234544201
+        ],
+        "snapshots_for_kl_of_3_nats": 271.49413025837856,
+        "lrt_accuracy_by_snapshots": {
+          "1": 0.5168968703372226,
+          "10": 0.5532891146017753,
+          "100": 0.6640961815257995,
+          "1000": 0.9098378479463535
+        },
+        "kriging_excess_mse_data_from_cone": [
+          0.00024702716285559536,
+          0.00031343002244854645
+        ],
+        "kriging_excess_mse_data_from_cylinder": 0.00024786883004662696
+      },
+      "Arm 1 cone vs cylinder volume map": {
+        "max_entry_gap": 0.04147068050749027,
+        "kl_nats_per_snapshot": [
+          0.05215190756255339,
+          0.05330349023461167
+        ],
+        "snapshots_for_kl_of_3_nats": 57.524262106839764,
+        "lrt_accuracy_by_snapshots": {
+          "1": 0.5365705106088665,
+          "10": 0.6142024187746474,
+          "100": 0.8206838391102312,
+          "1000": 0.9981512996094384
+        },
+        "kriging_excess_mse_data_from_cone": [
+          0.0011774776434425149,
+          0.001496855031855704
+        ],
+        "kriging_excess_mse_data_from_cylinder": 0.0011852127023692983
+      },
+      "Arm 1 cone vs cylinder power law D^0.2711": {
+        "max_entry_gap": 3.3306690738754696e-16,
+        "kl_nats_per_snapshot": [
+          7.105427357601002e-15,
+          0.0
+        ],
+        "snapshots_for_kl_of_3_nats": 3e+300,
+        "lrt_accuracy_by_snapshots": {
+          "1": 0.5,
+          "10": 0.5,
+          "100": 0.5,
+          "1000": 0.5
+        },
+        "kriging_excess_mse_data_from_cone": [
+          -5.551115123125783e-18,
+          2.220446049250313e-16
+        ],
+        "kriging_excess_mse_data_from_cylinder": 2.4980018054066023e-17
+      },
+      "Arm 3 cone vs Arm 2 cylinder": {
+        "max_entry_gap": 3.3306690738754696e-16,
+        "kl_nats_per_snapshot": [
+          0.0,
+          3.552713678800501e-15
+        ],
+        "lrt_accuracy_by_snapshots": {
+          "1": 0.5,
+          "100": 0.5
+        },
+        "kriging_excess_mse_data_from_cone": [
+          2.2204460492503132e-17,
+          2.220446049250313e-16
+        ]
+      },
+      "nested flat-gradient cone vs its best-fit cylinder (the one real residual)": {
+        "max_entry_gap": 0.0032356791845428168,
+        "kl_nats_per_snapshot": [
+          0.053044660454389714,
+          0.058600432229496846
+        ],
+        "snapshots_for_kl_of_3_nats": 56.55611656859489,
+        "lrt_accuracy_by_snapshots": {
+          "10": 0.6363763189082466,
+          "100": 0.8649631578746666,
+          "1000": 0.9997541613240999
+        },
+        "kriging_excess_mse_data_from_cone": [
+          0.0003450365670093103,
+          0.0005340286044581699
+        ]
+      }
+    }
+  },
+  "arm1_best_fit_cylinder": {
+    "max_gap": 3.885780586188048e-16,
+    "radius": 0.9732033186089797
+  },
+  "C3": {
+    "field_parameters": {
+      "physical_length": 0.15,
+      "physical_length_wide": 0.3,
+      "cyl_kappa": 16.0,
+      "cyl_u_length": 0.09,
+      "cyl_rho_length": 0.25
+    },
+    "arms": {
+      "Arm 1: cone pyramid, partner gradients": {
+        "cells": 121,
+        "rank": 121,
+        "grid_vs_exact_G_max_gap": 8.770761894538737e-15,
+        "physical": 0.3319264354816351,
+        "physical_harmonics_used": 44,
+        "physical_wide": 0.6060127969627137,
+        "physical_wide_harmonics_used": 24,
+        "cylinder": 0.3309894045027005,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 121.00000000000004,
+        "seconds": 8.0
+      },
+      "Arm 2: cylinder constant, flat cells (pulled back)": {
+        "cells": 125,
+        "rank": 125,
+        "grid_vs_exact_G_max_gap": 2.6922908347160046e-15,
+        "physical": 0.25834354549119454,
+        "physical_harmonics_used": 49,
+        "physical_wide": 0.3007206085775074,
+        "physical_wide_harmonics_used": 27,
+        "cylinder": 0.27965114809948854,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 125.0,
+        "seconds": 50.8
+      },
+      "Arm 3: cone constant, flat cells": {
+        "cells": 125,
+        "rank": 125,
+        "grid_vs_exact_G_max_gap": 2.6367796834847468e-15,
+        "physical": 0.25834354549119454,
+        "physical_harmonics_used": 49,
+        "physical_wide": 0.30072060857750726,
+        "physical_wide_harmonics_used": 27,
+        "cylinder": 0.2796511480994886,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 125.0,
+        "seconds": 24.0
+      },
+      "Route A only: cone pyramid, flat cells": {
+        "cells": 121,
+        "rank": 121,
+        "grid_vs_exact_G_max_gap": 8.576472865229334e-15,
+        "physical": 0.1628906434165495,
+        "physical_harmonics_used": 47,
+        "physical_wide": 0.2445596378600492,
+        "physical_wide_harmonics_used": 26,
+        "cylinder": 0.189365236069499,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 121.0,
+        "seconds": 8.5
+      },
+      "Route B only: cone constant, partner gradients": {
+        "cells": 125,
+        "rank": 125,
+        "grid_vs_exact_G_max_gap": 2.3531612491911602e-09,
+        "physical": 0.48372774861561146,
+        "physical_harmonics_used": 47,
+        "physical_wide": 0.6149675804996059,
+        "physical_wide_harmonics_used": 26,
+        "cylinder": 0.4712493770440019,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 125.00000000000001,
+        "seconds": 23.2
+      },
+      "m ~ D pyramid, flat cells": {
+        "cells": 127,
+        "rank": 127,
+        "grid_vs_exact_G_max_gap": 7.049916206369744e-15,
+        "physical": 0.24255153468313706,
+        "physical_harmonics_used": 48,
+        "physical_wide": 0.29949947449374287,
+        "physical_wide_harmonics_used": 26,
+        "cylinder": 0.2617625369796942,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 127.00000000000001,
+        "seconds": 15.8
+      },
+      "m ~ D pyramid, partner gradients": {
+        "cells": 127,
+        "rank": 127,
+        "grid_vs_exact_G_max_gap": 1.1420253631655441e-11,
+        "physical": 0.5071165613324233,
+        "physical_harmonics_used": 46,
+        "physical_wide": 0.6945856901844147,
+        "physical_wide_harmonics_used": 25,
+        "cylinder": 0.4954727476332044,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 127.00000000000001,
+        "seconds": 15.4
+      },
+      "Arm 1's cells on its best-fit cylinder (same G as Arm 1), pulled back": {
+        "cells": 121,
+        "rank": 121,
+        "grid_vs_exact_G_max_gap": 5.522480667208285e-10,
+        "physical": 0.24617028644931505,
+        "physical_harmonics_used": 43,
+        "physical_wide": 0.4821413750456736,
+        "physical_wide_harmonics_used": 23,
+        "cylinder": 0.2338426261395177,
+        "cylinder_harmonics_used": 35,
+        "white_noise_dimensions_captured": 120.9999999999999,
+        "seconds": 68.2
+      }
+    }
+  },
+  "seconds": 221.7
+}

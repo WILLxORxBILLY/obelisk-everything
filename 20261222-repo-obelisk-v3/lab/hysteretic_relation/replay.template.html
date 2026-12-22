@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hysteretic write–return–probe replay</title>
+<style>
+:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; padding: 1rem; }
+main { max-width: 60rem; margin: auto; }
+h1 { font-size: 1.5rem; margin-bottom: .3rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; }
+label { display: flex; gap: .35rem; align-items: center; }
+canvas { display: block; width: 100%; height: auto; border: 1px solid #808080; border-radius: .4rem;
+         background: light-dark(#f8fafc, #17212d); touch-action: none; cursor: grab; }
+output { display: block; margin: .7rem 0; }
+table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; border-bottom: 1px solid #80808060; padding: .35rem; }
+th:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+<h1>Hysteretic write–return–probe replay</h1>
+<p>Held-out coherent means in three real coordinates from each fitted arm’s own Hamiltonian eigenbasis. Both arms use the same display scale within an episode. Drag to rotate. Lines connect recorded states at probe boundaries.</p>
+<div class="controls">
+<label>Replicate <select id="replicate"></select></label>
+<label>Episode <select id="episode"></select></label>
+<label>Arm <select id="arm"><option value="OB">Active Obelisk</option><option value="OB_frozen">Frozen Obelisk</option></select></label>
+<label>Stage <input id="stage" type="range" min="0" value="0"></label>
+</div>
+<canvas id="projection" width="900" height="490" aria-label="3D Hilbert projection of recorded coherent means"></canvas>
+<output id="detail" aria-live="polite"></output>
+<table>
+<caption>Held-out scores at the same six-kick budget</caption>
+<thead><tr><th scope="col">Arm</th><th scope="col">NLL per scalar</th><th scope="col">Terminal RMSE</th><th scope="col">Terminal decisions correct</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p><a href="results.json">Full scored records and construction audits</a></p>
+</main>
+<script type="application/json" id="model-data">/*DATA*/</script>
+<script>
+const data = JSON.parse(document.getElementById('model-data').textContent);
+const get = id => document.getElementById(id);
+const replicate = get('replicate'), episode = get('episode'), arm = get('arm'), stage = get('stage');
+stage.max = String(data.schedule.length);
+const canvas = get('projection'), ctx = canvas.getContext('2d');
+const format = x => x.toFixed(5);
+const axes = ['Re mode 1', 'Im mode 1', 'Re mode 2'];
+let yaw = .72, pitch = .44, drag = null;
+
+function option(select, value, label) {
+  const elem = document.createElement('option');
+  elem.value = value;
+  elem.textContent = label;
+  select.append(elem);
+}
+
+data.replicates.forEach((row, i) => option(replicate, i, row.replicate));
+
+function chooseEpisodes() {
+  episode.replaceChildren();
+  data.replicates[Number(replicate.value)].episodes.forEach((row, i) => {
+    option(episode, i, `${i + 1} · load ${row.amplitude}`);
+  });
+  stage.value = '0';
+  draw();
+}
+
+function draw() {
+  const row = data.replicates[Number(replicate.value)].episodes[Number(episode.value)];
+  const trace = row.arms[arm.value];
+  const selected = Number(stage.value);
+  const scale = Math.max(...Object.values(row.arms).flatMap(states => states.map(s => Math.hypot(...s.xyz))), .01);
+  const ink = matchMedia('(prefers-color-scheme: dark)').matches ? '#e5edf6' : '#27354a';
+  const blue = matchMedia('(prefers-color-scheme: dark)').matches ? '#7cb4ff' : '#1b5ca8';
+  const origin = [canvas.width / 2, canvas.height / 2];
+  const factor = Math.min(...origin) * .76 / scale;
+  const project = ([x, y, z]) => {
+    const u = x * Math.cos(yaw) - z * Math.sin(yaw);
+    const v = z * Math.cos(yaw) + x * Math.sin(yaw);
+    return [origin[0] + factor*u, origin[1] - factor*(y*Math.cos(pitch) - v*Math.sin(pitch))];
+  };
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = '14px system-ui';
+  function segment(points, color, width) {
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  axes.forEach((label, i) => {
+    const end = axes.map((_, j) => i === j ? scale : 0);
+    const xy = project(end);
+    segment([project(end.map(v => -v)), xy], '#808080', 1);
+    ctx.fillStyle = ink;
+    ctx.fillText(label, xy[0] + 7, xy[1] - 8);
+  });
+  const points = trace.map(s => project(s.xyz));
+  segment(points, blue, 2);
+  points.forEach(([x, y], i) => {
+    ctx.beginPath();
+    ctx.arc(x, y, i === selected ? 8 : 4, 0, 2*Math.PI);
+    ctx.fillStyle = i === selected ? '#e15825' : blue;
+    ctx.fill();
+  });
+  const state = trace[selected];
+  const operation = selected === 0 ? 'Before the first kick, after source return'
+    : `After kick ${selected} (drive ${data.schedule[selected-1][0]}, amplitude ${data.schedule[selected-1][1]}) and its ten four-channel readings`;
+  get('detail').textContent = `${operation} · projected amplitudes (${state.xyz.map(format).join(', ')}) · z = ${format(state.z)} · mixture weights ${state.weights.map(format).join(', ')} · omitted coherent-mean intensity ${format(state.omitted)}`;
+}
+
+const names = {
+  OB: 'Active Obelisk', OB_frozen: 'Frozen Obelisk', LG: 'Controlled Kalman',
+  NN: 'Echo-state', BW_ref: 'Bouc–Wen reference', OB_same_fit_frozen: 'Active fit with memory frozen',
+};
+for (const [name, score] of Object.entries(data.summary.arms)) {
+  const row = get('metrics').insertRow();
+  const label = document.createElement('th');
+  label.scope = 'row'; label.textContent = names[name]; row.append(label);
+  for (const value of [score.nats_per_scalar, score.terminal_rmse, score.terminal_correct]) {
+    row.insertCell().textContent = value == null ? '—' : Number.isInteger(value) ? value : format(value);
+  }
+}
+
+replicate.addEventListener('change', chooseEpisodes);
+episode.addEventListener('change', () => { stage.value = '0'; draw(); });
+arm.addEventListener('change', draw);
+stage.addEventListener('input', draw);
+canvas.addEventListener('pointerdown', e => {
+  drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  yaw += .008*(e.clientX - drag[0]);
+  pitch += .008*(e.clientY - drag[1]);
+  drag = [e.clientX, e.clientY];
+  draw();
+});
+canvas.addEventListener('lostpointercapture', () => { drag = null; });
+chooseEpisodes();
+</script>
+</body>
+</html>

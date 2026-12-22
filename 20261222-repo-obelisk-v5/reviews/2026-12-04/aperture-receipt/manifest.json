@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "claim_id": "calibrated-shared-pad-apertures",
+  "repository": {
+    "commit": "9c6eee26797483f6cd59d4b9618e74f8ced25572",
+    "dirty": true
+  },
+  "command": [
+    "/Users/will/Developer/obelisk-v3/.venv/bin/python",
+    "reviews/2026-12-04/aperture.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Rim/center amplitude interval for the cone excludes both named homogeneous flat fixtures under common receive gain. Independent quadrature agrees with the bounds.",
+    "coefficient_domain": "Exact rational bounds, binary64 midpoint quadrature.",
+    "conventions": "Identical developed-area masks within the same original shared pad, common calibrated gain, same nonzero return.",
+    "inputs": [
+      "Mask half-side 2^-20, rim offset 2^-11, cone widths 1/512 and 1/16, flat energy enclosures from e8fd4de."
+    ],
+    "bounds": {
+      "grid_orders": [
+        32,
+        64
+      ],
+      "flat_angular_bracket": [
+        "0.002762",
+        "0.002763"
+      ]
+    },
+    "non_claims": [
+      "No proof for all homogeneous profiles.",
+      "No unknown inter-mask gain immunity, physical hardware, bulk read or two-field identification."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T18:11:22.226585+00:00",
+    "runtime_seconds": 0.035406,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "reviews/2026-12-04/aperture.py",
+    "reviews/2026-12-04/aperture.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "reviews/2026-12-04/aperture.py",
+      "sha256": "c36d1647c9305f1420691b54361ecaa87d9fa6ff9f3b5ea2ae53bdf3d1b567ca",
+      "sha256_after": "c36d1647c9305f1420691b54361ecaa87d9fa6ff9f3b5ea2ae53bdf3d1b567ca"
+    },
+    {
+      "path": "reviews/2026-12-04/aperture.md",
+      "sha256": "5820082b7ce35640800558d2c696ad83b25243df2276d6fc10e60e2e35dc3990",
+      "sha256_after": "5820082b7ce35640800558d2c696ad83b25243df2276d6fc10e60e2e35dc3990"
+    }
+  ],
+  "output_directory": "reviews/2026-12-04/aperture-receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "reviews/2026-12-04/aperture-receipt/stdout.txt",
+      "sha256": "4608e33f5e71be413f259365c96d93c56c9c9825dd5b1e4d9bbb4d2825547a7b",
+      "kind": "log"
+    },
+    {
+      "path": "reviews/2026-12-04/aperture-receipt/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

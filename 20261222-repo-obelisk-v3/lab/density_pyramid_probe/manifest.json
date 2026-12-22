@@ -1,0 +1,16 @@
+{
+  "id": "density_pyramid_probe",
+  "title": "Three-arm diagnostic: L2 density-gradient pyramid on the cone vs cylinder twins (Routes A and B vs Theorem 6)",
+  "date_utc": "2026-11-22",
+  "track": "geometry-audit",
+  "status": "explore",
+  "time_indexing": "instantaneous",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [
+    "cylinder equal-area constant layout, flat cells (Arm 2)",
+    "cone flat angular-width cells on the same layout (Arm 3)",
+    "cylinder carrying Arm 1's own cells with a fitted / power-law height map (Arm 2T)"
+  ],
+  "verdict": "NULL",
+  "notes": "Synthetic diagnostic only. Arm 3 ties Arm 2 exactly (3e-16). Route A ties its cylinder twin exactly. Route B is absorbed by one power-law height map z ~ D^1.2711 on the canonical pyramid (3e-16). Only residual found: 3e-3 for nested flat-gradient bands. Field capture: Arm 1 beats Arms 2/3 through the radial profile, not cone geometry; the m ~ D^2 pyramid layout underperforms constant and m ~ D layouts. See README.md."
+}

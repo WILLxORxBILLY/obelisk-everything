@@ -1,0 +1,62 @@
+model FixedBoundaryReplay { case [coupled190,coupled191,uncoupled190,uncoupled191] }
+
+# Meridian two has these same four endpoints in P and Q.
+read radialDepthOne = [1,1,1,1]
+read radialDepthThree = [1,1,1,1]
+read verticalDepthFive = [1,1,1,1]
+read verticalDepthSeven = [1,1,1,1]
+
+# Recorded pairing at meridian two and the membership probe for (1,5).
+read meridianTwoQ = [0,1,0,0]
+read pairedOneWithFive = [1,0,1,1]
+read unit = [1,1,1,1]
+read decodedQ = other(unit,pairedOneWithFive)
+read decoderError = other(decodedQ,meridianTwoQ)
+
+read couplingOn = [1,1,0,0]
+read laterWindow = [0,1,0,1]
+read coupledLater = change(couplingOn,laterWindow)
+read transitionError = other(coupledLater,meridianTwoQ)
+
+refute covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven],meridianTwoQ)
+refute covers(couplingOn,meridianTwoQ)
+refute covers(laterWindow,meridianTwoQ)
+prove covers(pairedOneWithFive,meridianTwoQ)
+prove covers([couplingOn,laterWindow],meridianTwoQ)
+prove force(unit,1,decoderError,0)
+prove force(unit,1,transitionError,0)
+read sharedLabel = [1,0,1,1]
+prove covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,sharedLabel],meridianTwoQ)
+prove covers([couplingOn,sharedLabel],meridianTwoQ)
+prove covers([laterWindow,sharedLabel],meridianTwoQ)
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,acquired],[meridianTwoQ])
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,meridianTwoQ],acquired)
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,acquired],sharedLabel)
+read fixed = [0,1,0,0]
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven],fixed)
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,acquired],fixed)
+read fixedOutput0 = [0,1,0,0]
+prove covers(fixed,fixedOutput0)
+prove covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,fixedOutput0],meridianTwoQ)
+prove covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,meridianTwoQ],fixedOutput0)
+prove covers([couplingOn,fixedOutput0],meridianTwoQ)
+prove covers([couplingOn,meridianTwoQ],fixedOutput0)
+prove covers([laterWindow,fixedOutput0],meridianTwoQ)
+prove covers([laterWindow,meridianTwoQ],fixedOutput0)
+read split = [0,1,0,0]
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven],split)
+prove covers([couplingOn,laterWindow,radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,acquired],split)
+read splitOutput0 = [0,1,0,0]
+prove covers(split,splitOutput0)
+prove covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,splitOutput0],meridianTwoQ)
+prove covers([radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven,meridianTwoQ],splitOutput0)
+read splitOutput1 = [0,1,0,0]
+prove covers(split,splitOutput1)
+prove covers([couplingOn,splitOutput1],meridianTwoQ)
+prove covers([couplingOn,meridianTwoQ],splitOutput1)
+read splitOutput2 = [0,1,0,0]
+prove covers(split,splitOutput2)
+prove covers([laterWindow,splitOutput2],meridianTwoQ)
+prove covers([laterWindow,meridianTwoQ],splitOutput2)

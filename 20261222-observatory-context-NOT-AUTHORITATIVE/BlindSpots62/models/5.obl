@@ -1,0 +1,29 @@
+model ThresholdParity {
+  case [count0,count1,count2,count3,count4,count5,count6]
+}
+read atMostZero = [1,0,0,0,0,0,0]
+read atMostOne = [1,1,0,0,0,0,0]
+read atMostTwo = [1,1,1,0,0,0,0]
+read atMostThree = [1,1,1,1,0,0,0]
+read atMostFour = [1,1,1,1,1,0,0]
+read atMostFive = [1,1,1,1,1,1,0]
+read lowCountBit = [0,1,0,1,0,1,0]
+read middleCountBit = [0,0,1,1,0,0,1]
+read highCountBit = [0,0,0,0,1,1,1]
+read decodedParity = other(other(atMostZero,atMostOne),other(other(atMostTwo,atMostThree),other(atMostFour,atMostFive)))
+refute covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour],lowCountBit)
+refute covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour],middleCountBit)
+prove covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour,atMostFive],lowCountBit)
+prove covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour,atMostFive],middleCountBit)
+prove covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour,atMostFive],highCountBit)
+prove covers(decodedParity,lowCountBit)
+refute covers(lowCountBit,middleCountBit)
+read sharedLabel = [1,1,0,0,1,1,0]
+prove covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour,sharedLabel],lowCountBit)
+prove covers([atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour,sharedLabel],middleCountBit)
+prove covers([lowCountBit,sharedLabel],middleCountBit)
+prove covers([atMostFour,atMostOne,atMostThree,atMostTwo,atMostZero,lowCountBit],sharedLabel)
+read acquired = [0,0,0,0,0,0,0]
+prove covers([atMostFour,atMostOne,atMostThree,atMostTwo,atMostZero,lowCountBit,acquired],[lowCountBit,middleCountBit])
+prove covers([atMostFour,atMostOne,atMostThree,atMostTwo,atMostZero,lowCountBit,lowCountBit,middleCountBit],acquired)
+prove covers([atMostFour,atMostOne,atMostThree,atMostTwo,atMostZero,lowCountBit,acquired],sharedLabel)

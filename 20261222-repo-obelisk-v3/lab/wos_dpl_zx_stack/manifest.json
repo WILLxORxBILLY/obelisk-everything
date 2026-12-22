@@ -1,0 +1,20 @@
+{
+  "id": "wos_dpl_zx_stack",
+  "title": "Web of Science (WOS-5736) full semantic stack: Projective Dictionary Pair (D, P) vs Ridge, Gaussian ZX O_A diagram pruning, and immutable Copy-on-Write OntologySnapshot routing",
+  "date_utc": "2026-11-23",
+  "track": "quantum-ontology",
+  "status": "sealed",
+  "time_indexing": "ordered-moments",
+  "breaks_ceilings": [
+    "hand-tuned-domain-coords",
+    "gaussian-design-open-loop",
+    "h1-apex-blindness"
+  ],
+  "rival_geometries_equal_budget": [
+    "identical ObeliskSystem(ApexReference), 14 learned cone cells, ||m_0||=2.4 preparation energy, 3 homodyne reads (zeta=0.55), and 84-token byte-span budget: DPL (D_k, P_k) vs Ridge; reduced vs unreduced Gaussian ZX diagrams"
+  ],
+  "seal_sha256": "a7a90b19f7b808b825829894d201ff90e5672746545602572d447b3ce7bdcbb5",
+  "replay_html": "replay.html",
+  "verdict": "PASS",
+  "notes": "Sealed WOS-5736 test (1,148 held-out papers; construction_audit valid with apex_extension and learned placement). DPL (D_k, P_k) suppresses out-of-class leakage to 0.0637 and lifts 3-read adaptive leaf accuracy from 51.8% (Ridge) to 56.5% (+4.7 pp), seam leaf accuracy 48.5% of 377 papers (DPL) vs 45.0% of 380 (Ridge), on arm-specific subsets each defined by that arm's own round-1 margin, so not a paired comparison, leaf NLL from 1.552 to 1.457, and 84-token routed_order leaf hit@3 from 62.3% to 67.4% (+5.1 pp, same 1,148 papers; the 72.1% of training documents excluded at routing are excluded after full-corpus lexical scoring, so the figure does not measure lexical work avoided). Gaussian ZX compiler cuts boxes 8->4, evolve calls 2->1, and saves 8.66% preparation energy via O_A dead-write pruning with 3.11e-15 max homodyne error. In 3,444/3,444 observation steps the components of each successor OntologySnapshot share one frozen vacuum covariance buffer; the counter does not measure sharing across transitions, since each step allocates a new zero matrix. Denominator and operation corrections from reviews/20261203-repository-assessment.md section 4 landed 2026-12-05."
+}

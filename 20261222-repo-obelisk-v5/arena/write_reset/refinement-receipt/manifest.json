@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "claim_id": "blind-cross-ratio-refinement",
+  "repository": {
+    "commit": "9ada7b8737d1f9f61471965a6bb1896d54678e54",
+    "dirty": false
+  },
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "arena/write_reset/refinement.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Both blind quartets and every raw bracket reproduce at all four mesh sizes on eight fixed hosts.",
+    "coefficient_domain": "Rational local operators and norm-certified dyadic enclosures.",
+    "conventions": "Fixed depth apertures, clock, contact and receivers in refinement-forecast.md.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/write_reset/baseline.py",
+      "arena/write_reset/propagation.py",
+      "arena/write_reset/blind.py",
+      "arena/write_reset/refinement.py",
+      "arena/write_reset/refinement-forecast.md",
+      "arena/write_reset/refinement.json"
+    ],
+    "bounds": {
+      "mesh_sizes": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "sectors": 4,
+      "precision_bits_max": 512
+    },
+    "non_claims": [
+      "Continuum convergence, distinct continuum limits, whole-band source normalization."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T20:12:24.760538+00:00",
+    "runtime_seconds": 10.977358,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 600.0,
+    "max_output_bytes": 65536,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": 480,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/write_reset/baseline.py",
+    "arena/write_reset/propagation.py",
+    "arena/write_reset/blind.py",
+    "arena/write_reset/refinement.py",
+    "arena/write_reset/refinement-forecast.md",
+    "arena/write_reset/refinement.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/hosts.py",
+      "sha256": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665",
+      "sha256_after": "f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665"
+    },
+    {
+      "path": "arena/write_reset/baseline.py",
+      "sha256": "b3fe42626aeeefd99b1d9ae640ae2c016132e0da702ad7eecd764a04d7ccde76",
+      "sha256_after": "b3fe42626aeeefd99b1d9ae640ae2c016132e0da702ad7eecd764a04d7ccde76"
+    },
+    {
+      "path": "arena/write_reset/propagation.py",
+      "sha256": "326b2ca619ceb9ab8189ac511389696c90696ef7fd7a7e63b37c075655db189a",
+      "sha256_after": "326b2ca619ceb9ab8189ac511389696c90696ef7fd7a7e63b37c075655db189a"
+    },
+    {
+      "path": "arena/write_reset/blind.py",
+      "sha256": "52c5179e260cc330243049d9be2389cfa8a8cb9b1530edd62108c08993308470",
+      "sha256_after": "52c5179e260cc330243049d9be2389cfa8a8cb9b1530edd62108c08993308470"
+    },
+    {
+      "path": "arena/write_reset/refinement.py",
+      "sha256": "d7f4d4133e9d7dd5051b1dfebe46d50f4aa5067c50d2d37e4f14020bfe4c013b",
+      "sha256_after": "d7f4d4133e9d7dd5051b1dfebe46d50f4aa5067c50d2d37e4f14020bfe4c013b"
+    },
+    {
+      "path": "arena/write_reset/refinement-forecast.md",
+      "sha256": "8e456d51905202a25905fc0c9571823e9bb647f7574b0c30a9f022fec8d32991",
+      "sha256_after": "8e456d51905202a25905fc0c9571823e9bb647f7574b0c30a9f022fec8d32991"
+    },
+    {
+      "path": "arena/write_reset/refinement.json",
+      "sha256": "3ea82478714f603c8d379fba4f74c427caf26820015cccb7b725157a956f111e",
+      "sha256_after": "3ea82478714f603c8d379fba4f74c427caf26820015cccb7b725157a956f111e"
+    }
+  ],
+  "output_directory": "arena/write_reset/refinement-receipt",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "arena/write_reset/refinement-receipt/stdout.txt",
+      "sha256": "eaace904ee2d4896dcfa75be26a0cef15ea3b82ab927489a420a664f8f9c6168",
+      "kind": "log"
+    },
+    {
+      "path": "arena/write_reset/refinement-receipt/stderr.txt",
+      "sha256": "2b7d06fc5fe3517b068b535333592fd0ab71b6c54d2ba82de406fae40b9ce526",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

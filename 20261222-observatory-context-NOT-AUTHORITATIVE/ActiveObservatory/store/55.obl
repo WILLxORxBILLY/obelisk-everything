@@ -1,0 +1,40 @@
+model ArchiveOccurrence { case [firstUser,firstComment,secondComment,middleFinal,lastFinal] }
+read entry = [1,1,1,69,133]
+read role = [0,1,1,2,2]
+read segment = [0,0,0,0,0]
+read roleOrdinal = [1,1,2,1,1]
+read physicalLine = [15,16,109,14498,29623]
+refute covers(entry,role)
+refute covers([entry,role,segment],physicalLine)
+prove covers([entry,role,roleOrdinal],physicalLine)
+prove covers([segment,physicalLine],entry)
+read sharedLabel = [0,1,2,0,0]
+prove covers([entry,sharedLabel],role)
+prove covers([entry,role,segment,sharedLabel],physicalLine)
+refute covers([entry,role,segment],sharedLabel)
+read acquired = [0,0,1,0,0]
+prove covers([entry,role,segment,acquired],[physicalLine,role])
+prove covers([entry,role,segment,physicalLine,role],acquired)
+prove covers([entry,role,segment,acquired],sharedLabel)
+read fixed = [0,1,2,0,0]
+refute covers([entry,role,segment],fixed)
+prove covers([entry,role,segment,acquired],fixed)
+read fixedOutput0 = [0,1,1,0,0]
+prove covers(fixed,fixedOutput0)
+prove covers([entry,fixedOutput0],role)
+prove covers([entry,role],fixedOutput0)
+read fixedOutput1 = [0,0,1,0,0]
+prove covers(fixed,fixedOutput1)
+prove covers([entry,role,segment,fixedOutput1],physicalLine)
+prove covers([entry,role,segment,physicalLine],fixedOutput1)
+read split = [0,1,2,0,0]
+refute covers([entry,role,segment],split)
+prove covers([entry,role,segment,acquired],split)
+read splitOutput0 = [0,1,1,0,0]
+prove covers(split,splitOutput0)
+prove covers([entry,splitOutput0],role)
+prove covers([entry,role],splitOutput0)
+read splitOutput1 = [0,0,1,0,0]
+prove covers(split,splitOutput1)
+prove covers([entry,role,segment,splitOutput1],physicalLine)
+prove covers([entry,role,segment,physicalLine],splitOutput1)

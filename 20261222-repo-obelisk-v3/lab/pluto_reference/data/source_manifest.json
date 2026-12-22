@@ -1,0 +1,270 @@
+{
+  "schema": "pluto-source-manifest/1",
+  "reference": "Pluto is the ninth planet",
+  "scope": "Wikipedia source recovery, prior same-request Google export audit and associated code; calibration, current Google witnesses and simulation/artifacts have separate ownership. The manifest itself is not self-hashed.",
+  "original": {
+    "supplied_path": "~/Downloads/obelisk-pluto-A-research.zip",
+    "staged_path": "raw/original.zip",
+    "sha256": "ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b",
+    "discovery": "2026-11-27T00:55 UTC, prior Obelisk 3D trends and wiki discussion: the research package location was named explicitly. The transcript is not replay input."
+  },
+  "archive_members": {
+    "FIELD-GUIDE.md": {
+      "bytes": 7818,
+      "sha256": "89124641984fca8fa25306fc34349b28fd7d9d9116b11f79a5d76a7f84305708"
+    },
+    "activity.csv": {
+      "bytes": 464633,
+      "sha256": "44a77bf4080869ee4b4920ea9d682975dfbb2c1be3ed42b8b288d1925e8a2868"
+    },
+    "daily.csv": {
+      "bytes": 7081,
+      "sha256": "d8664aa17da72a2fdbfd0e12722b7e8b7bc24a1c8819fd881ba64ee14031cacd"
+    },
+    "coverage.json": {
+      "bytes": 1814,
+      "sha256": "c2822753f6e53307478cd9358771db21224d9a5da99fbe74f7d24fc8eda1a4e9"
+    },
+    "collect_activity.py": {
+      "bytes": 2045,
+      "sha256": "020b2d5eb23c094a5ee64b3c04e6f32c10385fda20e896a13c94926ad0ad2a10"
+    },
+    "context-evidence.md": {
+      "bytes": 3823,
+      "sha256": "679ae99afe50195e7dcd0c2c0dc30f647a7604159387667d468834c2dd9e68cb"
+    },
+    "START.md": {
+      "bytes": 954,
+      "sha256": "0b638c4853b3c122cacbb9e8166315a27ac5341dc3d09ad39532eef26a2129b7"
+    },
+    "wiki/revisions.json": {
+      "bytes": 12120,
+      "sha256": "2e00dc250078f1214fde23b00919d3ca932cfbf8a2cc94de73471a1d751f9462"
+    },
+    "wiki/collect.py": {
+      "bytes": 2693,
+      "sha256": "5e7c7934aa2bcc441893bedcdc865e48fbc13775514fcc51f4dc57289e2d2ad7"
+    },
+    "wiki/revisions.csv": {
+      "bytes": 8432,
+      "sha256": "962e80be0067bd1a013bea6a2fdf5e27830fe988939a41bd72897813f24b1ea1"
+    },
+    "trends/suggestion.json": {
+      "bytes": 362,
+      "sha256": "fcc6bfd15612f6b33835c67bc8321f06e001964d6a04e0e098403535e1d23d75"
+    },
+    "trends/archive-content-hits.txt": {
+      "bytes": 178,
+      "sha256": "e600b836b92d6829a548ebadef1bedbbcc0e9ef5d1dbcc2e678ce5f3648feeeb"
+    },
+    "trends/README.md": {
+      "bytes": 2767,
+      "sha256": "60ac9e1b22d1fb7ce21159d0f56dd0455d12084e58fbca5aeb9f77a1453cc9a8"
+    }
+  },
+  "lineage": {
+    "raw/http/requests.jsonl": "Wikimedia Action API HTTPS GET receipts (uncompressed HTTP body hash); raw/http/wiki/*.json.gz are losslessly compressed response bodies. Content batch membership and continuation tokens remain intact.",
+    "raw/ordinal-parents.receipt.json": "One supplemental pinned-ID query on the three immediate July parents. Its data body is raw/ordinal-parents.json.gz.",
+    "activity.csv": "Byte-identical raw/original.zip!activity.csv; every row independently re-enumerated by capture.py from the same Wikimedia page IDs, validated by verify.py.",
+    "passages.jsonl": "Full raw revision bodies + original pinned inventory + declared passages_source.py quote offsets, reading transform, codebook and conservative admission rule.",
+    "revisions.jsonl": "43 main-pin identity records, each linked to raw API response, page, SHA-1, body SHA-256 and selection.",
+    "adjacent_edits.jsonl": "Only shared parent/child links among the 20 original Pluto lead samples, cross-checked against whole bodies.",
+    "flyby_parent_checks.jsonl": "Direct parents of three dated July Pluto snapshots; both exact raw spans and identities verified.",
+    "coverage.json": "Raw pagination, original archive tallies, sample inventory, literal controls and coding decisions.",
+    "trends_prior.json": "Original ZIP configuration, bounded local inventory, one independently recorded 429 on its prospective five-item Explore request; not normalized values. External Google primary attention witnesses are in separately verified trends.json."
+  },
+  "files": {
+    "README.md": {
+      "bytes": 11812,
+      "sha256": "a88b7cf6f7fae094375716aa7c835d2d0b90c976acbfc9fb3a3705f35491d89c"
+    },
+    "activity.csv": {
+      "bytes": 464633,
+      "sha256": "44a77bf4080869ee4b4920ea9d682975dfbb2c1be3ed42b8b288d1925e8a2868"
+    },
+    "adjacent_edits.jsonl": {
+      "bytes": 3975,
+      "sha256": "6bb2ee9e9f2547f9d39460ed85fb77b629d81a464755fa32b9387a941e60e076"
+    },
+    "capture.py": {
+      "bytes": 6150,
+      "sha256": "963de70cb4e4060812b0e27da12fc66ca8bcb997eafe018ab1f95ef478da1ebe"
+    },
+    "coverage.json": {
+      "bytes": 9546,
+      "sha256": "2afe342a9cd5479b23d44f7cb38a1f866bceac0fd98ee29f6074baa1afef95f7"
+    },
+    "flyby_parent_checks.jsonl": {
+      "bytes": 2832,
+      "sha256": "05dab716de115d1eec57cc24eccdd76b8caea2cda48fe4336898f7a383372445"
+    },
+    "passages.jsonl": {
+      "bytes": 85385,
+      "sha256": "7291ea10a757de155fe88eba72a3e53ce02ac79a38e8ca14b1d088c72bdf9a3b"
+    },
+    "passages_source.py": {
+      "bytes": 14721,
+      "sha256": "33e10919dd445f9365a75d9b15711389b77904c9f4451bac962e68c9d1993a46"
+    },
+    "raw/.gitignore": {
+      "bytes": 88,
+      "sha256": "5e3e9e91b22a585b7829ae8b8052d842a3753b9b06eda9843d5d60184d5e2310"
+    },
+    "raw/google-explore-429.html.gz": {
+      "bytes": 836,
+      "sha256": "7297fe3b46e2a75cd6d8c851aaf85c33eb3226656e4da9357932b14782d6625a"
+    },
+    "raw/http/requests.jsonl": {
+      "bytes": 24932,
+      "sha256": "40767d1c7663ef099dafafffab5b9d38dd209e3ca0243cd019136f7238e3ecb9"
+    },
+    "raw/http/wiki/content-01.json.gz": {
+      "bytes": 70233,
+      "sha256": "1280bb8d02eea7708e6968bac4a87a7f5c48dba0376c01b624ab927a32588857"
+    },
+    "raw/http/wiki/content-02.json.gz": {
+      "bytes": 72996,
+      "sha256": "d1f3172048a72ed4c2a01bb4a220132cc2e4a71df2df24999373b44fdc6db093"
+    },
+    "raw/http/wiki/content-03.json.gz": {
+      "bytes": 73222,
+      "sha256": "86539984af5c9dab56c926f6c1c02b15931a7927ea8e0c86db320cb5159393b5"
+    },
+    "raw/http/wiki/content-04.json.gz": {
+      "bytes": 55400,
+      "sha256": "8c5d7173a38af0726e5d561cc1b8c6380ff7984ae7b775cecd9fdd2ee04be328"
+    },
+    "raw/http/wiki/content-05.json.gz": {
+      "bytes": 72510,
+      "sha256": "c2a02685d17056e286f57ae7fbaffa71f600d2b2ac4d86f58a4d49dad2b06b05"
+    },
+    "raw/http/wiki/content-06.json.gz": {
+      "bytes": 331388,
+      "sha256": "b3435ae11cf2dd85b5a1b2e39def9483915da73ae8501b9f5d88f89d547a3797"
+    },
+    "raw/http/wiki/content-07.json.gz": {
+      "bytes": 78458,
+      "sha256": "1e5534ec1a8ed4691f5d65b52426b04ab3507fbce8bf469d579bcec4e4f5f72e"
+    },
+    "raw/http/wiki/content-08.json.gz": {
+      "bytes": 70059,
+      "sha256": "ddb143682cf6a50d1ed538086c721ba84ec6272ca1361e318c14252f256f3dc2"
+    },
+    "raw/http/wiki/content-09.json.gz": {
+      "bytes": 140769,
+      "sha256": "448f850d9a9dcfb7d5ec7711161610ca011b42a03ae66be904c48c3be580cf64"
+    },
+    "raw/http/wiki/content-10.json.gz": {
+      "bytes": 162559,
+      "sha256": "a97056996198e2e83fff8efbf9524380773f023f36d99935107f50e4b0df2420"
+    },
+    "raw/http/wiki/content-11.json.gz": {
+      "bytes": 29521,
+      "sha256": "f2a4e37c1b1f06518cff6d6a15c6781e41f21dfac48ee00ad3cc4d16c8423a21"
+    },
+    "raw/http/wiki/meta-22915-flyby-01.json.gz": {
+      "bytes": 970,
+      "sha256": "d1aa0089e0bb1aefecc8abe68b1fa63a75c6541d94ea5a52e23122b279ea564b"
+    },
+    "raw/http/wiki/meta-22915-vote-01.json.gz": {
+      "bytes": 18466,
+      "sha256": "74cbbc358ba3a79d1739af3bc7c5e07ca626ddca46c34ee4bb0a2f19eb1eae92"
+    },
+    "raw/http/wiki/meta-22915-vote-02.json.gz": {
+      "bytes": 5507,
+      "sha256": "768b0e93c46e543fa73c350edce71de6cb07167c58bb88e9bf3b5110f5939d59"
+    },
+    "raw/http/wiki/meta-26903-flyby-01.json.gz": {
+      "bytes": 374,
+      "sha256": "6824380b947f670ce777c941d32c529145ea19c489fb15d102b69c2835f6db34"
+    },
+    "raw/http/wiki/meta-26903-vote-01.json.gz": {
+      "bytes": 18216,
+      "sha256": "a152879f3b92a69fa0dc8638e4163b141d2d57f2cd2b69eb45d7b06a2687a3e9"
+    },
+    "raw/http/wiki/meta-26903-vote-02.json.gz": {
+      "bytes": 477,
+      "sha256": "402ecb2b690470bb9571cfcf6c0a6389595bdc5aa7e90dac1193fd62c1a48d84"
+    },
+    "raw/http/wiki/meta-390905-flyby-01.json.gz": {
+      "bytes": 16717,
+      "sha256": "7b33c21a800e09c8e4d6bf1a7864a3d6b60f7bd8b139af790d3f76ea5496d888"
+    },
+    "raw/http/wiki/meta-390905-vote-01.json.gz": {
+      "bytes": 1261,
+      "sha256": "56a209760e6da4ca23e1b7a710a99d0a69ca11d8725ae759a61fc80e88205ea8"
+    },
+    "raw/http/wiki/meta-44469-flyby-01.json.gz": {
+      "bytes": 13291,
+      "sha256": "2e6a4af43dcfb0a1cfac7fb82b49dcc946068aae7e4a1c240fc3cd7751279f4d"
+    },
+    "raw/http/wiki/meta-44469-vote-01.json.gz": {
+      "bytes": 17084,
+      "sha256": "923177d91b6def9220d4607e55b4b36d38ecdef2eb7070259f304f9c55cd0a05"
+    },
+    "raw/http/wiki/meta-44469-vote-02.json.gz": {
+      "bytes": 16739,
+      "sha256": "b2faf28b3b29c702a528d59adb73e19a9acfb969a8d383f9379c6d140cd2f4b7"
+    },
+    "raw/http/wiki/meta-44469-vote-03.json.gz": {
+      "bytes": 3560,
+      "sha256": "b6099d52d75c93f53ec481884ebe41e234cc6d67dec9de9946334159561d2546"
+    },
+    "raw/http/wiki/meta-5595163-flyby-01.json.gz": {
+      "bytes": 1119,
+      "sha256": "e90a461685d7e9c51cfd4429cbf5922afd3ae6e1d837fb379f34f8e3ff7c5287"
+    },
+    "raw/http/wiki/meta-5595163-vote-01.json.gz": {
+      "bytes": 9305,
+      "sha256": "5db2c7f059e07fe1ffacc7925397abff1af7e16a97249b03666d090aaa961d4e"
+    },
+    "raw/http/wiki/meta-6395779-flyby-01.json.gz": {
+      "bytes": 1720,
+      "sha256": "eac947c272c38d0851c86c39c870fff07dd9448cb5a575a0d89cff0b0fc9c0da"
+    },
+    "raw/http/wiki/meta-6395779-vote-01.json.gz": {
+      "bytes": 13272,
+      "sha256": "c32bebb3127f7a1c4fd96d040ae28c4b60bc1851a022dc6f738ecc195d1f4474"
+    },
+    "raw/http/wiki/meta-6554225-flyby-01.json.gz": {
+      "bytes": 2493,
+      "sha256": "f0f48910fd8303e1ddfe5eea6a36272338a364e2f7cdae5e00b20dcd0699b791"
+    },
+    "raw/http/wiki/meta-6554225-vote-01.json.gz": {
+      "bytes": 6963,
+      "sha256": "b183b4bc02fe142b09c5308ccceeaab8f7e03e37daa936614d48c33d1861ce4d"
+    },
+    "raw/http/wiki/meta-899973-flyby-01.json.gz": {
+      "bytes": 252,
+      "sha256": "55968f6eaf00a3b00a8cd2d13e30520bef0bdaa74bae938a39331c38f1d70667"
+    },
+    "raw/http/wiki/meta-899973-vote-01.json.gz": {
+      "bytes": 12736,
+      "sha256": "f5562cbea856f124655ba34883551fdaf65c0aa6e8700191eafd8890ea6f9973"
+    },
+    "raw/ordinal-parents.json.gz": {
+      "bytes": 123504,
+      "sha256": "f03f10a4835154ee71492fe15988f1e3d8b0d73cf89cc9687330f936e721c4eb"
+    },
+    "raw/ordinal-parents.receipt.json": {
+      "bytes": 742,
+      "sha256": "7b04924900b6f574d9c64a7f35578be72d3eb35fa4eff6b218755de3f46f885a"
+    },
+    "raw/original.zip": {
+      "bytes": 170660,
+      "sha256": "ae2d64d0e6f22760627fca8a458157ac6a95ce040ce27f16f5577fa6c5c7cb7b"
+    },
+    "revisions.jsonl": {
+      "bytes": 21532,
+      "sha256": "faba39a8374370593faf1d9f44f15d5b2c5b00aa52f95841f5c0070110734fd5"
+    },
+    "trends_prior.json": {
+      "bytes": 3485,
+      "sha256": "b801fb600f6b4a176a9e6e4a57609d7547e2ba3ed659d12eb046b113663939cb"
+    },
+    "verify.py": {
+      "bytes": 19938,
+      "sha256": "721963c12d0121343bc0bd44336f143ed30c0defaf7fdea450afb701ed7c85ec"
+    }
+  }
+}

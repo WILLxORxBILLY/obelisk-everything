@@ -1,0 +1,17 @@
+model RoleAndConstitutingLink { case [acFirst,abFirst,acSecond,abSecond] }
+read retainedProbe = [1,0,1,0]
+read missingLinkACAB = [1,1,0,0]
+read observedLinkACBD = [0,0,1,1]
+read acWithLink = change(retainedProbe,missingLinkACAB)
+refute covers(retainedProbe,missingLinkACAB)
+prove covers(observedLinkACBD,missingLinkACAB)
+refute covers(observedLinkACBD,acWithLink)
+prove covers([retainedProbe,observedLinkACBD],acWithLink)
+read sharedLabel = [0,1,1,0]
+prove covers([retainedProbe,sharedLabel],missingLinkACAB)
+prove covers([observedLinkACBD,sharedLabel],acWithLink)
+prove covers([observedLinkACBD,retainedProbe],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([observedLinkACBD,retainedProbe,acquired],[acWithLink,missingLinkACAB])
+prove covers([observedLinkACBD,retainedProbe,acWithLink,missingLinkACAB],acquired)
+prove covers([observedLinkACBD,retainedProbe,acquired],sharedLabel)

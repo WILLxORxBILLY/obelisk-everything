@@ -1,0 +1,18 @@
+{
+  "id": "native_boundary_observer",
+  "title": "Reciprocal observer tracks a hidden localized kick through native cell readings (12 smooth cells, bridge evolution)",
+  "date_utc": "2026-11-22",
+  "track": "boundary-learning",
+  "status": "explore",
+  "time_indexing": "ordered-moments",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [
+    "Kalman filter on the same model, readings, actions and probe budget",
+    "matched-spectrum rotation O G O^T with ports fixed",
+    "consistent cell relabeling (must tie)"
+  ],
+  "verdict": "INVALID",
+  "notes": "Not a valid test of Obelisk (same gaps as the oscillator/umpire runs): hand-laid cells, no A/apex role, interior field never read at a location, no R-025, L2 or L3. Reduced-model results: the fixed-gain reciprocal update equals Kalman with prior eta*I on Re a and loses 29/30; covariance-only schedule precomputable 60/60; R4 mirror blindness shown (4e-15). The earlier fixed-sensor-symmetry-blindness ceiling entry was removed: an INVALID manifest claims no ceiling break (the R4 mirror-blindness result remains a reduced-model finding only).",
+  "invalidated_by": "commit b696b08 (same gaps Will named for the oscillator/umpire runs)",
+  "invalid_reason": "Not a valid test of Obelisk (same gaps as the oscillator/umpire runs): hand-laid cells, no A/apex role, interior field never read at a location, no R-025, L2 or L3. Reduced-model results: the fixed-gain reciprocal update equals Kalman with prior eta*I on Re a and loses 29/30; covariance-only schedule precomputable 60/60; R4 mirror blindness shown (4e-15)."
+}

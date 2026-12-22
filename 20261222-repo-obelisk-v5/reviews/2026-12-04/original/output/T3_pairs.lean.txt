@@ -1,0 +1,15 @@
+[0, (1 : Rat)/2, (1 : Rat)/2, 0]
+[0, 0, (1 : Rat)/2, (1 : Rat)/2]
+[0, (1 : Rat)/2, (1 : Rat)/2, 0]
+[0, 0, (1 : Rat)/2, (1 : Rat)/2]
+[[0, 0, 0, 0], [0, (3 : Rat)/10, 0, 0], [0, (1 : Rat)/2, 0, 0], [0, (1 : Rat)/5, 0, 0], [0, 0, 0, 0]]
+[[0, 0, 0, 0], [0, 0, (1 : Rat)/5, 0], [(1 : Rat)/2, 0, (1 : Rat)/6, 0], [0, 0, (2 : Rat)/15, 0], [0, 0, 0, 0]]
+[0, (3 : Rat)/10, (1 : Rat)/2, (1 : Rat)/5, 0]
+[0, (3 : Rat)/10, (1 : Rat)/2, (1 : Rat)/5, 0]
+[0, (3 : Rat)/10, (1 : Rat)/2, (1 : Rat)/5, 0]
+[0, (1 : Rat)/5, (2 : Rat)/3, (2 : Rat)/15, 0]
+[(3 : Rat)/5, 0, 0, (2 : Rat)/5, 0]
+[(2 : Rat)/5, (1 : Rat)/3, (4 : Rat)/15, 0, 0]
+endpoint_totals_cannot_predict : ¬∃ f, ∀ (s : Table), f (radialTotal s, verticalTotal s) = coincidentMass s
+'Obelisk.walk_arrival_recovers_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.relabel_preserves' does not depend on any axioms

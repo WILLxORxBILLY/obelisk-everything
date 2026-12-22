@@ -1,0 +1,16 @@
+{
+  "id": "intel_port_forecast",
+  "title": "Intel lab 4-day real-data 10-min temperature forecast: PortTrainer reduced linear-Gaussian port model (not a test of Obelisk) vs matched-G cylinder-twin variant vs regularized Kalman SSM",
+  "date_utc": "2026-11-22",
+  "track": "competitive-benchmark",
+  "status": "sealed",
+  "time_indexing": "classical-time",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [
+    "cylinder twin of the 45-degree cone (volume-preserving, R = 1): identical G, ports, PortTrainer config, init rule and L-BFGS-B budget; only (L_ref, J_theta) swapped via ObeliskSystem.cylinder_twin_operators() (J_theta_cyl = J_theta exactly, so only L differs). Construction-relative (R-021): not evidence about the canon geometry",
+    "regularized linear-Gaussian state-space model, latent dim 32 = 2 x 16 cells, same causal Kalman NLL, stationary init, MAXITER and continued-validation selection"
+  ],
+  "seal_sha256": "031716dd420d5e6314d685cb785f5383f0f29976d95b80d0ca167bf8dd5abee7",
+  "verdict": "FAIL",
+  "notes": "NOT A TEST OF OBELISK: FAIL applies to PortTrainer's reduced linear-Gaussian port model only. Left out or nominal: apex/A role, L1, two fields and Gamma, interior and exterior reads, paired bridge (no K_H, R, P_+; H fitted instead of sqrt(G)), R-025 cast-footprint feedback, R-037 activation and R-026 silence, passive port instrument, informative phase, R-020 polarity loop, R-022 setpoint reading, learned bulk placement (hand-laid 16-cell ring; telemetry placement_source='learned' is a mislabel), varied departure and wide-span cells, L2/L3, geometric gap, adaptation, Hilbert replay (README table). Sealed Day-3 test (3,132 readings, once). Joint predictive NLL per reading (C units): obelisk 3.625, cylinder twin 3.476, kalman 3.018. Obelisk - cylinder +0.149 [0.057, 0.244]; obelisk - kalman +0.607 [0.325, 0.954] (2-h circular block bootstrap). RMSE 2.049 / 2.011 / 1.937 C; 95% coverage 0.779 / 0.800 / 0.763. ObeliskSystem replay parity 1.09e-10 (cone, full 576-step stream; 3.7e-11 on train) and 1.5e-11 (cylinder). Every arm's validation optimum sat within the first 3 L-BFGS-B steps. Dying-mote rule (8 C from same-bin median, Will 2026-11-22) added before sealing."
+}

@@ -1,0 +1,26 @@
+model PositiveInterferenceCollision { case [turnAtA,turnAtB,turnAtSum,turnAtQuiet,copyAtA,copyAtB,copyAtSum,copyAtQuiet] }
+read probeHigh = [0,0,1,1,0,0,1,1]
+read probeLow = [0,1,0,1,0,1,0,1]
+read bThenAHigh = [0,1,0,1,0,0,0,1]
+read bThenALow = [1,0,0,1,0,0,0,1]
+read aThenBHigh = [1,0,0,1,0,0,0,1]
+read aThenBLow = [0,0,1,1,1,1,1,1]
+read orderHigh = other(bThenAHigh,aThenBHigh)
+read orderLow = other(bThenALow,aThenBLow)
+read bothBitsDiffer = change(orderHigh,orderLow)
+read oneBitDiffers = other(orderHigh,orderLow)
+read positiveRecord = other(oneBitDiffers,bothBitsDiffer)
+read positiveEncounterGenerates = [1,1,1,1,0,0,0,0]
+read silentPairInterferesOnTen = [0,0,0,0,1,1,1,1]
+prove covers([probeHigh,probeLow],positiveRecord)
+refute covers(positiveRecord,positiveEncounterGenerates)
+refute covers([probeHigh,probeLow,positiveRecord],positiveEncounterGenerates)
+prove covers([positiveRecord,silentPairInterferesOnTen],positiveEncounterGenerates)
+read sharedLabel = [0,0,0,0,1,1,1,1]
+prove covers([positiveRecord,sharedLabel],positiveEncounterGenerates)
+prove covers([probeHigh,probeLow,positiveRecord,sharedLabel],positiveEncounterGenerates)
+refute covers([positiveRecord,probeHigh,probeLow],sharedLabel)
+read acquired = [0,0,0,0,1,1,1,1]
+prove covers([positiveRecord,probeHigh,probeLow,acquired],[positiveEncounterGenerates])
+prove covers([positiveRecord,probeHigh,probeLow,positiveEncounterGenerates],acquired)
+prove covers([positiveRecord,probeHigh,probeLow,acquired],sharedLabel)

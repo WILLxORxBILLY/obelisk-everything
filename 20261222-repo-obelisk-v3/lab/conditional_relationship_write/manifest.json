@@ -1,0 +1,11 @@
+{
+  "id": "conditional_relationship_write",
+  "title": "Write, retain, and read a relationship whose resting value the other two relationships moved",
+  "date_utc": "2026-11-23",
+  "track": "dynamics-mechanism",
+  "status": "explore",
+  "time_indexing": "classical-time",
+  "breaks_ceilings": [],
+  "verdict": "PASS",
+  "notes": "Fixed apex_alpha=-2, loop coupling 0.2. Both sectors start at the zero coherent state and z=0; the probed edge is clamped at the same coactivity and the other two edges set the loop. After return, z12 is 1.02338 and 0.97467 (gap 0.04871). The common dual probe's initial cross-velocity gap is 0.020492, matching the retained tanh gap. Independent wells give a reading gap 1.5e-5; resetting z gives 0. Preparation impulse 152.51 and 173.75. The direct-history readout (search_results.json), under a lasting disturbance limit of 0.02, reads the opposite-sign edge: one shot errs at 0.357, and 21 re-reads of one preparation reach 0.046 at cost 268 and 299. The conditional probe (conditional_results.json) reads the edge both histories write at the same coactivity, with the independent-well difference removed from the write. The measured settled homodyne gap is 0.003962 and the per-read log likelihood ratio is 1.570e-5 nats. The exact resolved zero-covariance fixture now has Arb coupled-cycle certificates for 337496 observe–tap–settle reads and 344748 hand-return reads at equal-prior error at most 5%. Preparation and calibration uncertainty remain separate. See theory/dynamics/conditional-relationship-memory.md §§5–9."
+}

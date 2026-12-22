@@ -1,0 +1,54 @@
+model CrossingRecovery { case [base,swap,contract,complete,c76base,c76swap,c76contract,c76complete] }
+read bulk = [0,0,0,0,1,1,1,1]
+read contraction = [0,0,1,1,0,0,1,1]
+read transposition = [0,1,0,1,0,1,0,1]
+read contractDifference = other(bulk,contraction)
+read contractOverlap = change(bulk,contraction)
+read contractAccess = other(contractDifference,contractOverlap)
+read transposeDifference = other(bulk,transposition)
+read transposeOverlap = change(bulk,transposition)
+read transposeAccess = other(transposeDifference,transposeOverlap)
+read beatsBound = change(contractAccess,transposeAccess)
+read markedReturn = [0,0,0,0,1,1,1,1]
+refute covers([contractAccess,transposeAccess],bulk)
+refute covers(contractAccess,beatsBound)
+refute covers(transposeAccess,beatsBound)
+prove covers([contractAccess,transposeAccess],beatsBound)
+prove covers(markedReturn,bulk)
+read sharedLabel = [0,1,1,0,2,2,2,2]
+prove covers([contractAccess,transposeAccess,sharedLabel],bulk)
+prove covers([contractAccess,sharedLabel],beatsBound)
+prove covers([transposeAccess,sharedLabel],beatsBound)
+refute covers([contractAccess,transposeAccess],sharedLabel)
+read acquired = [0,0,0,0,1,1,1,1]
+prove covers([contractAccess,transposeAccess,acquired],[beatsBound,bulk])
+prove covers([contractAccess,transposeAccess,beatsBound,bulk],acquired)
+prove covers([contractAccess,transposeAccess,acquired],sharedLabel)
+read fixed = [0,0,0,1,2,2,2,2]
+refute covers([contractAccess,transposeAccess],fixed)
+prove covers([contractAccess,transposeAccess,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([contractAccess,transposeAccess,fixedOutput0],bulk)
+prove covers([contractAccess,transposeAccess,bulk],fixedOutput0)
+read fixedOutput1 = [0,0,0,1,1,1,1,1]
+prove covers(fixed,fixedOutput1)
+prove covers([contractAccess,fixedOutput1],beatsBound)
+prove covers([contractAccess,beatsBound],fixedOutput1)
+prove covers([transposeAccess,fixedOutput1],beatsBound)
+prove covers([transposeAccess,beatsBound],fixedOutput1)
+read split = [0,0,0,1,2,2,2,2]
+refute covers([contractAccess,transposeAccess],split)
+prove covers([contractAccess,transposeAccess,acquired],split)
+read splitOutput0 = [0,0,0,0,1,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([contractAccess,transposeAccess,splitOutput0],bulk)
+prove covers([contractAccess,transposeAccess,bulk],splitOutput0)
+read splitOutput1 = [0,0,0,1,1,1,1,1]
+prove covers(split,splitOutput1)
+prove covers([contractAccess,splitOutput1],beatsBound)
+prove covers([contractAccess,beatsBound],splitOutput1)
+read splitOutput2 = [0,0,0,1,1,1,1,1]
+prove covers(split,splitOutput2)
+prove covers([transposeAccess,splitOutput2],beatsBound)
+prove covers([transposeAccess,beatsBound],splitOutput2)

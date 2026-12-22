@@ -1,0 +1,60 @@
+=== ordered_gap_global ===
+slab 1.456 1.48 15/2
+positive leaves and max depth (4, 2)
+positive leaves and max depth (4, 2)
+slab 1.48 1.49 16
+positive leaves and max depth (4, 2)
+positive leaves and max depth (6, 4)
+slab 1.49 1.492 33
+positive leaves and max depth (4, 2)
+positive leaves and max depth (16, 8)
+slab 1.492 1.5 41
+positive leaves and max depth (4, 2)
+positive leaves and max depth (24, 11)
+Certified global F4(3) < 10.001416
+=== ordered_gap_slabs ===
+('.008', '.05990', '0', '.02445', '1.456', '1.5') -1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (4, 3))]
+('.008', '.05990', '0', '.02445', '1.456', '1.5') 1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (4, 3))]
+('.0065', '.008', '0', '.02445', '1.456', '1.5') -1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (18, 9))]
+('.0065', '.008', '0', '.02445', '1.456', '1.5') 1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (18, 9))]
+('.0005', '.008', '0', '.02445', '1.456', '1.480') -1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (2, 1))]
+('.0005', '.008', '0', '.02445', '1.456', '1.480') 1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (2, 1))]
+('.0005', '.0065', '.014', '.02445', '1.480', '1.5') -1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (1, 0))]
+('.0005', '.0065', '.014', '.02445', '1.480', '1.5') 1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (1, 0))]
+('.0005', '.0065', '0', '.002', '1.480', '1.5') -1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (4, 3))]
+('.0005', '.0065', '0', '.002', '1.480', '1.5') 1 [((4, 3, 1), (1, 0)), ((8, 7, 5), (4, 3))]
+=== ordered_gap_pencils ===
+R 693708103508592261658950901386818567088189637908438364060760751229003971817802414867274068904627885151037919625170394765175759604617341032421875/69362412937544012423545250363293006717647571372401750035926032271759381765739247868998358367502236598861063506675243260911295692880656793759472 10.001210657611173 g34 -15912/12593 dual lower bound 1.5075155560791909
+author witness signed pairing 1.512020413257623
+Passed exact forced-edge and 30-principal-minor pencil regression at original source point.
+=== ordered_gap_perplexity_box ===
+R 693708103508592261658950901386818567088189637908438364060760751229003971817802414867274068904627885151037919625170394765175759604617341032421875/69362412937544012423545250363293006717647571372401750035926032271759381765739247868998358367502236598861063506675243260911295692880656793759472 10.001210657611173 g34 -15912/12593 dual lower bound 1.5075155560791909
+author witness signed pairing 1.512020413257623
+pairing exact lower cut 1.51202 approx lower endpoint 1.512020413257623
+pairing exact lower cut 1.5023 approx lower endpoint 1.502314861372735
+pairing exact lower cut 1.51199 approx lower endpoint 1.511990380704364
+score exact lower cut 10.0011963 approx lower endpoint 10.001196360509788
+inner box shared budget determinant lower endpoint 8.100968622096379e-08
+pairing exact lower cut 1.512019 approx lower endpoint 1.5120191706625012
+score exact lower cut 10.0012087 approx lower endpoint 10.00120879704701
+=== stage2_closed_lens ===
+Passed near-equality nonzero RHS, exact-equality, relaxation and singular-range regressions.
+=== stage2_regions ===
+complex box dual margin over 3/2: [0.02057977275701726457589711689117784323059257373064605278, 0.02426260751009524460818792547848190723091354591690946128]
+1 (4, 4, 1) (1, 0)
+1 (8, 8, 4) (11, 6)
+-1 (4, 4, 1) (1, 0)
+-1 (8, 8, 4) (11, 6)
+=== priority_a_completion ===
+Formal relaxed score: 10.001370341120276
+p, q, k: -9/2500 -441/250000 248659/250000 ; imposed S34: 70/51
+Center and half-width of necessary weak-edge interval: 0.00122340437831 0.00184709341609
+Dual pairing: 1.5224138705319773 ; lower margin > 0.0224
+Exact optimal diagonal-completion norm (decimal): 1.5240814237244979
+=== perplexity_original/03_certified_rational_cut_verifier ===
+ALL EXACT RATIONAL ASSERTIONS PASSED!
+k = 195/196, y = 7159263049/4790141000
+p = -23409/6708100, q = -2704/1677025
+tau = 9.900572977833400, j = 0.054463130469230, R = 10.001210657611173
+Excess over F3_UPPER = +0.000036603757
+Certified dual witness lower bound W = 1.512020413 > 1.5

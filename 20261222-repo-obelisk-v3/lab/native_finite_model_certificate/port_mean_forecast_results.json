@@ -1,0 +1,168 @@
+{
+  "status": "GATE_ABORT_OPERABLE_R62",
+  "package_zip_sha256": "2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90",
+  "scope": "Composed drop {10}, 62\u219260. Forecast-first direction-aware port-mean gate (vector omit + E_\u03c0 jump). Scalar Metzler floor reproduced; certificate runs only if the triangle prints under 1e-3.",
+  "scalar_mean_floor": {
+    "retained_at_t1": 0.0010742075031086999,
+    "exceeds_tol": true,
+    "detail": {
+      "beta_lower": {
+        "numerator": "11753",
+        "denominator": "20000",
+        "lower": 0.5876499999999999,
+        "upper": 0.58765
+      },
+      "first_jump_eta": 1.006031209148003,
+      "port_embedding_factor_at_least_one": true,
+      "observations": [
+        {
+          "t": 0.5,
+          "retained_mean_lower": {
+            "numerator": "1231021242463",
+            "denominator": "2000000000000000",
+            "lower": 0.0006155106212314999,
+            "upper": 0.0006155106212315
+          },
+          "omitted_mean_lower": {
+            "numerator": "4550531865989",
+            "denominator": "1000000000000000",
+            "lower": 0.004550531865988999,
+            "upper": 0.004550531865989
+          }
+        },
+        {
+          "t": 1.0,
+          "retained_mean_lower": {
+            "numerator": "10742075031087",
+            "denominator": "10000000000000000",
+            "lower": 0.0010742075031086999,
+            "upper": 0.0010742075031087
+          },
+          "omitted_mean_lower": {
+            "numerator": "1512962545583",
+            "denominator": "250000000000000",
+            "lower": 0.0060518501823319994,
+            "upper": 0.006051850182332
+          }
+        }
+      ]
+    }
+  },
+  "directed_energy_forecast": {
+    "max_true_port_mean": 0.0004657155198026155,
+    "max_true_ambient_energy": 0.004269761969789912,
+    "max_directed_majorant": 0.005985519598021792,
+    "terminal_true_port_mean": 0.0004657155198026155,
+    "terminal_directed_majorant": 0.005985519598021792,
+    "at_observations": [
+      {
+        "t": 0.5,
+        "true_port_mean": 0.000380346541479262,
+        "directed_majorant": 0.004583464240189175
+      },
+      {
+        "t": 1.0,
+        "true_port_mean": 0.0004657155198026155,
+        "directed_majorant": 0.005985519598021792
+      }
+    ],
+    "omit_dim": 2,
+    "B_shape": [
+      2,
+      60
+    ],
+    "B_sigmas": [
+      0.587651115467866,
+      0.5876511154678646
+    ]
+  },
+  "vector_omit_forecast": {
+    "beta": 0.587651115467866,
+    "max_rho_r": 0.0006447895482181671,
+    "observations": [
+      {
+        "t": 0.5,
+        "rho_r": 0.0003988137945238918,
+        "omit_norm": 0.0005268396597111032,
+        "back_coupling": 0.0003095979137019401
+      },
+      {
+        "t": 1.0,
+        "rho_r": 0.0006447895482181671,
+        "omit_norm": 0.004680310573880193,
+        "back_coupling": 0.002750389729476743
+      }
+    ],
+    "path_end": {
+      "t": 1.0,
+      "rho_r": 0.0006447895482181671,
+      "omit_norm": 0.004680310573880193
+    },
+    "note": "Floating vector-omit mean comparison with cov/memory wiped. Back-coupling uses \u2016B\u1d40 e_o\u2016, not \u03b2\u2016e_o\u2016."
+  },
+  "combined_jump_forecast": {
+    "E_pi_bound_used": 0.0001662062289579445,
+    "s11_bound_used": 0.0004492896451114464,
+    "events": [
+      {
+        "t": 0.5,
+        "pre_rho_r": 0.0003988137945238918,
+        "post_with_E_pi": 0.0006208708263339163,
+        "post_with_s11": 0.0009949828838081906,
+        "eta": 1.006031209148003,
+        "HT_Srinv": 1.3136383663414197
+      },
+      {
+        "t": 1.0,
+        "pre_rho_r": 0.0006208708263339163,
+        "post_with_E_pi": 0.0011144976697397952,
+        "post_with_s11": 0.0019500726732195914,
+        "eta": 1.004891963093003,
+        "HT_Srinv": 2.937322545251206
+      }
+    ],
+    "max_post_E_pi": 0.0011144976697397952,
+    "max_post_s11": 0.0019500726732195914
+  },
+  "diagnostic_trajectory_max_port_mean": 0.0004638412292626584,
+  "E_96_to_62_port_mean": 1.4821931475048143e-06,
+  "forecast_margin": 0.0002,
+  "E_pi_diagnostic": 7.392230803405683e-05,
+  "gate": {
+    "comparison": "vector_omit_mean_plus_E_pi_jump",
+    "gate_value": 0.0013144976697397953,
+    "triangle": 0.0013159798628873001,
+    "pessimistic_s11_triangle": 0.002151554866367096,
+    "tolerance": 0.001,
+    "opens_certificate": false,
+    "requires_E_pi_not_full_s11": true,
+    "refusing_term": {
+      "term": "vector_omit_mean_plus_E_pi_jump",
+      "value": 0.0011144976697397952,
+      "events": [
+        {
+          "t": 0.5,
+          "pre_rho_r": 0.0003988137945238918,
+          "post_with_E_pi": 0.0006208708263339163,
+          "post_with_s11": 0.0009949828838081906,
+          "eta": 1.006031209148003,
+          "HT_Srinv": 1.3136383663414197
+        },
+        {
+          "t": 1.0,
+          "pre_rho_r": 0.0006208708263339163,
+          "post_with_E_pi": 0.0011144976697397952,
+          "post_with_s11": 0.0019500726732195914,
+          "eta": 1.004891963093003,
+          "HT_Srinv": 2.937322545251206
+        }
+      ],
+      "why": "Vector-omit beats the scalar mean floor, but after the port Kalman jump with an E_\u03c0-oracle cov charge the mean budget still meets or exceeds 1e-3 - E_96\u219262."
+    }
+  },
+  "operable_floor_if_abort": {
+    "r": 62,
+    "status": "CERTIFIED_FINITE_MODEL",
+    "port_mean_budget": 1.4821931475048143e-06
+  }
+}

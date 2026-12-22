@@ -1,0 +1,137 @@
+{
+  "status": "FORECAST_GATE_REFUSED",
+  "package_zip_sha256": "2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90",
+  "event_y_common_with_parent_certificate": [
+    [
+      0.29529824984959263,
+      0.3838620333030896
+    ],
+    [
+      0.25223786791219294,
+      0.020737121549807558
+    ]
+  ],
+  "forecast_scope": "Floating node forecast with frozen coefficients and zero numerical sources.",
+  "parent_public_budget": {
+    "port_mean": 1.4821931475048143e-06,
+    "port_covariance": 2.917180094973089e-07,
+    "write_statistic": 5.938366332969448e-07,
+    "shared_memory": 2.9488477999197905e-07
+  },
+  "runs": [
+    {
+      "subdivisions_per_witness_step": 1,
+      "events": [
+        {
+          "time": 0.5,
+          "pre_port_mean": 0.0003531316187960562,
+          "pre_port_mean_center": 0.000351220487456981,
+          "pre_port_mean_memory_radius": 1.9111313390751717e-06,
+          "pre_port_mean_projected_first_jump": 0.0,
+          "pre_retained_covariance_radius": 0.0001862188908451707,
+          "pre_cross_covariance_radius": 0.0007801026574154395,
+          "post_port_mean": 0.0005980866230463196,
+          "post_port_mean_center": 0.0003493554505574649,
+          "post_port_mean_memory_radius": 1.915322232917798e-06,
+          "post_port_mean_projected_first_jump": 0.0,
+          "post_mean_retained_covariance_gain": 0.00024681585025593684,
+          "post_mean_omitted_covariance_gain_injection": 0.001355966271413725,
+          "directional_innovation_factor": 1.3136383663414166,
+          "retained_gain_room_after_parent_budget": 0.0006472470340621124,
+          "break_even_second_covariance_radius_with_other_terms_fixed": null
+        },
+        {
+          "time": 1.0,
+          "pre_port_mean": 0.0006366096123982522,
+          "pre_port_mean_center": 0.00046545325634197386,
+          "pre_port_mean_memory_radius": 8.9931170411442e-06,
+          "pre_port_mean_projected_first_jump": 0.00016216323901513413,
+          "pre_retained_covariance_radius": 0.00015045036243777274,
+          "pre_cross_covariance_radius": 0.0005681861718382999,
+          "post_port_mean": 0.001079620113038454,
+          "post_port_mean_center": 0.0004631766208714204,
+          "post_port_mean_memory_radius": 9.00473740752671e-06,
+          "post_port_mean_projected_first_jump": 0.0001621494685231847,
+          "post_mean_retained_covariance_gain": 0.0004452892862363221,
+          "post_mean_omitted_covariance_gain_injection": 0.002122798749834931,
+          "directional_innovation_factor": 2.937322545251204,
+          "retained_gain_room_after_parent_budget": 0.0003641869800503634,
+          "break_even_second_covariance_radius_with_other_terms_fixed": 0.00012308785501151756
+        }
+      ],
+      "public_max_over_sampled_nodes": {
+        "port_mean": 0.001079620113038454,
+        "port_covariance": 0.00018879586550565416,
+        "write_statistic": 0.0004340825615079054,
+        "shared_memory": 0.0001705873331778605
+      },
+      "triangle_by_public_metric": {
+        "port_mean": 0.0010811023061859588,
+        "port_covariance": 0.00018908758351515148,
+        "write_statistic": 0.00043467639814120235,
+        "shared_memory": 0.00017088221795785247
+      },
+      "conditional_kl_sum_forecast_62_to_60": 4.898180461493735e-06
+    },
+    {
+      "subdivisions_per_witness_step": 2,
+      "events": [
+        {
+          "time": 0.5,
+          "pre_port_mean": 0.00035313661615490877,
+          "pre_port_mean_center": 0.00035123449778873083,
+          "pre_port_mean_memory_radius": 1.9021183661779367e-06,
+          "pre_port_mean_projected_first_jump": 0.0,
+          "pre_retained_covariance_radius": 0.00018575943614336667,
+          "pre_cross_covariance_radius": 0.0007785459114483017,
+          "post_port_mean": 0.0005974811991224054,
+          "post_port_mean_center": 0.0003493694119751192,
+          "post_port_mean_memory_radius": 1.906289495595248e-06,
+          "post_port_mean_projected_first_jump": 0.0,
+          "post_mean_retained_covariance_gain": 0.000246205497651691,
+          "post_mean_omitted_covariance_gain_injection": 0.0013532545691997554,
+          "directional_innovation_factor": 1.3136383663414166,
+          "retained_gain_room_after_parent_budget": 0.0006472421053817807,
+          "break_even_second_covariance_radius_with_other_terms_fixed": null
+        },
+        {
+          "time": 1.0,
+          "pre_port_mean": 0.0006362305605636001,
+          "pre_port_mean_center": 0.00046545608457930005,
+          "pre_port_mean_memory_radius": 8.969385184728817e-06,
+          "pre_port_mean_projected_first_jump": 0.00016180509079957126,
+          "pre_retained_covariance_radius": 0.00015028120598344305,
+          "pre_cross_covariance_radius": 0.0005678749990281272,
+          "post_port_mean": 0.0010787389686981634,
+          "post_port_mean_center": 0.00046317944159510806,
+          "post_port_mean_memory_radius": 8.980974886230039e-06,
+          "post_port_mean_projected_first_jump": 0.00016179133912927539,
+          "post_mean_retained_covariance_gain": 0.00044478721308755,
+          "post_mean_omitted_covariance_gain_injection": 0.0021216308410038592,
+          "directional_innovation_factor": 2.937322545251204,
+          "retained_gain_room_after_parent_budget": 0.0003645660512418817,
+          "break_even_second_covariance_radius_with_other_terms_fixed": 0.000123215935756251
+        }
+      ],
+      "public_max_over_sampled_nodes": {
+        "port_mean": 0.0010787389686981634,
+        "port_covariance": 0.00018832925400504797,
+        "write_statistic": 0.0004336802063658866,
+        "shared_memory": 0.00017018267510314933
+      },
+      "triangle_by_public_metric": {
+        "port_mean": 0.0010802211618456683,
+        "port_covariance": 0.0001886209720145453,
+        "write_statistic": 0.00043427404299918354,
+        "shared_memory": 0.0001704775598831413
+      },
+      "conditional_kl_sum_forecast_62_to_60": 4.886501932217776e-06
+    }
+  ],
+  "refusing_term": {
+    "term": "retained covariance times directional innovation in the t=1 post-update mean",
+    "gain_charge": 0.00044478721308755,
+    "room_after_parent_budget": 0.0003645660512418817
+  },
+  "diagnostic_max_port_mean_62_to_60": 0.00046384122926264657
+}

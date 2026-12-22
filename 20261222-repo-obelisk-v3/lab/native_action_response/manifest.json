@@ -1,0 +1,13 @@
+{
+  "id": "native_action_response",
+  "title": "Native action-response pilot (BLOCKED): hidden actuator faults on a 12-oscillator network, native forecaster vs templates and ordinary models",
+  "date_utc": "2026-11-22",
+  "track": "boundary-learning",
+  "status": "explore",
+  "time_indexing": "ordered-moments",
+  "breaks_ceilings": [],
+  "rival_geometries_equal_budget": [],
+  "seal_sha256": null,
+  "verdict": "NULL",
+  "notes": "BLOCKED, not a valid Obelisk test, no ceiling claim (verdict NULL is the closest schema value; the folder is not an INVALID quarantine entry, but its pilot cannot run). run.py exits immediately: the pilot loaded its simulator from the oscillator-network benchmark, now quarantined INVALID under lab/_invalid/ and not to be imported or repointed. The L2 gate was also applied outside ObeliskSystem, which R-037 (activation read from the state) invalidated, and the pilot results predate that ruling. The protocol was called frozen but was amended after the pilot (Amendment 1 success threshold calibrated on seeds 0 and 1, which are also pilot seeds); later R-037 and quarantine edits are unsealed; no seal. Rebuild on a valid ObeliskSystem arm before reuse. Saved results.json and results_smoke.json are a record only."
+}

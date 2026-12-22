@@ -1,0 +1,26 @@
+model ConservedRouting { case [zero,zerobcbdcd,zeroacadcd,zeroacadbcbd,zeroabadbd,zeroabadbccd,zeroabacbdcd,zeroabacbc,sourceadcd,sourceadbcbd,sourceac,sourceacbcbdcd,sourceabbdcd,sourceabbc,sourceabacadbd,sourceabacadbccd] }
+read ab = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read ac = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read ad = [0,0,1,1,1,1,0,0,1,1,0,0,0,0,1,1]
+read bc = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read bd = [0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0]
+read cd = [0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1]
+read sourceAC = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read triangleABC = other(other(ab,ac),bc)
+read triangleACD = other(other(ac,ad),cd)
+read crossingACBDA = other(other(ac,bc),other(bd,ad))
+read oldReturns = other(triangleABC,triangleACD)
+refute covers(oldReturns,sourceAC)
+refute covers([triangleABC,triangleACD],sourceAC)
+refute covers(bd,sourceAC)
+prove covers(crossingACBDA,sourceAC)
+prove covers(sourceAC,crossingACBDA)
+read sharedLabel = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove covers([oldReturns,sharedLabel],sourceAC)
+prove covers([triangleABC,triangleACD,sharedLabel],sourceAC)
+prove covers([bd,sharedLabel],sourceAC)
+refute covers([bd,oldReturns,triangleABC,triangleACD],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove covers([bd,oldReturns,triangleABC,triangleACD,acquired],[sourceAC])
+prove covers([bd,oldReturns,triangleABC,triangleACD,sourceAC],acquired)
+prove covers([bd,oldReturns,triangleABC,triangleACD,acquired],sharedLabel)

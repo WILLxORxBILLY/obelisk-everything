@@ -1,0 +1,6808 @@
+[
+ {
+  "need": 1,
+  "targets": [
+   "compatibility",
+   "jointContrast",
+   "repeatedOccurrence"
+  ],
+  "panel": [
+   "compatibility",
+   "repeatedOccurrence"
+  ],
+  "blind": null,
+  "study": 1,
+  "demands": [
+   [
+    "compatibility",
+    "repeatedOccurrence"
+   ],
+   [
+    "repeatedOccurrence",
+    "compatibility"
+   ],
+   [
+    "compatibility",
+    "jointContrast"
+   ],
+   [
+    "repeatedOccurrence",
+    "jointContrast"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "47cebe8e3f5a54ebeef69fd08e18efa3c75900dbf0184ca5889b604359d703e2",
+  "receipt": "415bddb2af720c27e5844a8c2ff1157cc2168b010a62768152c663729bbe2a4a"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "firstThenSecond",
+   "secondThenFirst"
+  ],
+  "panel": [
+   "firstAdjacent",
+   "firstThenSecond",
+   "secondAdjacent"
+  ],
+  "blind": [
+   2,
+   3
+  ],
+  "study": 2,
+  "demands": [
+   [
+    "[firstAdjacent,secondAdjacent]",
+    "firstThenSecond"
+   ],
+   [
+    "[firstAdjacent,secondAdjacent]",
+    "secondThenFirst"
+   ],
+   [
+    "firstThenSecond",
+    "secondThenFirst"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "original": "364a0ee26890b19d64dd3a1bedbe6175ddde0b4efba1cae7ee2637135a98b910",
+  "receipt": "562b2bfee32889992fe8606e5e9f2945e88e90cce094042dc95943f4f3e205eb"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "current",
+   "next"
+  ],
+  "panel": [
+   "current",
+   "world"
+  ],
+  "blind": [
+   1,
+   2
+  ],
+  "study": 3,
+  "demands": [
+   [
+    "world",
+    "current"
+   ],
+   [
+    "current",
+    "next"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "1ed33156721330171a48e82bd9a276b6d8831b4217c758c56b7a914b092462b8",
+  "receipt": "588377660e1fc4f7d1fd65631127f163534550b0798168581e19bf1d3b51b328"
+ },
+ {
+  "need": 3,
+  "targets": [
+   "participantOne",
+   "participantTwo"
+  ],
+  "panel": [
+   "pooled"
+  ],
+  "blind": [
+   0,
+   3
+  ],
+  "study": 4,
+  "demands": [
+   [
+    "pooled",
+    "participantOne"
+   ],
+   [
+    "pooled",
+    "participantTwo"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   2,
+   2,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   3,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "original": "0d134e2fa543b263022dcbdafd94a8d9709a72899686c1e98cf8473cd273af8c",
+  "receipt": "3bae7f8e8373a51caed2c071a82d17ab56a64d1f8be1d6da1e7714812f54d8ff"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "lowCountBit",
+   "middleCountBit"
+  ],
+  "panel": [
+   "atMostFour",
+   "atMostOne",
+   "atMostThree",
+   "atMostTwo",
+   "atMostZero",
+   "lowCountBit"
+  ],
+  "blind": null,
+  "study": 5,
+  "demands": [
+   [
+    "[atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour]",
+    "lowCountBit"
+   ],
+   [
+    "[atMostZero,atMostOne,atMostTwo,atMostThree,atMostFour]",
+    "middleCountBit"
+   ],
+   [
+    "lowCountBit",
+    "middleCountBit"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "original": "87fbd1048230720d3cab241ae8b8ea050b563051b34bf2705567e8a929a51dd1",
+  "receipt": "c68e694968d833ebd8acbe0994d2500e78f39fd340981b8cd1b698bed473af8d"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "incidenceAfterFour",
+   "oneThenZero"
+  ],
+  "panel": [
+   "incidenceAfterOne",
+   "incidenceAfterThree",
+   "incidenceAfterTwo",
+   "incidenceNow"
+  ],
+  "blind": [
+   3,
+   4
+  ],
+  "study": 6,
+  "demands": [
+   [
+    "[incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree]",
+    "incidenceAfterFour"
+   ],
+   [
+    "[incidenceNow,incidenceAfterOne,incidenceAfterTwo,incidenceAfterThree]",
+    "oneThenZero"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "clique": [
+   3,
+   4
+  ],
+  "edges": [
+   [
+    3,
+    4
+   ]
+  ],
+  "original": "834a0932f4ca6331dd7f9ccc2607f4d5b128abfebfb7164ed348b6a82cf9950c",
+  "receipt": "ab2fed0f2c4b17fed35bd49f0019a2ac860ec865200df3c5cfc6a8a7eee13a57"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "YZ",
+   "ZQ",
+   "toQ",
+   "toX",
+   "toZ"
+  ],
+  "panel": [
+   "XQ",
+   "XY",
+   "XZ",
+   "YQ",
+   "YZ",
+   "ZQ"
+  ],
+  "blind": [
+   2,
+   3
+  ],
+  "study": 7,
+  "demands": [
+   [
+    "[XY,XZ,XQ,YZ,YQ,ZQ]",
+    "[ZQ,YZ,toZ,toQ,toX]"
+   ]
+  ],
+  "costs": [
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "clique": [
+   2,
+   3
+  ],
+  "edges": [
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "original": "cb1cba4202dfddcaaae11e2f18ff05be908a07b7ac51940e1b4c9089af0d78ac",
+  "receipt": "4722b420edff801acf4377f4860fbfdd96bb88dc1d247d0e33ee2ec78043eab1"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "admitted"
+  ],
+  "panel": [
+   "contact",
+   "otherParent",
+   "restricted"
+  ],
+  "blind": null,
+  "study": 8,
+  "demands": [
+   [
+    "[contact,otherParent]",
+    "admitted"
+   ],
+   [
+    "restricted",
+    "admitted"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   1,
+   3
+  ],
+  "edges": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "e8fcbfd04dd32b5fb8e73b5925689eb67aee26df02f9557e6acb140461ad4b1f",
+  "receipt": "b3521e799b27b2d94f07535ec7062678904325e4bc2736f0fd24b7d2ccaa3992"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "bothLossesMatch"
+  ],
+  "panel": [
+   "highMismatch",
+   "leftHigh",
+   "leftLow",
+   "lowMismatch",
+   "rightHigh",
+   "rightLow"
+  ],
+  "blind": null,
+  "study": 9,
+  "demands": [
+   [
+    "lowMismatch",
+    "bothLossesMatch"
+   ],
+   [
+    "highMismatch",
+    "bothLossesMatch"
+   ],
+   [
+    "[leftLow,leftHigh]",
+    "bothLossesMatch"
+   ],
+   [
+    "[rightLow,rightHigh]",
+    "bothLossesMatch"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    14
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    8,
+    15
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "original": "4514e1aba2a75c906be114cbba23e8e8bb313c3630c1dff5dcb6a1a746d7280f",
+  "receipt": "bd73362076cb9e5ee505478d3d9ae3e6f2d5f35d60ec2fc8670807dd961ac35b"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "leak",
+   "repairedSafe",
+   "route",
+   "visible"
+  ],
+  "panel": [
+   "leak",
+   "route",
+   "safe",
+   "visible"
+  ],
+  "blind": [
+   3,
+   4
+  ],
+  "study": 10,
+  "demands": [
+   [
+    "verdicts",
+    "support"
+   ],
+   [
+    "support",
+    "repairedSafe"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   0,
+   0,
+   2,
+   1,
+   2,
+   2,
+   0
+  ],
+  "clique": [
+   1,
+   3,
+   4
+  ],
+  "edges": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "original": "0135305e0a47c640c33e110d8eadf44a0340737f223aa70f2da7e101f99c1a23",
+  "receipt": "25ffdb0dc1187093d1d7641e869daacc871ce4324aaa2838e0df31fd5bac39f8"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "hadActivePast"
+  ],
+  "panel": [
+   "nextA",
+   "nextB"
+  ],
+  "blind": [
+   0,
+   1
+  ],
+  "study": 11,
+  "demands": [
+   [
+    "[nextA,nextB]",
+    "hadActivePast"
+   ]
+  ],
+  "costs": [
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ]
+  ],
+  "original": "29dbecc4c7bf09ce8cca80563a3d4066c37e714f64d2f3b9b34831576da559a7",
+  "receipt": "f44efd43ad6314129cba322e2fd8c9af3ab88e02c70a5f1682a1d77983498063"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "firingRecord",
+   "routeAfterTwoContacts"
+  ],
+  "panel": [
+   "dataBit",
+   "firingRecord",
+   "press",
+   "referenceLink"
+  ],
+  "blind": null,
+  "study": 12,
+  "demands": [
+   [
+    "[referenceLink,dataBit]",
+    "firingRecord"
+   ],
+   [
+    "firingRecord",
+    "routeAfterTwoContacts"
+   ],
+   [
+    "press",
+    "routeAfterTwoContacts"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "clique": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "0ec876557b20a0b9e84f3226cb00c7d613de2b198fc4f527fd1c9e0c1f634a32",
+  "receipt": "f238ff53416205f44d4aef21cb1b2e6b0d73d363bdbc12a75f7bc44f59a2c8ef"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "negativeReturn"
+  ],
+  "panel": [
+   "centralEdge",
+   "leftArmDirection",
+   "rightArmDirection"
+  ],
+  "blind": null,
+  "study": 13,
+  "demands": [
+   [
+    "centralEdge",
+    "negativeReturn"
+   ],
+   [
+    "[centralEdge,leftArmDirection]",
+    "negativeReturn"
+   ],
+   [
+    "[centralEdge,rightArmDirection]",
+    "negativeReturn"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "70384166cddf4d3d20979bd205c7132513fa9c93a9297a76853cf7ec6b035dc4",
+  "receipt": "1cbf0804205c2cb60f03af36f79aaee1f4004c3fff17a1ccc834af52b04ce382"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "laterBoundary",
+   "siteTwo"
+  ],
+  "panel": [
+   "nextBoundary",
+   "siteZero"
+  ],
+  "blind": [
+   0,
+   3
+  ],
+  "study": 14,
+  "demands": [
+   [
+    "[siteZero,nextBoundary]",
+    "laterBoundary"
+   ],
+   [
+    "[siteZero,nextBoundary]",
+    "siteTwo"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ]
+  ],
+  "original": "6f6a5f804db9a51b99a8ff3d1591ee95f30867b6b05950fd105dd1a4a70660f7",
+  "receipt": "49e85c0af4579ff15ed8d95899740fc54d0c3ed344c4f19470828e2256e828e3"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "recovery"
+  ],
+  "panel": [
+   "asymmetric",
+   "bothTurn",
+   "turnForOddA",
+   "turnForOddB"
+  ],
+  "blind": null,
+  "study": 15,
+  "demands": [
+   [
+    "turnForOddB",
+    "recovery"
+   ],
+   [
+    "turnForOddA",
+    "recovery"
+   ],
+   [
+    "asymmetric",
+    "recovery"
+   ],
+   [
+    "bothTurn",
+    "recovery"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "original": "aca57aa7c1822e6855ae019efd3d116bceced8f58892d71c4f1b010ff15d15f2",
+  "receipt": "8bc89871b71cb7d446e261ba17e4dd6f41a60d614e1c7b916516ab6d0e75b4cc"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "drawFourOptimal",
+   "drawOneOptimal"
+  ],
+  "panel": [
+   "drawOneOptimal",
+   "legalRead"
+  ],
+  "blind": [
+   0,
+   5
+  ],
+  "study": 16,
+  "demands": [
+   [
+    "legalRead",
+    "drawOneOptimal"
+   ],
+   [
+    "drawOneOptimal",
+    "drawFourOptimal"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   0,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   5
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "original": "d9de05a529751f780fb55cb4d1e04a01e28df6b6105dcd38dd0b84d5f651edac",
+  "receipt": "cbbed389c3c58476c5a5e17073fbe37c50e2c5a931b2f5f83abb71edfb45695f"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "persistence"
+  ],
+  "panel": [
+   "tile14",
+   "tile15",
+   "tile18"
+  ],
+  "blind": null,
+  "study": 17,
+  "demands": [
+   [
+    "[tile15,tile18]",
+    "persistence"
+   ],
+   [
+    "[tile15,tile14]",
+    "persistence"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "b728780a28c157ee1f3a5eb5f1b7713e3d8c1f2798999bfee1644cad218d4c10",
+  "receipt": "273dedfdd3e25484831e84f34b2d549bbe6bb6a280012d79440f79f3daeb99b0"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "meridianTwoQ"
+  ],
+  "panel": [
+   "couplingOn",
+   "laterWindow",
+   "radialDepthOne",
+   "radialDepthThree",
+   "verticalDepthFive",
+   "verticalDepthSeven"
+  ],
+  "blind": null,
+  "study": 18,
+  "demands": [
+   [
+    "[radialDepthOne,radialDepthThree,verticalDepthFive,verticalDepthSeven]",
+    "meridianTwoQ"
+   ],
+   [
+    "couplingOn",
+    "meridianTwoQ"
+   ],
+   [
+    "laterWindow",
+    "meridianTwoQ"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "original": "18dfa62b29b6b748400b79a56c7a36d4eb8b459dcf1153fb35280e546f598184",
+  "receipt": "848f8cd293e5b5b2980f027e633a3d2f0e18063233eeca70ff33818e2bdf3d14"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "aliceKnows",
+   "bobKnows"
+  ],
+  "panel": [
+   "aliceKnows",
+   "bobKnows",
+   "pooledKnown",
+   "pooledOne"
+  ],
+  "blind": null,
+  "study": 19,
+  "demands": [
+   [
+    "[pooledKnown,pooledOne]",
+    "aliceKnows"
+   ],
+   [
+    "[pooledKnown,pooledOne]",
+    "bobKnows"
+   ],
+   [
+    "[pooledKnown,pooledOne,aliceKnows]",
+    "bobKnows"
+   ],
+   [
+    "[pooledKnown,pooledOne,bobKnows]",
+    "aliceKnows"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   1,
+   2,
+   3
+  ],
+  "edges": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "original": "6ecfaed1e2cedc8c631e727eb30d74f4a83e925920c9d3b093bab327e18cbc4a",
+  "receipt": "1c180d17b50b453f53a2b78b5f76eb79845c13c4a45e1b630ce204ada14c7b0c"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "responseFlips"
+  ],
+  "panel": [
+   "receiverIsBc",
+   "reversedSource"
+  ],
+  "blind": null,
+  "study": 20,
+  "demands": [
+   [
+    "reversedSource",
+    "responseFlips"
+   ],
+   [
+    "receiverIsBc",
+    "responseFlips"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   1,
+   3
+  ],
+  "edges": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "9cd1dd2d9b7b83e0692c749b637690b5a01c2c98ee9d61fc557339dd2bd15eca",
+  "receipt": "ab8d38a0567b28ff4f4ae1de13d4d1ea9de05329d4b3d3e50ee4a0e8e736f657"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "parityFrequency"
+  ],
+  "panel": [
+   "firstDetector",
+   "secondDetector"
+  ],
+  "blind": null,
+  "study": 21,
+  "demands": [
+   [
+    "firstDetector",
+    "parityFrequency"
+   ],
+   [
+    "secondDetector",
+    "parityFrequency"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "9e45ebfc5ceb3f7039258d2f696183b73898221a66ea02deca2b4e943b6db907",
+  "receipt": "cc6d2213557a335c8e336334c7c5d07009e00a023299a79ecbed5f69c15e464a"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "constantOnce",
+   "constantTwice",
+   "permutedOnce",
+   "permutedTwice"
+  ],
+  "panel": [
+   "input",
+   "permutedOnce"
+  ],
+  "blind": null,
+  "study": 22,
+  "demands": [
+   [
+    "input",
+    "constantTwice"
+   ],
+   [
+    "input",
+    "permutedOnce"
+   ],
+   [
+    "input",
+    "constantOnce"
+   ],
+   [
+    "permutedOnce",
+    "permutedTwice"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "f1f48daa080815c02daa89d6b30da00d8f25482cc36939ee59086eee372182fe",
+  "receipt": "fd80c14a90ed6b8be0ad8351f0201189be92a48376099e53cbf3aa9165373829"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "firingParity",
+   "firstDelivery"
+  ],
+  "panel": [
+   "firingParity",
+   "firstDisplay",
+   "secondDisplay",
+   "thirdDisplay"
+  ],
+  "blind": null,
+  "study": 23,
+  "demands": [
+   [
+    "[firstDisplay,secondDisplay,thirdDisplay]",
+    "firingParity"
+   ],
+   [
+    "firingParity",
+    "firstDelivery"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   10
+  ],
+  "edges": [
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    14
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    13
+   ]
+  ],
+  "original": "bccfe3f8f3ed43d283cfe7d61275b9b2009a8abde71b09734bebe5f8bdb94395",
+  "receipt": "02ae510a63deba10b5ea1b35be682cbb0bf5cad2de67f2b293c373278b2bf6a0"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "nextNinths"
+  ],
+  "panel": [
+   "nextAboveHalf",
+   "nextAboveThreeQuarters",
+   "presentNinths"
+  ],
+  "blind": null,
+  "study": 24,
+  "demands": [
+   [
+    "presentNinths",
+    "nextNinths"
+   ],
+   [
+    "[presentNinths,nextAboveHalf]",
+    "nextNinths"
+   ],
+   [
+    "[presentNinths,nextAboveThreeQuarters]",
+    "nextNinths"
+   ]
+  ],
+  "costs": [
+   3,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "original": "86060cd4117927626a25d7ffef878103f9df10e6ae0f01bc423d5866618f3e80",
+  "receipt": "4f43a58149e3975e21040b3ac1846653c6087475ecd949e943b88b0a42e2cebb"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "siteSix"
+  ],
+  "panel": [
+   "siteDisagreement",
+   "siteFive",
+   "siteFour"
+  ],
+  "blind": null,
+  "study": 25,
+  "demands": [
+   [
+    "siteFour",
+    "siteSix"
+   ],
+   [
+    "siteFive",
+    "siteSix"
+   ],
+   [
+    "siteDisagreement",
+    "siteSix"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "ed7170da58f26d5a84bf8c2da89b8b62ca6c75c6165edd1467a2465a566384af",
+  "receipt": "9b2a708fd5258a682f1c54bd88d7ea73c09b480e70b466ca9a543935eeccd436"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "intrinsicAnswer"
+  ],
+  "panel": [
+   "literalProfile",
+   "translation128",
+   "translation16",
+   "translation32",
+   "translation64"
+  ],
+  "blind": null,
+  "study": 26,
+  "demands": [
+   [
+    "literalProfile",
+    "intrinsicAnswer"
+   ],
+   [
+    "[literalProfile,translation32,translation64,translation128]",
+    "intrinsicAnswer"
+   ],
+   [
+    "[literalProfile,translation16,translation64,translation128]",
+    "intrinsicAnswer"
+   ],
+   [
+    "[literalProfile,translation16,translation32,translation128]",
+    "intrinsicAnswer"
+   ],
+   [
+    "[literalProfile,translation16,translation32,translation64]",
+    "intrinsicAnswer"
+   ]
+  ],
+  "costs": [
+   16,
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 16,
+  "labels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "clique": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    14
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    8,
+    14
+   ],
+   [
+    8,
+    15
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    9,
+    15
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "original": "6236b88d4b6611b659a917ef7e8e7157ec31c0441d0ebbc7be861ab12818aa5d",
+  "receipt": "973b16d5709059bc319460b39dd5dc60efe4a0e26d6c02a8a634c57f0980d0da"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "movesUnderTurn",
+   "movingEvent"
+  ],
+  "panel": [
+   "occurrenceEnabled",
+   "sourceIsHubA",
+   "sourceIsHubB"
+  ],
+  "blind": null,
+  "study": 27,
+  "demands": [
+   [
+    "sourceIsHubA",
+    "movesUnderTurn"
+   ],
+   [
+    "[sourceIsHubA,sourceIsHubB]",
+    "movingEvent"
+   ],
+   [
+    "occurrenceEnabled",
+    "movingEvent"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   1,
+   0,
+   2,
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   1,
+   2,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "original": "661ba2ba067730fa6df4dead72a2f1e97d285a5a66a0bbbfbde94f42fa700927",
+  "receipt": "64456b358b5dc547574bf92f6de7a896f089fe09f86401187a2552873cea1254"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "beatsBound",
+   "bulk"
+  ],
+  "panel": [
+   "contractAccess",
+   "transposeAccess"
+  ],
+  "blind": [
+   3,
+   4
+  ],
+  "study": 28,
+  "demands": [
+   [
+    "[contractAccess,transposeAccess]",
+    "bulk"
+   ],
+   [
+    "contractAccess",
+    "beatsBound"
+   ],
+   [
+    "transposeAccess",
+    "beatsBound"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   1,
+   1,
+   0,
+   2,
+   2,
+   2,
+   2
+  ],
+  "clique": [
+   1,
+   3,
+   4
+  ],
+  "edges": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  "original": "a3c91a13683a118e8c004a24e4bd29b0797793e572df6d139fd1566e8efffcac",
+  "receipt": "33f24cfdea1e30ca5a8717e51677eb0aa4e13507a5bec302c3784a3d8718b4be"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "appendOldLow",
+   "countLow"
+  ],
+  "panel": [
+   "countHigh",
+   "countLow",
+   "graphAndTotals"
+  ],
+  "blind": [
+   1,
+   2
+  ],
+  "study": 29,
+  "demands": [
+   [
+    "graphAndTotals",
+    "countLow"
+   ],
+   [
+    "[countLow,countHigh]",
+    "appendOldLow"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "3bebfbb26d2f9bf4bf94e6b81680651e0ef81fbb50438060f79953a0703669f8",
+  "receipt": "83310dbccbf5ad85db779cbadbed4fc63d0ce860bc307595433326be2fce60be"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "sourceAC"
+  ],
+  "panel": [
+   "bd",
+   "oldReturns",
+   "triangleABC",
+   "triangleACD"
+  ],
+  "blind": [
+   0,
+   8
+  ],
+  "study": 30,
+  "demands": [
+   [
+    "oldReturns",
+    "sourceAC"
+   ],
+   [
+    "[triangleABC,triangleACD]",
+    "sourceAC"
+   ],
+   [
+    "bd",
+    "sourceAC"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   8
+  ],
+  "edges": [
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    14
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    7,
+    15
+   ]
+  ],
+  "original": "61cae8f9af6016b61a82ec63cc2238d748f71798f8fe1213850afa90e827ee09",
+  "receipt": "789b0d6d7977eea53c7a595dcf2dfa910c3432c11884ed7c3cb502909cc6c4b0"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "actualAB",
+   "actualAC"
+  ],
+  "panel": [
+   "againstA",
+   "againstC",
+   "differenceAC"
+  ],
+  "blind": [
+   2,
+   3
+  ],
+  "study": 31,
+  "demands": [
+   [
+    "againstA",
+    "actualAB"
+   ],
+   [
+    "differenceAC",
+    "actualAC"
+   ],
+   [
+    "[againstA,againstC]",
+    "actualAC"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   1,
+   1,
+   2,
+   0
+  ],
+  "clique": [
+   1,
+   2,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "b47d2a3f8ff8e077323ac29e1f9af51a9c7d7e07f37d5ad83884f260dac5a2d4",
+  "receipt": "bbfac3b57c5ac999b436565b843df32bf871eead5a7abcc881d2a2bca6de9f0d"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "previouslyDifferent",
+   "producerReturnsTwo",
+   "producerReturnsZero"
+  ],
+  "panel": [
+   "leftReceipt",
+   "rightReceipt"
+  ],
+  "blind": [
+   0,
+   1
+  ],
+  "study": 32,
+  "demands": [
+   [
+    "leftReceipt",
+    "previouslyDifferent"
+   ],
+   [
+    "rightReceipt",
+    "previouslyDifferent"
+   ],
+   [
+    "[leftReceipt,rightReceipt]",
+    "producerReturnsZero"
+   ],
+   [
+    "[leftReceipt,rightReceipt]",
+    "producerReturnsTwo"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   1,
+   2,
+   1,
+   2,
+   0
+  ],
+  "clique": [
+   0,
+   1,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "original": "b633f1eefd56e55e5ae6b3da29a0986df126e790669fd8698da0482222e85e23",
+  "receipt": "ab6f72b8ccd04750ec14e2b021598db57580ea3139af684ab2d97540fd76aea1"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "futureDifference"
+  ],
+  "panel": [
+   "againstA",
+   "againstB",
+   "againstC"
+  ],
+  "blind": [
+   2,
+   3
+  ],
+  "study": 33,
+  "demands": [
+   [
+    "[againstA,againstB,againstC]",
+    "futureDifference"
+   ]
+  ],
+  "costs": [
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "clique": [
+   2,
+   3
+  ],
+  "edges": [
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "be8f5d48dc204882796d87656c2cd80cff836ca35466483196d5f08253447bbc",
+  "receipt": "e4f1b079a99e4cd3536dbc91334cc7e467f646fa14faef0483cf54757cd5649c"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "immediateRepeat",
+   "quaternionSign"
+  ],
+  "panel": [
+   "quaternionEndpoint",
+   "rivalEndpoint"
+  ],
+  "blind": null,
+  "study": 34,
+  "demands": [
+   [
+    "rivalEndpoint",
+    "quaternionSign"
+   ],
+   [
+    "quaternionEndpoint",
+    "immediateRepeat"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "original": "5eed0b734f11d558d3c0f2e086e93945ebc7a9f04fc5c8065ab22b76715c607f",
+  "receipt": "0c9aae693e9ebf81d96b110689d8b6e6f874e3abb14bc180a4bcf547de52d8f5"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "handedness"
+  ],
+  "panel": [
+   "firstComparison",
+   "forwardSecond",
+   "inverseSecond",
+   "lastComparison",
+   "nextReceiver",
+   "ordinarySecond"
+  ],
+  "blind": null,
+  "study": 35,
+  "demands": [
+   [
+    "firstComparison",
+    "handedness"
+   ],
+   [
+    "lastComparison",
+    "handedness"
+   ],
+   [
+    "[nextReceiver,ordinarySecond,forwardSecond,inverseSecond]",
+    "handedness"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    0,
+    17
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    0,
+    23
+   ],
+   [
+    0,
+    25
+   ],
+   [
+    0,
+    27
+   ],
+   [
+    0,
+    29
+   ],
+   [
+    0,
+    31
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    1,
+    22
+   ],
+   [
+    1,
+    24
+   ],
+   [
+    1,
+    26
+   ],
+   [
+    1,
+    28
+   ],
+   [
+    1,
+    30
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    19
+   ],
+   [
+    2,
+    21
+   ],
+   [
+    2,
+    23
+   ],
+   [
+    2,
+    25
+   ],
+   [
+    2,
+    27
+   ],
+   [
+    2,
+    29
+   ],
+   [
+    2,
+    31
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    3,
+    18
+   ],
+   [
+    3,
+    20
+   ],
+   [
+    3,
+    22
+   ],
+   [
+    3,
+    24
+   ],
+   [
+    3,
+    26
+   ],
+   [
+    3,
+    28
+   ],
+   [
+    3,
+    30
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    4,
+    17
+   ],
+   [
+    4,
+    19
+   ],
+   [
+    4,
+    21
+   ],
+   [
+    4,
+    23
+   ],
+   [
+    4,
+    25
+   ],
+   [
+    4,
+    27
+   ],
+   [
+    4,
+    29
+   ],
+   [
+    4,
+    31
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    5,
+    18
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    5,
+    22
+   ],
+   [
+    5,
+    24
+   ],
+   [
+    5,
+    26
+   ],
+   [
+    5,
+    28
+   ],
+   [
+    5,
+    30
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    6,
+    19
+   ],
+   [
+    6,
+    21
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    6,
+    25
+   ],
+   [
+    6,
+    27
+   ],
+   [
+    6,
+    29
+   ],
+   [
+    6,
+    31
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    7,
+    18
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    7,
+    24
+   ],
+   [
+    7,
+    26
+   ],
+   [
+    7,
+    28
+   ],
+   [
+    7,
+    30
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    8,
+    15
+   ],
+   [
+    8,
+    17
+   ],
+   [
+    8,
+    19
+   ],
+   [
+    8,
+    21
+   ],
+   [
+    8,
+    23
+   ],
+   [
+    8,
+    25
+   ],
+   [
+    8,
+    27
+   ],
+   [
+    8,
+    29
+   ],
+   [
+    8,
+    31
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    9,
+    18
+   ],
+   [
+    9,
+    20
+   ],
+   [
+    9,
+    22
+   ],
+   [
+    9,
+    24
+   ],
+   [
+    9,
+    26
+   ],
+   [
+    9,
+    28
+   ],
+   [
+    9,
+    30
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    10,
+    17
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    10,
+    21
+   ],
+   [
+    10,
+    23
+   ],
+   [
+    10,
+    25
+   ],
+   [
+    10,
+    27
+   ],
+   [
+    10,
+    29
+   ],
+   [
+    10,
+    31
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    11,
+    20
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    11,
+    24
+   ],
+   [
+    11,
+    26
+   ],
+   [
+    11,
+    28
+   ],
+   [
+    11,
+    30
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    12,
+    19
+   ],
+   [
+    12,
+    21
+   ],
+   [
+    12,
+    23
+   ],
+   [
+    12,
+    25
+   ],
+   [
+    12,
+    27
+   ],
+   [
+    12,
+    29
+   ],
+   [
+    12,
+    31
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    13,
+    22
+   ],
+   [
+    13,
+    24
+   ],
+   [
+    13,
+    26
+   ],
+   [
+    13,
+    28
+   ],
+   [
+    13,
+    30
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    14,
+    19
+   ],
+   [
+    14,
+    21
+   ],
+   [
+    14,
+    23
+   ],
+   [
+    14,
+    25
+   ],
+   [
+    14,
+    27
+   ],
+   [
+    14,
+    29
+   ],
+   [
+    14,
+    31
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    15,
+    20
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    15,
+    24
+   ],
+   [
+    15,
+    26
+   ],
+   [
+    15,
+    28
+   ],
+   [
+    15,
+    30
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    19
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    16,
+    23
+   ],
+   [
+    16,
+    25
+   ],
+   [
+    16,
+    27
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    20
+   ],
+   [
+    17,
+    22
+   ],
+   [
+    17,
+    24
+   ],
+   [
+    17,
+    26
+   ],
+   [
+    17,
+    28
+   ],
+   [
+    17,
+    30
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    18,
+    21
+   ],
+   [
+    18,
+    23
+   ],
+   [
+    18,
+    25
+   ],
+   [
+    18,
+    27
+   ],
+   [
+    18,
+    29
+   ],
+   [
+    18,
+    31
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    19,
+    22
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    19,
+    26
+   ],
+   [
+    19,
+    28
+   ],
+   [
+    19,
+    30
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    20,
+    25
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    24
+   ],
+   [
+    21,
+    26
+   ],
+   [
+    21,
+    28
+   ],
+   [
+    21,
+    30
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    22,
+    25
+   ],
+   [
+    22,
+    27
+   ],
+   [
+    22,
+    29
+   ],
+   [
+    22,
+    31
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    26
+   ],
+   [
+    23,
+    28
+   ],
+   [
+    23,
+    30
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    24,
+    27
+   ],
+   [
+    24,
+    29
+   ],
+   [
+    24,
+    31
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    25,
+    28
+   ],
+   [
+    25,
+    30
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    26,
+    29
+   ],
+   [
+    26,
+    31
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    27,
+    30
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    28,
+    31
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    30,
+    31
+   ]
+  ],
+  "original": "4f3de2890ba5257d028248fc20fa38220ebcbd59d46ac424417bd92a200fe4b2",
+  "receipt": "9966152be31cf6fd048d683a761febcdafe14cd18dfd1615974d57512cd81753"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "leftFirst",
+   "unanimous"
+  ],
+  "panel": [
+   "firstReturn",
+   "secondLeftReturn",
+   "secondRightReturn",
+   "thirdLeftReturn",
+   "thirdRightReturn"
+  ],
+  "blind": [
+   0,
+   1
+  ],
+  "study": 36,
+  "demands": [
+   [
+    "firstReturn",
+    "unanimous"
+   ],
+   [
+    "spanningReturns",
+    "leftFirst"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "original": "1d297a82042ff249494b022a1d70f7998975fe80cdff872eac9500cfac1ebb9b",
+  "receipt": "8ae327a5ee3b9ae1a3962cd9d4893e41c5cfad6472ad7c12b996ab0c1fd3f231"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "bc",
+   "isolatedEdge"
+  ],
+  "panel": [
+   "afterBC",
+   "afterBD",
+   "afterCD",
+   "bProductive"
+  ],
+  "blind": [
+   0,
+   1
+  ],
+  "study": 37,
+  "demands": [
+   [
+    "bProductive",
+    "bc"
+   ],
+   [
+    "[bProductive,afterCD,afterBD,afterBC]",
+    "isolatedEdge"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   2,
+   3,
+   0,
+   1,
+   0,
+   1,
+   2,
+   3
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "original": "7731ddadd6e8d4699eed5bc9530350c75505cf8b1eeadb22aa40e00f13eab79b",
+  "receipt": "88cc2beb03644291e2b94b6bf4d12e65346325950a0a83805e166cad32d1c897"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "cycleClass",
+   "forwardFlag",
+   "moved"
+  ],
+  "panel": [
+   "cycleClass",
+   "moved",
+   "noRecord",
+   "swapABFlag",
+   "swapACFlag",
+   "swapBCFlag"
+  ],
+  "blind": [
+   4,
+   5
+  ],
+  "study": 38,
+  "demands": [
+   [
+    "noRecord",
+    "moved"
+   ],
+   [
+    "moved",
+    "cycleClass"
+   ],
+   [
+    "[swapABFlag,swapACFlag,swapBCFlag,cycleClass]",
+    "forwardFlag"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   0,
+   3,
+   3,
+   3,
+   1,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "original": "6b62faeef69a71bf865fb79a9bb6faa7e02caf95a6c8ea6e1cac3a9ea2c6d295",
+  "receipt": "47e3437dec9756e1a26ebbc6ebc0391f946e370a27651da5848ec2689678e2c2"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "ha",
+   "hb",
+   "sustained"
+  ],
+  "panel": [
+   "hdBefore",
+   "hyBefore",
+   "rdBefore",
+   "ryBefore",
+   "scratchRestoredA",
+   "scratchRestoredB",
+   "sustained",
+   "xd",
+   "xy"
+  ],
+  "blind": [
+   1,
+   3
+  ],
+  "study": 39,
+  "demands": [
+   [
+    "[xd,xy,rdBefore,ryBefore,hdBefore,hyBefore]",
+    "sustained"
+   ],
+   [
+    "[scratchRestoredA,scratchRestoredB]",
+    "sustained"
+   ],
+   [
+    "sustained",
+    "[ha,hb]"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   0,
+   2,
+   1
+  ],
+  "clique": [
+   0,
+   1,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "386d62a365a082216da8f5e1a4d435847349f6578c61af00fd64d4506f76857d",
+  "receipt": "94a1fcb9c5876ae9a595766877ed2725f5456d5cd3b72100448abb65903a4999"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "acWithLink",
+   "missingLinkACAB"
+  ],
+  "panel": [
+   "observedLinkACBD",
+   "retainedProbe"
+  ],
+  "blind": null,
+  "study": 40,
+  "demands": [
+   [
+    "retainedProbe",
+    "missingLinkACAB"
+   ],
+   [
+    "observedLinkACBD",
+    "acWithLink"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "original": "87b0080a7e8c0eb8fa5d644c979ece629af119af9c2aab5246a7dcbca52ff5fa",
+  "receipt": "3ab7fd1987e63f771f977331dbf57e055dcd3e85e90288e63bee93d549dfc597"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "positiveEncounterGenerates"
+  ],
+  "panel": [
+   "positiveRecord",
+   "probeHigh",
+   "probeLow"
+  ],
+  "blind": [
+   0,
+   4
+  ],
+  "study": 41,
+  "demands": [
+   [
+    "positiveRecord",
+    "positiveEncounterGenerates"
+   ],
+   [
+    "[probeHigh,probeLow,positiveRecord]",
+    "positiveEncounterGenerates"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  "original": "4725b1cbc9bf3db16944926da4482de2ae6d68779aeeec33796e23e0d7153122",
+  "receipt": "34dcf9b18029d712ca984e701b49a672323f472bfc08bdc99ffd0d6d4e09a38e"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "oppositeOrigin",
+   "returnedToSeed"
+  ],
+  "panel": [
+   "leftDistinct",
+   "outerDistinct",
+   "returnedToSeed",
+   "rightDistinct"
+  ],
+  "blind": null,
+  "study": 42,
+  "demands": [
+   [
+    "[leftDistinct,rightDistinct,outerDistinct]",
+    "returnedToSeed"
+   ],
+   [
+    "leftDistinct",
+    "oppositeOrigin"
+   ],
+   [
+    "returnedToSeed",
+    "oppositeOrigin"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ]
+  ],
+  "original": "24e19f8b1af466736c01a10e30fdfa4835ff4424b41ecce1b7e03fa4301598da",
+  "receipt": "7f1442d6ff7bd19a2ccb6515c9ea80839aebae5e48f77d6d27e2f486156b2f09"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "allTriangleEdges",
+   "switchSide"
+  ],
+  "panel": [
+   "edge02",
+   "edge09",
+   "edge29"
+  ],
+  "blind": null,
+  "study": 43,
+  "demands": [
+   [
+    "[edge02,edge09]",
+    "switchSide"
+   ],
+   [
+    "[edge02,edge29]",
+    "switchSide"
+   ],
+   [
+    "[edge09,edge29]",
+    "switchSide"
+   ],
+   [
+    "[edge02,edge09]",
+    "allTriangleEdges"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  "original": "0bbd8c9c28bb806aacb427d4811582a28a901ce26cb5faa3a96ea1bb8b34f6f1",
+  "receipt": "e50d8932e6ae81b60982f2d0f856dd53577669fb0b5f334e5ae60ad3bf8c5f99"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "next",
+   "start"
+  ],
+  "panel": [
+   "flipReported",
+   "next",
+   "nonResetReported",
+   "start"
+  ],
+  "blind": null,
+  "study": 44,
+  "demands": [
+   [
+    "start",
+    "next"
+   ],
+   [
+    "[flipReported,nonResetReported,next]",
+    "start"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "original": "56d589265d38f4a00c676f307e5dc67730230859a9dea78b81a7772b01f1ba85",
+  "receipt": "b30a146c848fe0bb0c8b105f2eb0c8b900e0f4fe0d503b9606a3ecafa2c4393e"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "disagreement",
+   "selectedSound"
+  ],
+  "panel": [
+   "flippedSound",
+   "selectedSound",
+   "selectedU",
+   "selectedV"
+  ],
+  "blind": null,
+  "study": 45,
+  "demands": [
+   [
+    "selectedU",
+    "selectedSound"
+   ],
+   [
+    "selectedV",
+    "selectedSound"
+   ],
+   [
+    "selectedSound",
+    "disagreement"
+   ],
+   [
+    "flippedSound",
+    "disagreement"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   2,
+   0,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   2,
+   4
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "original": "a7a9dbc32580a746396dfcadd6191ddb02e300dabef5f68533bfa822ade67da1",
+  "receipt": "2f1df4ad56b8870d592241b65de544a6d128475c05d8aabf3fa8a3ec6099d995"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "changed",
+   "freshResponse"
+  ],
+  "panel": [
+   "firstCharge",
+   "secondCharge",
+   "successorWitness"
+  ],
+  "blind": [
+   2,
+   3
+  ],
+  "study": 46,
+  "demands": [
+   [
+    "[firstCharge,secondCharge,successorWitness]",
+    "changed"
+   ],
+   [
+    "successorWitness",
+    "freshResponse"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   2,
+   2,
+   0,
+   1,
+   0,
+   1,
+   2,
+   2
+  ],
+  "clique": [
+   0,
+   2,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "original": "8056832426a884b0f48807c8c9d2bcfa95acceeecf4fea9bf6c244abc791d732",
+  "receipt": "a464d375dae4705b9e472e39911928c91e779326d8612ad6ad9d8f813533d14e"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "nativeExchange",
+   "rawSign"
+  ],
+  "panel": [
+   "crossX",
+   "crossZ"
+  ],
+  "blind": [
+   1,
+   5
+  ],
+  "study": 47,
+  "demands": [
+   [
+    "crossX",
+    "nativeExchange"
+   ],
+   [
+    "[crossX,crossZ]",
+    "rawSign"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   2,
+   0,
+   0,
+   3,
+   2,
+   0,
+   1,
+   3,
+   1
+  ],
+  "clique": [
+   2,
+   3,
+   7,
+   10
+  ],
+  "edges": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    14,
+    15
+   ]
+  ],
+  "original": "767b7a6ba02ec82e2a16e6f7685fc45f66aeb58586b52d5320fec5d5ad5234c0",
+  "receipt": "9e40c01d9e19501120f93de6ec8e851a1e43f0971025a8bf6ee277688e6e76bc"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "required_comparison"
+  ],
+  "panel": [
+   "carrier_after",
+   "carrier_before"
+  ],
+  "blind": null,
+  "study": 48,
+  "demands": [
+   [
+    "carrier_after",
+    "required_comparison"
+   ],
+   [
+    "carrier_before",
+    "required_comparison"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "original": "69dd97eda99d4bc95dc5b74d830267f9ba6bee38f69972a8663a58121337b9a8",
+  "receipt": "bb16369987b1a7a94a27a5f3a587070d37f03de0fdfc6b2cd6273389b3371d33"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "lossWithinTwo",
+   "sustainingRight"
+  ],
+  "panel": [
+   "rightGate",
+   "widerDifference"
+  ],
+  "blind": null,
+  "study": 49,
+  "demands": [
+   [
+    "rightGate",
+    "lossWithinTwo"
+   ],
+   [
+    "widerDifference",
+    "lossWithinTwo"
+   ],
+   [
+    "rightGate",
+    "sustainingRight"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "original": "8c3923d8c88ff7760278e93b68fc682f574bec77ddd0908c75b4fc7cf7c19e46",
+  "receipt": "0ca0319c74fb3eabffcfff675e135b17d6d9ee294bedd6f472574a4df1e75a48"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "after_left",
+   "moved_reading"
+  ],
+  "panel": [
+   "before_left",
+   "distinction"
+  ],
+  "blind": [
+   0,
+   1
+  ],
+  "study": 50,
+  "demands": [
+   [
+    "distinction",
+    "moved_reading"
+   ],
+   [
+    "[distinction,before_left]",
+    "after_left"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "c7aaa856a144ca0526eb1771719ac16a34a0d13b025974291470f3ad7946f363",
+  "receipt": "5bafe73b879f938d10aad6ad8c8032677a7e1a5bbe13cad8b510497694aeadb6"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "fullReversal"
+  ],
+  "panel": [
+   "atSix",
+   "atTen",
+   "atThirty"
+  ],
+  "blind": null,
+  "study": 51,
+  "demands": [
+   [
+    "atThirty",
+    "fullReversal"
+   ],
+   [
+    "[atTen,atSix]",
+    "fullReversal"
+   ],
+   [
+    "[atThirty,atSix]",
+    "fullReversal"
+   ],
+   [
+    "[atThirty,atTen]",
+    "fullReversal"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "original": "a4e837fc46c3f5c8c509038d2f5b732aade53a1aaf68dbf4ddd9f9eabd4ea2f7",
+  "receipt": "99a4afd749adec41766114ed7697bfac360908a1934a83c9fbdc7a7be4fcbe03"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "isTargetC"
+  ],
+  "panel": [
+   "spacingEight",
+   "spacingSeven",
+   "spacingSix",
+   "spacingThree"
+  ],
+  "blind": null,
+  "study": 52,
+  "demands": [
+   [
+    "spacingThree",
+    "isTargetC"
+   ],
+   [
+    "[spacingSix,spacingSeven,spacingEight]",
+    "isTargetC"
+   ],
+   [
+    "[spacingThree,spacingSeven,spacingEight]",
+    "isTargetC"
+   ],
+   [
+    "[spacingThree,spacingSix,spacingEight]",
+    "isTargetC"
+   ],
+   [
+    "[spacingThree,spacingSix,spacingSeven]",
+    "isTargetC"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "original": "bec71bf4a2cd77951213d39133323659e78dac8c2365ad5b9c5db2189d36ca67",
+  "receipt": "000e68f7db72438b852927f9ae7bff6d10018ab983f7f34b6f705500fcebd14c"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "emittedFirstPair",
+   "pending"
+  ],
+  "panel": [
+   "emittedFirstIsB",
+   "emittedSecondIsB",
+   "firstIsB",
+   "pendingA",
+   "pendingB",
+   "secondIsB"
+  ],
+  "blind": null,
+  "study": 53,
+  "demands": [
+   [
+    "[emittedFirstIsB,emittedSecondIsB,pendingA,pendingB]",
+    "emittedFirstPair"
+   ],
+   [
+    "pendingA",
+    "pending"
+   ],
+   [
+    "firstIsB",
+    "emittedFirstPair"
+   ],
+   [
+    "secondIsB",
+    "emittedFirstPair"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   0,
+   1,
+   0,
+   1,
+   2,
+   3
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "original": "dc50ee8c4b250b337b2206acd5e314b764b633720e946d158cbc934a63260f9e",
+  "receipt": "5f3f6f9b67e986ad842db60a953b09192fc1d701e64610030c465e9d61ff9477"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "lostSignal"
+  ],
+  "panel": [
+   "alternating",
+   "implementation",
+   "repeatRecord"
+  ],
+  "blind": null,
+  "study": 54,
+  "demands": [
+   [
+    "repeatRecord",
+    "lostSignal"
+   ],
+   [
+    "implementation",
+    "lostSignal"
+   ],
+   [
+    "alternating",
+    "lostSignal"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "55002b7255b8c34fc0b72794fc9a745d9e89f11b936d25d65b9ef5a8abb5f8ff",
+  "receipt": "5107126d265d23ce466e33dfb5997d53a136c4c1665c40ca65cf996efdd0662f"
+ },
+ {
+  "need": 2,
+  "targets": [
+   "physicalLine",
+   "role"
+  ],
+  "panel": [
+   "entry",
+   "role",
+   "segment"
+  ],
+  "blind": [
+   1,
+   2
+  ],
+  "study": 55,
+  "demands": [
+   [
+    "entry",
+    "role"
+   ],
+   [
+    "[entry,role,segment]",
+    "physicalLine"
+   ]
+  ],
+  "costs": [
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   1,
+   2,
+   0,
+   0
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "original": "319051ac53e0ec1c9e1ca6baa6b5caf5e8e1ee02773c8e6421cf5ab5d50e99da",
+  "receipt": "81b76354a8deed6dbb0b536480fbc0f9b5d568eb09d970ed5be73c2a8400f9d3"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "physicalLine",
+   "sourceSession"
+  ],
+  "panel": [
+   "finalAnswer",
+   "localTurn",
+   "sharedTitle",
+   "sourceSession"
+  ],
+  "blind": null,
+  "study": 56,
+  "demands": [
+   [
+    "sharedTitle",
+    "sourceSession"
+   ],
+   [
+    "[sharedTitle,localTurn,finalAnswer]",
+    "physicalLine"
+   ],
+   [
+    "[sourceSession,finalAnswer]",
+    "physicalLine"
+   ],
+   [
+    "[sourceSession,localTurn]",
+    "physicalLine"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   0,
+   1,
+   1,
+   0,
+   2,
+   3,
+   3,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "original": "1e54b0a74c2026c4476b57fcba272b9ac222b55770e3ecbd70396159a2233968",
+  "receipt": "cbc96aea815e2cecc6dc48723eb0779d2eff0d131e0417f6807fb918bc679e44"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "aBottom",
+   "afterALeftPositive",
+   "bLeft"
+  ],
+  "panel": [
+   "afterALeftNegative",
+   "afterALeftPositive",
+   "afterBRightNegative",
+   "afterBRightPositive",
+   "nowNegative",
+   "nowPositive"
+  ],
+  "blind": null,
+  "study": 57,
+  "demands": [
+   [
+    "nowPositive",
+    "afterALeftPositive"
+   ],
+   [
+    "[nowPositive,nowNegative]",
+    "afterALeftPositive"
+   ],
+   [
+    "[afterALeftPositive,afterALeftNegative]",
+    "aBottom"
+   ],
+   [
+    "[afterBRightPositive,afterBRightNegative]",
+    "bLeft"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 4,
+  "labels": [
+   2,
+   1,
+   2,
+   1,
+   0,
+   1,
+   1,
+   0,
+   3
+  ],
+  "clique": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "original": "66d3838bfd18fd4a0a6af422ad251c969f03b02636e2bbffd4fd856a17a5a34a",
+  "receipt": "f42001bddd2b05f1edd509584a10275c44edcb2c80f120ab96077f0ab7993728"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "localAndBoundaryReply",
+   "probe15"
+  ],
+  "panel": [
+   "probe12",
+   "probe15"
+  ],
+  "blind": null,
+  "study": 58,
+  "demands": [
+   [
+    "probe12",
+    "probe15"
+   ],
+   [
+    "probe12",
+    "localAndBoundaryReply"
+   ],
+   [
+    "probe15",
+    "localAndBoundaryReply"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "d3ccb8bd6aa74e075e36b5953884ca686e86dc4467bc62518141fc8c7ed20d01",
+  "receipt": "d64b88de665afaed58a11016d8114dbc598ffc0d92a8c13f3d1333d51ee7bedb"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "bothCanAnswer",
+   "firstCanAnswer",
+   "secondCanAnswer"
+  ],
+  "panel": [
+   "firstCanAnswer",
+   "pooledAnswer",
+   "secondCanAnswer"
+  ],
+  "blind": null,
+  "study": 59,
+  "demands": [
+   [
+    "pooledAnswer",
+    "firstCanAnswer"
+   ],
+   [
+    "pooledAnswer",
+    "secondCanAnswer"
+   ],
+   [
+    "firstCanAnswer",
+    "bothCanAnswer"
+   ],
+   [
+    "secondCanAnswer",
+    "bothCanAnswer"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "original": "4a138f33b9c2be7eb26a4e040333a97d5ffb9a66e7c896baa221d9b14562cd8f",
+  "receipt": "af67896558d446e7e9037a175781a056f9e5373235c9082c24fa8de6bc85ef22"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "continuation"
+  ],
+  "panel": [
+   "privateFlag",
+   "publicReport",
+   "retainedQubits"
+  ],
+  "blind": null,
+  "study": 60,
+  "demands": [
+   [
+    "publicReport",
+    "continuation"
+   ],
+   [
+    "[publicReport,retainedQubits]",
+    "continuation"
+   ],
+   [
+    "privateFlag",
+    "continuation"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2
+  ],
+  "k": 2,
+  "labels": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "clique": [
+   1,
+   3
+  ],
+  "edges": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "61e1c2016b32ee64ebf19ef82aacc3fad9eac352f901a321c531190170441510",
+  "receipt": "5e40c34fe26d00a6cf5e20d8446468b489d2922abcf9f17a52c49ff4e540e598"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "calibration",
+   "hidden",
+   "production",
+   "singleTurn"
+  ],
+  "panel": [
+   "calibration",
+   "production",
+   "singleTurn"
+  ],
+  "blind": null,
+  "study": 61,
+  "demands": [
+   [
+    "calibration",
+    "production"
+   ],
+   [
+    "[calibration,production]",
+    "singleTurn"
+   ],
+   [
+    "[production,singleTurn]",
+    "calibration"
+   ],
+   [
+    "[calibration,production]",
+    "hidden"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "k": 3,
+  "labels": [
+   1,
+   0,
+   1,
+   2
+  ],
+  "clique": [
+   1,
+   2,
+   3
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "original": "ea83ad6381c60caaabb2715a8f24650f7a5203b2ec51e3dea1fdbed584e71c76",
+  "receipt": "c95418b039781dbc35b4fbfcfd1350193fd6af21621a256e54a2bc2c68592b22"
+ },
+ {
+  "need": 1,
+  "targets": [
+   "pairedCoincidence",
+   "pairingTable"
+  ],
+  "panel": [
+   "firstEndpoint",
+   "pairedCoincidence",
+   "secondEndpoint",
+   "shuffledCoincidence"
+  ],
+  "blind": null,
+  "study": 62,
+  "demands": [
+   [
+    "[firstEndpoint,secondEndpoint]",
+    "pairedCoincidence"
+   ],
+   [
+    "[firstEndpoint,secondEndpoint,shuffledCoincidence]",
+    "pairingTable"
+   ],
+   [
+    "pairedCoincidence",
+    "pairingTable"
+   ]
+  ],
+  "costs": [
+   2,
+   2,
+   4
+  ],
+  "k": 4,
+  "labels": [
+   1,
+   0,
+   0,
+   1,
+   2,
+   3
+  ],
+  "clique": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "original": "9c238f5bd9d9b824169e70b47614b5a4d5ad9d764746e4f97bb1ec60f6d59043",
+  "receipt": "fd59e477163ee9949ada437ab04f5ad075d30954e3405ac9edebbb3a9c36ebe7"
+ }
+]

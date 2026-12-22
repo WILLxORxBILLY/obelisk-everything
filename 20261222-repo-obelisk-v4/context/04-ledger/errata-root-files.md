@@ -1,0 +1,46 @@
+# Errata for Root & Folder Historical Files (`README.md` Historical Section, `TAGS.md`, Folder `README.md`s)
+
+> **Policy Notice (Decisions A3 & A4, Updated Dec 9):** Root [`../../README.md`](../../README.md) opens with a Dec 9, 2026 landing guide (`lines 1–32`) and preserves the original Nov 25 – Dec 6 notes **verbatim and unedited on `lines 34–215`** under `## Historical Origin Notes`; [`../../TAGS.md`](../../TAGS.md) and the six root expression-folder READMEs ([`germs/`](../../germs/README.md), [`conceptual/`](../../conceptual/README.md), [`formal/`](../../formal/README.md), [`foundational/`](../../foundational/README.md), [`system/`](../../system/README.md), [`works/`](../../works/README.md)) remain **completely untouched in their historical Nov–Dec 2026 state**. This file records every exact divergence between those preserved historical sections/files and the Dec 8–9 locked floor, Antirule, and `context/` triage ledger.
+
+---
+
+## 1. Authority & Antirule Divergences (`A4`)
+
+| Historical File & Location | Historical Wording | Current Standing (`context/`) |
+|---|---|---|
+| [`../../README.md`](../../README.md):36–37 | *"This file states what Will has settled, in his words, as of 2026-11-26. Where this file and his words disagree, his words win."* | **Superseded by the Dec 8 Antirule** ([`../README.md`](../README.md)): no statement carries authority by quote provenance or attribution. Claims stand strictly on Lean kernel checks, exact rational verification against matched rival controls, or verified primary-source evidence. Will's statements in root files are **recorded design intent / open ideas**, not settled mathematical or engineering facts. |
+| [`../../TAGS.md`](../../TAGS.md):9–10 | *"Where this file and his words disagree, his words win."* | Same Antirule divergence as above; tag definitions in `TAGS.md` are recorded design intent without computable adjudication criteria (`TAGS.md:43–44`). |
+| [`../../system/README.md`](../../system/README.md):14–16 | Quotes Nov 25 idea that `system/` holds things *"either superseded or they rule"* and that Will's words *"should never ever be edited, but they can be demoted"*. | Superseded first by Will's Nov 27 override quoted at `system/README.md:19–20` (*"there is no superseding there is no ruling... rules do not exist"*) and second by the Dec 8 Antirule + retired-word standard (dropping `"ruling"` / `"rulings"` as positive labels). |
+
+---
+
+## 2. Date Line & Repository-Role Divergences
+
+- **`README.md` Historical Date Header (`../../README.md:36` vs. `:60–65, 95–101, 176–197`):** Line 36 of the preserved historical block reads *"as of 2026-11-26"*, while its body includes verbatim quotes from `2026-11-27`, `2026-12-03`, `2026-12-04`, and `2026-12-06` (`9001b9e`). That historical section spans Nov 25 to Dec 6, 2026 (now explicitly demarked by the Dec 9 landing guide on `lines 1–32`).
+- **`obelisk-v4` Repository Split (`../../README.md:34–215` & `:140–141`):** The preserved historical block of root `README.md` reads as a single-repo architecture plan (*"shared code does not live inside an expression"*). On Dec 8–9 (now stated at the top of `../../README.md:1–12`), `obelisk-v4` was designated as the **context/meaning repository** (no operational code, aside from the hash-locked `A1` verification checkpoint in `context/01-invariants/verification/`), with all operational software deferred to a separate, unversioned pure-code repository ([`status-and-open-horizon.md`](status-and-open-horizon.md) Column D1).
+
+---
+
+## 3. The One Rule, `"Settled"` Tags, Meeting Gate & Placement (`A3`)
+
+- **The One Rule (`../../README.md:118–124`) vs. Locked Rule 4 (`A3`):**
+  - Root `README.md` (historical section) presents *"the rule is that nothing moves without at least one change in tag configuration so to speak"* (`turn 27`, marked *"spitballing here"*) under `## The one rule`.
+  - On Dec 8, the 12 tags were classified as **un-specced ideas, not invariants**, and the pre-rip-up `One-Rule` git-hook design was retired ([`status-and-open-horizon.md`](status-and-open-horizon.md) Column B).
+  - In [`../02-software-architecture/operational-principles.md`](../02-software-architecture/operational-principles.md) Rule 4, the locked gate is stated strictly as a discrete **`Constraint` ($C$) step** over polymorphic sectors `Q` (with zero tag names in core), leaving the One Rule recorded as **un-specced** in [`status-and-open-horizon.md`](status-and-open-horizon.md) Column C2 (noting `D1` Prop 3.6 showed a literal tag-change-per-commit rule stalls, and whether the One Rule covers content edits vs. folder moves was never answered).
+- **Tags & `"Settled"` Meeting Gate (`../../README.md:107–108`, `../../TAGS.md:112–122`):**
+  - `TAGS.md:114–119` marks *"Tags decide which expressions meet"* / *"share at least one"* as `Settled 2026-11-27 UTC`.
+  - In `context/`, all 12 tags, placement assortments (`2–3 tags per folder`), and tag-gated meetings are **un-specced ideas** (zero tags enter the future pure-code repo until formally specified). Empirically, `selection-dynamics.md` §2 and `audit-substrate-and-tags.md` §2.3 note that random share-a-tag gates reach `86%` contact probability at $k=4$ and `97%` at $k=5$ (`22,791` vs. `1,848` port-matched edges), and `CellTouching.lean` argues against overlap-only touching by analogy under near-universal `heritable`.
+- **Minor `TAGS.md` Vocabulary & `Bend 1B` Clash:**
+  - `obelisk-v3` `END-TO-END.md` notes tag 9 transitioned `realizable` $\to$ `localizable` (`T46`), whereas [`../../TAGS.md`](../../TAGS.md):77 records only `locatability` $\to$ `localizable`.
+  - Post-cutoff hypothesis **`Bend 1B`** ([`../03-research/non-git-architecture-hypothesis.md`](../03-research/non-git-architecture-hypothesis.md) §3) proposes compiling `chiral` as a $\mathbb{Z}_2$ parity eigencharacter under setpoint swap $\Phi$ admitting achiral ($\Phi = +1$) laws. **This clashes directly with [`../../TAGS.md`](../../TAGS.md):97–110**, which defines `chiral` strictly as one of two mirror forms where a handed system takes up one form and not the other. Because tags are un-specced ideas, **zero tags enter the future pure-code repo until formally specified**.
+
+---
+
+## 4. Operational Semantics Divergences (`"Die Out"`, Secrecy `A5`, `system/`, `germs/`, `"Markov"`)
+
+- **`"Die out or evolve"` (`../../README.md:68`) vs. Quiescence:** Root `README.md` (historical section) quotes a secondhand Report phrase (*"die out or evolve"*). In the locked floor (`01-first-principles.md` Consequence 4; `operational-principles.md` Rule 4), decay is strictly **reversible quiescence ($J = 0$), never deletion**.
+- **`"Whether the sessions may know"` (`../../README.md:189–191`) vs. Evidence Kill (`A5`):** Root `README.md` (historical section) lists Dec 6 *"under no circumstances should the LLMs ever even remotely understand that they are being game theorie'd"* as `Open`. In [`status-and-open-horizon.md`](status-and-open-horizon.md) Column B, **theatrical LLM secrecy is recorded as killed on evidence (explicitly marked reopenable)**: frontier models detect agentic evaluation harnesses (`AUC 0.83`, `arXiv:2505.23836`), and `README.md:189` itself discloses the game theory to any session reading the repository. Security relies on the **operational read firewall** (`operational-principles.md` Rule 3), not secrecy theater.
+- **`system/` `"Read Against"` vs. Sealed $\Gamma_0$ Interior (`../../system/README.md`):** `system/README.md` notes `system/` is *"the basis"* with unsettled contents, while `v3` `C12` framed its relation to expressions as *"is read against"* (no expression moves into `system/`). In the locked floor, expressions **cannot read** `system/` probes or internal state (Rule 3); `"being read against"` without read access is compatible with Rule 3, though the exact correspondence between `system/` and $\Gamma_0$ remains un-specced (`status-and-open-horizon.md` Column C2).
+- **`germs/` Pre-Tag Tension (`../../germs/README.md` vs. `../../TAGS.md`):** `v3` `END-TO-END.md` (`W2822`, `"i think"`) refers to `germs/` as *"the pre-tag folder"*, whereas `TAGS.md:31–57` assigns three tags (`irreducible`, `heritable`, `teleonomic`) to the `germs/` column; unresolved.
+- **Two Senses of `"Markov"` (`../../README.md:83`):** `README.md` (historical section) quotes *"treat this like a markov process"* (one meeting = one step, `2026-11-27`). As clarified in [`../03-research/cycles-blankets-babbling.md`](../03-research/cycles-blankets-babbling.md) and [`../01-invariants/02-combinatorial-lenses.md`](../01-invariants/02-combinatorial-lenses.md), memoryless time-step dynamics (`README.md`) differs from **boundary Markov-blanket trajectory factorization** (`markov_blanket_screen_factorization`, where internal opaque state $S$ retains history across steps).
+- **Retired Labels Quoted in Root `README.md` Historical Section (`../../README.md:147–149`, `:69–70`):** `README.md` records Will's retirement of `"proved"` and `"rulings"` (`turn 28`), and both the Dec 9 root landing guide (`../../README.md:18`) and `context/` enforce that discipline across all active tiers by replacing positive `"proved"`/`"proves"`/`"rulings"` with `"kernel-checked"` / `"obstruction"` ([`../README.md`](../README.md)).

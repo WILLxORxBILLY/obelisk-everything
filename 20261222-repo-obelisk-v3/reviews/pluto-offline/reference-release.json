@@ -1,0 +1,529 @@
+{
+  "verdict": "PASS (tested release bytes, Chromium, fixtures and declared model only)",
+  "inputs": {
+    "artifact": {
+      "path": ".arkenos/artifacts/pluto-reference-replay.html",
+      "sha256": "b4177b723ce3414c166fe7f8f023fa2dc14f81f45d5d0cee62bca3e3d1a1d839",
+      "bytes": 1542572,
+      "browser": "153.0.8010.12",
+      "capture": "browser-artifact/config.json",
+      "desktop_request_log": "browser-artifact/network-and-errors.json",
+      "picking": {
+        "corners": {
+          "checked": 24,
+          "passed": 24,
+          "wrong_probe": 0,
+          "fixture": "artifact-corners.json"
+        },
+        "interior": {
+          "checked": 36,
+          "passed": 36,
+          "wrong_probe": 0,
+          "fixture": "artifact-interior.json"
+        },
+        "140_vs_364_repro": {
+          "canvasX": 656.9945968750001,
+          "canvasY": 407.2785,
+          "expected": 140,
+          "displayed": 140
+        },
+        "boundary_and_outside": {
+          "fixture": "artifact-boundaries.json",
+          "groups": {
+            "initial-exterior": {
+              "checked": 5,
+              "passed": 5
+            },
+            "selected-exterior": {
+              "checked": 5,
+              "passed": 5
+            },
+            "boundary": {
+              "checked": 17,
+              "passed": 17
+            },
+            "subpixel-exterior": {
+              "checked": 4,
+              "passed": 4
+            },
+            "select-control": {
+              "checked": 1,
+              "passed": 1
+            }
+          },
+          "max_exact_dispatch_coordinate_error_css_px": 0
+        }
+      },
+      "roi": {
+        "size": [
+          916,
+          545
+        ],
+        "pixels": 83556,
+        "any_RGB": 61769,
+        "RGB_at_least_3": 25601,
+        "median": 1.0,
+        "maximum": 30
+      },
+      "controls_full_canvas_differing_pixels": {
+        "mixed_nonwrite_predecessor": 0,
+        "repeat_section": 0,
+        "post_reset_july": 0,
+        "orbit_then_reset": 0,
+        "reload": 0
+      },
+      "volume_source_vs_omit_differing_pixels": 29435,
+      "native_checks_fixture": "native-and-roi-artifact.json"
+    },
+    "lab": {
+      "path": "lab/pluto_reference/replay.html",
+      "sha256": "b4177b723ce3414c166fe7f8f023fa2dc14f81f45d5d0cee62bca3e3d1a1d839",
+      "bytes": 1542572,
+      "browser": "153.0.8010.12",
+      "capture": "browser-lab/config.json",
+      "desktop_request_log": "browser-lab/network-and-errors.json",
+      "picking": {
+        "corners": {
+          "checked": 24,
+          "passed": 24,
+          "wrong_probe": 0,
+          "fixture": "lab-corners.json"
+        },
+        "interior": {
+          "checked": 36,
+          "passed": 36,
+          "wrong_probe": 0,
+          "fixture": "lab-interior.json"
+        },
+        "140_vs_364_repro": {
+          "canvasX": 656.9945968750001,
+          "canvasY": 407.2785,
+          "expected": 140,
+          "displayed": 140
+        },
+        "boundary_and_outside": {
+          "fixture": "lab-boundaries.json",
+          "groups": {
+            "initial-exterior": {
+              "checked": 5,
+              "passed": 5
+            },
+            "selected-exterior": {
+              "checked": 5,
+              "passed": 5
+            },
+            "boundary": {
+              "checked": 17,
+              "passed": 17
+            },
+            "subpixel-exterior": {
+              "checked": 4,
+              "passed": 4
+            },
+            "select-control": {
+              "checked": 1,
+              "passed": 1
+            }
+          },
+          "max_exact_dispatch_coordinate_error_css_px": 0
+        }
+      },
+      "roi": {
+        "size": [
+          916,
+          545
+        ],
+        "pixels": 83556,
+        "any_RGB": 61769,
+        "RGB_at_least_3": 25601,
+        "median": 1.0,
+        "maximum": 30
+      },
+      "controls_full_canvas_differing_pixels": {
+        "mixed_nonwrite_predecessor": 0,
+        "repeat_section": 0,
+        "post_reset_july": 0,
+        "orbit_then_reset": 0,
+        "reload": 0
+      },
+      "volume_source_vs_omit_differing_pixels": 29435,
+      "native_checks_fixture": "native-and-roi-lab.json"
+    },
+    "prior": {
+      "path": ".arkenos/runs/pluto-rebuild/section-picking/baseline-e61e15c6.html",
+      "sha256": "e61e15c6a6925ec4af6b672d11c788d1d8a6afce481e96be1cc21c92571f0b23",
+      "bytes": 1541788,
+      "browser": "153.0.8010.12",
+      "capture": "browser-prior/config.json",
+      "desktop_request_log": "browser-prior/network-and-errors.json",
+      "picking": {
+        "corners": {
+          "checked": 24,
+          "passed": 4,
+          "wrong_probe": 20,
+          "fixture": "prior-corners.json"
+        },
+        "interior": {
+          "checked": 36,
+          "passed": 36,
+          "wrong_probe": 0,
+          "fixture": "prior-interior.json"
+        },
+        "140_vs_364_repro": {
+          "canvasX": 656.9945968750001,
+          "canvasY": 407.2785,
+          "expected": 140,
+          "displayed": 364
+        }
+      },
+      "roi": {
+        "size": [
+          916,
+          545
+        ],
+        "pixels": 83556,
+        "any_RGB": 61769,
+        "RGB_at_least_3": 25601,
+        "median": 1.0,
+        "maximum": 30
+      },
+      "controls_full_canvas_differing_pixels": {
+        "mixed_nonwrite_predecessor": 0,
+        "repeat_section": 0,
+        "post_reset_july": 0,
+        "orbit_then_reset": 0,
+        "reload": 0
+      },
+      "volume_source_vs_omit_differing_pixels": 29435,
+      "native_checks_fixture": null
+    }
+  },
+  "payload_and_code": {
+    "duplicate_prior_path": ".arkenos/runs/pluto-rebuild/integration/pair-final/replay.html",
+    "duplicate_prior_sha256": "e61e15c6a6925ec4af6b672d11c788d1d8a6afce481e96be1cc21c92571f0b23",
+    "embedded_model_data_exact_bytes": true,
+    "embedded_model_data_sha256": "362dfc25fcfad8c1294ffd87b9d9b94a39d3fca6b0c5b977e8ea76b802804e11",
+    "changed_hunks": [
+      {
+        "operation": "replace",
+        "prior_inclusive_lines": [
+          261,
+          261
+        ],
+        "final_inclusive_lines": [
+          261,
+          271
+        ]
+      },
+      {
+        "operation": "replace",
+        "prior_inclusive_lines": [
+          265,
+          265
+        ],
+        "final_inclusive_lines": [
+          275,
+          275
+        ]
+      },
+      {
+        "operation": "replace",
+        "prior_inclusive_lines": [
+          298,
+          298
+        ],
+        "final_inclusive_lines": [
+          308,
+          310
+        ]
+      }
+    ],
+    "unified_diff": "e61e15c6-to-b4177b72.diff",
+    "code_review": "Only section hit storage/lookup and pointerup routing changed. All other delivered HTML bytes match. Section fill and stroke expressions and order, other view paint, volume radius (220), and embedded data are unchanged."
+  },
+  "raster_comparison": {
+    "method": "Decode native canvas PNG to RGBA and compare all pixel values; also verify raw PNG SHA-256",
+    "comparands": {
+      "artifact": "/Users/will/Developer/obelisk-v3/.arkenos/runs/pluto-rebuild/referee/final-retest-b4177b72/browser-artifact",
+      "lab": "/Users/will/Developer/obelisk-v3/.arkenos/runs/pluto-rebuild/referee/final-retest-b4177b72/browser-lab",
+      "prior": "/Users/will/Developer/obelisk-v3/.arkenos/runs/pluto-rebuild/referee/final-retest-b4177b72/browser-prior",
+      "earlier_referee_prior": "/Users/will/Developer/obelisk-v3/.arkenos/runs/pluto-rebuild/referee/browser-e61e15c6",
+      "earlier_referee_exact_prior": "/Users/will/Developer/obelisk-v3/.arkenos/runs/pluto-rebuild/referee/exact-e61e15c6/browser"
+    },
+    "canvas_states": [
+      {
+        "canvas": "angle-section.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "slice",
+        "sha256_all_captures": "db81f23921b987797a7aa52b108261d695c19aeb140478137507de43ec446bcc",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "cell-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "395b1376fa06a63e6429b17023f61ec617874e8cae7a137855335853d229afba",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "july-omit.png",
+        "frame": "wiki-671327435-ordinal",
+        "branch": "omit_passage",
+        "view": "volume",
+        "sha256_all_captures": "0293b268a53ef898d9959f587e5501cf5fbf150e7766dae04dedfde273da2aff",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "july-source.png",
+        "frame": "wiki-671327435-ordinal",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "0293b268a53ef898d9959f587e5501cf5fbf150e7766dae04dedfde273da2aff",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "narrow-section.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "slice",
+        "sha256_all_captures": "2910c2b31946e9ea08c565ecdb3ed14d01767659c5e33a7e57b88014cf7777d7",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "narrow-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "d27e0e98409df25f0e90f597ce2c028c077e2912a0262baef89d9562d7204d1c",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "next-hilbert.png",
+        "frame": "wiki-71593328-lead",
+        "branch": "historical",
+        "view": "hilbert",
+        "sha256_all_captures": "4e0413b5ec392b641b9892f0139b955980c7bec1785e15a5010c8633b4f46666",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "omit-section.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "omit_passage",
+        "view": "slice",
+        "sha256_all_captures": "72b592f33f9061e8c8f793dd9c5312398e40024b6b15fdaa2f193a59f036c318",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "omit-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "omit_passage",
+        "view": "volume",
+        "sha256_all_captures": "213eb3431d9467dbd09aa567edb9dd49ed4312a59bcdd7751edf94be11534df2",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "orbit-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "3a54777ce2cfcf556f58fa6ef02a6a85188fe1b4b931a8da0ef566e4a7c4cf15",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "picked-section.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "slice",
+        "sha256_all_captures": "fc887623b6c29436f0042f5b2b2e0ee8b4c2e741740c6798a03c19ab2d65b7bf",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "playback.png",
+        "frame": "wiki-671465141-ordinal",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "c29365303a086c648c2daea683cdacd5b164cea0ce0fe325d0648646e21781ba",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "pre-omit.png",
+        "frame": "wiki-71593165-lead",
+        "branch": "omit_passage",
+        "view": "slice",
+        "sha256_all_captures": "d8deebf233e32bfee1573d462b54b30061386aed3e668c34dd8d259387af9b0e",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "pre-source.png",
+        "frame": "wiki-71593165-lead",
+        "branch": "historical",
+        "view": "slice",
+        "sha256_all_captures": "d8deebf233e32bfee1573d462b54b30061386aed3e668c34dd8d259387af9b0e",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "reload-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "99522314c1bd5cb92d14bcb39fdb39cc195e07d85bb1880fc67d6fe3548049df",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "repeat-section.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "slice",
+        "sha256_all_captures": "d8fabb330341626a81bf75a969cb8f2e6a240532c7d771caef6dad1acff91015",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "reset-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "99522314c1bd5cb92d14bcb39fdb39cc195e07d85bb1880fc67d6fe3548049df",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "source-hilbert.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "hilbert",
+        "sha256_all_captures": "eb37721eb62c0df437ac961973f145a44e7e138c56efb7a477b7720be7e47cbe",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "source-section.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "slice",
+        "sha256_all_captures": "d8fabb330341626a81bf75a969cb8f2e6a240532c7d771caef6dad1acff91015",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      },
+      {
+        "canvas": "source-volume.png",
+        "frame": "wiki-71593296-lead",
+        "branch": "historical",
+        "view": "volume",
+        "sha256_all_captures": "99522314c1bd5cb92d14bcb39fdb39cc195e07d85bb1880fc67d6fe3548049df",
+        "differing_RGBA_pixels_vs_final_artifact": {
+          "lab": 0,
+          "prior": 0,
+          "earlier_referee_prior": 0,
+          "earlier_referee_exact_prior": 0
+        }
+      }
+    ],
+    "matched_nonpick_canvases": 19,
+    "note": "The one additional picked-section comparison is the harness center pick, not a previously mispicked corner."
+  },
+  "scope": {
+    "roi": "preselected strict 0.08<z<0.88, |r|<0.92*(1-z), >2 px from center line; maximum unsigned RGB channel change at pixel center",
+    "boundary": "17 exact geometric fixtures via synthetic fractional pointerup (actual received coordinates recorded, paired with real pointerdown); original corners/interiors/exterior use trusted mouse clicks. Additional outside fixtures are 0.125 CSS px beyond the boundary.",
+    "untested": [
+      "Native workspace-tab paint",
+      "Other browser engines and exhaustive camera/zoom/azimuth/pointer-device coverage",
+      "Any difference inside the numerical boundary tolerance",
+      "Repository-wide strict build and archived source-code changes beyond what is embedded in the two releases",
+      "Historical or semantic identification beyond the stipulated model and observation-admission intervention"
+    ]
+  }
+}

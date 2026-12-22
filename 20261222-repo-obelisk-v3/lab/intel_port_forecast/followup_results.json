@@ -1,0 +1,384 @@
+{
+  "kind": "same_data_followup",
+  "note": "Same sealed grid.npz, splits, standardization, MAXITER=200, and Day 3 scoring as results.json; baselines are not rerun.",
+  "model": {
+    "n_bulk_cells": 12,
+    "learn_bulk": true,
+    "n_components": 2,
+    "initial_weights": [
+      0.5,
+      0.5
+    ],
+    "pairs": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "reference_mode": "fixed_zero_R_bg",
+    "initial_covariance_note": "P0 is stationary field covariance conditional on fixed z0 (not claimed stationary for coupled field-memory).",
+    "n_params": 165,
+    "maxiter": 200
+  },
+  "dev": {
+    "fit_seconds": 1663.6760730743408,
+    "nit": 200,
+    "selected_iterate": 29,
+    "n_candidates": 201,
+    "train_nll": -543.6267597673539,
+    "train_nll_per_obs": -0.05277929706479164,
+    "val_nll": 2291.1468720800344,
+    "val_nll_per_obs": 0.47055799385500807,
+    "coverage_min": 0.7483679944849455,
+    "train_replay_nll_diff": 1.48929757415317e-11,
+    "train_replay_z_diff": 2.220446049250313e-16,
+    "train_replay_w_diff": 1.1102230246251565e-16
+  },
+  "learned_params": {
+    "c0": 0.11565511648200062,
+    "c1": 0.004002758694734807,
+    "omega": 0.032604428256646244,
+    "k0": 0.14326474356424293,
+    "kappa": 0.12907721249301055,
+    "alpha": -0.004026133020095924,
+    "z0": [
+      -0.8000014985379726,
+      -0.8000236710676897,
+      -0.8000130806940232
+    ],
+    "q": 0.04040037658405141,
+    "obs_var_median": 0.09171720338227914
+  },
+  "mechanism_trace": {
+    "learned_geometry": {
+      "initial_heights_a": [
+        0.48,
+        0.72,
+        0.9,
+        0.48,
+        0.72,
+        0.9,
+        0.48,
+        0.72,
+        0.9,
+        0.48,
+        0.72,
+        0.9
+      ],
+      "fitted_heights_a": [
+        0.4803,
+        0.7204,
+        0.8998,
+        0.4813,
+        0.7174,
+        0.9001,
+        0.4774,
+        0.7193,
+        0.9001,
+        0.4784,
+        0.7205,
+        0.9001
+      ],
+      "initial_departures": [
+        0.2,
+        0.34,
+        0.52,
+        0.2,
+        0.34,
+        0.52,
+        0.2,
+        0.34,
+        0.52,
+        0.2,
+        0.34,
+        0.52
+      ],
+      "fitted_departures": [
+        0.2001,
+        0.3382,
+        0.5169,
+        0.2003,
+        0.3403,
+        0.5249,
+        0.1993,
+        0.3456,
+        0.522,
+        0.1996,
+        0.3434,
+        0.5205
+      ],
+      "fitted_wide_span_cells": 8,
+      "min_port_coverage": 0.7483679944849455,
+      "rank_G": 12,
+      "cond_G": 32.41077942016426
+    },
+    "constitutive_memory": {
+      "z_train_end": [
+        -1.0000025278598978,
+        -1.0000439088734188,
+        -1.0000964764791074
+      ],
+      "z_val_end": [
+        -0.9998883553900645,
+        -1.0000707577692864,
+        -1.0001811766843862
+      ],
+      "z_test_end": [
+        -1.0005704239936055,
+        -0.9998851363830661,
+        -0.9999487020873536
+      ],
+      "z_min": [
+        -1.001349686608773,
+        -1.0004231876372356,
+        -1.0004081963803253
+      ],
+      "z_max": [
+        -0.8439061103883575,
+        -0.8438481385172367,
+        -0.8440001253662027
+      ],
+      "K_diff_frobenius_max": 0.001111729298617213,
+      "K_diff_frobenius_test_end": 0.0011104876624529465
+    },
+    "mixture_representation": {
+      "weights_train_end": [
+        0.9999999383556274,
+        6.164437239585887e-08
+      ],
+      "weights_val_end": [
+        0.9999999383792703,
+        6.162072678966254e-08
+      ],
+      "weights_test_end": [
+        0.9999999383782044,
+        6.162179698045043e-08
+      ],
+      "effective_components_train_mean": 1.0000008527934672,
+      "effective_components_test_mean": 1.0000001232432905,
+      "max_component_pred_spread_test": 1.0225659977658452e-06
+    },
+    "constitutive_writing": {
+      "mean_activity_abs_max": 1.7500759228887968,
+      "covariance_abs_max": 0.13100253550324686,
+      "reference_term": 0.0
+    },
+    "predictive_feedback": {
+      "d_train_nll_d_alpha": -526.6547928617375,
+      "d_train_nll_d_z0": [
+        0.005822298875320071,
+        -0.004744792566354022,
+        -0.032258569618504894
+      ],
+      "val_nll_fitted": 2291.1468720800344,
+      "val_nll_with_alpha_zero": 2285.1128497259315
+    }
+  },
+  "canon_distinctions": {
+    "apex_A": "axiom='45deg' is the declared fixed geometric reference, distinct from temperature port encoding and causal NLL objective.",
+    "L2_L3_status": "L2 and L3 remain open mathematical definitions in canon/measurement.md; no dummy definitions or calls were added."
+  },
+  "retention_equilibria": [
+    {
+      "seed": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "z_eq": [
+        -1.000008563281052,
+        -1.0000796438406239,
+        -1.0002242365571248
+      ],
+      "fixed_point_residual": 1.6829528222406243e-14,
+      "kappa": 0.12907721249301055,
+      "max_real_eig": -0.27557968684940143,
+      "status": "certified"
+    },
+    {
+      "seed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z_eq": [
+        0.9999985517419043,
+        0.9999358527054774,
+        0.9997968651328413
+      ],
+      "fixed_point_residual": 1.1532821139054183e-14,
+      "kappa": 0.12907721249301055,
+      "max_real_eig": -0.2817255049219916,
+      "status": "certified"
+    }
+  ],
+  "test": {
+    "n_test_obs": 3132,
+    "test_nll_per_obs_C": 3.6844066183496267,
+    "test_marginal_nll_per_obs_C": 2.5855126976370117,
+    "test_rmse_C": 2.045372489818871,
+    "test_cov95": 0.80970625798212,
+    "ci95_self": {
+      "nll_per_obs_C": [
+        3.2430100784504714,
+        4.092374999823383
+      ],
+      "rmse_C": null,
+      "rmse_C_ci_note": "Removed invalid ci95_self.rmse_C from pre-fix sq_bin.sum() bug in followup_constitutive.py:210 (fixed in code; point test_rmse_C=2.0454 is exact).",
+      "cov95": [
+        0.7597242425405197,
+        0.8570017502142313
+      ]
+    },
+    "score_seconds": 1.6188092231750488,
+    "replay_parity_full_stream": 3.0377123039215803e-10,
+    "replay_z_diff_full_stream": 6.661338147750939e-16,
+    "replay_w_diff_full_stream": 1.4432899320127035e-15,
+    "audit": {
+      "valid_obelisk_run": false,
+      "missing": [
+        "interior field x(q) = Q m was never queried",
+        "exterior field at cell sites was never read",
+        "no observation was assimilated (passive port, classical port, instrument, or reciprocal update)",
+        "cell activation I_i = Tr(R E_i) was never read from the state (R-037)"
+      ],
+      "placement_source": "learned",
+      "propagations": 576,
+      "process_noise_steps": 576,
+      "last_process_noise_source": "distributed_innovation_prior",
+      "interior_queries": 0,
+      "exterior_queries": 0,
+      "reciprocal_updates": 0,
+      "instrument_updates": 0,
+      "passive_port_reads": 0,
+      "classical_port_reads": 0,
+      "coherent_writes": 0,
+      "first_moment_resets": 0,
+      "adaptations": 0,
+      "l3_readouts": 0,
+      "wide_span_cells": 8,
+      "activation_reads": 0,
+      "cell_firings": 0,
+      "silent_writes_blocked": 0,
+      "max_pairing_leakage": 4.028613514324863e-15,
+      "max_phase_imag_norm": 2.3062910997914665,
+      "max_vphys_violation": 0.0
+    }
+  },
+  "saved_baselines": {
+    "obelisk": {
+      "test_nll_per_obs_C": 3.625461353904746,
+      "test_marginal_nll_per_obs_C": 3.02058209485742,
+      "test_rmse_C": 2.0491409416009203,
+      "test_cov95": 0.7787356321839081,
+      "fit_seconds": 258.206255197525,
+      "score_seconds": 2.51157808303833,
+      "replay_parity_full_stream": 1.0913936421275139e-10,
+      "audit": {
+        "valid_obelisk_run": false,
+        "missing": [
+          "interior field x(q) = Q m was never queried",
+          "exterior field at cell sites was never read",
+          "cell activation I_i = Tr(R E_i) was never read from the state (R-037)"
+        ],
+        "placement_source": "learned",
+        "propagations": 576,
+        "process_noise_steps": 576,
+        "last_process_noise_source": "distributed_innovation_prior",
+        "interior_queries": 0,
+        "exterior_queries": 0,
+        "reciprocal_updates": 0,
+        "instrument_updates": 0,
+        "passive_port_reads": 0,
+        "classical_port_reads": 18301,
+        "coherent_writes": 0,
+        "first_moment_resets": 0,
+        "adaptations": 0,
+        "l3_readouts": 0,
+        "wide_span_cells": 0,
+        "activation_reads": 0,
+        "cell_firings": 0,
+        "silent_writes_blocked": 0,
+        "max_pairing_leakage": 3.9137574368513386e-15,
+        "max_phase_imag_norm": 1.278655489858755,
+        "max_vphys_violation": 0.0
+      }
+    },
+    "cylinder": {
+      "test_nll_per_obs_C": 3.476078761103194,
+      "test_marginal_nll_per_obs_C": 2.8793996922904217,
+      "test_rmse_C": 2.0109502685714458,
+      "test_cov95": 0.8001277139208174,
+      "fit_seconds": 255.29377222061157,
+      "score_seconds": 2.5808258056640625,
+      "replay_parity_full_stream": 1.4551915228366852e-11,
+      "audit": {
+        "valid_obelisk_run": false,
+        "missing": [
+          "interior field x(q) = Q m was never queried",
+          "exterior field at cell sites was never read",
+          "cell activation I_i = Tr(R E_i) was never read from the state (R-037)"
+        ],
+        "placement_source": "learned",
+        "propagations": 576,
+        "process_noise_steps": 576,
+        "last_process_noise_source": "distributed_innovation_prior",
+        "interior_queries": 0,
+        "exterior_queries": 0,
+        "reciprocal_updates": 0,
+        "instrument_updates": 0,
+        "passive_port_reads": 0,
+        "classical_port_reads": 18301,
+        "coherent_writes": 0,
+        "first_moment_resets": 0,
+        "adaptations": 0,
+        "l3_readouts": 0,
+        "wide_span_cells": 0,
+        "activation_reads": 0,
+        "cell_firings": 0,
+        "silent_writes_blocked": 0,
+        "max_pairing_leakage": 3.4056974107230724e-15,
+        "max_phase_imag_norm": 1.0855559049601753,
+        "max_vphys_violation": 0.0
+      }
+    },
+    "kalman": {
+      "test_nll_per_obs_C": 3.0181513478124837,
+      "test_marginal_nll_per_obs_C": 2.8743050678470436,
+      "test_rmse_C": 1.936567928979195,
+      "test_cov95": 0.7634099616858238,
+      "fit_seconds": 30.317323923110962,
+      "score_seconds": 0.0825197696685791,
+      "replay_parity_full_stream": null,
+      "audit": null
+    }
+  },
+  "deltas_vs_saved": {
+    "constitutive_minus_obelisk": {
+      "nll_per_obs_C": 0.058945264444880685,
+      "marginal_nll_per_obs_C": -0.43506939722040805,
+      "rmse_C": -0.003768451782049098,
+      "cov95": 0.03097062579821197
+    },
+    "constitutive_minus_cylinder": {
+      "nll_per_obs_C": 0.20832785724643266,
+      "marginal_nll_per_obs_C": -0.29388699465340995,
+      "rmse_C": 0.034422221247425444,
+      "cov95": 0.009578544061302652
+    },
+    "constitutive_minus_kalman": {
+      "nll_per_obs_C": 0.666255270537143,
+      "marginal_nll_per_obs_C": -0.2887923702100319,
+      "rmse_C": 0.10880456083967616,
+      "cov95": 0.04629629629629628
+    }
+  }
+}

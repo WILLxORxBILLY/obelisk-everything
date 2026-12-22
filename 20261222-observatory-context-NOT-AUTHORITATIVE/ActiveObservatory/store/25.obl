@@ -1,0 +1,47 @@
+model AddressedRecovery { case [mask00,mask01,mask10,mask11] }
+read siteFour = [0,0,1,1]
+read siteFive = [0,1,0,1]
+read siteSix = [0,0,0,1]
+read jointPresence = change(siteFour,siteFive)
+read siteDisagreement = other(siteFour,siteFive)
+refute covers(siteFour,siteSix)
+refute covers(siteFive,siteSix)
+refute covers(siteDisagreement,siteSix)
+prove covers([siteFour,siteFive],siteSix)
+prove covers(jointPresence,siteSix)
+prove covers(siteSix,jointPresence)
+read sharedLabel = [1,1,1,0]
+prove covers([siteFour,sharedLabel],siteSix)
+prove covers([siteFive,sharedLabel],siteSix)
+prove covers([siteDisagreement,sharedLabel],siteSix)
+prove covers([siteDisagreement,siteFive,siteFour],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([siteDisagreement,siteFive,siteFour,acquired],[siteSix])
+prove covers([siteDisagreement,siteFive,siteFour,siteSix],acquired)
+prove covers([siteDisagreement,siteFive,siteFour,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+prove covers([siteDisagreement,siteFive,siteFour],fixed)
+prove covers([siteDisagreement,siteFive,siteFour,acquired],fixed)
+read fixedOutput0 = [0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([siteFour,fixedOutput0],siteSix)
+prove covers([siteFour,siteSix],fixedOutput0)
+prove covers([siteFive,fixedOutput0],siteSix)
+prove covers([siteFive,siteSix],fixedOutput0)
+prove covers([siteDisagreement,fixedOutput0],siteSix)
+prove covers([siteDisagreement,siteSix],fixedOutput0)
+read split = [0,0,0,1]
+prove covers([siteDisagreement,siteFive,siteFour],split)
+prove covers([siteDisagreement,siteFive,siteFour,acquired],split)
+read splitOutput0 = [0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([siteFour,splitOutput0],siteSix)
+prove covers([siteFour,siteSix],splitOutput0)
+read splitOutput1 = [0,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([siteFive,splitOutput1],siteSix)
+prove covers([siteFive,siteSix],splitOutput1)
+read splitOutput2 = [0,0,0,1]
+prove covers(split,splitOutput2)
+prove covers([siteDisagreement,splitOutput2],siteSix)
+prove covers([siteDisagreement,siteSix],splitOutput2)

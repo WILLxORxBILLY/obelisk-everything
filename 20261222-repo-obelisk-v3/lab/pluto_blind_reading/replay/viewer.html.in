@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pluto reading · native Hilbert replay</title>
+<style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f7f7f2;color:#172d35;margin:2vw auto;padding:0 1rem;max-width:60rem}h1{font-size:1.8rem;margin:.5rem 0}canvas{width:100%;background:#fff;border:1px solid #cad5d6;touch-action:none;cursor:grab}label,button,output{margin-right:1rem}pre{overflow:auto;font:14px/1.6 ui-monospace,monospace}button,select,input{font:inherit}</style>
+<main><small>PLUTO · DOWNSTREAM REPLAY</small><h1>One group, several readings</h1><p>Each line shows three observable coordinates of the same native density matrix, not a position in the physical cone. Groups restart independently. Drag to rotate; the slider selects the last visible row.</p>
+<label>Group <select id="group"></select></label><label>Row <input id="step" type="range" min="0" value="0" step="1"></label><button id="turn">Rotate 30°</button><output id="at"></output>
+<canvas id="plot" width="900" height="430" aria-label="Rotatable Hilbert trajectories for selected group"></canvas><pre id="table"></pre><p id="check"></p><small>Coordinates: (2 Re ρ₀₁, −2 Im ρ₀₁, ρ₀₀ − ρ₁₁). Display centered and scaled once across all groups and arms; projection can hide differences. Identical paths overlap. The NPZ arrays and comparison.json hold the field measurements.</small></main>
+<script type="application/json" id="model-data">/*SCENE*/</script><script type="module">
+/*GEOMETRY*/
+const scene=JSON.parse(document.getElementById('model-data').textContent), $=id=>document.getElementById(id), names=Object.keys(scene),
+  axes=[[[c(0),c(1)],[c(1),c(0)]],[[c(0),c(0,-1)],[c(0,1),c(0)]],[[c(1),c(0)],[c(0),c(-1)]]],
+  palette=['#223847','#9c4926','#126e69','#6f4da0','#ad285d','#466d1b'];
+let frames=0,err=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+for (const seq of Object.values(scene)) for(const f of seq){f.p=expectationTuple(f.rho2,axes);frames++;f.p.forEach((x,i)=>{err=Math.max(err,Math.abs(x-f.hilbert[i]));lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x)})}
+if(!(err<1e-12)) throw Error('Observable-image mismatch'); $('check').textContent=`Verified all ${frames} plotted vectors against the simulator (maximum difference ${err}).`;
+const center=lo.map((v,i)=>(v+hi[i])/2), scale=162/Math.max(1e-12,...hi.map((v,i)=>v-lo[i])), canvas=$('plot'), ctx=canvas.getContext('2d');
+let az=.55,el=.37, drag=null; const groups=[...new Set(scene.reference.map(f=>f.group))];groups.forEach(g=>$('group').add(new Option(g,g)));
+function proj(v){let [x,y,z]=v.map((t,i)=>(t-center[i])*scale);let u=x*Math.cos(az)-y*Math.sin(az),d=x*Math.sin(az)+y*Math.cos(az);return [450+u,214-z*Math.cos(el)+d*Math.sin(el)]}
+function render(){let g=$('group').value, len=scene.reference.filter(f=>f.group===g).length; $('step').max=len-1;let k=+$('step').value, lines=[];ctx.clearRect(0,0,900,430);
+center.forEach((_,i)=>{let v=[...center];v[i]+=75/scale;ctx.beginPath();ctx.moveTo(450,214);let p=proj(v);ctx.lineTo(...p);ctx.strokeStyle='#bec7c7';ctx.stroke();ctx.fillStyle='#526475';ctx.fillText(['X','Y','Z'][i],...p)});
+names.forEach((n,j)=>{let seq=scene[n].filter(f=>f.group===g).slice(0,k+1),f=seq.at(-1), color=palette[j%palette.length];ctx.beginPath();seq.forEach((s,t)=>{let p=proj(s.p);t?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke();ctx.beginPath();ctx.arc(...proj(f.p),4,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.fillRect(12,14+18*j,14,3);ctx.fillText(n,32,19+18*j);lines.push(`${n.padEnd(14)} ${(f.role??'no write').padEnd(10)} ${f.p.map(x=>x.toPrecision(8)).join('   ')}`);$('at').textContent=`${f.id} · ${k+1} / ${len}`});$('table').textContent=lines.join('\n')}
+$('group').onchange=()=>{$('step').value=0;render()};$('step').oninput=render;$('turn').onclick=()=>{az+=Math.PI/6;render()};canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){az+=(e.clientX-drag[0])*.012;el+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];render()}};canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};render();
+</script></html>

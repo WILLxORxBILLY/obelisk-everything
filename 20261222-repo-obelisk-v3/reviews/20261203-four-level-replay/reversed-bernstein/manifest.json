@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "claim_id": "reversed-bernstein",
+  "repository": {
+    "commit": "0f5fbfd17c05271256c1cfd6ba0e595ebfddca5a",
+    "dirty": false
+  },
+  "command": [
+    "/Users/will/Developer/obelisk-v3/.venv/bin/python",
+    "engine/coherent_bridge/certificates/independent_amplitudes/verify_reversed.py",
+    "--work-dir",
+    "/tmp/obelisk-four-level-clean.dV9ik2/reversed"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "python-flint",
+        "version": "0.9.0"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.15.0rc3.post81.dev0+ge3aef0df27.uninstalled"
+      },
+      {
+        "name": "C++",
+        "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+      },
+      {
+        "name": "host",
+        "version": "macOS-26.7.2-arm64-arm-64bit"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Positive Hermitian lower bounds over all declared Bernstein charts and exterior placements",
+    "coefficient_domain": "rational spectral polynomial in the (1, i sqrt(2)) basis; bounded binary64 Bernstein enclosure; exact matrix comparisons",
+    "conventions": "ordered levels (-1,s,r,1), positive port orthogonal to normalized (1,sigma,tau,kappa)",
+    "inputs": [
+      "reversed case, see theorem and checker"
+    ],
+    "bounds": {
+      "diameter": "2 sqrt(2)",
+      "s,r": "-1 <= s <= r <= 1",
+      "amplitudes": "[0,1]^3",
+      "sector": "s+r >= 0, tau <= sigma"
+    },
+    "non_claims": [
+      "Other diameters, unrestricted amplitude ratios or arbitrary spectral support."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-03T15:58:15.716879+00:00",
+    "runtime_seconds": 3472.98241,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 86400.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "engine/coherent_bridge/certificates/independent_amplitudes/check_matrix.py",
+    "engine/coherent_bridge/certificates/independent_amplitudes/coefficients.sha256",
+    "engine/coherent_bridge/certificates/independent_amplitudes/enclosure.cpp",
+    "engine/coherent_bridge/certificates/independent_amplitudes/generate.py",
+    "engine/coherent_bridge/certificates/independent_amplitudes/left-coefficients.sha256",
+    "engine/coherent_bridge/certificates/independent_amplitudes/verify.py",
+    "engine/coherent_bridge/certificates/independent_amplitudes/verify_left.py",
+    "engine/coherent_bridge/certificates/independent_amplitudes/verify_reversed.py",
+    "engine/coherent_bridge/certificates/spacing_triangle/verify_spacing_triangle.py",
+    "engine/coherent_bridge/verify_fourth_level_pullback.py",
+    "engine/coherent_bridge/verify_four_level_spacing.py",
+    "engine/coherent_bridge/verify_four_level_witness.py",
+    "theory/acquisition/critical-all-spacings-pullback.md",
+    "theory/acquisition/critical-independent-amplitude-cube.md",
+    "theory/acquisition/critical-independent-pullback.md",
+    "theory/acquisition/off-center-witness.md",
+    "theory/acquisition/prescribed-witness-spectrum.md",
+    "theory/acquisition/three-level-witness.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/check_matrix.py",
+      "sha256": "ee0ebdfd1038ca9a9dc1edc81cc277fa193501bd6bf8059c606f5e7b9e8253ed",
+      "sha256_after": "ee0ebdfd1038ca9a9dc1edc81cc277fa193501bd6bf8059c606f5e7b9e8253ed"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/coefficients.sha256",
+      "sha256": "286be1e9d1a8338628ac95a81c1bc7be765d9d92310a819b3c7dfe45e3b4c4e8",
+      "sha256_after": "286be1e9d1a8338628ac95a81c1bc7be765d9d92310a819b3c7dfe45e3b4c4e8"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/enclosure.cpp",
+      "sha256": "67e54156d11c8b3239835a17da3c95705e115a33cee5dcaaf04b3d38368ca9b4",
+      "sha256_after": "67e54156d11c8b3239835a17da3c95705e115a33cee5dcaaf04b3d38368ca9b4"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/generate.py",
+      "sha256": "c4dff23b1fc715816dd5558e864cdfa20ed4826e5bfc145232a8a9d680fa3260",
+      "sha256_after": "c4dff23b1fc715816dd5558e864cdfa20ed4826e5bfc145232a8a9d680fa3260"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/left-coefficients.sha256",
+      "sha256": "22e743d15b589aa7e96a079088b6db94b8111b516be5f2817d0d47160969a70b",
+      "sha256_after": "22e743d15b589aa7e96a079088b6db94b8111b516be5f2817d0d47160969a70b"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/verify.py",
+      "sha256": "be8f6815fd0827660201f889b0f29c8cdad124627b76a970250755d620a848a7",
+      "sha256_after": "be8f6815fd0827660201f889b0f29c8cdad124627b76a970250755d620a848a7"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/verify_left.py",
+      "sha256": "d7fc6d8e0e7a3c00766af6a1c0bb8dac44377465243669654a590a26fb3c1df4",
+      "sha256_after": "d7fc6d8e0e7a3c00766af6a1c0bb8dac44377465243669654a590a26fb3c1df4"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/independent_amplitudes/verify_reversed.py",
+      "sha256": "00a00e6e1cfc770e2ca7a4470159fb4613656897507fee4fc29eb8d339d5de91",
+      "sha256_after": "00a00e6e1cfc770e2ca7a4470159fb4613656897507fee4fc29eb8d339d5de91"
+    },
+    {
+      "path": "engine/coherent_bridge/certificates/spacing_triangle/verify_spacing_triangle.py",
+      "sha256": "e240278c6544f85e984bf4e8cd44db4afa57a561cd21a320ca9ec8d8d22c7b41",
+      "sha256_after": "e240278c6544f85e984bf4e8cd44db4afa57a561cd21a320ca9ec8d8d22c7b41"
+    },
+    {
+      "path": "engine/coherent_bridge/verify_fourth_level_pullback.py",
+      "sha256": "66457f0c562d699e02a1872c34058c62453e986041845ce98c2237aee75c6008",
+      "sha256_after": "66457f0c562d699e02a1872c34058c62453e986041845ce98c2237aee75c6008"
+    },
+    {
+      "path": "engine/coherent_bridge/verify_four_level_spacing.py",
+      "sha256": "4bbfd2f3aab2daf71677055b2c02f8627f49eec0d263cf7275d42d369346d1bb",
+      "sha256_after": "4bbfd2f3aab2daf71677055b2c02f8627f49eec0d263cf7275d42d369346d1bb"
+    },
+    {
+      "path": "engine/coherent_bridge/verify_four_level_witness.py",
+      "sha256": "a3cf61b417282692e5167c9a8621233f546d1db1b08c6c489a7aa75a4ce3153e",
+      "sha256_after": "a3cf61b417282692e5167c9a8621233f546d1db1b08c6c489a7aa75a4ce3153e"
+    },
+    {
+      "path": "theory/acquisition/critical-all-spacings-pullback.md",
+      "sha256": "b50c36a6b3e30fd6fa9c0b0d408c78753bdf5c66c40d64a7b6a499050173a803",
+      "sha256_after": "b50c36a6b3e30fd6fa9c0b0d408c78753bdf5c66c40d64a7b6a499050173a803"
+    },
+    {
+      "path": "theory/acquisition/critical-independent-amplitude-cube.md",
+      "sha256": "91cf784a78cc5f709715dc86ba364f6665c5ff750422426fa08a963bfbf3f32a",
+      "sha256_after": "91cf784a78cc5f709715dc86ba364f6665c5ff750422426fa08a963bfbf3f32a"
+    },
+    {
+      "path": "theory/acquisition/critical-independent-pullback.md",
+      "sha256": "4c4be6eb50a43dfd308adb8ac1baaf8cbae25d3f2a1e957c1e951746a1642df9",
+      "sha256_after": "4c4be6eb50a43dfd308adb8ac1baaf8cbae25d3f2a1e957c1e951746a1642df9"
+    },
+    {
+      "path": "theory/acquisition/off-center-witness.md",
+      "sha256": "f0eaca2612fe3b1ba8863e0f4ff517aac40a5264f10a84cee6800bdbce0731b8",
+      "sha256_after": "f0eaca2612fe3b1ba8863e0f4ff517aac40a5264f10a84cee6800bdbce0731b8"
+    },
+    {
+      "path": "theory/acquisition/prescribed-witness-spectrum.md",
+      "sha256": "452f4facd66f4f3ecb44bbbc9b9c1825eb3b9b7135ada0fe1d87d4de66ea7f77",
+      "sha256_after": "452f4facd66f4f3ecb44bbbc9b9c1825eb3b9b7135ada0fe1d87d4de66ea7f77"
+    },
+    {
+      "path": "theory/acquisition/three-level-witness.md",
+      "sha256": "03e972f574b9fd44cf6454f548252f743f615980850abae757a36c5674e23c90",
+      "sha256_after": "03e972f574b9fd44cf6454f548252f743f615980850abae757a36c5674e23c90"
+    }
+  ],
+  "output_directory": "reviews/20261203-four-level-replay/reversed-bernstein",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "reviews/20261203-four-level-replay/reversed-bernstein/stdout.txt",
+      "sha256": "4cbc4f8ebd5c14d9dd2197b9530c8601bec660c24d7b47b0c8ca37dadb5dc436",
+      "kind": "log"
+    },
+    {
+      "path": "reviews/20261203-four-level-replay/reversed-bernstein/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

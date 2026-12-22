@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "claim_id": "lane3_coherent_mixer_noise_obstruction",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "check.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Enclose signed correlation and raw mixer powers from continuum radial trace and oscillator energy estimates",
+    "coefficient_domain": "Rationals with outward-rounded square root bounds",
+    "conventions": "Previous Dirichlet wave and empty reciprocal oscillators. Real coherent 50:50 mixer. Unit volume norm. Independent bounded absolute errors.",
+    "inputs": [
+      "Previously fixed odd support rectangles and weights",
+      "Four fixed bins",
+      "Poincare estimate and radial trace constants"
+    ],
+    "bounds": {
+      "bins": 4,
+      "readings": 8,
+      "window": "1/2",
+      "per_reading_error": "1/1000000"
+    },
+    "non_claims": [
+      "No arbitrary smooth taper selected. Bounds hold for every taper satisfying the fixed support and parity constraints."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T21:43:17.309838+00:00",
+    "runtime_seconds": 0.040187,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 15.0,
+    "max_output_bytes": 65536,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "check.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "check.py",
+      "sha256": "d02acff74fe0dc0418953ee337579ad0843d988e2e3f6ac9beab76b0acdf0d48",
+      "sha256_after": "d02acff74fe0dc0418953ee337579ad0843d988e2e3f6ac9beab76b0acdf0d48"
+    }
+  ],
+  "output_directory": "audit",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "audit/stdout.txt",
+      "sha256": "c8c2c323aa29f714002c45df6cd0cabc5aacb1ebfccd127c8e3b3c5d8ce5c186",
+      "kind": "log"
+    },
+    {
+      "path": "audit/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}
