@@ -5,7 +5,9 @@ exact = same characters after collapsing white space; loose = same letters and d
 import csv,json,sys,glob,re,os,collections
 csv.field_size_limit(10**9)
 idx={r['label']:r['disk'] for r in csv.DictReader(open(sys.argv[1]),delimiter='\t')}
-alt={r['label']:r['disk'] for r in csv.DictReader(open(sys.argv[4]),delimiter='\t')} if len(sys.argv)>4 else {}
+alt=collections.defaultdict(list)
+if len(sys.argv)>4:
+    for r in csv.DictReader(open(sys.argv[4]),delimiter='\t'): alt[r['label']].append(r['disk'])
 cache={}
 def ws(t): return re.sub(r'\s+',' ',t).strip()
 def al(t): return re.sub(r'[\W_]+','',t).lower()
@@ -13,7 +15,7 @@ def src(f):
   if f not in cache:
     p=idx.get(f)
     t=open(p,encoding='utf8',errors='replace').read() if p else None
-    if f in alt: t=(t or '')+'\n'+open(alt[f],encoding='utf8').read()
+    if f in alt: t=(t or '')+'\n'+'\n'.join(open(q,encoding='utf8').read() for q in alt[f])
     cache[f]=(None if t is None else (ws(t),al(t)))
   return cache[f]
 w=csv.writer(open(sys.argv[3],'w')); w.writerow(['id','result','speaker','date','file','line','quote'])
