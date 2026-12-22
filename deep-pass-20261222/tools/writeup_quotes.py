@@ -1,6 +1,6 @@
 import json,csv,re,sys
 csv.field_size_limit(10**9); S=sys.argv[1]
-idx={r['label']:r['disk'] for r in csv.DictReader(open(S+'/labels.tsv',newline=''),delimiter='\t')}
+idx={r['label']:r['disk'] for r in csv.DictReader(open(S+'/labels-plus.tsv',newline=''),delimiter='\t')}
 O='7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/'; F='1-obl-language/20261222-repo-obelisk-obl-foundations/'
 Z1='1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/'
 Z2='1-obl-language/obelisk_session_c_0b90a1b2e4db364e_full_dossier.zip!obelisk_session_c_0b90a1b2e4db364e_full_dossier/'
@@ -95,6 +95,13 @@ Q=[
 (88, 'core', 'D7: everything else must justify itself.', 'Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md', 'by 2026-12-18'),
 (89, 'core', 'D7: recover is the test.', '`recover(record, query)` is the D4 judgement `R ⊢ q`: is `query` determinable from `record`?', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md', 'by 2026-12-18'),
 (90, 'core', 'D7: the two open admissions.', '**A2 Selection mechanism** (operational requirement for autonomous agents): which permitted interaction is enacted.', '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md', 'by 2026-12-18'),
+(91, 'history', 'v10 open gaps by thread.', '"open_by_thread": { "T01": 27, "T02": 17, "T03": 97, "T04": 31, "T05": 5 }', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/COUNTS.json', '2026-12-22'),
+(92, 'history', 'v11 open gaps by thread.', 'lists Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0', 'drive:BREAKTHROUGH-READING-MAP.md', '2026-12-22 21:15 UTC (Drive time)'),
+(93, 'history', 'Thread label T01.', 'T01 — Atlas native-rate source and gradebook continuity', '5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md', '2026-12-22'),
+(94, 'history', 'Thread label T04.', 'S09 is the continuous T04 Fork recording', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md', '2026-12-22'),
+(95, 'history', 'Thread label T02.', 'Blueprint (T02) and the explicit source it integrated', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md', '2026-12-22'),
+(96, 'history', 'Thread label T03.', 'Beal — reconstructed midnight-to-morning mathematical arc (T03)', '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md', '2026-12-22'),
+(97, 'history', 'The phone clock against UTC.', "G00988 — actual user's next directive, Sunday 8:55 PM", '5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Blueprint-pre-midnight-supplement.md', '2026-12-22'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')

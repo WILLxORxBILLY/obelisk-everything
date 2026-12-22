@@ -2,18 +2,18 @@
 
 Agent-written. Version 9, 2026-12-22. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
-1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, local time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. 7 newer files were added to Billy's Google Drive on Dec 22 at about 22:53 UTC and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
+1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, phone time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. 7 newer files were added to Billy's Google Drive on Dec 22 at about 22:53 UTC and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
 2. **The last saved session**, Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC.
 3. **Billy's register** of foundations, D1 to D7 and F1 to F22, in place by Dec 18.
 4. **Everything earlier.**
 
 **How to check a statement.** Q numbers are quotes in `claims/WRITE-UP.jsonl`. Ids like `ov-beal-002` or `mp-lastturns-004` are findings in `missing-pass/`, each with its exact quote, file, line and date. A script checked every quote word for word against its file. A second agent then checked each finding against its source in context. Its verdicts are in `missing-pass/check-*.jsonl` and `missing-pass/ovcheck-*.jsonl`. The words read from the notebook photo are the one exception to the script check. "Proved" or "Lean checked" means the source says so. No proof and no program was run again.
 
-**Times.** UTC where the file gives it. "UI" means the clock shown on the phone screen in a recording. Its time zone is not established.
+**Times.** UTC where the file gives it. "UI" means the clock shown on the phone screen in a recording. Its time zone is not established. One check: the request saved at 23:59 UTC on Dec 20 (Q78) shows on screen at "Sunday 8:55 PM" (Q97). If that holds, the phone ran about three hours behind UTC, and screen items before about 9:40 PM UI overlap the last saved session.
 
 ## In short
 
-The Obelisk algorithm is **one test, run in a loop**. The overnight work states it this way: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
+The Obelisk algorithm is **one test, run in a loop**. The overnight work states it as its governing test: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
 
 - **The test is the whole-record case of Force.** "In ordinary English, a record preserves a question exactly when every attainable record value forces an answer to that question." (`mp-implfork-005`). Force Logic is the central layer: "Force Logic is the connection between constructing a distinction and establishing what that distinction entails." (`mp-register-009`)
 - **Force gives four answers.** In the newest naming (UI 10:15 to 10:42 AM, Dec 21): Is (every compatible case satisfies the question), Isn't (none does), Both (both kinds exist), Neither (no case fits the given conditions) (`ov-chain-008`). A fifth status, Unknown, means the computation ran out. It is not an answer (`ov-beal-006`).
@@ -197,7 +197,7 @@ Newest first.
 
 ## The Codex recovery count
 
-In this repo, the newest `README.md` in the 3.26 GB set (master v10) says that 177 of 891 capture gaps are open, and the gap list beside it agrees. On the Drive since Dec 22 (not in this repo), the v11 kit says 121 overnight dialogue gaps remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (`ov-new-001`). The files do not say whether 121 replaces 177. They may count different things.
+In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down, so 121 is the newer count of the same gaps.
 
 ## Corrections
 
@@ -210,7 +210,8 @@ In this repo, the newest `README.md` in the 3.26 GB set (master v10) says that 1
 - Version 8 showed three starting statements as one start. Their equivalence is open (`mp-peer-023`).
 - Version 8 showed v4 as the root. It is a separate lane (`mp-peer-006`).
 - Version 8 left out what acts, Force Logic, ports, A1 and A2, and most of the register. They are now in.
-- The gap count now gives v11 as well.
+- The gap count is now v11: 121 of the same 891 open, thread by thread (Q91, Q92).
+- The phone clock may run about three hours behind UTC, not six (Q97).
 
 **Version 8: latest first.** Billy asked that everything rest on the latest material, not on one reading. This version starts from the newest session (Dec 20, 18:04, to Dec 21, 00:40). Version 7 showed the 31-word design as if it were the newest step. It is one Gemini proposal that was never built, and the newest session uses 32 words (Q82, Q84). Version 7 also said that Billy's register (D1 to D7, F1 to F22) is not in this collection. A copy is, in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`.
 
@@ -322,6 +323,13 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q88 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 17 |
 | Q89 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 22 |
 | Q90 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 28 |
+| Q91 | 2026-12-22 | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/COUNTS.json` | 12 |
+| Q92 | 2026-12-22 21:15 UTC (Drive time) | `drive:BREAKTHROUGH-READING-MAP.md` | 65 |
+| Q93 | 2026-12-22 | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md` | 1 |
+| Q94 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md` | 3 |
+| Q95 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md` | 185 |
+| Q96 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 1 |
+| Q97 | 2026-12-22 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Blueprint-pre-midnight-supplement.md` | 388 |
 
 ### Findings used above
 
