@@ -4,7 +4,7 @@
 
 One file: `RECOVERED-THREADS.md` (archive date 2026-12-21), from the earlier-recovery zip inside the master zip. It is OCR text read off phone screen recordings of Codex threads, not a backend transcript.
 
-The recordings were made on Dec 21. "Sunday 8:55PM" and "Yesterday 8:17PM" mean Dec 20 evening. "Today" and the 2:00 to 10:49 AM stamps mean Dec 21. The recording scrolls backwards, so the newest message is often first. Many frames show "Wills-Mac-mini.local is offline", so later Mac mini work is not visible. I read all 17,809 pack lines in order.
+The recordings were made on Dec 21. "Sunday 8:55PM" and "Yesterday 8:17PM" mean Dec 20 evening. "Today" and the 2:00 to 10:49 AM stamps mean Dec 21. The recording scrolls backwards. Many frames show "Wills-Mac-mini.local is offline", so later Mac mini work is not visible. I read all 17,809 pack lines in order.
 
 ## Damage
 
@@ -32,7 +32,7 @@ Dec 21 morning adds:
 3. **Local identity.** Two states are the same at a depth when no expression of that depth separates them (033). Recognition needs 3 nested returns, full differentiation 4 (032, 060). Distinguishing can create the expression that keeps the distinction (035). Limit: local expressions cannot certify addressability across unknown graphs (034).
 4. **Quarter turn and seven.** The quarter turn is derived without an angle or Hilbert space, but with stated assumptions (047). Seven is called a proved structural necessity in one setting (050). Stated limits: no derivation of gravity or the Riemann hypothesis (049), and no proof that quantum structure is inevitable (048).
 5. **P versus NP.** Billy asked for the link (053, 054, 055). The reply proves a bounded statement for one family and says the unrestricted problem is open (056).
-6. **Cone.** Only the observability staircase appears: finite evidence plus a conditional argument, general case open (052).
+6. **Cone.** Only the observability staircase appears, general case open (052).
 
 ## Corrections and retractions
 
@@ -40,13 +40,12 @@ Dec 21 morning adds:
 - The same primitives allow forward and reverse laws and do not choose between them (013). Minimum cost alone does not fix a continuation (026).
 - "The comparison graph always fixes the next change" is REFUTED (012; result in 011).
 - The m+1 feedback advantage disappears once the observer is inside the F18 system (051).
-- A four-dimensional counterexample lost its novelty to a 1976 classification (057).
 - Billy's words on one context window per expression, and "an expression is an AI session", are quoted from an older Gemini source of unknown date (018, 019).
 
 ## Contradictions
 
 - Counts differ between passes: 2,660 graded entries in 161 groups at the top, but 3,917 records in another thread. These count different things. A-grade counts of 31, 37, 43, 49 and 50 appear. I did not reconcile them.
-- "PROVED" is the AI's own grade. Other items are "written proof" or "Lean outstanding". Nothing here was checked independently.
+- "PROVED" is the AI's own grade. Nothing here was checked independently.
 
 ## Not read or not settled
 
