@@ -69,6 +69,7 @@ Q=[
 (62, 'history', 'The four answers as two opposed pairs.', 'Four states in two opposed pairs: is and is not; is both and is neither.', '6-older/20261222-repo-obelisk-v4/context/03-research/sources/claude-theory-chat-2026-12-09/03-number-free-reduction-and-break-tests.md', '2026-12-09'),
 (63, 'language', 'Language is not the meaning (Sept).', "language is a convention to communicate meaning, it isn't the meaning itself. the obelisk is the meaning, and it is an object.", '6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/S2-meaning.md', '2026-09-18'),
 (64, 'language', 'How the AI read the Dec 20 line.', 'I treated `.obl` as a label on the record. You’re saying the expression itself has to carry the operation, its meaning and what survives for the next operation.', '7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5', '2026-12-20'),
+(65,'history','What a state is (approved by Oct 27).','A state at a moment is what the next moment depends on: given the state, the earlier history adds nothing.','6-older/20261222-repo-obelisk-theory/archive/records/runs/20261027-contract-refresh-2/outputs/13-check-statements.txt','2026-10-27'),
 ]
 ws=lambda t: re.sub(r'\s+',' ',t).strip()
 out=open('deep-pass-20261222/claims/WRITE-UP.jsonl','w')
