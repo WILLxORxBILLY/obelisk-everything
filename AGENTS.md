@@ -28,6 +28,7 @@ Plain English, short, no jargon. He decides what goes where. Do not publish or s
 - `20261222-repo-*`: the current main-branch files of each GitHub repo, without history. History and other branches stay in the original repos under `WILLxORxBILLY`. `obelisk-v2` is not copied here (about 2 GB, last updated 2026-11-21).
 - `20261222-drive-obelisk`: his Google Drive `obelisk` folder.
 - `20261222-codex-recovery-master-drive-latest`: the newest Codex recovery zip (10,355 files). It holds everything in the two older versions except their index lists, which are in `older-index-lists`.
+- `20261222-codex-recovery-additions`: files that are new or changed in a later version of that zip (07:38 CST, Dec 22). Read the two together; the additions are the newer.
 - `20261222-this-mac`: Obelisk files from his MacBook. In `developer/obelisk-research-preview`, the `.git` folder is renamed `dot-git`.
 - `20261222-drive-exports-obelisk-parts`: the Obelisk parts of two Dec 20 exports.
 - `*.sha256`: checksums of the copied files, taken before large files were split.
