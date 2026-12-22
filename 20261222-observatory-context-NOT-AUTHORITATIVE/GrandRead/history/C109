@@ -1,0 +1,174 @@
+1 human Who do you think I could reach out to from the sociophysics manifesto paper and collab with or would be a good place for grant money etc. for obelisk further work and experimentation
+2 assistant I'll check the Obelisk notes and find the manifesto paper's authors.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+
+
+The paper is "Social Physics: A manifesto" (arXiv 2610.08117), posted 6 October 2026, with 22 authors. The fit notes below come from my knowledge of each author's work; I did not check them today.
+
+**Best people to contact**
+- **Serge Galam** (Sciences Po, Paris): contrarian and coalition spin models. This is the closest match to your opposition nodes.
+- **Bikas Chakrabarti** (Saha Institute, Kolkata): kinetic-exchange opinion models, near your three-cast nodes.
+- **Matjaž Perc** (University of Maribor): cyclic dominance in evolutionary games. He can help with your open cycle problem.
+- **Renaud Lambiotte** (Oxford Mathematical Institute): the mathematics of network dynamics. He is a fit for the kernel and formal side.
+- **Yurij Holovatch** (Lviv): phase transitions and critical phenomena.
+- **Neil Johnson** (George Washington University): group conflict dynamics, and he is in the US.
+
+**Money and venues**
+- **Journal of Social Physics**: the authors name it as the forum for their program. It gives a publication, not money.
+- **European grants through a collaborator**: Kertész holds an ERC grant and Perc holds an ARIS grant. You cannot apply alone, but a co-author can add you.
+- **ISRF** (Independent Scholar Fellowship, Flexible Grants for Small Groups): its target is research that breaks with existing explanatory frameworks. Check the eligibility rules.
+- **Young Researchers of the Complex Systems Society**: its visiting grant pays travel to a host institution for joint work on a complex-systems problem.
+- Emergent Ventures and FQXi also fund individuals, but I did not check their current calls. NSF usually needs an institution.
+
+**Two cautions**
+- The authors do not claim that society is literally a physical system, and they put calibration and out-of-sample validation first. Your testbeds use synthetic data only. Add one social dataset before you write to them.
+- Lead with a result, not the full theory. The kernel reduction and the no-cycle finding are your strongest ones. Put them in a short preprint.
+
+Do you have an institutional affiliation? The answer changes the grant list. I can also draft the first email to Galam or Perc.
+3 human Tell me about the kernel reduction and no cycle finding
+4 assistant 
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+
+Both results come from the research passes in our "Research run limits" chat. All numbers are from synthetic testbeds, not real data.
+
+**Kernel reduction**
+- The power that the surface returns to the outer nodes is R = 𝒦u, with 𝒦ᵢⱼ = ∫ K(xᵢ,s) ρ_A(s) K(xⱼ,s) dμ(s).
+- In words: for each surface patch, multiply the reach of node i, the reach of node j, and the reflectance. Then sum over the surface.
+- A matrix of this form is a Gram matrix, so it is positive semi-definite. "Coalition overlap" is exactly one entry of this kernel.
+- If intensities relax linearly, u̇ = f − (λI + 𝒦)u, the steady state is u* = (𝒦 + λI)⁻¹f. That is kernel ridge regression, and λ is the dissipation rate of each node.
+- Limit: this is exact only for linear relaxation. With saturating or replicator dynamics it is an analogy. The link to attention is also an analogy, because attention is normalized and the cone cast is not.
+
+**No-cycle finding**
+- In the base model, structure and coalitions only reinforce each other. All cross-couplings are non-negative, so the leading eigenvalue is real. A real leading eigenvalue cannot start an oscillation.
+- With fixed aim and symmetric coupling, the system is a gradient system. It gives phase transitions, lock-in, and hysteresis, but no circulation.
+- Cycles need one added ingredient: a slow inhibitor such as node fatigue, non-reciprocal coupling between the four poles, or a target that drifts with the work of the nodes.
+- Tests agreed with this. Directed coupling near the fold gave a cycle just above the predicted threshold (18.07), with period 0.404 against a predicted 0.398.
+- Opposition that erodes only plastic structure also gave the necessary negative feedback.
+- Your migration hypothesis did not pass. In 215 parameter combinations, symmetric seam contestation and energy migration gave no sustained rotation. Rotation occurred only with an explicit directed term.
+
+**Why these two are good for outreach**
+- The kernel result shows which part of Obelisk is known mathematics. A reviewer can check it in minutes.
+- The no-cycle result is an honest negative result with a clear open question: which added ingredient is correct? You have not chosen one, and Perc and Galam work on that question.
+
+I can put both results into a two-page preprint draft.
+5 human Just give me a list of people in the US working on the types of things as obelisk. Tbh that is the best route just relationship building and learning from individuals
+6 assistant 
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+```
+This block is not supported on your current device yet.
+```
+
+
+
+
+
+
+These are US-based researchers, grouped by the part of Obelisk their work is closest to. Names with * come from my knowledge; I did not check their current affiliation today.
+
+**Cycles and non-reciprocal coupling**
+- **Vincenzo Vitelli and Peter Littlewood**, University of Chicago. Their 2021 Nature paper covers many-body systems with non-reciprocal interactions. It is the closest physics to your result that rotation needs a directed term.
+- **Cristina Marchetti***, UC Santa Barbara. Non-reciprocity as a route to traveling states.
+- **Steven Strogatz***, Cornell. Synchronization and Kuramoto models.
+
+**Opinion dynamics, mathematical side**
+- **Naomi Leonard**, Princeton, and **Anastasia Bizyaeva**, a Cornell assistant professor since July 2024. Saturation is the one nonlinearity in their opinion model, and a 2024 paper of theirs puts opinion dynamics on a circle.
+- **Mason Porter**, UCLA. His main subject is bounded-confidence models on networks.
+- **Daniel Abrams**, Northwestern. His group builds differential-equation models of opinion change and polarization.
+- **Francesco Bullo***, UC Santa Barbara. Network systems and opinion dynamics.
+
+**Statistical physics of beliefs and groups**
+- **Mirta Galesic and Henrik Olsson**, Santa Fe Institute. Galesic tests spin-type belief models on real survey data. The two also wrote on when modeling analogies break, which matches your tagging rule.
+- **Sidney Redner***, Santa Fe Institute. Voter models.
+- **Neil Johnson**, George Washington University. Group and conflict dynamics. He is a manifesto co-author.
+- **Santo Fortunato***, Indiana University. Co-author of the main review on statistical physics of social dynamics.
+
+**Kernels and associative memory**
+- **Dmitry Krotov**, IBM Research. Dense associative memory is his model, first published with John Hopfield.
+- **Cengiz Pehlevan***, Harvard. Statistical mechanics of kernel regression.
+- **Mikhail Belkin***, UC San Diego. Theory of kernel methods.
+
+**Where to start**
+- Vitelli, Littlewood, and Abrams are all in the Chicago area. Department seminars are a low-cost way to meet them.
+- Bizyaeva and Galesic are the best first emails. Their work is close to yours, and both combine models with tests.
+
+I can draft a short first email to one of them.
+7 human What exactly is a kernel in the obelisk sense
+8 assistant There are two kernels in the Obelisk formulation from the research passes. Both are candidate forms; you have not locked a governing law.
+
+**1. The transfer kernel K(x, s)**
+- It takes two inputs: an outer node at position x and a point s on the cone surface.
+- It gives one number: the fraction of the cast from that node that arrives at that point.
+- Geometry and attenuation in the medium set its value. Far or badly aimed nodes get a small number.
+- With fixed aim, K does not change with time.
+
+**2. The overlap kernel 𝒦ᵢⱼ**
+- It takes two nodes, i and j, and gives one number: how much they work the same surface.
+- Formula: 𝒦ᵢⱼ = ∫ K(xᵢ,s) ρ_A(s) K(xⱼ,s) dμ(s).
+- Method: at each surface point, multiply the reach of node i, the reach of node j, and the reflectance ρ_A. Then add over the full surface.
+- Two nodes that hit the same reflective patches get a large value. Two nodes with no common patch get zero.
+
+**Why it is a kernel in the mathematical sense**
+- Each node has a "footprint" on the surface: φᵢ(s) = K(xᵢ,s)·√ρ_A(s).
+- 𝒦ᵢⱼ is the inner product of two footprints. Any matrix of inner products is positive semi-definite, and that is the definition of a kernel in kernel methods.
+- Thus a coalition is a set of nodes with similar footprints.
+
+**What is specific to Obelisk**
+- The surface is the feature space. The nodes do not compare with each other directly; the cone compares them.
+- The kernel is not fixed. Reflectance ρ_A depends on the structure that absorbed work builds, so the kernel changes as the nodes work. In standard kernel regression, the kernel stays constant.

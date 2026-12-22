@@ -1,0 +1,460 @@
+1 114.1.14 U Start by reading, in order:\
+1\. \`AGENTS.md\`\
+2\. \`canon/measurement.md\` (especially §§1–6, 8–10, 12.1), \`canon/state.md\` (§§1–5), and \`canon/fields.md\` (§§1–3)\
+3\. \`lab/specs/applying-all-of-obelisk.md\` and \`lab/specs/constraint-field.md\`\
+4\. The shared conversation at https\://chatgpt.com/share/6b02626b-afa8-83ea-90d3-57ae4b379353 — read it completely from top to bottom before forming any plan.\
+\
+Do not touch \`canon/\`, \`AGENTS.md\`, \`FRONTIER.md\`, \`SOURCE_MAP.md\`, or any existing folder under \`lab/\` (other sessions have active and finished work there). Do not launch a heavy benchmark or pull external datasets until I approve the design.\
+\
+\### Your mandate\
+\
+Every experiment run so far in \`lab/\` omitted \`L1\` (operativity of \`A\`), \`L2\` (exterior activation), \`L3\` (instantaneous structural organization), the enclosing region \`S\` and instantaneous gap \`G = vol(S \ C)\`, and the reading-validity categories (\`canon/measurement.md\` §10). Earlier runs also repeatedly fell into the same trap: plugging in standard linear/Gaussian update rules that mathematically reduce to an ordinary smoother or joint Gaussian conditioning, which guarantees at best a tie against a standard baseline.\
+\
+Your job is to work out \*\*how \`L1\`, \`L2\`, \`L3\`, \`S\`, and \`G\` can actually be leveraged\*\* — grounded in \`canon/measurement.md\` and the shared conversation above — and prepare a clean, concrete implementation ready to fold into the persistent two-field feedback loop.\
+\
+\### Hard canonical guardrails (do not violate these)\
+\- Keep the four measurement objects separate (\`measurement.md\` §1.1): structural organization, observation, temporal comparison, statistical reliability.\
+\- \`G(X) = vol(S(Cfg(X)) \ C) ≥ 0\` is \*\*instantaneous\*\* and depends directly on \`Cfg(X)\`, not trace (§2.4, §3.4–3.5). \`S\` must satisfy \`C ⊆ S\`, \`0 ≤ h ≤ 1\`, measurable, finite volume (§3.2).\
+\- \`L1 ∈ {0, 1}\` is binary operativity of \`A\` (§4.1); for any two-endpoint comparison requiring continuous operativity, \`L1 = 1\` must hold across the \*\*closed\*\* span \`[t', t]\` (§4.4, §10.2).\
+\- \`L2\` is exterior activation/engagement (§5.1); \`L2_ext ∈ [0, 1]\` with \`L2_ext > 0 ⇔ L1 = 1\` is a \*\*candidate specialization\*\*, not the only allowed realization (§5.2–5.4).\
+\- \`L3\` is instantaneous structural organization (§6.1); \`L3_geom = G\` is a \*\*candidate specialization\*\*, not mandatory, and temporal \`R_G = n(G(t') − G(t))\` is a separate temporal comparison (§6.2–6.4, §8.4).\
+\- The ordered pair \`(L2, L3)\` is primary (§9.1); \`V_product = L2 × L3\` is an optional candidate that loses information relative to the pair (§9.2–9.4).\
+\- \*\*Never invent a numerical zero for non-evaluable states:\*\* explicitly represent and preserve \`Absent\` (§10.3), \`Inoperative\` (§10.4), \`Underspecified / Missing-input\` (§10.5), \`Unsigned\` (§10.6), and \`Valid numerical zero\` (§10.7) as distinct types/states.\
+\
+\### What to deliver first (before writing heavy experiment code)\
+1\. \*\*Synthesis of the shared chat (\`6b02626b…\`) against \`canon/measurement.md\`:\*\* what the chat proposes, what maps cleanly to \`L1 / L2 / L3 / S / G / (L2, L3)\`, what is canon vs candidate realization, and any tensions or gaps.\
+2\. \*\*Where \`L1 / L2 / L3 / G\` actually do leverageable work (anti-collapse check):\*\*\
+&#x20;  \- Show concretely what changes when \`L1\`, \`L2\`, \`L3\`, \`S\`/\`G\`, and reading-validity gating are active inside a two-field feedback loop (e.g., gating state updates or belief propagation when \`L1 = 0\`, distinguishing inactive/inoperative regimes from valid-zero equilibrium, using \`(L2, L3)\` and \`G\` to detect regime/correspondence breakdown or steer where to probe/activate).\
+&#x20;  \- Check \*on paper first\* whether each proposed mechanism algebraically collapses to a standard Gaussian/Bayesian/caching baseline — and call it out plainly if it does.\
+3\. \*\*Implementation blueprint ready to fold in:\*\*\
+&#x20;  \- Exact Python module layout in its own isolated folder (e.g. \`lab/operativity_readings/\`), reusing the clean geometry/field primitives without modifying existing folders.\
+&#x20;  \- Exact data structures and interfaces for \`S\` (declared drawing rule obeying §3.2), \`G\`, \`L1\`, \`L2\`, \`L3\`, \`(L2, L3)\`, optional \`V_product\`, and the §10 reading-validity enum/wrapper.\
+&#x20;  \- Exact integration points with the persistent feedback loop (and how the required 3D Hilbert-space model from \`AGENTS.md\` will display \`L1 / L2 / L3 / G\` and validity transitions, not just means).\
+&#x20;  \- One crisp, falsifiable acceptance case + ablation plan (with/without \`L1\` gating, with/without \`L2\` activation, \`(L2, L3)\` pair vs scalar collapse, valid-zero vs inoperative distinction) with zero external API spend.\
+\
+Present the synthesis, anti-collapse check, and implementation blueprint clearly, then wait for my go-ahead before building and running it.
+
+2 114.1.15 C I’ll read the requested files in order, then read the shared chat from top to bottom before drafting the design.
+3 114.1.45 C I’ve read the canon and both lab specs. The constraint-field spec cites a different conversation, so I’ll use the Parallel web-extract skill to retrieve the exact share you linked.
+4 114.1.74 C I read the share through the final ZIP reply. It uses `G` for footprint overlap and `S` for predictive variance. Both differ from the canon’s geometric quantities. I’ll keep those names separate and check where the existing loop can use a geometric reading to change an action.
+5 114.1.108 A **The cleanest first test is to let `(L2, L3)` decide whether to spend one probe resolving an ambiguous exterior reading.** `L1` controls whether that reading may enter the persistent field at all. `S` gives the ambiguity an explicit geometric realization, and `G` measures it at the current configuration. A successful probe changes what an old cell emits through the feedback loop. The design has two cases with **identical `L2 × L3` and opposite optimal actions**.
+
+The on-paper limit is equally important. An ordinary Bayesian sensor-selection policy given the same ambiguity, engagement, costs, and geometry makes the same decisions. The experiment can establish where the readings do work, what information the product destroys, and what a Gaussian smoother misses. It cannot establish an advantage over matched inference.
+
+## 1. What the shared conversation establishes
+
+I read the specified share from its opening construction through the real-test proposal and final ZIP reply. The construction and reported verification are ChatGPT’s. The share reports 19 passing checks on 24 footprints and 192 tiles. I did not rerun them. [Shared conversation, *Quantum Cone Geometry*](https://chatgpt.com/share/6b02626b-afa8-83ea-90d3-57ae4b379353)
+
+| In the conversation | Relation to canon and the proposed test |
+|---|---|
+| Two local patches and a third patch covering their union. Each fixed exterior cell reads the interior, compares its return with retained evidence, and writes its residual through its footprint. | The fields, cells, setpoints, and shared boundary come from canon. Footprint widths, depth profile, balanced normalization, likelihood, and reciprocal law belong to the adopted research realization. Adjacency alone supplies no update law. |
+| An earlier union reading of zero leaves both means at zero, yet changes the response to the next local reading. | This is the strongest reason to preserve the persistent loop. It realizes the configuration–trace distinction. It also gives a direct test of valid zero: a genuine observation can change future behavior even when its first emission is zero. |
+| The chat writes `G = B*B` and uses `S` for innovation variance. | Use **`K = B*B`** and **`v_innov = Σᵢᵢ + Rᵢ`** in the implementation. Neither object supplies the enclosing region or its instantaneous volume gap. The field subspace `span(B)` is also distinct from `V_product`. |
+| The chat reconstructs the interior from compatible returns, and reconstructs its Gaussian belief when covariance is retained. | These are correspondence results on a declared subspace. They do not supply `L1`, `L2`, or `L3`. A nonzero geometric gap by itself cannot diagnose failure of `x ↔ B*x`. Reconstruction error must be measured independently. |
+| The real-test proposal reveals an independent aggregate and a local measurement before scoring a hidden component. It calls for same-mean constraint erasure, matched joint inference, and elementary balance controls. It also proposes a static optical trial followed by deliberate timing, calibration, and omitted-load failures. | The transferable design principle is **controlled access to information about the same underlying field**. The chat distinguishes a new disclosure from a physical change to the field. It supplies neither a §3 drawing rule nor a §10 applicability protocol. The final reply provides the implementation download and adds no measurement law. |
+
+The canon fixes binary operativity, the roles of exterior engagement and instantaneous organization, the requirements on `S`, the definition of `G`, and the priority of the ordered pair. It leaves the drawing rule, activation realization, and general structural functional open. Here I select the named candidates `L2_ext` and `L3_geom = G`. The probe law and the meaning assigned to shell volume below are **my proposed experiment choices**. [Measurement §§1–10, 12.1](/Users/will/Developer/obelisk-v2/canon/measurement.md) · [State §§2–4](/Users/will/Developer/obelisk-v2/canon/state.md) · [Fields §§1–3](/Users/will/Developer/obelisk-v2/canon/fields.md) · [Adopted constraint-field spec](/Users/will/Developer/obelisk-v2/lab/specs/constraint-field.md)
+
+## 2. A decision the readings actually change
+
+Use the existing equal-area patches `a`, `b`, and their union `c`, reserving capital `A` for the fixed reference. The reference specifies the instrument’s coordinate frame and signed signal convention. The hidden scoring target is the latent coefficient at `b`. Set prior precision and observation noise variance to one, as in the chat.
+
+1. Receive the genuine union reading `y_c = 0`. The old cell retains it. The settled mean is zero and the covariance of `(a,b)` is `[[3/4, −1/4], [−1/4, 3/4]]`.
+2. The exterior receives the **magnitude** `d = |y_a|` of one local observation. Its two possible signed expressions are `−d` and `+d`. Both are equally likely in this fixture. The magnitude is valid information. The signed reading is currently `Unsigned`.
+3. An external instrument advertises engagement `p = L2_ext`. When `A` is operative, `0 < p ≤ 1`. One paid activation resolves the sign with probability `p`, independently of the sign and target. A failed attempt returns an explicit unavailable result and still costs the probe fee. This success law is part of the instrument design.
+4. If the sign is resolved, the local cell can emit the signed correction. Its write changes the union cell’s return. The union cell revises its old emission, moving the estimate of the hidden `b` in the opposite direction. The magnitude and sign are two disclosures of **one observation ID**.
+
+### A drawing rule with an exact volume
+
+At each monitored exterior cell `i`, its **current expressed alternatives** have half-range `wᵢ = (max − min)/2`, measured in fixed signal units. A resolved singleton has width zero. An unavailable expression has no width. In the fixture, only the local instrument `a` publishes alternatives.
+
+On each disjoint boundary tile `τ`, let `wτ` be the maximum current width among monitored footprints covering it. Unmonitored tiles have zero extension by definition of the drawing domain. Missing required expressions on monitored tiles make the drawing unevaluable. For a fixed conversion constant `κ > 0`, draw the outer radius by
+
+\[
+R_{\rm out}^2(h,\theta)=(1-h)^2+2\sqrt2\,\kappa(1-h)w_\tau,\qquad
+S=\{0\le h\le1,\;0\le r\le R_{\rm out}(h,\theta)\}.
+\]
+
+This uses the existing tapered boundary tiles. The nonnegative extension encloses `C`. Finite widths on finitely many measurable tiles give finite volume. Integrating `r dr dθ dh` gives the exact result
+
+\[
+G=\kappa\sum_\tau \operatorname{area}_\Gamma(\tau)\,w_\tau.
+\]
+
+Write `g₀ = κ areaΓ(F_a)`. Before resolution, `G = g₀d`. After resolution, `G = 0` even if the signed signal is large and the posterior remains uncertain. That zero means the expressed alternatives coincide under this drawing. It says nothing about zero prediction error or numerical convergence. Two histories with identical current alternatives must produce identical `S` and `G`, even if their retained evidence or covariance differs. [Measurement §§2.4, 3.1–3.6, 6.2](/Users/will/Developer/obelisk-v2/canon/measurement.md)
+
+### Why the action changes
+
+Conditionally on a signed reading `y_a`, the chat’s loop gives `E[b | y_c=0, y_a] = −y_a/7`, with variance `5/7`. With only the magnitude disclosed, the hidden-target law is an equal mixture with means `±d/7`. Its mean is zero and its variance is `5/7 + d²/49`. Learning the sign removes exactly `d²/49` of expected squared error. An attempt succeeds with probability `p`, so its expected benefit is
+
+\[
+p\,d^2/49 = L2_{\rm ext}\,(G/g_0)^2/49.
+\]
+
+Charge `3/(4·49)` per attempt, in squared-target-error units. **Probe exactly when `p d² > 3/4`.** The policy needs only the evaluable pair and fixed design constants.
+
+| Current pair `(L2_ext, L3_geom)` | `V_product` | Benefit in units of `1/49` | Optimal action |
+|---|---:|---:|---|
+| `(1/2, g₀)` | `g₀/2` | `1/2` | Hold |
+| `(1/4, 2g₀)` | `g₀/2` | `1` | Probe |
+| `(1, g₀)` | `g₀` | `1` | Probe |
+
+The first two rows prove that `V_product` loses decision-relevant information. The first and third show that engagement changes the action at fixed structure. At fixed engagement `1/4`, widths `d=1` and `d=2` likewise select different actions. The scalar `p d²` *is* sufficient for this particular decision. Canon’s priority for the pair leaves room to derive a task-specific scalar after the loss and observation model are known.
+
+### Anti-collapse check
+
+| Mechanism | What survives comparison with a conventional baseline |
+|---|---|
+| `L1` and §10 gating | A supplied but inoperative reference prevents an `A`-dependent event from entering evidence or authorizing a probe. A conventional learner with the same validity mask ties. The leverage is preventing an invalid constraint from becoming persistent. |
+| `L2_ext` | It changes the chance of obtaining a **new disclosure**, hence the value of acting. Multiplying every residual by a fixed engagement weight would merely reweight Gaussian precision. Multiplying the entire relaxation law by a positive constant would merely change its clock. |
+| `S`, `G`, `L3_geom` | The draw maps present ambiguity to a spatially localized, exactly integrable quantity. In this one-patch case, `G/g₀ = d` exactly. A controller given the raw width can reproduce every action. This fixture gives **no geometry-specific advantage**. |
+| Unsigned evidence and paid resolution | For `d > 0`, the magnitude-conditioned target law is a two-component Gaussian mixture. A fixed signed linear-Gaussian update does not implement that observation law. A Bayesian learner with the same magnitude likelihood and probe access reproduces it exactly. A cache retaining magnitude, resolution state, and sufficient statistics can do so too. |
+| Persistent interior/exterior inference | Within each signed branch the local loop remains ordinary joint Gaussian conditioning. The independent sequential solver should tie. A mean-only cache loses the union constraint and fails the old-cell response test. |
+
+This distinction matters empirically. The existing household replay reports that retained constraints improved on frozen emissions while joint Gaussian conditioning reproduced the field estimates. The distributed replay likewise reports an exact message-count tie once caching and routing were matched. The new test therefore scores the **decision to acquire missing information**, as well as verifying the subsequent field update. [Household replay](/Users/will/Developer/obelisk-v2/lab/constraint_field/meter_budget/README.md) · [Distributed replay](/Users/will/Developer/obelisk-v2/lab/constraint_field/sensor_messages/README.md)
+
+## 3. Implementation blueprint
+
+All proposed files live in a new `lab/operativity_readings/` package. The existing modules already expose the needed geometry, local integrator, and independent solver. [Cone layout and tiling](/Users/will/Developer/obelisk-v2/lab/constraint_field_reference/cone.py:260) · [Local field and replay interfaces](/Users/will/Developer/obelisk-v2/lab/constraint_field_reference/field.py:50)
+
+| Proposed module | Interface and responsibility |
+|---|---|
+| `readings.py` | `Reading[T] = Value[T] \| ValidZero \| Blocked`. `Blocked` contains a nonempty set of `Issue(kind, reason, dependency, span)` and has no numeric payload. `Kind` includes `ABSENT`, `INOPERATIVE`, `MISSING_INPUT`, `MALFORMED_DOMAIN`, `UNSIGNED`. The two middle domain/input cases both report under §10.5. `Unsigned` can retain a missing-input cause. `Pair(activation, organization)` preserves each component’s status. `product(pair)` requires two valid compatible numerical values. |
+| `operativity.py` | `Reference(id)`, `L1.OFF/ON`, `ReferenceEvent(t, ref, l1)`, `Engagement(t, p)`. `at(t)` and `require_closed(t0,t1,ref_id)` read an ordered event ledger. Use discrete episode ticks with explicit coverage. The span check inspects **both endpoints and every intervening tick**, checks fixed reference identity, and reports unknown coverage. Missing reference does not manufacture `L1=0`. For supplied `A`, externally supplied `p=0` is the legitimate off setting of `L2_ext`. |
+| `envelope.py` | `Configuration(expressions_by_cell)`, `Alternatives(values)`, `EnvelopeRule(tiling, monitored_ids, κ)`, `draw(cfg, rule) -> Reading[Region]`, `gap(region) -> Reading[float]`. `Region` stores tile bounds and widths and implements `outer_radius(h,θ)`. `l3_geom(cfg,rule)` delegates to the same gap computation. The drawing interface takes no event history, covariance, or timestamps. |
+| `loop.py` | Wrap `cone.acceptance_layout()`, `cone.tile()`, `field.GaussianField.observe()`, `emissions()`, and `relax_local()`. Own the evidence-ID ledger, unresolved local observations, reference coverage, current expressions, and remaining probe budget. Expose `arrive(event)`, `snapshot()`, `activate(id)`, `resolve(id, sign)`, and `relax(duration)`. The conditional signed alternatives are branches of belief about **one** field. Resolve the existing ID atomically and reject duplicate deliveries. |
+| `policy.py` | `choose(pair, budget, cost, g0) -> Hold \| Probe(cell,id) \| Blocked`. Consume the primary pair before requesting sign information. `compare_gap(left,right,coverage)` separately implements optional `R_G = tanh(G_left − G_right)` in fixed volume units. |
+| `acceptance.py` | Exact finite enumeration of the declared costs, signs, engagement outcomes, and validity interruptions. Independently check signed branches with `sequential_posterior`, the reduced return recurrence, and a direct solve. Emit a local replay trace and the C/W/K coverage ledger required by the lab checklist. |
+| `replay.py` and `hilbert.html` | Render the event trace offline, including probe choices, alternatives, field relaxation, uncertainty, and reading-validity transitions. No external service or data dependency. |
+
+**Integration order matters.** Check the reference before accepting each `A`-dependent arrival. Snapshot the current configuration and evaluate the pair before selecting an action. An unresolved magnitude contributes a mixture of two conditional beliefs. Each branch interprets the same genuine observation ID once. Resolving the sign selects the compatible branch and its retained statistics. Replay the selected branch through the actual local integrator so the old union cell’s changed emission is visible. Relaxation never increments evidence or reduces branch covariance. An inoperative tick suspends this realization’s `A`-dependent arrivals and propagation, preserves already retained evidence, and leaves an explicit break in temporal coverage.
+
+**Applicability is per reading.** A pure geometry inspection can evaluate a supplied, well-formed configuration. An operative instrument report also requires its declared reference and gate. Thus `L1=OFF` and externally supplied `p=0` can be known while the operative pair is blocked. Missing sign blocks a signed observation while leaving its magnitude, ambiguity width, and gap evaluable. A signed temporal comparison with unavailable endpoint values carries `Unsigned` and the underlying cause. An off tick anywhere in its required closed span contributes `Inoperative`, even if both visible endpoint gaps are equal. A fully valid comparison of equal gaps returns `ValidZero`. Multiple reasons survive together. [Measurement §§4.3–4.5, 8, 10](/Users/will/Developer/obelisk-v2/canon/measurement.md)
+
+**The four measurement objects have separate outputs.** The structure record contains `Cfg`, `S`, and instantaneous `G`. The observation record contains the magnitude disclosure, optional sign query, engagement, and instrument outcome. The temporal record contains the endpoint IDs, coverage, and optional `R_G`. The reliability record contains hidden-target squared error, probe cost, coverage, and agreement with the independent calculations. None of those scores feeds back as `L3`.
+
+**The 3D Hilbert replay** uses the real direct sum `span(φ_a,φ_b) ⊕ ℝ`, with coordinates `(x_a, x_b, e_c)` in fixed units. The third axis is the old exterior union cell’s actual emission. It shows the causal path that a means-only plot hides. Show the two conditional branches and their covariance ellipses, the selected trajectory after resolution, and the union cell’s response during relaxation. A synchronized cone view draws `C`, the actual envelope, and the tiles contributing to `G`. The event strip shows reference coverage, `L1`, `L2`, both pair components, the probe decision, and typed validity. Blocked spans appear as gaps with reasons. Valid zero appears as a plotted value.
+
+## 4. One locked acceptance case
+
+**One union, one ambiguous local observation, one optional paid sign probe, one hidden target.** Cross `d ∈ {1,2}` with `p ∈ {1/4,1/2,1}`. Enumerate both signs and success/failure with their exact probabilities. Score every policy on the same latent `b`, the same engagement outcomes, and the same attempt fee. Use the analytic conditional variance to integrate squared loss exactly. This costs zero external API spend and needs no fitted parameters.
+
+| Intervention | Falsifiable expectation |
+|---|---|
+| Intact loop and matched Bayesian policy | Every action matches `p d² > 3/4`. Every signed branch matches the independent solver within `10⁻⁹` in mean and covariance after settling. For `d=1`, resolving `+1` after `c=0` yields `(3/7, −1/7)`. Erasing the earlier constraint at the same starting mean yields `(1/2, 0)`. |
+| Remove `L1` gating only | Put the `c=0` arrival on a supplied-reference off tick, then restore operativity before the local event. The intact loop has no union constraint and ends at `(1/2,0)` for signed `+1`. The ungated control wrongly retains it and reaches `(3/7,−1/7)`. This isolates `L1` even though paid sign acquisition also has its own engagement gate. |
+| Remove `L2` from the decision | Assume `p=1` when choosing, while the instrument retains its actual success rate. At `d=1, p=1/2`, the ablation pays for a negative-net-value probe. |
+| Replace the pair with `V_product` | Restrict this ablation’s decision input to the product, budget, and fixed constants. The first two collision rows must receive the same decision. Either choice incurs positive regret on one row. Separately give the generic comparator raw `p` and `d` so it has full access and can tie. |
+| Replace blocked readings with numerical zero | A genuine signed `y_a=0` enters evidence once and reduces uncertainty. An inoperative attempted arrival contributes no evidence. The zero-filled control either invents precision on the second event or discards information on the first. Check counts and covariance even when the means agree. |
+| Remove the drawing or break the span | A missing rule produces §10.5 and blocks the pair-driven action. A lapse at the earlier endpoint or an interior tick blocks the continuous-operativity `R_G`. Fully operative equal gaps return valid zero. Replacing the analytical shell integral by direct tile-volume integration must reproduce `G` within `10⁻¹²` on this fixture. |
+
+**The acceptance claim is narrow and decisive.** Passing would establish that operativity changes which constraints persist, activation and instantaneous structure jointly change a paid decision, and the product cannot reproduce that decision across the fixture. The matched Bayesian policy and the raw-width policy are predicted to tie the intact design. Any apparent win over either is a reason to inspect information access, charging, or implementation.
+
+No files were changed, no dataset was downloaded, and no experiment was run. The blueprint is ready for your go-ahead.
+6 114.1.119 U so is L2xL3 essentially the local algebra of obelisk and what should it be designed to enhance?
+
+7 114.1.122 A I’d call **`(L2, L3)` the inputs to a local decision rule**. `L2` describes exterior engagement. `L3` describes how the field is organized at that instant. Multiplication is one possible rule for combining them. Canon gives the **ordered pair** priority and leaves the operation open. Also, if we choose `L3 = G`, the gap measures the whole configuration. To decide *where* to act, we need to retain which footprints contribute to that gap. [Measurement §§3, 5–6, 9](/Users/will/Developer/obelisk-v2/canon/measurement.md)
+
+**What I’d design it to enhance is the choice of where and when to activate an exterior cell so its feedback improves a consequential prediction.** The useful question for a cell is: *If I spend one activation here, what could the rest of the field learn through my footprint?* In the shared example, the payoff from resolving the reading at `a` appears at the hidden patch `b`, because the old union constraint still responds. That downstream effect is what makes the decision worth taking. [Shared conversation](https://chatgpt.com/share/6b02626b-afa8-83ea-90d3-57ae4b379353)
+
+The proposed test shows why the choice of operation matters. Suppose one probe has a **50%** chance of resolving ambiguity of width **1**, and another has a **25%** chance of resolving width **2**. They have the same activation-times-width product. But under squared prediction error, doubling the width **quadruples** the value of resolving it. Even with half the chance of success, the second probe is worth **twice as much**. At the proposed price, only the second is worth buying.
+
+So the design rule I’d use is **first check `L1` and reading validity, then use `(L2, L3)` and the retained constraints to estimate the expected reduction in target error per activation**. Multiplication earns its place when `L2` measures the chance of successful engagement and the other factor measures the benefit *if engagement succeeds*. Deriving that benefit from structure is the substantive work. The falsifiable outcome is lower hidden-target error at the same probe budget, or the same error with fewer probes.
+8 114.1.131 U go ahead and build the acceptance case in lab/operativity_readings. show me in the 3D model where the pair changes which cell gets activated, what that does to the rest of the field, and whether the matched Bayesian policy ties.
+
+9 114.1.132 C I’ll build the acceptance case in `lab/operativity_readings`, with a replay that shows the competing cells before the probe, the old union cell’s response afterward, and the matched Bayesian policy alongside it.
+10 114.1.173 C I’ll place two copies of the local-and-union fixture on disjoint patches of one cone. Both policies get one probe and are scored on both hidden patches. Swapping the two instruments’ readings keeps their scalar products equal, so the replay can show whether the pair follows the better opportunity when it moves to another cell.
+11 114.1.219 C The numerical checks now pass on the six single-cell cases and all 36 two-cell assignments. I’m wiring the replay to the recorded field trajectories so you can switch policies on the same episode and watch which union cell pushes back.
+12 114.1.352 A [**Open the interactive 3D model**](/Users/will/Developer/obelisk-v2/lab/operativity_readings/hilbert.html)
+
+**The pair changed which cell got the probe. The matched Bayesian policy tied on all 42 decisions.** Their largest expected-loss difference was `2.22 × 10⁻¹⁶`.
+
+| Default assignment | Engagement | Local gap `G/g₀` | Product | Expected reduction in hidden-target error |
+|---|---:|---:|---:|---:|
+| Left cell | 50% | 1 | 0.50 | `0.5/49` |
+| Right cell | 25% | 2 | 0.50 | `1/49` |
+
+A probe costs `0.75/49`. Only the right cell earns its cost. Switch **Instrument assignment** to *Wider ambiguity on left* and the pair follows it left. The product inputs stay identical across the swap. Even the best product-only policy incurs `1/196` more expected loss on average over those two assignments.
+
+Press **Play** on the default positive disclosure to see what reaches the rest of the field. The right local coefficient rises to `6/7`. That changes the old union cell’s return, causing it to emit a negative correction through its footprint. The right **hidden** coefficient settles at `−2/7`; the disjoint left station stays at zero. Select **Failed** to see the fee spent while both signs remain unresolved.
+
+![Settled 3D replay showing the selected right cell, its union response, and matching Bayesian loss](/Users/will/Developer/obelisk-v2/lab/operativity_readings/replay-preview.png)
+
+I used two disjoint copies of the original fixture on one cone so both policies faced a genuine address choice and were scored on the same two hidden targets. The result establishes the value of retaining engagement and local structure separately for this decision. A Bayesian policy given the same information recovers the full benefit.
+
+All 47 acceptance checks, the strict repository check, and all 53 Node tests passed. I verified the replay controls in a browser. The work is uncommitted under `lab/operativity_readings`. [Design and reproduction instructions](/Users/will/Developer/obelisk-v2/lab/operativity_readings/README.md) · [Recorded results](/Users/will/Developer/obelisk-v2/lab/operativity_readings/results.json)
+13 114.1.361 U so the pair beats the product but still ties Bayes. design the next test where the cone’s footprint geometry could actually earn an advantage in knowing which cell to activate. keep the comparison fair and show me the design before running it.
+
+14 114.1.374 A I’d test whether the cone’s **footprint overlap predicts which cell will change a hidden target**, while holding the local readings and probe budget fixed. The previous case rewarded knowing the ambiguity width and engagement. This one should reward knowing **where a cell writes and which retained constraints will respond**.
+
+## The paper case: same pair, different cell worth activating
+
+Place three equal-area patches side by side on one height band of the cone: **left**, **target**, and **right**. The target is hidden. Two fixed union cells cover `left ∪ target` and `target ∪ right`. In each episode, exactly one union has already reported a genuine zero.
+
+Both candidate cells then report magnitude `2` with unknown sign. Both have `L2_ext = ½`, equal local gap contributions, and the same probe fee. `L1 = 1` throughout. Their ordered pairs are identical. The only difference is **which candidate shares the retained union constraint with the target**.
+
+| Retained zero came from | Probe left: expected target-error reduction | Probe right: expected target-error reduction | Choice |
+|---|---:|---:|---|
+| `left ∪ target` | `2/49` | `0` | Left |
+| `target ∪ right` | `0` | `2/49` | Right |
+
+These are paper predictions under the previous fixture’s unit-noise Gaussian law. For the candidate covered by the retained union, a successful sign disclosure moves the target mean to `−2/7` or `+2/7`. The expected reduction is `½ × (2/7)² = 2/49`. The other candidate has no path to the target. At the existing fee of `0.75/49`, only the connected probe earns its cost.
+
+This gives a stronger acceptance condition than the last test: **switch the source of the old zero and the chosen address must switch, even though neither candidate’s `(L2, L3)` changes.** A matched Bayesian solver given the same footprints should reproduce this exactly. A lookup table could also memorize these two layouts, so this is the wiring check. The advantage test needs unseen layouts.
+
+## Where the cone itself could earn something
+
+I’d use a **blinded optical replay on a tapered surface**. Each independently prepared illumination scene stays fixed while a camera records it. Fixed masks define the candidate, union, and hidden-target instruments. Calibration exposures measure their actual spatial sensitivity, gain, and noise. During evaluation, software enforces the disclosure budget. The full capture supplies withheld ground truth and counterfactual outcomes after the decision. This measures the value of *choosing a reading*; physical sensor savings would require a later instrumented test.
+
+The feature worth testing is the cone’s surface-area weight. An angular interval near the base covers more area than the same interval near the apex. That can **reverse a probe ranking**, even before a retained union changes it. For example, give all three masks the same angular width:
+
+| Mask | Height interval | Normalized overlap with target using flat angle–height area | Using conical surface area |
+|---|---|---:|---:|
+| Target | `[0.20, 0.80]` | — | — |
+| Lower probe | `[0.00, 0.40]` | `0.408` | **`0.452`** |
+| Upper probe | `[0.59, 0.99]` | **`0.429`** | `0.403` |
+
+The calculation uses shared area divided by the geometric mean of the two mask areas. The flat calculation integrates `dh dθ`; the cone integrates `√2(1−h) dh dθ`. The upper probe overlaps a longer height interval. The lower probe overlaps more tapered surface after normalization. **The independently measured instrument responses decide which ranking predicts useful transfer.** The cone formula never generates the scoring labels.
+
+## The fair comparison
+
+Every router gets the same fixed cell addresses, mask boundaries, reference status, engagement, magnitude disclosures, old union reading, calibration exposures, and one-probe budget. The hidden target is fixed before the router chooses. After the choice, **every router hands its purchased reading to the same frozen estimator**. That isolates the value of *where it looked*.
+
+| Router or control | Question it answers |
+|---|---|
+| **Cone-footprint router** | Can tapered overlap and the retained union predict which sign disclosure will most reduce hidden-target error? |
+| **Flat angle–height router** | Does the taper change enough decisions to improve the score? |
+| **Empirically calibrated router** | Can measured sensitivity maps or a learned coordinate-to-transfer model select as well with the same calibration budget? Select the stronger conventional method on development layouts. |
+| **Area-preserving unfolded cone + matched Bayes** | Does an independent implementation of the same observation operator tie? It should. A discrepancy requires investigation. |
+| **Shuffled footprint assignment** | Does the target relationship matter after preserving each candidate’s engagement, width, area, and local gap? |
+
+For overlapping candidates, the router must integrate over the **joint possible signs** after conditioning on the old union and both magnitudes. Reusing `p d²/49` everywhere would hard-code the answer from the tiny fixture. That coefficient changes with the footprint and retained evidence.
+
+## Decision rule before running
+
+- **Primary test:** Hold out whole mask layouts and illumination scenes. Give every method eight calibration scenes per new layout. Score mean hidden-target squared error plus the fee for each attempted probe, including failures. Resample by independent layout or acquisition session.
+- **Proposed success threshold:** At least **5% lower penalized loss** than the development-selected conventional router at the same calibration and probe budgets, with a paired 95% interval excluding zero improvement. Report the full held-out population, including layouts where every router agrees.
+- **Mechanism check:** On prespecified layouts where the flat and tapered rankings disagree, report how often the chosen probe actually reduced target error more. Also replay identical probe choices through the common estimator and verify that the score difference disappears.
+- **3D replay:** Freeze the two candidates’ `(L2, L3)` readouts on screen. Highlight the old union that retained zero, show each candidate’s predicted effect on the hidden patch, then animate the purchased sign, revised union emission, and target trajectory. A switch flips the old union while preserving the local readings.
+
+A tie with the unfolded matched solver is expected. **The result worth earning is better activation decisions on unseen layouts from the same limited calibration data.** If the cone beats the flat map but ties the empirically calibrated router, the narrower finding is that taper matters and both methods recover it.
+
+This is the design only. No code was written, data acquired, or experiment run.
+15 114.1.383 U go ahead and build the footprint-switch case in its own lab folder. show me in 3D how switching the old union flips the probe while the pair stays fixed, and verify the tie with matched Bayes before running the optical test.
+
+16 114.1.384 C I’ll build the footprint-switch case in a new folder, reuse the existing cone and field primitives, and verify the probe choices against an independent Bayesian calculation. The optical test will stay pending.
+17 114.1.419 C Switching the retained zero flipped both routers from left to right. I checked every available action, including forcing the disconnected probe and holding. The largest field-versus-Bayes difference in expected loss was `2.22 × 10⁻¹⁶`. I’ll make the forced-probe path visible in the replay so you can see a local write that never reaches the target.
+18 114.1.464 A [**Open the footprint-switch 3D replay**](/Users/will/Developer/obelisk-v2/lab/footprint_switch/hilbert.html). Press **Settle**, then toggle **Left + target** and **Target + right**. The selected probe flips. Both candidates keep the same pre-probe pair, `(L2, local G/g₀) = (0.5, 2)`.
+
+| Union retaining zero | Field choice | Matched Bayes choice | Expected loss for both |
+|---|---|---|---:|
+| Left + target | Left | Left | 0.770408 |
+| Target + right | Right | Right | 0.770408 |
+
+The old union determines **which local write can reach the hidden target**. A successful `+2` disclosure at the connected probe moves its field coefficient to `6/7`. The old union responds with a negative emission, moving the target estimate to `−2/7`. Select **Force opposite probe** and the local coefficient changes while the target estimate stays at zero.
+
+![Footprint-switch replay showing the right union, the selected right probe, and both histories in the same Hilbert space](/Users/will/Developer/obelisk-v2/lab/footprint_switch/replay-preview.png)
+
+The independent Bayesian calculation agreed across both histories and every action, including holding and probing the opposite cell. The largest expected-loss difference was **2.22 × 10⁻¹⁶**. Access to the footprint relationship reduced average loss by **1/49** relative to the best policy restricted to the identical pairs.
+
+All 33 acceptance checks, the strict repository check, and all 53 Node tests passed. I also verified the replay controls in a browser. The work is uncommitted in `lab/footprint_switch`; the optical test remains pending. [Protocol and reproduction instructions](/Users/will/Developer/obelisk-v2/lab/footprint_switch/README.md) · [Recorded results](/Users/will/Developer/obelisk-v2/lab/footprint_switch/results.json)
+19 114.1.473 U go ahead and run the blinded optical test in its own lab folder. keep calibration and probe budgets equal, and show me in 3D whether the cone picks the better cell on held-out layouts where the flat and tapered rankings disagree.
+
+20 114.1.476 C I’ll check for optical captures, calibration exposures, and layout metadata first. Those measurements determine whether a probe actually helped on a held-out scene and let me score the cone and flat routers under equal budgets.
+21 114.1.497 A If you already have camera captures of the tapered surface, where are they? I’ll also check for a public measured dataset suitable for the replay.
+22 114.1.519 U <send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_f87ff146d4cb48449f6720cd53520371\",0]","question":"If you already have camera captures of the tapered surface, where are they? I’ll also check for a public measured dataset suitable for the replay.","answer":"what? what the fuck are you talking about?"}]
+</send_user_message_question_reply>
+
+23 114.1.522 C I was asking whether you already had lab photos. You don’t need to supply any. I’ll run the comparison using recorded optical measurements, keep the target hidden until both policies choose, and identify exactly what the replay tests.
+24 114.1.536 U nigger you have the fucking math
+
+25 114.1.539 C You meant the mathematical optical test. I’ll run it as a blinded simulation: an independent optical model will generate the hidden readings, and each router will get eight calibration scenes and one probe. I’ll report wins, losses, and ties on the layouts where the rankings split.
+26 114.1.593 C The choices are locked for 1,536 held-out scenes. Before opening the targets, I counted 11 of 48 layouts where flat and tapered geometry reversed the ranking at equal probe magnitudes. With each scene’s actual magnitudes, the routers chose different cells 219 times. I’ll score those decisions with the same frozen target estimator.
+27 114.1.609 C On the 11 rank-reversal layouts, cone picked the better cell 24 times and flat did so 17 times when they actually chose different probes. Cone’s average loss was lower there, but the layout-level uncertainty interval includes zero. Across all 48 layouts, the empirical calibration router had the lowest loss. I’ll add both a cone win and a flat win to the replay so you can inspect each.
+28 114.1.653 A [**Open the blinded optical test in 3D**](/Users/will/Developer/obelisk-v2/lab/blinded_optical/hilbert.html). Select **First cone win** or **First flat win** to see how each probe changed the forecast against the same hidden target.
+
+**The cone picked the better cell 24 times and flat picked it 17 times** when they chose different probes on the 11 held-out layouts where their geometric rankings reversed. They chose the same probe in the other 311 scenes on those layouts.
+
+| Held-out population | Cone loss ↓ | Flat loss ↓ | Cone advantage, 95% interval |
+|---|---:|---:|---:|
+| 11 rank-reversal layouts | 0.23582 | 0.24031 | +0.00449 [−0.00042, +0.01328] |
+| All 48 layouts | 0.30319 | 0.30395 | +0.00077 [−0.00073, +0.00303] |
+
+The cone’s average loss was lower than flat’s, but both intervals include zero. The empirical router had the lowest overall loss at **0.30216**. Cone missed the prespecified 5% improvement threshold.
+
+This was a **mathematical optical simulation**. A separate camera model generated the hidden brightness readings. All routers received the same eight calibration exposures per layout, committed their choices before scoring, and spent exactly one probe per scene. The **24–17** count compares what each sign disclosure would have achieved. With the actual shared success coin, those same scenes produced **15 cone wins, 7 flat wins, and 19 ties** from failed disclosures.
+
+![3D replay showing the two candidate footprints and their forecasts against the hidden target](/Users/will/Developer/obelisk-v2/lab/blinded_optical/replay-preview.png)
+
+The strict repository check and all 53 Node tests passed. The work is uncommitted in `lab/blinded_optical`. [Protocol](/Users/will/Developer/obelisk-v2/lab/blinded_optical/protocol.md) · [Results and reproduction instructions](/Users/will/Developer/obelisk-v2/lab/blinded_optical/README.md)
+29 114.1.663 U where did the empirical router beat the cone? use the existing runs to show me in 3D which cells they picked differently and why, then design the next test around what you find.
+
+30 114.1.664 C I’ll compare the empirical and cone decisions from the locked run, trace their disagreements to the eight calibration exposures and the footprint geometry, and use those results to design the next test.
+31 114.1.709 C The empirical router’s edge came from the 37 layouts outside the earlier flat-versus-taper reversal group. One scene accounted for 31% of its net gain. I also found two distinct reasons for switching cells: calibration changed how predictable a probe’s sign looked, and it changed how far that sign was expected to move the target forecast. The replay will show both.
+32 114.1.756 A [**Open the empirical-versus-cone 3D replay**](/Users/will/Developer/obelisk-v2/lab/empirical_routing_audit/hilbert.html). It opens on the largest empirical win. The buttons also show the largest cone win and a case where calibration changed how predictable the probes’ signs looked.
+
+**The empirical router earned its lead on the 37 layouts outside the original flat-versus-taper reversal group.** Across all 1,536 held-out scenes, the routers picked different cells 352 times. Empirical made the better purchase 203 times, cone 123 times, and 26 tied.
+
+| Layout group | Different purchases | Mean loss saved by empirical |
+|---|---:|---:|
+| 37 layouts without a flat/taper reversal | 288 | +0.001376 |
+| 11 layouts with a flat/taper reversal | 64 | −0.000146 |
+| All 48 layouts | 352 | +0.001028 |
+
+**The clearest example is `test-23`, scene 32.** Cone bought upper cell **A**. Empirical bought lower cell **B**. Both routers saw roughly even odds for each sign. They disagreed about how much learning that sign would move the target forecast. Cone expected a larger move from A; the eight calibration exposures suggested a slightly larger move from B.
+
+The probe succeeded. With A’s sign, the common decoder predicted **+0.472**. With B’s sign, it predicted **−0.536**. The hidden target was **−0.522**. That one decision accounted for **31% of empirical’s net gain**. The reverse happened on `test-01`, scene 1: empirical again chose B, but A produced the closer forecast.
+
+![The cone selects upper A and the empirical router selects lower B. The 3D forecast shows B landing near the hidden target.](/Users/will/Developer/obelisk-v2/lab/empirical_routing_audit/replay-preview.png)
+
+**What to test next:** keep the cone’s model for the probe signs and use the eight calibration exposures to estimate **how a signed reading moves the target**. Exchanging those two model components separately showed that the target-response estimate contributed more to the choice change in **207 of 352 disagreements**. Those scenes accounted for **75.5% of the net empirical saving**. That identifies a mechanism worth testing; the common decoder also used empirical correlations, so decoder alignment remains a competing explanation.
+
+The proposed test crosses cone and empirical sign models with cone and empirical target responses on **128 fresh layouts**, with eight calibration exposures and one probe for every router. The primary comparison changes only the target response. It must save at least **0.001** mean loss against intact cone, with a paired 95% interval above zero. A second, independently trained common decoder checks whether the advantage survives the change in scoring model.
+
+I verified the replay against the original sealed choices and scores. The follow-up is designed and remains unrun. [Full audit](/Users/will/Developer/obelisk-v2/lab/empirical_routing_audit/README.md) · [Next-test design](/Users/will/Developer/obelisk-v2/lab/empirical_routing_audit/next-test.md)
+33 114.1.765 U go ahead and run the 128-layout test in its own lab folder. keep the budgets equal and show me in 3D where calibrating the target response changes which cell the cone picks, and whether the gain holds up with the independent decoder.
+
+34 114.1.766 C I’ll run the approved protocol in a new lab folder, seal the probe choices before scoring, and build the 3D replay from those choices. I’ll report the primary result and the independent-decoder check separately.
+35 114.1.800 C The choices are sealed. With the cone’s sign probabilities held fixed, calibrating the target response changed 737 of 4,096 purchases under the original lighting and 738 under split lighting. Both decoders will now score those same purchases.
+36 114.1.819 C The primary test missed its threshold. Under the original lighting, the local decoder showed a mean gain of `0.000128`, below the required `0.001`; the independent decoder showed `−0.000435`. Split lighting produced a positive gain under both decoders. I’ll put their 3D forecasts side by side so you can inspect the same purchase under each.
+37 114.1.909 A Calibrating the target response changed the cone’s probe choice in **737 of 4,096 scenes** under the original lighting. **The gain did not hold up with the independent decoder.** Under split lighting, calibration changed 738 choices and reduced mean loss under both decoders.
+
+[Open the interactive 3D replay](/Users/will/Developer/obelisk-v2/lab/target_response_calibration/hilbert.html)
+
+### Where the cone switched cells
+
+The replay opens on **layout 108, scene 30**. The cone assigned nearly equal positive-sign probabilities to A and B, and calibration held those probabilities fixed. What changed was how much each sign could move the target forecast. The intact cone expected a larger change at **A** (0.238 versus 0.177). After eight calibration exposures, **B** had the larger predicted effect (0.439 versus 0.286), so the cone switched from A to B.
+
+The hidden target was **1.122**. The local decoder got closer by probing **B** (forecast 0.327 versus 0.237 for A). The independent decoder got closer by probing **A** (0.632 versus 0.396 for B). The two right-hand panels show those forecasts for the same committed choices.
+
+![3D replay of layout 108, scene 30, showing the cone switching from lower cell A to upper cell B and the two decoders favoring different probes](/Users/will/Developer/obelisk-v2/lab/target_response_calibration/replay-preview.png)
+
+### Did the gain survive independent decoding?
+
+Positive values mean calibration reduced expected target loss. Intervals are paired 95% bootstrap intervals over the **128 held-out layouts**.
+
+| Simulated lighting | Local decoder | Independent decoder |
+|---|---:|---:|
+| Original | +0.000128 [−0.000302, +0.000560] | −0.000435 [−0.000950, +0.000020] |
+| Split across probe bands | +0.009372 [+0.002315, +0.017862] | +0.019772 [+0.010037, +0.030443] |
+
+Under original lighting, even the upper end of the local interval fell below the prespecified **0.001** gain. Under split lighting, the measured A–B correlation fell from **0.913 to 0.003**, and the gain survived both independent decoding and scoring with the actual probe outcomes. To see a switch that helped under both decoders, select **Split across bands → Both favor calibration**. On layout 73, scene 1, the intact cone narrowly picked A. Calibration switched it to B, the only probe that produced a positive forecast under both decoders for the positive target.
+
+Every router received the same eight calibration exposures per layout and lighting condition, then one equally priced probe attempt on each of 32 fresh scenes. Both decoders scored the same sealed purchases. The independent decoder learned its correlations on 24 separate development layouts. The result supports calibrating the cone under split illumination. Its advantage over the intact empirical router still depended on the decoder. [Full results and reproducible run](/Users/will/Developer/obelisk-v2/lab/target_response_calibration/README.md)
+38 114.1.918 U when did we even decide that time is what obelisk measures? is that what we're doing here?
+
+39 114.1.919 C I’ll check the canon’s wording and the optical test’s scoring rule so I can distinguish what Obelisk measures from what this experiment evaluated.
+40 114.1.933 A No. **We didn’t decide that Obelisk measures time.** In the canon, time orders observations. `L3` concerns how a configuration is organized at one observational instance. The geometric gap `G` can be read from that single configuration. If you compare `G` at two moments, the result tells you how much the gap changed. Its units are still volume. [State §1](/Users/will/Developer/obelisk-v2/canon/state.md:7) · [Measurement §§3, 6, 8](/Users/will/Developer/obelisk-v2/canon/measurement.md)
+
+The 128-layout test asked a narrower question: **given one scene and one probe, which cell’s sign helps us estimate the target brightness in that same scene?** `T` in the replay means **target brightness**. The arrows show how the estimate changes when a sign becomes known. Both ends refer to the same scene. I should have made that explicit when I called them “forecasts.” [Experiment protocol](/Users/will/Developer/obelisk-v2/lab/target_response_calibration/protocol.md)
+
+What we varied was the router’s estimate of how each cell relates to the target. We held operativity and exterior engagement fixed, then scored prediction error. That tests the usefulness of a **probe choice**. It leaves open the larger question of how best to read structural organization itself. [Measurement §1.1](/Users/will/Developer/obelisk-v2/canon/measurement.md:7)
+41 114.1.942 U then design a test that actually measures structural organization in a single configuration. show me in 3D what L2, L3 and G tell us about the field itself, and what would count as getting that reading wrong. show me the design before running it.
+
+42 114.1.943 C I’ll check how the canon defines a single-configuration reading, then build a 3D design preview with explicit examples of correct and incorrect readings. The experiment will wait for your go-ahead.
+43 114.1.965 C The design uses two static fields with the same engaged sites and the same excess volume. In one, the excess forms a single connected patch. In the other, it forms two islands. That gives us a concrete wrong answer even when the volume reading is exactly right.
+44 114.1.1010 A I’d test whether one spatial observation can distinguish **one connected patch from two separate islands when exterior engagement and total excess volume are identical**. Each cone below is a complete configuration in its own right. The values are design predictions. The experiment has not been run.
+
+[Open the rotatable 3D design](/Users/will/Developer/obelisk-v2/lab/single_configuration_structure/preview.html)
+
+![Two static cones with identical engaged sites and excess volume. The first has one continuous green patch, the second has two islands. The third panel projects both configurations into three spatial modes.](/Users/will/Developer/obelisk-v2/lab/single_configuration_structure/preview.png)
+
+### What the three readings tell us
+
+| Reading | Question about this configuration | Left cone | Middle cone |
+|---|---|---|---|
+| **L2** | Which exterior sites are engaged? | Sites 0 and 1 | Sites 0 and 1 |
+| **G** | How much volume does the drawn enclosure add outside the cone? | π/64 | π/64 |
+| **L3** | How many connected patches make up that excess? | **1** | **2** |
+
+The amber dots show exterior engagement. The green wedges show the enclosure drawn from the current interior scaffold. On the left, raised sectors 0 and 1 share a side. In the middle, sectors 0 and 5 are separated by bare cone. That gives us a structural fact the total volume cannot convey.
+
+The engagement map and patch count are **proposed realizations** of `L2` and `L3`. Canon supplies their respective roles and defines `G` once a drawing rule is declared. Choosing `L3_geom = G` would give the same correct volume reading on both fixtures. Choosing patch count asks a different structural question with a checkable answer. [Measurement §§3, 5, 6, 9](/Users/will/Developer/obelisk-v2/canon/measurement.md)
+
+### What would count as getting it wrong
+
+The reader gets **one simultaneous exposure** containing eight radial measurements and eight engagement contacts. It knows the geometry and drawing rule. The construction record stays with the scorer.
+
+- **Wrong organization.** Reporting one patch on the middle cone fails even if every engagement bit and the volume are correct. Conversely, sectors 7 and 0 share a side across the angular seam. Reporting two patches there also fails.
+- **Wrong engagement or volume.** The preview lets you move engagement to sites 4 and 5 while preserving the shell, or halve the shell’s squared-radius excess while preserving its connectivity. The first change must move `L2` to the new addresses. The second must halve `G` while leaving `L3 = 1`.
+- **Claiming more than the observation supports.** Select **Opposite sectors pooled**. The two cones then give exactly the same four structural sensor readings. `G` and `L2` remain recoverable, but both patch counts fit the data. A definite `L3` is a failure here, even if the guess happens to match the hidden fixture. The correct status is **Underspecified**. By contrast, a fully observed bare cone has a **valid zero** for both patch count and volume.
+
+After approval, the proposed acceptance test covers all **6,561 scaffold configurations** on this eight-sector grid, crossed with four engagement patterns. Each complete observation must recover the addressed engagement map, the exact patch count, and the volume within `10⁻¹²` cubic units. A single counterexample fails the corresponding reading. Passing would establish what this instrument can recover on this declared family of fields. [Full proposed protocol](/Users/will/Developer/obelisk-v2/lab/single_configuration_structure/design.md)
+45 114.1.1019 U go ahead and run the single-configuration test. show me in 3D where L2 and G stay the same but L3 changes, where pooling makes L3 unreadable, and whether any of the 6,561 configurations gives a wrong reading.
+
+46 114.1.1020 C I’ll run the approved census in its own folder, check the readings against the construction records, and connect the 3D view to the scored fixtures so you can inspect both the resolved and pooled cases.
+47 114.1.1063 C All 6,561 configurations gave the correct L2, L3 and G with resolved measurements, including under the prescribed perturbation. Pooling made the patch count ambiguous for 4,801 configurations. I’ll show the two witness fields alongside every scaffold that fits their shared pooled reading.
+48 114.1.1108 A **None of the 6,561 configurations gave a wrong reading.** With eight resolved sectors, the reader recovered the exact engagement map `L2`, patch count `L3`, and excess volume `G` under all four engagement patterns. That held for both exact measurements and the prescribed perturbation.
+
+[Open the rotatable 3D census](/Users/will/Developer/obelisk-v2/lab/single_configuration_census/hilbert.html)
+
+### Where L2 and G stay fixed but L3 changes
+
+| Raised sectors | L2 · engaged sites | G · excess volume | L3 · connected patches |
+|---|---|---:|---:|
+| 0 and 1 | {0, 1} | π/64 | **1** |
+| 0 and 5 | {0, 1} | π/64 | **2** |
+
+On the left cone, the green wedges share a side. On the middle cone, bare sectors separate them in both directions around the ring. The amber engagement markers stay in exactly the same places. Each reading describes one static field.
+
+![Scored 3D view showing one joined patch and two islands, their identical pooled readings, and the compatible scaffolds in the Hilbert projection](/Users/will/Developer/obelisk-v2/lab/single_configuration_census/pooled.png)
+
+### Where pooling makes L3 unreadable
+
+Pooling opposite sectors gives **the same four readings `(¼, ¼, 0, 0)`** for both cones. Nine configurations fit those readings. Two have one patch and seven have two. The correct single-field `L3` reading is therefore **Underspecified**, with possible counts `{1, 2}`. `L2` and `G` remain exactly recoverable.
+
+Across the census, pooling left `L3` ambiguous for **4,801 configurations (73.2%)** and uniquely readable for **1,760**. The reader returned the correct set of possible counts in every case. A conventional connected-component calculation also recovered every fully resolved count. The result establishes exactly which spatial information this patch-count reading needs on the declared eight-sector family. [Full run report](/Users/will/Developer/obelisk-v2/lab/single_configuration_census/README.md)
+49 114.1.1117 U design the next test around the 4,801 ambiguous configurations. can one extra spatial reading recover L3? show me in 3D which sectors to read, where one reading still leaves it ambiguous, and keep the probe budgets equal. design first.
+
+50 114.1.1120 C I’ll use the pooled census to design a one-sector probe, with the same budget for every policy. The 3D preview will show a case where one reading settles L3 and a case where the same observed value still fits two different patch counts. I’ll leave the 4,801-configuration run for approval.
+51 114.1.1163 A **One extra sector reading can recover L3, but it cannot guarantee recovery on all 4,801 ambiguous configurations.** Two hand-worked cases show exactly why. The population test is designed and awaits approval.
+
+[Open the interactive 3D design](/Users/will/Developer/obelisk-v2/lab/one_sector_design/preview.html)
+
+### Where one reading settles L3
+
+Suppose the four pooled sums are **`(¼, 0, 0, 0)`**. All excess lies in the opposite pair of sectors **0 and 4**. Read either one. If we choose sector 0, every possible return settles the patch count.
+
+| Reading at sector 0 | Implied excess at sector 4 | L3 |
+|---:|---:|---|
+| 0 | ¼ | 1 patch at sector 4 |
+| ⅛ | ⅛ | 2 separate patches |
+| ¼ | 0 | 1 patch at sector 0 |
+
+This is where choosing the address matters. Rotate the field by one sector and the useful addresses become **1 and 5**. A fixed probe at sector 0 now returns zero for every possibility and leaves L3 unresolved.
+
+### Where one reading still leaves L3 ambiguous
+
+The cones below have the same pooled sums **`(¼, ¼, 0, 0)`**, the same **L2 = {0, 1}**, and the same **G = π/64**. The pink ray reads sector 0 and returns **¼ on both cones**. On the left, sectors 0 and 1 join into one patch. On the right, sectors 0 and 5 form two islands. After that reading, **Underspecified, with feasible counts {1, 2}, is the correct answer**.
+
+![Two compatible fields with the same sector-0 return and different patch counts. The pink ray marks the probe, and the filled points in the Hilbert view show the surviving possibilities.](/Users/will/Developer/obelisk-v2/lab/one_sector_design/ambiguous.png)
+
+For this pooled signature, sectors **0, 1, 4, and 5** are equally informative. Each settles L3 on **3 of the 9** compatible scaffolds. The other four sectors settle none. On the particular joined field shown at left, *every* single-sector choice leaves at least one two-patch alternative.
+
+### Equal-budget test
+
+Every policy starts with the same four pooled sums and eight engagement contacts, commits to one address, and receives **one exact local reading** from the same static configuration.
+
+- **Adaptive:** choose the sector that makes L3 uniquely readable for the largest number of compatible scaffolds.
+- **Fixed and uniform:** always read sector 0, or choose one sector uniformly. Each gets the same one-reading budget.
+- **Matched exact inference:** independently compute the optimal one-sector choice using the same information and weighting. It should tie the adaptive policy.
+
+The primary result will be **how many of the 4,801 scaffolds yield a uniquely correct L3**. I’ll report the remainder as unresolved and count every unjustified singleton as an error, even when it happens to match the hidden field. The run will also distinguish pooled signatures where one well-chosen reading **always**, **sometimes**, or **never** settles the count. [Full proposed protocol](/Users/will/Developer/obelisk-v2/lab/one_sector_design/design.md)
+52 114.1.1172 U go ahead and run the one-sector test on all 4,801 ambiguous configurations. keep the probe budgets equal, show me in 3D where the adaptive choice recovers L3 and where it still can’t, and check whether matched inference ties.
+
+53 114.1.1173 C I’ll run the approved comparison on all 4,801 scaffolds, seal each policy’s sector choice before revealing its reading, and build the 3D view from the scored cases. I’ll check matched inference against the adaptive policy on both sector choice and recovered L3.
+54 114.1.1212 C The adaptive choice recovered L3 on 1,046 scaffolds. Fixed sector 0 recovered 305, and matched inference chose the same sector as the adaptive policy on all 314 pooled signatures. Of the 3,755 scaffolds left unresolved, 3,639 would remain ambiguous whichever single sector you read. I’ll make that distinction visible in the replay.
+55 114.1.1248 A **One adaptive sector reading recovered L3 on 1,046 of the 4,801 ambiguous configurations (21.79%). Matched inference tied exactly.** It chose the same sector on all 314 pooled signatures and returned the same feasible patch counts on every configuration.
+
+Every policy got one extra reading at the same precision. Fixed sector 0 recovered **305** configurations, as did uniform sector selection in expectation. Choosing where to read gained **741 recoveries, or 15.43 percentage points**. There were zero wrong definite readings, and L2 and G were preserved throughout.
+
+[Open the interactive 3D census](/Users/will/Developer/obelisk-v2/lab/one_sector_census/hilbert.html)
+
+**Where adaptive succeeds — scaffold 738.** The pooled reading says sectors 1 and 5 together contain ¼ of squared-radius excess. Adaptive reads **sector 1** and gets **⅛**, which fixes sector 5 at **⅛**. Those sectors are opposite each other, so **L3 = 2**. Fixed sector 0 returns zero and leaves both one and two patches possible.
+
+![Scored 3D replay of scaffold 738 showing the sector-1 probe, the excluded one-patch alternative, and the surviving two-patch field](/Users/will/Developer/obelisk-v2/lab/one_sector_census/recovered.png)
+
+**Where one reading still cannot settle L3 — scaffold 5832.** The chosen sector 0 returns **¼** on both the connected field `{0,1}` and the separated field `{0,5}`. Both have the same engagement map and **G = π/64**. The correct reading remains **Underspecified, with feasible counts `{1,2}`**. On this particular scaffold, every single-sector choice leaves a competing patch count. [See the ambiguous fields side by side in 3D](/Users/will/Developer/obelisk-v2/lab/one_sector_census/ambiguous.png)
+
+Of the **3,755** configurations adaptive left unresolved, **3,639** would remain ambiguous whichever single sector was read. The other **116** had an address that would have resolved that particular field in hindsight. The adaptive choice achieved the highest recovery count attainable from each pooled signature before the return was known. [Full report and scored records](/Users/will/Developer/obelisk-v2/lab/one_sector_census/README.md)

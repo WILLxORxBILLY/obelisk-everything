@@ -1,0 +1,401 @@
+1 122.1.14 U open a second experiment track. it runs beside the relay track in the other chat (Clarify Obelisk agent history) and must not disturb it: add new files only, prefix them balance\_, don't edit that chat's files in place, and use fills numbered 3000 and up.\
+\
+read AGENTS.md first, then section 1 of lab/saved-scratch/2026-11-19/signals/SIGNALS.md. the simulator already exists: entropy-atlas/dist/quantum-state/ and lab/two_hop_relay.mjs, with the record in lab/specs/quantum-state-model.md.\
+\
+the question for this track, in my words:\
+\- "L3 is the measure of the state's departure from the cone surface boundary."\
+\- "the asymmetries are the signals. the symmetry is the substrate."\
+\- "walk 50/50s until something smells fishy and then zoom in"\
+\- "where is shannon? midpoint"\
+\
+so: is the boundary between the two fields the place where they balance, and does leaving that balance mean anything?\
+\
+every exterior cell has its partner across the boundary. for each pair, read how the weight sits between the two at one moment: the share p on the exterior side, the lean 2p−1, and the lean times the arm length. a claim to check first, not assume: the weighted center of a pair sits off the boundary by exactly (2p−1) times the arm, so it is on the boundary only at 50/50, which is the one-bit case.\
+\
+before running anything, write down in plain english what the reading is, check that algebra, and say whether the lean is something new or just the starting state under another name.\
+\
+then test, with every call sealed before scoring, matched draws, and clear and close calls marked:\
+1\. do pairs sit at balance, and which ones don't?\
+2\. does the map of leans, read once before a run, predict where relays gain and lose, or where a disturbance gets detected? compare against the relay track's layout rule and against random.\
+3\. does choosing which four pairs to look at by biggest lean beat the existing choice?\
+\
+rules: the geometry stays fixed. don't add any law of motion to the model; the copying and relay rules are things under test. the reading is taken at one moment, never as a change over time. use the classical run. say in advance what result would mean the lean tells us nothing. report in plain english, keep a short record under lab/, don't touch canon, and don't commit unless i say.
+
+2 122.1.15 C I’ll read AGENTS.md first, then trace the relay simulator and scoring rules. I’ll write down the balance reading, check its algebra, and record what would count as no predictive value before running the experiment.
+3 122.1.73 C The algebra checks out in the cone’s coordinates. A pair’s weighted center has signed departure equal to its lean times the arm length. The usual relay preparation gives both sides identical starting weights, so every pair begins at 50/50. I’ll keep that as a control and use the simulator’s existing independent preparation to test whether departures predict anything.
+4 122.1.121 C The forecast pass is running on fills 3000–3029. It will seal the layout, lean, and random calls together, including the four-pair choices. Exact scoring will use the same copying draws, so differences between forecasts won’t come from different starting carriers.
+5 122.1.187 C All 30 fills are sealed in `lab/balance_calls.json.gz` with SHA-256 `7a4a8607f508ed68810f31b22ebbd7340bdf565dd6884d4286f1c285a28a47fa`. I’ll verify that seal and start the exact classical scoring pass.
+6 122.1.235 A The cone surface is the 50/50 balance point for each reflected pair. Across classical fills 3000–3029, the signed starting lean helped predict where relays gained and lost and how receivers ranked for detection. Choosing the four biggest leans performed worse than the relay track’s four-pair rule.
+
+### 1. Where pairs balance
+
+A reflected pair starts at signed departures `+d` and `−d`. With exterior share `p`, its weighted center has departure `p·d + (1−p)·(−d) = (2p−1)d`. For a distinct pair, that is zero exactly at 50/50, where binary Shannon entropy reaches one bit. Lean is the starting share on a signed scale. The arm converts it into departure.
+
+All 54,000 pairs balanced under the usual paired preparation. With independent starting assignments, the `+Z` read found 30 at 50/50 and 10,574 within one percentage point of it. The strongest lean was in fill 3004, pair 996, at 40.63% exterior. The largest departure was in fill 3027, pair 966, where a similar split had a much longer arm.
+
+### 2. What the lean map predicts
+
+The signed map cut average component gain/loss error by **32%** versus the layout replay and improved receiver rank correlation from **0.839 to 0.913**. Both improvements held against shuffled lean. It put the biggest gainer in its top three on **27/30** fills and the biggest loser on **28/30**. The best receiver made the top three on **4/30**, so the broad ranking was more useful than the single best-receiver call.
+
+The lean map called **24/24 clear** and **3/6 close** growth or decline directions correctly. The published layout rule called **20/22 clear** and **6/8 close** correctly. The difference in final-share error against that published rule had a paired interval spanning zero.
+
+### 3. Which four pairs to read
+
+Mean gross-gain forecast error was **0.0346 percentage points** for the published four-pair rule, **0.0763** for the biggest leans, and **0.0735** for random pairs. Ranking by lean times arm gave **0.0756**. The signed map helped across the graph, while its largest values were poor places to spend four reads.
+
+All calls were sealed before exact scoring with matched draws. Prediction used one `+Z` snapshot per fill. The six-kernel workbench read was counted separately. The track is uncommitted and isolated in new `lab/balance_*` files. [Results and sealed records](/Users/will/Developer/obelisk-v2/lab/balance_results.md) · [Pre-run protocol](/Users/will/Developer/obelisk-v2/lab/balance_protocol.md)
+7 122.1.246 U okay the lean map helps but i need to know if it's the asymmetry or just knowing every cell's starting state. keep everything frozen. from the same one snapshot, split each pair's reading into the part the two sides share (their average) and the part where they differ (the lean). seal three forecasts for 3030–3059: shared part only, lean only, and both. say what the snapshot costs in shots and give the relay track's layout rule the same budget spent its own way, so the comparison is at equal cost. say in advance which of the three should win and by how much. matched draws, clear and close marked. separately: the biggest leans were bad places to spend four reads. test whether pairs where the lean changes sign between neighboring pairs are better places, sealed the same way, against the existing four-pair rule and random.
+
+8 122.1.251 C I’ll keep the classical run and scoring rules frozen, then split one finite-shot snapshot into shared and lean readings. I’ll record the expected winner and margin before running fills 3030–3059, along with a separate test of the sign-change four-pair rule.
+9 122.1.295 C Before the run, I recorded expected component errors of 0.027 carriers per start for both parts, 0.042 for lean alone, and 0.045 for shared alone. The three forecasts reuse one six-million-shot snapshot per fill. The layout comparison gets its own six million shots, spent on sham and signal reads using the relay track’s existing allocation.
+10 122.1.356 C The forecast pass is about halfway through. The sign-change rule uses the existing relay graph to define neighbors, then favors pairs with resolved opposite-sign neighbors and high layout weight. Every panel gets the same four follow-up reads.
+11 122.1.393 C All 30 fills are sealed, including the four-pair choices. The seal is `42244f0fd902d2db71634be66de780beb5afa2f66ea6cd0d14e0465ab61eada7`. I’ll verify it and start exact scoring.
+12 122.1.439 A On fills 3030–3059, **both parts of the snapshot won**. Lean improved the forecast when added to the shared average, and the average improved it when added to lean. The shared average alone was the better of the two single-part forecasts.
+
+### Shared average versus lean
+
+The three forecasts reused one **6-million-shot** starting snapshot per fill. The equal-cost layout comparison spent its own 6 million shots on sham and signal reads using the relay track’s existing allocation. All calls were sealed before exact scoring, with matched copying draws.
+
+| Forecast | Component error, carriers/start | Clear directions | Close directions |
+|---|---:|---:|---:|
+| Shared only | 0.03885 | 24/25 | 1/5 |
+| Lean only | 0.04628 | 24/26 | 2/4 |
+| Both | **0.00852** | **25/25** | **4/5** |
+| Equal-shot layout | 0.15846 | 22/26 | 3/4 |
+
+I predicted both would beat lean by **0.015 carriers per start**. The observed advantage was **0.03777** (paired 95% interval **0.03375–0.04228**). Adding lean to the shared average also cut error by **0.03034**. Both parts put the biggest gainer, biggest loser, and best receiver in their respective top three on all 30 fills. The equal-shot layout acquisition performed worse than its own nominal replay under the tested allocation.
+
+### Four pairs at sign changes
+
+| Four-pair rule | Gross-gain error, percentage points | Clear directions | Close directions |
+|---|---:|---:|---:|
+| Existing layout cutoff | **0.02966** | 24/26 | 2/4 |
+| Neighbor sign change | 0.04781 | 25/28 | 1/2 |
+| Random | 0.06131 | 24/26 | 2/4 |
+
+The sign-change rule had higher error than the existing cutoff. Its mean error was lower than random, with a paired interval spanning zero. The existing cutoff already chose pairs bordering a resolved sign change in **96 of 120** slots.
+
+[Results and sealed records](/Users/will/Developer/obelisk-v2/lab/balance_snapshot_results.md) · [Pre-run protocol](/Users/will/Developer/obelisk-v2/lab/balance_snapshot_protocol.md)
+13 122.1.448 U okay the 0.89 correction transfers because the cause is the same: assuming an average starting state outside the four pairs. replace the fitted number with a derived one: compute each cell's expected payoff over the known spread of starting states instead of at the average, no fitting. then pick a recovery cost using the exact scored results on 2274–2333 so that about half of those fills actually grew. keep the recovery map, detectors, shot budget, and copying rule frozen. say in advance how the derived correction should compare with 0.89, seal direction, final share, and biggest gainer and loser for 2334–2363 under both, matched draws, clear and close marked.
+
+14 122.1.451 C I’ll trace the frozen recovery forecast and its scored runs, then derive the unpinned payoffs from the starting-state distribution. I’ll use 2274–2333 to choose the cost and seal both forecasts for 2334–2363 before scoring those fills.
+15 122.1.502 U two checks. first: the existing four-pair rule lands next to a resolved sign change in 96 of 120 slots. how often does a random pair? and among the existing rule's picks, do the ones bordering a sign change cut the error more than the ones that don't? second, a direct test of whether leaving balance matters: keep the same fills and the same shared part, and scale every lean by 0, 0.5, 1, and 2. before running, say how the gains and losses should move at each setting. then seal direction, final share, and biggest gainer and loser for 3060–3089 at all four settings, matched draws, clear and close marked.
+
+16 122.1.509 C I’ll check the random rate and measure how much each existing pick contributed by leaving it out of the four-pair forecast. For the new sweep, I’ll keep each pair’s shared average fixed across all four settings and record the prediction before running it.
+17 122.1.536 C My pre-run prediction is that gains and final share will fall as lean rises from zero to half, full, and double, while losses deepen. I expect at least a 0.02 percentage-point drop in final share from zero to double. Some original splits can’t double within valid probabilities, so I’ll limit those reference leans first, keeping their averages fixed. That makes all four multipliers exact relative to the reference.
+18 122.1.578 C The sealed random panels landed next to a resolved sign change in 80 of 120 slots, versus 96 of 120 for the existing rule. The leave-one-out replays are now checking how much each of those picks actually reduced forecast error.
+19 122.1.628 C All 120 sweep calls are sealed under `515b4c74b3497763367826891df1d5c59e7418be795347e69a03921702cc9b47`. Exact scoring will use the same carrier starts and copying draws across all four scales.
+20 122.1.675 C The leave-one-out audit found a smaller average error reduction for the sign-change picks, with uncertainty spanning zero. The exact lean sweep has scored 16 of 30 fills.
+21 122.1.711 A ### 1. Did the sign-change picks cut more error?
+
+Random picks bordered a resolved sign change in **80/120 slots (66.7%)**. The expected rate for a uniform eligible pick was **69.4%**, versus **96/120 (80.0%)** for the existing rule.
+
+I left out each existing pick in turn, keeping the other three and the copying draws fixed. Sign-change picks reduced gross-gain forecast error by **0.0085 percentage points** per pick on average. The other picks reduced it by **0.0170 points**. The difference favored the other picks in this batch, with a paired 95% interval spanning zero.
+
+### 2. Does leaving balance matter?
+
+At fixed pair averages, **doubling lean reduced final relay share by 0.0767 percentage points** versus balance (paired 95% interval **0.0323–0.1165**). I predicted a drop of at least 0.02 points and deeper losses. The drop came chiefly from **smaller gains**. Gross losses stayed near 0.19 points.
+
+| Lean scale | Mean final share | Gross gains | Gross losses | Direction hits, clear | Direction hits, close |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1.1318% | 0.3177 pp | 0.1859 pp | 28/28 | 2/2 |
+| 0.5 | 1.1265% | 0.3162 pp | 0.1897 pp | 27/27 | 2/3 |
+| 1 | 1.1166% | 0.3082 pp | 0.1916 pp | 28/28 | 2/2 |
+| 2 | 1.0550% | 0.2459 pp | 0.1909 pp | 23/23 | 4/7 |
+
+The half- and full-lean share differences each had intervals spanning zero. At double lean, the biggest gainer changed on **16/30** fills and the biggest loser on **22/30**.
+
+I limited the reference lean for **28.3% of pairs** before the sweep so exact doubling would stay within valid probabilities. Each pair’s average stayed fixed. All 120 forecasts were sealed before exact scoring with matched draws. [Results and clear/close scorecards](/Users/will/Developer/obelisk-v2/lab/balance_departure_results.md) · [Sealed calls](/Users/will/Developer/obelisk-v2/lab/balance_departure_calls.json.gz)
+22 122.1.720 U okay doubling the lean cut gains. is balance actually the best point, or just one end of a slope? keep each pair's shared part fixed and run lean scales −2, −1, 0, 1, 2, where negative flips which side is heavier. before running, say whether the effect should be the same for both signs. if balance is a peak, final share should fall on both sides. seal direction, final share, gains, and losses for 3090–3119 at all five settings, matched draws, clear and close marked. then run the same five settings for the recovery job using its own map, and say in advance whether balance should be best there too. add balance\_ files only.
+
+23 122.1.729 C I’ll freeze the predictions for both jobs before opening fills 3090–3119. The opposite signs will start from the same pair averages and use matched copying draws, so the sweep can distinguish an effect of leaning farther from an effect of which side is heavier.
+24 122.1.777 C Before the run, I expect similar mean effects for positive and negative lean, with balance giving the highest mean final share in both jobs. That’s a stronger prediction for relay. Recovery’s detector and center repair can offset the effect on neighbors. I’ll use recovery’s latest scored cost, 0.01897, and hold its own monitor map fixed across all five settings.
+25 122.1.836 C Forecasts are complete for 28 fills. Before starting the new fills, I checked that the recovery map and copying anchor reproduced two archived fills, one where the fourth pair stayed and one where it swapped. The remaining forecasts are still running.
+26 122.1.938 C One recovery fill is taking much longer to reach absorption under the frozen copying rule. A diagnostic replay confirmed that a slow path does finish. I’ll keep the original draws so the comparison stays matched.
+27 122.1.992 C The slow fill reproduces the random-generator repeat behavior seen in the archived recovery runs. I’ll keep the archived handling and check how much those trajectories could affect the reported differences.
+28 122.1.1001 C All 300 forecasts are sealed under SHA-256 `76a7b249e96c3fb092e0a8c1709f981a912ae9a8fd287fa6231546122f3fd79c`. Exact scoring will replay each condition against its sealed call using the same matched draws.
+29 122.1.1042 C The archived handling affects one sealed recovery condition, at lean −1 on fill 3111. Forcing every unresolved trajectory there to extinction or takeover would move that forecast by −0.0275 to +0.0351 percentage points on that fill. I’ll check the exact scores for the same behavior.
+30 122.1.1089 C The exact recovery payoff check shows a peak before copying. Average reward per monitored trial was 0.0190 at balance and about 0.0160 at either double-lean setting. The terminal copying scores for the last two fills are still running.
+31 122.1.1149 C Twenty-eight fills have scored. I’m also replaying the slow recovery fill in its original 1,024-start blocks in parallel. This uses the same simulator and seeds and lets me verify the long run independently.
+32 122.1.1225 A **Balance had the highest mean final share at the five tested settings in both jobs.** I predicted a peak at zero and similar mean effects for opposite signs. Every nonzero setting scored below balance, with paired 95% intervals excluding zero. The positive-versus-negative intervals spanned zero at both magnitudes.
+
+| Lean scale | Relay final share | Recovery final share |
+|---:|---:|---:|
+| −2 | 1.0809% | 1.2510% |
+| −1 | 1.1428% | 1.6275% |
+| **0** | **1.1650%** | **1.8011%** |
+| +1 | 1.1448% | 1.5731% |
+| +2 | 1.0712% | 1.1889% |
+
+### Classical relay
+
+Averaging the two signs, final share fell **0.0213 percentage points** at magnitude one and **0.0890 points** at magnitude two. At double lean, gross gains fell **0.0857 points** and gross losses changed by **+0.0033 points**, with the loss interval spanning zero. Balance led on **8 of 30** individual fills.
+
+### Recovery on its own map
+
+At the frozen **0.01897** cost, final share fell **0.2008 points** at magnitude one and **0.5812 points** at magnitude two, averaging signs. At double lean, gross gains fell **0.3918 points** and gross losses rose **0.1894 points**. Balance led on **15 of 30** individual fills.
+
+I limited **28.3%** of reference leans before the sweep so exact doubling would stay within valid probabilities. Each pair’s average stayed fixed. One recovery condition used the archived limiting-occupancy convention for **383** scored trajectories. Forcing those trajectories to either endpoint moves the 30-fill mean by at most **0.00113 points**.
+
+All **300 forecasts** were sealed before scoring with matched draws. Every clear direction call was correct. Close calls were **19/23** for relay and **4/10** for recovery. [Results and scorecards](/Users/will/Developer/obelisk-v2/lab/balance_signed_results.md) · [Sealed calls](/Users/will/Developer/obelisk-v2/lab/balance_signed_calls.json.gz)
+33 122.1.1234 U okay balance is the peak in both jobs. three things. first, say why from the payoff formula, not from the runs: is the payoff the same for both signs of lean with its maximum at zero, and what shape does the drop have? relay fell 0.021 at lean 1 and 0.089 at lean 2, which looks like the square of the lean. second, from that, predict final share at ±0.5 and ±1.5 for both jobs, then seal and score on 3120–3149. third, is the peak about the reflected partner or any partner? rerun 0, ±1, ±2 with each exterior cell paired to a random interior cell instead of its reflection, pair averages fixed, and say in advance whether balance should still be best. matched draws, clear and close marked, balance\_ files only.
+
+34 122.1.1245 C I’ll work through the payoff formula first and write down the numerical predictions before running fills 3120–3149. I’ll use those same fills for the reflected and random-pair sweeps, keeping the preparation and copying draws matched.
+35 122.1.1270 C The transverse terms give a quadratic reason for a peak, but the full payoff also depends on phases and detector signs. So the formula does not make each cell’s payoff even. I predict similar effects for opposite signs in the mean. The frozen share predictions at ±0.5 and ±1.5 are **1.15979% and 1.11628%** for relay, and **1.74746% and 1.40137%** for recovery. I expect balance to remain best with random partners.
+36 122.1.1331 C The forecasts are about halfway through. The random-pair comparison reuses the reflected case’s pair averages and lean magnitudes and assigns the interior members to different addresses. The graph, detector, and recovery monitor choices stay fixed.
+37 122.1.1362 C All 840 forecasts are sealed under SHA-256 `38d9f2f85369184a6a078980836f5a5461a15767a7df37e6882ab194bc65cfd5`. Exact scoring will check the intermediate predictions and compare the drop from balance under both pairings on the same fills.
+38 122.1.1417 C Exact scoring has reached 16 of 30 fills. I checked the copying replay against exact absorption probabilities on small graphs. It uses the same transition probabilities and skips only draws that leave the state unchanged.
+39 122.1.1466 A ### 1. What the payoff formula says
+
+The transverse terms favor balance, and their leading drop is quadratic. Write a pair’s starting values as \(\bar z\pm sh\), where \(s\) scales the lean. Since the transverse amplitude is \(x(z)=\sqrt{1-z^2}\), the sum of the **squared** amplitudes drops by exactly \(2h^2s^2\). The sum of the amplitudes also has a quadratic leading drop.
+
+The full payoff includes state-dependent phases, detector signs, and, in recovery, the trigger probability. Those terms can favor one sign on a fixed fill. Swapping the two exchangeable starting assignments removes the odd terms **in expectation**. That explains why a quadratic is the first smooth term near zero. Whether it gives a peak, and how far the square law holds, depend on the full payoff.
+
+### 2. Intermediate predictions on fills 3120–3149
+
+Each scored share averages the two signs. Drops are in percentage points from the new cohort’s balance.
+
+| Job | Lean magnitude | Predicted share | Scored share | Predicted drop | Scored drop |
+|---|---:|---:|---:|---:|---:|
+| Relay | 0.5 | 1.15979% | 1.09717% | 0.00525 | 0.00178 |
+| Relay | 1.5 | 1.11628% | 1.08095% | 0.04876 | 0.01800 |
+| Recovery | 0.5 | 1.74747% | 1.79637% | 0.05367 | 0.07085 |
+| Recovery | 1.5 | 1.40137% | 1.45550% | 0.39976 | 0.41172 |
+
+The relay’s balanced share shifted down to **1.09895%**. Its new curve was compatible with square scaling, but the prior curve overpredicted the 1.5 drop by **0.03076 points**. Recovery’s balanced share shifted up to **1.86722%**. Its 1.5 drop was close to the prediction, and its curve flattened relative to a pure square.
+
+### 3. Does the partner have to be the reflection?
+
+**Random partners preserved the large-lean penalty in both jobs.** Averaging signs at double lean, relay fell **0.04448 points** with random partners versus **0.04971** with reflection. Recovery fell **0.63931** versus **0.63017**. The paired intervals for the differences spanned zero.
+
+Recovery still peaked at balance with random partners, although random pairing lowered its balanced share by **0.12561 points**. Relay was flat near zero at this precision. Random −1 edged above balance by **0.00156 points**, with an interval spanning zero, and both double-lean signs fell below it.
+
+All **840 forecasts** were sealed before scoring, with matched draws and clear/close labels. The replay used a new shared integer random tape and skipped state-preserving edge draws. I limited **28.5%** of reference leans before scaling to permit exact doubling while preserving each pair average. [Results and scorecards](/Users/will/Developer/obelisk-v2/lab/balance_curve_results.md) · [Pre-run protocol](/Users/will/Developer/obelisk-v2/lab/balance_curve_protocol.md) · [Sealed calls](/Users/will/Developer/obelisk-v2/lab/balance_curve_calls.json.gz)
+40 122.1.1475 U okay so the drop is the square of the lean and any partner gives the peak. but random partners cost recovery 0.126 at balance. why? find the mechanism from the code and the formula: what does the reflected partner give recovery at balance that a random one doesn't, and why doesn't relay care? say what you expect first. then test it on fills 3180–3209 by changing only that one thing: random partners that keep the property you think matters, and reflected partners with that property broken. also relay's drop was a third of last cohort's. say what about a fill sets how much lean costs it, predict each fill's drop at double lean on the same fills, and score it. sealed, matched draws, clear and close marked, balance\_ files only.
+
+41 122.1.1486 C I’ll trace what changes in the recovery formula when the same pair averages move to random interior addresses. I’ll use earlier fills to identify a candidate mechanism, then freeze the crossed test and the relay drop predictor before opening fills 3180–3209.
+42 122.1.1535 C My candidate is the Z read that gates recovery. In the earlier fills, about 98% of recovery monitors had a direct edge to their reflection. Reflection can tie the Z seen by the joint Y/Z detector to the balanced state on that edge. I expect recovery to improve when random pairing inherits that reflected Z read, and to worsen when reflected pairing receives the random Z read instead. I’ll swap only that detector input. Relay has no separate strongest-neighbor Z gate, though its phases still depend on nearby states.
+43 122.1.1596 C All 240 condition forecasts and the per-fill drop and channel calls are sealed under `019b6161183456cb14ab5f9a21f3eba1b4145a33c140eeb2f4cdf56c07d286aa`. The historical replay reproduced both original balance controls. I’ll now score the new fills with the same copying draws used for the forecasts.
+44 122.1.1627 C The archived replay reproduced the 0.126-point recovery gap. Swapping only the Z read accounts for about 0.029 points of it. I also traced the relay cohort difference: almost all of the smaller double-lean drop came from components with 100 or more sites. The held-out scoring is testing whether those patterns carry forward.
+45 122.1.1676 A ### Recovery: what reflection changed
+
+I expected the reflected **Z read** to help recovery under either physical pairing. Recovery multiplies the benefit of repair by a trigger that depends on the detector’s Y and its strongest neighbor’s Z. Holding Y and the repair fixed, changing Z shifts the trigger through the decoder’s Z and Y×Z terms. Relay uses a signed Y contrast and has no separate Z gate. Its reflected-minus-random balance gap on 3180–3209 was **−0.00066 percentage points**, with an interval spanning zero.
+
+The original **0.126-point recovery gap** came through several channels. A matched retrospective replay allocated **0.029** points to the Z read, **0.033** to the Y read, **0.024** to center repair, and **0.039** to neighbor repair. The Y and neighbor contributions had paired intervals above zero in that cohort.
+
+The sealed test on **3180–3209** swapped only the detector’s Z input. Physical starts, Y, and repair stayed with their original pairing.
+
+| Physical pairing | Effect of using reflected Z instead of random Z |
+|---|---:|
+| Reflected | +0.00986 pp, 95% interval −0.03065 to +0.04736 |
+| Random | −0.04661 pp, 95% interval −0.08775 to −0.00875 |
+
+The predicted rescue failed. The native recovery gap also reversed to **−0.02984 points**, with an interval spanning zero. Reflection aligned the reads and repair opportunities favorably in the earlier cohort. The new fills showed how that advantage depends on where the starting values land.
+
+### Relay: what sets a fill’s lean cost
+
+Lean costs more when it weakens signed relay payoffs at cells with many copying opportunities in large components. Components with **100+ sites** accounted for **0.03826 of the 0.03925-point** reduction in the double-lean penalty between the earlier cohorts. Their average count changed only from 3.03 to 2.90 per fill. The signed payoff changes inside them mattered more than their count.
+
+On **3180–3209**, the full replay predicted a mean drop of **0.06116 points** and scored **0.06468**. Per-fill error was **0.00726 points**, with rank correlation **0.988**. Weighting the simpler payoff forecast by degree × component size cut its error from **0.05532 to 0.02523 points**. The full replay got **22/22 clear** and **7/8 close** drop calls right. [All 30 per-fill predictions and scores](/Users/will/Developer/obelisk-v2/lab/balance_mechanism_relay.csv)
+
+All 240 condition forecasts were sealed before exact scoring with matched draws. [Results and sealed records](/Users/will/Developer/obelisk-v2/lab/balance_mechanism_results.md) · [Pre-run protocol](/Users/will/Developer/obelisk-v2/lab/balance_mechanism_protocol.md)
+46 122.1.1685 U okay the 0.126 didn't replicate, drop it. new question: is the thing that costs the lean, or the departure of the pair's centre from the boundary? for a pair with weight p on the exterior cell and 1−p on its partner, the centre's departure is (2p−1)·d, where d is the exterior cell's r + h − 1. first say how the simulator's z values and reference leans map to p and d, and whether d is even defined for a pair there. if it isn't, say so and stop. if it is: on earlier fills, check which predicts a pair's contribution to the double-lean drop better, lean squared or departure squared, with degree × component size held fixed. say what you expect first. then seal per-fill drop forecasts built each way for 3210–3239 and score which is closer. also apply the same lean to pairs near the boundary versus far from it, same count, matched as closely as you can on links, and say in advance which costs more. sealed, matched draws, clear and close marked, balance\_ files only.
+
+47 122.1.1700 C I’ll check the simulator’s pairing and weight definitions first. If the reflected pairs have a defined arm length, I’ll use the classical relay to compare lean squared with centre departure squared, then test the same lean on matched near- and far-boundary pairs.
+48 122.1.1719 C The arm is defined for these reflected pairs. The simulator maps each spin to \(q=(1+z)/2\), then the exterior share is \(p=q_E/(q_E+q_I)\). The reference lean is \(2p-1\), and the exterior arm is \(d=r+h-1\). Reflection puts the partner at signed departure \(-d\), so the centre’s departure is \((2p-1)d\). I expect lean squared to predict better once copying exposure is held fixed, and I expect no consistent far-pair penalty when lean and links are matched.
+49 122.1.1761 C The historical check split by metric at fixed copying opportunity. Lean squared ranked pair contributions better. Departure squared had slightly lower absolute error. I’ll carry both forecasts forward as planned and use absolute drop error to compare them on 3210–3239.
+50 122.1.1791 C The 210 relay conditions and both sets of per-fill forecasts are sealed under `4be9f2fcea67dedde52563da05de031405341576da1a12cf502fcb165ce3def1`. Exact scoring now uses the sealed matches and the same copying draws.
+51 122.1.1835 A ### 1. How the simulator defines departure
+
+The arm \(d\) is defined for every reflected pair in this run. The simulator converts spin \(z\) to weight \(q=(1+z)/2\). The exterior share is \(p=q_E/(q_E+q_I)\), so the reference lean is \(\ell=2p-1\). At scale \(s\), the share is \((1+s\ell)/2\).
+
+The exterior cell has signed departure \(d=r+h-1\), and its reflection has departure \(-d\). The weighted centre therefore has signed departure \(s\ell d\). I expected lean squared to predict better once links were controlled because the payoff reads the spins through those links, with no separate arm multiplier.
+
+### 2. Historical and sealed forecasts
+
+On **48,860 earlier pairs** compared at fixed degree × component-size opportunity, lean squared ranked exact payoff contributions better (**0.131** versus **−0.002** rank correlation). Departure squared had slightly lower absolute error, essentially matching a zero prediction.
+
+On **3210–3239**, the mean scored terminal drop at double lean was **0.06432 percentage points**.
+
+| Sealed forecast | Per-fill mean absolute error |
+|---|---:|
+| Lean squared | 0.05700 pp |
+| Centre departure squared | 0.05485 pp |
+| Historical mean | 0.05267 pp |
+| Full payoff replay | **0.00805 pp** |
+
+Departure squared was closer on **18/30** fills. Its **0.00215-point** error advantage had a paired interval spanning zero. The full replay retained the signed path and phase information and got **20/20 clear** and **9/10 close** drop signs right. [Per-fill forecasts and scores](/Users/will/Developer/obelisk-v2/lab/balance_arm_per_fill.csv)
+
+### 3. Same lean near and far
+
+I expected similar costs. Each fill tilted **32 near and 32 far pairs** by the same lean magnitude, **0.12**, and averaged both signs. All matched pairs consisted of degree-one cells, so this tests their indirect effect on active relays. In **861/960** matches, corresponding cells linked to the very same neighbors with identical shares.
+
+Far pairs had **27.7×** the squared centre departure. Their mean cost was **0.000351 pp**, versus **0.000552 pp** near the boundary. The far-minus-near difference was **−0.000201 pp** (95% interval **−0.000484 to +0.000070**). This matched test found no extra far-pair penalty.
+
+All forecasts were sealed before scoring with matched draws and clear/close marks. [Results and sealed records](/Users/will/Developer/obelisk-v2/lab/balance_arm_results.md)
+52 122.1.1846 U okay lean alone it is, and you said why: nothing in the payoff reads d. but look at where the starting states come from: z = 0.6 + 0.3cos(theta), then shuffled across cells, so a cell's place never touches its state. the cell chart in lab/specs/quantum-state-model.md does set state from place: D = 1−h, R = (√(r²−D²)cos θ, √(r²−D²)sin θ, D), so z is the height and the transverse part squared is d·(r+D). the relay reads z and the transverse amplitude, so with chart states the arm is in the game without anyone adding it. run that: starting states from the chart, interior partner the same state as its exterior (say if the chart gives something else for the partner). control: the same chart states shuffled across cells, so the values are identical and only the place is broken. first say what you expect for each: (1) is balance still the best point, same both signs; (2) does the same lean now cost more far from the boundary than near, matched on links; (3) does chart-in-place differ from chart-shuffled at balance, in relay and in recovery. chart states have length r < 1, say how the simulator handles that; if it can't, say so and stop. fills 3270–3299, sealed, matched draws, clear and close marked, balance\_ files only.
+
+53 122.1.1851 C I’ll check what the chart assigns to a reflected partner and whether the relay and recovery scorers handle the chart’s shorter spin vectors. That determines whether the sweep can run under the existing rules.
+54 122.1.1876 A **The recovery scorer assumes unit-length spins, so I stopped before opening fills 3270–3299.** The chart can represent shorter vectors, and the exact relay read uses their supplied \(x,y,z\). Recovery uses those components for detection but reconstructs a unit spin for the repair distance. For a rotation at fixed \(z=D\), it uses \(1-D^2\) as the squared transverse amplitude. The chart gives \(r^2-D^2=d(r+D)\). That difference changes the recovery payoff. The existing lean-state constructor also rebuilds unit spins. [Exact relay read](/Users/will/Developer/obelisk-v2/lab/blind_relay_forecast.mjs:59) · [Recovery distance](/Users/will/Developer/obelisk-v2/lab/recovery_payoff.mjs:19) · [Lean-state constructor](/Users/will/Developer/obelisk-v2/lab/balance_arm_attribution.mjs:44)
+
+**Copying the exterior state to its interior partner agrees with the chart.** The spec defines the interior register as an abstract copy. Applying the exterior formula directly to the reflected display coordinates would swap \(r\) and \(D\), violating \(D\le r\) for a strictly exterior cell. [Chart specification](/Users/will/Developer/obelisk-v2/lab/specs/quantum-state-model.md:36)
+55 122.1.1890 U good stop. leave recovery out, its repair distance assumes unit spins and i'm not going to pick how it should treat shorter ones. relay only, since its exact read takes the chart's x,y,z as they are. for the lean don't rebuild unit spins: keep r fixed and move D, so a leaned state is still a chart state, the one for the same radius at a different height. exterior D+δ, partner D−δ, and the other sign. that needs D+δ ≤ r, so δ ≤ d: check that, say how often the limit binds and what it does near the boundary. then the same three questions on 3270–3299, relay only: (1) is balance still the best point, same both signs; (2) does the same lean cost more far from the boundary than near, matched on links; (3) does chart in place differ from the same chart states shuffled across cells, at balance. also give the relay's share with chart states against the old unit-spin states, so we know what the shorter vectors do by themselves. say what you expect first. sealed, matched draws, clear and close marked, balance\_ files only.
+
+56 122.1.1903 C I’ll run relay only and keep each chart vector’s radius and azimuth fixed as I move \(D\). I’ll check both ends of the chart’s allowed range before building the sweep. For the length comparison, I’ll include the old unit-spin preparation and a unit-radius control with the chart’s same \(D\) and azimuth, so the radius effect can be read separately.
+57 122.1.1918 C I expect balance to give the highest mean share, with similar mean effects for opposite signs. For equal lean and matched links, I expect near pairs to pay more because the chart’s transverse amplitude bends more sharply near \(D=r\). I expect chart-in-place to outperform the paired shuffle at balance, and shorter chart vectors to score below the unit-radius control at the same \(D\) and azimuth. The lower end matters too: \(D-\delta\) must stay positive.
+58 122.1.1983 C The 360 relay forecasts and their comparison calls are sealed. Exact scoring starts now. The seal’s SHA-256 is `27d9136e09d4421278ea38c9562320433da1522f1b86c97b04e19ac4e03c159b`.
+59 122.1.2008 C The upper limit binds for 14,539 of 54,000 pairs, including 10,031 of 13,500 in the nearest quartile. At double lean, the raised member of each capped pair reaches \(D=r\) and its transverse amplitude goes to zero. The separate near–far comparison uses only pairs that can take the same lean without clipping.
+60 122.1.2081 C Exact scoring is complete. Balance led on average, and keeping the chart states in place beat shuffling them. The equal-lean near–far comparison was unresolved. The same-height, same-azimuth radius control showed the largest effect.
+61 122.1.2107 A Balance gave the highest average relay share on fills 3270–3299. Reversing the lean produced similar results. Chart states performed better in place than shuffled, and the equal-lean near–far test was unresolved.
+
+Before scoring, I expected balance to lead for both signs, near pairs to pay more for the same lean, chart-in-place to beat the shuffle, and shorter vectors to lower relay share. [Sealed protocol](/Users/will/Developer/obelisk-v2/lab/balance_chart_protocol.md)
+
+### Chart headroom
+
+Each interior partner received its exterior’s chart vector as an abstract copy. The exact relay used the supplied \(x,y,z\) directly. Lean moved the two heights to \(D+\delta\) and \(D-\delta\) at fixed radius and azimuth, with the transverse amplitude recalculated at each height.
+
+The upper limit \(|\delta|\le d=r-D\) bound at double lean for **14,539 of 54,000 pairs (26.9%)**, including **74.3% of the nearest quartile** and none of the farthest. At that limit the raised vector reaches \(D=r\) and its transverse amplitude goes to zero. Keeping \(D-|\delta|>0\) capped another 23.2% of pairs. In the nearest quartile, those two limits cut the mean absolute double lean from 0.137 requested to 0.044 realized.
+
+### 1. Is balance best for both signs?
+
+| Lean scale | −2 | −1 | 0 | +1 | +2 |
+|---|---:|---:|---:|---:|---:|
+| Mean final share | 0.901842% | 0.909309% | **0.910890%** | 0.909486% | 0.902806% |
+
+Both signs reduced gross gains and increased gross losses on average. Averaging the signs, the drop was **0.00149 percentage points** at unit lean and **0.00857 points** at double lean. The sign differences were unresolved. Balance beat all four alternatives on 13 of 30 individual fills.
+
+### 2. Does the same lean cost more far from the boundary?
+
+Neither group showed a resolved advantage. At lean magnitude 0.06, near pairs cost 0.000026 points and far pairs cost 0.000042. The near-minus-far difference was **−0.000016 points**, with a paired 95% interval of −0.000098 to +0.000064. The point estimate went opposite to my expectation, and all 30 calls were close.
+
+The 960 matches had identical degrees and incident link strengths. They were all leaf pairs with enough room for the full lean, so this test measures their indirect effects through neighboring relays.
+
+### 3. Does placement matter at balance?
+
+**Yes.** Chart-in-place scored **0.910890%** versus **0.892322%** for the same vectors shuffled across pairs. Keeping them in place added **0.01857 points** on average and led on all 30 fills. Both preparations declined from the 1% starting share.
+
+### 4. What did the shorter vectors cost?
+
+The old balanced unit spins scored **1.078189%**, putting the chart **0.16730 points** behind. That comparison also changes height and azimuth. Raising only the radius to one at each chart vector’s own height and azimuth scored **1.247420%**. The shorter chart vectors trailed that control by **0.33653 points**, with a paired 95% interval of 0.30315 to 0.36931 points.
+
+The 360 condition forecasts were sealed before exact scoring and used 16,384 matched copying starts per fill. Growth or decline calls scored **350/350 clear** and **10/10 close**. Only new `balance_` files were added, with no commit. [Lab record](/Users/will/Developer/obelisk-v2/lab/balance_chart_results.md) · [Per-fill calls and scores](/Users/will/Developer/obelisk-v2/lab/balance_chart_per_fill.csv)
+62 122.1.2116 U okay absolute J is the searcher. sign doesn't matter for finding and does for the forecast. now make the walk cheaper: the first pass spends the same reads on every pair and J clears nothing before 72,000 reads. build K: same as absolute J, but it stops reading a pair as soon as that pair looks balanced enough and moves those reads on, and it starts following as soon as something looks off instead of waiting for the first pass to finish. you pick the stopping rule and freeze it on earlier fills. before running say how many reads it should save and where it could go wrong, like dropping a weak lean too early. compare K with absolute J, H and two-stage on the same six shapes, same-sign only, at 14,400, 48,000 and 144,000 reads: pairs found, forecast improvement recovered, reads to first clear call, and any false clear calls. single and double strength separately. seam\_ files only, fills 3390–3419, sealed, matched draws, clear and close marked.
+
+63 122.1.2117 C I’ll read the seam protocols to match the six shapes, call thresholds, and read accounting. Then I’ll tune K on earlier fills and freeze its rule and savings forecast before opening fills 3390–3419.
+64 122.1.2206 C “Clarify Obelisk agent history” received the same request and has already frozen a K rule on earlier fills. I’ll verify that run and its seals so fills 3390–3419 have one benchmark record.
+65 122.1.2245 C The frozen rule retires a pair at Bayes factor 0.55 or below and starts walking at 1.5 or above. The clear-call threshold stays at 36,000. Earlier validation predicted about 870, 3,100, and 20,200 scout reads redirected at the three budgets. At 144,000 reads it also predicted the main cost of permanent retirement, about 30 of 64 single-strength planted pairs set aside by the end of scouting.
+66 122.1.2299 C All 8,640 blind forecasts are sealed. I verified the hash of each fill record and that the blind records contain no planted addresses. The fully informed forecasts and exact scoring follow in that order.
+67 122.1.2385 C The scored calls contain zero false clear addresses, including transient calls. At 144,000 reads K cleared on every run. At double strength its overall pair count stayed close to J’s, but the shape breakdown shows a clear tradeoff: K found more scattered pairs and fewer pairs in link patches and blobs.
+68 122.1.2400 A **K made clear calls much earlier at 144,000 reads.** At double strength its median first clear was **6,236 reads**, versus **73,990** for absolute J. At single strength K cleared in **360/360** runs versus **80/360** for J. Across all 8,640 runs, there were **zero false clear calls**, including transient crossings.
+
+### Frozen rule and read savings
+
+K checks after each pair of member reads. It permanently retires the address at a Bayes factor of **0.55 or below** and starts following at **1.5 or above**. Walking uses absolute lean, and the payoff forecast keeps the estimated sign. A clear call still requires **36,000**.
+
+Earlier fills predicted about **870, 3,100, and 20,200** scout reads released at the three budgets. The held-out runs released **805, 3,002, and 20,167** on average. Every method spent its full budget. At 144,000 reads K retired **30.4 of 64** single-strength planted pairs by the end of scouting, versus **13.4** at double strength. Weak leans really were vulnerable to the stopping rule. [Advance protocol](/Users/will/Developer/obelisk-v2/lab/seam_k_protocol.md)
+
+### Matched results on fills 3390–3419
+
+Each cell gives **pairs found out of 64 / final-share forecast improvement recovered / mean reads to first clear**. Runs that never cleared count at their full budget. Results pool the six shapes and both same-sign orientations.
+
+| Budget | Strength | K | Absolute J | H | Two-stage |
+|---:|:---|:---|:---|:---|:---|
+| 14,400 | Single | 3.89 / −1.9% / 14,400 | 3.89 / −1.8% / 14,400 | 4.19 / −0.7% / 14,400 | 3.56 / −1.3% / 14,400 |
+| 14,400 | Double | 8.83 / 3.9% / 14,400 | 9.09 / 2.0% / 14,400 | 10.64 / 6.6% / 14,400 | 6.96 / 2.6% / 14,395 |
+| 48,000 | Single | 8.38 / 4.5% / 47,871 | 6.51 / 2.8% / 47,931 | 9.33 / 3.9% / 47,993 | 6.36 / 1.2% / 47,783 |
+| 48,000 | Double | 26.49 / 26.9% / 40,018 | 22.96 / 20.1% / 45,086 | 27.19 / 19.8% / 45,857 | 16.63 / 16.8% / 39,307 |
+| 144,000 | Single | 19.21 / 27.6% / 109,258 | 16.93 / 16.6% / 140,772 | 21.38 / 17.4% / 140,383 | 13.90 / 13.1% / 130,677 |
+| 144,000 | Double | 47.93 / 68.1% / 9,804 | 47.66 / 71.9% / 77,650 | 40.29 / 55.8% / 57,940 | 33.82 / 46.8% / 80,909 |
+
+- **14,400:** K never cleared. Two-stage made the only three clear calls, all at double strength. H found clearly more double-strength pairs than K.
+- **48,000:** K found clearly more pairs than J at both strengths. At double strength it recovered **6.9 percentage points** more forecast improvement than J and cleared about **5,068 reads sooner** on average. Two-stage cleared about **712 reads sooner** than K.
+- **144,000:** K saved **31,514 reads** at single strength and **67,846** at double strength versus J, both clear. At double strength the pooled pair count and forecast recovery differences were close. That average hides clear shape differences: K found **10.68 more** scattered pairs, **8.03 fewer** link-patch pairs, and **5.55 fewer** blob pairs than J.
+
+I independently verified the blind, informed, and exact-score seals for the shared run. The full record gives all six shapes, gross-gain forecast recovery, and the paired clear/close marks. [Results](/Users/will/Developer/obelisk-v2/lab/seam_k_results.md) · [Paired intervals](/Users/will/Developer/obelisk-v2/lab/seam_k_paired.csv) · [Sealed records](/Users/will/Developer/obelisk-v2/lab/seam_k_records.zip)
+69 122.1.2409 U different question now, back to the chart run on 3270–3299. place mattered once the state came from the place: +0.0186, all 30 fills. now which part of the place. the chart sets three things from where a cell sits: height sets z, angle sets the direction of the transverse part, and radius with height sets its size, √(d(r+D)). break one at a time, at balance, relay only, fresh fills 3360–3389: (a) shuffle only the angle, among pairs at about the same height and radius; (b) keep the angle in place and shuffle the rest of the vector, height and radius together; (c) shuffle only the radius among pairs at about the same height and angle, keeping D ≤ r, so only the transverse size moves; (d) full shuffle as before; (e) in place. say if any of these can't be done cleanly. say first how much of the 0.0186 each should carry and why, from how links are built. second, the equal-lean near–far test has come back unresolved twice because the matched pairs are leaves: redo it on pairs with degree 2 or more, matched on degree and component size, or say it can't be matched and stop on that part. third, in one paragraph: what is the relay feeding on, given the unit-radius control scores 1.25% and the chart 0.91%, and does a pair's contribution rise with d(r+D). expectation first. sealed, matched draws, clear and close marked, balance\_ files only.
+
+70 122.1.2410 C I’ll check how the relay builds links and whether the chart states can be shuffled one coordinate at a time. I’ll also check whether active near and far pairs can be matched before opening the fresh fills.
+71 122.1.2437 C My advance estimate is that angle carries most of the 0.0186-point placement advantage: about 0.015 points for the angle shuffle, 0.004 for moving height and radius together, 0.002 for radius alone, and 0.019 for the full shuffle. The graph links nearest opposite-field cells in 3D, which generally favors nearby azimuths. I expect equal lean to cost more near the boundary if active pairs can be matched, and larger transverse size to strengthen the magnitude of a pair’s payoff contribution. The detector signs and phases can send that contribution either way.
+72 122.1.2457 C The earlier layouts show why the original 0.06 lean is hard to repeat on active pairs. With both members at degree two or higher, I found no near–far matches at that dose with equal degrees and component sizes. At lean 0.02, the same matching rule found 96 matches across all 30 earlier fills. I’ll freeze that smaller equal dose and define near and far within the active, eligible pairs.
+73 122.1.2523 C All 270 condition forecasts are sealed. The fresh layouts supply 92 exact near–far matches at lean 0.02, with at least one on every fill. The original 0.06 dose supplies only three matches. I’ll now score the sealed forecasts with the exact relay.
+74 122.1.2540 C The sealed first-order forecast points to a reversal of my advance estimate. It predicts that shuffling angle hurts, while shuffling height and radius together or radius alone helps. The link diagnostics show that the angle shuffle changes the mean angular gap across a link from 7.5° to 84.4°. I’m checking where the radius shuffle moves transverse amplitude while exact scoring runs.
+75 122.1.2583 C The exact scores confirm the reversal. Shuffling radius alone raised final share by 0.109 points while preserving the total squared transverse amplitude. It moved amplitude onto active relay cells. The matched active pairs also resolved the near–far comparison in the predicted direction, though the effect on final share was tiny.
+76 122.1.2601 A **Angle carried the placement advantage. The chart’s original allocation of transverse size held the relay back.** On fills 3360–3389, shuffling angle alone hurt on all 30 fills, while shuffling radius alone helped on all 30.
+
+### 1. Which part of placement mattered?
+
+I expected angle to matter most because nearest opposite-field links favor nearby azimuths. I also expected smaller losses from scrambling height or radius. Both of those predictions reversed.
+
+| Balanced preparation | Final share | Advance drop, pp | Scored drop, pp |
+|---|---:|---:|---:|
+| Angle shuffled | 0.88810% | +0.015 | **+0.02187** |
+| Height and radius shuffled | 0.97944% | +0.004 | **−0.06947** |
+| Radius shuffled | 1.01849% | +0.002 | **−0.10851** |
+| Full shuffle | 0.89422% | +0.019 | **+0.01575** |
+| In place | 0.90998% | 0 | 0 |
+
+All four differences were clear across fills. Positive means the shuffle hurt. The angle-only loss was **118% of the earlier 0.0186-point advantage**. It opened the average angle across a link from **7.5° to 84.4°** while preserving each pair’s height, radius, and transverse size.
+
+All five preparations were feasible. The radius shuffle left 2,020 of 54,000 addresses fixed for lack of a valid swap. It preserved total squared transverse amplitude while raising mean squared amplitude at active cells from **0.046 to 0.291**. The height-and-radius shuffle moves transverse size and Z precession together, so it cannot isolate height on its own.
+
+### 2. Equal lean on active pairs
+
+The original 0.06 lean allowed only three exact matches on the fresh layouts. At the predeclared **0.02** lean, there were **92 matches across all 30 fills**. Both members had degree at least two, and each match held both degrees and component sizes exactly equal. Mean arms were **0.0407 near** and **0.0789 far**. Heights were approximately matched, and azimuths differed.
+
+As expected, near pairs cost more. The sign-averaged loss was **0.00001882 pp near** and **0.00000732 pp far**. The difference was **+0.00001150 pp**, with a paired 95% interval of **+0.00000480 to +0.00001924**. The aggregate difference was clear. All individual calls were close, with 22 of 30 signs forecast correctly.
+
+### 3. What the relay feeds on
+
+The relay feeds on the middle’s and receiver’s **transverse projections after rotation**. Height sets the precession input, azimuth sets how the two projections line up, and transverse size sets how much signal they can carry. The earlier unit-radius lift kept height and azimuth fixed and raised share from **0.911% to 1.247%**. Here, larger \(d(r+D)\) predicted a larger marginal payoff magnitude among pairs of similar layout, height, and angle. Holding the same pair’s height, angle, and neighbors fixed, full amplitude gave a larger contribution magnitude than half amplitude in **99.7%** of cases. The signed contribution also rose on average, though individual pairs could still hurt the relay.
+
+All **270 forecasts** were sealed before exact scoring with **16,384 matched copying starts per fill**. Only new `balance_` files were added. [Lab record](/Users/will/Developer/obelisk-v2/lab/balance_coordinates_results.md) · [Per-fill clear and close calls](/Users/will/Developer/obelisk-v2/lab/balance_coordinates_per_fill.csv)
+77 122.1.2610 U okay place repeated, and it's the angle; the chart's own placing of transverse size works against the relay. two checks before i believe the table. (1) it doesn't add up: angle shuffle +0.022, height-and-radius shuffle −0.069, but the full shuffle is +0.016, not about −0.05. run the 2×2 on fresh fills 3450–3479: angle in place or shuffled × radius in place or shuffled, relay only, at balance. my guess is amplitude on busy cells only helps when linked cells point the same way; say what you expect and why before running. also say exactly how the full shuffle differs from doing both partial shuffles. (2) the radius shuffle moved amplitude onto active cells, 0.046 to 0.291. so in place the busy cells have almost no transverse part. where do the busy cells sit? give degree and degree × component size against distance from the boundary d, in bins. is that just the link rule (nearest opposite-field cell, so cells near the boundary get the links)? say it plainly. (3) could a reading of d and angle alone, with no replay, forecast a fill's share? if you think yes, seal that forecast per fill and score it against the full replay and against the historical mean. sealed, matched draws, clear and close marked, balance\_ files only.
+
+78 122.1.2615 C I’ll separate the effect of angle from the angle–radius interaction on fresh fills. I’ll also check where the graph puts its busiest cells and test a forecast that uses only \(d\) and angle, with no graph or copying replay at prediction time.
+79 122.1.2633 C I expect radius shuffling to add about 0.11 percentage points with angles in place and about 0.02 with angles shuffled. That predicts a roughly −0.09-point interaction: stronger transverse projections should help most when linked cells point in similar directions. The two partial shuffles keep each cell’s height and use separate local donors. A full shuffle moves height, radius, and angle together from one unrestricted donor. I expect \(d\) and angle to have at most modest forecast skill because they omit the links, component sizes, and heights that set precession. I’ll choose the forecast rule on earlier fills.
+80 122.1.2666 C Earlier validation gave the angle-inclusive forecast a mean error of 0.01064 points, slightly worse than the historical mean’s 0.01037. The depth-only version did slightly better at 0.00994. I’ve frozen both forecasts and will carry them into the fresh test.
+81 122.1.2688 C The 180 condition forecasts and all per-fill forecasts without replay are sealed. The first-order replay predicts a 0.101-point radius lift with angles in place and only 0.004 with angles shuffled. Exact scoring starts now.
+82 122.1.2710 C The frozen graph already answers where the busy cells sit. Cells with \(d<0.10\) were 15.0% of the population and received 99.2% of the directed nearest-neighbor choices. Every cell at \(d\ge 0.20\) had degree one, though some belonged to large components. That concentration comes from the placement and link rule, before the relay runs.
+83 122.1.2750 A The 2×2 supports your guess. **Shuffling radius added 0.10023 percentage points with angles in place and only 0.00412 with angles shuffled.** The interaction was **−0.09611 points**, close to the advance estimate of −0.09. It was negative on all 30 fills.
+
+### 1. Angle × radius
+
+| Mean final share | Radius in place | Radius shuffled |
+|---|---:|---:|
+| Angle in place | 0.91207% | 1.01230% |
+| Angle shuffled | 0.89100% | 0.89512% |
+
+The interaction was **clear** across fills, with a paired 95% interval of **−0.11032 to −0.08236 points**. Both radius-shuffled arms put the same extra transverse amplitude on active cells. The gain was much larger when linked cells kept their aligned angles.
+
+The **two partial shuffles** keep each cell’s height and take its angle and radius from separate, locally matched donors. The **full shuffle** takes height, radius, and angle together from one unrestricted donor, so it also moves the Z input to precession. It scored **0.89715%**, close to the combined partial shuffles at **0.89512%**.
+
+The earlier table adds up once the angle cost is measured on the same moved height-and-radius values. Moving height and radius added **0.06947 points**. Moving angle on those same donor vectors then cost **0.08522**, leaving a **0.01575-point loss**. The **0.02187** angle-only cost came from a different comparison, with the original heights and radii still in place.
+
+### 2. Where the busy cells sit
+
+| Distance \(d\) | Mean degree | Mean degree × component size |
+|---|---:|---:|
+| 0–0.025 | 16.89 | 1,017.58 |
+| 0.025–0.05 | 6.73 | 191.35 |
+| 0.05–0.10 | 2.01 | 33.87 |
+| 0.10–0.20 | 1.02 | 31.81 |
+| 0.20–0.40 | 1.00 | 41.40 |
+| 0.40–0.60 | 1.00 | 55.30 |
+| 0.60–1.00 | 1.00 | 71.29 |
+
+**Yes, the placement and nearest-opposite-field rule produce this.** The 15.0% of cells within \(d<0.10\) received **99.2%** of all directed nearest-neighbor choices. Crossing the boundary adds a squared-distance term that grows with the sum of the two cells’ distances from it. Many cells therefore choose the same near-boundary targets. Every cell at \(d\ge 0.20\) had degree one. The weighted column rises again out there because those leaves attach to large components.
+
+### 3. Can \(d\) and angle forecast a fill’s share?
+
+The sealed \(d\)-and-angle forecast showed **no clear improvement** over the historical mean.
+
+| Forecast | Mean absolute error, pp |
+|---|---:|
+| \(d\) and angle | 0.01088 |
+| \(d\) only | 0.01124 |
+| Historical mean | 0.01119 |
+| Full payoff and copying replay | **0.00055** |
+
+The \(d\)-and-angle forecast beat the mean on **17 of 30** fills. Its error reduction was **0.00031 points**, with a paired 95% interval of **−0.00097 to +0.00156**. Full replay beat the mean on every fill.
+
+Forecasts were sealed before exact scoring on fills 3450–3479, with **16,384 matched copying starts per fill**. Only new `balance_` files were added. [Lab record](/Users/will/Developer/obelisk-v2/lab/balance_factorial_results.md) · [Per-fill forecasts and clear/close marks](/Users/will/Developer/obelisk-v2/lab/balance_factorial_per_fill.csv)

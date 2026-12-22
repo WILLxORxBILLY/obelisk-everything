@@ -1,0 +1,250 @@
+[PDF page 1]
+Yes. There is a coherent language idea here, and I think it is worth pursuing. My Rust
+recommendation addressed what we would implement the engine in. An Obelisk language
+would address what programmers express, what their programs mean, and which
+transformations the compiler can justify. Its compiler could still be written in Rust.
+The strongest idea I see is:
+A language in which programmers specify the interactions and outcomes that
+matter, and the compiler determines what information must survive for future
+behavior to remain correct.
+That connects directly to the work we have, while giving us a larger research direction.
+1. What would make it a language?
+A language needs a precise answer to questions such as:
+We could make those concepts explicit in the language.
+For example, a programmer could declare:
+“This component may receive these actions. These outcomes must remain
+distinguishable. You may compress its internal state, provided those outcomes remain
+correct after every permitted continuation.”
+The compiler would then have a defined job: derive an adequate representation, verify a
+proposed one, or explain why it loses necessary information.
+The interesting feature is that forgetting becomes a checked operation.
+That could apply to conversational compaction, but it also applies to durable workflows,
+protocol state, cached decisions, delegated authority, and changing the representation of a
+running computation.
+2. There is already a precise mathematical starting point
+What constitutes the state of a system?
+Which interactions can change that state?
+What can another component observe?
+When can two internal states be treated as equivalent?
+What information must remain available after a checkpoint, handoff, or change of
+representation?
+[PDF page 2]
+For our current finite deterministic setting, let:
+Then define:
+[ s \equiv_O t \quad\Longleftrightarrow\quad \forall w\in A^,; O!\left(\delta^(s,w)\right) =
+O!\left(\delta^*(t,w)\right). ]
+In words:
+Two states are interchangeable when every allowed future sequence produces the
+same required observations.
+A compiler can use that relation to construct a reduced state machine. The familiar finite-
+automata version of this idea is established state minimization: states are distinguished by
+continuations that produce different outcomes. That is a foundation we can build on, with
+known mathematics and algorithms. people.csail.mit.edu
+The language-level opportunity is to make the observation contract, permitted
+interactions, and persistence boundaries explicit enough that the compiler can apply
+this reasoning to useful programs.
+There is a subtle but consequential detail here: permission to perform an action must itself
+count as observable. We cannot erase a difference between “this action is allowed” and
+“this action is rejected” by considering only actions that happen to be allowed in both
+states.
+3. What programming in it might look like
+Here is illustrative syntax for a proposed language, not a parser we have already built:
+(S) be the states;
+(A) be the allowed actions;
+(\delta) describe how an action changes the state;
+(O) describe the observations we must preserve.
+protocol Approval:
+    state target: {v1, v2} = v1
+    state approved: {none, v1, v2} = none
+    action select(version):
+        target := version
+    action approve:
+        approved := target
+[PDF page 3]
+The programmer describes the behavior and asks the compiler to infer a sufficient
+checkpoint representation.
+If someone instead requests:
+the compiler could reject it with a concrete explanation:
+Both histories currently deny execution. After approve; select(v1) , one must permit
+execution and the other must deny it. The proposed checkpoint merges those histories.
+That is the kind of failure our existing checker can already produce. In the supplied
+approval fixture, the minimum observation-preserving model has six states, while storing
+only the current permission decision gives two values and fails. authorization-workflow.json
+A language would turn this from a manually assembled transition-table exercise into
+something developers can author, compose, execute, and maintain.
+There is a second useful feature hiding here: the compiler could explain why a
+requested memory budget is impossible. For a closed finite model requiring six
+distinguishable states, a standalone fixed-width encoding needs at least three bits. That
+statement counts all retained distinguishing information; moving information into an external
+database changes the accounting.
+This gives us both constructive output—“here is sufficient state”—and a lower-bound
+explanation—“this smaller representation cannot work under your contract.”
+4. The deeper Obelisk opportunity is composition
+The finite checker is a starting point. The harder language research question is:
+When can a representation change justified inside one component remain valid
+after that component is connected to other components?
+    action revoke:
+        approved := none
+    observe may_execute:
+        approved == target
+    checkpoint infer:
+        preserve may_execute
+        across all declared actions
+checkpoint store only may_execute
+[PDF page 4]
+Suppose a component has two internal configurations that look identical through its current
+interface. We compress them together.
+Later, another component interacts with it in a way that reveals the difference. Our local
+compression was inadequate for the larger system.
+A useful language therefore needs to associate its guarantees with an explicit interface:
+A compiler guarantee would need to survive composition with environments that respect
+that interface.
+This is where the work on ports, boundaries, and relational state could become
+substantive language design.
+For an agent workflow, the important state may be a relation:
+Those relations can cross the boundaries of individual agents or processes. The language
+should be able to express them directly and track the consequences of changing them.
+The research question I would prioritize is:
+Can Obelisk’s structure give us local certificates that compose into a global
+preservation guarantee, without enumerating the entire combined state space?
+If we can answer that positively for a useful class of systems, we have a compiler
+contribution with a clear operational consequence.
+That is a stronger target than adding new syntax to the existing checker.
+Interface changes would have a precise meaning
+Suppose a checkpoint was valid under yesterday’s actions and observations. Today, a
+developer adds a new action that can expose information the checkpoint discarded.
+Which actions may enter?
+Which observations may leave?
+Which shared state can the component access?
+Which assumptions does it make about its environment?
+Which relations must remain represented across components?
+An approval belongs to a particular artifact version.
+A delegation belongs to a particular principal and set of actions.
+A result belongs to a particular set of assumptions.
+A checkpoint was certified for a particular interface.
+[PDF page 5]
+The language should identify that change and require a suitable representation or
+migration.
+It cannot reconstruct information that has already been discarded unless some other
+retained source contains it. But it can make the dependency explicit before the new
+interface is deployed.
+That could be valuable in systems where agents, tools, and permissions evolve
+independently.
+5. What would be new, and what already exists?
+We should draw from existing language research deliberately. Several neighboring ideas
+are already well developed:
+Existing work What it already contributes
+Automata 
+minimization
+Merging states that no allowed continuation can distinguish.
+Abstract 
+interpretation
+Reasoning about program behavior through sound abstractions 
+of its semantics.
+P Describing distributed systems with communicating state 
+machines and checking specifications.
+Koka Expressing and inferring computational effects through its type 
+system.
+Verus Writing specifications and proofs for executable Rust code.
+The first two provide mathematical foundations. The Cousots’ abstract-interpretation work
+explicitly studies how execution in an abstract domain can establish properties of concrete
+computations. people.csail.mit.edu P, Koka, and Verus are concrete language and tooling
+precedents for bringing behavioral specifications, effects, and verification into
+programming. P
+Our proposed contribution would have to be something specific, such as:
+Inferring persistent state from declared future interactions.
+Checking changes to memory representations at handoff and restart boundaries.
+Producing useful explanations when a proposed abstraction fails.
+Composing preservation guarantees through explicit relational interfaces.
+Using Obelisk-specific structure to make those analyses more tractable.
+[PDF page 6]
+A new language can be commercially worthwhile through a useful combination and
+implementation of established ideas. A claim of new language theory would require a more
+specific result.
+6. Where the geometry could enter
+I would give the geometry a precise role in the semantics or the compiler.
+For example, if an Obelisk module has a particular port structure, admissible
+transformations, and observable quantities, that structure could support:
+That gives a concrete test for incorporating a piece of the research:
+What can the compiler correctly infer, preserve, simplify, or reject because this
+structure is available?
+The finite workflow semantics could be one backend. A later probabilistic or continuous-
+system backend would need its own definition of behavior and equivalence.
+For example, a probabilistic backend must specify whether it preserves complete output
+distributions, selected expectations, or a bounded discrepancy. Those are different
+contracts. The deterministic checker does not automatically establish any of them.
+The language can eventually accommodate several kinds of systems, provided each has
+an explicit meaning.
+7. Why start with a small language?
+Because a small language can already provide the central capability.
+I would start with a language for operational protocols and persistent state, embedded
+alongside existing application code. A developer would write the relevant workflow contract
+and continue using Python, Rust, or TypeScript for the rest of the application.
+The initial language would include:
+A representation specialized to that module.
+An invariant that the compiler knows must survive.
+A certified transformation between representations.
+A lower bound that rules out a proposed realization.
+A composition rule that avoids analyzing every internal detail again.
+Finite state variables.
+Named actions, guards, and updates.
+[PDF page 7]
+The compiler could emit a state updater, a checkpoint representation, counterexample
+reports, and verification certificates.
+This also helps with a fundamental limitation: equivalence of unrestricted programs cannot
+generally be decided automatically. A general-purpose language cannot promise complete
+automatic answers about every program’s future behavior. cs.cornell.edu
+We can still support broader computation. We would give it explicit boundaries:
+An LLM call, for example, could propose an action through a declared interface. The
+persistent control state and the rules governing that action could remain in the analyzable
+part of the program.
+That gives the language a practical role without requiring us to model every possible
+natural-language response.
+8. The commercial case for a language
+A language would earn adoption if it removed work developers currently have to perform
+manually.
+The proposed experience would be:
+“Describe the workflow’s decisions and interactions. The tooling generates the state that
+must persist, checks checkpoint changes, and gives you a replay when an optimization
+breaks the contract.”
+That is a product hypothesis we can test.
+The comparison should include the full cost of using it: writing the specification, connecting
+it to the application, interpreting failures, and maintaining it as the workflow changes. We
+should compare it with explicit typed state and existing testing or verification tools.
+The hypothesis I would use is:
+Required observations, including rejection and failure outcomes.
+Declared external effects.
+Checkpoint and handoff operations.
+Preservation obligations for changes of representation.
+Exact automatic analysis for the finite core.
+Sound abstractions or supplied proofs for richer components.
+An explicit unresolved result when the available analysis cannot establish the claim.
+[PDF page 8]
+For a fixed collection of real workflows and held-out changes, this language
+reduces the total engineering effort required to prevent and repair state-loss
+regressions while preserving the required behavior.
+If that holds repeatedly, the language has a reason to exist. We could then build
+commercial tooling around integrations, release checks, runtime support, and maintaining
+those contracts.
+There is also a useful strategic progression:
+That turns individual findings into reusable programming machinery.
+What I would build first
+The next meaningful artifact would be a tiny language specification and compiler with one
+complete demonstration:
+We currently have the analysis backend and a low-level model format. We would still need
+the language front end, generated runtime, and the connection between compiler output
+and the verification claims.
+I would pursue an Obelisk language around persistent relational state and checked
+changes of representation. Its defining capability would be that a programmer can ask
+what a system must remember—and receive executable state, a scoped justification, or a
+concrete explanation of why the requested forgetting is impossible.
+1. The checker discovers a failure.
+2. The language expresses the rule behind that failure.
+3. The compiler generates or checks the implementation so that the same class of
+failure is caught earlier.
+1. Express the approval workflow in readable source.
+2. Compile it into the finite model our checker already accepts.
+3. Infer and emit a sufficient checkpoint representation.
+4. Reject the inadequate Boolean checkpoint with a replay.
+5. Change the workflow interface and show precisely when the old checkpoint stops being
+sufficient.

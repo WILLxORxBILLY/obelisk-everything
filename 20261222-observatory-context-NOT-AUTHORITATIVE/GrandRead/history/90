@@ -1,0 +1,17 @@
+1 90.1.15 C I’ll trace the four-bin comparison from the December 4 review to the original code and receipts, then build and check a standalone replay in `arena/profile_energy/`. I’ll use the computation-audit skill to verify which entries are analytic and which come from numerical fitting.
+2 90.1.80 C I found the original six-row output and the independent grid-check receipt. Rerunning v3 reproduced all six rows. The static comparison uses prescribed profiles and no fitted parameters. I’ll check the portable replay against each cell’s energy so an error can’t disappear in the preparation averages.
+3 90.1.138 A Recovered the four-bin static energy comparison on `main` under `arena/profile_energy/`. The standalone replay checks all 24 cell energies against the original v3 implementation. The largest relative difference was below \(10^{-9}\).
+
+| Cone half-angle | Localized I | Localized II | Localized II/I | Uniform ring II/I | Matching η on a 45° cone |
+|---|---:|---:|---:|---:|---:|
+| 30° | 1019.2971 | 2064.2347 | 2.025155 | 2.259347 | 3 |
+| 45° | 478.1755 | 1000.7941 | 2.092943 | 2.259347 | 1 |
+| 60° | 297.8017 | 646.3139 | 2.170283 | 2.259347 | 1/3 |
+
+The uniform-ring ratio is exactly \(37723892/16696815\). The localized energies use numerical quadrature for the angular contribution. Rerunning v3’s independent finite-difference check reproduced the localized ratios within 0.227%.
+
+**The calibrated rival matches every absolute cell energy.** The stiffness depends on slope \(k\) and directional material coefficient \(\eta\) through \(\eta/k^2\). Distinguishing those parameters requires an independent calibration. The observable also assumes that an interior profile can be imposed and its volume-integrated energy read. Exterior access to those operations remains open.
+
+**Fast check:** `python3 arena/profile_energy/replay.py` uses only the standard library. The changes are uncommitted for parent integration.
+
+[Replay](/Users/will/Developer/obelisk-v5/arena/profile_energy/replay.py) · [Original v3 entries](/Users/will/Developer/obelisk-v5/arena/profile_energy/v3_entries.csv) · [Derivation and source record](/Users/will/Developer/obelisk-v5/arena/profile_energy/README.md) · [Validated run receipt](/Users/will/Developer/obelisk-v5/arena/profile_energy/receipt/manifest.json)

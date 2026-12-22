@@ -1,0 +1,256 @@
+[PDF page 1]
+Read AGENTS.md , WALL.md  (header), and OPEN.md  (Substrate, Track T, and Pairing
+sections) first. Work in /Users/will/Developer/obelisk-v6  using isolated worktrees
+(git worktree add -b <branch> ~/Developer/obelisk-v6-wt/<name> origin/main ,
+cloning .lake  with cp -Rpc ), land every new Lean module through python3 -m
+tools.obelisk land <Module> --rebase , and verify with bash scripts/check.sh
+(check: ALL PASSED ). No sorry , no admit , no native_decide , at most the standard 3
+axioms (propext , Classical.choice , Quot.sound ).
+Your mission is to close the four concrete mathematical gaps currently open across
+Substrate/  and Track T , in order from fastest guaranteed locks to the hardest open
+problem:
+Target 1 — Close PairingOrder.lean  completely (n = 6, 10  +
+infinite group order of pairRotation )
+Read ObeliskV6/Analysis/Substrate/PairingMirrors.lean and
+ObeliskV6/Analysis/Substrate/PairingOrder.lean.
+Target 2 — Connect PairingSpace.lean  directly to
+Obelisk/Primitives.lean & arbitrary 2-channel lines
+Read ObeliskV6/Analysis/Substrate/PrimitivesBridge.lean, PairingSpace.lean , and
+PairingMirrors.lean .
+1. Close the two remaining exceptional levels n = 6  (cos(2θ) = -7/9 ) and n = 10
+(cos(2θ) = -3/5 ) by proving in Lean (via Niven's theorem / rational-cosine
+classification: if cos(π a / b) ∈ ℚ  then cos(π a / b) ∈ {0, ±1/2, ±1} ) that
+neither -7/9  nor -3/5  is cos(π a / b)  for any a, b > 0 .
+2. Lift cos_rational_angle_ne  + the n = 6, 10  cases to the actual operator/group-
+order theorem on pairRotation : prove that for every n ≥ 5 , ∀ k : ℕ, 0 < k →
+pairRotation^k ≠ 1  (the two pairing mirrors generate an infinite dihedral group
+inside Aut(Spin3) ).
+1. Compose PrimitivesBridge.meridianField  with pairingOp  so Obelisk.swap
+(meridianField_swap_eq_mul ), Obelisk.InInterior ,
+Obelisk.OnLateralInterface , and Obelisk.IsCell  have explicit operator-level
+theorems on the pairing space Sym₂(ℝ)  (e.g., InInterior ↔ det > 0 ,
+OnLateralInterface ↔ rank-1 projector / det = 0 , IsCell ↔ det ≤ 0 ,
+Obelisk.swap  = Jordan left-multiplication by μ(θ)  on the pairing space).
+[PDF page 2]
+Target 3 — Upgrade e3e8368  (Substrate : remove the assumed
+invariant inner product via compact-stabilizer averaging)
+Read ObeliskV6/Analysis/Substrate/AutDimension.lean, PrimitivesBridge.lean , and the
+e3e8368  boundary-symmetry module.
+Target 4 — Attack (S2)  (SheetsDisjoint n  for n ≥ 3 , the lone
+remaining gap in KrylovPBH.lean )
+Read ObeliskV6/Analysis/KrylovPBH.lean, Obelisk/Readings/ConeJointPBH.lean,
+engine/arena/certs/s2/REPORT.md, and OPEN.md  Track T obstructions 1–6 (do NOT
+reopen any of the 6 closed routes: mod-2/fixed-prime, Schur interlacing, Rayleigh bounds,
+higher flat q -moments, raw Green's form, or Bertrand-prime Newton polygons).
+2. Generalize PairingSpace 's channel/fusion-operator identities to an arbitrary two-
+channel line with quantum dimension d  (d² = 2 + 2 cos(2π/n) ), unifying
+PairingSpace , PairingMirrors , and PairingOrder  in one chain. Keep declared
+inputs (fusion dimension, recoupling matrix) cleanly stated in the module header.
+Currently e3e8368  derives QuadraticLaw  from boundary symmetry given an invariant
+inner product.
+Prove in Lean that for any finite-dimensional real space E  with a compact (or finite, e.g.
+SO(2)  / cyclic / dihedral) group G  of linear automorphisms preserving the cone and
+fixing e , averaging any base inner product over G  constructs a G -invariant inner
+product — discharging the "given an invariant inner product" assumption in favor of the
+minimal compact boundary-ray-transitive symmetry hypothesis (which sits right on the
+sharp boundary next to no_bilinear_mul_for_l1PlanewiseSquare ).
+1. First, prove SheetsDisjoint 3  (and 4  if clean) unconditionally in Lean (exact ℚ
+resultant/Bézout witness, extending sheetsDisjoint_two  in KrylovPBH.lean ) so
+cone_blind_over_time_eq_zero  becomes unconditional at n = 2, 3  (and 4 ).
+2. Second, run an exact Python discovery pass in engine/arena/certs/s2/  testing two
+unkilled proof routes for all n ≥ 3 :
+Route A (Direct 2D Joint-PBH bypass): Attack L_E u = λ u, L_I^T v = λ v,
+triP(u + v) = 0, λ ≠ 0 ⟹  u = v = 0  directly without needing spectral
+disjointness, using boundary/corner mass equations on the coupled pair (u, v) .
+Route B (Taper-parameter deformation / spectral perturbation): Parametrize the
+cone radial weight by r_p(ε) = 1 + ε·(2p + 1 - n)/n  (at ε = 0  the two sheets
+coincide; at ε = 1  we get Cone3D(n) ), and test whether a monotone/analytic or trace-
+power/resultant invariant separates the two sheets for all n .
+[PDF page 3]
+Land Targets 1, 2, and 3 one commit at a time as each passes bash scripts/check.sh ,
+then report exact status and findings on Target 4.
+The build cache is cloned into this worktree; now reading the pairing modules and
+OPEN.md  before writing any Lean.
+Reading is done; I’m now checking the landing tool and Mathlib’s Niven theorem, then
+writing the Target 1 module.
+The first build in this worktree is still running (it may be re-validating the cloned cache); I’m
+drafting the Target 1 module while it finishes.
+Target 1’s module is drafted and waiting on the build; meanwhile I’m reading the two-sheet
+engine code for Target 4.
+Still waiting on the first build (the cloned cache predates a comment-only commit, so
+modules are recompiling); checking whether a fresher cache exists in another worktree.
+I’m still waiting on the build: the “14” count hasn’t changed, since those oleans were
+already there and stale ones get overwritten. The work has moved to AutDimension. I’m
+also wondering whether the rebuild is triggered by a source change or was just clearing old
+files. Meanwhile I’ll write the taper probe.
+The build is stalled at AutDimension  because the machine is under memory pressure from
+other sessions. I’m writing the probe for the two Target 4 routes meanwhile, with its kill rules
+fixed before the first run.
+Created taper_probe.py, ran 2 commands, finished a background command, 1 still running
+The Substrate build finished, so I can now compile the Target 1 module; the taper probe is
+still running in the background.
+not delivered: it expired · Message from another session · From: Ongoing sessions review
+Only one of these sessions bypasses permissions. Messages get through when both do or
+neither does.
+Fixing two naming errors in the Target 1 module (Niven’s theorem is niven  at top level;
+planeRot  already exists), then recompiling.
+Record every exact kill or surviving mechanism in engine/arena/certs/s2/  before
+writing general-n  Lean.
+export PATH="$HOME/.elan/bin:$PATH" && python3 - <<'EOF'import pathlibf = 
+pathlib.Path('ObeliskV6/Analysis/Substrate/PairingInfinite.lean')s = 
+[PDF page 4]
+ObeliskV6/Analysis/Substrate/PairingInfinite.lean:280:71: warning: Used tac1 <;> tac2
+where (tac1; tac2)  would suffice
+ObeliskV6/Analysis/Substrate/PairingInfinite.lean:280:71: warning: Unused tactic linter:
+<;>  can be replaced with ; . lake env lean
+ObeliskV6/Analysis/Substrate/PairingInfinite.lean 4.47s user 5.68s system 32% cpu 31.214
+total · refine Prod.ext ? (Prod.ext ? ?) <;> simp [spin3Law, mirrorOne] <;> ring · refine
+Prod.ext rfl (Prod.ext rfl ?) simp [spin3Law, mirrorOne] /-- The second mirror is an
+automorphism of the law. -/ theorem mirrorAxisEquivisAut (u v : ℝ ) (h : u ^ 2 + v ^ 2 = 1) :
+IsAut spin3Law (mirrorAxisEquiv u v h) := by refine ⟨ fun x y => ?, ?⟩  · refine Prod.ext ?
+(Prod.ext ? ?) · simp only [mirrorAxisEquiv_apply, spin3Law, mirrorAxis] linear_combination
+(-(4 u ^ 2 (x.2.1 y.2.1 + x.2.2 y.2.2))) * h
+I’m fixing a linter warning about <;>  where a sequence would do, at line 280. After the
+simp step only one goal is left, so the second <;> ring  can go. I’m restructuring that block
+with refine  and then a plain ring .
+Now I’m checking whether the ring  after the simp  is needed, since only one goal should
+remain there. I’m pointing the land command at the pairing module and looking at the
+untracked files so I only stage what belongs to this target. I also need to update the docs in
+the same commit, starting with the Substrate module count in OPEN.md.
+f.read_text()old = s[s.index("  refine ⟨m.natAbs, ?_⟩\n  rw 
+[hθ]"):s.index("/-- The axis of the second mirror")]new = '''  refine 
+⟨m.natAbs, ?_⟩  have hkpos : (0 : ℝ) < k := by exact_mod_cast hk  have e 
+: π * (m.natAbs : ℝ) / k = |π * m / k| := by    rw [Nat.cast_natAbs, 
+Int.cast_abs, abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos hkpos]  
+rw [hθ, e, Real.cos_abs]
+'''s = s.replace(old, new)s = s.replace('''      rw [infinite_zpowers, ← 
+orderOf_eq_zero_iff]      exact orderOf_pairRotationEquiv n hn d s hd0 hd 
+hs''', '''      exact Set.infinite_coe_iff.mp (infinite_zpowers.mpr        
+(orderOf_eq_zero_iff.mp (orderOf_pairRotationEquiv n hn d s hd0 hd 
+hs)))''')s = s.replace('''    refine Prod.ext rfl (Prod.ext ?_ ?_) <;> 
+simp [mirrorAxis] <;> ring  map_smul' c x := by''', '''    refine 
+Prod.ext rfl (Prod.ext ?_ ?_) <;> simp [mirrorAxis] <;> ring  map_smul' c 
+x := by''')f.write_text(s)EOF(time lake env lean 
+ObeliskV6/Analysis/Substrate/PairingInfinite.lean) 2>&1 | grep -v 
+"^$\|Hint\|\[apply\]\|Note:" | head -40; sed -n 280,290p 
+ObeliskV6/Analysis/Substrate/PairingInfinite.lean
+export PATH="$HOME/.elan/bin:$PATH" && python3 - <<'EOF'import pathlibf = 
+pathlib.Path('ObeliskV6/Analysis/Substrate/PairingInfinite.lean')s = 
+f.read_text()old = "  · refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp 
+[spin3Law, mirrorOne] <;> ring\n  · refine Prod.ext rfl (Prod.ext rfl ?
+_)\n    simp [spin3Law, mirrorOne]"new = "  · refine Prod.ext ?_ 
+[PDF page 5]
+30:- A join with no grid and no labelling (Analysis.Substrate.PairingSpace ): the law of
+the 31: emergent boundary, spin3Law , is exactly the real symmetric operators on the two-
+dimensional pairing space of 33: the symmetrised operator product (pairingOp_mul ),
+identity as unit, half the operator trace 37: carries one meridian to the one at a right angle
+(pairingOp_repair , repair_isAut , 40: Taken from the literature, not proved: the
+dimension count of the pairing space and the 42: swap of the two fields as an operator on
+the pairing space; the cells as operators; the same 45:- The two pairing mirrors
+(Analysis.Substrate.PairingMirrors ): for a line with two fusion 46: channels and
+quantum dimension d , each way of pairing four endpoints gives a mirror of the emergent
+boundary, 48: pairingOp_mirrorAxis , pairRotation_apply ). For the Ising line they are
+at a right angle and 53: Proved (Analysis.Substrate.PairingOrder ,
+cos_rational_angle_ne ): for d² = 2 + 2cos(2π/n)  57: (~/Developer/lean-
+push/pairing-mirrors , the conjecturer bot's claim, run at levels it did not 101:
+(Readings/Pairing/ ; see README.md ). The Lean of obelisk-v3 is here as 140:
+PrimitivesBridge , Necessity , BoundarySymmetry , PairingSpace , PairingMirrors ,
+PairingOrder ) formalizes metric-free quadratic emergence over ℝ : from a formally real
+218: - Algebraic observability vs numerical conditioning & rival scope: Track T
+studies exact algebraic Kalman observability ⋂ _{k ≥ 0} ker(R L^k)  for a known
+generator L  over ℚ . On the half-diagonal tw 306:
+Obelisk/Readings/Pairing/Chain.lean  EndResponse ): proves even_orders_vanish
+for all L  332:- Whether the setpoint matchings of Readings.SetpointPairing  and the
+fusion channels of 335: on every line the depths are lost. So calling both "pairing
+information" is an analogy. Not in 396: two-sided host, ring weight suffices for pooled
+readings to separate pairings (anisotropic flat 480: conductance); a signed four-bin pairing
+contrast on the boundary, strictly positive on the cone host under 504: - codex/four-
+block-pairing  (pushed 7 December): the four-block odd ℤ /4 gluing codes, 935 orbits,
+555: Open: whether the pairing question of Readings.SetpointPairing  (equal one-body
+records) is 569: Euclidean pairing (ESTABLISHED LITERATURE: Goyal et al.; Bengtsson–
+Weis–Życzkowski; Zhou–Chen). 571: this is a statement about that pairing, not a reason for
+slope 1. The audit found no published 681: isometric pairing is not the boundary's. A model
+whose modes live only inside has no mirror 691:- With pairings read as configurations of
+cells (as the Lean invariants define them), pairing 693: endpoint record differ in pairing, with
+no label (Readings.Counterexamples , 695: general case on the cells:
+Readings.SetpointPairing ). Readings.NonInvertibility  equates "pairing
+(Prod.ext ?_ ?_) <;> simp [spin3Law, mirrorOne]\n    ring\n  · refine 
+Prod.ext rfl (Prod.ext rfl ?_)\n    simp [spin3Law, mirrorOne]"assert old 
+in sf.write_text(s.replace(old, new))EOFlake env lean 
+ObeliskV6/Analysis/Substrate/PairingInfinite.lean 2>&1 | grep -v 
+"^$\|Hint\|\[apply\]\|Note:" | head; grep -n -i "pairing" OPEN.md | cut -
+c1-220 | head -30
+[PDF page 6]
+information" with 696: "non-invertible label" only for pairings read as vectors of a fusion
+space. Which reading 781:- Whether a pairing is a configuration of cells or a vector of a
+fusion space. On the first 782: reading, pairing information needs no non-invertible label
+(Readings.Counterexamples ,
+Created 2 files
+hey wil you pause on this really quick and just give me a progress report and then lay out
+what still needs to be done?
+The user wants me to pause and give a progress report, so I’ll stop the tool work and
+summarize where things stand. The background probe is still running, and I should mention
+that. I’m leaving it going since it’s harmless, and I’ll focus on the report.
+Paused. Nothing is committed or pushed yet; the only thing still running is the exact probe
+for Target 4, in the background.
+Where things stand
+Target 1 (close PairingOrder ): written and compiling, not yet landed.
+The new module PairingInfinite.lean compiles with no errors and no warnings. It proves:
+Target 2 (join to Primitives , general two-channel line): designed, no Lean yet.
+Target 3 (remove the assumed inner product): designed, no Lean yet.
+The design goes further than the brief: given an invariant inner product, the cone statement
+is pure algebra. A group that fixes e  and is transitive on boundary rays forces the cone to
+be the positive cone of a QuadraticLaw , with no “preserves the cone” hypothesis needed.
+PairingInfinite.lean
+taper_probe.py
+View changes
+cos_rational_angle_ne_six  and cos_rational_angle_ne_ten : the two missing
+levels, by Mathlib’s Niven theorem (−1/3  at n = 6 ; −3/5  for the double angle at n =
+10 ).
+cos_rational_angle_ne_all : no rational angle for every n ≥ 5 .
+pairRotation_iterate_ne_id , pairRotationEquiv_pow_ne_one ,
+orderOf_pairRotationEquiv : no positive power of the product of the two mirrors is
+the identity, for every n ≥ 5 .
+pairingMirrors_closure_infinite : the two mirrors are involutions and
+automorphisms of spin3Law , and the subgroup they generate is infinite. The explicit
+isomorphism with DihedralGroup 0  is not written.
+[PDF page 7]
+Target 4 (SheetsDisjoint ): certificates generated, probe running.
+What slowed this down: the build cache in the main checkout does not hold the Substrate
+modules, so they had to be compiled here, on a machine short of memory because other
+sessions are building too. The first build took about 25 minutes.
+What is left
+The Lean proof text for SheetsDisjoint 3  is generated (degree-5 polynomials,
+adjugate rows, an integer Bézout combination) but not yet compiled. The generator
+matches the existing n = 2  polynomials and also covers n = 4 .
+taper_probe.py is written with its kill rules fixed before the first run. That first run, at
+sizes 3 and 4, had not finished when I paused.
+Found and checked symbolically for n = 2..5 : the interior sheet at taper ε  is the
+exterior sheet at taper −ε , after relabelling (p, q) → (n−1−q, n−1−p) . So (S2) says
+one family, at ε = 1  and ε = −1 , shares no nonzero eigenvalue.
+One kill so far: a fixed linear functional on the sensor cannot separate the sheets. Both
+image spaces are all n − 1  mean-zero dimensions, at n = 3..6 .
+1. Land Target 1: update the PairingOrder  header and OPEN.md , run the land
+command, run the full check, commit, push. The full check will be slow, since the guard
+file for the Analysis layer has to rebuild.
+2. Write and land Target 2:
+the operator theorems for InInterior , OnLateralInterface , IsCell  and swap
+on the pairing space;
+the general line of quantum dimension d  (recoupling as a mirror, the fusion rule in
+the law, the Ising line as the case d² = 2 ).
+3. Write and land Target 3:
+averaging over a finite group, and over a compact group with Haar measure;
+the boundary-symmetry theorem with no inner product in its hypotheses;
+the cone form described above.
+4. Target 4:
+I do not expect a proof of (S2) for every n  from this session. The realistic outcome is n
+= 3  (and perhaps 4 ) unconditional in Lean, plus a recorded verdict on the two routes.
+compile SheetsDisjoint 3 , and 4  if the proof stays a reasonable size;
+read the probe’s results and record every kill or survivor in
+engine/arena/certs/s2/  and OPEN.md ;
+report.
+[PDF page 8]
+Shall I carry on from step 1?
+Stay paused
+Staying paused. The background probe may still be running; it only writes its own log file
+and changes nothing else. Say the word if you want it stopped too.

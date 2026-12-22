@@ -1,0 +1,213 @@
+1 120.1.14 U you ought to read the latest claude sessions and advise. there is so much actual confusion
+
+2 120.1.15 C I’ll read the latest Claude sessions for this repo, then check the points of disagreement against your latest instructions and the files they refer to.
+3 120.1.73 C I found the point where the advice changed. Claude first treated repeated results as evidence about Obelisk, then dismissed them and steered toward market data. I’ll check what the runs actually held fixed, including what “1713” refers to.
+4 120.1.95 C The experiment record corrects Claude’s last summary. Fill 1713 supplied a reference forecast, and later runs also changed costs, state preparation, wiring, and the classical or quantum rule. I’ll use the Parallel web search skill to check the narrower comparison Claude made to Hoffman, Fields, and Helstrom.
+5 120.1.152 A **I’d keep the next test in simulation and hold off on market and migration data.** I read the latest Claude sessions and checked their claims against the experiment records. The confusion came from treating three different findings as interchangeable: a forecast can work in a particular game, a search method can find planted signals efficiently, and a feature of Obelisk’s geometry can make a measurable difference. The first two happened. The third is still open.
+
+### What the runs actually showed
+
+- **1713 was a reference run.** It was the target of a classical forecast whose decoder came from the earlier 1712 forecast. Some later batches reused that detector. Others changed cost, starting states, wiring, slope, or the classical versus quantum payoff. Your objection still holds: fresh layouts tell you how a result travels across layouts. To learn when it survives a change of rules, vary the rules directly. [Relay experiment record](/Users/will/Developer/obelisk-v2/lab/specs/quantum-state-model.md:312)
+- **The axle experiment found a real effect with a narrower explanation.** Scrambling the chart angles hurt the relay on all 30 fresh layouts. A smooth direction field around a horizontal axis performed about as well as Obelisk’s axle. A quarter-turn also changed copying probabilities while preserving every angle between neighbors, because the pulse and detector face fixed directions. That leaves two effects to distinguish: how well neighboring states line up, and how they line up with the reader. [Axle results](/Users/will/Developer/obelisk-v2/lab/axle_results.md:25)
+- **The search and Bell results are worth keeping.** The search recovered more planted signals in clusters at high read budgets, with weaker results on scattered signals and some false alerts. The Bell game found a quantum advantage on 2.64% of linked pairs after one update under the simulator’s supplied coupling. That’s a concrete result for a different game from the relay. Reflected partners also tended to get stronger links by construction, so their high win rate leaves the role of reflection unresolved. [Search results](/Users/will/Developer/obelisk-v2/lab/seam_k2_results.md:1) · [Bell game results](/Users/will/Developer/obelisk-v2/lab/saved-scratch/2026-11-20/epr-bell/games_results.md:29)
+
+### The bar for a game result
+
+You were right to push back on the higher bar. Hoffman and Fields coauthored a theorem about specified strategies and payoffs. Obelisk can make a claim of the same kind. A simulation win supports a claim about the games tested, and a proof can extend it across a defined class. A market claim would need market evidence. Helstrom gives one exact starting point: under the binary-qubit interpretation, the quasi boundary is where the best measurement ties the best guess. That result gives you a benchmark for a single read. How reads and actions across cells change the game is the open part. [Fitness Beats Truth](https://link.springer.com/article/10.1007/s10441-020-09400-0) · [Helstrom’s paper](https://link.springer.com/article/10.1007/BF01007479) · [Decision interpretation](/Users/will/Developer/obelisk-v2/lab/saved-scratch/2026-11-20/outreach/ANSWERS.md:137)
+
+### What I’d test next
+
+Keep the 45° geometry fixed and ask **whether its two setpoints help an agent decide where to spend its next read**. Give both policies the same readings, budget, and payoff. Compare a policy that uses the two setpoints with a strong policy that uses the same state and neighbor information. Generate the hidden signals independently of the setpoint rule, and score how much each policy learns per read at a matched false-alert rate. Run that comparison across a small, declared set of configurations that vary preparation, wiring, and whether a read can affect the next state. Pick the regimes where you expect the setpoints to help before scoring, then repeat those on fresh layouts.
+
+I’d revise Claude’s proposed unequal-arm control before running it. On the fixed 45° cone, the radial and vertical projections have equal lengths by definition. Moving their endpoints changes what gets read. If the question is whether equal *weight* matters, keep both endpoints fixed and vary their weights. If the question is whether the *slope* matters, run a separate comparison with the metric and read costs fixed. That gives each outcome a clear meaning and keeps the geometry invariant in the main experiment. [Canonical setpoints](/Users/will/Developer/obelisk-v2/canon/geometry.md:93)
+6 120.1.163 U okay run that test. keep the geometry fixed and actually vary the rules this time. i want to see when the two setpoints help you decide where to look and when they don't.
+
+7 120.1.164 C I’ll build the test around the fixed 45° cone, seal the comparisons before scoring, and vary the signal preparation, wiring, and read feedback. Both policies will get the same observations and budget.
+8 120.1.198 C The experiment will use the same seeded cone in 24 rule combinations. I’ll compare the two-setpoint policy against a policy that can already use radius, height, angle, and neighbors. I’ll also test each setpoint alone, so we can tell whether using both helps.
+9 120.1.275 C Both evaluation batches are complete. At 12,000 reads, the two-setpoint policy tracked the raw-coordinate policy closely in nearly every regime. I’m checking the earlier budget and the single-setpoint comparisons to see where the geometry helped before most signals were found.
+10 120.1.311 A **The two setpoints helped find signals arranged in radius and height bands. A search that used radius and height directly captured almost all of the same gain.**
+
+I kept the 45° cone and both setpoints fixed. I crossed four signal preparations with local or degree-preserving rewired links and three feedback rules that made subsequent signals weaker, unchanged, or stronger. I froze the policies before scoring 48 test layouts and 48 fresh replication layouts across all 24 rule combinations.
+
+| When | What happened |
+|---|---|
+| **Radius and height bands, rewired links, suppressing feedback** | At 12,000 reads, both setpoints found **1.65 more signals** than plain search in replication. They gained **0.75** over the stronger single setpoint and **0.08** over direct radius-and-height search. |
+| **Diagonal bands, rewired links, no feedback** | At 6,000 reads, both setpoints found **0.98 more signals** than the raw-coordinate policy in the first batch and **0.85 more** in replication. The midpoint alone matched both setpoints, and the lead was gone at 12,000 reads. |
+| **Blobs, rewired links, suppressing feedback** | The raw-coordinate policy found **0.52 more signals** in the first batch and **0.33 more** in replication. Training had assigned zero weight to the setpoints in this regime, so the gain came from the raw policy’s extra neighborhood information. |
+
+At the primary 12,000-read budget, **23 of 24 regimes were within the predeclared margin of one signal**, with one replicated loss and zero replicated wins against the raw-coordinate policy. False alerts were similar in replication, occurring in 19 of 1,152 worlds with both setpoints and 18 with raw coordinates.
+
+The practical result is that the two setpoints give a useful way to choose where to look when signals follow radius or height bands. In this experiment, the raw coordinates carried that same advantage. Feedback changed overall discovery much more than the choice of routing policy.
+
+[Full results and uncertainty intervals](/Users/will/Developer/obelisk-v2/lab/setpoint_search/results.md) · [Advance protocol](/Users/will/Developer/obelisk-v2/lab/setpoint_search/protocol.md). The experiment checks and all 53 existing JavaScript tests passed.
+11 120.1.320 U okay but we never actually read at the setpoints. run that version next. keep the geometry fixed, let the read act back on the state, and see when reading both beats reading one or the midpoint for the same cost.
+
+12 120.1.321 C I’ll build this version so the instrument reads the boundary points themselves. Each read will update the state seen by the next read, and every policy will spend the same total budget.
+13 120.1.344 C I’ll put a hidden signal on the cone boundary and give each policy exactly two reads. The comparison includes both setpoint orders, either setpoint twice, and the midpoint twice. The first read changes the boundary field before the second, and a passive control will show what that change contributes.
+14 120.1.413 C Both batches show a clear split. Reading both helped most when the signal changed sign between parts of the boundary under a shared background. Repeating one location did better for narrow peaks. The simulated state updates also agree with the exact accuracy calculation, so I’m checking how much of each result comes from the feedback rule.
+15 120.1.434 A **Reading both setpoints won in 15 of the 24 rules with active feedback. Repeating one location won in the other nine.** Twelve of the split wins and eight of the repeat wins were at least one percentage point in both batches.
+
+I kept the 45° cone fixed and read the boundary field directly. Each policy spent exactly two reads, and the first read changed the field before the second. The repeat policy could choose the radial point, vertical point, or midpoint for each cell before seeing either outcome. The field and feedback were classical simulation rules. [Protocol](/Users/will/Developer/obelisk-v2/lab/setpoint_readback/protocol.md)
+
+| When | What happened on fresh layouts |
+|---|---|
+| **The signal changed sign along the boundary against a shared background.** | With broad suppression, reading both reached **83.71% accuracy**, versus **74.32%** for the best repeat. The 9.39-point gap was larger than the 5.65-point gap with passive reads. The two locations helped distinguish the sign change from the shared background. |
+| **The signal was concentrated in a narrow peak.** | With local background and broad reinforcement, reading the midpoint twice reached **63.06%**, ahead of both setpoints at **61.65%**. Choosing the best repeat location per cell reached **69.08%**. |
+| **The signal favored one side.** | With the same preparation and shared background, broad suppression gave both setpoints a **2.69-point lead**. Broad reinforcement flipped the result to a **1.47-point lead** for repeating the stronger endpoint. |
+
+That last comparison isolates the role of feedback: **the same geometry and starting signal favored a different place for the second read when the update rule changed.**
+
+The explicit state-update simulations agreed with the exact accuracy calculation within **0.33 percentage points** across both batches. All 53 existing JavaScript tests passed. [Full results](/Users/will/Developer/obelisk-v2/lab/setpoint_readback/results.md)
+16 120.1.443 U okay now run the quantum version. keep the geometry fixed, let the first measurement change the state, and see when reading both setpoints beats reading one or the midpoint twice for the same cost.
+
+17 120.1.444 C I’ll run the same two-read comparison with quantum measurements at the three boundary locations. I’ll apply the first outcome’s state update before the second read and compare both setpoint orders with repeating either endpoint or the midpoint.
+18 120.1.471 C I’ll model each boundary location as a qubit in a joint state. The test will vary the signal, phase noise, and measurement rule, including weak measurements that leave information available on a repeat read. I’ll also include a preparation where the hidden bit lives in correlations, so we can check whether two locations reveal something either location alone misses.
+19 120.1.530 C Both batches are complete. The largest split gains came when the hidden bit was stored in correlations between qubits. Repeating the midpoint did better when a local rotation made the signal readable there on the second measurement. I’m checking the direct midpoint comparison and how that result changes with setpoint separation.
+20 120.1.557 A **Reading both setpoints won when the hidden bit was stored in correlations between the qubits. Repeating one location won when the first measurement made a local signal readable there on the second pass.**
+
+I kept the 45° cone fixed and simulated a qubit at each boundary address. Every policy spent two measurements on the same prepared state. The second measurement used the state left by the first outcome. The repeat policy could choose either setpoint or the midpoint before seeing either outcome. [Protocol](/Users/will/Developer/obelisk-v2/lab/setpoint_quantum/protocol.md)
+
+| When | Result on fresh layouts |
+|---|---|
+| **The bit was encoded in relative phase between qubits.** | With shared phase noise, reading both reached **65.75%** with projective measurements and **54.77%** with weak measurements. Repeating any single location, including the midpoint, stayed at **50%**. |
+| **The signal was local and the first read rotated only the measured qubit.** | Reading both stayed at **50%**. Reading the midpoint twice reached **55.35%**, and choosing the best repeat location reached **57.89%**. |
+| **That same rotation also reached the other setpoint.** | For arm lengths below **0.20**, reading both beat the midpoint twice by **2.18 percentage points** and the best repeat by **0.85 points**. The best repeat regained the lead at larger separations. |
+
+Across 60 rule combinations, splitting won in **20**, repeating won in **16**, **22** tied, and **2** were unresolved. The strongest result is the reversal with distance: the same local signal favored revisiting one point or moving to the other depending on how far the first measurement’s update reached.
+
+I checked 2,400 outcome branches against full three-qubit density matrices. Sampled accuracy agreed with the exact calculation within **0.30 percentage points**, and all 53 existing JavaScript tests passed. [Full results](/Users/will/Developer/obelisk-v2/lab/setpoint_quantum/results.md)
+21 120.1.566 U okay now test whether the two setpoints are special or if any two points would do. keep the cone fixed and compare them with other pairs matched for separation, same two-read cost and same quantum state update.
+
+22 120.1.567 C I’ll compare the two setpoints with other boundary pairs at the same separation. I’ll keep the two-read budget and quantum update rule fixed, then check whether any advantage comes from the setpoints’ placement on the field.
+23 120.1.596 C I’ll use two kinds of controls. Rotating or sliding a pair along a meridian preserves its height gap. Tilting it or placing it across a level ring trades some or all of that height gap for azimuthal separation while keeping the same distance. All candidate addresses will be prepared in one joint state, so the comparison changes where we read.
+24 120.1.673 A **Equal separation alone didn’t predict which pair would win.** Rotating the setpoints around the cone tied exactly across all 70 rules. Changing the pair’s orientation or where it crossed the signal could help or hurt, even at the same distance and with the same quantum state update.
+
+I tested six matched controls on 48 layouts. All candidate addresses were part of one 15-qubit starting state per trial, and every pair spent two reads. The distance-dependent update at the second address matched across pairs to floating-point precision. [Protocol](/Users/will/Developer/obelisk-v2/lab/setpoint_pair_control/protocol.md)
+
+| Signal | Result on fresh layouts |
+|---|---|
+| **Phase varied with height** | The setpoints reached **63.08%**, versus **57.95%** for a tilted pair and **56.00%** for a random pair at the same distance. Resampling on another meridian gave **63.01%**. Sliding the pair to straddle the known phase transition raised accuracy to **67.49%**. |
+| **Phase varied around the cone** | The setpoints stayed at **50%**. An equally separated pair across a level ring reached **58.95%**. |
+| **Signal was uniform** | Every pair tied on every cell. |
+
+The setpoints have a concrete geometric property: at a fixed chord length, a pair on one meridian spans the largest possible height difference. That helped when the signal varied with height. A different meridian could do just as well, and a better-placed pair could do better.
+
+I checked 7,840 quantum outcome branches against density-matrix calculations. All 53 existing JavaScript tests passed. [Full results and uncertainty intervals](/Users/will/Developer/obelisk-v2/lab/setpoint_pair_control/results.md)
+25 120.1.682 U okay now hide the signal direction and center. keep the cone and quantum update fixed and see if the setpoints are a better starting guess than other equally separated pairs. count any scouting reads against the same budget.
+
+26 120.1.683 C I’ll hide the signal direction and center from the policies and charge every scouting read to the same budget. I’ll compare a setpoint start with other equal-distance starts, including a round where there’s only enough budget for the first pair.
+27 120.1.710 C I’ll keep projective X measurement fixed and test budgets of two, four, and six reads on the same prepared state. The longer-budget policies can use early outcomes to choose another pair, and I’ll compare them with policies that commit all their reads up front. The two-read test isolates the starting guess.
+28 120.1.792 C The two-read test is in: the setpoints beat a random matched chord, but the tilted pair and the pair centered at the public prior height both did better. I’m verifying the longer budgets and separating the gain from extra reads from the gain from choosing where to read after the scout.
+29 120.1.802 A **The setpoints were a useful blind start, but they weren’t the best one.** With height and azimuth signals equally likely, they beat a random equal-distance pair at two reads by **0.55 percentage points**, tied their rotated copy exactly, and scored essentially the same as a resampled meridian. A tilted pair and a meridian pair centered at the public prior height of **0.5** both did better.
+
+| Total reads, scouting included | Start at setpoints | Best fixed first pair | Choose first pair from geometry and prior |
+|---:|---:|---:|---:|
+| 2 | 56.44% | 58.05% · prior-center meridian | 59.64% |
+| 4 | 69.83% | 71.33% · random chord | 72.48% |
+| 6 | 75.04% | 75.46% · resampled meridian | 75.71% |
+
+The two-read result shows the tradeoff: the setpoints got **62.89%** when the hidden phase varied with height and **50.00%** when it varied around the cone. The tilted pair got **57.93%** and **57.32%**, respectively. With more reads, the choice of first pair mattered less. Starting at the setpoints, using scout outcomes to choose the next pair gained **0.26 points at four reads** and **0.92 at six** over planning the same number of reads up front.
+
+I held the cone and projective quantum update fixed. Every policy used one prepared state throughout, and every scout counted toward the budget. The policies knew the two possible phase patterns and their prior weights. The realized direction and center were held out on all 48 layouts. [Full results](/Users/will/Developer/obelisk-v2/lab/setpoint_blind/results.md) · [Protocol](/Users/will/Developer/obelisk-v2/lab/setpoint_blind/protocol.md)
+30 120.1.811 U okay now let the signal run in any direction, including a mix of height and azimuth, and keep its center hidden. keep the cone, quantum update, and paid scouting budget fixed. do the setpoints still help as a first guess?
+
+31 120.1.818 C I’ll replace the two possible signal directions with a continuous angle, so each hidden signal can combine height and azimuth. I’ll keep the same matched pairs, projective update, and two-, four-, and six-read budgets. I’ll report the overall result and where it changes as the hidden angle tilts away from height.
+32 120.1.906 C Both batches are in. At two reads, the setpoints beat the random, tilted, and level pairs on average. A meridian pair centered at the public prior height of 0.5 still did better. I’m checking that first-pair score directly from the two-qubit probabilities.
+33 120.1.916 A **Yes. With the signal direction drawn continuously and its center hidden, the setpoints beat a random equal-distance pair by 2.02 percentage points at two reads.** They also beat the tilted and level pairs in both batches. A rotated copy and a resampled meridian performed about the same, and a meridian pair centered at the public prior height of **0.5** did better.
+
+| Total reads, scouts included | Setpoints first | Best fixed first pair | Prior-based selector |
+|---:|---:|---|---:|
+| 2 | 57.44% | 58.50% · prior-centered meridian | 58.95% |
+| 4 | 69.60% | 69.98% · resampled meridian | 71.11% |
+| 6 | 73.78% | 73.94% · resampled meridian | 74.19% |
+
+The setpoints held up for **mixed directions**. At 30–60° from height, they scored **58.29%**, versus **56.47%** for the tilted pair. At 60–90°, the level pair led **58.11% to 51.72%**. Starting at the setpoints, using scout outcomes to pick the next pair added **0.60 points at four reads** and **1.06 at six** over preplanning the same number of reads.
+
+I reused the same 48 layouts, matched pairs, and projective quantum update. Every read acted on the same prepared state, including scouts. The conclusion applies to this continuous phase model with a uniform direction prior. [Full results](/Users/will/Developer/obelisk-v2/lab/setpoint_oblique/results.md) · [Protocol](/Users/will/Developer/obelisk-v2/lab/setpoint_oblique/protocol.md)
+34 120.1.925 U okay so what does this suggest so far?
+
+35 120.1.930 A **Obelisk’s two setpoints look useful as a first measurement when reads are scarce.** They give you a specific place to look before you know the signal’s center or direction. In the continuous-direction quantum test, that choice bought about **two percentage points over a random pair at the same distance** with only two reads. Another pair on a meridian did about as well, and a pair centered using the public prior did better. [Blind test results](/Users/will/Developer/obelisk-v2/lab/setpoint_oblique/results.md)
+
+The most revealing result is **when the advantage reverses**. At a fixed distance, the setpoints span as much height as possible. That helped even for signals tilted 30–60° away from height. When the signal ran mostly around the cone, a level pair did better. And in the quantum tests, two locations could reveal a correlation that either location alone missed, while an outcome-dependent rotation could make revisiting one location more informative. So where to look depends on both **how the signal is arranged** and **what the first read does to the state**. [Matched-pair controls](/Users/will/Developer/obelisk-v2/lab/setpoint_pair_control/results.md) · [Quantum readout results](/Users/will/Developer/obelisk-v2/lab/setpoint_quantum/results.md)
+
+That gives your idea of *knowing where to look* a concrete meaning: **use geometry to choose an opening read, then use what comes back to choose the next one.** By six reads, starting at the setpoints or at a random matched pair gave essentially the same accuracy. The clearest value so far is in the opening move. The cone stayed fixed throughout, so the evidence is about how to use the setpoints. The contribution of the equal arms themselves remains open.
+36 120.1.939 U okay now test whether the equal arms themselves matter. keep the quantum update, hidden signal, and paid scouting budget fixed, and compare against unequal arms with the same distance between read points.
+
+37 120.1.946 C On the fixed cone, the canonical radial and vertical projections are necessarily equal. I’ll isolate arm length by keeping the two read points fixed and moving their common vertex so the arms stay perpendicular but become unequal. The hidden field, quantum update, and scouting budget will stay the same.
+38 120.1.999 C The geometry checks passed for 3:2, 2:1, and 3:1 arms in both directions, with the read points held fixed. The quantum replay is running on the same layouts and hidden draws as the equal-arm run, so I can compare the scores directly.
+39 120.1.1031 A **Equal arms made exactly zero difference under the current quantum readout rule.** I moved the common exterior vertex to create perpendicular **2:1 arms**, keeping the actual read points and their separation fixed. I reran the same hidden signals on all 48 layouts with the same quantum update and paid scouting budgets. Both score ledgers were byte-for-byte identical.
+
+| Total reads, scouts included | Equal arms | 2:1 arms |
+|---:|---:|---:|
+| 2 | 57.44% | 57.44% |
+| 4 | 69.60% | 69.60% |
+| 6 | 73.78% | 73.78% |
+
+The unchanged instrument acts at the boundary addresses. With those addresses fixed, every outcome has the same probability and leaves the same state for the next read. So the earlier advantage came from **where the setpoints put the reads**, and this experiment isolates that advantage from arm equality. Testing a physical effect of the lengths would require a rule in which the measurement travels along the arms or its cost depends on their lengths.
+
+[Full results and geometry checks](/Users/will/Developer/obelisk-v2/lab/setpoint_arm_control/results.md)
+40 120.1.1040 U are you treating the space projected by the arms as the space available for "work" to be done across the boundary?
+
+41 120.1.1045 A No. In the experiments so far, the arms located two boundary points, and the quantum update acted at those points. The equal-arm test changed the region spanned by the arms while keeping the read points fixed. It tells us how the endpoint-based instrument behaves.
+
+If by **space available for work** you mean the triangle enclosed by the two arms and the boundary segment between their feet, then **equal arms give you the largest such region** at a fixed distance between the feet and a fixed right angle. The 2:1 arms I tested enclose **80% of the area** of the equal-arm pair.
+
+So there’s a concrete question the replay left open: **does the amount of state change we can produce across the boundary depend on the size or shape of that region?** That would give the projected space a role in the quantum update itself.
+42 120.1.1054 U zoom the fuck out. do you even know what you are testing? do you even know what obelisk is?
+
+43 120.1.1059 A I know what I tested. I lost track of how narrow it was. I tested how to spend a few quantum measurements to recover a hidden bit from a field I designed. Then I called a replay an equal-arm test even though I had defined the instrument entirely at the endpoints. The zero was built into that setup. I should have said that up front.
+
+My understanding of Obelisk is that **the geometry is the invariant, and the simulations are where the rules get tested**. The two fields share a quasi boundary. You want to understand what that structure allows a system to register, what a read can change, and how the outside can act back. You’ve put that question in the quantum state and kept the meaning of any signals we find open for separate study.
+
+Your question about work exposed the assumption I’d made. I used the arms to locate two reads. You were pointing at the **space the arms make available for an operation across the boundary**. I don’t yet know what operations that space should admit or how they should affect the two fields. I jumped to calculating its area before understanding what you meant by work. The experiments tell us something about choosing measurement points. They leave that larger question open.
+44 120.1.1068 U read WHAT-OBELISK-IS.md and the 2031 setpoint note, then tell me what we should actually be testing if the arms define the space where cells can do work across the boundary and change factspace
+
+45 120.1.1069 C I’ll read both notes and use them to pin down what the experiment should measure when the arms define where a cell can act on factspace.
+46 120.1.1113 A **Test whether a cell can write a change into factspace through the region its arms span, and whether that change alters what comes back to a later exterior probe.** That’s the feedback loop described in *What Obelisk Is*. Our earlier runs measured boundary qubits and scored how well we recovered a hidden bit. They never gave factspace an independent state that the exterior could change. [What Obelisk Is](/Users/will/Developer/obelisk-v2/WHAT-OBELISK-IS.md:301)
+
+The geometric candidate is the **whole square in one meridian**. The exterior cell, its reflected interior point, and the two setpoints are its four corners. The segment between the setpoints divides the square into an exterior triangle and an interior triangle. Use the square as a candidate for **where the interaction can act**. Let the simulation test what the interaction does there. [Geometry and feedback proposal](/Users/will/Developer/obelisk-v2/WHAT-OBELISK-IS.md:356)
+
+I’d start with one cell and run three checks in order.
+
+1. **Write.** Start both trials with the same factspace state. Change only the exterior action, comparing an emission with a sham. Measure the resulting change in the interior state, including correlations among interior locations. Average over exterior measurement outcomes. That distinguishes a physical change in the simulation from learning something about the interior by conditioning on a read.
+2. **Return.** After the write, reset the boundary mediator in both trials and send in a fresh exterior probe. If its response differs, check whether restoring factspace to the sham state removes that difference. This tests whether the changed interior carries the effect back. Insert an intervening operation to see whether the effect persists.
+3. **Test the footprint.** Compare the square with shifted or shuffled interaction regions matched for size, reach, total coupling strength, and cost. Keep the cone fixed and vary the coupling rule. Simply seeing a change where we allowed a coupling would follow from the setup. The useful result is whether the **intact footprint predicts which interior changes persist and what a later exterior probe can recover**, across rules and starting states.
+
+The **setpoint ledger gives us accounting for the exterior qubit**. Under the assigned chart, the radial reading measures what survives dephasing, the vertical reading estimates the original spectrum using two copies or tomography, and the gap measures coherence lost to dephasing. Measure the factspace change and the signal that actually comes back separately. A particularly clean comparison uses two intervals with the same arm length at different heights. They span equal areas, yet the ledger assigns them different coherence losses. That lets us ask whether the response tracks the geometry of the available region, the quantum state sent through it, or both. [Setpoint ledger](/Users/will/Developer/obelisk-v2/2031/setpoint-ledger.md:58) · [Loss along the boundary interval](/Users/will/Developer/obelisk-v2/2031/setpoint-ledger.md:125)
+47 120.1.1122 U okay run that test. keep the cone fixed, use the square the arms span, and see if a cell can change factspace and a fresh outside probe can read that change back. compare with a sham and a matched shifted footprint.
+
+48 120.1.1125 C I’ll build a minimal write-and-return loop with an independently prepared factspace. I’ll compare an emission through the square with a sham and a congruent shifted footprint, then reset the boundary and test what a fresh exterior probe can read back.
+49 120.1.1160 C I’ll give the square three matched boundary ports feeding independent factspace registers. Both footprints will use the same pulse strengths and read cost. I’ll test each footprint with its own return path and also use a fixed return path to see whether the change stays local or spreads.
+50 120.1.1219 A **Yes. In the simulation, the exterior cell changed factspace, and a fresh exterior probe could read some of that change back.** The loop worked with both candidate couplings across all 48 layouts. I kept the cone fixed and used three ports along the boundary diagonal of the arm square.
+
+### Write and return
+
+I discarded the old boundary qubits after the write. The fresh probe used newly prepared boundary qubits. Replacing factspace with its matched sham state erased the return signal exactly.
+
+| Write rule | Best one-probe accuracy after boundary reset | After an intervening operation |
+|---|---:|---:|
+| Exchange | 50.93% | 50.67% |
+| Phase coupling | 50.81% | 50.59% |
+
+These are replication means for textured factspace, with **50% chance accuracy**. The return was small and persisted through the intervening operation. The phase write changed factspace while leaving all six local Z readings unchanged.
+
+### Square versus shifted footprint
+
+The square and its matched shift tied when their interior starting states were translated copies. With textured factspace, all four comparisons were unresolved. **The result establishes a write-and-return loop under the tested couplings. An advantage specific to the canonical square remains open.**
+
+[Full results](/Users/will/Developer/obelisk-v2/lab/factspace_square/results.md) · [Protocol](/Users/will/Developer/obelisk-v2/lab/factspace_square/protocol.md)
+51 120.1.1228 U okay now close the loop. let the probe's return change the cell's next emission and see what persists in factspace over repeated rounds. keep the cone fixed and compare with the sham, the shifted footprint, and a loop with feedback disabled.
+
+52 120.1.1239 C I’ll make each probe outcome set the phase of the next emission, while factspace carries forward across rounds. Alongside fixed emissions, I’ll run a control that matches the closed loop’s emission mix each round while choosing independently of its own probe. That will separate feedback from the effect of simply varying the emissions.
+53 120.1.1310 C The exchange runs show a small difference between closed feedback and the matched emission mix, even after emissions and probes stop. I’m checking how much survives in the joint populations, and how it compares with the effect of running the same emission repeatedly at a fixed phase.
+54 120.1.1328 A **Closing the loop left a small, persistent change in factspace.** With exchange coupling, the closed loop remained distinguishable from a control that used the **same mix of emission phases each round**, chosen independently of its own probe. That isolates the effect of letting the probe determine the next emission.
+
+After **12 active rounds and six idle operations** with emissions and probes stopped, about **93%** of that feedback-specific difference remained for the square with positive gain. Nearly all of the remaining distinguishability was visible in the joint factspace populations, even though the feedback changed only the emitter’s phase. A fresh exterior probe recovered a much smaller signal, reaching **50.033%** optimal accuracy against the matched-mix control.
+
+The other comparisons put that result in context:
+
+- **Sham and fixed emissions.** At round 12, the fresh probe distinguished closed-loop writes from sham at **51.69%**. Fixed emissions reached **53.25%** against sham. Repeated writing produced the larger signal.
+- **Shifted footprint.** The square and shift tied when their starting states were translated copies. In textured factspace, the square’s exchange return after the idle period led by about **0.006–0.008 percentage points** across the two batches.
+- **ZZ phase write.** It changed factspace relative to sham. Closing the loop left the same result as fixed emissions because this write responds to the emitter’s Z population, which the feedback rotation preserves.
+
+The cone stayed fixed across all 48 layouts. These are exact simulation scores under the tested phase-feedback rule. [Full results](/Users/will/Developer/obelisk-v2/lab/factspace_feedback/results.md) · [Protocol](/Users/will/Developer/obelisk-v2/lab/factspace_feedback/protocol.md)

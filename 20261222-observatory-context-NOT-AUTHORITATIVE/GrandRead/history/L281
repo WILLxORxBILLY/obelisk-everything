@@ -1,0 +1,121 @@
+1 L281.1 user [automated context omitted]
+Seam heat: handoff
+2026-12-08. Grok is stopped. This is the checked state, not his last sentence. A new agent should start here and not replay the steering.
+The clipping at ~/Developer/knowledge/notes/Clippings/Seam Dynamics in Open Energy Systems.md is a failed dump of https://grok.com/c/55230a07-2e88-42ce-a9f4-edaa419a235f. Early assistant replies are not in it. Do not invent them. The numbers below were recomputed in this session.
+Assignment
+Do not enlarge the box of coboundaries. Do not treat a centered average as a class function. That average moves inside one class.
+The heat Grok was computing is the wrong quotient for the handedness question. ψ is not a cocycle. The sequence φ → ψ mixes a cocycle modulo 3 with a cochain that is not closed.
+If the job is the handedness, leave this heat. The checked statement is in CHIRALITY.md: the class of h(a,b,c) = −a⌊(b+c)/n⌋ has order n, and a relabelling carries it to −h modulo a coboundary if and only if some unit squares to −1 modulo n. That file does not say h generates H³. It is not Lean. An observable of that class still has to be produced. The acceptance list is below. The loop sum is the class coordinate already kept. It is not the missing observable.
+If the job is to finish Grok's heat anyway, the only legitimate continuation is this:
+Restrict every cochain to a cocycle modulo n. State the coboundary and the modulus.
+Choose a gauge and write it down.
+Evaluate (Q − Q₋)/2 on the gauge-fixed representatives.
+Prove the value does not depend on the gauge. If it does, it is not the odd piece.
+If it is a function only of the loop sums, write the function. If that function cancels as a state function of one endpoint, it is the pricing already kept.
+A gauge-fixed number that has not been shown gauge-independent is not a result.
+Recompute before adding anything
+n = 3, β = 1, λ = 0.3. State space (Z/3)³.
+φ(a,b,c) = −a ⌊(b+c)/3⌋ ψ(a,b,c) = −b ⌊(a+c)/3⌋ ρ(a,b,c) = −c ⌊(a+b)/3⌋ (δf)(a,b,c) = f(b,c) − f(a+b, c) + f(a, b+c) − f(a, b)
+Arguments of f are reduced into {0,1,2} before the formula. Quench with the state fixed, then p ← (1−λ)p + λ p^eq(E). Repeat until the state at a given cochain is the same each time that cochain returns. Heat on a leg is the change in ⟨E⟩ during that partial relaxation. The odd part is (Q − Q₋)/2, where Q₋ is the same cycle with every cochain negated.
+The R = 1 family is every f: (Z/3)² → {−1,0,1}, so 3⁹ = 19683 cochains, each added as δf to every cochain in the pair, then averaged. No sampling.
+These must match before any new number is used:
+objectvalueR=1 mean, (φ, ψ)−0.0122406940std of that family0.0196622824R=1 mean, (2φ, ψ)−0.0693924097same mean after adding δf for f(x,y) = x to both+0.0147420642same, f(x,y) = y−0.0191565086same, f(x,y) = xy+0.0148479676rank of δ: C² → C³ over Q6
+The first two rows match Grok's last table. The shift rows are the correction. Same class, three different means, one of them through zero. His sentence "the constant part on this family therefore depends on the classes" used the right comparison and the wrong object. The box is centered on a representative. Moving the center by a coboundary moves the mean.
+Other R=1 means, same protocol, this session: (φ, 2ψ) −0.067539, (φ, 0) −0.026026, (2φ, 2ψ)−0.064363. They show the centered average depends on the pair. They are not class functions either.
+For the two-cycle the steady state used here is exact, not iterated: if d = 1 − (1−λ)² and the cycle is (E, E'), the state at the start of the E leg is [λ(1−λ) p^eq(E) + λ p^eq(E')] / d.
+What stands
+A real closed path of real assignments has no continuation mismatch. Log of a positive sum is a function of the assignment. The return cancels. Withdrawn correctly.
+The infinite-temperature difference of means prices the loop sum. Loop sums of coboundaries are zero. That price cancels on return. It is not the mismatch.
+Finite-β heat of one cochain moves under a coboundary. Not a class function.
+The phase assignment moves under a coboundary. Leave it set aside.
+Order reversal is not the mirror. The mirror replaces every cochain by its negative.
+A list of three numbers is not a cochain. On one fixed slice (a,c), coboundaries do span every sum-zero function of b. That does not make an arbitrary sum-zero list a coboundary of a three-argument cochain: the same f has to serve every slice. Globally δ has rank 6, not 9.
+Full relaxation makes each leg a function of two equilibria. The cycle heat cannot depend on order beyond successive pairs. That no-go is for full relaxation only.
+The raw odd part of the partial-relaxation heat moves under one coboundary. Checked: φ → ψ → φat λ = 0.3 goes from −0.0152 to +0.0176 under f(x,y) = x; the triangle φ → ψ → ρ goes from −0.0301 to +0.0139. Fully relaxed, the same shift takes −0.0861 to +0.0996 and −0.1291to +0.0598. Those kills are of the raw number.
+What does not stand
+"The constant part is zero because the mean tends to 0 as R grows." The table was −0.0124, −0.0088, −0.0016, +0.0001, −0.0033. R = 20 walks away from zero. For R > 1 the family was not fully averaged. A sample mean is not the constant part.
+"Zero on the orbit of (φ, ψ) is the zero function." The loop sums are fixed inside one family. A function of the classes is a constant on that family. Vanishing there would not make it identically zero. This point is now secondary: the centered average is not the constant part.
+"Depends on the classes" from comparing (φ, ψ) with (2φ, ψ). Doubling changes the class and the representative together. The shift test separates them. The average fails that test.
+Any claim that every heat built from Boltzmann relaxation toward p^eq has no nonzero class function. Ingredients depending on pointwise values do not imply every alternating combination moves. That universal sentence was not proved. It is also the wrong quotient, below.
+The quotient
+At n = 3, over Q:
+δ: C² → C³ has rank 6 and nullity 3.
+ker δ₂ = im δ₁. Both have dimension 3. The three directions in f that do nothing are coboundaries of 1-cochains.
+Loop sums I(a,c) = Σ_b E(a,b,c) vanish on coboundaries and have rank 9.
+Cochains modulo coboundaries have dimension 27 − 6 = 21.
+Loop sums are 9 of those 21 coordinates. There are 12 further independent invariants of an arbitrary cochain. The loop sum does not classify the orbit.
+Cocycle defect of δ₃, values actually taken:
+φ: δφ ∈ {−3, 0}. A cocycle modulo 3. Not a cocycle over Z.
+ρ: δρ ∈ {−3, 0}. Same.
+ψ: δψ takes values in {−5,−4,−2,−1,0,1,2}. Not a cocycle modulo 3.
+So φ is the integer lift of the cocycle in CHIRALITY.md. ψ is not in that complex. Averaging heat over coboundaries of (φ, ψ) cannot answer a question about H³.
+CHIRALITY.md was read, not re-derived here. It states: relabel_k h ≡ k² h + δβ modulo n, with β written there; the mirror lies in the relabelling orbit if and only if −1 is a square modulo n; the class of h has order n. It does not prove that h generates H³.
+Acceptance
+Call a number the odd piece only if all of these hold, and each one is checked rather than inferred:
+It flips when every cochain is replaced by its negative.
+It does not move when the same coboundary is added to every cochain.
+It is not zero.
+It is not a function of one cochain that cancels on return. The loop sum is that function.
+For the handedness reading only: it distinguishes [h] from [−h] when no unit squares to −1, and a relabelling identifies them exactly when some unit does. That clause is the commitment in CHIRALITY.md. It is not a theorem about this heat.
+A sum of an invariant piece and a moving piece moves. One shift of a raw number does not show the invariant piece is zero. Extract the invariant piece, or prove there is none.
+Do not
+Enlarge R and call the sample a limit.
+Treat one pair of classes as every sequence.
+Use doubling as the coboundary test.
+Call a sum-zero list on one slice a global coboundary.
+Reopen the phase assignment, the principal logarithm, or the straight-line continuation.
+Paste Obelisk vocabulary back into an external model. This file is for an agent in this workspace.
+Reconstruct Grok's missing early replies. They are not recoverable from the clipping.
+Where this stops
+The odd piece has not been found. The centered box average is not it. The raw heat is not it. The loop sum is not it. The next computation is the assignment at the top, or a different observable of the cocycle class. A new protocol that has not been written down is not a continuation of this one.
+2 L281.22 assistant All handoff checks reproduce. Next I'll run continuation steps 1–4 with an explicit gauge, since that's the bounded, decisive part.
+3 L281.29 assistant Every row of the check table reproduces. I then ran continuation steps 1–4, and step 4 fails: the gauge-fixed odd part depends on the gauge, so it is not the odd piece. The odd piece is still not found.
+
+## Recompute (n = 3, β = 1, λ = 0.3, all 19683 f, no sampling)
+
+| object | handoff | recomputed |
+|---|---|---|
+| R=1 mean, (φ, ψ) | −0.0122406940 | −0.0122406940 |
+| std of that family | 0.0196622824 | 0.0196622824 |
+| R=1 mean, (2φ, ψ) | −0.0693924097 | −0.0693924097 |
+| shift δ[x] | +0.0147420642 | +0.0147420642 |
+| shift δ[y] | −0.0191565086 | −0.0191565086 |
+| shift δ[xy] | +0.0148479676 | +0.0148479676 |
+| (φ,2ψ), (φ,0), (2φ,2ψ) | −0.067539, −0.026026, −0.064363 | same |
+| rank δ₂ over Q | 6 | 6 |
+
+Two points the handoff doesn't state, which a reader would need to match the numbers:
+- **Std row:** it reproduces only when each Q is paired with Q₋ of the fully negated shifted pair, −(E+δf). With the other pairing, −E+δf, the mean is the same but the std is 0.0096008250.
+- **Shift rows:** they are shifts of **(φ, ψ)**, not of (2φ, ψ), even though they sit under that row. Applied to (2φ, ψ), the same three shifts give −0.0254, −0.0579 and −0.0105.
+
+I also checked the quotient section:
+- δ₁ has rank 3 and δ₂∘δ₁ = 0.
+- δ₂ has nullity 3, so ker δ₂ = im δ₁.
+- Loop sums have rank 9 and vanish on coboundaries. C³ modulo coboundaries has dimension 21.
+- δ₃φ and δ₃ρ take values {−3, 0}. δ₃ψ takes {−5, −4, −2, −1, 0, 1, 2}.
+
+All of these match the handoff.
+
+## Continuation, steps 1–4
+1. **Restriction:** cocycles modulo 3. The coboundary is the library δ with f taking values in Z/3. δ₂ has rank 6 over F₃, so each class has exactly 729 representatives. The class representatives are reduced m·φ, m ∈ {0, 1, 2}.
+2. **Gauges, written down:** the reduced values (E mod 3) lifted to integers {−1, 0, 1} or to {0, 1, 2}. With the {−1, 0, 1} lift, negation maps the set of representatives onto itself.
+3. **Evaluation:** I computed (Q − Q₋)/2 over all 729 × 729 representative pairs, for each class pair.
+4. **Gauge independence:** fails. With the {−1, 0, 1} lift:
+
+| classes | odd part, min | odd part, max |
+|---|---|---|
+| (0, 0) | −0.050725 | +0.050725 |
+| (1, 0) | −0.047806 | +0.047796 |
+| (1, 1) | −0.044901 | +0.045220 |
+| (1, 2) | −0.040448 | +0.040448 |
+
+The {0, 1, 2} lift gives ranges of the same size. Even the trivial pair (0, 0), where both cochains are coboundaries, ranges over about ±0.05. Step 5 does not arise.
+
+## Not a result (a new protocol)
+I also averaged over each entire mod-3 class instead of a box centered on a representative. With the lift held fixed, that average is a class function. Its odd part is F(i, j) = c·(s(i) + s(j)) to 12 digits, with s(0) = 0, s(1) = 1, s(2) = −1.
+
+The constant c depends on the lift: c = 1.60705095e−4 with {−1, 0, 1} and c = 5.4864699e−5 with {0, 1, 2}. So it is not invariant under the full mod-3 gauge, which includes adding 3g. This protocol is not in the handoff, so it is not a continuation of it. I record it only so no one mistakes it for the odd piece.
+
+I didn't write anything into the workspace. The scripts are in `/tmp/seam`, which is temporary.
+
+Within the protocol as written, the heat route is closed. The other job left is the handedness one: produce an observable of [h] that meets the acceptance list. Do you want me to take that up, or stop here?

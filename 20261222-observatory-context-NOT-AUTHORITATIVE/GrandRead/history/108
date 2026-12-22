@@ -1,0 +1,44 @@
+1 108.1.14 U 
+# Files pasted by the user:
+
+## "# Quantum-encoded representation ## User # Quantum mechanics representation ## …": /Users/will/.codex/attachments/d1cda303-6bf8-4a89-bb77-5a2dfd91c850/Pasted text.txt
+
+## My request:
+see cursor session. we will pick it up seamlessly in here. go find it on the local disk 
+
+2 108.1.15 C I’ll use the Computer History skill and the pasted transcript to locate the Cursor session on disk and recover where you left off.
+3 108.1.75 C I found the exact chat title in Cursor’s local database. The on-disk transcript matches the pasted exchange through the last tool calls, and I’m checking the final result against the current checkout.
+4 108.1.81 A Found **Quantum-encoded representation** in Cursor’s local database. [Open the on-disk transcript](/Users/will/.cursor/projects/Users-will-Developer-obelisk-v3/agent-transcripts/2a29af70-6562-4a33-a504-c236431c5cae/2a29af70-6562-4a33-a504-c236431c5cae.jsonl:482)
+
+The local transcript ends with the final tool calls. Your pasted export includes the closing reply, and both focused regression tests passed in the current checkout.
+
+We’re picking up after the calibration-reuse experiment. With a known likelihood, the joint rule loses to the 128-shot product baseline at 123 decision shots and wins at 124. With a learned correction, sharing 32 calibration and selection shots across \(M=1,8,16,32\) targets did not beat the product baseline in mean conditional risk at any tested \(M\). [Experiment write-up](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:178)
+5 108.1.94 U Preserve and close the known-likelihood result and the tested calibration-reuse negative result, including \\(M=1,8,16,32\\), variation across calibrations, and the numerical scope of the 123/124-shot boundary. No further calibration experiment.
+
+**Bio:** Recover the output and logs from
+
+6 108.1.97 C I’ll use the Obelisk theory skill to close the write-up with the existing results and their numerical scope.
+7 108.1.106 A Your Bio request ends at “Recover the output and logs from”. Which run, session, or path should I look in?
+8 108.1.154 C I recovered the original Cursor terminal output, including risk percentiles for all four target counts. It also shows that the 123-shot margin is smaller than the full numerical spread, even though all six matched comparisons agree.
+9 108.1.168 A ### Likelihood closeout
+
+Closed the known-likelihood result and the tested calibration-reuse negative result in the [Temporal Fold note](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:176). I recovered the original Cursor terminal output and checked the recorded values against it. No further calibration experiment was run.
+
+- **Known likelihood.** All six matched numerical settings put the 123-shot joint rule above the 128-shot product rule in error, and the 124-shot joint rule below it. The smallest 123-shot margin is smaller than the full numerical spread, so the note limits that conclusion to the tested settings. [Boundary details](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:186)
+- **Calibration reuse.** Both mean and median risk exceeded the product baseline at every tested \(M=1,8,16,32\). The note records means, standard errors, and the 10th, 50th, and 90th percentiles across 30 calibrations. [Reuse results](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:198)
+
+### Bio
+
+Your message ends at “Recover the output and logs from”. Send the run name, session, or path so I can locate the files.
+10 108.1.178 U oops that was typo. nothing after experiment"
+
+11 108.1.179 A Understood. The experiment is closed in the [Temporal Fold note](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:176).
+12 108.1.188 U Keep the known-likelihood advantage and the separate finding that the tested learned branch correction did not demonstrate an average benefit after calibration costs, including reuse at \\(M=1,8,16,32\\). Preserve the conditional-risk distribution, uncertainty across calibrations, and the numerical evidence for the 123/124-shot oracle boundary. State the result for the tested learner and settings. No additional calibration study is needed for this closeout.
+
+13 108.1.191 C I’ll use the Obelisk theory skill to check that the closeout states the known-likelihood advantage and limits the calibration finding to the tested learner and settings.
+14 108.1.206 A The [Temporal Fold closeout](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:176) preserves both findings:
+
+- **Known likelihood.** At coherent amplitude 1 and angle 0.2, the joint readout has lower error than the product readout at equal shot counts. Against the 128-shot product baseline, the joint rule lost at 123 shots and won at 124 in all six matched numerical settings. The 123-shot margin is smaller than the full numerical spread, so the boundary is reported within the tested settings. [Boundary evidence](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:186)
+- **Learned correction.** After charging fit and selection shots, the tested binned learner with shrinkage showed no average benefit in either single-task allocation or at \(M=1,8,16,32\). The note retains mean risks, standard errors, and the 10th, 50th, and 90th percentiles across 30 independent calibrations. [Reuse results](/Users/will/Developer/obelisk-v3/theory/acquisition/temporal-fold.md:198)
+
+No additional calibration study was run.

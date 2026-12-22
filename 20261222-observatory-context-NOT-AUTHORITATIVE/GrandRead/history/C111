@@ -1,0 +1,498 @@
+1 human 
+2 assistant I will start the research now. One limit: the research run cannot read the local files under `/Users/wrm/Developer/` or the keys in `~/.keys/`. It will use the model description in your brief as the ground truth and will flag each place where the absent files can change a result.
+```
+This block is not supported on your current device yet.
+```
+
+I've finished the mathematical map of the Obelisk boundary-cone model. The model fits into an exact integral-operator form. The power returned to the outer nodes is a positive semi-definite overlap matrix, so "coalition overlap" is literally a Gram matrix. With linear relaxation, the steady state is exactly kernel ridge regression, where the regularization term equals the per-node dissipation rate. Most of the rest maps onto known mathematics: radiosity theory, cost-sharing games, replicator flows and fast-slow systems.
+
+Two results matter most for design:
+- **No cycles as specified.** The feedback loop between structure and coalitions only reinforces itself. It produces lock-in and hysteresis but never sustained cycles. Getting cycles takes one more ingredient: a slow inhibitor such as node fatigue, coupling between the four poles that is not reciprocal, or a target that drifts in response to the nodes' own work.
+- **Free-riding, not coalitions.** With linear reflection, the benefit of co-casting goes entirely to others and doesn't change any node's own incentive. Coalitions only form if the return is nonlinear (for example, a detection threshold) or if maintenance costs are explicitly shared.
+
+**Main risks, in order:**
+1. **The base dominates the surface.** The upper half of the cone holds only 25% of its area, so area-weighted rules starve the apex.
+2. **Free-riding** under linear reflection, as above.
+3. **The overlap matrix collapses.** Distant or weakly absorbed nodes merge into one indistinguishable coalition; strong absorption leaves no overlap at all.
+4. **The interior can't be recovered reliably from reflections.** Reconstruction is at best logarithmically stable, which is known to be the limit.
+5. **Energy and units accounting.** Returned power must not be counted twice, and the model breaks down if the boundary is literally a light cone (zero area).
+
+The report also covers three candidate formulations with a comparison table, answers to the five hard questions, a novelty audit and 13 stress-tests. No governing law is chosen; those decisions are left for your review.
+
+The analysis rests on my assumptions about the geometry, the "2πy" term, the "levels τ" and the four-pole loop. THE-SPACE.md, OBELISK-WHAT-IT-IS.md and W-083 weren't available, so these need checking against them. Several critiques of the Platonic Representation Hypothesis cited here are 2026 preprints that haven't been peer-reviewed. Claims that Renaissance Technologies' models are built on hidden Markov models are unverified; only the hiring history and the Simons–Baum paper are documented.
+```
+Viewing artifacts created via the Analysis Tool web feature preview isn’t yet supported on mobile.
+```
+
+
+3 human 
+4 assistant Part 2 runs in this conversation directly. I will derive the mathematics, check it with a synthetic numerical run, then deliver the report and the testbed script.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+Outline is up. Now the numerical checks that back the cycle and broad-tent results.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+I reached the tool limit before the report was complete. [The Part 2 doc](https://claude.ai/artifact/TxLpWC4BffDjJDb6o6KcZC) has only the reconciliation table (Section 1); the other five sections are still empty. The findings below are from the derivations and the synthetic runs I completed.
+
+## Status
+
+- **Doc:** Section 1 is written. Sections 2 to 6 (the A+ spec, the cycle proof, the broad-tent audit, the testbed, open decisions) are not written.
+- **Testbed:** `obelisk_testbed.py` (114 lines) is written to the outputs folder, but its final combined run did not execute, so the file as a whole is untested. The broad-tent scenario and the entry-margin table have no verified output. The ring-model numbers below come from development versions of the same code.
+
+## Reconciliation
+
+- No Part 1 result is reversed.
+- The loop direction flips sign. The repo loop (0° → 270° → 180° → 90°) is opposite to my Part 1 assumption. Thresholds and periods do not change.
+- Risk (iv) becomes a consistency property, because Theorem 6.1 proves the same fact.
+- The null-cone trap is closed by the owner ruling.
+- New exact link between standing and departure: xi² = 2√2 · d · D_s, where D_s is the depth of the foot point. Equal standing means a loose departure near the apex.
+
+## The cycle question
+
+- **Base model:** it cannot cycle. All cross-couplings are non-negative, so the leading eigenvalue is real. The reduced model showed only bistable lock-in.
+- **Scalar gradient penalty:** a variational |∇σ|² term stays a gradient flow and freezes. Any even gradient term is zero at linear order around a uniform state.
+- **C1 on a narrow coalition:** it cycles only with a steep threshold. As the penalty got stronger the reduced model went from lock-in, to damped ringing, to cycles, to collapse. A smooth penalty never cycled.
+- **Node response law:** with replicator nodes, collapse is terminal. I found a cycle in 1 of 48 reduced-model cells and in none of 34 cone-surface runs.
+- **Spreading:** when the coalition can spread, it works the surface into symmetry, the gradient goes to zero, and the system freezes. This matches the owner's hypothesis.
+- **C2 alone:** on a 4-pole ring, one-sign directed coupling gives a real leading eigenvalue. At saturated lock-in there was no cycle at any strength I tried. Near the fold, the predicted Hopf threshold was 18.07 with period 0.398, and the simulation gave a cycle just above it with period 0.404.
+- **C1 + loop + budget:** this gave a clean rotating cycle in the repo direction, with period 2.60 and quarter-cycle lags.
+- **Envelope:** mean departure is blind to smooth rotation; the ripple was under 2% in those runs. An in-phase cycle pulsed strongly.
+- **Chaos:** I saw none. The state is bounded.
+
+## Broad tent and apex
+
+- **Free-riding:** own-cast-gated return with a bridging factor of at most 1 removes return without cast. Free-riding becomes a coordination problem with a tipping coverage. This is derived, not yet run.
+- **Apex:** the band y > 0.5 holds 6.25% of the area. For a uniform lattice, irradiance at depth 0.1 was 34% of the base value with no attenuation and 64% with strong attenuation. My first estimate (irradiance proportional to depth) was wrong; the measured exponent is about 0.44.
+
+Reply "continue" and I will run the testbed and fill Sections 2 to 6.
+```
+This block is not supported on your current device yet.
+```
+
+
+5 human continue
+6 assistant 
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+The testbed ran end to end; the final rerun is going in the background. Now the A+ specification.
+```
+This block is not supported on your current device yet.
+```
+
+Specification is in. Now the cycle proof.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+Final run is still in progress. Now the broad-tent and apex audit.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+The final file runs clean and matches the numbers in the report. Now the testbed section.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+The Part 2 report is complete and the testbed ran end to end. Read it, edit inline, or comment. `obelisk_testbed.py` is the verified version; it replaces the earlier file.
+7 human need completed part 2 report
+8 assistant 
+```
+This block is not supported on your current device yet.
+```
+
+The completed report is open now: [Obelisk Part 2: Formulation (A+), Broad-Tent Bridging, and the Cycle Question](https://claude.ai/artifact/TxLpWC4BffDjJDb6o6KcZC).
+
+All seven sections are filled:
+
+1. Results in brief
+2. Part 1-to-repo reconciliation table
+3. Extended Formulation (A+) with dimensionless groups and energy accounting
+4. The cycle question (Jacobian and eigenvalue proof, regime map)
+5. Broad-tent and base-vs-apex audit
+6. Synthetic testbed (parameters, scenarios, results)
+7. Open decisions, caveats, references
+
+The testbed script is `obelisk_testbed.py`, delivered in my last message. You can download the report as Word or PDF from the doc. If you want it as a Markdown file in this chat instead, tell me and I will export it.
+9 human 
+10 assistant Part 3 runs here directly, same as Part 2: derive, build the unified v2 testbed, run it, then write the report. First the v2 testbed.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+The v2 testbed (286 lines) ran end to end. Now the report.
+```
+This block is not supported on your current device yet.
+```
+
+Outline is up; now the opposition analysis.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+[Obelisk Part 3](https://claude.ai/artifact/URzQMxWcgqdRNHSD48GcRt) is ready with `obelisk_testbed_v2.py`, which ran end to end. Read it, edit inline, or comment.
+
+One thing to know before you compare numbers: I rebuilt the unified model, because I do not have your local script. Outcomes agree in kind, but periods and thresholds do not match yours.
+11 human # PART 4 RESEARCH PASS: SEAM CONTESTATION, EXHAUSTION-DRIVEN MIGRATION, AND THE CLOSED GOVERNING LAW
+
+You are continuing the Obelisk boundary-cone dynamics research. Part 3 verified that Spin-1 opposition (O1) provides the missing negative feedback circuit and unlocks all three L2-L3 regimes. 
+
+We now incorporate the owner's conceptual rulings on the exact nature of opposition and cycle generation to close the governing specification.
+
+### 1. Owner Rulings on Boundary Dynamics (2026-11-12)
+1. **The Boundary Wedge (No Frontal Assault on Core Salience):** Opposition does not attack the solid, high-salience core of shared facts (which would only amplify its prominence and cause deadlocks), nor does it retreat to isolated empty space. Instead, it nucleates at the **adjacent seams / shaky ground**—the least-defended, newest, or highest-gradient perimeter of an idea.
+2. **The Hot Seam:** The core coalition redirects energy to defend that contested ground. The contested seam becomes a localized high-activation ("high temperature") zone where opposing casts collide on the same coordinates, actively competing to shape the plastic structure.
+3. **No Surrender / Silent Decoupling:** Concessions or white flags do not occur (a ceremonious surrender would draw fatal scrutiny to the rest of their held structure while exhausted). Instead, resolution occurs via **asymmetric attention/energy exhaustion**:
+   - The side with lower energy capacity gets outworked and silently decouples from that seam ("talks about other things"), consolidating their remaining core.
+   - The winner drops out of high-burn emergency defense, allowing the won ground to crystallize into low-maintenance permanent structure.
+4. **Energy-Seeking Migration as the Cycle Engine:** The outworked side redirects their cast to adjacent, lower-energy territory where the marginal return on effort is positive. This migration of attention away from exhausted, high-cost seams toward high-return margins is the true physical driver of the cycle around the cone perimeter (replacing artificial directed loops or external moment fields).
+
+### 2. Required Tasks
+
+#### Task 1: Mathematical Formulation of Seam Dynamics & Migration
+- Formulate the local allocation law where cast energy flows down the gradient of resistance (or toward higher marginal return):
+  - High contestation on a saturated patch raises dissipation and diminishes marginal return.
+  - Nodes silently pull back cast when marginal return drops below threshold, allowing crystallization.
+  - Nodes redirect cast to neighboring boundary patches along the perimeter.
+- Derive the conditions under which this boundary contestation and energy migration produce continuous wave rotation around the cone versus localized pinning.
+
+#### Task 2: The Closed Unified Governing Law (Dimensionless & Domain-Independent, W-083)
+Write the complete, self-contained mathematical specification for the boundary dynamics on $\partial A$:
+1. **Geometry:** 3D Euclidean cone surface with Minkowski standing levels $\tau$.
+2. **Optics & Return:** Bidirectional wave casting with broad-tent apex bridging (using the verified 6.25% apex span).
+3. **Structure Evolution:** $\partial_t \sigma$ incorporating constructive crystallization, oppositional erosion on contested seams, and passive decay.
+4. **Vertical Alignment:** The one-sided log-ratio tolerance band that preserves the apex.
+5. **Node Activation:** Spin-1 nodes ($+1, -1, 0$) governed by marginal return, fatigue/exhaustion, and the consolidation threshold.
+
+#### Task 3: Obelisk Seam & Lean Readiness
+- Define the minimal state tuple and invariant theorems needed to formalize this closed boundary law in Obelisk Lean proofs.
+- Confirm that the formulation introduces no empirical holdouts and satisfies every standing Obelisk constraint.
+
+Deliver the complete, rigorous specification and summary of findings.
+12 assistant Part 4 runs the same way as Parts 2 and 3: I formulate the seam law, test it on a synthetic ring and on the cone, then write the specification. First the v3 testbed.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+Outline is up; now the seam dynamics and test results.
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+
+```
+This block is not supported on your current device yet.
+```
+
+[Obelisk Part 4](https://claude.ai/artifact/RRs5ENGoL32LzpfymAvQx6) is ready with `obelisk_testbed_v3.py`. Read it, edit inline, or comment.
+
+Two results do not match the brief:
+
+- **Ruling 4 is not confirmed.** In 215 runs without a directed term, the seam did not rotate. It pinned, or it swept about one lap and the system collapsed. Rotation appeared only with a directed bias (threshold between 0.3 and 1.0).
+- **I cannot confirm every standing constraint.** I checked only the constraints quoted in the four briefs. Two of them fail without the bias: the section 9 loop direction and C-038.

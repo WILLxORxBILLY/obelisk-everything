@@ -1,0 +1,806 @@
+1 L198.1 user [automated context omitted]
+I’m checking whether a new Obelisk research team has missed or distorted important historical material. You may have seen more of the project and have access to files they haven’t read.
+Please inspect the historical files you can actually access, rather than relying only on memory. Before I show you their account, tell me:
+What is fundamental to Obelisk that a new team could easily misunderstand or overlook?
+Which important author clarifications, competing formulations, failed experiments, modeling failures or retractions should they know about?
+How did the primitives and claims change? Where possible, trace original formulation → attempted test/model → failure or objection → revision → dependent claims affected.
+What scientific questions or investigations follow from this history that a superficially faithful reconstruction might miss?
+What might your own account be missing or getting wrong?
+For each substantive point, give a file path, version/date, exact passage or locator, explain its consequence, and include the strongest contrary evidence. Distinguish my explicit statements from agent interpretations, conditional mathematics, software tests and empirical support.
+List what you actually inspected and what remains inaccessible or unread. Preserve conflicting versions; don’t silently substitute later summaries for originals. Don’t include credentials or unrelated private material.
+I’ll share the new team’s audit afterward so we can compare concrete differences without priming your first account.
+2 L198.2 assistant I’ll inspect the accessible source material before forming an account, keep conflicting versions separate, and distinguish your statements from agent interpretations and test results. I won’t look for the new team’s audit; this first pass will stay independent.
+3 L198.30 assistant The historical files already show changes that a tidy reconstruction could erase: L2 moved from fidelity/adoption to activation of commitment; you explicitly withdrew the nonzero-L3 rule; and several alleged counterexamples were retracted because the agents had tested a narrower or altered model. I’m checking the experiments and later cell-based revisions against those earlier passages, rather than treating the latest theory document as the whole history.
+4 L198.59 assistant The later experiments add an important limit: there is real mathematical work and useful synthetic discrimination, but the real-text line closed with an unqualified reader/mapping, and the learned-sorting score did not add discrimination beyond all simple baselines. I also verified that the inspected Lean counterexamples match the preserved October 29 Git version. I’ll keep those results separate from both “the theory was validated” and “the theory was refuted.”
+5 L198.62 assistant ## Independent historical account
+
+**The largest risk is reconstructing Obelisk as a single, settled model whose terminology merely improved. The accessible history does not support that.** Its primitives changed, some mathematical results lost applicability, some proposed mechanisms were rejected, and successful calculations repeatedly proved less than their surrounding descriptions suggested.
+
+The opposite distortion would be to call it all metaphor or failed modeling. There is substantive conditional mathematics, including proved counterexamples that expose exactly where apparently natural interpretations fail.
+
+I inspected historical files—not just memory—and did not consult the new team’s audit or November 4 research discussions. This is a substantial but selective review, not an exhaustive reading of the archive.
+
+### Citation conventions
+
+All paths below begin with `/Users/will/Developer/obelisk/`. These abbreviations keep the citations readable:
+
+| Prefix | Directory |
+|---|---|
+| **E/** | `recovered-ideate-research/` |
+| **T/** | `recovered-indexed-sources/theory/` |
+| **R/** | `recovered-indexed-runs/records/runs/` |
+| **X/** | `recovered-indexed-experiment-runs/.arkenos/runs/` |
+| **C/** | `corralled-eval-exports/` |
+| **P/** | `recovered-inspection-repositories/public-snapshot/theory/proofs/lean/Obelisk/` |
+
+Dates below are source dates or identified editions, **not November 4 recovery timestamps**. “Author statement” means attributed to you in the retained record; it does not necessarily mean independently retrieved from the original service. I distinguish that limitation where consequential.
+
+---
+
+# 1. What a new team could fundamentally misunderstand
+
+## 1.1 Obelisk is not simply a belief-alignment score, and its local reference is not certified world-truth
+
+**Primary author evidence.** In `E/sources/dialogue.json`, **H23460, September 19**, you say:
+
+> “well obviously not necessarily correct about the world. that is why it is local…”
+
+In **H24863**, the same day:
+
+> “nobody is equating anything with ‘correctness’… the entire space is actually occupied by literally everything that the axiom does not reject.”
+
+By the October 1 axes discussion, you explicitly reject a human-only scope:
+
+> “the naming of the axes needs to make sense for like describing the cosmos as well as a substack blog. the throughline is systems”
+
+—`E/sources/primitive-axes-corpus-20261001/axes-visible-source.json`, **row 8707**.
+
+**Consequence.** A reconstruction restricted to human opinions, semantic similarity, or correctness-ranking would omit the intended generality. It would also miss the distinction between:
+
+- commitment to a reference;
+- the configuration relative to it;
+- change in that configuration;
+- whether the reference or its adherents are correct about the world.
+
+**Strongest counterweight.** The early development genuinely is house/corpus-centered. `E/sources/ARCH.md`, **September 18**, lines **8–22, 31–63**, describes writers, publications and bounded corpora. General applicability is an authorial ambition and later conceptual direction—not evidence that the same empirical measurement works for a publication, institution and physical system.
+
+**Question this leaves:** which structures genuinely transfer across domains, and which are domain-specific measurement choices dressed in common geometric vocabulary?
+
+---
+
+## 1.2 The axiom’s falsifiability underwent a substantive change; it cannot be harmonized away as wording
+
+**Original formulation.** `E/sources/IDEATE1.md`, **September 18**, line **9**, preserves:
+
+> “the obelisk must be falsifiable and no single claim nor any cluster of claims within a corpus must falsify it.”
+
+`E/sources/ARCH.md:40–48` elaborates that double condition.
+
+**Later author formulation.** In the **September 30** geometry dialogue:
+
+> “the binding constraints on the model's local axiom are that it is maximally an ‘ought’ statement… these can't be falsified”
+
+—`E/sources/geometry-20260930/visible-source.json`, **row 8176**.
+
+**Consequence.** “A declared, falsifiable commitment” and “an operative, maximally ought-like reference that logic cannot falsify” are not interchangeable definitions. The change affects:
+
+- tests for identifying an axiom;
+- corpus membership/exclusion;
+- the meaning of breach;
+- whether material counterevidence challenges the reference, an expression, or an application.
+
+A historical account should show both, not rewrite the September 18 statement into September 30 language.
+
+**Strongest counterweight.** This is not evidence that every compatibility or contradiction check was abandoned. H24863 already distinguishes **nonrejection** from correctness; later geometry still requires a declared reference. Also, the October axes dialogue leaves the relation between logical falsifiability and practical difficulty of checking unresolved: `axes-visible-source.json`, **rows 8992–8996**, ends with your:
+
+> “just chalk this up as an open question that is yet to be ruled on”
+
+**My uncertainty:** I can establish the contrasting formulations. I cannot supply a fully adjudicated bridge between every early existence/breach rule and the later operative-axiom definition.
+
+---
+
+## 1.3 The fixed cone is a primitive reference—not a discovered universal shape, and not permission to fit the reference around the data
+
+**Author evidence.** September 30:
+
+> “that is just a primitive of the model, not right or wrong”
+
+—`E/sources/geometry-20260930/visible-source.json`, **row 8162**.
+
+You then specify the perfect right cone with **45° acute angles**, row **8180**, and distinguish common local height from a possible exogenous cross-axiom frame, rows **8182–8184**.
+
+Row **8184** supplies an important motivation:
+
+> “the previous ways we were trying to do bottom up semantical clustering for the objects… was failing badly.”
+
+**Sequence:** failed bottom-up object clustering → proposed mapping relative to an axiom-defined surface → fixed local geometric reference → semantic placement remains an unresolved procedure.
+
+**Consequence.** A team must not quietly:
+
+- learn or move A to improve fit within the same invocation;
+- treat local normalization as demonstrated cross-axiom comparability;
+- present the cone’s existence as proof that semantic coordinates can be recovered;
+- confuse the reference cone with the outer drawing around observed cells.
+
+**Strongest counterweight.** You also asked whether the construction was *right*, and retained hypotheses about the cone’s significance or optimality. `E/proofs/applications.md`, edition **2.0**, **A8, lines 103–107**, distinguishes stipulated contour from unproved comparative importance and explicitly records no empirical validation.
+
+The fixed primitive is therefore not a license to avoid scientific comparison. Its **usefulness, information preservation and predictive consequences** remain testable.
+
+---
+
+## 1.4 Descriptive departure was not automatically a defect, persuasion objective, or editorial instruction
+
+**Author evidence.** September 30, `E/sources/geometry-20260930/visible-source.json`, **row 8192**:
+
+> “i wasn't internally treating it as ‘failure’ per se… at the end of the day, it's up to the author to determine where they want to chip away at scaffolding or not.”
+
+Row **8194** explicitly describes authors choosing smaller persuasion scope in favor of “being themselves.”
+
+**Consequence.** A system that automatically minimizes departure, maximizes persuasion, or rewrites prose toward an efficient reference would add an objective you did not universally impose. Representation and optimization must remain separate.
+
+**Strongest counterweight.** The earlier material contains extensive efficiency, progress and faceting language. These are real historical formulations, not invented by a later team. But they do not override the later distinction between exposing a tradeoff and choosing the author’s objective.
+
+A related limit appears in `E/proofs/applications.md`, **A11, lines 163–169**: an efficient formulation depends on the contextual task and author; the same string need not be optimal for two different contexts.
+
+---
+
+# 2. Important changes, corrections and withdrawals
+
+## 2.1 L2 changed from fidelity/adoption to activation of commitment—and later remained externally supplied
+
+**Original.** `E/sources/ARCH.md`, **September 18**, lines **65–89**, defines L2 through preservation/breach. `IDEATE2.md:37–43` proposes weighted fidelity and continuous conversion ratios.
+
+**Correction.** September 22:
+
+> “‘adoption’ is a misnomer… ‘epistemic activation’… the degree to which the ideal is taken on as a commitment”
+
+—`E/sources/l2-closure/visible-session-records.jsonl`, **row 2824, line 91**.
+
+In **row 2804, line 81**, you explicitly deny that persuasion or adoption change necessarily closes the gap:
+
+> “persuasion could also mean that the gap widens… we have not yet established that every adoption change produces a corresponding gap change.”
+
+**Later decision.** October 29, W-055:
+
+> “Keep it given from outside”
+
+—`T/changes/TC-027-l2-stays-given-from-outside.md:73–81`.
+
+**Consequence.** High L2 does not imply accuracy, agreement, progress, or a small residual. The theory receives a window’s activation value; a measurement procedure must justify that input separately.
+
+**Strongest counterweight.** “Externally supplied” does **not** prohibit an application from estimating L2 from cells or agents. TC-027, **lines 50–58**, explicitly permits an application’s declared procedure. What is not supplied is a universally mandated aggregation rule or validated activation scale.
+
+The October 22 “Unsure” interval also matters: cells temporarily reopened this question before October 29 settled it. It was not continuously resolved throughout the history.
+
+---
+
+## 2.2 The nonzero-L3 rule was withdrawn; maintenance makes zero net change scientifically ambiguous
+
+**Original.** The September 18 architecture says a finish-zero is printed once and then attrition follows: `E/sources/ARCH.md:112–128`. In `E/sources/dialogue.json`, **H24907, September 19**, you say completion cannot happen because T3 cannot actually be zero.
+
+**Explicit withdrawal.** September 22:
+
+> “ditch the rule.”
+
+—`E/sources/l2-closure/visible-session-records.jsonl`, **row 2872, line 99**, referring to the nonzero-L3 restriction.
+
+**Important distinction:** the same message offers a calculus explanation involving zero and undefinedness. That explanation is not mathematically sound in general: a derivative can be defined and equal zero. The reliable historical conclusion is the withdrawal; I would not convert its accompanying explanation into a theorem.
+
+**Attempted model and obstruction.** `E/proofs/applications.md`, **A10, lines 124–130**, constructs:
+
+\[
+g' = D-P.
+\]
+
+Both \(D=P>0\), with ongoing repair and damage, and \(D=P=0\), with neither, produce the same stationary gap. Thus:
+
+> “net observation cannot identify gross work.”
+
+**Consequence.** Zero net change is not evidence of no dynamics, no expenditure, perfection, or system death. A reconstruction that infers those from L3 repeats an already diagnosed failure.
+
+**Strongest counterweight.** Your maintenance account was expressly a hypothesis, not a universal law: **rows 2828 and 2882**. Positive residual alone does not prove perpetual maintenance. The conditional model needs independent pressure, repair and cost assumptions.
+
+---
+
+## 2.3 Several attacks were withdrawn because the agents changed the model they were criticizing
+
+Three concrete cases deserve preservation.
+
+### Spatial coalitions flattened into a tug-of-war
+
+In the September 22 L2 dialogue, **rows 2882–2885**, the agent eventually acknowledges:
+
+> “I flattened your spatial account into a tug-of-war, then warned you about the limitation I’d introduced.”
+
+—`E/sources/l2-closure/visible-session-records.jsonl`, **line 104**.
+
+**Consequence:** equal activation does not imply equal-and-opposite effects. Regions, directions and costs matter.
+
+**Counterweight:** withdrawing that objection does not prove an exact midpoint optimum or a beneficial activation level. Those remain hypotheses; `E/sources/l2-closure/RECONCILIATION.md:38–44` preserves that boundary.
+
+### Rounded-cap counterexample imported without established admissibility
+
+`T/sources/geometry-20260930/RETRACTION.md:3–9` says the radius-\(\sqrt d\) profile was an **operator overreach**, not an established Obelisk scaffold or model defect.
+
+> “No taper bound or rounded-cap prohibition replaces it.”
+
+**Consequence:** one cannot retain the counterexample as a refutation—or invent a new axiom to exclude it—without first establishing the admissible class.
+
+**Counterweight:** the related shared-apex/free-apex issues did not disappear. `CORRECTIONS.md:9` says a shared tip does not force free and anchored minimizers to coincide.
+
+### Intended height sensitivity called a normalization defect
+
+Your clarification, preserved in `T/changes/TC-019-height-dependence-is-intentional.md:32–48`, says:
+
+> “Equal absolute departures need not have equal interior effects at different heights… Do not remove this dependence as a normalization defect.”
+
+**Consequence:** retain the sensitivity mathematics; withdraw only the defect characterization.
+
+**Counterweight:** the weaker absolute-unit error guarantee near the apex is real. Intended sensitivity does not make empirical position measurement easier.
+
+---
+
+## 2.4 A proposed formal-logic pipeline was explicitly rejected—not merely postponed
+
+**Original proposal.** September 23, `T/sources/sealed-20260923/single-essay/ORIGINAL-DIALOGUE.md`, **row 3472, lines 60–75**, discusses normalized formal meaning driving spatial representation.
+
+**Attempted elaboration.** The session expands into scoring, formalization, placement, surface references, peer search and review loops.
+
+**Rejection.** **Row 4194, lines 1278–1280**:
+
+> “From this session I ONLY want the single essay treatment to be part of the seal, everything else thrown out.”
+
+The agent’s scoped readback excludes the other machinery, and **row 4196** records:
+
+> “Correct. Seal”
+
+**Consequence.** A team cannot cite the early proposal as standing authorization or a settled requirement for a universal logic pipeline.
+
+What survived was whole-essay treatment: recover intended conclusions, conditions and tensions without letting other essays or an author profile overwrite the essay’s meaning.
+
+**Strongest counterweight.** This is a rejection of that session’s proposals, not a permanent ban on formal representations. Later computational and geometric work exists. Any revival needs its own later source, not a citation to the discarded proposal.
+
+**Associated actual failure.** `E/research/sealed-20260923/failure-F01.json` preserves an extractor falsely attributing a quoted opponent’s second sentence to the author. `RESULTS.md:3–24` reports the fix, but explicitly identifies the study as **12 synthetic essays, zero model calls, zero human respondents**, not validated general meaning extraction.
+
+---
+
+## 2.5 “State” became predictively sufficient; configuration stayed geometric; trace did not become a second measurement rule
+
+**Original.** S47 treated state as the moment’s set of expressions. The retained source is `T/current-source/RULINGS.jsonl`, **S47**, source row **137167**, attachment span **3222–3903**—a user-supplied recap, not the earlier exchange itself.
+
+**Problem.** Simulations appeared to reset with little retained effect. Position and state were being conflated.
+
+**Revision.** `T/changes/TC-016-state-is-what-the-next-moment-depends-on.md:16–48`, **October 17**, records your selection:
+
+> “A for sure”
+
+The selected option defines state through predictive sufficiency; configuration and trace are named parts/projections, not an exhaustive decomposition.
+
+**Further restriction.** TC-018, **lines 14–58**, records your selection of Bundle 1: trace acts through the **transition law**, not directly on fixed-configuration geometry.
+
+**Consequence.**
+
+- The full state is not merely the visible arrangement.
+- The reachable configuration set is not the drawn geometric region.
+- An agent target is not A.
+- A forecast is not automatically an observed endpoint.
+- Identical endpoint configurations imply identical L3 only under the same drawing, measurement and normalization; full V also depends on supplied L2.
+
+**Strongest counterweight.** The initial diagnosis itself needed correction: **Markovity does not cause resetting or relaxation**. The transition law does. `T/conjectures/C-035-markov-on-state-not-on-configuration.md:16–32` also warns that failed Markov tests can reflect omitted variables, changing laws, observation error or time resolution—not uniquely memory.
+
+---
+
+## 2.6 Cells were a substantive ontology change, with mathematical casualties
+
+**Sequence.**
+
+1. **October 9:** “Expression” is the fundamental geometric unit—S13/S14 in `T/current-source/RULINGS.jsonl`, **lines 14–15**.
+2. **October 12:** content and expression are distinguished again—S47.
+3. **October 22:** you retire both:
+
+> “expression shouldn't be considered a unit… content goes too. it's ‘cells’ and those are the fundamental units.”
+
+—`T/changes/TC-020-cells-are-the-fundamental-units.md:24–28`.
+
+Height and azimuth may now change between moments; identity survives a turn: **lines 42–53**.
+
+**Consequence.** This was not a search-and-replace. The old fixed-content-ray representation supported “outermost expression” and necessary-route results that no longer cover moving cells.
+
+**Actual mathematical counterexample.** In `P/Cells.lean`, **lines 448–452, 592–635**, one persistent cell moves:
+
+\[
+(3,0,0)\rightarrow(0.05,0,0.99).
+\]
+
+Its absolute departure falls from \(2\) to \(0.04\), yet its expression-interior residual share rises while its outside hull gap falls. The theorem is:
+
+`cell_move_share_rises_hull_gap_falls`.
+
+I verified this file byte-for-byte against the local Git snapshot **58714a6, October 29**.
+
+**Strongest counterweight.** This does **not** falsify the old theorem under its fixed-ray assumptions. TC-020 says precisely that: the theorem remains valid, but its application to cells fails. TC-030 later makes the needed fixed-ray assumptions explicit.
+
+Also, “ditching height fixity” did not adopt a new apex-ray definition of departure. TC-020 **line 65** retains horizontal departure at the cell’s current height.
+
+---
+
+## 2.7 Agents and loops were not settled by showing synchronized clusters
+
+**Author direction.** `T/conjectures/C-036-quiescence-is-maintained-configuration.md:18–24`, **October 19**, preserves:
+
+> “people still go to work and go through the motions… it's really loops all the way down.”
+
+But it also records your correction of the agent’s extrapolation:
+
+> “the change in L3 from one moment to another was near zero, not that the gapspace somehow defaults to zero…”
+
+**Later revision.** October 29, W-054, you select option **“3”**. The offered wording defines an agent as what moves cells toward a target pattern and back after disturbance—not itself one cell or a cluster.
+
+—`T/changes/TC-026-an-agent-moves-cells-toward-a-target.md:27–45`.
+
+**Consequence.** Phase locking, coherent breathing, grouping and agency are different claims. An agent can successfully restore its target while moving cells **away from A’s cone**. A disturbance-and-return can also yield zero endpoint change despite substantial activity.
+
+**Strongest counterweight.** The selected definition was agent-drafted wording approved through your selection; it is not a verbatim theory paragraph you spontaneously authored. And it supplies no universal motion law.
+
+The exploratory oscillator simulation explicitly assumes charge increases coupling: `T/conjectures/C-037-cells-as-loops-factions-as-locked-clusters.md:26–40`. Its “catalysis” therefore holds partly by construction. It is not evidence of literal quantum dynamics or an established agency mechanism.
+
+---
+
+# 3. Mathematical and experimental evidence a reconstruction must not flatten
+
+## 3.1 There are real proofs, but several central relations are supplied assumptions or definitions
+
+I inspected actual Lean source, not only a proof-status table. Five files—`Geometry`, `StateLaw`, `Interior`, `Cells`, and `NeverRaisesInstances`—match **58714a6, October 29**, in the local bare repository.
+
+Examples:
+
+- `P/Geometry.lean:65–71` places fixed height/direction into `Placement.on_ray`.
+- `P/Geometry.lean:101–110` makes compatibility’s strict decrease an explicit field, then derives a result from it.
+- `P/StateLaw.lean:60–145` receives optional L2 and endpoint gaps, computes normalized earlier-minus-later gap, and constructs \(V=L2\times L3\).
+- `P/Interior.lean:69–130` proves the dual-slope relation and self-duality at slope 1 under the selected Euclidean pairing.
+
+**Consequence.** A compiled compatibility theorem is not empirical evidence that compatibility declines psychologically in those coordinates. A consistent State Law is not an estimator for its inputs.
+
+**Strongest counterweight to dismissing the mathematics:** the formal development contains genuine nontrivial results and explicit refutations, not just renamed definitions. For example:
+
+- `P/NeverRaisesInstances.lean:753–814`: lowering a cell can **increase** drawn volume under tent and sector rules.
+- `:865–953`: a straight pull toward the cone can increase sector volume, while nonincrease is proved for tent and sweep.
+- `P/Interior.lean:1833–1862`: positive outside residual does not force positive expressions-only interior residual.
+
+Those findings mean that **individual movement, outside gap, interior residual, compatibility and V must not be treated as one “improvement” variable**.
+
+I did not rebuild Lean during this review.
+
+---
+
+## 3.2 The drawing rule remained consequential and unselected
+
+**History.** TC-020 rejects hull bridging as an L3 candidate. `T/changes/TC-025-the-four-drawings-stay-in-play.md`, **October 27–29**, distinguishes the four candidates—shadow/tent, sector, Minkowski sweep and fin—from earlier conflicting lists.
+
+Your later answer was:
+
+> “Favored only.”
+
+—W-051, recorded in TC-025 and the clean-edition history.
+
+**Consequence.** A favorable test is not the same as selecting a definition. A package implementing three candidates does not eliminate the fourth. A containment theorem does not crown its containing drawing as the correct measurement.
+
+**Strongest counterweight.** The fin was still a family rather than one fully specified implemented rule. Some claims about comparing “all drawings” therefore exceeded the implemented comparison. Conversely, formal counterexamples and later experiments show that the drawing choice is not innocuous decoration.
+
+---
+
+## 3.3 Planted recovery succeeded narrowly; self-sorting produced a real miss and a post-result narrowing
+
+**Evidence status: secondary historical source.** I opened:
+
+`C/handoff-map-20261016/wave1/w1-02-obelisk-experiments.md`, **October 16**, lines **49–55, 71–80**.
+
+I located several expected original experiment directories, but the inspected copies contained no data files. I therefore do **not** represent the following as a fresh raw-output verification.
+
+The handoff reports:
+
+- E-013: **120/120 scored sign windows**, but six mixed windows reverse L3 sign between hull and shadow.
+- E-015: activation ordering recovery across **17,850 windows**, explicitly **not magnitude calibration**.
+- E-014: H-016’s prediction failed for movable damage; its detour form had no qualifying windows.
+- H-017 then narrowed the claim to blocking damage and exact zero change.
+
+The warning is explicit:
+
+> “H-017 is not an independent confirmation”
+
+—**line 74**.
+
+**Consequence.** A reconstruction should preserve:
+
+**H-016 → E-014 miss → preliminary mapping explanation → narrower H-017 → fresh confirmation still needed.**
+
+**Strongest counterweight.** The same experiment reportedly discriminated intact versus immovable cases robustly. It was not uniformly unsuccessful. But instruments were below the proposed reliability rung, and the proposed explanations were unmeasured. Neither “theory refuted” nor “replacement hypothesis confirmed” is warranted.
+
+---
+
+## 3.4 Motion-based identification worked in favorable synthetic worlds, then collided with real-text measurement limits
+
+**Synthetic result.** `R/20261025-ident-test-v4/report.md`, **October 25**, headline table and “all trials” table:
+
+| Observation condition | Three-way classification error |
+|---|---:|
+| Blur 0.01, timed, one look | 275/14,400 = **1.91%** |
+| Blur 0.1, timed, one look | 6,909/14,400 = **47.98%** |
+| Blur 0.1, route only, one look | 8,644/14,400 = **60.03%** |
+| No blur, wrong-speed-law timed arm | 149/600 = **24.83%** |
+
+**Strongest positive evidence:** correctly specified noise-free clock and route arms achieved **0/600 errors**. This is genuine conditional synthetic identifiability.
+
+**Failure chain.** The real-text line proposed reading ratification essays into cells and using motion to distinguish drawings. It ultimately ran a narrower direction check.
+
+`R/20261029-real-text-close/LESSON.md:22–59`, cross-checked against `R/20261028-direction-check-run/RESULTS.md`, reports:
+
+- 60 essay-to-essay steps;
+- 19 exceeded essay uncertainty;
+- 13 of those 19 moved “the other way”;
+- the frozen verdict was **AGAINST**, just at its threshold;
+- reread scatter was **0.061 cone-height units**, already too coarse for the desired motion test;
+- the second reader failed its anchor gate and read **no essays**.
+
+**Strongest contrary evidence to overclaiming that failure:** the primary result gives a binomial tail around **0.084**, and the record warns about dependence and concentration in particular essays. The second-reader failure is not independent replication of AGAINST.
+
+**Consequence.** The retained finding is about a reader and mapping under declared conventions. No drawing was selected; no general theory or H1 refutation followed. But the failure to obtain a qualified instrument is itself a serious research outcome—not merely an inconvenient implementation detail.
+
+The closure also records, as the head’s assessment rather than a separately verified audit:
+
+> “predictions borne out on real material, none; predictions written in a form a rival account would not also make, none”
+
+—`LESSON.md:53`.
+
+---
+
+## 3.5 Rival dynamics challenged both optimistic predictions and the idea that drawing differences disappear
+
+`R/20261029-rival-dynamics/RESULTS.md`, protocol **v3.2**, **lines 531–649**, records:
+
+> “16 borne out, 16 failed, 4 not scoreable”
+
+and an overall **INCOMPLETE** outcome.
+
+Notable limits:
+
+- Null-drift gap-change intervals all covered zero.
+- Some anticipated sign disagreements were absent.
+- Much disagreement persisted after shuffling time.
+- At coarse blur, one reading headline depended entirely on ten reversed-rule sweep worlds.
+- The fin was not built.
+- Some strata and a costly start were not completed.
+
+**Consequence.** Drawing disagreement can reflect geometry and measurement even without the intended mechanism. “We can distinguish drawings in a simulation” does not establish which drawing describes the world.
+
+**Strongest counterweight.** Observable motion differences did survive coarse blur in parts of the declared test. The result is not “all drawings are equivalent.”
+
+**Software failure worth preserving:** **line 641** says swapping stored sector/sweep gap labels passed every check and silently changed eight result cells. Independent regeneration—not ordinary test passing—protected the reported run.
+
+---
+
+## 3.6 Learned sorting produced useful reference discrimination, not an independently validated activation construct
+
+`X/20261030-ml10-learned-sorting/README.md`, **October 30, full-v1**, lines **15–41**, reports:
+
+- learned ascending score: **0.795**;
+- learned descending: **−0.810**;
+- uniform random: approximately **−0.002**;
+- non-learning greedy ascending: **0.831**.
+
+Both learned policies reached their own goals in **320/320** final-policy endpoints.
+
+But:
+
+> “The additional-discrimination criterion against all simple baselines was not met.”
+
+The score curve is fixed by the model, starting state, horizon and cumulative utility; it cannot supply a further observed trajectory dimension beyond that information.
+
+**Consequence.** This supports a bounded reference-relative instrument. It does not establish activation independent of reward-trajectory information, detect learning itself, or validate the wider theory.
+
+**Strongest counterweight.** Both preregistered signed contrasts passed, and equally active opposite-goal policies received opposite readings. That is meaningful discrimination. The correct revision narrows the construct rather than erasing the result.
+
+Also preserve the saturation warning: roughly **92.8% and 97.2%** of final ascending/descending windows hit the fitting bound. A fitted parameter at the bound is not calibrated true rationality.
+
+---
+
+## 3.7 Some “failures” were blocked studies or incomplete inventories, not negative scientific findings
+
+Two examples prevent misleading tallies:
+
+- `X/20261030-trajectory-stage0/optimus-integration-v3/INTEGRATION.md:81–89` states:
+
+  > “Scientific metrics are missing, not zero or negative.”
+
+  The trajectory study had implementation/reporting repairs and a failed host preflight. Passing repaired software checks does not show predictive gain; failure to run does not show its absence.
+
+- `C/obelisk-experiments-20261012/obelisk-experiments-20261012/fed-dual-mandate/deep-research/toolkit-repair/ERRATUM.md:3–39` withdraws a “complete” measurable inventory because major monetary and balance-sheet toolkit classes were omitted:
+
+  > “Their file-integrity checks did not establish research completeness.”
+
+**Consequence.** Separate scientific rejection, instrument failure, incomplete execution and incomplete research coverage. They require different responses.
+
+**Counterweight:** neither document retracts Obelisk theory. Their importance is evidentiary discipline and the dependent investigations they prevented from being called complete.
+
+---
+
+# 4. Historical editing itself changed what a reader could mistakenly believe
+
+`T/changes/TC-029-clean-edition.md`, **October 29**, records that old sentences remained beside distant supersession notes. One still said content fixed height and direction, although that rule had been withdrawn.
+
+The initial cleanup then removed historical mathematical results from the live account. Your correction was:
+
+> “i approve the organizational cleanup separately from any changed mathematical claims.”
+
+—**W-069, line 127**.
+
+The results were restored with explicit fixed-ray qualifications: **lines 129–139**.
+
+**Consequence.** Neither “the latest clean document says it” nor “the old approved paragraph says it” is enough. The source history contains both stale approvals in prose and cleanup attempts that changed which mathematical claims remained visible.
+
+**Strongest counterweight.** The record documents substantial repairs and preserves conflicting versions. It is not evidence that all later documentation is unreliable. It means the team must use the change history alongside the readable edition.
+
+One particularly relevant provenance lesson: TC-019’s top-height proof was initially reported unlocated because the search covered only the main proof tree. It was later found in an archived `lean-test/` tree and rebuilt. See **TC-019:77–95**. “Not in the main project” was not “never proved.”
+
+---
+
+# 5. Investigations this history suggests that a superficially faithful reconstruction could miss
+
+These are **my proposed research questions**, not author rulings.
+
+1. **What makes the geometric representation informative rather than merely expressive?**  
+   `E/proofs/general.md`, edition 2.0, **G1–G3, lines 17–82**, can realize arbitrary finite downward-closed compatibility families on the same cone under declared constructions. That is a representability result, not a discovery of semantic geometry. It explicitly notes that metric compression is not logical abstraction and that regularity assumptions cannot be freely added.  
+   **Investigation:** identify the extra meaning-preserving, regularity or predictive constraints that rule out arbitrary encodings. Compare against alternative geometries under the same information budget.  
+   **Counterweight:** this is historical auxiliary mathematics, not a claim that today’s cell model uses that populated-interior construction.
+
+2. **Can any application identify maintenance, latent state and target change separately?**  
+   The maintenance counterexample and state/trace revisions show observational equivalences.  
+   **Investigation:** perturbation and recovery experiments with independent measurements of gross work, pressure, targets and retained response—not merely endpoint gaps.  
+   **Counterweight:** not every application needs mechanism identification to have a useful descriptive reading.
+
+3. **What evidence would distinguish a bad measurement from a bad auxiliary law or a core failure?**  
+   The self-sorting and real-text histories repeatedly route failure to instruments or mappings. Sometimes that is justified; it cannot indefinitely substitute for a discriminating test.  
+   **Investigation:** specify in advance what observations move the diagnosis past measurement and into the model, with rival predictions that do not share the same outcome.  
+   **Counterweight:** testing the core with an unqualified instrument would also be invalid.
+
+4. **Does an activation instrument add information beyond reward, progress, movement and goal occupancy?**  
+   ML-10 makes this sharper than “can it distinguish purposeful motion?”  
+   **Investigation:** match those simpler quantities, then test whether the candidate predicts independent outcomes or responds to controlled commitment changes.  
+   **Counterweight:** a transparent transform of reward information may still be useful; it simply needs the narrower name and claim.
+
+5. **Which effects survive moving-cell ontology, changing coverage and realistic position error?**  
+   Fixed-ray results, apex sensitivity and coarse-reader failures interact.  
+   **Investigation:** propagate coordinate uncertainty through each candidate drawing and diagnostic; handle missing cells as missing, not zero departure; test whether a result is stable across plausible identity assignments.  
+   **Counterweight:** no single error tolerance follows universally from the old synthetic motion study.
+
+6. **How should competing agents be identified when they act on the same cells?**  
+   The October 29 definition allows different agents to act toward different targets on the same cell set. Clustering alone cannot distinguish them.  
+   **Investigation:** intervention-based target and controller identification, including outward-from-A targets and nested control.  
+   **Counterweight:** phase locking remains a possible observable feature, just not an agency certificate.
+
+7. **Which broader physical claims have an actual dimensional and causal bridge?**  
+   `E/proofs/applications.md`, **A8, lines 89–107**, distinguishes energy, heat/exhaust, geometric residual and inference. It constructs a non-identification example with equal energy labels and opposite gap directions.  
+   **Investigation:** choose one bounded physical system, independently establish energy accounting, and specify the coupling to the geometric quantities.  
+   **Counterweight:** the non-identification example is not an impossibility theorem for a future bridge. It only shows that common vocabulary and labels do not provide one.
+
+---
+
+# 6. What my account may be missing or getting wrong
+
+**First, source coverage is uneven.** September dialogue is available in substantial retained exports. October 22–29 author decisions often reach me through change records and approval bindings rather than original session transcripts. A short answer such as “3,” “The four,” or “Yes, both” depends on the exact preceding proposal.
+
+**Second, user-supplied is not always user-authored.** The early dialogue export explicitly warns about mixed-speaker pasted material. `records/WILLS-WORDS.md` likewise distinguishes typed messages, button-matching messages, omitted pasted blocks and app-generated interruptions. I have not treated every `role:user` paragraph as your independent prose.
+
+**Third, my selection emphasizes revisions and failures because that is the question you asked.** It could underweight successful work elsewhere. I have included positive contrary evidence where inspected, but this is not a balanced performance census of every run.
+
+**Fourth, preserved snapshots are not a single verified complete repository.** I bound the cited five Lean files to a dated Git commit, but did not establish that every recovered report corresponds to a complete, reproducible checkout.
+
+**Fifth, I have not rerun experiments or rebuilt proofs.** Reported results remain historical results. Code inspection, byte matching, and reviewing generated output are not reproduction.
+
+**Sixth, some conceptual gaps may be resolved in unread material.** In particular, I have not established the latest disposition of every physical analogy, exact-midpoint hypothesis, cross-axiom comparison, semantic mapper or measurement-recovery implementation.
+
+**Seventh, I could overstate apparent contradiction across scope.** A September statement about a corpus, a later primitive definition and an application-specific choice can differ without inconsistency. Where I identify a change, I have tried to name its affected object rather than assume all occurrences of the same word mean the same thing.
+
+---
+
+# 7. What was actually inspected, and what was not
+
+### Substantively inspected—whole files or the cited portions
+
+The files cited above were opened by me or one of three read-only reviewers. In addition to the specific experimental and Lean files already named:
+
+- **Early source and provenance:**  
+  `E/sources/ARCH.md`, `IDEATE1.md`, `IDEATE2.md`, selected records in `dialogue.json`; `E/SOURCE_CONTRACT.md`; `E/MANIFEST.json`.
+- **L2/L3 history:**  
+  `E/sources/l2-closure/{RECOVERY.md,RECONCILIATION.md,visible-session-records.jsonl}`; `E/sources/l3-closure/RECONCILIATION.md`.
+- **Geometry and axes:**  
+  September 30 `visible-source.json`, `DISPOSITION.md`, `CORRECTIONS.md`, `RETRACTION.md`; October 1 axes `axes-visible-source.json`, `DISPOSITION.md`, `RECONCILIATION.md`.
+- **Single-essay history and diagnostic:**  
+  original dialogue passages through the explicit rejection; `E/research/sealed-20260923/{PROTOCOL.md,RESULTS.md,failure-F01.json}`.
+- **Later theory history:**  
+  TC-013–020; TC-025–030, with varying depth; relevant S13/S14/S44/S47/S48 records in `T/current-source/RULINGS.jsonl`; targeted C-035–039 passages.
+- **Reconciliation and proof boundaries:**  
+  `T/PROOFS.md`; `T/RECONCILIATION-20261020.md`; selected `THEORY.md` and `CURRENT-POSITION.md` passages; `E/proofs/{general.md,applications.md}`; targeted historical proof searches.
+- **Clean-edition evidence:**  
+  `recovered-indexed-sources/records/runs/20261029-clean-edition/{WILL-TABLE.md,RESULTS.md}`.
+- **Additional experiment context:**  
+  identifiability v5 results; October 26 handover; direction-check and second-reader result sections; rival-dynamics report; learned-sorting summary JSON portions; trajectory-pilot README and integration record; measurement-recovery README; Fed decisions and erratum.
+- **Other retained directions:**  
+  `T/sources/three-cones-202610/{README.md,fork-session.md}`. This preserves a competing entailment-cone/holonomy research direction, but explicitly says the original full conversation was not recovered and that the program had no code or corpus. I have not promoted that handover summary into established Obelisk theory.
+
+### Located but not substantively inspected, unavailable in the checked copy, or deliberately excluded
+
+- **Original E-013/E-014/E-015 raw results:** not recovered in the checked directory copies; early numbers above remain secondary-source evidence.
+- **Complete original October 15, October 22 and October 29 conversations:** not independently reviewed.
+- **Encrypted history:** `recovered-git-history/obelisk-captured-history-20261102.bundle.age` and `encrypted-repo-preservation/obelisk-repo-full.tar.age` exist; their contents were not decrypted or inspected.
+- **Most run records, raw trajectories, plots, videos and interactive workbench artifacts:** unread.
+- **Full measurement-recovery implementation and later possible successors:** unread; design-only status in its README does not prove nothing later ran.
+- **Mounted backup contents:** only initial location discovery, not an exhaustive source pass.
+- **The frozen Canonicle checkout:** no source inspection or execution there.
+- **November 4 new-team audits and active research discussions:** deliberately excluded to preserve this independent account.
+- Credentials and unrelated private material were neither needed nor included.
+
+---
+
+## Bottom line
+
+The account I would hold the new team against is this:
+
+**Obelisk’s history is a sequence of attempts to separate reference, representation, activation, dynamics and observation without letting one masquerade as another.** Its most consequential revisions occur exactly where those distinctions failed: fidelity became activation; nonzero change became optional; snapshot became configuration rather than full state; fixed-ray expressions became moving cells; clusters ceased to define agents; successful synthetic discrimination was narrowed rather than promoted to validation.
+
+A faithful reconstruction must preserve both the ambition and the adverse evidence. It must not mistake your clarifications for proofs, conditional proofs for measurements, simulations for empirical support, or an agent’s retracted objection for a defect you accepted.
+
+**Next, share their audit. I’ll compare it against this account claim by claim—especially omitted revisions, overstated evidence, resurrected rejected proposals, and unresolved differences in scope.**
+6 L198.63 user [automated context omitted]
+Thank you. This adds concrete history, and I want a source-based comparison rather than another general overview.
+Here are the team's completed audit and coverage ledger, plus its current guide and the later L2 clarification excerpts. If the paths are inaccessible, tell me which files to attach; do not assume you have read them.
+Please return one row per material discrepancy: your claim → exact audit/current-guide passage → missing, already covered, wrong, superseded, additional historical detail, or unresolved → decisive source/version/quote → consequence → strongest counterevidence → resolving check.
+In particular:
+Separate things the current team actually gets wrong from historical detail absent from its short summaries. It already flags moving-cell/fixed-ray applicability, state/configuration, non-cluster agency and the proof/measurement distinction. Where is its treatment still substantively inadequate?
+Extend your L2 chain through W-077/W-082/W-083: justified measurement priority; A's consequential salience including intense opposition; system-general scope. Does that change how we should read the earlier instruments and your phrase “activation of commitment”? Preserve the source-custody limits.
+Close as much of the axiom falsifiability/existence/breach transition as the sources permit. Do not silently harmonize different formulations or declare a contradiction without checking object and application scope.
+Identify exactly what the September23 seal excluded, and whether any later source reauthorized particular machinery. Neither the discarded proposal nor an assumed permanent ban is sufficient.
+Join H-016 → E-014 → H-017 to any E-016 attempt and its qualification verdict. The team's earlier intake contains secondary reports of E-016 invalid/no-verdict. Locate originals if available; distinguish missing outputs, failed hypotheses and invalid instruments.
+For fixed-ray-to-cell claims, give the theorem/assumption/drawing-specific chain. TC-029's later correction narrows one outside-link marker to hull/shadow, rather than every drawing. Keep valid old theorems and failed applications separate.
+Identify any later study or implementation that genuinely overcame the real-text qualification or ML10 information/baseline limits. If none is located, report the search boundary—not “none exists.”
+Please prioritize differences that change meaning, invalidate a dependent claim or alter a justified investigation. Do not treat shared-source agreement as independent scientific evidence or passing software as semantic/measurement validation.
+Files to attach or make accessible
+Workspace root:  /Users/will/obelisk-meridian-corral/ .
+ .arkenos/runs/20261105-submission-blindspot-audit/report.md 
+ .arkenos/runs/20261105-submission-blindspot-audit/submission-coverage-ledger.md 
+ theory/current.md 
+ .arkenos/runs/20261105-outside-account-reconciliation/latest-activation-records.json 
+Optional after their first claim-by-claim comparison: this reconciliation's  report.md  and  difference-ledger.md . Referenced source files should be supplied selectively when load-bearing; local links alone do not transfer evidence. Nothing has been sent automatically.
+7 L198.64 assistant I’ll read the four named files first and keep the optional reconciliation report and difference ledger unopened until the first comparison is complete. Then I’ll trace the load-bearing sources, distinguishing actual errors from summary omissions and gaps in my own account.
+8 L198.80 assistant All four files are accessible. One correction to my first account is already clear: “activation of commitment” is inadequate as a current definition. The guide carries W-082/W-083 correctly, and I also found an October 1 source where you explicitly said high activation can coexist with commitment against A. I’ll use that distinction when assessing the earlier instruments.
+9 L198.108 assistant I found two decisive additions. First, your September 21 statement explicitly retires the old axiom-falsifiability requirement: “that older requirement is moot. i have updated.” That closes the tension I left unresolved. Second, original E-016 output files survive on the backup volume. They corroborate the control failures behind the team’s existing invalid/no-verdict account; they are not a missing positive confirmation of H-017.
+10 L198.123 assistant **The team’s current guide is ahead of my first account on L2, and it already covers the four distinctions you named. I did not establish a surviving current-guide error on moving cells, state/configuration, non-cluster agency, or proof versus measurement.**
+
+The material differences are more specific:
+
+- My L2 account stopped too early.
+- The axiom-falsifiability transition can now be closed substantially further.
+- The contradictory-corpus exclusion rule was explicitly reversed.
+- E-016’s **original frozen protocol and outputs are recoverable**; they confirm the team’s existing invalid/no-verdict account.
+- The fixed-ray results need a theorem-, premise-, and drawing-specific crosswalk—not another general warning.
+- A later October 31 extraction check exists, but did **not** overcome the qualification limits.
+
+I read all four supplied files. **Neither optional reconciliation file was opened.**
+
+## Paths and evidence status
+
+Abbreviations below resolve as follows:
+
+- **N/** = `/Users/will/obelisk-meridian-corral/`
+- **Audit** = `N/.arkenos/runs/20261105-submission-blindspot-audit/report.md`
+- **Coverage** = the adjacent `submission-coverage-ledger.md`
+- **Guide** = `N/theory/current.md`
+- **Approvals** = `N/sources/primary/later-approvals.jsonl`
+- **Position** = `N/sources/primary/later-current-position.md`
+- **O/** = `/Users/will/Developer/obelisk/`
+- **E/** = `O/recovered-ideate-research/`
+- **T/** = `O/recovered-indexed-sources/theory/`
+- **P/** = `O/recovered-indexed-proofs/theory/proofs/`
+- **R/** = `O/recovered-indexed-runs/records/runs/`
+- **X/** = `O/recovered-indexed-sources/.arkenos/runs/`
+- **E016/** = `/Volumes/Canonicle-Eval-Backup/exports/session-reconciliation-20261017/preserved/E016-20261016-run-01/`
+
+The older public Lean version is commit **`58714a60094713bddabe45da1cd96e8ada89552b`**, October 29, 2026. The later recovered TC-030 source is a separate version; I have not established its final merge commit or freshly rebuilt it.
+
+---
+
+# A. Meaning and authorial-authority discrepancies
+
+| My claim → exact audit/current-guide passage | Classification | Decisive source/version/quote | Consequence | Strongest counterevidence or qualification | Resolving check |
+|---|---|---|---|---|---|
+| **“L2 became activation of commitment.”** → Guide **15–17**: “Opposition can be highly activated”; low activation is apathy; scope is system-general. Audit **33** explicitly records the earlier team omission and its repair. | **Wrong/inadequate as my current definition; already covered correctly by the team.** | **October 30, W-082**, Approvals **128**: an actor may “vehemently oppose” A yet have “extremely high activation.” The confirmed assistant formulation says: **“The opposite of activation here is apathy, not opposition.”** Earlier evidence already anticipates this: `N/sources/primary/L2-selected-source-messages.json`, **row 14135**, October 1 local / October 2 04:08 UTC: asked whether high activation can coexist with commitment *against* A, you answer **“unequivocally yes.”** | “Commitment” must not mean endorsement, allegiance, conformity, or pursuit of A’s prescribed outcome. The relevant target is A’s consequential/existential salience in within-system engagement, including its role for co-actors. My phrase should not govern interpretation of old instruments. | The September 22 “activation of commitment” quotation is genuine historical evidence. W-082 does not erase it, nor does every opponent automatically qualify as highly activated. The earlier sorting agents were not independently established examples of consequential salience merely because their goals opposed one another. | Evaluate each instrument against **salience × stance × efficacy**, rather than treating signed pursuit or agreement as activation. The team already proposes precisely these contrasts in `research/threads/measurement.md:13–46`; the missing work is independent anchors and actual qualification, not rediscovering the distinction. |
+| **“L2 stays supplied from outside,” without carrying the later positive research obligation.** → Guide **19**: “justified acquisition/measurement [is] a research priority”; external input does not excuse unexplained measurement. | **Missing from my chain; already covered by the team.** | **W-077, October 29**, Approvals **123**: **“Both hold. Focusing on measuring L2 is a research priority: finding a justified way to obtain activation.”** It explicitly approves no method, aggregation, or new equation. **W-055** remains in force. | The correct chain is not “the theory receives L2, therefore measurement belongs elsewhere and can remain unexplained.” It is **externally supplied within the theory; justified acquisition is an explicit research priority**. | This priority does not make any proposed instrument valid or authorize every experiment. **W-081**, October 30, authorizes a desk-only measurement proposal and expressly excludes experiments and formula adoption. | Carry both obligations into a proposed study: identify the measurement target and independent evidence while preserving the supplied-input interface. No fresh meaning question is warranted merely because measurement remains difficult. |
+| **My account described generality largely as ambition and gave insufficient weight to shared project.** → Guide **7**: “Shared project and goal-directedness are fundamental across systems, not merely ambitions for social applications.” | **Incomplete framing in mine; already repaired in the team’s guide.** | **W-083, October 30**, Approvals **129**: **“nothing in the theory requires human domain.”** The November 4 correction is preserved in Audit’s `correction-evidence.json`, **human ordinal 7**, source message `dbd7048f`, line **890**: **“shared project and goal directedness are some of the most fundamental things across all systems.”** | The programme should investigate shared project and organized change as fundamentals, not grant them attention only after geometric instrumentation is settled. This changes research selection, not merely terminology. | Fundamental status is not proof of a universal mechanism or a cross-domain measurement procedure. Guide **7, 25–29** preserves that distinction. The current measurement brief also explicitly says its nonhuman correspondence is unestablished. | Judge subsequent models by whether they preserve project/organization relations rather than substituting convenient control targets. This is already a declared team obligation; a demonstrated model violation would be needed to call it a current error. |
+| **“I cannot supply a fully adjudicated bridge between the early falsifiable axiom and the later apex.”** → Guide **9** distinguishes identity, identification and operativity; Audit **74** admits incomplete version lineage. | **My unresolved account is superseded by newly inspected decisive evidence. Additional historical detail, not a current-guide contradiction.** | `E/sources/two-lane/axiomatic-cone-source.json`, **row 1001**, September 21 **22:21:48 UTC**, message **1551720128041984124**: **“that older requirement is moot. i have updated. it is either operational or not, falsifiability doesn't exist at the axiomatic apex.”** The immediately preceding assistant row **1000** explicitly identifies the older requirement that the planted axiom be falsifiable. | This is an explicit supersession, not an unresolved contradiction and not merely our retrospective harmonization. The apex’s status becomes **operational/not operational**, with falsifiability **inapplicable**, not simply a low falsifiability score. | The September 18 requirement remains authentic historical wording. Later September 30 language calls normative oughts unfalsifiable, but cannot silently replace September 21’s more precise “doesn’t exist at the apex.” | Record the direct chain **September 18 D322 → September 21 rows 1000–1001 → later application-scope clarification**, preserving each wording. No need to ask you again whether the old apex requirement survived. |
+| **My falsifiability discussion did not complete the distinction between primitive height and application-level falsifiability.** → Guide **9** treats A as constitutive, not a fitting benchmark. | **Additional historical detail that materially narrows my previous framing.** | **S39, October 11**, Approvals **20**, UID `4c8fc864a64e42e388fee1374094a256`: **“Falsifiability is not the theory’s definition of height. Falsifiability is an invocation of the theory, a causal-logical application.”** **S40**, line **21**, approves material → constitutive height, with A the constitutive end. | Four questions must stay separate: early corpus/axiom eligibility; statement falsifiability in an application; constitutive/apex status; empirical testability of an application or the theory. Nonrejection does not bridge them automatically. | The October 1 product successor still says material–constitutive “relabels inverse falsifiability”: `E/sources/primitive-axes-corpus-20261001/decision-021.md:7`. That is a real earlier formulation, not something to rewrite through S39. | Version the height interpretation: retain the October 1 wording, then attach S39/S40’s narrower primitive/application distinction. Do not treat the earlier product decision as the last word. |
+| **My account preserved early breach/zero distinctions but omitted the decisive reversal of excluding contradictory essays.** → Guide **9** distinguishes A’s identity and operativity; **15** allows activated opposition. | **Missing from mine; important additional lineage absent from the compact guide, not evidence that its current meaning is wrong.** | `E/sources/axiom-fixed-height-20261001/corpus-visible-source.json`, **row 8658**, October 1 **10:50:36 UTC**, message **1555170061361356801**: the fixed ought need not survive corpus points “contradicting it or being even diametrically opposed to it”; **“the local axiom is just what it is.”** `decision-020.md:9–15` explicitly preserves the September 23 exclusion clause and supersedes **only its exclusion sentence**: contradictory work stays in the scaffold; it does not revise or falsify A. | The transition is more than changing a zero label. **Corpus contradiction ceases to be an exclusion criterion for a fixed author-supplied A.** Discarding contradictory material would hide the divergence the representation is meant to expose. | Early material was already nuanced: `E/sources/dialogue.json`, **D334**, September 18, says **“A stray sentence is a dip in ν₂, not a demolition of ν₁.”** And October 1 **row 8660** leaves machine identification open. A contradiction to a guessed A may challenge the guess; that is not falsifying a fixed A. | Use a versioned case table distinguishing: fixed author-supplied A; inferred candidate; contradictory essay; no operative reference; missing evidence. Apply the October 1 inclusion reversal only at its stated scope. |
+| **Early “breach gives V=0” might be carried into later activation semantics.** → The guide’s linked Position **173–185** distinguishes Absent, Inoperative, Unsigned, contradictory data and measured zero. | **Superseded historical rule; already covered by the team’s current carrier.** | **S28**, Approvals **13**: **“L1 = 1 with a known L2 = 0 is an incompatible pairing: no reading.”** **S41/S42/S44**, lines **22–24**, and Position **171–185**: valid reading requires positive L2; then **V=0 iff L3=0**. | An opponent is not automatically low L2; breach is not automatically a valid zero reading; absence is not inoperation; contradictory input is not missing data. The early fidelity calculus cannot be relabeled as the current activation calculus. | September 18 ARCH explicitly distinguishes breach from absence, so the history was never simply “one contradiction kills A.” The team also has the present distinctions right. | Test historical and current rules on the same named cases without forcing identical outputs. This is a regression-of-meaning check, not an empirical theory test. |
+| **My proposed investigation asked what would move a failure diagnosis from measurement into the core, without identifying the recorded authorial hold.** → Guide **19, 35** requires justified measurement and validity; Audit **74** admits incomplete lineage. | **Additional historical detail / unresolved test-disposition boundary. This is a consequential omission from my proposed investigation.** | **W-056, October 29**, Approvals **91**. Your answer: **“I’m still unsure on this.”** Its preserved binding retains the rule that independently observed violations of the A-operative/activation pairing count as bad data or failed checks, **“not as evidence against the theory”**; protocols may count/report them, but not score them against the theory pending a ruling. | Independent measurement alone does not settle the interpretation of such violations. This particular falsification question was explicitly left open. It should be linked to any investigation proposing that inference. | W-056 does **not** immunize every Obelisk claim. W-077 prioritizes measurement and W-082 settles its meaning; neither inspected record expressly reverses W-056. The current measurement brief already says anchor failure blocks a measurement claim rather than refuting meaning. | First check whether a later disposition supersedes W-056. If not, report the pairing violations and their independent evidence without silently promoting them to a core falsification. Do not reopen W-082’s definition in doing this. |
+
+### L2 custody limit
+
+I verified that the supplied W-077/W-082/W-083 excerpt fields match **Approvals**, and that Approvals is byte-identical to its named preserved 3D-snapshot carrier.
+
+That is **same-source custody verification, not independent corroboration**. The W-082/W-083 records explicitly say the Claude head did not see the original arkenOS conversation; it relied on the preserved clarification at `709ea8a` and your instruction to treat its meaning as settled. I did not independently recover that raw conversation.
+
+Likewise, “apathy, not opposition” is **assistant wording explicitly confirmed by you**, not your independently typed sentence. The earlier October 1/2 message records are curated source extracts with IDs and hashes; their catalogued Mini-Dump original paths were inaccessible in this check.
+
+---
+
+# B. September 23 exclusion and later authority
+
+| My claim → exact audit/current-guide passage | Classification | Decisive source/version/quote | Consequence | Strongest counterevidence or qualification | Resolving check |
+|---|---|---|---|---|---|
+| **“The September 23 formal-logic pipeline was rejected.”** → Audit **28** warns that corrected errors are not current meanings; neither the short guide nor coverage ledger enumerates this exclusion. | **Correct, but requires exact session scope. Additional historical detail.** | `T/sources/sealed-20260923/single-essay/ORIGINAL-DIALOGUE.md:1278–1305`, rows **4194–4196**: **“From this session I ONLY want the single essay treatment… everything else thrown out.”** The confirmed readback excludes **scoring system, formalization pipeline, mapping procedure, surface-reference development and peer-search process**, not parked as future recommendations. | Only independent whole-essay treatment survived that seal: intended conclusions, qualifications and tensions; no improvement during extraction; no profile or other-essay overwrite. Even the preceding reduced “lean process” was subsequently rejected. | **“From this session”** prevents interpreting this as an eternal prohibition on every score, formal method or mapping study. The exclusion does not itself adjudicate later proposals. | For each later mechanism, identify a new authority and its scope. Do not cite an earlier discarded paragraph as standing authority. |
+| **My first account warned that later revival needed its own source but did not locate the later scoped authorities.** → Audit **34** distinguishes research importance, readiness and authorization; Guide **35** keeps methods scoped. | **Additional historical detail; defeats both automatic reinstatement and permanent-ban interpretations.** | **October 1**, `E/sources/primitive-axes-corpus-20261001/decision-021.md:9–15`, permits corpus-first surface sampling as a bounded conceptual treatment but says **“No mapper, coordinate metric, efficiency ratio… is installed.”** **October 28**, Approvals **W-043/W-044**, lines **78–79**, authorizes the direction check and reader route; **W-045** authorizes a second frozen reader. **October 29 W-058**, line **95**, then says **“Hold”** on scoping the next real-text step. | Later scoring/reading work had **new, instrument-specific authority**. It does not reinstate the September two-score pipeline, general peer-search process, or universal mapping machinery. Conceptual mapping direction is also not implementation approval. | W-045’s stored long “verbatim” is a button-drafted message. **W-045-input**, line **116**, corrects the received text to **“Second reader”** while preserving the decision. Also, later formal mathematical work is not necessarily the discarded source-to-logic pipeline. | Maintain the chain **excluded proposal → later exact decision → instrument/scope → execution/status**. A later source must match the particular machinery being claimed, not merely contain the word “mapping” or “formalization.” |
+
+---
+
+# C. Experiment and qualification discrepancies
+
+## E-016: original recovery
+
+The original eight-file packet is now accessible at **E016/**. Its protocol is explicitly `tests: [H-017]`, synthetic, and frozen. The protocol and code hashes match **`FREEZE.json`, 2026-10-16T12:40:01−0500**.
+
+Its result files are byte-identical to the separately recovered Unique-Work-Supplement copy. I read the protocol, freeze, summary and metadata; verified archived-byte bindings; and did **not** rerun the experiment or inspect all dependency bodies.
+
+| My claim → exact audit/current-guide passage | Classification | Decisive source/version/quote | Consequence | Strongest counterevidence or qualification | Resolving check |
+|---|---|---|---|---|---|
+| **My chain ended H-016 → E-014 → H-017, with fresh confirmation still needed.** → Audit **74** admits incomplete lineage; the team’s earlier `N/.arkenos/runs/20261104-backup-content-review/exports/report.md:74–76` already preserves **“E-016’s invalid/no-verdict status.”** | **Missing from mine; already covered secondarily by the team; now upgraded with original frozen evidence.** | **E016/PROTOCOL.md:23–30, 48–73** links H-017 to this second-world attempt and states **“Any check failing → invalid, no verdict.”** `runs/r01/summary.json:175–211`: wrong-A zero-L2 rate **57.961%**, required **≥95%**; intact positive-L3 shares **32.713%/36.077%**, required **≥60%**. Null positive-L3 shares **62.383%/62.526%** are within the required **35–65%** band. | The complete chain is **H-016’s scoped E-014 refutation → narrower H-017, insufficient evidence → executed E-016 attempt → failed qualification controls → no H-017 verdict or corroboration increment**. E-016 is neither missing output nor a failed H-017 hypothesis test. | P1 looks supportive in raw outputs: blocked versus intact high-L2/zero-change shares are **16.54% vs 4.46%** under hull and **12.5% vs 3.67%** under shadow. But controls fail. Additionally, P2 Cliff’s δ is only **0.138–0.14**, between the protocol’s refuting **≤0** and corroborating **≥0.3** bars: inconclusive even before invalidation. | Preserve the qualification-first decision. A replacement requires a newly scoped, qualified instrument/world—not reinterpretation of P1 as a second confirmation. The eight-file packet is not all dependencies, and its frozen status is not a completed indexed acceptance record. |
+| **Earlier instruments could be read as activation measures because they recover reference-relative behavior.** → Guide **15–19** and `research/threads/measurement.md:17–40` reject endorsement/performance proxies and require independent salience evidence. | **Current team already covers the construct distinction; the historical instrument-to-definition crosswalk is additional detail.** | **ML-10**, `X/20261030-ml10-learned-sorting/README.md:17–25,35–43`: descending agents have signed score **−0.810** and clipped candidate L2 **0**, despite reaching their own goal; the report expressly says the result does **not justify naming MEG as activation**. W-082 permits high activation in intense opposition. | Old operational successes must be reclassified against the clarified target. Reference-relative reward discrimination is not automatically stance-neutral consequential salience. W-082 changes what a qualification argument must establish; it does not change the recorded score. | A descending sorter is not automatically an independently verified high-salience opponent in W-082’s sense. Also, E-016’s **wrong-A** control changes the reference; that is not the same operation as opposition **within a fixed-A system**. Neither observation alone proves a current semantic contradiction. | Construct independently supported same-A cases varying stance and efficacy, and separately test wrong-reference identification. Do not turn “opposite reward” into a salience ground-truth label by stipulation. |
+| **No qualified real-text result was established in the October 29 closure.** → Guide **35** requires reader validity; `research/instrument-coverage.md:10` says measurement still lacks independent anchors and qualification. | **Already covered at the general level; later inspected work adds detail but does not supersede the limit.** | `R/20261029-real-text-close/LESSON.md:26–28,38–59`: first reader’s narrow AGAINST result; second reader failed its anchor gate and read no essays; neither reached reliability qualification. Later **October 31** `X/20261031-SB3D-7-source-disjoint/README.md:3–4,47–88`: **“Semantic accuracy is unmeasurable… denominator 0, zero passages scorable.”** `metrics.json:29–34` has `accuracy: null`, not zero. | There was later execution, but it completed a structural/reference-availability diagnosis, **not a successful semantic comparison**. No unseen passage bodies, no adjudicated reference in the required fields, and mismatched label spaces prevented scoring. It therefore did not close coordinate precision, L2 measurement, or real-motion qualification. | The later work is not empty: it identifies concrete blockers and measures structural/boundary baselines. Its included **October 14** qualification run had exact-span successes and numerically favorable C-mode results, but its full-source ceiling was **0.6928 < 0.75**, yielding **INCONCLUSIVE for every mode**, not “bad units proved.” | A successor must supply a genuine source-disjoint semantic comparison and then a separate coordinate/L2 bridge. The October 14 result’s presence in an October 31 packet is not a new qualification experiment. |
+| **ML-10’s baseline/information limit remained.** → Guide **17** says successful effects do not establish activation; the current measurement brief **85–97** already treats performance-only information insufficiency explicitly. | **Already covered in principle; specific historical limit remains; no inspected overcoming result.** | `X/20261030-ml10-learned-sorting/README.md:39–43`: **“The additional-discrimination criterion against all simple baselines was not met.”** Given the deterministic finite-horizon model, start, horizon and cumulative utility, **“the entire fitted-score curve is fixed.”** Later `integration/acceptance.md` closes ML-10/ML-11 without withdrawing this limitation. | Review/administrative closure and repaired validators did not add scientific information. This remains a useful operational discrimination result, a failed incremental criterion, and no activation validation—not an invalid experiment in E-016’s sense. | Both preregistered signed contrasts passed; learned agents reached their own goals; non-learning greedy also scored strongly. The information identity is restricted to this instrument/model, not all goal-directedness estimators or stochastic settings. | A genuinely stronger successor must change the information available or the instrument assumptions, then demonstrate independent construct or incremental validity. More checks of the same sufficient statistic cannot do that. |
+
+### Later-study search boundary
+
+I inspected the identified October 31 source-disjoint execution, its included qualification outputs, the October 30 ML-10 closure, and the current registry/measurement brief. I searched the recovered run collections and selected backup research paths for successors.
+
+**Within those inspected bodies, no result overcame the real-text or ML-10 limits.** That is not a claim that none exists elsewhere. Unread archives, unindexed branches, later external work and unavailable original-platform conversations remain outside the finding.
+
+---
+
+# D. Fixed-ray → cell: exact applicability differences
+
+The team’s **Position:95–102 already contains the essential corrections**, including the hull/shadow qualification. The useful addition is the dependency chain below.
+
+| My claim → exact audit/current-guide passage | Classification | Decisive source/version/quote | Consequence | Strongest counterevidence or qualification | Resolving check |
+|---|---|---|---|---|---|
+| **“Moving cells invalidate fixed-ray results.”** → Position **95–96** preserves same-ray ordering and marks the outermost-content result fixed-ray. Audit **74** acknowledges incomplete dependency lineage. | **Too broad unless split; team already covers the distinction.** | Old `Interior.lean`, commit **58714a6**, **`exprInterior_rayDom`**, line **886**, assumes the positional relation `RayDom`—equal height and outward horizontal scaling. Later `P/lean/Obelisk/Cells.lean:54–98` supplies `TiltDom`, `tiltDom_of_rayDom`, `exprInterior_tiltDom`. T23’s `exprInterior_outermost` instead uses finite expressions and the old fixed-ray placement. | **T22 remains true under its actual premise**; tilt dominance generalizes the useful ordering. **T23 is not disproved**: its multiple-expressions-per-content reduction is inapplicable or vacuous when each cell has one position at a moment. | Arbitrary free-height/azimuth movement need not satisfy either ordering. A theorem about pairs meeting `RayDom` is not a law governing all motion. | Check the actual relational premise and quantifiers. Do not replace “old fixed-ray placement” with “cells” while silently retaining its identity assumptions. |
+| **T24’s appear/cease/inward/outward route list no longer covers cells.** → Position **97** already states the route list is incomplete and names inward-motion and turn witnesses. | **Already covered; exact formal dependency is additional detail.** | Old `Interior.lean:1101–1110`, **`interior_two_routes` / `interior_growth_routes`**, uses old `Placement`; TC-030 makes the old fixed-ray hypothesis explicit. Later `Cells.lean:709–715` gives **`cell_departure_bookkeeping_fails`**; **803–809**, `cell_turn_raises_irv`, changes interior residual without appearance, cessation, height, departure or tilt change. | The cell event taxonomy must include directional changes. Replacing departure by tilt alone still misses azimuth effects. | The old theorem remains true under its original representation. The current team has not claimed otherwise. | Attach each witness to the event definitions it defeats, including its no-event conjuncts. This is stronger than saying merely “cells can turn.” |
+| **A blanket failure list might carry T25/T26 down with T24.** → Position **93,98** preserves zero-at-surface and the direction-closure certificate. | **Not a team error; unaffected positional results must remain.** | `P/lean/Obelisk/Cells.lean:191–196`, **`irv_certificate`**: direction-cone containment orders interior residual. `Interior.exprInterior_eq_cone_of_subset` supplies the no-carving positional result; TC-030 explicitly retains these results. | T25 and the relevant surface/zero facts do not require the discarded fixed-content-ray history. | These are positional mathematics, not an identified empirical mechanism or coordinate instrument. | Trace dependence on `no_migration`/fixed-ray assumptions individually; these results do not acquire the same historical hypothesis. |
+| **“The outside-link necessary-event/mixed-window claims fail for cells.”** → Position **100** says specifically **“under the hull and shadow rules.”** | **Scope correction to any unqualified version of my claim; already correct in the team’s selected carrier.** | `T/changes/TC-029-clean-edition.md:139`, final correction: the earlier marker claimed more than the source—**“for every drawing, not only hull and shadow”**—and was narrowed. Old T27/T28, `Interior.lean:1293–1309,1336–1347`, require the same drawing, `DomResp`, finite relevant drawn volume, and fixed-ray placement. | Do not infer failure for every drawing from hull/shadow failures. Keep the valid old theorem and the failed transfer separate. | The principal formal moving-height witness, `Cells.lean:719–737`, is explicitly **hull-specific**. `P/CLAIM-MAP.md:357` says the **T27 departure-bookkeeping elevated-cell failure is not formalized**. A prose claim covering hull/shadow is not automatically proof of both via that one Lean witness. | Locate each drawing/event-specific witness. Read TC-029 through its final correction, not only the initial cleanup or W-069 restoration. Do not promote the hull/tilt witness into a shadow/departure theorem. |
+| **Failure of old outside links could be read as loss of every general necessary condition.** → Position **100** retains conditional outside links; Audit **74** admits the full dependency graph is unfinished. | **Additional surviving mathematics that narrows the failure story.** | `P/lean/Obelisk/Interior.lean:1018–1023`, **`shrink_needs_erasure`**: for the encoded closure-operator drawing class and finite endpoint volume, a smaller gap implies some old place lies outside the new drawing. **No fixed-ray or `DomResp` premise.** `CellRules.lean:678–691` supplies a **sector-specific T28 replacement** with `TurnedOut/TurnedIn` and `ADrewIn/ADrewOut`. | The general geometric erasure condition survives. Translating erasure into old content cessation/inward movement is the assumption-sensitive step. Sector cell replacements exist, but use a changed event vocabulary rather than restoring old T28 unchanged. | “Drawing-general” here means the specified closure-operator class, not all rendering algorithms. The sector replacement is not selection of sector as the model’s drawing rule. | Maintain three separate statements: general erasure; fixed-ray event translation; sector cell event theorem. A single “two-routes result” label obscures their different premises. |
+| **TC-030 could be described as making all old theorems into cell theorems.** → Audit **74** does not claim that; Position still labels old encoding. | **Additional version precision, not demonstrated team error.** | `R/20261029-lean-cell-era/THEOREMS.md:7–31` and `T/changes/TC-030-oldest-proofs-into-the-cell-era.md`: the placement structure is generalized; **18 results receive an explicit older-encoding hypothesis**, while other results generalize without it. `OlderEncodingFixedRay` is **“Imposed nowhere; used only as a hypothesis.”** | Conditional preservation and genuine domain generalization are different repairs. Neither is wholesale translation from contents/expressions to cells. | The ledger says the bridge from cell positions into the generalized `Placement` is not defined there in Lean. Principal cell results exist independently in `Cells.lean`. The recovered worktree record is not a verified final merge/build. | Bind any reused theorem to its exact source version and show whether its fixed-ray requirement was hidden, newly explicit, or never needed. Do not infer current integration from a changed signature alone. |
+
+---
+
+# What remains substantively inadequate—and what does not
+
+**Not demonstrated as current errors:** state/configuration, non-cluster agency, proof/measurement separation, opposition versus apathy, externally supplied L2 with measurement priority, or the general fixed-ray applicability warning. The guide and linked carriers already state these. Repeating them as discoveries would misrepresent the team’s work.
+
+The consequential remaining gaps are narrower:
+
+1. **The historical lineage is not yet joined to every dependent claim or proposed investigation.** The audit admits this. The explicit September 21 supersession, October 1 inclusion reversal, W-056 disposition and original E-016 packet materially improve that chain.
+2. **Instrument qualification needs a historical-construct crosswalk.** The current measurement brief has the right contrasts, but an old “activation” success must be checked against the W-082 target rather than inherited under its old name.
+3. **The proof lineage needs exact scope, not a binary “old/new” label.** The team’s carrier is careful; the remaining work is attaching actual premises and witnesses to each theorem-level claim.
+4. **Later activity is not necessarily later scientific resolution.** E-016 executed but was invalid; ML-10 completed with a failed incremental criterion; SB3D-7 completed a diagnosis with semantic accuracy undefined. Those are three different outcomes.
+
+## Inspection limits and next step
+
+No sources were modified, no experiments rerun, no optional reconciliation opened, and no shared-source agreement counted as independent scientific support.
+
+The highest-value recovered evidence is now:
+
+- September 21 **row 1001** and its preceding question;
+- October 1 **rows 8658/8660** plus the dated Decision 020 amendment;
+- W-077/W-082/W-083 with their custody fields;
+- **E016/PROTOCOL.md, FREEZE.json and runs/r01/summary.json**;
+- TC-029’s **final** correction and the exact late theorem signatures;
+- October 31 **SB3D-7 source-disjoint execution**, not just its proposal.
+
+**My recommendation is to use this as a narrow lineage supplement to the team’s audit—not replace its current guide with my first account. The next comparison should test their optional reconciliation against these specific corrections and recovered originals, with this first claim-by-claim result kept unchanged.**

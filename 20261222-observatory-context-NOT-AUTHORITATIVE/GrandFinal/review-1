@@ -1,0 +1,559 @@
+144 1.1.10324 U DONT FORGET THE LETTA SESSIONS EITHER IF THOSE HAVEN'T BEEN FOLDED IN
+
+145 1.1.10328 C I’ll check Letta separately against the existing Observatory records. I’ll distinguish original conversations from imports, summaries, and repeated copies so the synthesis preserves any unique findings and corrections.
+146 1.1.10479 C The local Letta archive contains 3,400 transcript files. I found nine conversations under a dedicated Obelisk agent, including a failed gauge argument, a threshold calculation, and an example where identical wording has different meanings in context. I’ll give those nine their own readers and check the other matches for relevant material.
+147 1.1.10631 C The first large sessions exposed a coverage problem. Some readers reached every indexed position but saw only excerpts because tool output was truncated. I’ll keep those cases marked partial and add checks for skipped material. The first new `.obl` run also found 53 of 175 questions where the previous release stops determining the answer if the receiver loses its prior readings.
+148 1.1.10910 C I’ve checked the updated Lean replay log. The repaired prefix, tail, original lookup table, bridge, and equivalence checks all finished successfully. The earlier proof failures still belong in the history, so I’ll show which result the replacement proof establishes and which original steps failed.
+149 1.1.11073 C The first 31 Codex reports are in. I also compiled 62 new `.obl` programs that compute what to retain when a recipient can lose all prior readings. They passed 673 checks. Under that condition the exact packed cost rises from 87 to 102 bits for the same independent case tables.
+150 1.1.11213 C The loss test found two cases where the recipient can still recover the answer but learns more than the answer permits. Both come from the same four-row model. I’ve included the counterexample and a replacement circuit that gives each reader its own answer.
+151 1.1.11408 C Letta’s December 19 material contains a correction worth preserving. An early synthesis gives the six-mode optimum on a restricted family. A later note adds a written argument extending it to fixed-parity pure states. I’ll keep the finite certificate and the extension separate so the reader can see what each establishes.
+152 1.1.11596 C The readers have reached the histories outside the earlier 62-session edition. I’m keeping the original session numbers alongside the new roster numbers so a reference such as “study 40” still leads to the right model.
+153 1.1.11692 U ALSO THE 4 HERMES SESSIONS WHICH SHOULD ALL BE WRAPPED UP WITHIN NEXT 15 MIN
+
+154 1.1.11694 C I’ll include the four Hermes sessions and check them again before integration. I’ll use their actual final messages or completion records to determine whether they’ve wrapped up.
+155 1.1.11867 C I found the four recent Hermes threads. They cover the v6/v7 worktree merge, two separate Kramers–Wannier investigations, and phantom codes. I’m keeping the two gauging threads separate because they have different histories and evidence. None had an end marker at the first check.
+156 1.1.12065 C The compatibility checks caught two examples using names the pinned evaluator reserves. I renamed those local columns and reran both programs. They now pass with the existing dictionary unchanged.
+157 1.1.12273 C The first 100 Codex readers have reported. I’m preserving two kinds of limits in the ledger. A reader can complete every available position and still encounter a source that ends mid-request. That’s different from a reader seeing only part of an available turn.
+158 1.1.12482 C The earlier mathematics sessions add a useful correction to the model of damping. A four-mode example exceeds the proposed scalar ceiling of 9. The later argument uses a different bound with explicit assumptions. I’ll keep the failed reduction beside the surviving theorem.
+159 1.1.12699 C The phantom-code thread has a substantive closing report. It gives a result for a specified family and leaves the unrestricted existence question open. I’ll preserve that distinction and check for later corrections when I refresh the Hermes records.
+160 1.1.12936 C At the 15-minute Hermes check, two threads had substantive closing answers. The merge thread showed a failed turn, and the second gauging thread still had an outstanding request. I’ll check both again at the closing cutoff and keep any unresolved work explicit.
+161 1.1.13406 C All 150 Codex readers, nine Letta readers, and four Hermes readers have reported. The three integration reviewers are working now. The pre-integration refresh found 42 additional Codex positions across three threads, including a new argument about when a comparison forces a transformation and when an actual invocation is still needed.
+162 1.1.13596 C The three integration chapters are drafted. I’m checking the closing additions now and testing the reader’s navigation and links. I also ran a new eight-case `.obl` example from the original Grand Plan that separates knowing the sign of a change, having permission to request it, and actually receiving it.
+163 1.1.13682 C I’ve included all four Hermes histories in the timeline checks. One later Hermes entry repeats an earlier request, and two threads still lack a clear closing answer. I’ll mark those limits in the book and keep the reported theorems separate from the `.obl` results I replayed.
+164 1.1.13739 C Hermes H2 just returned a substantive final report. It gives a case where adding one measurement leaves total memory dimension unchanged while increasing how much must remain quantum. I’ll include that result, its hypotheses, and the missing step between the measurement requirement and the original gauging question. The pinned `.obl` replay also matched all 449 saved program receipts.
+165 1.1.13794 C The book now includes the new Hermes report and all 40 of its finite `.obl` judgments passed locally. I’m checking the source links and coverage ledger. The ledger distinguishes full readings, excerpts and metadata-only records so the session count doesn’t overstate what was read.
+166 1.1.13810 A # Obelisk — Observatory Grand Synthesis
+
+**[Open the complete interactive synthesis](/Users/will/Developer/obelisk-v6-wt/Grand150/index.html)**
+
+The new edition contains **170 chapters**, incorporating the 150 Codex histories, nine identified Obelisk Letta conversations, all four Hermes histories, three integration passes and my final synthesis.
+
+I preserved the previous Observatory Grand Plan, incorporated the newer mathematical and computational findings, and added executable derivations using the existing `.obl` language. **No new native rules were introduced.**
+
+## I. The complete edition
+
+| Chapter | Contents |
+|---|---|
+| [The Observatory Grand Plan](/Users/will/Developer/obelisk-v6-wt/Grand150/Grand.md) | Unified argument, foundational reduction, research architecture and execution priorities |
+| [Mathematical foundations](/Users/will/Developer/obelisk-v6-wt/Grand150/Foundations.md) | Otherness, distinction, composition, emergence, interaction, selection and physical interpretation |
+| [Scientific synthesis](/Users/will/Developer/obelisk-v6-wt/Grand150/Science.md) | Quantum mechanics, geometry, transport, thermodynamics, information, codes and experimental evidence |
+| [Language and continuing expressions](/Users/will/Developer/obelisk-v6-wt/Grand150/Machine.md) | `.obl`, computation, memory, permissions, continuation and independent execution |
+| [The new memory theorem](/Users/will/Developer/obelisk-v6-wt/Grand150/Return.md) | Exact derivation, minimum storage, release partitions, counterexamples and compiled decoders |
+| [Hermes, Letta and closing discoveries](/Users/will/Developer/obelisk-v6-wt/Grand150/Updates.md) | Late mathematical results folded into the synthesis, including the latest Hermes quantum recovery result |
+| [Verification and coverage](/Users/will/Developer/obelisk-v6-wt/Grand150/Evidence.md) | Execution receipts, source boundaries, limitations and reproduction instructions |
+| [All 163 session reports](/Users/will/Developer/obelisk-v6-wt/Grand150/Ledger.md) | Individual histories, derivations, corrections, evidence and reading coverage |
+
+The interactive edition includes searchable chapters, links back to the original sessions, expandable `.obl` programs and the earlier executable studies.
+
+---
+
+# II. The grand reduction
+
+The question that connects the entire investigation remains the one at the center of the original Observatory.
+
+> **When does a record of a structure become a participant in its continued development?**
+
+This encompasses the original question about recovering the operative premises of a house, the development of the Obelisk geometry, recursive computation, the emergence of dualities, quantum observation, memory, independent agency and the proposed research population.
+
+The strongest common derivation I can establish from the assembled work proceeds through the following sequence.
+
+## 1. Distinction
+
+Let \(X\) be what an expression can observe and \(Y\) a distinction it must recover.
+
+Then
+
+\[
+X\longrightarrow Y
+\quad\Longleftrightarrow\quad
+\forall a,b,\quad
+X(a)=X(b)\implies Y(a)=Y(b).
+\]
+
+Equivalently, there exists a decoder on the attained observations such that
+
+\[
+Y=f(X).
+\]
+
+Necessity follows immediately. For sufficiency, choose one representative of every observational class. The implication guarantees that the answer is independent of that choice.
+
+When the implication fails, the conflicting pair supplies the first constructive result of the investigation.
+
+**It identifies exactly which distinction is missing.**
+
+This is the shared foundation of the finite recovery problems, joint-record memory, observability, historical reconstruction and the native coverage judgments.
+
+## 2. Composition and the emergence of dualities
+
+Under the additional assumptions of symmetric, self-silent binary comparison and recursive XOR extension, let \(M\) be the comparison matrix.
+
+Two formal compositions \(x,y\) are observationally equivalent precisely when
+
+\[
+M(x-y)=0.
+\]
+
+Therefore their effective carrier is
+
+\[
+V=\mathbb F_2^m/\ker M.
+\]
+
+The induced pairing is
+
+\[
+B([x],[y])=x^\top My.
+\]
+
+Symmetry and the zero diagonal make this alternating. Quotienting by the kernel makes the induced pairing nondegenerate.
+
+This explains a substantial part of how the dualities can emerge from comparison and composition.
+
+It also establishes the exact remaining obligation. A uniquely determined comparison profile does not ensure an original position realizing that profile, access to such a position, or an event that produces it.
+
+Those are separate existence claims.
+
+## 3. Interaction
+
+The latest A1 derivation substantially strengthens the foundations.
+
+Suppose an actor \(a\) can contribute itself to a target \(x\), or leave it unchanged.
+
+Every admissible candidate has the form
+
+\[
+T_a(x)=x+f(x)a.
+\]
+
+Require preservation of comparisons between every pair of possible targets.
+
+\[
+B(T_a(x),T_a(y))=B(x,y).
+\]
+
+Expanding and using alternation gives
+
+\[
+f(x)B(a,y)=f(y)B(a,x).
+\]
+
+For a visible actor, choose \(z\) satisfying \(B(a,z)=1\). Then
+
+\[
+f(x)=f(z)B(a,x).
+\]
+
+There are consequently only two possibilities under these hypotheses. Identity, or
+
+\[
+\boxed{T_a(x)=x+B(a,x)a.}
+\]
+
+The nontrivial transformation is involutory.
+
+\[
+T_a^2(x)=x.
+\]
+
+This is a genuine conditional rigidity result. It identifies the assumptions under which the proposed interaction becomes uniquely determined.
+
+[Full derivation and Lean evidence](/Users/will/Developer/obelisk-v6-wt/obl-a1-a2-derivation/Findings.md)
+
+## 4. Selection, inquiry and occurrence
+
+A determined interaction still leaves the selection problem.
+
+For an observation \(v\), let \(C_v\) contain all worlds compatible with that observation. Let \(A(x)\) be the permitted actions in world \(x\).
+
+A guaranteed legal deterministic selection exists exactly when
+
+\[
+\bigcap_{x\in C_v}A(x)\ne\varnothing
+\]
+
+for every attained view.
+
+Symmetry imposes an additional condition. A selected action must be fixed by the symmetries preserving that view.
+
+This leads directly to the distinction among four things that were repeatedly getting collapsed across earlier formulations.
+
+- A computation has a determined value.
+- An interaction has a determined conditional transformation.
+- A participant has an admissible choice.
+- An interaction actually occurs.
+
+Your formulation that a query is something that can cause a computation relative to an argument supplies the capacity.
+
+Whether an unresolved question necessarily incurs an obligation to act remains a separate foundational decision. I have preserved that distinction instead of silently adding an execution rule.
+
+## 5. Memory
+
+Memory follows from the future distinctions an expression must remain capable of making.
+
+For a deterministic finite expression, begin by identifying states with identical present observations and permissible actions. Separate those whose successors under a common action become distinguishable. Repeat until stable.
+
+Every split constructs a distinguishing experiment.
+
+At stability, induction gives equivalence under every permitted finite continuation.
+
+This supplies the minimum deterministic state for that specified future.
+
+It connects the CLOCK, HISTORY, COPY, ONE BIT, PARTICIPATION, REVERSIBILITY, REPAIR and joint-record investigations to the language and the actual Observatory.
+
+The crucial consequence is that memory depends on what must remain possible after an encounter.
+
+---
+
+# III. A new exact result from this synthesis
+
+## The cost of losing prior knowledge
+
+The earlier work established memory requirements when a recipient retains their prior observations.
+
+I combined that result with the later `.obl` disclosure requirements and asked what happens when the recipient loses those observations.
+
+Write
+
+- \(W\) for the stored state
+- \(R\) for the recipient's prior knowledge
+- \(Q\) for the authorized answer
+- \(L\) for the visible release
+
+The contract requires
+
+\[
+W\longrightarrow L,
+\]
+
+\[
+(R,L)\longrightarrow Q,
+\]
+
+\[
+(R,Q)\longrightarrow L.
+\]
+
+The final condition prevents disclosure beyond what the recipient already knew together with the authorized answer.
+
+If the recipient can lose their entire prior record, substitute a constant \(R\).
+
+The requirements reduce to
+
+\[
+L\longrightarrow Q
+\qquad\text{and}\qquad
+Q\longrightarrow L.
+\]
+
+Consequently,
+
+\[
+\boxed{\ker L=\ker Q.}
+\]
+
+The release must preserve precisely the partition induced by the answer.
+
+Two recipients can share a release exactly when their required answer partitions coincide.
+
+Under the independent finite-bank assumptions, let \(N_i\) be the number of distinct attained answer tuples for bank \(i\). The minimum fixed storage is
+
+\[
+\boxed{
+b_{\min}=
+\left\lceil\log_2\prod_i N_i\right\rceil.
+}
+\]
+
+For the existing 62 study banks, the product is
+
+\[
+3,014,991,538,380,452,755,283,116,032,000.
+\]
+
+Therefore
+
+\[
+2^{101}<\prod_iN_i<2^{102}.
+\]
+
+### Exact results
+
+| Quantity | Original assumptions | Complete prior-record loss |
+|---|---:|---:|
+| Minimum trusted storage | 87 bits | **102 bits** |
+| Minimum release groups | 91 | **108** |
+| Study banks | 62 | 62 |
+| Authorized demands | 175 | 175 |
+
+Twenty of the existing banks require additional storage.
+
+I also tested the existing releases under the stronger requirement.
+
+| Outcome | Demands |
+|---|---:|
+| Recovery and disclosure guarantees survive | 120 |
+| Recovery alone fails | 9 |
+| Disclosure limit alone fails | 2 |
+| Both fail | 44 |
+| **Total** | **175** |
+
+The two disclosure-only failures are especially important. The recipients still obtain correct answers, but the release exposes distinctions they were supposed to be spared.
+
+Preserving their original shared output can become impossible regardless of additional storage.
+
+I compiled replacement decoders using the existing operations.
+
+[Complete proof and derivation](/Users/will/Developer/obelisk-v6-wt/Grand150/Return.md) · [Compiled results](/Users/will/Developer/obelisk-v6-wt/Grand150/compiled.json) · [Representative counterexample](/Users/will/Developer/obelisk-v6-wt/Grand150/return/40.obl)
+
+These are exact results for the specified finite models. They do not establish universal 102-bit or 108-channel requirements for Obelisk.
+
+---
+
+# IV. The quantum synthesis
+
+The late Hermes findings materially change how the Observatory should represent information.
+
+## One additional measurement can change what memory must preserve
+
+The latest Hermes H2 report studies the periodic critical Ising chain on the complete even-parity sector.
+
+An unknown state is encoded once. Only afterward does the recipient choose which individual observable to measure.
+
+For \(m\) distinct field sampling times including zero, the reported generated observable algebra is
+
+\[
+\mathcal A_X=
+\bigoplus_{k=0}^{m}M_{\binom{m}{k}}.
+\]
+
+Adding one dual bond gives
+
+\[
+\mathcal A_{X,B}=M_{2^m}.
+\]
+
+The consequences are substantial.
+
+| Measurement contract | Minimum total dimension | Minimum quantum dimension with free classical labels |
+|---|---:|---:|
+| Sampled field | \(2^m\) | \(\binom m{\lfloor m/2\rfloor}\) |
+| Field and one dual bond | \(2^m\) | \(2^m\) |
+
+At \(m=3\), the first algebra has block sizes \(1,3,3,1\).
+
+The total dimension is eight. The largest quantum block has dimension three.
+
+The extra measurement couples the sectors. The required quantum block becomes eight.
+
+**The total storage dimension stays fixed while the obligation to preserve coherence changes.**
+
+The report also derives a leading finite-precision cost, writing \(R=\ln(1/\epsilon)\),
+
+\[
+C(L,\epsilon)
+=
+(1+o(1))
+\min\left\{
+L-1,\frac{R}{2\ln R}
+\right\}.
+\]
+
+Its reported transition between compulsory recovery and possible near-total irreversibility occurs at the leading scale
+
+\[
+\boxed{\ln(1/\epsilon)\sim2L\ln L.}
+\]
+
+I incorporated the report after the integration reviewers completed and independently executed all four associated `.obl` programs, covering 40 finite judgments.
+
+The general operator and asymptotic results remain written proofs with partial formal certificates. Establishing that every admissible microscopic gauging must satisfy the proposed measurement contract remains open.
+
+[Exact theorem](/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/Theorem.md) · [Finite precision](/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/Precision.md) · [Recovery](/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/Recovery.md)
+
+## What this connects
+
+The classical memory theorem asks which distinctions must survive a handoff.
+
+The quantum result asks which combinations of distinctions must survive coherently.
+
+The signed-return result from Hermes H4 asks which information can be returned while restoring the original physical workspace.
+
+The locality investigations ask how far the required information must propagate.
+
+The Letta transport investigations ask whether later observations can reveal distinctions missing from the initial pooled observation.
+
+The common research question is therefore richer than distinguishability alone.
+
+> What must an expression preserve, in what form, under which permitted future operations, so that another expression can continue the investigation?
+
+That question now gives the Observatory a concrete bridge between mathematics, physics, computation and its own design.
+
+---
+
+# V. Additional load-bearing findings
+
+The full chapters retain the derivations and qualifications behind these results.
+
+| Investigation | Result carried forward |
+|---|---|
+| **Geometry** | The 45° relation follows conditionally from the quadratic square law and formal reality. Deriving those premises from the original observations remains open. |
+| **Transport** | The unobservable subspace is \(\bigcap_k\ker(RL^k)\). The defect formulation preserves the stacked span when the original observation is retained. The defect-only proposal has counterexamples. |
+| **Coactivity** | The reported sharp threshold is \(\eta=\sqrt8\), with overhead \(1+\eta^2\) through the threshold. Three-mode constructions give explicit quadratic departure coefficients above it. |
+| **Fermionic models** | The six-mode fixed-parity result proposes minimum purity \(23/128\). The global orbit argument requires independent confirmation beyond the retained finite certificate. |
+| **Phantom codes** | The latest frontier combines near-linear distance with every in-block CNOT implemented by permutation. The strongest formal implication retains two external hypotheses. |
+| **Signed operations** | The reported clean-return classification gives zero calls for constants, two for nonconstant sign-independent functions and three for sign-sensitive functions under the stated coherent-access model. |
+| **Continuing expressions** | Equal executable bodies can arise from distinct acquisition histories. Subsequent authorized input can still change a disconnected expression. |
+| **Language reconciliation** | Eight of 99 outstanding historical translation obligations received additional evidence. The remaining 91 retain their previous individual dispositions. |
+| **Scientific controls** | Geometry, feedback, memory, observation and selection must be independently ablated before attributing an experimental advantage to any one mechanism. |
+
+[Read the integrated scientific chapter](/Users/will/Developer/obelisk-v6-wt/Grand150/Science.md)
+
+---
+
+# VI. Grounding it in `.obl`
+
+I added a new executable encounter that distinguishes historical knowledge, permission, invocation and actual receipt.
+
+Suppose a gap is currently two. Its previous value was either one or three.
+
+The current observation cannot establish whether it rose or fell.
+
+Cross the two histories with permission and invocation, each independently present or absent. This yields eight possible worlds.
+
+The actual native expressions include
+
+```obl
+read rose = other(priorSide,unit)
+read accepted = change(authorized,invoked)
+read received = change(accepted,rose)
+```
+
+The program establishes, among other things,
+
+```obl
+refute covers(currentGap,rose)
+prove covers([currentGap,previousGap],rose)
+refute covers([currentGap,authorized,previousGap],accepted)
+prove covers([authorized,invoked],accepted)
+prove force(accepted,1,correct,1)
+refute covers(received,accepted)
+prove covers([rose,accepted],received)
+```
+
+All eleven judgments passed.
+
+[Open Encounter.obl](/Users/will/Developer/obelisk-v6-wt/Grand150/Encounter.obl)
+
+## Execution accounting
+
+| Executed family | Programs | Judgments |
+|---|---:|---:|
+| Session timelines | 163 | 1,304 |
+| Session-specific finite illustrations | 99 | 228 |
+| Prior and loss tests | 62 | 3,593 |
+| Compiled replacement decoders | 62 | 673 |
+| Release partition tests | 62 | 377 |
+| New encounter | 1 | 11 |
+| Latest Hermes dual-bond programs | 4 | 40 |
+| **Total** | **453** | **6,226** |
+
+All 449 local program receipts matched on fresh execution. The four additional Hermes programs passed separately.
+
+**The existing pinned native binary was preserved.**
+
+Python still performs source extraction, table construction, compilation orchestration and verification. The `.obl` programs establish their encoded finite judgments. The complete autonomous construction of the research process within `.obl` remains an engineering objective.
+
+[Replay evidence](/Users/will/Developer/obelisk-v6-wt/Grand150/audit.json) · [Hermes execution evidence](/Users/will/Developer/obelisk-v6-wt/Grand150/bond.json)
+
+---
+
+# VII. The Observatory Grand Plan
+
+The original seven functions and fifteen research programs remain intact.
+
+The Observatory should maintain one connected historical and executable record through seven complementary functions.
+
+1. **Archive** — preserve occurrences, provenance, corrections and alternate histories.
+2. **Observatory** — recover the state of an inquiry at any recorded point.
+3. **Treatise** — connect formulations to premises, proofs, implementations and countermodels.
+4. **Workshop** — allow an originator to challenge and repair a proposed translation.
+5. **Laboratory** — execute discriminating experiments against competing explanations.
+6. **Research population** — preserve independently evolving expressions, including failed and dormant branches.
+7. **Community** — preserve attribution, permissions, dissent, independent adoption and the consequences returned to contributors.
+
+The fifteen programs extend from foundations and logic through mathematics, information, time, geometry, quantum physics, computation, language, intelligence, collective evolution, self-reference, scientific discovery, human participation and civilization.
+
+Their integration depends on a common record of what an expression could observe, what it could do, what it actually did, what changed and what remains possible afterward.
+
+## Next steps, in dependency order
+
+| Gate | Current state | Next decisive work |
+|---|---|---|
+| **A — Preservation** | Partial recovery demonstrated | Complete the five-category independent restoration, including the missing manual note and corruption controls. |
+| **B — Reconstruction** | Two procedures distinguishable on eight of 81 trials | Independently reconstruct the original notebook correction and isolate the effect of receiver-controlled input. |
+| **C — Accountable change** | Dependency tracing demonstrated | Withdraw a premise, predict every affected result, replay the failures and restore the dependency. |
+| **D — Coordination** | Finite relay and restart examples | Establish cross-environment grants, refusal, revocation and recovery without duplicate effects. |
+| **E — Independent semantics** | Finite executable and formal evidence | Compare the implementations on identical inputs, costs, permissions and counterexamples. Resolve the outstanding translations individually. |
+| **F — Discovery** | Existing examples disclosed | Run a previously unseen, preregistered discovery trial with matched controls and independently selected probes. |
+| **G — Evolution** | Continuing expression demonstrated in finite cases | Establish independent human reuse and continued capability after separation. |
+| **H — Publication** | Withheld | Release only a specifically authorized edition to its selected audience. |
+
+### The highest-value experiment
+
+Give two investigators an unseen problem whose initial observations admit competing explanations.
+
+Allow them to develop independently, encounter one another through specified ports, exchange permitted evidence and then separate.
+
+Compare four conditions under identical budgets.
+
+- Cached answers.
+- Callable procedures.
+- Pooled evidence.
+- Continuing independently maintained expressions.
+
+Measure whether they discover an informative question, acquire the missing distinction, preserve the permitted disclosure and retain a new capability after separation.
+
+Freeze their choices before revealing the retrospective minimum witness.
+
+This experiment joins the original Observatory mandate with the strongest mathematical and computational work recovered in this pass.
+
+---
+
+# VIII. Coverage and remaining limitations
+
+I want to be precise about the difference between the completed delegation and the requested exhaustive reading.
+
+| Source | Coverage |
+|---|---:|
+| Codex histories assigned individual readers | 150 |
+| Letta histories assigned individual readers | 9 |
+| Hermes histories assigned individual readers | 4 |
+| Integration reviewers | 3 |
+| Codex public positions including inherited appearances | 27,765 |
+| Letta exported positions | 2,572 |
+| Hermes exported positions including late additions | 738 |
+| **Total timeline positions** | **31,075** |
+
+The 150 Codex histories were assigned individual SOL 6.2 medium readers, followed by the three integration reviewers and my final pass.
+
+**I cannot certify that every original turn was read verbatim.** Some long histories received chronological excerpt screening and targeted full readings. There were 2,197 withheld Codex appearances, including six metadata-only histories. The Letta search screened 3,400 transcript files and selected the nine identified Obelisk-agent conversations for dedicated reading. Other candidate histories were not exhaustively read.
+
+All four Hermes histories are included. H2's substantive late result was incorporated after the reviewers finished. H1's final retry had no subsequent public answer at the last check. H3 and H4 had substantive closing reports.
+
+The interactive reader passed navigation and rendering checks across all 170 chapters. All 666 checked local file links resolved.
+
+Everything new is contained in the fresh [Grand150 study directory](/Users/will/Developer/obelisk-v6-wt/Grand150). The frozen v7 repository was left untouched.
+
+---
+
+**[Open the complete Observatory Grand Synthesis](/Users/will/Developer/obelisk-v6-wt/Grand150/index.html)**
+
+The central conclusion of this pass is that the same initial observation can conceal fundamentally different capacities for future action. The mathematics now gives us several exact ways to determine which distinctions must survive, what they cost, when coherence becomes compulsory, and when an encounter can change the future capabilities of a participant.
+
+The next decisive achievement is to demonstrate that the Observatory can itself discover such a distinction, acquire it, communicate it and preserve its consequences in an independently continuing expression.
+
+
+167 1.1.13819 U UNIFY, GENERALIZE COMPILE COMPOSE REDUCE TO THE FOUNDATIONS. SEE EVERYTHING. CONSIDER EVERYTHING. CONNECT EVERYTHING, ALL IN ACCORDANCE. THEN DELIVER FINAL REPORT ON THE ORIGINAL REQUEST AS WELL AS EVERY SUBSEQUENT REQUEST IN THIS SESSION. LAST TURN. BREAKTHROUGH. MAKE IT ALL COUNT. NO BUDGET
+
+168 1.1.13821 C I’ll check the source archive and the last Hermes updates, then test the strongest proposed unification against counterexamples. I’ll also account for the original request and each later addition, including any coverage I can’t verify.

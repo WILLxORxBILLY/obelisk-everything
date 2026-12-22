@@ -1,0 +1,23 @@
+def halfpaths(X,d,back=False):
+ D={(X,(0,)*len(X)):()}
+ for _ in range(d):
+  new={}
+  for (v,c),p in D.items():
+   for a in range(4):
+    seen={}
+    bits=probe(v,a)
+    w=step(v,a)
+    if back:w=step(w,a)
+    t=tuple(seen.setdefault((i,b),len(seen))for i,b in zip(c,bits))
+    new.setdefault((w,t),p+(a,))
+  D=new
+ return D
+def diagnosis(X,Y):
+ for n in range(24):
+  back={}
+  for (v,c),s in halfpaths(Y,n//2,True).items():
+   back.setdefault(v,[]).append((c,s))
+  for (v,c),p in halfpaths(X,n-n//2).items():
+   for d,t in back.get(v,[]):
+    if len(set(zip(c,d)))==len(X):return p+t[::-1]
+ raise ValueError()

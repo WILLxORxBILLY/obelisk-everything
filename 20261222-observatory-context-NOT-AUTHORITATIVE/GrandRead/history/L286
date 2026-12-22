@@ -1,0 +1,36 @@
+1 L286.1 user [automated context omitted]
+
+
+[automated context omitted]
+
+Derive exact near-threshold lower bounds for BOTH overheads using an explicit three-mode family. Read-only. Use parameter δ=sqrt(1+η²)−3. Find liminf (R−(1+η²))/δ² for tuned family and similarly Rq. Check algebra with exact series, not just regression. Repo files as available in cwd, particularly probability-fold.md, coactivity-overhead-bound.md. No edits.
+2 L286.14 assistant Let \(\sigma=\sqrt{1+\eta^2}=3+\delta\), \(\delta\downarrow0\). The explicit middle ray in Theorem 9 gives
+\[
+\boxed{\liminf_{\delta\downarrow0}\frac{\sup R_q-\sigma^2}{\delta^2}\ge\frac3{32},
+\qquad
+\liminf_{\delta\downarrow0}\frac{\sup R-\sigma^2}{\delta^2}\ge\frac9{196}.}
+\]
+These are limits for the separately tuned three-mode families, not claimed sharp constants for the unrestricted supremums.
+
+Specifically, let \(v=t^2\), \(N=1+v/2\), \(\phi=(4-\eta^2+4i\eta)/(4+\eta^2)\), and take
+\[
+e=N^{-1}(1,t,-v\bar\phi/2),\quad
+f=N^{-1}(-v\phi/2,t\phi,1),\quad
+G=\operatorname{diag}(-\eta/2,0,\eta/2).
+\]
+Direct expansion at \(\eta^2=8\) gives
+\[
+\begin{aligned}
+y=\operatorname{Tr}X^2&=2/9+(8/9)v-(40/81)v^2+O(v^3),\\
+c=\operatorname{Tr}(PX)&=(40/27)v-(104/27)v^2+O(v^3),\\
+\det X&=(4/27)v-(116/243)v^2+O(v^3).
+\end{aligned}
+\]
+The determinant is positive for \(v>0\) small, so the positive outer eigenvalue realizes the norm. Its cubic \(m^3-ym/2-\det X=0\) gives \(m=1/3+(4/3)v-(212/27)v^2+O(v^3)\). The root is simple and analytic near the base point. At general \(\sigma\), the coefficient of \(v\) in either overhead is \(2\sigma^2\eta^2(\sigma-3)/(4+\eta^2)=12\delta+O(\delta^2)\). Consequently
+\[
+R_q-\sigma^2=12\delta v-384v^2+O((|\delta|+v)^3),\qquad
+R-\sigma^2=12\delta v-784v^2+O((|\delta|+v)^3).
+\]
+The extra \(400v^2\) comes from retaining the total-power channel, not from a change in the optimizing eigenvalue. Choose \(v=\delta/64\) for \(R_q\) or \(v=3\delta/392\) for \(R\).
+
+I checked the coefficients by exact symbolic expansion, not numerical regression. No files modified.

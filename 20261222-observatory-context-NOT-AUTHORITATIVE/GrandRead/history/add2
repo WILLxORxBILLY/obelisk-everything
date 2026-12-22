@@ -1,0 +1,459 @@
+110 2.1.9003 A # Obelisk — Final research verdict
+
+**There are several serious independent publication candidates here, and the strongest mathematical connection across the portfolio is now considerably clearer.**
+
+The central distinction is between what an observer can determine, what a system must retain, and what a reversible system must physically carry to continue answering future questions. Those three quantities can differ exponentially.
+
+I have consolidated the original audit, both subsequent research documents, the independent proof attacks, the archive recovery, the Lean verification and the new mathematical work into one final research package.
+
+## The complete deliverable
+
+**[Open the interactive final report](./obelisk-final-20261220/index.html)**
+
+The reader contains the sortable rankings, seven individually justified scores per research unit, mathematical formulations, prior-art comparisons, publication decisions, searchable source registers and verification receipts.
+
+| Deliverable | Contents |
+|---|---|
+| [Complete written report](./obelisk-final-20261220/Report.md) | 16,563 words across the four requested sections |
+| [Ranked publication matrix](./obelisk-final-20261220/Matrix.csv) | 50 research units and 350 scores with rationales |
+| [Selected research decisions](./obelisk-final-20261220/Selections.csv) | 167 entries, including all 18 manuscripts and 57 shortlist items |
+| [Expanded research library](./obelisk-final-20261220/Library.csv) | 269 manuscript, branch, research, archive and conversation records |
+| [Claim-by-claim verification](./obelisk-final-20261220/Evidence.html) | Formal proofs, written arguments, computations, failures and unresolved dependencies |
+| [Reproduction instructions](./obelisk-final-20261220/Reproduce.md) | Commands for reproducing the checks |
+| [Integrity manifest](./obelisk-final-20261220/SHA256SUMS) | SHA-256 digests for 120 files |
+
+Everything new is contained in `obelisk-final-20261220/`. The frozen repositories were preserved.
+
+---
+
+# 1. What actually survives
+
+These are my final top ten research priorities.
+
+Scores run from 1 to 10. Higher scoop and supersession scores indicate greater danger. Negative waiting scores favor immediate publication.
+
+| Rank | Research program | Novelty | Depth | Domain | Obelisk | Scoop | Supersession | Wait |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **B03a — Permutation CNOT codes with near-linear distance** | **9** | **9** | **9** | 7 | 9 | 4 | −5 |
+| **2** | **S1 — Quantum resolvability counterexample** | **9** | 6 | **9** | 8 | 8 | 4 | −5 |
+| **3** | **01 — Exact noisy-parity Wyner information** | 8 | 6 | 8 | 7 | 6 | 3 | −4 |
+| **4** | **S10 — Sharp six-mode fermionic purity** | 7 | 7 | 8 | 7 | 9 | 6 | −4 |
+| **5** | **B03b — Exact stabilizer length regimes** | 9 | 9 | 8 | 7 | 8 | 3 | −4 |
+| **6** | **S2 — Necessarily entangled optimal references** | 9 | 8 | 8 | 8 | 7 | 3 | −4 |
+| **7** | **B03c — Classification of the optimal 15-qubit CSS code** | 8 | 8 | 8 | 7 | 7 | 3 | −4 |
+| **8** | **11 — Exact reversible memory for quantum futures** | 8 | 7 | 8 | **10** | 5 | 4 | +2 |
+| **9** | **16 — Even Clifford contraction and projection bounds** | 8 | 9 | 8 | 9 | 6 | 4 | −3 |
+| **10** | **04 — Sharp Fisher transition and distinct onset laws** | 9 | 9 | 7 | **10** | 4 | 3 | −2 |
+
+These rankings incorporate the later corrections. The full matrix distinguishes publication readiness from mathematical importance and separates the surviving theorem in each program from its failed extensions.
+
+**My recommendation is to publish B03a, S1 and 01 independently, while developing 11 into the architectural flagship.**
+
+---
+
+# 2. B03a — How far we actually got
+
+This remains the strongest external research package.
+
+[Original B03a investigation](./b03a-frontier-20261220/Report.md) · [New weight-five construction](./obelisk-final-20261220/tripod/Review.html) · [Stronger converse and counterexample](./obelisk-final-20261220/frontier/Frontier.html)
+
+## The published question
+
+Mao, Sun and Zhang explicitly ask whether the exponential physical-length scale allowed by their obstruction is attainable, followed by the more general problem of determining the optimal tradeoff between physical length, logical dimension, check weight and distance. [Problem 6.2, September 2026](https://arxiv.org/html/2609.16542v1#S6)
+
+**The attainability question has an affirmative answer in the surviving written construction.**
+
+For every fixed \(0<\varepsilon<1\), the construction achieves
+
+\[
+\boxed{
+k=\Theta_\varepsilon(\sqrt{\log n}),
+\qquad
+d\ge n^{1-\varepsilon}
+}
+\]
+
+while realizing every in-block logical CNOT by physical permutation.
+
+The stronger written route achieves generator weight five and total incidence six, subject to its specified inner-code supply.
+
+## The more consequential result is the separation
+
+Put
+
+\[
+F_k=\prod_{i=1}^{k}(2^i-1),
+\qquad
+c=\lim\frac{k}{\sqrt{\log_2 n}}.
+\]
+
+The construction and ordinary hypergraph-product converse give the following picture.
+
+| \(c\) | Optimal ordinary HGP distance exponent | Achieved general CSS exponent |
+|---:|---:|---:|
+| \(1/2\) | \(1/2\) | **\(7/8\)** |
+| \(1/\sqrt2\) | \(1/2\) | **\(3/4\)** |
+| \(1\) | \(1/2\) | \(1/2\) |
+| \(\sqrt{3/2}\) | \(1/4\) | \(1/4\) |
+
+For \(0<c<\sqrt2\),
+
+\[
+\beta_{\mathrm{HGP}}
+=
+\min\left(\frac12,1-\frac{c^2}{2}\right),
+\]
+
+whereas the general CSS construction achieves
+
+\[
+\beta_{\mathrm{CSS}}\ge 1-\frac{c^2}{2}.
+\]
+
+There is a strict separation throughout \(0<c<1\).
+
+This is a substantially stronger publication story than announcing the arbitrary-\(\varepsilon\) existence result alone, especially because the latter already appeared in the December 19 internal research.
+
+## Two further advances from the final attack
+
+**First, an elementary weight-reduction construction.** The new cylinder-and-disk argument removes dependence on the full Hsieh–Li–Lin weight-reduction theorem from one written route. The local construction was checked on 8,843 small graphs and four larger cubic graphs.
+
+**Second, the intrinsic weight-five converse now extends down to target distance four.**
+
+For ordinary binary CSS hypergraph products,
+
+\[
+\boxed{
+N_{\mathrm{HGP}}(k,D;5)
+=
+\Theta\!\left(D\max\{D,kF_k\}\right)
+}
+\]
+
+for \(k\ge3\) and \(D\ge4\).
+
+The attempted extension to distance three produced a particularly useful negative result. A genuine 1,337-qubit example has a three-dimensional classical kernel that becomes 24-dimensional under the proposed compression.
+
+That destroys the proposed proof technique at distance three. It identifies precisely where a stronger theorem needs new mathematics.
+
+[Five-case computational witness](./obelisk-final-20261220/frontier/check.log)
+
+## Lean status
+
+The clean replay compiled **24 modules** and passed the ordinary kernel, paranoid-kernel and Nanoda export checks.
+
+- [Exact theorem declarations](./obelisk-final-20261220/recheck/Gauge/Result.lean)
+- [Explicit external hypotheses](./obelisk-final-20261220/recheck/Gauge/Inputs.lean)
+- [Full verification log](./obelisk-final-20261220/Lean.log)
+
+The unconditional formal construction reaches square-root distance. The arbitrary-\(\varepsilon\) Lean theorem is a fully checked implication with two explicit mathematical inputs, PK and HLL. The independent written route removes HLL from its argument, but that replacement has not been incorporated into Lean. The PK supply remains external.
+
+I would therefore describe the result as **a written near-linear-distance theorem with substantial machine-checked construction and scaling proofs**, with the precise formal dependencies disclosed.
+
+The unrestricted optimal tradeoff in Problem 6.2 remains open. At \(c=1/2\), for example, the surviving interval is
+
+\[
+\frac78\le\beta_{\rm opt}\le1.
+\]
+
+Closing that interval requires either a stronger unrestricted converse or a better construction.
+
+---
+
+# 3. The most important new connection for Obelisk
+
+## A smaller answer can require exponentially more physical memory
+
+[Read the new theorem and proof](./obelisk-final-20261220/Memory.html)
+
+Consider a triangle. A preparation specifies a vertex and one of its incident edges. An observer knows the edge and wants to identify the vertex.
+
+A single binary answer suffices.
+
+Now allow commands that change which incident edge is presented while retaining the vertex. Require a reversible machine to answer correctly after every possible command sequence through horizon \(T\).
+
+If its output is restricted to two symbols, the exact minimum number of physical states is
+
+\[
+D_T=2+2^{T+1}.
+\]
+
+Allow three symbols and the exact minimum becomes
+
+\[
+D_T=3.
+\]
+
+| Horizon | Two-symbol release | Three-symbol release |
+|---:|---:|---:|
+| 1 | 6 | 3 |
+| 2 | 10 | 3 |
+| 4 | 34 | 3 |
+| 10 | 2,050 | 3 |
+| 20 | **2,097,154** | **3** |
+
+At horizon twenty, permitting one additional bit of fixed-width output capacity saves twenty bits of persistent memory.
+
+The result applies to exact classical permutations and exact quantum unitary implementations, including mixed-state preparations.
+
+## The general theorem
+
+For any finite simple graph \(G\) without isolated vertices, let:
+
+- \(\chi(G)\) be its chromatic number.
+- \(r\ge2\) be the permitted release alphabet.
+- \(\tau_r(G)\) be the minimum number of vertices whose deletion makes the graph \(r\)-colorable.
+
+Under the full selector-command model and \(T\ge1\),
+
+\[
+\boxed{
+D_T(G,r)
+=
+\min\{\chi(G),r\}
++
+2^{T+1}\tau_r(G).
+}
+\]
+
+This is an exact optimization over admissible releases.
+
+For binary answers, the graph quantity is the odd-cycle transversal number. The theorem explains precisely when a finite release alphabet creates an exponentially growing reversible memory requirement.
+
+The separation also survives bounded per-word error through a serial quantum encoding lower bound, using the established technique in [Nayak, Theorem 2.3](https://arxiv.org/pdf/quant-ph/9904093#page=2).
+
+### Verification
+
+| Check | Result |
+|---|---:|
+| Independent finite-horizon recurrence comparisons | 59,310 passed |
+| Restricted command-menu comparisons | 36,720 passed |
+| Lean combinatorial optimization and incidence results | Passed |
+| Direct kernel replay | Passed |
+
+[Lean source](./obelisk-final-20261220/frontier/Graph.lean) · [Formal scope](./obelisk-final-20261220/frontier/Graph.html) · [Independent restricted-menu theorem](./obelisk-final-20261220/tripod/GraphReview.html) · [Computational checks](./obelisk-final-20261220/graph.log)
+
+The graph optimization is formalized. The argument converting physical reversibility into the exact dimension formula remains a written proof.
+
+---
+
+# 4. The quantum generalization
+
+**This is the result I would develop most aggressively for Obelisk itself.**
+
+[Exact quantum memory theorem](./obelisk-final-20261220/Quantum.html) · [Independent proof and growth classification](./obelisk-final-20261220/logic/QuantumReview.html)
+
+Suppose the system must answer a family of sharp quantum measurements after any permitted sequence of commands.
+
+Allow every initial quantum state, a fixed initial compression channel, one fixed unitary per command and a final measurement. Assume the required measurements remain sharp when pulled back through the allowed command histories.
+
+Generate the finite-dimensional observable algebra \(A_j\) of all measurements accessible through at most \(j\) further commands.
+
+Write
+
+\[
+A_j\simeq\bigoplus_i M_{d_{ji}}(\mathbb C).
+\]
+
+Every command and every inclusion between consecutive algebras has a corresponding representation multiplicity matrix \(B^g\).
+
+Then the exact persistent memory dimension is obtained by the recurrence
+
+\[
+m_{T,i}=1,
+\]
+
+\[
+m_{j-1,\ell}
+=
+\max_g\sum_i m_{j,i}B^g_{i\ell},
+\]
+
+\[
+\boxed{D_{\min}=\sum_\ell d_{0\ell}m_{0,\ell}.}
+\]
+
+This generalizes the deterministic predictive-memory recurrence to incompatible quantum observables.
+
+The difficult part is showing that the same stationary unitary per command can attain the bound. The proof accomplishes this by extending compatible partial intertwiners while preserving the representations already constructed.
+
+### Consequences
+
+- **Static memory** is the minimum faithful representation dimension when all classical storage is charged.
+- **Bounded reusable memory** is possible exactly when every command acts by automorphism on the stabilized observable algebra.
+- **Polynomial versus exponential growth** can be classified by the strongly connected components of the multiplicity dependencies.
+- **Independent composition** multiplies the required dimensions when all independent commands and idle operations are available.
+- **Synchronized composition** can cost strictly less.
+- Two commands can share one physical unitary exactly when their induced maps agree on the required remaining observable algebra.
+
+The static compression setting has established antecedents, including [Bluhm, Rauber and Wolf](https://arxiv.org/abs/1708.04898). The dynamic multiplicity recurrence and its stationary realization are the priority-sensitive contribution requiring further external comparison.
+
+### The Majorana graph problem from the supplied research report
+
+For \(N\) Majoranas at fixed global parity, with \(o\) odd-order connected components and \(\delta=1\) precisely when there are no odd-order components, the graph-generated observable algebra gives
+
+\[
+\boxed{D_{\min}=2^{(N-o)/2-\delta}.}
+\]
+
+The local forcing result also follows. A unital completely positive map retaining \(B_{12}\) and \(B_{23}\) must retain \(B_{13}\), because the first two involutions lie in its multiplicative domain.
+
+The [full decomposition and argument](./obelisk-final-20261220/Quantum.html) includes the parity correction, isolated vertices, a quantitative approximate-retention estimate and counterexamples to overly broad compression claims.
+
+---
+
+# 5. What happened to the five proposed foundational breakthroughs?
+
+I treated the additional research report as a collection of targets and independently evaluated the mathematics.
+
+| Proposed direction | Final result |
+|---|---|
+| **Boundary algebra → physical memory** | Exact static Majorana formula and a more general dynamic sharp-observable memory theorem |
+| **Operational full abstraction** | Finite separating tests for labeled pointed associators under specified coherent phase access |
+| **Condensation–forgetting duality** | Explicit counterexample to the unrestricted identification, with the additional descent condition identified |
+| **Compositional trace theorem** | Exact criteria for universal classical and quantum return composition, plus a fixed-pair classification for reversible chains with nonnegative spectra |
+| **Native pairing → Ising/Clifford functor** | Projective Pauli realization and explicit braid lift, together with an obstruction to deriving the complete functor from the binary pairing alone |
+
+## A second especially promising result — when return commutes with composition
+
+[Read the return theorem](./obelisk-final-20261220/Return.html)
+
+For a finite Markov system with a recurrent observation window \(A\), first-return reduction commutes with independent parallel composition with **every** partner exactly when
+
+\[
+\boxed{
+A\text{ is closed}
+\quad\text{and}\quad
+P_{AA}^2=P_{AA}.
+}
+\]
+
+Two small partner experiments suffice to establish the necessity.
+
+The analogous monitored quantum statement requires that the detection window reduce the unitary and that its restriction be scalar.
+
+For a fixed pair of finite irreducible reversible chains with nonnegative spectra, the stronger pair-specific criterion was checked by exact rational stochastic complements.
+
+**All 1,156 comparisons passed.** Of those, 348 factorized and 808 failed composition.
+
+[Exact computation](./obelisk-final-20261220/return_check.py) · [Output](./obelisk-final-20261220/return.log)
+
+## The negative result matters too
+
+The proposed general identification of condensation with forgetting fails even for a four-element pointed group example.
+
+A subgroup may support the requisite associative algebra while the associator class fails to descend to the quotient. The explicit cocycle passes all 256 pentagon checks and distinguishes the two conditions.
+
+[Counterexample, operational equivalence and Ising analysis](./obelisk-final-20261220/Lifts.html)
+
+This tells us that any serious theory of Obelisk forgetting must retain information about compatibility of composition and phases. A scalar measure of memory alone cannot decide equivalence.
+
+---
+
+# 6. What did not survive the audit
+
+:codex-annotation{index="1" id="d367b1f6-0d93-42da-8725-b82cd0b96442"}
+
+The additional recovery and verification work materially changed several earlier conclusions.
+
+| Claim | Final disposition |
+|---|---|
+| Nine-mode entropy extension | **Failed certificate.** Both corrections invalidate 240 of 283 saved multiplier lists. The earlier count of 233 covered only the first correction. |
+| \(F_4(3)=F_3(3)\) | The complete 59-member archive was recovered and checked. Keep the finite-dimensional scope and dependency chain explicit. |
+| Directed four-cycle parity | Fourteen AND gates remains an upper bound. Optimality is unproved. |
+| Self-dual CSS full-action existence | **Prior-art collision.** Kornstein's October 29 result covers the four existence questions. [Public record](https://doi.org/10.5281/zenodo.23762201) |
+| Six quadratic measurements | The broad measurement-count novelty does not survive. The particular instrument and sharp weighted stability inequality remain useful. |
+| Regular nonoccupation stationary branches | The unrestricted exclusion is false. A dressed four-mode counterexample survives. |
+| Distance-three HGP compression | The proposed pivot-deletion argument fails on an explicit code. |
+| General condensation–forgetting equivalence | False under the tested pointed-category interpretation. |
+
+The two most important verification corrections concern the earlier Lean failures and archival evidence.
+
+- All **14 known Git packet objects** have verification receipts, accounting for 17,201 member occurrences.
+- All 167 selected current source checks passed. Of these, 166 have comparable historical hashes. H12 lacks an original hash.
+- All 33 branch TeX Git identifiers matched.
+- The 469,333-byte historical Lean revision was repaired and checked in two parts.
+- The 633,921-byte revision contains actual false auxiliary statements. Formal counterexamples expose the incorrect masks.
+- The historical Clifford lookup optimum was recovered through a separate semantic equivalence proof and a comparison of 11,520 keys.
+
+[Detailed archive and formal verification report](./frontier-closure-20261220/Integrity.md)
+
+The October 13 handoff's original `OPEN-ITEMS.md`, `REMAINING-SCOPE.md` and associated JSON remain unrecovered as original bytes, as do two exact historical Lean revisions. Their surviving evidence is identified individually.
+
+The latest ten-category arXiv 48-hour query ended at **21:44 UTC on December 20, 2026**. It returned zero publicly indexed submissions, with 341 in the preceding control interval. [Query receipt](./obelisk-final-20261220/close/recency.log)
+
+That cannot establish worldwide priority through the end of the day. The Google Scholar verification barrier, authenticated MathSciNet access and unpublished material remain outside the verified search. The external comparisons support scoped novelty judgments.
+
+---
+
+# 7. The final publication strategy
+
+## Wave 1 — Protect priority
+
+| Sequence | Paper | Target |
+|---:|---|---|
+| 1 | B03a — Near-linear distance and the HGP separation | Quantum / IEEE Transactions on Information Theory |
+| 2 | S1 — Counterexample to resolvability versus capacity | IEEE Transactions on Information Theory / Quantum |
+| 3 | 01 — Exact Wyner information and optimizer classification | IEEE Transactions on Information Theory |
+| 4 | S10 — Six-mode purity, equality and stability | Quantum / Journal of Mathematical Physics |
+| 5 | B03b and B03c — Exact length regimes and finite uniqueness | Quantum / IEEE Transactions on Information Theory |
+| 6 | S2 — Necessarily entangled optimal references, after corrections | Quantum / PRX Quantum |
+| 7 | 16 — Surviving even-Clifford endpoints | CMP / Journal of Functional Analysis |
+| 8 | 04 — Dimension-free Fisher transition | SIAM Journal on Matrix Analysis and Applications |
+
+The S1 counterexample is especially urgent because of its simplicity. The published conjecture explicitly asserts the universal capacity comparison. [Atif, Pradhan and Winter, Conjecture 33](https://arxiv.org/pdf/2306.12416v3#page=16)
+
+## Wave 2 — Invest where the next theorem changes the value
+
+1. **B03a:** unrestricted optimal tradeoff and removal of the remaining formal dependencies.
+2. **04:** dimension-independent reduction of post-transition maximizers.
+3. **16:** regenerate the nine-mode certificate under both correct inequalities.
+4. **08:** stability and obstruction away from Hadamard orders.
+5. **12:** minimax intervention design under calibrated sensing constraints.
+6. **16c:** matching multiplicative-complexity lower bound or a scalable construction.
+
+## Wave 3 — The Obelisk flagship
+
+I would develop three related papers.
+
+### I. Exact Memory for Future Observations
+
+Combine the deterministic predictive quotient, guarded-transvection classification, reversible growth recurrence, quantum multiplicity theorem, graph-release tradeoff and the 62-study loss experiment.
+
+### II. Recovering Operators from Restricted Comparisons
+
+Combine the seven-sign, nine-parent and eleven-factor separation, delayed anticommutation, Majorana graph memory and coherent phase accessibility.
+
+### III. Composition, Return and Observable Equivalence
+
+Develop the first-return factorization criteria, coherent phase tests, operational classification and the precise obstruction to unrestricted forgetting.
+
+These three papers have a common mathematical foundation. Each also has an independently assessable mathematical question.
+
+---
+
+# 8. My final assessment of Obelisk
+
+The most defensible foundational statement is this.
+
+> The minimum sufficient state of a system depends on the distinctions that its permitted future interactions can expose. The physical cost of realizing that state additionally depends on which transformations must remain executable, which information may be discarded, and which distinctions may be disclosed.
+
+The existing work and the new deductions now support several exact versions of that statement.
+
+A comparison table determines a quotient under an explicit extension rule. A permitted transformation can be uniquely constrained by preservation of comparisons. A future-observation family determines a minimum predictive record. Reversibility imposes additional multiplicity requirements. Quantum observables replace scalar equivalence classes with matrix blocks. Composition and release permissions alter the resulting minimum. Phase-sensitive access can recover distinctions invisible to the underlying binary action.
+
+There are also genuine limits. Comparison alone does not force intervention. The existence of a transformation does not force its occurrence. Predictive equivalence does not establish identity of physical realizations. A binary pairing does not determine its complete coherent lift.
+
+Those boundaries make the resulting theory more precise.
+
+**My strongest conclusion is that Obelisk has credible material for multiple independent mathematical publications, alongside an emerging general theory of the physical cost of preserving future distinctions.** The immediate external opportunity is B03a. The most consequential internal opportunity is the exact memory program. The greatest strategic mistake would be withholding the former until every aspect of the latter is finished.
+
+The new graph and quantum memory theorems are particularly promising, but their external priority and complete formalization have yet to be established. I have preserved that distinction throughout the report.
+
+**[Open the final integrated research register](./obelisk-final-20261220/index.html)**
+
+[Verification ledger](./obelisk-final-20261220/Evidence.html) · [Reader validation](./obelisk-final-20261220/html.log) · [Numerical and formal checks](./obelisk-final-20261220/checks.log) · [Integrity manifest](./obelisk-final-20261220/SHA256SUMS)
+
+No papers have been submitted or transmitted externally.
+
+

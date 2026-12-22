@@ -1,0 +1,84 @@
+1 L100.1 user [automated context omitted]
+
+
+[automated context omitted]
+
+Previous launch failed before tools (429). Execute original read-only historical proof assignment. Focus actual Lean definitions/theorems and exact historical counterexamples; parent has read PROOFS.md and l2 closure reconciliation already. No Nov4 new-team audits. Need compact source-cited findings with contrary evidence, not only registry summaries.
+2 L100.20 assistant ## Historical proof findings — direct Lean inspection
+
+**Read-only; no files modified, no builds run, no November 4 team audits consulted.** I inspected the recovered historical source, not just proof registries. All citations below use this absolute root:
+
+`/Users/will/Developer/obelisk/recovered-inspection-repositories/public-snapshot/theory/proofs/lean/Obelisk/`
+
+### What the source establishes—and what is supplied by definition
+
+1. **The geometry is a coherent conditional formalization, not an inferred model of cognition.**
+   - `Geometry.lean:27–43` defines a place by height, direction, and axis distance; the reference radius is **1 − height**, and departure is axis distance minus that radius.
+   - `Geometry.lean:65–71` puts “content fixes height and direction” directly into `Placement.on_ray`. The subsequent `same_content_place_eq_iff` theorem (`79–93`) genuinely derives equal place iff equal departure for equal content, **but only within that stipulated representation**.
+   - Compatibility monotonicity is similarly an explicit field: `CompatFn.anti : StrictAntiOn …` (`101–105`). `more_compatible` (`107–110`) applies that assumption; it does not independently discover or validate a psychological compatibility law.
+
+2. **The State Law formalizes a supplied reading/classification rule; it does not estimate its inputs.**
+   - `StateLaw.lean:60–73`: `WindowData` receives optional L2 and optional endpoint gaps; constant L1 within a window is a required `cut` field.
+   - `103–116`: raw change is **earlier gap − later gap**; L3 is its normalized value; a reading requires an axiom, operative L1, positive known L2, and readable L3.
+   - `118–145`: well-formedness excludes specified incompatible observations; `outcome` returns `reading x y (x*y)` by definition; `verdict` requires a well-formedness proof.
+   - Thus the actual Lean supports consistency of the declared calculus. It does **not** establish that real text supplies valid height/departure assignments, L2 measurements, or endpoint gaps.
+
+3. **There is substantive geometric proof beyond definitional bookkeeping.**
+   - `Interior.lean:52–60,69–130`: the chosen Euclidean pairing gives dual slope **1/k**, with self-duality iff **k = 1**.
+   - `Interior.lean:313–332`: expression interior is the part of the cone having nonnegative pairing with every expression; adding expressions can only shrink that interior.
+   - `Interior.lean:1293–1307`: shrinking outside gap implies ceased content or persistent content moving inward, **conditional on** a dominance-respecting closure operator, fixed-ray `Placement`, and finite drawn volume. This is a necessary-route theorem—not a sufficient improvement rule or a learned dynamical law.
+   - The historical header explicitly says the outside links are conditional and candidate hull/shadow rules are not selected (`17–20`); **ι never enters L3/V/State Law and is not compatibility** (`21–25`).
+
+### Exact contrary evidence encoded in the historical proofs
+
+**A. Positive external residual need not imply positive expressions-only interior residual.**
+
+`Interior.lean:1833–1862`, theorem **`H1_not_imp_exprReading`**:
+
+- Use the unit cylinder as admissible `StateSpace`.
+- Its outside residual is **2π/3 > 0** (`cyl_gap`, `cyl_gap_pos`).
+- Use the singleton expression **q₁ = (e₀, 0)**, a reference-cone rim point (`1817`).
+- Then **volume(cone \ exprInterior {q₁}) = 0** despite the positive outside residual.
+
+Moreover, the *drawn* cylinder’s interior residual share is **1** (`cyl_iota_one`, `1897–1903`), while this expression-only residual is zero. This sharply distinguishes drawing-dependent and expression-only quantities; they cannot simply be substituted for one another.
+
+**B. “Lowering a cell never raises drawn volume” is formally false for both tent and sector candidates.**
+
+`NeverRaisesInstances.lean:679–685,753–814`:
+
+- Move **(2, 0, 1/2) → (2, 0, 0)**.
+- Hold neighbor **(2.1, 0, 1/2)** fixed.
+- `shadowOf_down_raises` and `Sec_down_raises` prove **strictly increased drawn volume**.
+- `shadowOf_not_neverRaises_down` and `Sec_not_neverRaises_down` explicitly negate the universal rule.
+
+These are strict-volume proofs, not merely point-set noncontainment or numerical simulation.
+
+**C. “Pulling toward the cone never raises volume” also depends on the drawing rule.**
+
+`NeverRaisesInstances.lean:865–883,929–953`:
+
+- For the **sector**, move **(3/4, 0, 1/2) → (7/8, 0, 1/4)**, halfway toward rim point **(1, 0, 0)**.
+- Fixed neighbor: **(0.825, 0, 1/2)**.
+- `Sec_pull_raises` establishes increased volume; `Sec_not_neverRaises_pull` refutes the universal sector rule.
+- Contrary positive evidence is preserved too: straight-pull nonincrease is proved for **tent and sweep** (`865–874`). The failure is not universal across all candidates.
+
+**D. Interior residual and outside hull gap can move in opposite directions for one persistent cell.**
+
+`Cells.lean:448–452,486,510,592–623`:
+
+- Same global direction; move from **height 0, axis distance 3** to **height 99/100, axis distance 1/20**.
+- Departure falls **2 → 1/25**, but relative tilt increases.
+- `cell_move_share_rises_hull_gap_falls` proves:
+  - **expression interior share strictly rises**;
+  - **outside hull gap strictly falls**.
+- Explicit bounds: initial hull gap **≥ 4π/75**; final hull gap **≤ 26π/625**.
+- `moveModel` (`625–635`) encodes a single label present at both moments—not appearance/cessation confounding.
+
+**Scope caveat:** this last example is a moving-height **`Cells`** model, not a counterexample to the earlier fixed-ray `Placement` theorem. It demonstrates why carrying fixed-ray conclusions into a freer cell model is invalid without additional hypotheses.
+
+### Verification limits / decisions
+
+- Assumed “historical proof assignment” meant inspecting the recovered public-snapshot Lean implementation; the original launch’s full assignment was not included.
+- A recursive source search found **no `sorry`, `admit`, or top-level `axiom` declarations** in this Lean subtree. That is useful contrary evidence against “only sketches,” but **not a fresh compilation certificate**.
+- This recovered snapshot has no `.git` repository at its root, so I could not establish its commit/date using `git log`.
+- No changes or next implementation steps proposed. The most defensible synthesis is: **real formal mathematical work, with explicit assumptions and actual proved counterexamples; not evidence that the semantic measurement/application layer is validated.**

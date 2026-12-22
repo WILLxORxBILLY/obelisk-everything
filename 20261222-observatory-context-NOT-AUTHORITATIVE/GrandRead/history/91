@@ -1,0 +1,17 @@
+1 91.1.15 C I’ll read the arena handoff and trace how the current certificates are generated and checked. Then I’ll update the assigned files, regenerate the four- and eight-bin certificates, and test whether the verifier catches a swapped or empty control.
+2 91.1.51 C The handoff identifies two controls that the old exact verdicts could miss. I’ll keep the existing host constructors and add `Cone3DExactArea` and `OrderedTableHalfDiagonal`. Each transport row will record its realized geometry. The gate will also check the sampled float gaps separately, since a nonzero derivative at time zero does not determine the gap at time one.
+3 91.1.113 C At eight bins, the sealed cone’s first nonzero derivative is second order under both conventions. Its middle components change from \(+1/1120,-1/1120\) with equal halves to \(-1/3520,+1/3520\) with exact areas. The independent eigensolver also reproduced both time-one gaps. I’m now testing geometry substitutions that preserve the old tie verdict.
+4 91.1.142 A Both transport certificates reproduced exactly on a fresh run across all eight hosts. The geometry check caught three substitutions that preserved the old `g = 0` verdict, including a swap of the cone’s diagonal weights that preserved all four geometry totals.
+
+| Lattice | Equal-half sealed cone, float gap at \(t=1\) | Exact-area sealed cone, float gap at \(t=1\) | Whole-diagonal ordered table | Half-diagonal ordered table |
+|---|---:|---:|---|---|
+| 4 bins | 0.0038474949 | 0.0024663724 | Separates at derivative 2 | Exact all-time tie |
+| 8 bins | 0.0030386888 | 0.0027618048 | Separates at derivative 3 | Exact all-time tie |
+
+At eight bins, the sealed cone’s first nonzero derivative \(QL^2d\) changes from \((0,1/1120,-1/1120,0)\) under equal halves to \((0,-1/3520,1/3520,0)\) under exact areas. The transport links are identical. An independent float eigensolver reproduced both time-one gaps and found 0.0028505966 and 0.0028345899 at 32 bins. Continuum convergence remains open.
+
+The `MonotoneNull` row now identifies its zero generator at `g = 0`. Its separate two-setpoint report labels the copied-input arithmetic and the point-field example. The geometric distance ordering comes from `Obelisk.strict_exterior_apex_order`. The arena does not rerun the finite-patch field solve.
+
+**Changed files** are [hosts.py](/Users/will/Developer/obelisk-v5/arena/hosts.py), [evaluate.py](/Users/will/Developer/obelisk-v5/arena/evaluate.py), [transport_n4.json](/Users/will/Developer/obelisk-v5/arena/certs/transport_n4.json), and [transport_n8.json](/Users/will/Developer/obelisk-v5/arena/certs/transport_n8.json). I regenerated them with `python3 -B arena/evaluate.py 4 --write` and `python3 -B arena/evaluate.py 8 --write`, reran the `t1`–`t7` scratch checks against this checkout, and verified `git diff --check -- arena`.
+
+**Central gate integration remains with the parent.** For each `n` in `(4, 8)`, compute `fresh = evaluate.arena(n)`, compare `evaluate.verdicts(fresh)` with `cert["exact"]`, compare `fresh` with `cert["full"]` using the gate’s float tolerance, and require `evaluate.float_gap_errors(fresh) == []`. The largest sampled gap among exact ties was \(1.91\times10^{-14}\), below the \(10^{-12}\) tolerance. A resolved gap at time one is a numerical regression check for these benchmark rows. The exact separation witness establishes a difference near time zero.

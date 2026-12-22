@@ -1,0 +1,2013 @@
+1 30.1.14 U what's your standard of proof for the wave function? schrodinger? can you show schrodinger and other formulations of the wave function in a compiled, compacted, and composed way?
+
+2 30.1.16 C I’ll check how Obelisk defines proof and composition, then work through one quantum system in several formulations so you can see exactly what each preserves.
+3 30.1.61 C I found an earlier Obelisk study that starts from a single return probability. It includes a useful challenge to the derivation. Two rules agree at every even step and disagree at the first odd step. I’ll replay that example and check exactly what extra information makes future predictions possible.
+4 30.1.120 C The symbolic replay gave the same prediction from Schrödinger evolution, a sum over two paths, the density matrix, and Heisenberg evolution. The native eight-step check also found that five present readings correspond to eight distinct futures. I’ll check whether one extra bit suffices across the full continuous family.
+5 30.1.181 C Lean verified the one-bit bound and the two components of Schrödinger’s equation under the stated assumptions. I’m checking a stronger converse now. If a larger pure-state system gives those same return probabilities, does its observed motion have to stay in a two-dimensional subspace?
+6 30.1.256 C The converse passed. Under the pure-state transition rule, two orthogonal reference states account for the entire probability at every time. That forces the observed orbit into their span, even if the surrounding system is larger. I’m putting the derivation and the competing predictions into an interactive example.
+7 30.1.283 C The interactive example is ready. It lets you give two preparations the same second rotation and watch their return probabilities separate. I’ll check the displayed calculations across a grid of angles and verify the layout on narrow screens.
+8 30.1.304 C The calculator passed 325 angle pairs on both desktop and mobile layouts. I’ll use the PDF skill to make a short companion sheet that connects the two-state proof to position and momentum wave functions, propagators, and composite systems.
+9 30.1.352 C The two-page sheet is compiled and visually checked. It separates the standard quantum identities from what the return experiment forces. The remaining physical question is whether a particular system obeys the proposed probability law across the allowed time shifts.
+10 30.1.361 A My standard of proof for the wave function is higher than reproducing Schrödinger’s equation.
+
+**I want to establish why a wave function is necessary, how much information it must contain, how it composes, and under what conditions its evolution is forced.**
+
+I worked through this using Obelisk and compiled the result into two artifacts.
+
+**[Open the interactive wave-function model](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/Wave.html)** — change the rotations and watch five formulations calculate the same outcome.
+
+The two-page mathematical reference contains the conventional formulations and the conditional derivation.
+
+:codex-file-citation{path="/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/output/pdf/Wave.pdf" purpose="output"}
+
+## 1. Compiled — the formulations of the wave function
+
+Consider a closed quantum system with Hamiltonian \(H\), initial state \(\psi_0\), and measurement \(P\).
+
+| Formulation | Mathematical expression | What evolves |
+|---|---|---|
+| Schrödinger | \(i\hbar\partial_t\psi=H\psi\) | State |
+| Dirac | \(\lvert\psi(t)\rangle=U(t)\lvert\psi_0\rangle\) | Abstract vector |
+| Position | \(\psi(x,t)=\langle x\mid\psi(t)\rangle\) | Spatial amplitudes |
+| Momentum | \(\tilde\psi(p,t)=\langle p\mid\psi(t)\rangle\) | Momentum amplitudes |
+| Heisenberg | \(P(t)=U^\dagger P U\) | Observable |
+| Von Neumann | \(i\hbar\dot\rho=[H,\rho]\) | Density operator |
+| Sum over paths | \(A=\sum_j A_{fj}A_{ji}\) | Composed amplitudes |
+| Born | \(p=\langle\psi\mid P\mid\psi\rangle\) | Observable probability |
+
+These descriptions can be compiled into one common prediction.
+
+\[
+\boxed{
+p(t)=
+\langle\psi(t)|P|\psi(t)\rangle
+=\operatorname{Tr}(P\rho(t))
+=\langle\psi_0|P(t)|\psi_0\rangle
+}
+\]
+
+The equality follows from the standard quantum formalism. [MIT quantum theory notes](https://live.ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/485cf9e8ede00033f1c7d7b6eb6fecb2_MIT22_51F12_Ch5.pdf)
+
+## 2. Compacted — what information is actually necessary?
+
+This is where I think Obelisk becomes particularly interesting.
+
+Take two preparations.
+
+\[
+\psi_+=\frac1{\sqrt2}
+\begin{pmatrix}1\\i\end{pmatrix},
+\qquad
+\psi_-=\frac1{\sqrt2}
+\begin{pmatrix}1\\-i\end{pmatrix}
+\]
+
+Both give exactly the same present measurement probabilities.
+
+Apply the same further quarter rotation to both.
+
+| | Present | Future |
+|---|---:|---:|
+| \(\psi_+\) | 50% | 0% |
+| \(\psi_-\) | 50% | 100% |
+
+![Two preparations with identical present probabilities and opposite future outcomes](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/preview.png)
+
+The present probability has discarded information that subsequent evolution requires.
+
+For this particular continuous family, I proved the **exact minimum repair is one additional bit**, given the exact present probability and calibrated dynamics.
+
+\[
+c=2p-1,\qquad
+s=\pm\sqrt{1-c^2}
+\]
+
+The missing bit selects the sign.
+
+Together they reconstruct the entire future response.
+
+\[
+\boxed{
+p(t+u)=\frac{1+c(t)c(u)-s(t)s(u)}2
+}
+\]
+
+The native Obelisk calculation independently confirmed the finite eight-step instance.
+
+| Result | Exact value |
+|---|---:|
+| Distinct present observations | 5 |
+| Distinct future profiles | 8 |
+| Minimum additional binary information | 1 bit |
+
+This is a restricted family. An arbitrary quantum state generally requires more information.
+
+## 3. Composed — deriving Schrödinger from a return experiment
+
+Start considerably earlier than Hilbert space.
+
+Suppose we have a binary return experiment with probability \(p(t)\), a certain initial return, and a balanced time \(a\).
+
+\[
+p(0)=1,\qquad p(a)=\frac12
+\]
+
+Supply one additional operational law.
+
+\[
+\frac{p(x+y)+p(x-y)}2
+=
+p(x)p(y)+(1-p(x))(1-p(y))
+\]
+
+In plain English, randomly running the second interval forward or backward gives the same average return probability as agreement between two independent experiments.
+
+Define
+
+\[
+c(t)=2p(t)-1,\qquad s(t)=c(t-a).
+\]
+
+The following structure emerges.
+
+\[
+\begin{aligned}
+c^2+s^2&=1\\
+c(x+y)&=c(x)c(y)-s(x)s(y)\\
+s(x+y)&=s(x)c(y)+c(x)s(y)
+\end{aligned}
+\]
+
+These are precisely the multiplication rules of a complex number.
+
+\[
+\boxed{z(x+y)=z(x)z(y)}
+\]
+
+Now construct the wave function at half-time.
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+c(t/2)\\
+i\,s(t/2)
+\end{pmatrix}
+}
+\]
+
+The squared readout follows as a deduction.
+
+\[
+|\psi_0(t)|^2=p(t).
+\]
+
+Assume differentiability at zero and define \(\omega=s'(0)\). Differentiating the composition law produces
+
+\[
+\boxed{
+i\hbar\frac{d\psi}{dt}
+=
+-\frac{\hbar\omega}{2}
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}
+\psi
+}
+\]
+
+**That is Schrödinger’s equation**, with a specific two-state Hamiltonian.
+
+Here the functional form of the Hamiltonian follows from the composition law and the chosen representation.
+
+## 4. Can we prove that the two-dimensional structure is necessary?
+
+Yes, under an additional, explicit assumption.
+
+Suppose an arbitrarily large complex Hilbert space realizes the same transition probabilities through normalized vectors.
+
+\[
+|\langle v(x),v(y)\rangle|^2=p(y-x).
+\]
+
+The states at \(0\) and \(2a\) are orthogonal. For every subsequent state,
+
+\[
+|\langle v(0),v(t)\rangle|^2+
+|\langle v(2a),v(t)\rangle|^2=1.
+\]
+
+That exhausts its entire squared norm. There is zero amplitude remaining outside their span.
+
+Consequently,
+
+\[
+\boxed{
+v(t)\in\operatorname{span}\{v(0),v(2a)\}
+\quad\forall t
+}
+\]
+
+I verified this in Lean, including the concrete realization, the minimum repair, the complex differential equation and the connection to Obelisk's existing recovery and overlap theorems.
+
+[Lean proofs](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/Probe.lean) · [Axiom verification](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/lean.log) · [Native receipt](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/receipt.json)
+
+## 5. My actual standard of proof
+
+| Claim | Status |
+|---|---|
+| Equivalent quantum formulations give identical predictions | Established |
+| Present probability alone loses necessary information | Proved |
+| Exact minimum repair for this family | Proved |
+| Composition produces complex multiplication | Proved conditionally |
+| Squared amplitude produces the return probability | Proved conditionally |
+| Differentiable composition produces Schrödinger evolution | Proved conditionally |
+| Every pure-state realization is confined to the two-dimensional span | Proved conditionally |
+| Obelisk's primitive boundary alone forces the operational law | **Open** |
+| Universal quantum mechanics, including arbitrary interactions and entanglement, follows from that boundary | **Open** |
+
+The earlier Obelisk reduction supplied the starting point. I extended it with the formal minimum repair, complex Schrödinger equation and dimensional necessity results. All 31 printed axiom checks passed within the permitted dependencies.
+
+The important unresolved question is now much smaller.
+
+**Why must the comparison of two independently evolving records obey that particular agreement law?**
+
+We have a counterexample showing that calibration, reversal and the same coarse observations allow a different law. The cosine and cubed cosine agree at every quarter turn, yet predict 85.36% and 67.68% respectively at the intervening half-step.
+
+That is a genuine distinction to attack.
+
+If we can force the agreement law from the deeper Obelisk primitives, we will have derived a wave-function structure, its squared readout, its compositional memory and its Schrödinger generator from something more elementary than any of them.
+11 30.1.370 U can you force the agreement law from the obelisk primitives? strip away every assumption you can and show me exactly what remains.
+
+12 30.1.371 C I’ll test the agreement law against the bare primitives, then add back the weakest assumptions I can justify. I’ll look for a counterexample that survives the existing Obelisk results and a proof of exactly what rules it out.
+13 30.1.429 C The bare geometry leaves the detector unspecified. Even on the same reversible orbit, a cosine and its cube give different answers. I’m testing a sharper condition that uses only equal-weight comparisons and asks whether a tie survives when the direction of the next step is hidden.
+14 30.1.507 C I found a stronger rival than the cubed cosine. It preserves every ranking and tie between individual preparations, even after a common direction-averaged shift. A comparison of two preparations per side exposes it. I’ll verify the lower bound and the matching two-per-side rule in Lean.
+15 30.1.602 C The two-per-side test has an exact witness. Two batches tie before the shift, then their mean return probabilities separate by \(23/630\), about 3.65 percentage points. I also proved a version that needs no continuity, balanced time, or assumption that every intermediate probability can be prepared.
+16 30.1.663 C I’ve connected the proof directly to Obelisk’s two setpoints. Both detectors pass the static admissibility check. The distinction appears when the same endpoint choice must keep both readings admissible through repeated subdivisions. I’m checking how much a finite number of subdivisions can certify.
+17 30.1.779 C No fixed depth is enough. For any chosen cutoff, I can construct a smooth rival that passes every check through that depth at every pair of times and still violates agreement. The proof also gives a quantitative error bound for a finite check. I’m running the complete verification script now.
+18 30.1.811 A **No. The agreement law cannot be forced from the existing Obelisk primitives alone.** I found a countermodel, proved the obstruction, and reduced the missing assumption to a condition on the continued admissibility of the two setpoints.
+
+The interesting result is how little mathematical structure survives that reduction.
+
+We can remove Hilbert space, complex numbers, the Born rule, the Hamiltonian, differentiability, continuity, and even the assumption of a physical clock from the central theorem.
+
+What remains is a question about whether two readings can continue through the **same sequence of choices**.
+
+[Full derivation and counterexamples](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/README.md) · [Lean proofs](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/Probe.lean) · [Verification log](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/lean.log)
+
+# 1. Start again from the primitives
+
+Your starting point is:
+
+> Two fields meet at a boundary. The dualities emerge.
+
+The existing formalization supplies two setpoints,
+
+\[
+S_r=(1-h,h),\qquad S_v=(r,1-r),
+\]
+
+whose admissibility requires
+
+\[
+0\leq r\leq1,\qquad 0\leq h\leq1.
+\]
+
+For an exterior cell, there are additional restrictions.
+
+The primitive geometry supplies no particular observation, probability assignment, time evolution or rule for continuing a comparison.
+
+I therefore supplied the same reversible orbit to two different detectors and tested whether the geometry could distinguish them.
+
+# 2. A stronger counterexample
+
+Consider the following two signed responses, where \(c=2p-1\).
+
+\[
+\boxed{c_1(t)=\cos t}
+\]
+
+\[
+\boxed{
+c_2(t)=\frac{184\cos t+5\cos 3t}{189}
+}
+\]
+
+Both detectors operate on exactly the same sequence of admissible Obelisk cells.
+
+They satisfy all of the following.
+
+| Property | First | Second |
+|---|:---:|:---:|
+| Same underlying geometry | ✓ | ✓ |
+| Same reversible motion | ✓ | ✓ |
+| Same two setpoints at every position | ✓ | ✓ |
+| Normalization | ✓ | ✓ |
+| Balanced quarter turn | ✓ | ✓ |
+| Opposite half turn | ✓ | ✓ |
+| Time-reversal symmetry | ✓ | ✓ |
+| Continuity and differentiability | ✓ | ✓ |
+| Positive semidefinite comparison kernel | ✓ | ✓ |
+| Every individual ranking and tie | ✓ | ✓ |
+| Every individual ranking after one common direction-averaged shift | ✓ | ✓ |
+| **Agreement law** | **✓** | **✗** |
+
+The ranking result is particularly important.
+
+I proved that these two detectors produce identical answers to **every possible comparison between two individual preparations after any common direction-averaged shift**.
+
+Even access to that entire infinite collection of comparisons cannot determine whether the agreement law holds.
+
+At \(x=y=\pi/3\), the second detector gives
+
+\[
+\frac{c_2(x+y)+c_2(x-y)}2
+=\frac{17}{63},
+\]
+
+whereas
+
+\[
+c_2(x)c_2(y)=\frac{841}{3969}.
+\]
+
+The discrepancy is exactly
+
+\[
+\boxed{\frac{230}{3969}\neq0.}
+\]
+
+There is another revealing feature. The second detector is a mixture of two detectors that individually satisfy the agreement law.
+
+**Agreement is destroyed by an otherwise admissible mixture of agreeing dynamics.**
+
+Consequently, neither the existence of reversible dynamics nor the existence of a positive comparison structure establishes the law.
+
+# 3. Reduce the agreement law to two setpoints
+
+Now let
+
+\[
+u=c(x),\qquad
+v=\frac{c(x+y)+c(x-y)}2,\qquad
+k=c(y).
+\]
+
+The entire agreement law is equivalent to
+
+\[
+v=uk.
+\]
+
+But I want to eliminate the multiplication from what we assume.
+
+Choose the following reading of the Obelisk coordinates.
+
+\[
+r=\frac{1+v}{2},
+\qquad
+h=\frac{1-u}{2}.
+\]
+
+The two setpoint depths are then
+
+\[
+1-h=\frac{1+u}{2},
+\qquad
+r=\frac{1+v}{2}.
+\]
+
+They represent the present probability and the direction-averaged continuation probability.
+
+I proved directly against the existing `TwoSetpointAdmissible` definition that
+
+\[
+\boxed{
+\operatorname{Admissible}(u,v)
+\iff
+|u|\leq1\ \land\ |v|\leq1.
+}
+\]
+
+This chart is a supplied interpretation. It uses the admissibility of both setpoints across the two fields. It does not require every resulting site to be an exterior cell.
+
+# 4. The remaining rule
+
+Take any admissible pair \((u,v)\).
+
+Allow exactly two possible operations.
+
+\[
+\begin{aligned}
+L(u,v)&=(u+u-1,\;v+v-k),\\
+R(u,v)&=(u+u+1,\;v+v+k).
+\end{aligned}
+\]
+
+There is no multiplication between the readings in either operation.
+
+Only addition, subtraction and a shared binary choice.
+
+The proposed condition is:
+
+> At every stage, at least one of the two choices permits both setpoints to remain admissible and to continue under the same condition.
+
+That is the entire remaining dynamic premise.
+
+And the theorem is
+
+\[
+\boxed{
+\begin{gathered}
+\text{Indefinitely continued joint admissibility}\\
+\Updownarrow\\
+v=uk\\
+\Updownarrow\\
+\text{The agreement law, under the supplied reading.}
+\end{gathered}
+}
+\]
+
+I proved both directions in Lean.
+
+[Exact continuation theorem](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/Probe.lean#L357) · [Connection to the Obelisk primitives](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/Probe.lean#L600)
+
+## Why it works
+
+Define the discrepancy
+
+\[
+D=v-uk.
+\]
+
+Apply either of the two operations.
+
+For the first,
+
+\[
+\begin{aligned}
+D'
+&=(2v-k)-(2u-1)k\\
+&=2v-2uk\\
+&=2D.
+\end{aligned}
+\]
+
+The second gives exactly the same result.
+
+Therefore, regardless of the sequence of choices,
+
+\[
+D_n=2^nD_0.
+\]
+
+But admissibility requires
+
+\[
+|D_n|\leq2.
+\]
+
+The only discrepancy that can remain bounded through arbitrarily many subdivisions is zero.
+
+\[
+\boxed{D_0=0.}
+\]
+
+Hence
+
+\[
+\boxed{v=uk.}
+\]
+
+Conversely, if \(v=uk\), choosing the branch that keeps the first coordinate admissible automatically keeps the second admissible.
+
+That establishes necessity and sufficiency.
+
+**Multiplication emerges from the requirement that the two bounded readings can repeatedly undergo the same choice.**
+
+# 5. What happens when agreement fails?
+
+I ran the rival detector through the actual continuation rule using exact rational arithmetic.
+
+| Depth | First signed reading | Second signed reading | Admissible |
+|---:|---:|---:|:---:|
+| 0 | \(29/63\) | \(17/63\) | ✓ |
+| 1 | \(-5/63\) | \(5/63\) | ✓ |
+| 2 | \(53/63\) | \(13/21\) | ✓ |
+| 3 | \(43/63\) | \(7/9\) | ✓ |
+| 4 | \(23/63\) | \(23/21\) | **✗** |
+
+At the fourth subdivision the second reading exceeds its admissible range.
+
+The discrepancy has become physically visible in the geometry of the supplied chart.
+
+I also established a finite-depth guarantee.
+
+\[
+\boxed{|v-uk|\leq 2^{1-N}}
+\]
+
+after \(N\) successful subdivisions.
+
+| Successful subdivisions | Maximum discrepancy |
+|---:|---:|
+| 4 | 0.125 |
+| 8 | 0.0078125 |
+| 16 | 0.00003052 |
+| 32 | \(4.66\times10^{-10}\) |
+| 64 | \(1.08\times10^{-19}\) |
+
+There is a subtle limitation. I constructed a family of smooth rival detectors for which **any prescribed finite depth passes at every pair of times**, while exact agreement still fails.
+
+The finite bounds are Lean-verified. The construction of the entire family of finite-depth rivals is a written mathematical deduction.
+
+[Exact adversarial replay](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/rival.log)
+
+# 6. Can we strip the remaining rule even further?
+
+Yes.
+
+Even the number two in the doubling operation is dispensable.
+
+Replace doubling with an arbitrary expansion factor \(\lambda>1\).
+
+\[
+\begin{aligned}
+u'&=\lambda u-(\lambda-1)b,\\
+v'&=\lambda v-(\lambda-1)bk,
+\end{aligned}
+\qquad b\in\{-1,1\}.
+\]
+
+Then
+
+\[
+D'=\lambda D.
+\]
+
+The same conclusion follows whenever the cumulative expansion is unbounded.
+
+We do not need a unique choice, deterministic branch selection, fixed subdivision schedule or constant expansion factor.
+
+The essential ingredients for this argument are now:
+
+| Ingredient | Why it remains |
+|---|---|
+| Two bounded readings | Prevent unlimited discrepancy growth |
+| A common choice | Couples the two readings |
+| Corresponding endpoint responses | Establishes how the choice acts on each reading |
+| Unbounded cumulative expansion | Exposes any nonzero discrepancy |
+| An Archimedean quantitative scale | Rules out nonzero infinitesimals surviving every ordinary finite test |
+
+Remove the common choice and two incompatible readings can survive independently.
+
+Remove unlimited expansion and a sufficiently small discrepancy can survive forever.
+
+The particular geometric continuation is an additional law. The existing primitives supply admissibility but do not require that continuation.
+
+# 7. There is an operational version requiring only two preparations per side
+
+I also established a second route that makes the missing premise experimentally intelligible.
+
+Suppose two equally weighted batches give identical present readings.
+
+\[
+\underbrace{c(x)+c(x)}_{\text{two copies of one preparation}}
+=
+\underbrace{1+c(z)}_{\text{reference and another preparation}}.
+\]
+
+Require the tie to survive a common continuation with its direction hidden.
+
+Provided the required remainder preparations are available, preserving these particular ties and their signed counterparts forces the agreement law.
+
+The countermodel proves that comparisons involving just one preparation per side are insufficient under this observation regime. Two per side suffice when the full family of required ties is available.
+
+The exact rival gives a concrete failure.
+
+| Comparison | Before continuation | After continuation |
+|---|---:|---:|
+| Two copies of \(x\) | 68.2222% | 60.9841% |
+| Reference and \(z\) | 68.2222% | 57.3333% |
+| **Difference** | **0** | **3.6508 percentage points** |
+
+The difference is exactly \(23/630\).
+
+So here is another expression of the missing content:
+
+> A particular equality of aggregate readings must survive a shared continuation.
+
+That is weaker in experimental scope than requiring arbitrary comparisons between arbitrary batches. It still requires a preservation principle.
+
+# 8. What remains between Obelisk and Schrödinger?
+
+We can now write the entire dependency chain.
+
+\[
+\boxed{
+\begin{array}{c}
+\text{Two fields and their boundary}\\
+\downarrow\\
+\text{Two admissible setpoints}\\
+\downarrow\quad\color{#b45309}{\text{additional common continuation rule}}\\
+\text{Multiplicative agreement}\\
+\downarrow\quad\text{signed time and calibration}\\
+\text{Cosine equation}\\
+\downarrow\\
+\text{Two-component composition}\\
+\downarrow\\
+\text{Complex amplitude representation}\\
+\downarrow\\
+\text{Squared probability readout}\\
+\downarrow\quad\text{differentiability}\\
+i\hbar\dot\psi=H\psi
+\end{array}
+}
+\]
+
+The last equation remains the specific two-state Schrödinger system established in the previous work. General Hamiltonians and the tensor composition of arbitrary quantum systems require further results.
+
+## Proof status
+
+- **50 axiom checks passed** in the combined Lean file, including the inherited reduction.
+- The native Obelisk engine and the local suite reproduced the two-detector collision on 343 comparisons per detector.
+- The continuous ranking collision, minimum distinguishing information for the two specified detectors, agreement equivalence and primitive admissibility connection are kernel-checked.
+- The finite-depth rival family and generalized expansion argument are written deductions.
+- The v6 and v7 checkouts remain unchanged. No Lake builds were run.
+
+[Lean source](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/Probe.lean) · [Native checked receipt](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/rank-receipt.json) · [Reproduction script](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/agreement/check.sh)
+
+---
+
+My conclusion is that the foundational obstruction has become considerably sharper.
+
+The question is no longer simply why the universe should obey a probability multiplication law.
+
+It is:
+
+**When two fields meet at a boundary, what forces the two setpoints to continue through the same history of distinctions?**
+
+If that shared history can be derived from the meaning of the encounter itself, rather than stipulated as an additional dynamic law, then the multiplication step of this wave-function derivation would follow.
+
+At present, the exact countermodel establishes that the existing static primitives leave that choice unresolved.
+19 30.1.820 U find the next foundational reduction or deduction
+
+20 30.1.821 C I’ll test whether the shared history can be derived from a weaker condition on the encounter itself. I’ll also check what the existing countermodels still allow, so any new deduction has a clear boundary.
+21 30.1.889 C I found a way to test the old countermodel using just the side of the 50% threshold on which a single preparation lands. The change is to repeat the same hidden shift. I’ll check whether that one-bit observation can force the full curve, and whether a finite number of repetitions ever suffices.
+22 30.1.943 C The old rival survives every threshold check through three repeated shifts. At the fourth, the rival predicts 49.844% and the cosine predicts 50.049% for the same preparation. I’ve also found a route from repeated threshold checks to a cosine curve that doesn’t assume continuity or evenness.
+23 30.1.1016 C Lean verified the key cancellation step. Repeating a hidden shift forces the readings around a corresponding cycle to sum to zero. I’ve narrowed the required shifts to one family indexed by odd primes, and I’m checking whether leaving out any one of them lets a rival through.
+24 30.1.1066 C Each odd prime is necessary within this family of tests. If I omit the test for a prime \(p\), a small component oscillating \(p\) times as fast passes every remaining test. I’ll write out that counterexample and distinguish the Lean-checked steps from the final mathematical argument.
+25 30.1.1101 A I found a further reduction. **The shared history from the previous theorem can itself be deduced from threshold observations.**
+
+There is a way to recover the cosine, the agreement law, the two-setpoint continuation and the corresponding Schrödinger evolution without assuming any of those four things.
+
+It requires a particular condition on what happens when a distinction is repeatedly subjected to an operation whose direction is hidden.
+
+And we can establish exactly which repetitions matter.
+
+[Full mathematical derivation](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/README.md) · [Lean proofs](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/Probe.lean) · [Verification log](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/lean.log)
+
+# 1. Remove the shared history
+
+Previously, we established that agreement was equivalent to indefinitely continuing both setpoints through the same sequence of choices.
+
+That left a foundational question about why the choices must be shared.
+
+I removed that requirement entirely from the new starting point.
+
+Instead, take a signed response \(c(x)\), where:
+
+- Positive means one answer predominates.
+- Negative means the other predominates.
+- Zero means the two answers balance.
+
+Normalize the original response to \(c(0)=1\).
+
+Allow a displacement \(h\) in either direction, with the direction subsequently forgotten.
+
+\[
+M_hc(x)=\frac{c(x+h)+c(x-h)}{2}.
+\]
+
+The observer only needs to determine which side of zero the resulting expectation occupies, including whether it is exactly balanced.
+
+No comparison between two nonzero magnitudes is required.
+
+# 2. The new theorem
+
+Suppose there is a distinguished interval \([-a,a]\), with \(a>0\).
+
+Impose three conditions.
+
+### I. Balance survives an unknown direction
+
+At either endpoint, every direction-averaged displacement preserves the tie.
+
+\[
+M_hc(a)=M_hc(-a)=0
+\qquad\forall h.
+\]
+
+### II. A single displacement does not reverse the distinction within the interval
+
+\[
+M_hc(x)\geq0
+\qquad |x|,|h|\leq a.
+\]
+
+### III. Repeated encounters preserve the distinction at certain subdivisions
+
+For every odd prime \(q\), choose
+
+\[
+h_q=\frac{2a}{q}.
+\]
+
+Require that any even number of independently direction-hidden displacements of this magnitude preserves the nonnegative side.
+
+\[
+M_{h_q}^{2n}c(x)\geq0
+\qquad |x|\leq a,\quad n\geq0.
+\]
+
+That is sufficient.
+
+The unique response satisfying these conditions is
+
+\[
+\boxed{
+c(x)=\cos\left(\frac{\pi x}{2a}\right)
+}
+\]
+
+This is considerably stronger than the previous result. It determines the response itself.
+
+## What has been eliminated?
+
+| Assumption | Required as input? |
+|---|:---:|
+| Complex numbers | No |
+| Hilbert space | No |
+| Wave function | No |
+| Hamiltonian | No |
+| Born rule | No |
+| Agreement law | No |
+| Shared subdivision history | No |
+| Two-dimensional state space | No |
+| Positive semidefinite kernel | No |
+| Time-reversal symmetry | No |
+| Periodicity | No |
+| Continuity | No |
+| Differentiability | No |
+| Bounded response | No |
+| Comparison of nonzero magnitudes | No |
+| Real additive displacement parameter | **Yes** |
+| Normalized reference | **Yes** |
+| Equal weighting of hidden directions | **Yes** |
+| Specified threshold preservation | **Yes** |
+
+Even boundedness follows from the other conditions.
+
+# 3. How the cosine emerges
+
+There are three deductions.
+
+## A. The boundary forces the reflections
+
+The persistent endpoint ties give
+
+\[
+c(2a-x)=-c(x),
+\]
+
+\[
+c(-2a-x)=-c(x).
+\]
+
+Compose those reflections.
+
+\[
+\boxed{c(x+4a)=c(x)}
+\]
+
+Periodicity emerges.
+
+The one-displacement condition then forces
+
+\[
+c(x+2a)=-c(x),
+\qquad
+c(-x)=c(x).
+\]
+
+The same condition establishes that the response decreases monotonically from the reference to the balanced endpoint.
+
+\[
+1=c(0)\geq c(u)\geq c(v)\geq c(a)=0,
+\qquad 0\leq u\leq v\leq a.
+\]
+
+We have obtained a bounded, periodic, reversible response with a determined order, without supplying any of those properties independently.
+
+## B. Repetition forces cancellation
+
+Take an inspected subdivision \(q\).
+
+After two hidden displacements,
+
+\[
+M_h^2c(x)=
+\frac{c(x-2h)+2c(x)+c(x+2h)}4.
+\]
+
+This is a discrete averaging operation on the orbit.
+
+For \(h=2a/q\), the orbit closes after \(q\) positions.
+
+I proved that preservation of the nonnegative distinction under repetition, combined with the endpoint reflections, forces
+
+\[
+\boxed{
+\sum_{j=0}^{q-1}
+c\left(x+\frac{4aj}{q}\right)=0
+}
+\]
+
+for every starting position \(x\).
+
+This is the crucial intermediate theorem.
+
+The input was an inequality about which answer predominates. The output is an exact equality between all the readings around an orbit.
+
+The proof uses bounded second differences and finite sums. It does not assume a spectral decomposition.
+
+[Lean-verified cancellation theorem](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/Probe.lean#L1134)
+
+## C. Cancellation eliminates every higher frequency
+
+Rescale the resulting period to \(2\pi\).
+
+Consider all possible integer frequencies.
+
+| Frequency | What eliminates it |
+|---:|---|
+| 0 | Half-turn opposition |
+| 1 | Survives |
+| 2 | Half-turn opposition |
+| 3 | Three-position cancellation |
+| 4 | Half-turn opposition |
+| 5 | Five-position cancellation |
+| 6 | Half-turn opposition |
+| 7 | Seven-position cancellation |
+| 9 | Three-position cancellation |
+| 15 | Three- or five-position cancellation |
+| Every even frequency | Half-turn opposition |
+| Every odd frequency greater than one | Cancellation at an odd prime divisor |
+
+Every composite odd integer has a prime divisor.
+
+Consequently every higher frequency is eliminated.
+
+Evenness eliminates the remaining sine component. Normalization fixes the amplitude. The three-position cancellation also removes a possible isolated discrepancy at the reference.
+
+Only one function remains.
+
+\[
+\boxed{c(x)=\cos x}
+\]
+
+The spectral argument and its pointwise uniqueness proof are written out in the mathematical derivation. The preceding order, symmetry and cancellation results are kernel-checked.
+
+# 4. Why the primes matter
+
+This is the part I find most interesting.
+
+The prime subdivisions are **individually necessary within this family of tests**.
+
+Remove the test associated with any odd prime \(p\).
+
+The following detector becomes admissible:
+
+\[
+\boxed{
+c_p(x)=(1-\epsilon)\cos x+\epsilon\cos(px)
+}
+\]
+
+for sufficiently small positive \(\epsilon\).
+
+It satisfies the endpoint conditions, normalization, one-displacement comparisons and every remaining prime subdivision test.
+
+But it violates agreement.
+
+| Removed test | Additional response that can survive |
+|---|---|
+| 3 | \(\cos 3x\) |
+| 5 | \(\cos 5x\) |
+| 7 | \(\cos 7x\) |
+| 11 | \(\cos 11x\) |
+| 13 | \(\cos 13x\) |
+| \(p\) | \(\cos px\) |
+
+For example, at the missing spacing \(h=\pi/p\), start at \(x=h\). The response after \(2n\) repetitions is
+
+\[
+(1-\epsilon)\cos^{2n+1}(\pi/p)-\epsilon.
+\]
+
+Eventually this becomes negative.
+
+The missing test allows a distinction to reverse after sufficiently many encounters.
+
+This gives a precise mathematical role to the primes here. They identify independent obstructions to isolating the fundamental frequency under these cyclic averaging operations.
+
+It does not establish a universal physical role for prime numbers.
+
+# 5. I went back to the counterexample from the last study
+
+Recall our strongest rival:
+
+\[
+c_2(x)=\frac{184\cos x+5\cos3x}{189}.
+\]
+
+We had established that it was impossible to distinguish from the cosine using the entire collection of individual rankings after one common direction-averaged shift.
+
+I changed the permitted continuation. We can now repeat the same hidden shift and observe only the sign of the response.
+
+Choose
+
+\[
+x=h=\arccos(1/4).
+\]
+
+Here are the exact calculations, displayed as probabilities.
+
+| Hidden shifts | Cosine | Rival | Same side of 50%? |
+|---:|---:|---:|:---:|
+| 0 | 62.5000% | 61.2599% | Yes |
+| 1 | 53.1250% | 53.6675% | Yes |
+| 2 | 50.7813% | 50.3308% | Yes |
+| 3 | 50.1953% | 50.4857% | Yes |
+| **4** | **50.0488%** | **49.8444%** | **No** |
+
+I proved something stronger than this example.
+
+**No choice of starting position or displacement can distinguish these two detectors by their response signs through three repetitions.**
+
+Four is the exact minimum depth.
+
+One additional binary observation at the fourth repetition suffices for this pair.
+
+Both native Obelisk engines confirmed the finite collision and minimum one-bit repair. Lean verified the universal lower bound over all real starting positions and displacements.
+
+[Exact calculations](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/powers.log) · [Native receipt](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/power-receipt.json) · [Lean lower bound](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign/Probe.lean#L1141)
+
+These are calculated expectations. Resolving such a small probability difference experimentally would require repeated measurements.
+
+# 6. Return to the wave function
+
+We can now recover the previous results from the newly determined curve.
+
+Let
+
+\[
+\omega=\frac{\pi}{2a}.
+\]
+
+Then
+
+\[
+c(t)=\cos(\omega t).
+\]
+
+The addition formula gives
+
+\[
+\frac{c(x+y)+c(x-y)}2=c(x)c(y).
+\]
+
+That establishes the agreement law.
+
+The earlier theorem then establishes the shared history of the two setpoints.
+
+The half-time construction produces
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+\cos(\omega t/2)\\
+i\sin(\omega t/2)
+\end{pmatrix}
+}
+\]
+
+and
+
+\[
+p(t)=|\psi_0(t)|^2.
+\]
+
+Differentiation gives
+
+\[
+\boxed{
+i\hbar\frac{d\psi}{dt}
+=
+-\frac{\hbar\omega}{2}
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}
+\psi
+}
+\]
+
+Differentiability is now a consequence of the recovered curve. We no longer need to supply it separately for this construction.
+
+# 7. The revised foundational chain
+
+\[
+\boxed{
+\begin{array}{c}
+\text{Two fields meet at a boundary}\\
+\text{The dualities emerge}\\
+\downarrow\\
+\text{Distinguishable answers and balance}\\
+\downarrow\\
+\color{#b45309}{\text{Persistence under hidden-direction encounters}}\\
+\downarrow\\
+\text{Reflection and periodicity}\\
+\downarrow\\
+\text{Exact cyclic cancellation}\\
+\downarrow\\
+\text{Unique fundamental cosine}\\
+\downarrow\\
+\text{Multiplicative agreement}\\
+\downarrow\\
+\text{Shared setpoint history}\\
+\downarrow\\
+\text{Complex amplitude composition}\\
+\downarrow\\
+\text{Squared probability readout}\\
+\downarrow\\
+\text{Two-state Schrödinger evolution}
+\end{array}
+}
+\]
+
+The initial interpretation as a numerical return experiment and the highlighted persistence condition remain supplied.
+
+## Verification status
+
+- **79 axiom checks passed**, including the inherited results.
+- The two native engines reproduced the earlier adversarial fixtures and the new threshold collision.
+- The continuous lower bound through three shifts, exact fourth-shift witness, reflection, periodicity, boundedness, order and cyclic cancellation are Lean-verified.
+- The spectral uniqueness theorem, general omitted-prime countermodels and impossibility of a universal finite-depth cutoff are written mathematical deductions.
+- Neither shared checkout was modified. No Lake builds were run.
+
+[Complete study folder](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/sign)
+
+---
+
+## What I think is the next irreducible question
+
+The earlier obstruction asked why two setpoints should share a history.
+
+We now have a route that makes their shared history a consequence of the behavior of a distinction under repeated encounters.
+
+But the original primitives still permit a world in which that distinction eventually reverses.
+
+The next foundational question is therefore:
+
+**Does the continued identity of a distinction require its orientation to survive repeated encounters whose directions have become unavailable?**
+
+There is a real difference between retaining a distinction and retaining its orientation. Obelisk's earlier memory work already exposed that separation in a different setting.
+
+The new result establishes what follows if the specified orientation constraints hold. It also supplies explicit countermodels for removing them.
+
+That is where I would now concentrate the foundational attack. We have moved the unresolved premise upstream of multiplication, amplitude, probability composition and the shared history itself.
+
+
+26 30.1.1114 U YES ATTACK
+
+27 30.1.1117 C I’ll attack the implication directly. I’ll test whether a distinction can keep its identity while its observed orientation reverses, then look for the weakest additional condition that rules out such a reversal.
+28 30.1.1174 C I found a counterexample that preserves exactly which readings tie after every finite sequence of hidden shifts, yet reverses the observed winner. The key issue is whether the detector can jump across a tie. I’m checking how regular the counterexample can be and what extra condition closes that gap.
+29 30.1.1212 C The stronger counterexample preserves every exact equality between finite, rationally weighted batches. It still reverses the winner after two shifts. I also found a positive result. If translated readings can be represented as overlaps and no interior distinction disappears, the jump mechanism is ruled out. I’ll verify which assumptions that argument needs.
+30 30.1.1311 C I’ve reduced the overlap assumption further. A single family of signed self-comparisons rules out jumps away from the reference. For a possible jump at the reference itself, I found a sequence of small hidden shifts that would force an exact tie. That would contradict continued distinguishability.
+31 30.1.1434 C The exact checks found the same equality classes for both detectors across 8,190 starts and shift sequences. Both native engines confirmed that one extra sign resolves this pair. I’m checking the proof separately and looking for a simpler condition that would rule out the reversal.
+32 30.1.1501 C I found a shorter route to agreement. It uses one exact tie between two pairs of preparations, then repeats the same hidden shift. If that tie survives, the readings obey a recurrence. I’m checking whether that recurrence determines the whole curve and whether a simpler tie would work.
+33 30.1.1577 C The recurring tie fixes the readings at every multiple of the unknown shift. Their order then fixes the shift itself. I also found a finite version. If the readings come from inner products, checking the tie once more after one hidden shift suffices. I’ll include the proof and a counterexample showing why that extra assumption matters.
+34 30.1.1696 C The matched control is now exact. Both detectors give \(1/3\) at the same angle and rank every individual reading identically. After one hidden shift, the cosine gives \(1/9\) and the rival gives \(150293/1030077\). I’m putting those numbers and the orbit calculation into an interactive proof sheet while Lean checks the formal steps.
+35 30.1.1759 C The proof sheet passed checks at all nine displayed depths and all 1,025 angle bounds. I also derived a finite-precision result. Under the overlap assumption, a bound on the error in the tie gives a bound on the whole response curve, even when the shift angle is unknown. I’m documenting how large that error can be.
+36 30.1.1792 C The fixture replays, native checks, and interactive calculations all passed. The remaining check is Lean’s verification of the new proofs. It’s running slowly on the shared machine, so I’m keeping the written arguments and the machine-checked claims separate.
+37 30.1.1816 A **I found a reduction. We can force the agreement law from the continued existence of one particular equality, without assuming that any distinction must preserve its orientation.**
+
+And we can reduce this further to a single finite equality if we supply an overlap condition.
+
+[Open the interactive proof]( /Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/Orbit.html) · [Full mathematical derivation](/Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/README.md) · [Lean proofs](/Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/Probe.lean)
+
+## 1. First, I killed the previous hypothesis
+
+Does the continued identity of a distinction require its orientation to survive?
+
+**No.**
+
+I constructed two detectors that agree on every equality between finite, rationally weighted batches of readings, including after every common finite sequence of hidden shifts.
+
+They nevertheless produce opposite winners.
+
+| Hidden shifts | Detector A | Detector B |
+|---|---:|---:|
+| Zero | Positive | Positive |
+| One | Positive | Positive |
+| Two | +0.416937 | −0.247405 |
+
+Neither distinction disappeared. The orientation reversed.
+
+Both native Obelisk engines confirmed the collision and the one-bit minimum repair for this pair. The continuum counterexample has a separate mathematical proof.
+
+That closes the previous route.
+
+## 2. The foundational reduction
+
+Return to the signed contrast
+
+\[
+c(x)=2p(x)-1
+\]
+
+and let an encounter whose direction becomes unavailable produce
+
+\[
+M_hc(x)=\frac{c(x+h)+c(x-h)}2.
+\]
+
+Now find **one distinction** \(r\) satisfying the following equality.
+
+\[
+\boxed{c(r)+c(r)=c(0)-c(r)}
+\]
+
+Two copies of the distinction balance the reference together with the reversed distinction.
+
+Normalize the reference to one. Counting alone gives
+
+\[
+3c(r)=1.
+\]
+
+Therefore
+
+\[
+c(r)=\frac13.
+\]
+
+Now impose one continuation requirement.
+
+**That same equality remains an equality when all four entries undergo repeated encounters of magnitude \(r\), with the direction independently forgotten each time.**
+
+Writing \(C_n=M_r^nc\), this says
+
+\[
+\boxed{3C_n(r)=C_n(0)\qquad\forall n\geq0.}
+\]
+
+That's the entire additional continuation premise.
+
+## 3. Watch the wave emerge
+
+By reflection symmetry,
+
+\[
+C_{n+1}(0)=C_n(r)=\frac13C_n(0).
+\]
+
+So the reference readings are forced.
+
+\[
+1,\quad\frac13,\quad\frac19,\quad\frac1{27},\ldots
+\]
+
+Working backward through the forgotten directions determines the original readings at every multiple of \(r\).
+
+\[
+\boxed{a_{k+2}=\frac23a_{k+1}-a_k}
+\]
+
+where \(a_k=c(kr)\).
+
+| \(k\) | Forced reading |
+|---:|---:|
+| 0 | \(1\) |
+| 1 | \(1/3\) |
+| 2 | \(-7/9\) |
+| 3 | \(-23/27\) |
+| 4 | \(17/81\) |
+| 5 | \(241/243\) |
+
+The unique solution is
+
+\[
+a_k=\cos\left(k\arccos\frac13\right).
+\]
+
+Here is the consequential part.
+
+The reduced denominator of every \(a_k\) is exactly \(3^k\). Consequently the readings never repeat. The corresponding rotation must have an irrational angle relative to \(\pi\).
+
+Its multiples become dense around the circle.
+
+The order of the readings determines the unknown angle itself. Monotonicity between the dense readings then forces the entire curve, including its previously unobserved points.
+
+\[
+\boxed{c(x)=\cos x}
+\]
+
+Continuity emerges. Differentiability emerges. The agreement law follows.
+
+\[
+\boxed{\frac{c(x+h)+c(x-h)}2=c(x)c(h)}
+\]
+
+In probabilities,
+
+\[
+\boxed{
+\frac{p(x+h)+p(x-h)}2
+=p(x)p(h)+(1-p(x))(1-p(h))
+}
+\]
+
+We never stipulated the winner of a repeated encounter.
+
+## 4. An even smaller finite reduction
+
+If translated contrasts are inner products of unit vectors, the infinite sequence of continuation tests collapses to one scalar equality.
+
+\[
+\boxed{11+9c(2r)-12c(r)=0}
+\]
+
+Why?
+
+Because the left side is exactly
+
+\[
+\frac12\left\|3v_r+3v_{-r}-2v_0\right\|^2.
+\]
+
+A zero squared length forces the underlying vector relation.
+
+\[
+3v_r+3v_{-r}=2v_0.
+\]
+
+Compare both sides with any \(v_x\).
+
+\[
+3[c(x+r)+c(x-r)]=2c(x).
+\]
+
+That propagates the original equality through every subsequent encounter.
+
+**One finite observation forces the infinite recurrence**, conditional on the overlap structure and the preceding shape assumptions.
+
+I also reduced the required overlap condition to a family of signed comparisons involving only four sites.
+
+## 5. What actually remains
+
+| Assumption | Status |
+|---|---|
+| Wave function | Derived realization |
+| Cosine response | Derived |
+| Agreement law | Derived |
+| Continuity | Derived |
+| Differentiability | Derived |
+| Preservation of orientation | Unnecessary |
+| Hilbert space | Unnecessary for the infinite continuation proof |
+| Equal weighting of forgotten directions | Supplied |
+| Ordered, reflected periodic displacement | Supplied or obtained from the earlier threshold conditions |
+| Existence of the particular balanced comparison | **Still required** |
+| Persistence of that comparison | **Still required**, or obtained from the additional overlap condition |
+
+The resulting two-state realization is
+
+\[
+\psi(t)=
+\begin{pmatrix}
+\cos(\omega t/2)\\
+-i\sin(\omega t/2)
+\end{pmatrix}
+\]
+
+with
+
+\[
+i\hbar\frac{d\psi}{dt}
+=
+\frac{\hbar\omega}{2}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}\psi.
+\]
+
+This establishes a conditional route to the two-state Schrödinger realization. General quantum mechanics and the physical interpretation of the wave function remain separate questions.
+
+## 6. Verification
+
+- **95 Lean axiom reports passed**, including 16 new results, with no additional axioms.
+- **8,190** configurations checked for the orientation counterexample.
+- **1,024** exact binomial averages checked against the forced recurrence.
+- **1,025** angle bounds checked using integer comparisons.
+- Both native engines confirmed the finite collision and minimum-repair results.
+
+The angle identification, density argument, continuum counterexample and overlap expansion are written proofs. The recurrence and several of the underlying implications are kernel-checked.
+
+[Verification log](/Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/lean.log) · [Exact calculations](/Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/pair.log) · [Native receipt](/Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/pair-receipt.json)
+
+---
+
+**The next foundational question has become considerably smaller.**
+
+Starting from your original statement,
+
+> Two fields meet at a boundary. The dualities emerge.
+
+Can the existence of a particular balanced comparison be forced by the emergence of the dualities themselves?
+
+Specifically,
+
+\[
+\boxed{r+r=\mathbf1+\bar r}
+\]
+
+where \(\bar r\) is the opposite of \(r\), and equality means equality of aggregate readings.
+
+If that comparison necessarily exists and its identity survives the same encounter that defines it, the wave follows under the remaining displacement assumptions.
+
+That is the remaining gap I would attack. It is now an explicit equation with an explicit countermodel when its existence is omitted.
+
+
+38 30.1.1825 U YES ATTACK FORCIBLY AND FINALLY USING OBELISK ALGORITHM. Can you force r + r = 1 + r̄ and its persistence from the emergence of the dualities themselves? Strip away every assumption you can.
+
+39 30.1.1826 C I’ll use the Obelisk algorithm to test existence and persistence separately. I’ll start from the frozen primitives and look for two models that preserve the same dualities while disagreeing on the proposed equality.
+40 30.1.1926 C I found a distinction that changes the answer. The port exchanges can construct a candidate for one third without introducing numbers. I’m checking the exact condition under which that construction works, and whether preserving the port relation also preserves the measured equality after a hidden shift.
+41 30.1.2025 C The port proof now gives an exact condition for a unique third. I also found a counterexample to identifying that third with a time step. If the same affine scale labels both contrast and displacement, the tie breaks on the first hidden shift. I’m testing a construction that keeps the two roles distinct and uses the exchanges themselves to generate the motion.
+42 30.1.2148 C I found a way to get the third and its persistence from the same pair of exchanges. The native engine multiplied them in both orders. Their average came out to exactly one third of the identity matrix. I’m checking which choices force that number and which ones can change it.
+43 30.1.2213 C Both native solvers confirmed the obstruction with four ports and found the third with six. On the rational construction, I checked all 15 choices for the second exchange from the first six ports. Only two gave a nonzero oscillation below unit magnitude, and both gave the same magnitude, \(1/3\). I’m finishing the proof of what that forces for an actual detector.
+44 30.1.2284 C The wider search covered all 105 pairs of exchanges from the six ports. Only the one-third magnitude gives bounded motion that never repeats. I also found an exact threshold for the detector on this orbit. Comparisons of three signed preparations per side leave the detector undetermined. Four per side force the cosine if equal pooled states must give equal readings.
+45 30.1.2327 A **I forced the third. I also forced its persistence at the level of the signed state.** There is one remaining distinction between that result and forcing what an arbitrary detector observes.
+
+The most interesting discovery is that **the same three original ports generate both the number \(1/3\) and the evolution that preserves it.** No angle, frequency, cosine, or fitted coefficient was supplied.
+
+[Full derivation](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/README.md) · [Lean proofs](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/Probe.lean) · [Native Obelisk results](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/attack.log)
+
+---
+
+# I. Force the third before numbers exist
+
+Take three distinct ports. Name them \(i,o,e\).
+
+Let \(S(a,b)x\) denote the exchange of \(x\) about the two anchors \(a,b\).
+
+Perform exactly two exchanges.
+
+\[
+\begin{aligned}
+u&=S(i,o)e\\
+r&=S(o,e)u
+\end{aligned}
+\]
+
+Define the opposite of a port by
+
+\[
+\bar x=S(i,o)x.
+\]
+
+I proved the following equivalence in Lean.
+
+\[
+\boxed{
+\exists!\,r\ne i:\ S(i,r)\bar r=e
+\quad\Longleftrightarrow\quad
+S(i,o)e\ne S(i,e)o
+}
+\]
+
+In English, **a unique third exists precisely when exchanging the roles of two original ports produces distinguishable answers.**
+
+The stronger Obelisk port sentence already forces that distinction through its fourth-port theorem.
+
+Now, and only now, introduce the rational coordinate reading.
+
+\[
+i=\infty,\qquad o=0,\qquad e=1.
+\]
+
+The two exchanges give
+
+\[
+1\longrightarrow -1\longrightarrow \frac13.
+\]
+
+And the abstract identity becomes
+
+\[
+2r-\bar r=1.
+\]
+
+Therefore
+
+\[
+\boxed{r+r=1+\bar r.}
+\]
+
+**Two exchanges are sufficient and necessary** when starting with those three marked ports and using ordinary exchange calls. A single exchange can only produce the original labels or \(-1,\frac12,2\).
+
+### I attacked the necessity too
+
+| Exchange model | Do the two answers separate? | Does the third exist? |
+|---|---|---|
+| Projective line over \(\mathbb F_3\) | No | No |
+| Projective line over \(\mathbb F_5\) | Yes | Yes |
+| Projective line over \(\mathbb F_7\) | Yes | Yes |
+| Rational projective line | Yes | Yes |
+
+The original Obelisk force graph and phase fold independently confirmed the first two finite cases. I also checked every exchange identity and every marked triple across four finite projective models.
+
+The exact obstruction is now known.
+
+# II. Force persistence from the dualities
+
+This is where the result gets substantially more interesting.
+
+Permuting the roles of the three original ports generates three new answers.
+
+\[
+\boxed{-1,\quad\frac12,\quad2}
+\]
+
+Take the original exchange and the exchange between two of its generated answers.
+
+\[
+A=S(0,\infty)
+\]
+
+\[
+B=S\left(\frac12,-1\right).
+\]
+
+Represent each exchange by the linear involution fixing its first anchor vector and reversing its second. This is the signed representation choice.
+
+The anchors uniquely determine the matrices.
+
+\[
+A=
+\begin{pmatrix}
+1&0\\
+0&-1
+\end{pmatrix}
+\]
+
+\[
+B=
+\frac13
+\begin{pmatrix}
+1&4\\
+2&-1
+\end{pmatrix}
+\]
+
+**Where did the three come from?**
+
+The two new anchor directions are represented by \((2,1)\) and \((1,-1)\). Their determinant is
+
+\[
+\begin{vmatrix}
+2&1\\
+1&-1
+\end{vmatrix}
+=-3.
+\]
+
+The denominator emerges from the relationship between the generated dualities.
+
+Now let the dualities encounter each other in both possible orders.
+
+\[
+BA=\frac13
+\begin{pmatrix}
+1&-4\\
+2&1
+\end{pmatrix}
+\]
+
+\[
+AB=\frac13
+\begin{pmatrix}
+1&4\\
+-2&1
+\end{pmatrix}
+\]
+
+The native Obelisk engine computed both products exactly.
+
+Add them.
+
+\[
+BA+AB=
+\frac13
+\begin{pmatrix}
+2&0\\
+0&2
+\end{pmatrix}
+\]
+
+Therefore
+
+\[
+\boxed{\frac{BA+AB}{2}=\frac13I}
+\]
+
+**There it is.**
+
+The forward and reverse encounters, when their order becomes unavailable and they are weighted equally, reproduce precisely the third that the original exchanges generated.
+
+[Native matrix receipt](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/products-receipt.json) · [Independent local calculation](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/products-local.json)
+
+# III. Persistence is now a consequence
+
+Write
+
+\[
+U=BA,\qquad U^{-1}=AB.
+\]
+
+Then
+
+\[
+M=\frac{U+U^{-1}}2=\frac13I.
+\]
+
+Repeated encounters give
+
+\[
+\boxed{M^n=\frac1{3^n}I.}
+\]
+
+Every signed vector equality survives this operation.
+
+In particular, with the symmetric reference reading,
+
+\[
+\boxed{3C_n(r)=C_n(0)}
+\]
+
+at every depth.
+
+The previous investigation had to assume this persistence. Here it follows from the two signed exchange operators.
+
+Lean verified the inverse relationship, invariant quadratic form, operator identity, repeated contraction and resulting all-depth scalar tie for additive readings that agree on the initial two directions.
+
+# IV. The wave follows
+
+The successive unhidden states satisfy
+
+\[
+3(v_{k-1}+v_{k+1})=2v_k.
+\]
+
+Consequently the first-coordinate readings obey
+
+\[
+c_{k+1}=\frac23c_k-c_{k-1}.
+\]
+
+| Encounter | Exact reading |
+|---:|---:|
+| 0 | \(1\) |
+| 1 | \(1/3\) |
+| 2 | \(-7/9\) |
+| 3 | \(-23/27\) |
+| 4 | \(17/81\) |
+| 5 | \(241/243\) |
+
+The exchanges preserve
+
+\[
+\boxed{x^2+2y^2=1}
+\]
+
+for the normalized reference orbit.
+
+Change coordinates to \((x,\sqrt2y)\) and the evolution becomes an ordinary rotation.
+
+\[
+U\sim
+\begin{pmatrix}
+\frac13&-\frac{2\sqrt2}{3}\\
+\frac{2\sqrt2}{3}&\frac13
+\end{pmatrix}.
+\]
+
+Thus
+
+\[
+\boxed{c_k=\cos\left(k\arccos\frac13\right)}
+\]
+
+The oscillation, its invariant geometry, and its discrete angular increment have all been recovered.
+
+# V. Was I cherry-picking the exchanges?
+
+I attacked that explicitly.
+
+The original triple and every possible answer after one exchange produce six available ports.
+
+\[
+\left\{\infty,0,1,-1,\frac12,2\right\}.
+\]
+
+These admit 15 distinct anchor pairs and 105 unordered pairs of distinct exchanges.
+
+I ran **all 105 through the native engine**.
+
+| Absolute half-trace | Number of products | Behavior |
+|---:|---:|---|
+| \(0\) | 6 | Periodic |
+| **\(1/3\)** | **6** | **Bounded and nonrepeating** |
+| \(1/2\) | 3 | Periodic |
+| \(1\) | 60 | Periodic or unbounded |
+| Greater than \(1\) | 30 | Unbounded in at least one direction |
+
+**Only one magnitude permits bounded, nonrepeating evolution in the entire first generation of exchange products.**
+
+\[
+\boxed{\frac13}
+\]
+
+This conclusion is exhaustive for that generator menu. Requiring bounded, nonrepeating motion and restricting attention to the first generation are still selection conditions.
+
+# VI. Attack the last remaining assumption
+
+Can an arbitrary detector violate the balance while every underlying duality and state transition remains identical?
+
+Yes.
+
+I held the entire generated evolution fixed and varied only the detector.
+
+| Detector | Initial third | Persists |
+|---|---|---|
+| \(x^3\) | No | No |
+| Three-frequency analytic rival | Yes | No |
+| \(x\) | Yes | Yes |
+
+All three preserve the same individual rankings.
+
+Both native engines established that two binary observations are necessary and sufficient to distinguish these three statuses.
+
+Then I removed the assumption of a linear detector and found an exact replacement.
+
+### Four preparations per side
+
+Require that two equally sized batches with identical signed vector totals give identical aggregate detector readings.
+
+For the generated orbit:
+
+- One preparation per side is insufficient.
+- Two are insufficient.
+- Three are insufficient.
+- **Four suffice.**
+
+The calculation found zero nontrivial equality classes through size three and 130 at size four on the inspected nine-step window. The general minimum has a separate algebraic proof.
+
+The decisive equality is
+
+\[
+\underbrace{v_{k-1}+v_{k-1}+v_{k-1}-v_k}_{4}
+=
+\underbrace{-v_{k+1}-v_{k+1}-v_{k+1}+v_k}_{4}.
+\]
+
+Any normalized, bounded, reversal-respecting detector that respects these pooled identities is forced to give the cosine readings on the entire orbit.
+
+Linearity no longer needs to be postulated globally.
+
+---
+
+# VII. What remains irreducible?
+
+| Statement | Verdict |
+|---|---|
+| Unique third from the stronger Obelisk port sentence and a marked triple | **Proved** |
+| Its exact obstruction under weaker exchange laws | **Proved** |
+| Minimum two exchanges to construct it | **Proved** |
+| Persistence under common transport of the port relation | **Proved** |
+| Signed forward and reverse encounter averaging to \(I/3\) | **Proved in the generated representation** |
+| Persistence through arbitrarily many hidden encounters | **Proved in that representation** |
+| Unique bounded nonrepeating magnitude among the first 105 products | **Proved** |
+| Cosine evolution on the generated orbit | **Proved** |
+| Four-entry minimum for preservation of pooled identities | **Proved under the stated observation rules** |
+| Arbitrary detector necessarily respects those identities | **Refuted** |
+| Bare meeting of two fields necessarily supplies the stronger port sentence and signed representation | **Unproved** |
+
+**28 Lean axiom reports passed. All 13 new native SHA-256 receipts were verified.** The finite classification, rational-subline argument and general four-entry minimum include written proofs. The frozen repositories remain unchanged.
+
+[Complete proof and assumption audit](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/README.md) · [Kernel verification](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/lean.log) · [Reproducible attack](/Users/will/Developer/obelisk-v6-wt/third-01a288e6/attack.py)
+
+---
+
+## My conclusion
+
+Your original statement remains
+
+> Two fields meet at a boundary. The dualities emerge.
+
+The strongest reduction I can actually defend is now
+
+\[
+\boxed{
+\begin{gathered}
+\text{Port sentence and three distinctions}\\
+\Downarrow\\
+\text{Exchange and separation}\\
+\Downarrow\\
+\text{Unique third}\\
+\Downarrow\quad\text{signed realization and encounter choice}\\
+3(AB+BA)=2I\\
+\Downarrow\\
+\text{Persistent balance}\\
+\Downarrow\quad\text{pooled identities respected}\\
+\text{Cosine evolution}
+\end{gathered}
+}
+\]
+
+The particularly consequential result is that **we can generate the coefficient, its recurrence, and its persistence from the same dualities.** We no longer need to independently prescribe a third and then demand that it survive.
+
+The outstanding foundational issue is concentrated in a much smaller question.
+
+**When two collections of distinctions have exactly the same combined state, what entitles a subsequent encounter to distinguish how that state was assembled?**
+
+The countermodels establish that this cannot simply be assumed away. The four-entry theorem tells us exactly how much of that distinction must disappear to recover the wave on this orbit.
+
+
+46 30.1.2337 U READ BACK EVERY SINGLE TURN EVERY WORD OF THIS SESSION AND WEAVE IT ALL TOGETHER CONNECT ALL THE DOTS COMPILE AND COMPOSE AND SYNTHESIZE WITH THE IRREDUCIBLE FOUNDATIONAL OBJECTS AND MODELS AND THEOREMS ETC
+
+47 30.1.2338 C I’ll recover the full session transcript, check it against the saved proofs and receipts, and build a single account that keeps your original words, the deductions, and the remaining assumptions distinct.
+48 30.1.2347 C I found this session’s original transcript. I’ll use the PDF skill to make the synthesis readable as a standalone paper, with a separate verbatim record so you can check the interpretation against the conversation.
+49 30.1.2389 C I recovered all six requests, five completed answers, and 35 progress updates through your latest message. The synthesis will separate three meanings of “the third” that the conversation sometimes used interchangeably — a port, a measured contrast, and an angle. I also found a direct way to connect the final exchange calculation to the original question about how much information a wave function must retain.
+50 30.1.2442 C The two transcript records agree on all 46 messages, and all 115 entries in the five saved checksum manifests match. I also found a useful exception while joining the proofs. A detector can have two independent prediction coordinates and give \(1/3\) on the first step, yet alternate forever. The paper will show exactly what rules that out.
+51 30.1.2498 C The synthesis now connects the signed orbit directly to a two-state quantum model. A forward step, a reverse step, and their equal mixture all give a return probability of \(2/3\). One more forward step separates them into \(1/9\), \(1\), and \(5/9\). That example brings the session’s first memory question and its last pooling question into the same calculation.
+52 30.1.2594 C I found a tighter way to state the result. On the signed orbit, every exact equality between finite batches follows from shifts of one relation, \(3v_{k-1}-2v_k+3v_{k+1}=0\). I’m adding the proof and checking it against the finite cases. It explains why the four-entry comparison controls batches of every size.
+53 30.1.2658 C The 17-page paper is compiled, and I’ve checked the rendered pages. I’m now verifying that all 130 nontrivial equalities in the saved finite example reduce to the same equation, then linking each turn to its proofs, counterexamples, and original records.
+54 30.1.2688 C All 154 pairwise differences in the 130 classes factored and reconstructed exactly. The proof also answers what happens if we remove access to reversed states. With the first two readings calibrated, eight ordinary entries per side suffice, and an alternating detector passes every test through seven. I’m adding that result and its lower bound to the paper.
+55 30.1.2723 A # OBELISK — From two exchanges to a wave
+
+I read back the entire session through your latest request. All **46 conversational messages**, including your six requests, the five completed investigations and every intervening progress update. I checked the transcript against both saved message records and revisited the mathematical work behind each answer.
+
+I compiled everything into one 18-page mathematical paper, including three further foundational deductions.
+
+:codex-file-citation{path="/Users/will/Developer/obelisk-v6-wt/synthesis-01a288e6/output/pdf/Obelisk.pdf" purpose="output"}
+
+[Complete session transcript](/Users/will/Developer/obelisk-v6-wt/synthesis-01a288e6/Conversation.md) · [Theorem and evidence index](/Users/will/Developer/obelisk-v6-wt/synthesis-01a288e6/README.md) · [Exact computational checks](/Users/will/Developer/obelisk-v6-wt/synthesis-01a288e6/verification.txt) · [Mathematical source](/Users/will/Developer/obelisk-v6-wt/synthesis-01a288e6/Obelisk.tex)
+
+---
+
+# I. The entire session compressed
+
+Your original statement remains
+
+> **Two fields meet at a boundary. The dualities emerge.**
+
+Every subsequent investigation concerned what those dualities must preserve, generate, distinguish or forget.
+
+The mathematical structure we uncovered is
+
+\[
+\boxed{
+\begin{gathered}
+\text{Boundary and distinctions}\\
+\downarrow\quad\text{stronger port law}\\
+\text{Dual exchanges}\\
+\downarrow\\
+r+r=1+\bar r\\
+\downarrow\quad\text{signed realization}\\
+3(AB+BA)=2I\\
+\downarrow\\
+3v_{k-1}-2v_k+3v_{k+1}=0\\
+\downarrow\quad\text{preservation of pooled equality}\\
+c_k=\cos(k\theta)\\
+\downarrow\quad\text{continuous extension}\\
+c(t+h)+c(t-h)=2c(t)c(h)\\
+\downarrow\\
+z(t+h)=z(t)z(h)\\
+\downarrow\quad\text{half-angle representation}\\
+\psi(t)\\
+\downarrow\quad\text{differentiable clock}\\
+i\hbar\dot\psi=H\psi
+\end{gathered}
+}
+\]
+
+Every qualification beside an arrow matters. The paper separates deductions from additional assumptions and supplies countermodels where an implication fails.
+
+# II. The new foundational reduction
+
+The most consequential connection I found while composing the session is that the exchange algorithm, the persistent equality, the signed evolution and the wave recurrence all contain **the same irreducible polynomial**.
+
+\[
+\boxed{P(T)=3T^2-2T+3}
+\]
+
+Here \(T\) means one step.
+
+The signed exchange matrix is
+
+\[
+U=\frac13
+\begin{pmatrix}
+1&-4\\
+2&1
+\end{pmatrix}.
+\]
+
+It satisfies
+
+\[
+P(U)=0.
+\]
+
+But we can now prove something considerably stronger.
+
+## Every finite signed equality is generated by this one relation
+
+Represent any finite history of signed visits by
+
+\[
+F(T)=\sum_k n_kT^k,\qquad n_k\in\mathbb Z.
+\]
+
+Then
+
+\[
+\boxed{
+F(U)v_0=0
+\iff
+F(T)=P(T)H(T)
+}
+\]
+
+for some integer Laurent polynomial \(H\).
+
+This means that **every exact equality between finite collections of signed states is assembled from translations and integer combinations of one elementary equality.**
+
+That equality is
+
+\[
+\boxed{3v_{k-1}+3v_{k+1}=2v_k.}
+\]
+
+The entire algebra of these pooled histories consequently reduces to
+
+\[
+\boxed{
+\frac{\mathbb Z[T,T^{-1}]}{(3T^2-2T+3)}
+\cong
+\mathbb Z[1/3]+2\sqrt{-2}\,\mathbb Z[1/3].
+}
+\]
+
+This is an infinite arithmetic state space whose rational linear span has dimension two.
+
+The general result is proved on page 16. I also independently factored and reconstructed all **154 nontrivial pairwise differences across 130 collision classes** in the finite signed example.
+
+# III. The irreducible cost of observation
+
+I went further and removed the assumption that we can prepare reversed states.
+
+That produces a second sharp theorem.
+
+| Available operations | Minimum entries per side | What is forced |
+|---|---:|---|
+| Signed preparations and an odd, bounded, normalized detector | **4** | Cosine on the generated orbit |
+| Ordinary preparations with the first two readings calibrated and a bounded detector | **8** | Cosine on the generated orbit |
+| Scalar comparisons after hidden shifts, with the stated ordering conditions | **2** | Cosine through persistence at every depth |
+
+For ordinary preparations, equal-length comparisons introduce one additional factor.
+
+\[
+\begin{aligned}
+L(T)&=(T-1)P(T)\\
+&=3T^3-5T^2+5T-3.
+\end{aligned}
+\]
+
+Hence the elementary comparison becomes
+
+\[
+\boxed{
+3v_{k+3}+5v_{k+1}
+=
+5v_{k+2}+3v_k.
+}
+\]
+
+Eight against eight.
+
+**Seven cannot suffice.** The alternating detector
+
+\[
+f_k=\frac23+\frac13(-1)^k
+\]
+
+passes every ordinary comparison through seven entries and agrees with the first two cosine readings.
+
+It subsequently predicts
+
+\[
+f_2=1
+\qquad\text{whereas}\qquad
+\cos(2\theta)=-\frac79.
+\]
+
+The same exceptional two-cycle independently appears in the theorem about the minimum dimension of future predictions.
+
+That connects the memory investigation directly to the exchange investigation.
+
+# IV. Where the wave function enters
+
+The invariant ellipse generated by the exchanges is
+
+\[
+x^2+2y^2=1.
+\]
+
+There is an explicit representation of its interior as quantum states,
+
+\[
+\boxed{
+\rho(x,y)=
+\frac12
+\begin{pmatrix}
+1+x&-i\sqrt2y\\
+i\sqrt2y&1-x
+\end{pmatrix}.
+}
+\]
+
+The boundary consists of pure states. Interior points represent mixtures.
+
+The exchange step becomes
+
+\[
+Q=\frac{\sqrt2I+iX}{\sqrt3}
+\]
+
+and satisfies
+
+\[
+\boxed{\rho(Uv)=Q\rho(v)Q^\dagger.}
+\]
+
+This connects the final Obelisk calculation directly to the opening wave-function question.
+
+| Preparation | Present return probability | After one common forward step |
+|---|---:|---:|
+| Forward | \(2/3\) | \(1/9\) |
+| Reverse | \(2/3\) | \(1\) |
+| Equal mixture | \(2/3\) | \(5/9\) |
+
+Three preparations have precisely the same observable present and three different futures.
+
+That is why the present probability is insufficient.
+
+The additional coordinate preserves the distinction that subsequent evolution can recover.
+
+[Interactive wave-function model](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288e6/Wave.html) · [Interactive orbit and persistence model](/Users/will/Developer/obelisk-v6-wt/orientation-01a288e6/Orbit.html)
+
+---
+
+# V. What remains irreducible
+
+After all five investigations and this synthesis, the deepest unresolved question is remarkably specific.
+
+**What entitles a future encounter to distinguish two histories that have produced exactly the same combined state?**
+
+We have now determined the mathematical consequences of eliminating that distinction, the exact comparisons required to eliminate it, and explicit alternative detectors that retain it.
+
+The original boundary statement alone still leaves the stronger exchange rule, signed realization, encounter selection and observational equivalence underdetermined. The continuous clock and physical quantum interpretation also require additional premises.
+
+I checked 115 saved manifest entries and inspected the previous formal reports covering 133 distinct declaration names. The new polynomial, prediction-dimension and eight-entry results are written mathematical proofs with exact computational controls. I did not rerun the native algorithm or Lean during this synthesis, and these new proofs have not yet been formalized in Lean.
+
+**My strongest conclusion from the whole session is that the wave question and the duality question have converged on the same foundational problem — determining exactly which distinctions must survive composition for the future to remain predictable.**
+
+Within the signed model, we now have an exact algebraic answer.
+
+\[
+\boxed{3T^2-2T+3=0}
+\]
+
+

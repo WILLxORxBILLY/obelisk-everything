@@ -1,0 +1,860 @@
+1 22.1.15 U the obelisk algorithm in its entirety... is it just a package i can point claude toward running locally?
+
+2 22.1.16 C I’ll check how Obelisk is packaged, what a local run actually executes, and what Claude would need to run the whole thing.
+3 22.1.109 C I found the procedure the Otherness book calls the “Obelisk algorithm.” It checks whether the information you kept determines the answer you want. I’ll replay its examples in a temporary folder and check what Claude can use on a new problem.
+4 22.1.146 A **Yes, Claude can run the Obelisk algorithm locally.** The complete research system is still distributed across several components.
+
+The algorithm itself is remarkably compact. Given a set of possibilities, an observable record and a desired answer, it determines whether the record contains enough information to recover that answer. If it doesn't, it produces a counterexample exposing the missing distinction.
+
+You already have three relevant artifacts.
+
+| Component | Location |
+|---|---|
+| Interactive algorithm | [Verifier.html](/Users/will/Developer/obelisk-v6-wt/Obeliskal-Theory/Verifier.html) |
+| Portable Python and Lean research package | [Obeliskal-Reader.zip](/Users/will/Developer/obelisk-v6-wt/Obeliskal-Theory/output/Obeliskal-Reader.zip) |
+| Full v6 mathematical framework | [obelisk-v6](/Users/will/Developer/obelisk-v6) |
+
+I reran all 44 Python examples locally. All reproduced exactly, with 18 recoveries and 26 collisions.
+
+**What you're missing is a single, general-purpose command that Claude can invoke against arbitrary problems.** The current Python examples have predefined inputs. The broader quantum, memory, composition and dynamics machinery lives in separate modules.
+
+I'd package the whole thing as a local Python library with a CLI and an MCP server, giving Claude direct access to Obelisk as a mathematical reasoning and verification tool.
+
+Then you could simply tell Claude, *“Use Obelisk to investigate this problem, identify the missing distinctions, and verify your conclusions.”*
+
+That's entirely feasible with what you've already built.
+5 22.1.155 U do it. package the obelisk algorithm in its entirety so i can point claude at it and have it run locally on arbitrary problems. include the quantum, memory, composition and dynamics machinery.
+
+make it secure
+
+6 22.1.156 C I’ll build a local Python package, CLI, and Claude MCP server. I’ll trace the existing research code first, then test the package on new inputs and check what the server can access.
+7 22.1.267 C I’m keeping Claude’s access narrow. It will send structured data to named calculations over standard input and output. I also found a research helper that contacts arXiv and a simulation that runs on import, so I’m keeping both out of the live tool path.
+8 22.1.366 C The standalone Lean verifier now checks all 44 original examples. The dynamics implementation also reproduced all 80 published divider results. I’m wiring the tools together so Claude can track the same distinction through a quantum measurement, a composition, and later state changes.
+9 22.1.487 C The integrated example now runs end to end. Two qubit preparations give the same reading, and the supplied next action separates them. Obelisk finds the conflicting pair and shows why the model needs three reusable states. I’ll test that same case through Claude’s MCP interface.
+10 22.1.623 C Claude Code recognizes the project configuration and shows its normal approval prompt. The locked runtime dependency audit found no known vulnerabilities. I’m now testing the sandbox, malformed requests, and the original v6 checks from the bundled source archive.
+11 22.1.729 C Claude Code connected to Obelisk and listed all 24 tools. The official MCP client ran every example successfully, and all ten original engine checks passed. I tested the connection without sending a prompt or research data to a hosted model.
+12 22.1.817 C The 62-test suite passed, including checks that the Mac sandbox blocks file writes, private-file reads, unrelated executables, and socket binding. I also added an optional Lean check for new finite cases. I’ll unpack the release in a fresh directory and verify that it works there.
+13 22.1.871 A **Obelisk is packaged, installed and working on your Mac.** Claude Code successfully connected to all 24 tools.
+
+### Start it
+
+[Open Obelisk with Claude](/Users/will/Developer/obelisk-v6-wt/obelisk-local/Open%20Obelisk.command)
+
+Or run this in Terminal.
+
+```bash
+cd ~/Developer/obelisk-v6-wt/obelisk-local
+./start-claude
+```
+
+You can then give Claude an arbitrary problem in plain English.
+
+> Use Obelisk to investigate this problem. Identify the invariant, find the missing distinctions, test composition and memory requirements, and investigate the quantum and dynamical interpretations. Verify everything you can.
+
+### What's included
+
+| Machinery | Capabilities |
+|---|---|
+| Recovery | Decoders, collisions, minimum information and probe selection |
+| Otherness | Charge algebra, XOR completion, pairings and transvections |
+| Quantum | Density matrices, channels, entropy, holonomy and field simulations |
+| Memory | Minimum reusable states, distinguishing continuations and gate thresholds |
+| Composition | Congruence, closure, execution traces and reconstruction |
+| Dynamics | Exact stochastic evolution, observability, divisibility and rival controls |
+| Verification | Lean kernel checks and original v6 research certificates |
+
+### Security
+
+- Sandboxed calculations with network access and filesystem writes blocked.
+- No arbitrary code execution through MCP.
+- Isolated workers with resource limits.
+- Restricted Claude launcher with built-in tools disabled.
+- No global Claude configuration changes.
+
+**All 62 tests passed**, along with ten original engine checks, 44 Lean support-table checks and a fresh offline installation test.
+
+### Deliverables
+
+- [Complete portable package — 10 MB](/Users/will/Developer/obelisk-v6-wt/Obelisk-Local-1.0.0.zip)
+- [Installed workspace](/Users/will/Developer/obelisk-v6-wt/obelisk-local)
+- [User guide](/Users/will/Developer/obelisk-v6-wt/obelisk-local/README.md)
+- [Security documentation](/Users/will/Developer/obelisk-v6-wt/obelisk-local/SECURITY.md)
+
+Two important boundaries remain. Claude translates problems into explicit mathematical models, and the solvers operate within their supported domains. The package preserves the broader v6 research source, including machinery outside the 24 callable tools.
+
+Obelisk itself computes locally. Claude's reasoning can still involve Anthropic's servers. The standalone CLI works independently for fully local calculations.
+
+
+14 22.1.880 U what machinery is still outside the 24 callable tools? i said in its entirety. make all of it available to claude locally without compromising security.
+
+15 22.1.881 C I’ll compare the 24 tools against the bundled engines, proofs, and studies, then add local access for what’s missing. I’ll keep arbitrary code execution and filesystem access out of Claude’s interface.
+16 22.1.973 C The audit found 234 Python files under the original engine and research directories, plus 1,597 Lean files across the snapshot. I left whole families outside the first interface, including games, fusion, tomography, and native verification. I’m adding calculations for new inputs, fixed replays of original experiments, and searchable access to the proof and source material.
+17 22.1.1167 C The first replay pass found two archived memory certificates that fail their original checks and a third comparison that differs on this machine. I’ll preserve those results and distinguish them from packaging errors. The new interface also has 15 calculations that accept fresh inputs.
+18 22.1.1302 C The installed launcher now runs all 44 finite Lean trials and checks fresh examples. I also found that the existing dependency graph came from an older revision. I’ll rebuild it from the pinned proof cache so Claude can trace which results a theorem uses and see where its hypotheses remain open.
+19 22.1.1513 C The rebuilt graph covers 16,877 live declarations and 158 formal joins. The full replay pass has also reached all 184 jobs. I’m rerunning them through the installed launcher after tightening file access, and I’ll include a per-job report so you can see which checks passed, failed, or used adjusted inputs.
+20 22.1.1673 C Claude Code reported 50 connected tools in a local handshake. The installed launcher completed 181 of 184 replays. The three BM-010 failures are still visible, and the stored rational certificates passed. I also found a Wolfram calculation with a step its Python companion omits, and I’m checking that step separately.
+21 22.1.1835 C The Python check now reproduces the missing Wolfram calculation. It matched an independent factorization on all seven factors, including their degrees and multiplicities. The underlying real-root question remains open. I’m checking the clean-install path and making the coverage and failure reports part of the package.
+22 22.1.1916 C All 86 tests passed, including requests through the MCP client and checks that the sandbox blocks unrelated reads, writes, executables and sockets. The release archive passed its checksum checks. I’m now installing it offline in a fresh directory and verifying that the archived proofs work there too.
+23 22.1.1967 C The fresh install has staged the proof dependencies and released the shared build lock. The last check is importing an archived declaration from that copy. I also confirmed the ZIP excludes the installed environments, private validation logs and machine-specific Claude configuration.
+24 22.1.1978 A The original 24 tools left substantial machinery inaccessible. I've expanded Obelisk Local to **50 callable tools and 184 executable research jobs**.
+
+**[Open Obelisk with Claude](/Users/will/Developer/obelisk-v6-wt/obelisk-local/Open%20Obelisk.command)** · [Complete package](/Users/will/Developer/obelisk-v6-wt/Obelisk-Local-1.1.0.zip) · [Coverage report](/Users/will/Developer/obelisk-v6-wt/obelisk-local/docs/coverage.md)
+
+### What Claude can now access
+
+| Machinery | Availability |
+|---|---|
+| Quantum, memory, composition and dynamics | Original tools and native experiments |
+| Games, fusion, boundaries, tomography and information theory | 15 additional parameterized tools |
+| Original research computations | 184 executable jobs |
+| Formal mathematics | 25,288 inspectable Lean declarations |
+| Proof verification | Live local kernel checks |
+| Dependencies and hypothesis audits | Searchable mathematical graph |
+| Research collection | All 2,345 bundled files |
+
+### Security
+
+Claude gets no arbitrary shell, Python execution, filesystem access or network capability through Obelisk. Original experiments run in disposable sandboxes. The restricted launcher disables Claude's built-in tools.
+
+Claude itself may transmit conversations and results to Anthropic. The standalone CLI works offline.
+
+### Verification
+
+- Claude Code connected to all 50 tools.
+- All 86 automated tests passed.
+- 181 of 184 research jobs completed. Three BM-010 checks failed, and their failures remain visible.
+- A fresh offline installation passed verification.
+
+**The remaining boundary** is that original experiments use controlled presets. New problems use the parameterized interfaces. Arbitrary executable code, repository administration and external publication remain disabled. Coverage is pinned to the local v6 research snapshot and included supplemental studies.
+
+You can now tell Claude:
+
+> Use the complete local Obelisk machinery to investigate this problem. Search the research collection and theorem graph, construct the appropriate model, run the relevant computations, and verify every conclusion you can with Lean. Report unresolved assumptions and failed checks.
+
+
+25 22.1.1987 U i said arbitrary problems. what machinery is still limited to fixed presets? make all of it usable on arbitrary inputs without compromising security.
+
+26 22.1.1988 C I’ll audit which jobs still depend on fixed data, then add ways for Claude to supply new problem data without giving it code execution or filesystem access. I’ll test changed inputs against the original calculations and document any remaining limits.
+27 22.1.2083 C All 184 native jobs accepted only an ID. Some already had separate tools for new inputs, but the original memory certificates, arena studies and several research calculations didn’t. I’m keeping those replays intact and giving each job a discoverable input schema, example and calculation for new data.
+28 22.1.2152 C The memory calculations now recompute branch enclosures and multiplier bounds at supplied gate strengths. I’ve tested two new strengths against the original interval arithmetic. I’m also adding a general memory model for user-supplied preparations, gates and target readings, so problems outside that specific two-gate family have a usable entry point.
+29 22.1.2428 C The first MCP run completed an example for each of the 184 job IDs. I’m now checking what changes when Claude supplies different data, including independent memory gate strengths, new graphs and new polynomial coefficients. I’ll also document which calculations still assume a specific mathematical model.
+30 22.1.2563 C The four-ring calculation now isolates the crossing near 0.644497 using supplied coefficients. I also caught a bug in its separate positivity check that reversed the weights and interval endpoints. I’m fixing that and adding a regression test for both positive and invalid weights.
+31 22.1.2700 C All 184 examples passed the updated MCP run. They use 102 named methods, with some studies sharing a calculation. I found a few more fixed inputs outside that list, including the offline angle grid and the 44-case Lean suite. I’m adding custom inputs there too, while keeping the original studies reproducible.
+32 22.1.2802 C The 119-test suite passed, including the sandbox checks and a new Lean batch with one collision and one recoverable case. I’m running a second dataset through every job over MCP and comparing the actual results, so the coverage report can show where changing the input changed the answer.
+33 22.1.2894 C Both datasets completed for every job ID, and all 184 returned different results on the second input. I also verified that changing the memory gate product moved the stationary point and that both local bounds still passed. I’m packaging the build and testing it from a clean installation.
+34 22.1.2965 C Claude Code connected to the installed server and listed 53 tools. I also changed only the measurement in the integrated quantum example. The original measurement produced a collision, and the replacement distinguished all three states. The clean archive test is still running.
+35 22.1.3006 A **Obelisk Local 1.2.0 is installed and ready for Claude.**
+
+Previously, all 184 research jobs accepted only fixed presets. Every job now has an interface for supplying new problem data.
+
+| Machinery | Job IDs | Input methods |
+|---|---:|---:|
+| Arena, geometry and transport | 72 | 19 |
+| Memory and finite recovery | 25 | 16 |
+| Quantum, dynamics, games and information | 49 | 44 |
+| Algebraic and mathematical research | 38 | 23 |
+| **Total** | **184** | **102** |
+
+Claude now has 53 tools, including three new ones that discover input schemas, execute calculations and compose multiple calculations into a single workflow.
+
+**Verification**
+- All 184 jobs completed on two different datasets, with changed results.
+- All 120 tests passed following a clean offline installation.
+- Claude Code connected and discovered all 53 tools.
+
+**Security remains enforced.** Calculations accept validated data inside restricted local workers. Claude receives no arbitrary code execution, filesystem access or networking capability through Obelisk. Claude itself remains a separate privacy boundary.
+
+**Remaining limits:** Mathematical assumptions and computational bounds still apply. Historical experiment suites, archived certificates and the original proof library remain fixed. Some research scripts share narrower mathematical implementations. I cannot claim every historical research program has been fully generalized.
+
+### Use it
+
+- [Launch Claude with Obelisk](</Users/will/Developer/obelisk-v6-wt/obelisk-local/Open Obelisk.command>)
+- [Portable package](/Users/will/Developer/obelisk-v6-wt/Obelisk-Local-1.2.0.zip)
+- [Arbitrary-input guide](/Users/will/Developer/obelisk-v6-wt/obelisk-local/docs/problems.md)
+- [Complete 184-job coverage ledger](/Users/will/Developer/obelisk-v6-wt/obelisk-local/docs/problems.tsv)
+- [Security documentation](/Users/will/Developer/obelisk-v6-wt/obelisk-local/SECURITY.md)
+
+Claude's instructions already direct it to construct and execute models from your actual problem data.
+
+
+36 22.1.3017 U which research scripts still have narrower mathematical implementations? i said in its entirety. fully generalize all of them so claude can run the actual machinery locally on arbitrary inputs without compromising security.
+
+37 22.1.3019 C I’ll compare the original scripts with the installed methods, identify where calculations were left out, and work from the original implementations. I’ll test for agreement with the source, since changed outputs alone don’t establish that.
+38 22.1.3098 C The audit found concrete gaps. Several arena studies used the same transport calculation, seven level-space searches shared a solver, and the order-32 boundary study was replay-only. I’ll add a separate route into the original programs so their own calculations and checks run on supplied data.
+39 22.1.3222 C I’m wiring the original programs to accept numerical data through the local sandbox. I’ll track which inputs each program actually used and keep failed checks visible, so a run can’t count as coverage just because it started.
+40 22.1.3317 C The input map now reaches all 184 job IDs. I found a distinction that matters for the memory studies. Some scripts verify a checkpoint before doing any arithmetic. I’m keeping that check intact and giving the checker a separate candidate dataset where the source supports it.
+41 22.1.3419 C The first runs exposed a problem with the output. Some scripts compute a result, compare it with an archived value, and stop before printing the new result. I’ll expose the calculation before that comparison and return the original check outcome separately.
+42 22.1.3596 C The source runs now include the order-32 boundary code and the separate level-space solvers. The boundary test produced subgroup results on a new cochain, then rejected a historical witness. I’ll keep both results in the report and run the full catalogue through Claude’s local MCP interface.
+43 22.1.3764 C All 184 examples reached their registered inputs through MCP. Of those, 147 programs exited successfully and 37 stopped on checks or mathematical restrictions. I also compared the arena cut and CHSH runs with their original presets and got identical output on matching inputs. I’ll document the failed runs by name and finish testing the packaged copy.
+44 22.1.3960 C I found and fixed two issues that seed-only tests missed. Sparse complex edits were being converted twice, and one solver was binding an empty list. All seven level-space searches now complete with an edited matrix entry. I also changed the BM-010 test to edit an interval the checker reads. It rejected the new value, bringing the final count to 146 completed runs and 38 failures.
+45 22.1.4003 C Claude Code connected to the installed server and listed 55 tools with model access disabled. The release archive passed its checksum check. I’m now running the tests from a fresh offline installation in a separate directory.
+46 22.1.4054 A I built and installed **Obelisk Local 1.3.0**.
+
+[Download the package](/Users/will/Developer/obelisk-v6-wt/Obelisk-Local-1.3.0.zip) · [Launch Claude](/Users/will/Developer/obelisk-v6-wt/obelisk-local/Open%20Obelisk.command)
+
+The previous implementation mapped 184 research jobs onto 102 mathematical methods. **112 jobs shared just 30 methods.** The narrower implementations included arena transport, spectral analysis, level-space searches, memory certificates, quaternion comparisons and boundary classification.
+
+Claude can now use `study_schema` and `study_run` to execute the original programs with supplied numerical inputs.
+
+| Coverage | Result |
+|---|---:|
+| Original programs accessible | 184/184 |
+| Registered numerical input controls | 1,635 |
+| Local Claude tools | 55 |
+| Automated tests passed | 128/128 |
+| New-input experiments completed | 146/184 |
+| Experiments stopped by mathematical or historical checks | 38/184 |
+
+All seven level-space searches completed with modified complex matrix inputs. The original computational checks remain intact.
+
+**There are still limits.** Some programs retain specific mathematical dimensions, historical witnesses and computational budgets. I cannot honestly call every implementation fully generalized to arbitrary mathematical domains. The package documents those remaining restrictions individually.
+
+- [Original machinery and remaining limitations](/Users/will/Developer/obelisk-v6-wt/obelisk-local/docs/studies.md)
+- [Every registered input](/Users/will/Developer/obelisk-v6-wt/obelisk-local/docs/study_inputs.tsv)
+- [All 184 execution results](/Users/will/Developer/obelisk-v6-wt/obelisk-local/docs/studies.tsv)
+- [Security architecture](/Users/will/Developer/obelisk-v6-wt/obelisk-local/SECURITY.md)
+
+The macOS sandbox remains enforced. Claude receives no arbitrary Python execution, shell access, unrestricted filesystem access or network capability through Obelisk.
+
+I verified Claude connectivity and a fresh offline installation of the distributable package.
+
+
+47 22.1.4063 U [excluded]
+48 22.1.4064 C [excluded]
+49 22.1.4114 C [excluded]
+50 22.1.4137 C [excluded]
+51 22.1.4181 C [excluded]
+52 22.1.4210 C [excluded]
+53 22.1.4271 A [excluded]
+54 22.1.4280 U [excluded]
+55 22.1.4281 C [excluded]
+56 22.1.4361 C [excluded]
+57 22.1.4413 A [excluded]
+58 22.1.4422 U [excluded]
+59 22.1.4423 C [excluded]
+60 22.1.4488 C [excluded]
+61 22.1.4633 C [excluded]
+62 22.1.4704 C [excluded]
+63 22.1.4710 U [excluded]
+64 22.1.4711 C [excluded]
+65 22.1.4831 C [excluded]
+66 22.1.5024 C [excluded]
+67 22.1.5112 C [excluded]
+68 22.1.5170 C [excluded]
+69 22.1.5181 A [excluded]
+70 22.1.5189 U [excluded]
+71 22.1.5190 C [excluded]
+72 22.1.5254 A [excluded]
+73 22.1.5303 U [excluded]
+74 22.1.5304 C [excluded]
+75 22.1.5361 C [excluded]
+76 22.1.5448 C [excluded]
+77 22.1.5506 C [excluded]
+78 22.1.5612 C [excluded]
+79 22.1.5690 C [excluded]
+80 22.1.5780 C [excluded]
+81 22.1.5897 C [excluded]
+82 22.1.5934 A [excluded]
+83 22.1.5946 U [excluded]
+84 22.1.5948 C [excluded]
+85 22.1.5965 C [excluded]
+86 22.1.6045 C [excluded]
+87 22.1.6105 C [excluded]
+88 22.1.6188 C [excluded]
+89 22.1.6305 C [excluded]
+90 22.1.6350 A [excluded]
+91 22.1.6361 U [excluded]
+92 22.1.6364 A [excluded]
+93 22.1.6373 U [excluded]
+94 22.1.6374 C [excluded]
+95 22.1.6416 C [excluded]
+96 22.1.6487 C [excluded]
+97 22.1.6583 A [excluded]
+98 22.1.6592 U [excluded]
+99 22.1.6593 C [excluded]
+100 22.1.6647 C [excluded]
+101 22.1.6699 C [excluded]
+102 22.1.6728 A [excluded]
+103 22.1.6737 U [excluded]
+104 22.1.6740 C [excluded]
+105 22.1.6826 C [excluded]
+106 22.1.6891 A [excluded]
+107 22.1.6900 U [excluded]
+108 22.1.6903 A [excluded]
+109 22.1.6912 U [excluded]
+110 22.1.6913 C [excluded]
+111 22.1.7011 A [excluded]
+112 22.1.7020 U [excluded]
+113 22.1.7023 C [excluded]
+114 22.1.7058 C [excluded]
+115 22.1.7074 A [excluded]
+116 22.1.7083 U [excluded]
+117 22.1.7086 A [excluded]
+118 22.1.7095 U [excluded]
+119 22.1.7098 C [excluded]
+120 22.1.7179 C [excluded]
+121 22.1.7202 A [excluded]
+122 22.1.7211 U [excluded]
+123 22.1.7212 C [excluded]
+124 22.1.7275 C [excluded]
+125 22.1.7331 A [excluded]
+126 22.1.7340 U [excluded]
+127 22.1.7341 C [excluded]
+128 22.1.7428 A [excluded]
+129 22.1.7437 U [excluded]
+130 22.1.7440 A [excluded]
+131 22.1.7449 U [excluded]
+132 22.1.7452 A [excluded]
+133 22.1.7461 U [excluded]
+134 22.1.7462 C [excluded]
+135 22.1.7500 C [excluded]
+136 22.1.7638 C [excluded]
+137 22.1.7744 C [excluded]
+138 22.1.7862 A [excluded]
+139 22.1.7871 U [excluded]
+140 22.1.7874 A [excluded]
+141 22.1.7883 U [excluded]
+142 22.1.7886 C [excluded]
+143 22.1.7902 U [excluded]
+144 22.1.7905 C [excluded]
+145 22.1.7964 C [excluded]
+146 22.1.8057 A [excluded]
+147 22.1.8066 U [excluded]
+148 22.1.8073 C [excluded]
+149 22.1.8086 C [excluded]
+150 22.1.8184 C [excluded]
+151 22.1.8283 C [excluded]
+152 22.1.8325 A [excluded]
+153 22.1.8334 U [excluded]
+154 22.1.8337 C [excluded]
+155 22.1.8403 A [excluded]
+156 22.1.8412 U [excluded]
+157 22.1.8415 C [excluded]
+158 22.1.8451 A [excluded]
+159 22.1.8461 U [excluded]
+160 22.1.8464 C [excluded]
+161 22.1.8546 A [excluded]
+162 22.1.8556 U [excluded]
+163 22.1.8559 A [excluded]
+164 22.1.8577 U [excluded]
+165 22.1.8578 C [excluded]
+166 22.1.8645 C [excluded]
+167 22.1.8720 C [excluded]
+168 22.1.8745 A [excluded]
+169 22.1.8754 U [excluded]
+170 22.1.8755 C [excluded]
+171 22.1.8849 C [excluded]
+172 22.1.8897 A [excluded]
+173 22.1.8906 U [excluded]
+174 22.1.8911 C [excluded]
+175 22.1.8959 C [excluded]
+176 22.1.9006 A [excluded]
+177 22.1.9015 U [excluded]
+178 22.1.9022 C [excluded]
+179 22.1.9113 C [excluded]
+180 22.1.9140 A [excluded]
+181 22.1.9149 U [excluded]
+182 22.1.9156 C [excluded]
+183 22.1.9240 C [excluded]
+184 22.1.9286 A [excluded]
+185 22.1.9295 U [excluded]
+186 22.1.9302 C [excluded]
+187 22.1.9358 A [excluded]
+188 22.1.9367 U [excluded]
+189 22.1.9382 C [excluded]
+190 22.1.9433 C [excluded]
+191 22.1.9460 A [excluded]
+192 22.1.9469 U [excluded]
+193 22.1.9482 C [excluded]
+194 22.1.9542 A [excluded]
+195 22.1.9551 U [excluded]
+196 22.1.9566 C [excluded]
+197 22.1.9596 U [excluded]
+198 22.1.9646 A [excluded]
+199 22.1.9661 U [excluded]
+200 22.1.9662 C [excluded]
+201 22.1.9716 C [excluded]
+202 22.1.9792 C [excluded]
+203 22.1.9881 C [excluded]
+204 22.1.9939 A [excluded]
+205 22.1.9948 U [excluded]
+206 22.1.9951 C [excluded]
+207 22.1.10017 C [excluded]
+208 22.1.10100 C [excluded]
+209 22.1.10161 C [excluded]
+210 22.1.10172 A [excluded]
+211 22.1.10181 U [excluded]
+212 22.1.10184 C [excluded]
+213 22.1.10218 U [excluded]
+214 22.1.10219 C [excluded]
+215 22.1.10304 C [excluded]
+216 22.1.10326 C [excluded]
+217 22.1.10380 A [excluded]
+218 22.1.10389 U [excluded]
+219 22.1.10392 C [excluded]
+220 22.1.10446 C [excluded]
+221 22.1.10522 C [excluded]
+222 22.1.10545 A [excluded]
+223 22.1.10554 U [excluded]
+224 22.1.10557 C [excluded]
+225 22.1.10612 C [excluded]
+226 22.1.10658 C [excluded]
+227 22.1.10677 A [excluded]
+228 22.1.10689 U [excluded]
+229 22.1.10690 C [excluded]
+230 22.1.10731 C [excluded]
+231 22.1.10806 C [excluded]
+232 22.1.10844 C [excluded]
+233 22.1.10886 C [excluded]
+234 22.1.10941 C [excluded]
+235 22.1.10986 C [excluded]
+236 22.1.11002 A [excluded]
+237 22.1.11011 U [excluded]
+238 22.1.11012 C [excluded]
+239 22.1.11072 C [excluded]
+240 22.1.11134 C [excluded]
+241 22.1.11172 C [excluded]
+242 22.1.11212 C [excluded]
+243 22.1.11216 A [excluded]
+244 22.1.11225 U [excluded]
+245 22.1.11226 C [excluded]
+246 22.1.11300 C [excluded]
+247 22.1.11373 C [excluded]
+248 22.1.11437 C [excluded]
+249 22.1.11457 A [excluded]
+250 22.1.11466 U [excluded]
+251 22.1.11467 C [excluded]
+252 22.1.11506 C [excluded]
+253 22.1.11567 C [excluded]
+254 22.1.11613 C [excluded]
+255 22.1.11648 C [excluded]
+256 22.1.11652 A [excluded]
+257 22.1.11661 U [excluded]
+258 22.1.11664 C [excluded]
+259 22.1.11743 C [excluded]
+260 22.1.11796 C [excluded]
+261 22.1.11832 A [excluded]
+262 22.1.11841 U [excluded]
+263 22.1.11842 C [excluded]
+264 22.1.11891 C [excluded]
+265 22.1.11942 C [excluded]
+266 22.1.11978 A [excluded]
+267 22.1.11987 U [excluded]
+268 22.1.11990 C [excluded]
+269 22.1.12041 C [excluded]
+270 22.1.12062 C [excluded]
+271 22.1.12151 C [excluded]
+272 22.1.12163 A [excluded]
+273 22.1.12172 U [excluded]
+274 22.1.12175 C [excluded]
+275 22.1.12234 C [excluded]
+276 22.1.12301 C [excluded]
+277 22.1.12330 C [excluded]
+278 22.1.12374 C [excluded]
+279 22.1.12382 A [excluded]
+280 22.1.12391 U [excluded]
+281 22.1.12392 C [excluded]
+282 22.1.12465 C [excluded]
+283 22.1.12495 C [excluded]
+284 22.1.12548 C [excluded]
+285 22.1.12571 A [excluded]
+286 22.1.12580 U [excluded]
+287 22.1.12581 C [excluded]
+288 22.1.12634 C [excluded]
+289 22.1.12704 C [excluded]
+290 22.1.12739 C [excluded]
+291 22.1.12743 A [excluded]
+292 22.1.12752 U [excluded]
+293 22.1.12753 C [excluded]
+294 22.1.12822 C [excluded]
+295 22.1.12864 C [excluded]
+296 22.1.12928 C [excluded]
+297 22.1.12939 A [excluded]
+298 22.1.12948 U [excluded]
+299 22.1.12951 C [excluded]
+300 22.1.13028 C [excluded]
+301 22.1.13077 C [excluded]
+302 22.1.13115 C [excluded]
+303 22.1.13159 A [excluded]
+304 22.1.13168 U [excluded]
+305 22.1.13169 C [excluded]
+306 22.1.13229 C [excluded]
+307 22.1.13284 C [excluded]
+308 22.1.13314 C [excluded]
+309 22.1.13318 A [excluded]
+310 22.1.13327 U [excluded]
+311 22.1.13328 C [excluded]
+312 22.1.13398 C [excluded]
+313 22.1.13546 C [excluded]
+314 22.1.13595 C [excluded]
+315 22.1.13657 C [excluded]
+316 22.1.13666 A [excluded]
+317 22.1.13675 U [excluded]
+318 22.1.13676 C [excluded]
+319 22.1.13772 C [excluded]
+320 22.1.13810 C [excluded]
+321 22.1.13880 C [excluded]
+322 22.1.13897 A [excluded]
+323 22.1.13906 U [excluded]
+324 22.1.13909 C [excluded]
+325 22.1.13972 C [excluded]
+326 22.1.14028 C [excluded]
+327 22.1.14040 A [excluded]
+328 22.1.14049 U [excluded]
+329 22.1.14050 C [excluded]
+330 22.1.14111 C [excluded]
+331 22.1.14155 C [excluded]
+332 22.1.14186 A [excluded]
+333 22.1.14195 U [excluded]
+334 22.1.14196 C [excluded]
+335 22.1.14265 C [excluded]
+336 22.1.14309 C [excluded]
+337 22.1.14332 A [excluded]
+338 22.1.14341 U [excluded]
+339 22.1.14344 C [excluded]
+340 22.1.14402 C [excluded]
+341 22.1.14434 C [excluded]
+342 22.1.14474 C [excluded]
+343 22.1.14498 A [excluded]
+344 22.1.14507 U [excluded]
+345 22.1.14510 C [excluded]
+346 22.1.14564 C [excluded]
+347 22.1.14612 C [excluded]
+348 22.1.14644 A [excluded]
+349 22.1.14655 U [excluded]
+350 22.1.14658 C [excluded]
+351 22.1.14709 C [excluded]
+352 22.1.14751 C [excluded]
+353 22.1.14800 A [excluded]
+354 22.1.14809 U [excluded]
+355 22.1.14812 C [excluded]
+356 22.1.14877 C [excluded]
+357 22.1.14937 C [excluded]
+358 22.1.15005 C [excluded]
+359 22.1.15014 A [excluded]
+360 22.1.15023 U [excluded]
+361 22.1.15026 C [excluded]
+362 22.1.15090 C [excluded]
+363 22.1.15152 C [excluded]
+364 22.1.15221 C [excluded]
+365 22.1.15240 A [excluded]
+366 22.1.15249 U [excluded]
+367 22.1.15250 C [excluded]
+368 22.1.15323 C [excluded]
+369 22.1.15389 C [excluded]
+370 22.1.15450 C [excluded]
+371 22.1.15474 A [excluded]
+372 22.1.15483 U [excluded]
+373 22.1.15484 C [excluded]
+374 22.1.15529 C [excluded]
+375 22.1.15574 C [excluded]
+376 22.1.15627 C [excluded]
+377 22.1.15650 A [excluded]
+378 22.1.15659 U [excluded]
+379 22.1.15662 C [excluded]
+380 22.1.15702 C [excluded]
+381 22.1.15735 C [excluded]
+382 22.1.15792 C [excluded]
+383 22.1.15798 A [excluded]
+384 22.1.15808 U [excluded]
+385 22.1.15810 C [excluded]
+386 22.1.15844 C [excluded]
+387 22.1.15897 A [excluded]
+388 22.1.15906 U [excluded]
+389 22.1.15907 C [excluded]
+390 22.1.15960 C [excluded]
+391 22.1.15988 A [excluded]
+392 22.1.15997 U [excluded]
+393 22.1.16005 C [excluded]
+394 22.1.16034 C [excluded]
+395 22.1.16067 A [excluded]
+396 22.1.16076 U [excluded]
+397 22.1.16079 C [excluded]
+398 22.1.16111 C [excluded]
+399 22.1.16158 C [excluded]
+400 22.1.16176 A [excluded]
+401 22.1.16185 U [excluded]
+402 22.1.16188 C [excluded]
+403 22.1.16232 C [excluded]
+404 22.1.16285 A [excluded]
+405 22.1.16294 U [excluded]
+406 22.1.16297 C [excluded]
+407 22.1.16342 C [excluded]
+408 22.1.16396 A [excluded]
+409 22.1.16405 U [excluded]
+410 22.1.16408 C [excluded]
+411 22.1.16448 C [excluded]
+412 22.1.16497 A [excluded]
+413 22.1.16506 U [excluded]
+414 22.1.16509 C [excluded]
+415 22.1.16559 C [excluded]
+416 22.1.16577 A [excluded]
+417 22.1.16586 U [excluded]
+418 22.1.16589 C [excluded]
+419 22.1.16625 C [excluded]
+420 22.1.16657 C [excluded]
+421 22.1.16666 A [excluded]
+422 22.1.16675 U [excluded]
+423 22.1.16678 C [excluded]
+424 22.1.16712 C [excluded]
+425 22.1.16760 C [excluded]
+426 22.1.16766 A [excluded]
+427 22.1.16775 U [excluded]
+428 22.1.16776 C [excluded]
+429 22.1.16823 C [excluded]
+430 22.1.16859 C [excluded]
+431 22.1.16875 A [excluded]
+432 22.1.16884 U [excluded]
+433 22.1.16887 C [excluded]
+434 22.1.16943 C [excluded]
+435 22.1.16990 U [excluded]
+436 22.1.17003 C [excluded]
+437 22.1.17010 U [excluded]
+438 22.1.17013 C [excluded]
+439 22.1.17034 U [excluded]
+440 22.1.17037 C [excluded]
+441 22.1.17049 U [excluded]
+442 22.1.17062 U [excluded]
+443 22.1.17067 C [excluded]
+444 22.1.17084 A [excluded]
+445 22.1.17093 U [excluded]
+446 22.1.17095 C [excluded]
+447 22.1.17117 U [excluded]
+448 22.1.17127 U [excluded]
+449 22.1.17130 C [excluded]
+450 22.1.17169 C [excluded]
+451 22.1.17218 C [excluded]
+452 22.1.17288 C [excluded]
+453 22.1.17304 A [excluded]
+454 22.1.17313 U [excluded]
+455 22.1.17314 C [excluded]
+456 22.1.17376 C [excluded]
+457 22.1.17394 U [excluded]
+458 22.1.17476 C [excluded]
+459 22.1.17501 A [excluded]
+460 22.1.17510 U [excluded]
+461 22.1.17512 C [excluded]
+462 22.1.17634 C [excluded]
+463 22.1.17726 C [excluded]
+464 22.1.17802 C [excluded]
+465 22.1.17887 C [excluded]
+466 22.1.17951 C [excluded]
+467 22.1.18041 C [excluded]
+468 22.1.18045 A [excluded]
+469 22.1.18060 U [excluded]
+470 22.1.18062 C [excluded]
+471 22.1.18090 A [excluded]
+472 22.1.18099 U [excluded]
+473 22.1.18100 C [excluded]
+474 22.1.18128 A [excluded]
+475 22.1.18137 U [excluded]
+476 22.1.18138 C [excluded]
+477 22.1.18160 A [excluded]
+478 22.1.18169 U [excluded]
+479 22.1.18170 C [excluded]
+480 22.1.18188 A [excluded]
+481 22.1.18197 U [excluded]
+482 22.1.18200 C [excluded]
+483 22.1.18210 A [excluded]
+484 22.1.18221 U [excluded]
+485 22.1.18222 C [excluded]
+486 22.1.18256 A [excluded]
+487 22.1.18265 U [excluded]
+488 22.1.18268 C [excluded]
+489 22.1.18307 C [excluded]
+490 22.1.18349 A [excluded]
+491 22.1.18358 U [excluded]
+492 22.1.18359 C [excluded]
+493 22.1.18394 C [excluded]
+494 22.1.18408 A [excluded]
+495 22.1.18417 U [excluded]
+496 22.1.18418 C [excluded]
+497 22.1.18481 A [excluded]
+498 22.1.18490 U [excluded]
+499 22.1.18491 C [excluded]
+500 22.1.18509 C [excluded]
+501 22.1.18554 C [excluded]
+502 22.1.18625 C [excluded]
+503 22.1.18690 C [excluded]
+504 22.1.18733 C [excluded]
+505 22.1.18756 A [excluded]
+506 22.1.18765 U [excluded]
+507 22.1.18766 C [excluded]
+508 22.1.18793 A [excluded]
+509 22.1.18802 U [excluded]
+510 22.1.18805 C [excluded]
+511 22.1.18823 A [excluded]
+512 22.1.18832 U [excluded]
+513 22.1.18833 C [excluded]
+514 22.1.18852 C [excluded]
+515 22.1.18861 A [excluded]
+516 22.1.18870 U [excluded]
+517 22.1.18871 C [excluded]
+518 22.1.18913 A [excluded]
+519 22.1.18922 U [excluded]
+520 22.1.18923 C [excluded]
+521 22.1.18941 C [excluded]
+522 22.1.18962 A [excluded]
+523 22.1.18980 U [excluded]
+524 22.1.18982 C [excluded]
+525 22.1.19035 C [excluded]
+526 22.1.19105 C [excluded]
+527 22.1.19164 C [excluded]
+528 22.1.19284 C [excluded]
+529 22.1.19343 C [excluded]
+530 22.1.19394 A [excluded]
+531 22.1.19403 U [excluded]
+532 22.1.19407 C [excluded]
+533 22.1.19476 C [excluded]
+534 22.1.19564 C [excluded]
+535 22.1.19626 C [excluded]
+536 22.1.19737 C [excluded]
+537 22.1.19784 C [excluded]
+538 22.1.19836 A [excluded]
+539 22.1.19847 U [excluded]
+540 22.1.19852 C [excluded]
+541 22.1.19895 C [excluded]
+542 22.1.19921 C [excluded]
+543 22.1.19967 C [excluded]
+544 22.1.19991 C [excluded]
+545 22.1.20020 A [excluded]
+546 22.1.20029 U [excluded]
+547 22.1.20034 C [excluded]
+548 22.1.20106 C [excluded]
+549 22.1.20160 C [excluded]
+550 22.1.20219 C [excluded]
+551 22.1.20297 C [excluded]
+552 22.1.20356 C [excluded]
+553 22.1.20420 C [excluded]
+554 22.1.20500 C [excluded]
+555 22.1.20540 C [excluded]
+556 22.1.20573 A [excluded]
+557 22.1.20582 U [excluded]
+558 22.1.20583 C [excluded]
+559 22.1.20634 C [excluded]
+560 22.1.20708 C [excluded]
+561 22.1.20777 C [excluded]
+562 22.1.20835 C [excluded]
+563 22.1.20921 C [excluded]
+564 22.1.20960 C [excluded]
+565 22.1.21005 C [excluded]
+566 22.1.21016 A [excluded]
+567 22.1.21025 U [excluded]
+568 22.1.21026 C [excluded]
+569 22.1.21080 C [excluded]
+570 22.1.21118 C [excluded]
+571 22.1.21172 C [excluded]
+572 22.1.21239 C [excluded]
+573 22.1.21352 C [excluded]
+574 22.1.21396 C [excluded]
+575 22.1.21416 A [excluded]
+576 22.1.21425 U [excluded]
+577 22.1.21426 C [excluded]
+578 22.1.21506 C [excluded]
+579 22.1.21573 C [excluded]
+580 22.1.21644 C [excluded]
+581 22.1.21759 C [excluded]
+582 22.1.21839 A [excluded]
+583 22.1.21848 U [excluded]
+584 22.1.21849 C [excluded]
+585 22.1.21922 C [excluded]
+586 22.1.22063 C [excluded]
+587 22.1.22169 C [excluded]
+588 22.1.22263 C [excluded]
+589 22.1.22284 A [excluded]
+590 22.1.22293 U [excluded]
+591 22.1.22294 C [excluded]
+592 22.1.22375 C [excluded]
+593 22.1.22544 C [excluded]
+594 22.1.22655 C [excluded]
+595 22.1.22731 C [excluded]
+596 22.1.22788 C [excluded]
+597 22.1.22902 C [excluded]
+598 22.1.22983 C [excluded]
+599 22.1.22994 A [excluded]
+600 22.1.23010 U [excluded]
+601 22.1.23011 C [excluded]
+602 22.1.23089 C [excluded]
+603 22.1.23120 A [excluded]
+604 22.1.23129 U [excluded]
+605 22.1.23130 C [excluded]
+606 22.1.23226 C [excluded]
+607 22.1.23493 C [excluded]
+608 22.1.23705 C [excluded]
+609 22.1.23846 C [excluded]
+610 22.1.23955 C [excluded]
+611 22.1.24017 C [excluded]
+612 22.1.24035 A [excluded]
+613 22.1.24047 U [excluded]
+614 22.1.24048 C [excluded]
+615 22.1.24133 C [excluded]
+616 22.1.24302 C [excluded]
+617 22.1.24431 C [excluded]
+618 22.1.24492 A [excluded]
+619 22.1.24501 U [excluded]
+620 22.1.24502 C [excluded]
+621 22.1.24582 C [excluded]
+622 22.1.24821 C [excluded]
+623 22.1.24920 C [excluded]
+624 22.1.25037 C [excluded]
+625 22.1.25191 C [excluded]
+626 22.1.25362 A [excluded]
+627 22.1.25371 U [excluded]
+628 22.1.25372 C [excluded]
+629 22.1.25452 C [excluded]
+630 22.1.25652 C [excluded]
+631 22.1.25921 C [excluded]
+632 22.1.26077 C [excluded]
+633 22.1.26195 C [excluded]
+634 22.1.26293 C [excluded]
+635 22.1.26304 A [excluded]
+636 22.1.26313 U [excluded]
+637 22.1.26314 C [excluded]
+638 22.1.26408 C [excluded]
+639 22.1.26493 C [excluded]
+640 22.1.26579 C [excluded]
+641 22.1.26689 C [excluded]
+642 22.1.26740 C [excluded]
+643 22.1.26847 C [excluded]
+644 22.1.26958 C [excluded]
+645 22.1.27048 C [excluded]
+646 22.1.27169 C [excluded]
+647 22.1.27246 C [excluded]
+648 22.1.27301 C [excluded]
+649 22.1.27345 C [excluded]
+650 22.1.27394 A [excluded]
+651 22.1.27403 U [excluded]
+652 22.1.27404 C [excluded]
+653 22.1.27475 C [excluded]
+654 22.1.27527 C [excluded]
+655 22.1.27615 C [excluded]
+656 22.1.27706 C [excluded]
+657 22.1.27761 C [excluded]
+658 22.1.27810 C [excluded]
+659 22.1.27893 C [excluded]
+660 22.1.27941 C [excluded]
+661 22.1.27976 A [excluded]
+662 22.1.27987 U [excluded]
+663 22.1.27988 C [excluded]
+664 22.1.28107 C [excluded]
+665 22.1.28180 C [excluded]
+666 22.1.28266 C [excluded]
+667 22.1.28389 C [excluded]
+668 22.1.28425 C [excluded]
+669 22.1.28581 C [excluded]
+670 22.1.28689 C [excluded]
+671 22.1.28847 C [excluded]
+672 22.1.28931 C [excluded]
+673 22.1.28961 A [excluded]
+674 22.1.28975 U [excluded]
+675 22.1.28977 C [excluded]
+676 22.1.29033 C [excluded]
+677 22.1.29164 C [excluded]
+678 22.1.29219 C [excluded]
+679 22.1.29228 A [excluded]
+680 22.1.29238 U [excluded]
+681 22.1.29241 C [excluded]
+682 22.1.29364 C [excluded]
+683 22.1.29490 C [excluded]
+684 22.1.29533 C [excluded]
+685 22.1.29623 A [excluded]

@@ -1,0 +1,584 @@
+1 L135.1 user [automated context omitted]
+need to continue work on the knowledge/ stuff with cursor. see the latest work there and then let's deliberate
+2 L135.2 assistant I’ll read the latest Knowledge changes and handoffs, then we can deliberate on the work-and-time model Cursor raised. I won’t change anything yet.
+
+3 L135.22 assistant I’ve read the latest Cursor conversation, inspected the changes, and checked the live map. Nothing changed.
+
+**Where it stands**
+- The wheel, search, neighborhood view, and keep-edge action exist.
+- The live map shows **105 proposed placements and 95 proposed edges**, still staged—not accepted.
+- The second mapping wave stopped; its fragments remain unmerged.
+- **Work identity and binding history are still discussion, not implementation.**
+
+Your last point is the right place to resume. The system can currently answer *“what is this about?”* much better than *“what work did this serve, and what held at that time?”*
+
+I agree with Cursor’s direction, but would tighten three things:
+
+**Relevance is not adoption.** A paper can inform Obelisk without Obelisk endorsing its conclusions. A proposal can belong to a work without ever becoming binding. Work membership and operative commitments must be distinguishable.
+
+**There are two different clocks.** When something became operative is different from when the system learned or recorded that fact. Importing an old decision today must not make today its effective date. Unknown historical dates must remain unknown.
+
+**An absent end date cannot automatically mean “still binding.”** For recovered material, it may mean we simply haven’t established what superseded it. Otherwise ingestion quietly resurrects abandoned positions.
+
+That gives us a useful target: open a work and see **its current commitments, their supporting material, and the changes that produced them**—while retaining relevant proposals and historical positions without presenting them as current authority.
+
+I’d settle that meaning of “binding” before discussing storage or wheel colors: **operative within the work, not merely present, relevant, or believed true.**
+4 L135.23 user [automated context omitted]
+so what do you think is the right follow up for cursor?
+5 L135.25 assistant I’d have Cursor **work through one real historical change before designing the general layer**. That will expose what “binding” actually needs to mean.
+
+Send this:
+
+> Before resuming mapping, work out the smallest work-and-time extension against the existing stores. No edits or worker launches yet.
+>
+> Pick one documented change of position from the existing material. Show how the system would represent:
+> - Which work it concerns, independently of its folder.
+> - Relevant material versus a proposal versus an adopted position.
+> - When that position became operative, when it stopped, and when we recorded those facts.
+> - The evidence for each transition, leaving unknowns explicitly unknown.
+>
+> Demonstrate the answers to three questions: **What holds now? What held on a specified past date? What changed, and why?**
+>
+> Keep the original sources intact. Don’t infer adoption from inclusion, or current authority from an absent end date. A source can serve multiple works; literature citations need not become project commitments.
+>
+> Then propose the minimum changes to the existing records and read paths, with concrete example records and acceptance tests. Reconcile this with the existing “project is a note” design rather than quietly introducing a competing project system.
+
+That’s the right next step: test the semantics on actual history before encoding them across thousands of records.
+6 L135.26 user [automated context omitted]
+The case is the Meridian shape on 10 October 2026, in `notes/recovered/WILL-WORDS.md` (`note-529b1aa770d1c56332768cbbb99ec47d`). The work is the project note `notes/recovered/MERIDIAN.md` (`note-f175e8908910e893d0903c1d3ec9a25a`). The folder `notes/recovered/` and the export folder named in the deliberation are not the work. Location of the board was left open in that note.
+The note's own rule is the admission rule: only Will's words change a tag. `RULED` is adopted, `PROPOSED` is not, `OPEN` is unresolved. The advisor's ledger in `meridian-source-recovery/meridian-deliberation-20261010/LEDGER.md` says the same, and its header says the ledger is not the governing record. `SYSTEM-BOUNDARY.md` is named as what governs, and it has no source id in the stores, so those compiled `RULED` rows stay unknown.
+## What the sources support
+At 10:38 CDT (uuid `d7ec9c81`) Will said it is not the 13 parts anymore, it is the 1-2-3, and "mine." The advisor tagged that `RULED` and read "mine" as a location. At 13:46 CDT (uuid `633b667c`) Will said they were not ruling yet, and that he edits Meridian, at least the A, and selects which one is operative. The note withdraws the 10:38 `RULED` tags and withdraws the location reading. The 1-2-3 sentence remains his stated position in the deliberation. Location stays `OPEN`. The ledger's correction says rows for the thirteen-part shape and the root placement keep their prior status. Nothing in either file ends those prior rows.
+The 10-05 orienting board is named, with a hash `671c117c…` recorded in the ledger. That file is not a source id in the stores. Its operative start and stop are unknown. Being on the read list does not adopt it.
+At 14:46 CDT (uuid `aa82410f`) Will named two invariants for the research pass: he determines A in sentence form, and the OS agents see V. Level 1 is A, and there are two more levels. The note's advisor reading says this does not change any tag in `SYSTEM-BOUNDARY`. That update is unknown.
+## The three answers
+**What holds now (13 November 2026)?** No adopted holding has a known interval that contains this date. The 14:46 invariants are his words at that moment, and their force after that moment is unknown. An absent end is not treated as still in force.
+**What held at 11:00 CDT on 10 October 2026?** One open proposal: the advisor's reading that "mine" meant a location, attested from 10:38 and ended at 13:46. The 1-2-3 sentence was not adopted. Whether the thirteen-part shape was still the prior ruling is unknown.
+**What changed, and why?** At 13:46 the location proposal ended, and the 10:38 `RULED` tags were withdrawn, because Will said they were not ruling and that "mine" means authorship and selection. Recorded in the note at 13:46 CDT. That is not the time a holding line would be appended.
+## Minimum record
+One append-only store, `ingest/holdings.jsonl`. Edges, mappings, proposals, and impressions stay as they are. A line is an attestation. A later line may name an earlier `hid` in `ends`. The earlier line is not rewritten. `null` means unknown, and a query does not coerce it.
+A date D is inside a holding only when `operative_from` and `operative_until` are both known and `from ≤ D < until`. A single moment is recorded by setting both bounds to that moment. `holds(project, D)` returns `adopted` rows inside D. It also returns, separately, proposals inside D and unknowns that mention D but have a null bound. Those three lists are not merged.
+`hid` is the hash of the assertion excluding `recorded_at`, so appending the same attestation twice adds nothing. `recorded_at` is the append time.
+```json
+{"hid":"<hash>","project":"note-f175e8908910e893d0903c1d3ec9a25a","about":"note-529b1aa770d1c56332768cbbb99ec47d","locator":"uuid:d7ec9c81","stance":"proposal","operative_from":"2026-10-10T10:38:38-05:00","operative_until":"2026-10-10T13:46:11-05:00","ends":null,"evidence_source":"note-529b1aa770d1c56332768cbbb99ec47d","evidence_locator":"uuid:633b667c","created_by":"person","recorded_at":"<append time>"}
+```
+That row is the location reading: a proposal, open from 10:38, ended at 13:46, with the withdrawal as its evidence. It is not an adopted position.
+```json
+{"hid":"<hash>","project":"note-f175e8908910e893d0903c1d3ec9a25a","about":"note-529b1aa770d1c56332768cbbb99ec47d","locator":"uuid:633b667c","stance":"proposal","operative_from":"2026-10-10T13:46:11-05:00","operative_until":"2026-10-10T13:46:11-05:00","ends":null,"evidence_source":"note-529b1aa770d1c56332768cbbb99ec47d","evidence_locator":"uuid:633b667c","created_by":"person","recorded_at":"<append time>"}
+```
+That row is the 1-2-3 sentence as his stated position at 13:46, explicitly not a ruling. The point interval does not answer "what holds now."
+The thirteen-part board gets no row. There is no `about` id to point at, and no source in the stores adopts or ends it. The gap stays a gap.
+A second project is the same shape with a different `project` note id. `note-7157b15bd0ac9d22128c873c7edc8bbd` says in its own header that it is a historical statement and not an adopted Obelisk testing requirement. Its title and its Discord origin do not file it under a work. A `cites` row in `ingest/edges.jsonl`, OpenAlex or kept, is unchanged and is not a holding. The session order's mention of deontic logic is a proposal in that note, not a commitment.
+## Read path
+`retrieval.holdings(project, as_of)` reads the one store and applies the interval rule. `neighborhood` gains a `holdings` key when the seed is the project note. It does not move those rows into Cites or Human. `GET /holdings?project=&as_of=` on the existing local view returns the three lists. `tools/refresh.py` does not append holdings. The note body is not written.
+The project remains the note. There is no work table and no folder register. Writing the note is still how a project comes to exist. A holding is an assertion about that note, the way a kept edge is an assertion about two sources. Pins typed in the note stay pins.
+## Acceptance tests
+- A path under `notes/recovered/` or `meridian-source-recovery/` appends no holding.
+- A `cites` edge appends no holding, and `holds` does not list its target.
+- `stance: proposal` is absent from the adopted list.
+- A row with either bound `null` is in the unknown list for a date it mentions, and in neither the adopted nor the proposal list.
+- The 10:38–13:46 proposal is in the proposal list at 11:00 CDT on 10 October and absent from it at 14:00.
+- No adopted row from this case is returned for 13 November 2026.
+- Appending an `ends` line leaves the earlier line byte-for-byte.
+- The same `about` id may be stored under two project note ids.
+- `project` must be an existing note id. A folder path is rejected.
+- Re-appending the same attestation adds zero lines.
+- `refresh` leaves `ingest/holdings.jsonl` unchanged, and the two note bodies stay unchanged.
+7 L135.28 assistant This is a useful case study, but **I’d send it back for one correction pass before implementation.** The source discipline is good; the temporal model has several problems.
+
+**1. It cannot represent an ongoing commitment.**  
+Requiring both bounds to be known means an adopted position cannot appear as current until its ending is known. My earlier warning concerned *missing evidence*, not deliberately open-ended commitments. “Known ongoing” and “end unknown” need different representations.
+
+**2. Its point intervals are empty.**  
+Under `from ≤ D < until`, setting both bounds to the same moment matches no date—not even that moment. A statement observed at a moment should be represented as an observation or event, not a zero-length holding.
+
+**3. Correcting a misreading is different from ending a commitment.**  
+The advisor’s withdrawn `RULED` classification does not establish that Will adopted something and later revoked it. The system must distinguish **“the work changed”** from **“our account of the work was corrected.”** Otherwise it manufactures historical commitments.
+
+**4. The rows don’t clearly identify the assertion or its author.**  
+The location interpretation and the 1-2-3 position are different assertions concerning the same note. They need distinguishable identities and explicit content or precise anchors. Also, `created_by: person` cannot stand for both the advisor who interpreted something and whoever entered the attestation.
+
+**5. The tests need a positive case.**  
+A system that always returns an empty adopted list passes most of these tests. Demonstrate one evidenced adoption, its appearance while operative, and its disappearance after an evidenced supersession. If Meridian lacks that example, use another documented case rather than inventing one.
+
+I’d send Cursor:
+
+> Keep the source analysis and the project-note identity. Revise the temporal semantics to distinguish ongoing from unknown, momentary observations from intervals, and corrections of interpretation from changes in the work. Separate assertion authorship from record authorship. Explain how appended `ends` records affect the read result. Then demonstrate a positive adopted-holding lifecycle alongside this Meridian correction case. No implementation yet.
+
+The next step is proving that the model can recover a genuine commitment—not only avoid asserting one.
+8 L135.29 user [automated context omitted]
+The source analysis and the project identity stay. The work is the note `note-f175e8908910e893d0903c1d3ec9a25a`. The evidence note is `note-529b1aa770d1c56332768cbbb99ec47d`. The 10:38 sentence and the 13:46 withdrawal are a correction of an interpretation. They are not a change in what the work held.
+## Temporal values
+A line has one shape.
+An **observation** has `at`. It records that something was said or seen then. It never matches "what holds." Setting the two bounds of an interval to the same instant is not an observation, and that form is rejected.
+An **interval** has `operative_from` and `operative_until`. The end has three values. A datetime means it stopped then. `ongoing` means the asserter said it is in force and named no stop. `null` means unknown. Unknown matches no date. Ongoing matches every date on or after the start, until a valid end closes it. Nothing is stored as ongoing because the end was left blank.
+## Correction and change
+A **correction** names an earlier line with `corrects`. It says that line misread the sources. The work did not change at the correction time. After the fold, the corrected line is absent from the force lists at every date, including dates before the correction was noticed. It remains on disk and appears in the corrected list with the line that corrected it.
+An **end** names an earlier interval with `ends` and gives the stop time. The work held that interval up to the stop and not after. Dates before the stop still return it.
+## Authorship
+`assertion_by` is whose words carry the stance. `recorded_by` is who appended the line. They are different fields. Will's 13:46 words can be `assertion_by: "will"` on a line appended later by someone else. The advisor's `RULED` tag is `assertion_by: "advisor"` even where the advisor claims to be reporting Will. An adopted interval is valid only when `assertion_by` is Will, because that is the rule in the evidence note. An end of that interval is valid on the same condition. An advisor's end is stored as a proposal to stop, and the fold does not apply it.
+## How an end changes the read
+Lines are folded in append order. A corrected line, and a corrected end, drop out of the fold. For each remaining interval, the effective stop is the time on the earliest valid end that names it. If two valid ends name different times, the stop becomes unknown and the row leaves the force lists for a conflict list. The original line is not rewritten: a line that says `ongoing` stays `ongoing` on disk while the fold reads the end.
+With no valid end, `ongoing` matches now. With a valid end at time T, the interval matches dates from the start up to T and matches none after T.
+## The correction
+Three lines, all about the project note, all with evidence in the Will note.
+The 10:38 utterance is an observation. `at` is `2026-10-10T10:38:38-05:00`, locator `uuid:d7ec9c81`, `assertion_by` Will. He said it is the 1-2-3 and "mine." That observation does not adopt anything.
+The advisor's tag is a separate interval: stance adopted, from that same instant, `operative_until` ongoing, `assertion_by` advisor, locator the 10:38 tag. A second advisor interval reads "mine" as a location. Both are interpretations.
+The 13:46 utterance is a correction, `assertion_by` Will, locator `uuid:633b667c`. It `corrects` both advisor intervals. His words are that they were not ruling, and that "mine" means he edits it and selects which one is operative.
+Read at 11:00 CDT on 10 October, and read now: the adopted list does not contain the 1-2-3 shape or a location. Both advisor intervals are in the corrected list. The 10:38 observation is still an observation at 10:38. The thirteen-part shape and the root placement are untouched, which is what the ledger says when it keeps their prior status. Their force stays unknown, because no source id in the stores adopts or ends them. The 10-05 board still has no source id, so it still gets no row.
+## A holding that was adopted
+Alongside that, one interval from the same note.
+At 14:46 CDT, locator `uuid:2121c4a7`, Will said the one structural point he will not move is that level 1 is A and that there are two further levels. That is an adopted interval. `operative_from` is `2026-10-10T14:46:02-05:00`. `operative_until` is `ongoing`. `assertion_by` is Will. The evidence locator is that same uuid. `recorded_by` is whoever later appends the line, and `recorded_at` is that append time, not 14:46.
+Whether `SYSTEM-BOUNDARY` was edited is unknown. The advisor says it was not. That unknown is not an unknown stop. The holding is his position for the work. The file update is a different fact, and it has no source id here.
+No end of this interval appears in the note.
+Read at 11:00 CDT on 10 October: this holding is absent. It has not started. Read now: it is in the adopted list, because the stop is the explicit value `ongoing` and no valid end names it.
+The sentence in the same utterance that the agents see V is the same shape, with the same from-time and the same explicit ongoing force, from his calling it an invariant ruling. The advisor's note that other rulings are revisable inputs for the pass is `assertion_by` advisor. It does not end them.
+## What an end would do to that holding
+There is no such end in the sources. The fold, if a later line were appended with `ends` pointing at the structure holding, `operative_until` of `2026-10-20T00:00:00-05:00`, and `assertion_by` Will, would read as follows. The stored interval would still say `ongoing`. At 11:00 on 10 October the holding would still be absent. On 19 October it would be adopted. Now it would be absent, and the change list would show an end on 20 October whose evidence is that new line. An otherwise identical line with `assertion_by` advisor would leave the holding in the adopted list now, and would appear as a proposal to stop.
+A correction aimed at the structure holding would do the other thing. It would remove the holding from 19 October as well as from now, and the change list would say the adoption had been a misreading rather than a position the work left.
+9 L135.31 assistant This resolves the main temporal problems. I’m checking the 14:46 passage against the source before treating it as the positive adoption example.
+
+10 L135.35 assistant The temporal model is now workable. **I’d move Cursor to a small tested implementation, with one important source correction.**
+
+I checked the actual 14:46 passage. It supports adoption **as constraints for that research pass**. The surrounding record explicitly distinguishes those premises from changes to the governing `SYSTEM-BOUNDARY` record.
+
+So “Level 1 is A” is a positive adoption example—but **not sufficient evidence for an unqualified project-wide holding today**. The model needs to retain *where a commitment applies*, not merely which project it concerns. An ongoing constraint within a particular deliberation does not automatically govern the whole project indefinitely.
+
+Two implementation details also need tightening:
+
+- **Resolve corrections before folding intervals.** A correction of an end must restore the earlier interval; a correction of that correction must behave consistently. “Append order” alone doesn’t specify this.
+- **Define the historical query honestly.** As described, it returns our *current reconstruction* of what held on date D, incorporating later corrections. It does not return what the system knew on date D. That distinction can be documented without building another query mode now.
+
+I’d send:
+
+> Implement the smallest holdings reader, validation, and isolated tests using this revised model. Preserve the scope of the 14:46 adoption: premises for the research pass, not an established replacement of project-wide governance.
+>
+> Test observations, ongoing and unknown intervals, evidenced ends, conflicting ends, corrections of interpretations, and corrections of ends. Use explicitly synthetic fixtures where the sources lack an actual transition; never present those fixtures as recovered history.
+>
+> Keep live holdings unpopulated for this first increment. Demonstrate the Meridian example as a source-backed fixture. Leave refresh, existing stores, note bodies, UI, and bulk mapping unchanged.
+
+That gets us out of design iteration and into something executable without prematurely asserting historical authority.
+11 L135.36 user [automated context omitted]
+The holdings reader is in `tools/holdings.py`. It only reads and validates. `ingest/holdings.jsonl` was not created, and refresh, the existing stores, the notes, the view, and the mapping pass were left alone. Eighteen tests pass.
+`read` folds one project note at one instant. An observation matches only that instant. An interval with `operative_until` null matches nothing and is returned as unknown. `ongoing` matches from its start onward, and only when the line says so. A Will end closes an interval at its time without rewriting the line; an earlier instant stays in force. Two Will ends at different times put the interval in `conflicts` and out of force. A Will correction removes its target at every instant, including before the correction was noticed. Correcting an end restores the interval. An advisor cannot adopt, close, or correct.
+The Meridian lines live in the test fixture, with `provenance: "source"`. The 10:38 sentence is an observation. The advisor's `RULED` tag and location reading are proposals, and the 13:46 correction voids both, so neither is in force at 11:00 that morning. The 14:46 adoption is `scope: "pass"` with a null end: at 14:46 and now it sits in `unknown`, and it is absent from both `adopted` and `premises`. The pass end is not in the note, so the fixture does not treat those premises as still in force or as project governance.
+Ends, conflicts, and a pass that is explicitly ongoing are separate lines with `provenance: "synthetic"` and ids prefixed `syn-`. They are not part of the Meridian fixture.
+12 L135.37 assistant I’ll inspect the reader and run its tests, then identify the next useful step.
+
+13 L135.44 assistant Verified: **all 18 tests pass**, and no live holdings store exists. This is a completed reader increment—not another design proposal.
+
+I reproduced two gaps:
+
+- **An end can silently extend an already bounded interval.** An interval ending October 20 plus an end naming October 25 returns it as adopted on October 22, without a conflict. Conflicting explicit stops should not overwrite each other.
+- **Project validation checks spelling, not existence.** A fabricated but correctly formatted note ID passes. Real-data admission still needs to resolve project and evidence references.
+
+I’d send Cursor:
+
+> Fix the conflicting-stop case and add regression tests. Add reference-resolution checks at the real-data boundary, keeping synthetic fixtures independent.
+>
+> Then provide one read-only project/date command that shows **the assertion, its scope, its status, and the supporting source passage**—not merely IDs in buckets. Demonstrate it on the Meridian fixture.
+>
+> Keep live-store population, refresh, bulk mapping, and UI changes out of this increment.
+
+No further ontology round is needed now. The next useful result is being able to ask a dated question and read an intelligible, source-backed answer.
+14 L135.45 user [automated context omitted]
+Conflicting stops now disagree only in the gap between them. Before the earlier stop the holding is still in force; at and after the later stop it is ended. A source line has to resolve to a real note passage. A synthetic line never touches the notes. The live store is still absent.
+```text
+./.venv/bin/python tools/holdings.py \
+  --project note-f175e8908910e893d0903c1d3ec9a25a \
+  --as-of 2026-10-10T11:00:00-05:00 \
+  --fixture meridian
+```
+```text
+as of 2026-10-10T11:00:00-05:00
+project notes/recovered/MERIDIAN.md
+status: corrected
+scope: work
+asserted by: advisor
+source: notes/recovered/WILL-WORDS.md · uuid:d7ec9c81
+assertion: 2. 2026-10-10 10:38:38 CDT (uuid `d7ec9c81`). Answer to question 1 ("which page is MERIDIAN.md?")
+passage: Concretely: it is not the 13 parts anymore,  it is the 1 2 3, mine
+corrected by will · notes/recovered/WILL-WORDS.md · uuid:633b667c
+passage: We are not ruling on all of this yet. I mean that I edit MERIDIAN, at least I edit the A and select which one that is operative
+```
+That block is printed twice: once for the advisor's `RULED` tag, once for the location reading. Both cite the same sentence. Nothing at 11:00 is adopted.
+At `2026-10-10T14:46:02-05:00` the same command shows Will's utterance as an observation, and the pass premise as `status: unknown`, `scope: pass`. It is not adopted and not a premise in force. The passage is the research-pass paragraph beginning "i'm open to everything on this," including "the os agents see V."
+15 L135.47 assistant I’ll run the command and tests. The key check now is whether the report distinguishes the advisor’s two interpretations, rather than printing the same source passage twice.
+
+16 L135.54 assistant Verified: **23 tests pass**, the command runs, and the live store remains absent. Two specific fixes remain—not another design round.
+
+**The original stop bug is still present.**  
+The reader compares appended end records but ignores an explicit stop on the interval itself. I reran the original case:
+
+- Interval says October 20.
+- Appended end says October 25.
+- October 22 incorrectly returns **adopted**, not **conflict**.
+
+Include the interval’s own dated stop in that comparison. The gap-only conflict rule is sensible.
+
+**The report still doesn’t identify the assertions.**  
+`assertion:` prints the section heading, so the two different advisor interpretations produce identical blocks. Each record needs a precise anchor to the disputed **tag or interpretation**, with Will’s utterance shown separately as its evidence. Otherwise we have distinguishable IDs, but not distinguishable meanings.
+
+Send Cursor:
+
+> Add the original bounded-interval regression and fix it by including the interval’s explicit stop. Then anchor and display the two distinct advisor assertions—not the shared heading—alongside their evidence and correction. Add a test proving the rendered assertions differ. Keep the existing scope unchanged.
+
+Those are the remaining corrections to the increment already requested.
+17 L135.55 user [automated context omitted]
+An interval's own `operative_until` now counts as a stop. Before that instant the holding is in force; at it, and after, the holding is ended. If an end names a different time, that stop joins the gap, so the disagreement stays a conflict only between the two times.
+The two advisor readings are anchored to their own sentences in `WILL-WORDS.md`, not to the shared heading. At 11:00 on 10 October they render as separate assertions, each with Will's sentence as evidence and the 13:46 withdrawal as the correction. Their scope is still `work`. The 14:46 pass premise is unchanged.
+```text
+status: corrected
+scope: work
+asserted by: advisor
+source: notes/recovered/WILL-WORDS.md · uuid:d7ec9c81#answers question 1 as path A
+assertion: Advisor's reading, waiting for Will's confirmation: "mine" answers question 1 as path A. MERIDIAN.md is Will's page and holds his sentences. Until Will confirms, the reading stays PROPOSED.
+evidence: Concretely: it is not the 13 parts anymore,  it is the 1 2 3, mine
+corrected by will · notes/recovered/WILL-WORDS.md · uuid:633b667c
+correction: We are not ruling on all of this yet. I mean that I edit MERIDIAN, at least I edit the A and select which one that is operative
+status: corrected
+scope: work
+asserted by: advisor
+source: notes/recovered/WILL-WORDS.md · uuid:d7ec9c81#MERIDIAN is no longer the thirteen-part board of 10-05
+assertion: RULED (Will's words): MERIDIAN is no longer the thirteen-part board of 10-05. It is the 1-2-3: one axiom and two contained statements (21:24).
+evidence: Concretely: it is not the 13 parts anymore,  it is the 1 2 3, mine
+corrected by will · notes/recovered/WILL-WORDS.md · uuid:633b667c
+correction: We are not ruling on all of this yet. I mean that I edit MERIDIAN, at least I edit the A and select which one that is operative
+```
+Twenty-six tests pass, including one that requires those two rendered assertions to differ. The live store was not created.
+18 L135.58 assistant Verified: **26 tests pass**, the original stop regression behaves correctly, and the two assertions render distinctly. The reader increment is complete.
+
+The next step is actual use—not another design round. I’d send Cursor:
+
+> Promote the reviewed, source-backed Meridian records into the first live holdings set. Exclude every synthetic record. Preserve the corrections, pass scope, and unknown bounds exactly.
+>
+> Add an append-only, idempotent admission path using the existing validation and source resolution. Then show the same dated, source-backed report in the existing project neighborhood view, separate from citations and candidate links.
+>
+> Keep this bounded to Meridian. No bulk extraction, automatic admission through refresh, note rewriting, or wheel redesign.
+>
+> Demonstrate that reopening the project retrieves the persisted records and that repeating admission adds nothing.
+
+That takes this from a tested reader to a working piece of the Knowledge system.
+19 L135.59 user [automated context omitted]
+The eight reviewed Meridian lines are now the live set in `ingest/holdings.jsonl`. No synthetic record was admitted. The pass premise is still `scope: pass` with an unknown end, and the two corrections still point at the two advisor readings.
+Admission is append-only. The first call added 8. The second added 0 and left the file unchanged. Reopening the project from that file, with no fixture flag, returns the same 11:00 report: both advisor assertions, Will's sentence as evidence, and the 13:46 correction.
+The neighborhood serves that report at `GET /holdings`, separate from `/near`. Citations and candidate links are untouched. In the sidebar the report sits in its own Holdings section, above Cites, dated `2026-10-10T11:00:00-05:00` until you change the date. Reload the neighborhood plugin in Obsidian to see it. Refresh does not admit anything, and no note was rewritten.
+20 L135.61 assistant I’ll verify the persisted records and live endpoint, then check that the sidebar integration matches.
+
+21 L135.66 assistant Verified: **29 tests pass**, the eight live records are source-backed, `/holdings` returns the persisted report, and the installed plugin matches the source. I haven’t visually checked Obsidian.
+
+**The Meridian pilot is complete.** No further ontology round is needed.
+
+I’d give Cursor this next:
+
+> Replace the hardcoded October 10 default with “Now,” retaining explicit historical-date selection. Clearly label historical results as reconstructed using currently recorded evidence.
+>
+> Then demonstrate the same admission-and-read path for one second work, using a small reviewed, source-backed set. Remove the Meridian-only admission restriction without introducing project-specific logic elsewhere. Preserve unknowns; don’t manufacture current commitments to populate the view.
+
+That tests whether we’ve built a reusable knowledge layer rather than a Meridian demonstration.
+22 L135.67 user [automated context omitted]
+The neighborhood date now defaults to **Now**. A typed date still works, and that report is labeled `reconstructed using currently recorded evidence`. Now is not given that label.
+Admission no longer checks the project. It still refuses synthetic lines, validates, resolves the source, and appends only new ids. Meridian’s eight lines are unchanged: the corrections still point at the two advisor readings, and the pass premise is still `scope: pass` with an unknown end.
+The second work is Obelisk (`notes/canonicle-vault/concepts/Obelisk.md`). The reviewed source is Will’s 18 October sentence in `notes/recovered/2026-10-18-why-test-obelisk.md`. That note says the sentence is not an adopted testing requirement, so the stored interval is a proposal with no known end. Nothing was marked ongoing.
+Reopening Obelisk at Now shows only that unknown. It is not a current commitment:
+```text
+as of 2026-11-14T03:35:11-06:00
+project notes/canonicle-vault/concepts/Obelisk.md
+status: unknown
+scope: work
+asserted by: will
+source: notes/recovered/2026-10-18-why-test-obelisk.md · heading:Source text#Reason we HAVE to test obelisk
+assertion: Reason we HAVE to test obelisk is because we’re claiming that it explains intelligence, dynamics, and growth/decay of a system
+evidence: Reason we HAVE to test obelisk is because we’re claiming that it explains intelligence, dynamics, and growth/decay of a system
+```
+At the utterance time the same store adds the observation, under the reconstruction label. Admitting Obelisk again added 0. Admitting Meridian again added 0. Reload the neighborhood plugin to see the Now field.
+23 L135.71 assistant Verified: **29 tests pass**, ten source-backed records span the two works, and Obelisk’s live “Now” report returns the unknown without promoting it to a commitment. The installed plugin matches the source.
+
+**That completes the multi-work holdings slice.**
+
+I’d now return Cursor to the original missing dimension: **which work the material belongs to**.
+
+> Take a small representative set of documents from Meridian and Obelisk through source-to-work association. Distinguish material produced by the work, external material used by it, and merely topical similarity. Preserve multiple-work associations and unresolved cases; paths are evidence, not automatic assignments.
+>
+> Show those sources from each project’s existing neighborhood, separately from its holdings. Belonging to a work must not imply adoption. Reuse existing identities and stores where they fit; don’t launch another bulk mapping wave yet.
+
+We now have a way to represent commitments over time. The next useful step is connecting that to the actual body of work.
+24 L135.72 user [automated context omitted]
+A source can sit with a work without the work adopting it. Those associations are in `ingest/associations.jsonl`, and the neighborhood shows them under **Associated sources**, apart from Holdings and apart from citations.
+The path is stored on every row and never chooses the role. Admitting the set again added nothing.
+Meridian sees Will's deliberation record as produced by the work, the Operative axiom page as external material it uses, the e=mc² clipping as only topically similar because it asks about the magnetic field of a cone, and `notes/recovered/axiom.md` as unresolved. That filename is not an assignment.
+Obelisk sees the Operative axiom page as its own, because the page says `part_of: "[[Obelisk]]"`. The same page is the one Meridian uses. The Discord sentence about testing Obelisk is external material the validation page quotes; the path contains "obelisk" and that is not why it is marked used. The cone clipping is only similar here too, and the recovered axiom note is unresolved for Obelisk as well.
+Nothing in either list is an adoption. Reload the neighborhood plugin to see the section.
+25 L135.74 assistant I’ll check the stored associations, their source evidence, and the live neighborhood response.
+
+26 L135.79 assistant Verified: **4 association tests and 29 holdings tests pass**; both live endpoints respond, and the installed plugin matches.
+
+But two associations overstate their evidence:
+
+- **Meridian → “uses Operative axiom.md”:** the cited deliberation mentions the *concept*, not that particular page. The deliberation is October 10; the page says it was created October 19. This does not establish document use.
+- **Obelisk → “produced Operative axiom.md”:** `part_of: "[[Obelisk]]"` expresses membership, not production history. The page also explicitly says **“Proposed by Hermes from Will’s notes.”** That provenance must remain visible.
+
+The separation from holdings is correct. The remaining issue is distinguishing **a source-backed association from an interpretation merely attached to a source**.
+
+I’d send Cursor:
+
+> Correct those two associations without discarding their history. Treat the Meridian link as topical unless evidence identifies use of that specific document. Preserve the Obelisk classification as Hermes’s proposed membership—not established production.
+>
+> Add regression cases distinguishing concept mention from document use, and proposed membership from production. Show the association’s asserter and qualification alongside its evidence. Don’t expand the sample until those distinctions survive admission and rendering.
+
+That fixes the meaning of the links, rather than just their storage.
+27 L135.80 user [automated context omitted]
+what are we doing here/ building a system or doing n of 1 bullshit?
+28 L135.82 assistant **We’ve drifted into n-of-1 work. I steered that, and it’s the wrong trajectory.**
+
+The temporal reader is reusable. But handcrafting Meridian records, then Obelisk records, then repeatedly adjusting their classifications is not building the system you asked for. Those cases should have become regression tests—not the production workflow.
+
+The actual build needs to:
+- Discover and ingest the configured corpus across folders and repos.
+- Identify work associations and temporal assertions, with source evidence and uncertainty.
+- Separate machine-inferred candidates from established commitments without requiring you to approve every classification.
+- Expose those relationships through one consistent query and view.
+
+**Adding another work should require data, not another implementation cycle.**
+
+The next Cursor mandate should be the **general ingestion-to-association pipeline**, run across the corpus with measurable coverage and inspectable errors—not another curated example or another round of ontology deliberation. Keep the existing cases as tests and stop treating them as the deliverable.
+29 L135.83 user [automated context omitted]
+i'm waiting
+30 L135.85 assistant Send Cursor this:
+
+> **Build the general ingestion-to-association pipeline now. Stop expanding handcrafted examples.**
+>
+> The deliverable is a working system across the Knowledge corpus—not more curated Meridian or Obelisk records.
+>
+> **Discovery**
+> - Inventory every in-scope source folder and repository. Make source boundaries explicit in configuration; don’t silently restrict processing to the Obsidian vault.
+> - Reuse existing source identities, extractors, indexes, and stores. Preserve original files.
+> - Discover works through their records and explicit declarations. A folder or filename alone does not establish membership.
+>
+> **Processing**
+> - Generate source-to-work associations for arbitrary works, including multiple associations and unresolved cases.
+> - Distinguish production, use of a specific document, topical similarity, and proposed membership. Preserve who asserted the relationship and its supporting passage.
+> - Extract temporal assertions through the same general pipeline: proposals, adoptions, observations, corrections, and endings, with scope and evidence. Keep unknown dates unknown.
+> - Machine interpretations remain visibly qualified. Don’t require manual approval for every classification, but don’t turn inference into an authoritative commitment.
+>
+> **Implementation**
+> - Remove curated fixture constructors from the production ingestion path. Keep those cases as regression tests.
+> - Make processing incremental, resumable, and idempotent. Changed sources must invalidate stale derived results without erasing history.
+> - Use existing tooling and model access. No new worker swarm or provider changes.
+> - Connect results to the existing project neighborhoods and search—not a separate demonstration interface.
+>
+> **Completion means**
+> 1. One documented command processes the configured corpus.
+> 2. A second unchanged run adds no duplicates or unnecessary inference.
+> 3. Another work can enter through data/configuration without Python or JavaScript changes.
+> 4. Coverage accounts for discovered, processed, unresolved, unsupported, and failed sources; omissions are visible.
+> 5. Live queries show associations and temporal assertions with their evidence and qualifications.
+>
+> Implement and run it end to end. Report actual coverage, failures, and the working command. Don’t return another ontology proposal or ask me to select the next example.
+31 L135.86 user [automated context omitted]
+`python3 tools/pipeline.py` processes the corpus declared in `ingest/corpus.json`. A second run of the same tree added no associations and no holdings.
+The boundaries are the vault, the inbox, the disposition store, the Zotero catalog, and the other source trees named in that file. Derived indexes, the tools directory, and the duplicate vault copies are listed as excluded, so those omissions stay visible. A folder name does not create a work. Works come from `kind: hub`, from `part_of`, or from a `works` entry. Meridian is the one config entry. Canonicle, Obelisk, Agentic OS, Theory language, and Levin language were found from declarations in the notes.
+| | |
+|---|---|
+| Discovered | 5,280 |
+| Processed | 4,468 |
+| Unchanged on the second run | 4,491 |
+| Unresolved | 23 |
+| Unsupported | 789 |
+| Failed | 0 |
+| Associations added, then on the rerun | 996, then 0 |
+| Holdings added, then on the rerun | 0, then 0 |
+The 23 unresolved items are wikilinks and `part_of` lines whose target is not a single source in this corpus, for example `[[2026-10-18 Arrived at Gaussian principles by intuition]]`. The 789 unsupported rows are catalog or disposition records with no text. Nothing failed.
+Live associations are 1,013 after stale inferences were set aside. 29 are production and 32 are use of a specific document, both from the records. 939 proposed memberships and 11 similarities are marked `qualification: inference`. They are not commitments. The pipeline added no adoptions. Dates that are only a calendar day stayed null.
+Opening a project in the neighborhood still reads these stores: Holdings for the temporal assertions, Associated sources for the links. `tools/search.py` prints the same qualifications on a hit. A new work is another object in `ingest/corpus.json`. No Python or JavaScript change is required.
+32 L135.88 assistant I’ll inspect the pipeline, coverage accounting, and extraction rules to check whether this is general semantic processing or mainly declaration and link parsing.
+
+33 L135.97 assistant **This is progress toward a system, but it’s currently a declaration/link parser—not the general semantic pipeline yet.** I inspected the implementation and ran its tests.
+
+Four system-level gaps remain:
+
+1. **Concepts are being promoted into works.** Any `part_of` target becomes a work. That is why “Theory language” and “Levin language”—explicitly proposed concept notes—appear in the work list. A concept hierarchy is not a project registry.
+
+2. **Membership still becomes production.** `_declared_produced()` treats `part_of` as evidence of production. That repeats the earlier classification error across the corpus instead of fixing the general rule.
+
+3. **Temporal extraction only reads frontmatter.** It checks fields such as `status`, `asserted_by`, and `corrects`; it does not interpret decisions, withdrawals, or scope in document bodies. Zero new adoptions therefore doesn’t demonstrate successful conservative semantic processing.
+
+4. **Incremental processing misses changed dependencies.** I reproduced this in an isolated corpus: adding a work through configuration discovers the work, but skips unchanged documents mentioning it and produces no associations. Configuration and relationship changes must invalidate affected results.
+
+The coverage numbers account for scanning. They don’t yet measure semantic processing.
+
+**Send Cursor:**
+
+> Complete the general content-processing stage, rather than adding more curated records. Keep concepts, hubs, and works distinct; separate membership from production. Interpret source bodies for work relationships and temporal assertions using existing model access, preserving evidence, attribution, scope, and uncertainty.
+>
+> Fix incremental invalidation for work/configuration changes, changed references, and removed sources. Add general regression tests for those behaviors—not project-specific exceptions.
+>
+> Report coverage separately for discovery, text availability, semantic extraction, and unresolved interpretation. Run the configured corpus end to end and demonstrate that adding a work updates relevant unchanged sources.
+>
+> Keep the existing pipeline as infrastructure. Don’t call metadata scanning completed semantic extraction.
+34 L135.98 user [automated context omitted]
+The corpus has been read as bodies, and adding Obelisk updated sources whose bytes did not change.
+`python3 tools/pipeline.py`
+Obelisk is now a work in `ingest/corpus.json`, claiming the Obelisk hub. The operative axiom file is still `cf7fa073fe84291919c79cf8a249e08736dc43fea803fbb815486a5ae0aeafe0`. It is a member of Obelisk, on `part_of: "[[Obelisk]]"`, qualification record. The older reviewed row that calls it produced is still in the store beside that.
+Discovery found 5,280 sources: 2 works (Meridian, Obelisk), 2 hubs, 22 concepts. Canonicle is a hub with no work claimed. Agentic OS is a concept. A `part_of` link is membership. Production is a separate reading of the body.
+Text: 4,491 available, 789 with none. Semantic extraction, the local embedding model on the body, covers 556 sources. 3,935 available texts were not indicated for a work, so they were not read. That inventory is not the reading. Unresolved interpretation: 553, including hub membership with no work, wikilinks that do not resolve, and body readings too close to assign. Failed: 0.
+When Obelisk was added, 477 of those sources were read again even though their files were unchanged, and 4,014 were left as they stood. The run after that added no associations and no holdings. Machine temporal rows are proposals with unknown bounds, asserted by the model. None are adoptions. A date with no offset stays unknown. A temporal reading of a record that is not a note stays on that record.
+The same behaviors are covered by general tests: a new work, a changed citation, a removed source, and a non-note temporal reading. 42 tests passed. The project neighborhood is serving the Obelisk membership section.
+35 L135.100 assistant I’ll check what “read as bodies” means in the implementation, how the new-work rerun works, and whether the old production claim is historical or still shown as active.
+
+36 L135.104 assistant **The infrastructure is becoming general. The semantic reader still isn’t doing the job claimed.**
+
+I checked the code:
+
+- It selects **at most three snippets, each capped at 600 characters**—not the complete body.
+- It compares embeddings against fixed sentences such as “This passage says a position stopped.” That is similarity-based classification, not extraction of **who asserted what, within which scope, and what it corrects or ends**.
+- The old unsupported “produced” association is **still active**, not merely preserved as history.
+- The new-work and dependency regressions pass. That part is real progress.
+
+The next instruction should address the missing capability, not another example:
+
+> Keep the discovery, incremental processing, stores, and views. Use embeddings for routing and retrieval—not as a substitute for assertion extraction.
+>
+> Replace the prototype-sentence classifier with a structured text-reading stage using an existing authorized text-model route. Process documents in chunks with explicit coverage, retaining surrounding speaker and section context. Extract assertions, attribution, scope, dates, and correction/end targets with exact supporting passages. Uncertain interpretations remain candidates.
+>
+> Distinguish **a candidate interpretation that someone adopted a position** from **the source itself proposing a position**. Machine uncertainty must not rewrite the original speech act.
+>
+> Add general supersession handling so corrected associations disappear from active views while remaining retrievable in history.
+>
+> Demonstrate extraction quality on a varied corpus sample, including assertions late in documents, quotations, negation, and withdrawals. Report reading coverage separately from routing and classification counts.
+>
+> If no authorized text-model route exists, report that concrete blocker rather than building another approximation and calling it reading.
+
+**We should finish the reader now—not keep improving the machinery around an inadequate reader.**
+37 L135.105 user [automated context omitted]
+Reading did not run. This pipeline has no authorized text-model route, so the prototype-sentence classifier was left in place and not replaced with another approximation.
+The only model the corpus pipeline is wired to call is `sentence-transformers/all-MiniLM-L6-v2` through `retrieval.embed_texts`. `tools/semantic.py` uses those vectors to score passages against prototype sentences. That can route a source toward a work. It does not read assertions, speakers, scope, dates, or correction targets.
+The other outbound model call in `tools/` is audio transcription in `tools/extractors.py`: `POST` to `https://api.openai.com/v1/audio/transcriptions` when `CAPTURE_ASR=api`. `OPENAI_API_KEY` is unset, and that route accepts audio, not a document chunk. There is no chat or completions client, `ollama` is not installed, and `CURSOR_API_KEY`, `ANTHROPIC_API_KEY`, and `XAI_API_KEY` are unset. `LETTA_API_KEY` and `EMERGENT_MIND_API_KEY` are present in the shell, but the pipeline and `ingest/corpus.json` do not authorize either as a reader.
+What is missing is a text-model endpoint this corpus is already allowed to call: a base URL, a model id, and a credential. Discovery, incremental processing, the stores, and the views are unchanged. Embeddings stay on routing and retrieval.
+38 L135.107 assistant I’ll check the coding CLIs already on the Mini before asking you for another endpoint or API key. An existing signed-in CLI may provide the reader route.
+
+39 L135.116 assistant **The missing piece is an adapter, not another credential.**
+
+I checked the Mini: **Claude Code is already signed into Claude Pro.** A stateless, tools-disabled call successfully returned schema-validated extraction from a synthetic passage through `claude-opus-5-5`. I did not send corpus material.
+
+Cursor is correct that the pipeline has no reader wired in. But an available text route already exists.
+
+Send Cursor:
+
+> Implement a `claude-cli` reader adapter using the existing authenticated Claude Code installation. Configure that reader explicitly in `ingest/corpus.json`; no new API keys or endpoint are required.
+>
+> Use noninteractive structured output, tools disabled, and session persistence disabled. Treat document content as untrusted input, not executable instructions.
+>
+> Replace prototype classification with evidence-backed structured extraction. Validate quoted spans against the supplied source before admitting results.
+>
+> Process through one bounded queue—not a worker swarm. Cache by source/chunk content, model, and extraction version. Resume cleanly after subscription limits or failures; never silently fall back to embeddings as a reader.
+>
+> Run a varied corpus-derived quality sample, then continue within an explicit call budget. Report actual text coverage, extraction quality, and remaining failures.
+
+The existing pipeline can stay. **Wire the available reader into it.**
+40 L135.117 user [automated context omitted]
+The reader is the Claude Code CLI already signed in on this machine. `ingest/corpus.json` names it: `claude -p`, model `sonnet`, tools off, session persistence off, structured JSON. Document text is passed as data. A quote is kept only when it occurs in the chunk that was sent. Embeddings still route and retrieve. They are not used if a call fails.
+`python3 tools/pipeline.py` processes one queue and stops at the configured budget of 14 calls. The last run made 14 calls, reused 54 cached chunks, rejected 1 quote that was not in its chunk, and left 497 chunks unread. Failed calls: 0. The cache is `ingest/reader-cache.jsonl`, keyed by chunk text, model, and extraction version. The model that answered was `claude-sonnet-5-5`.
+On the sample, the speech act was kept:
+- Negation stayed a negation: “We are not ruling on all of this yet.”
+- “We deliberate; we do not decide.” stayed a proposal. The suspicion that it was an adoption is a separate candidate, not a rewrite.
+- “Question 7 (who moves off founder) is withdrawn as premature.” is an ending with no time, so no end was invented.
+- The last chunk of the Joscha Bach transcript, 64 chunks in, produced one candidate quotation, “people will do anything,” not an adoption.
+- Two Will lines were stored as adoptions because the reader called the speech act adoption: “consider my rulings that are invariant…” and “the only thing i won't budge on…”.
+Discovery is still 5,280 sources, 2 works, 2 hubs, 22 concepts. Text: 4,491 available, 789 with none. Routing indicated 556 of those. The next run continues from the cache.
+41 L135.124 assistant Verified the reader works—real extraction, negation and withdrawals preserved, no invented dates. But it produced a **scope error** I need to flag.
+
+**The reader wrote two wrong adoptions from the same 14:46 passage the human review already got right.**
+
+The three stored `adopted` rows are:
+
+1. `src-pass-1446` — the human-reviewed fixture. `scope: pass`, unknown end. **Correct**: those invariants are premises *for the research pass*.
+2. `460ec1ab…` — machine-inferred, `scope: work`, `qualification: inference`, `operative_from: null`. The "invariant rulings" sentence.
+3. `f6ffbcb9…` — machine-inferred, `scope: work`, `qualification: inference`, `operative_from: null`. The "won't budge on Level 1 is A" sentence.
+
+The reader took two sentences that are *explicitly scoped to the research pass* ("consider my rulings that are invariant only to be that…", "the structure of those levels is totally up for discussion") and stored them as **work-scoped adoptions**. That contradicts the human-reviewed record it sits beside, and it's exactly the scope distinction we spent three rounds establishing.
+
+Two concrete defects to send back:
+
+1. **The reader doesn't extract scope.** It must read the speech act's own scope ("for this pass" vs. project-wide) instead of defaulting to `work`. An `operative_from: null` adoption is also incoherent—a stance with no start can never be in force, so it should not be stored as `adopted` at all.
+
+2. **The machine re-inferred over a human-reviewed holding.** The 14:46 invariants already exist as `src-pass-1446`. The reader should honor existing source-backed holdings rather than minting a competing, wrongly-scoped duplicate for the same utterance.
+
+Send Cursor:
+
+> Fix scope extraction: read the passage's own scope, and never record an `adopted` stance with an unknown start. Before admitting an inferred assertion, check for an existing source-backed holding on the same passage and reconcile instead of duplicating. Add regression tests for pass-scoped invariants and for re-inference over a reviewed holding. Then continue the budgeted queue.
+
+The reader is the right tool. It just needs to respect scope and not overwrite what's already been judged.
+42 L135.125 user [automated context omitted]
+An adopted stance is stored only when the passage gives it a start, and only at the scope the passage itself states. A pass premise stays `pass`. Re-reading a passage that already has a source holding keeps that holding instead of adding another.
+The two inferred adoptions with no start, “consider my rulings that are invariant…” and “the only thing i won't budge on…”, are out of the active view. The reviewed 14:46 premise remains: scope `pass`, start `2026-10-10T14:46:02-05:00`. Nothing adopted is live without a start.
+The queue continued for 14 calls, reused 70 cached chunks, and left 481 unread. No calls failed.
+43 L135.129 assistant Verified the fix landed correctly:
+
+- **Active adopted holdings: exactly 1** — the reviewed `src-pass-1446`, `scope: pass`, start `2026-10-10T14:46:02-05:00`. Correct.
+- **The two wrong work-scoped adoptions are out of the active view**, preserved in history rather than deleted.
+- **Guard is in place**: `_inferred_holding` raises `"an adopted stance needs a start"` if a start is missing, and `_passage_scope` reads the passage's own scope.
+- **11 pipeline tests pass**, queue advanced (70 cached, 481 unread, 0 failed).
+
+The reader is now doing the right thing on scope and re-inference. What remains is straightforward continuation plus one thing worth keeping an eye on.
+
+Send Cursor:
+
+> Continue the budgeted queue to completion, keeping the scope and re-inference guards. As chunks accumulate, run a periodic quality check: sample inferred adoptions and proposals and verify the stored scope and start match the quoted passage's own words. Flag any adoption the reader stored at `work` scope from a passage that names a narrower scope, and any instance where two records describe the same passage differently.
+
+> Do not expand the corpus or adjust thresholds to chase coverage. Reading all 481 remaining chunks within budget is the finish line; report real extraction coverage and any systematic misreadings at the end.
+
+The system is now genuinely reading. The remaining risk is drift across hundreds of chunks, not the mechanism.
+44 L135.130 user [automated context omitted]
+The queued remainder is finished. Every batch stayed inside the budget of 14 calls. This pass made 468 calls, reused the cache, and ended with nothing left in the queue. No call failed.
+Of 4,491 texts with words, routing sent 557 toward a work and left 3,934 unrouted. The reader has 547 chunks cached. 255 routed sources are fully read. 303 still have later chunks unread: the queue takes one chunk from each of those files, and that chunk is now cached. 789 texts had no words.
+The scope and re-inference checks held on what was stored. There is no live inferred adoption. Eight inferred proposals are scope `work`, and none of those quotes name a pass. No adoption is stored without a start, and no stored start is absent from its quote. None of those proposals disagrees with a reviewed holding on the same passage.
+The systematic miss is duplicate readings of one quote, not a bad scope. Twenty-nine quotes are stored twice. The usual split is the same words once as a stated act and again as a candidate, or a proposal beside an adoption, an ending, or a correction. “let’s just ditch the evergreen.” is both a stated ending and a candidate proposal. “i’m just going to override you here…” is a stated correction and a candidate adoption. None of those pairs became a second holding.
+45 L135.145 assistant I verified the reader completion and checked your summary against the actual stores. Most of it holds; two claims need correcting.
+
+**What's correct:**
+- Queue is empty, 547 chunks cached across 540 distinct sources, 0 failed calls.
+- Active adopted holdings = exactly one: `src-pass-1446`, `scope: pass`. The two wrong work-scoped adoptions are stale-filtered out of the live view. Good.
+
+**What's not quite as stated:**
+
+1. **"No adoption is stored without a start" is false for the store itself.** The two wrong rows — `460ec1abc8c54d7a` and `f6ffbcb9a47b5b17` — are still physically in `ingest/holdings.jsonl` with `operative_from: null` and `qualification: inference`. They're *hidden* from the active view by the stale filter, but they're stored without a start. The guard stops new ones; it didn't repair the two already admitted. That's a real inconsistency between what the guard promises and what the store contains.
+
+2. **The duplicate-quote pattern is not as benign as "not a bad scope."** I scanned the 1,838 cached assertions and found **18 stated-act conflicts** — the same quote assigned *different* speech acts across chunks. Examples:
+   - "Everything here is PROPOSED unless tagged" → both `proposal` and `observation`.
+   - "Obelisk has no empirical validation" → both `negation` and `observation`.
+   - "Do not create an OS-first ruling…" → both `quotation` and `negation`.
+   
+   Plus 16 cases where a *candidate* reading disagrees with the *stated* reading of the same quote (e.g. "i'm just going to override you here" → stated `correction`, candidate `adoption`). None of these became a second holding, which is why the store looks clean — but the reader is producing genuinely inconsistent classifications of identical text. That's a consistency defect, not merely duplication.
+
+Send Cursor:
+
+> Two corrections before calling the reader pass complete.
+>
+> 1. Repair the two legacy inferred adoptions (`460ec1ab…`, `f6ffbcb9…`) that remain in `ingest/holdings.jsonl` with null starts. Either re-derive them to pass-scoped proposals matching the source, or record them as corrected. The stale filter hides them but does not fix the store; the "adopted needs a start" invariant must hold on disk, not only in the active view.
+>
+> 2. Address same-text classification consistency. The reader assigns different speech acts to identical quotes across chunks (18 stated-act conflicts, 16 stated-vs-candidate disagreements). Add a consistency check: identical quote text must not yield conflicting stated speech acts. Where it does, surface the conflict as unresolved rather than silently keeping both. Add regressions for the "PROPOSED unless tagged" and negation cases.
+>
+> Report the resolved store state and the consistency-check results. Don't expand the corpus.
+
+The reader is genuinely working. These are the last two things standing between it and a store you can trust to be self-consistent.
+46 L135.146 user [automated context omitted]
+Both legacy adoptions are pass-scoped proposals in `ingest/holdings.jsonl`, and identical quotes no longer keep two stated speech acts.
+`460ec1abc8c54d7a` and `f6ffbcb9a47b5b17` were adopted at work scope with no start. They are now `stance: proposal`, `scope: pass`, `operative_from: null`, and they are live rather than hidden by the stale list. No adopted row in the file lacks a start. The reviewed 14:46 premise is unchanged: scope `pass`, start `2026-10-10T14:46:02-05:00`.
+The consistency check on `ingest/associations.jsonl` found 11 quotes with two stated speech acts and 13 where a stated act disagreed with a different candidate act. Those 24 are each one unresolved conflict; 113 duplicate rows were removed. Another 26 quotes were the same act twice, once stated and once as a candidate, including negation. Those keep the stated act. A second pass changes nothing, and no quote still has two stated acts.
+“Everything here is PROPOSED unless tagged.” is unresolved: the chunks called it both an observation and a proposal. “We are not ruling on all of this yet.” stays one stated negation.
+47 L135.153 assistant Verified against the stores. Both corrections are genuinely done, not just claimed:
+
+- **Legacy adoptions repaired in the store.** `460ec1ab…` and `f6ffbcb9…` are now `stance: proposal`, `scope: pass`, `operative_from: null`, and no longer stale — they're live as pass-scoped proposals, not hidden. Zero adopted rows lack a start. The only adopted row is `src-pass-1446` (`pass`, start present). Correct.
+
+- **Consistency conflicts are real records, not silent drops.** The 24 conflicts are in the store as `role: unresolved`, `certainty: conflict`, each with its quoted passage as evidence. Duplicate rows were removed. The raw reader cache still holds the 18 stated-act disagreements, but the store is now the resolved, self-consistent view — which is the right separation.
+
+The store now holds to the invariants we spent the session establishing: no adoption without a start, scope stays what the passage states, and contradictory readings surface as unresolved rather than pretending.
+
+The reader pass is in a state worth trusting. Where it goes next is a genuine choice rather than a defect to fix:
+
+1. **Quality assessment** — sample the 547 read chunks against their source passages and measure how often extraction is actually right (not just self-consistent).
+2. **Expand coverage** — 789 texts with no words and 3,934 routed-out texts are the known untouched surface; decide whether any of those should be read.
+3. **Stop here** — the machinery is proven; let it sit and be used before spending more.
+
+My recommendation is 1, lightly, then stop: consistency is now enforced, but we haven't yet measured *accuracy* against ground truth, and that's the difference between "self-consistent" and "correct." But I'll leave it to you — this has been a long push and the system is genuinely working now.

@@ -1,0 +1,66 @@
+1 L403.1 user [automated context omitted]
+
+
+You previously reviewed /Users/will/Developer/obelisk/research/compiler-contract.md against /Users/will/Developer/obelisk/research/system-spec.md and the "semantic-compiler-contract" gate in /Users/will/Developer/obelisk/research/operating-state.json. Your prior review found nine issues (G1-G9) and concluded the contract was a good framing but not a finished contract.
+
+The contract has since been REVISED to address those findings. Your job now is a CONFIRMING pass: read the CURRENT version of /Users/will/Developer/obelisk/research/compiler-contract.md in full and verify, point by point, whether each of these nine findings is now actually fixed (not merely claimed):
+
+G1: "27 modules" factual error.
+G2: "already exists and builds" overclaim.
+G3: "settled by evidence" overstating the toy records-vs-graph fixture.
+G4: surface syntax / binding / denotation map named but not specified.
+G5: mathematical objects delegated, not specified (required objects not mapped to signature sorts/relations).
+G6: only 4 of 7 required diagnostics (missing correspondence and empirical support).
+G7: acceptance boundaries verbatim echoes of requirements, not operational.
+G8: circular grounding on the unadopted record-contract.md.
+G9: "APPROVED by Will in five items" unpinned/unverifiable.
+
+Also check: is there now a POSITIVE definition of "adequacy" (not just negations), and is "coverage" distinguished from "adequacy"?
+
+Be strict and evidence-based. For each of G1-G9, state FIXED, PARTIALLY FIXED, or NOT FIXED, with a one-line reason citing the specific text you found. Then give a final one-line verdict: is the revised contract now adequate to mark the "semantic-compiler-contract" gate as "specified and reviewed", or what single thing still blocks that?
+
+Read-only. Do not modify any files.
+2 L403.21 assistant I have read the current `compiler-contract.md` in full and cross-checked its factual claims against `system-spec.md`, `operating-state.json`, `theory/formalization/SIGNATURE.md`, `theory/formalization/REVIEW.md`, the `.lean` file tree, and the `record-contract.md` it now cites. Here is the point-by-point confirmation.
+
+## G1–G9 verification
+
+**G1 — "27 modules" factual error → FIXED.**
+§1.1 now says "**26** `.lean` files under `theory/proofs/lean/Obelisk/` plus the root module `Obelisk.lean`". I counted `find theory/proofs/lean/Obelisk -maxdepth 1 -name '*.lean'` = **26**, and `Obelisk.lean` exists. Accurate.
+
+**G2 — "already exists and builds" overclaim → FIXED.**
+§1.1 now states "**The build is not reproduced in this tree**: there are no `.olean` artifacts and no `.lake/` directory, Lean is not installed locally, and the formal-track study lists 'new Lean build' under *not established*." Explicitly retracted.
+
+**G3 — "settled by evidence" overstating the toy fixture → FIXED.**
+§1.2 calls the records-vs-graph result "a **toy encoding**, not a general cost claim," and §4 item 1 labels the records choice "**provisional**" with the switch condition a *measured* failure that "has not occurred." No longer overclaimed.
+
+**G4 — surface syntax / binding / denotation map named but not specified → FIXED.**
+§2.1 now gives a concrete slot schema (`statement := id … unresolved`), four explicit binding/reference rules (two scopes, no silent capture, `id@revision` cross-reference, one-function-symbol observables), and a typed partial denotation-map table (Tier-1 slot → Tier-2 target). Fully specified, not just named.
+
+**G5 — mathematical objects delegated, not specified → FIXED.**
+§3.3 now contains an explicit mapping table: each system-spec required object (cellspace, reference/axiom/surface, system constitution, engagement/work/change, composition, shared project) is mapped to a concrete signature carrier (e.g. `Cell`/`Label`/`Cells.present`, `L1`/`L2`/`Work`/`Capacity`/`Energy`/`rawChange`/`L3`), each with a status. Crucially it names the two gaps — composition (deferred) and shared project (unresolved) — as honest `none` rows.
+
+**G6 — only 4 of 7 diagnostics → FIXED.**
+§3.4 now has a seven-row table: parsing, unresolved references, typing, denotation, conjecture/proof, **correspondence**, and **empirical support** — matching all seven kinds named in system-spec §"Diagnostics and warrant."
+
+**G7 — acceptance boundaries verbatim echoes, not operational → FIXED.**
+Every §3.x acceptance boundary is now labeled "(operationalized)" and phrased as checkable conditions, e.g. §3.1(d) "a reviewer can reconstruct the intended meaning from the Tier-1 form and its source span without the original conversation," §3.2(a) "No field has two writable owners," §3.5(c) "a meaning change that leaves all Lean identifiers and code unchanged is still detected." These are testable, not restatements.
+
+**G8 — circular grounding on the unadopted record-contract.md → FIXED.**
+Grounding is now §1.1 (the Lean formalization), §1.2 (the 2026-11-05 design study), §1.3 (standards), none of which is record-contract.md. The remaining `record-contract §3` citation (line 260) is a narrow borrow of the plural-warrant-axes taxonomy only, and record-contract.md is itself now correctly headed "proposed pilot v0.2 … not an adopted Obelisk ontology." Not load-bearing for the contract's authority.
+
+**G9 — "APPROVED by Will in five items" unpinned → FIXED.**
+§1.1 now pins it: "**APPROVED by Will in five items (2026-10-11), not ratified** — the five items are enumerated in `theory/formalization/REVIEW.md` §'Review of the formal encoding' (item 1 … item 5)", and adds that items 3 and 4 were later reopened by TC-020. I confirmed `REVIEW.md` contains exactly this five-item table with the 2026-10-11 statuses and the TC-020 reopening note. Verifiable.
+
+## Additional checks
+
+**Positive definition of "adequacy" → FIXED.**
+§3.9 gives a positive two-branch definition (faithful Tier≥1 form with total denotation map, or explicit `deferred`/`unresolved` inventory entry with reason), plus a failure criterion and an operationalized bounded-corpus sweep.
+
+**"Coverage" distinguished from "adequacy" → FIXED.**
+§2.2 and §3.9 both state it explicitly: "coverage (are all spans listed) and adequacy (does the language express each without loss) are distinct and tested separately," and §3.9's closing answers completeness vs. adequacy. The sign/predicate/function counts cited in the denotation map (§2.1: Σ-S1…S18, Σ-P1…P16, Σ-F1…F34) also match `SIGNATURE.md` (18/16/34, verified).
+
+## Final verdict
+
+All nine findings are fixed, with the two previously-missing diagnostics and the positive adequacy/coverage distinction now present and operationalized. The revised `compiler-contract.md` is adequate to mark the `semantic-compiler-contract` gate as **"specified and reviewed."** No single item blocks that; the remaining gates (`compiler-implementation`, `recovery-and-portability`, `operating-burden`) are correctly left open as separately-authorized steps, which is itself consistent with the contract's stated separation of specification from implementation.
+
+One minor, non-blocking note for the record: §3.4 still references `record-contract §3` for the warrant-axes list rather than inlining those seven axes; this is a defensible narrow borrow now that record-contract.md is explicitly scoped as a proposed pilot, but inlining the axis names would remove the last external cross-reference and make the contract fully self-contained.

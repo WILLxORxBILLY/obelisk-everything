@@ -1,0 +1,146 @@
+1 63.1.15 U Find the 10 most recently referenced open problems in quantum information theory and QFT. Judge which ones look tractable from their statements, and tell me the one or two a computation could actually settle and why -- especially as it relates to the latest work being done with obelisk
+
+search emergent mind api arxiv everything else[@Undermind](plugin://app-6a60df60877081919ad4a8109d27535d@openai-curated-remote) [@Pendar](plugin://app-6a8399a0bccc819185d57048383c915c@openai-curated-remote) [@PTS Pivotal Token Search](plugin://pts-pivotal-token-search@openai-curated-remote) [@Math / Algo / Opti / Quantum](plugin://gpt-6a174635da86f37f6fe38594c1cf5300@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) 
+
+2 63.1.18 C I’ll check which recent papers actually state an unresolved question, then compare those statements with the latest Obelisk work. I’ll use the Emergent Mind, arXiv, Pendar, PTS, and Math / Algo / Opti / Quantum skills alongside Undermind and nDot, and report what each search could verify.
+3 63.1.65 C Emergent Mind’s newest returned references are dated October 19, while arXiv has a December 4 release. I’ll build the recency list from that newer release and use Emergent Mind to check for earlier formulations. I also found that the local Obelisk checkout is behind upstream, so I’m checking merged work and open proposals separately.
+4 63.1.143 C One QFT paper gives an exact test for supersymmetry and a finite search space. I checked its count for four blocks: 382,185 labelled codes before quotienting by symmetry. On the quantum-information side, I found a four-party entropy question where one certified state would settle the negative direction. The distinction matters because this week’s published counterexample uses five parties.
+5 63.1.165 A **I’d choose the four-block supersymmetric code classification.** It has a finite search space of **382,185 labelled codes**, an exact criterion for accepting each one, and a way to check that the search covered every case. It also gives Obelisk’s proposed topological-field-theory reading an independent set of examples to explain. **My second choice is the four-party Zhang–Yeung inequality**, where one certified density matrix could settle a longstanding question. That search has a decisive success condition and no decisive failure condition. [Four-block classification, §7 and Appendix A](https://arxiv.org/html/2612.06187v1) · [Four-party inequality, Remark 2.2](https://arxiv.org/html/2612.06097v1)
+
+### Ten problems from the latest release
+
+As of **December 5, 2026**, the latest public arXiv release I found was December 4. I checked `quant-ph`, `hep-th`, `hep-lat`, and `math-ph`. The ten below all have an explicit unresolved question in a paper first submitted December 3 and announced December 4. More than ten qualify on that date, so I selected across QIT and QFT, including questions relevant to Obelisk, then ordered the selections by submission time. Emergent Mind’s query without a search term returned 50 problems all tied at **October 19**. I’ve linked its first ten in-scope results separately so both searches are inspectable. [arXiv quantum physics release](https://arxiv.org/list/quant-ph/2612) · [arXiv high-energy theory release](https://arxiv.org/list/hep-th/2612) · [Emergent Mind results and tractability judgments](/Users/will/.codex/visualizations/2026/12/06/01a2494c-392b-74b3-ab43-0d207ddee53c/emergent-mind-recency.md)
+
+| # | Open question in the referencing paper | What a computation could establish |
+|---|---|---|
+| 1 | **Quantum noise identification.** Does fitting many circuits recover device-wide noise on real hardware when crosstalk, leakage, or memory violates the fitted model? | **Experiment needed.** The simulator study already localized a surviving ambiguity between gate and idle noise at one endpoint. Hardware counts from independently chosen circuits are needed to test transfer. [Paper, discussion](https://arxiv.org/html/2612.06305v1) |
+| 2 | **Randomized measurement entropy.** Does the Shannon entropy of randomized Pauli records obey universal scaling near quantum critical points? | Finite-size computations can estimate an exponent or expose incompatible scaling between models. A universality claim needs control of the large-system limit and a specified universality class. [Paper, discussion](https://arxiv.org/html/2612.06300v1) |
+| 3 | **Stability against distant perturbations.** Is the paper’s power-law decay threshold optimal for local ground-state stability? With radius-independent prefactors, its two-dimensional bound requires \(\alpha>6\). | A sequence of explicit Hamiltonians with controlled size dependence could establish sharpness. A bad example on one lattice size cannot establish the threshold. [Paper, Theorem I and discussion](https://arxiv.org/html/2612.06286v1) |
+| 4 | **QFT anomaly bootstrap.** How do Wess–Zumino consistency conditions constrain form factors beyond three points, where the nonabelian terms first appear? | **Good symbolic target at fixed multiplicity.** Enumerate the allowed tensor structures and impose the identities exactly. Four points could settle the first nonabelian case. The general question extends to higher multiplicities. [Paper, outlook](https://arxiv.org/html/2612.06275v1) |
+| 5 | **Quasi-Hermitian sensing.** Can such a sensor outperform a Hermitian sensor of the same dimension under additional experimental constraints? | An exact optimization could establish an advantage under a named control, preparation, or readout restriction. The open statement leaves the restriction unspecified, so an unconstrained parameter sweep has no clear verdict. [Paper, discussion following Eq. 75](https://arxiv.org/html/2612.06224v1) |
+| 6 | **Yang–Mills mass gap.** Can tensor renormalization establish a gap that survives infinite volume and the continuum limit? | Finite transfer matrices and partition-function zeros can test the proposed route. A proof needs error bounds that survive both limits. The paper’s proposed first numerical test concerns the two-dimensional \(O(3)\) model. [Paper and roadmap](https://arxiv.org/abs/2612.06189) |
+| **7** | **Supersymmetric code CFTs.** Which odd four-block gluing codes support supersymmetry, up to the equivalence group \(G_4\)? | **Fully decidable by finite computation.** The paper gives both the population count and a necessary-and-sufficient test for each chirality. Its further question about enhancement to small \(N=4\) requires another test. [Paper, Theorem 4.2 and §7](https://arxiv.org/html/2612.06187v1) |
+| 8 | **Optimal Clifford synthesis.** Can one recognize and synthesize every circuit needing at most three programmable global Clifford gates in polynomial time? | A constructive algorithm with a worst-case bound would settle it. The current complete search has up to \(9^n\) boundary choices. Favorable mean runtimes cannot decide worst-case complexity. [Paper, three-gate synthesis](https://arxiv.org/html/2612.06108v1) |
+| **9** | **Four-party quantum entropy.** Does the ordinary Zhang–Yeung inequality hold for the von Neumann entropies of every finite-dimensional four-party state? | **One counterexample settles it.** A certified negative value on a physical state suffices. Searching four qubits and finding none leaves even higher local dimensions untouched. [Paper, Eq. 1.1 and Remark 2.2](https://arxiv.org/html/2612.06097v1) |
+| 10 | **Thermal information under winding.** On the cyclic edge \(s=0\) of a four-state lattice gauge model, how much information survives one and two windings for \(T_1<T<T_2\)? | Finite lattices can reveal which readouts retain a bit. The full answer requires a bound over admissible regional readouts in the thermodynamic limit. This is the closest match to Obelisk’s question about what a restricted instrument can distinguish. [Paper, Fig. 9 and accompanying text](https://arxiv.org/html/2612.05798v1) |
+
+### Why I’d spend the computation on #7
+
+For each odd self-dual code in \(\mathbb Z_4^8\), the authors identify the pairs of blocks supporting chiral fields of weight \(3/2\). At the paper’s standard positive form, **a chirality supports a supercurrent for its full stress tensor exactly when those pairs form a perfect matching**. On four blocks, that means two disjoint pairs covering all four. The left and right matchings may differ. Checking both gives the \(N=(2,2)\) cases. [Theorem 4.2](https://arxiv.org/html/2612.06187v1#S4.SS4)
+
+I evaluated the paper’s counting formula by binary residue rank. The four nonempty ranks contribute **135, 9,450, 113,400, and 259,200** labelled odd codes. That gives the computation an unusually good completeness check. An answer would consist of a representative for each \(G_4\)-orbit, its orbit size, and its left and right supports. The orbit sizes, including rejected cases, must recover those four totals. The smaller published cases give independent regression targets, including **45 labelled odd codes in nine orbits at two blocks**. I checked the search-space arithmetic here. The four-block orbit classification itself remains to be run. [Appendix A](https://arxiv.org/html/2612.06187v1#A1)
+
+**For Obelisk, the opportunity is to test how much its pairing data actually distinguishes.** The open sandwich proposal in PR #70 proves an arithmetic statement about fusion multiplicities and explicitly takes the interpretation as a pairing-space dimension as input. The code CFTs supply independently classified boundaries, gluings, and chiral structures. The informative comparison would be to find two inequivalent code orbits with the same proposed Obelisk observable, then determine which additional datum distinguishes them. That would establish a precise limit or capability of the observable. A dictionary from the code CFTs to Obelisk’s fusion data is still needed. [Obelisk sandwich proposal, PR #70](https://github.com/WILLxORxBILLY/obelisk-v5/pull/70) · [Code CFT construction](https://arxiv.org/html/2612.06187v1)
+
+### Why #9 is worth a higher-risk search
+
+The required witness is concrete. Produce a four-party density matrix \(\rho_{ABCD}\), take its partial traces, and certify that
+
+\[
+2I(A:B\mid C)+I(A:C\mid B)+I(B:C\mid A)
++I(A:B\mid D)+I(C:D)-I(A:B)<0.
+\]
+
+A rational positive-semidefinite state and rigorous intervals for the marginal entropies, with the final upper endpoint below zero, would suffice. A **fully separable** witness would establish more: classical and fully separable entropy vectors already differ at four parties. The December paper achieves separation with four classical registers **and a fifth quantum memory**. It also explains why its duality construction cannot simply be reduced by one party. That rules out the most tempting shortcut. [Fanizza, Eq. 1.1 and Remark 2.2](https://arxiv.org/html/2612.06097v1) · [Independent five-party result](https://arxiv.org/abs/2612.03820)
+
+Obelisk’s merged Bloch half-ball work gives this search a concrete starting family. Build separable mixtures of four product qubit states, retain the local Bloch vectors and their hemisphere signs, and compare each candidate with its fully dephased version. The dephased state is a classical control and must obey the inequality. The signs matter because Obelisk’s chart folds the two hemispheres together, and a multipartite density matrix needs the actual local states. A certified violation would answer the external question. A separation visible only after folding or pooling would instead identify information lost by the Obelisk readout. [Merged Bloch half-ball reading](https://github.com/WILLxORxBILLY/obelisk-v5/blob/cfbdb4f35d75b9655751015c1f8d19ead8c0c8f5/reviews/research-frontiers/bloch-half-ball.md) · [Obelisk’s one-port and two-port results](https://github.com/WILLxORxBILLY/obelisk-v5/blob/cfbdb4f35d75b9655751015c1f8d19ead8c0c8f5/OPEN.md)
+
+Undermind surfaced the earlier \(\mathbb Z_4\) code-CFT papers, and Pendar supplied a literature cross-check for Zhang–Yeung. nDot returned no records for the targeted searches. PTS analyzes model reasoning traces and contributed no literature evidence. **For a computation that can finish with a definitive answer either way, #7 is the choice.**
+
+
+6 63.1.174 U ####
+
+> Do #7 in two separate steps. Step 1: run the full four-block classification. Reproduce the published two-block case first (45 labelled odd codes, nine orbits) and stop if it fails. Then report, for each G₄ orbit, a representative, the orbit size, and the left and right supports. The orbit sizes must sum to 135, 9,450, 113,400 and 259,200 by residue rank. Give the paper identifier and theorem number for each target. Step 2, only after step 1 passes: write the proposed map from a code to Obelisk pairing data as an explicit definition, tag it FORMAL CANDIDATE BRIDGE, and state what it assumes. Do not report "Obelisk distinguishes" or "cannot distinguish" before that definition is written and checked on the two-block case.[@Mathbox](plugin://mathbox@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) 
+
+7 63.1.176 C I’ll use Mathbox’s computation-audit skill to check the enumeration against the paper. I’ll run the two-block case first and stop if it fails. The Obelisk bridge will wait until the four-block orbit counts and supports pass their checks.
+8 63.1.208 C I’ll use Mathbox’s literature-check skill for the theorem targets. In arXiv:2612.06187v1, Theorem 3.2 and Table 3 give the two-block benchmark, Theorems 4.1–4.2 give the support and supersymmetry tests, and Appendix A.1, equation (A.1), gives the rank counts. I’ll also check the four-block example in Proposition 6.5 with its original block labels.
+9 63.1.229 C The two-block gate passed. All nine published representatives landed in distinct orbits with their published sizes, summing to 45. The two supersymmetric rows also had the expected left and right supports. I’m starting the four-block run.
+10 63.1.277 C Step 1 passed. The four-block catalogue has 935 orbits, seven with perfect matchings in both chiralities. A separate checker tested all 6,144 group elements, verified every orbit size and support list, and confirmed that no two listed representatives are equivalent. I’ll now read the exact Obelisk pairing definitions before writing and testing the candidate bridge.
+11 63.1.374 C The bridge now has an explicit definition: it sends a code to the fusion table of its residual bulk anyons. I rebuilt that table from the codewords for all 45 labelled two-block codes and checked the resulting pairing dimensions against the actual Lean definition on PR #70. The GTVW and Enriques examples both give dimension one for the marked fermion. I’m finishing the repository checks and a fresh-session review.
+12 63.1.514 A ## Step 1 passed. The four-block classification has 935 orbits.
+
+**Seven orbits, containing 729 labelled codes, have full supersymmetry in both chiralities** at the paper’s standard positive form. Five of the seven have the same left and right matching. Two have different matchings. No four-block orbit has a full matching on only one side.
+
+[Complete catalogue of all 935 orbits](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/four-block.tsv) · [Classification report and replay instructions](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/README.md)
+
+Every catalogue row gives the representative’s \(\mathbb Z_4\) generators, residue rank, orbit size, and left and right supports. The classification uses the paper’s group \(G_4\). Equivalence under broader CFT identifications and enhancement to small \(N=4\) remain open.
+
+| Residue rank | \(G_4\) orbits | Sum of orbit sizes | Orbits with both matchings full |
+|---:|---:|---:|---:|
+| 1 | 8 | 135 | 0 |
+| 2 | 91 | 9,450 | 1 |
+| 3 | 378 | 113,400 | 3 |
+| 4 | 458 | 259,200 | 3 |
+| **Total** | **935** | **382,185** | **7** |
+
+All paper targets are from Sammani and Sebbar, **arXiv:2612.06187v1**.
+
+- **Two-block gate — Theorem 3.2 and Table 3.** Before starting four blocks, I reproduced all **45 labelled codes in nine orbits**. Each published representative matched a distinct computed orbit with its published size. Rows 3 and 9 were the two with full support in both chiralities. [Published-to-computed crosswalk](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/table-3-crosswalk.tsv) · [Paper, §3](https://arxiv.org/html/2612.06187v1#S3)
+- **Completeness — Appendix A.1, equation (A.1).** This is the paper’s numbered counting formula. A separate checker tested all **6,144 elements of \(G_4\)** against the catalogue, verified every stabilizer and support list, and confirmed pairwise inequivalence. The resulting orbit sizes exhaust all four rank totals above. [Certificate checker](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/verify.cpp) · [Paper, Appendix A](https://arxiv.org/html/2612.06187v1#A1)
+- **Supersymmetry — Theorems 4.1 and 4.2.** The seven orbit IDs are **615, 655, 796, 902, 908, 919 and 925**. A fresh reviewer independently started from possible left matchings and enumerated their self-dual extensions. That recovered the same 729 labelled codes and all seven orbit sizes. **Proposition 6.5** gives a further check: its \(B_4\) example landed in orbit **902**, size **192**, with published left supports \(12,34\) and right supports \(14,23\) in the paper’s coordinates. [Independent run](/Users/will/.codex/visualizations/2026/12/06/01a2494c-392b-74b3-ab43-0d207ddee53c/four-block-classification/support-first/run/result.json) · [Paper, Theorem 4.2](https://arxiv.org/html/2612.06187v1#S4.SS4)
+
+## Step 2. FORMAL CANDIDATE BRIDGE
+
+After Step 1 passed, I wrote the following map. For an odd self-dual code \(C\), take its even subcode \(K=\{x\in C:q(x)=0\}\). The residual bulk labels form \(A(C)=K^\perp/K\), with unit \(K\) and marked fermion \(\psi=(C\setminus K)/K\). Supply Obelisk’s `FusionRules` with dual \(\bar x=-x\) and multiplicities
+\[
+N_{xy}^{z}=\mathbf 1_{x+y=z}.
+\]
+The proposed four-endpoint observable is \(P_C(x)=\sum_z(N_{x\bar x}^{z})^2\). The code canonically selects \(P_C(\psi)\). [Explicit definition and assumptions](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/BRIDGE.md)
+
+The modelling assumption is that an Obelisk endpoint carries a **simple residual bulk line**. The paper supplies the quotient in **§3.1, equation (3.5) and Table 1**. Interpreting \(P_C\) as a physical pairing-space dimension uses the rigid semisimple TQFT reading in Obelisk PR #70. A boundary-changing defect would require its own assignment of labels and fusion rules. [Paper, §3.1](https://arxiv.org/html/2612.06187v1#S3.SS1) · [PR #70 fusion definition](https://github.com/WILLxORxBILLY/obelisk-v5/blob/fc02b88486f1575f25f5f13872ba55c1e0990ad5/Obelisk/Sandwich/NonInvertibility.lean)
+
+**Two-block check.** I rebuilt the quotient and all 16 coset products separately for **each of the 45 labelled codes**. Every code gave the same marked four-label fusion table up to relabelling, with pairing dimensions **\((1,1,1,1)\)**. Lean checked those values against PR #70’s actual `pairingDim`. Thus this candidate gives the GTVW and Enriques codes the same pairing observable. The reason extends to every block count under this definition: each bulk label fuses with its dual to the unit alone. The seven four-block supersymmetry results come from the chiral supports, information this map discards. [Two-block bridge results](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/bridge-two-block.tsv) · [Lean check](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/PairingCheck.lean)
+
+Saved in local commit `b591455` on `codex/four-block-pairing`, based on PR #70. All **58 repository checks** passed.
+13 63.1.525 U Referee: the certificate replays clean on a second machine (two-block, four-block, both paper checks, bridge diff). Step 2 is correct, and your checker shows why it is general: (A(C), q, ψ) is the same four-label object for all 45 codes (XOR table, q = 0, 2, 0, 0). So any defect built from the residual theory alone is constant across codes. Do not test that. Test a defect between two code boundaries in the fixed ambient module (ℤ/4)^(2d) with q. (1) State, with a source and theorem number, the dimension of the space for two boundaries C and C′. If the source gives |C ∩ C′| for bosonic boundaries, state what changes for odd (spin) codes. (2) Regression targets I computed on the 45 two-block codes: |C ∩ C′| takes the values 1, 2, 4, 8, 16; each orbit-7 code meets the orbit-9 code in 8 elements; inside orbit 7 the values are 4 (six times), 8 (one time), 16 (itself). (3) Say which catalogue orbits are the GTVW and Enriques codes, then report their pair data. (4) Tag the map FORMAL CANDIDATE BRIDGE and list each assumption. Go to four blocks only after (1) to (3) pass.
+
+14 63.1.526 C I’ll use Mathbox’s literature-check and computation-audit skills to check the boundary-space theorem and rerun the two-block targets from the codewords. I’ll keep the annulus state space, the junction-defect dimension, and the spin-sector choice explicit before applying any formula at four blocks.
+15 63.1.599 C The theorem and two-block checks passed. Orbit 7 is Enriques and orbit 9 is GTVW. Every Enriques copy shares eight labels with GTVW, and its intersections within orbit 7 have exactly the three multiplicities you gave. I also checked the Ramond shadows for all 2,025 ordered pairs. I’ll now compute the four-block distributions while preserving relative placement in the fixed ambient module.
+16 63.1.699 C The four-block scan covered every relative placement across all 935 catalogue orbits. It found a useful control: the published \(B_4\) probe leaves orbits 615 and 655 tied, while probe orbit 22 admits a 16-label intersection with 615 and none with 655. I’ll verify that difference directly from explicit generators.
+17 63.1.771 A **GTVW is catalogue orbit 9. Enriques is orbit 7.** Their annulus has **eight states** in each spatial spin sector. Their common subgroup has index two on each side, and the two nontrivial quotient labels have mutual braiding \(-1\). That gives an explicit **two-dimensional Wilson-operator representation** for the proposed Obelisk pairing. All two-block regressions passed before the four-block run. [Classification, Proposition 4.3 and Theorem 5.3](https://arxiv.org/html/2612.06187v1#S5.SS4) · [Calculation and replay](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/boundary-pairs/README.md)
+
+### 1. The space for two boundaries
+
+Let \(I=C\cap C'\) in the **same marked ambient module**. For two bosonic gapped boundary circles on an annulus, Ai, Kong and Zheng’s **Corollary 5.18**, using Theorem 4.10, gives the vacuum state space \(\operatorname{Hom}(\mathbf1,A_C\otimes A_{C'})\). In this pointed theory each common label supplies one channel \((x,-x)\). Its dimension is therefore \(\lvert I\rvert\). [Ai–Kong–Zheng, arXiv:1607.08422v3, p. 28](https://arxiv.org/pdf/1607.08422v3#page=28)
+
+For **odd spin codes**, gluing the spin-dependent boundary states gives the following refinement. In Neveu–Schwarz (NS), the common labels are \(I\). In Ramond (R), the common labels form a translate of \(I\): the difference of the characteristic shifts annihilates \(I\), hence lies in \(I^\perp=C+C'\). Thus **both ordinary dimensions are \(\lvert I\rvert\)**. The NS supertrace is \(+\lvert I\rvert\). The R supertrace is \(+\lvert I\rvert\) or \(-\lvert I\rvert\), because all common R states have the same total parity. Stacking an Arf phase at one end reverses that sign. This is a derivation from the spin boundary states in equations (2.49)–(2.51). [Kawabata et al., arXiv:2502.08084v2](https://arxiv.org/pdf/2502.08084v2#page=15) · [Split-code convention, equations (3.3)–(3.4)](https://arxiv.org/html/2612.06187v1#S3.SS1)
+
+### 2. Two-block regressions and the named pair
+
+Across all **2,025 ordered labelled pairs**, the intersection orders \(1,2,4,8,16\) occurred **432, 720, 612, 216, 45** times, respectively. Every orbit-7 code met the unique orbit-9 code in eight elements. [All two-block pair profiles](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/boundary-pairs/two-profiles.tsv)
+
+| Fixed boundary | Partner | Number of partners | Annulus dimension | Canonical R supertrace |
+|---|---|---:|---:|---:|
+| GTVW | GTVW | 1 | 16 | +16 |
+| GTVW | Enriques | 8 | 8 | +8 |
+| Enriques | GTVW | 1 | 8 | +8 |
+| Enriques | Enriques, itself | 1 | 16 | +16 |
+| Enriques | Enriques, another copy | 1 | 8 | −8 |
+| Enriques | Enriques, other copies | 6 | 4 | +4 |
+
+The **signed R trace resolves a tie in the ordinary count**. From a fixed Enriques boundary, GTVW and one other Enriques embedding both give eight states. With the paper’s parity convention, the first eight are even and the second eight are odd.
+
+For the published GTVW–Enriques representatives, I recovered \(I=\langle1313,0022\rangle\cong\mathbb Z_4\times\mathbb Z_2\). Four common labels have \(q=0\) and four have \(q=2\). All eight contribute to the NS annulus because the two endpoint parities agree. [Sammani–Sebbar, §5.1](https://arxiv.org/html/2612.06187v1#S5.SS1)
+
+### 3. FORMAL CANDIDATE BRIDGE
+
+Assign the two relative label groups
+\[
+X=C/I,\qquad Y=C'/I
+\]
+to the translation and character operators on \(\mathbb C[X]\). Ambient braiding gives a perfect pairing \(X\times Y\to U(1)\), so this Wilson representation has dimension \(4^d/\lvert I\rvert\). For the named pair, `0011` on Enriques and `0202` on GTVW have \(\beta=2\bmod 4\). One operator exchanges the two basis states and the other acts by \(\operatorname{diag}(1,-1)\). They anticommute, and their eigenbases have squared overlap \(1/2\). [Explicit bridge and generator checks](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/boundary-pairs/README.md)
+
+The assumptions are:
+
+1. **Common marking.** Both boundaries use the same ambient coordinates, quadratic form and braiding. An orbit pair without a fixed relative placement supplies a distribution.
+2. **Annulus protocol.** The two boundaries have aligned spin cycles, vacuum total charge, unit condensation multiplicities and no parity projection. Signed results use the paper’s relative Arf convention.
+3. **Junction realization.** Reading \(\mathbb C[X]\) as a four-junction spin fusion space assumes compatible elementary junctions and no additional local or Majorana degeneracy. Kapustin derives the corresponding \(4^d/\lvert I\rvert\) four-junction count for bosonic alternating boundaries. A single elementary bosonic junction has the square root of that quantum dimension count. [Kapustin, §V](https://arxiv.org/pdf/1306.4254#page=5)
+4. **Obelisk readout.** The cell must implement both Wilson-string families and read the two associated pairing bases. The code calculation establishes the algebra. Physical access and the spin-junction fusion assignment remain open. [Obelisk pairing definition](https://github.com/WILLxORxBILLY/obelisk-v5/blob/fc02b88486f1575f25f5f13872ba55c1e0990ad5/Obelisk/Sandwich/NonInvertibility.lean)
+
+### 4. Four blocks
+
+The scan covered all **935 orbits** against every labelled partner, accounting by symmetry for **146,065,374,225 ordered pairs**. Ordinary annulus dimensions attain every power of two from 1 through 256. The signed Ramond calculation was performed directly and replayed with identical output. [Exact totals](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/boundary-pairs/four-totals.tsv) · [Complete pair profiles, compressed TSV](/Users/will/.codex/visualizations/2026/12/06/01a2494c-392b-74b3-ab43-0d207ddee53c/boundary-pairs/four-profiles.tsv.gz)
+
+**One probe orbit gives seven different intersection histograms for the seven supersymmetric code orbits.** The paper’s \(B_4\) probe, orbit 902, gives six and leaves 615 and 655 tied. I selected probe orbit **22** after observing that tie. Four of its 64 placements reach intersection order 16 against 615. Every placement stays at 8 or below against 655. One explicitly checked placement gives **16 against the printed 615 representative and 4 against 655**. An independent codeword-set calculation reproduced both probe profiles for all seven candidates. [Fixed generators and independent probe results](/Users/will/.codex/worktrees/four-block-pairing/obelisk-v5/reviews/research-frontiers/sandwich/code-orbits/boundary-pairs/probe-check.txt)
+
+Local commit `5ea0e8b` on `codex/four-block-pairing`.

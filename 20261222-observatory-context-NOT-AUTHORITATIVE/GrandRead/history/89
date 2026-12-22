@@ -1,0 +1,21 @@
+1 89.1.15 C I’ll read Will’s repo guidance and the archived witness, then port the exact checks into `arena/shared_setpoint/`. I’ll use the computation-audit skill to verify the detector tie, the internal spatial difference, and the angular-energy comparison.
+2 89.1.79 C I found the final interface argument in the archived session. The flat match preserves the compact cell drive and readout, including adaptive repeats. The `3375/4096` result comes from a separate detector that reads position inside the bulk. I’ll preserve that distinction in both the checker and the write-up.
+3 89.1.137 C The standard-library checker reproduced the certificate in under a second. The independent numerical replay also matched the full matrices. With the original angular hat held fixed, the angular bin ties on both hosts, but the meridional slab still has positive click probability for every flat state and zero on the cone.
+4 89.1.170 A Ported and verified the matched shared-setpoint witness in [arena/shared_setpoint](/Users/will/Developer/obelisk-v5/arena/shared_setpoint/README.md). The cone and fully rematched flat fixture have exactly the same two-cell Gram and projected stiffness matrices. Their compact drive, return, and adaptive cell measurements agree at every time.
+
+| Readout | Cone | Fully matched flat | Flat with original angular hat |
+|---|---:|---:|---:|
+| Angular bulk click, `abs(x) > 1/256` | `3375/4096` | `0` | `3375/4096` |
+| Meridional slab click | `0` | Positive for every state | Positive for every state |
+
+With the original angular hat, rematching the meridional widths leaves only a scalar energy offset. Rematching the angular width too removes that offset. Both spatial readouts require a calibrated detector acting on a normalized interior excitation. Access to either detector through the shared setpoint remains open.
+
+All three commands passed from the repository root.
+
+```sh
+python3 -B arena/shared_setpoint/check.py
+python3 -B arena/shared_setpoint/profiles.py
+/Users/will/Developer/obelisk-v2/lab/.venv-lab/bin/python -B arena/shared_setpoint/replay.py
+```
+
+The standard-library check reproduced the [certificate](/Users/will/Developer/obelisk-v5/arena/shared_setpoint/certificate.json) byte-for-byte in under a second. The independent replay checked 30 Gram entries, both stiffness matches, and two readouts at eight times. The optional replay uses NumPy and SciPy and has no dependency on the local interpreter path shown above. The [verification manifest](/Users/will/Developer/obelisk-v5/arena/shared_setpoint/manifest.json) validated with status `completed`. Repository-wide integration and ratification remain with the parent.

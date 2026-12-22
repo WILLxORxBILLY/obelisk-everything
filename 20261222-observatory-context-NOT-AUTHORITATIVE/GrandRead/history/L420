@@ -1,0 +1,26 @@
+1 L420.1 user [automated context omitted]
+
+
+Do a targeted read-only review of /Users/will/Developer/obelisk/recovered-record-research, recovered-retained-exports, and recovered-published-artifacts for personal/job-hunt material or incomplete source references, and suggest intact coherent groupings. Do not change files, access ~/Developer/canonicle, or read secrets. Report real issues only, distinguishing words like resume-as-verb and unrelated scholars named Boyd from actual personal/job material.
+2 L420.15 assistant ## Targeted review
+
+I found **no confirmed personal résumé, job-search, or application material** in the reviewed files. This was a targeted filename and content search, not a guarantee that every embedded datum was individually reviewed.
+
+The apparent keyword matches I checked were not grounds for classification as personal material:
+
+- `wave2/T3-combiner.md` uses **“resume” as a verb**, alongside build and freeze orders.
+- The library explorer contains references to **John and Stephen Boyd**, Boyd and Richerson, and the Boyd Institute; these are bibliographic or public-source references, not by themselves personal/job-hunt material. It also contains an unrelated article about faculty hiring.
+
+## Confirmed source-reference gaps
+
+- **`recovered-record-research/obelisk/` is not a self-contained provenance package.** `SOURCE_CONTRACT.md:3` refers to `sources/geometry-20260930/DISPOSITION.md` and `reviews/surface-placement-484/SEAL.md`, but neither `sources/` nor `reviews/` is present in this recovered directory. Its extensive source-span identifiers therefore should not be treated as independently verifiable from this copy alone.
+- **The retained deep-pass export relies on absent upstream context.** `obelisk-deep-pass-3-20261010/KNOWN-MAP.md:5–11` explicitly says it is a map rather than a source and points to `SYSTEM-BOUNDARY.md`, prior deep-scan and pass-2 syntheses, and the research record. The first three are not in the reviewed recovered-export grouping; the recovered research record may supply part of the fourth, but it has the provenance gaps above. Some wave files also cite other external sealed ideate and design paths. Their absence from these reviewed directories does **not** establish that they are lost elsewhere.
+
+## Suggested coherent groupings
+
+1. Keep the **record research** together: `MODEL.md`, `PROOF.md`, `CONJECTURE.md`, `MANUSCRIPT.md`, `SOURCE_CONTRACT.md`, and the entire `proofs/` directory. Label the grouping as a recovered research record **with missing referenced provenance**, rather than a complete source archive.
+2. Keep **`obelisk-deep-pass-3-20261010/` intact**: its known map, syntheses, and wave 1–3 files form a related pass. Preserve references to its missing upstream inputs rather than silently rewriting them.
+3. Keep **`obelisk-os-split-20261010/`** as a separate retained export; its formal-core file is not evidence that the wider split’s source context is complete.
+4. Keep each **published artifact directory intact**, including its `SOURCE_URL.txt` and associated data: especially the cone explorer’s cache and the tracker’s `db/` issue/comment tree alongside `index.html`. These are distinct published artifacts rather than one merged source collection.
+
+No files were modified. I did not access `~/Developer/canonicle` or read secret files.

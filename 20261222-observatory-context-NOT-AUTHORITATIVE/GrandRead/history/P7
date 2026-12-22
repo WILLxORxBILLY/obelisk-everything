@@ -1,0 +1,1076 @@
+[PDF page 1]
+There is a concrete derivation here. Electric–magnetic duality connects directly to
+the determinant cone we have been studying. Under explicit conditions on the
+physical boundary, that connection forces a Lorentzian light-cone structure without
+starting from a spacetime metric.
+I can establish that conditional implication. The phrase “that’s all we need” still goes beyond
+what follows: the decisive information is how the electric and magnetic sectors
+constrain the same boundary response.
+Here is the calculation.
+1. Our cone is the discriminant cone of electric–magnetic
+duality
+A checked Maxwell SymTFT construction has a continuous (SL(2,\mathbb R)) action on a
+doublet of two-form fields. Its infinitesimal generators are traceless matrices
+[ A= \begin{pmatrix} a&b\ c&-a \end{pmatrix}. ]
+This is exactly the algebra underlying our current cone:
+[ \boxed{ Q(A)=-\det A=a^2+bc, \qquad A^2=Q(A)I. } ]
+The Maxwell SymTFT’s (SL(2,\mathbb R)) action and its boundary-preserving (SO(2))
+subgroup are explicit in Paznokas’s construction. arxiv.org
+The three regions have a direct interpretation:
+Cone region Electric–magnetic generator
+(Q(A)<0) Elliptic: rotation type
+(Q(A)=0,\ A\neq0) Parabolic: nilpotent
+(Q(A)>0) Hyperbolic: reciprocal rescaling type
+To see the familiar cone equation, write
+[ a=z,\qquad b=x+t,\qquad c=x-t. ]
+Then
+[ Q(A)=x^2+z^2-t^2. ]
+[PDF page 2]
+The same quadratic form classifies the electric–magnetic transformations. This gives
+us a precise algebraic connection to the proposed substrate.
+At this stage, those three coordinates describe internal duality generators. We still need to
+establish how that structure controls spacetime propagation.
+2. A boundary response transfers the cone equation into
+electromagnetism
+For this calculation, consider a four-dimensional boundary with an orientation but no
+assumed metric.
+Let (F) denote electromagnetic field strength and (H) electromagnetic excitation. Both can
+be represented as two-forms after handling the orientation convention. The metric-free
+balance laws have the form
+[ dF=j_m,\qquad dH=j_e, ]
+with (j_m=0) when magnetic sources are absent.
+The physical response requires a relation between (F) and (H). Consider the local linear
+case
+[ H=\kappa F, ]
+where (\kappa) acts on the six-dimensional space of two-forms.
+That is an explicit hypothesis. Neither charge conservation nor Markovianity of a complete
+agent state automatically implies this particular response law.
+Now let our generator act on the electric–magnetic doublet:
+[ \delta F=aF+bH, \qquad \delta H=cF-aH. ]
+Require this transformation to preserve the same response relation (H=\kappa F). Then
+[ \delta H=\kappa,\delta F. ]
+Substituting gives
+[ cF-a\kappa F = \kappa(aF+b\kappa F). ]
+Because this must hold for every (F),
+[ \boxed{ b\kappa^2+2a\kappa-cI=0. } ]
+[PDF page 3]
+This is the key result: the two-by-two cone algebra has become a constraint on the six-
+dimensional electromagnetic response.
+In the elliptic region, (Q(A)<0), we necessarily have (b\neq0). Completing the square gives
+[ \boxed{ \left(\kappa+\frac ab I\right)^2 = \frac{Q(A)}{b^2}I. } ]
+Define
+[ \alpha=-\frac ab, \qquad \lambda=\frac{\sqrt{-Q(A)}}{|b|}, \qquad J=\frac{\kappa-\alpha I}
+{\lambda}. ]
+We obtain
+[ \boxed{ \kappa=\alpha I+\lambda J, \qquad J^2=-I. } ]
+That negative-square condition is exactly the closure relation that enters the
+electromagnetic reconstruction of Lorentzian geometry. In premetric electrodynamics, the
+distinction between a duality of field pairs and a duality preserving the constitutive relation
+is explicit. arxiv.org
+3. The boundary pairing supplies the other required
+condition
+Closure alone is insufficient. The response must also satisfy a reciprocity condition.
+There is a natural way to formulate that condition using the boundary pairing of a BF theory.
+On pairs of two-forms, define
+[ \omega\big((F,H),(F',H')\big) = F\wedge H'-H\wedge F'. ]
+This uses exterior algebra, without a spacetime metric.
+Suppose the allowed boundary data form a Lagrangian graph
+[ L_\kappa={(F,\kappa F)}. ]
+Here “Lagrangian” means that the graph is half-dimensional and the alternating pairing
+vanishes on it. This is a condition on the physical boundary field data.
+Substitution gives
+[ 0= \omega\big((F,\kappa F),(F',\kappa F')\big) = F\wedge\kappa F'-\kappa F\wedge F'. ]
+Therefore
+[ \boxed{ F\wedge\kappa F' = \kappa F\wedge F'. } ]
+[PDF page 4]
+This is self-adjointness with respect to the wedge pairing. It is not ordinary Euclidean matrix
+symmetry.
+The normalized operator (J) consequently satisfies both
+[ J^2=-I ]
+and
+[ F\wedge JF'=JF\wedge F'. ]
+An established reconstruction theorem says that these conditions determine a Lorentzian
+conformal metric on the underlying four-dimensional space. Up to the orientation/sign
+convention,
+[ J=\pm *_g, ]
+where (*_g) is the Hodge operator on two-forms. Rubilar gives the symmetry-and-closure
+theorem and a constructive recovery of the metric; Itin and Hehl explicitly develop the
+electromagnetic origin of Lorentz signature under these assumptions. arxiv.org
+The response becomes
+[ H=\alpha F\pm\lambda *_gF. ]
+The corresponding propagation law has a single Lorentzian light cone shared by both
+polarizations.
+The conditional theorem we now have
+A real local linear Lagrangian electromagnetic boundary response, preserved by
+an elliptic electric–magnetic duality generator, determines a Lorentzian conformal
+metric.
+The metric is a conclusion of this statement. The starting data are the boundary pairing, the
+response graph, and its duality invariance.
+That is a meaningful part of the reconstruction you are proposing.
+4. Where SymTFT helps—and what the particular substrate
+must force
+The important distinction is between:
+A duality that takes one boundary response to another.
+A duality that preserves the response of the same physical boundary.
+[PDF page 5]
+Only the second gives the closure equation above.
+For example, an electric–magnetic interchange can transform a constitutive operator into
+[ \kappa'=-\lambda^2\kappa^{-1}. ]
+That relation imposes closure on (\kappa) only when the physical response is fixed, so that
+(\kappa'=\kappa).
+This distinction is visible in the checked Maxwell SymTFT paper. Its bulk encodes the
+symmetry and electric–magnetic pairing. To obtain Maxwell dynamics, it then chooses a
+physical boundary term involving a Hodge star,
+[ S_{\mathrm{phys}}\propto \int c\wedge *_g c, ]
+which explicitly depends on a boundary metric. arxiv.org
+Your proposed contribution could be to derive the required boundary response from
+the substrate’s intrinsic rules. The calculation above identifies exactly what that
+derivation would need to establish.
+There are also two representation issues to keep precise.
+First, the four-dimensional boundary used here is an assumption of this conditional
+theorem. Our three-dimensional determinant cone is the space of internal duality
+generators; it is not automatically the boundary’s spacetime.
+Second, the earlier majority theorem required full (PGL(2,\mathbb R)) covariance, including
+orientation reversal. An (SL(2,\mathbb R)) electric–magnetic action does not automatically
+establish that stronger hypothesis. We need to match the actions when connecting the
+entropy theorem to this reconstruction.
+5. Electromagnetism still leaves a precise ambiguity in
+curvature
+There is a mathematical obstruction to concluding that charge and magnetism determine
+the full gravitational geometry.
+In four dimensions, the Hodge operator on two-forms is conformally invariant:
+[ \boxed{ {\Omega^2g}\big|{\Lambda^2} = g\big|{\Lambda^2}, \qquad \Omega>0. } ]
+Thus even complete knowledge of the Maxwell constitutive operator cannot distinguish (g)
+from (\Omega^2g).
+Yet those metrics can have different curvature.
+[PDF page 6]
+For example, on (\tau<0), consider
+[ g_0=-d\tau^2+dx^2+dy^2+dz^2 ]
+and
+[ g_1=\frac{1}{h^2\tau^2}g_0, \qquad h>0. ]
+They have the same null cones and the same electromagnetic Hodge operator. The first is
+flat. The second is a de Sitter patch.
+So the electromagnetic reconstruction can determine which directions are null, while
+leaving physical scale and full curvature undetermined.
+There is another freedom: a fixed elliptic generator (A) does not select a unique constitutive
+operator. Many Lorentzian Hodge operators satisfy its closure relation. The actual boundary
+law (\kappa) must therefore be determined by the substrate, rather than only required to
+belong to this admissible family.
+These are concrete remaining degrees of freedom. They tell us what an additional entropy
+or composition principle must fix.
+6. This gives the entropy program a sharper target
+The one-bit result and the electromagnetic reconstruction now have identifiable roles, but
+their connection remains to be proved.
+The current closure calculation does not use the one-bit theorem. A useful next implication
+would establish that the entropy condition:
+That last possibility has a rigorous precedent. Jacobson derives Einstein’s equation from
+horizon entropy proportional to area, the relation (\delta Q=T,dS) for every local Rindler
+horizon, Unruh temperature, local equilibrium, and stress-energy conservation. In units
+(c=k_B=1), the result is
+[ R{ab}-\frac12Rg{ab}+\Lambda g{ab} = \frac{2\pi}{\hbar\eta}T{ab}, \qquad S=\eta,\mathcal
+A. ]
+The coefficient (\eta) determines Newton’s constant; the cosmological constant remains
+undetermined by that argument. arxiv.org
+Selects a particular physical boundary response (\kappa).
+Fixes the remaining conformal scale through an operational volume, area, or clock
+structure.
+Produces an entropy–energy relation that constrains curvature.
+[PDF page 7]
+For our model, the substantive task would be to derive that kind of entropy density and
+energy relation from the substrate. A dimensionless one-bit constraint does not yet supply
+an entropy per physical area.
+Recovering Einstein’s equation as a consequence of deeper rules is a coherent
+target. We now have a specific electromagnetic route to the causal geometry that
+such a derivation would require.
+I’ve preserved the assumptions, algebraic proof, reconstruction theorem, and
+counterexamples in electromagnetic-cone-reconstruction.md.
+The result I can defend today is precise: the determinant cone controls the constitutive
+closure of an invariant electric–magnetic boundary response, and the elliptic closure
+plus reciprocity forces Lorentzian conformal geometry. Establishing that your substrate
+itself forces those boundary conditions is now a sharply defined theorem target.
+electromagnetic-cone-reconstruction.mdDocument
+Continued from Continue Chat Discussion
+okay what's the real frontier opportunity here? we knowwwww there is something here
+theoretically we can show. a generalization, a unification, something significant
+Worked for 11m 12s
+My strongest bet is a theorem about which relational information a boundary must
+retain for its behavior to remain correct when operations are composed.
+More specifically: extend symmetry from a description of states to a description of an
+interface’s entire sequence of possible responses, then determine the minimum
+memory needed to preserve its composition rules.
+That is the most promising unification I can defend here. It connects your store, gate, and
+seam memory through a precise question:
+After we remove the interior details, which distinctions must remain at the seam
+because some allowed future interaction can still reveal them?
+I checked the recent literature because the opportunity depends on what is already
+established. Several relevant pieces have advanced substantially in 2025–2026. The
+opening is narrower—and more interesting—than “boundaries have memory” or “non-
+invertible symmetries are quantum channels.”
+The potentially significant result is a classification of when symmetry reduction
+remains valid under composition, when it fails, and exactly what memory repairs the
+[PDF page 8]
+failure. We can state an exact obstruction now. The research frontier is to derive that
+obstruction and its memory cost from the symmetry structure.
+1. The central mathematical fact matches your relational
+intuition
+A distinction can disappear from each component separately while remaining observable in
+their relationship.
+Take two binary variables (A,B). Consider two preparations:
+Preparation Possible joint states Distribution of (A) Distribution of (B)
+(h_+) (00) or (11), equally likely 50/50 50/50
+(h_-) (01) or (10), equally likely 50/50 50/50
+Every individual endpoint report is identical. A joint parity measurement distinguishes the
+preparations perfectly.
+Now impose the symmetry that flips both bits simultaneously:
+[ (A,B)\longmapsto(1-A,1-B). ]
+The parity remains unchanged. The distinguishing information is therefore compatible with
+the symmetry.
+This gives a precise version of your persistent relational state: the endpoints can be
+balanced while their relationship carries a recoverable distinction.
+There is a general algebraic statement behind this. If (G) acts on two observable algebras
+(\mathcal A,\mathcal B), then
+[ \mathcal A^G\otimes\mathcal B^G ;\subseteq; (\mathcal A\otimes\mathcal B)^G, ]
+and the inclusion can be strict.
+Here (\mathcal A^G) means “the observables unchanged by the symmetry.”
+The left side retains the symmetry-invariant information available in each component
+separately. The right side retains all information invariant under the joint symmetry—
+including relationships between the components.
+Reducing the parts separately can therefore destroy information that a legitimate
+interaction between the parts can read.
+[PDF page 9]
+That is an exact mathematical mechanism. If a relationship is established during
+preparation and read during a later interaction, the reduced description needs a memory
+variable to carry it between those events.
+The elementary parity example and the invariant-algebra inclusion are established
+mathematics. Their value here is that they isolate the right generalization:
+Which distinctions look disposable locally but become necessary once we require the
+description to support every admissible composition?
+That question applies to spatial interfaces, sequences of measurements, coupled agents,
+and reduced physical models. Each application still needs its own declared operations and
+observations.
+2. We can write the exact obstruction
+Here is a finite-dimensional version that makes the research target concrete.
+Let the full system have density matrix (\rho). Choose a reduced observable algebra
+(\mathcal B), representing what the boundary description retains.
+Let
+[ P:\mathcal A\rightarrow\mathcal B ]
+be a trace-preserving conditional expectation: a physically valid projection that removes
+information outside the retained algebra, with (P^2=P).
+Let (\Phi_a) be an admissible operation. To include measurements correctly, (a) can specify
+both the intervention and its outcome; the corresponding map is then completely positive
+and trace-nonincreasing.
+An exact autonomous description on the retained algebra exists for every initial state
+precisely when
+[ \boxed{ P\Phi_a=P\Phi_aP \qquad\text{for every admissible }a. } ]
+The meaning is straightforward:
+The obstruction is
+[ \boxed{ \Omega_a=P\Phi_a(I-P). } ]
+Evolve the full state and then retain the boundary report.
+Or first discard everything outside the boundary report and then evolve.
+The retained result must agree.
+[PDF page 10]
+If (\Omega_a\neq0), something that the reduction discarded can subsequently affect a
+retained observable.
+Why this really proves a failure of the reduced description
+If (\Omega_a\neq0), we can find two physical states (\rho_1,\rho_2) such that
+[ P\rho_1=P\rho_2, ]
+but
+[ P\Phi_a(\rho_1)\neq P\Phi_a(\rho_2). ]
+For example, take a sufficiently small traceless Hermitian perturbation in the discarded
+subspace and add or subtract it from a full-rank reference state.
+The proposed reduced state is identical in the two cases. The subsequent observable
+behavior differs. Consequently, no model whose entire state is that reduced report can
+predict both cases exactly.
+Conversely, if the boxed equality holds for every admissible outcome map, it continues to
+hold for their compositions. An induction then gives the same outcome probabilities for
+every permitted sequence.
+This is the precise sense in which omitted relational information becomes necessary
+memory.
+The closure principle itself is standard mathematics, and I would present it as the
+foundation. Its importance for our question is that it gives an explicit object to calculate. We
+can stop arguing about whether a seam “really remembers” and determine whether
+(\Omega_a) vanishes.
+It also makes the role of assumptions unusually clear. Memory is always relative to:
+A distinction can be irrelevant for one family of probes and indispensable for another.
+3. The frontier is to derive the necessary memory from
+symmetry and fusion
+Ordinary symmetries combine according to a group law. Generalized, non-invertible
+symmetries can have composition rules of the form
+1. What the description retains.
+2. Which operations may occur later.
+3. Which outcomes must be predicted.
+[PDF page 11]
+[ a\otimes b = \bigoplusc N{ab}^{c},c. ]
+Composing two defects can produce several allowed channels (c), with multiplicities
+(N_{ab}^{c}). The structure also specifies how different ways of grouping several
+compositions are related.
+The opportunity is to determine which of those channels and multiplicity degrees of
+freedom must remain available to future interactions.
+A useful target would be:
+For a specified class of interfaces carrying a unitary fusion-category symmetry,
+characterize the smallest physically realizable memory that preserves all
+admissible future boundary statistics and the symmetry’s composition rules.
+There are three substantial parts to that statement.
+A. Determine which reductions remain valid
+Start with a proposed boundary report, perhaps the separate endpoint states or a chosen
+invariant observable algebra.
+Then close that report under the admissible future operations. In the Heisenberg picture,
+this means including the observables obtained by propagating future tests backward
+through those operations.
+If that closure is larger than the original report, we have located the missing information
+precisely.
+For a fixed finite model, this can be calculated. The stronger result would identify the
+enlargement from the symmetry representation, defect junctions, and fusion data across an
+entire class of models.
+B. Prove a lower bound on the memory
+Showing that one construction uses an auxiliary register is insufficient to establish
+necessity. Another implementation might use a smaller one.
+We need to prove that every implementation preserving the required statistics carries at
+least a specified amount of memory.
+That is where the result becomes consequential: it constrains all implementations in a
+declared class, rather than describing one convenient realization.
+C. Construct a realization that attains the bound
+[PDF page 12]
+A sharp result would explain both why the memory is required and how to realize it.
+It should also distinguish:
+Those resources can have different operational costs. Simply counting named fusion
+channels will not generally determine the answer.
+The significant generalization would connect symmetry composition to the minimum
+state that must persist between interactions.
+4. Why I think this is a live opportunity
+The recent work is unusually close to this intersection.
+Development What it establishes What it contributes 
+to this target
+Sequential quantum 
+processes with group 
+symmetries, first posted 
+in 2025 and revised in 
+June 2026
+Canonical circuit decompositions 
+for invariant and covariant 
+quantum combs with compact-
+group symmetries, using 
+representation and multiplicity 
+spaces
+A concrete starting 
+point for symmetry-
+compatible sequential 
+realizations
+Beyond Wigner: Non-
+Invertible Symmetries 
+Preserve Probabilities, 
+February 2026
+For unitary fusion-category 
+symmetries, including twisted 
+sectors and transition channels 
+produces isometric constructions 
+and trace-preserving channels
+The correct treatment 
+of sectors and 
+transition channels 
+that a compressed 
+description might omit
+Liouvillian Non-
+Invertible Symmetry, 
+October 2026
+A non-invertible-duality 
+framework for Markovian 
+dynamics, including constraints 
+on Liouvillian sectors and Jordan 
+structure
+A recent dynamical 
+setting whose 
+extension to full 
+multitime behavior is a 
+meaningful question
+Non-Invertible Quantum 
+Cellular Automata I, 
+November 2026
+An operator-algebraic 
+formulation involving locality-
+preserving channels, 
+dualizability, purity, defects, and 
+sequential circuits
+A microscopic route 
+from generalized 
+symmetry to boundary 
+degrees of freedom
+A classical record of which sector occurred.
+Quantum information within a sector or multiplicity space.
+Coherence between alternatives, when the allowed operations can detect it.
+[PDF page 13]
+These are specific results from the cited papers. The proposed connection between them is
+my research assessment. arxiv.org
+There is also a mature foundation for minimizing memory in quantum protocols, and a
+classical foundation in predictive models of input–output processes. Consequently, “define
+a minimal predictive state” is already occupied territory. arxiv.org
+What would earn novelty is a structural result about generalized symmetry,
+admissible composition, and necessary memory—especially one with a sharp lower
+bound or a useful obstruction theorem.
+The newest QCA work also announces further development of boundary algebras and
+index theory. That matters for choosing the claim: a generic proposal to associate an index
+with a non-invertible boundary would overlap directly with work already underway.
+inspirehep.net
+I have not established that the exact theorem proposed above is absent from all literature.
+The papers I checked give a concrete basis for pursuing it, while also showing which broad
+claims would merely restate existing results.
+5. The first theorem should be narrow enough to finish
+I would begin with a Kramers–Wannier/Ising defect construction with its boundary
+sectors explicitly retained, and ask whether a chosen endpoint-only description is closed
+under the permitted defect operations and measurements.
+The protocol would be mathematical:
+The finite construction must use legitimate boundary conditions. The infinite-chain channel
+formulation and a finite periodic symmetry operator have different domains; the recent QCA
+paper explicitly emphasizes that distinction. arxiv.org
+The decisive test is your prepare–reset–probe idea, expressed operationally:
+[ \text{different preparations} \quad\longrightarrow\quad \text{same retained present report}
+\quad\longrightarrow\quad \text{different allowed future statistics}. ]
+1. Specify the full finite construction, including boundary and sector registers.
+2. Specify the reduced report (P).
+3. Specify the allowed preparation, reset, and probe operations.
+4. Compute whether (P\Phi_a(I-P)) vanishes.
+5. If it does not, identify the missing observables and prove the least memory needed to
+retain their effect.
+6. Construct a reduced realization attaining that memory bound.
+[PDF page 14]
+A particularly clean version resets the exposed system to the same fixed state and removes
+correlations between that exposed system and the retained memory. Then any surviving
+preparation dependence has a clearly identified carrier.
+A quantitative lower bound is available
+Choose preparation histories (h_i) and future tests (f_j). Define the response matrix
+[ H_{ij} = \Pr(f_j\text{ succeeds}\mid h_i). ]
+Assume that, after the common reset, all preparation dependence accessible to those
+future tests passes through a memory system (M). The future experiment receives no
+additional record of which preparation occurred.
+For a quantum memory of Hilbert-space dimension (d_M),
+[ H_{ij}=\operatorname{Tr}(\rho_i E_j). ]
+Both the memory states and the test effects lie in an operator space of dimension (d_M^2),
+so
+[ \boxed{ \operatorname{rank}H\le d_M^2. } ]
+Therefore,
+[ d_M\ge \left\lceil\sqrt{\operatorname{rank}H}\right\rceil. ]
+For a classical memory with (k) possible states,
+[ H{ij}=\sum{m=1}^{k}p(m\mid h_i),q(f_j\mid m), ]
+which gives
+[ \boxed{ k\ge\operatorname{rank}H. } ]
+These are lower bounds, not general formulas for the exact minimum. Positivity and causal
+realizability can require more memory.
+They nevertheless give us a concrete route:
+Derive a nontrivial rank requirement from the symmetry-resolved future responses,
+then turn it into an unavoidable memory cost.
+An approximate version is also possible. If two histories have future outcome distributions
+separated by total variation distance (\Delta), any reduced model that identifies those
+histories must make error at least (\Delta/2) on one of them. That follows directly from the
+triangle inequality.
+[PDF page 15]
+This gives the theory a robustness statement: discarded information can have a certified
+predictive cost even when distinctions are imperfect.
+The hard part must remain genuinely hard
+We must derive the distinguishable responses from independently specified symmetry and
+operational assumptions.
+If we assume at the outset that two histories have different future responses, the necessity
+of memory follows immediately. The original contribution would be establishing why the
+allowed composition rules require those distinctions to remain accessible, and
+determining their minimum physical representation.
+That is the step worth concentrating effort on.
+6. There is an essential negative result to preserve
+Symmetry covariance by itself does not force memory.
+For ordinary unitary symmetries, a completely depolarizing channel can be symmetry
+covariant. It destroys distinctions while respecting the symmetry.
+Likewise, a non-invertible transformation may remove information that every permitted
+future operation also ignores. In that case, the reduced description can remain exact.
+Therefore, the assumptions need more content than “the system has symmetry.” They must
+specify such things as:
+These are the hypotheses of the theorem.
+A valuable outcome would be an exact separation:
+These symmetry representations and admissible probes require additional boundary
+memory; these others admit an exact memoryless reduction.
+That would tell us where the relational-memory claim holds, and where it fails.
+There is another distinction the recent sequential-circuit work makes especially relevant:
+long dependence does not automatically mean large memory dimension. A small
+The actual action of the defects and their junctions.
+Which sectors are physically present.
+Which preparations and measurements are permitted.
+Which composition relations must remain valid.
+Whether the symmetry is merely covariant or imposes stronger conservation conditions.
+[PDF page 16]
+persistent register can carry information through arbitrarily many interactions. Spatial range,
+duration of dependence, and memory capacity are different quantities.
+The theory should measure the state that must persist and the predictions lost when it is
+removed. Otherwise, we could mistake a long response tail for a large information store.
+7. This gives the two interface papers a common
+framework
+The two papers you brought in address different parts of the same broader problem.
+The diffusion interface gives an exchange law
+For the unbiased semipermeable interface, the flux is proportional to the density difference,
+and its entropy-production contribution has the form
+[ \dot\Sigma{\partial} = \int{\partial\Omega} J\log\frac{p-}{p+},dS, ]
+with the paper’s normalization conventions. The basic interface law has no separately
+evolving membrane storage state. The paper also identifies forward/backward path
+probabilities and microscopic mechanisms underlying permeability as directions for further
+work. journals.aps.org
+The QFT paper gives an influence with memory
+Schröfl and Floerchinger integrate out an exterior field and encode its influence in boundary
+terms. In the explicitly solved Gaussian setting, the resulting boundary description includes
+nonlocal response, fluctuations, and contributions from initial correlations. The effective
+boundary therefore carries information about the eliminated exterior’s history. arxiv.org
+A common boundary-process description would specify how the interface responds to
+sequences of interventions.
+Its instantaneous limit could describe a memoryless gate. A realization with persistent
+auxiliary state could describe an interface with memory. A continuum limit could describe a
+response kernel.
+This does not establish that one paper’s physical model is a limit of the other. That would
+require a separate derivation with explicit scaling assumptions. It does identify a common
+operational question:
+What must an effective interface retain to reproduce the exterior’s influence under every
+allowed continuation?
+[PDF page 17]
+Continuous process-tensor frameworks now provide additional mathematical infrastructure
+for this question; a 2026 paper constructs a continuum formulation for multitime processes
+and their correlations. arxiv.org
+Thermodynamics can then be added without conflating it with
+memory
+For classical trajectories, let (P) be the forward path law and (Q) the appropriately reversed
+experiment, expressed on the same trajectory space. Let (Y) be the retained boundary
+record.
+Under the usual conditions for the relative entropies and conditional laws to exist, the chain
+rule gives
+[ D(P|Q) = D(PY|Q_Y) + \mathbb E{P_Y} D!\left(P(\cdot\mid Y),|,Q(\cdot\mid Y)\right). ]
+The second term quantifies time-direction information lost by retaining only (Y).
+With an appropriate thermodynamic model and reversal convention, this can quantify
+hidden entropy production. As an information identity, it already tells us exactly what the
+reduction hides.
+But predictive memory and entropy production remain distinct. A reversible or equilibrium
+process can retain correlations. A driven process can dissipate while requiring no additional
+hidden memory beyond its present state.
+The unification would therefore have two connected results:
+A boundary representation might satisfy one and fail the other. Classifying that difference
+would be useful.
+8. Where this puts Obelisk
+This direction fits the strongest form of your idea: a common geometry constrains what is
+exposed and related, while the internal dynamics can vary within a declared class.
+The geometry can specify the starting observable structure—the ports, projections,
+identifications, and allowed relations. Then the theoretical task becomes:
+[ \text{geometric report} \quad\longrightarrow\quad \text{closure under admissible
+interactions} \quad\longrightarrow\quad \text{necessary retained trace}. ]
+A criterion for preserving future behavior.
+A criterion for preserving the observable arrow of time.
+[PDF page 18]
+That gives Obelisk several precise claims it could establish.
+Predictive sufficiency. The geometric report plus its trace retains everything required for a
+specified family of future probes.
+Necessary relational memory. Removing a particular trace component identifies histories
+that an allowed future probe distinguishes.
+Minimality. Any representation meeting the same prediction requirements must retain at
+least a stated number of classical states or a stated quantum dimension.
+Composition. Two reduced Obelisk components can be joined while preserving the
+required joint predictions, provided the identified seam variables are retained.
+These claims do not require the geometry to explain its own existence. They require the
+geometry’s mathematical maps, the retained information, and the admissible operations to
+be explicit.
+They also provide a clean route to generalization. If the proof depends on a certain
+algebraic structure supplied by the cone, then every other construction with that structure
+inherits the theorem. If an additional conical constraint strengthens the bound or reduces
+the required memory, that becomes a separate, assessable result.
+That is a meaningful kind of universality: a theorem with stated structural hypotheses and a
+defined conclusion.
+My judgment
+I would concentrate the theoretical effort on minimal relational memory under symmetry-
+compatible composition.
+The main ingredients are converging now: generalized symmetries as physical operations,
+sequential realizations with ordinary group symmetry, microscopic defect circuits, and
+multitime descriptions of open dynamics. The substantial opening is to determine what
+information must persist when those structures are reduced and then used again.
+We have an exact starting obstruction,
+[ P\Phi_a(I-P)\neq0, ]
+and an operational route to memory lower bounds. What remains unproved is the
+compelling structural bridge: deriving the obstruction and a sharp memory requirement from
+a non-invertible symmetry realization and its admissible compositions.
+The paper-sized target I would pursue is:
+[PDF page 19]
+An effective interface must retain every relational distinction that an admissible
+future composition can reveal. For a specified class of generalized symmetries,
+characterize those distinctions, prove the minimum memory needed to carry
+them, and construct a realization attaining that minimum.
+That would turn the seam from an intuition into a mathematical requirement—and give the
+store, the gate, and the retained trace a common, testable theory.
+Okay pursue it relentlessly. Start the first breakthrough path now by falsifying certain
+avenues to narrow the set
+Worked for 42m 3s
+I completed the first falsification pass. The strongest surviving result is an exact
+statement about composition: under a specified realization of the cone, two cells
+require one additional relational coordinate when their allowed coupling makes that
+coordinate observable.
+I also obtained a generalization to networks, an explicit counterexample showing why
+connectivity alone is insufficient, and a sharp noisy example where the minimum classical
+memory changes at contrast (2/3).
+The broad claim that non-invertible symmetry itself forces persistent memory is false
+at the channel level. That route needed to be eliminated before building on it.
+The complete proofs, assumptions, counterexamples, and reproducible calculations are in
+obelisk-boundary-memory-falsification.md. Here is the substantive result.
+1. What I eliminated
+Avenue Result What breaks it
+Non-invertible fusion rules force 
+persistent memory
+False for 
+channel-level 
+fusion data 
+alone
+Implement each operation with 
+fresh ancillas, then discard them
+Failure of a snapshot closure 
+equation establishes temporal 
+memory
+False A closed qubit with an 
+incomplete report already 
+violates snapshot closure
+Folding each antipodal pair onto 
+a chosen pure representative 
+defines a quantum channel
+False It gives incompatible outputs for 
+different decompositions of the 
+same mixed state
+The rank of a response table 
+equals the minimum classical 
+False A rank-three table can require 
+four classical states
+[PDF page 20]
+Avenue Result What breaks it
+memory
+A one-probe factorization 
+automatically works for every 
+future sequence
+False Later probes can create 
+reachable states missing from 
+the initial factorization
+A connected interaction graph 
+exposes every relational degree 
+of freedom
+False A directed three-cell example 
+leaves one coordinate 
+permanently invisible
+Deleting an unreported 
+coordinate is automatically a 
+physical coarse-graining
+False In the two-cell example, the 
+deletion produces a negative 
+eigenvalue
+These are explicit failures, rather than reservations about plausibility.
+The first no-go is particularly decisive
+Suppose we have channels (\Phi_a), including non-invertible ones, satisfying some fusion
+identities. Write each as
+[ \Phia(\rho)=\sum_jK{a,j}\rho K_{a,j}^{\dagger}. ]
+Each invocation can use a fresh ancilla to implement those Kraus operators and discard it
+immediately. Every identity between the channels remains true. Nothing requires an
+auxiliary register to survive between invocations.
+I checked this with faithful examples, so the counterargument does not depend on
+collapsing all the symmetry operations into the same trivial map.
+For the normalized Ising fusion algebra, explicit stochastic matrices satisfy
+[ G^2=I,\qquad GD=DG=D,\qquad D^2=\frac{I+G}{2}, ]
+with (I,G,D) linearly independent and (D) non-invertible.
+There is also a fully quantum example based on the irreducible characters of (S_3):
+[ \mathcal E2^2 = \frac14,\mathrm{id} +\frac14,\mathcal E{\mathrm{sgn}} +\frac12,\mathcal
+E_2. ]
+Its non-invertible channel needs a four-dimensional ancilla in a minimal pure Stinespring
+implementation, but it can retain no hidden memory between calls.
+That distinction matters: temporary resources used to execute an operation and state
+retained across operations are different quantities.
+[PDF page 21]
+A stronger memory theorem therefore needs additional operational requirements—what is
+retained, what is reset, and which later interventions must still work.
+2. The cone gives us an exact mathematical starting point
+Start with the (45^\circ) circular cone as an axiom:
+[ \mathcal C = \left{(t,x,y):t\ge \sqrt{x^2+y^2}\right}. ]
+There is an exact map
+[ J(t,x,y) = \frac12 \begin{pmatrix} t+y & x\ x & t-y \end{pmatrix}. ]
+Its eigenvalues are
+[ \frac{t\pm\sqrt{x^2+y^2}}2. ]
+Consequently,
+[ \boxed{ (t,x,y)\in\mathcal C \iff J(t,x,y)\succeq0. } ]
+The solid cone is therefore precisely the cone of real (2\times2) positive semidefinite
+matrices, in different coordinates. The trace-one slice is a disk of real qubit states; the
+nonzero boundary rays are pure states. This is an established mathematical identification.
+Springer Nature Link
+This gives a rigorous way to assign states and probes to the geometry. With the Born
+pairing,
+[ \rho\theta = \frac12\left(I+\cos\theta,X+\sin\theta,Z\right), ][ E\phi = \frac12\left(I-\cos\phi,X-
+\sin\phi,Z\right), ]
+we get the exact relative-angle response
+[ \operatorname{Tr}(\rho\theta E\phi) = \frac{1-\cos(\theta-\phi)}2. ]
+The operational choices are explicit: the state cone, the effects, the pairing, and the allowed
+transformations. Once those are fixed, we can ask a substantive composition question.
+What extra state becomes necessary when these cone cells interact?
+3. Two cells have one missing relational coordinate
+For the model I analyzed, the assumptions are:
+Each cell uses the real (2\times2) PSD realization.
+[PDF page 22]
+The single-cell cone does not uniquely determine these composite and control
+assumptions. They define the realization being studied.
+Under those assumptions, all products of local real observables span
+[ \mathcal S0 = \operatorname{span}{\mathbb R} {A\otimes B:A,B\in{I,X,Z}}. ]
+That space has dimension (9).
+But real symmetric (4\times4) matrices have dimension (10).
+The missing direction is exactly
+[ Q=Y\otimes Y. ]
+Although (Y) is imaginary, (Y\otimes Y) is real symmetric. Consider the family
+[ \boxed{ \rho_\chi=\frac{I_4+\chi,Y\otimes Y}{4}, \qquad -1\le\chi\le1. } ]
+Every state in this family has:
+Nevertheless, the states differ through
+[ \chi=\operatorname{Tr}(\rho_\chi,Y\otimes Y). ]
+The underlying phenomenon is known in real quantum theory: some joint information is
+inaccessible to all products of the permitted local measurements. The two-rebit states and
+the resulting failure of local tomography have prior literature. mdpi.com
+The useful next step is to identify precisely which operation makes that coordinate matter.
+A coupling turns it into a fixed-port signal
+Take
+[ U_\theta = \exp\left[-\frac{i\theta}{2}Y\otimes X\right]. ]
+This is a real orthogonal transformation, and direct calculation gives
+Two cells compose into the full real PSD state space on (\mathbb R^2\otimes\mathbb
+R^2).
+Local real probes span (I,X,Z) on each cell.
+The specified real orthogonal coupling gates are allowed.
+The same first-cell marginal, (I/2).
+The same second-cell marginal, (I/2).
+The same statistics for every product of separate real probes.
+[PDF page 23]
+[ U\theta(Y\otimes Y)U\theta^T = \cos\theta,(Y\otimes Y) + \sin\theta,(I\otimes Z). ]
+Now measure the fixed (Z) port on the second cell. Its outcome (b\in{-1,+1}) obeys
+[ \boxed{ p(b\mid\chi,\theta) = \frac{1+b\chi\sin\theta}{2}. } ]
+At (\theta=0), the port is blind to (\chi).
+At (\theta=\pi/2), the preparations (\chi=+1) and (\chi=-1) produce opposite outcomes with
+certainty.
+This is a precise instance of the relational mechanism you have been aiming at: the
+individual reports return to the same baseline, while a later permitted coupling
+converts the retained relation into local polarization.
+It also respects the distinction you previously made about fixed readout. The coupling
+performs the conversion into the fixed port’s observable.
+The preparation is explicit too
+Start with the first cell maximally mixed and the second cell polarized along (+Z) or (-Z).
+Apply the inverse quarter-turn coupling.
+The sign moves into (Y\otimes Y), and both local marginals become (I/2).
+So this does not require merely asserting that two convenient hidden states exist. The
+same gate family can write the distinction and later read it.
+4. We can obtain a boundary law without specifying most
+internal dynamics
+This is one of the more useful surviving generalizations.
+Let the waiting dynamics be any CPTP channel (\mathcal W) satisfying
+[ \mathcal W(I_4)=I_4, \qquad \mathcal W(Y\otimes Y)=r,Y\otimes Y. ]
+For the preparation family above, we need no specification of its action on the other
+operator directions.
+After waiting, coupling, and probing,
+[ \boxed{ \mathbb E[b\mid\chi] = r,\chi,\sin\theta. } ]
+The three quantities have distinct roles:
+[PDF page 24]
+Quantity Operational meaning
+(\chi) The relation written by the preparation
+(r) The retained fraction of that relation after waiting
+(\sin\theta) The coupling’s transfer into the measured port
+A whole class of internal dynamics has exactly the same boundary behavior once its
+action on the relevant relational subspace is specified.
+That is a defensible version of your point that the framework need not prescribe every
+internal law of motion. It needs enough structure to identify what the allowed probes can
+reveal.
+This also yields a prediction-error lower bound. For two histories with (\chi_1,\chi_2), the
+later binary response distributions have total-variation distance
+[ \Delta = \frac{|r(\chi_1-\chi_2)\sin\theta|}{2}. ]
+Any compressed description that identifies those histories must make an error of at least
+[ \frac{\Delta}{2} ]
+on one of them.
+That bound has a meaningful failure condition: if the allowed dynamics give (r=0), or the
+allowed coupling has (\sin\theta=0), the proposed relational distinction supplies no signal in
+this probe.
+The reset distinction remains essential
+If these two cells are the internal memory (M), replacing an external readout system (S) can
+leave (\chi) intact:
+[ (\mathcal R_S\otimes\mathrm{id}_M)(\omega_h) = \tau_S\otimes\rho_h^M. ]
+Replacing both memory cells themselves destroys the distinction.
+Equal local marginals do not establish a reset of the joint state. A genuine temporal-
+memory argument must name which subsystem was physically reset. This is also why
+causal-break methods are central to operational treatments of quantum memory.
+journals.aps.org
+5. The first exact completion theorem
+[PDF page 25]
+For two cells, the result is unusually sharp.
+Let (U) be an allowed real orthogonal coupling. Then:
+[ \boxed{ \text{The nine-coordinate local-product description stays closed} \iff UQU^T=\pm
+Q. } ]
+If every allowed coupling preserves that line, the omitted coordinate stays invisible.
+If any allowed coupling mixes it out of that line, exactly one additional linear coordinate
+is necessary and sufficient.
+The proof is short. The retained observable space has codimension one, and its orthogonal
+complement is (\operatorname{span}{Q}). Orthogonal conjugation preserves the retained
+space exactly when it preserves the complementary line. Once any permitted future
+observable acquires a nonzero (Q) component, the retained space plus that observable
+spans the full ten-dimensional space.
+This establishes the minimum number of additional linear predictive coordinates. It does
+not identify that number with memory bits, particles, or entropy.
+A further failure appeared here
+The obvious operation “delete the missing coordinate” is
+[ P_{\rm loc}(\rho) = \rho-\frac14\operatorname{Tr}(Q\rho)Q. ]
+Apply it to a real Bell state. The resulting matrix has eigenvalues
+[ \frac34,\quad\frac14,\quad\frac14,\quad-\frac14. ]
+So this reporting projection is not even positive.
+That narrows the earlier conditional-expectation formulation. The retained port space need
+not be a C*-subalgebra. A linear map that preserves reported statistics need not be a
+physically implementable coarse-graining.
+We therefore need to keep separate:
+6. The network generalization—and its counterexample
+I extended the calculation to (n) cells.
+The space of observations we retain.
+The physical state space that realizes them.
+The allowed update maps on that state space.
+[PDF page 26]
+For an undirected graph (G), assume local (Y) rotations and, on every edge ({i,j}), both
+oriented coupling gates
+[ \exp[-i\pi Y_iX_j/4], \qquad \exp[-i\pi X_iY_j/4]. ]
+Start with all products of local (I,X,Z) probes. Let (\mathcal V_G) contain every observable
+obtainable from them by a finite sequence of allowed gates.
+If the connected components have sizes (m_1,\ldots,m_c), I proved
+[ \boxed{ \dim\mathcal VG = \prod{\ell=1}^{c} \frac{4^{m\ell}+2^{m\ell}}2. } ]
+A basis consists exactly of Pauli strings with an even number of (Y) factors in each
+connected component.
+For a connected graph, this gives:
+Cells Initial local-product 
+span
+Completed observable 
+span
+Additional 
+coordinates
+1 3 3 0
+2 9 10 1
+3 27 36 9
+4 81 136 55
+The uniform proof is constructive: move (Y) factors along permitted edges, bring them
+together in pairs, and use the coupling to convert each pair into locally measurable (I,X,Z)
+factors. The converse follows because real operations preserve the relevant symmetry of
+the operator space within each component.
+I also checked the complete closure sets for all 75 labelled undirected graphs on one
+through four vertices. Every set matched the formula. The all-(n) claim rests on the
+written proof, rather than extrapolation from those checks.
+The even/odd parameter structure underlying real quantum composites is established prior
+art in Hardy and Wootters. The graph calculation here makes accessibility depend on a
+specified control family. arxiv.org
+Why bare connectivity fails
+Allow only
+[ Y_1X_2,\qquad Y_3X_2 ]
+[PDF page 27]
+as the two coupling generators, together with local (Y) rotations.
+The underlying graph is connected. But
+[ Y_1I_2Y_3 ]
+commutes with every permitted generator and is invisible to the original local-product
+probes.
+The completed observable space has dimension 35, rather than (36).
+This is a useful exclusion: the topology of the connection graph alone does not
+determine whether the relation becomes observable. The actual operations on its
+edges matter.
+7. A separate result: exact memory cost, with a sharp noise
+threshold
+The coordinate theorem does not itself determine the smallest classical or quantum
+memory. I treated that as a separate problem.
+Use four preparations along the planar directions
+[ +X,\ -X,\ +Z,\ -Z, ]
+with retained contrast (0\le\lambda\le1), and two binary probes, (X) and (Z). Their response
+table is
+[ H_\lambda = \frac12 \begin{pmatrix} 1-\lambda&1+\lambda&1&1\ 1+\lambda&1-
+\lambda&1&1\ 1&1&1-\lambda&1+\lambda\ 1&1&1+\lambda&1-\lambda \end{pmatrix}. ]
+A qubit realizes this table.
+For the sequential model, each probe reads the selected observable and prepares the
+corresponding postmeasurement state at the same contrast (\lambda). This keeps the state
+family closed under repeated use.
+Under the resource contract that every retained register counts, the exact costs are
+[ \boxed{ k_{\rm classical}(\lambda)= \begin{cases} 1,&\lambda=0,\ 3,&0<\lambda\le2/3,\
+4,&2/3<\lambda\le1, \end{cases} } ]
+and
+[ \boxed{ d_{\rm quantum}(\lambda)= \begin{cases} 1,&\lambda=0,\ 2,&0<\lambda\le1.
+\end{cases} } ]
+[PDF page 28]
+These bounds apply to every finite sequence of the specified probes, including adaptive
+choices.
+Why (2/3) appears
+A classical latent state supplies two response means, one for each probe. It is therefore a
+point in the square
+[ [-1,1]^2. ]
+Three classical states give a triangle inside that square.
+The four target preparations give the diamond with vertices
+[ (\pm\lambda,0),\qquad(0,\pm\lambda). ]
+The question becomes exact geometry:
+How large a centered diamond can a triangle inside the square contain?
+The answer is (\lambda=2/3).
+An attaining triangle has vertices
+[ (-1,-1),\qquad(1,-1/3),\qquad(-1/3,1). ]
+I proved that no containing triangle works above (2/3), and supplied explicit preparation
+probabilities and response probabilities at the threshold. The report contains both directions
+of the proof.
+The table has ordinary rank three for every (\lambda>0), including the region that requires
+four classical states. That directly falsifies the shortcut from linear rank to exact memory
+cost.
+Why the result survives repeated use
+For instruments that reset to a specified state after each observed outcome,
+[ \mathcal I{b|a}(\rho) = \operatorname{Tr}(E{b|a}\rho), \rho_{f(a,b)}, ]
+a valid one-step classical factorization gives an explicit sequential update.
+If
+[ H{i,(a,b)} = \sum_m P{im},q(b\mid m,a), ]
+then the simulator emits (b) with probability (q(b\mid m,a)) and samples its next memory
+state from the row (P_{f(a,b)}).
+[PDF page 29]
+Induction reproduces every continuation. This is the closure condition that a bare response-
+table factorization normally lacks.
+The shared-seed qualification is real
+The ideal four-preparation table can be simulated by one classical message bit plus a
+shared random bit.
+If that seed is treated as free, the apparent message-dimension advantage changes. If all
+state crossing the temporal cut is counted, seed and message together have four joint
+classical states.
+The literature on dimension witnesses already treats independence and shared
+randomness as essential resource assumptions. The general topic and the BB84
+preparation family are established; novelty of the specific threshold derivation here has not
+been established. arxiv.org
+8. Where the frontier opportunity is now
+The broad unification of cones, latent state, and quantum process realization already exists
+in substantial form. Monràs and Winter explicitly connect process realization to invariant
+cones, operator systems, and compatible completely positive update maps. arxiv.org
+A contribution specific to Obelisk therefore needs to go further than identifying those
+connections.
+The narrowed target is:
+For Obelisk’s declared port observables and admissible transformations,
+determine the smallest physically realizable state completion that preserves
+every allowed future continuation. Prove an observable lower bound, construct a
+matching realization, and quantify the error from omitting or approximating the
+completion.
+We now have a solved reference case and a concrete discriminator.
+Starting with the actual port-effect span (\mathcal V_0), form
+[ \mathcal V_{m+1} = \operatorname{span}\left( \mathcal V_m \cup {\Phi_a^*
+(O):O\in\mathcal V_m,\ a\text{ allowed}} \right). ]
+A proposed relational coordinate matters when an allowed future effect acquires a nonzero
+component in its direction.
+That statement can fail in useful ways:
+[PDF page 30]
+The two-cell calculation resolves this question exactly for its declared model. The network
+theorem resolves a broader specified gate family. Neither establishes that Obelisk’s
+current operators satisfy those hypotheses. In particular, the cone alone does not
+choose a composite rule, and a local port family that includes the supposedly missing
+direction changes the result.
+That is the remaining Obelisk-specific obligation: derive the completion from its actual
+permitted operations, with no extra coupling quietly imported into the proof.
+Completed work
+The report contains the proofs and full scope of the results. The reproducible package
+includes the exact scripts, raw results, computation manifests, counterexamples, figure,
+and a continuation record:
+The successful symbolic checks use exact arithmetic. One initial symbolic comparison
+failed because it tested expression syntax instead of algebraic equality; the corrected check
+passed, and both records are preserved. The proofs received self-review, not independent
+review or formal verification. No existing canon, Lean, or engine files were changed, and no
+new physical or dataset benchmark was run.
+The first path has narrowed to a concrete mathematical mechanism: a relation can
+remain absent from every permitted local report, survive a specified exterior reset,
+and become necessary for prediction when a permitted coupling converts it into a
+port observable. We now have exact conditions for that mechanism to work—and
+counterexamples showing when it does not.
+obelisk-boundary-memory-falsification.mdDocument
+Pursue your next highest conviction target
+My highest-conviction target is the gap between matching the next port response and
+predicting every later response. I’ll test whether a memory model that is optimal for one
+read can remain optimal under repeated coupling and measurement, and look for a sharp
+noise threshold where that becomes possible.
+The permitted operations may leave the coordinate permanently invisible.
+The existing port family may already measure it.
+The proposed reset may erase it.
+A low-dimensional response representation may fail to admit compatible physical
+updates.
+obelisk-boundary-memory-BM001.zip
+[PDF page 31]
+Searched for Listed project files
+Checked rotation thresholds and defined stochastic generator constraints
+Established rotation obstruction and checked polygon threshold
+Refined latent vertex bounds
+Checked triangle invariance
+Derived the optimal equilateral orientation
+Checked the 3-to-4 threshold and proved T’s spectral inheritance
+Verified circulant upper bound and checked row-vector rotation
+Verified the three-state embedding
+Checked and formalized shared-transition constraints
+Computed the trace witness
+Checked dimension and m-state lower bounds
+Refined damping simulation and checked spectral lower bounds
+Checked triangle and Θ3 boundaries
+Checked the n=3 region
+Verified and confirmed the exact triangle criterion
+Checked the k4 bound
+Checked wedge and polygon ray containment
+Checked k-threshold formula and k=3 thresholds
+Developed invariant-polygon proof and checked spiral tangent conditions
+Derived the angular product bound
+Established interiority via rotations and rechecked the sector bound
+Located primary papers and derived continuous-time rates
+Verified cyclic CTMC bounds
+Clarified finite-state memory and falsified analog loopholes
+[PDF page 32]
+Refined spectral lower bound and derived a k3 witness
+Bounded quarter-turn noise
+Verified the perturbation bound
+Formed central-difference map and bounded inverse-map error
+Wrote the computation contract
+Checked witness construction and compared threshold estimates
+Selected three discriminators by separating discrete thresholds
+Used alphaXiv and Library integrations, ran a
+command, searched the web
+The first discriminator gives a sharper result: for a fixed range of preparation contrasts,
+three classical states can match every immediate probe, but adding a reusable noisy
+quarter-turn requires four states once its retained contrast exceeds (1/\sqrt3). A qubit
+realizes the whole process.
+The obstruction is dynamical: one stochastic transition must carry the memory between
+probes. I’m now checking how this generalizes to other rotation angles and how much
+measurement error the certificate can tolerate.
+[PDF page 33]
+Used alphaXiv and Library integrations, ran a
+command
+Checked BM002 proof details
+Running command
+The quarter-turn result extends to a sharper law: under an autonomous finite-state Markov
+model, the minimum classical memory grows with the ratio of oscillation rate to damping. A
+qubit still realizes the same probe process.
+I’m using the literature-check skill to establish how much of this is already known. The
+spectral bound is established mathematics; the work here is turning it into an exact
+memory-cost theorem for the declared ports, resets, and interventions.
+Searched 23 websites
+Explored finite-precision scaling
+Used alphaXiv integration, searched the web
+Tested a mixture counterexample
+Read files, ran a command, searched the web
+[PDF page 34]
+Derived robust polynomial and tighter error bounds
+Refined the δ threshold
+Checked exact rational bound
+The prior-art check confirms that spectral restrictions on classical memory are well
+established. The useful result here is a matching construction: for this port process, the
+lower bound gives the exact state count.
+I’ve also derived a finite certificate using 16 binary probe probabilities. For a concrete noisy
+quarter-turn, it excludes every model with at most three classical states even if each
+probability shifts by up to 1.5 percentage points. I’m checking the algebra and saving the
+proof with its assumptions.
+Edited files, searched the web
+Prepared sequential-memory plot and plotted m12 thresholds
+Used alphaXiv integration, ran a command
+Checked invariant response transforms and derived spectral lower bound
+Refined the observable-pole claim
+Edited 01a25fad-dcad-7211-b85b-4cffd31eca08:exec-f17042a3-e892-44ee-889b-
+d53da025d30f:exec-f17042a3-e892-44ee-889b-d53da025d30f
+Audited construction details
+All 210 exact algebra checks passed, including the 1.5-percentage-point error certificate.
+One distinction matters for interpreting the result: the quarter-turn with (r=3/4) needs four
+classical states when treated as a discrete gate. Reproducing its full continuous-time
+damped rotation needs eighteen. The difference comes from requiring the simulator to
+[PDF page 35]
+reproduce every intermediate wait. I’m finishing the proof audit and the reproducible
+research packet.
+Tested two-gate obstruction and checked joint reflection cost
+Tested joint triangle realizability and sparse cyclic factorization
+Developed reflection theorems and derived polygon reflection maps
+Checked noisy four-state witness and narrowed joint thresholds
+One further test exposes a stronger composition failure. Two reflection gates can each be
+simulated with three classical states, yet a shared simulator for both can require arbitrarily
+many. Their composition produces a rotation, so the state-count bound applies to the
+combined operation.
+This makes “every component has a small classical model” another avenue we can rule
+out. I’m adding an exact construction and a noisy four-state example that uses the same
+finite certificate.

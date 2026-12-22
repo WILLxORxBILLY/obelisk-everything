@@ -1,0 +1,98 @@
+model Handoff { case [p0,p1,p2,p3,p4,p5] }
+read oneBit = [1,1,1,1,1,1]
+read blank = other(oneBit,oneBit)
+read legacyb0 = [0,0,0,0,1,0]
+read patchb0 = [0,0,1,0,0,0]
+read patchb1 = [0,0,0,1,0,0]
+read term6 = other(blank,change(patchb0,other(blank,oneBit)))
+read term7 = other(term6,change(legacyb0,other(term6,blank)))
+read recoveredb0 = term7
+read errrecoveredb0 = other(recoveredb0,[0,0,1,0,0,0])
+prove force(oneBit,1,errrecoveredb0,0)
+read term11 = other(blank,change(patchb1,other(blank,oneBit)))
+read term12 = other(term11,change(patchb0,other(term11,blank)))
+read term13 = other(term12,change(legacyb0,other(term12,blank)))
+read recoveredb1 = term13
+read errrecoveredb1 = other(recoveredb1,[0,0,0,1,0,0])
+prove force(oneBit,1,errrecoveredb1,0)
+read lateStateb0 = [0,0,1,0,0,0]
+read lateStateb1 = [0,0,0,1,0,0]
+read term19 = other(blank,change(lateStateb0,other(blank,oneBit)))
+read firstStateb0 = term19
+read errfirstStateb0 = other(firstStateb0,[0,0,1,0,0,0])
+prove force(oneBit,1,errfirstStateb0,0)
+read term23 = other(blank,change(lateStateb1,other(blank,oneBit)))
+read term24 = other(term23,change(lateStateb0,other(term23,blank)))
+read firstStateb1 = term24
+read errfirstStateb1 = other(firstStateb1,[0,0,0,1,0,0])
+prove force(oneBit,1,errfirstStateb1,0)
+read term28 = other(blank,change(lateStateb0,other(blank,oneBit)))
+read middleStateb0 = term28
+read errmiddleStateb0 = other(middleStateb0,[0,0,1,0,0,0])
+prove force(oneBit,1,errmiddleStateb0,0)
+read term32 = other(blank,change(lateStateb1,other(blank,oneBit)))
+read term33 = other(term32,change(lateStateb0,other(term32,blank)))
+read middleStateb1 = term33
+read errmiddleStateb1 = other(middleStateb1,[0,0,0,1,0,0])
+prove force(oneBit,1,errmiddleStateb1,0)
+refute covers([legacyb0],[lateStateb0,lateStateb1])
+read term38 = other(blank,change(firstStateb1,other(blank,oneBit)))
+read term39 = other(term38,change(firstStateb0,other(term38,oneBit)))
+read d0earlyb0 = term39
+read errd0earlyb0 = other(d0earlyb0,[0,0,1,1,0,0])
+prove force(oneBit,1,errd0earlyb0,0)
+read term43 = other(blank,change(middleStateb1,other(blank,oneBit)))
+read term44 = other(term43,change(middleStateb0,other(term43,oneBit)))
+read d0midb0 = term44
+read errd0midb0 = other(d0midb0,[0,0,1,1,0,0])
+prove force(oneBit,1,errd0midb0,0)
+read term48 = other(blank,change(lateStateb1,other(blank,oneBit)))
+read term49 = other(term48,change(lateStateb0,other(term48,oneBit)))
+read d0endb0 = term49
+read errd0endb0 = other(d0endb0,[0,0,1,1,0,0])
+prove force(oneBit,1,errd0endb0,0)
+read d0answer = [0,0,1,1,0,0]
+read d0history = [0,0,0,0,1,0]
+refute covers(d0answer,d0history)
+prove covers([recoveredb0,recoveredb1],d0answer)
+prove covers(d0answer,[d0earlyb0,d0midb0,d0endb0])
+prove covers([d0endb0],d0answer)
+read d0side0 = [1,1,1,0,0,0]
+read d0side1 = [0,0,0,1,1,0]
+read d0side2 = [1,0,0,0,0,1]
+read d0side3 = [0,1,0,0,0,0]
+prove covers([d0side0,d0side1,d0side2,d0side3,d0earlyb0],d0answer)
+prove covers([d0side0,d0side1,d0side2,d0midb0],d0answer)
+prove covers([d0side0,d0side1,d0side3,d0midb0],d0answer)
+prove covers([d0side0,d0side2,d0side3,d0midb0],d0answer)
+prove covers([d0side1,d0side2,d0side3,d0midb0],d0answer)
+read term68 = other(blank,change(firstStateb1,other(blank,oneBit)))
+read term69 = other(term68,change(firstStateb0,other(term68,blank)))
+read d1earlyb0 = term69
+read errd1earlyb0 = other(d1earlyb0,[0,0,0,1,0,0])
+prove force(oneBit,1,errd1earlyb0,0)
+read term73 = other(blank,change(middleStateb1,other(blank,oneBit)))
+read term74 = other(term73,change(middleStateb0,other(term73,blank)))
+read d1midb0 = term74
+read errd1midb0 = other(d1midb0,[0,0,0,1,0,0])
+prove force(oneBit,1,errd1midb0,0)
+read term78 = other(blank,change(lateStateb1,other(blank,oneBit)))
+read term79 = other(term78,change(lateStateb0,other(term78,blank)))
+read d1endb0 = term79
+read errd1endb0 = other(d1endb0,[0,0,0,1,0,0])
+prove force(oneBit,1,errd1endb0,0)
+read d1answer = [0,0,0,1,0,0]
+read d1history = [0,0,0,0,1,0]
+refute covers(d1answer,d1history)
+prove covers([recoveredb0,recoveredb1],d1answer)
+prove covers(d1answer,[d1earlyb0,d1midb0,d1endb0])
+prove covers([d1endb0],d1answer)
+read d1side0 = [1,1,1,0,0,0]
+read d1side1 = [0,0,0,1,1,0]
+read d1side2 = [1,0,0,0,0,1]
+read d1side3 = [0,1,0,0,0,0]
+prove covers([d1side0,d1side1,d1side2,d1side3,d1earlyb0],d1answer)
+prove covers([d1side0,d1side1,d1side2,d1midb0],d1answer)
+prove covers([d1side0,d1side1,d1side3,d1midb0],d1answer)
+prove covers([d1side0,d1side2,d1side3,d1midb0],d1answer)
+prove covers([d1side1,d1side2,d1side3,d1midb0],d1answer)

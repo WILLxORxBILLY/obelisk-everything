@@ -1,0 +1,1568 @@
+# Obelisk v6 — chronological thread
+
+See [START-HERE.md](START-HERE.md) for coverage and fidelity.
+
+# Turn 01 — Generalizing Obelisk theory
+
+## User (09:17:43 UTC, 11 December 2026)
+
+[https://github.com/WILLxORxBILLY/obelisk-v6](https://github.com/WILLxORxBILLY/obelisk-v6)
+ALRIGHT WE'RE LOOKING FOR WAYS TO GENERALIZE INTO A REAL THEORY
+
+## Assistant — reconstructed record (not verbatim)
+
+Recovered opening excerpt: “I’ll read the current repository and look for the strongest route to a general theory…”
+
+The full original assistant chat text is not available in the accessible conversation context. The original research deliverable is recovered byte-for-byte as [01-general-theory.md](original-reports/01-general-theory.md), rather than presenting a fabricated transcript. It pins revision `ce707eeb86aec239d87a7f471e64c12603b9f4db` and proposes composition as the route to a general theory: construct compatible positive pairing quotients at all sizes; classify admissible local boundary laws; characterize information retained under allowed operations. The note develops a reference-share generalization to ordered state spaces, exact quantum reductions, and robust Clifford-cone bounds. It carefully distinguishes known mathematics from derived joins and open targets. Read the original report for the full proofs, assumptions, source citations, and mathematical content.
+
+
+---
+
+# Turn 02 — Scope the breakthrough
+
+## User (09:53:28 UTC, 11 December 2026)
+
+ALRIGHT I'M GIVING THIS TO YOU. SCOPE IT OUT. HOW WILL YOU TACKLE IT FOR A BREAKTHROUGH
+
+## Assistant — reconstructed record (not verbatim)
+
+Recovered opening excerpt: “I’m using the mathematical research-program skill…”
+
+Recovered substantive opening: **“I’m taking ownership of one program: make composition select the boundary law, then derive exactly what information that boundary must preserve.”**
+
+The full original assistant chat text is not available. The exact original deliverable is [02-breakthrough-scope-v0.md](original-reports/02-breakthrough-scope-v0.md), pinned to `ebd64e335b69216f26da29e3fbf91c76b3ab3074`. It contains the four-cell selection calculation, the all-size Gram/quotient and operation-preservation theorem contract, the eight-Majorana joint-record separator, the physical-memory dimension theorem, a cut-coherence witness, and a robustness target. The primary goal is a chain from consistent positive composition to necessary memory and predictions. No newly compiled Lean result was claimed for the calculations in that report. The revised version, prepared after the local report in turn 04, is preserved separately.
+
+
+---
+
+# Turn 03 — Local Cursor and Claude visibility
+
+## User
+
+can you see what's going on across the local drive with cursor and claude
+
+## Assistant — progress message
+
+I’ll check whether this session has access to your Mac’s files and to Cursor or Claude, and distinguish that from the cloud workspace I’ve been using.
+
+## Assistant — final answer
+
+**Not directly from this session. I checked: my terminal is running in a Linux workspace, and your Mac’s `/Users/will` drive is not mounted here.**
+
+What I can currently see:
+
+| Source | Visibility |
+|---|---|
+| Changes Cursor or Claude push to the connected GitHub repository | **Yes** |
+| Files and transcripts made available to this chat | **Yes** |
+| Uncommitted changes in your Mac’s repositories and worktrees | **No** |
+| Cursor’s local conversations and agent activity | **No** |
+| Claude’s local conversations, Claude Code sessions, and background jobs | **No** |
+
+**That matters for the research plan:** my review covered the pushed repository and the evidence available here. It did **not** establish what Cursor and Claude are currently working on locally, so there could be overlapping work or results that have not reached GitHub.
+
+The useful next step is a **read-only local coordination snapshot**. Give this to an agent session that already has access to your Mac:
+
+> Inspect the current Obelisk work across this Mac, including Cursor and Claude/Claude Code. Start with `/Users/will/Developer/obelisk-v6` and its linked worktrees. Report each worktree’s branch, HEAD, dirty files, recent commits, and whether it is ahead of or behind its recorded remote. Inspect the available project-specific Cursor and Claude session records to identify active tasks, completed but unpushed results, blockers, and overlapping assignments. Distinguish live activity from historical records. Cite exact paths, session identifiers, and commits. Do not modify files, switch branches, interrupt agents, or change services. Produce one report named `obelisk-local-coordination.md`.
+
+With that report here, I can reconcile the local work with this program and identify exactly what this thread should own.
+
+
+---
+
+# Turn 04 — Local coordination snapshot
+
+## User
+
+[Attachment: Pasted text(20261211-115042).txt](attachments/Pasted%20text%2820261211-115042%29.txt). No additional typed text is available in the conversation record.
+
+## Assistant — progress messages available
+
+I’ll read the attached text and check it against the research scope and repository state we’ve already established.
+
+The report gives us the missing local snapshot. I’ve confirmed that GitHub is still at `05d1b0f`, with PRs #10–#12 open. It also changes the research scope: T5 operational reconstruction and generic adaptive-record preservation have already landed, so our work should use those results and focus on the remaining composition and readout proofs.
+
+The report shows the main coordination issue: several sessions were working on overlapping targets, and some important theory drafts remain outside GitHub. The landed reconstruction and adaptive-protocol results narrow our research target to the concrete composition map and its readout consequences. I’m updating the scope around those dependencies and identifying the small set of local files still needed to check for overlap.
+
+The revised scope now names the unfinished proof: construct the compatible maps from Obelisk’s cells to systems of every size, then prove that the actual joint readouts preserve and distinguish the required information.
+
+One local preservation issue stands out: the report places `SharesOneField.lean` only in `/private/tmp`. I can identify that file from here, but I cannot copy it off your Mac. It belongs in the small source packet alongside the local theory drafts.
+
+## Assistant — final answer
+
+**This report gives me the missing local coordination picture—and it changes the research scope.** I read it in full and checked the relevant GitHub state and theorem interfaces. I still have no live view of your Mac; the local findings describe **December 11, 05:34–05:42 CST**.
+
+I’ve updated [obelisk-v6-breakthrough-scope-20261211.md](original-reports/04-breakthrough-scope-v1-reconciled.md) to account for what Cursor and Claude have already completed.
+
+## What is happening across the work
+
+There are three different states to keep track of:
+
+| Area | What the evidence shows | What it means |
+|---|---|---|
+| **GitHub main** | Still at [`05d1b0f`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/05d1b0f1bc71b8618b162655c73b031621d2d580), 13 commits beyond our earlier scope checkpoint. | Several results we might otherwise assign have already landed. |
+| **Local Cursor and Claude sessions** | At the report’s snapshot, eight Claude Code processes and roughly ten Cursor workers were resident but idle. No Lean/Lake builds or git/check locks were active. | The number of open processes overstated how much work was actually running. |
+| **Local research outside GitHub** | `/Users/will/Developer/obelisk-target/` holds the general-theory drafts, referee reports, derivations, handoffs, and recovered work in an unversioned working directory. | GitHub alone cannot tell us the actual research frontier. Some of the most relevant reasoning is still local. |
+
+The local coordinator began preparing a worktree to land PRs #10 and #12, then stopped on your instruction during a build-cache copy. The report records a clean tracked source tree and an incomplete cache. **That landing remains stopped.** The report also identifies overlapping work among several sessions, including duplicate Hadamard landings and converging memory proofs. [Local coordination report](https://chatgpt.com/library?file_id=libfile_fde3_f-ea86c62644ac819197e46ba8077d7e35_f0ff8a969f6481918a8dff3c036eba42&account_id=personal)
+
+I independently confirmed that [PR #10](https://github.com/WILLxORxBILLY/obelisk-v6/pull/10), [PR #11](https://github.com/WILLxORxBILLY/obelisk-v6/pull/11), and [PR #12](https://github.com/WILLxORxBILLY/obelisk-v6/pull/12) are open. The report identifies #11 as overlapping work already on main; it should be reconciled before anyone treats it as another outstanding mathematical task.
+
+CI has progressed since the report: **four of its nine pending runs have passed; five remain in progress**, including the latest main run. No failed completed run appeared in the 15 main-branch runs I inspected. [GitHub Actions](https://github.com/WILLxORxBILLY/obelisk-v6/actions)
+
+## The important correction to our breakthrough program
+
+**The local reconstruction theorem and the generic adaptive-protocol theorem already exist.** Our work should begin from their conclusions.
+
+### 1. Local response-to-geometry reconstruction is already a dependency
+
+The landed T5 construction derives the quadratic geometry from its declared operational assumptions: a finite-dimensional preparation model, calibrated affine tests, reciprocity, and binary spectrality. It also establishes separating effects.
+
+That is substantial progress. Its remaining limitation is precise: **it does not construct the state space of an arbitrary composite system.** Binary spectrality is a local assumption; we cannot silently impose it on larger matrix state spaces. [OperationalAffineModel](https://github.com/WILLxORxBILLY/obelisk-v6/blob/05d1b0f1bc71b8618b162655c73b031621d2d580/ObeliskV6/Analysis/Substrate/OperationalAffineModel.lean)
+
+### 2. Preservation of finite adaptive records is already abstractly proved
+
+`AdaptiveProtocol` supplies the generic result: once primitive operations and observations intertwine through a representation, the representation preserves the corresponding finite adaptive record laws.
+
+The remaining task is to **construct that representation for the actual Obelisk composition and readout operations**, including their positivity and normalization. Reproving the generic induction would duplicate completed work. [AdaptiveProtocol](https://github.com/WILLxORxBILLY/obelisk-v6/blob/05d1b0f1bc71b8618b162655c73b031621d2d580/core/ObeliskV6/Forms/AdaptiveProtocol.lean)
+
+### 3. The composition work has useful pieces, but the central map remains unfinished
+
+The parked `PairingBraid` file contains four-endpoint crossing and recoupling proof candidates. Its own status says the latest fixes have **not been recompiled**. The landed Majorana module provides general algebraic identities, but explicitly leaves its correspondence with Jordan–Wigner matrices unproved in Lean.
+
+Those are inputs to reuse. The unfinished construction is the compatible family of maps across system sizes, including adding and closing pairs, exchanging endpoints, and joining regions. [PairingBraid](https://github.com/WILLxORxBILLY/obelisk-v6/blob/39f91b609341da1dcd060283fc67dbf8d36c6d1e/ObeliskV6/Analysis/Substrate/PairingBraid.lean) · [Majorana](https://github.com/WILLxORxBILLY/obelisk-v6/blob/05d1b0f1bc71b8618b162655c73b031621d2d580/core/Obelisk/Readings/Pairing/Majorana.lean)
+
+The memory results also need their assumptions kept straight. PR #10 supplies a common classical simulator for two specified gates and their words. Our proposed physical-memory bound concerns **one physical encoding of an arbitrary unknown input before the future measurement is selected**. These are different resource questions; their state counts should not be compared as if they answered the same problem. [CommonMemoryFour](https://github.com/WILLxORxBILLY/obelisk-v6/blob/187a9396626ec9ee79cbd6a162ddda76214973a8/ObeliskV6/Analysis/Memory/CommonMemoryFour.lean)
+
+## Where I would concentrate the breakthrough effort
+
+The revised program is:
+
+1. **Formalize the four-cell selection result.** Under the exact loop-composition law, certify that positivity in the stated interval forces the Ising parameter. Our exact calculation is complete; its Lean certification remains.
+2. **Construct the compatible maps for every system size.** Prove that native cell operations correspond to the represented operations, with the correct normalization, kernel, and charge sectors.
+3. **Instantiate the existing adaptive theorem.** Prove that actual joint readouts provide the required separating effects. Preserve the eight-endpoint counterexample showing why single-pair means can miss information.
+4. **Derive memory and joining consequences from that construction.** Identify exactly what must be retained and which allowed connection can expose information discarded by a smaller interface.
+
+This gives the generalization a concrete mathematical spine: **composition constrains the local law; the resulting representation determines observable distinctions; those distinctions determine the required memory.**
+
+## The missing local material matters now
+
+Before treating that program as the definitive frontier, I need the contents of the local theory drafts. The report inventories them, but it does not reproduce their arguments. In particular, `FORCED-OR-CHOSEN.md` and `REFEREE.md` may already identify assumptions or obstructions that change the proposed composition theorem.
+
+There is also one immediate preservation task: the report places the compiled `SharesOneField.lean` bridge only in a temporary directory. **I have not recovered or saved that source from here.**
+
+The next useful handoff is a small source packet. This is the bounded request to give the local agent:
+
+```text
+Prepare an Obelisk theory source packet by copying the following
+existing files into a new export folder and ZIP.
+
+From /Users/will/Developer/obelisk-target/:
+- general-theory/DRAFT.md
+- general-theory/REFEREE.md
+- general-theory/FORCED-OR-CHOSEN.md
+- general-theory/NOVELTY.md
+- general-theory/CHSH-vacuous-proof.lean
+- general-theory/referee-R7/
+- emergent-cone/prior-art.md
+- operational/*.md
+- HANDOFF-head-agent-2026-12-11.md
+- STATE-2026-12-11.md
+
+Also preserve and include:
+/private/tmp/claude-501/s/347612431268/scratchpad/SharesOneField.lean
+
+Include a manifest with original paths and SHA-256 hashes.
+Record missing files explicitly. Preserve the originals.
+Exclude build caches. Keep the stopped builds and PR landings stopped.
+```
+
+**That packet is the next input needed to reconcile the actual local arguments with the revised scope.** The scope now accounts for the landed work and identifies the remaining proof obligations; the local drafts will tell us whether any of those obligations already have a solution—or a known obstruction.
+
+
+---
+
+# Turn 05 — The 2031 frontier
+
+## User
+
+alright where's the frontier? it's 2031, what should obelisk be able to show?
+
+## Assistant — progress messages
+
+I’ll frame 2031 as a research target, ground it in Obelisk’s current results, and check the closest existing work. The key question is what Obelisk should be able to prove and demonstrate that would establish a meaningful general theory.
+
+The sharpest frontier I see is **predicting what becomes observable when systems are connected**. The repository already contains classical results about composing interface-preserving reductions, so the next step is to make that account constructive across positive and quantum models, changes of scale, and imperfect observations.
+
+One update to the local snapshot: GitHub has now advanced to `494eaae`; `SharesOneField` and the two pending proof packages have landed.
+
+The literature confirms that predictive states, quantum process tensors, and information-preserving coarse-graining already supply major pieces. I’d set Obelisk’s 2031 bar at a stronger demonstration: learn or characterize parts separately, predict what a new allowed connection will reveal, and calculate the extra memory needed—under explicit preparation and coupling assumptions, with a test that can prove the prediction wrong.
+
+## Assistant — final answer
+
+**By 2031, Obelisk should be able to predict what becomes observable when systems are connected—and calculate what information must survive for those predictions to remain correct.**
+
+Give it separately characterized components, a specification of how they may interact, and a family of questions you intend to ask. It should tell you:
+
+- which descriptions of the components remain sufficient after connection;
+- which previously invisible distinctions the connection exposes;
+- how much additional memory those distinctions require;
+- which properties survive changes of scale;
+- and the experiment that would falsify its answer.
+
+**That is the frontier I would aim at: a constructive theory of how composition changes the information a system must retain.**
+
+Taking 2031 as the success horizon, I would expect a connected mathematical theory, a working method, and a demonstration where the theory predicts the consequences of a new arrangement before the assembled system is fitted.
+
+## 1. The central question is what changes when the context changes
+
+Suppose two preparations produce exactly the same results under every experiment currently available at a boundary. For that interface, they are equivalent.
+
+Now add a connection, allow a joint measurement, change the order of operations, or place the system inside a larger one. The preparations may become distinguishable.
+
+The distinction was irrelevant to the original interface. It matters to the expanded interface.
+
+That gives Obelisk a precise object to study:
+
+\[
+x\sim_{\mathcal P}y
+\quad\Longleftrightarrow\quad
+P(\text{record}\mid x,\pi)
+=
+P(\text{record}\mid y,\pi)
+\quad\text{for every }\pi\in\mathcal P.
+\]
+
+Here \(x\) and \(y\) can denote preparations or histories, and \(\mathcal P\) is the declared family of permitted experiments.
+
+The demanding part is **calculating these equivalence classes, realizing them as usable states, and predicting how they change when \(\mathcal P\) expands.**
+
+There is established mathematics here. Controlled causal states already organize histories by their future input–output predictions; quantum process tensors already describe responses to sequences of interventions in systems with memory. Those are substantial starting points. ([arxiv.org](https://arxiv.org/pdf/1412.2690?utm_source=chatgpt.com), [arxiv.org](https://arxiv.org/pdf/1512.00589?utm_source=chatgpt.com))
+
+Obelisk itself already has classical interface-composition results, including conditions for replacing a component by a smaller description and detecting when an interface extension breaks that replacement. The current theory document explicitly recognizes the classical antecedents. [Obelisk’s composition-of-forgetting results](https://github.com/WILLxORxBILLY/obelisk-v6/blob/494eaaefbd5ae5b48ca39ac35256613dd2872495/THEORY.md#t-l-composition-of-forgetting-the-language-of-components)
+
+**The opportunity is to connect that operational account to Obelisk’s actual geometry, positive representations, joining rules, and scale changes—and make the resulting calculations tractable.**
+
+## 2. First major result: local geometry should constrain possible larger systems
+
+By 2031, Obelisk should have a classification theorem of this form:
+
+> Given these local boundary laws and these rules for composing cells, these larger operational systems are possible; these parameters are forced; these choices remain free; and these proposed extensions are impossible.
+
+That would turn the local structure into a source of restrictions on larger systems.
+
+### What the geometry should contribute
+
+The cone can remain an axiom. The research question is what follows from it together with the stated operations.
+
+For example, the theory should determine how the following interact:
+
+- the positive state space;
+- the dualities and their noncommutativity;
+- the reference state used in \(D=\rho-h\omega\);
+- the permitted composition of cells;
+- the observations available at their boundaries.
+
+A useful invariant should come with consequences: a constraint on possible responses, an obstruction to a proposed coupling, a resource bound, or a classification of states that an interface cannot distinguish.
+
+The current four-cell calculation is a small example of the right mechanism. **Under the exact loop-evaluation composition law**, positivity at four cells selects \(d=\sqrt2\) within the stated interval. The larger system restricts what the smaller law can be. Its exact algebraic certificate is in the scope; its new Lean formalization remains outstanding. [Four-cell result and assumptions](original-reports/04-breakthrough-scope-v1-reconciled.md)
+
+By 2031, I would want that mechanism generalized:
+
+> A finite collection of local relations and positivity conditions determines a compatible family of systems at every size, with an explicit classification of the alternatives.
+
+The maps between the native cells and the represented systems must preserve the actual operations:
+
+\[
+U_n\,T_{\text{cell}}
+=
+T_{\text{represented}}\,U_m.
+\]
+
+That equation must hold for adding and closing pairs, joining regions, changing pairing, exchanging endpoints, and reading outcomes wherever those operations are permitted.
+
+### What makes this a general theory
+
+The answer may be a family of admissible completions. A classification that says exactly which extra assumption selects each member would be valuable.
+
+There are already strong reconstruction results showing how assumptions about systems and their composites restrict the possible theory. For example, Barnum and Wilce obtain complex quantum structure under specified Jordan-algebra, composite, local-tomography, and qubit assumptions. Obelisk should use such results with their hypotheses intact. ([arxiv.org](https://arxiv.org/pdf/1202.4513?utm_source=chatgpt.com))
+
+The Obelisk contribution would be its explicit derivation or comparison from the native boundary structure, together with any weaker assumptions it can establish.
+
+And the resulting larger state spaces can have richer geometry than an individual cell. **A general theory should explain that change of geometry.** It need not make every composite another copy of the original round cone.
+
+## 3. Second major result: calculate the information that a connection makes necessary
+
+This is the part I think has the highest potential.
+
+Imagine that we have compressed two components successfully. Each reduced description preserves everything its existing interface can reveal.
+
+We connect them.
+
+Obelisk should calculate whether those descriptions still suffice. If they do not, it should identify the missing information and produce an experiment that exposes the failure.
+
+The desired output is very concrete:
+
+> “These two preparations are identical under the original interface. This particular coupling followed by this particular readout separates them. Retaining this additional state is sufficient, and any representation below this stated resource bound fails.”
+
+That joins four things that are often handled separately:
+
+1. A mathematical obstruction.
+2. A physical or computational representation.
+3. A measurement witnessing the obstruction.
+4. A resource cost for repairing it.
+
+### The crucial issue is joint information
+
+Separate descriptions do not determine arbitrary correlations between components. The preparation assumptions and any supplied joint state must therefore be part of the input.
+
+Obelisk should identify exactly which relational data the allowed future operations can use. Sometimes an independent preparation assumption will suffice. Sometimes a sector label will be necessary. Sometimes a much larger joint state will be unavoidable.
+
+The theory should calculate that distinction.
+
+A useful picture of the obligation is:
+
+```mermaid
+flowchart TD
+    A["Detailed components and joint preparation"] -->|"Join"| B["Detailed composite"]
+    A -->|"Retain sufficient information"| C["Boundary states and relational data"]
+    B -->|"Retain sufficient information"| D["Effective composite"]
+    C -->|"Compose reduced descriptions"| D
+```
+
+![Reconstruction of the original Mermaid diagram](graphics/05-commuting-composition.svg)
+
+Both routes must predict the same permitted records, within the claimed tolerance.
+
+When they disagree, Obelisk should explain **which discarded distinction causes the disagreement** and how to repair the reduced description.
+
+### “Memory” needs an actual resource measure
+
+By 2031, it should be possible to ask for a resource tradeoff:
+
+> How much memory is required to preserve these experiments, to this accuracy, over this horizon?
+
+Depending on the task, the answer could concern classical distinguishable states, quantum carrier dimension, or memory carried between successive interventions.
+
+Those quantities have different meanings. The minimum physical encoding of an unknown input is a different problem from simulating a collection of labeled preparations. Likewise, preserving a state at one time is different from preserving an entire process with memory.
+
+I would expect exact optima for important solvable families, and useful upper and lower bounds elsewhere. The bounds should reveal where the expense comes from: system size, interface complexity, coupling structure, or history length.
+
+**That would give Obelisk a quantitative account of relational memory.**
+
+## 4. Third major result: explain what survives a change of scale
+
+A successful 2031 theory should let you replace a collection of small components by a larger effective component and know which conclusions remain valid.
+
+This is where the generalization becomes much more consequential.
+
+At a fine scale, a system may have many variables. At a coarser scale, only a few combinations may affect the experiments you care about. But a variable that is irrelevant for one collection of experiments can become relevant after a new connection is allowed.
+
+Obelisk should calculate that dependence.
+
+For a specified evolution \(\Phi\), a reduction \(E_\ell\) at scale \(\ell\), and an effective evolution \(\Psi_\ell\), a target statement would look like
+
+\[
+\left\|E_\ell\Phi-\Psi_\ell E_\ell\right\|_{\mathrm{op}}
+\le \varepsilon_\ell.
+\]
+
+The norm must correspond to the permitted ways of distinguishing the two processes. In a suitable quantum setting, that could be a channel norm that includes ancillary systems.
+
+The scientific content would be the conditions under which such a reduction exists, how to construct it, and how its error grows under repeated use.
+
+### The ambitious result is a classification of information that survives scale changes
+
+Obelisk should identify:
+
+- quantities preserved under the allowed reductions;
+- variables that become irrelevant for a specified interface;
+- relational variables that reappear when that interface expands;
+- regimes in which a compact boundary description remains sufficient;
+- regimes in which the required memory must grow with the bulk or the elapsed history.
+
+That last distinction matters enormously. **A theorem identifying when boundary-sized information suffices—and when it provably cannot—would give the boundary idea substantial predictive content.**
+
+There is already relevant work connecting information-preserving coarse-graining to the structure of effective interactions. Lenggenhager and colleagues, for example, prove restrictions on the range of renormalized interactions under their perfect-information-retention assumptions. ([arxiv.org](https://arxiv.org/pdf/1809.09632?utm_source=chatgpt.com))
+
+The Obelisk target would add the connection to its permitted operations, interface extensions, physical realizations, and observable error.
+
+This also gives a precise meaning to universality: different microscopic implementations belong to the same operational class because explicit reductions preserve the same operations and predictions to a stated accuracy.
+
+## 5. Fourth major result: recover this structure from limited access
+
+A theory with these properties would become much more powerful if its useful descriptions could be inferred.
+
+By 2031, I would want Obelisk to accept:
+
+- boundary observations and controlled interventions;
+- a declared class of possible systems;
+- the future operations that matter;
+- an accuracy and resource budget.
+
+It should return one of three useful results:
+
+| Result | What Obelisk provides |
+|---|---|
+| **A sufficient representation** | A reduced state, its update and composition rules, and a justified range of predictive accuracy. |
+| **A necessary distinction** | A witness showing that a proposed smaller representation discards information an allowed experiment can reveal. |
+| **An unresolved distinction** | A specific additional probe that would separate the remaining compatible models. |
+
+That third result is scientifically productive. The theory should guide the next measurement.
+
+The finite-data claim must have a declared scope. Two systems can agree on every observed sequence and differ after a longer sequence or an untested intervention. A model with a hidden delayed response gives an immediate example.
+
+So the strongest credible guarantee has a form like
+
+\[
+\sup_{\pi\in\mathcal P_{L,B}}
+\left\|
+P(\text{record}\mid H,\pi)
+-
+\widehat P(\text{record}\mid Z(H),\pi)
+\right\|_{\mathrm{TV}}
+\le \varepsilon,
+\]
+
+for specified histories and model assumptions. Here \(L\) is the allowed horizon, \(B\) is an intervention or readout budget, and \(Z(H)\) is the retained state.
+
+The research achievement is finding interesting classes where this guarantee is both valid and affordable.
+
+There are already quantitative recovery theorems relating information loss to reconstruction. Fawzi–Renner, for example, bounds the fidelity of recovering a tripartite quantum state using its conditional mutual information. Turning a state-recovery statement into a uniform guarantee for future adaptive experiments requires additional arguments. ([arxiv.org](https://arxiv.org/pdf/1410.0664v3?utm_source=chatgpt.com))
+
+**Obelisk’s practical advantage would come from making characterization reusable after systems are rearranged, with the additional work calculated when a new connection exposes more information.**
+
+The internal dynamics could come from an existing simulator, a learned model, or a physical device. Obelisk would supply the account of which representations and compositions preserve the questions we intend to ask.
+
+## 6. The demonstration I would want to see in 2031
+
+I would want a demonstration built around a prediction made **before** the decisive coupling or joint readout is tested.
+
+### Stage one: characterize the components and preparations
+
+Specify the accessible preparations, interventions, and measurements. Establish the relevant component models and any joint preparation data.
+
+The competing methods receive the same causal histories, measurements, and calibration budget.
+
+### Stage two: ask Obelisk about a new allowed arrangement
+
+Connect the components in a configuration withheld from fitting, or expand the readout interface in a specified way.
+
+Obelisk predicts:
+
+- whether the existing reduced descriptions remain sufficient;
+- which additional observable directions become accessible;
+- which preparation histories the new arrangement can distinguish;
+- the necessary memory or representation size;
+- the predicted record distribution and error allowance.
+
+### Stage three: perform the separating experiment
+
+The experiment either agrees with that prediction or produces a concrete failure of the claimed representation.
+
+The current eight-endpoint example is a good exact seed for this demonstration. In the fixed-parity space, the states
+
+\[
+\rho_\pm=\frac{I\pm\lambda Q}{8},
+\qquad
+Q=(i\gamma_1\gamma_2)(i\gamma_3\gamma_4),
+\qquad 0<\lambda\le1,
+\]
+
+agree on every individual pair mean. A joint readout of the indicated pairs has correlation \(+\lambda\) or \(-\lambda\). At \(\lambda=1\), their ideal joint records separate perfectly. The exact calculation is already recorded in our scope. [Eight-endpoint discriminator](original-reports/04-breakthrough-scope-v1-reconciled.md)
+
+The valuable Obelisk result would be deriving that distinction from its native cell composition, identifying the first size at which the restricted interface fails, and extending the construction to the full family.
+
+### Stage four: transfer the result
+
+Repeat the structural test in another implementation of the same declared operational class.
+
+The implementations may have different internal mechanisms. The comparison maps must explain why the same boundary prediction applies.
+
+Then enlarge the system and change the resolution. The same theory should determine what transfers and what extra information becomes necessary.
+
+A compelling practical result would demonstrate a measurable benefit in at least one resource: less retained state, fewer calibration experiments, lower computational cost, or more reliable prediction after recombination. The theoretical bounds and the measured costs should agree closely enough to guide a decision.
+
+## 7. The higher-physics ambition should have its own concrete endpoint
+
+The repository also aims toward non-invertible structures, fusion 2- and 3-categories, and field-theoretic interpretations. Those deserve a serious 2031 target. [Current higher-category and field-theory targets](https://github.com/WILLxORxBILLY/obelisk-v6/blob/494eaaefbd5ae5b48ca39ac35256613dd2872495/THEORY.md#5-what-a-general-theory-still-needs)
+
+For that part, I would want **one complete construction with a physical consequence**:
+
+- an explicit family of boundary objects and junctions;
+- coherent composition and fusion rules;
+- a proved map from the native cells into that structure;
+- an obstruction or invariant that restricts a possible operation;
+- a specified observable consequence of that restriction.
+
+For example, the theory might predict that a proposed junction cannot preserve a declared symmetry, that a particular sector must remain distinguishable, or that a sequence of operations produces a measurable phase.
+
+A fusion rule would acquire a memory consequence only after the preparations, operations, and readouts establishing that consequence were supplied.
+
+If the spacetime ambition remains central, a major further result would be a controlled continuum limit of a specified family: local observables, a stated evolution, convergence of selected correlations, and the required covariance or energy properties.
+
+That is a substantial physics program in its own right. It should connect to the finite boundary theory through actual constructions.
+
+## What I would count as success
+
+I would judge the 2031 program against these outcomes:
+
+| Area | The result Obelisk should be able to show |
+|---|---|
+| **Geometry** | Its boundary assumptions restrict admissible responses and composite systems. |
+| **Composition** | It constructs larger systems while preserving the named operations and record laws. |
+| **Relational information** | It predicts exactly which distinctions a new connection makes observable. |
+| **Memory** | It supplies meaningful upper and lower resource bounds for preserving those distinctions. |
+| **Scale** | It identifies what remains sufficient under reduction and where additional state becomes unavoidable. |
+| **Inference** | It learns useful representations within a declared class and chooses probes that test them. |
+| **Demonstration** | A previously untested composition behaves as predicted, with the stated resource and error consequences. |
+
+My strongest bet is on **the relationship between composition, observable distinctions, and necessary memory**. It is close enough to the existing work to attack concretely, and broad enough to connect the geometry, information, dynamics, and higher structures.
+
+The immediate construction we scoped—native composition, positive representations at every size, actual separating records—is the first complete case on which to establish that relationship.
+
+A successful 2031 paper should be able to say:
+
+> **Before these systems were connected, we predicted which hidden distinction that connection would expose, how much information had to be retained, and which experiment would reveal it. The same construction predicted the result across implementations and scales.**
+
+That is the standard I would make the next five years of Obelisk serve.
+
+
+---
+
+# Turn 06 — First steps
+
+## User
+
+OKAY SO WHAT ARE FIRST STEPS TOWARDS THIS
+
+## Assistant — progress message
+
+I’d start with one small, end-to-end problem: predict exactly what information a new boundary connection exposes. I’ll check the current v6 frontier, then pin down the first theorem and its executable test.
+
+## Assistant — final answer
+
+**The first step is to build one complete instance of the 2031 theory, from assumptions to a prediction that can be independently tested.** I would concentrate the next research cycle on that rather than expanding the library in ten directions.
+
+I checked the current repository at [`ad92cbb`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/ad92cbbdd2d4ed93487ee6629bd5e5d1fdcf2780). We already have the local operational reconstruction, the geometry, the classical forgetting results, the pairing algebra and the abstract preservation of adaptive records.
+
+What we need now is the mathematical machinery that makes those results work together.
+
+## 1. Establish the first complete research problem
+
+Start with independently characterized cells that can wire into shared boundary ports.
+
+Change only the permitted connections. Keep the initial joint preparation and the internal laws fixed.
+
+Ask Obelisk to predict:
+
+- Which distinctions the new connection makes observable.
+- Which existing descriptions become insufficient.
+- The minimum additional information that must survive.
+- The shortest experiment that witnesses the difference.
+
+This isolates the structural contribution of Obelisk from the contribution of whatever dynamics we choose to run inside the system.
+
+## 2. Start with a problem we can solve exactly
+
+I have just run a first calculation using eight Majorana endpoints, with fixed total parity and connections permitting pair measurements and exchanges.
+
+The question is whether the topology of the permitted connections determines the observable information.
+
+![Exact observable-space dimensions in a specified eight-endpoint model. Orange edges are newly permitted connections.](graphics/06-eight-endpoint-growth.svg)
+
+The calculation gives a particularly interesting progression:
+
+| Connected group sizes | Observable algebra |
+|---|---|
+| 2, 2, 2, 2 | 8 classical sectors |
+| 4, 2, 2 | 4 sectors of dimension 2 |
+| 4, 4 | 2 sectors of dimension 4 |
+| 8 | One full 8-dimensional quantum block |
+
+The available information changes from commuting classical observables to a fully noncommutative operator algebra as connections are introduced.
+
+There is an all-size formula behind this. For \(N\) Majorana endpoints, a connection graph with \(k\) connected components, and fixed global parity, the dimension of the accessible observable space is
+
+\[
+\boxed{
+\dim\mathcal A_G=
+\begin{cases}
+2^{N-k-1}&\text{all components even-sized},\\
+2^{N-k}&\text{otherwise}.
+\end{cases}
+}
+\]
+
+The derivation uses the binary vector space generated by the allowed edge-pair operators. Its elements are precisely the subsets with even cardinality in every connected component. Fixing global parity identifies complementary subsets.
+
+Products of disjoint pair measurements give the corresponding observable correlations, using exchanges within connected components. Such joint Majorana measurements are established techniques. [Original citation: turn604393search0; URL not recoverable from the available record.]
+
+**There is already a nontrivial prediction:** groups of sizes 6, 1, 1 have 32 observable directions. Connecting the two isolated endpoints still gives 32. That particular connection exposes no additional observable direction because its parity information is already determined by the other records and global parity.
+
+I checked these examples by exact binary enumeration. The general argument is at paper level, and the identification with native Obelisk ports remains to be established.
+
+This is the kind of result we should begin producing systematically.
+
+## 3. Divide the research into three tightly connected assignments
+
+**A — Composition and geometry**
+
+Complete the existing `PairingBraid` work. Construct the all-size positive pairing quotient, derive its sectors, and prove the correspondence between native cell operations and represented operations.
+
+Deliverable: a constructive composition theorem.
+
+**B — Observable information and memory**
+
+Generalize the graph calculation. For each permitted interface, determine its accessible effects, generated algebra, invisible directions and minimum physical memory under declared encoding assumptions.
+
+Deliverable: an exact classification, including separating experiments.
+
+**C — Operational demonstration**
+
+Build a small reference implementation that predicts the consequences of adding or removing connections. Test complete record distributions against an unreduced simulator, including imperfect gates.
+
+Deliverable: a reproducible test of A and B.
+
+I would put this thread on **B**, with direct responsibility for its mathematical connection to A. It is where the general theory begins producing quantitative predictions.
+
+## 4. The immediate breakthrough target
+
+The first general theorem I would pursue is
+
+\[
+\boxed{
+\text{Interface specification}
+\longmapsto
+\text{observable algebra}
+\longmapsto
+\text{necessary memory}.
+}
+\]
+
+For a finite-dimensional quantum model whose sharp measurements generate an algebra
+
+\[
+\mathcal A_G\cong
+\bigoplus_{\alpha}M_{d_\alpha}(\mathbb C),
+\]
+
+the previously scoped physical-encoding result gives
+
+\[
+k_{\min}=\sum_\alpha d_\alpha
+\]
+
+when one physical encoder must preserve those sharp measurements for arbitrary unknown inputs.
+
+That gives us both the kind and the amount of memory required.
+
+Importantly, the eight-endpoint calculation shows that increasing the number of observable directions need not increase total carrier dimension. Instead, it can change **whether the memory must support quantum coherence rather than only classical sector labels.**
+
+That distinction is worth investigating deeply.
+
+## 5. What I would do first, in order
+
+| Priority | Concrete work |
+|---|---|
+| 1 | Prove the all-size graph-to-observable-algebra theorem, including its parity exceptions. |
+| 2 | Identify the native Obelisk operations that realize its assumptions, and construct counterexamples wherever they do not. |
+| 3 | Derive the exact change in memory requirements when a connection is added. |
+| 4 | Instantiate the existing `AdaptiveProtocol` theorem so the predictions extend to complete histories. |
+| 5 | Generalize from the Ising/Clifford case to other admissible composition laws, including Fibonacci. |
+| 6 | Derive quantitative stability under imperfect operations and limited measurements. |
+
+I would make this a separate research branch and defer unrelated reorganizations and theorem accumulation. The choice of Majorana connections is a deliberately restricted starting model, not an assertion that Obelisk must ultimately be fermionic.
+
+No repository files have been modified in this pass, and the new graph result has not yet been Lean-certified.
+
+**The immediate goal is to make Obelisk calculate the informational consequences of wiring.** Once we have that working exactly in a nontrivial family, we have something substantive to generalize toward 2031.
+
+
+---
+
+# Turn 07 — Research intersections and real signal
+
+## User
+
+okay see this research and tell me where it all intersects and where the real signal is
+
+## Assistant — progress message
+
+I’ll read the current research together rather than treating the geometry, memory, fusion, and operational results as separate lanes. I’m looking for shared mathematical mechanisms, results that actually constrain one another, and the places where a connection is still only conjectural.
+
+## Assistant — final answer
+
+**The strongest signal is that Obelisk is beginning to characterize information that exists in the relationships between operations, rather than in the individual operations or states themselves.**
+
+That is more specific than a general theory of memory, a geometric representation of quantum mechanics, or a model of interacting agents.
+
+Across the latest research, the same problem keeps appearing: individual descriptions can be complete for their own permitted observations, yet their composition exposes a distinction that none of those descriptions retains.
+
+What has changed materially since our earlier discussion is that several of the mathematical bridges needed to investigate this have now been built.
+
+I have checked the current repository at [`37b9ee5`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/37b9ee5eb2351e4ba1a68008b6568bd19c194c62), the separate Ising pairing branch, and the recent research-session results. There is a considerably stronger intersection now than there was at the start of the day.
+
+## 1. Where the research intersects
+
+![My proposed synthesis of the research areas, not yet a single established theorem.](graphics/07-research-intersection.svg)
+
+| Research area | What it contributes to the intersection |
+|---|---|
+| Projective geometry | Determines ports, incidence and the invariant relations between operations. |
+| Operational reconstruction | Derives positive geometry and separating effects from specified preparation and response laws. |
+| Holonomy | Determines what survives or changes after traversing a sequence of connections. |
+| Information theory | Quantifies distinguishability, erasure and information retained under a reduction. |
+| Clifford algebra | Represents the noncommuting operations and their joint observables. |
+| Fusion and SymTFT | Supplies composition rules, sectors and obstructions to identifying or condensing distinctions. |
+| Classical memory | Establishes the resource cost of reproducing those responses without a quantum carrier. |
+
+These are not seven equally promising independent programs. Their value is in the mathematical connections between them.
+
+## 2. The most significant new intersection: fusion and classical memory
+
+The newly landed [`NonInvertibleCharge`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/37b9ee5eb2351e4ba1a68008b6568bd19c194c62/ObeliskV6/Analysis/Memory/NonInvertibleCharge.lean) result deserves particular attention.
+
+Consider the quaternion group \(Q_8\). It has four one-dimensional irreducible representations and one two-dimensional irreducible representation, \(\rho\).
+
+The latter carries three anticommuting quantum observables. Meanwhile,
+
+\[
+\rho\otimes\rho
+\cong
+\chi_1\oplus\chi_e\oplus\chi_m\oplus\chi_f.
+\]
+
+The research establishes that the four states in a minimum classical prepare-and-measure model of three full-contrast dualities correspond exactly to those four characters.
+
+![The correspondence is established at the character and response-table level.](graphics/07-quaternion-fusion.svg)
+
+This is much more interesting than noticing that a classical state count and a fusion dimension happen to be equal. There is an explicit correspondence between their labels and responses.
+
+**The next question is whether the correspondence survives the operations.**
+
+A static correspondence between states is one thing. A correspondence that preserves every permitted transformation and observation is a much stronger result.
+
+That is precisely where fusion, memory and operational reconstruction meet.
+
+## 3. A new concrete consequence: changing the symmetry changes the memory cost
+
+I can extend that observation into a sharp mathematical test.
+
+The four-state classical model above has response vectors forming a tetrahedron:
+
+\[
+T=\{(1,1,1),(1,-1,-1),
+(-1,1,-1),(-1,-1,1)\}.
+\]
+
+Pauli conjugations preserve this tetrahedron.
+
+But introduce the Hadamard operation, which acts on Bloch coordinates by
+
+\[
+H:(x,y,z)\mapsto(z,-y,x).
+\]
+
+It maps the tetrahedron into its opposite tetrahedron, \(-T\).
+
+Now introduce a damped Hadamard gate of strength \(a\in[0,1]\).
+
+For the same four classical states to carry the new gate, its images must remain within their convex hull:
+
+\[
+aH(T)\subseteq\operatorname{conv}(T).
+\]
+
+The tetrahedron has the supporting inequalities
+
+\[
+v\cdot x\ge-1,\qquad v\in T.
+\]
+
+Since each opposite vertex has \(v\cdot(-av)=-3a\), the condition is exactly
+
+\[
+\boxed{a\le\frac13.}
+\]
+
+Under the full-contrast four-state model assumptions, this holds for either orientation of the forced tetrahedron.
+
+![Four-state memory under interface extension; original default a = 0.65.](graphics/07-damped-hadamard.svg)
+
+[Interactive recreation: gate strength, exact inequality margin and feasibility](graphics/interactive.html#hadamard).
+
+Go further and admit the full undamped single-qubit Clifford rotation group. The minimum becomes six classical states in this reusable stochastic response model: the six vertices of the octahedron.
+
+The upper bound follows because Clifford rotations permute those six vertices. The lower bound follows because an invariant finite response polytope must contain the entire orbit of each of its vertices, and every nonzero orbit of the octahedral rotation group has at least six elements.
+
+| Permitted operations | Minimum classical states |
+|---|---:|
+| Full-contrast preparations and Pauli probes | 4 |
+| Add Pauli conjugations | 4 |
+| Add damped Hadamard, \(a\le1/3\) | 4 |
+| Add damped Hadamard, \(a>1/3\) | At least 5 |
+| Full undamped Clifford rotations | 6 |
+
+These new deductions are paper-level results, not yet Lean-certified. They concern labeled preparations, stochastic gates and terminal response means, not a universal physical encoding of unknown quantum states.
+
+The broader phenomenon of transformations exposing contextuality invisible in static prepare-and-measure scenarios is established in the literature. [Original citation refs: turn392978search0, turn392978search4; URLs unavailable.]
+
+**What matters specifically for Obelisk is that the starting four-state realization already has an explicit fusion interpretation. We can now investigate exactly when extending its operations breaks that interpretation as a minimal memory model.**
+
+## 4. The anomaly research is converging on the same issue
+
+This morning's advances in the mirror and quaternion work are particularly relevant.
+
+The latest modules establish that:
+
+- Two specified ordered probes recover the Klein flux from its represented cohomology class.
+- Those probes recover the central multiplication signs of the corresponding quaternion lifts.
+- A direct diagonal probe is blind despite noncommutativity.
+- The mirror 4-cocycle is obstructed on certain larger subgroups while admitting trivializations on smaller ones.
+
+See [`KleinFluxProbes`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/37b9ee5eb2351e4ba1a68008b6568bd19c194c62/core/ObeliskV6/Bridges/KleinFluxProbes.lean), [`ConeFluxProbes`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/37b9ee5eb2351e4ba1a68008b6568bd19c194c62/core/ObeliskV6/Bridges/ConeFluxProbes.lean) and [`MirrorGappedBoundaries`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/37b9ee5eb2351e4ba1a68008b6568bd19c194c62/core/ObeliskV6/Bridges/MirrorGappedBoundaries.lean).
+
+There is a concrete operational mechanism worth joining to this.
+
+If two unitary operations obey
+
+\[
+UV=-VU,
+\]
+
+their two orders induce exactly the same ordinary conjugation channel:
+
+\[
+\operatorname{Ad}_{UV}
+=
+\operatorname{Ad}_{VU}.
+\]
+
+The sign is invisible at that level.
+
+But if coherent control of the two orders is permitted,
+
+\[
+|\Psi\rangle=
+\frac{|0\rangle UV|\psi\rangle+
+|1\rangle VU|\psi\rangle}{\sqrt2},
+\]
+
+then
+
+\[
+|\Psi\rangle=|-\rangle\otimes UV|\psi\rangle.
+\]
+
+For commuting operations, the control instead ends in \(|+\rangle\).
+
+**An additional connection makes an otherwise invisible algebraic sign observable.**
+
+This discrimination mechanism is known from quantum-switch research. [Original citation: turn392978search2; URL unavailable.] The potential Obelisk contribution is to join its explicit cohomological detectors to such operational records and establish which additional distinctions can be recovered.
+
+That does not yet give a measurement of an arbitrary higher cocycle. The native physical implementation and the correspondence to its specific higher-order detectors remain to be proved.
+
+## 5. The all-size Ising research has moved substantially closer
+
+The separate [`chatgpt/pairing-ising`](https://github.com/WILLxORxBILLY/obelisk-v6/tree/chatgpt/pairing-ising) research branch now reports standalone Lean-compiled proofs of
+
+\[
+\operatorname{rank}G_m=2^{m-1},
+\]
+
+the Gram radical equaling the realization kernel, and preservation of vertical diagram composition in every external charge sector.
+
+There is also a particularly valuable witness at [`4513023`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/4513023ad46d61df426addea4a318b0630e9883c): a nonzero diagram whose action vanishes in the vacuum sector but acts as the identity in the \(\psi\) sector.
+
+This is the same operational phenomenon again.
+
+**A representation can be sufficient within one sector and insufficient when another sector becomes accessible.**
+
+The remaining raw-diagram normalization, horizontal gluing and faithfulness obligations matter because they establish whether that observation extends to the actual geometry of composition.
+
+Meanwhile, the [`OperationalMatrixRepresentation`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/37b9ee5eb2351e4ba1a68008b6568bd19c194c62/ObeliskV6/Analysis/Substrate/OperationalMatrixRepresentation.lean) theorem has landed on main, giving a concrete positive matrix realization of the declared affine reciprocal models with finite adaptive sharp-test record equivalence.
+
+The two research lines are approaching each other:
+
+One starts from operational probabilities and constructs a positive representation. The other starts from pairing diagrams and constructs their positive representation.
+
+**Identifying exactly when these representations describe the same permitted boundary operations is a serious general-theory target.**
+
+## 6. The underlying mathematical object
+
+I think the object to concentrate on is the kernel of a restricted observation map.
+
+Suppose \(\mathcal P\) is the original family of permitted experiments. Define
+
+\[
+K_{\mathcal P}
+=
+\{x:\ell_\pi(x)=0\ \forall\pi\in\mathcal P\},
+\]
+
+where \(x\) belongs to the linear space of state differences and \(\ell_\pi\) reads a specified record probability.
+
+Extend the permitted experiments to \(\mathcal P'\). Then
+
+\[
+K_{\mathcal P'}\subseteq K_{\mathcal P}.
+\]
+
+The quotient
+
+\[
+\boxed{K_{\mathcal P}/K_{\mathcal P'}}
+\]
+
+captures the linear distinctions that were invisible before and are visible now.
+
+This is elementary linear algebra. The research problem is whether Obelisk's geometry, permitted compositions, holonomies and fusion data allow us to **calculate that quotient constructively**, together with positive realizations and operational witnesses.
+
+The quantum observable algebra, the radical of the pairing Gram form, the classical realization problem and the restriction kernel of a cohomology class are different mathematical objects. They should not be identified without maps and preservation theorems.
+
+But they give us four concrete places to attempt exactly those maps.
+
+## 7. Where I would put the research effort
+
+![Suggested near-term research allocation, not measured probabilities of success.](graphics/07-research-allocation.svg)
+
+I would deprioritize accumulating further isolated correspondences, numerical matches between unrelated invariants, and premature gravitational conclusions.
+
+There is also a small concrete correction in the latest mirror module: its header says seven conjugacy classes of anomaly-free boundary supports, but its own eight subgroup masks and two conjugacy mergers give six. The formal subgroup results appear consistent with six; the prose count needs correction.
+
+## 8. The real signal for Obelisk as a computational system
+
+Returning to the original architecture: sovereign computational agents occupy the exterior field and may act through shared ports and knots on the boundary. Their internal computational laws need not be identical.
+
+The useful role of Obelisk would be to characterize the **relational state that their permitted boundary interactions require**, independently of the implementation of each agent.
+
+An agent could probe the boundary, change its connections, receive feedback and revise its behavior. The theory would determine which distinctions those interactions can expose, which information can be discarded safely, and which histories or correlations must remain available.
+
+The internal learning algorithms could change without requiring the underlying interface theory to change.
+
+**That is where I see the potential for genuine leverage.** Obelisk would become a system for reasoning about what information computation needs as its context and connections change.
+
+The geometry, topology and quantum structures would earn their place by contributing computable restrictions or capabilities to that system.
+
+The strongest research question is therefore:
+
+> **Can we calculate the additional information required by a new composition directly from the structure of its boundary operations, without having to reconstruct the entire internal system?**
+
+We now have several exact small cases, substantially stronger formal representation machinery, and identifiable counterexamples to oversimplified versions of that claim.
+
+That is the seam I would pursue.
+
+
+---
+
+# Turn 08 — Clifford physical-composition packet
+
+## User
+
+[Attachment: Obelisk_Research_Download(1).zip](attachments/Obelisk_Research_Download%281%29.zip). Original files also extracted in `research-packet/`.
+
+## Assistant — progress message
+
+I’ll inspect the archive and reconcile it with the v6 research we just discussed, focusing on results that change the frontier rather than repeating established work.
+
+## Assistant — final answer
+
+**This packet identifies a much sharper frontier than the one I previously proposed.** It distinguishes two things that Obelisk's operational reconstruction had not yet separated:
+
+- Retaining enough information to reproduce the permitted boundary observations.
+- Retaining enough information for that description to remain physically valid when composed with other quantum systems.
+
+The first can hold exactly while the second fails.
+
+That distinction is potentially foundational for Obelisk. It gives us a mathematical reason why information that is invisible at an individual boundary may nevertheless be necessary in a larger system.
+
+I've read both files in the archive and independently reproduced the exact rational retention calculations for every degree at \(d=2,\ldots,10\). The numerical certificates agree with the paper's formulas.
+
+## 1. The geometry is locally sufficient but not necessarily compositionally sufficient
+
+The operational reconstruction supplies a positive spin-factor state space:
+
+\[
+(t,x),\qquad t\geq \|x\|_2.
+\]
+
+The corresponding reduced state records the normalization and \(d\) Clifford contrasts. Its canonical re-encoding into the matrix carrier is
+
+\[
+E_1(A)=\frac{\operatorname{Tr}(A)I+
+\sum_i\operatorname{Tr}(\Gamma_i A)\Gamma_i}{D}.
+\]
+
+The packet demonstrates that this map is positive, trace-preserving and idempotent, yet **not completely positive for \(d\geq2\)**.
+
+One reference qubit suffices to witness the failure. Applying the reduction to part of an explicitly constructed positive joint state produces negative eigenvalues with total negative mass \(1/4\).
+
+![The same reduction has different validity requirements in isolation and in composition.](graphics/08-positive-not-cp.svg)
+
+Positive projections onto spin factors are established mathematics, including Størmer's work on their structure. [Original citation: turn529838search4; URL unavailable.] The significant contribution here is connecting that obstruction to the exact operational reconstruction already present in Obelisk.
+
+The cone does not become invalid. Rather, its ability to describe an isolated interface does not establish its sufficiency as a physically composable carrier.
+
+## 2. The retention hierarchy is the strongest quantitative result
+
+The packet establishes an exact tradeoff between first-order contrast and retained higher-order Clifford information.
+
+If all higher-order input words are erased, the admissible unbiased contrast transformations \(M\) satisfy
+
+\[
+\boxed{\|M\|_*\leq1.}
+\]
+
+For isotropic retention \(M=pI_d\), this becomes
+
+\[
+\boxed{p\leq\frac1d.}
+\]
+
+Allowing second-order information changes the asymptotic threshold to approximately \(1/\sqrt d\). Allowing progressively higher orders permits increasingly strong contrast.
+
+Here are the independently reproduced exact results.
+
+![Contrast versus retained order; original default d=8 and target 75%.](graphics/08-retention-curve.svg)
+
+[Interactive recreation: choose 4, 6, 8 or 10 directions and required contrast](graphics/interactive.html#retention). The exact values are also saved as [retention data](verification/retention-results.json).
+
+This is the first genuinely useful quantitative picture of the cost of forgetting.
+
+In particular, for fixed nonzero contrast as dimension increases, the retained degree must grow proportionally to dimension. The packet proves this using an entropy and Fourier-support bound.
+
+**A bounded-order description cannot preserve a fixed amount of contrast indefinitely as the number of independent directions grows, under these physical composition and erasure requirements.**
+
+That is a meaningful scaling law.
+
+## 3. Where symmetry, entropy and memory actually meet
+
+The most elegant mechanism in the packet is the doubled Clifford construction.
+
+The original generators anticommute:
+
+\[
+\Gamma_i\Gamma_j=-\Gamma_j\Gamma_i.
+\]
+
+But their doubled operators
+
+\[
+K_i=\Gamma_i^T\otimes\Gamma_i
+\]
+
+commute, because the two signs cancel.
+
+The resulting joint sign distribution \(\mu\) provides an exact characterization of the diagonal transfer coefficients of physical channels:
+
+\[
+c_S=\mathbb E_\mu\prod_{i\in S}s_i.
+\]
+
+This gives us a real mathematical bridge between:
+
+| Area | Mathematical object |
+|---|---|
+| Geometry | First-order Clifford contrast |
+| Relational structure | Higher-order Clifford words |
+| Symmetry | Multiplication and commutation signs |
+| Information | Entropy of the joint sign distribution |
+| Physical composition | Positivity of the Choi operator |
+| Memory | Resource required to preserve the specified transfer |
+
+For the specified multiplier channels, composition becomes classical convolution of sign distributions. The entropy of the channel's normalized Choi state is also calculated exactly.
+
+This is important because the classical distribution is constructed from the noncommuting quantum algebra itself. It does not mean that the underlying quantum state has acquired a classical physical representation.
+
+The mathematical structure here is strong enough to investigate a general theory.
+
+## 4. I would add one further exact result
+
+The packet gives a quantitative lower bound on the dimension of a physical memory carrier. At **perfect retention**, we can sharpen the picture using the generated Clifford algebra.
+
+If a physical encoder and decoder preserve every sharp generator exactly for arbitrary unknown input states, the multiplicative-domain argument forces preservation of the algebra generated by those generators.
+
+For the packet's faithful regular Clifford representation, the algebra decomposes as
+
+\[
+\mathcal A_d\cong
+\begin{cases}
+M_{2^{d/2}}(\mathbb C),&d\text{ even},\\[3pt]
+M_{2^{(d-1)/2}}(\mathbb C)
+\oplus M_{2^{(d-1)/2}}(\mathbb C),&d\text{ odd}.
+\end{cases}
+\]
+
+Consequently, counting classical sectors as orthogonal parts of the total carrier, the minimum exact physical memory dimension is
+
+\[
+\boxed{m_{\min}=2^{\lceil d/2\rceil}.}
+\]
+
+The lower bound follows from the required algebra surviving through the encoder's multiplicative domain. The upper bound is attained by retaining each matrix block and discarding its redundant representation multiplicities.
+
+| Contrast directions | Minimum exact carrier dimension | Equivalent capacity |
+|---:|---:|---:|
+| 2 | 2 | 1 qubit |
+| 3 | 4 | 2 qubits |
+| 8 | 16 | 4 qubits |
+| 16 | 256 | 8 qubits |
+| 32 | 65,536 | 16 qubits |
+
+For odd \(d\), this assumes both central sectors of the faithful representation must be retained. Selecting a single sector changes the answer.
+
+This is a further paper-level deduction, not a newly compiled Lean theorem.
+
+It connects directly to the pairing research: **the sectors determine the classical labels that must survive, while the dimensions of their matrix blocks determine the quantum carrier required within each sector.**
+
+## 5. The next real seam: connect this to the topology of wiring
+
+There is one crucial limitation in the packet.
+
+Clifford degree counts generators in a word. It does not automatically count cells, agents, physical distance, fusion order or boundary area.
+
+The next breakthrough would be establishing a map from the actual permitted Obelisk connections to the word algebra and its observable subspaces.
+
+![Native wiring → accessible Clifford algebra → physical retention constraints → minimum memory and observable predictions](graphics/08-wiring-retention.svg)
+
+The packet gives the third part a precise mathematical foundation. The pairing, holonomy and graph research are candidates for constructing the first two.
+
+We also need to account for parity restrictions in the Ising representation. Its fixed-charge sectors can identify otherwise independent Clifford words. The cube-carrier retention formulas cannot simply be transferred unchanged into those sectors.
+
+That is a tractable, substantive research problem.
+
+## 6. What I would prioritize now
+
+| Priority | Research target |
+|---|---|
+| 1 | Formalize the commuting doubled-word projections and exact sign-moment correspondence. |
+| 2 | Establish the nuclear-norm forgetting threshold in Lean. |
+| 3 | Derive the corresponding retention constraints in fixed-parity and fusion-sector carriers. |
+| 4 | Connect permitted native wiring to the generated observable algebra and its sectors. |
+| 5 | Derive the change in necessary memory when a connection is introduced. |
+| 6 | Establish the large-dimension retention curve and robust approximations. |
+
+The polynomial optimization component has relevant prior art in measure-based optimization hierarchies on the hypercube. [Original citation: turn529838search1; URL unavailable.] The packet's specific channel-retention results need a focused novelty check before being presented as original mathematical discoveries.
+
+I would not repeat the operational reconstruction or generic adaptive-protocol proofs. Those are dependencies now.
+
+## My assessment
+
+The strongest research direction has shifted from merely identifying information that is hidden at the boundary to establishing **when information cannot physically be erased without weakening the remaining relationships**.
+
+That is a more powerful claim. It supplies an exact obstruction, sharp thresholds, scaling consequences and a connection between noncommutative structure and necessary memory.
+
+It also remains consistent with the original architectural idea: the internal dynamics need not be prescribed by Obelisk. The restrictions can instead arise from the requirements imposed on their boundary interactions.
+
+Ordinary quantum composition is an additional assumption here, however. Sovereignty of agents alone does not imply it, and the results do not establish that LLM agents require quantum carriers.
+
+**The frontier is now the mathematical cost of preserving relational information under composition.** This packet is the strongest material I have seen in this thread for making that cost a calculable object rather than a conceptual assertion.
+
+
+---
+
+# Turn 09 — Integrating Gemini's packages and the prominent bridges
+
+## User
+
+![Original Gemini screenshot](attachments/Screenshot%202026-12-11%20at%2010.53.41%E2%80%AFAM.webp)
+
+does this jive with yours? how should it all be folded in nicely? and are there more prominent bridges here?
+
+## Assistant — progress message
+
+The five packages match the direction we identified. I’ll check which ones are already underway and distinguish the genuinely structural bridges from joins that merely share the same parameter or group.
+
+## Assistant — final answer
+
+**Yes. Gemini has converged on substantially the same research program.** Its five packages are a sensible implementation of the direction we identified.
+
+I would change the way they are joined, however. Four-cell selection, all-size pairing, operational completeness, physical retention and robustness should form **one chain of theorems**, not five adjacent bodies of mathematics.
+
+There is also a status correction: I checked GitHub at [`1c6c2a04`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/1c6c2a04af3f58cb9b520cb9835e602515d96c97). The all-size Ising Gram identity, exact rank, radical quotient and all-sector diagram composition have now landed on main in [`60170ace`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/60170ace). The screenshot's allocation is therefore already partly outdated.
+
+**The most prominent missing bridge is the passage from native wiring to the algebra of information that can be physically retained.** That is the connection I would put at the center of the integration.
+
+## 1. How everything should fold together
+
+![Proposed dependency structure. SymTFT should constrain the operational construction throughout, rather than being appended as a final interpretation.](graphics/09-integration-spine.svg)
+
+I would retain Gemini's packages A–E, but change the central integration target to an **operation-preserving correspondence between the pairing representation, the Clifford observable algebra and the physical retention problem.**
+
+There are four particularly prominent bridges.
+
+## 2. Bridge I — Fusion charges are the physical channel's retention variables
+
+**Highest priority**
+
+This is the strongest connection I see that Gemini's plan has not explicitly identified.
+
+We already have the quaternion result:
+
+\[
+\rho\otimes\rho
+\cong
+\chi_1\oplus\chi_e\oplus\chi_m\oplus\chi_f.
+\]
+
+We also have the Clifford retention packet's construction:
+
+\[
+K_i=\Gamma_i^T\otimes\Gamma_i.
+\]
+
+The doubled operators commute, and their joint eigenspaces determine the allowable transfer coefficients of physical channels.
+
+**These constructions can be identified directly in the quaternion example.**
+
+Let \(\rho\) be the two-dimensional representation of \(Q_8\), and let the three Hermitian generators be
+
+\[
+\Gamma_u=i\rho(u),
+\qquad u\in\{i,j,k\}.
+\]
+
+Then
+
+\[
+\Gamma_u^T\otimes\Gamma_u
+=
+\overline{\rho(u)}\otimes\rho(u).
+\]
+
+The phase cancels. The central quaternion sign cancels too.
+
+The four character sectors of the resulting doubled representation are therefore precisely the four joint sign sectors of these operators.
+
+![Quaternion representation → four characters → physical channel's Choi-sector probabilities](graphics/09-quaternion-choi.svg)
+
+For a Pauli-diagonal channel, its three contrast-retention coefficients consequently obey
+
+\[
+p_{s,t}
+=
+\frac{1+s\lambda_X+t\lambda_Z+st\lambda_Y}{4}.
+\]
+
+Complete positivity is equivalent to all four probabilities being nonnegative. This Bell-diagonal channel description is established mathematics. [Original citation refs: turn676573search0, turn676573search2; URLs unavailable.]
+
+What makes it important here is its explicit connection to the character table already constructed in [`NonInvertibleCharge`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/7b6c1061/ObeliskV6/Analysis/Memory/NonInvertibleCharge.lean).
+
+It provides a direct bridge between:
+
+- The cone's quaternion lift.
+- Its non-invertible representation.
+- Its four classical response labels.
+- Its doubled operator algebra.
+- The probability constraints governing physical information retention.
+
+These labels have different operational meanings in each construction, but the projectors and characters can be explicitly identified.
+
+**I would formalize this before attempting a larger categorical unification.** It connects the SymTFT-related group data to the physical retention theorem through actual operators, rather than through a shared numerical invariant.
+
+Suggested module: `QuaternionChoiSectors.lean`.
+
+## 3. Bridge II — The nappe, chirality and the Ising charge sector
+
+Gemini is right to prioritize the volume element of \(\mathrm{Cl}(0,4)\). But there is more available here than merely constructing \(Q_8\times C_2\).
+
+Let
+
+\[
+e_i^2=-1,\qquad
+\Omega=e_1e_2e_3e_4.
+\]
+
+Then
+
+\[
+\Omega^2=1.
+\]
+
+The volume element commutes with every even Clifford element but anticommutes with every vector generator.
+
+The existing cone lifts are
+
+\[
+\widehat F=e_3e_4,\qquad
+\widehat c=e_2e_4.
+\]
+
+They generate \(Q_8\), and adjoining \(\Omega\) gives the direct product
+
+\[
+\langle\widehat F,\widehat c,\Omega\rangle
+\cong Q_8\times C_2.
+\]
+
+Unlike the central quaternion element \(-1\), conjugation by \(\Omega\) reverses every vector. This supplies the distinction needed by `NappeChoice`.
+
+But now consider the existing Majorana construction. Under the declared identification
+
+\[
+e_i=i\gamma_i,
+\]
+
+the volume element becomes
+
+\[
+\Omega=\gamma_1\gamma_2\gamma_3\gamma_4.
+\]
+
+With the existing four-Majorana parity convention,
+
+\[
+P=-\gamma_1\gamma_2\gamma_3\gamma_4,
+\]
+
+we obtain
+
+\[
+\boxed{\Omega=-P.}
+\]
+
+That is the more prominent bridge.
+
+| Geometry and spin | Pairing and quantum representation |
+|---|---|
+| Volume-element eigenvalue | Total fermionic parity, up to convention |
+| Two chiral sectors | Two fixed-parity sectors |
+| Central sector projection | Charge-sector projection |
+| Restricting to one chirality | Discarding the other parity sector |
+
+The algebraic reason is that
+
+\[
+\mathrm{Cl}^{0}(0,4)\cong\mathbb H\oplus\mathbb H.
+\]
+
+The two central projectors are
+
+\[
+P_\pm=\frac{1\pm\Omega}{2}.
+\]
+
+And the landed [`PairingIsingSectorJoin`](https://github.com/WILLxORxBILLY/obelisk-v6/blob/1c6c2a04af3f58cb9b520cb9835e602515d96c97/core/ObeliskV6/Bridges/PairingIsingSectorJoin.lean) already contains a complementary cup-cap operator that vanishes in the vacuum sector and acts as the identity in the \(\psi\) sector.
+
+The target should be an explicit intertwiner identifying those sector projections under a compatible representation.
+
+**This would connect the nappe problem to the operational cost of selecting and forgetting a charge sector.**
+
+The qualification is that identifying the cone's tangent generators with the four Majorana endpoints is a stated choice. The algebraic identity above does not by itself establish the physical identification of all native ports or prove the higher anomaly correspondence.
+
+Suggested module: `NappeParityJoin.lean`.
+
+## 4. Bridge III — Wiring determines the physically retainable algebra
+
+This is the largest generalization of packages C and D.
+
+The Clifford packet investigates what happens when words above a particular degree are erased. But degree is only one way of organizing information.
+
+Obelisk has a more native organizing principle: **which connections are permitted.**
+
+Consider a finite Majorana connection graph. Every permitted edge \((i,j)\) supplies an observable
+
+\[
+B_{ij}=i\gamma_i\gamma_j.
+\]
+
+Define the generated observable algebra
+
+\[
+\mathcal A_G=C^*(B_{ij}:(i,j)\in G).
+\]
+
+The physical forgetting question becomes:
+
+> Can a channel retain the information associated with each permitted connection exactly while erasing the remaining relational information?
+
+There is a strong general answer.
+
+Let \(W_v\) be a Hermitian Pauli-word basis indexed by a binary vector space. Consider a map that retains the words indexed by \(S\) and annihilates every other word:
+
+\[
+E_S(W_v)=
+\begin{cases}
+W_v,&v\in S,\\
+0,&v\notin S.
+\end{cases}
+\]
+
+Assuming the usual full matrix word algebra and \(0\in S\), then
+
+\[
+\boxed{
+E_S\text{ is CPTP}
+\iff
+S\text{ is a linear subspace over }\mathbb F_2.
+}
+\]
+
+The necessity follows from the multiplicative domain: a unital completely positive map fixing two unitaries must also fix their product. Sufficiency follows by constructing the trace-preserving conditional expectation onto the generated word algebra. This uses established operator-algebra machinery. [Original citation: turn676573academia39; URL unavailable.]
+
+**In other words, perfect physical retention forces closure under composition.**
+
+Two overlapping edges illustrate the mechanism:
+
+![Relational operator forced by closure](graphics/09-wiring-closure.svg)
+
+Because
+
+\[
+B_{12}B_{23}=iB_{13},
+\]
+
+a physical channel cannot perfectly preserve the first two observables while erasing the third.
+
+Allow imperfect retention instead. If the first two contrasts survive with strengths \(a,b\geq0\), the third diagonal transfer satisfies
+
+\[
+\boxed{c_{13}\geq a+b-1.}
+\]
+
+Consequently, erasing the third contrast requires \(a+b\leq1\). For equal retention, the sharp threshold is \(a=b=1/2\) in this logical-qubit model.
+
+This follows directly from the joint sign probabilities.
+
+**Here we have a quantitative law relating wiring, noncommutativity, forgetting and physical positivity.** It is also a small testable instance of what the 2031 theory should calculate automatically.
+
+Suggested modules: `PhysicalWordClosure.lean` and `WiringRetention.lean`.
+
+## 5. Bridge IV — Calculate the exact memory change when a connection is added
+
+The graph result we previously discussed can now be strengthened to classify the actual memory structure.
+
+For \(N\) even Majorana endpoints at fixed global parity, let a connection graph have \(k\) connected components, of which \(o\) have odd size. Put
+
+\[
+\delta=
+\begin{cases}
+1,&o=0,\\
+0,&o>0.
+\end{cases}
+\]
+
+Under the declared model of accessible pair operations and joint readouts, the generated algebra decomposes as
+
+\[
+\boxed{
+\mathcal A_G
+\cong
+\bigoplus_{j=1}^{2^{k-o-\delta}}
+M_{2^{(N-2k+o)/2}}(\mathbb C).
+}
+\]
+
+This follows by computing the radical and rank of the binary commutation form on the even-word space generated within each connected component, then quotienting by fixed global parity.
+
+The minimum physical carrier dimension for exact preservation of all its sharp observables is therefore
+
+\[
+\boxed{
+m_{\min}=2^{(N-o)/2-\delta}.
+}
+\]
+
+This gives three different kinds of consequences when wiring changes.
+
+![Eight-endpoint wiring and memory; original default 2+2+2+2](graphics/09-graph-memory.svg)
+
+[Interactive recreation: eight-endpoint component partitions and associated algebra](graphics/interactive.html#graph-memory).
+
+The interesting result is that a new connection can:
+
+| Connection | Consequence |
+|---|---|
+| Join two odd components, with other odd components remaining | Require an additional classical sector bit. |
+| Join components when at least one is even | Convert a classical sector distinction into quantum coherence, without increasing total carrier dimension. |
+| Join the final two odd components | Expose no new observable direction, because global parity already supplies the missing relation. |
+
+That last result is particularly important. **Obelisk can predict when an additional connection carries zero new information.** Merely adding edges does not necessarily add informational capacity.
+
+This theorem would join the geometry of connections, Clifford algebra, charge sectors and minimum physical memory in one construction.
+
+It is not yet Lean-certified, and the native Obelisk-to-Majorana operation map remains an explicit prerequisite.
+
+## 6. There is another bridge already being built: Jones positivity and memory
+
+I also checked the newer branches that Gemini's screenshot refers to.
+
+- [`chatgpt/pairing-normal-form`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/d92fd4fe1460c0ed94a5ff711282d3d668b832d7) contains the all-size planar completeness theorem modulo the independently generated Jones–Wenzl relation \(f_3=0\).
+- [`chatgpt/pairing-braid-jones`](https://github.com/WILLxORxBILLY/obelisk-v6/commit/c345fb1e7dc49f34122507800e2e6dd7f42a1d1c) contains the connection from all-size pairing positivity to the Jones memory spectrum.
+
+The latter is important because
+
+\[
+d^2=4\cos^2\frac{\pi}{n}
+\]
+
+and the existing channel-memory identity
+
+\[
+\mathcal I=\frac4{d^2}
+\]
+
+give
+
+\[
+\mathcal I=\sec^2\frac{\pi}{n}.
+\]
+
+However, the branch explicitly uses the Jones classification as a cited hypothesis. Also, \(\mathcal I\) is a particular two-gate invariant, not a universal physical memory dimension.
+
+Gemini's four-cell determinant is still valuable precisely because it would provide a small independent selection certificate, without requiring the full Jones classification.
+
+I would retain that assignment, with one correction: the interval \(1<d<\varphi\) translates into \(2-\sqrt5<c<1\), not an equivalent symmetric bound \(|c|<\sqrt5-2\). And the formalization must use an ordered extension admitting \(\sqrt2\), rather than accidentally creating another vacuous rational theorem.
+
+## 7. How I would coordinate all the work now
+
+| Package | Revised assignment |
+|---|---|
+| **A — Selection** | Finish the independent four-cell positivity certificate. |
+| **B — All-size construction** | Finish the planar, braid and horizontal-gluing obligations on the existing branches. Do not duplicate them. |
+| **C — Operational completeness** | Prove the general graph-to-observable-algebra classification, using the eight-endpoint separator as its first witness. |
+| **D — Physical retention** | Formalize the Choi sign-moment machinery and the nuclear-norm barrier, then generalize from degree cutoffs to graph-defined subalgebras. |
+| **E — Robustness** | Bound loss of complete adaptive record distributions under approximate implementations; require an actual contraction assumption for time-uniform guarantees. |
+| **SymTFT bridge 1** | Quaternion representations ↔ doubled Clifford operators ↔ Choi charge sectors. |
+| **SymTFT bridge 2** | Nappe volume element ↔ Majorana parity ↔ Ising charge-sector projections. |
+
+The second pair of bridges should not wait until all of A–E are finished. They supply structure that C and D can exploit immediately.
+
+I have inspected the newer branch source and commit state, but have not independently recompiled their Lean proofs in this pass. The additional theorems derived above remain paper-level deductions. No repository modifications have been made.
+
+## Where I think the real breakthrough lies
+
+\[
+\boxed{
+\begin{gathered}
+\text{Permitted boundary connections}\\
+\downarrow\\
+\text{Observable algebra and charge sectors}\\
+\downarrow\\
+\text{Admissible physical reductions}\\
+\downarrow\\
+\text{Necessary information retention}
+\end{gathered}
+}
+\]
+
+The SymTFT side would constrain the composition and sector data. The information-theoretic side would quantify the cost of retaining them. The operational side would provide experiments exposing the consequences.
+
+That gives every major mathematical direction in Obelisk a role in solving the same problem.
+
+**Gemini has correctly identified the research program. I would sharpen its integration around physical algebra closure, the quaternion–Choi correspondence, and the nappe–parity correspondence.** Those are more substantial bridges than chaining the equalities \(d^2=2\), \(c=0\) and \(\mathcal I=2\) alone.
+
+
+---
+
+# Turn 10 — Archive request
+
+## User
+
+zip file of this whole thread every turn, graphics, sources, info rich capture of it all
+
+## Assistant — archive delivery
+
+This archive is the response artifact. The request itself is preserved here; the delivery message is necessarily outside the pre-delivery archive. See START-HERE.md for coverage and known gaps.
+

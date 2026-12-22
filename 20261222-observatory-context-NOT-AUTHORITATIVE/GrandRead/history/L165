@@ -1,0 +1,65 @@
+1 L165.1 user [automated context omitted]
+use emergent mind skills this will be a research session related to obelisk and meridian.
+2 L165.6 assistant Both Emergent Mind skills are loaded. Their bundled instructions are dated August 21, 2026, so they may be stale; do you want me to fetch the current versions before making API calls?
+
+I’m pulling the live Obelisk/Meridian context now so this session starts from your actual research questions, not a generic literature sweep.
+3 L165.20 assistant The key open seam is the Obelisk–Meridian interface: how an externally held axiom registers through a reference surface into a measured geometry, without the unqualified V score pretending to validate it.
+
+Where do you want to start—**the registration/geometry question**, **activation and L2/L3 measurement**, or **the deontic mandate and multi-agent dynamics**? The API key is available. Once you pick, I’ll search the literature and extract tractable open problems.
+4 L165.21 user [automated context omitted]
+finish pls
+5 L165.23 assistant ## What this session produced
+
+A literature-grounded architecture for semantic registration, plus a synthetic diagnostic of the machinery. Nothing in `/Users/will/Developer/obelisk` was touched — `git status` is clean on `main` at `55269c9`. No real-text campaign (W-058). No theory change, no adoption. Meridian contributed nothing operational: its `V: 0.15148863969615914`, blank `VERUM =`, and D1 apparatus stayed out of the pipeline entirely, since it's a recovered record and not an instrument.
+
+## The three roles are separate
+
+The literature does not offer one method that registers a cell. It offers three, each solving a different problem:
+
+**Semantic projection / POLAR** (1802.01241, 2001.09876) turns an embedding into a coordinate on a stated line between opposites. This is *initialization only*. It is a projection onto a direction the researcher supplied, so it cannot certify that the direction means what Obelisk's poles mean.
+
+**Landmark ordinal embedding** (1910.12379) places a new item from ordinal proximity to fixed references. This is the workhorse, and it is the only one of the three with recovery guarantees.
+
+**Difference scaling** (1908.07962, MLDS) asks whether one gap exceeds another. This is the only input that can test Obelisk's claim that height is a *true scale* rather than a mere ordering — S49's "equal steps are equal amounts."
+
+## What the synthetic runs showed
+
+Six synthetic cells against 24 fixed references, 200 noisy comparisons each, logistic noise scale 0.16:
+
+| quantity | mean abs. error | range |
+|---|---|---|
+| height | 0.0999 | 0.021 – 0.177 |
+| azimuth | 2.41° | 0.06° – 4.17° |
+| departure | 0.119 | 0.002 – 0.228 |
+
+Held-out comparison error was 11.25% pooled (chance 50%). Bootstrap SD was 0.064–0.108 for height but 0.103–0.230 for departure: **departure is the unstable axis**, which matches the historical run's re-read SD of 0.358 steps. A negative control that nonlinearly warped the reference heights roughly doubled height and departure error (0.230, 0.253) while barely touching azimuth (2.72°) — so the reference geometry is load-bearing for exactly the two coordinates that are hardest.
+
+The height-scale question is answerable, but only one way. With an externally fixed reference mapping and a fitted noise scale, held-out log-loss separated the rivals cleanly: truth linear → 36.5 (linear) vs 82.2 (squared); truth squared → 29.7 (squared) vs 73.8 (linear). Each model recovered its own truth and punished the other.
+
+The same test with a *freely fitted* monotone scale was unusable. It preferred identity on the linear data (RMSE 0.040 vs 0.171) but also preferred identity on the *squared* data (0.077 vs 0.154) — the ordering flipped. A free scale absorbs the difference. So h-versus-h² is not testable from ordinal data alone; it is testable only against reference heights specified independently of the fit.
+
+## One hard identifiability result
+
+My first attempt fit several unknown cells jointly from landmark-distance comparisons and failed in an instructive way. Height came back ~0.27 too high and departure ~0.48 too high, consistently. Landmark comparisons constrain *squared-distance differences*, which leaves each point's norm free. Landmarks fix orientation and reference meaning; they do not pin a point's radius. The correct setup — one unknown compared against fixed references — recovers both, and that is what the LOE numbers above use.
+
+This matters for Obelisk specifically: **the entire method rests on the reference cells' coordinates being judged and fixed independently.** Everything else is arithmetic on top of that judgment. If the reference coordinates are themselves derived from the same embedding being measured, the result is circular and the height scale is unfalsifiable.
+
+## Candidate pipeline
+
+1. Fix A externally and never fit it (already ruled).
+2. Judge a reference set: surface cells at several heights on all four pole azimuths, plus known-departure cells.
+3. For each new cell, collect ordinal proximity comparisons against those references; fit one point at a time; emit h, θ, d with bootstrap spread.
+4. Separately, collect quadruplet difference comparisons for height and compare candidate mappings under fitted noise.
+5. Gate on held-out comparisons, then on the A-swap control, then on a surface-feature rival.
+
+## Failure conditions
+
+Height and departure errors of this magnitude (≈0.1 h, ≈0.12 d) are too coarse for the direction-check instrument, which needs steps resolvable against a 0.061 h re-read SD. If the reference coordinates cannot be held fixed across an invocation, the method has no identification and should not be reported as producing coordinates. If the free-scale and fixed-reference tests disagree about which height mapping holds, the scale claim is unresolved rather than supported.
+
+And the historical verdict still governs: the 2026-10-28 direction check failed its anchor requirement (5/7 against a floor of 6), with pooled ordering AUC 0.89. Nothing here rehabilitates that; this is instrument design upstream of a test that has not yet been passed.
+
+## What this does not show
+
+It does not validate Obelisk's geometry, does not show that height is a true scale in any real corpus, and does not touch semantic validity. It shows that a specific estimator recovers known synthetic coordinates from ordinal input, that the height rival is separable when references are fixed, and that departure is the weak axis. Software and measurement behavior only.
+
+The one thing worth doing next, if you want it: build the reference set as an instrument card and run the recovery test at a sampling level you'd actually afford on real judgments. That is a decision about testing material, which is yours, and it sits behind the unpassed direction-check rung.

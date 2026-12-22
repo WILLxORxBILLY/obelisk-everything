@@ -1,0 +1,709 @@
+1 132.1.14 U question on the obelisk "fold"
+
+2 132.1.15 A What’s your question about the Obelisk “fold”?
+3 132.1.26 U 3-5 lines on it so i know u know what it is
+
+4 132.1.27 C I’ll check how this repo defines the fold.
+5 132.1.48 A The fold pairs exterior and interior points across Obelisk’s conical boundary by swapping radius `r` with apex depth `D = 1 − h`.
+The cone (`r = D`) stays fixed; applying the swap twice returns the original point.
+Folding both branches into one address loses their exterior/interior distinction unless you retain a branch label.
+That’s the precise reflection-based fold in the repo; the separately named “sphere fold” is still investigational.
+6 132.1.57 U so it retains mass and wipes the gradient?
+
+7 132.1.60 A Yes—if by “mass” you mean probability mass, and by “gradient” you mean the contrast between the paired interior/exterior branches.
+The fold adds their weights at one address, preserving total mass while erasing which side contributed it.
+Variation **across folded addresses** can still survive, so it doesn’t wipe every gradient.
+Keeping the branch label preserves the side distinction too.
+8 132.1.69 U yes i mean probabilistic mass. we have constructed a quantum unit after all
+
+9 132.1.70 A You’ve constructed a probabilistic unit that preserves total probability while hiding the branch distinction. That alone doesn’t establish a quantum unit: classical coarse-graining does this too.
+
+The quantum step would require amplitudes and relative phase, with interference showing that the branches combine coherently. Does your fold carry that phase structure?
+10 132.1.79 U you're making a claim about empirical evidence no?
+
+11 132.1.82 A My wording blurred two things. Calling it a **mathematical quantum unit** requires quantum structure in the construction; claiming it **physically behaves quantum mechanically** requires empirical evidence.
+
+Your construction doesn’t need experimental validation to be mathematically quantum. My narrower point was that preserving probability mass while discarding branch information, by itself, doesn’t establish that structure.
+12 132.1.91 U okay then correct yourself. why did you presume physics? cant quantum be field theoretical?
+
+13 132.1.92 A You’re right—I introduced physical behavior and experimental evidence when you were discussing a mathematical construction. That was unwarranted.
+
+Yes, quantum can be formulated field-theoretically, and a mathematical construction can be assessed on those terms without experiments. My correction is: **the fold’s probability-preserving property alone doesn’t settle whether it defines a quantum structure; I need to examine the surrounding field-theoretic construction before judging that.**
+14 132.1.101 U then examine the field construction in the repo and tell me whether the fold defines a quantum unit mathematically
+
+15 132.1.102 C I’ll read the field construction and how it connects to the fold, then assess what quantum structure it actually defines mathematically.
+16 132.1.129 C I found an explicit Bloch-state construction in the investigations: it maps a cell to a positive, trace-one \(2\times2\) matrix. That’s relevant quantum mathematics I missed earlier. I’m checking how this map relates to the probability fold, because the repo treats them as distinct operations.
+17 132.1.149 A **The repo does define a valid mathematical qubit-state representation. It does not establish that the probability fold itself produces that quantum structure.** My earlier answer missed the explicit construction.
+
+In [the geometric-dynamics investigation](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:79), a cell maps to
+\[
+R=\bigl(\sqrt{r^2-D^2}\cos\theta,\sqrt{r^2-D^2}\sin\theta,D\bigr),
+\qquad D=1-h.
+\]
+The declared quantum representation is
+\[
+\rho_Q=\frac{I+R\cdot\sigma}{2}
+=\frac12
+\begin{pmatrix}
+1+D & \sqrt{r^2-D^2}e^{-i\theta}\\
+\sqrt{r^2-D^2}e^{i\theta} & 1-D
+\end{pmatrix}.
+\]
+
+This is substantive: it is Hermitian, has trace one, and has eigenvalues \((1\pm r)/2\), which are nonnegative on the cell domain. **It therefore is a legitimate qubit density matrix**, with phase \(\theta\) in its off-diagonal entries—precisely the structure I should have checked before questioning its presence. Density matrices are the standard mathematical quantum-state formulation. [IBM’s account](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/introduction)
+
+But three operations need separating:
+
+- **The probability fold** \((r,D)\mapsto(\max(r,D),\min(r,D))\) merges branch weights. Its [stated construction](/Users/will/Developer/obelisk-v2/2031/shannon-seams.md:350) is classical marginalization; it supplies no quantum coherence.
+- **The cone-to-Bloch map above** supplies a family of qubit states in the upper half of the Bloch ball. Away from the conical boundary it retains the coordinates, including \(\theta\); it does not generally erase their variation.
+- **Quantum dephasing**, discussed [separately in the repo](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:251), removes those off-diagonal entries while retaining diagonal probabilities and trace. That is the precise quantum version of “retains probabilities, removes coherence.” The repo has not established that it equals the branch fold.
+
+The foundational [two-field construction](/Users/will/Developer/obelisk-v2/canon/fields.md:25) leaves the fields’ mathematical types and coupling unspecified, so it does not yet derive that identification.
+
+**So “we have constructed a mathematical quantum state” is supported by the Bloch representation. “The mass-preserving fold makes the two fields a quantum unit” remains an additional claim requiring a mathematical bridge.** No experimental evidence is needed to resolve that distinction. I checked the matrix identities and ran the existing geometry checks; they passed.
+18 132.1.158 U why does it need a math bridge? we have proved 1:1 relativity to a bit no?
+
+19 132.1.161 A **For the claim that Obelisk provides a mathematical representation of qubit states, no further bridge is needed.** You’re right; I made that requirement too broad.
+
+The proved correspondence is one-to-one off the conical boundary, onto the corresponding region of the Bloch ball. That establishes a qubit-state representation. On the boundary, angular circles collapse, so the correspondence is one-to-one only after identifying those points.
+
+The extra proof concerns **operations**, not the existence of that representation: does folding Obelisk’s probability distribution correspond to dephasing its qubit state? A one-to-one correspondence between states lets us translate an operation, but doesn’t automatically make that translated operation dephasing—or a valid quantum channel.
+
+So I accept the mathematical qubit representation. What remains unresolved is the specific identification of “wiping the gradient” with removing quantum coherence.
+20 132.1.170 U then work out whether the fold corresponds to dephasing under that mapping
+
+21 132.1.171 C I’ll translate the fold through the Bloch mapping and compare it directly with dephasing, including what happens to branch weights and phase.
+22 132.1.188 C The branch fold preserves the Bloch phase, so it is not dephasing. But there is an exact match elsewhere in the construction: projecting a cell onto its radial setpoint on the cone gives precisely the dephased density matrix. I’m checking that identity against the setpoint definition.
+23 132.1.195 A **The branch fold is not dephasing under the repo’s mapping. But the radial projection onto the cone is exactly dephasing.** That correspondence can be proved directly.
+
+Write the repo’s [qubit representation](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:79) as
+\[
+\rho_Q(r,D,\theta)=\frac12
+\begin{pmatrix}
+1+D & \sqrt{r^2-D^2}e^{-i\theta}\\
+\sqrt{r^2-D^2}e^{i\theta} & 1-D
+\end{pmatrix}.
+\]
+
+The [branch fold](/Users/will/Developer/obelisk-v2/2031/shannon-seams.md:350) is
+\[
+q(r,D,\theta)=(\max(r,D),\min(r,D),\theta).
+\]
+Every exterior cell already satisfies \(r\ge D\), so **\(q\) leaves that cell—and its off-diagonal coherence—unchanged**. Complete dephasing instead removes the off-diagonal entries:
+\[
+\Delta_z(\rho_Q)=\frac12
+\begin{pmatrix}
+1+D&0\\
+0&1-D
+\end{pmatrix}.
+\]
+Thus they disagree whenever \(r>D\). For example, \(r=1,D=3/5,\theta=0\) gives
+\[
+\underbrace{\begin{pmatrix}0.8&0.4\\0.4&0.2\end{pmatrix}}_{\text{unchanged by branch fold}}
+\quad\neq\quad
+\underbrace{\begin{pmatrix}0.8&0\\0&0.2\end{pmatrix}}_{\text{dephased}}.
+\]
+
+Now take the existing [radial setpoint](/Users/will/Developer/obelisk-v2/canon/geometry.md:99):
+\[
+P_r=(D,\theta,h).
+\]
+Its radius equals its apex depth, so its off-diagonal factor is \(\sqrt{D^2-D^2}=0\). Consequently,
+\[
+\boxed{\rho_Q(P_r)=\Delta_z\!\left(\rho_Q(P)\right).}
+\]
+
+**That is the exact mathematical bridge:** radial projection preserves the two diagonal probabilities and removes coherence. Equivalently, averaging the states at \(\theta\) and \(\theta+\pi\) with equal weights gives the same result—the standard channel \(\Delta_z(\rho)=(\rho+\sigma_z\rho\sigma_z)/2\). [Channel definition](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels)
+
+So the construction already contains a precise dephasing operation. It is **projection to the radial setpoint**, rather than merging the interior/exterior branches. The algebra proves this across the domain; exact arithmetic and numerical checks also passed.
+24 132.1.204 U then what does the vertical projection correspond to under the same mapping?
+
+25 132.1.207 A **The vertical projection corresponds to diagonalizing the state while preserving its eigenvalues—aligning its Bloch vector with the positive \(z\)-axis.**
+
+The [vertical setpoint](/Users/will/Developer/obelisk-v2/canon/geometry.md:100) is \(P_v=(r,\theta,1-r)\). Its new apex depth is therefore \(D'=r\), giving
+\[
+\boxed{
+\rho_Q(P_v)=
+\begin{pmatrix}
+(1+r)/2&0\\
+0&(1-r)/2
+\end{pmatrix}
+=\operatorname{diag}\!\bigl(\lambda_+(\rho_Q(P)),\lambda_-(\rho_Q(P))\bigr).
+}
+\]
+
+Those are exactly the original state’s eigenvalues. The two projections therefore preserve different things:
+
+| Projection | Bloch-vector action | Preserves |
+|---|---|---|
+| Radial | \((R_x,R_y,D)\mapsto(0,0,D)\) | Diagonal probabilities |
+| Vertical | \((R_x,R_y,D)\mapsto(0,0,r)\), \(r=|R|\) | Eigenvalues, purity, von Neumann entropy |
+
+The vertical projection removes the orientation information while retaining the spectrum. For each individual state, a unitary rotation can achieve this. **But the required rotation depends on the input state**, so the projection is not one fixed quantum channel on arbitrary inputs.
+
+A counterexample makes that precise. Take
+\[
+\rho_\pm=
+\begin{pmatrix}0.8&\pm0.4\\\pm0.4&0.2\end{pmatrix}.
+\]
+Both are pure, so vertical projection sends both to \(\operatorname{diag}(1,0)\). Their equal mixture is \(\operatorname{diag}(0.8,0.2)\), which vertical projection leaves unchanged. Thus projecting a mixture differs from mixing the projections: the operation is nonlinear.
+
+There is also an exact connection between the two setpoints:
+\[
+S\!\left(\rho_Q(P_r)\right)-S\!\left(\rho_Q(P_v)\right)
+=
+S\!\left(\Delta_z\rho_Q(P)\right)-S\!\left(\rho_Q(P)\right).
+\]
+**Their entropy difference is precisely the relative entropy of coherence in this basis.** The radial endpoint records the dephased probabilities; the vertical endpoint records the original spectrum.
+26 132.1.216 U so what does the pair of projections together tell us about the quantum structure of an obelisk cell?
+
+27 132.1.217 C I’ll work out what the two endpoints determine jointly, and what information remains in the cell’s angle.
+28 132.1.227 A **Under the repo’s Bloch mapping, an Obelisk cell brings together three ingredients of a qubit state: its spectrum, its basis probabilities, and its phase.** The two projections separate the first two; the cell’s angle supplies the third.
+
+- **Vertical endpoint:** determines \(r\), hence the eigenvalues \((1\pm r)/2\), purity, and entropy.
+- **Radial endpoint:** determines \(D=1-h\), hence the probabilities \((1\pm D)/2\) in the chosen basis.
+- **Angle \(\theta\):** determines the phase of the off-diagonal coherence.
+
+Together they reconstruct the [declared state](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:79):
+\[
+\rho_Q=\frac12
+\begin{pmatrix}
+1+D&\sqrt{r^2-D^2}\,e^{-i\theta}\\
+\sqrt{r^2-D^2}\,e^{i\theta}&1-D
+\end{pmatrix}.
+\]
+
+**The separation between the endpoints therefore has an exact coherence meaning.** With the common arm length \(d=r-D\),
+\[
+4|(\rho_Q)_{01}|^2=r^2-D^2=d(r+D).
+\]
+When the endpoints coincide, coherence vanishes. When they separate, coherence is nonzero. Its magnitude depends on both their separation and their location—not separation alone.
+
+Their entropy difference also gives exactly
+\[
+\boxed{
+S(\rho_Q(P_r))-S(\rho_Q(P_v))
+=
+H_2\!\left(\frac{1+D}{2}\right)
+-
+H_2\!\left(\frac{1+r}{2}\right)
+=
+C_{\mathrm{rel}}(\rho_Q).
+}
+\]
+This is the state’s **relative entropy of coherence in the chosen basis**, as follows from the repo’s [dephasing identity](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:251).
+
+The two **projected density matrices** jointly determine the original state up to its phase; retaining the original geometric angle completes the reconstruction. Both projected matrices individually erase that angle.
+
+So the pair gives a precise geometric account of **how the state’s basis probabilities differ from its eigenvalue probabilities, and how much coherence accounts for that difference**. This is an exact consequence of the assigned quantum representation.
+29 132.1.239 U so does that establish an obelisk cell as a quantum unit mathematically? a quantizable quantum unit?
+
+30 132.1.242 A **Yes—in the precise sense that an Obelisk cell represents a valid qubit state, with its quantum structure explicitly recoverable from the geometry.** The two projections determine spectrum and basis probabilities; the angle completes the coherence. That is an exact mathematical representation, not merely an analogy.
+
+But **“quantizable” is a different claim**. Quantization means constructing quantum observables and their algebra from a specified classical structure. We have assigned a quantum-state representation and identified how geometric projections act within it; we have not derived a quantization of the two fields.
+
+The supported statement is: **“An Obelisk cell parametrizes a qubit state in a restricted Bloch region, with a geometric decomposition of its coherence.”** Calling it a complete quantum system would additionally require specifying its observables, allowed operations, and composition with other cells. Those are mathematical requirements, not demands for experimental evidence.
+31 132.1.251 U then work out the observables, allowed operations, and composition with other cells from the construction we already have
+
+32 132.1.252 C I’ll derive what the existing qubit mapping supports for observables, operations, and joint states, and separate the consequences of that mapping from choices the geometry leaves open.
+33 132.1.269 C Two useful correspondences already follow: angular shifts are unitary \(Z\)-rotations, and apex-centered contractions are depolarizing channels. The main issue is composition: the geometry gives local states, but does not choose their joint correlations. I’m following the repo’s 2031 theory-building guidance to construct a concrete quantum model with explicit assumptions and checks.
+34 132.1.305 C There is a concrete entangling operation that stays inside the cell domain: controlled-\(Z\). It preserves both cells’ \(D\) coordinates while creating joint correlations. I also found a useful limit: the same two local cell states can belong to independent, classically correlated, or entangled joint states, so the pair of local charts cannot determine the joint state.
+35 132.1.325 C The derivation and checks pass. The model now has Pauli observables, an exact criterion for channels that preserve the cell domain, and a verified entangling two-cell example. One important limit is explicit: the current chart excludes the equator and lower Bloch half, so arbitrary rotations and retained measurement outcomes require enlarging it.
+36 132.1.334 A **I worked out a consistent quantum model on the existing cell mapping**, including an entangling operation between cells. The derivation is saved in [Geometric dynamics §13](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:716).
+
+The geometry fixes several operations exactly. Composition requires declaring which cells are separate subsystems and using the standard tensor-product rule; their coordinates alone cannot determine their joint correlations.
+
+**The observables follow from the Pauli algebra.** Every single-cell observable has the form
+\[
+O=a_0I+a_xX+a_yY+a_zZ.
+\]
+Under the existing mapping,
+\[
+\langle X\rangle=\sqrt{r^2-D^2}\cos\theta,\qquad
+\langle Y\rangle=\sqrt{r^2-D^2}\sin\theta,\qquad
+\langle Z\rangle=D.
+\]
+These three expectations reconstruct the state. Measuring along any unit direction \(n\) gives probabilities
+\[
+p_\pm=\frac{1\pm n\cdot R}{2}.
+\]
+This uses the standard [Born-rule interpretation](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements) of the assigned density matrix. Radius, entropy, and coherence are then derived statistics; they are not generally individual observable expectations.
+
+**Several geometric transformations already have exact quantum meanings:**
+
+| Geometric action | Quantum operation |
+|---|---|
+| Radial projection onto the cone | Complete \(Z\)-dephasing |
+| Angular shift \(\theta\mapsto\theta+\alpha\) | Unitary \(Z\)-rotation |
+| Apex contraction \((r,D)\mapsto(cr,cD)\) | Depolarization: \(\rho\mapsto c\rho+(1-c)I/2\) |
+| Reduce transverse radius while keeping \(D\) | Partial dephasing |
+| Vertical projection | Spectrum-preserving diagonalization; nonlinear, so not a fixed quantum channel |
+
+There is a meaningful domain restriction: the chart contains exactly the states with \(\langle Z\rangle>0\). I derived a necessary-and-sufficient test for which [quantum channels](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:865) preserve that domain. Among single-qubit unitaries, only rotations around \(Z\) preserve the entire chart. Arbitrary rotations or retained measurement outcomes require extending it.
+
+**Composition can support entanglement while staying inside the cell domain.** With the standard [tensor-product construction](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/multiple-systems),
+\[
+\mathcal H_{12}=\mathbb C^2\otimes\mathbb C^2.
+\]
+Independent preparations have state \(\rho_1\otimes\rho_2\). General joint states also contain correlations that neither local cell specifies.
+
+A concrete allowed interaction is
+\[
+U_{\mathrm{CZ}}=\operatorname{diag}(1,1,1,-1).
+\]
+It preserves both local \(D\) values because it commutes with both local \(Z\) observables.
+
+For example, start with two pure cells, each having
+\[
+r=1,\qquad D=3/5,\qquad\theta=0.
+\]
+Their product state becomes
+\[
+\frac{4|00\rangle+2|01\rangle+2|10\rangle-|11\rangle}{5}
+\]
+after controlled-\(Z\). **That state is entangled**, and both resulting local states still have valid Obelisk coordinates:
+\[
+D'=3/5,\qquad r'=\frac{\sqrt{369}}{25},\qquad\theta'=0.
+\]
+Their radial endpoints remain fixed; their vertical endpoints change. Local purity decreases while joint purity remains one.
+
+This supplies observables, domain-preserving operations, and an explicit interacting composition. The subsystem assignment and interaction are declared choices within the model; the canonical two fields do not uniquely select them.
+
+The [new mathematical checks](/Users/will/Developer/obelisk-v2/2031/check_cell_quantum_structure.py), existing geometric-dynamics checks, and repository link checks all passed.
+37 132.1.346 U so scattershot initial shannon folding
+
+38 132.1.349 A Do you mean **start with scattered probability mass, then use Shannon-information folding to organize it into Obelisk cells**—or that our initial Shannon-fold interpretation was scattershot?
+39 132.1.358 U i mean granularize in some way the obelisk sub .5s and convert the sum of parts into qubits and this is statistically tricky but doable
+
+40 132.1.361 A Yes—**granularize the probabilistic structure, then encode aggregates of those granules as qubit states.** That is mathematically well-defined under the mapping we have.
+
+For a block \(B\) of cells with weights \(w_i\), define
+\[
+\rho_B=\frac{\sum_{i\in B}w_i\,\rho_Q(P_i)}{\sum_{i\in B}w_i}.
+\]
+This is a valid qubit state. Its Bloch vector is the weighted average of the constituent vectors, so their phases can reinforce or cancel.
+
+The statistical challenge is **choosing granules and blocks that preserve the distinctions you care about**. Many different collections produce the same aggregate qubit; correlations between blocks require additional joint-state information. We can quantify the discarded information once we specify what the encoding should preserve or predict.
+
+One clarification: by **“sub .5s,”** do you mean time windows shorter than half a second, or values below \(0.5\) in an Obelisk coordinate?
+41 132.1.370 U just to make sure we're on the same page, we're saying before folding into a quantum bit the probability gradients of the cone are sliced up each into their own sub qbits and relatively mapped to shannon entropy. instead of a fold it is a diffusion of grains
+
+42 132.1.373 A **Yes—I was aggregating too early in my last formula.** You’re proposing:
+
+1. Resolve the cone’s probability distribution into grains, retaining the probability differences between them.
+2. Encode each grain as its own local qubit state.
+3. Relate each grain’s uncertainty to the Shannon entropy of a specified local probability distribution.
+4. Preserve the grains’ weights and relationships as a distributed representation, rather than immediately collapsing them into one qubit.
+
+So **“diffusion of grains” describes your intended construction better than a single fold**.
+
+One mathematical distinction matters: Shannon entropy alone cannot determine each qubit—it is a scalar, while the qubit also needs orientation/coherence information. The geometric mapping can supply that additional structure.
+
+And if “diffusion” means actual redistribution between neighboring grains, we need a mass-transfer rule. The granular encoding itself is already a clear proposal; its diffusion dynamics would be the next ingredient.
+43 132.1.382 U just fucking do the math and respond in those terms. a bunch of small folds. read the fucking repo files again so you aren't just being a niggerguesser
+
+44 132.1.383 C I’ll reread the probability, interval, and qubit constructions and derive the small-fold operation explicitly, including its Shannon accounting and the information it discards.
+45 132.1.410 C The repo’s Bloch map supports a concrete small fold: for two masses \(a,b\), set \(r=a+b\) and \(D=|a-b|\). The two projections then retain their total mass and imbalance. Repeating this on a binary partition gives exact weighted sums for Shannon entropy and relative entropy; I’m checking the formulas and the equal-mass boundary case.
+46 132.1.442 C The four-channel note already contains the relevant Shannon identity: each binary fold contributes its mass times its conditional binary entropy. Applied recursively, those contributions recover the histogram’s full Shannon entropy. The qubit encoding can retain each local mass and imbalance, but its von Neumann entropy is a different quantity; I’ll keep that distinction explicit.
+47 132.1.469 A **A collection of small folds can be defined directly using the repo’s Bloch map and weighted Shannon split.** I reread the probability, four-channel, and interval constructions and worked it out in [§14](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:1025).
+
+For each pair of grain regions, take their probability masses \(a,b\). Order them so \(a\ge b\), retaining their original branch labels. Define
+\[
+\boxed{r=a+b,\qquad D=a-b.}
+\]
+Substituting into the existing qubit map gives
+\[
+\boxed{
+\rho_{a,b}=
+\begin{pmatrix}
+(1+D)/2 & \sqrt{ab}\,e^{-i\theta}\\
+\sqrt{ab}\,e^{i\theta} & (1-D)/2
+\end{pmatrix}.
+}
+\]
+Here \(\theta\) is the declared phase convention, such as the source meridian angle.
+
+This is positive and normalized because
+\[
+\operatorname{tr}\rho_{a,b}=1,\qquad
+\lambda_\pm=\frac{1\pm(a+b)}2.
+\]
+Both masses remain recoverable:
+\[
+a=\frac{r+D}{2},\qquad b=\frac{r-D}{2}.
+\]
+**The vertical projection retains their sum; the radial projection retains their imbalance.**
+
+The local Shannon quantity is then
+\[
+\boxed{
+H_{\mathrm{local}}
+=h_2\!\left(\frac{a}{a+b}\right)
+=h_2\!\left(\frac{1+D/r}{2}\right).
+}
+\]
+Its contribution to the whole distribution is
+\[
+\boxed{I_{\mathrm{fold}}=r\,H_{\mathrm{local}}.}
+\]
+
+Now repeat this over a binary partition of the grains, retaining the small folds. The pair identity
+\[
+-a\log_2a-b\log_2b
+=-(a+b)\log_2(a+b)+(a+b)h_2\!\left(\frac a{a+b}\right)
+\]
+telescopes, giving
+\[
+\boxed{
+H(\text{grain distribution})
+=\sum_{\text{internal folds }v}
+r_v\,h_2\!\left(\frac{1+D_v/r_v}{2}\right).
+}
+\]
+**That equality is exact.** The weights are conditional-tree weights, so it requires no independence assumption.
+
+For example:
+
+| Small fold | Child masses | \((r,D)\) | Weighted Shannon bits |
+|---|---|---|---:|
+| First pair | \(0.4,0.2\) | \((0.6,0.2)\) | \(0.550978\) |
+| Second pair | \(0.3,0.1\) | \((0.4,0.2)\) | \(0.324511\) |
+| Parent | \(0.6,0.4\) | \((1,0.2)\) | \(0.970951\) |
+
+Their contributions sum to **\(1.846439\) bits**, exactly the original four-grain entropy. Keeping only the parent discards **\(0.875489\) bits**. Keeping the indexed small folds preserves the finite distribution in their parameters.
+
+Relative information also decomposes exactly. For two laws on the same partition tree,
+\[
+D_{\mathrm{KL}}(P\|Q)
+=\sum_v P(v)\,
+D_{\mathrm{KL}}\!\left(
+P(\text{branch}\mid v)\,\|\,Q(\text{branch}\mid v)
+\right).
+\]
+That supplies an explicit information-loss budget when deciding which small folds to merge.
+
+Two details matter mathematically:
+
+- The local Shannon entropy uses **\(D/r\)**. The encoded qubit’s von Neumann entropy is instead \(h_2((1+r)/2)\); those quantities must not be conflated.
+- Equal masses give \(D=0\), so exact fair splits require the equatorial closure of the current chart.
+
+This is an explicit probability-to-state encoding, prepared from known or estimated masses. I also derived the extended-grain version, which retains within-grain phase cancellation rather than falsely making every grain pure. The [mass-recovery, Shannon/KL, boundary, and cancellation checks](/Users/will/Developer/obelisk-v2/2031/check_small_mass_folds.py) pass.
+48 132.1.478 U so we can for sure convert the density gradient into some kind of scatteplot in probabilityspace as an initial shannon bind? and what is von neumann entropy?
+
+49 132.1.481 C I’ll separate what the probability plot preserves from what its entropy values summarize, then explain von Neumann entropy in terms of the fold we just defined.
+50 132.1.490 A **Yes—given a specified probability density and a partition, we can construct that probability-space scatterplot exactly at the chosen resolution.** That is a concrete initial Shannon binding.
+
+For each small fold, calculate
+\[
+m_i=a_i+b_i,\qquad p_i=\frac{a_i}{m_i},\qquad H_i=h_2(p_i).
+\]
+Plot **\((m_i,p_i)\)**, color it by \(H_i\), and retain each point’s source address, neighbors, and phase convention.
+
+That preserves each pair’s mass and directional imbalance:
+\[
+a_i=m_ip_i,\qquad b_i=m_i(1-p_i).
+\]
+Keeping the addresses matters: an unlabeled cloud—or entropy values alone—would lose where the probability differences occur. Finer structure inside the original grains remains unresolved. The construction starts from a normalized law; it does not infer an unknown density merely by calling its gradient “Shannon.”
+
+**Von Neumann entropy is Shannon entropy applied to a quantum state’s eigenvalues:**
+\[
+\boxed{S(\rho)=-\operatorname{tr}(\rho\log_2\rho)
+=-\sum_k\lambda_k\log_2\lambda_k.}
+\]
+It measures the state’s mixedness and is independent of the measurement basis. [Preskill’s quantum-information notes](https://www.preskill.caltech.edu/ph219/chap10_6A_2022.pdf)
+
+A pure state can still produce random measurement outcomes:
+
+| Qubit state | Shannon entropy of a \(Z\)-measurement | Von Neumann entropy |
+|---|---:|---:|
+| Equal coherent superposition | 1 bit | 0 bits |
+| Equal incoherent mixture | 1 bit | 1 bit |
+
+For **our specific small-fold encoding**, the distinction is:
+\[
+\underbrace{H_i=h_2\!\left(\frac{1+D_i/r_i}{2}\right)}_{\text{uncertainty between the two source branches}},
+\qquad
+\underbrace{S(\rho_i)=h_2\!\left(\frac{1+r_i}{2}\right)}_{\text{mixedness of the encoded qubit}}.
+\]
+
+The first describes the source probabilities. The second describes the quantum state we constructed to encode them.
+51 132.1.499 U wait how many ways can we bind to entropy? and what are the density weighted optimal methods of these folds? we are still effectively doing folds just mitigating the gradient resolution loss right?
+
+52 132.1.500 C I’ll compare the entropy quantities already defined in the repo and derive what “optimal” means for a density-weighted partition. I’ll also check exactly which gradient information smaller folds preserve and which they still discard.
+53 132.1.525 C The objective matters. For preserving the local branch probabilities, the exact fold loss is a density-weighted KL divergence, which gives an optimal partition on an ordered meridian. High entropy alone is not a reason to refine: a region that is uniformly 50/50 has one bit of branch uncertainty but no variation to lose. I’m using the arXiv research skill to check the related quantization result.
+54 132.1.566 C The density-weighted rule is now explicit: along a smooth one-dimensional slice, the optimal high-resolution grain density is proportional to \(\bigl[w\,p'^2/(p(1-p))\bigr]^{1/3}\). It allocates more grains where probability mass and variation make merging costly. I’m checking the finite partition solver against exhaustive search, and the coherence-sensitive version against a case where branch probabilities stay constant but phase changes.
+55 132.1.606 A **Yes—we are still doing folds, but distributing them across finer, adaptively chosen grains so that less variation is erased.** Keeping the complete small-fold tree preserves the supplied finite histogram exactly. Loss occurs when we leave structure unresolved inside grains, merge grains, discard labels, or estimate their parameters imperfectly.
+
+I derived the optimization rules in [§15](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:1274).
+
+**There isn’t a fixed number of entropy bindings.** Different variables, conditioning choices, reference laws, and measurement bases give different evaluations. These are the main ones relevant here:
+
+| Binding | Measures |
+|---|---|
+| \(H(J)\) | Spread of probability mass across grains |
+| \(H(B\mid J)\) | Branch uncertainty remaining within grains |
+| Mutual/conditional information | Relationships between addresses, branches, and contexts |
+| \(D_{\mathrm{KL}}(P\|Q)\) | Distinguishability from a specified reference law |
+| \(S(\rho)\) | Mixedness of the quantum state |
+| \(S(\Delta\rho)-S(\rho)\) | Coherence relative to the selected basis |
+
+They answer different questions. **High entropy does not automatically mean “needs finer resolution.”** A region with \(p=1/2\) everywhere has maximal branch entropy but no variation in that probability to lose.
+
+**For preserving branch variation, the optimal local fold is a density-weighted mean.** Let fine addresses have masses \(w_i\) and branch probabilities \(p_i\). For grain \(G\),
+\[
+m_G=\sum_{i\in G}w_i,\qquad
+\bar p_G=\frac{\sum_{i\in G}w_ip_i}{m_G}.
+\]
+The exact information lost by replacing its fine probabilities with \(\bar p_G\) is
+\[
+\boxed{
+L_G=\sum_{i\in G}w_i\,D_{\mathrm{KL}}\!\left(\mathrm{Ber}(p_i)\|\mathrm{Ber}(\bar p_G)\right)
+=m_Gh_2(\bar p_G)-\sum_{i\in G}w_ih_2(p_i).
+}
+\]
+No other constant branch probability gives lower forward-KL loss. This is a specialization of the [Bregman-centroid result](https://jmlr.org/papers/volume6/banerjee05b/banerjee05b.pdf).
+
+**For preserving the spatial density itself**, choose a reference measure—such as declared geometric volume—and score
+\[
+\boxed{
+L_{\mathrm{density}}
+=\sum_G P(G)\,
+D_{\mathrm{KL}}\!\left(P(\cdot\mid G)\|Q(\cdot\mid G)\right).
+}
+\]
+This measures what is lost by keeping each grain’s mass while replacing its internal shape with the reference shape. To preserve both density and branch structure, **add these two losses**; that sum is itself an exact joint-distribution KL loss.
+
+**For preserving coherence too**, replace the branch cost with
+\[
+\boxed{
+L_G^{Q}=m_GS(\bar\rho_G)-\sum_{i\in G}w_iS(\rho_i),
+\qquad
+\bar\rho_G=\frac{\sum_{i\in G}w_i\rho_i}{m_G}.
+}
+\]
+This catches phase cancellation that branch probabilities alone miss. Use normalized conditional states here; our mass-scaled qubit entropy depends only on grain mass and cannot by itself score gradient preservation.
+
+For the actual partition:
+
+- **Ordered meridian, fixed grain budget:** dynamic programming finds the globally optimal contiguous partition for these losses.
+- **Fixed subdivision tree:** dynamic programming finds its optimal pruning.
+- **General multidimensional partition:** weighted clustering or greedy splitting can improve the objective, but are not generally global optima.
+
+There is also a useful smooth, high-resolution rule. Along one coordinate, the optimal **number of grains per unit length** is
+\[
+\boxed{
+\nu(x)\propto
+\left[\frac{w(x)\,p'(x)^2}{p(x)(1-p(x))}\right]^{1/3}.
+}
+\]
+For density reconstruction against a uniform reference, it becomes
+\[
+\boxed{\nu(x)\propto\left[\frac{f'(x)^2}{f(x)}\right]^{1/3}.}
+\]
+So resolution follows **mass weighted by the cost of losing variation**, not density alone. These are fixed-budget asymptotic rules under smoothness assumptions, consistent with [density-and-sensitivity-weighted quantization](https://arxiv.org/html/0811.3617v3).
+
+One important limit: preserving probability contrasts does not automatically preserve mathematical derivatives. Derivative recovery additionally needs smoothness/bandwidth control and sufficient samples; excessively small grains can amplify estimation noise.
+
+The new solver matched exhaustive partition search, and the mathematical checks passed. The repository-wide link checker separately flagged an unrelated link in `minimum-viable-boundary.md`; links in the edited files passed.
+56 132.1.615 U okay so zoom out and do a pass over the repo again and 2031 and what we'd like to achieve. is this the frontier? if obelisk is to genuinely innovate on the frontier of tracing boundaries of information systematically should it adopt a portfolio of approaches to entropy binding?
+
+57 132.1.616 C I’ll reread the 2031 goals, the registered frontier, and the newer binding work, then compare this direction with established research. I’ll assess whether a portfolio would advance Obelisk’s goal—and what would distinguish it from a collection of existing information measures.
+58 132.1.636 C The repo’s goal is broader than entropy-preserving folds: it is to learn which distinctions matter, acquire them at a known cost, and preserve useful behavior across scale changes and interventions. The small-fold work gives one way to measure representation loss. I’m checking where it connects to the repo’s identification, acquisition, and predictive-state results—and where those connections remain unproved.
+59 132.1.661 C The repo’s held-out transfer test found no geometric advantage, while the newer notes give exact loss accounting and conditional models of acquisition and control. That makes the promising direction more specific: can Obelisk choose which distinctions to preserve and show when its choice fails? I’m using the literature-review skill to compare that goal with existing information bottleneck and coarse-graining work.
+60 132.1.701 C A portfolio is justified by the repo’s own examples: preserving density, preserving a contextual relationship, and preserving future behavior can require different reductions. Recent information-lattice work also maps correlations across position and scale. Obelisk’s strongest opportunity appears to be choosing and composing these reductions while tracking what remains observable, what was lost, and when refinement is needed.
+61 132.1.719 A **Yes—Obelisk should adopt a portfolio of bindings, with a common way to specify what each binding preserves, discards, and costs.** After rereading the active `2031/` work, I think the frontier opportunity is **learning which boundary distinctions are sufficient, and revising those distinctions as context, scale, or intervention changes.** The small folds provide a useful mechanism within that larger program.
+
+The [2031 destination](/Users/will/Developer/obelisk-v2/2031/README.md) already points there: discover relevant microscopic distinctions, construct a collective law, and carry it across scales with controlled error. Several existing strands belong together:
+
+- The small folds quantify resolution loss.
+- The signed information maps track relationships concealed by entropy averages.
+- Adaptive acquisition determines which distinctions observations can resolve and at what cost.
+- Predictive closure determines whether a reduced description remains sufficient through time and under actions.
+
+**The integration of those capabilities is the strongest research direction I see in this pass.**
+
+There is substantial prior work around it. The information bottleneck already optimizes compression against retained relevance. Information-lattice research organizes quantum information by position and scale; an October 2026 preprint extends that construction to higher dimensions and overlapping subsystems. So entropy-preserving compression and geometric information maps have established precedents. Obelisk needs a specific advance in their construction, acquisition, composition, or guarantees. [Information bottleneck](https://arxiv.org/html/physics/0004057v1), [higher-dimensional information lattice](https://arxiv.org/html/2512.20793v2).
+
+The repo also gives us an honest empirical baseline: its [held-out rule-family experiment](/Users/will/Developer/obelisk-v2/lab/results/exp03_rule_family_transfer/REPORT.md) found no demonstrated geometric advantage over the selected generic comparator. That constrains the tested representation; it leaves the broader adaptive program open.
+
+**Why a portfolio is mathematically justified**
+
+“Entropy binding” contains several choices: the probability law, variables, reference distribution, conditioning context, observables, reduction, and loss. Changing those choices can matter more than changing the entropy formula. Shannon information already accommodates arbitrary finite classical joint distributions.
+
+For example,
+
+\[
+h_2(0.1)=h_2(0.9).
+\]
+
+Yet merging equally weighted regions with those branch probabilities produces \(p=0.5\) and erases
+
+\[
+1-h_2(0.1)\approx0.531\ \text{bits}
+\]
+
+of branch–location dependence. Their equal local entropy does not make their distinction expendable. Your [signed-map construction](/Users/will/Developer/obelisk-v2/2031/information-map-transforms.md) addresses precisely this issue: retain configuration-dependent relationships alongside their information averages.
+
+I would organize the portfolio around these preservation goals:
+
+| Binding approach | What it preserves | When it earns its place |
+|---|---|---|
+| Density and branch folds | Mass distribution, local imbalance, address–branch dependence | Resolving the probability gradient with a limited grain budget |
+| Contextual and relational bindings | Conditional dependence, signed likelihoods, higher-order relationships | Information resides in combinations or changes under conditioning |
+| Predictive and controlled reductions | Future response laws under specified actions | A compact description must remain useful through time |
+| Quantum state reductions | Declared coherences, correlations, and observable statistics | The mathematical model includes those distinctions and operations |
+| Robust or tail-sensitive objectives | Rare but consequential distinctions, worst-case errors | Average density-weighted loss would underprotect the target |
+
+These approaches can overlap. Each must retain enough underlying structure to support its claims; a collection of scalar entropy scores cannot do that alone.
+
+There is already a sharp reason to include the predictive approach. In the repo’s [trace example](/Users/will/Developer/obelisk-v2/2031/predictive-state.md), configuration alone suffices under `hold`, but an additional memory bit becomes necessary under `release`. **The sufficient boundary changes when the allowed intervention changes**, even before considering a different entropy functional.
+
+**What I would make Obelisk responsible for**
+
+Every binding should specify:
+
+\[
+(\text{reference and context},\ \text{available observations},\
+\text{retained representation},\ \text{target},\
+\text{loss guarantee},\ \text{cost}).
+\]
+
+Then Obelisk can choose and refine bindings against explicit requirements. A useful objective is to minimize acquisition, storage, and computation while keeping each declared target’s error below its tolerance. Those costs need explicit budgets or conversion weights; different losses need separate guarantees unless a theorem relates them.
+
+This connects directly to the [minimum viable boundary](/Users/will/Developer/obelisk-v2/2031/minimum-viable-boundary.md): begin with a cheap, defensible distinction, retain unresolved alternatives, and acquire further distinctions when they become necessary. It does not require knowing the entire interior law before starting.
+
+Your many-small-folds construction fits as the refinement mechanism. Its [exact loss accounting](/Users/will/Developer/obelisk-v2/2031/geometric-dynamics-investigation.md:1274) can identify where another grain would preserve useful information. But finite-data estimation also matters: finer resolution can reduce population approximation loss while making estimates noisier. Recent coarse-graining research demonstrates this tradeoff in a solvable regression model. [Nguyen, Schwab, and Ngampruetikorn](https://arxiv.org/html/2509.14498v1).
+
+**I would make the next research milestone an adaptive portfolio that discovers when its current binding is insufficient.** Give it cases involving density variation, hidden parity, intervention-dependent memory, and declared coherence. Require it to select observations and reductions, account for accumulated loss, and identify unresolved distinctions—then compare it with fixed approaches under the same access and total budget.
+
+That would directly test the 2031 ambition. A result showing reliable selection, transferable structure, or tighter acquisition–error bounds would constitute a concrete advance. This pass supports that research direction; it does not establish novelty comprehensively. The literature comparison used accessible primary papers after the scholarly API searches were unavailable.
+62 132.1.728 U okay i'm going to need you to prove this in theoretical terms. formalize your claims here and if they don't hold find what if varied would change things
+
+63 132.1.729 C I’ll turn the portfolio proposal into explicit mathematical claims, test them against the existing constructions, and identify which assumptions make them true or false. I’ll save the derivations and counterexamples in `2031/`, keeping proved results separate from open conjectures.
+
+64 132.1.745 C Two claims need narrowing. A portfolio can help when the relevant target changes and the system can identify that change cheaply enough; it cannot evade a shared storage limit when all targets must be preserved simultaneously. Also, detecting that a binding is insufficient is impossible if the available observations cannot distinguish a sufficient model from an insufficient one. I’m deriving both limits, along with the conditions that recover useful guarantees.
+
+65 132.1.756 C I’m following the repo’s `2031` theory-building skill: explicit assumptions, proofs, and finite counterexamples above canon. Another important failure case has emerged: two summaries can each predict their own evolution exactly, while their combination fails because the joint evolution depends on hidden coupling. A portfolio therefore needs composition conditions as well as guarantees for each binding.
+
+66 132.1.784 C The proofs and finite checks now support a conditional portfolio claim: selection helps exactly when different contexts favor different bindings and the gain exceeds selection cost and error. The checks also confirm several failure cases, including entropy profiles that hide opposite relationships and individually closed summaries whose combination is not closed. I’m reviewing the assumptions and linking the results back to Obelisk’s interval folds.
+
+67 132.1.829 A I formalized the proposal in [Entropy-binding portfolios: guarantees, obstructions, and variations](/Users/will/Developer/obelisk-v2/2031/entropy-binding-portfolio.md). **The portfolio recommendation holds under specific conditions. Several stronger claims fail, and the counterexamples identify what must change.**
+
+**1. We can characterize exactly which distinctions a fold must preserve.**
+
+Let \(X\) be the fine state, \(Z=q(X)\) its grain, and \(T\) a specified target—branch, relationship, observable, or future response. The best grain-level reconstruction satisfies
+
+\[
+\min_Q\mathbb E_X D_{\mathrm{KL}}\!\left(P(T|X)\,\|\,Q(T|Z)\right)
+=I(T;X|Z).
+\]
+
+The minimizing reconstruction is \(Q(T|Z)=P(T|Z)\).
+
+**Proof:** inserting \(P(T|Z)\) into the logarithm splits the loss into
+
+\[
+I(T;X|Z)+\mathbb E_ZD_{\mathrm{KL}}\!\left(P(T|Z)\,\|\,Q(T|Z)\right).
+\]
+
+The second term is nonnegative and vanishes at the stated reconstruction.
+
+Therefore, a fold is exactly sufficient **iff the target law is constant within each grain**. For several targets, the coarsest exact boundary groups states satisfying
+
+\[
+x\sim x'
+\iff
+P(T_j|x)=P(T_j|x')\quad\text{for every required }j.
+\]
+
+This gives a precise meaning to “which distinctions matter.” Requiring preservation of *every possible target* forces an injective representation: any merged pair can be separated by a binary indicator target.
+
+**2. A portfolio can strictly help, but simultaneous preservation still costs information.**
+
+Take two independent fair bits \(U,V\). One binding retains \(U\); another retains \(V\). Each needs one bit.
+
+If the requested target is known before folding, selecting the corresponding binding preserves it exactly. If one fixed one-bit representation \(Z\) must support both targets afterward,
+
+\[
+H(U|Z)+H(V|Z)
+\ge H(U,V|Z)
+=2-I(U,V;Z)
+\ge1.
+\]
+
+Thus at least one bit of aggregate conditional uncertainty remains. Keeping both bits removes the obstruction; knowing the target before encoding also changes the problem. The target index must be available to the decoder or its transmission must be charged.
+
+This proves a contextual portfolio advantage. An unrestricted generic algorithm receiving the same target index can achieve it too.
+
+More generally, let \(r_b(w)\) be binding \(b\)’s loss in context \(w\). Define
+
+\[
+G=\min_b\mathbb E[r_b(W)]
+-\mathbb E[\min_b r_b(W)].
+\]
+
+Then \(G\ge0\), and **\(G>0\) exactly when no single binding is optimal across all positive-probability contexts**.
+
+The proof is that \(r_b(w)-\min_a r_a(w)\) is nonnegative; its expectation vanishes precisely when \(b\) is optimal almost surely.
+
+With selection overhead \(s\) and selection error measured as excess loss \(\eta\), the actual advantage is
+
+\[
+\boxed{G-s-\eta}.
+\]
+
+That is the condition my recommendation needs.
+
+**3. A portfolio consisting only of entropy values is insufficient.**
+
+For three binary variables, consider
+
+\[
+p_\pm(x)=\frac{1\pm a(-1)^{x_1+x_2+x_3}}8,
+\qquad 0<a<1.
+\]
+
+Every proper-subset marginal is uniform. The full distributions contain the same multiset of probabilities. Consequently, **all their Shannon and Rényi subset entropies coincide**, while
+
+\[
+\mathbb E_{p_\pm}[(-1)^{X_1+X_2+X_3}]=\pm a.
+\]
+
+They encode opposite oriented parity relationships.
+
+This proves why Obelisk must retain labeled relationships, signed likelihoods, or appropriate observables alongside entropy measurements. Adding more relabeling-invariant entropy formulas cannot resolve this example.
+
+**4. Several proposed capabilities require stronger assumptions.**
+
+| Claim that fails generally | Counterexample | What changes the result |
+|---|---|---|
+| The system can always detect an insufficient binding | Two models produce identical observation transcripts but different targets | Add a separating observation/intervention, or restrict the candidate model family |
+| Greedy information gain finds useful observations | For \(T=U\oplus V\), either bit alone gives zero information; together they give one bit | Joint queries or sufficient lookahead |
+| Combining sufficient dynamic summaries remains sufficient | Two individually closed summaries have a joint transition depending on hidden coupling | Retain that coupling, refine the state, or bound approximate closure error |
+| Small average folding loss protects rare distinctions | A rare event can be erased completely while average error tends to zero | Conditional-error constraints, explicit importance weights, or worst-case objectives |
+| A coordinate correspondence improves the information limit | An invertible reparameterization preserves attainable risks when operations and costs correspond | Establish a particular computational, locality, precision, or observation advantage |
+
+The observability obstruction has a quantitative form. If two models’ target distributions differ by total variation \(d\), while their acquired transcript distributions differ by \(a\), every estimator obeys
+
+\[
+\max_i\mathbb E_i\,\mathrm{TV}(\widehat F,F_i)
+\ge \frac{d(1-a)}2.
+\]
+
+Identical transcripts give \(a=0\): changing the entropy binding cannot overcome the missing observation.
+
+**5. There is a constructive, provably optimal version of your small-fold portfolio.**
+
+For ordered grains on an Obelisk meridian, suppose each candidate binding has a known additive cost under a shared objective. Then
+
+\[
+F(k,j)=\min_{i,b}\bigl[F(k-1,i)+c_b(i,j)\bigr]
+\]
+
+finds the globally optimal \(k\)-grain partition and binding assignment. The proof decomposes every partition into its optimal prefix and final grain. Runtime is \(O(Kn^2M)\) once costs are available.
+
+Cross-grain dependence or incompatible objectives invalidate that decomposition; their required structure must enter the optimization.
+
+The [verification script](/Users/will/Developer/obelisk-v2/2031/check_entropy_binding_portfolio.py) passes, including exhaustive checks of **4,140 state partitions, 202 query trees, and 54 interval/binding assignments**. Existing small-fold and predictive-state checks also pass.
+
+**The supported architecture is an adaptive portfolio of explicit preservation targets, observations, and reductions, with loss and cost accounting.** Learning the relevant model and query structure from an initial boundary—and proving an additional advantage from Obelisk’s geometry—remain open parts of the 2031 objective.

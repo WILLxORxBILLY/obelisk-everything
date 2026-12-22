@@ -1,0 +1,249 @@
+1 82.1.15 C I’ll read the lane brief and the pinned snapshot, then put the conjecture, assumptions, and falsifier on record here before running the leak calculation.
+2 82.1.40 C Conjecture before calculation: a leaky mask preserves the four-versus-six distinction if one endpoint is attenuated strictly more than the others. I’ll assume the mask acts by fixed diagonal factors on the source, the receiver is stable and injective, and coherent references put both settings in a common frame. Each launch may have its own positive gain. A matched pair and triple transcript under those assumptions would falsify the conjecture. I’ll check the complete five-endpoint, ten-button fixture with leakage onto all four neighboring endpoints.
+3 82.1.51 A **Lane 2 result at `81877cb`.** A leaky mask can still distinguish pair writes from triple writes. If the target loses a fraction \(\delta\) of its amplitude and every other endpoint loses at most \(\epsilon\), then **\(\delta>\epsilon\)** suffices in the exact model. The discriminator is how many writes have a component along the most attenuated mode. Counting how many response directions change can give ten under both models.
+
+### Calibration and proof
+
+The receiver must be stable and injective on the five endpoint directions, with signed responses aligned across settings by coherent references or equivalent calibration. The mask must apply the same positive diagonal factors to every write, with a unique strongest attenuation. Its endpoint name and exact factors can be unknown. Each launch can have its own positive overall gain, and the active endpoints within a write can have unequal positive weights.
+
+Each matched before-and-after response ray constrains the same linear mask operator in receiver coordinates. If two operators fit all ten matches, the inverse of one composed with the other fixes every baseline ray. Under a pair explanation, the six writes that omit any given endpoint span its coordinate hyperplane. A positive weighted triangle spans its three coordinates, and an edge to the fourth coordinate completes the span. The composition therefore preserves all five coordinate hyperplanes and is diagonal in the pair basis. Fixing every pair ray forces all its diagonal entries to agree. The two operators differ only by a positive scalar.
+
+The left eigenvector for the smallest eigenvalue thus defines the same zero test in every compatible explanation. It vanishes exactly on writes that omit the most attenuated endpoint. That leaves four nonzero writes for complete pairs and six for complete triples.
+
+### Exact check and strongest rival
+
+I checked the full five-endpoint fixture in rational arithmetic, with a mixed receiver, independently varied launch strengths, and mask factors \((1/2,4/5,17/20,9/10,19/20)\). The complementary pair and triple models gave identical baseline amplitudes. All ten response rays moved in both models. The ray constraints had rank 24 on the 25 operator entries in each case, and the recovered eigenvector gave **four nonzero responses for pairs and six for triples**.
+
+Uniform attenuation is an exact rival. With every factor set to \(9/10\), the same complementary models give identical baseline and masked amplitudes. Masks with a unique strongest attenuation can approach that uniform case arbitrarily closely, so strict ordering alone gives no uniform noise margin.
+
+**Next decisive question.** With a measured attenuation gap and receiver repeatability, can the recovered eigenvector separate the smallest genuinely present endpoint contribution from measurement error on a withheld mask? The exact check establishes identifiability. That experiment would establish whether the distinction is resolvable with the instrument.
+4 82.1.65 U Continue from your exact five-endpoint, ten-button result. Read `reviews/research-frontiers/perplexity-arity-handoff.md` at commit `ff8cfec` in the blind-pairing v5 worktree. The audit strengthens the noiseless result to any nonscalar diagonal mask for the complete pair versus complete triple hypotheses. Your next question is **how accurately the receiver must measure the ten writes to tell those hypotheses apart**.
+
+Start with one calibrated mask and aligned before/after response directions. Freeze an angular error model, a lower bound on each active endpoint’s share of a write, a receiver condition-number bound, and the mask factors up to common scale. Let each rival choose its own admissible weights and receiver, held fixed across its two settings. Work the smallest informative case first: one attenuation factor on one endpoint and a common factor on the other four.
+
+Derive a guaranteed error radius for distinguishing complete pairs from complete triples. Then construct the hardest admissible pair/triple example you can and compare its separation with your guarantee. Which dependence on mask contrast, smallest active share, or receiver conditioning is genuinely necessary? Give one reproducible numerical instance in angular units. Keep the mixed-arity shear from the audit as the boundary of the claim. A sharp result for this one mask is enough for this pass.
+
+5 82.1.66 C I’ll read the audit at the pinned commit, then freeze the angular error model and calibration bounds before comparing a guaranteed radius with a concrete pair–triple rival.
+6 82.1.79 C For this pass I’ll use a worst-case angle on each of the 20 signed response rays, with a 2% minimum active share, receiver condition number at most 30, and calibrated mask factors \((1/2,1,1,1,1)\) up to common scale. Each rival can choose its own receiver and weights. The repeated factor leaves six pair writes stationary and four triple writes stationary, which gives a way to bound the separation directly in measured angles.
+7 82.1.142 C The stationary-write counts give a uniform lower bound. I also found a concrete rival with different receivers whose worst ray discrepancy is about 3.2 times that bound. I’ll check which parameter dependences the construction actually establishes and verify that the audit’s mixed-arity shear still fits the frozen calibration bounds.
+8 82.1.158 A With a 2% minimum active share, receiver condition number at most 30, and mask factors \((1/2,1,1,1,1)\), **a worst-case error below 86.77 microradians per response ray guarantees that complete pairs and complete triples can be distinguished**. I constructed admissible pair and triple transcripts only **538.09 microradians** apart, so at **269.05 microradians** their error balls already overlap. The two bounds leave a factor of 3.10 on the optimal radius.
+
+### Guaranteed radius
+
+I used the maximum angular error over the 20 signed response rays, one before and one after the mask for each of the ten matched buttons. The two settings share a measured coordinate frame. Each rival chooses its own fixed injective receiver and source weights, with every active share at least \(a\) after normalizing the shares to sum to one. Overall launch gains may vary freely. The receiver’s Euclidean condition number is at most \(K\). The mask factors are calibrated up to common scale as \((d,1,1,1,1)\), with \(0<d<1\).
+
+Six pair writes and four triple writes are exactly stationary. Whatever assignment the rivals make to the anonymous buttons, at least two buttons are stationary under the pair model and move under the triple model. If such a triple ray moves through angle \(m\), at least one of its two settings must be at angle \(m/2\) or more from the stationary pair ray. Two error balls of radius less than \(m/4\) therefore cannot overlap.
+
+For a moving triple, let \(p\) be the attenuated share and \(q\) the Euclidean norm of the two untouched shares. The latent angle \(\theta\) satisfies
+\[
+\tan\theta=\frac{(1-d)t}{1+dt^2},\qquad t=\frac pq.
+\]
+The smallest feasible \(t\) is \(t_* = a/\sqrt{(1-2a)^2+a^2}\), attained by shares \((a,1-2a,a)\). The largest is \((1-2a)/(\sqrt2\,a)\). The function of \(t\) has a single maximum, and comparing the two endpoints gives the minimum at \(t_*\).
+
+A receiver with condition number \(K\) can shrink the tangent of the half-angle by at most \(K\). To see this, scale the two vectors to have equal measured lengths, then take the ratio of the norms of their difference and sum. The receiver reduces this ratio by at most \(K\), and equal *latent* lengths minimize the latent ratio. With \(\theta_*\) given by the formula at \(t_*\), the guaranteed radius is
+\[
+\boxed{\displaystyle
+\varepsilon < \tfrac12\arctan\!\left(\frac{\tan(\theta_*/2)}{K}\right)}.
+\]
+For the frozen example the minimum measured motion is **347.06 microradians**. Counting observed motions above half that angle distinguishes the two hypotheses whenever the error satisfies the bound.
+
+### Reproducible rival
+
+Use endpoints \(0,\ldots,4\), with endpoint \(0\) attenuated. In the pair write put share \(0.98\) on the dominant endpoint and \(0.02\) on the other. In the matched triple put \(0.96\) on the same dominant endpoint and \(0.02\) on each of the other two.
+
+| Pair | Triple | Dominant endpoint |
+|---|---|---:|
+| 01 | 012 | 1 |
+| 02 | 023 | 2 |
+| 03 | 013 | 0 |
+| 04 | 014 | 0 |
+| 12 | 123 | 2 |
+| 13 | 134 | 3 |
+| 14 | 124 | 1 |
+| 23 | 234 | 3 |
+| 24 | 024 | 4 |
+| 34 | 034 | 4 |
+
+Let \(w\) be the unit vector proportional to \((1,.24,.21,.18,.81)\), and set \(T=I+(k-1)ww^\top\) with \(k=30(.94/1.06)\). Use \(T\) for triples and \(TS\) for pairs, where
+\[
+Se_i=(1-b_i)e_i+b_i e_{i+1\bmod 5},
+\qquad b=(.030,.020,.020,.020,.015).
+\]
+Since \(\|S-I\|_2\le .06\), both receivers satisfy the condition bound. For each row, normalize \(TSx\) and \(Ty\) before attenuation, then normalize \(TSDx\) and \(TDy\) after attenuation. The largest of the 20 angles is \(0.0005380933312\) radians. Taking the angular midpoint separately on each ray gives a single observation compatible with both models at half that error. This is the hardest fixture I found, and the remaining factor of 3.10 is unresolved.
+
+### Which dependences are necessary?
+
+- **Small shares and receiver conditioning.** The cyclic construction gives separation \(O(a/K)\) at half attenuation as \(a\) decreases or \(K\) increases. More generally, setting all \(b_i=a\) makes the baseline discrepancy \(O(a^2/K)\). Before receiver amplification, the cyclic addition supplies the third share to first order. For \(d\ge 1/2\), the mask moves a write concentrated on its dominant endpoint by \(O((1-d)a)\). The resulting separation is \(O((a^2+(1-d)a)/K)\). Thus the guarantee has the right joint order when \(a\le 1-d\le 1/2\).
+- **Mask contrast.** At fixed admissible share, the exact equal-arm complementary models coincide at baseline and their masked rays approach each other linearly as \(d\to1\). A contrast-independent guarantee is therefore impossible in this receiver class. The bounds here leave open the joint regime \(1-d\ll a\).
+
+The audit’s mixed-arity shear remains an exact boundary even under the frozen bounds. Shearing between two endpoints with the repeated factor commutes with the mask. With shear size \(0.05\) and unit-weight starting pairs, the three newly created triples have minimum share \(0.05/2.05>2\%\). The compensating receiver is well within condition number 30, and the resulting seven pairs and three triples reproduce both amplitude settings exactly.
+9 82.1.170 C I’ll audit the weak-mask construction at `fe9f45c`, then derive bounds on the receiver distortion needed for exact passive equivalence. I’ll check the cyclic candidate and the resulting bounds with an exact replay.
+10 82.1.187 C The orthogonality argument gives a linear lower bound once the button assignment is pinned down. Positivity forces any exact complete-triple rival to use complementary supports. Choosing the largest coordinate of one triple then gives a corresponding disjoint pair of writes whose matched triples overlap by order \(a\), which closes the scaling gap.
+11 82.1.205 A The weak-mask claim at `fe9f45c` survives the audit over its full stated range. For passive equivalence, the scaling gap closes: **\(K_{\rm passive}(a)-1=\Theta(a)\)** as \(a\to0\). The linear lower bound holds for every button assignment.
+
+### Weak-mask audit
+
+I found no failing inequality or quantifier for \(0<a\le1/32\), \(0<c\le1/2\), and \(K\ge14\). The lower bound uses the stationary-write counts and holds for independently chosen receivers and any matching. The upper construction uses one fixed receiver per rival, the same calibrated mask, and normalized positive shares. Its baseline rays coincide exactly. The commutator bound is proportional to \(ca\), and the receiver construction converts it to \(O(ca/K)\) with a constant uniform over the stated range, including \(c/a\to0\).
+
+At \(a=1/50,\ c=1/10000,\ K=30\), the rational replay checked all ten complementary supports, the share floor, and the pre-receiver commutator bound. The smallest actual share was \(13/363\). The numerical receiver condition numbers were \(6.03325\) and \(14.26378\), and the maximum angular gap was **\(3.00635\) microradians**.
+
+### Passive lower bound
+
+Exact passive matching induces an invertible change of latent coordinates \(A\) with \(\kappa(A)\le K^2\). To see why the matching must be complementary, pull each triple coordinate back to a linear functional on the pair writes. It is nonnegative on all ten writes and vanishes on exactly four. A functional with all nonnegative coefficients can vanish on only \(\binom{z}{2}\) writes, where \(z\) is the number of its zero coefficients. A functional with two negative coefficients is negative on their shared pair. With one negative coefficient, all other coefficients must be strictly positive, and all four zero writes must be the four edges incident to the negative coordinate. Those zeros fix the functional up to scale. Independence of the five pulled-back coordinates then gives all five stars, which forces the complementary assignment up to relabeling.
+
+Now take any triple and choose its largest coordinate in Euclidean normalization. That coordinate is at least \(1/\sqrt3\). There is exactly one other triple that shares only that coordinate, and its normalized entry there is at least \(a\). The two triple rays thus have cosine at least \(g=a/\sqrt3\), while their complementary pair rays are orthogonal. A map giving orthogonal inputs an output cosine of at least \(g\) must have condition number at least \(\sqrt{(1+g)/(1-g)}\), by the half-angle distortion bound. Consequently,
+\[
+K_{\rm passive}(a)\ \ge\
+\left(\frac{1+a/\sqrt3}{1-a/\sqrt3}\right)^{1/4},
+\qquad
+K_{\rm passive}(a)-1\ \ge\ \frac{a}{2\sqrt3}.
+\]
+
+### Cyclic upper bound and exact replay
+
+For the proposed five-cycle matrix, the two write types give the following outputs. Each output vanishes precisely on the original pair.
+
+| Pair | Input weights | Three positive output entries |
+|---|---|---|
+| \(j,j+1\) | \(1,s\) in cyclic order | \(s+s^3,\ s+s^2,\ 1+s^2\) |
+| \(j,j+2\) | \(1,1\) | \(1+s^2,\ s+s^2,\ 1+s\) |
+
+Set \(s=2a/(1-2a)\). For \(0<a\le1/32\), the adjacent triple shares are at least \(s/2\). The smallest nonadjacent triple share is \(s(1+s)/(2(1+s+s^2))\ge s/(2(1+s))=a\). The pair shares also clear the floor.
+
+For the receiver price, write the polar decomposition \(A=UP\) and take \(R_{\rm pair}=P^{1/2}\) and \(R_{\rm triple}=P^{-1/2}U^\top\). Then \(R_{\rm triple}A=R_{\rm pair}\), and both receivers have condition number \(\sqrt{\kappa(A)}\). The circulant singular values are
+\[
+\left|1+s(-z^{-1}+z+z^2)+s^2z^3\right|,\qquad z^5=1.
+\]
+Their first-order changes are \(s\,\operatorname{Re}(z^2)\), giving
+\[
+K_{\rm passive}(a)-1
+\ \le\ (1+\cos(\pi/5))a+O(a^2).
+\]
+
+At \(a=1/50\) and \(s=1/24\), the exact replay verified all ten complementary columns and found minimum share \(25/1202\). The balanced receiver cap was approximately **1.036965**, against the universal lower bound **1.005790**. The order in \(a\) is settled. The leading constant remains open. [Replay script](/tmp/obelisk-passive.SPNiyQ/check.py)
+12 82.1.221 U ok so genuinely what is the highest EV next move?
+
+13 82.1.225 C I’ll check which parts of the five-endpoint experiment the current simulator already supplies, so the recommendation targets the uncertainty that matters most.
+14 82.1.263 A **For the arity lane, the highest-EV next move is to test whether one physically addressable control can reveal which anonymous writes share an endpoint.** The error bounds already tell us how accurate the receiver must be *if* we can attenuate a source endpoint. The uncertain part is whether the apparatus gives us that operation.
+
+I checked the five-endpoint contact law. Launching the write on endpoints 0 and 1 produces the exact first-contact interior amplitudes
+\[
+(10/21,\ 10/21,\ -2/21,\ -2/21,\ -2/21).
+\]
+Every one of the ten writes reaches pad 0. A gate on that pad after contact therefore acts on all ten writes. At the other extreme, any operation \(M\) that merely remixes the exterior buttons preserves the passive ambiguity exactly: if both models have the same response matrix \(H\), both predict \(HM\). That narrows the search to a control that changes the contact itself or acts on the source before contact mixes the endpoints. [Contact law](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/write_reset/baseline.py)
+
+I’d **vary one local coupling during the write, restore it before readout, and hold out one button’s perturbed return**. Specify the knob by its location and timing, without consulting the hidden button labels. Give the pair and triple models the same calibration data and control law. Have each predict the held-out time-resolved powers, then compare their prediction gap with the receiver’s measured uncertainty.
+
+That experiment can pay off either way. A resolved difference gives Obelisk a concrete way to learn interaction order through its own receiver. If both models reproduce the held-out return, we learn precisely what extra access the apparatus needs. Either answer would change the direction of the work more than tightening the leading constant in \(K_{\rm passive}(a)\).
+15 82.1.272 U where is there the most opportunity right now in this lane? grand slam, single, somewhere in between?
+
+16 82.1.277 A **I’d call it a double right now, with a credible path to a triple.** The best opportunity is to find the cheapest physical intervention that makes interaction order observable through the existing receiver. The pure pair-versus-triple theorem gives us a benchmark. The bigger question is whether an observer can learn who participated in a write when nobody hands them an endpoint mask.
+
+There’s a specific opening in the five-endpoint calculation. At first contact, a pad sees amplitude \(10/21\) when it belongs to the write and \(-2/21\) when it doesn’t. One brief attenuation at that pad would perturb **all ten** writes. But linear propagation predicts that the perturbations reach the receiver with one common time profile, scaled by those signed amplitudes. That gives a concrete forecast for the equal-arm fixture: opposite signs and a fivefold magnitude ratio at equal launch gain. The real test is whether a triple rival, given the same physical knob and calibration data, can also forecast the held-out response. The ratio alone doesn’t settle that.
+
+- **Single:** reproduce the four-versus-six count with a mask programmed directly on the latent coordinates. That checks the implementation.
+- **Double:** use a knob specified only by location and timing, and separate the rival forecasts on a withheld write at a measured precision cost. That gives Obelisk an operational way to identify arity.
+- **Triple:** characterize which accessible controls recover individual write supports even when pairs and triples coexist, and exhibit indistinguishable mechanisms when those controls are insufficient. That result could travel beyond this five-endpoint apparatus.
+
+I’d spend the next research cycle on the **one-pad, one-tick held-out test**. It is cheap, and the strongest rival gets a fair shot. I’d reserve *grand slam* for the point where the same intervention principle discovers support in an independently specified system whose source law wasn’t used to design the test.
+17 82.1.286 U okay carry it out and be fucking relentless
+
+18 82.1.287 C I’ll run the one-pad, one-tick test against a triple rival with the same physical control. I’ll freeze the held-out prediction before scoring it, and check whether an exact equivalence survives even if the receiver has unlimited precision.
+19 82.1.316 C I’m freezing the gate at half amplitude on sector 0, pad 0, immediately after the first contact and before scattering. I’ll use the existing five read ticks on all eight hosts. The last button in the seed-20261204 shuffle will supply its baseline only until both forecasts are fixed. I expect the bare reciprocal triple contact to miss the signed response ratio. I’ll also test whether a fixed upstream mixer lets a triple source tie the pair model exactly.
+20 82.1.365 C The forecast file is sealed. Both the pair model and the triple model with a fixed mixer predict the same held-out trace on every host. The bare triple contact makes a different forecast. I’ll score those predictions now and check whether unequal positive endpoint couplings can rescue the bare triple model.
+21 82.1.418 C The mixed triple rival matches the held-out return exactly. The gate still tells us something specific about the contact: all seven connected hosts exclude a direct positive triple coupling, even when each endpoint has its own fitted strength. I also recovered the held-out powers using coherent reference launches without requiring a shared phase sign between the two gate settings. The disconnected host stayed dark.
+22 82.1.482 A **The one-pad test earned the double.** On all seven connected hosts, one receiver predicted all five power readings of a held-out write exactly. The intervention ruled out every complete positive triple model coupled directly to the pads through the native contact law. A triple source with a fixed mixer upstream reproduced the entire experiment exactly. The disconnected host stayed dark.
+
+I halved pad 0 for one tick, restored it, and sealed the forecasts using all ten baseline writes and nine gated writes. Every button responded. What distinguished the models was the **signed response ratio** between the four buttons incident to the pad and the other six. The pair contact gave **−5**. The bare complementary triple gave **−9/13**. Allowing arbitrary positive endpoint couplings still couldn’t reconcile the triple model with the calibrated baseline and gated traces.
+
+The held-out difference was much easier to see on some hosts. The fitted unit-triple rival missed the cone’s held-out power by as much as **\(2.06\times10^{-4}\)** of launch energy. On the flat meridian its largest miss was **\(1.07\times10^{-9}\)**. A second replay recovered the exact forecast from powers alone in **37 simulated launch configurations**, including the held-out measurement. Hardware noise and repeat counts remain unmeasured.
+
+**The strongest rival sets an exact limit on what this instrument can discover.** A single fixed mixer, \(M=J/3-I\), converts every complementary triple into its pair before the signal reaches the physical pad. Its condition number is only 1.5. Once the signal reaches the gate, the two realizations have identical physical states. More downstream pads, ticks, or precision cannot distinguish them. An independently calibrated measurement or intervention on the source side of that mixer is what could establish upstream arity.
+
+An independent reviewer reproduced the cone and flat results and checked the obstruction. The repository checks passed. The work is committed on `codex/blind-pairing` at `b9602ef`, ready for ratification. [Experiment, proof, all-host results, and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/one-pad.md)
+23 82.1.491 U okay go for the triple. what's the cheapest source-side intervention that can actually distinguish pairs from triples without assuming we know the endpoints? run it against the mixer.
+
+24 82.1.492 C I’ll compare controls on the anonymous launch buttons with controls on the source itself. I’ll freeze a candidate and its held-out forecast before running it against the fixed mixer, and check what source access the result actually requires.
+25 82.1.536 C I’m freezing two tests. The first uses the existing receiver: choose the first pair of anonymous buttons that the passive data predict are disjoint, fire both at half amplitude, and apply the same local saturation law across the source plane before the mixer. The pair model predicts additive returns; the mixed triple predicts a deficit from one shared source mode. The second test uses a single unresolved source echo as a linear control. Both require access to the source plane, but neither selects a named endpoint.
+26 82.1.562 C I’ll also test whether the same saturation setting can recover mixed supports. I’m freezing the local law as \(f(s)=s-s^2/2\) on \([0,1]\). For the mixed test I’ll form a pump from the first nine anonymous buttons with weights \(2,3,5,7,11,13,17,19,23\), divided by 256. If the receiver can’t resolve five distinct pump responses in exact arithmetic, the reconstruction will abstain. The tenth button gets no nonlinear calibration trial.
+27 82.1.614 C The one added launch separated the pair and mixed-triple forecasts on every connected host. The pump test also recovered the three triple buttons hidden among seven pair buttons, including the withheld button. I’m now checking the cost with power-only readings and a deliberately chosen rival that makes two pump responses coincide.
+28 82.1.654 C I found a limit to the disjoint-button test: a triple rival can change one upstream gain and still match that single shot. I’m freezing a second challenge using two buttons inferred to share one pair endpoint. Under the triple explanation, one source coordinate is absent from both buttons, so its response must stay in a subspace fixed by the baseline. I’ll test every sign assignment compatible with the five measured powers before calling that a separation.
+29 82.1.703 C Buttons 1 and 4 passed the stronger test: on every connected host, no choice of the five power signs put either fixture’s response inside the wrong model’s allowed subspace. I’ll make one final held-out check on the mixed reconstruction: predict the quarter-amplitude double of buttons 4 and 10 from calibration, then propagate that launch separately.
+30 82.1.773 C For unknown endpoint gains, I’ll test a cheaper alternative to the six-reading overlap check. I’m freezing two drive patterns: a uniform mixture of all ten buttons and the prime-weighted mixture. If their quadratic responses impose incompatible gain equations, those two patterns suffice for the calibrated baseline. One pattern alone has an exact gain-refit counterexample.
+31 82.1.805 C The two-pattern test worked. With a calibrated upper bound on source gain, two new power readings per tick suffice on this baseline, even when the rival refits its gains and mixer. The incompatibility reduces to a five-by-five matrix with a nonzero exact determinant. I’m finishing the independent check and recording which parts depend on that calibration.
+32 82.1.854 A **One extra launch beat the fixed mixer. Two extra launches are necessary and sufficient if each rival can refit its own positive endpoint gains.** That count uses the existing five-tick power receiver and the previously acquired 19-configuration baseline.
+
+The intervention is **uniform local saturation before the mixer**. Press two anonymous buttons together. Where their source amplitudes meet, the combined amplitude saturates more than either would alone. I used the same calibrated response \(f(s)=s-s^2/2\) everywhere. The operator never selects or names an endpoint.
+
+- **Against the fixed mixer**, the baseline selected buttons 1 and 4. One simultaneous half-amplitude launch separated pairs from mixed triples on all seven connected hosts. The largest five-tick power gap was \(7.63\times10^{-5}\) on the cone and \(8.21\times10^{-10}\) on the flat meridian. The disconnected receiver stayed dark.
+- **Against rivals allowed to refit**, either model can make any single nonnegative launch tie by adjusting its endpoint gains. Two patterns close that loophole: drive all ten buttons equally, then drive nine with unequal calibrated weights. Matching both returns forces every endpoint gain to zero, contradicting positivity. I verified this in exact arithmetic and ran it with raw powers on all seven connected hosts. The power-only guarantee uses a known gain ceiling, set to 2 in the replay.
+
+**The same intervention also recovered mixed arity.** In two fixtures with identical passive returns, it identified exactly which seven buttons wrote pairs and which three wrote triples, recovering every endpoint membership up to relabeling. One fixture defeated the first calibration pattern by producing two identical responses. The decoder abstained, and a second calibration design resolved it. Both fixtures then predicted all five powers of a nonlinear launch withheld from calibration.
+
+The physical requirement is specific: saturation must act locally **before** unknown mixing, and the downstream receiver must stay linear and stable. That placement was supplied in the simulation. Hardware feasibility and noise tolerance at the weakest returns remain open.
+
+An independent reviewer checked the mixer challenge and the two-launch lower bound. Repository checks passed. Committed as `fdf0e70` on `codex/blind-pairing`. [Proof, costs, all-host results, and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/source-side.md)
+33 82.1.864 C I’ll extract the five held-out powers first. Then I’ll give a downstream rival the same calibration data and test whether any separation survives uncertainty in the baseline and actuator.
+34 82.1.890 C I’ll use one anonymous training button at half amplitude and reuse the known one-pad gate as a timing landmark. Both placements get the same actuator bypass, drive levels, and receiver data. I’ll also test whether their equivalence extends to all calibration mixtures, including the held-out double.
+35 82.1.921 C The existing nine-button pump already rejects a single global gain on the cone. A stronger rival can put a fixed nonlinear response immediately after the mixer. I’ll check that rival against the pad-gate trial and all five held-out powers. For the uncertainty calculation I’ll use an explicit sensitivity case: ±\(10^{-12}\) in each baseline calibration power and ±1% in each local curvature. Neither is a measured hardware tolerance.
+36 82.1.954 C All five held-out powers matched the forecast exactly on every connected host. The same five powers also matched a downstream nonlinear rival exactly. I’ll report the uncertainty intervals alongside that tie, since the intervals separate some fixed fixtures but cannot establish where the actuator sits.
+37 82.1.1016 A **The held-out forecast passed. Actuator placement remains unidentifiable from the existing receiver, even at zero measurement error.**
+
+I drove anonymous buttons 4 and 10 together at quarter amplitude. Button 10 had been withheld from nonlinear calibration. All five predicted powers matched separate propagation exactly on all seven connected hosts. The disconnected receiver stayed dark.
+
+| Cone3D fixture | Tick 1 | Tick 2 | Tick 3 | Tick 4 | Tick 5 |
+|---|---:|---:|---:|---:|---:|
+| Pairs | 1.776e−6 | 1.005e−13 | 1.127e−5 | 4.548e−6 | 1.241e−6 |
+| Complementary triples | 4.997e−6 | 1.460e−8 | 7.604e−6 | 4.752e−6 | 2.290e−6 |
+| Mixed, original shear | 8.186e−7 | 1.711e−8 | 9.840e−6 | 3.502e−6 | 6.629e−7 |
+| Mixed, alternate shear | 1.992e−6 | 6.639e−10 | 9.661e−6 | 3.921e−6 | 1.430e−6 |
+
+**The cheapest calibration cost zero new launches.** The existing nine-button pump already rejects a global scalar compressor. Even choosing its gain specifically for that pump, it misses the cone pair data by at least \(5.696\times10^{-8}\) in power. But a triple source followed by the mixer and then ordinary local saturation reproduces the upstream pair instrument exactly. The mixer has already turned each triple into its pair before saturation acts. This rival fits every calibration drive, the pad-gate control, and the held-out launch with one fixed arrangement.
+
+I propagated **±\(10^{-12}\)** error in every raw baseline calibration power and **±1%** independent error in each local curvature. These are sensitivity assumptions. At cone tick 3, the resulting pair interval is \([1.1222,1.1327]\times10^{-5}\), and the fixed upstream triple interval is \([7.4957,7.7136]\times10^{-6}\). Those fixtures tolerate an additional absolute power error below **\(1.7542\times10^{-6}\)** per tick. Against the downstream placement rival, the margin is **zero**. [All five uncertainty intervals for every host and fixture](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/actuator-powers.csv)
+
+**The decisive extra observation is an actuator-on/off intensity profile immediately before the mixer.** Drive buttons 1 and 2 at half and quarter amplitude. Select the two brightness classes from the bypass image, without naming an endpoint. Upstream local saturation predicts that the brighter class attenuates more, giving a ratio of the two attenuation factors in power of **\(36/49\)**. A downstream actuator or a single global gain predicts **1**. With the stated curvature uncertainty, absolute ratio error below **0.129** still separates them. This requires a calibrated, forward-isolated, mode-resolving monitor. One such profile breaks the placement ambiguity; establishing independent action on every physical mode requires using that monitor across the calibration basis.
+
+The replay passed independent review and the repository checks. Committed as `401b2a0` on `codex/blind-pairing`. [Derivation and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/actuator-placement.md)
+38 82.1.1027 U Find the cheapest observation that can tell whether saturation happened before or after the mixer. The existing downstream receiver has exactly zero margin. A calibrated image immediately before the mixer predicts **36/49 versus 1**, but a full image gives us more access than we may need.
+
+Try **one removable coarse mask and one power detector** at that plane. Use the same detector for masked and unmasked readings, with the actuator bypassed and enabled. Select the mask from bypass calibration alone, without endpoint labels. Give the rival unknown static gains and realistic spillover between the two brightness classes. Can these four readings still distinguish upstream local saturation from downstream saturation or a global gain?
+
+Freeze the mask and statistic before scoring. Return one of two things: a certified separation with the maximum tolerable spillover and measurement error, or an explicit rival that matches all four readings. If the coarse test works, say exactly what physical access it saves and what still has to be calibrated. Keep the result scoped to actuator placement.
+
+39 82.1.1028 C I’ll freeze the mask-selection rule and the four-reading statistic before scoring. I’ll also check what bypass calibration must establish about spillover, since an unknown detector gain and an unknown spatial response affect the test differently.
+40 82.1.1088 C I’m freezing a mask that favors the **dimmer** class. I’ll scan one straight edge in a fixed order with the actuator bypassed and lock the first position that certifies at most 25% unwanted power in each part, with at least 5% of the total power in each. The score will be masked-on × open-off minus masked-off × open-on. A common gain predicts zero. I’ll include the possible \(3/4\)-amplitude overlap as bright contamination.
+41 82.1.1147 C The four readings separated the two placements when the bypass scan found a mask with enough contrast. It also found layouts where the mask should abstain. The spillover limit is lower when the two buttons illuminate a third, brighter overlap region, so I’m reporting that case separately.
+42 82.1.1209 A **Yes. One removable edge mask and one power detector can distinguish upstream local saturation from downstream saturation or a global gain.** The decisive observation is that enabling the actuator changes the **fraction of power passing the mask**. Any common gain preserves that fraction, even with unknown static spatial sensitivities.
+
+I froze the mask-selection rule and statistic before scoring. Bypass-only readings of the two anonymous buttons, separately and together, selected the first edge position that favored the dimmer light. No image or endpoint labels were used. In the original pair fixture, the enabled-to-bypass power ratio was **0.7400 masked** and **0.5915 unmasked**. No refitted common gain can produce both.
+
+| Allowed brightness classes | Sharp spill cutoff in each part | Guaranteed error per raw reading at 25% spill |
+|---|---:|---:|
+| \(1/4,\ 1/2\) | 48.5384% | below 0.06811% of open bypass power |
+| Also allowing \(3/4\) from overlapping writes | 34.0531% | below 0.03828% of open bypass power |
+
+Spill means the fraction of **detected bypass power** coming from the wrong brightness class in either the admitted or rejected light. The bounds allow independent ±1% curvature variation. The error guarantees require each part to carry at least 5% of the bypass power. At the exact spill cutoff, an explicit choice of positive static gains makes all four readings identical to a global-gain rival. The selected pair mask certified a stronger **0.30559% error budget per reading** before scoring.
+
+**What this saves:** a mode-resolving camera and per-endpoint readout. Once the masked and open bypass readings are locked, only two enabled exposures are needed. What still needs calibration is the forward-isolated pre-mixer tap, detector dark level and gain stability, additive collection of spatial powers, physical source brightness, and mask purity. The test abstains when the edge cannot isolate enough dim light.
+
+Four readings establish a **spatially selective change upstream on this drive**. A spatial attenuator switched in with the actuator can imitate saturation at one intensity; distinguishing that stronger rival requires an intensity change. The result is an exact simulation with independent review. Repository checks passed at `39ebaff`. [Derivation, assumptions, and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/coarse-mask.md)
+43 82.1.1219 C I’ll keep the original edge locked and compare two drive levels. Before scoring the second level, I’ll freeze bounds for both local saturation and a fixed spatial attenuator, including what the bypass readings can establish about repeatability and detector response.
+44 82.1.1247 C I’ll use the smallest dyadic reduction whose bypass calibration guarantees at least 0.005 detector units in the dimmest enabled reading. I’ll allow ±0.25% source-amplitude error per illuminated spot, ±0.2% gain drift, ±0.25% residual detector nonlinearity per reading, and ±\(10^{-5}\) additive error. These are proposed operating tolerances, not hardware measurements. I’ll test both the individual channel ratios and the masked/open contrast, which also lets the rival change its common gain at the second intensity.
+45 82.1.1313 C The forecast is sealed at half amplitude: buttons 1 and 2 go from \(1/2,1/4\) to \(1/4,1/8\), so each input power is quartered. For the change in masked/open enabled contrast, the frozen intervals are **0.9585–1.0433** for a fixed spatial attenuator and **1.0602–1.2106** for local saturation. These bands include the stated errors and allow the fixed attenuator an additional common gain at each intensity.
+46 82.1.1374 C At half amplitude, the masked on/bypass ratio rose from 0.7400 to 0.8646; the open ratio rose from 0.5915 to 0.7818. The contrast statistic was 1.13115, inside the sealed saturation interval. I also found a fixed-attenuator rival that reproduces all eight readings if detector nonlinearity is left unbounded.
+47 82.1.1412 A **Yes, under the stated calibration bounds.** I kept the buttons, right-edge mask, detector and upstream tap fixed. Halving both launch amplitudes took buttons 1 and 2 from \(1/2,1/4\) to \(1/4,1/8\), **quartering each input power**. This was the lowest dyadic level that kept both predicted enabled readings above the detector floor.
+
+The prediction intervals were frozen before scoring. The contrast statistic is the masked/open enabled power ratio at full intensity divided by that ratio at quarter power. A fixed spatial attenuator predicts a contrast of one, even if it gets a new common gain at the second intensity.
+
+| Observable | Fixed attenuator forecast | Local saturation forecast | Simulated result |
+|---|---:|---:|---:|
+| Quarter-power open on/bypass | 0.5671–0.6169 | 0.7571–0.8035 | **0.78176** |
+| Quarter-power masked on/bypass | 0.7091–0.7721 | 0.8376–0.8898 | **0.86464** |
+| Contrast change, allowing a common gain at each intensity | 0.95857–1.04322 | 1.06025–1.21052 | **1.13115** |
+
+**The smallest certified gap was 0.01704627 in contrast** after accounting for spillover and the error budget. An additional absolute contrast error below **0.008523** under either hypothesis preserves separation. With the original readings fixed, an additional error below **0.00008135 detector units per reduced-intensity enabled reading** also suffices.
+
+The powers, quarter-power bypass scaling and spill bounds came from the simulation. The hardware tolerances were **assumed**: ±0.25% amplitude repeatability at each illuminated spot, ±0.2% gain drift, ±0.25% residual detector nonlinearity per reading, and ±0.00001 detector units after dark correction. Aggregate bypass readings alone cannot verify per-spot repeatability or detector linearity. Without the linearity bound, one fixed monotone detector response reproduces all eight readings from a fixed attenuator while preserving the bypass calibration points.
+
+The result establishes **intensity-dependent upstream action along this drive** under those tolerances. Independent review and repository checks passed at `b26fabc`. [Frozen forecasts, error budget, rival and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/two-intensities.md)

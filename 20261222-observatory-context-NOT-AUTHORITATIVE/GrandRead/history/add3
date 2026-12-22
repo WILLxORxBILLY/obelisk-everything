@@ -1,0 +1,178 @@
+95 3.1.5545 C The offline reader passed its desktop and mobile checks across all 96 tasks and 248 handoff settings. I’m doing one last test on task 85. The two-step contract rules out preserving both contacts, and I want the report to say exactly what extra budget makes that possible.
+96 3.1.5595 C Task 85 now has an exact cost curve. Two requests answer the question, three guarantee both contacts remain ready, and six restore the original frame in the worst case. Two searches checked the lower bounds. The new `.obl` program and 16 Lean judgments verify the constructions.
+97 3.1.5622 C I found a direct link between inquiry and permanent memory. For reversible requests, the full transcript and the remaining state together recover the original state. Lean checked that theorem without axioms. In all 26 strict successes, the answer alone loses a future capability. Each needs two additional private bits to resume the modeled behavior if the original device is gone.
+98 3.1.5683 C The two-bit lower bound still left an acquisition question. I found a fixed sequence of eight private contacts that supplies the needed distinctions without reading the hidden world index. I’m compiling it into a handoff example that reconstructs the state from the public answer and two private bits, then performs a fresh request.
+99 3.1.5736 C The handoff works on all eight prepared worlds and all four possible next requests. The browser independently recomputed all 32 transitions and matched the checked decoder. I’m finishing the source and checksum audit, including the distinction between the public answer and the private state needed to continue.
+100 3.1.5827 A # Obelisk — The consolidated blueprint
+
+[**Open the complete interactive report**](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/index.html)
+
+I completed the final synthesis, including the original language and architecture investigation, the subsequent searches, the six outstanding decisions, and the reduction of A1 and A2 to their foundations.
+
+:codex-annotation{index="1" id="e70b7699-532b-47c0-8a29-88846b992810"}
+
+The result is approximately 13,400 words of integrated research, four interactive experiments, executable `.obl` programs, formal proofs and a connected dependency graph.
+
+## The central finding
+
+**What an expression must preserve determines what it must remember, what it can communicate, and, under an accepted obligation, what it must do next.**
+
+I was able to make that relationship considerably more precise than in the previous editions.
+
+### 1. A1 — Interaction
+
+The previous derivation assumed that an actor could contribute only itself to another expression.
+
+I have now removed that assumption.
+
+On the separated binary comparison space, require preservation of comparisons between every pair of targets and invariance under comparison-preserving symmetries fixing the actor. Exactly two transformations survive.
+
+\[
+F(x)=x
+\]
+
+or
+
+\[
+\boxed{F(x)=x+B(a,x)a}
+\]
+
+The second is the Obelisk turn.
+
+**The unique nonidentity transformation follows under those explicit hypotheses.** Lean verified both directions of the classification.
+
+[Formal derivation](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Rigidity.lean)
+
+The existence of that transformation still leaves the occurrence of an interaction undetermined. That distinction survives the stronger proof.
+
+### 2. A2 — Autonomous selection
+
+A declared future obligation can determine an action even when every immediate criterion leaves a tie.
+
+I found an example where two sequences produce the correct answer, incur the same cost and reveal exactly the permitted information. They leave different future operations available.
+
+| Required outcome | Minimum worst-case requests |
+|---|---:|
+| Obtain the answer | 2 |
+| Obtain the answer and preserve both contacts | 3 |
+| Obtain the answer and restore the original frame | 6 |
+
+These are exact minima for the specified experiment.
+
+The first interactive experiment lets you change the obligation and watch the permissible action change.
+
+[Executable construction](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Return85.obl) · [Formal checks](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Postcondition.lean)
+
+### 3. The conservation law connecting interaction and memory
+
+This is the result I consider most important in this final pass.
+
+For a deterministic adaptive inquiry whose individual operations admit left inverses, let \(P\) be the original behavioral state, \(T\) the complete inquiry transcript and \(P'\) the resulting state.
+
+Then
+
+\[
+\boxed{P\;\equiv\;(T,P')}
+\]
+
+The original state determines the transcript and successor. The transcript and successor together reconstruct the original state.
+
+**Lean verified this general theorem without any axioms.**
+
+[Conservation theorem](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Conservation.lean) · [Proof dependencies](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Conservation.log)
+
+This gives us a precise connection between reversibility, disclosure, memory and the ability of another expression to continue working.
+
+I then implemented an actual finite handoff. One expression supplies an answer. A custodian acquires two additional private bits through permitted contacts. The original device can disappear. A successor reconstructs the behavioral state and performs a new operation.
+
+All 32 combinations of the eight prepared states and four subsequent requests passed.
+
+[Acquisition program](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Acquire85.obl) · [Successor program](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Resume85.obl) · [Machine-readable research record](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Task85.json)
+
+### 4. The exact price of disclosure and permanence
+
+The expanded inquiry calculation produced the following results.
+
+| Across 96 prepared tasks | Result |
+|---|---:|
+| Solvable with private intermediate observations | 71 |
+| Solvable while revealing only the authorized answer | 26 |
+| Require additional disclosure or private computation | 45 |
+| Impossible under the available interaction law | 25 |
+
+I also solved the intermediate storage problem between retaining every prior reading and losing them all.
+
+| Guaranteed recipient capability across 62 independent studies | Minimum private storage |
+|---|---:|
+| All original readings survive | 87 bits |
+| Any one reading can disappear | 100 bits |
+| Any two readings can disappear | 102 bits |
+| Every original reading can disappear | 102 bits |
+
+Those numbers describe the specified finite research banks. They establish an exact computational relationship between the promised future and the memory required to support it.
+
+## The implementation disposition
+
+| Component | Recommendation |
+|---|---|
+| Semantic language | `.obl` |
+| Production compiler and evaluator | Rust |
+| Independent mathematical verification | Lean 4 |
+| Historical computational comparator | Frozen Swift implementation |
+| Experimental infrastructure | Python |
+| Continuing expression | One private, persistent AI session |
+| Research ontology | Versioned objects, addressable relationships and ordered operand slots |
+| Computational state | Equivalence under declared observable futures |
+| Determinism | Canonical evaluation over completely specified inputs, capabilities and events |
+| Permanent continuation | Verified succession preserving declared abilities, authority and evidence |
+
+The report specifies the finite completeness theorem, the additional machinery required for uniform universal computation, the historical 32-word vocabulary, compiler responsibilities, proof correspondence, quantum realization, causal dependencies, migration and recovery.
+
+## What still requires your decision
+
+I have supplied a recommended disposition for all six areas.
+
+| Area | My recommendation |
+|---|---|
+| **Activation** | An accepted unresolved obligation requires progress whenever a certified viable continuation exists. |
+| **Disclosure** | Default to exact authorized distinctions across the entire observable interaction. |
+| **Identity** | Preserve one independently attested private lineage per continuing expression. |
+| **Implementation** | Freeze a bounded, exact, versioned computational profile with independently checked judgments. |
+| **Historical authority** | Preserve the F23–F24 rollback and admit each construction at its demonstrated scope. |
+| **Discovery** | Require previously unseen challenges, matched controls, independent reproduction and continued operation by a successor. |
+
+The deepest remaining author decision is whether the existence of an unresolved instantiated query **itself creates an obligation to continue**.
+
+The primitives and the new proofs do not force that commitment. My recommendation is to make it an explicit property of an accepted live formulation. Once that commitment exists, considerably more of the selection mechanism becomes derivable.
+
+## Deliverables
+
+| Artifact | Contents |
+|---|---|
+| [**Interactive final report**](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/index.html) | Complete synthesis and four working experiments |
+| [Full written blueprint](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Report.md) | Approximately 10,000 words of integrated architecture and derivations |
+| [Decision register](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Decisions.md) | Six outstanding areas, all 20 decisions, 33 original questions and 32-word dictionary |
+| [Research dependency graph](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/ledger.sqlite) | 66,650 objects and 133,890 ordered dependency slots |
+| [Historical translation register](/Users/will/Developer/obelisk-v6-wt/obl-reconciliation-20261220/Residuals.tsv) | All 99 historical incomplete translations and their individual dispositions |
+| [Evidence and verification](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220/Evidence.md) | Search coverage, mathematical boundaries, verification methods and limitations |
+| [Complete study directory](/Users/will/Developer/obelisk-v6-wt/obl-final-20261220) | All generated sources, proofs, calculations, witnesses and receipts |
+
+## Verification and search coverage
+
+The final edition contains **5,211 checked finite Lean judgments**, including 289 judgments across 77 newly executed `.obl` programs, alongside the three general formal developments. All 209 files in the final checksum manifest matched. The interactive reader passed desktop and mobile tests.
+
+I reverified the 150-history Codex research roster across 169 physical segments and 1,146,943 lines. The fresh local Claude Code scan matched all 1,641 previously indexed live files. The Cursor and Grok supplementary screens reproduced their earlier indexes byte for byte.
+
+The wider investigation incorporates the previous Hermes, ArkenOS, Gemini, Antigravity, Downloads, archive and worktree searches, together with the later Observatory synthesis.
+
+I cannot honestly certify that every conversation ever created across every provider was read in full. The unavailable external recovery volume, inaccessible cloud histories, masked positions and incomplete historical records remain documented. All frozen projects and prior studies remain untouched.
+
+---
+
+**My final disposition is to build Obelisk around the preservation of an expression's capacity to continue.**
+
+The language determines which distinctions can be constructed. The interaction law determines which transformations are available. The obligation determines which continuations are sufficient. Memory retains the distinctions those continuations require. The ontology preserves how each distinction was established, used, challenged and inherited.
+
+And the successor’s ability to perform genuinely new work is the ultimate test that the system preserved what mattered.
+
+

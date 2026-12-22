@@ -1,0 +1,17 @@
+1 87.1.15 C I’ll trace the two saved replays back to their scripts and outputs, then build and verify the v5 replay under `arena/contact_balance/`. I’ll use the Mathbox computation-audit skill to check which results are exact and which depend on numerical refinement.
+2 87.1.87 C The saved scripts use two different coupling rules. In this replay, contact acts only between the two diagonal half-cells. I’ve matched the archived sealed generator to the v5 hosts at 4 and 8 bins, and the refinement run is now checking the saved samples through 256 bins.
+3 87.1.182 C All 288 four-bin readings match the saved decimals within \(5.02\times10^{-13}\). The exact balance checks passed on 224 columns, including both end bins. The 256-bin sealed replay also reproduced the archived pooled gap of 0.0028390587 at time 1. The refinement supports a persistent gap over the tested grids; a continuum lower bound remains open.
+4 87.1.235 A Implemented and verified the surface-contact replay in [arena/contact_balance](/Users/will/Developer/obelisk-v5/arena/contact_balance/README.md). At four bins, the sealed ring distinguishes preparations I and II. Fully open contact ties their pooled readings at every time, even though their net inward transfers differ. The flat control ties at every contact strength.
+
+- **Exact checks passed** on 224 lattice columns, including both end bins. All 20 sealed generator blocks matched v1 exactly. The four-bin controls covered all eight current arena hosts.
+- **All 288 numerical readings passed** across both preparations, both starts, both weights and four contact settings. The largest absolute difference from the archived CSV was \(5.02\times10^{-13}\). [Replay](/Users/will/Developer/obelisk-v5/arena/contact_balance/replay.py) · [Archived readings](/Users/will/Developer/obelisk-v5/arena/contact_balance/readings.csv)
+- **All 18 refinement samples passed.** At 256 bins and time 1, the sealed pooled gap was **0.0028390587** in total variation. A continuum lower bound remains open, and an ordered table can also distinguish the preparations. [Refinement code](/Users/will/Developer/obelisk-v5/arena/contact_balance/refine.py) · [Archived samples](/Users/will/Developer/obelisk-v5/arena/contact_balance/refinement.txt)
+
+Verification commands from the v5 root were
+
+```sh
+python3 -B -m arena.contact_balance.replay check
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/will/Developer/obelisk-v2/lab/.venv-lab/bin/python -B -m arena.contact_balance.refine --archive
+```
+
+The fast gate is also callable as `arena.contact_balance.replay.check()`. The changes are uncommitted on `main` for parent integration. [Verification manifest](/var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/v5-contact-audit-idbhvi1y/run/manifest.json)

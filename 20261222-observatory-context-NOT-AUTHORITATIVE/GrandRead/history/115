@@ -1,0 +1,257 @@
+1 115.1.14 U [https://chatgpt.com/share/6b024dc5-6808-83ea-b691-169985537805](https://chatgpt.com/share/6b024dc5-6808-83ea-b691-169985537805)
+
+read this. we will test it out. you must adopt this top to bottom so that the tests are actual tests of the entire thing
+
+2 115.1.15 C I’ll use the Parallel web extraction skill to read the shared conversation in order and identify what the full test needs to cover.
+3 115.1.83 C The final construction adds something the earlier umpire loop could miss. An observation can leave every current prediction unchanged and still alter the response to the next observation. I’ll record that exact case alongside the full loop so future tests can detect when an implementation loses that history.
+4 115.1.99 A I read the shared conversation through its final construction and adopted it as the working specification for our tests. I recorded the geometry, reciprocal dynamics, uncertainty, readouts, and acceptance criteria in [Testing the persistent constraint field](/Users/will/Developer/obelisk-v2/lab/specs/constraint-field.md). The file is uncommitted.
+
+**The first test turns on an observation that changes no current prediction.** Take two disjoint patches and a third cell that reads their normalized sum. Observing zero at that third cell leaves both patch estimates at zero. Then observe `1` at the first patch. With no prior observation, the estimates should settle at `(1/2, 0)`. With the earlier zero observation, they should settle at `(3/7, −1/7)`. The run must show how the third cell senses the first patch’s change and revises its own emission, driving the second patch negative. [Shared conversation](https://chatgpt.com/share/6b024dc5-6808-83ea-b691-169985537805)
+
+For each experiment, the 3D Hilbert-space model will show the actual run. We’ll check the local loop against independent inference, and check that letting it settle longer adds no evidence. Any claim of predictive advantage will require a held-out comparison against a conventional learner given the same observations.
+
+This turn established the specification. The source reports 19 passing checks for its reference implementation. I read the public conversation text and have yet to inspect the referenced PDF or ZIP or reproduce those results locally.
+5 115.1.110 U ok run the first test end to end. use the full loop and show me in the 3D Hilbert-space model how that earlier zero observation makes the disjoint patch go negative.
+
+6 115.1.111 C I’ll run both histories through the local feedback equations, check the trajectories against independent inference, and build the 3D Hilbert-space model from the recorded run.
+7 115.1.135 C I’ll use the visualization skill for the replay. The model will show both patch readings and the union cell’s reading in 3D, with the union cell’s emission alongside them so you can see when the negative write begins.
+8 115.1.245 A **The full loop passed.** With the earlier observation `C = 0`, the disjoint patch B settled at **−1/7** after A reported `1`. B received zero observations. When I froze only C’s emission, B stayed at **0**.
+
+visualize{"path":"/Users/will/Developer/obelisk-v2/lab/constraint_field/disjoint-patch-replay.html","title":"How the earlier zero moves the disjoint patch"}
+
+Press **Replay** and watch **Union C**. Its earlier zero leaves both patch estimates at zero, but changes their covariance from 0 to −1/4. When A reports `1`, A writes positively and C’s reading rises. At `t = 0.10`, C reads **+0.06104** against its retained zero, so it emits **−0.06104** across both patches. That write carries the correction into B. The field settles at **A = 3/7, B = −1/7**. With no earlier observation, the same input settles at **A = 1/2, B = 0**.
+
+The replay shows all three cell readings in 3D. They occupy a two-dimensional plane because C reads the normalized sum of A and B. All **46 numerical checks passed**, and the settled field agreed with independent Gaussian inference within **1.62 × 10⁻¹²**. The repository checks also passed. The experiment and replay are uncommitted. [Run record and reproduction command](/Users/will/Developer/obelisk-v2/lab/constraint_field/README.md)
+9 115.1.256 U ok now run the full 24-footprint cone test from the shared chat, all 96 observations. check the loop against independent inference and show me how the field evolves in the 3D Hilbert-space model.
+
+10 115.1.259 C I’ll look for the reference implementation and its 96 inputs first. That determines whether I can reproduce the shared run exactly or need to identify any reconstruction choices. I’ll use the visualization skill to show the field trajectory from the run.
+11 115.1.281 A Can you attach obelisk_reference_implementation.zip from the shared chat? The public text gives the dimensions and error summaries, but the ZIP contains the exact footprints and 96 observations needed to replay that run.
+12 115.1.304 C The shared page names the ZIP, but exposes neither the archive nor the 96 input values. I’ve requested the file. In the meantime I’ll run a clearly labeled reconstruction at the reported scale, preserving the full feedback law and checking every observation against independent inference.
+13 115.1.354 U <send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_015b11c0b0a546d4bb530d5642de4eb7\",0]","question":"Can you attach obelisk_reference_implementation.zip from the shared chat? The public text gives the dimensions and error summaries, but the ZIP contains the exact footprints and 96 observations needed to replay that run.","answer":"it's in downloads folder"}]
+</send_user_message_question_reply>
+
+14 115.1.355 C I found the ZIP in Downloads. I’ll use its footprint definitions, input generator, and timing for the reported result, and check the replay against the archive’s own verification record.
+15 115.1.478 A **All 19 reference checks passed using the original ZIP and all 96 archived observations.** I also ran the full feedback loop after each observation. Across all 96 settled fields, the largest distance from the independent sequential Gaussian estimate was **4.94 × 10⁻¹⁴**. A separate batch calculation using the raw observations agreed to the same precision.
+
+visualize{"path":"/Users/will/Developer/obelisk-v2/lab/constraint_field/cone24/cone-field-replay.html","title":"The cone field through all 96 observations"}
+
+Press **Replay observations** to follow the field. The dot is the local loop’s state. The ring is the independently inferred equilibrium for the selected observation. The three displayed modes capture **86.3%** of the settled fields’ total squared norm. The numerical comparisons use all 24 dimensions.
+
+**Observation 81** shows the feedback in action. Cell 17 received **−0.6103**. By relaxation time **0.169**, cell 16 had increased its emission by **+0.1466**, even though it received no new observation. Select observation 81 and move the relaxation slider to its third position to see that response.
+
+**Final restoration** replays the archive’s original test with all 96 observations held fixed. Starting from its prescribed disturbance, the loop reduced the field’s distance from equilibrium from **0.6534** to **5.42 × 10⁻¹⁵** in 474 steps.
+
+The run and replay are uncommitted. [Run record and reproduction command](/Users/will/Developer/obelisk-v2/lab/constraint_field/cone24/README.md)
+16 115.1.497 U ok now test it on real data. run the full loop on a held-out umpire season against the strongest conventional model with the same inputs. show me in 3D where the retained constraints help or hurt.
+
+17 115.1.498 C I’ll inspect the umpire data, season history, and existing comparators first. Then I’ll fix the comparison before scoring the holdout and use the visualization skill to show where the retained constraints changed predictions.
+18 115.1.538 C I’m holding out the 2025 regular season, using 2023 for the league baseline and 2024 for model selection. Earlier repository work examined some 2025 calls, so this is a retrospective holdout. Every model will predict the same pitch before seeing the call. I’ll also freeze old emissions in a matched run to isolate what keeping old constraints active contributes.
+19 115.1.592 C The 2024 comparison selected the conventional perimeter smoother. Its settings are now locked. I’m scoring 2025 with the retained-constraint loop operating on all 192 tiles, and checking each forecast against a separately implemented kernel logistic model with the same footprint overlaps.
+20 115.1.609 C The 2025 scoring is complete. The conventional smoother won overall. Keeping old constraints active helped most just outside the bottom edge and hurt most just inside the left edge. I’ll show both comparisons in 3D so the effect of revising old emissions is distinguishable from performance against the conventional winner.
+21 115.1.627 U did you factor in auto balls and strikes changes?
+
+22 115.1.630 C The main run included only regular-season pitches labeled `ball` or `called_strike` with a recorded location. I didn’t give the models an ABS or pitch-clock indicator. I’ll check which rules applied in 2025 and audit the raw records for automatic calls, including earlier calls that could have changed the count before a scored pitch.
+23 115.1.698 A **The 2025 holdout predates regular-season ABS challenges.** MLB tested challenges in spring training and the All-Star Game that year. Both were excluded. This run measures human plate calls under the 2025 rules. [MLB ABS announcement](https://www.mlb.com/press-release/press-release-mlb-announces-abs-challenge-system-coming-to-the-major-leagues-beginning-in-the-2026-season)
+
+**Pitch-clock penalties were excluded from the labels.** The original models had no explicit count or violation indicator, so an earlier penalty could still have influenced a later human call. I reran the comparison using a 2024-only baseline and removing entire games with any recorded automatic-ball or automatic-strike code from both seasons. That also removes automatic intentional walks. On the remaining **90,993 scored calls**, the conventional smoother still won by **0.002116 Brier**, with a 97.5% interval of **0.001524 to 0.002694**. [MLB pitch-timer rules](https://www.mlb.com/glossary/rules/pitch-timer) · [Sensitivity results](/Users/will/Developer/obelisk-v2/lab/constraint_field/umpire/rules_audit.json)
+
+### Full held-out result
+
+On **136,269 calls across 92 umpires**, the strongest conventional model selected on 2024 scored **0.117690 Brier**. The full 192-tile loop scored **0.119598**. Lower is better. The conventional advantage was **0.001907** [0.001393, 0.002406]. An independent kernel logistic implementation matched every full-loop forecast within **5.89 × 10⁻¹⁰**.
+
+visualize{"path":"/Users/will/Developer/obelisk-v2/lab/constraint_field/umpire/umpire-constraints.html","title":"Where retained constraints helped or hurt in 2025"}
+
+Keeping old constraints active helped most **just outside the bottom edge**: **+0.001976 Brier** over freezing old emissions on 10,172 calls. It hurt most **just inside the left edge**: **−0.001366** on 8,411 calls. Those regional differences are descriptive. Season-wide, the retention gain was **−0.000123**, with an interval spanning zero. Even in the bottom-edge region where retention helped most, the conventional smoother scored better.
+
+The 3D model lets you switch between plate location and the **pre-pitch Hilbert field**, including one umpire’s full scored season. The three displayed modes capture **49.1%** of held-out squared field norm. The forecasts use all 24 modes. Earlier repository work examined some 2025 calls, so this was a retrospective holdout with settings locked on 2024. The experiment is uncommitted. [Run record and reproduction commands](/Users/will/Developer/obelisk-v2/lab/constraint_field/umpire/README.md)
+24 115.1.714 U find a new test. fuck the baseball test. where is the alpha for obelisk?
+
+25 115.1.717 C I’ll look for a test where an aggregate measurement arrives before a more specific one. That gives Obelisk’s retained constraints a concrete job: use both readings to infer something still unmeasured. I’ll use the visualization skill to show what happens in the field.
+26 115.1.757 C I found a household dataset with a whole-home meter and separate circuit meters. I’ll hide the water-heater/AC reading, reveal the whole-home total, and give each method one kitchen or laundry reading. The other loads stay unknown, so subtraction alone can’t give the answer. I’ll test whether retaining the total helps, whether Obelisk picks the better meter to read, and whether either gain survives a same-budget conventional comparison.
+27 115.1.801 C Across 7,608 held-out hours, keeping the whole-home reading active cut squared error by 18.9% versus freezing it. A boosted tree still did better with the very same meter readings. I’m checking the remaining practical hypothesis: whether the known wiring relation helps during commissioning, when only a few days of labeled calibration are available.
+28 115.1.837 C The boosted trees also won with just 24 labeled hours of calibration. I’m making one final comparison: keep the winning tree’s predictions and meter choice, then use the field to reconcile its circuit estimates with the measured total. That tests whether the constraint loop adds value to a strong predictor.
+29 115.1.891 A **Obelisk showed a real advantage from keeping an aggregate observation active. I found no predictive advantage unique to Obelisk.**
+
+I tested **7,608 held-out hours** of household electricity data. Each method got the whole-home meter and could read either the kitchen or the laundry meter. Its job was to estimate the hidden heater/AC meter. Other equipment also drew power, so subtraction alone couldn’t reveal the answer. [UCI dataset](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption)
+
+| Method | Held-out error, RMSE |
+|---|---:|
+| Freeze the whole-home meter’s first emission | 0.282 kWh |
+| **Obelisk with the full loop** | **0.254 kWh** |
+| Boosted trees given the exact readings Obelisk chose | 0.207 kWh |
+
+**Where the loop earned its keep:** a quiet whole-home reading can become informative *after* a circuit is measured. If the kitchen used less energy than expected, the measured total still has to be accounted for elsewhere. Letting the total cell respond again cut mean squared error **18.9%** versus freezing its emission. The gain also held in the 2,431 hours when the initial total was close to expectation. Ordinary Gaussian conditioning reproduced the full loop’s estimates to numerical precision.
+
+visualize{"path":"/Users/will/Developer/obelisk-v2/lab/constraint_field/meter_budget/meter-replay.html","title":"How a retained meter reading changes the hidden-load estimate"}
+
+I tested two other places alpha might appear. **Choosing where to look** performed about the same as always reading the laundry meter. **Learning from fewer examples** didn’t close the gap either: boosted trees won with 24, 72, 168, and 672 labeled hours. Using Obelisk to reconcile the winning tree’s predictions produced a small improvement, from **0.2083 to 0.2077 kWh**, whose uncertainty interval included zero. Those follow-ups reused the same household and year.
+
+**My read:** preserving constraints is demonstrably useful. The clearest remaining bet for *distinctive* alpha is the **cost of maintaining those constraints across distributed sensors**. The decisive metric would be messages or energy needed to reach a fixed reconstruction error, against a conventional distributed solver with the same wiring and measurements. This experiment measured accuracy and meter reads. That implementation advantage is still open.
+
+The experiment, predictions, and verified 3D replay are uncommitted. [Run record and reproduction commands](/Users/will/Developer/obelisk-v2/lab/constraint_field/meter_budget/README.md)
+30 115.1.908 U ok test the distributed sensor idea. run the full loop against the strongest conventional distributed solver with the same wiring and readings. count the messages each needs to hit the same error and show me in 3D where obelisk wins or loses.
+
+31 115.1.909 C I’ll use the same household readings and make the network explicit. I’ll count the traffic for each solver, including synchronization, and compare the first point at which each reaches the same field error. I’ll use the visualization skill for the 3D replay.
+32 115.1.933 C The wiring is a star: the whole-home meter sits at the hub, and each circuit owns its own estimate. I’ll compare the literal read/write loop with an exact Gaussian tree solver and a version that skips messages when a node is already accurate enough. I’ll also let Obelisk cache readings locally, so both sides can use that optimization.
+33 115.1.1011 C At the primary tolerance, the error-aware Gaussian tree averaged 6.24 messages per hour. The accelerated full loop averaged 46.21. When Obelisk cached readings and used the same send policy, it tied the tree in every hour. I’ll verify the packet accounting and show where the accelerated loop’s nine ties occur in the 3D field.
+34 115.1.1055 A **Obelisk’s best implementation tied the conventional solver on message cost.** Across 7,608 held-out hours, both used **47,489 messages** when they cached readings and updated only the nodes that needed them. The accelerated full loop with a network exchange on each sweep needed **7.4× more messages**.
+
+Every solver used the same readings and four-link star. Each had to bring the four-component field within **0.01 kWh** of the same equilibrium twice: after the whole-home reading, then after the circuit reading.
+
+| Implementation | Mean messages per hour | Median |
+|---|---:|---:|
+| Reference full loop, stable Euler | 197,406.16 | 158,989 |
+| Accelerated full loop | 46.21 | 49 |
+| Exact Gaussian tree | 8.00 | 8 |
+| Error-aware Gaussian tree | **6.24** | **7** |
+| Full Obelisk dynamics with the same caching and routing | **6.24** | **7** |
+
+visualize{"path":"/Users/will/Developer/obelisk-v2/lab/constraint_field/sensor_messages/sensor-replay.html","title":"Where Obelisk ties or loses on message cost"}
+
+**Where it lost:** in the median-gap hour, the accelerated loop used **28 messages** to settle the total and **21 more** after the laundry reading. The tree used **4 and 3**. The loop repeatedly sent residuals out and collected updated coordinates. Once a node had the readings and the shared model, it could do that arithmetic locally.
+
+The accelerated loop **won 0 hours, tied 9, and lost 7,599**. In all nine ties, the prior was already accurate enough at both checkpoints. Switching the viewer to **Cached full loop** shows all 7,608 ties. The same pattern held at tighter and looser tolerances.
+
+On this network, **caching and selective transmission earned the savings**. Both architectures could use them. These are simulated point-to-point message counts under reliable links and preloaded priors; hardware energy remains unmeasured. The experiment and replay are uncommitted. [Run record, packet audit, and reproduction commands](/Users/will/Developer/obelisk-v2/lab/constraint_field/sensor_messages/README.md)
+35 115.1.1074 U explain to me how this test is leveraging every dimension of the obelisk model
+
+36 115.1.1077 C I’ll check the sensor test against the repository’s model checklist and the code that counted messages, so I can say exactly which parts affected the result.
+37 115.1.1096 A **The distributed sensor test used all four coordinates of its chosen field. It did not exercise every dimension of Obelisk.** I should have made that distinction when I called it a *full-loop* test. The reciprocal feedback was real. The experiment gave several other parts of the model no way to affect the result.
+
+The clearest way to see the limit is to look at **what the cone actually contributed to a calculation**. Suppose the purchased reading was laundry. In kitchen, laundry, heater/AC, and other-load coordinates, the two active footprints were:
+
+| Cell | What it read from the interior | Where it wrote its correction |
+|---|---|---|
+| Whole-home meter | `kitchen + laundry + heater/AC + other` | Equally into all four coordinates |
+| Laundry meter | `laundry` | Into the laundry coordinate only |
+
+Those two rows are the entire geometry seen by the traffic solver. After the laundry reading arrived, the whole-home cell still retained its earlier measurement. It reread the changing interior, recomputed the discrepancy, and changed its emission. **That is the part of Obelisk this test genuinely put to work.** But rearranging the four sectors around the cone while preserving their membership in the whole-home footprint would produce the same calculations and the same packet counts. [Implemented read and write law](/Users/will/Developer/obelisk-v2/lab/constraint_field/sensor_messages/run.py:25)
+
+### What each part contributed
+
+| Model dimension | What happened in this test |
+|---|---|
+| **Fixed reference `A` and two fields** | The fixed domain was one hour of household energy use. The interior held four estimated loads. The exterior held meter evidence and emitted discrepancies. The apex designated the reference but had no computational role in routing. |
+| **Cone, setpoints, arms, depth, taper, and partner** | The meter construction placed four equal-area sectors in one height band with a common depth profile. The two setpoint heights bounded that band. I chose the sector widths and the whole-home union from the wiring diagram. The distributed solver inherited their overlaps. It never consulted arm direction, meridional partner, contraction toward the apex, or logarithmic depth to decide what to read, what to write, or where to send a message. [Footprint construction](/Users/will/Developer/obelisk-v2/lab/constraint_field/meter_budget/protocol.md) |
+| **Persistent evidence, trace, and two clocks** | The total entered once, then remained active when the circuit reading arrived. Relaxation could take thousands of steps without creating another observation. Each new hour started fresh. The test exercised memory **between readings of one hour**; longer-lived trace and changing-domain dynamics had no role. |
+| **Joint uncertainty, polarity, and where to look** | Conditioning on the total coupled the four loads. Evidence that one circuit drew more could push the estimate of another down. The model used conditional covariance to choose kitchen or laundry by expected reduction in heater error. Both solvers inherited that same choice. With this Gaussian law, the choice depended on historical context and uncertainty; the value of the incoming total could not change it. The traffic comparison therefore did not test an acquisition advantage, an independent polarity axle, or an entropy-based decision. [Probe selection](/Users/will/Developer/obelisk-v2/lab/constraint_field/sensor_messages/run.py:183) |
+| **One-to-one correspondence and the fold** | Both checkpoints scored all four interior coordinates. The two observed readings alone supplied only two constraints on those four unknowns; the prior helped determine the estimate. An independent Gaussian calculation checked the settled field. This run did not independently test reconstruction of the complete interior and exterior *beliefs*, report their full covariance with every prediction, or rerun the disjoint-patch acceptance case on the routing code. |
+| **Agents, activation, and canonical readings** | The residual law restored the field toward an evidence-defined equilibrium. The selective router could leave a node’s estimate stale while the global error stayed within tolerance. I chose that activation rule for packet delivery. The test did not separately operationalize agent targets or measure `L1` operativity, `L2` exterior activation, `L3` organization, the geometric gap, or their validity windows. [Model coverage checklist](/Users/will/Developer/obelisk-v2/lab/specs/applying-all-of-obelisk.md) |
+| **3D Hilbert-space display** | The viewer projected kitchen, laundry, and heater/AC. The fourth coordinate, other equipment, still counted in every pass/fail decision. The display lets you inspect movement through the field; it adds no new mechanism to the solver. |
+
+### What the tie means
+
+I chose a **star network**, gave every node the same wiring and prior tables, made local computation free, and charged for scalar transmissions. The conventional solver could send the two readings and let recipients compute locally. When Obelisk received the same caching and routing policy, it sent the same **47,489 messages**. The two implementations independently reached the required field accuracy. The shared policy explains the packet-count tie. [Protocol and routing assumptions](/Users/will/Developer/obelisk-v2/lab/constraint_field/sensor_messages/protocol.md)
+
+So the finding is narrow: **on this four-sector additive problem, exchanging every residual cost more than sending sufficient readings and reconciling locally.** It leaves open the question you originally wanted tested: whether Obelisk’s richer geometry or organization can tell the system **which distinction to make or where to look** when that answer has not already been supplied in the wiring diagram.
+38 115.1.1105 U then run a test that actually uses all of obelisk. make it figure out where to look without handing it the answer in the wiring. give the strongest conventional model the same inputs and budget and show me in 3D which parts earned their keep.
+
+39 115.1.1108 C I’ll build a blind search task where the useful measurement changes between episodes and each model has to choose its next read from what it has seen. I’ll use the repository checklist and the visualization skill to make each claimed part of Obelisk traceable to a decision, a readout, or an ablation.
+40 115.1.1155 C I’m using handwritten digits from 13 writers held out by UCI. Each policy gets six paid reads from 32 anonymous optical sensors. The sensor wiring is randomized once without labels. The calibration examples are the only place either side can learn which readings distinguish digits.
+41 115.1.1199 C The first comparison is in. Obelisk and the independent Gaussian solver chose the same reads. The exemplar-based search recognized more digits with the same six reads. I’m checking which removals change that result and mapping the individual wins and losses.
+42 115.1.1267 C Replaying the same six readings with both decoders splits the conventional advantage nearly in half. Its choice of sensors adds about 2.2 points, and its interpretation of the readings adds about 2.2 more. I also checked a stronger fixed schedule selected on calibration data. Obelisk’s adaptive choices still beat it by 4.9 points.
+43 115.1.1319 A **Obelisk learned where to look. The strongest conventional model tested still won.** On 1,797 handwritten digits from 13 held-out writers, Obelisk recognized **81.41%** after six reads. The exemplar-based Bayesian model reached **82.64% after five reads** and **85.81% after six**. Obelisk alone got 110 digits right. The conventional model alone got 189 right. [UCI dataset](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits)
+
+Both models saw the same calibration examples and had the same six-read budget. I randomly wired 32 optical sensors to cone addresses before training, independently of the digits and their labels. Every Obelisk trial started at address 5. Its first reading led to five different second addresses and ultimately **736 distinct search paths**. An independent Gaussian solver reproduced every Obelisk choice and prediction. [Protocol and full-model coverage](</Users/will/Developer/obelisk-v2/lab/blind_digit_search/PROTOCOL.md>)
+
+visualize{"path":"/Users/will/Developer/obelisk-v2/lab/blind_digit_search/blind-digit-search.html","title":"Where six reads helped or hurt"}
+
+**Which parts earned their keep**
+
+- **Choosing the next sensor from the readings helped.** With the same decoder, a fixed six-sensor schedule optimized on calibration data scored **76.52%**. Adaptive Obelisk gained **4.90 percentage points**. It also mattered *what* the search was trying to resolve. Choosing sensors to reduce field uncertainty without regard to which digits were still plausible scored **52.92%**.
+- **Repeatedly enforcing old constraints earned no measurable accuracy gain here.** Writing each correction once scored **81.52%**. Cutting the return initially appeared to cost 3.28 points, but that cut also changed the size of each write. Matching the write size narrowed the difference to **0.11 points**, with only six classifications changing correctness.
+- **The cone-specific mechanisms had no individually resolved advantage on this task.** Removing partner-centered depth helped on 11 digits and hurt on 11. Replacing cone shrinkage with learned covariance scored **81.69%**. Refreshing every exterior return scored **81.91%**. The experiment exercised every item in the repository checklist, including the activation and geometric-gap readings. Those readings describe the run and receive no independent accuracy credit. [Paired ablations and numerical checks](</Users/will/Developer/obelisk-v2/lab/blind_digit_search/README.md>)
+
+The conventional lead came from **both search and interpretation**. Giving Obelisk’s decoder the conventional model’s six readings raised accuracy from 81.41% to **83.70%**. Keeping Obelisk’s six readings and switching to the conventional decoder raised it to **83.58%**. The clearest losses were on handwritten **1s** and **2s**. Obelisk’s largest class-specific lead was on **6s**. The 3D view lets you inspect those individual wins and losses, with 49% of calibration field variance visible in the three displayed axes. [Crossed replays](</Users/will/Developer/obelisk-v2/lab/blind_digit_search/diagnostics.json>)
+
+The repository checks and interactive replay checks passed. The experiment is uncommitted.
+44 115.1.1340 U SO FIND A FUCKING WAY FOR OBELISK TO WIN AND THEN WE WILL USE THAT AS SIGNAL FOR WHAT IT IS GOOD AT. THIS IS SIMPLE. FIGURE OUT WHERE OBELISK IS GOOD. THEN WE WILL FIGURE OUT WHAT OTHER TESTS IT WINS AT. AND THEN THAT WILL FUCKING REVEAL WHERE IT HAS AN EDGE. 
+
+45 115.1.1341 C I’ll look for a task where retained constraints could pay off, search on development cases, and freeze the most promising setup before scoring fresh cases. I’ll compare against a conventional solver that can use the same information and report exactly what any win depends on.
+46 115.1.1368 U AND FUCKING USE DIFFERENT WAYS TO IMPOSE THE OBELISK MODEL. YOU DON'T HAVE TO BE RETARDEDLY TIED DOWN TO ONE METHODOLOGY. THE MODEL'S INVARIANTS ARE VERY CLEAR. EVERYTHING ELSE IS OPEN
+
+47 115.1.1371 C I’ll vary how the evidence is represented, how sensor readings map into the cone, and how the next look is chosen. I’ll keep the invariant structure explicit so a win can tell us which choices mattered.
+48 115.1.1428 C The development search found two distinct leads. A continuous field did best at distinguishing three kinds of walking with four reads and four calibration windows per activity. A field built from individual recorded motion patterns did best at recognizing all six activities with two reads. I’ll carry both into the held-out test and check how sensitive each is to the choice of calibration examples.
+49 115.1.1477 C On the nine held-out people, the two-read episodic field scored 66.78%, ahead of all five conventional contenders. The four-read continuous-field lead disappeared. The two-read margin is still uncertain across people, so I’m taking that exact rule to a second lab’s wearable recordings with the settings frozen.
+50 115.1.1573 C The original two-read field lost to the best conventional model on USC. But swapping components exposed a narrower lead on both datasets: when conventional Bayes chose the two readings, the episodic field got more out of those same values. I’m freezing that combination for one independent check on pocket-phone recordings.
+51 115.1.1662 C The frozen decoder test passed on MotionSense. With exactly the same two readings, the episodic field gained 3.40 accuracy points over categorical Bayes and improved results for 14 of 16 held-out people. A flat exemplar decoder scored essentially the same as the field, which narrows the finding to how it interprets sparse readings.
+52 115.1.1679 A **I found a repeatable win for Obelisk in recognizing a whole movement from two partial sensor readings.** The successful version keeps complete recorded movements in the interior. The first reading changes which movements remain plausible. The second reading updates those same possibilities. That lets the model use which values occurred *together* in a real movement.
+
+I tested three ways to impose Obelisk across 27 settings: a continuous field pulled toward activity patterns, a categorical field that reconciles evidence for each activity, and an episodic field built from individual recordings. The continuous field had the biggest development win and **lost on new people**. The episodic field produced the result that transferred. [Experiment and all settings](/Users/will/Developer/obelisk-v2/lab/field_edge_search/README.md)
+
+**The cleanest test gave both decoders exactly the same two readings**, with 16 calibration examples per activity. The first two datasets identified the opportunity. I froze the rule before opening the third.
+
+| Held-out recordings | Categorical Bayes | Obelisk episodic decoder | Gain |
+|---|---:|---:|---:|
+| UCI waist phone | 62.28% | 65.56% | +3.29 points |
+| USC hip sensor | 48.96% | 51.27% | +2.31 points |
+| MotionSense pocket phone, independent confirmation | 63.03% | **66.43%** | **+3.40 points** |
+
+On MotionSense, the gain held for **14 of 16 people** across 7,201 windows. The 95% person-level interval was **+1.78 to +5.15 points**. The USC estimate was less certain and its interval included zero. [Frozen test results](/Users/will/Developer/obelisk-v2/lab/field_edge_search/motion-hybrid.json) · [MotionSense dataset](https://github.com/mmalekzadeh/motion-sense)
+
+**What earned its keep was retaining whole examples when observations were scarce.** A conventional exemplar decoder using the same readings reached **66.46%**, effectively matching Obelisk. When each model chose its own two readings, full episodic Obelisk scored **68.73%** on MotionSense against **68.22%** for the strongest conventional contender. That smaller margin was within uncertainty. The evidence gives us a concrete place to look for further wins: tasks where only a few measurements are affordable and the combination of those measurements identifies a previously observed pattern. The cone geometry’s independent contribution remains unresolved.
+
+[Rotate the 3D fields and replay individual wins and losses](/Users/will/Developer/obelisk-v2/lab/field_edge_search/field-replay.html)
+
+![Three-dimensional Hilbert-space projections of the held-out movement windows. Teal circles mark windows only Obelisk classified correctly, and orange triangles mark windows only categorical Bayes classified correctly.](/Users/will/Developer/obelisk-v2/lab/field_edge_search/two-read-field.png)
+
+The repository checks and all seven interactive replays passed. The experiment is uncommitted.
+53 115.1.1689 U ok take that sparse-read signal into a different domain. try different ways to impose obelisk and find a held-out test where it beats the strongest matched exemplar. same inputs, same budget. show me in 3D what actually earned the win.
+
+54 115.1.1690 C I’ll test sparse reads in a different domain, give the exemplar the same calibration examples and paid measurements, and lock the comparison before scoring the holdout. I’ll also replay the same readings through both models so we can tell whether any gain came from choosing where to look or interpreting what came back.
+55 115.1.1732 C I’m using near-infrared food spectroscopy. Each model will estimate laboratory-measured fat content from two to six wavelength readings. The source provides separate calibration, monitoring, and test samples, plus two extrapolation sets. I’ll give the exemplar both the field’s chosen wavelengths and its own selection procedure.
+56 115.1.1792 C The strongest exemplar on monitoring used a different covariance around each stored spectrum. It essentially tied the best field when each chose its own six wavelengths. On the field’s six wavelengths, the field led. I’ve frozen both panels and their best decoders so the holdout can test that distinction.
+57 115.1.1826 C The food test split three ways. The matched exemplar won on ordinary samples. On the two concentration-shift sets, the field roughly halved its error, but a different exemplar setting chosen after seeing those outcomes could do better. I’ll test a second spectroscopy task on an unopened soil holdout, with residual-corrected exemplars included before scoring.
+58 115.1.1929 C The clearest food result is beyond the calibration range. The highest calibration sample was 49.1% fat; the eight held-out high-fat samples were 54.74–58.50%. The field beat the locked exemplar on all eight. It also beat a local quadratic exemplar selected using high-fat validation folds, so the gain survives a comparator that can extrapolate. I’ll show where the continuous concentration field and the stored examples diverge.
+59 115.1.2037 A **I found a held-out win in food spectroscopy when the quantity being estimated lay beyond every calibration example.** Both models received the same six wavelength readings. On all eight high-fat samples, Obelisk beat the strongest exemplar selected before testing. It cut error from **7.41 to 3.64 fat percentage points RMSE**, a 51% reduction. On ordinary samples, the exemplar won **0.96 to 1.12**. [Tecator data](https://lib.stat.cmu.edu/datasets/tecator) · [Results and controls](/Users/will/Developer/obelisk-v2/lab/sparse_spectroscopy/README.md)
+
+**What earned the win was letting an unseen concentration explain the readings.** I tried linear fields, curved fields, mixtures of stored spectra, and an inverse model that asks *what spectrum would this concentration produce?* The highest calibration example was **49.1% fat**. The eight test samples were **54.74–58.50%**. For one sample measured at **56.60%**, the inverse field estimated **57.23%**; the matched exemplar estimated **49.08%**.
+
+The ablations narrow the claim:
+
+- Restrict the field to recorded concentrations, keeping its fitted spectra and covariance: error rises from **3.64 to 7.48**.
+- Allow unseen concentrations but straighten the learned response curve: error rises to **10.98**.
+- Remove the cone contribution to covariance: error stays at **3.63**. The curved concentration response earned the gain here.
+
+The comparison covered **285 configurations per side**. An extrapolation-capable local quadratic exemplar selected on high-fat calibration folds still scored **6.38**. An exemplar picked *after seeing the eight test outcomes* could reach **2.60**. So the field beat the prospectively selected challengers; the experiment does not establish superiority over every exemplar configuration. [Comparator audit](/Users/will/Developer/obelisk-v2/lab/sparse_spectroscopy/audit.json)
+
+[**Rotate the 3D fields and replay all six readings**](/Users/will/Developer/obelisk-v2/lab/sparse_spectroscopy/spectral-field.html). In the food view, height shows probability assigned above 49.1% fat. Switch to the linear-response control to see why allowing extrapolation alone was insufficient.
+
+![3D food-concentration trajectories and held-out soil spectral fields](/Users/will/Developer/obelisk-v2/lab/sparse_spectroscopy/six-wavelengths.png)
+
+The soil experiment found a different mechanism. Obelisk reduced reconstruction error **34.9%** across 207 held-out spectra. Giving the exemplar Obelisk’s learned wavelength covariance erased the advantage. **The lead worth carrying forward is sparse sensing of a continuously varying quantity whose response can be learned within calibration and tested beyond it.** [Soil results](/Users/will/Developer/obelisk-v2/lab/sparse_spectroscopy/soil-results.json)
+
+Repository checks and the interactive replay passed. The work is uncommitted.
+60 115.1.2046 U ok take that extrapolation signal into another domain. give the strongest conventional nonlinear inverse model the same sparse readings and budget. try different ways to impose obelisk and show me in 3D what earns a held-out win.
+
+61 115.1.2047 C I’ll look for a measured system with a continuous physical quantity and a genuine extrapolation range. I’ll tune conventional nonlinear inverse models alongside several Obelisk realizations, freeze them before scoring, and give both sides the exact same readings.
+62 115.1.2105 C I’m using Oxford’s battery-aging recordings. The question is whether a few voltage readings from the first 30 minutes of discharge can recover the eventual capacity of a worn cell, when calibration contains only healthier cells. Five physical cells will stay sealed during model selection. The conventional models will get the same full calibration curves, discharge physics, and sparse test readings.
+63 115.1.2182 C On the three development cells, the conventional models won on all nine timing panels. I’ll keep that result and try one more realization before opening the five held-out cells. It lets a voltage discrepancy update capacity directly through the learned joint variation of voltage and capacity. I’ll also give the conventional search a local regression that can use the same within-cell and between-cell variation.
+64 115.1.2198 C The comparison is frozen at six voltage readings, from 15 seconds to 30 minutes. On that panel the field edged the conventional ensemble by just 0.02 mAh in development. The conventional model did better with its own six timestamps, so I’ll report that comparison alongside the identical-readings test.
+65 115.1.2220 C On the sealed cells, the six-read field scored 9.71 mAh against 13.82 mAh for the frozen conventional ensemble. It won on four of five cells. One conventional inverse fit reached 6.61 mAh when picked with hindsight. I’ll check which parts of the frozen field earned its advantage and map both the wins and losses in 3D.
+66 115.1.2314 C Moving the field’s two charge-based branches into the conventional ensemble lowered its error from 13.82 to 10.17 mAh. Removing cone overlap from Obelisk raised its error from 9.71 to 10.28. The deepest discharge accounts for much of the headline margin. With that record removed, the field still leads, 9.20 to 10.23 mAh.
+67 115.1.2346 A **The extrapolation signal transferred to battery aging.** From six identical early voltage readings, Obelisk estimated the remaining discharge capacity of worn batteries with **9.71 mAh RMSE**, versus **13.82 mAh** for the conventional ensemble selected before testing. That’s **30% lower error**. The best development-selected conventional nonlinear forward model, inverted on its own, scored **11.36 mAh**.
+
+Calibration covered 651–739 mAh on three physical cells. The primary test covered 150 discharges at 456–630 mAh on five previously unseen cells. Both sides had the same calibration curves, current, timestamps, and six voltage values. Matching the search budget at 1,890 candidates per side selected the same conventional challenger. [Oxford dataset](https://doi.org/10.5287/bodleian:KO2kdmYGg) · [Protocol and full results](/Users/will/Developer/obelisk-v2/lab/battery_inverse/README.md)
+
+[**Open the interactive 3D replay**](/Users/will/Developer/obelisk-v2/lab/battery_inverse/battery-field.html). It opens on the most depleted discharge. Step from zero to six readings to watch the inferred waveform move through three calibration-derived voltage modes. Switch the coloring to **“Intact field versus selected realization”** to see where each mechanism helped or hurt.
+
+![Three-dimensional battery waveform trajectories and held-out errors for the mechanism comparisons](/Users/will/Developer/obelisk-v2/lab/battery_inverse/battery-field.png)
+
+**What earned the win was modeling how charge accumulates as voltage falls.** For each candidate capacity, two branches predicted how much charge would pass between voltage levels or before a voltage threshold was crossed. The six readings then constrained which capacities could explain the discharge.
+
+| Change on the same six readings | Held-out RMSE |
+|---|---:|
+| Frozen conventional ensemble | 13.82 mAh |
+| Give that ensemble Obelisk’s two charge-based branches | 10.17 mAh |
+| Frozen Obelisk | 9.71 mAh |
+| Remove cone overlap from Obelisk | 10.28 mAh |
+| Replace reciprocal capacity with a linear capacity coordinate | 13.17 mAh |
+| Use the two charge-based branches alone | 8.08 mAh |
+
+The advantage was concentrated. Obelisk won on **four of five cells**. On the deepest discharge, the battery delivered **456 mAh**; Obelisk predicted **483**, conventional **534**. Removing that record narrowed the comparison to **9.20 versus 10.23 mAh**. With five independent cells, the paired test gave **p = 0.1875**.
+
+**The edge here is a transferable physical representation.** A conventional direct solver reproduced the entire winning field to numerical precision. A conventional charge-density model picked with hindsight reached **6.61 mAh**, and conventional also won narrowly on the six timestamps each side independently preferred. The evidence favors using sparse readings to constrain a physically plausible discharge beyond the calibration range. The cone contributed a smaller gain on the frozen panel. [Mechanism checks](/Users/will/Developer/obelisk-v2/lab/battery_inverse/audit.json) · [Sensitivity checks](/Users/will/Developer/obelisk-v2/lab/battery_inverse/sensitivity.json)
+
+The experiment and verified 3D replay are under `lab/battery_inverse/`, uncommitted. The strict repository check and all 53 Node tests passed.

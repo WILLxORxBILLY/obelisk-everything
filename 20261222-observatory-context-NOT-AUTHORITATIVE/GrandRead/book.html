@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · What an encounter must leave behind</title>
+<link rel="stylesheet" href="../Grand150/style.css">
+<link rel="stylesheet" href="../Five-01a289a3/Foundations/lib/katex.min.css">
+<script src="../Five-01a289a3/Foundations/lib/marked.umd.js"></script>
+<script src="../Five-01a289a3/Foundations/lib/katex.min.js"></script>
+<style>
+main{max-width:1190px}aside{padding:24px 20px}aside a{padding:8px 3px}aside a.now{border-left:3px solid #efba66;padding-left:8px}header{letter-spacing:.08em;text-transform:uppercase;font-size:12px}h1{font-size:clamp(37px,4.5vw,65px);line-height:1.02}h2{font-size:1.65em}article a{overflow-wrap:anywhere}article li{margin-bottom:.55em}hr{border:0;border-top:1px solid #b8cac0}tr:nth-child(2n){background:#e9eee7}
+.katex{font-size:1.06em}.katex-display{overflow:auto;padding:8px}summary{font:600 16px system-ui;color:#125d56;cursor:pointer}.box{padding:18px 22px;background:#e4ede6;border-left:4px solid #4c796c;margin:1.6em 0}.box input,.box select{border:1px solid #b1c8be;max-width:100%}.box pre{max-height:68vh;overflow:auto;white-space:pre-wrap;padding:14px;background:#faf9f3;line-height:1.55;overflow-wrap:anywhere}footer{font:16px/2 system-ui;border-top:1px solid #c4cec5;padding-top:20px;margin:3em 0}.number{font:small-caps 14px system-ui;letter-spacing:.1em;color:#774c22}#lab table{font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}#lab strong{font-size:1.15em}#lab td{min-width:54px}.metric{font:2.25em Georgia;color:#18584e}.line{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+</style>
+<body><button onclick="el('aside').classList.toggle('on')">Observatory · Chapters and sources</button>
+<aside><strong>OBELISK / OBSERVATORY</strong>
+<small>20 December 2026 · Private edition</small>
+<input id="search" type="search" placeholder="Find chapters or reader notes" aria-label="Search chapter text">
+<select id="kind" aria-label="Collection"><option value="">All collections</option><option>Final report</option><option>Earlier edition</option><option>Codex</option><option>Letta</option><option>Hermes</option><option>Downloads</option></select>
+<small id="total"></small><nav></nav></aside>
+<main><header></header><article></article><footer></footer></main>
+<script>
+const data=BOOKDATA,el=s=>document.querySelector(s),current=()=>data.find(x=>x.id===location.hash.slice(1))||data[0]
+const ids=Object.fromEntries(data.map(x=>[x.file,x.id]))
+function list(){
+ let q=el('#search').value.toLowerCase().trim(),g=el('#kind').value,nav=el('nav'),d=current()
+ nav.replaceChildren()
+ for(let e of data){
+  if(g&&g!==e.group||q&&!(e.title+' '+e.text).toLowerCase().includes(q))continue
+  let a=document.createElement('a');a.textContent=e.title;a.href='#'+e.id;a.onclick=()=>el('aside').classList.remove('on');if(e===d)a.className='now';nav.append(a)
+ }
+ el('#total').textContent=nav.children.length+' of '+data.length+' chapters'
+}
+function body(a,s,file){
+ let formulas=[]
+ if(file.includes('/notes/')){
+  s=s.replace(/\t(imes|heta|au|ext|o\b|frac)/g,(_,q)=>'\\t'+q)
+  s=s.replace(/\\\(([^]+?)\\\)|\\\[([^]+?)\\\]|\$([^\s$][^$\n]{0,350}?)\$/g,(m,x,y,z)=>{
+   let v=x||y||z
+   if(z&&/^\d/.test(z)&&z.includes(' '))return m
+   try{katex.renderToString(v,{throwOnError:true,trust:false})}catch(e){return m}
+   let i=formulas.push([v,!!y])-1;return 'FORMULA'+i+'ENDFORM'
+  })
+ }
+ if(!file.includes('/notes/'))s=s.replace(/\$\$([^\$]+?)\$\$|\$([^\$\n]+?)\$/g,(m,d,f)=>{let i=formulas.push([d||f,!!d])-1;return 'FORMULA'+i+'ENDFORM'})
+ a.innerHTML=marked.parse(s.replace(/<(?=[a-zA-Z!\/])/g,'&lt;')).replace(/FORMULA(\d+)ENDFORM/g,(_,k)=>katex.renderToString(formulas[k][0],{displayMode:formulas[k][1],throwOnError:false,trust:false}))
+ a.querySelectorAll('img,iframe,script,style').forEach(x=>x.remove())
+ for(let l of a.querySelectorAll('a[href]')){
+  let h=l.getAttribute('href').replace(/:\d+$/,'')
+  if(!/^(https?:|codex:|\/|\.\.?\/|[a-zA-Z0-9_-]+[./]|(?:end|review|delta)-)/.test(h)){l.removeAttribute('href');continue}
+  let url=new URL(h,'file://'+file)
+  l.href=url.protocol==='file:'&&ids[url.pathname]&&file!==url.pathname?'#'+ids[url.pathname]:url.href
+ }
+}
+async function loadTexts(d){
+ let bytes=Uint8Array.from(atob(d.raw),c=>c.charCodeAt(0))
+ return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text())
+}
+function tracker(a,d){
+ let q=document.createElement('details');q.className='box'
+ q.innerHTML='<summary>Read the transcript · '+d.count+' positions</summary><small>Historical text only. The timeline marks '+d.masked+' positions unavailable. Inherited messages retain the source ID.</small><input type="search" placeholder="Search this transcript" aria-label="Find text in transcript"><select aria-label="Position"></select><small></small><pre></pre>'
+ if(d.group==="Downloads") {q.querySelector('summary').textContent='Read the export · '+d.count+' pages';q.querySelector('small').textContent='Public text in source order. Page boundaries may cut across messages.'}
+ a.querySelector('h1')?.after(q);if(!q.isConnected)a.prepend(q)
+ q.ontoggle=async()=>{if(!q.open||q.dataset.done)return;q.dataset.done=1
+ let rows=await loadTexts(d),input=q.querySelector('input'),s=q.querySelector('select'),out=q.querySelector('pre')
+ function display(){let v=rows[+s.value];out.textContent=s.options.length?v[2]:'No matching text.';out.scrollTop=0}
+ function match(){
+  s.replaceChildren();let t=input.value.toLowerCase()
+  rows.forEach(([pos,role,txt],i)=>{if(!t||txt.toLowerCase().includes(t))s.add(new Option((i+1)+'  ·  '+pos+'  ·  '+role+'  ·  '+txt.trim().slice(0,68),String(i)))})
+  q.querySelectorAll('small')[1].textContent=s.options.length+' matched · U user / C progress / A answer';display()}
+ s.onchange=display;input.oninput=match;match()}
+}
+function lab(a){
+ let panel=document.createElement('section');panel.className='box';panel.id='lab'
+ panel.innerHTML='<div class="number">Task 85 · live finite replay</div><div class="line"><label>Starting table<select id="world" aria-label="World"></select></label><label>Promise<select id="promise" aria-label="Promise"><option>Answer only</option><option>Leave both ready</option><option>Restore table</option></select></label></div><div id="trace"></div>'
+ a.querySelector('p').after(panel)
+ const worlds=[726,1018,760,924,946,1016,916,734],edges=[]
+ for(let j=0;j<5;j++)for(let k=j+1;k<5;k++)edges.push([j,k])
+ const get=(x,a,b)=>a===b?0:x>>edges.findIndex(([u,v])=>u===Math.min(a,b)&&v===Math.max(a,b))&1
+ function act(x,a){
+  if(!get(x,a,a+1))return x
+  const b=i=>i===a?[i,i+1]:i===a+1?[a]:[i]
+  return edges.reduce((n,[j,k],i)=>{let s=0;for(let v of b(j))for(let w of b(k))s^=get(x,v,w);return n+(s<<i)},0)
+ }
+ for(let x of worlds)el('#world').add(new Option(x,x))
+ function render(){
+  let w=+el('#world').value,x=w,goal=el('#promise').selectedIndex,b=get(act(w,1),2,3),word=['12',b?'12':'121',b?'122211':'1211'][goal]
+  let html='<table><tr><th>Step</th><th>Request</th><th>Reply</th><th>Table</th><th>Ready 1</th><th>Ready 2</th></tr>'
+  for(let j=0;j<=word.length;j++){
+   let k=j?+word[j-1]:-1,y=j?get(x,k,k+1):'—';if(j)x=act(x,k)
+   html+='<tr><td>'+j+'</td><td>'+(j?k:'—')+'</td><td>'+y+'</td><td>'+x+'</td><td>'+get(x,1,2)+'</td><td>'+get(x,2,3)+'</td></tr>'
+  }
+  el('#trace').innerHTML=html+'</table><strong>Answer '+(1-b)+' · '+word.length+' requests</strong><br>'+(x===w?'The original table is back.':'The comparison table changed.')+' The public sequence remains.'
+  if((1-b)!==get(w,0,3)||goal===2&&w!==x||goal===1&&!(get(x,1,2)&&get(x,2,3)))throw Error('incorrect simulated terminal state')
+ }
+ el('#promise').onchange=el('#world').onchange=render;render()
+}
+function view(){
+ let d=current();list();el('aside').classList.remove('on');el('header').textContent=d.group+'    /    '+d.title
+ let a=el('article');body(a,d.text,d.file)
+ if(d.raw){tracker(a,d);let b=document.createElement('section');body(b,d.links,location.pathname);a.append(b)}
+ if(d.id==='Inquiry')lab(a)
+ if(d.id==='Report')a.querySelector('p').after(Object.assign(document.createElement('section'),{className:'box line',innerHTML:'<div><a class="metric" href="#Inquiry">2 · 3 · 6</a><br>Requests for three promises</div><div><a class="metric" href="#Handoff">98 · 100 · 102</a><br>Bits in one progressive record</div>'}))
+ let f=el('footer');f.replaceChildren()
+ for(let n of [data[data.indexOf(d)-1],data[data.indexOf(d)+1]])if(n){let link=document.createElement('a');link.href='#'+n.id;link.textContent=n.title;f.append(link,document.createElement('br'))}
+ scrollTo(0,0)}
+el('#search').oninput=list;el('#kind').onchange=list;onhashchange=view;view()
+</script></body></html>
