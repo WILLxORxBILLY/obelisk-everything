@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' file:; base-uri 'none'">
+<title>Obelisk • Research library</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#1b312e;font:16px/1.55 system-ui;margin:0}header{background:#103b37;color:#f9f5e9;padding:36px max(5vw,calc((100vw - 1160px)/2)) 32px}header a{color:#c5e4d9}nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}a{color:#0e6559;text-underline-offset:3px}h1,h2{font:normal 48px/1.12 Georgia,serif;letter-spacing:-.025em;margin:12px 0}h2{font-size:26px;line-height:1.2}header p{max-width:810px;color:#dae7dd}small,.id{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase}main{width:min(90%,1160px);margin:24px auto 80px}form{display:grid;grid-template-columns:1fr minmax(200px,28%) auto;gap:10px}select,input,button{font:inherit;min-width:0;border:1px solid #9fb6af;border-radius:5px;padding:11px 15px;background:white;color:inherit}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#175449;color:white}button:disabled{opacity:.4;cursor:default}#filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px auto}#filters button,.pager button{padding:6px 10px;font-size:14px}#note{font-size:14px;color:#495f58;max-width:940px}.pager{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid #aac1b7}.pager b{margin-right:auto;font-size:14px}article{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0 24px;border-top:1px solid #bfd0c7;overflow-wrap:anywhere}article h2{margin-top:0}article p{margin:9px 0}article aside{font-size:13px;color:#455d56}article .id{color:#92431b;display:block;font-size:14px;margin-bottom:4px}article div{min-width:0;max-width:890px}.scope,details{font-size:14px;color:#50645e}details{margin-top:8px}summary{cursor:pointer}details p{font:12px/1.5 ui-monospace,monospace}article nav{margin-top:12px}#spot{margin-top:14px}#spot a{color:#fcdb94}strong{font-weight:600}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68a31} @media(max-width:700px){form{grid-template-columns:1fr auto}input{grid-column:span 2}article{display:block}aside{margin-bottom:12px}article .id{display:inline;margin-right:10px}h1{font-size:40px}h2{font-size:23px}}
+</style>
+<header><small>Obelisk &nbsp; / &nbsp; 20 December 2026</small><h1>Research library</h1>
+<p>269 linked records across manuscripts, revisions, individual results, conversations and archives. Some describe the same work. The wider search includes /*COUNT*/ evidence rows and unreviewed leads.</p>
+<nav><a href="Reconciliation.md">Result changes</a><a href="Catalogue.md">Read all entries</a><a href="Papers.csv">Catalogue CSV</a><a href="Coverage.md">Coverage and gaps</a><a href="../obelisk-results-20261220/index.html">Earlier collection</a></nav>
+<nav id="spot">Start with <a href="#MS153">Six modes</a><a href="#P01">Side channels</a><a href="#BR06">Hexagon</a><a href="#MS021">Exchange</a><a href="#ARC-015">Shadow gaps</a><a href="#P30">Signed stars</a></nav></header>
+<main><form id="form"><input aria-label="Search terms" type="search" id="q" placeholder="Search titles, statements, scope, IDs or paths"><select id="section" aria-label="Search scope"></select><button id="reset" type="button">Reset</button></form>
+<div id="filters"></div><p id="note"></p><div class="pager"></div><div id="entries"></div><div class="pager"></div></main>
+<script>const primary=/*INDEX*/;</script>
+<script src="library.js"></script>
+<script>
+const el=(s,t)=>{let a=document.createElement(s);if(t!==undefined)a.textContent=t;return a}, by=id=>document.getElementById(id), q=by('q'),section=by('section'), more=window.library||[], all=primary.concat(more), groups=new Map([['Catalogue',primary],['All evidence',all]]),counts={}, per=24;
+for(const x of all){let k=x[8];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+const fmt=n=>n.toLocaleString('en-US'), norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,''), cache=new Map(), quick=[];
+function jump(k){section.value=k;page=0;show()}
+for(const [k,a] of groups){let o=el('option',k+' · '+fmt(a.length));o.value=k;section.append(o);if(quick.length<7){let b=el('button',k+' '+fmt(a.length));b.onclick=()=>jump(k);quick.push([b,k]);by('filters').append(b)}}
+function link(nav,d,t){if(!d||!(/^https:\/\//.test(d)||d.startsWith('/')))return;let a=el('a',t);a.href=d.startsWith('/')?'file://'+d.split('/').map(encodeURIComponent).join('/'):d;a.target='_blank';a.rel='noopener noreferrer';nav.append(a)}
+let page=0,hits=primary;
+function render(){
+ const box=by('entries');box.replaceChildren();const start=per*page;
+ for(const [i,t,a,b,c,d,l,e,k] of hits.slice(start,start+per)){
+ let art=el('article'),left=el('aside'),body=el('div');left.append(el('span',i),el('strong',k),el('br'),el('span',b));left.firstChild.className='id';
+ body.append(el('h2',t),el('p',a));let sm=el('p',c);sm.className='scope';body.append(sm);
+ let nav=el('nav');link(nav,d,'Source'+(l?' · '+l:''));link(nav,e,'Companion');
+ if(primary.some(x=>x[0]===i)){let j=el('a','Permalink');j.href='#'+i;nav.append(j)}
+ let det=el('details');det.append(el('summary','Show source location'),el('p',d+(l?'  ·  '+l:'')));if(e)det.append(el('p',e));body.append(nav,det);art.append(left,body);box.append(art)}
+ if(!hits.length)box.append(el('p','No matches in this section. Choose All evidence or remove a search term.'));
+ for(const pg of document.querySelectorAll('.pager')){const back=el('button','Previous'),next=el('button','Next');back.disabled=!page;next.disabled=start+per>=hits.length;
+ for(const [b,n] of [[back,-1],[next,1]])b.onclick=()=>{page+=n;render();by('form').scrollIntoView()};
+ pg.replaceChildren(el('b',(hits.length?fmt(start+1)+'–'+fmt(Math.min(start+per,hits.length))+' of ':'')+fmt(hits.length)+' records'),back,next)}
+}
+function show(){let k=section.value,terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);for(const [b,name] of quick)b.setAttribute('aria-pressed',name===k);
+ let rows=groups.get(k);hits=terms.length?rows.filter(x=>{let i=cache.get(x);if(i===undefined){i=norm(x.join(' '));cache.set(x,i)}return terms.every(t=>i.includes(t))}):rows;
+ by('note').textContent=(!more.length?'Extended index unavailable. Keep library.js beside this page. ':'')+(k==='Catalogue'||primary.includes(rows[0])&&k!=='All evidence'?'Status describes source evidence. Two archive entries preserve unresolved references.':'Automated extracts, earlier records and review links can overlap or contain superseded claims. Check the primary text.')+' All search terms must match. Source numbers refer to a recorded line, page or message location.';render()}
+let timer;q.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{page=0;show()},130)};section.onchange=()=>jump(section.value);
+by('form').onsubmit=e=>{e.preventDefault();jump(section.value)};
+by('reset').onclick=()=>{q.value='';history.replaceState(null,'',location.href.split('#')[0]);jump('Catalogue')};
+function openHash(){let id=location.hash.slice(1);if(primary.some(x=>x[0]===id)){q.value=id;section.value='Catalogue';page=0;show();hits.sort((a,b)=>Number(b[0]===id)-Number(a[0]===id));render();by('form').scrollIntoView()}else jump('Catalogue')}
+window.onhashchange=openHash;openHash()
+</script></html>

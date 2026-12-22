@@ -1,0 +1,4365 @@
+OBELISK                                FOUNDATIONAL REDUCTIONS
+
+
+     OBELISK   /   RESEARCH NOTE       •   20 DEC 2026
+
+
+
+     The cost of keeping
+     an answer available
+     What changes when a controller selects the
+     next operation, a reader chooses a question or
+     a reversible device must retain the past?
+
+
+01     The price of a rare command
+
+02     The reversible capacity theorem
+
+03     Which questions are allowed?
+
+04     Why two steps cost 13 instead of 12
+
+05     Sharp quantum tests and memory growth
+
+06     Noisy sums on finite abelian groups
+
+07     Ordered products on every finite group
+
+08     Publication choices across all 64 programs
+
+09     Evidence and prior work
+
+Written proofs, finite checks and publication decisions. Tap a
+chapter to begin. Tap OBELISK to return here.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                             1 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+
+01   /   RESEARCH NOTE                         CONTENTS
+
+
+
+When the best generator
+is expensive to run
+A separation between two minima
+This is the strongest connection in this study. It
+combines the noisy-parity program (01), exact and
+approximate reversible memory (11, D10, J11),
+entropy (F03, F07) and the cost of deciding a
+question late (J17). Its central distinction is
+operational.
+
+Take n ≥ 2 variables in a finite group of size q ≥ 2. A
+fraction t of the time draw uniformly subject to their
+ordered product being the identity. Otherwise draw
+independent uniform symbols. Call the law Pt .  ​
+
+
+
+
+Choose a finite ensemble of product distributions Qw      ​
+
+
+
+
+with positive weights πw averaging to Pt . Ask two
+                           ​              ​
+
+
+
+
+questions of the very same ensemble.
+
+Generation. Under these weights, how much mutual
+information about the common label is revealed by a
+joint output? Its minimum over ensembles is Wyner
+common information CW .        ​
+
+
+
+
+Execution. An external controller now chooses any
+sequence of supported labels. Each label applies a
+fixed reversible operation. After any one stopping
+time the machine must produce a single joint sample
+20 DEC 2026 / PRIVATE RESEARCH                      2 / 76
+OBELISK                                        FOUNDATIONAL REDUCTIONS
+
+with law Qlast up to vanishing worst-case total
+                 ​
+
+
+
+
+variation error. Charge every register, allow no
+intermediate discards, and optimize the logarithm of
+the number of memory states per update for long
+horizons.
+
+This is a requirement on the label-conditioned
+distribution. If only the average law matters, the
+decoder can always ignore the commands and
+sample Pt . The execution result would then have no
+           ​
+
+
+
+
+content. A perpetual stream of readouts is a different
+problem as well.
+
+
+The three prices
+Work in nats for this section. Divide by ln 2 for bits.
+Define f (r) as the entropy deficit relative to uniform
+of a draw that copies one fixed symbol with
+probability r and redraws uniformly otherwise. Write
+               g(t) = f (t1/n ),       ϕ = convlower g.​
+
+
+
+
+With τ the end of its linear segment, set τ = 0 when
+there is no such segment. The proofs later in this
+report give
+                     CW (Pt ) = nϕ(t) − f (t).
+                        ​   ​
+
+
+
+
+For a fixed ensemble, the reversible execution rate is
+the Shannon capacity of w ↦ Qw ,               ​
+
+
+
+
+                     R(Q) = max Iν (W ; X).
+                                       ​   ​
+
+
+
+
+                                   ν
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                  3 / 76
+OBELISK                                                FOUNDATIONAL REDUCTIONS
+
+This follows from the last-letter theorem using
+diagonal output states. A sample from a classical
+channel is equivalent to such a diagonal output by
+measuring or recording in the designated basis. The
+same rate holds with a quantum carrier. In the
+classical upper construction the capacity center and
+all output states are diagonal. Use random shifts
+instead of the phase-and-shift design on diagonal
+inputs, keep the initial seed in the carrier and
+complete injections to permutations.
+
+Let RW be the execution cost of a Wyner-optimal
+          ​
+
+
+
+
+ensemble and R∗ the minimum execution cost over
+                               ​
+
+
+
+
+all product ensembles for Pt . Then            ​
+
+
+
+
+                     RW (t) = {
+                                       0                        t = 0,
+                                       CW (Pmax(t,τ ) )         t > 0.
+                           ​                                ​            ​
+
+
+
+
+                                           ​            ​
+
+
+
+
+For 0 < t < τ we obtain the strict separation
+              CW (Pt ) < R∗ (t) ≤ ng(t) − f (t) < RW (t).
+                 ​     ​           ​                                         ​
+
+
+
+
+For t ≥ τ the two optimizations agree. At t = 0 both
+are zero. The formula for RW and strict inequalities
+                                                   ​
+
+
+
+
+are deductions here. No priority claim is attached to
+them.
+
+
+Proof of the separation
+The positive-radius components of every Wyner
+minimizer use the same radius r and all center tuples
+whose product is the identity. At t < τ there is an
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                   4 / 76
+OBELISK                              FOUNDATIONAL REDUCTIONS
+
+additional uniform component. The equality analysis
+in the group chapters proves this assertion.
+
+For any distribution of active centers, each
+conditional law has deficit nf (r) and probability (1 +
+(q − 1)rn )/q of the identity event. Given this event
+probability, entropy is maximized by making all
+outcomes inside each part of the event partition
+equiprobable. Uniform active centers attain that
+maximum. If an inactive component exists, give the
+active group total weight β . Its optimized mutual
+information is
+                      βnf (r) − f (βrn ).
+
+This is increasing on [0, 1] when rn = τ . Indeed the
+defining tangency rf ′ (r) = nf (r) gives nf (r)/rn =
+f ′ (r)/rn−1 > f ′ (rn ). Therefore the execution
+adversary chooses only active centers. Their tiny
+probability in the original mixture provides no
+protection.
+
+For 0 < t < τ , instead use all uniform constrained
+centers at the smaller radius r = t1/n with no inactive
+component. The maximum mutual information is
+ng(t) − f (t) by the same event argument. This is
+strictly increasing in t up to the join since
+f ′ (r)/rn−1 > f ′ (rn ). Thus the competing
+implementation is strictly cheaper to run.
+
+Every ensemble has capacity at least its mutual
+information under the specified weights. Equality at
+the optimum R∗ = CW would therefore force a Wyner
+                  ​       ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                        5 / 76
+OBELISK                                    FOUNDATIONAL REDUCTIONS
+
+minimizer. This implication requires attainment. Keep
+at most q n components by Carathéodory applied to
+the probability vectors, since pruning cannot increase
+capacity. Pad shorter lists by duplicates. The fixed-
+size tuples of product laws and weights satisfying the
+mixture constraint form a compact set. Channel
+capacity is continuous in the tuple. Zero-weight
+entries of a minimizing list can be removed. This
+proves attainment and the strict left inequality.
+
+
+Sharp order at weak signal
+A second deduction gives the small-t order even
+without a closed form for R∗ . For fixed q, n,
+                                       ​
+
+
+
+
+                R∗ (t) = Θq,n (t2/n )
+                   ​               ​       (t ↓ 0).
+
+The upper bound follows from f (r) = (q − 1)r2 /2 +
+Oq (r3 ). For a lower bound write the ith conditional
+  ​
+
+
+
+
+marginal as U + δwi . The product-event probability
+                           ​
+
+
+
+
+minus 1/q for component w is the sum of ∏i δwi (xi )   ​   ​     ​
+
+
+
+
+over identity tuples. All other terms cancel by
+uniformity and zero total mass. Since its average is
+t(q − 1)/q , some component has some marginal with
+                 ∥δwi ∥1 ≥ [t(q − 1)/q]1/n .
+                       ​       ​
+
+
+
+
+The unconditional marginal is uniform. By convexity
+this component has a partner at least this far away in
+marginal norm. Using them with equal prior and
+applying Pinsker to each relative entropy to their
+midpoint yields
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                 6 / 76
+OBELISK                                FOUNDATIONAL REDUCTIONS
+
+                 R∗ (t) ≥ 18 [t(q − 1)/q]2/n .
+                    ​       ​
+
+
+
+
+For binary parity one can use E ∏i E[(−1)Xi ∣W ] = t to
+                                         ​
+                                                    ​
+
+
+
+
+replace t(q − 1)/q by t in this bound.
+
+For n ≥ 3 the three rates thus have different orders as
+t decreases to zero. Wyner information is linear in t,
+the best worst-case execution grows like t2/n , and
+every Wyner optimizer has a nonzero limiting
+execution cost. This is a statement about the order of
+limits. First take long horizons at fixed positive t, then
+decrease t.
+
+
+Three ways to pay for noisy parity
+  Bits                                        switch 0.852
+   2
+
+
+ 1.5
+
+
+  1
+
+
+ 0.5
+
+
+  0
+       0        0.25             0.5         0.75            1
+           Minimum source information
+           Competing execution cost
+           Execution of the source optimum
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                          7 / 76
+OBELISK                               FOUNDATIONAL REDUCTIONS
+
+The horizontal axis is the probability of enforcing even
+parity instead of drawing three independent bits. The
+vertical axis uses bits throughout. The lower curve
+measures source information. The other two curves
+measure memory growth per reversible update. The
+optimum for execution lies between the lower and
+middle curves. At zero correlation a single uniform
+component suffices. The plateau is open at zero.
+
+
+A three-bit experiment
+For three binary terminals the switch is τ =
+0.85213103 …. The following figures are in bits. The
+middle column gives a feasible competing rate, an
+upper bound on R∗ . It is not asserted to be optimal.
+                        ​
+
+
+
+
+t               Wyner            Competing     Wyner-optimal
+                                               execution
+
+0               0                0             0
+
+0.0001          0.000291         0.004664      1.859151
+
+0.001           0.002908         0.021676      1.859151
+
+0.01            0.029016         0.101166      1.859151
+
+0.1             0.283658         0.477380      1.859151
+
+0.5             1.265698         1.374574      1.859151
+
+At t = 0.001 the alternative costs less than one
+eighty-fifth as much to execute, while revealing more
+information under the source law. The exact
+optimization of R∗ below the transition is open in this
+                    ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                         8 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+work. Restricting to symmetric ensembles would beg
+the key question, since adjoining symmetry images
+can increase channel capacity.
+
+Practical consequence. Before selecting a
+representation, specify who gets to select rare
+commands, whether a history can be discarded and
+which statistic the machine must return. The same
+probability distribution supports sharply different
+costs under these choices.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                    9 / 76
+OBELISK                                                         FOUNDATIONAL REDUCTIONS
+
+
+02       /    RESEARCH NOTE                                                                                              CONTENTS
+
+
+
+The reversible memory
+cost of the last letter
+Statement
+Fix a finite nonempty alphabet X and density
+matrices ρx on Cd . A machine for horizon T consists
+                            ​
+
+
+
+
+of one initial density matrix ω on CD , one unitary Ux                                                                                   ​
+
+
+
+
+on that space per letter, and one fixed output channel
+Φ to Cd . All can depend on T . Only the unitaries run
+before the chosen stopping time. There are no
+intermediate discards, measurements or injections of
+fresh randomness. Write Uw = Uxt ⋯ Ux1 for w =                           ​
+                                                                             ​
+
+                                                                                                         ​
+                                                                                                             ​
+
+
+
+
+x1 ⋯ xt and Δ(A, B) = ∥A − B∥1 /2. The error is
+     ​              ​                                                ​
+
+
+
+
+                        eT =    ​
+                                        sup         ​
+                                                        Δ(Φ(Uw ωUw† ), ρxt ).
+                                                                 ​                               ​
+
+
+                                                                                                                 ​
+                                                                                                                     ​
+
+
+
+
+                                    1≤t≤T , w∈X t
+
+The cost counts the whole memory, including the
+clock. We impose no bound on the descriptions of
+the unitaries or the channel. All logarithms are base
+two except ln.
+
+Theorem. Every sequence with eT → 0 has                                          ​
+
+
+
+
+lim inf T T −1 log DT ≥ C , and a sequence with pure
+                ​                       ​
+
+
+
+
+initial states attains limT T −1 log DT = C , where
+                                                ​                                        ​
+
+
+
+
+ C = max χ(p, ρ),       ​
+                                            χ(p, ρ) = S (∑ px ρx ) − ∑ px S (ρx ).   ​       ​       ​                       ​   ​           ​
+
+
+
+
+             p∈P(X)
+                                                                x                                                        x
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                                       10 / 76
+OBELISK                                                                                FOUNDATIONAL REDUCTIONS
+
+For fixed ε > 0, the minimum dimension DT (ε) with                                                                          ​
+
+
+
+
+eT ≤ ε satisfies
+  ​
+
+
+
+
+           log DT (ε)
+      lim             = R(ε) =         min         max χ(p, τ ).
+                                       ​
+
+
+
+
+               ​                                   ​                                                        ​                       ​
+
+
+
+
+      T →∞     T               τ : ∀x, Δ(τx ,ρx )≤ε p                                       ​       ​
+
+
+
+
+Both conclusions extend to arbitrary alphabets in
+fixed output dimension as specified below. With
+exact pure targets ρx = ∣vx ⟩⟨vx ∣, the minimum        ​               ​       ​
+
+
+
+
+dimension is rT where r = dim span{vx }. Vanishing                                                      ​
+
+
+
+
+error allows a different rate from exact simulation. The
+theorem does not prescribe a speed of convergence
+for eT → 0.​
+
+
+
+
+Entropy lower bound
+Draw each letter independently with law p. Let At be                                                                                     ​
+
+
+
+
+the average memory state after t steps, A0 = ω . Put                                                                    ​
+
+
+
+
+Bt,x = Ux At−1 Ux† and τt,x = Φ(Bt,x ). The latter
+       ​               ​           ​           ​                   ​                    ​
+
+
+
+
+averages over prefixes followed by x, hence lies
+within eT of ρx even if px = 0. Unitary invariance and
+                   ​                       ​                   ​
+
+
+
+
+data processing of Holevo information give
+                   S(At ) − S(At−1 ) = χ(p, Bt ) ≥ χ(p, τt ).
+                               ​                           ​                            ​                                       ​
+
+
+
+
+Summing and using 0 ≤ S(ω) and S(AT ) ≤ log DT                                                                  ​                            ​
+
+
+
+
+gives the converse by uniform continuity in finite
+dimension. Explicitly, for eT ≤ 1/2 the entropy                            ​
+
+
+
+
+continuity bound applied to each letter and to the
+mean gives
+           log DT ≥ S(ω) + T [C − 2h2 (eT ) − 2eT log d] ,
+                           ​                                                       ​            ​                   ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                                          11 / 76
+OBELISK                                                FOUNDATIONAL REDUCTIONS
+
+where h2 is binary entropy. Dimension one is trivial. A
+              ​
+
+
+
+
+related binary bound is Nayak, Theorem 2.3 on serial
+encodings. Knowing a suffix lets a decoder undo it
+before reading the preceding letter. The calculation
+here works directly with the output states.
+
+
+Capacity center
+Choose a maximizing law p∗ and put σ = ∑x p∗x ρx .                             ​       ​
+
+
+
+
+The Schumacher–Westmoreland maximal distance
+condition, Eq. (17) gives
+                      Drel (ρx ∥σ) ≤ C
+                           ​       ​
+                                                       (x ∈ X).
+
+In particular σ covers every output support. To see
+the condition directly, mix the maximizing ensemble
+with weight u on x and write σu = (1 − u)σ + uρx . ​                                        ​
+
+
+
+
+Expanding the new Holevo information as an average
+of relative entropies yields
+   C ≥ (1 − u)C + (1 − u)Drel (σ∥σu ) + uDrel (ρx ∥σu ).
+                                               ​         ​                 ​       ​            ​
+
+
+
+
+Drop the nonnegative middle term and take u ↓ 0
+using lower semicontinuity. Work on the support of σ ,
+of dimension m ≤ d. Use spectral decompositions
+with strictly positive eigenvalues
+                                                             m
+       ρx = ∑ λxa ∣vxa ⟩⟨vxa ∣,
+          ​            ​       ​       ​   ​           σ = ∑ sk ∣k⟩⟨k∣.
+                                                                   ​   ​
+
+
+
+
+                  a                                          k=1
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                             12 / 76
+OBELISK                                                                          FOUNDATIONAL REDUCTIONS
+
+
+One block
+Start with a register of dimension M and append up
+to b output factors of dimension m. These factors are
+included in the clock spaces counted below. For each
+x, sort the multiset of events j/λxa for positive                                  ​
+
+
+
+
+integers j and all its eigenindices a, breaking ties
+deterministically. Let ax (i) be the label of event i and
+                                            ​
+
+
+
+
+nxa (i) the count of label a through event i. Set
+       ​
+
+
+
+
+nxa (0) = 0. At time z the event count is ∑a ⌊zλxa ⌋, so
+       ​                                                                                                             ​
+
+
+
+
+event i occurs between i and i + d. Counting strictly
+earlier events for the lower bound handles ties. Thus
+                iλxa − 1 ≤ nxa (i) ≤ (i + d)λxa .
+                    ​                               ​                                                    ​
+
+
+
+
+For letter x use the isometry on the rank register
+            ∣i⟩ ⟼ ∣nxa (i)⟩ ⊗ ∣vxa ⟩,
+                                ​                                   ​                  a = ax (i),               ​
+
+
+
+
+leaving previous factors untouched. Equal labels have
+distinct ranks and distinct labels have orthogonal
+vectors. Every rank stays at most M .
+
+For the moment take the starting register maximally
+mixed. For a fixed input block prefix x1 … xl , each                                             ​                       ​
+
+
+
+
+eigenindex path a = (a1 , … , al ) occurs with exactly
+                                                ​                       ​
+
+
+
+
+the ranks 1, … , Na , each of mass 1/M . Indeed
+                            ​
+
+
+
+
+N∅ = M and Na1 …aj = nxj aj (Na1 …aj−1 ). Induction
+   ​
+
+                        ​           ​
+                                        ​
+
+                                                        ​   ​
+                                                                ​
+
+                                                                             ​           ​
+                                                                                             ​
+
+
+
+
+gives
+                                                                                                     l
+           ∣Na − MP (a)∣ ≤ ld,                                              P (a) = ∏ λxj aj .               ​
+
+                                                                                                                             ​   ​
+                                                                                                                                     ​
+
+
+
+
+                                                                                                 j=1
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                                           13 / 76
+OBELISK                                                 FOUNDATIONAL REDUCTIONS
+
+The path law is within ld dl /(2M ) in total variation of
+P . Under P the last factor averages to ρxl . The last                          ​
+                                                                                    ​
+
+
+
+
+factor of the actual mixture is therefore within
+bd db /(2M ) in trace distance at every stop in the
+block.
+
+
+The common subspace
+Fix δ > 0 and F = 2b(C+δ) . In the raw completed
+space of dimension M mb , take the span GM of the                                               ​
+
+
+
+
+basis vectors ∣r⟩∣w1 … wb ⟩ in the σ basis satisfying
+                            ​           ​
+
+
+
+
+                                                            b
+              1 ≤ r ≤ M,                    r ≤ MF ∏ swj .              ​
+
+
+                                                                                    ​
+                                                                                        ​
+
+
+
+
+                                                           j=1
+
+This one subspace works for every input block.
+Summing the rank thresholds over w gives
+dim GM ≤ MF . Its orthogonal complement will
+          ​
+
+
+
+
+remain in memory.
+
+To estimate the complementary mass, first sample a
+under the product law P , then independently sample
+wj conditional on aj with probabilities ∣⟨wj ∣vxj aj ⟩∣2 .
+  ​                             ​                                                           ​
+
+                                                                                                    ​       ​
+                                                                                                                ​
+
+
+
+
+This is only a calculation of squared projections. No
+measurement runs in the machine. The independent
+variables
+                  Zj = log λxj aj − log swj
+                        ​
+
+                                            ​   ​
+                                                    ​
+
+                                                                ​
+                                                                    ​
+
+
+
+
+have means Tr ρxj (log ρxj − log σ) ≤ C . Let L ≥ 1
+                    ​
+                        ​
+
+
+                                    ​
+                                        ​
+
+
+
+
+bound the range width of all possible Zj , finite for this                  ​
+
+
+
+
+family. Hoeffding bounds the probability of ∑j Zj >                                                     ​            ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                      14 / 76
+OBELISK                              FOUNDATIONAL REDUCTIONS
+
+b(C + δ) by exp(−2bδ 2 /L2 ). Under the actual path
+law this probability increases by at most bd db /(2M ).
+
+On the remaining pairs (a, w) the rank threshold is at
+least MP (a). Of the Na consecutive ranks, at most
+                            ​
+
+
+
+
+bd + 1 can exceed it, allowing for rounding. For each
+a the conditional weights of the w sum to one and do
+not depend on the rank. Summing over at most db
+paths gives a uniform bound on the mass outside GM             ​
+
+
+
+
+,
+          q(M ) = exp(−2bδ 2 /L2 ) + (2bd + 1)db /M .
+
+The argument uses overlaps of the two eigenbases
+and does not require the states to commute.
+
+
+Reversible transitions
+Take B = ⌈T /b⌉, M0 = (2d)b , Mj+1 = ⌈F Mj ⌉ for 0 ≤
+                        ​              ​         ​
+
+
+
+
+j < B − 1. For each block j = 0, … , B − 1 choose
+independently a uniform unitary from a finite unitary
+1-design on Mj dimensions, for example the cyclic
+                   ​
+
+
+
+
+shifts times the diagonal Fourier phases. Averaging
+conjugation sends any matrix A to (Tr A)I/Mj . We    ​
+
+
+
+
+first analyze the ensemble, then implement a short
+fixed list of choices.
+
+At time zero start in a fixed basis state of the first
+register. At each positive time t = jb + l with 1 ≤ l ≤ b
+, the active space is the rank register of dimension
+Mj times l output factors. The same clock layer also
+   ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                           15 / 76
+OBELISK                                      FOUNDATIONAL REDUCTIONS
+
+has a separate copy of each earlier block's whole
+complementary space G⊥  Mi for i < j . Call these the
+                                 ​
+                                     ​
+
+
+
+
+failure spaces.
+
+   The first transition applies the first design unitary
+   and the first letter isometry. Within a block use only
+   the letter isometry.
+   At l = b the raw block still exists intact. Only if
+   another letter arrives, map the good subspace
+   isometrically into the next register, padding unused
+   coordinates with zero amplitude. Apply that
+   block's design unitary and the incoming letter
+   isometry there. Send the complementary subspace
+   isometrically to its own new failure space in the
+   next clock layer.
+   Each older failure space is copied forward by the
+   identity identification between layers. Its contents
+   never rejoin the active space. All these maps act
+   on orthogonal summands with orthogonal images,
+   retaining even the coherences between the
+   summands.
+
+For each x the maps from clock layers 0, … , T − 1 to
+their successors form a single isometry on their direct
+sum. Extend it to a unitary Ux on the full sum of layers
+                                         ​
+
+
+
+
+0, … , T by matching orthonormal bases of the
+unused domain and range. The clock is internal. The
+single final channel reads the clock and summand,
+returns the last factor on the active space, and
+
+
+20 DEC 2026 / PRIVATE RESEARCH                               16 / 76
+OBELISK                              FOUNDATIONAL REDUCTIONS
+
+returns a fixed state on failure spaces or time zero. In
+particular a stop on a block boundary uses the raw
+last factor before any split.
+
+Condition on all preceding design choices. If the
+incoming active part has mass α, averaging the fresh
+design puts αI/Mj on the new register. The diagonal
+                       ​
+
+
+
+
+active part evolves independently of cross terms
+because no failure space feeds it. Thus the expected
+new failure mass per completed split is at most q(M0 )     ​
+
+
+
+
+, and the expected accumulated failure mass at any
+stop is at most (B − 1)q(M0 ). By convexity, the
+                                 ​
+
+
+
+
+ensemble mean output for each word has error at
+most
+                (B − 1)q(M0 ) + bd db /(2M0 ).
+                             ​              ​
+
+
+
+
+Fixing the choices
+            T
+Let N = ∑t=1 ∣X∣t . Sample K independent full lists of
+                 ​
+
+
+
+
+design choices. For each of the N words, the real
+and imaginary parts of each output entry lie in [−1, 1].
+The probability that any empirical mean part differs
+from its expectation by more than η is at most
+4N d2 exp(−Kη 2 /2). Choose
+           η = 1/T ,       K = ⌈2T 2 ln(8N d2 )⌉ .
+
+Some fixed list of K machines works simultaneously
+for every stop and word. The output trace distance
+from the ensemble mean is then at most d3/2 η/ 2 by    ​
+
+
+
+
+the Frobenius norm bound. Take the orthogonal direct
+sum of these machines, with block diagonal letter
+20 DEC 2026 / PRIVATE RESEARCH                       17 / 76
+OBELISK                                                                                   FOUNDATIONAL REDUCTIONS
+
+unitaries, a pure equal superposition of their initial
+basis states, and a final channel that first dephases
+the summand label. This implements exactly the
+empirical mean, with no outside seed.
+
+Each clock layer has dimension at most BMB−1 db                                                               ​
+
+
+
+
+including all failures. Since F ≥ 1, the recurrence
+gives Mj ≤ F j (M0 + j). Consequently
+                         ​                       ​
+
+
+
+
+       DT ≤ K(T + 1)BMB−1 db ,
+                 ​                                                       ​
+
+
+
+
+ log DT ≤ T (C + δ) + log(M0 + B) + b log d + log(K(T + 1)B),
+                 ​
+
+                     ​
+                                                                                 ​
+
+                                                                                                                   ​
+
+
+
+
+                                                                                     −b   3/2
+       eT ≤ (B − 1)q(M0 ) + bd 2 /2 + d
+                 ​                                           ​
+                                                                                                /( 2T ).
+                                                                                                      ​
+
+
+
+
+Here (B − 1)b < T and K is polynomial in T for fixed
+X, d. With b = ⌈ T ⌉ and δ = b−1/4 , the failure bound
+                                                     ​
+
+
+
+
+is exponentially small in b up to polynomial factors,                                 ​
+
+
+
+
+and the excess cost is o(T ). This proves achievability.
+
+
+Fixed positive error
+Let Bε be the product of the closed trace-distance
+             ​
+
+
+
+
+balls around the targets within the density matrices.
+For any feasible machine, the entropy lower bound
+gives
+        log DT
+               ≥ max min χ(p, τ ) = min max χ(p, τ ).
+                                 ​
+
+
+
+
+                                     ​                   ​                   ​                    ​       ​
+
+
+
+
+           T      p τ ∈Bε           τ ∈Bε p                              ​
+
+
+
+
+The minimax equality follows from compact convex
+domains and continuity. Holevo information is
+concave in p by entropy concavity and convex in τ by
+joint convexity of relative entropy applied to
+∑x px Drel (τx ∥ ∑y py τy ).
+   ​     ​                   ​           ​   ​                   ​   ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                18 / 76
+OBELISK                                FOUNDATIONAL REDUCTIONS
+
+For a minimizer τ ∗ use targets (1 − u)τx∗ + uρx with
+                                                   ​   ​
+
+
+
+
+0 < u < 1. Their distance from ρx is at most (1 − u)ε,
+                                           ​
+
+
+
+
+leaving uε for the vanishing-error construction. For
+each fixed u this meets the required tolerance for all
+sufficiently large T . Taking u ↓ 0 and using continuity
+proves the claimed limit.
+
+
+Exact pure outputs
+Let St be the span of all reachable supports at length
+      ​
+
+
+
+
+t, so St = ∑x Ux St−1 . A Stinespring isometry V for
+          ​    ​   ​       ​
+
+
+
+
+the decoder takes Ux St−1 into vx ⊗ E for its
+                               ​   ​   ​
+
+
+
+
+environment E . Indeed, a state with pure output has
+zero weight on the orthogonal output complement
+and positivity forces its whole support into the stated
+subspace. Take r letters with independent target
+vectors. Their tensor subspaces form a direct sum, as
+seen by applying the dual functionals of those
+vectors. Thus dim St ≥ r dim St−1 and D ≥ rT .
+                       ​                       ​
+
+
+
+
+Conversely, initialize T registers of dimension r in one
+blank vector. Rotate the last register to the front and
+apply a letter-dependent unitary taking the blank to
+the target vector in its span. The arriving register is
+blank for each of the first T steps. Decode the front
+register by the fixed embedding of the span. This
+achieves equality, including r = 1.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                             19 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+
+Arbitrary alphabets
+For any nonempty X in fixed dimension take the
+supremum of C over finite subfamilies. The converse
+follows by restriction. For every γ > 0 choose a finite
+trace-distance γ -net from the family, using total
+boundedness. Assign each letter its representative's
+unitary. This increases error by at most γ and the net
+capacity is bounded by the stated supremum. For
+γ = 1/n choose increasing horizon thresholds
+beyond which each finite construction has error at
+most 1/n and rate at most its capacity plus 1/n. Use
+the largest eligible n at each horizon. This diagonal
+argument needs no uniform spectral gap.
+
+For fixed ε > 0 the same rate formula holds with the
+maximum over p replaced by the supremum over
+finitely supported laws. Indeed, let R∗ be the
+                                         ​
+
+
+
+
+supremum of the finite-subfamily optima. In the
+compact product of all allowed balls, impose one
+closed constraint per finite subset that its
+replacement capacity be at most R∗ . Any finitely
+                                     ​
+
+
+
+
+many constraints hold simultaneously by optimizing
+on their union. Compactness gives a simultaneous
+family, proving the minimum equals R∗ . Apply the
+                                             ​
+
+
+
+
+positive-slack argument to this family and use the net
+construction. Convexity bounds the capacity after
+mixing by (1 − u)R∗ + u log d. The exact pure-output
+                      ​
+
+
+
+
+proof already applies to arbitrary alphabets.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   20 / 76
+OBELISK                                               FOUNDATIONAL REDUCTIONS
+
+
+03   /   RESEARCH NOTE                                                 CONTENTS
+
+
+
+What the reader can ask
+A general rate theorem
+A command x comes from a fixed finite set. At the
+stop one reader asks a question j from a finite menu.
+For each promised pair (x, j) fix a required law pxj on                     ​
+
+
+
+
+a finite output alphabet. Allow total variation error at
+most δ . Other pairs are unrestricted. The query may
+include side information.
+
+A one-step realization consists of states τx of any                ​
+
+
+
+
+common finite dimension and one POVM per
+question. Define
+            K(δ) =         inf           ​   max χ(π, {τx }).
+                                                      ​        ​
+
+
+
+
+                     realizations at δ            π
+
+All message registers count. The infimum is finite
+since the command itself can be stored.
+
+Reduction. Under the reversible dynamics of the
+preceding chapter, the optimal asymptotic rate with
+vanishing uniform error is
+                     Rmenu = lim K(δ).
+                              ​               ​
+
+
+
+
+                                   δ↓0
+
+Time has disappeared from the optimization.
+Arbitrarily high one-step dimensions may still be
+necessary.
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                            21 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+Lower bound. At a step with prior average memory ω
+, the family Ux ωUx† realizes the requested menu
+                ​   ​
+
+
+
+
+because averaging over earlier words preserves every
+error bound. Select a next-symbol law maximizing the
+Holevo quantity of this family. The entropy increase is
+exactly this maximum, at least K(eT ). Choosing laws
+                                    ​
+
+
+
+
+successively uses only the average memory
+determined by previous laws. Sum over steps.
+
+Upper bound. Fix δ > 0 and a realization within δ of
+the infimum. The preceding theorem prepares the last
+commanded state to vanishing error. Apply the
+requested POVM at the stop. First fix a realization,
+then take long horizons, then diagonalize over
+increasingly accurate realizations. This avoids
+assuming uniformity in the one-step dimension. With
+diagonal states the construction uses permutations, a
+randomized initial seed and stochastic decoding. The
+argument also works for distances to convex sets of
+admissible answers.
+
+A single question asking for a state and several
+questions asking for individual measurements lead to
+different optimizations. The latter allows every
+representation realizing the answers. Substituting a
+preferred physical realization gives only an upper
+bound.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   22 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+
+From a finite bank to all horizons
+For exact deterministic answers join commands when
+a jointly admissible query requires different answers.
+Adjacent supports must be orthogonal. Conversely,
+for any query the spans requiring distinct answers are
+mutually orthogonal, so one measurement answers it.
+Thus the next chapter applies to functional side
+information. At positive error a decoder for each pair
+need not give a decoder for a large alphabet.
+
+In J17 take a command to be a vector of cases, one
+per independent study. A question specifies the
+study, demand and reading. Two vectors conflict if
+any coordinate conflicts. Separate component colors
+give a product coloring. The product of the
+component cliques is a matching clique. This
+presupposes full access to the cases at encoding.
+
+For any graph with a clique and coloring of the same
+size N , every length-T string over that clique is
+distinguishable from every other by undoing the
+known common suffix at the rightmost difference.
+Orthogonality forces dimension N T . A cyclic shift
+register initialized at zeros attains the bound. Shift the
+oldest cell to the front and add the current color
+modulo N . Throughout the first T updates that cell
+was unused. Each operation is a permutation.
+
+Consequently the 62-study experiment with a fresh
+case vector per command and one stop has exact
+classical and quantum costs
+
+20 DEC 2026 / PRIVATE RESEARCH                     23 / 76
+OBELISK                                        FOUNDATIONAL REDUCTIONS
+
+                      N = 318 255 ,       DT = N T .
+                                               ​
+
+
+
+
+One shot takes 84 whole bits. The rate is 83.529325
+bits per update. With the worst fixed advance menu it
+is 66.584963, a difference of 16.944363 bits per
+update. The 17-bit difference compares the rounded
+one-shot widths. The advance comparison fixes the
+demands for the experiment. Pooling observations
+changes the rates again.
+
+
+Why small errors preserve this rate
+Even vanishing error cannot change the clique
+exponent for a fixed bank. For a clique symbol i, let
+Bi be the sum of its loss effects against every other
+clique symbol in the pairwise tests. Use spectral
+projector Pi for the interval [0, δ ] of Bi . On true input
+              ​                                    ​           ​
+
+
+
+
+i its rejection probability is at most (N − 1) δ .                 ​
+
+
+
+
+For input j = i, let L be the loss of i against j . Then
+∥ LPi ∥ ≤ δ 1/4 and on a purification vj of the input,
+     ​    ​                                                ​
+
+
+
+
+∥(I − L)vj ∥ ≤ δ . Hence ∥Pi vj ∥ ≤ δ 1/4 + δ .
+                  ​         ​              ​           ​               ​
+
+
+
+
+Sequentially testing the Pi in fixed order succeeds
+                                      ​
+
+
+
+
+with probability approaching one. Indeed, replacing
+each desired projection in the success path by
+identity, starting at the right, costs at most the sum of
+individual norm errors. Fano's inequality on uniform
+clique commands and the entropy increment bound
+give the rate. The constants depend on N .
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                             24 / 76
+OBELISK                                           FOUNDATIONAL REDUCTIONS
+
+
+An exponential gap in dimension
+Take sign vectors of length m = 4r where r is a
+power of two. Query any orthogonal pair with the
+endpoint promise. Normalized vectors form an
+orthogonal representation of dimension m. A
+Sylvester Hadamard matrix supplies a matching
+clique. Thus the quantum cost is exactly mT using a
+fresh zero slot and a vector-preparing unitary. The
+fixed-graph vanishing-error rate is log2 m.             ​
+
+
+
+
+Classically restrict to negative supports of size 2r − 1.
+An independent family avoids intersection r − 1. For
+each member A the elementary symmetric
+polynomial of degree r − 1 on its coordinates, over F2                    ​
+
+
+
+
+, evaluates at B to (∣A∩B∣
+                       r−1
+                           ) modulo two. Expanding
+                                        ​
+
+
+
+
+(1 + z) by binary digits shows this is one exactly for
+       s
+
+s = r − 1 or 2r − 1 in range. The evaluation matrix is
+                                               m
+the identity, so the family has size at most (r−1 ).            ​
+
+
+
+
+Fractional covering gives
+                      m
+                    (2r−1 )
+    RC ≥ log2                        = (1 − h2 (1/4))m − O(log m).
+                             ​
+
+
+
+
+                      m
+                    (r−1 )
+          ​     ​                ​            ​
+
+
+
+
+                         ​
+
+
+
+
+This transfers a classical forbidden-intersection
+argument to a reversible stream. See Frankl's bound
+in the Hadamard graph literature. The input family is a
+deliberately chosen comparison problem.
+
+Counterexample to a uniform robustness claim. At
+fixed error ϵ > 0, hash each command to K =
+⌈1/(2ϵ)⌉ colors with one initially sampled uniform
+random function. Keep those colors and guess fairly
+20 DEC 2026 / PRIVATE RESEARCH                                      25 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+on collision. Each promised edge collides with
+probability 1/K . For fixed graph the seed costs a
+constant in T . Hence the classical rate is at most
+log2 K for any graph. The bound uses pair queries,
+    ​
+
+
+
+
+hidden randomness and a command sequence
+independent of the seed. It does not promise
+correctness after disclosure of the seed.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   26 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+
+04   /   RESEARCH NOTE                       CONTENTS
+
+
+
+Reversible memory
+for a late edge query
+For the graph of disjoint pairs from six points, the
+smallest reversible memory has 13 states at two
+steps, even with quantum updates. A static code for
+the same two symbols with suffix information needs
+only 12. The gap persists at every horizon T ≥ 2. In
+general, the two models agree in exponential rate.
+
+
+Task
+Let G = (V , E) be a nonempty finite simple graph
+and T ≥ 1. A machine starts in one fixed state. Each
+command v ∈ V applies a fixed permutation of the
+state set or a fixed unitary on a finite-dimensional
+complex Hilbert space. The quantum start is a unit
+vector. No intermediate measurement, reset,
+discarded register or external clock is available. The
+machine may depend on T .
+
+After any word of length 1 through T , a query
+presents an edge {u, v}. If the last command was an
+endpoint, the machine must name that endpoint.
+Otherwise either answer is allowed. Each edge has
+one fixed decoder, a function or a two-outcome
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   27 / 76
+OBELISK                                                                    FOUNDATIONAL REDUCTIONS
+
+POVM. Only one query is made. Write DTC , DTQ for                                                    ​           ​
+
+
+
+
+minimum state count and Hilbert dimension at zero
+error. All logs are base two.
+
+
+Exact flags
+Use size ∣X∣ for cardinality or dimension and write
+X ⊥ Y for disjointness or orthogonality. In either
+model the exact optimum is the minimum ∣XT ∣ over                                                            ​
+
+
+
+
+nested sets or subspaces
+            X0 ⊆ X1 ⊆ ⋯ ⊆ XT ,
+                  ​               ​                                ​                ∣X0 ∣ = 1
+                                                                                         ​
+
+
+
+
+and one family Fv ⊆ XT satisfying
+                              ​                   ​
+
+
+
+
+          ∣Fv ∣ = ∣XT −1 ∣,
+             ​                            ​
+                                                          Fu ⊥ Fv
+                                                               ​                ​
+                                                                                    (uv ∈ E),
+                 ∣Fv ∩ Xt ∣ ≥ ∣Xt−1 ∣
+                          ​           ​                    ​           (1 ≤ t ≤ T ).
+
+Necessity. Take Xt to be all states reachable in at
+                                      ​
+
+
+
+
+most t steps, including the start, or their linear span.
+For update Uv set Fv = Uv XT −1 . Then Uv Xt−1 ⊆ Fv ∩
+                      ​                       ​       ​                ​                     ​           ​                  ​
+
+
+
+
+Xt . Perfect decoding separates the two endpoint
+  ​
+
+
+
+
+families. Indeed, if 0 ≤ M ≤ I is the effect for u, every
+reachable vector ending in u lies in its eigenvalue-one
+space and every one ending in v in its kernel. This
+holds across lengths because the decoder is fixed.
+
+Sufficiency. For each v map Xt−1 into Fv ∩ Xt                               ​                    ​                   ​
+
+
+
+
+injectively or isometrically, in increasing order of t,
+retaining every earlier assignment. The intersections
+are nested and the displayed sizes suffice to extend
+an adapted orthonormal basis at each step.
+Complete the resulting map on XT −1 to a permutation                                 ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                           28 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+or unitary on XT . The state after t commands
+                   ​
+
+
+
+
+belongs to Xt and to the last command's Fv .
+               ​                                ​
+
+
+
+
+Membership in Fu , or projection onto it, decodes
+                       ​
+
+
+
+
+edge uv .
+
+
+Static cost
+A static encoder sees the entire length-t word and
+sends one classical message or one quantum state.
+Its decoder is given a position, the suffix strictly after
+it and an edge querying the symbol at that position,
+with the same endpoint promise. Two words admit a
+common query demanding opposite answers exactly
+when their rightmost differing symbols form an
+edge. Indeed, only at this position can the symbols
+differ while the supplied suffix agrees. Such words
+must receive distinct messages or orthogonal
+vectors. These constraints suffice because, for any
+fixed query and suffix, all vectors requiring one
+answer are orthogonal to all requiring the other, so a
+projector suffices.
+
+Reading words backwards gives the lexicographic
+power G[t] = G[G[t−1] ], starting with a singleton. In
+G[H] two distinct vertices are adjacent if their first
+coordinates are adjacent or if those coordinates
+coincide and the second coordinates are adjacent.
+Thus static cost at is χ(G[t] ) classically and ξ(G[t] )
+                           ​
+
+
+
+
+quantumly, with edges requiring orthogonality. See
+Meng and Ramamoorthy, Lemma 2 for the general
+
+
+20 DEC 2026 / PRIVATE RESEARCH                      29 / 76
+OBELISK                                                FOUNDATIONAL REDUCTIONS
+
+static confusion-graph argument under their
+complement convention. Their block source model
+differs from this suffix query.
+
+For r ≥ 1 let b(r) be the smallest ambient size
+supporting a family of size-r sets or subspaces
+indexed by V , disjoint or orthogonal along edges.
+These are the r-fold chromatic number and r-fold
+orthogonal rank, respectively. In either model
+                 a0 = 1,
+                      ​                    at = b(at−1 ).
+                                             ​                 ​
+
+
+
+
+Each first-coordinate fibre needs at least at−1 colors              ​
+
+
+
+
+or span dimensions. Adjacent fibres have disjoint
+palettes or orthogonal spans. Restrict each palette or
+span to size at−1 to obtain the lower bound.
+                  ​
+
+
+
+
+Embedding an optimal smaller code in each assigned
+palette or subspace gives equality. This is the fibre
+argument underlying Cubitt et al., Theorem 27 on
+multiplicativity of projective rank.
+
+
+Rates
+For either model,
+                                                 T
+                          a T ≤ DT ≤ ∑ a t .
+                               ​       ​               ​   ​
+
+
+
+
+                                                 t=0
+
+A final state is a static code because the decoder can
+undo the known suffix and query the remaining prefix.
+For the upper bound, take disjoint or orthogonal
+layers Lt of sizes at . In each Lt for t ≥ 1 choose an
+          ​                ​                      ​
+
+
+
+
+optimal family of size at−1 indexed by commands. For
+                                   ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                          30 / 76
+OBELISK                                                     FOUNDATIONAL REDUCTIONS
+
+each v map Lt−1 bijectively or isometrically onto its
+                                      ​
+
+
+
+
+assigned part of Lt . The domains for different steps
+                                          ​
+
+
+
+
+are disjoint or orthogonal, as are the images. These
+prescriptions therefore extend to one permutation or
+unitary per command on all layers. Decode using the
+union or direct sum of the assigned parts for each
+endpoint.
+
+If G has an edge, b(r) ≥ 2r, so the sum is less than
+2aT . Also b is subadditive by disjoint union or direct
+      ​
+
+
+
+
+sum. Hence b(r)/r → inf r b(r)/r by Fekete's lemma.
+                                                  ​
+
+
+
+
+Since at → ∞, averaging log(at /at−1 ) proves
+                      ​                                 ​        ​
+
+
+
+
+      log DTC                                              log DTQ
+ lim          = log χf (G),                           lim          = log ξf (G).
+                          ​                                          ​
+
+
+
+
+          ​                   ​               ​              ​           ​    ​
+
+
+
+
+ T →∞    T                                            T →∞    T
+Here χf and ξf are the respective infima. The latter is
+              ​                   ​
+
+
+
+
+Mančinska and Roberson's projective rank, §6. No
+attainment is needed. For an edgeless graph both
+costs are one.
+
+
+Classical error
+Even allowing a random initial state, fixed mixtures of
+permutations per command with fresh independent
+randomness, and random decoding, the classical rate
+is log χf (G) for every worst-case error schedule
+                  ​
+
+
+
+
+εT → 0. With deterministic transitions and a single
+  ​
+
+
+
+
+start, majority decoding already removes any worst-
+case error below 1/2.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                               31 / 76
+OBELISK                                       FOUNDATIONAL REDUCTIONS
+
+For the more general model, let Δ be maximum
+degree and δ = ΔεT ≤ 1/2. The fractional coloring LP
+                             ​
+
+
+
+
+covers vertices by independent sets with nonnegative
+weights, minimizing total weight. Its value equals
+inf r b(r)/r by dividing color multiplicities by r and
+    ​
+
+
+
+
+clearing denominators of a rational optimum in
+reverse. Normalize an optimal dual solution to a
+probability μ on V . Every independent set S satisfies
+μ(S) ≤ 1/χf (G). This is the dual witness behind the
+                    ​
+
+
+
+
+maximum graph entropy identity, Simonyi, Lemma 4.
+
+Feed independent commands with law μ. At one step
+let X be the previous state, V ′ the fresh command
+and Y the new state. Given Y , sample answers A to
+every edge using independent decoder coins. This is
+a mathematical coupling of possible classical
+answers. Let S(A) contain the vertices chosen on all
+their incident edges. It is independent. Under the joint
+law, V ′ ∈ S(A) with probability at least 1 − δ by a
+union bound. Under the product of the marginals of
+V ′ and A the probability is at most 1/χf (G). Applying ​
+
+
+
+
+data processing to this event in the relative entropy
+defining mutual information gives
+        I(V ′ ; Y ) ≥ I(V ′ ; A) ≥ (1 − δ) log χf (G) − h2 (δ),
+                                                    ​           ​
+
+
+
+
+where h2 is binary entropy. Conditioned on a
+             ​
+
+
+
+
+command, entropy cannot decrease under a mixture
+of permutations, so H(Y ∣ V ′ ) ≥ H(X). Telescoping
+the increments H(Y ) − H(X) ≥ I(V ′ ; Y ) yields
+                 log D ≥ T [(1 − δ) log χf (G) − h2 (δ)].
+                                          ​                 ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                      32 / 76
+OBELISK                                              FOUNDATIONAL REDUCTIONS
+
+The zero-error construction supplies the matching
+limiting upper bound. This extends the entropy-
+growth method of Nayak's binary automata lower
+bound. The simultaneous classical coupling gives no
+corresponding quantum vanishing-error claim.
+
+
+Six points
+Let G = KG(6, 2). Commands are the 15 unordered
+pairs from [6] and edges join disjoint pairs. For all
+T ≥ 1,
+
+                         3T +1 − 1
+       DTQ = DTC =                 ,                aQ    C
+                                                     T = aT = 4 ⋅ 3
+                                                                    T −1
+                                                                         .
+                             2
+            ​    ​                  ​                 ​                   ​                     ​
+
+
+
+
+The first three online sizes are 4, 13, 40 versus 4, 12, 36
+static. Their ratio tends to 9/8.
+
+Tight representations. A perfect matching of the six
+points is a clique of size three, so b(r) ≥ 3r. Suppose
+rank-r projections Pij realize the bound in dimension
+                                ​
+
+
+
+
+3r. Their sum on each perfect matching is I .
+Subtracting matching identities with the same
+remaining pair gives
+                Pij + Pkl = Pik + Pjl = Pil + Pjk
+                     ​      ​           ​       ​                     ​               ​
+
+
+
+
+for distinct indices. Thus Ai = (Pij + Pik − Pjk )/2 is   ​                   ​           ​
+
+
+
+
+independent of j, k since changing one auxiliary
+index preserves it and any two auxiliary pairs connect
+by such changes. We have Pij = Ai + Aj and  ​                 ​                   ​
+
+
+
+
+∑i Ai = I . For ℓ ∈
+   ​    ​          / {i, j}, express Aℓ using three               ​
+
+
+
+
+indices outside {i, j}. Edge orthogonality gives
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                33 / 76
+OBELISK                                                                    FOUNDATIONAL REDUCTIONS
+
+Pij Aℓ = 0. Expressing Ai on a triple avoiding ℓ now
+       ​       ​                                       ​
+
+
+
+
+gives Ai Aℓ = 0 for i =
+                       ℓ. Multiplying the sum identity
+                           ​   ​
+
+
+
+
+                 2
+by Ai proves Ai = Ai . These are mutually orthogonal
+                   ​                   ​       ​
+
+
+
+
+Hermitian projections, all of rank r/2 by the pair
+sums. This elementary argument is related to Ciardo
+et al., §4.3 and Proposition 6.3 on Kneser rigidity.
+
+Static optimum. Tightness is impossible for r = 1.
+Four independent sets cover the commands, namely
+the stars of points 1, 2, 3 and the triangle of pairs
+inside B = {4, 5, 6}. Hence b(1) = 4 in both models.
+For even r take r/2 copies of each of the six stars,
+giving each pair exactly r colors in 3r states. The
+static recurrence proves the second formula.
+
+Online lower bound. Write mt = dim Xt for                              ​              ​
+
+
+
+
+cumulative reachable spans. We have m1 ≥ 4 and                                                ​
+
+
+
+
+mt ≥ 3mt−1 by the matching clique. If m1 ≥ 5, then
+   ​                               ​                                                      ​
+
+
+
+
+5 ⋅ 3T −1 already exceeds the claimed bound. Suppose
+m1 = 4 and equality holds at some step t, so that the
+           ​
+
+
+
+
+projections onto Uij Xt−1 in Xt have the tight form
+                                           ​       ​               ​
+
+
+
+
+above.
+
+In an orthonormal basis adapted to the six blocks
+ran Ai , a basis matrix for X1 has four independent
+                       ​                                       ​
+
+
+
+
+rows. These touch at most four blocks. Choose two
+untouched blocks i, j . A vector of X1 supported on                               ​
+
+
+
+
+those blocks vanishes on the four independent rows
+and must be zero. Yet Uij applied to the start belongs     ​
+
+
+
+
+to X1 and is a unit vector supported on those very
+                   ​
+
+
+
+
+blocks. This contradiction forces mt ≥ 3mt−1 + 1 at                           ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                    34 / 76
+OBELISK                                   FOUNDATIONAL REDUCTIONS
+
+every step. Starting at m0 = 1 gives the claimed
+                              ​
+
+
+
+
+bound, also valid for permutations by their unitary
+embedding.
+
+Online construction. Put n0 = 1 and nt = 3nt−1 + 1.
+                                  ​              ​              ​
+
+
+
+
+Each state carries a fixed independent set as its label.
+For nt−1 = 2k + b, b ∈ {0, 1}, let Xt consist of k
+          ​                                 ​
+
+
+
+
+copies of every star, one triangle on B , and when b =
+1 one extra copy of each of stars 1, 2, 3. There are
+6k + 1 + 3b = nt states. The multiplicities are
+                  ​
+
+
+
+
+nondecreasing, so retain all earlier states. Choose X0              ​
+
+
+
+
+as one state of X1 .  ​
+
+
+
+
+Every pair belongs to at least 2k + b labels in Xt . For    ​
+
+
+
+
+each command v , inject Xt−1 into states of Xt
+                                      ​                 ​
+
+
+
+
+labeled by a set containing v , extending all previously
+assigned images. Complete each final injection to a
+permutation of XT . The current state's label contains
+                          ​
+
+
+
+
+the last command and cannot contain both endpoints
+of any edge. This proves the online upper bound and
+completes the two formulas.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                              35 / 76
+OBELISK                              FOUNDATIONAL REDUCTIONS
+
+
+05   /       RESEARCH NOTE                       CONTENTS
+
+
+
+When the whole past matters
+A rate from the reverse
+transition graph
+Use the sharp-test model of Program 11. The input
+can be any density matrix on a fixed finite-
+dimensional space. One initial encoding is followed
+by fixed unitary commands. At any prefix of length at
+most T , one chosen yes/no test must reproduce its
+probability. There is no readout along the way. Include
+a finite set of physical channels and finitely many
+projective terminal tests. Assume every pullback of
+every test by every word is still a projection.
+
+Write Aj for the unital algebra generated by the
+              ​
+
+
+
+
+pullbacks up to length j . These stabilize at finite J .
+Indeed a unital completely positive map taking a
+projection to a projection intertwines it through its
+Stinespring isometry, by expanding the squared
+intertwining defect. It therefore acts multiplicatively
+on the algebra generated by such projections.
+Equality at one layer makes that algebra invariant.
+Finite dimension forces equality eventually.
+
+Split the stable algebra as ⨁i Mdi . For each letter a,
+                                 ​
+                                      ​
+                                          ​
+
+
+
+
+let Ma [i, l] count how often sector i occurs when the
+         ​
+
+
+
+
+representation on source sector l is restricted through
+its Heisenberg map. The column identity is
+
+20 DEC 2026 / PRIVATE RESEARCH                       36 / 76
+OBELISK                                                     FOUNDATIONAL REDUCTIONS
+
+∑i di Ma [i, l] = dl . Include identity. Build R by
+   ​   ​   ​           ​
+
+
+
+
+selecting, independently at each destination i, row i
+from one of these matrices.
+
+Rate theorem. Let Λ = maxR∈R ρ(R) with ρ the            ​
+
+
+
+
+spectral radius. Both exact and vanishing-uniform-
+error minimum rates in bits per command equal
+
+                                   log2 Λ . ​       ​
+
+
+
+
+Row selection occurs in the mathematical bound. It
+does not allow a physical controller to inspect an
+unknown sector. The proof below needs only the
+upper direction of the earlier multiplicity construction.
+It provides a separate asymptotic lower bound robust
+to small errors.
+
+
+Exact upper bound
+Put F (x)i = maxa (Ma x)i . Start with one copy per
+               ​           ​   ​    ​
+
+
+
+
+sector. Use layer t of multiplicities F t (1). On layer
+zero the encoder omits only the external multiplicities
+of the physical representation, by projecting onto
+sectors and tracing out the redundant factors. It
+preserves every expectation in the stable algebra.
+
+For each letter, the next representation restricted to
+its source sector description must contain the image
+of the preceding layer. In formulas the isometry V
+satisfies πt+1 (X)V = V πt (αa (X)). The right-hand
+                   ​                    ​       ​
+
+
+
+
+representation has multiplicities Ma F t (1), dominated        ​
+
+
+
+
+by the next layer. Match the copies. As in the graph
+proof, extend these maps between successive
+20 DEC 2026 / PRIVATE RESEARCH                                              37 / 76
+OBELISK                                      FOUNDATIONAL REDUCTIONS
+
+orthogonal layers to one unitary for each command.
+Using a clock here costs at most a factor T + 1
+because identity is included.
+
+For completeness, F t (1) has exponential rate Λ. For
+a lower estimate it dominates Rt 1 for every selection.
+For an upper estimate add η > 0 to every matrix entry
+and normalize the positive map on the probability
+simplex. Brouwer gives a positive eigenvector, and an
+attaining selection gives its eigenvalue as that
+matrix's Perron root. The vector dominates 1 after
+scaling. Iteration bounds the upper growth rate by the
+maximum perturbed spectral radius. Let η decrease
+to zero. This is the independent-row principle of
+Blondel and Nesterov, with a direct proof for this use.
+
+
+Why approximate tests
+still identify sectors
+Let V be the initial simulator encoder's Stinespring
+isometry. For a prefix u set Vu = (Uu ⊗ I)V . For a
+                                     ​            ​
+
+
+
+
+suffix test of length at most J , let P be the physical
+suffix projection and E the corresponding simulated
+effect on memory alone. When ∣u∣ + J ≤ T , the all-
+input promise gives
+                ∥Vu∗ (E ⊗ I)Vu − αu (P )∥ ≤ ϵ.
+                    ​            ​       ​
+
+
+
+
+For Q = αu (P ), write Vu∗ (E ⊗ I)Vu = Q + Δ. Since
+            ​               ​                 ​
+
+
+
+
+E 2 ≤ E , the squared intertwining error is bounded in
+operator order by
+                        Δ − ΔQ − QΔ.
+20 DEC 2026 / PRIVATE RESEARCH                               38 / 76
+OBELISK                                   FOUNDATIONAL REDUCTIONS
+
+This is block diagonal relative to Q, with norm at most
+ϵ. Thus the intertwining error in norm is at most ϵ.                   ​
+
+
+
+
+Every central sector projection Zi is a finite self-
+                                          ​
+
+
+
+
+adjoint polynomial in the fixed suffix projections,
+including a possible constant. Evaluate the same
+polynomial in the simulated effects to obtain
+Hermitian Bi . By telescoping products of
+                      ​
+
+
+
+
+contractions the intertwining error of Bi with αu (Zi ) is
+                                                 ​           ​     ​
+
+
+
+
+at most ci ϵ, where ci is the sum of absolute
+                  ​   ​           ​
+
+
+
+
+coefficients times monomial lengths. These constants
+are independent of T and of the simulator.
+
+On a preparation whose physical state after u lies in
+sector l, thresholding Bi at 1/2 gives the incorrect
+                                      ​
+
+
+
+
+yes/no answer with amplitude at most 2ci ϵ. Test     ​   ​
+
+
+
+
+these projections sequentially until one accepts. On a
+purification the product of correct-outcome
+projections differs from the original vector by at most
+2 ϵ ∑i ci , by telescoping. The failure probability is
+    ​     ​   ​
+
+
+
+
+therefore o(1) uniformly as ϵ → 0. This decoder is
+only a mathematical witness. It needs no access to
+the environment. Constants can be large as the
+physical family varies.
+
+
+Why histories force the same exponent
+Choose a maximizing row selection and a strongly
+connected component with radius Λ. Across an arrow
+l → i one has dl ≥ di . Inside this component
+                          ​   ​
+
+
+
+
+dimensions therefore agree and each nonzero internal
+entry is exactly one. For such an entry the selected
+20 DEC 2026 / PRIVATE RESEARCH                                   39 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+command for row i takes every source state in sector
+l into sector i, by the column identity. It can have no
+other destination on that source.
+
+Read this component backwards. At vertex i its
+outgoing neighbors are all possible predecessors l for
+one known command ai . If identity is selected, use a
+                           ​
+
+
+
+
+zero-length move. Take L = T − J reverse steps from
+a fixed vertex. There are Θ(ΛL ) paths by comparison
+with a positive Perron vector on the component.
+Encode a path as follows. Start from any physical
+state in the final reverse vertex and apply the selected
+commands in forward order. Store only the final
+simulator state.
+
+From the known first reverse vertex undo its
+command, then decode the predecessor sector by
+the preceding argument. For the next symbol the
+information inequality supplies the true earlier reverse
+symbols as side information. Thus for each symbol
+given its predecessors the decoder can undo the
+correct commands and recover that symbol with error
+δ = o(1). It never has to measure the same memory
+twice. This is a sector-valued version of the serial
+encoding argument in Nayak, Theorem 2.3.
+
+For uniform paths, chain rule, data processing and
+Fano with s sectors give
+     log2 D ≥ L log2 Λ − O(1) − L[h2 (δ) + δ log2 s].
+          ​           ​               ​           ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                        40 / 76
+OBELISK                                  FOUNDATIONAL REDUCTIONS
+
+This proves the rate. If Λ = 1 the lower bound zero is
+automatic. The theorem does not say that the
+polynomial growth degree at rate zero is stable to
+approximation.
+
+
+The hidden reset
+J11 has 32 observable states after the observation
+algebra stabilizes. Group them by the final binary
+orientation. Reversing ordinary contact interchanges
+those classes, rotation preserves them and reset
+feeds both into class zero. For a vector constant with
+values u ≥ v on the classes, the reverse demand
+becomes (u + v, u). The initial vector is (1, 1), so the
+rate is
+                               1+ 5
+                log2                = 0.69424 …
+                                    ​
+
+
+
+
+                                 2
+                       ​            ​
+
+
+
+
+bits per step. This upgrades the finite exact
+recurrence to a statement about approximate unitary
+simulators with vanishing worst-case error. Without
+reset the commands are permutations, so a constant
+carrier suffices. The unchanged number of
+observable states cannot predict this rate.
+
+
+A second reduction for Pauli tests
+For n qubits let LT be the binary span of labels of the
+                           ​
+
+
+
+
+Pauli tests pulled back by every permitted Clifford
+word of length at most T . Include the empty word.
+Write b = dim LT and 2r for the rank of its restricted
+                   ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                           41 / 76
+OBELISK                               FOUNDATIONAL REDUCTIONS
+
+commutator form. The dimension of the smallest
+exact reversible simulator, with classical labels
+charged, is
+
+                        DT = 2b−r .
+                            ​         ​
+
+
+
+
+This uses all input states, one initial channel and one
+final binary test. It is valid at each finite horizon, even
+if the test labels are far from a basis and do not all
+commute. In fact any unitary commands whose
+individual pulled-back tests are Paulis through the
+horizon suffice.
+
+Proof. The generated algebra is a direct sum of 2b−2r
+blocks of size 2r , each with equal physical
+multiplicity. Choose a symplectic basis of r pairs plus
+the radical. Each pair generates a full qubit algebra,
+the radical supplies central signs, and every
+nonidentity Pauli is traceless. Orthogonality of Pauli
+labels ensures the 2b products span the algebra. In
+particular all central sectors occur with equal
+dimensions.
+
+Store one copy of each block and remove the
+external multiplicity by a channel as above. The
+minimal representation π therefore has normalized
+trace equal to the physical normalized trace. On the
+algebra at depth T − 1, the representations π and π ∘
+αa have equal trace since the physical operation is
+  ​
+
+
+
+
+unitary. Testing central minimal projections of that
+smaller algebra gives equal multiplicities, so one
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                        42 / 76
+OBELISK                              FOUNDATIONAL REDUCTIONS
+
+unitary intertwines these representations for each
+letter. Iteration works for every admitted word. At
+T = 0 no letter is needed.
+
+The lower bound follows from the quantitative
+argument below at zero error. This is the charged
+finite-horizon specialization of the algebra method.
+Bluhm, Rauber and Wolf, Theorem 7.1 allow free
+classical side information in their compression
+problem.
+
+
+A quantitative converse
+without joint readout
+Choose a maximal isotropic subspace W of LT , of       ​
+
+
+
+
+dimension k = b − r. Fix compatible signs on its
+commuting Paulis. For w ∈ W let ℓw be the shortest
+                                           ​
+
+
+
+
+number of available pulled-back Pauli factors whose
+product equals w up to phase. Write ℓ0 = 0. For    ​
+
+
+
+
+uniform probability error ϵ,
+
+                     D ≥ ∑ (1 − 2ϵℓ2w )+ .
+                                           2
+                                 ​     ​       ​
+
+
+
+
+                           w∈W
+
+For a primitive signed observable P its simulated
+signed contraction A satisfies ∥V ∗ (A ⊗ I)V − P ∥ ≤
+2ϵ. Dilate A on an extra two-level ancilla to the
+reflection with diagonal blocks A, −A and off-
+diagonals I − A2 . Applied to the encoder isometry
+                       ​
+
+
+
+
+with blank ancilla it differs from the ideal intertwiner
+by at most 2 ϵ in norm, by squaring and using P 2 =
+                 ​
+
+
+
+
+I . Compose the dilations with fresh ancillary factors
+
+20 DEC 2026 / PRIVATE RESEARCH                             43 / 76
+OBELISK                                               FOUNDATIONAL REDUCTIONS
+
+and the correct phase. The error is at most 2ℓw ϵ.                             ​    ​
+
+
+
+
+This constructs a hypothetical test on the encoded
+memory. It does not assume the device offers
+coherent control of arbitrary unknown operations.
+
+On each simultaneous sign eigenstate indexed by
+x ∈ Fk2 , the real part of this unitary compressed to
+            ​
+
+
+
+
+blank ancillas has signed expectation at least 1 −
+2ϵℓ2w , by the distance between unit vectors. Write ρx
+    ​                                                                                   ​
+
+
+
+
+for the encoded states. Therefore for Bw =                             ​
+
+
+
+
+2−k ∑x (−1)w⋅x ρx , trace norm is at least the positive
+                    ​             ​
+
+
+
+
+part of that bound. Hilbert-Schmidt Parseval gives
+
+   ∑ ∥Bw ∥21 ≤ D ∑ ∥Bw ∥22 = D 2−k ∑ Tr ρ2x ≤ D.
+                ​       ​   ​             ​   ​   ​                ​       ​
+
+
+
+
+        w                             w                    x
+
+Every label x occurs because all the independent
+commuting signs have equal eigenspace
+multiplicities. No common final decoding channel is
+assumed.
+
+
+What this gives B03a
+If the admitted logical permutations realize every
+binary invertible linear map on k logical bits, a single
+nonzero logical Z test can be pulled back to every
+nonidentity Z parity. Allow sufficiently long words to
+reach each parity. Then
+                                D ≥ 1 + (2k − 1)(1 − 2ϵ)2+ .   ​
+
+
+
+
+Exact simulation costs 2k . This bridge from a gate
+action to a robust memory lower bound is
+independent of the proof of near-linear code distance.
+20 DEC 2026 / PRIVATE RESEARCH                                                     44 / 76
+OBELISK                           FOUNDATIONAL REDUCTIONS
+
+It does not lower-bound the number of physical
+qubits by 2k , nor does it close Problem 6.2.
+
+For the binary detector in F02, reachable labels have
+span given by the graph ball under transvections. On
+a full classical phase space the record count is 2b . On
+an unknown quantum input the corresponding Pauli
+problem costs dimension 2b−r . These are distinct
+experiments. Two anticommuting labels already give
+four classical phase-space answer patterns and a
+two-dimensional quantum system. A classical joint
+assignment of their outcomes is not assumed in the
+quantum proof.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                    45 / 76
+OBELISK                                                 FOUNDATIONAL REDUCTIONS
+
+
+06   /       RESEARCH NOTE                                              CONTENTS
+
+
+
+Wyner common information
+of a noisy sum on a
+finite abelian group
+Statement
+Let G be a finite abelian group of order q ≥ 2, m =
+q − 1, n ≥ 2 an integer, and 0 ≤ t ≤ 1. On Gn take the
+source
+                  Pt (x) = q −n (1 − t + qt 1{∑i xi =0} ) .
+                          ​
+
+                                                            ​   ​
+                                                                    ​
+
+
+
+
+Thus the source mixes independent uniform draws
+with uniform draws conditioned on a zero sum. For
+G = Z/3Z the factor in parentheses is 1 +
+2t cos(2π ∑i xi /3). Define CW as the infimum of
+                      ​           ​                 ​
+
+
+
+
+I(X1 , … , Xn ; W ) over all mixtures of product laws
+         ​                    ​
+
+
+
+
+giving Pt . The coordinates must be mutually
+              ​
+
+
+
+
+independent given W . Use nats and 0 ln 0 = 0.
+
+Put U uniform on G and pr = (1 − r)U + rδ0 for 0 ≤
+                                                ​
+
+
+
+
+r ≤ 1. Define
+                                      (1 + mr) ln(1 + mr) + m(1 − r) ln(1 − r)
+ f (r) = D(pr ∥U ) =
+                  ​                                                            ,​
+
+
+
+
+                                                         q
+
+                                        g(u) = f (u1/n ).
+
+Theorem. With ϕ the greatest convex minorant of g
+on [0, 1],
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                             46 / 76
+OBELISK                                        FOUNDATIONAL REDUCTIONS
+
+                   CW (Pt ) = nϕ(t) − f (t).
+                      ​   ​                              ​
+
+
+
+
+For (q, n) = (2, 2), ϕ = g . Otherwise there is a unique
+a ∈ (0, 1) satisfying af ′ (a) = nf (a). Write τ = an .
+Then
+
+               ϕ(t) = {
+                          tf (a)/τ            0 ≤ t ≤ τ,
+                          f (t1/n )           τ ≤ t ≤ 1.
+                                      ​                      ​
+
+
+
+
+For n = 2, q > 2, one has a = (q − 2)/(q − 1). In
+particular the ternary pair switches at t = 1/4. In all
+cases CW (P0 ) = 0 and CW (P1 ) = (n − 1) ln q . The
+           ​   ​                 ​        ​
+
+
+
+
+parameter restriction excludes negative correlations.
+The theorem concerns the Wyner mutual-information
+objective, distinct from minimizing the entropy of an
+exact synthesis seed.
+
+
+Relation to earlier results
+The many-variable definition is that of Liu, Xu and
+Chen. For two variables, relabeling X2 by inversion  ​
+
+
+
+
+gives the symmetric diagonal source. Witsenhausen
+(1976) gives a two-variable bound in terms of the
+maximum permuted trace and identifies equality
+families. The argument here treats the pair directly.
+The extremal inequality on ordinary probability
+vectors used below is Sakai and Iwata, Theorem 1,
+equation (271). The additional step for n ≥ 3, q ≥ 4 is
+to control the average of the nth powers of the
+nonconstant Fourier magnitudes, which need not be
+equal. These references establish context, without a
+priority claim for this theorem.
+
+20 DEC 2026 / PRIVATE RESEARCH                                   47 / 76
+OBELISK                              FOUNDATIONAL REDUCTIONS
+
+
+Shape of the convex minorant
+Write d = (1 + mr)(1 − r). Then
+                      m 1 + mr                        m
+          f ′ (r) =     ln     ,         f ′′ (r) =     .
+                           1−r
+                       ​         ​                      ​
+
+
+
+
+                      q                               d
+For 0 < r < 1, g ′′ (rn ) has the sign of J = rf ′′ − (n −
+1)f ′ . Differentiating gives
+              m
+        J ′ = 2 [(2 − n) + (1 − n)(m − 1)r + nmr2 ].
+               ​
+
+
+
+
+              d
+In the binary pair case J ′ > 0 and J(0) = 0.
+Otherwise the quadratic is negative just right of zero,
+has only one positive root and is positive at one. Thus
+J first decreases and then increases to +∞, with one
+interior zero. Since (rf ′ − nf )′ = J , the same
+decrease and increase argument gives the unique
+interior root a above. The ratio f (r)/rn decreases up
+to a and increases thereafter. The chord from zero to
+(τ , g(τ )) therefore lies below g and joins it tangentially
+in its strictly convex region. Convexity bounds every
+minorant by this chord on the first interval.
+Substitution gives the stated root for n = 2. In every
+case ϕ is strictly increasing.
+
+
+Conditional products
+and Fourier moments
+For a distribution p let p(χ) = ∑x p(x)χ(x), where χ
+                           ​         ​
+
+
+
+
+ranges over the q characters of G. Define
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                              48 / 76
+OBELISK                                                                                FOUNDATIONAL REDUCTIONS
+                               1
+          Mj (p) = ​             ∑ ∣p(χ)∣j ,
+                                 ​         ​       ​                           D(p) = ln q − H(p).
+                               m
+                                      
+                                     χ=1
+
+We prove below the single-distribution inequality
+                                       D(p) ≥ ϕ(Mn (p)).                           ​                                      (1)
+
+For a mixture component with marginals pi ,                                                                    ​
+
+
+
+
+conditional independence makes the character
+expectation of the sum equal to ∏i pi (χ). Under Pt                                            ​       ​   ​          ​
+
+
+
+
+that expectation is t for each χ =
+                                  1. Taking real parts
+and applying the arithmetic-geometric mean
+inequality gives
+                                                               1
+                                      t ≤ EW               ​     ∑ Mn (pi ).
+                                                                   ​       ​           ​           ​
+
+
+
+
+                                                               n i
+
+The sum has law pt and each sum fiber is uniform, so
+                                               ​
+
+
+
+
+H(Pt ) = n ln q − f (t). By (1), Jensen's inequality and
+           ​
+
+
+
+
+monotonicity,
+
+ I(X1 , … , Xn ; W ) = EW ∑ D(pi ) − f (t) ≥ nϕ(t) − f (t).
+               ​           ​                           ​               ​       ​
+
+
+
+
+                                                               i
+
+For attainment, draw a shift vector S uniformly on
+∑i Si = 0. Given S , draw independently with laws
+      ​        ​
+
+
+
+
+pr (⋅ − Si ). Averaging produces Prn because the noise
+  ​                    ​                                                                   ​
+
+
+
+
+sum has all nonconstant Fourier coefficients rn and
+the shifts make each sum fiber uniform. Use r = t1/n
+on the curved piece. On the linear piece use this
+construction with r = a and probability t/τ , and a
+single independent uniform component otherwise.
+Include the branch and active shifts in W . The cost is
+exactly the lower bound.
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                                     49 / 76
+OBELISK                                               FOUNDATIONAL REDUCTIONS
+
+
+Reduction to minimizers
+of a scalar objective
+Fix λ ≥ 0. The continuous function
+                    Lλ (p) = D(p) − λMn (p)
+                      ​                                  ​
+
+
+
+
+attains a minimum on the simplex. We show that
+every minimizer is a translate of some pr . Since                    ​
+
+
+
+
+Mn (pr ) = rn , this implies
+   ​       ​
+
+
+
+
+               D(p) ≥ λMn (p) + min [g(u) − λu].
+                              ​                   ​
+
+
+
+
+                                  0≤u≤1
+
+Taking the supremum over λ ≥ 0 gives (1), since the
+increasing convex minorant has nonnegative
+supporting slopes on the interior. At Mn = 0 the                 ​
+
+
+
+
+assertion is immediate. At Mn = 1 all character
+                                          ​
+
+
+
+
+magnitudes are one and Parseval forces a point
+mass.
+
+For n = 2, Parseval gives M2 = (q ∑x p(x)2 − 1)/m.
+                                      ​                      ​
+
+
+
+
+For q = 2, 3 and any n, the nonconstant magnitudes
+                          n/2
+coincide, hence Mn = M2 . In all these cases the
+                          ​       ​
+
+
+
+
+objective is a constant plus ∑x p(x) ln p(x) −​
+
+
+
+
+F (∑x p(x)2 ) for a smooth increasing function away
+       ​
+
+
+
+
+from the uniform point, allowing F constant at λ = 0.
+A minimizer has full support since moving mass η
+from a positive atom to a zero atom adds η ln η +
+O(η) to the objective. At a nonuniform minimizer
+stationarity makes ln p(x) − 2F ′ p(x) constant. There
+are at most two distinct values. At the larger of two
+roots b one has 1/b − 2F ′ < 0. If two atoms have this
+value, transferring mass between them has negative
+20 DEC 2026 / PRIVATE RESEARCH                                           50 / 76
+OBELISK                                        FOUNDATIONAL REDUCTIONS
+
+second derivative, since the first derivative of the sum
+of squares is zero in that direction. This excludes a
+repeated larger root and proves the claim in these
+cases.
+
+
+Locating a minimizer
+when q ≥ 4 and n ≥ 3
+Throughout the remaining argument write k = n −
+1 ≥ 2, m = q − 1 ≥ 3 and ℓ = q ln q/m. Fix a
+nonuniform minimizer p which is not a point mass and
+abbreviate M = Mn (p), H = H(p). Then 0 < M < 1.
+                           ​
+
+
+
+
+Comparison with the uniform and point-mass
+competitors respectively yields
+              ln q − H ≤ λM ,                λ(1 − M ) ≤ H.
+
+Eliminating λ gives H ≥ ln q(1 − M ).
+
+Let h(s) = −s ln s − (1 − s) ln(1 − s) and choose the
+unique 0 < e < m/q with
+                     H = H∗ (e) = h(e) + e ln m.
+                               ​
+
+
+
+
+This is the entropy of (1 − e, e/m, … , e/m). Here e is
+an entropy parameter. The actual probability outside
+a heaviest atom is denoted by ε later.
+
+With α = (k + 1)/k , the finite Hausdorff–Young
+inequality has the normalization
+                                   1/(k+1)                    1/α
+
+      ( ∑ ∣p(χ)∣k+1 )                        ≤ (∑ p(x) )
+       1                                                  α
+          ​      ​    ​                               ​             .
+       q χ                                        x
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                          51 / 76
+OBELISK                                         FOUNDATIONAL REDUCTIONS
+
+Indeed the transform from counting measure to
+uniform measure has norm at most one from ℓ1 to ℓ∞
+by the triangle inequality, and is isometric on ℓ2 by
+Parseval. Interpolation gives the displayed bound. By
+the fixed-entropy maximum of the ℓα norm in Sakai
+and Iwata, Theorem 1, the right side is at most the
+norm of (1 − e, e/m, … , e/m). Raising to k + 1 yields
+   1 + mM                                        k
+          ≤ A(e) = ((1 − e)1+1/k + m−1/k e1+1/k ) .
+                 ​
+
+
+
+
+      q
+Consequently
+                                                     mH∗ (e)
+           H∗ (e) ≥ ℓ(1 − A(e)),             λ≤                .          (2)
+                                                              ​
+
+
+
+
+                                                   q(1 − A(e))
+             ​                                                     ​
+
+
+
+
+The next two sections establish the quantitative
+implication
+                                       1      1
+                     e < e0 = min {      ,          }.                    (3)
+                                       2q k(k + 1)ℓ
+                             ​           ​                ​
+
+
+
+
+Why the scalar inequality
+crosses only once
+The function B(e) = H∗ (e) − ℓ(1 − A(e)) vanishes at
+                                   ​
+
+
+
+
+0 and m/q . We show that it has exactly one interior
+zero, crossing from positive to negative. Set
+      1 m(1 − e)                                                   m
+ s=     ln       ,               y = exp(−s),       Pj =                  .
+                                                              exp(js) + m
+       ​                 ​                            ​                    ​
+
+
+
+
+      k    e
+
+Then e = Pk and s decreases from infinity to zero as e
+                     ​
+
+
+
+
+increases. Since A = (1 − e)(1 − e + ey)k ,
+differentiating the original power sum gives
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                         52 / 76
+OBELISK                                          FOUNDATIONAL REDUCTIONS
+
+  d(1 − A)
+           = (k + 1)(1 − y)(1 − e)(1 − e + ey)k−1 > 0.
+              ​
+
+
+
+
+     de
+Put R = dH∗ /d(1 − A), so
+                   ​
+
+
+
+
+                                   ks
+          R=                                           .
+                  (k + 1)(1 − y)(1 − e)(1 − e + ey)k−1
+                                                                     ​
+
+
+
+
+The logarithmic derivative with respect to s is
+ d ln R                                     1     1
+        = L − e − (k 2 − 1)Δ,      L=         −          ,       Δ = e − Pk+1 .
+                                            s exp(s) − 1
+      ​                                      ​           ​                    ​
+
+
+
+
+   ds
+
+For example the s-dependent factor apart from
+s/(1 − y) is (1 + m exp(−ks))k /(1 + m exp(−(k +
+1)s))k−1 . We have 0 < L < 1/2 by exp(s) > 1 + s and
+tanh(s/2) < s/2. Also L′ + L2 ≥ 0, equivalent to s ≥
+2 tanh(s/2).
+For e ≥ 1/2 the derivative of ln R is negative. For
+1/5 ≤ e ≤ 1/2 use
+                       e(1 − e)(1 − y)
+             Δ=                        ≥ e(1 − e)(1 − y).
+                         1 − e + ey
+                                        ​
+
+
+
+
+If ks ≥ c > 0, then (k 2 − 1)(1 − y) ≥ 3(1 − exp(−c/2))
+. Indeed (k 2 − 1)(1 − exp(−c/k)) increases for k ≥ 2
+by differentiation and exp(c/k) − 1 ≥ c/k . The three
+ranges below give lower bounds for e + (k 2 − 1)Δ,
+each strictly above 1/2.
+
+Range of e                  Lower bound on            Lower bound on
+                            ks                        e + (k 2 − 1)Δ
+[1/5, 1/4]                  ln 9                      1/5 + 3(4/25)(1 −
+                                                      1/3)
+[1/4, 3/10]                 ln 7                      1/4 + 3(3/16)(1 −
+                                                      1/ 7)  ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                           53 / 76
+OBELISK                                                FOUNDATIONAL REDUCTIONS
+
+Range of e                  Lower bound on                 Lower bound on
+                            ks                             e + (k 2 − 1)Δ
+[3/10, 1/2]                 ln 3                           3/10 +
+                                                           3(21/100)(1 −
+                                                           1/ 3)  ​
+
+
+
+
+For e < 1/5 we have ks > ln 12. Using Pk+1 < e gives                      ​
+
+
+
+
+                                                                    1
+    (ln Δ)′ = −k(1 − e) + (k + 1)Pk+1 +
+                                                                exp(s) − 1
+                                                           ​                       ​
+
+
+
+
+                      3  1   k
+                ​                                                                      ​
+
+
+
+
+                    <− k+ +      − L < −L ≤ (ln L)′ .
+                      5  5 ln 12
+                        ​          ​           ​
+
+
+
+
+Also (ln e)′ = −k(1 − e) < −L. Thus both e/L and
+Δ/L decrease strictly to zero with increasing s in this
+range. The sign of (ln R)′ changes exactly once, from
+negative to positive. Therefore R has a unique
+minimum.
+
+At e ↓ 0 we have R → ∞, and at e ↑ m/q we have
+R → qk/(k + 1) > ℓ. The latter follows from ln(m +
+1)/m ≤ ln 4/3 < 2/3. Since B vanishes at both
+endpoints and its derivative has the sign of R − ℓ, the
+minimum of R must be below ℓ. The derivative signs
+in increasing e are successively positive, negative,
+positive. Hence B crosses zero once in the interior as
+asserted.
+
+
+An explicit test point for the crossing
+Put y0 = (e0 /[m(1 − e0 )])1/k and
+      ​             ​                      ​
+
+
+
+
+                                                               k−1
+          B0 = 1 + (1 − e0 )k(1 − y0 ) (1 −                        e0 ) .
+                                                                2
+            ​                          ​           ​                  ​       ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                    54 / 76
+OBELISK                                                   FOUNDATIONAL REDUCTIONS
+
+For 0 < e ≤ e0 , the identity A = (1 − e)(1 − e(1 − y))k
+                   ​
+
+
+
+
+implies
+      1 − A ≥ eB0 ,            ​       H∗ (e) ≤ e [ln(m/e) + 1 − e/2] . (4)
+                                         ​
+
+
+
+
+For the first inequality use 1 − (1 − u)k ≥ ku − k(k −
+1)u2 /2 at u = e(1 − y) and y ≤ y0 . For the second use   ​
+
+
+
+
+−(1 − e) ln(1 − e) ≤ e − e2 /2 by the logarithmic
+series. We will prove
+                   ℓB0 > ln(m/e0 ) + 1 − e0 /2.
+                                   ​          ​                ​                      (5)
+
+This gives B(e0 ) < 0, proving (3) by (2) and the single
+                           ​
+
+
+
+
+crossing.
+
+To check (5) uniformly, put V = ln(m/e0 ), z = V /k . Its              ​
+
+
+
+
+left side minus right side is bounded below by
+                                                                              1
+ F (m, k) = ℓ − V − 1 + (kℓ − 1/2)(1 − exp(−z)) −                                   .
+                                                                           k(k + 1)
+                                                                                              ​
+
+
+
+
+Indeed (1 − e0 )(1 − (k − 1)e0 /2) ≥ 1 − (k + 1)e0 /2
+                       ​                          ​                           ​
+
+
+
+
+and k(k + 1)ℓe0 ≤ 1. Moreover  ​
+
+
+
+
+                                                 e0
+ y0 − exp(−z) = exp(−z)((1 − e0 )−1/k − 1) ≤            ,
+                                                                                  ​
+
+
+
+
+                                             k(1 − e0 )
+                                                      ​                                   ​
+
+
+
+
+                                                                                      ​
+
+
+
+
+by concavity of x1/k . The resulting loss after
+multiplication by kℓ − 1/2 is at most ℓe0 ≤ 1/[k(k +               ​
+
+
+
+
+1)], since ℓe0 ≤ 1/(2k).
+               ​
+
+
+
+
+For fixed m, extend k to real k ≥ 2. On either smooth
+branch of V = ln m + ln max{2q, k(k + 1)ℓ} put b =
+∂k V . Then b = 0 or b = 1/k + 1/(k + 1) ≤ 5/6. Since
+  ​
+
+
+
+
+V ≥ ln(18ℓ) > ln 33 > 2, we have z ≥ b.
+Differentiation gives
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                55 / 76
+OBELISK                                          FOUNDATIONAL REDUCTIONS
+                                                z−b            2k + 1
+ ∂k F = ℓ[1 − (1 + z − b) exp(−z)] − b +            exp(−z) + 2         .
+                                                 2k          k (k + 1)2
+   ​                                                ​                       ​
+
+
+
+
+The first two terms together are at least ℓ(1 −
+exp(−b)) − b ≥ 0, since (1 + z − b) exp(−z) ≤
+exp(−b) and ℓ ≥ 4 ln 4/3 > 1 + 5/6, with 1 −
+exp(−b) ≥ b/(1 + b). Hence F increases with k ,
+including across the continuous branch transition.
+
+For m ≥ 10 and k = 2, differentiate with respect to
+ln m. Then ℓ′ = 1 − ln q/m, 0 < V ′ ≤ 2, and
+           F ′ ≥ (1 − ln q/m)(3 − 2 exp(−V /2)) − 2 > 0.
+
+Indeed V ≥ ln 220 and ln q/m ≤ ln(11)/10. These
+monotonicities leave the following finite checks. Each
+entry is a strict lower bound, rounded down.
+
+Quantity                    m in order                  Lower bounds
+
+F (m, 2)                    5, 6, 7, 8, 9, 10           0.143, 0.272, 0.342,
+                                                        0.408, 0.471, 0.530
+
+F (m, 3)                    3, 4                        0.367, 0.687
+ℓB0 − V − 1 + e0 /2 3, 4
+       ​                ​                               0.016, 0.181
+at k = 2
+
+For a rational verification of the table, evaluate
+exp(−z) as (e0 /m)1/k . Enclose the square and cube
+                    ​
+
+
+
+
+roots of the indicated numbers in [0, 1] by 50
+bisections with rational power comparisons. For
+logarithms of positive rational endpoints x, scale by
+2j so w = x/2j ∈ [1, 2] and use ln x = j ln 2 + ln w.
+For v = (w − 1)/(w + 1) the first 20 terms
+    19
+2 ∑i=0 v 2i+1 /(2i + 1) bound ln w from below with
+            ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                         56 / 76
+OBELISK                                     FOUNDATIONAL REDUCTIONS
+
+error at most 2v 41 /[41(1 − v 2 )]. The same bounds
+apply to ln 2. Using interval endpoints throughout
+gives the stated strict inequalities. This completes (5).
+
+
+The tail of an optimizing
+distribution is uniform
+Translate a heaviest atom of p to zero and set ε =
+1 − p(0). From (3),
+                                1 + ln(2q 2 )   1 + ln 32
+ H = H∗ (e) < H∗ (1/(2q)) ≤                   ≤           < ln 2.
+                                     2q             8
+          ​         ​                                    ​       ​
+
+
+
+
+Since H ≥ − ln p(0), we have ε < 1/2. Also H ≥ h(ε)
+by grouping the tail. Because e < 1/(2q),
+                                    1 − 2e
+              h(2e) − h(e) ≥ e ln          > e ln m.
+                                      2e
+                                                 ​
+
+
+
+
+Thus h(ε) ≤ H < h(2e) and ε < 2e. Combining (2),
+(4), and (5),
+     λεk(k + 1)q   k(k + 1)e[ln(m/e) + 1 − e/2]
+                 <
+         2m
+                        ​                                                ​
+
+
+
+
+                                 B0          ​
+
+
+
+
+                   k(k + 1)e0 [ln(m/e0 ) + 1 − e0 /2] (6)
+                 ≤
+                                        ​                    ​       ​
+
+
+                            ​                                                        ​
+
+
+
+
+                                                                                 ​
+
+
+
+
+                                  B0                 ​
+
+
+
+
+                 < k(k + 1)e0 ℓ ≤ 1.​
+
+
+
+
+Here u[ln(m/u) + 1 − u/2] is increasing on (0, e0 ]                          ​
+
+
+
+
+since its derivative is ln(m/u) − u > 0.
+
+Let p∗ have mass 1 − ε at zero and ε/m elsewhere,
+and write δ = p − p∗ . The difference has zero sum and
+δ(0) = 0. If v is the conditional law on the tail,
+Pinsker's inequality in nats gives
+
+20 DEC 2026 / PRIVATE RESEARCH                                               57 / 76
+OBELISK                                                             FOUNDATIONAL REDUCTIONS
+
+                                  ∗   ∥δ∥21   ∥δ∥22
+           D(p) − D(p ) = εD(v∥Um ) ≥       ≥       .
+                                                                            ​       ​
+
+
+
+
+                                       2ε
+                                                            ​                   ​       ​
+
+
+
+
+                                               ε
+For the last step the positive and negative parts each
+have mass ∥δ∥1 /2, so their squared norms sum to at
+                              ​
+
+
+
+
+most ∥δ∥21 /2.    ​
+
+
+
+
+All the nonconstant coefficients of p∗ equal r = 1 −
+qε/m. The Hessian of z ↦ ∣z∣k+1 on the complex unit
+disk, viewed as a real plane, has operator norm at
+most k(k + 1) by radial differentiation. Every line
+segment between the two probability transforms
+stays in this disk. The linear terms in Taylor's formula
+cancel on summing, since ∑χ=1     (χ) =
+                                   δ       qδ(0) −              ​
+
+
+
+
+∑x δ(x) = 0. Parseval therefore yields
+   ​
+
+
+
+
+                                      k(k + 1)              k(k + 1)q
+ Mn (p) − Mn (p∗ ) ≤                           ∑ ∣δ (χ)∣2 =           ∥δ∥22 .
+                                        2m                     2m
+       ​              ​                       ​         ​                                   ​    ​
+
+
+
+
+                                                   
+                                                  χ=1
+
+By (6), Lλ (p) > Lλ (p∗ ) unless δ = 0. This proves that
+              ​                   ​
+
+
+
+
+every minimizer is a translate of pr , and completes (1)                ​
+
+
+
+
+and the theorem.
+
+
+Equality and the number
+of distinct components
+For 0 < t < 1 choose a supporting slope of ϕ at t.
+Equality in the bound forces each marginal in almost
+every component to minimize Lλ . Thus each is a                     ​
+
+
+
+
+translate of pr at a contact point rn of g with the
+                          ​
+
+
+
+
+supporting line. On the linear piece the only choices
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                              58 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+are r = 0, a. Beyond the join the only choice is r =
+t1/n . In the strictly convex binary pair case there is
+only the latter choice.
+
+Equality in the arithmetic-geometric mean inequality
+forces all radii within a component to coincide.
+Equality in taking real parts forces χ(∑i Si ) = 1 for
+                                           ​   ​
+
+
+
+
+every nonconstant character on each positive-radius
+component, hence the shifts sum to zero. The
+positive-radius probability is t/τ on the linear piece
+and one on the curved piece. At the join this forces all
+components active. For a common positive radius the
+conditional shift law is uniquely determined, since
+convolution with p⊗n r has no zero Fourier coefficient.
+                       ​
+
+
+
+
+The uniform shift law on the zero-sum subgroup
+already gives the desired source, so it is the unique
+such law.
+
+After merging identical components, there is one at
+t = 0, exactly 1 + q n−1 for 0 < t < τ when a chord
+exists, and exactly q n−1 otherwise for t > 0. At t = 1
+every product law supported on the zero-sum fiber
+must be a point mass, giving the same count directly.
+These are counts for mutual-information optimizers.
+They do not determine the fewest product terms in an
+unconstrained decomposition.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                      59 / 76
+OBELISK                                                         FOUNDATIONAL REDUCTIONS
+
+
+07    /           RESEARCH NOTE                                                         CONTENTS
+
+
+
+Ordered products
+without commutativity
+All finite groups
+The preceding formula survives removal of
+commutativity. Take any finite group G and replace
+zero sum by the ordered constraint x1 ⋯ xn = 1G .                       ​           ​                ​
+
+
+
+
+The mixture is uniform noise with weight 1 − t and the
+uniform constrained law with weight t. For 0 ≤ t ≤ 1
+the value, the threshold and the counts of optimizing
+components depend only on q = ∣G∣ and n. Logs in
+this chapter are natural.
+
+Reduction. Let Lx be the q by q left-regular​
+
+
+
+
+permutation matrix and P the averaging projection
+onto constants. Put
+                                                                          Tr ∣Bp ∣n
+     Ap = ∑ p(x)Lx = P ⊕ Bp ,                                    Mn (p) =           .
+                                                                                                 ​
+
+
+
+
+                                                                           q−1
+          ​             ​               ​                           ​                                    ​
+
+
+
+
+                    x
+
+Here the direct sum denotes the trivial block and its
+orthogonal complement, with P acting as identity on
+constants. Each Bp is a contraction. Crucially  ​
+
+
+
+
+Tr Lx = q 1x=1G and the Lx are Hilbert-Schmidt
+              ​
+                                ​
+                                    ​                       ​
+
+
+
+
+orthogonal. For a product component,
+                  q Pr[X1 ⋯ Xn = 1G ] − 1 = Tr(Bp1 ⋯ Bpn ).
+                            ​                       ​   ​
+
+                                                                            ​
+                                                                                ​
+
+                                                                                         ​
+                                                                                             ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                                   60 / 76
+OBELISK                                     FOUNDATIONAL REDUCTIONS
+
+Schatten Hölder followed by arithmetic-geometric
+mean bounds the right side by (q − 1) ∑i Mn (pi )/n.        ​       ​
+
+
+
+
+Averaging recovers the same scalar constraint as in
+the abelian argument. No cyclic reordering of
+commands is needed.
+
+
+The three checks for the scalar lemma
+Second moments. Tr ∣Ap ∣2 = q ∑ p(x)2 by​
+
+
+
+
+orthogonality. This covers n = 2, and groups with two
+or three elements were already covered. Mn = 1          ​
+
+
+
+
+forces M2 = 1 and hence a point mass. A distribution
+                    ​
+
+
+
+
+concentrated at a point plus uniform noise with radius
+r has all nontrivial singular values equal to r.
+
+Interpolation. Fix left and right singular bases uj , vj                    ​   ​
+
+
+
+
+of Ap . For scalar input z use the linear map z ↦
+        ​
+
+
+
+
+(⟨uj , Az vj ⟩)j . Its counting-to-uniform norms from ℓ1 to
+    ​       ​   ​               ​
+
+
+
+
+ℓ∞ and from ℓ2 to ℓ2 are at most one. For the latter,
+bound squared diagonal mass by the full matrix
+squared norm. Scalar interpolation with these fixed
+bases gives exactly the required inequality for (1 +
+(q − 1)Mn )/q on setting z = p. Thus the localization
+                        ​
+
+
+
+
+proof above applies word for word to these singular
+moments.
+
+Taylor bound. Translate a heaviest atom to the
+identity by left multiplication, which preserves
+singular values. For the equal-tail competitor Bp∗ = rI                 ​
+
+
+
+
+. Write E = Bp − rI . Then Tr E = 0 and ∥E∥2F =
+                                    ​                           ​
+
+
+
+
+q∥p − p∗ ∥22 . For every contraction X ,
+                            ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                          61 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+                                                 ∥X − rI∥2F .
+                                          n(n−1)
+ Tr ∣X∣n ≤ mrn + nrn−1 ℜ Tr(X − rI) +        2         ​        ​
+
+
+
+
+To see this, dilate X to the Hermitian off-diagonal
+block matrix with blocks X, X † and likewise for rI .
+For Hermitians A, B so obtained apply scalar Taylor
+to ∣s∣n at each eigenvalue of A evaluated at each
+eigenvalue of B , weighted by squared eigenvector
+overlaps. Summation gives the trace inequality
+because the weighted sum of squared differences is
+∥A − B∥2F . Divide by two. This proof also handles
+              ​
+
+
+
+
+repeated and zero singular values. The equal-tail
+exclusion now follows from the same strict bound (6).
+
+
+Equality and a broader consequence
+For a center tuple s, each conditional coordinate
+equals si with probability r and otherwise is an
+          ​
+
+
+
+
+independent uniform redraw. If even one redraw
+occurs, averaging over the uniform constrained
+centers makes the whole output uniform, since any
+proper projection of the constrained law is uniform.
+Otherwise the ordered product remains the identity.
+This proves attainment.
+
+At equality each marginal minimizes the same scalar
+objective as in the abelian case. The trace condition
+for active centers reduces to Tr Bδs1 ⋯sn = q − 1,
+                                      ​    ​
+                                               ​
+                                                   ​
+
+
+
+
+forcing ordered product identity. The one-coordinate
+noise kernel is rI + (1 − r)P , invertible for r > 0. Its
+tensor power uniquely determines the active center
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                             62 / 76
+OBELISK                                   FOUNDATIONAL REDUCTIONS
+
+distribution. It is uniform on the constrained set,
+which need not be a subgroup of Gn . The counts of
+distinct conditional laws are unchanged.
+
+A bound beyond the symmetric source. For an
+arbitrary joint law Q define
+                         q PrQ [X1 ⋯ Xn = 1G ] − 1
+          u = max (0,                              ).
+                              ​       ​    ​      ​
+
+
+
+
+                                   q−1
+                                                          ​
+
+
+
+
+The same proof gives CW (Q) ≥ nϕ(u) − D(Q∥U ⊗n ).
+                                  ​
+
+
+
+
+One may optimize the event over independent
+bijections of the input symbols. More strongly, among
+all laws with the same nonnegative product excess u,
+the least possible sum of marginal entropy deficits
+averaged over product components is exactly
+nϕ(u). This last statement optimizes CW (Q) +         ​
+
+
+
+
+D(Q∥U ⊗n ). Dropping the divergence term would be
+false, as point masses show.
+
+
+Returning to noisy parity
+For q = 2 the constraint in the original paper is
+ordinary parity. Flipping one bit handles negative
+binary correlation. For q > 2 the negative side
+remains a different optimization. The method does
+not claim a value there.
+
+Alphabet             Terminals                 Transition t
+
+2                    2                         No chord
+
+2                    3                         0.852131
+3                    2                         0.250000
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                63 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+Alphabet             Terminals       Transition t
+
+3                    3               0.911812
+4                    3               0.940465
+
+8                    3               0.978559
+
+The group extension predicts identical values for Z/6
+and the noncommutative permutation group on three
+symbols at every common n, t in scope. This is a
+direct way to challenge the claim experimentally. A
+check of feasible mixtures only verifies the upper
+bound. The substantive issue is ruling out cheaper
+asymmetric components.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                      64 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+
+08   /   RESEARCH NOTE                       CONTENTS
+
+
+
+How the 64 programs fit
+The three papers to develop
+1. Reversible implementation of a statistical
+experiment. Lead with the capacity theorem, the
+separation for noisy parity and the exact pure-state
+discontinuity. This addresses information theory and
+quantum foundations. Referee target is IEEE
+Transactions on Information Theory or Quantum.
+Obtain independent verification of the uniform upper
+bound before submission. The construction optimizes
+dimension and may require extremely complicated
+control circuits.
+
+2. Common information under a noisy group
+constraint. Make the full finite-group argument the
+main result. Preserve the short binary proof as an
+independent route and regression test. Target IEEE
+Transactions on Information Theory. First challenge
+the entropy localization, the singular-value
+replacement and the two-terminal overlap. A stronger
+next result would identify the exact minimax
+execution cost below the transition. The arbitrary
+distribution bound in the group chapter offers a way
+to search for a matching converse.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   65 / 76
+OBELISK                           FOUNDATIONAL REDUCTIONS
+
+3. Reversible memory for future tests. Unite the
+graph flag result, the sector exponent and the Pauli
+dimension bound through the choice of allowed
+terminal experiments. Start with the six-point
+obstruction and the reset example. A journal referee
+may prefer separate graph and operator proofs.
+Target Quantum or a discrete mathematics journal for
+the finite graph result.
+
+Keep the complete B03a attainability claim and the
+S1 counterexample independent. The new memory
+lower bound gives the code an operational
+application. It does not justify waiting for an
+unrestricted distance converse. The old priority
+judgment on noisy parity changes most. Record the
+binary theorem independently while checking the
+wider theorem immediately.
+
+
+A map of every ranked entry
+The groups below are editorial assignments. Each
+code occurs once. Evidence ranges from direct
+deductions to suggested comparisons. The
+portfolio's original proof status remains in force
+except where this study supplies a new argument.
+
+Statistical experiments. 01, S1, S2, S8, S15, B08,
+S12, SIDE, U4, 07, 13, F04. Specify which law or
+measurement a recipient sees and what information
+can be retained. The present capacity proof applies
+to exogenous commands and a final read. S1
+involves a channel resolvability objective. It does not
+20 DEC 2026 / PRIVATE RESEARCH                    66 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+automatically follow from that proof. A meaningful
+extension would handle input entanglement and
+reference systems uniformly in the readout norm.
+
+Reversible evolution. 11, D10, D11, D71, U5, F07,
+U1, 10, WRITE, SCAN, S13, 16t. First quotient by the
+permitted future tests. Then compute the cost of
+reversible execution of the quotient when that
+quotient is closed under updates. For U1 the redraw
+distribution evolves nonlinearly. Applying a fixed-
+channel theorem directly would be an error. The next
+problem is a finite-horizon rate with a controller
+selected by the evolving law.
+
+Quantum acquisition. F02, U2, S3, 16, 04, 06, 05,
+12, S9, S11, S10, S6, S4, JET, 03, 15. The Pauli
+theorem gives an exact starting point for sharp tests.
+The Fisher and phase-recovery problems require local
+stability and calibrated observation models. A useful
+next result would replace the word length in the
+robust bound by optimal error-weighted observable
+reconstruction cost. Preserve the failure of the nine-
+mode certificate. The sharp argument cannot repair a
+false inequality.
+
+Symmetry and physical action. B03a, B03b, B03c,
+B03d, B09, B10, S14, B05, U3, U6, S7. Convert a
+requested symmetry to its orbit on the observable
+algebra. Compare the dimension required for the orbit
+with physical length, locality and code distance.
+Equivalent orbit spans can have different generator
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   67 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+costs. Dropping locality defeats the intended
+converse. The subgroup gauging problem additionally
+retains coherence data invisible to a rank count.
+
+Computation and representation. F01, F03, F05,
+F06, F08, 16c. A lossless encoder on a restricted
+domain may require nonlinear gates. Optimize its gate
+count subject to a prescribed answer menu and word
+length. A concrete test is the union of binary
+coordinate spaces of dimensions six and five at
+seven output bits. Resolve three versus four ANDs
+without forcing the encoder to emit paired XORs.
+Keep the directed-cycle interval 9–14 until a matching
+lower bound. The SAT prefix criterion still needs a
+universal uniform lower bound. A cardinality result
+with unbounded decoding cannot supply it.
+
+Incidence constraints. 02, S5, 09, CUT, 14, 08, M10.
+The graph proof supplies a transfer from an incidence
+obstruction to a streaming cost. To transfer an
+operator-dimension gap in 02, one must preserve
+compatibility of entire contexts. Pairwise
+orthogonality alone does not preserve operator
+multiplication. Test a single base gadget before
+claiming that amplification survives.
+
+
+Which extensions
+could change the field?
+First choice. Determine the optimum below the
+chord. Define the adjustable objective to minimize
+execution rate subject to a cap on source mutual
+20 DEC 2026 / PRIVATE RESEARCH                   68 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+information. The endpoints and a strict separation are
+now available. An approach is to find a divergence
+center whose ball contains enough product laws to
+generate the target by mixing. The difficulty is that
+maximizing over commands penalizes even a single
+outlier. Averaging the center over the symmetry group
+is unjustified unless one simultaneously controls the
+supporting product set.
+
+Second choice. Identify the rate for general
+stateful experiments. This work settles latest-
+command readout and the vanishing-error exponent
+for stable sharp tests. The unresolved intersection is
+a history-dependent, nonsharp family at fixed positive
+error. One candidate lower bound optimizes the
+entropy increase of an admissible ensemble of
+successor states. A matching construction must
+reuse one unitary per action while preserving the
+state needed to process the next action. A fresh one-
+step optimizer at every step can violate that
+constraint.
+
+Third choice. Charge implementation complexity.
+The capacity achievability proof uses large,
+nonuniform unitaries. Restrict the transition circuit,
+count nonlinear operations and force the memory to
+support an actual acquisition protocol. A useful
+separating example would force more than the
+capacity rate under a stated gate budget. F08
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   69 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+supplies a small exact benchmark. No circuit-
+complexity consequence follows from a dimension
+bound by itself.
+
+Fourth choice. Explain when quantum memory
+removes a classical penalty. For the sign-vector
+problem it reduces the bit rate from order m to log m.
+J17 has a matching clique and coloring, so it cannot
+show this separation even with quantum controls.
+Search for physically justified menus whose
+confusion graphs have small orthogonal
+representations but large fractional coloring number.
+A single well-motivated experimental family would
+matter more than adding hundreds of synthetic
+examples.
+
+
+A safety check for foundational claims
+The common structure is the act of agreeing in
+advance on all permitted continuations and
+observations. Arbitrary histories are equivalent when
+all those answers agree. Side information replaces
+the equivalence relation by a graph of forbidden
+identifications. Sharp quantum tests replace ordinary
+labels by matrix blocks. Reversible updating prices
+the incoming histories that cannot be merged.
+Statistical approximation can change that price again.
+
+Each replacement needs a hypothesis. A qubit effect
+with three distinct eigenvalues on a three-dimensional
+input can be simulated for one terminal binary
+question by measuring it during encoding and
+20 DEC 2026 / PRIVATE RESEARCH                   70 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+keeping a bit. Its generated algebra alone would
+predict three dimensions if one inappropriately
+treated the effect as sharp. A single reset on a visible
+bit can cost only linearly growing state count over
+time, despite the zero exponential rate. A rare
+command can dominate worst-case execution even if
+its contribution to the original source information is
+negligible. These counterexamples delimit the
+unification.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   71 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+
+09   /   RESEARCH NOTE                       CONTENTS
+
+
+
+Verification and
+closest antecedents
+What was challenged
+Review status. These are written deductions and
+candidate papers. The proofs received internal
+adversarial review in this session. Three separate
+derivations covered the stream construction, graph
+flags and the abelian entropy bound. The ordered-
+product extension, source versus execution
+separation, menu theorem, sector rate and Pauli
+bounds are subsequent deductions reviewed by their
+author here. No new end-to-end Lean certificate or
+independent journal review is claimed.
+
+Proof dependencies. The source versus execution
+result uses the last-letter construction and optimizer
+characterization. Its binary three-terminal example
+also follows by combining the last-letter proof with
+the earlier binary theorem alone. The abelian proof
+uses a fixed-entropy norm extremum. The ordered-
+product argument reuses only its scalar localization
+after checking the replacement matrix inequalities.
+The graph and Pauli finite results are independent of
+the common-information argument. The sector rate
+relies on all-input sharpness and finite dimension.
+
+
+20 DEC 2026 / PRIVATE RESEARCH                   72 / 76
+OBELISK                           FOUNDATIONAL REDUCTIONS
+
+Finite checks. A fresh arithmetic pass in the new
+study directory checked the following. The
+calculations provide regression tests and finite
+certificates. The analytic implications appear in the
+chapters.
+
+   Reconstructed all 175 failed recovery demands of
+   62 case tables, using the earlier expression parser.
+   Verified all 892 edges, all component colorings and
+   equally sized cliques. These are the inputs to J17.
+   The all-horizon command model is an explicit
+   extension.
+   Built the nested sets and checked the induced
+   injections on the six-point instance through
+   horizon nine. The first sizes are 1, 4, 13, 40, 121
+   and 364. The quantum lower bound is analytic.
+   Enumerated the 67 binary subspaces in four
+   dimensions against all 16 transvection axes. All
+   1,072 cases agree with the maximal isotropic
+   subspace count. This checks the finite rank
+   identity.
+   Checked the rank partition for blocks one through
+   eight on a two-level mixed-state example with
+   distinct signal and center bases. Computed the
+   kept mass using basis overlaps. This test does not
+   establish the asymptotic rate.
+   Certified all ten scalar bounds of the group proof
+   by rational interval arithmetic. The tightest of the
+   two direct tests exceeds 0.01683885.
+
+20 DEC 2026 / PRIVATE RESEARCH                     73 / 76
+OBELISK                            FOUNDATIONAL REDUCTIONS
+
+   Independently screened 49,800 parameter pairs
+   using floating-point arithmetic.
+   For both the order-six cyclic and symmetric groups
+   verified the exact probability of all 216 triples at
+   radius 3/4 and 36 active centers. Tested the
+   singular-moment inequality on 12,000 sampled
+   distributions per group for orders three, four and
+   six. The universal proof uses interpolation and the
+   Taylor estimate.
+
+
+Closest literature
+Information in a reversible stream. Nayak, quant-
+ph/9904093v3, Theorem 2.3 proves a binary serial
+encoding lower bound. Schumacher and
+Westmoreland, quant-ph/9912122v1, Eq. 17 give the
+capacity center condition. These are known
+ingredients. The candidate addition is uniform
+achievability for every prefix with fixed reversible
+transitions and charged storage of the failed
+compression subspaces. Winter's visible
+compression problem concerns an entire output
+block. The stream decoder needs only one final
+output and cannot erase the internal past. The two
+tasks have different hypotheses.
+
+Graphs. Cubitt et al., 1310.7120v3, Theorem 27
+establish multiplicativity for projective rank. Meng and
+Ramamoorthy, Lemma 2 give the static relation with
+side information. Ciardo et al., §6.1.1 study rigidity for
+Kneser graphs. The question to referee is whether the
+
+20 DEC 2026 / PRIVATE RESEARCH                     74 / 76
+OBELISK                           FOUNDATIONAL REDUCTIONS
+
+nested constraint arising from one update per symbol
+and the exact six-point finite cost already occur in the
+literature.
+
+Sharp simulation. Bluhm, Rauber and Wolf,
+1708.04898v4, Theorem 7.1 distinguish quantum size
+with classical information free. Here all multiplicities
+count and the decoder must support future
+commands. Blondel and Nesterov, 2009 give the
+independent-row spectral antecedent. Neither
+spectral radius nor the static block decomposition
+alone is a novelty claim. The robust reverse-path
+construction is the point to check.
+
+Common information. Liu, Xu and Chen, Theorem 1
+give multi-terminal context. Sakai and Iwata, Theorem
+1, Eq. 271 establish the extremal norm bound needed
+at fixed entropy. Witsenhausen's trace bound is a
+strong antecedent for two terminals. The full equality
+scope of that paper was not independently cleared
+here. Lead with three or more terminals. No priority
+claim for the pair case.
+
+
+Search and reproduction boundary
+The literature check used primary PDFs, web search
+and full-text academic search in English. It targeted
+reversible automata and serial coding, visible
+compression and channel simulation, graph products
+and orthogonality, independent-row spectral growth,
+Pauli compression, symmetric sources, noisy parity,
+and group convolution. These are targeted
+20 DEC 2026 / PRIVATE RESEARCH                    75 / 76
+OBELISK                          FOUNDATIONAL REDUCTIONS
+
+comparisons during the December 20 Chicago
+session. They are not a fresh all-venue or global
+priority audit.
+
+The prior ranking is a source map. The current work
+uses the snapshot in the revised portfolio, its
+foundations and proof companion, the completed
+companion review including J17, and the original 62
+tables. The numerical and interval checks are
+reproducible with the two scripts in this study,
+tests.py and verify.py, run from the study directory
+with Python and NumPy. No change to a frozen
+study, public posting or submission was made.
+
+What could overturn the conclusions? A stream
+upper construction must charge the clock, every seed
+and every failure space. Replacing it by a discarded
+bath would change the rate problem. A
+counterexample to the entropy localization for one
+valid probability vector would undermine the group
+lower bound. The graph result must use one decoder
+across lengths. The robust sharp converse needs
+every input state, so average-case benchmarking on
+a small source family cannot establish it.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                      76 / 76
+

@@ -1,0 +1,65 @@
+RelationalEntropy.signs {ι : Type} [Fintype ι] (u v : ι → ℝ) (h : ∀ (i : ι), u i * v i = 1 ∨ u i * v i = -1) (w : ι → ℝ)
+  (hw : ∑ i, w i = 1) (hn : ∀ (i : ι), 0 ≤ w i) :
+  have q := ∑ i, w i * if u i * v i = -1 then 1 else 0;
+  0 ≤ q ∧ q ≤ 1 ∧ (RelationalEntropy.bits q = 1 ↔ ∑ i, w i * (u i * v i) = 0)
+'RelationalEntropy.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelationalEntropy.recover_bits (p : ℝ) :
+  RelationalEntropy.recover (RelationalEntropy.disagree p) = RelationalEntropy.bits p
+'RelationalEntropy.recover_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Perp.paired {X : Type} (b : Perp.Question X) (x y : X) : Perp.sign b x - Perp.sign b y = 0 ↔ b x = b y
+'Perp.paired' does not depend on any axioms
+Perp.record_perp {X Y Z : Type} (r : X → Y) (t : X → Z) :
+  Forcing.Recovers r t ↔ Disjoint {d | r d.1 = r d.2} {d | t d.1 ≠ t d.2}
+'Perp.record_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicOfSigns.signed_and (x y : Bool) : LogicOfSigns.changed x y = (x && y)
+'LogicOfSigns.signed_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicOfSigns.finite_support {X : Type} {S : Set (Perp.Question X)} (b : Perp.Question X) :
+  LogicOfSigns.Derives S b ↔ ∃ L, LogicOfSigns.Determines L b
+'LogicOfSigns.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogicOfSigns.proof_or_collision {X : Type} {S : Set (Perp.Question X)} (hs : S.Finite) (b : Perp.Question X) :
+  ¬LogicOfSigns.Derives S b ↔ ∃ x y, Perp.answers S x = Perp.answers S y ∧ b x ≠ b y
+'LogicOfSigns.proof_or_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic.closure {X : Type} {S : Set (Perp.Question X)} {panel : ℕ → List ↑S} (he : Asymptotic.Exhausts panel)
+  (b : Perp.Question X) : b ∈ Asymptotic.double S ↔ LogicOfSigns.Derives S b
+'Asymptotic.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic.pair_bits {X : Type} {S : Set (Perp.Question X)} (L : List ↑S) (b : Perp.Question X) {x y : X}
+  (h : b x ≠ b y) : Asymptotic.conditional L b x y = if Asymptotic.row L x = Asymptotic.row L y then 1 else 0
+'Asymptotic.pair_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic.maximum {X : Type} {S : Set (Perp.Question X)} (L : List ↑S) (b : Perp.Question X) :
+  IsGreatest (Asymptotic.attainable L b) (Asymptotic.E L b)
+'Asymptotic.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic.zero_iff {X : Type} {S : Set (Perp.Question X)} (L : List ↑S) (b : Perp.Question X) :
+  Asymptotic.E L b = 0 ↔ ∃ decode, ∀ (x : X), decode ⟨Asymptotic.row L x, ⋯⟩ = b x
+'Asymptotic.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic.escapes_iff {X : Type} {S : Set (Perp.Question X)} {panel : ℕ → List ↑S} (he : Asymptotic.Exhausts panel)
+  (b : Perp.Question X) :
+  (∀ (n : ℕ), Asymptotic.E (panel n) b = 1) ↔ ∃ d ∈ Asymptotic.annihilator S, ∀ (n : ℕ), b (d n).1 ≠ b (d n).2
+'Asymptotic.escapes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic.finite_iff_zero {X : Type} {S : Set (Perp.Question X)} {panel : ℕ → List ↑S} (he : Asymptotic.Exhausts panel)
+  (b : Perp.Question X) : (∃ n, Asymptotic.E (panel n) b = 0) ↔ b ∈ Asymptotic.double S
+'Asymptotic.finite_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelCost.decoder {n w : ℕ} (Q : PanelCost.Encoder n w) (f : Perp.Question (PanelCost.Input n)) :
+  Asymptotic.E (PanelCost.panel Q) f = 0 ↔ PanelCost.exactRead Q f
+'PanelCost.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelCost.minimum {n w : ℕ} (s : ℕ) (hw : 0 < w) (f : Perp.Question (PanelCost.Input n)) :
+  IsLeast (PanelCost.scores s w f) (if s < PanelCost.J w f then 1 else 0)
+'PanelCost.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelCost.threshold {n w : ℕ} (s : ℕ) (hw : 0 < w) (f : Perp.Question (PanelCost.Input n)) :
+  PanelCost.E s w f = 1 ↔ s < PanelCost.J w f
+'PanelCost.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelCost.one {n : ℕ} (f : Perp.Question (PanelCost.Input n)) : PanelCost.J 1 f = PanelCost.andCost f
+'PanelCost.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ObeliskStandardComplexity.ClassP_eq_double_annihilator : Asymptotic.double ClassP = ClassP
+'ObeliskStandardComplexity.ClassP_eq_double_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_annihilators_eq :
+  ClassP = ClassNP ↔ Asymptotic.annihilator ClassP = Asymptotic.annihilator ClassNP
+'ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_annihilators_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_panel_entropy_zero {L₀ : Perp.Question BitString} (hNPC : NPComplete L₀)
+  {panel : ℕ → List ↑ClassP} (hExh : Asymptotic.Exhausts panel) : ClassP = ClassNP ↔ ∃ m, Asymptotic.E (panel m) L₀ = 0
+'ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_panel_entropy_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ObeliskStandardComplexity.ClassPpoly_not_exhaustible : ¬∃ panel, Asymptotic.Exhausts panel
+'ObeliskStandardComplexity.ClassPpoly_not_exhaustible' depends on axioms: [propext, Classical.choice, Quot.sound]
