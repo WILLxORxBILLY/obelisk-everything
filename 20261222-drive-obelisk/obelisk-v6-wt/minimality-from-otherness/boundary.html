@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cotransitivity Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+#home,#export{font:540 13px system-ui;min-height:31px;padding:6px 10px}
+#insight{border-left:3px solid var(--b);padding:3px 0 3px 16px;margin:18px 0}
+.hook{font:600 clamp(14px,1.8vw,20px) var(--mono);letter-spacing:.01em}
+#chart{max-height:1070px}.twin p+p{margin-top:10px}
+</style>
+<main>
+<header><a class="brand" href="index.html">Obelisk / Minimality</a><nav><a href="mergers.html">Combine two models ↗</a><a href="README.md">Derivation ↗</a><a href="Cotransitivity.lean">Lean proof ↗</a></nav></header>
+<h1>The Cotransitivity Theorem</h1>
+<p class="intro">If two histories must differ, must every third history differ from at least one of them across all explanations? <strong>Exactly when this holds, one prediction rule can make every individually possible merger at once.</strong></p>
+<div class="between tools">
+<div class="row"><small>Choose the first question</small><button id="X">X</button><button id="Z">Z</button><button id="Y">Y</button></div>
+<span class="hook" id="claim"></span></div>
+<section class="card">
+<div class="between cap"><span>Drag or use arrow keys to rotate both plots. ε means no questions yet.</span><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="chart" tabindex="0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two models identify a double question with opposite endpoints. Coordinates are three changes on fresh trials."></svg>
+<div class="between cap"><span id="axes"></span><span>Rings mark the two states reached by three histories in each model.</span></div>
+</section>
+<section id="insight" aria-live="polite"><h2 id="verdict"></h2><p id="why"></p></section>
+<div class="twin">
+<article><small class="a">01 / Read the evidence</small><h2>What the nine trials force</h2><p>Start each trial afresh. Asking each name twice gives change 0. Asking three different names in any order, then the first again, gives 110. Keep only changes between neighboring answers.</p><p id="observed"></p></article>
+<article><small class="b">02 / Move the middle history</small><h2>What the trials leave open</h2><p id="copy"></p><p>The plotted positions are samples of the complete future. The equalities here follow from reaching the very same internal state. Each pair of distinct plotted positions has a different measured coordinate.</p></article>
+<article><small class="a">03 / General criterion</small><h2>From difference to equality</h2><p>Take any consistent collection of change observations. Mark two histories as apart when every compatible instrument distinguishes them on some continuation. If apartness is cotransitive, possible equality is transitive. It already respects the next question. The <a href="Conflict.lean">construction</a> realizes all those equalities together.</p></article>
+<article><small class="b">04 / What goes wrong</small><h2>An impossible chain</h2><p>In this example the middle history can join either end, while the endpoints must stay distinct. One rule cannot contain both identifications. A smallest count can still exist. <a href="index.html">See the two different minima ↗</a></p></article>
+</div>
+<footer><a href="ladder.html">Test how far irreducibility goes ↗</a><span id="checks"></span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),svg=$('chart'),letters='XZY',colors={4:'#63edc8',5:'#ff94b4'},tones=['#7bd4ff','#b7a5ff','#ffbf72']
+let i='X',j='Z',k='Y',probes=[],yaw=.51,pitch=.50
+function run(n,w,s='0'){
+ let bits='',d=''
+ for(const q of w){
+  let a=s==='*'?i:s
+  let b=+(a!=='0'&&a!==q)
+  if(bits)d+=b^Number(bits.at(-1))
+  bits+=b
+  s=a==='0'?(n===5&&q===i?'*':q):a===q?(s==='*'?'*':'0'):[...letters].find(t=>t!==q&&t!==a)
+ }
+ return {s,d}
+}
+const tag=s=>s==='*'?i+'′':s
+const point=(n,s)=>probes.map(w=>run(n,w,s).d).join('')
+const H=516,half=280,white='#eff6ff',bg='#081523',dim='#aac1d7',font='ui-monospace,Consolas,monospace'
+function project(bits){
+ const [x,y,z]=Array.from(bits,n=>Number(n)-.5),c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch),d=x*s+z*c
+ return [half+183*(x*c-z*s),216+183*(u*d-y*v),d*v+y*u]
+}
+const line=(a,b,c,w,extra='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>'
+const text=(x,y,t,c=white,size=16,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="600" fill="'+c+'" paint-order="stroke" stroke="'+bg+'" stroke-width="4" stroke-linejoin="round">'+t+'</text>'
+const dot=(a,r,f,s,w=1.7)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+function draw(n){
+ const states=[...('0XZY'+(n===4?'':'*'))],code=s=>point(n,s),pts=Object.fromEntries(states.map(s=>[s,project(code(s))]))
+ const hist=['',i+i,i],live=hist.map(w=>run(n,w).s)
+ let o=text(20,30,n+' states',colors[n],20,'start')+text(536,30,n===4?'ε ∼ '+i+i:i+i+' ∼ '+i,colors[n],21,'end')
+ for(let i=0;i<3;i++)for(const x of [0,1])for(const y of [0,1]){
+  const a=[x,y];a.splice(i,0,0)
+  const b=a.slice();b[i]=1
+  const axis=!x&&!y
+  o+=line(project(a),project(b),axis?tones[i]:'#395167',axis?2:1.1,axis?'':'stroke-dasharray="5 5"')
+  if(axis){
+   b[i]=i===1?1.25:1.5
+   const [px,py]=project(b)
+   o+=text(px+(i===1?44:0),Math.min(384,Math.max(57,py+(i===2?14:5))),probes[i],tones[i],16)
+  }
+ }
+ for(const state of states.sort((a,b)=>pts[a][2]-pts[b][2])){
+  const p=pts[state],[x,y]=p,dir=x<280?-1:1,count=live.filter(s=>s===state).length
+  for(let r=0;r<count;r++)o+=dot(p,21+r*6,'none',r?colors[n]:'#ffbf72',2.6)
+  o+=dot(p,16,count?'#163d4c':'#152d47',count?white:dim)+text(x,y+6,tag(state),white,17)
+  o+=text(x+dir*(count===2?36:27),y+6,code(state),dim,16,dir===1?'start':'end')
+ }
+ o+=line([18,389],[542,389],'#263b51',1)
+ const columns=[26,166,301,466]
+ for(const [x,lab] of ['History','State','Point','Δ '+j+k+i].entries())o+=text(columns[x],411,lab,dim,15,'start')
+ for(const [idx,w] of hist.entries()){
+  const s=live[idx],color=live[1]===s?colors[n]:white
+  for(const [x,l] of [w||'ε',tag(s),point(n,s),run(n,j+k+i,s).d].entries())o+=text(columns[x],440+idx*29,l,color,19,'start')
+ }
+ return o
+}
+function paint(){
+ const stacked=svg.clientWidth<750,W=stacked?560:1120,h=stacked?H*2:H
+ svg.setAttribute('viewBox','0 0 '+W+' '+h)
+ svg.setAttribute('width',W);svg.setAttribute('height',h);svg.style.height='auto'
+ svg.innerHTML='<rect width="100%" height="100%" fill="'+bg+'"/><g font-family="'+font+'">'+draw(4)+'<g transform="translate('+(stacked?'0 '+H:'560 0')+')">'+draw(5)+'</g></g>'+line(stacked?[0,H]:[560,0],stacked?[560,H]:[560,H],'#294259',1.4)
+}
+$('home').onclick=()=>{yaw=.51;pitch=.50;paint()}
+let drag=null
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+svg.onlostpointercapture=()=>drag=null
+svg.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=drag[3]+(e.clientY-drag[1])*.009;paint()}}
+svg.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();yaw+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.1*((e.key==='ArrowDown')-(e.key==='ArrowUp'));paint()}
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true),box=svg.viewBox.baseVal
+ clone.removeAttribute('style');clone.setAttribute('width',8960);clone.setAttribute('height',Math.round(8960*box.height/box.width))
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}))
+ const a=document.createElement('a');a.href=url;a.download='Cotransitivity-'+i+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+function select(q){
+ const z=letters.indexOf(q)
+ i=q;j=letters[(z+1)%3];k=letters[(z+2)%3];probes=[i+j,j+k,k+i]
+ for(let a of letters)$(a).setAttribute('aria-pressed',a===q)
+ for(let n of [4,5]){
+  const check=b=>{if(!b)throw Error('Invalid witness')}
+  for(let a of letters){
+   check(run(n,a+a).d==='0')
+   for(let b of letters)for(let c of letters)if(new Set(a+b+c).size===3)check(run(n,a+b+c+a).d==='110')
+   for(let s of ('0XZY'+(n===5?'*':'')))check(run(n,a+a,s).d==='0')
+  }
+  check(run(n,i+i).s===run(n,n===4?'':i).s)
+  check(run(n,j+k+i).d==='11'&&run(n,j+k+i,run(n,i).s).d==='10')
+  check(new Set([...('0XZY'+(n===5?'*':''))].map(s=>point(n,s))).size===n)
+ }
+ $('checks').textContent='Both instruments verified on every trial and every immediate repeat.'
+ $('claim').textContent='ε  ≠  '+i+'     ·     Where can '+i+i+' go?'
+ $('axes').textContent='Change coordinates in axis order   '+probes.join('   ·   ')
+ $('verdict').textContent='The evidence separates ε from '+i+'. It lets '+i+i+' join either one.'
+ $('why').textContent='On the left, '+i+i+' returns to the beginning. On the right, it stays where '+i+' took it. Combining these possibilities would equate ε and '+i+'.'
+ $('observed').textContent='Read the first two changes of '+j+k+i+j+' and the last two changes of '+i+j+k+i+'. The same continuation '+j+k+i+' gives 11 from ε and 10 after '+i+'. This holds in every compatible instrument.'
+ $('copy').textContent='The four-state rule exchanges 0 with the question and swaps the remaining names. The five-state rule sends '+i+' from 0 to an extra copy '+i+'′. This copy repeats '+i+' in place. It answers like '+i+' and leaves like '+i+' on every other question. In both rules, only a different active name answers 1.'
+ paint()
+}
+for(const q of letters)$(q).onclick=()=>select(q)
+select('X');window.addEventListener('resize',paint)
+</script>
+</html>

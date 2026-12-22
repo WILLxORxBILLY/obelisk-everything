@@ -1,0 +1,49 @@
+
+\newpage
+\head{12. One memory for unknown directions}
+The single-pair detector has an unknown eigenbasis when the field direction
+changes. A common code still attains the leading rate. Here one setting
+is held fixed across all $N$ copies. Different settings need not commute.
+
+\panel{Let $\rho_s(\alpha)=I/d+sR_\alpha+o(|s|)$ uniformly in the
+setting $\alpha$ at fixed $d$, with bounded tangents. Write
+$Q_*=\inf_\alpha d\tr(R_\alpha^2)$. For a single encoder and decoder
+meeting the page 11 fidelity condition separately for every setting,
+the same limit holds with $Q_*$ replacing $Q$. No setting flag is sent.}
+
+\lead{Proof.} Each fixed setting gives the converse by page 11 and
+continuity of the limiting expression in $Q$. If
+$\sqrt{Q_*}\le\sqrt{2\gamma}$, identity suffices. Otherwise choose
+$0<x<\sqrt{Q_*}-\sqrt{2\gamma}$ and take a fixed finite fine net of
+traceless Hermitian observables $B$ with $\tr B^2/d=1$ in that norm.
+For each $B$ take the spectral subspace
+\[
+                     \sum_{j=1}^N B^{(j)}\ge N |s|x.
+\]
+Use the span of all these subspaces. At the uniform state, each observable
+has mean zero, variance one and bounded spectrum. The normalized rank
+of each subspace is at most $\exp[-a(x^2/2+o(1))]$ by exponential Markov
+at tilt $|s|x$. The number of net points is independent of $N$.
+
+For each setting some $B$ has mean at least
+$|s|(\sqrt{Q_*}-\eta)$ for small $s$, by approximating the normalized
+signed tangent $d\,\mathrm{sign}(s)R_\alpha/\sqrt{Q(\alpha)}$.
+Its variance tends to one uniformly. The missed probability is at most
+\[
+     \exp[-a((\sqrt{Q_*}-\eta-x)^2/2+o(1))]
+\]
+by the opposite centered tilt of magnitude $|s|(\sqrt{Q_*}-\eta-x)$.
+The remainders are uniform by bounded spectra and the uniform expansion.
+Choose $\eta>0$ small so the exponent exceeds $\gamma$. Projection on the
+span captures at least as much probability. The code of page 11 achieves
+root fidelity at least this mass even for a noncommuting projector.
+Send $x$ up to the claimed threshold. This proof needs no $\ln N$ overhead.
+
+\sub{Two limits on the interpretation}
+Even on a fixed-frequency sky the charged source has zero $Q$ along the
+incoming ray. For $\gamma>0$ the clipped response vanishes on an open cap.
+A Ricci quadratic restricted to the sphere is analytic, so it cannot agree
+if some direction remains active. At $\gamma=0$ equality still concerns
+leading coefficients only. In vacuum a parallel nonradial beam can lose
+area at fourth order through shear while a perfectly flat register needs
+almost all its slots. A subleading reserve can therefore be indispensable.

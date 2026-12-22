@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two pulses, one exit area</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f1;--ink:#172b31;--muted:#475d62;--rule:#c8d2cd;--a:#056b63;--b:#a24423}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:clamp(16px,4vw,44px)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(36px,6vw,59px);letter-spacing:-.038em;margin:10px 0 14px}
+h2{font-size:clamp(23px,3.4vw,32px);letter-spacing:-.025em}
+p{max-width:72ch}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.lead{font-size:clamp(16px,2vw,19px);max-width:62ch}
+.controls{margin:22px 0 18px;padding:14px 0 12px;border-block:1px solid var(--rule)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label{font-weight:650}output{font:24px Georgia,serif;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:1px 0;height:32px;accent-color:var(--a);cursor:pointer}
+button{padding:7px 12px;background:transparent;border:1px solid #a7b7b4;border-radius:6px;color:var(--ink);font:600 13px system-ui;cursor:pointer;min-height:36px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #347dca;outline-offset:3px}
+.beams{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,36px)}
+.beam{--tone:var(--a);min-width:0}
+.beam:nth-child(2){--tone:var(--b)}
+.beam h2,.beam strong{color:var(--tone)}
+.detail,small,.legend{font-size:14px;color:var(--muted)}
+.instrument{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(100px,1fr);align-items:center;gap:14px;margin-top:12px}
+.grid{display:block;width:100%;color:var(--tone);background:#fff;border:1px solid var(--rule)}
+dl{margin:0}dt{font-size:13px;color:var(--muted)}dd{margin:0 0 7px;font-size:clamp(18px,2.5vw,25px);font-weight:550;line-height:1.25}
+dd:last-child{margin:0}strong{font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:16px;align-items:center}
+.dash{display:inline-block;border-top:2px dashed #677477;width:28px;vertical-align:middle;margin-right:7px}
+.result{background:#e7ede9;padding:12px 16px;border-left:3px solid #556a69;margin:14px 0 24px;font-size:15px}
+.chart{display:block;width:100%;max-width:700px;margin:8px auto}
+.notes{border-top:1px solid var(--rule);margin-top:16px;padding-top:16px;font-size:15px;color:var(--muted)}
+.notes p+p{margin-top:10px}.notes b{color:var(--ink)}
+@media(max-width:670px){.instrument{grid-template-columns:1fr;gap:8px}.detail{font-size:13px}.grid{max-width:220px}dd{margin-bottom:5px}.legend{font-size:13px}.beam h2{font-size:22px}.controls{margin-top:16px}.result{font-size:14px}button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Optical focusing · two histories</p>
+<h1>Two pulses, one exit area</h1>
+<p class="lead">Both beams leave the pulse with width 0.8 and area 0.64. One is narrowing twice as fast. Let them drift freely and watch what the exit area leaves out.</p>
+</header>
+<section class="controls" aria-label="Drift control">
+<div class="row"><label for="drift">Affine drift after exit</label><output id="value" for="drift">s = 1.00</output></div>
+<input id="drift" type="range" min="0" max="1" step="0.01" value="1">
+<div class="row"><button data-s="0">Exit · 0</button><button data-s="0.5">Half · 0.5</button><button data-s="1">End · 1</button></div>
+</section>
+<div class="beams">
+<section class="beam">
+<h2>Short pulse</h2>
+<p class="detail">ω = 1 &nbsp;·&nbsp; duration T</p>
+<p>j = 0.8 − 0.6s</p>
+<div class="instrument">
+<svg class="grid" id="g0" viewBox="0 0 100 100" role="img" aria-label="Short pulse grid"></svg>
+<dl><dt>Width</dt><dd id="w0"></dd><dt>Area j²</dt><dd><strong id="a0"></strong></dd><dt>Centers inside</dt><dd id="c0"></dd></dl>
+</div>
+</section>
+<section class="beam">
+<h2>Long pulse</h2>
+<p class="detail">ω = ½ &nbsp;·&nbsp; duration 2T</p>
+<p>j = 0.8 − 0.3s</p>
+<div class="instrument">
+<svg class="grid" id="g1" viewBox="0 0 100 100" role="img" aria-label="Long pulse grid"></svg>
+<dl><dt>Width</dt><dd id="w1"></dd><dt>Area j²</dt><dd><strong id="a1"></strong></dd><dt>Centers inside</dt><dd id="c1"></dd></dl>
+</div>
+</section>
+</div>
+<div class="legend"><span><i class="dash"></i>Frozen at exit · 0.64 area · 64 centers</span><span>Solid square · current aperture</span></div>
+<div class="result" aria-live="polite" id="result"></div>
+<h2>Area through the pulse and drift</h2>
+<p class="detail">The two pulses finish together. The markers follow the slider.</p>
+<svg class="chart" id="chart" viewBox="0 0 480 198" role="img" aria-label="Area falls from one to 0.64 in both pulses, then separates in free drift."></svg>
+<div class="notes">
+<p><b>Model.</b> Start with unit width and zero slope. During each idealized pulse the width obeys j″ = −ω²j, so j = cos(ωt) for elapsed pulse time t. With T = arccos(4/5), both pulses end at the same phase. Their exit slopes −ω sin T are −0.6 and −0.3. During drift j″ = 0, so those slopes persist. Freezing at exit discards the slope.</p>
+<p><b>Units.</b> Width and area are fractions of their initial values. The shared affine parameter is scaled so the short pulse has frequency 1. This calculation assumes isotropic Jacobi propagation with a prescribed pulse. It does not explain what produces the pulse.</p>
+<p><b>Readout.</b> Each dot marks the center of one of 100 equal cells. Both square apertures share a fixed lower-left corner. A center counts if each coordinate is strictly less than j. Counts jump in steps while geometric area varies smoothly. The grid illustrates sampling and supplies no microscopic area law.</p>
+</div>
+<noscript>Enable JavaScript for the local calculation. At drift 1 the two areas are 0.04 and 0.25, with 4 and 25 centers inside.</noscript>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), slider=el('drift');
+const T=Math.acos(4/5), colors=['#056b63','#a24423'];
+const X=t=>36+422*(t+2*T)/(1+2*T), Y=a=>17+142*(1-a);
+function area(i,t){
+ const w=i?0.5:1;
+ const j=t<0?Math.cos(Math.max(0,T+w*t)):0.8-0.6*w*t;
+ return j*j;
+}
+function chart(){
+ let svg='<g fill="#475d62" font-size="13" font-family="system-ui">';
+ for(const y of [1,.64,0]){
+   svg+='<path d="M36 '+Y(y)+'H458" stroke="'+(y===.64?'#718281':'#c8d2cd')+'" '+(y===.64?'stroke-dasharray="4 4"':'')+'/>';
+   svg+='<text x="30" y="'+(Y(y)+4)+'" text-anchor="end">'+y+'</text>';
+ }
+ svg+='<path d="M'+X(0)+' 12V159" stroke="#8d9c9e"/>';
+ for(const [t,label] of [[-2*T,'−2T'],[-T,'−T'],[0,'Exit'],[.5,'0.5'],[1,'1']])
+   svg+='<text x="'+X(t)+'" y="181" text-anchor="middle">'+label+'</text>';
+ for(const i of [0,1]){
+   let path='';
+   for(let n=0;n<=300;n++){
+     const t=n<=200?(n-200)*T/100:(n-200)/100;
+     path+=(n?'L':'M')+X(t).toFixed(3)+' '+Y(area(i,t)).toFixed(3);
+   }
+   svg+='<path d="'+path+'" stroke="'+colors[i]+'" fill="none" stroke-width="2.5"/>';
+ }
+ svg+='<path id="cursor" stroke="#24363c" stroke-dasharray="2 3"/>';
+ for(const i of [0,1])svg+='<circle id="m'+i+'" r="'+(i?4:6.5)+'" stroke="white" stroke-width="1.2" fill="'+colors[i]+'"/>';
+ el('chart').innerHTML=svg+'</g>';
+}
+function draw(i,j){
+ const x=j/10;
+ let cells=0;
+ let svg='<rect width="'+x+'" height="'+x+'" y="'+(100-x)+'" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1"/>';
+ for(let r=0;r<10;r++)for(let c=0;c<10;c++){
+   const inside=100*Math.max(c,r)+50<j;
+   if(inside)cells++;
+   svg+='<circle cx="'+(10*c+5)+'" cy="'+(95-10*r)+'" r="'+(inside?2.3:1.55)+'" fill="'+(inside?'currentColor':'#bbc6c6')+'"/>';
+ }
+ svg+='<rect x="0" y="20" width="80" height="80" stroke="#526469" stroke-dasharray="2 2" stroke-width=".75" fill="none"/>';
+ const g=el('g'+i);
+ g.innerHTML=svg;
+ g.setAttribute('aria-label',(i?'Long':'Short')+' pulse. '+cells+' of 100 cell centers inside the square.');
+ el('w'+i).textContent=(j/1000).toFixed(3);
+ el('a'+i).textContent=(j*j/1e6).toFixed(6).replace(/0{1,4}$/,'');
+ el('c'+i).textContent=cells+' / 100';
+ return cells;
+}
+function update(){
+ const n=Math.round(Number(slider.value)*100),s=n/100;
+ el('value').textContent='s = '+s.toFixed(2);
+ document.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.s===s)));
+ el('cursor').setAttribute('d','M'+X(s)+' 12V159');
+ const counts=[0,1].map(i=>{
+   const m=el('m'+i);
+   m.setAttribute('cx',X(s));m.setAttribute('cy',Y(area(i,s)));
+   return draw(i,800-(i?3:6)*n);
+ });
+ el('result').textContent=n===0?'Same area, same 64 centers. The exit slopes still differ.':
+   'A frozen record predicts 64 centers for both. The moving apertures contain '+counts[0]+' and '+counts[1]+'.'+(counts[0]===counts[1]?' This grid cannot yet distinguish the two areas.':'');
+}
+slider.addEventListener('input',update);
+document.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{slider.value=btn.dataset.s;update()}));
+chart();update();
+</script>
+</body>
+</html>

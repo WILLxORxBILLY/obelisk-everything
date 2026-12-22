@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Incompatible Mergers Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+#home,#export{font:540 13px system-ui;min-height:31px;padding:6px 10px}
+#four,#five{font:600 14px system-ui}
+#five[aria-pressed=true]{border-color:#a45971;color:var(--b);background:#3d2535}
+#insight{border-left:3px solid var(--a);padding:3px 0 3px 16px;margin:15px 0}
+#insight.warn{border-color:var(--b)}
+#insight.warn h2{color:var(--b)}
+#chain{display:grid;grid-template-columns:1fr 1.6fr 1fr 1.6fr 1fr 1.6fr 1fr;align-items:center;max-width:900px;margin:0 auto}
+#chain strong{color:var(--ink);border:1px solid #44627b;border-radius:8px;background:#102539;text-align:center;font:600 clamp(14px,2vw,22px) var(--mono);padding:8px 0}
+#chain .link{text-align:center;font:600 13px/1.35 var(--mono);color:#8aa0b8}
+#chain .link::before{display:block;content:'';border-top:2px dashed #415569}
+#chain .link::after{display:block;height:1.35em;line-height:1.35em;content:attr(data-state);font-size:12px}
+#chain .link.on{color:var(--a)}
+#chain .link.on::before{border-top:3px solid currentColor}
+#chain .link.on.mid{color:var(--b)}
+#chain .link span{display:block}
+#chain .link.off span{color:#92aac4}
+#parts{font:600 16px/1.45 var(--mono);color:var(--ink);margin:0}
+#union{padding:17px 20px 12px}
+#readout{margin:15px -20px -12px;padding:11px 20px;background:#0e2135;border-top:1px solid var(--line)}
+#clash{font-size:15px;font-weight:620}
+.sky{color:#7bd4ff}.amber{color:#ffbf72}
+article a,footer a{color:var(--a)}
+article p+p{margin-top:10px}
+#phase{font:600 13px/1.45 var(--mono);color:var(--a)}
+#help{margin:12px 0 17px;font-size:14px}
+#play{font:560 14px system-ui}
+.play button{font:600 14px var(--mono)}
+@media(max-width:660px){#union{padding:14px 8px 12px}#readout{margin:12px -8px -12px;padding:8px 12px}#chain .link,#chain .link::after{font-size:11px}#parts{font-size:14px}#clash{font-size:13px}#chain{grid-template-columns:1fr 1.55fr 1fr 1.55fr 1fr 1.55fr 1fr}.play{flex-wrap:wrap}#phase{font-size:12px}.tools .row{gap:6px}.tools #four,.tools #five{font:600 13px system-ui;padding:6px 9px}#insight{padding-left:12px}#insight h2{font-size:18px}#insight p{font-size:14px}.brand{font-size:11px}nav a{font-size:13px}}
+</style>
+<main>
+<header><a class="brand" href="index.html">Obelisk / Minimality</a><nav><a href="index.html">Overview ↗</a><a href="Incompatible.lean">Two models ↗</a><a href="Conflict.lean">General proof ↗</a></nav></header>
+<h1>The Incompatible Mergers Theorem</h1>
+<p class="intro">Two instruments pass the same nine trials. Each can identify histories that have identical futures. Combining their identifications would erase a difference that the trials actually recorded.</p>
+<div class="between tools">
+<div class="row"><small>Use the mergers from</small><button id="four" aria-pressed="true">Four states</button><button id="five" aria-pressed="true">Five states</button></div>
+<small style="text-transform:none">ε is the empty history</small>
+</div>
+<section class="card" id="union">
+<div id="chain" aria-label="A chain of proposed identifications from the empty history to X">
+<strong>ε</strong><div class="link" id="leftLink"><span>Four</span></div><strong>XX</strong>
+<div class="link mid" id="midLink"><span>Five</span></div><strong>XXX</strong>
+<div class="link" id="rightLink"><span>Four</span></div><strong>X</strong>
+</div>
+<div class="between" id="readout" aria-live="polite"><div class="row"><small>Groups</small><span id="parts"></span></div><span id="clash"></span></div>
+</section>
+<section id="insight" aria-live="polite"><h2 id="headline"></h2><p id="explain"></p></section>
+<section class="card">
+<div class="between cap"><div class="row"><span class="sky">● After ε</span><span class="amber">● After X</span><span>Both receive ZYX</span></div><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="chart" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="Two rotatable plots of future changes XZ, ZY and YX. The same ZYX test is applied after the empty history and after X."></svg>
+<div class="play"><button id="begin">Start</button><button id="prev" aria-label="Previous continuation question">←</button><input type="range" min="0" max="3" id="step" value="3" aria-label="Number of questions in the continuation"><button id="next" aria-label="Next continuation question">→</button><span id="meter"></span><span id="phase"></span></div>
+</section>
+<p id="help">Drag or use arrow keys to rotate. Each point gives the changes in three fresh trials <code>XZ</code>, <code>ZY</code>, <code>YX</code> from that state. The rings track the current destinations. The controls above select proposed equalities. Both machines remain visible for comparison.</p>
+<div class="twin">
+<article><small class="a">01 / The recorded contradiction</small><h2>The last comparison is already known</h2>
+<p>Start each trial at 0. Asking the same name twice gives change 0. For every ordered triple of different names, asking them and then repeating the first gives 110. This gives three double trials and six longer trials.</p>
+<table><thead><tr><th>Trial</th><th>Full record</th><th>Inside ZYX</th></tr></thead><tbody><tr class="sky"><td>Z Y X Z</td><td>110</td><td>11</td></tr><tr class="amber"><td>X Z Y X</td><td>110</td><td>10</td></tr></tbody></table>
+<p style="margin-top:9px">If ε and X had the same future, then Z and XZ would have the same future. The next pair YX gives 1 after Z and 0 after XZ. Only changes inside the continuation enter this comparison.</p></article>
+<article><small class="b">02 / The two explanations</small><h2>Where the three links come from</h2>
+<p>In both instruments 0 moves to the requested name. A different active name moves to the third name. The answer is 1 exactly for different active names.</p>
+<p>In <strong class="a">four states</strong>, asking the current name returns to 0. Hence ε and XX both reach 0, while X and XXX both reach X.</p>
+<p>In <strong class="b">five states</strong>, asking the current name enters E. E answers 0 and stays there. Hence XX and XXX both reach E. The two histories can have different pasts and still agree on every future test.</p></article>
+<article><small class="a">03 / Maximality</small><h2>Neither model admits another merger</h2><p>Keep every identification made by one model. Equating any two of its remaining states would contradict the nine trials. This holds separately for both models, even though one has an extra state. <a href="Incompatible.lean">Proof for both partitions ↗</a></p></article>
+<article><small class="b">04 / General criterion</small><h2>Close the proposed equalities</h2><p>Include equality itself, reversal and all chains of equalities. Whenever two histories are equal, equate their extensions by any one common question. Repeat until all consequences are included.</p><p>The histories can have the proposed identical futures exactly when this closure never requires opposite recorded changes for the same ordered next pair. Unrecorded tests can be completed consistently. <a href="Conflict.lean">General proof ↗</a></p></article>
+</div>
+<footer><a href="index.html">Explore the two minima ↗</a><span id="checks"></span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),svg=$('chart'),menu='XZY',suffix='ZYX'
+const words=['','XX','XXX','X'],probes=['XZ','ZY','YX'],colors={4:'#63edc8',5:'#ff94b4'},tones=['#7bd4ff','#b7a5ff','#ffbf72'],trav=['#7bd4ff','#ffbf72']
+const tag=w=>w||'ε'
+function run(n,s,w){
+ let answers='',changes='',route=[s]
+ for(const i of w){
+  const bit=Number(s!=='0'&&s!=='E'&&s!==i)
+  if(answers)changes+=bit^Number(answers.at(-1))
+  answers+=bit
+  s=s==='E'?'E':s==='0'?i:s===i?(n===4?'0':'E'):[...menu].find(x=>x!==i&&x!==s)
+  route.push(s)
+ }
+ return {answers,changes,route,s}
+}
+const point=(n,s)=>probes.map(w=>run(n,s,w).changes).join('')
+function verify(){
+ for(const n of [4,5]){
+  const check=(v)=>{if(!v)throw Error('Failed a merger check for '+n)}
+  for(const i of menu){
+   check(run(n,'0',i+i).changes==='0')
+   for(const j of menu)for(const k of menu)if(new Set(i+j+k).size===3)check(run(n,'0',i+j+k+i).changes==='110')
+  }
+  check(words.map(w=>run(n,'0',w).s).join('')===(n===4?'00XX':'0EEX'))
+  check(run(n,'0',suffix).changes==='11'&&run(n,'X',suffix).changes==='10')
+  check(new Set([...('0XZY'+(n===4?'':'E'))].map(s=>point(n,s))).size===n)
+ }
+ $('checks').textContent='Both models verified on all nine trials.'
+}
+let four=true,five=true,t=3,yaw=.51,pitch=.50
+function closure(){
+ const groups=[0,1,2,3]
+ for(const [n,use] of [[4,four],[5,five]])if(use){
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(run(n,'0',words[i]).s===run(n,'0',words[j]).s){
+   const was=groups[j]
+   for(let k=0;k<4;k++)if(groups[k]===was)groups[k]=groups[i]
+  }
+ }
+ return {conflict:groups[0]===groups[3],labels:[...new Set(groups)].map(g=>'{'+words.filter((w,i)=>groups[i]===g).map(tag).join(', ')+'}').join('  ')}
+}
+function status(){
+ const state=closure()
+ $('four').setAttribute('aria-pressed',four);$('five').setAttribute('aria-pressed',five)
+ for(const [id,on,name] of [['leftLink',four,'0'],['midLink',five,'E'],['rightLink',four,'X']]){
+  const el=$(id);el.classList.toggle('on',on);el.classList.toggle('off',!on)
+  el.dataset.state=on?'at '+name:'off'
+ }
+ $('parts').textContent=state.labels
+ $('clash').textContent=state.conflict?'ε ∼ X   /   conflict':four||five?'Consistent with all nine trials':'No mergers selected'
+ $('clash').className=state.conflict?'b':'a'
+ $('insight').classList.toggle('warn',state.conflict)
+ $('headline').textContent=state.conflict?'The same continuation would have to give 11 and 10':four?'Two separate pairs remain':five?'Only the middle link remains':'The endpoints are observably different'
+ $('explain').textContent=state.conflict?'The chain ε ∼ XX ∼ XXX ∼ X identifies its endpoints. Yet asking ZYX after ε gives changes 11. Asking it after X gives 10. Turn off either model to break the chain.':four?'The four-state model returns to the origin after XX. Ask X once more to reach the same state as X alone. The outer links leave ε and X separate.':five?'The five-state model absorbs both XX and XXX at E. Neither ε nor X is there. The two endpoints still have different futures.':'Turn on either rule to see which histories can safely share a future. Then combine them to test whether both explanations can coexist.'
+}
+const H=488,half=280,white='#eff6ff',bg='#081523',dim='#aac1d7',font='ui-monospace,Consolas,monospace'
+function project(bits){
+ const [x,y,z]=Array.from(bits,n=>Number(n)-.5),c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch),d=x*s+z*c
+ return [half+183*(x*c-z*s),216+183*(u*d-y*v),d*v+y*u]
+}
+const line=(a,b,c,w,extra='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>'
+const text=(x,y,t,c=white,size=16,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="600" fill="'+c+'" paint-order="stroke" stroke="'+bg+'" stroke-width="4" stroke-linejoin="round">'+t+'</text>'
+const dot=(a,r,f,s,w=1.7)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+function draw(n){
+ const states=[...('0XZY'+(n===4?'':'E'))],use=n===4?four:five
+ const paths=['0','X'].map(s=>run(n,s,suffix.slice(0,t))),code=s=>point(n,s),pts=Object.fromEntries(states.map(s=>[s,project(code(s))]))
+ let o=text(20,28,n+' states',colors[n],20,'start')+text(540,28,use?(n===4?'ε ∼ XX   /   XXX ∼ X':'XX ∼ XXX'):'links off',use?colors[n]:dim,17,'end')
+ for(let i=0;i<3;i++)for(const x of [0,1])for(const y of [0,1]){
+  const a=[x,y];a.splice(i,0,0)
+  const b=a.slice();b[i]=1
+  const axis=!x&&!y
+  o+=line(project(a),project(b),axis?tones[i]:'#395167',axis?2:1.1,axis?'':'stroke-dasharray="5 5"')
+  if(axis){
+   b[i]=i===1?1.25:1.5
+   const [px,py]=project(b)
+   o+=text(px+(i===1?44:0),Math.min(384,Math.max(57,py+(i===2?14:5))),probes[i],tones[i],16)
+  }
+ }
+ for(let j=1;j<=t;j++)for(const [idx,path] of paths.entries()){
+  const a=pts[path.route[j-1]],b=pts[path.route[j]],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)
+  if(len<5)continue
+  const at=(f,k)=>[a[0]+dx*f-dy*k/len,a[1]+dy*f+dx*k/len]
+  o+='<g opacity="'+(j===t?1:.55)+'">'+line(at(0,5),at(1,5),trav[idx],j===t?3.8:2.6)
+  for(const side of [-1,1])o+=line(at(.56,5),at(.56-10/len,5+side*6),trav[idx],3)
+  o+='</g>'
+ }
+ for(const state of states.sort((a,b)=>pts[a][2]-pts[b][2])){
+  const p=pts[state],[x,y]=p,dir=x<280?-1:1
+  let ring=0
+  for(const [idx,path] of paths.entries())if(state===path.s)o+=dot(p,22+ring++*6,'none',trav[idx],3)
+  o+=dot(p,16,state==='E'?'#5b263e':'#152d47',ring?white:dim)+text(x,y+6,state,white,17)
+  o+=text(x+dir*(ring===2?36:28),y+6,code(state),dim,16,dir===1?'start':'end')
+ }
+ o+=line([18,392],[542,392],'#263b51',1)
+ for(const [x,lab] of [[20,'After'],[105,'Route'],[345,'Answers'],[459,'Changes']])o+=text(x,414,lab,dim,14,'start')
+ for(const [idx,p] of paths.entries()){
+  let y=442+idx*28,col=trav[idx]
+  o+=text(22,y,idx?'X':'ε',col,19,'start')+text(105,y,p.route.join(' → '),col,18,'start')
+  o+=text(363,y,p.answers||'–',white,18,'start')+text(481,y,p.changes||'–',col,19,'start')
+ }
+ return o
+}
+function paint(){
+ const stacked=svg.clientWidth<750,W=stacked?560:1120,h=stacked?H*2:H
+ svg.setAttribute('viewBox','0 0 '+W+' '+h)
+ svg.setAttribute('width',W);svg.setAttribute('height',h);svg.style.height='auto'
+ svg.innerHTML='<rect width="100%" height="100%" fill="'+bg+'"/><g font-family="'+font+'">'+draw(4)+'<g transform="translate('+(stacked?'0 '+H:'560 0')+')">'+draw(5)+'</g></g>'+line(stacked?[0,H]:[560,0],stacked?[560,H]:[560,H],'#294259',1.4)
+}
+function render(){
+ status()
+ $('step').value=t
+ $('prev').disabled=$('begin').disabled=!t;$('next').disabled=t===3
+ $('meter').textContent=t+' / 3 · '+suffix.slice(0,t).padEnd(3,'·')
+ $('phase').textContent=['Compare 0 with X','After Z compare Z with Y','ZY changes 1 in both runs','YX changes 1 versus 0'][t]
+ paint()
+}
+$('four').onclick=()=>{four=!four;render()};$('five').onclick=()=>{five=!five;render()}
+$('prev').onclick=()=>{t=Math.max(0,t-1);render()};$('next').onclick=()=>{t=Math.min(t+1,3);render()}
+$('begin').onclick=()=>{t=0;render()};$('step').oninput=e=>{t=+$('step').value;render()}
+$('home').onclick=()=>{yaw=.51;pitch=.50;paint()}
+let drag=null
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+svg.onlostpointercapture=()=>drag=null
+svg.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=drag[3]+(e.clientY-drag[1])*.009;paint()}}
+svg.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();yaw+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.1*((e.key==='ArrowDown')-(e.key==='ArrowUp'));paint()}
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true),box=svg.viewBox.baseVal
+ clone.removeAttribute('style');clone.setAttribute('width',8960);clone.setAttribute('height',Math.round(8960*box.height/box.width))
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}))
+ const a=document.createElement('a');a.href=url;a.download='Mergers-'+Number(four)+Number(five)+'-ZYX-'+t+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+verify();render();window.addEventListener('resize',paint)
+</script>
+</html>

@@ -1,0 +1,236 @@
+--- minimum-recovery/balance audit
+First.two_probe: n, labeled tables, qualifying tables, anchors, ordered (a,b,c,z)
+0, 1, 0, 0, 0
+1, 1, 0, 0, 0
+2, 2, 0, 0, 0
+3, 8, 0, 0, 0
+4, 64, 4, 12, 24
+5, 1024, 0, 0, 0
+6, 32768, 0, 0, 0
+Symplectic n=4, silent=0, pair distance=2, margins exact, positive pairs closed=3/3, active pairs closed=3/3
+  edge-containing active triples, raw sign bias: {4: 1}
+  triangles only: {4: 1}
+Symplectic n=16, silent=0, pair distance=8, margins exact, positive pairs closed=60/60, active pairs closed=105/105
+  edge-containing active triples, raw sign bias: {0: 420, 16: 20}
+  triangles only: {0: 60, 16: 20}
+Latin n=36, silent=0, pair distance=18, margins exact, positive pairs closed=0/315, active pairs closed=0/595
+  edge-containing active triples, raw sign bias: {-28: 1, -12: 336, -4: 2304, 4: 2744, 12: 600}
+  triangles only: {-28: 1, -12: 24, -4: 96, 4: 536, 12: 288}
+  minimum=-28, IDs=(3, 18, 21), coordinates=((0, 3), (3, 0), (3, 3)), patterns 000..111=[1, 8, 8, 1, 8, 1, 1, 8]
+Twisted n=64, silent=0, pair distance=32, margins exact, positive pairs closed=288/1008, active pairs closed=513/1953
+  edge-containing active triples, raw sign bias: {-32: 480, 0: 34080, 32: 960, 64: 96}
+  triangles only: {0: 4800, 32: 480, 64: 96}
+  minimum=-32, IDs=(4, 39, 1), coordinates=((0, 4), (4, 7), (0, 1)), patterns 000..111=[4, 12, 12, 4, 12, 4, 4, 12]
+PASS
+--- minimum-recovery/frontier verify
+Cell 4 profiles; 6 pairs; 0 at 2; 3 of 3 positive pairs represented
+  positive edges by L: {'1': 3} and by support: {1: 3}
+  complete partners at each reference (including itself): 4
+Two planes 16 profiles; 120 pairs; 0 at 2; 60 of 60 positive pairs represented
+  positive edges by L: {'1': 60} and by support: {1: 60}
+  complete partners at each reference (including itself): 16
+Latin 36 profiles; 630 pairs; 0 at 2; 0 of 315 positive pairs represented
+  positive edges by L: {'13/3': 3, '5': 312} and by support: {33: 315}
+  complete partners at each reference (including itself): 1
+Twisted 64 profiles; 2016 pairs; 1440 at 2; 288 of 1008 positive pairs represented
+  positive edges by L: {'1': 288, '2': 720} and by support: {1: 288, 4: 720}
+  4 XOR 39 signed basis: [(1, -32), (2, 32), (33, 32), (34, 32)]
+  complete partners at each reference (including itself): 2
+Switched 64 profiles; 2016 pairs; 192 at 2; 528 of 1008 positive pairs represented
+  positive edges by L: {'1': 528, '2': 96, '5/2': 384} and by support: {1: 528, 4: 96, 8: 384}
+  complete partners at each reference (including itself): 8
+Lift (12, 13, {'origin': 0}) 144 profiles; 10296 pairs; 0 at 2; 180 of 5148 positive pairs represented
+  positive edges by L: {'1': 180, '16/3': 48, '17/3': 194, '3': 940, '37/9': 172, '41/9': 120, '47/9': 336, '65/9': 24, '67/9': 184, '7': 192, '7/3': 104, '71/9': 80, '79/9': 1454, '80/9': 56, '9': 1064} and by support: {1: 180, 6: 104, 9: 940, 31: 172, 36: 120, 53: 384, 54: 192, 58: 194, 66: 192, 78: 96, 81: 60, 84: 544, 87: 268, 90: 910, 93: 792}
+Lift (24, 25, {'origin': 2}) 144 profiles; 10296 pairs; 0 at 2; 186 of 5148 positive pairs represented
+  positive edges by L: {'1': 186, '16/3': 18, '17/3': 84, '19/3': 78, '23/3': 16, '25/3': 92, '3': 980, '31/9': 72, '37/9': 252, '38/9': 52, '41/9': 74, '47/9': 196, '58/9': 10, '67/9': 74, '7/3': 76, '71/9': 358, '79/9': 1008, '80/9': 68, '9': 1454} and by support: {1: 186, 6: 76, 9: 980, 14: 72, 31: 304, 36: 74, 53: 214, 58: 84, 75: 88, 78: 732, 81: 78, 84: 314, 87: 820, 90: 502, 93: 388, 99: 236}
+Lift (10, 16, {}) 64 profiles; 2016 pairs; 576 at 2; 336 of 1008 positive pairs represented
+  positive edges by L: {'1': 336, '2': 288, '5/2': 384} and by support: {1: 336, 4: 288, 8: 384}
+Lift (10, 16, {'split': True}) 64 profiles; 2016 pairs; 528 at 2; 264 of 1008 positive pairs represented
+  positive edges by L: {'1': 264, '11/4': 96, '13/4': 96, '2': 264, '4': 64, '5/2': 64, '7/2': 128, '9/2': 32} and by support: {1: 264, 4: 264, 7: 64, 16: 224, 18: 128, 21: 32, 24: 32}
+Lift (32, 33, {}) 256 profiles; 32640 pairs; 0 at 2; 11424 of 16320 positive pairs represented
+  positive edges by L: {'1': 11424, '23/8': 3456, '29/8': 1152, '5/2': 288} and by support: {1: 11424, 8: 288, 32: 4608}
+PASS
+--- minimum-recovery/frontier second
+origin=0, n=144, silent=0, all 10296 distances=72
+  positive edge (12, 13) = (1, 0), (1, 1), no representing row
+  nonzero (row, T) = [(1, 48), (2, 48), (3, 48), (4, 48), (5, 48), (6, -96)], absolute sum = 7/3
+origin=2, n=144, silent=0, all 10296 distances=72
+  positive edge (24, 25) = (2, 0), (2, 1), no representing row
+  nonzero (row, T) = [(1, -48), (2, -48), (3, 48), (4, 48), (5, 48), (6, 96)], absolute sum = 7/3
+n=64, silent=0, all 2016 distances=32
+  positive edge (10, 16) = (1, 2), (2, 0), no representing row
+  nonzero (row, T) = [(25, -16), (26, 48), (28, -16), (31, -16), (33, 16), (34, 16), (36, 16), (39, 16)], absolute sum = 5/2
+n=64, silent=0, all 2016 distances=32
+  positive edge (10, 16) = (1, 2), (2, 0), no representing row
+  nonzero (row, T) = [(25, -16), (26, 32), (27, -16), (29, -16), (31, 16), (36, 32), (39, 32)], absolute sum = 5/2
+n=256, silent=0, all 32640 distances=128
+  positive edge (32, 33) = (2, 0), (2, 1), no representing row
+  nonzero (row, T) = [(1, 192), (2, 64), (5, -64), (6, 64), (9, -64), (10, 64), (13, -64), (14, 64)], absolute sum = 5/2
+PASS
+--- minimum-recovery/frontier kernel
+table, n, binary rank, kernel size, failed unordered pairs, failed positive pairs
+Plane, 4, 2, 4, 0, 0
+Two planes, 16, 4, 16, 0, 0
+Latin, 36, 34, 1, 595, 315
+Twisted, 64, 10, 2, 1440, 720
+Quadratic, 64, 8, 8, 1152, 576
+One switched pair of blocks, 64, 8, 8, 960, 480
+64 masks by (rank, kernel, failed pairs, failed positive pairs): {(6, 64, 0, 0): 1, (8, 8, 960, 480): 21, (8, 8, 1152, 576): 7, (8, 8, 1344, 672): 7, (10, 8, 1344, 672): 28}
+Switched n=64: 480/1008 positive pairs fail, 8 rows compose universally
+Switched n=256: 4992/16320 positive pairs fail, 16 rows compose universally
+Larger switched tables by label pairs: n, kernel, failed/total positive pairs
+1024, 32, 44544/261888
+4096, 64, 374784/4193280
+65536, 256, 24870912/1073725440
+1048576, 1024, 1605894144/274877644800
+PASS
+--- minimum-recovery/falsification controls
+Finite record counterexample. Entries are (records, minimum bits).
+2 (1, 0) (1, 0)
+4 (3, 2) (4, 2)
+6 (10, 4) (15, 4)
+8 (35, 6) (56, 6)
+10 (126, 7) (210, 8)
+12 (462, 9) (792, 10)
+14 (1716, 11) (3003, 12)
+Conditional mismatches [Fraction(7, 18), Fraction(7, 18), Fraction(13, 18)] pooled 1/2 direct 721/1458
+diagonal (1, 1j) det(I-W) norm squared 0.0
+diagonal (-1, (-0-1j)) det(I-W) norm squared 8.0
+PASS
+--- minimum-recovery/critical-cover verify
+Prism: |W|=15, markings=64, d=2, minimum missed at d-1=5
+  30 ordered covers with sorted multiplicities (5, 5, 5)
+Petersen: |W|=15, markings=64, d=3, minimum missed at d-1=1
+  10080 ordered covers with sorted multiplicities (1, 1, 1, 2, 3, 3, 4)
+  3360 ordered covers with sorted multiplicities (1, 1, 1, 3, 3, 3, 3)
+  10080 ordered covers with sorted multiplicities (1, 1, 2, 2, 3, 3, 3)
+  5040 ordered covers with sorted multiplicities (2, 2, 2, 2, 2, 2, 3)
+C4: |W|=4, markings=8, d=1, minimum missed at d-1=4
+  1 ordered covers with sorted multiplicities (4,)
+C5: |W|=5, markings=16, d=2, minimum missed at d-1=1
+  60 ordered covers with sorted multiplicities (1, 1, 3)
+K3: |W|=3, markings=4, d=2, minimum missed at d-1=1
+  6 ordered covers with sorted multiplicities (1, 1, 1)
+K4: |W|=6, markings=8, d=2, minimum missed at d-1=2
+  6 ordered covers with sorted multiplicities (2, 2, 2)
+P4: reports 01,10,11 occur together even though d=1.
+K4 fixed, k=2, drop xb=False: 1/1 assignments have x,y,z all distinct
+K4 fixed, k=3, drop xb=False: 73/125 assignments have x,y,z all distinct
+K4 fixed, k=2, drop xb=True: 1/2 assignments have x,y,z all distinct
+126 sharp constructions, c=3..9, t=1..18: proper, quotient K_(c+t), edge count exact
+Six positions with anchors fixed, k=2: 0/2 avoid the third
+Six positions with anchors fixed, k=3: 4/30 avoid the third
+PASS
+--- prior-art-2026-12-12 compare_gates
+Doerner OR after Boolean duality and one complement = local NAND, all 17 edges.
+Doerner OR | 3 private | 15 edges | extensions [1, 1, 1, 1]
+CMU NAND | 7 private | 23 edges | extensions [2, 3, 3, 2]
+Obelisk NAND | 4 private | 17 edges | extensions [1, 1, 1, 1]
+Wrong xyz | abcd after deleting one edge, in F,T,B notation
+  Ba   FTF | BTBF
+  Fb   TFF | TFBB
+  Tc   FTF | TBTF
+  ab   FFF | TTBB
+  ad   TFF | TBFT
+  az   FFF | FTBB
+  bc   FTF | TBBF
+  bd   TFF | TBFB
+  bx   TTT | FTFB
+  cx   FTF | TBFF
+  dy   TFF | TBFF
+Güngör Fig. 7 works on all 9 input color pairs with 2 true colors.
+With x=T, y=F it forces z=B, which violates the Obelisk guard.
+Full labeled edge subsets with frame and Boolean guards fixed
+  k=0 | 1 graphs | 0 satisfy premise | 0 violate conclusion | 0 exact OR | 0 exact NAND
+  k=1 | 64 graphs | 0 satisfy premise | 0 violate conclusion | 0 exact OR | 0 exact NAND
+  k=2 | 8,192 graphs | 0 satisfy premise | 0 violate conclusion | 0 exact OR | 0 exact NAND
+  k=3 | 2,097,152 graphs | 114 satisfy premise | 0 violate conclusion | 12 exact OR | 0 exact NAND
+Checked 2,105,409 graphs. All 12 labeled minimum ORs are relabelings of Doerner.
+PASS
+--- Otherness-Foundations-2148/intermediate check_eight
+k 0 edges 1 optimal strength 1/sqrt(1)
+k 1 edges 2 optimal strength 1/sqrt(2)
+k 2 edges 4 optimal strength 1/sqrt(3)
+k 3 edges 6 optimal strength 1/sqrt(4)
+k 4 edges 9 optimal strength 1/sqrt(5)
+k 5 edges 12 optimal strength 1/sqrt(6)
+k 6 edges 16 optimal strength 1/sqrt(7)
+k 7 edges 19 optimal strength 1/sqrt(7)
+k 8 edges 22 optimal strength 1/sqrt(7)
+k 9 edges 24 optimal strength 1/sqrt(7)
+k 10 edges 26 optimal strength 1/sqrt(7)
+k 11 edges 27 optimal strength 1/sqrt(7)
+k 12 edges 28 optimal strength 1/sqrt(7)
+PASS
+--- Otherness-Foundations-2148/intermediate check_intermediate
+k 6 multiplicities [3, 6, 3, 1] normalized signings 256 quartics 15
+co-maximal sign pattern ---+-+-- class size 12
+co-maximal sign pattern --+---+- class size 24
+radius 1e-50, correction <1e-70, Lipschitz constant <1e-35
+0.435381862744052353786724150146783766260762745 < b_6 < 0.435381862744052353786724150146783766260762746
+k 7 multiplicities [6, 8] normalized signings 512 quartics 13
+co-maximal sign pattern ---+-+--- class size 24
+co-maximal sign pattern -+----+++ class size 16
+k 7 sextic reduction and unique root 0.2348 < u < 0.2349 verified
+radius 1e-50, correction <1e-70, Lipschitz constant <1e-35
+0.433611432708752425916079473759249254331561841 < b_7 < 0.433611432708752425916079473759249254331561842
+PASS
+--- Otherness-Foundations-2148/domains check_horizon
+480 probe/menu combinations, horizon checks 1340
+axes [2, 1, 6, 8, 4] first pulse False reachable [1, 2, 3, 4, 5]
+axes [2, 1, 6, 8, 4] first pulse True reachable [1, 2, 4, 6, 9, 11, 13, 14, 15]
+axes [2, 1, 10, 4, 40, 16, 160, 64, 128] first pulse False reachable [1, 2, 3, 4, 5, 6, 7, 8, 9]
+axes [2, 1, 10, 4, 40, 16, 160, 64, 128] first pulse True reachable [1, 2, 4, 6, 9, 12, 16, 20, 25, 29, 33, 36, 39, 41, 43, 44, 45]
+Signed matrices 32768, direct determinant checks 65536
+a b count all four roots, exact terminating decimal enclosures
+-72 -27 640 -3.000000000000 -3.000000000000 [-0.464101615138,-0.464101615137] [6.464101615137,6.464101615138]
+-56 -27 1920 [-4.291502622130,-4.291502622129] -1.000000000000 -1.000000000000 [6.291502622129,6.291502622130]
+-40 5 2304 [-4.587208986670,-4.587208986669] [-1.568158087681,-1.568158087680] [0.115073031670,0.115073031671] [6.040294042680,6.040294042681]
+-24 69 3840 [-4.653676790624,-4.653676790623] [-2.200391387193,-2.200391387192] [1.189575175486,1.189575175487] [5.664493002330,5.664493002331]
+-8 37 5760 [-5.205550098194,-5.205550098193] [-1.292730978066,-1.292730978065] 1.000000000000 [5.498281076259,5.498281076260]
+-8 165 1920 [-4.464101615138,-4.464101615137] -3.000000000000 [2.464101615137,2.464101615138] 5.000000000000
+8 37 5760 [-5.498281076260,-5.498281076259] -1.000000000000 [1.292730978065,1.292730978066] [5.205550098193,5.205550098194]
+8 165 1920 -5.000000000000 [-2.464101615138,-2.464101615137] 3.000000000000 [4.464101615137,4.464101615138]
+24 69 3840 [-5.664493002331,-5.664493002330] [-1.189575175487,-1.189575175486] [2.200391387192,2.200391387193] [4.653676790623,4.653676790624]
+40 5 2304 [-6.040294042681,-6.040294042680] [-0.115073031671,-0.115073031670] [1.568158087680,1.568158087681] [4.587208986669,4.587208986670]
+56 -27 1920 [-6.291502622130,-6.291502622129] 1.000000000000 1.000000000000 [4.291502622129,4.291502622130]
+72 -27 640 [-6.464101615138,-6.464101615137] [0.464101615137,0.464101615138] 3.000000000000 3.000000000000
+Pauli twirl orthogonality passed
+PASS
+--- Otherness-Foundations-2148/inputs/frontier Seven
+b         epsilon      slope into knot
+0         0            -
+1/3       2/21         2/7
+3/7       8/49         5/7
+49/109    20/109       27/28
+7/15      16/75        61/35
+73/153    16/63        136/35
+15/31     80/279       34/7
+337/689   224/689      461/63
+77/157    160/471      296/27
+31/63     160/441      100/7
+63/127    384/889      121/7
+127/255   128/255      248/7
+Verified 12 primal witnesses, all 3,060 concrete mask strengths,
+77 dual inequalities and 22 instances of endpoint equality.
+The 11 slopes strictly increase. The last witness is uniform over 255 labels.
+PASS
+--- Otherness-Foundations-2148/sessions contrast
+PASS 625 synthetic tables, including 496 nonzero determinants and 253952 raw corners
+Worked example: all cells adjustable 1/8 anchors fixed 1/2
+31/8 57/8 65/8
+49/8 79/8 79/8
+73/8 95/8 111/8
+PASS
+--- Otherness-Foundations-2148 gauge_check
+PASS 64 symmetric zero-diagonal tables × 256 updates, all preserving cases below
+quotient size, injective, nonzero normalized gauge, count
+1 False False 400
+1 False True 1456
+1 True False 72
+1 True True 120
+4 False False 144
+4 False True 432
+4 True False 192
+4 True True 192
+PASS

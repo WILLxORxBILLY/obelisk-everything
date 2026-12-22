@@ -1,0 +1,5 @@
+{"tool":"problem_flow","input":{"steps":[
+{"tool":"core_compile","input":{"records":[0,1,0,1],"targets":[1,0,1,0],"table":[[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2]]}},
+{"tool":"core_apply","input":{"program":{"$step":0,"path":["memory","compose"]},"ids":[0,0,1,1],"right":[0,1,0,1]}},
+{"tool":"core_apply","input":{"program":{"$step":0,"path":["memory","target","decoder"]},"ids":{"$step":1,"path":["outputs"]}}}
+]}}

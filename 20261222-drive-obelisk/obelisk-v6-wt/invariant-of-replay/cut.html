@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Persistent Difference Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.board{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(382px,1fr);gap:17px;margin-top:16px}
+.box,article{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.pad,article{padding:18px 21px}article p,.box p{font-size:14px}small{letter-spacing:.095em}
+.bar{padding:14px 19px}.head{margin:20px 0 0}.row{gap:6px}
+button{padding:7px 11px;font-size:13px}button:disabled{opacity:.54;cursor:default}button[data-edit]{padding:4px 9px;min-height:29px;font:600 14px var(--mono)}
+svg{display:block;width:100%;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:none}svg:active{cursor:grabbing}
+.mono,output{font:600 16px var(--mono)}.dim{color:var(--muted);font-size:13px}
+input{width:86px;accent-color:var(--mint)}#status{color:var(--mint);font:600 15px var(--mono)}
+#figcap{border-top:1px solid var(--line);padding:15px 19px}
+.panel{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{padding:12px;background:#091522;border:1px solid var(--line);border-radius:11px}.choice .row{margin-top:8px}
+.choice button{flex:1;font:600 16px var(--mono);min-height:32px;padding:5px}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.metric>div{background:#0e2135;border-radius:10px;padding:10px 15px;overflow-wrap:anywhere}
+.metric b{font:620 26px/1.4 var(--mono);display:block;color:var(--mint);letter-spacing:.07em}
+#result{border-left:3px solid var(--mint);padding:2px 0 2px 13px;min-height:90px;margin-top:17px}#result p{margin-top:5px}
+#run{background:var(--mint);color:#031929;font-weight:670;border:0}
+#history{font:540 13px/1.7 var(--mono);margin-top:9px;overflow-wrap:anywhere}
+.matrix{display:grid;grid-template-columns:146px 1fr;gap:14px;border-top:1px solid var(--line);padding-top:13px;margin-top:16px;align-items:center}
+#table{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;align-items:center;text-align:center;font:570 13px var(--mono)}
+#table b{color:var(--muted)}#table button{border-radius:6px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:17px}article{padding:17px}article h3{margin:7px 0}article a{font-size:14px;display:inline-block;margin-top:10px}
+footer{margin-top:20px;font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}.legend b{font:600 14px var(--mono)}
+@media(max-width:1100px){.links{grid-template-columns:1fr 1fr}.pad{padding:15px}.bar{padding:13px 15px}}
+@media(max-width:910px){.board{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}.head{justify-content:flex-start}.bar h2{font-size:20px}}
+@media(max-width:534px){.links{grid-template-columns:1fr}.matrix{grid-template-columns:1fr}.matrix div:first-child{max-width:155px}.choice{padding:8px}.choice .row{gap:3px}.metric>div{padding:9px}.metric b{font-size:21px}.choice button{padding:4px 5px}small{font-size:10px}.panel{gap:7px}.row button{font-size:12px}#result{min-height:0}.brand{font-size:11px}nav a{font-size:13px}.bar .row{gap:4px}.bar button{padding:6px 8px}input{width:69px}}
+</style>
+<style>
+#collisions,#checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+#collisions button,#checks button{font:600 14px var(--mono);padding:7px 3px}
+#checks button.off{border:1px dashed #45556a;text-decoration:line-through;color:#849ab7;background:#101b2a}
+#formula{font:600 15px var(--mono);color:var(--mint);margin:7px 0 0}
+.strip{margin:18px 0 2px;padding-top:13px;border-top:1px solid var(--line)}
+#result{min-height:0;margin-top:14px}
+#description{min-height:64px}.mini{font-size:12px;color:var(--muted)}
+#two{font-size:15px;font-weight:580;color:var(--text)}
+.links{grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr))}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Invariant</span><nav><a href="index.html">Relative future ↗</a><a href="root.html">Return loop ↗</a><a href="lift.html">Raw answers ↗</a><a href="README.md">Derivation ↗</a></nav></header>
+<h1>The Persistent Difference Theorem</h1>
+<p class="intro">Keep only distinctions that two histories can never lose under the same continuation. Which of those distinctions can be expressed by comparing a single bit on each history?</p>
+<div class="head ends"><div class="row"><small>Examples</small><button data-pick="0">Obelisk</button><button data-pick="1">Irreversible flag</button><button data-pick="2">No collisions</button><button data-pick="3">Two collisions</button></div><div class="row"><button id="groups">All classes</button><button id="binary">One test</button></div></div>
+<div class="board">
+<section class="box">
+<div class="bar ends"><h2 id="title">Parity of each history</h2><span id="status"></span></div>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 472" role="img" aria-label="History parity cube. Points sharing a color are equivalent under the selected comparisons." tabindex="0"></svg>
+<div class="bar ends dim"><span>Drag to rotate · Arrow keys turn the scene</span><div class="row"><input id="zoom" type="range" min="63" max="145" value="100" aria-label="Zoom"><button id="reset">Reset view</button><button id="export">Save SVG</button><button id="png">8K PNG</button></div></div>
+<div id="figcap"><p id="two"></p><p id="description" style="margin-top:5px"></p><p id="formula"></p></div>
+</section>
+<section class="box pad">
+<h2>Which histories coincide?</h2>
+<p style="margin-top:8px">Select the parity differences of histories with identical observable futures. For example, 111 means the two histories differ in the parity of X, Z and Y.</p>
+<div id="collisions"></div>
+<div class="metric"><div><small>Classes left</small><b id="count"></b></div><div><small>Independent bits</small><b id="bits"></b></div></div>
+<div class="strip"><h3>Surviving binary tests</h3><p style="margin-top:6px">A mask selects which questions to count. Choose a surviving mask to see its two possible readings.</p></div>
+<div id="checks"></div>
+<p class="mini">Crossed-out masks would assign two readings to the same observable future. The constant test is omitted.</p>
+<div id="result"><h3 id="verdict"></h3><p id="reason"></p></div>
+</section>
+</div>
+<section class="links">
+<article><small>01 / No reverse step</small><h3>Count only odd occurrences</h3><p>A common question cannot create a new binary split if it preserves all old differences. It must flip both sides or leave them alone. Every double occurrence cancels in the reading, even if the device changes forever.</p><a href="Persistence.lean">See the argument →</a></article>
+<article><small>02 / Close under XOR</small><h3>Combine the collisions</h3><p>Every observable test must ignore each collision. A parity test must also ignore every XOR of them. Two histories remain distinguishable by some persistent binary test exactly when their parity difference falls outside this set.</p><a href="Span.lean">Prove completeness →</a></article>
+<article><small>03 / The limit</small><h3>Only the supplied collisions count</h3><p>In a custom example these controls describe hypothetical constraints. The answer is exact for the occupied parity space when the list generates all actual collisions. A finite experiment by itself need not establish that.</p><a href="Invariant.lean">Read the general theorem →</a></article>
+</section>
+<footer><span>One bit per question name. Class colors have no intrinsic order. The flag example uses X and Z only.</span><a href="Flag.lean">Irreversible example</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),svg=$('scene'),names=['X','Z','Y'],cyan='#62d9ff',gold='#ffbd6b',mint='#62eac6',pink='#ff849e',white='#edf5ff',violet='#af9cff'
+let src=''
+function line(a,b,c,w,o=1,dash=''){src+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" opacity="'+o+'" stroke-dasharray="'+dash+'"/>'}
+function label(x,y,t,c,size=18,anchor='start'){src+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="620" font-family="monospace" stroke="#091623" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'">'+t+'</text>'}
+function circle(x,y,r,c,stroke,w){src+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+function bindCamera(file){
+ svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+ svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.009;el=drag[3]+(e.clientY-drag[1])*.009;draw()}}
+ svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null
+ svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+ $('reset').onclick=()=>{camera();$('zoom').value=100;draw()}
+ $('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+ const vector=()=>new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="5103" viewBox="0 0 740 472">'+svg.innerHTML+'</svg>'],{type:'image/svg+xml'})
+ const save=(blob,ext)=>{let a=document.createElement('a');a.download=file+'.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ $('export').onclick=()=>save(vector(),'svg')
+ $('png').onclick=()=>{
+  const img=new Image(),url=URL.createObjectURL(vector())
+  img.onload=()=>{let c=document.createElement('canvas');c.width=8000;c.height=5103;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>save(b,'png'));URL.revokeObjectURL(url)}
+  img.src=url
+ }
+}
+let az=.55,el=.37,zoom=1,drag=null,two=false,selected=[7],mask=6,single=false,example=0
+const all=[0,1,2,3,4,5,6,7],bits=n=>[n>>2,n>>1&1,n&1],masks=()=>all.filter(n=>!two||!(n&1))
+const code=n=>bits(n).slice(0,two?2:3).join(''),read=(i,k)=>bits(i&k).reduce((a,b)=>a^b,0)
+const palette=[cyan,gold,mint,pink,'#c298ff','#96db62','#fc9164','#d5edff']
+function compute(sel,points){
+ let span=[0]
+ for(const d of sel)if(!span.includes(d))span.push(...span.map(k=>k^d))
+ const reps=points.map(i=>Math.min(...span.map(k=>i^k)))
+ const classes=[...new Set(reps)]
+ const tests=points.filter(n=>n&&sel.every(k=>!read(n,k)))
+ return {span,reps,classes,tests}
+}
+const camera=()=>{az=.55;el=.37;zoom=1}
+function project(i){
+ const [x,y,z]=bits(i).map((v,d)=>two&&d===2?0:v-.5),c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),b=Math.sin(el),d=c*z-s*x,F=zoom*(two?285:226)
+ return [370+(c*x+s*z)*F,232-(a*y-b*d)*F,d*a+b*y]
+}
+function draw(){
+ const points=masks(),{span,reps,classes,tests}=compute(selected,points),at=i=>classes.indexOf(reps[points.indexOf(i)])
+ src='<rect width="740" height="472" fill="#091623"/>'
+ for(let i of points)for(let j=0;j<(two?2:3);j++)if(!(i&(4>>j)))line(project(i),project(i+(4>>j)),[cyan,violet,gold][j],i?1.7:3.1,i?.44:.9)
+ if(!single)for(let i of points)for(let j of selected)if(i<(i^j))line(project(i),project(i^j),palette[at(i)],3,.85,'5 8')
+ for(let i of points.slice().sort((i,j)=>project(i)[2]-project(j)[2])){
+   const [x,y]=project(i),v=single?read(i,mask):at(i),c=palette[v],right=x>370
+   circle(x,y,18,'#0a1421',c,2.8);circle(x,y,12,c,'none',0)
+   src+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#061728">'+v+'</text>'
+   label(x+(right?26:-26),y+7,code(i),c,21,right?'start':'end')
+ }
+ label(22,31,single?'TEST   '+code(mask):'ALL SURVIVING TESTS',white,15)
+ label(718,31,(single?2:classes.length)+' CLASSES',mint,15,'end')
+ for(let j=0;j<(two?2:3);j++)label(22+j*48,450,names[j], [cyan,violet,gold][j],18)
+ label(718,450,two?'TWO QUESTIONS':'THREE QUESTIONS',white,15,'end')
+ svg.innerHTML=src
+}
+function paint(){
+ const points=masks(),{span,reps,classes,tests}=compute(selected,points)
+ if(!tests.includes(mask))mask=tests[0]||0
+ if(!mask)single=false
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pick===example))
+ $('binary').disabled=mask===0
+ $('binary').setAttribute('aria-pressed',single);$('groups').setAttribute('aria-pressed',!single)
+ $('collisions').innerHTML=points.slice(1).map(i=>'<button data-c="'+i+'" aria-label="Collision '+code(i)+'" aria-pressed="'+selected.includes(i)+'">'+code(i)+'</button>').join('')
+ $('checks').innerHTML=points.slice(1).map(i=>'<button data-t="'+i+'" aria-label="Test '+code(i)+'" aria-pressed="'+(single&&mask===i)+'" '+(tests.includes(i)?'':'disabled class="off"')+'>'+code(i)+'</button>').join('')
+ $('count').textContent=classes.length;$('bits').textContent=Math.log2(classes.length)
+ $('status').textContent=single?'COUNT '+names.filter((n,j)=>mask&(4>>j)).join(' ⊕ '):'XOR SPAN   '+span.length
+ $('title').textContent=single?'One persistent distinction':'Parity of each history'
+ $('two').textContent=single?'The number inside each dot is the selected parity bit.':'Every dot is a parity pattern. The number inside it names its class.'
+ $('description').textContent=single?'The selected test counts '+names.filter((n,j)=>mask&(4>>j)).join(' and ')+' modulo two. From two histories, keep only whether those readings differ.':('Read coordinates in '+(two?'X, Z':'X, Z, Y')+' order. Solid edges toggle one question. Dashed lines join patterns related by the selected collisions. Equal class numbers mean that no surviving binary test can separate those histories.')
+ $('formula').textContent='Ignored differences   { '+span.sort((a,b)=>a-b).map(code).join(', ')+' }'
+ $('verdict').textContent=['Eight patterns reduce to four.','One bit survives a permanent loss.','Every parity pattern remains distinct.','Two constraints imply a third.'][example]||tests.length+' nonconstant tests survive.'
+ $('reason').textContent=['In the Obelisk shift model, XZY and the empty history agree. All three columns sum to zero. A pattern and its complement must have the same class.','X flips one bit. Z sets a flag forever. Z and ZZ end in the same state, so every persistent binary test ignores Z. The flag can still be observed.','No differences are identified beyond counting each name modulo two. Each of the three individual parities can be read.','A test ignoring both 110 and 011 must also ignore their XOR, 101. The only remaining nonconstant test counts the parity of the total length.'][example]||('The '+span.length+' ignored patterns include zero and every XOR of the selected differences. Only masks with an even overlap with every ignored pattern survive.')
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{let n=+b.dataset.c;example=-1;selected=selected.includes(n)?selected.filter(i=>i!==n):selected.concat(n);single=false;paint();document.querySelector('[data-c="'+n+'"]').focus({preventScroll:true})})
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{mask=+b.dataset.t;single=true;paint();document.querySelector('[data-t="'+mask+'"]').focus({preventScroll:true})})
+ draw()
+}
+$('binary').onclick=()=>{single=true;paint()}
+$('groups').onclick=()=>{single=false;paint()}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{example=+b.dataset.pick;two=example===1;selected=[[7],[2],[],[6,3]][example];single=false;paint()})
+bindCamera('persistent-difference')
+paint()
+</script>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tide after the pulse</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f1;--ink:#172b31;--muted:#475d62;--rule:#c8d2cd;--a:#056b63;--b:#a24423}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:clamp(16px,4vw,44px)}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(36px,6vw,59px);letter-spacing:-.038em;margin:10px 0 14px}
+h2{font-size:clamp(23px,3.4vw,31px);letter-spacing:-.025em}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.lead{font-size:clamp(16px,2vw,19px);max-width:63ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,36px)}
+.controls{margin:22px 0;padding:14px 0 16px;border-block:1px solid var(--rule)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+label{font-weight:650}output{font:24px Georgia,serif;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:2px 0;height:34px;accent-color:var(--a);cursor:pointer}
+button{padding:7px 12px;background:transparent;border:1px solid #a7b7b4;border-radius:6px;color:var(--ink);font:600 13px system-ui;cursor:pointer;min-height:36px}
+button:hover{background:#e7ede9}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #347dca;outline-offset:3px}
+section,.controls>div{min-width:0}
+.detail,dt{font-size:14px;color:var(--muted)}
+.chart{display:block;width:100%;margin:6px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+dd{font-size:clamp(18px,2.6vw,25px);font-weight:600}
+dt:before{display:inline-block;width:20px;border-top:3px solid var(--tone);margin-right:7px;vertical-align:middle;content:""}
+dl div:first-child{--tone:var(--a)}dl div+div{--tone:var(--b)}
+dl div+div dt:before{border-top-style:dashed}
+dd{color:var(--tone)}
+.result{background:#e7ede9;padding:12px 16px;border-left:3px solid #556a69;margin:16px 0;font-size:16px}
+.notes{border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--muted)}
+.notes p+p{margin-top:10px}.notes b{color:var(--ink)}
+.axes{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0;font-size:17px}
+.axes b{font-weight:650}
+@media(max-width:700px){.pair{grid-template-columns:1fr;gap:18px}.controls{margin:16px 0 20px;gap:12px}.chart{max-width:480px;margin:auto}button{padding:5px 9px}.detail,dt{font-size:13px}.result{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Ingoing spherical pulse · optical tides</p>
+<h1>The tide after the pulse</h1>
+<p class="lead">Before and after the pulse, no radiation is arriving. Compare a ray aimed across the sphere with one aimed along its radius. Only the first records a difference between its two transverse directions.</p>
+</header>
+<section class="controls pair" aria-label="Measurement point">
+<div>
+<div class="row"><label for="v">Advanced time</label><output for="v" id="time">v = 1.25</output></div>
+<input id="v" type="range" min="-0.5" max="1.5" step="0.01" value="1.25">
+<div class="row"><button data-v="-0.25">Before</button><button data-v="0.5">Peak flux</button><button data-v="1.25">After</button></div>
+</div>
+<div>
+<div class="row"><label for="r">Areal radius</label><output for="r" id="radius">r = 4</output></div>
+<input id="r" type="range" min="4" max="12" step="0.1" value="4">
+<div class="row"><button data-r="4">r = 4</button><button data-r="8">r = 8</button><button data-r="12">r = 12</button></div>
+</div>
+</section>
+<div class="pair">
+<section>
+<h2>Radiation at the sphere</h2>
+<dl><div><dt>Luminosity L</dt><dd id="lum">0.000</dd></div><div><dt>Energy E</dt><dd id="energy">1.000</dd></div></dl>
+<svg class="chart" id="flux" viewBox="0 0 400 206" role="img" aria-label="Luminosity peaks at time 0.5, then falls to zero. The accumulated energy rises to one and stays there."></svg>
+<p class="detail">The shaded interval marks the incoming pulse. The area under the luminosity curve gives E.</p>
+</section>
+<section>
+<h2>Tidal contrast by ray direction</h2>
+<dl><div><dt>Radial ray</dt><dd>0</dd></div><div><dt>Tangential ray</dt><dd id="contrast">−0.093750</dd></div></dl>
+<svg class="chart" id="tide" viewBox="0 0 400 206" role="img" aria-label="Radial contrast stays zero. Tangential contrast falls below zero and persists after the pulse."></svg>
+<p class="detail">Contrast is K₁₁ − K₂₂. The vertical scale stays fixed. Doubling the radius divides the tangential signal by eight.</p>
+</section>
+</div>
+<div class="result" role="status" id="result"></div>
+<h2>What a tangential ray measures</h2>
+<div class="axes"><span>In the orbital plane &nbsp;<b id="k1"></b></span><span>Normal to the plane &nbsp;<b id="k2"></b></span></div>
+<p class="detail">The two values share the focusing term L/(f r²). Subtract 3E/r³ in the plane and add it in the normal direction. Their difference is −6E/r³.</p>
+<div class="notes" style="margin-top:18px">
+<p><b>Local comparison.</b> Each point on a curve represents a fresh probe at the selected radius and time. A fixed-radius observer measures unit frequency for each ray. A tangential ray has zero instantaneous radial velocity there. The curves compare events along the observer’s worldline. They do not track one ray in flight.</p>
+<p><b>Model.</b> Assume the spherical optical response to ingoing null dust with a flat initial region. Set G<sub>*</sub> = 1 and f = 1 − 2E/r. The radius range keeps f positive. For the tangential probe (dv/ds)² = 1/f and ℓ² = r², with s its affine parameter. A radial ray has ℓ = 0, so its two tidal eigenvalues agree even when it experiences focusing.</p>
+<p><b>Pulse.</b> In these units L = 6v(1 − v) for 0 ≤ v ≤ 1 and zero outside. Its integral E = 3v² − 2v³ inside the pulse, with E = 0 before and E = 1 after.</p>
+</div>
+<noscript>Enable JavaScript to change the measurement point. At r = 4 after the pulse the two tangential eigenvalues are −0.046875 and +0.046875.</noscript>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const energy=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+const flux=v=>v<=0||v>=1?0:6*v*(1-v);
+const fmt=(v,d=6)=>v===0?'0':(v<0?'−':'+')+(Math.abs(v)<.5*10**(-d)?Math.abs(v).toExponential(2):Math.abs(v).toFixed(d));
+function chart(id,v,r){
+ const source=id==='flux';
+ const x=t=>48+166*(t+.5);
+ const y=z=>source?158-z*92:20-z*1380;
+ const curves=source?[flux,energy]:[()=>0,t=>-6*energy(t)/(r**3)];
+ const ticks=source?[0,.5,1,1.5]:[0,-.025,-.05,-.075,-.1];
+ let svg='<g fill="#475d62" font-family="system-ui" font-size="13"><rect x="131" y="13" width="166" height="145" fill="#e7ede9"/>';
+ for(const z of ticks){
+   svg+='<path d="M48 '+y(z)+'H380" stroke="#c8d2cd"/><text x="41" y="'+(y(z)+4)+'" text-anchor="end">'+String(z).replace('-','−')+'</text>';
+ }
+ for(const t of [-.5,0,.5,1,1.5]){
+   svg+='<text x="'+x(t)+'" y="178" text-anchor="middle">'+String(t).replace('-','−')+'</text>';
+ }
+ svg+='<text x="214" y="200" text-anchor="middle">Advanced time v</text>';
+ const colors=['#056b63','#a24423'];
+ curves.forEach((fn,i)=>{
+   let path='';
+   for(let n=0;n<=200;n++){
+     const t=(n-50)/100;
+     path+=(n?'L':'M')+x(t).toFixed(2)+' '+y(fn(t)).toFixed(3);
+   }
+   svg+='<path d="'+path+'" stroke="'+colors[i]+'" stroke-width="2.8" fill="none" '+(i?'stroke-dasharray="7 4"':'')+'/>';
+ });
+ svg+='<path d="M'+x(v)+' 9V161" stroke="#172b31" stroke-dasharray="2 3" stroke-width="1.5"/>';
+ curves.forEach((fn,i)=>{
+   svg+='<circle cx="'+x(v)+'" cy="'+y(fn(v))+'" r="'+(i?4:6.5)+'" stroke="white" stroke-width="1.2" fill="'+colors[i]+'"/>';
+ });
+ get(id).innerHTML=svg+'</g>';
+}
+function update(){
+ const v=+get('v').value,r=+get('r').value,E=energy(v),L=flux(v);
+ const f=1-2*E/r,mean=L/(f*r*r),offset=3*E/(r**3);
+ get('time').textContent='v = '+v.toFixed(2).replace('-','−');
+ get('radius').textContent='r = '+r.toFixed(1);
+ get('lum').textContent=L.toFixed(4);
+ get('energy').textContent=E.toFixed(4);
+ get('contrast').textContent=fmt(-2*offset);
+ get('k1').textContent=fmt(mean-offset);
+ get('k2').textContent=fmt(mean+offset);
+ get('result').textContent=v<=0?'Before the pulse, both local rays have zero contrast. Select After to compare the same radius at zero luminosity again.':v>=1?
+   'The pulse has ended. Luminosity is back to zero, yet the tangential contrast remains '+fmt(-2*offset)+' at r = '+r.toFixed(1)+'.':
+   'The pulse has delivered '+(100*E).toFixed(2)+'% of its energy. '+(v>.5?'Luminosity is falling while the contrast continues to grow in magnitude.':'The tangential contrast grows as energy arrives.');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.hasAttribute('data-v')?v===+b.dataset.v:r===+b.dataset.r)));
+ chart('flux',v,r);chart('tide',v,r);
+}
+for(const id of ['v','r']){
+ get(id).addEventListener('input',update);
+ document.querySelectorAll('[data-'+id+']').forEach(b=>b.addEventListener('click',()=>{get(id).value=b.dataset[id];update()}));
+}
+update();
+</script>
+</body>
+</html>

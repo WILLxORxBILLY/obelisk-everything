@@ -1,0 +1,12 @@
+(version 1)
+; Server and ordinary workers have no writable scratch area.
+(allow default)
+(deny network*)
+(deny file-write*)
+(deny file-read-data
+ (require-not (require-any
+    (literal "/") (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share")
+    (subpath "/private/var/db/dyld") (literal "/dev/null") (literal "/dev/urandom")
+    (literal "/dev/random") (subpath (param "RUNTIME")) (subpath (param "BASE"))
+    (subpath (param "LEAN")))))
+(deny process-exec (require-not (require-any (literal (param "PYTHON_BIN")) (literal (param "LEAN_BIN")))))

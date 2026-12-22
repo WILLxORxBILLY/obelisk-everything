@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk / The One-in-Fifteen Theorem</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3ed;color:#192e32;margin:0;font:16px/1.48 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:26px 4vw 44px}header,.score,.label,.modes,.chips,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.small,small,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}header{border-bottom:1px solid #9da9a6;padding:0 0 14px}h1,h2,h3,p{margin:0}h1{font:clamp(38px,5.6vw,70px)/1.03 Georgia,serif;letter-spacing:-.05em;margin:24px 0 14px}h2{font:30px/1.1 Georgia,serif;margin-bottom:13px}h3{font-size:17px;margin-bottom:6px}p{max-width:78ch}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #abb9b6;background:none;border-radius:6px;padding:7px 11px}button:hover{border-color:#205e5e}button:focus-visible{outline:3px solid #997504}button[aria-pressed=true]{background:#133b3d;color:white;border-color:#133b3d}
+.modes{margin:22px 0 13px;justify-content:start;gap:7px;font-size:14px}.score{background:#133b3d;color:#fff;padding:18px 24px;border-radius:8px}.score strong{font:37px/1.2 Georgia,serif;display:block}.score small{color:#b5d8d0}.columns{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin:28px 0 18px}
+#lines{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.line{padding:10px 11px;background:#fffcf7;text-align:left;font:600 14px/1.35 ui-monospace,monospace}.line[aria-current=true]{box-shadow:inset 0 0 0 2px #163735}.checks{display:flex;gap:5px;margin-top:8px}.checks span{flex:1;text-align:center;background:#dbeae3;color:#11594c;border-radius:3px}.checks span.bad{background:#f9d9cb;color:#a2310e}.muted{font-size:14px;color:#486064;margin:10px 0 14px}.detail{background:#e7e9e3;padding:20px;border-radius:8px;margin-bottom:17px}#eq{font:23px/1.5 Georgia,serif;margin:9px 0}#explain{font-size:15px}#signs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#signs button{padding:7px 0;font:600 14px/1.4 ui-monospace,monospace}.label button{font:inherit;border:0;text-decoration:underline;padding:0}footer{padding-top:16px;border-top:1px solid #9da9a6;font-size:14px}a{color:#175a5a}footer p{margin-bottom:12px}
+@media(max-width:780px){.columns{grid-template-columns:1fr}.score{padding:13px}.score strong{font-size:26px}.line{font-size:12px;padding:9px 5px}main{padding:18px 13px}.small,small,.label{font-size:10px}.modes{font-size:13px}.score{gap:6px}.modes button{padding:7px}.line{text-align:center}}
+</style>
+<main><header><span>Obelisk &nbsp; / &nbsp; Otherness</span><span>Two cells &nbsp; · &nbsp; 45 checks</span></header>
+<h1>The One-in-Fifteen Theorem</h1>
+<p>Both devices give the same statistics when each side answers once. Ask the left side for two compatible answers and check their product against the right. Can all three answers describe one profile?</p>
+<div class=modes><button id=bell aria-pressed=true>Two Bell pairs</button><button id=copy aria-pressed=false>Classical profiles</button></div>
+<div class=score aria-live=polite><div><small>Per station</small><strong id=memory></strong></div><div><small>Failures</small><strong id=failed></strong></div><div><small>Mean error</small><strong id=error></strong></div></div>
+<div class=columns><section><h2>Fifteen compatible triples</h2>
+<p class=muted>Each card shows the three checks in order. ✓ means certain agreement. × means certain failure. Select a triple to inspect it.</p><div id=lines></div></section>
+<aside><div class=detail><div class=small>Selected comparison</div><div id=eq></div><p id=explain></p></div>
+<div id=controls><div class=label>Detector signs <button id=reset>Reset signs</button></div>
+<p class=muted>Flip any label on both stations. All one-question statistics stay fixed. Can you remove every failure?</p>
+<div id=signs></div><p class=muted id=bound></p></div>
+<div id=classical hidden><h3>Why the extra memory works</h3><p>Each station keeps four bits specifying its local profile. At zero offset the profiles coincide. Adding any two question labels by XOR always gives the XOR of their answers, so all 45 checks pass.</p></div>
+</aside></div>
+<footer><p>I means identity. X, Y and Z are the three Pauli axes. A two-letter label names one axis on each cell. The display computes the exact signs for the specified devices and assumes perfect single-question calibration. No sampling or hardware data are used.</p>
+<a href="explorer.html">3D explorer</a> · <a href="README.md">Overview</a> &nbsp; / &nbsp; <a href="Audit.md">Proof of the error floor</a> &nbsp; / &nbsp; <a href="verify.log">Independent checks</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), chars='IXZY', nameOf=i=>chars[i>>2]+chars[i&3];
+function phase(a,b){ if(!a||!b||a===b)return 0;return [[1,3],[3,2],[2,1]].some(([x,y])=>a===x&&b===y)?1:3}
+const triples=[];
+for(let a=1;a<16;a++)for(let b=a+1;b<16;b++){
+ const c=a^b,t=(phase(a&3,b&3)+phase(a>>2,b>>2))%4;
+ if(c>b&&t%2===0)triples.push([a,b,c,t===2?-1:1]);
+}
+let quantum=true, signs=Array(16).fill(1), selected=triples.findIndex(t=>t[3]<0);
+const neg=([a,b,c,t])=>quantum&&t*signs[a]*signs[b]*signs[c]<0;
+triples.forEach(([a,b,c],i)=>{
+ const btn=document.createElement('button');btn.className='line';btn.onclick=()=>{selected=i;draw()};
+ btn.innerHTML=[a,b,c].map(nameOf).join(' · ')+'<div class=checks><span>✓</span><span>✓</span><span></span></div>';el('lines').append(btn)
+});
+for(let i=1;i<16;i++){
+ const btn=document.createElement('button');btn.onclick=()=>{signs[i]*=-1;draw()};el('signs').append(btn)
+}
+function draw(){
+ let n=triples.filter(neg).length;
+ el('bell').setAttribute('aria-pressed',quantum);el('copy').setAttribute('aria-pressed',!quantum);
+ el('memory').textContent=quantum?'2 qubits':'4 bits';el('failed').textContent=n+' / 45';el('error').textContent=(100*n/45).toFixed(2)+'%';
+ el('controls').hidden=!quantum;el('classical').hidden=quantum;
+ Array.from(el('lines').children).forEach((b,i)=>{const fail=neg(triples[i]),last=b.lastElementChild.lastElementChild;
+ b.setAttribute('aria-current',i===selected);last.textContent=fail?'×':'✓';last.className=fail?'bad':'';b.setAttribute('aria-label',triples[i].slice(0,3).map(nameOf).join(', ')+(fail?', third check fails':', all checks pass'))});
+ Array.from(el('signs').children).forEach((b,j)=>{b.setAttribute('aria-pressed',signs[j+1]<0);b.textContent=(signs[j+1]<0?'−':'+')+nameOf(j+1)});
+ const t=triples[selected], [x,y,z]=t.slice(0,3).map(nameOf);
+ el('eq').textContent=x+(quantum?' × ':' ⊕ ')+y+' = '+(neg(t)?'−':'')+z;
+ el('explain').textContent=neg(t)?'The first two signs agree individually with their reference readings. Their product is the negative of the third reading. This costs one failure in three checks.':quantum?'The two measured signs agree with the references, and their product has the correct sign for the third reading. All three checks pass.':'For every stored profile, the third bit is the XOR of the first two. All three checks pass.';
+ el('bound').textContent=n===3?'At the minimum. Exactly 640 of 32,768 sign choices attain three failures.':'This choice has '+(n-3)+' more failures than the minimum of three.';
+}
+el('bell').onclick=()=>{quantum=true;draw()};el('copy').onclick=()=>{quantum=false;draw()};el('reset').onclick=()=>{signs.fill(1);draw()};draw();
+</script></html>

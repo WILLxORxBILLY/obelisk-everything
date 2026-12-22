@@ -1,0 +1,51 @@
+# Research record and limits
+
+The inventory below describes the original 31 chapters. The [separate correction](../otherness/CORRECTIONS.md) records the re-examination of the conversation, the added proof files and their independent scope. The original research briefs are preserved as records of the questions asked.
+
+This is a directed review of a philosophical problem, with historical texts, formal counterexamples and experiments selected for their ability to distinguish rival accounts. It is not a systematic review of every tradition or a citation census. Searches were conducted on 11 December 2026. The principal question was what becomes identifiable when a new measurement, reference, controlled operation or physical calibration is added.
+
+## How the inquiry was conducted
+
+I read the three exchanges in the [shared conversation](https://chatgpt.com/share/6b1c8a07-d3d0-83ea-bdd3-b97f8eb8c7d5) and treated the last proposal as a claim to check. The conversation's earlier literature rankings were leads. I compared the current project chart, the overlap artifact, the [earlier seventeen-thinker survey](../frontier-compositional/research/thinkers-2026-12-10/README.md) and the [formative memory question](../../turn-master-1/history/STEERING_SESSION/record/turns/turn_178.md). No prior code, project wall or research branch was changed.
+
+Twelve distinct GPT‑6.1 Terra researchers began with historical problems and supplied a formal correspondence, its missing assumption and a handoff. Twelve further Terra researchers read relevant first-wave notes before tracing later experiments or theories. Three GPT‑6.3 Astra researchers at high reasoning wrote the proof chapters and then reviewed one another's work. They ran at most three at a time. The lead formulated the fixed-record and long-block questions, integrated the arguments, checked sources and examples, and edited the essays for scope. This gives multiple readings, not 27 independent replications.
+
+The historical trail uses selected passages from primary works, translations, specialist histories and corrections. Each chapter records its searches or reading depth. Where only a quotation, abstract or historical reconstruction was available, it has less weight. Similarity between frameworks is not evidence of influence. Important gaps include original-language philology, the breadth of African and Asian traditions, the history of artistic practice beyond a few exemplars, and experimental replication.
+
+## Search inventory
+
+[Exact API queries](evidence/queries.json) · [Discovery inventory](evidence/discovery.csv). These files contain searches and bibliographic leads, including rejected and tangential results. Presence in the inventory does not mean a paper was read or supports the conclusion. The selected evidence below also contains works found through the separate web and historical investigations.
+
+| Service | Completed retrievals | Returned entries |
+|---|---:|---:|
+| Emergent Mind semantic search | 8 searches with 12 results each | 96 |
+| arXiv Atom | 5 text queries and 1 ID list | 51 |
+| Semantic Scholar Graph | 1 search and 1 forward-citation query | 25 |
+| Combined before joining identifiers | 16 | 172 |
+
+Joining normalized DOI and version-free arXiv identifiers left 155 candidate records. A punctuation-insensitive title scan found no further exact matches. Year is index metadata, often the first preprint year. Multiple versions or publication records are not separate replications. No citation-count ranking was used. Search caps were 5 for ax1, 12 for other arXiv calls, 10 for Semantic Scholar search and 15 for the directed citation trail. The first Emergent Mind transport returned HTTP 403 before a documented curl request succeeded. Semantic Scholar throttled the cognitive-light-cone query (ss2, HTTP 429). That search is unavailable. Emergent Mind and the published TAME article supplied the relevant lead instead. The later directed citation request succeeded. Searches excluded no discipline a priori, but arXiv-based discovery leans heavily toward mathematical and computational sources. Query terms inside the historical reading notes supplement this log.
+
+## Evidence carrying the conclusions
+
+| Question and source | Material inspected | What it bears on and where it stops |
+|---|---|---|
+| Where does colour reside? [Lucretius](bridges/01.md), [Aristotle](https://classics.mit.edu/Aristotle/soul.2.ii.html), [Leonardo](https://www.gutenberg.org/cache/epub/5000/pg5000.html) | II.730–841, *De anima* II.7, notebook §16 in translation | Accounts of constituents, enabling conditions and appearance. No modern experimental attribution. |
+| What distinguishes an explanation of the spectrum? [Newton, Goethe and Helmholtz](histories/02.md) | 1672 two-prism letter and reply, §§195–203, 1853 lecture in English | Geometry of the illumination and observer matters. Recombination does not explain experience. |
+| Can calibrated readings identify a light? [CIE dataset](https://doi.org/10.25039/CIE.DS.xvudnb9b) | Official 1 nm CSV, six rows, exact rational minors | Explicit counterexample for linear means. Real detectors, linewidth, observers and photon statistics vary. |
+| Which cone? [Berthier 2020](https://doi.org/10.1186/s13408-020-00092-x), [Berthier and Provenzi](https://arxiv.org/pdf/2504.12304#page=12) | §5.2, Eq. 80 and measurement paper §4.2 | Mathematical colour model. The later arXiv posting of the measurement paper is distinct from its original publication date. No retinal quantum claim. |
+| Can iso-entropy fields differ? [Harling et al. 2024](https://doi.org/10.1103/PhysRevA.110.013505) | [Manuscript](https://arxiv.org/pdf/2404.12532), rank argument and Fig. 4, classical two-spatial-mode and polarization fields | Equal entropy permits different ranks. Normalized classical coherence does not price a quantum reset. |
+| Which work has a lower bound? [Bérut et al. 2012](https://doi.org/10.1038/nature10872) | Double-well colloidal memory, Figs. 1–3, complemented by [finite-time theory](histories/05.md) | Estimates heat from trajectories under a modeled potential, excluding apparatus energy. |
+| How much information is invisible? [Gao et al. 2020](https://arxiv.org/pdf/1909.01906v3#page=8) and [Xu and Zhou 2026](https://arxiv.org/pdf/2611.01749v1#page=3) | Theorem 3.1, Eq. 14 and respectively Theorem 1 plus Appendix A | Exact order–entropy theorem and maximum-entropy inference. The latter is a preprint. Our minimum with fixed visible matrices needs a further argument. |
+| What was already known about sorted lists? [Li, v3](https://arxiv.org/pdf/2501.13736v3#page=8) | Proposition 8 and Eq. 17. The proposition was also checked against [v4](https://arxiv.org/pdf/2501.13736v4#page=8). | Classical conditional compression and logarithmic overhead. The interpretation as a quantum completion uses Gram matrices. No priority claim for the finite-size refinements. |
+| Can one jointly probe purity? [Adamson et al. 2006](https://arxiv.org/pdf/quant-ph/0606191#page=2) | Two photons, singlet projection, Eq. 5 and experimental phase controls | Correlated preparation can mimic purity. The independence assumption is material. |
+| How much of the trajectory is observed? [Gaspard](https://arxiv.org/pdf/2006.11618#page=3), [Esposito and Van den Broeck](https://arxiv.org/pdf/1005.1683#page=3), [Binette](https://arxiv.org/pdf/1805.05135) | Mechanism-resolved paths, Eqs. 18–24 and 18–20 respectively, sharp divergence bound Cor. 2 | Missing labels can hide production. Constraining the relative rates yields an interval. No experiment on a living system is claimed. |
+| Does a horizon destroy information? [Hawking, Page and subsequent calculations](histories/07.md) | 1975 §§2–3, 1976 proposal, Page's typicality argument, [review §§7–9](https://arxiv.org/pdf/2006.06872#page=29) | A thermal marginal permits global correlations. Model calculations are distinct from observing the evaporation of a black hole. |
+| Can one test cognitive theories? [COGITATE 2025](https://doi.org/10.1038/s41586-025-08888-1), [response](https://doi.org/10.1093/nc/niaf037) | Preregistered contrasts, 256 participants across three modalities, Fig. 4 and discussion, response arguments | Challenges specific neural predictions. Scope of offset prediction disputed. |
+| Does inference fix physical cost? [Aguilera et al.](https://arxiv.org/pdf/2105.11203), [sparse-coupling reply](https://arxiv.org/pdf/2205.10190), [eLife decision study](https://doi.org/10.7554/eLife.92892) | Linear stochastic countermodels and response, EEG and behavior study, 25 recruited, Figs. 4–5, version of record 2025 | Coupling assumptions and model comparisons are testable. They do not determine a calorimetric bill. |
+| How far does control reach? [Levin 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/) | TAME, Fig. 4 and discussion, with [experimental context and objections](histories/09.md) | Framework for the extent of goals. No Lorentz metric or criterion of conscious experience follows. |
+
+## The frontier down to December 2026
+
+A useful challenge arrived in the forward citations of the index paper. [Liu, Wan and Wu, 9 December 2026, Proposition 3.8 and Remark 3.9](https://arxiv.org/pdf/2612.15001#page=10) construct, for each allowed index at least 24 in their result, two bimodule Markov semigroups on the same irreducible inclusion of type II₁ factors with the same unit spectral gap. One complete modified log-Sobolev constant is one. The other is of order inverse log index along the family. This is unusually close to the original question. A static inclusion and even a matched gap need not fix the entropy-contraction constant. It is a preprint result in its stated factor setting. It does not prove a heat law for the finite graph here.
+
+The November [Xu–Zhou preprint](https://arxiv.org/abs/2611.01749v1) picks out the most entropic state consistent with the visible data. Combining this question with the *least* entropic completion explains why one should report an interval before estimating a physical bill. The separate [bimodule phase-equivalence paper](https://arxiv.org/abs/2609.20879) was screened at abstract and introductory level as adjacent work on reversible reachability. It was not used as a proof premise.

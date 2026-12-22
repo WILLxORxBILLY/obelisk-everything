@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Selector Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#091625;--fg:#f9f0dc;--quiet:#a8becf;--teal:#5ce4ca;--amber:#ffad6e;--rule:#2a4052;--panel:#102235}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif;max-width:1430px;padding:0 clamp(15px,4vw,64px) 50px;font-variant-numeric:tabular-nums}
+header,nav,.line,.toolbar,.legend,.steps li,.bits,.steer,.section-title,.mode{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{padding:16px 0;border-bottom:1px solid var(--rule);font-size:14px}.tag{font:650 11px/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--quiet)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--fg)}
+h1,h2,h3,p,ol,figure{margin:0}h1,h2,h3,.math,i{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{font-size:clamp(38px,4.5vw,66px);line-height:1.06;letter-spacing:-.044em}h2{font-size:28px;line-height:1.25;letter-spacing:-.017em}
+header{padding:25px 0 23px;align-items:end;gap:20px}.intro{font-size:clamp(16px,1.5vw,19px);color:#c4d4df;margin-top:10px}.intro i,.math{font-size:1.14em;color:var(--fg)}
+.verified{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--quiet)}.verified b{font:normal 30px Georgia,serif;color:var(--teal)}
+main{border-block:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) 347px}
+button{cursor:pointer;border:1px solid var(--rule);color:inherit;background:transparent;border-radius:6px;font:550 14px system-ui;min-height:36px;padding:6px 13px;touch-action:manipulation}button:hover{background:#183148;border-color:#7a98ae}button[aria-pressed=true]{background:var(--teal);color:#082529;border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}figure{padding:20px 23px 18px 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.mode,.steer{gap:4px}#selection{font:14px ui-monospace,monospace;text-align:center;color:var(--quiet);margin:12px 0 0}#selection b{color:var(--fg)}.steer button{padding-inline:10px}.zoom{font-size:20px;line-height:1;width:36px}
+#scene{display:block;height:clamp(405px,37vw,557px);width:100%;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}
+#scene:active{cursor:grabbing}#scene g[data-id]{cursor:pointer}#scene g[data-id]:hover .dot{stroke:#fff;stroke-width:2.5}
+.legend{gap:14px;justify-content:center;min-height:26px;flex-wrap:wrap;font-size:13px}.legend span{display:inline-flex;gap:7px;align-items:center}.legend em{font-style:normal;color:var(--quiet)}.legend b{font-family:ui-monospace,monospace}.legend span:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--color);border:1px solid var(--edge)}
+figcaption{color:var(--quiet);font-size:13px;text-align:center;margin-top:9px}
+aside{border-left:1px solid var(--rule);padding:20px 0 20px 24px;min-width:0}
+.bits{gap:7px;margin-top:11px;flex-wrap:nowrap}.bits i{font-size:21px;width:22px}.bits button{flex:1;font:500 15px ui-monospace,monospace;padding:6px 3px;min-width:0}
+.hint{font-size:14px;color:var(--quiet);margin:15px 0 20px}.hint b{color:var(--fg);font-weight:550}
+.steps{list-style:none;padding:0;margin-top:8px}.steps li{align-items:center;flex-wrap:nowrap;padding:13px 0;border-top:1px solid var(--rule);gap:11px}.num{height:24px;width:24px;border-radius:50%;border:1px solid #4b6579;display:grid;place-items:center;flex-shrink:0;font:600 11px system-ui;color:var(--quiet)}
+.steps .gate{flex:1}.gate .math{font-size:20px}.gate sub{font-size:70%}.calc{color:var(--quiet);font:13px/1.55 ui-monospace,monospace;margin-top:3px;white-space:nowrap}.signal{font:600 12px system-ui;color:var(--quiet)}.on{color:var(--teal)}
+.answer{border-top:1px solid #3c6270;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.answer .math{font-size:23px}.out{font:500 29px/1 ui-monospace,monospace;letter-spacing:.02em;padding:11px;background:var(--panel);border-radius:6px}
+section{padding-top:27px}.description{color:#bbceda;font-size:15px;max-width:800px;margin:9px 0 18px}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(13px,3vw,44px)}
+table{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%}caption{text-align:center;font:400 20px Georgia,serif;padding:0 0 5px 4px}td,th{padding:0;font:500 12px ui-monospace,monospace;color:var(--quiet);text-align:center}
+th:first-child{width:30px}td button{width:100%;border:1px solid var(--rule);padding:4px 0;border-radius:4px;font:550 14px ui-monospace,monospace;min-height:34px}td button[aria-current=true]{outline:2px solid var(--amber);outline-offset:1px}
+details{margin-top:23px;border-block:1px solid var(--rule);padding:15px 0}summary{cursor:pointer}details p{margin-top:11px;max-width:800px;color:#c3d3dd}details .math{white-space:nowrap}
+@media(max-width:990px){main{grid-template-columns:1fr}figure{padding:18px 0}aside{border:0;border-top:1px solid var(--rule);padding:21px 0;display:grid;grid-template-columns:1fr 1fr;gap:28px}.tables{grid-template-columns:1fr 1fr}#scene{height:clamp(362px,65vw,485px)}header{gap:11px}.verified{gap:8px}.verified b{font-size:22px}}
+@media(max-width:640px){nav{font-size:13px;gap:8px}.tag{font-size:10px}.toolbar{gap:7px}.toolbar button{min-height:34px;padding:5px 8px;font-size:13px}.steer button.zoom{width:31px;font-size:18px}.legend{gap:9px}aside{display:block}.tables{gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}#scene{height:clamp(295px,95vw,460px)}header{padding:19px 0}.steps li{padding:10px 0}.intro{max-width:33em}}
+@media(max-width:415px){.toolbar{justify-content:center;gap:7px 17px}.legend span{gap:4px}.legend{font-size:12px}figure{padding-top:13px}.intro{line-height:1.4}}
+</style></head>
+<body>
+<nav><span class="tag">Obelisk &nbsp; / &nbsp; Frontier</span><a href="Index.html#gram">Return to the proof ↗</a></nav>
+<header><div><h1>The Selector Theorem</h1>
+<p class="intro">Three flips compute <i>B(x, a)y</i>. If the comparison is one, pass <i>y</i>. Otherwise return zero.</p></div>
+<div class="verified"><b id="score"></b><span>triples verified</span></div></header>
+<main>
+<figure>
+<div class="toolbar">
+<div role="group" aria-label="Color points by" class="mode"><button id="result" aria-pressed="true">Output</button><button id="trace" aria-pressed="false">Flip bits</button></div>
+<div class="steer"><button id="minus" class="zoom" aria-label="Zoom out">−</button><button id="plus" class="zoom" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="save" title="Download the current view as scalable vector graphics">SVG ↓</button></div>
+</div>
+<div id="selection"></div>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="Rotatable cube of 64 input triples. Use arrow keys to turn and plus or minus to zoom. Select any triple with the controls or tables below."></svg>
+<div><div id="legend" class="legend"></div>
+<figcaption>Drag to rotate · Choose a point to inspect · Arrow keys turn the focused plot</figcaption></div>
+</figure>
+<aside>
+<div><div class="line"><h2>Inputs</h2><span class="tag">Binary plane</span></div><div id="inputs"></div>
+<p class="hint">Two vectors compare to one exactly when they are <b>different and both nonzero</b>.</p></div>
+<div><div class="line"><h2>Three flips</h2><span id="pattern" class="tag"></span></div>
+<div id="live" aria-live="polite" aria-atomic="true"></div></div>
+</aside>
+</main>
+<section>
+<div class="section-title"><h2>All 64 triples</h2><span class="tag">Rows x &nbsp; / &nbsp; Columns a</span></div>
+<p class="description" id="tableDesc"></p><div id="tables" class="tables"></div>
+<details><summary>How each flip produces a vector</summary>
+<p>Each plane vector has two bits. A join adds matching bits modulo two, so <span class="math">01 + 11 = 10</span>. The comparison <span class="math">B(x, a)</span> adds the two cross products of their bits modulo two.</p>
+<p>Flipping a vector <i>s</i> along <i>r</i> adds <i>r</i> to <i>s</i> if <span class="math">B(s, r) = 1</span>. Join the result with the original <i>s</i> to leave just the change, <span class="math">J<sub>r</sub>(s) = B(s, r)r</span>. Each numbered step shows this change.</p>
+<p>Write <span class="math">p = B(x, a)</span>. Then <span class="math">u = px</span> and <span class="math">pv = v</span>. The middle step gives <span class="math">B(u, v) = B(u, a + y)</span>, since a bit equals its square. The last comparison is therefore <span class="math">B(u, y + v) = p</span>. Joining <i>v</i> cancels the extra copy and leaves <i>py</i>.</p>
+</details>
+</section>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id), scene=byId('scene'), bit=v=>v.toString(2).padStart(2,'0');
+const B=(s,r)=>((s&1)*(r>>1))^((s>>1)*(r&1));
+const data=Array.from({length:64},(_,id)=>{
+ const x=id>>4,a=(id>>2)&3,y=id&3;
+ const change=(s,r)=>{let b=B(s,r),flipped=s^(b*r);return {s,r,b,value:s^flipped}};
+ const one=change(a,x),two=change(one.value,a^y),three=change(one.value,y^two.value);
+ const gates=[one,two,three],out=three.value^two.value,pattern=gates.map(g=>g.b).join('');
+ return {id,x,a,y,out,gates,pattern,pass:out===B(x,a)*y}
+});
+const keys=['x','a','y'], labels=['00','01','10','11'], teal='#5ce4ca',orange='#ffad6e',ivory='#f9f0dc',navy='#091625',quiet='#adc3d4';
+const hues={'00':'#1b3348','01':teal,'10':orange,'11':ivory,'000':'#1b3348','101':teal,'111':orange};
+let selected=25,mode='result',yaw=.435,tilt=.264,zoom=1,layout;
+byId('score').textContent=data.filter(t=>t.pass).length+' / 64';
+const code=t=>mode==='result'?bit(t.out):t.pattern;
+const describe=t=>'x '+bit(t.x)+', a '+bit(t.a)+', y '+bit(t.y)+', flips '+t.pattern+', output '+bit(t.out);
+const legendItems=()=>[...new Set(data.map(code))].sort().map(k=>[k,data.filter(t=>code(t)===k).length]);
+const fixed=v=>v.toFixed(2);
+function diagram(width,height){
+ const cx=width/2,cy=height/2;
+ const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const axes=[[ca,sa*st,sa*ct],[-sa,ca*st,ca*ct],[0,-ct,st]];
+ const small=width<490;
+ const pad=small?43:60;
+ const span=i=>3*axes.reduce((sum,axis)=>sum+Math.abs(axis[i]),0);
+ const unit=zoom*Math.min((width-2*pad)/span(0),(height-2*pad)/span(1));
+ const r=Math.min(small?10:15,Math.max(6,unit*.146))*(mode==='trace'?1.15:1);
+ const project=p=>[0,1,2].map(i=>(i===0?cx:i===1?cy:0)+unit*p.reduce((s,v,j)=>s+(v-1.5)*axes[j][i],0));
+ const points=data.map(t=>({t,p:project([t.x,t.a,t.y])})).sort((a,b)=>a.p[2]-b.p[2]);
+ const line=(u,v,color,stroke=1,op=1)=>'<path d="M'+fixed(u[0])+' '+fixed(u[1])+'L'+fixed(v[0])+' '+fixed(v[1])+'" fill="none" stroke="'+color+'" stroke-width="'+stroke+'" opacity="'+op+'"/>';
+ const dot=(p,size,fill,stroke,w,cls='')=>'<circle class="'+cls+'" cx="'+fixed(p[0])+'" cy="'+fixed(p[1])+'" r="'+size+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const label=(p,text,size,color,font='monospace',extra='')=>'<text x="'+fixed(p[0])+'" y="'+fixed(p[1])+'" fill="'+color+'" text-anchor="middle" dominant-baseline="central" font-family="'+font+'" font-size="'+size+'" '+extra+'>'+text+'</text>';
+ let lines='',notes='',nodes='',selectedNode='';const usedTicks=[];
+ const here=data[selected],current=[here.x,here.a,here.y];
+ for(let j=0;j<3;j++){
+  const index=[0,1,2].filter(k=>k!==j);
+  let best=null;
+  for(let s=0;s<4;s++)for(let t=0;t<4;t++){
+   let coord=[0,0,0];coord[index[0]]=s;coord[index[1]]=t;
+   let start=project(coord);coord[j]=3;let end=project(coord);
+   const edge=(s%3===0&&t%3===0);
+   lines+=line(start,end,edge?'#466279':'#36526a',edge?1.05:.9,edge?.83:.49);
+   if(!edge)continue;
+   const dx=end[0]-start[0],dy=end[1]-start[1],len=Math.hypot(dx,dy);
+   if(len<47)continue;
+   let nx=-dy/len,ny=dx/len,dist=nx*(start[0]-cx)+ny*(start[1]-cy);
+   if(dist<0){nx=-nx;ny=-ny;dist=-dist}
+   const score=dist+ny*(j===2?0:10)-(j===2?nx:0);
+   if(!best||score>best.score)best={start,end,nx,ny,score};
+  }
+  if(best){
+   const {start,end,nx,ny}=best;
+   const at=(u,h)=>[start[0]+(end[0]-start[0])*u+nx*h,start[1]+(end[1]-start[1])*u+ny*h];
+   labels.forEach((s,i)=>{
+    let p=at(i/3,small?19:26);
+    if(usedTicks.some(([q,l])=>l===s&&Math.hypot(p[0]-q[0],p[1]-q[1])<(small?14:19)))return;
+    usedTicks.push([p,s]);notes+=label(p,s,small?10:12,i===current[j]?ivory:quiet,'monospace','stroke="'+navy+'" stroke-width="3" paint-order="stroke"');
+   });
+   notes+=label(at(.5,small?31:41),keys[j],small?18:23,teal,'Georgia,serif','font-style="italic"');
+  }
+  const u=current.slice();u[j]=0;let start=project(u);u[j]=3;
+  lines+=line(start,project(u),ivory,1.45,.65);
+ }
+ for(const {t,p} of points){
+  const k=code(t),active=k[0]==='1'||k[1]==='1',isHere=t.id===selected;
+  const rr=r*(.989+.05*p[2]/unit);
+  const fill=hues[k],stroke=active?navy:'#53728a',ink=active?navy:'#b3c8d8';
+  let item='<g data-id="'+t.id+'"><title>'+describe(t)+'</title>';
+  if(isHere)item+=dot(p,rr+4.3,navy,ivory,2.1);
+  item+=dot(p,rr,fill,stroke,1.1,'dot');
+  if(rr>=8.6||isHere)item+=label(p,k,Math.max(7,rr*(mode==='trace'?.69:.86)),ink,'monospace','font-weight="600" pointer-events="none"');
+  item+='</g>';
+  if(isHere)selectedNode=item;else nodes+=item;
+ }
+ return '<rect width="'+width+'" height="'+height+'" fill="'+navy+'"/>'+lines+notes+nodes+selectedNode;
+}
+function plot(){
+ layout=scene.getBoundingClientRect();
+ scene.setAttribute('viewBox','0 0 '+layout.width+' '+layout.height);
+ scene.innerHTML=diagram(layout.width,layout.height);
+}
+function update(){
+ const t=data[selected];
+ byId('inputs').querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.v===t[el.dataset.key]));
+ byId('pattern').textContent='Bits '+t.pattern;
+ byId('selection').innerHTML=keys.map(k=>k+' <b>'+bit(t[k])+'</b>').join(' &nbsp; ')+' &nbsp; → &nbsp; <b>'+bit(t.out)+'</b>';
+ const names=['u = J<sub>x</sub>(a)','v = J<sub>a + y</sub>(u)','w = J<sub>y + v</sub>(u)'];
+ byId('live').innerHTML='<ol class="steps">'+t.gates.map((g,i)=>'<li><span class="num">'+(i+1)+'</span><div class="gate"><div class="math">'+names[i]+'</div><div class="calc">'+g.b+' × '+bit(g.r)+' = '+bit(g.value)+'</div></div><span class="signal '+(g.b?'on':'')+'">'+(g.b?'Flip':'Hold')+'</span></li>').join('')+'</ol><div class="answer"><div><div class="math">w + v = B(x, a)y</div><div class="calc">'+bit(t.gates[2].value)+' + '+bit(t.gates[1].value)+' = '+t.gates[0].b+' × '+bit(t.y)+'</div></div><b class="out" style="color:'+(t.out?hues[bit(t.out)]:ivory)+'">'+bit(t.out)+'</b></div>';
+ byId('tables').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.pick===selected));
+ plot();
+}
+function choose(id){selected=id;update()}
+byId('inputs').innerHTML=keys.map((key,i)=>'<div role="group" aria-label="Input '+key+'" class="bits"><i>'+key+'</i>'+labels.map((b,j)=>'<button data-key="'+key+'" data-v="'+j+'" aria-label="'+key+' equals '+b+'">'+b+'</button>').join('')+'</div>').join('');
+byId('inputs').onclick=e=>{const d=e.target.dataset;if(d.key)choose(selected+((+d.v-data[selected][d.key])<<(4-2*keys.indexOf(d.key))))};
+function view(m){
+ mode=m;
+ for(const id of ['result','trace'])byId(id).setAttribute('aria-pressed',id===mode);
+ byId('legend').innerHTML=legendItems().map(([k,n])=>'<span style="--color:'+hues[k]+';--edge:'+(+k?hues[k]:'#53728a')+'"><b>'+k+'</b><em>× '+n+'</em></span>').join('');
+ byId('tableDesc').textContent=m==='result'?'Each square gives the output vector for its inputs. Choose a square to inspect the three flips above.':'Each square gives the three comparison bits in order. A 1 triggers a flip. The first and last bits always agree.';
+ byId('tables').innerHTML=labels.map((label,y)=>'<table><caption>y = '+label+'</caption><thead><tr><th>x╲a</th>'+labels.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr></thead><tbody>'+labels.map((x,i)=>'<tr><th scope="row">'+x+'</th>'+labels.map((a,j)=>{
+ const id=i*16+j*4+y,t=data[id],k=code(t);
+ return '<td><button aria-label="'+describe(t)+'" data-pick="'+id+'" style="background:'+hues[k]+';color:'+(+k?navy:quiet)+'">'+k+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody></table>').join('');
+ update();
+}
+byId('tables').onclick=e=>{if(e.target.dataset.pick!==undefined)choose(+e.target.dataset.pick)};
+byId('result').onclick=()=>view('result');byId('trace').onclick=()=>view('trace');
+function reset(){yaw=.435;tilt=.264;zoom=1;plot()}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function scale(f){zoom=clamp(zoom*f,.65,2.7);plot()}
+byId('reset').onclick=reset;byId('minus').onclick=()=>scale(1/1.15);byId('plus').onclick=()=>scale(1.15);
+let drag=null;
+scene.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt,moved:false,pick:e.target.closest('g[data-id]')?.dataset.id};
+ scene.setPointerCapture(e.pointerId);
+};
+scene.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.hypot(dx,dy)<4&&!drag.moved)return;
+ drag.moved=true;yaw=drag.yaw+dx*.009;tilt=clamp(drag.tilt+dy*.007,-1.43,1.43);plot();
+};
+scene.onpointerup=e=>{if(drag?.id===e.pointerId){if(!drag.moved&&drag.pick!=null)choose(+drag.pick);drag=null}};
+scene.onlostpointercapture=scene.onpointercancel=()=>{drag=null};
+scene.onkeydown=e=>{
+ const key=e.key;
+ if(key==='ArrowLeft')yaw-=.09;else if(key==='ArrowRight')yaw+=.09;else if(key==='ArrowUp')tilt=clamp(tilt-.08,-1.43,1.43);else if(key==='ArrowDown')tilt=clamp(tilt+.08,-1.43,1.43);
+ else if(key==='+'||key==='=')scale(1.15);else if(key==='-')scale(1/1.15);else if(key==='Home')reset();else return;
+ e.preventDefault();plot();
+};
+byId('save').onclick=()=>{
+ const t=data[selected];
+ const legend=legendItems().map(([k,n],i)=>'<circle cx="'+(50+140*i)+'" cy="620" r="7" fill="'+hues[k]+'" stroke="#648096"/><text x="'+(65+140*i)+'" y="625" fill="'+ivory+'" font-family="monospace" font-size="15">'+k+' × '+n+'</text>').join('');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 664" width="1680" height="1328"><title>The Selector Theorem · '+describe(t)+'</title><rect width="840" height="664" fill="'+navy+'"/><text x="40" y="46" font-family="Georgia,serif" font-size="32" fill="'+ivory+'">The Selector Theorem</text><text x="40" y="76" font-family="monospace" font-size="15" fill="'+teal+'">'+describe(t)+'</text><svg x="0" y="86" width="840" height="506" viewBox="0 0 840 506" overflow="hidden">'+diagram(840,506)+'</svg>'+legend+'<text x="800" y="625" text-anchor="end" font-size="16" font-family="sans-serif" fill="'+teal+'">'+(mode==='result'?'Output  B(x, a)y':'Flip bits')+'</text></svg>';
+ const a=document.createElement('a'),href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ a.href=href;a.download='selector-'+mode+'-'+bit(t.x)+'-'+bit(t.a)+'-'+bit(t.y)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(href),10000);
+};
+view('result');new ResizeObserver(plot).observe(scene);
+</script>
+</body></html>

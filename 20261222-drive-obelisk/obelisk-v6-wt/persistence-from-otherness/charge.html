@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Four-Question Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.row{gap:6px}input{accent-color:var(--mint)}
+svg{display:block;width:100%;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;background:#091623}
+svg:active{cursor:grabbing}svg .pick{cursor:pointer}
+.tools{margin:20px 0 14px}.tools small{margin-right:4px}
+.work{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(437px,1fr);gap:17px}
+.slab{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.bar{padding:14px 19px}.bar button{font-size:13px;padding:6px 11px;min-height:32px}
+.under{font-size:13px;color:var(--muted);gap:9px}
+.slide{width:94px;vertical-align:middle}
+button:disabled{cursor:default;opacity:.38}
+.tools .row button{font:600 15px var(--mono);min-width:36px}
+.tools #undo,.tools #example{font:550 13px system-ui}
+.side{padding:18px 21px;display:flex;flex-direction:column}
+.side p{font-size:14px}
+.side h2{margin:4px 0 10px}
+.flow{position:relative;display:flex;flex-wrap:wrap;column-gap:6px;row-gap:4px;margin:6px 0 14px}
+.flow button{font:600 17px var(--mono);padding:7px 6px;flex:1;min-width:30px;max-width:58px;color:var(--q);min-height:35px}
+.flow button.chosen{background:var(--q);color:#091623;border-color:var(--q)}
+.flow button.read{border-color:var(--q)}
+#scrub{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px}
+#step{width:100%;min-width:0}
+#scrub button{font-size:13px;padding:6px 10px;min-height:31px}
+.hair{margin:17px 0 14px;border-top:1px solid var(--line)}
+table{margin:6px 0 14px;width:100%;border-collapse:collapse;text-align:center;font:600 17px var(--mono)}
+td,th{border-bottom:1px solid var(--line);padding:8px 2px}
+th{padding:6px 3px;font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+td{letter-spacing:.045em}
+td:last-child{color:var(--mint)}
+#rows td:last-child{color:inherit}
+#startLine{margin-top:9px}
+.twin{display:grid;gap:9px;grid-template-columns:1fr 1fr;margin:12px 0 10px}
+.twin div{border-radius:11px;border:1px solid var(--line);padding:10px 12px;background:#081624}
+.twin b{display:block;margin-top:6px;font:600 18px var(--mono)}
+#conclusion{border-left:3px solid var(--mint);padding-left:13px;margin-top:auto}
+#conclusion h3{margin-bottom:5px;font-size:17px}
+#stepLabel{font:600 13px var(--mono);color:var(--mint)}
+.proof{display:grid;gap:16px;grid-template-columns:1.15fr 1fr;margin-top:17px}
+article{border:1px solid var(--line);background:#0a1827;border-radius:15px;padding:17px 20px}
+article h3{margin:4px 0 6px}article p{font-size:14px}
+article p+p{margin-top:9px}
+article table{font-size:15px;margin:8px 0 12px}
+article td:first-child{font-family:system-ui;font-size:14px;letter-spacing:0}
+article td.on,article th.on{background:#143437;color:var(--mint)}
+footer{font-size:13px;color:var(--muted);padding-top:18px}
+code{font-family:var(--mono);color:var(--text)}
+@media(max-width:1050px){.work,.proof{grid-template-columns:1fr}.tools{justify-content:flex-start}.side{padding:17px}.bar{padding:13px}.bar h2{font-size:20px}.flow button{max-width:100%}}
+@media(max-width:540px){.tools small{display:block;flex-basis:100%}.work,.proof{gap:13px}.tools{margin-top:15px;gap:9px}.row button,.bar button{font-size:13px;padding:6px 8px}.row{gap:5px}.bar{padding:11px 13px}.side{padding:14px}h1{font-size:33px}h2{font-size:20px}table{font-size:14px}td{letter-spacing:.02em}th{font-size:10px;padding:5px 2px}small{font-size:10px}.brand{font-size:12px}nav a{font-size:13px}nav{gap:8px}article{padding:14px}.under{font-size:12px}.twin b{font-size:16px}.twin div{padding:8px}.flow{gap:4px}.flow button{min-width:25px}#rows td{font-size:clamp(11px,3vw,16px)}#rows th{font-size:clamp(9px,2.7vw,11px)}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Persistence</span><nav><a href="index.html">Overview ↗</a><a href="Charge.lean">Lean proof ↗</a></nav></header>
+<h1>The Four-Question Theorem</h1>
+<p class="intro">Ask <strong>X Z Y X</strong> from the origin. The change record <strong>110</strong> forces exactly three names and one update rule under the assumptions below. Apply that rule to two starts and watch their difference survive every common question.</p>
+<div class="ends tools">
+<div class="row" id="starts"><small>Second start</small></div>
+<div class="row" id="extend"><small>Extend both runs</small></div>
+</div>
+<div class="work">
+<section class="slab">
+<div class="ends bar"><h2>Next changes in 3D</h2><div class="row"><button id="reset">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="shape" viewBox="0 0 746 490" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="Cube of next disagreement bits in XZ, ZY, YX order. Two arrows show the same question applied to different starts. Drag or use arrow keys to rotate."></svg>
+<div class="ends bar under"><div class="row"><span style="color:var(--mint)">● First run</span><span style="color:var(--z)">● Second run</span><span>◯ Current state</span></div><label>Zoom <input id="zoom" class="slide" aria-label="Zoom" type="range" min="65" max="155" value="100"></label></div>
+<div class="bar under" style="border-top:1px solid var(--line)">Drag to rotate. Each label gives the changes in three separate two-question trials from that state, in the order <strong style="color:var(--x)">XZ</strong>, <strong style="color:var(--y)">ZY</strong>, <strong style="color:var(--z)">YX</strong>.</div>
+</section>
+<section class="slab side">
+<div class="ends"><small>Common sequence</small><span id="stepLabel"></span></div>
+<div class="flow" id="track"></div>
+<div id="scrub"><button id="prev">← Back</button><input id="step" type="range" min="0" value="4" aria-label="Questions asked in each run"><button id="next">Next →</button></div>
+<div class="hair"></div>
+<small>Read before moving</small>
+<table><thead><tr><th>Start</th><th>Answers</th><th>Changes</th><th>Now</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="observed"></p>
+<div class="hair"></div>
+<h2>The same relative charge</h2>
+<p>Each common question flips the same bits of both profiles. Taking their XOR cancels those flips.</p>
+<div class="twin"><div><small>At the start</small><b id="before"></b></div><div><small>After this step</small><b id="after"></b></div></div>
+<div id="conclusion"><h3 id="headline"></h3><p id="why"></p></div>
+</section>
+</div>
+<div class="proof">
+<article>
+<small>01 / Counting the candidates</small>
+<h3>Which rules still fit the first run?</h3>
+<p>Each column reveals one more bit from the original trial. The highlighted column follows the selected step. The cube always shows the rule forced by the full record.</p>
+<table><thead><tr><th>Names</th><th>None</th><th>1</th><th>11</th><th>110</th></tr></thead><tbody id="counts"></tbody></table>
+<p>A rule must choose a destination for each type of encounter. At the origin or on the asked name there are two choices each. With two different names it can keep either one or return to the origin. Only with exactly three names can it pick the unique third. Two free answer bits multiply each count by four. Every shorter single trial admits a rival that merges distinct futures.</p>
+</article>
+<article><small>02 / Assumptions and conclusion</small>
+<h3>What the three bits determine</h3>
+<p>Assume three distinct questions X, Z, Y are available. The full state is the origin or one question name. Swapping any two names transports the answers and moves consistently. Call the answer of a name asked about itself 0. Symmetry makes that answer common to all names. Flipping all answer labels preserves the record.</p>
+<p>Only one rule survives. At the origin, answer 0 and adopt the question. On the same name, answer 0 and return to the origin. On different names, answer 1 and move to the third name.</p>
+<p>In two-bit notation the rule adds the question by XOR. Use <code>0 = 00</code>, <code>X = 01</code>, <code>Z = 10</code> and <code>Y = 11</code>. The three-bit coordinates in the plot are the measured changes.</p>
+</article>
+</div>
+<footer><span>The demonstration allows six extra questions. The conservation argument applies to every finite continuation.</span><div class="row"><a href="index.html">Overview</a> · <a href="Charge.lean">Selection</a> · <a href="Relative.lean">Conservation</a> · <a href="Sharp.lean">Shorter trials</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),svg=$('shape'),mint='#62eac6',gold='#ffbd6b',white='#edf5ff',blue='#62d9ff',purple='#af9cff',dim='#9ab2c8',bg='#091623'
+const N=['0','X','Z','Y'],V=[0,1,2,3],Q=[1,2,3],colors=[white,blue,gold,purple],startWord=[1,2,3,1]
+let word=startWord.slice(),second=3,step=4,az=.32,el=.37,zoom=1,drag=null
+const answer=(p,q)=>Number(p!==0&&p!==q)
+const move=(p,q)=>p^q
+function run(p,w){
+ const states=[p],raw=[],changes=[]
+ for(const q of w){
+   const a=answer(p,q)
+   if(raw.length)changes.push(a^raw.at(-1))
+   raw.push(a);p=move(p,q);states.push(p)
+ }
+ return {states,raw:raw.join(''),changes:changes.join('')}
+}
+const profile=p=>Q.map(i=>+run(p,[i,i%3+1]).changes)
+const code=p=>profile(p).join('')
+const delta=(p,t)=>profile(p).map((b,i)=>b^profile(t)[i]).join('')
+const charge=p=>p.toString(2).padStart(2,'0')
+// Enumerate symmetric candidates independently from the XOR update used in the plot.
+// The fourth destination is available only for the unique remaining name.
+function candidates(three){
+ const count=[0,0,0,0],survivors=[]
+ for(let a=0;a<2;a++)for(let b=0;b<2;b++)
+ for(let enter=0;enter<2;enter++)for(let same=0;same<2;same++)
+ for(let cross=0;cross<(three?4:3);cross++){
+   let p=0,bits=[],changes=''
+   for(const q of startWord){
+     const ans=p===0?a:p===q?0:b
+     if(bits.length)changes+=ans^bits.at(-1)
+     bits.push(ans)
+     const choice=p===0?enter:p===q?same:cross
+     p=[0,q,p,Q.find(i=>i!==q&&i!==p)][choice]
+   }
+   for(let i=0;i<4;i++)if(changes.slice(0,i)==='110'.slice(0,i))count[i]++
+   if(changes==='110')survivors.push({a,b,enter,same,cross})
+ }
+ return {count,survivors}
+}
+const totals=[candidates(true),candidates(false)]
+function project(v){
+ const [x,y,z]=v.map(i=>i-.5),c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),h=Math.sin(el)
+ const u=c*x+s*z,d=c*z-s*x,m=zoom*268
+ return [373+m*u,240-m*(a*y-h*d),m*(a*d+h*y)]
+}
+function draw(){
+ const runs=[run(0,word),run(second,word)],pts=V.map(p=>project(profile(p)))
+ const now=runs.map(r=>r.states[step]),prior=runs.map(r=>r.states[Math.max(step-1,0)]),tones=[mint,gold]
+ let s='<rect width="746" height="490" fill="'+bg+'"/>'
+ const line=(a,b,c,width,opacity=1,dash='')=>s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+opacity+'"/>'
+ const text=(x,y,t,c,size=18,anchor='start')=>s+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="monospace" font-weight="600" fill="'+c+'" stroke="'+bg+'" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'">'+t+'</text>'
+ const circle=(x,y,r,fill,col=fill,w=0)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+w+'"/>'
+ for(let mask=0;mask<8;mask++)for(let j=0;j<3;j++)if(!(mask&(1<<j))){
+   const v=[mask&1,(mask>>1)&1,mask>>2],t=v.slice();t[j]=1
+   line(project(v),project(t),[blue,purple,gold][j],mask===0?2.4:1.4,mask===0?.66:.4,mask===0?'':'4 6')
+ }
+ for(let a=0;a<4;a++)for(let i=0;i<a;i++)line(pts[a],pts[i],'#6987a4',1.4,.5)
+ if(step>0)for(const r of [0,1]){
+   const [x,y]=pts[prior[r]],[u,v]=pts[now[r]],c=tones[r],d=Math.hypot(u-x,v-y)||1
+   const a=(u-x)/d,k=(v-y)/d,offset=prior[r]===now[1-r]?8:0
+   const from=[x-k*offset,y+a*offset],to=[u-k*offset,v+a*offset]
+   const ex=from[0]*.44+to[0]*.56,ey=from[1]*.44+to[1]*.56
+   line(from,to,c,17,.09);line(from,to,c,4.9)
+   for(const side of [-1,1])line([ex,ey],[ex-16*a+side*8*k,ey-16*k-side*8*a],c,4.6)
+ }
+ for(const p of [...V].sort((a,b)=>pts[a][2]-pts[b][2])){
+   const [x,y]=pts[p],here=now.indexOf(p),was=prior.indexOf(p),right=x>=373,c=here>=0?tones[here]:was>=0?tones[was]:dim
+   if(here>=0){circle(x,y,31,bg,c,3);circle(x,y,26,bg)}
+   circle(x,y,21,here>=0?c:bg,c,2.6)
+   s+='<text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="'+(here>=0?bg:c)+'">'+N[p]+'</text>'
+   text(x+(right?41:-41),y+7,code(p),c,21,right?'start':'end')
+ }
+ text(21,32,step?'ASK  '+N[word[step-1]]:'START',white,19)
+ text(725,32,'STEP  '+step+' / '+word.length,dim,16,'end')
+ text(21,467,'XZ  ZY  YX',dim,15)
+ text(725,467,'PROFILE XOR   '+delta(...now),mint,17,'end')
+ svg.innerHTML=s
+}
+function paint(){
+ const runs=[run(0,word),run(second,word)],current=runs.map(r=>r.states[step]),q=word[step-1]
+ for(const b of $('starts').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.start===second)
+ $('stepLabel').textContent='Step '+step+' of '+word.length
+ $('undo').disabled=word.length<=4
+ for(const b of $('extend').querySelectorAll('[data-add]'))b.disabled=word.length>=10
+ $('track').innerHTML=word.map((i,k)=>'<button style="--q:'+colors[i]+'" class="'+(step===k+1?'chosen':k<step?'read':'')+'" data-step="'+(k+1)+'" aria-label="After question '+(k+1)+'">'+N[i]+'</button>').join('')
+ for(const b of $('track').children)b.onclick=()=>{step=+b.dataset.step;paint()}
+ $('step').max=word.length;$('step').value=step
+ $('prev').disabled=step===0;$('next').textContent=step===word.length?'Restart ↻':'Next →'
+ $('rows').innerHTML=runs.map((r,i)=>'<tr style="color:'+(i?gold:mint)+'"><td>'+N[r.states[0]]+'</td><td>'+(r.raw.slice(0,step)||'—')+'</td><td>'+(r.changes.slice(0,Math.max(0,step-1))||'—')+'</td><td>'+N[current[i]]+'</td></tr>').join('')
+ $('observed').textContent=step<4?'The counter shows '+step+' of four questions. The full four-question experiment determines the rule.':'From 0, the first four questions give 0100. The change bits 110 alone select the rule.'
+ $('before').textContent=code(0)+' ⊕ '+code(second)
+ $('after').textContent=code(current[0])+' ⊕ '+code(current[1])
+ $('headline').textContent='Profile XOR '+delta(...current)+' · Charge '+N[second]+' ('+charge(second)+')'
+ $('why').textContent=step?'Asking '+N[q]+' adds '+charge(q)+' to both charges by XOR. Their difference stays '+N[second]+'. Try extending both runs.':'The two starts differ by '+N[second]+'. The three profile bits record observable changes, while the charge has two bits.'
+ const col=Math.min(3,Math.max(step-1,0))
+ $('counts').innerHTML=totals.map((set,i)=>'<tr><td>'+(i?'4 or more':'Exactly 3')+'</td>'+set.count.map((n,j)=>'<td class="'+(j===col?'on':'')+'">'+n+'</td>').join('')+'</tr>').join('')
+ for(const [i,th] of [...document.querySelectorAll('article th')].entries())th.classList.toggle('on',i===col+1)
+ draw()
+}
+for(const i of Q){
+ const pick=document.createElement('button');pick.textContent=N[i];pick.dataset.start=i
+ pick.onclick=()=>{second=i;paint()};$('starts').appendChild(pick)
+ const add=document.createElement('button');add.textContent='+ '+N[i];add.style.color=colors[i];add.dataset.add=i
+ add.onclick=()=>{if(word.length<10)word.push(i);step=word.length;paint()};$('extend').appendChild(add)
+}
+for(const id of ['undo','example']){
+ const button=document.createElement('button');button.id=id;button.textContent=id==='undo'?'Undo':'Reset trial';$('extend').appendChild(button)
+}
+$('undo').onclick=()=>{if(word.length>4)word.pop();step=word.length;paint()}
+$('example').onclick=()=>{word=startWord.slice();step=4;second=3;paint()}
+$('step').oninput=e=>{step=+e.target.value;paint()}
+$('prev').onclick=()=>{step=Math.max(0,step-1);paint()}
+$('next').onclick=()=>{step=(step+1)%(word.length+1);paint()}
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=drag[3]+(e.clientY-drag[1])*.008;draw()}}
+svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+$('reset').onclick=()=>{az=.32;el=.37;zoom=1;$('zoom').value=100;draw()}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+$('export').onclick=()=>{
+ const src='<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="5255" viewBox="0 0 746 490">'+svg.innerHTML+'</svg>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));a.download='four-question-step-'+step+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+paint()
+</script>
+</html>

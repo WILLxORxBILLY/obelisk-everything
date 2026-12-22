@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Three-Future Frontier Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+select{color:var(--ink);font:550 14px system-ui;padding:8px 10px;border:1px solid #30475f;border-radius:8px;background:#11243a;max-width:100%}
+.tools label{display:flex;flex-direction:column;gap:6px}
+.tools .inline{flex-direction:row;align-items:center;gap:6px;cursor:pointer;font-weight:520}
+.tools{justify-content:flex-start;align-items:end;gap:12px 16px}
+.tools .inline input{accent-color:var(--a);width:18px;height:18px}
+.tools button{font:550 14px system-ui}
+#counts{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+#counts b{font:640 16px var(--mono)}
+.flex{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:14px;align-items:start}
+.leg{display:flex;flex-wrap:wrap;gap:5px 16px;padding:10px 15px 0;align-items:center;font-size:13px}
+.leg span:before{content:"";width:10px;height:10px;display:inline-block;border-radius:50%;background:currentColor;margin-right:6px}
+.seam{border-top:1px solid var(--line);margin:15px 0;padding-top:13px}
+#inspect{padding:17px}
+#inspect h2{font-size:24px;line-height:1.3;margin:6px 0}
+#inspect h3{font-size:16px;margin:10px 0 2px}
+#inspect select{width:100%;font:600 15px var(--mono);margin-top:4px}
+#inspect td{font:600 15px var(--mono);padding:8px 0;white-space:pre}
+#inspect p{font-size:14px}
+#inspect table{margin:6px 0 10px}
+#inspect[hidden]{display:none}
+button{padding:7px 11px}
+.mini button{min-height:30px;padding:6px 10px;font-size:13px}
+#summary{padding:12px 0 0}
+#bars{display:flex;gap:5px;align-items:stretch;padding:2px 14px 12px;flex-wrap:wrap}
+#bars button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;flex:1;font:550 12px var(--mono);padding:7px 4px}
+#bars b{font-size:15px}
+#bars i{min-width:14px;width:75%;background:#68c9ef;border-radius:3px 3px 0 0}
+#bars button[aria-pressed=true] i{background:var(--a)}
+.hint{padding:8px 16px 10px;color:var(--sub);font-size:13px}
+a.link{color:var(--a)}.countkey{font-size:13px;color:var(--sub)}
+#message{margin-top:8px}
+#names{font:600 15px var(--mono);color:var(--a)}
+#coords{font:550 14px var(--mono);color:var(--sub)}
+#hover{font:600 13px/1.5 var(--mono);color:#c6ddf0}
+.gridend{font-size:13px;color:var(--sub);font-family:var(--mono)}
+@media(max-width:1020px){.flex{grid-template-columns:1fr}.tools{gap:10px}.tools select{font-size:13px}}
+@media(max-width:600px){#inspect{padding:14px}.cap{padding:10px 12px}.leg{font-size:12px}#bars button{font-size:11px}#bars b{font-size:13px}#bars{gap:4px;padding:2px 10px 11px}.tools{gap:8px}.tools label{max-width:100%}.tools .inline{font-size:13px}.tools select{font-size:13px}button{font-size:13px}.brand{font-size:12px}}
+</style>
+<main>
+<header><a class="brand" href="index.html">Obelisk / Minimality</a><nav><a href="index.html">Two minima ↗</a><a href="README.md">Derivation ↗</a><a href="verify.py">Enumeration ↗</a></nav></header>
+<h1>The Three-Future Frontier Theorem</h1>
+<p class="intro">All <strong>2,304</strong> laws with three observable futures agree on the nine trials. The cheapest use <strong class="a">six internal states</strong>. Require immediate answer repetition at every future and the minimum rises to <strong class="b">eleven</strong>.</p>
+<div class="row tools">
+<label><small>First questions</small><select id="kind"><option value="*">All four patterns</option><option value="all">All reach B</option><option value="XZ">X, Z reach B</option><option value="XY">X, Y reach B</option><option value="ZY">Z, Y reach B</option></select></label>
+<label><small>Common continuations</small><select id="survival"><option value="*">All outcomes</option><option value="0">Can reset all three</option><option value="1">One binary bit survives</option><option value="2">All three stay distinct</option></select></label>
+<label class="inline"><input id="repeat" type="checkbox">Repeatable everywhere</label>
+<button id="clear">Clear filters</button>
+</div>
+<div class="flex">
+<section class="card">
+<div class="between cap mini"><div id="counts"></div><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="chart" tabindex="0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimum state cost plotted against the three repeat changes in each of futures B and C"></svg>
+<div class="leg"><span style="color:#74d9fc">Reset possible <b id="resetCount"></b></span><span style="color:#fcbe6c">One bit survives <b id="bitCount"></b></span><span style="color:#c0abff">All three survive <b id="cycleCount"></b></span></div>
+<div class="hint">Drag or use arrow keys to rotate. Select a point to inspect its laws. Each sector shows the share of one outcome at that point. Larger circles contain more laws.</div>
+<div class="hint" id="hover"></div>
+<div class="between cap" style="border-top:1px solid var(--line)"><strong>Filter by minimum state count</strong><span class="countkey">Laws above · cost below</span></div>
+<div id="bars"></div>
+</section>
+<article id="inspect">
+<div class="between"><small>Selected point</small><div class="row mini"><button id="prev" aria-label="Previous point">←</button><button id="next" aria-label="Next point">→</button></div></div>
+<h2 id="focus"></h2>
+<div id="coords"></div>
+<div id="summary"><label for="law"><small>Pattern · C destinations · outcome</small></label><select id="law"></select></div>
+<div id="message"></div>
+<div class="seam">
+<small>Destinations under X, Z, Y</small>
+<table><thead><tr><th>From</th><th>X</th><th>Z</th><th>Y</th></tr></thead><tbody id="moves"></tbody></table>
+<small>Changes after two questions</small>
+<table><thead><tr><th>From</th><th>X…</th><th>Z…</th><th>Y…</th></tr></thead><tbody id="mat"></tbody></table>
+<p>Columns fix the first question. In each cell, read the three bits for a second question X, Z or Y, in that order.</p>
+</div>
+<div class="seam" style="margin-bottom:0">
+<small>Cheapest internal realization</small>
+<h2 id="names"></h2>
+<p id="costDetail"></p>
+</div>
+</article>
+<article id="none" hidden><small>No matching laws</small><h2>Change a filter</h2><p>The two-name patterns always admit a reset. Select all four patterns to see surviving distinctions.</p></article>
+</div>
+<div class="twin">
+<article><small>01 / A point in the plot</small><h2>Six repeat changes and one price</h2><p>Start at A. The original tests require XX, ZZ and YY each to give 0. For each ordering of three different names, the trial that repeats the first at the end gives 110. They leave open the changes XX, ZZ and YY from B and from C. The two horizontal axes list these triples in binary order. Height measures the fewest reachable internal states for that law.</p></article>
+<article><small>02 / Counting every law</small><h2>36 transition patterns × 64 choices</h2><p>When all first questions go to B, every next one goes to C. The three questions at C have 27 possible destination triples. Otherwise, choose which pair of names goes to B. The third goes to C and only its destination from C is open. This gives nine more patterns. Each pattern admits all 64 choices of the six repeat changes.</p></article>
+<article><small>03 / Measuring memory</small><h2>Why one future can cost several states</h2><p>Each reachable state needs a future and its three current answers. Knowing those answers and the pair changes fixes every answer row one step later. Try each of the eight possible starting rows, follow all transitions and count distinct pairs of future and row. The smallest count gives the price.</p></article>
+<article><small>04 / Return and persistence</small><h2>Two different ways to survive</h2><p>With C going to A for all questions, the futures cycle through A, B, C. No two merge, yet no binary contrast survives. With C always going to B, the split B versus {A,C} flips on every question. All other patterns admit a word bringing every future together. <a href="index.html" class="link">Compare the two minima ↗</a></p></article>
+</div>
+<footer><span>Each law describes the complete response to all finite continuations on three names.</span><span id="verify"></span></footer>
+</main>
+<script src="laws.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),svg=$('chart'),questions='XZY',states='ABC',bits=n=>n.toString(2).padStart(3,'0')
+const colors=['#74d9fc','#fcbe6c','#c0abff'],desc=['Reset','One bit','Cycle'],white='#eff6ff',mint='#63edc8',sub='#afc7db',bg='#081523'
+const sequence=n=>Array.from({length:n},(_,i)=>i)
+function realization(law){
+ const all=law.kind==='all',inB=i=>all||law.kind.includes(questions[i])
+ const moves=[sequence(3).map(i=>inB(i)?1:2),sequence(3).map(i=>all||inB(i)?2:1),Array.from(law.dest,a=>states.indexOf(a))]
+ const mat=sequence(3).map(f=>sequence(3).map(i=>sequence(3).map(j=>{
+  if(!f)return +(i!==j)
+  if(i===j)return +law.diag[(f-1)*3+i]
+  if(all)return +(f===1)
+  return +(f===1?inB(i)!==inB(j):inB(i)&&inB(j))
+ }).join('')))
+ let best=99,parts,seed
+ for(let init=0;init<8;init++){
+  const seen=new Set([init]),counts=[0,0,0]
+  for(const n of seen){
+   const f=n>>3,row=n&7
+   counts[f]++
+   for(let i=0;i<3;i++){
+    const mask=(row&(4>>i))?7:0
+    seen.add(8*moves[f][i]+(mask^parseInt(mat[f][i],2)))
+   }
+  }
+  if(seen.size<best){best=seen.size;parts=counts;seed=bits(init)}
+ }
+ let reset='',least=3,queue=[['ABC','']],visited=new Set(['ABC'])
+ for(const [g,w] of queue){
+  for(let i=0;i<3;i++){
+   const next=[...new Set([...g].map(f=>states[moves[states.indexOf(f)][i]]))].sort().join('')
+   if(next.length<least){least=next.length;if(least===1)reset=w+questions[i]}
+   if(!visited.has(next)){visited.add(next);queue.push([next,w+questions[i]])}
+  }
+ }
+ if(best!==law.cost||least-1!==law.persist)throw Error('Law mismatch '+JSON.stringify(law)+' observed '+best+' '+least)
+ return {moves,mat,parts,seed,reset}
+}
+const allLaws=LAWS.map((l,id)=>({...l,id,...realization(l),b:parseInt(l.diag.slice(0,3),2),c:parseInt(l.diag.slice(3),2)}))
+const costs=[...new Set(allLaws.map(l=>l.cost))].sort((a,b)=>a-b),lo=costs[0],hi=costs.at(-1)
+let cost=null,groups=[],selected=0,subidx=0,filtered=[],yaw=.625,pitch=.496,drag=null,spots=[]
+const name=g=>'B '+bits(g.b)+' · C '+bits(g.c)+' · '+g.cost+' states'
+const hover=g=>g?name(g)+' · '+g.items.length+' law'+(g.items.length===1?'':'s'):'No matching points'
+function filter(){
+ const pool=allLaws.filter(l=>($('kind').value==='*'||l.kind===$('kind').value)&&($('survival').value==='*'||l.persist===+$('survival').value)&&(!$('repeat').checked||l.diag==='000000'))
+ const counts=costs.map(x=>pool.filter(l=>l.cost===x).length),max=Math.max(...counts,1)
+ if(cost!==null&&!pool.some(l=>l.cost===cost))cost=null
+ $('bars').innerHTML=costs.map((x,i)=>'<button data-cost="'+x+'" aria-pressed="'+(cost===x)+'" '+(counts[i]?'':'disabled')+' aria-label="'+counts[i]+' laws with cost '+x+'">'+counts[i]+'<i style="height:'+Math.round(counts[i]/max*36)+'px"></i><b>'+x+'</b></button>').join('')
+ for(const b of $('bars').children)b.onclick=()=>{cost=cost===+b.dataset.cost?null:+b.dataset.cost;filter()}
+ filtered=pool.filter(l=>cost===null||l.cost===cost)
+ const map=new Map()
+ for(const l of filtered){
+  const k=l.diag+'_'+l.cost
+  if(!map.has(k))map.set(k,{b:l.b,c:l.c,cost:l.cost,items:[],counts:[0,0,0]})
+  const g=map.get(k);g.items.push(l);g.counts[l.persist]++
+ }
+ groups=[...map.values()].sort((a,b)=>a.cost-b.cost||a.b-b.b||a.c-b.c)
+ selected=(groups.length && groups[0].cost===6 && groups.some(g=>g.cost===6&&g.b===7))?groups.findIndex(g=>g.cost===6&&g.b===7):0;subidx=0
+ ;['resetCount','bitCount','cycleCount'].forEach((id,i)=>$(id).textContent=filtered.filter(l=>l.persist===i).length.toLocaleString('en-US'))
+ $('counts').innerHTML='<b>'+filtered.length.toLocaleString('en-US')+(filtered.length===1?' law':' laws')+'</b>'+(groups.length?'<span>'+groups.length+(groups.length===1?' point':' points')+' · minimum <b class="a">'+groups[0].cost+'</b></span>':'')
+ $('none').hidden=groups.length!==0;$('inspect').hidden=groups.length===0
+ show()
+}
+function show(){
+ const g=groups[selected]
+ $('hover').textContent=hover(g)
+ paint()
+ if(!g)return
+ $('focus').textContent=g.cost+' states · '+g.items.length+' law'+(g.items.length===1?'':'s')
+ $('coords').textContent='B '+bits(g.b)+' / C '+bits(g.c)+' · point '+(selected+1)+' of '+groups.length
+ $('next').disabled=$('prev').disabled=groups.length<2
+ $('law').innerHTML=g.items.map((l,i)=>'<option value="'+i+'">'+(l.kind==='all'?'All':l.kind)+' · '+l.dest+' · '+desc[l.persist]+'</option>').join('')
+ $('law').value=subidx;detail()
+}
+function detail(){
+ const law=groups[selected].items[subidx]
+ const row=(k,items)=>'<tr><td>'+states[k]+'</td>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ $('moves').innerHTML=law.moves.map((xs,k)=>row(k,xs.map(i=>states[i]))).join('')
+ $('mat').innerHTML=law.mat.map((xs,k)=>row(k,xs)).join('')
+ $('names').textContent=law.parts.map((v,i)=>states[i]+' × '+v).join('  +  ')+'  =  '+law.cost
+ $('costDetail').innerHTML='Starting answer row <code>'+law.seed+'</code> attains this minimum. The counts give distinct answer rows within each future.'
+ $('message').innerHTML='<p style="color:'+colors[law.persist]+'">'+(law.persist===2?'Every question cycles all three futures.':law.persist===1?'Every question flips B versus {A,C}.':'Ask '+law.reset+' to merge all three futures.')+'</p>'
+}
+const W=820,H=686
+function project(b,c,cost){
+ const x=b-3.5,z=c-3.5,r=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch)
+ const scale=Math.min(1,291/(337*u+144*v))
+ return [W/2+scale*68*(r*x-s*z),315+scale*(68*u*(s*x+r*z)-24*(cost-12)*v),68*v*(s*x+r*z)+24*(cost-12)*u]
+}
+const line=(a,b,c,w=1,d='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>'
+const text=(x,y,t,c=white,size=15,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" fill="'+c+'" stroke="'+bg+'" stroke-width="4" paint-order="stroke" stroke-linejoin="round">'+t+'</text>'
+const dot=(x,y,r,fill,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+function graphPoint(g,p,r){
+ const [x,y]=p
+ let a=-Math.PI/2,o=dot(x,y,r+1.4,bg)
+ for(let i=0;i<3;i++){
+  if(!g.counts[i])continue
+  if(g.counts[i]===g.items.length){o+=dot(x,y,r,colors[i]);break}
+  const b=a+2*Math.PI*g.counts[i]/g.items.length
+  const end=t=>(x+Math.cos(t)*r)+' '+(y+Math.sin(t)*r)
+  o+='<path fill="'+colors[i]+'" d="M'+x+' '+y+' L'+end(a)+' A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+end(b)+' Z"/>'
+  a=b
+ }
+ return o
+}
+function paint(){
+ const obj=groups[selected],bc='#9abeee',cc='#d5acff',axis='#445b72',grid='#23394d'
+ let body='<rect width="100%" height="100%" fill="'+bg+'"/><g font-family="ui-monospace,Consolas,monospace">'
+ const left=Math.cos(yaw)>0?0:7,frontB=Math.sin(yaw)>0?7:0,frontC=7-left
+ const lb=Math.cos(yaw)>0?0:7,lc=Math.sin(yaw)>0?7:0
+ const bsign=frontB===7?1:-1,csign=frontC===7?1:-1
+ const at=(p,t,c,sz=15)=>text(p[0],p[1]+4,t,c,sz)
+ for(let i=0;i<=7;i++){
+  body+=line(project(i,0,lo),project(i,7,lo),grid,1.2)+line(project(0,i,lo),project(7,i,lo),grid,1.2)
+ }
+ const side=k=>{const p=project(lb,lc,k);return [p[0]-21,p[1]]},p0=side(lo),top=side(hi)
+ body+=line(p0,top,axis,1.8)
+ for(let i=lo;i<=hi;i+=2){
+  const a=side(i)
+  body+=line([a[0]-5,a[1]],a,axis,1.5)+text(a[0]-9,a[1]+5,i,sub,15,'end')
+ }
+ body+=text(22,29,'MINIMUM INTERNAL STATES',white,15,'start')
+ body+=text(W-22,29,(filtered.length+' / '+allLaws.length+' LAWS'),mint,15,'end')
+ body+=line(project(0,frontC,lo),project(7,frontC,lo),bc,1.8)+line(project(frontB,0,lo),project(frontB,7,lo),cc,1.8)
+ for(let i=0;i<=7;i++){
+  let p=project(i,frontC+.76*csign,lo),q=project(frontB+.76*bsign,i,lo)
+  body+=at(p,bits(i),bc,14)+at(q,bits(i),cc,14)
+ }
+ const normalSide=Math.sin(yaw)*Math.cos(yaw)>0
+ body+=text(23,H-20,(normalSide?'B':'C')+' · XX ZZ YY',normalSide?bc:cc,16,'start')+text(W-23,H-20,(normalSide?'C':'B')+' · XX ZZ YY',normalSide?cc:bc,16,'end')
+ if(obj){
+  const {b,c,cost:k}=obj,base=project(b,c,lo)
+  body+=line(project(b,frontC,lo),base,mint,1.6,'5 4')+line(project(frontB,c,lo),base,mint,1.6,'5 4')+line(base,project(b,c,k),mint,2,'5 4')
+ }
+ spots=groups.map((g,i)=>({g,p:project(g.b,g.c,g.cost),r:3.3+Math.sqrt(g.items.length)*1.18,i})).sort((a,b)=>a.p[2]-b.p[2])
+ for(const {g,p,r,i} of spots)if(i!==selected)body+=graphPoint(g,p,r)
+ if(obj){
+  const {g,p,r}=spots.find(d=>d.i===selected)
+  const dir=p[0]<W/2?1:-1,anchor=dir===1?'start':'end'
+  body+=dot(p[0],p[1],r+5,bg,mint,2.8)+graphPoint(g,p,r)
+  const tx=p[0]+dir*23,ty=p[1]-21
+  body+=line([p[0]+dir*(r+4)*.71,p[1]-(r+4)*.71],[tx,ty],mint,2)+text(tx+dir*3,ty+1,g.cost,mint,18,anchor)
+ }else body+=text(W/2,H/2,'No laws satisfy this combination',white,24)
+ body+=text(W/2,H-20,obj?name(obj):'Adjust filters',sub,15)
+ svg.innerHTML=body+'</g>'
+}
+function hit(e){
+ const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ let win,best=1e9
+ for(const pt of spots){
+  const d=Math.hypot(pt.p[0]-a.x,pt.p[1]-a.y)
+  if(d<=pt.r+6&&d<best){win=pt;best=d}
+ }
+ return win
+}
+function pick(i){if(!groups.length)return;selected=(i+groups.length)%groups.length;subidx=0;show()}
+$('prev').onclick=()=>pick(selected-1)
+$('next').onclick=()=>pick(selected+1)
+$('law').onchange=e=>{subidx=+e.target.value;detail()}
+for(const id of ['kind','survival','repeat'])$(id).onchange=()=>{cost=null;filter()}
+$('clear').onclick=()=>{$('kind').value='*';$('survival').value='*';$('repeat').checked=false;cost=null;filter()}
+$('home').onclick=()=>{yaw=.625;pitch=.496;paint()}
+svg.setAttribute('viewBox','0 0 '+W+' '+H)
+function rotate(a,b){yaw=a;pitch=Math.max(.14,Math.min(.83,b));paint()}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false}}
+svg.onpointermove=e=>{
+ if(drag){
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(drag.moved||Math.hypot(dx,dy)>4){drag.moved=true;rotate(drag.yaw+dx*.008,drag.pitch+dy*.008)}
+ }else{
+  const h=hit(e);svg.style.cursor=h?'pointer':'grab';$('hover').textContent=hover(h?h.g:groups[selected])
+ }
+}
+svg.onpointerup=e=>{if(drag&&!drag.moved){const h=hit(e);if(h)pick(h.i)}drag=null}
+svg.onlostpointercapture=svg.onpointercancel=()=>drag=null
+svg.onpointerleave=()=>{$('hover').textContent=hover(groups[selected])}
+svg.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();rotate(yaw+.09*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),pitch+.075*((e.key==='ArrowDown')-(e.key==='ArrowUp')))}
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true)
+ clone.setAttribute('width',W*12);clone.setAttribute('height',H*12)
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}))
+ const a=document.createElement('a');a.href=url;a.download='Three-futures-'+filtered.length+'-laws.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+$('verify').textContent='Recomputed all '+(8*allLaws.length).toLocaleString('en-US')+' starting-row costs.'
+filter()
+</script>
+</html>

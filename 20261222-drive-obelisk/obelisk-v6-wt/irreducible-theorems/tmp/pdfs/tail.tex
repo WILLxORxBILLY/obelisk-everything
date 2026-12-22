@@ -1,0 +1,68 @@
+
+\newpage
+\head{What one physical memory must retain}
+Theorem 1 asks whether local laws coexist. A different question starts with \emph{one} underlying state. An encoder acts before the observer chooses a sharp test. Can it identify all inputs with the same list of visible expectations?
+
+\panel{\lead{Theorem 2.} For arbitrary states of a finite-dimensional complex system, let $L$ be the complex linear span of $I$ and the allowed sharp projections. A single quantum encoder can identify all states agreeing on $L$ and still answer every test exactly if and only if $L$ is a $*$-algebra. In general, exact answers force retention of the generated algebra $C^*(L)$, even with different readouts for different tests.}
+
+\sub{The proof and the minimum dimension}
+Write $\Psi$ for the encoder's UCP adjoint and let a memory effect $0\le F\le I$ read out the projection $P$, so $\Psi(F)=P$. The operator Schwarz inequality gives
+\[
+         P=\Psi(F)^2\ \le\ \Psi(F^2)\ \le\ \Psi(F)=P .
+\]
+For any $B$, the covariance matrix of $(F,B)$ with entries $\Psi(U^*V)-\Psi(U)^*\Psi(V)$ is positive by complete positivity applied to the Gram matrix of $(I,F,B)$ and taking the Schur complement. Its first diagonal entry vanishes, so its first row vanishes. Hence $\Psi(FB)=P\Psi(B)$ and likewise on the right. By iteration $\Psi$ is a $*$-homomorphism on the algebra of chosen lifts, onto $C^*(L)$.
+
+If the encoded state depends only on $L$, then $\ran\Psi\subseteq L$. Indeed perturb the maximally mixed input in either direction along any Hermitian matrix orthogonal to $L$. The two outputs coincide, forcing every adjoint image orthogonal to that perturbation. Thus $C^*(L)=L$. Conversely, for an algebra, storing the restricted state works.
+
+More precisely, if $C^*(L)\simeq\bigoplus_j M_{d_j}$, an unassisted memory needs exactly $\sum_j d_j$ dimensions, counting classical flags. The surjection above selects full simple summands in a subalgebra of the memory, which therefore contains $\sum_j d_j$ nonzero orthogonal projections. Conversely dephase between the algebra's blocks, trace out each representation multiplicity, and store the remaining subnormalized blocks in direct sum. For binary labels spanning $V$ with $\operatorname{rank}\omega=2r$ and $\dim\rad V=c$, pairing a symplectic basis gives $r$ commuting Pauli pairs and $c$ independent central signs. The minimum is $2^{r+c}$.
+
+\sub{A sharp distinction}
+Independent commuting signs on two bits always pass Theorem 1, yet their span with $I$ omits their product. Conversely all three Pauli lines on one qubit already span $M_2$ with $I$, but each pair meets only on scalars. Asking for mean $+1$ on both $X$ and $Z$ defeats state extension. Neither property implies the other.
+
+\newpage
+\head{The geometry and the order of the questions}
+\sub{Where the disk comes from}
+Take two sharp binary observables $X,Z$ on a nonzero finite-dimensional complex Hilbert space. Fair $Z$ outcomes on every state in either $X$ eigenspace mean both diagonal blocks of $Z$ vanish in that splitting, by polarization. This is exactly $XZ=-ZX$. Then $Z$ exchanges the $X$ eigenspaces unitarily, giving the Pauli pair up to basis and a common multiplicity. In particular the two axes alone cannot fix the carrier dimension.
+
+The joint expectation set $(x,z)$ is exactly the unit disk. Indeed $(aX+bZ)^2=(a^2+b^2)I$ gives the bound and $(I+xX+zZ)/\dim\mathcal H$ realizes every point. Conversely disk containment forces $z=0$ at $x=\pm1$ and hence anticommutation.
+
+In the two-dimensional visible real slice, choose the comparison state $I/2$ and subtract its weight $h\in[0,1]$. The eigenvalues of the remainder are
+\[
+    \lambda_\pm\!\left(\tfrac12((1-h)I+xX+zZ)\right)
+        =\tfrac12(1-h\pm\sqrt{x^2+z^2}).
+\]
+Thus the largest removable weight is $1-\sqrt{x^2+z^2}$. This identifies the chart in which the declared boundary is a positivity boundary. The choice of reference and the linear comparison enter the calculation explicitly.
+
+\panel{\lead{One qubit.} Set $Y=iXZ$. The states $I/2,(I+Y)/2,(I-Y)/2$ give identical planar data. Their actual maximal removable weights against $I/2$ are $1,0,0$. Planar projective measurements with Lüders updates cannot distinguish them, even adaptively. The first outcome probabilities agree and each rank-one outcome fixes the next state. Yet any single encoder allowing exact later $X$ and $Z$ tests must retain $Y$ by Theorem 2.}
+
+\sub{What to do with a particular proposed operation}
+Given consistent images $B_v$ on $X$ with $B_0=I$, the static extension question is whether one can choose the missing Hermitian images in $\A_V$ so that
+\[
+            [\,\alpha(u,v) B_{u+v}\,]_{u,v\in V}\succeq0 .
+\]
+Necessity follows by applying the channel to the word Gram matrix. Conversely every positive matrix over the algebra is $D^*D$. Expanding each entry of $D$ in words expresses its image as a sum of compressions of that kernel, proving complete positivity at every size. This handles a single assignment even if the diagram fails Theorem 1.
+
+\newpage
+\head{What the classification settles}
+\sub{Both tests are indispensable}
+\lead{C without D.} In a classical two-bit algebra take the three lines for $a,b,a+b$. Give them deterministic signs $+,+,-$. They agree on the identity. Their product relation rules out a global law.
+
+\lead{D without C.} Take the two Pauli lines for $X$ and $Z$. The dual laws extend by a product, yet no state can make both means $+1$. The identity maps still extend, illustrating why the universal quantifier matters.
+
+\lead{The four-plane case.} In binary dimension three let $t$ be a nonzero central label and let $a,b$ anticommute. Take all four planes avoiding $t$. Only $t$ is missing. The minimal balanced supports on page 3 are pairs of functionals with opposite values on $t$. Each pair is a fiber for one of these planes. Thus D holds. The only pairs with missing sum have sum $t$ and commute. Page 2's four-term witness applies to $a,a+t,b,b+t$ and detects the failure.
+
+\sub{What has a different quantifier}
+In a tensor split with two private outputs capable of a binary record, one may instead fix a common channel $\Gamma$ on the shared matrix algebra. Every private refinement then glues iff its Choi rank is one. In brief, whiten the shared Choi factor on its support using $J_\Gamma^{-1/2}$. The residual channels have a common input of dimension $\operatorname{rank}J_\Gamma$. In dimension one they tensor. In higher dimension they can separately measure two noncommuting projections. A joint measurement would have positive joint effects below each sharp marginal, making the projections commute. Fixing $\Gamma$, fixing the overlap pointwise, and allowing all overlap actions are different tasks.
+
+Static existence also leaves open the memory required across time with coherent transitions and specified future interventions. Exact unrestricted sharp recovery on page 7 supplies one benchmark, without deciding that process problem.
+
+\sub{Evidence and sources}
+{\small
+\lead{Status.} Mathematical derivation with a separate adversarial review. The many-interface equivalence and the separator lemma extend the supplied pair argument. Neither was checked in Lean here. No literature priority claim is made.
+
+\lead{Local record.} \texttt{AUDIT\_GEOMETRY\_COMP\_BRANCH/record/transcript\_verbatim.md}, lines 6254--6398, 7605--7716, 8262--8368, 9283--9455 and 10550--10603. Obelisk v6 at \texttt{0a19c8a}, \texttt{FormBoundary.lean} 96--102, 161, 232, \texttt{CliffordSharpProtocol.lean} 120--170 and \texttt{QuantumMemoryCutCoherence.lean} 78--222 give related, separately scoped results.
+
+\lead{External identity.} H. Crapo (1967), \href{https://www.sciencedirect.com/science/article/pii/S0021980067800516}{\emph{A higher invariant for matroids}}. The convention and connectivity criterion match \href{https://www.math.lsu.edu/~oxley/Crapos-beta-invariant.pdf}{J. Oxley (1982), equations (1.1)--(1.7)}. Page 5 includes the argument.
+
+\lead{Finite controls.} Run \texttt{python3 check.py} with Python 3.10 or later. Of 416 spanning antichains in $\F^3$, 85 passed D. Across their 680 form choices, 120 passed C, 553 had a missing anticommuting sum and 7 required the four-term test. All 294 separator checks and 791 projected column multiset checks passed. These checks cover discrete implications only.}
+\end{document}

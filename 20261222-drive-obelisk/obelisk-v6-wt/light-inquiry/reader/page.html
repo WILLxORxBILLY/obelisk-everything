@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What the light leaves out · Obelisk</title>
+<style>
+:root{--ink:#1c2e34;--teal:#00605e;--paper:#fcfbf6;--rule:#dcded4;--rust:#a24125;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.67 Charter,"Iowan Old Style",Georgia,serif}
+header{z-index:8;position:fixed;top:0;left:0;right:0;background:#142f35;color:#fcfbf6;display:flex;align-items:center;padding:0 30px;gap:20px;height:64px;font:12px var(--sans);letter-spacing:1.5px}
+header b{letter-spacing:3px;font-size:14px}header a{color:inherit;text-decoration:none}header .line{height:2px;width:75px;background:linear-gradient(90deg,#a994cf,#83d2d5,#cbdc71,#efa549,#e6684e)}header .right{margin-left:auto}
+button, input{cursor:pointer}button{font:inherit;color:inherit;background:none;border:1px solid #789290;border-radius:5px;padding:7px 14px}button:hover{background:#345057}#menu{display:none}
+nav{z-index:4;position:fixed;top:64px;bottom:0;left:0;width:302px;padding:8px 18px 60px;overflow:auto;background:#f3f2eb;border-right:1px solid var(--rule);font:14px/1.3 var(--sans)}
+nav small{position:absolute;top:10px;left:7px;font-size:10px;font-variant-numeric:tabular-nums;color:#697877}nav small:empty:after{content:"◇"}
+nav a{position:relative;display:block;padding:8px 10px 8px 33px;color:#304249;text-decoration:none;border-radius:5px}nav a.active{background:#d9e7dd;font-weight:600;color:#104d4c}nav a:hover{background:#e2e5da}
+nav h3,.kicker{font:600 11px/1.5 var(--sans);color:var(--rust);letter-spacing:1.6px;text-transform:uppercase}nav h3{margin:26px 8px 9px}
+main{margin:64px 0 0 302px;min-width:0;padding:60px 6vw 90px}article{display:none;max-width:785px;margin:auto;overflow-wrap:break-word}article.active{display:block}
+h1,h2,h3{font-weight:500;line-height:1.11;text-wrap:balance}h1{font-size:clamp(38px,4.3vw,64px);margin:20px 0 26px;letter-spacing:-1.5px}h2{font-size:1.63em;letter-spacing:-.7px;margin:1.5em 0 .6em}h3{font:600 19px var(--sans);margin-top:1.8em}
+#inquiry>p:first-of-type{font:16px/1.65 var(--sans);color:#536768;margin-bottom:36px;border-bottom:1px solid var(--rule);padding-bottom:30px}
+p{margin:0 0 1em}li{margin:0 0 .8em}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--rust)}pre,code{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;background:#eceee7}
+.next{border-top:1px solid var(--rule);padding:28px 0; margin-top:56px;font:600 16px var(--sans)}.wide,.eq{display:block;overflow-x:auto;max-width:100%}.eq{padding:14px 4px;background:#f4f4ed;border-left:2px solid #b2c7ba}.eq math{width:max-content;margin:auto}
+math{font-size:1.01em}.in{white-space:nowrap;max-width:100%;display:inline-block;vertical-align:middle;overflow-x:auto;overflow-y:hidden}
+table{font:14px/1.5 var(--sans);border-collapse:collapse;margin:15px 0 30px;text-align:left;min-width:440px;width:100%}td,th{border-bottom:1px solid var(--rule);padding:12px 14px;vertical-align:top}th{background:#e7ece4;color:#244241}td:first-child{font-weight:550;min-width:130px}
+.interactive{margin:34px 0;padding:25px 30px;background:#132f35;color:#f2f3ec;border-radius:9px;font:15px/1.55 var(--sans)}.interactive h2{margin:12px 0 15px;font:30px/1.1 Charter,Georgia,serif}.interactive .kicker,.interactive a{color:#f3b982}.interactive input{width:100%;accent-color:#eeaf6b;margin:12px 0 15px}.ends,.metrics,.read .row{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.ends{font-size:12px;color:#adc9c5}.metrics{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #547175;padding-top:10px}.metrics b,.read b{display:block;color:#fff;font-variant-numeric:tabular-nums}.metrics span{color:#b8cec9;font-size:13px}
+.plot{display:grid;grid-template-columns:repeat(6,1fr);gap:4%;margin:25px 0 20px}.plot div{display:flex;flex-direction:column;height:146px;text-align:center;justify-content:flex-end;align-items:center;font:12px/1.6 var(--sans);font-variant-numeric:tabular-nums}.plot i{width:66%;min-height:1px;margin:4px auto;border-radius:3px 3px 0 0}.read{padding:15px 0 4px}.read .row{color:#bfdbd8;margin-bottom:7px}.track{height:8px;background:#374f53;margin:7px 0 14px;border-radius:5px}.track i{display:block;height:100%;background:#ffbf79;border-radius:5px}.track.cool i{background:#84d2cd}
+@media(max-width:900px){#menu{display:block}nav{display:none;box-shadow:0 12px 30px #0003;width:min(360px,92vw)}nav.open{display:block}main{margin-left:0;padding:38px 5vw 65px}header{padding:0 5vw;gap:14px}header span,header .line{display:none}body{font-size:18px}.interactive{padding:20px 15px}.plot{gap:1%}.metrics{grid-template-columns:repeat(3,1fr)}}
+@media print{nav,header,.next{display:none}main{margin:0;padding:0}body{font-size:12pt}.interactive{print-color-adjust:exact;break-inside:avoid}article{max-width:100%}h2,h3{break-after:avoid}a{color:inherit}table{font-size:10pt}.eq math{max-width:100%}}
+</style></head>
+<body>
+<header><button id="menu" aria-expanded="false" aria-controls="toc">Contents</button><b><a href="#inquiry">OBELISK</a></b><i class="line"></i><span>RESEARCH &nbsp; / &nbsp; 11 DEC 2026</span><button class="right" id="print">Print chapter</button></header>
+<nav id="toc" aria-label="Chapters">CONTENTS</nav>
+<main>CHAPTERS</main>
+<script>
+const data=SPECTRA_JSON;
+const nav=document.querySelector('nav'),menu=document.querySelector('#menu');
+function jump(){
+const id=document.querySelector('article[id="'+location.hash.slice(1).replace(/[^a-z0-9-]/g,'')+'"]')?.id||'inquiry';
+for(const el of document.querySelectorAll('article'))el.classList.toggle('active',el.id===id);
+for(const el of nav.querySelectorAll('a'))el.classList.toggle('active',el.hash==='#'+id);
+document.title=document.getElementById(id).querySelector('h1').textContent+' · Obelisk';
+nav.querySelector('.active').scrollIntoView({block:'nearest'});nav.classList.remove('open');menu.setAttribute('aria-expanded','false');window.scrollTo(0,0)
+}
+menu.onclick=()=>{menu.setAttribute('aria-expanded',nav.classList.toggle('open'))};
+nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+document.querySelector('#print').onclick=()=>window.print();
+window.addEventListener('hashchange',jump);jump();
+const pct=x=>(100*x).toFixed(2)+'%';
+const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>';
+const track=(val,cl='')=>'<div class="track '+cl+'"><i style="width:'+pct(val)+'"></i></div>';
+for (const demo of document.querySelectorAll('aside')){
+ const input=demo.querySelector('input'),read=demo.querySelector('.read');
+ read.setAttribute('aria-live','polite');
+ input.oninput=()=>{
+ let t=input.value/100;
+ if(demo.dataset.demo==='spectra'){
+ let shares=data.A.share.map((v,i)=>v*(1-t)+data.B.share[i]*t);
+ demo.querySelector('.plot').innerHTML=shares.map((v,i)=>'<div>'+pct(v)+'<i style="height:'+v*150+'px;background:'+['#bca2f0','#71affe','#6cdbca','#9ed56d','#ffcd58','#f17c57'][i]+'"></i>'+data.wavelength_nm[i]+' nm</div>').join('');
+ demo.querySelector('.metrics').innerHTML=['Energy','Mean λ¹','X','Y','Z'].map((name,i)=>'<span>'+name+'<b>'+data.common_E_lambdaXYZ[i].toFixed(i===1?2:4)+'</b></span>').join('');
+ read.innerHTML=row('Extra reading at 500 nm',pct(shares[2]))+track(shares[2])+'<div class="ends">¹ Energy-weighted nm, proportional to mean photon count at fixed energy. Bar colours are illustrative.</div>';
+ }else if(demo.id==='analyzer'){
+ const p=Math.cos((input.value-45)*Math.PI/180)**2;
+ read.innerHTML=row('Analyzer',input.value+'°')+row('Diagonal pure state',pct(p))+track(p)+row('Equal mixture','50.00%')+track(.5,'cool');
+ }else{
+ const cost=Math.log(3)/8+t*Math.log(81)*(80/82)*(3*Math.log(2)/8+1/16);
+ read.innerHTML=row('Driven paths',pct(t))+row('Accuracy','62.50%')+row('Information','0.03158 nats')+row('Mean work',cost.toFixed(4)+' kᵦT')+track(cost/1.6)+row('Neutral path closed','Relative jump rate '+t.toFixed(2));
+ }
+ };
+ input.oninput();
+}
+</script></body></html>

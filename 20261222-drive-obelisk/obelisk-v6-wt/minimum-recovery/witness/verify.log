@@ -1,0 +1,26 @@
+Bare comparisons on 0 through 6 labelled vertices
+n | graphs | marked pairs | positive pairs | external witness | no external | positive without external
+0 | 1 | 0 | 0 | 0 | 0 | 0
+1 | 1 | 0 | 0 | 0 | 0 | 0
+2 | 2 | 2 | 1 | 0 | 2 | 1
+3 | 8 | 24 | 12 | 12 | 12 | 6
+4 | 64 | 384 | 192 | 288 | 96 | 48
+5 | 1024 | 10240 | 5120 | 8960 | 1280 | 640
+6 | 32768 | 491520 | 245760 | 460800 | 30720 | 15360
+Total | 33868 | 502170 | 251085 | 470060 | 32110 | 16055
+Transposition fails iff an external witness exists. Both endpoints witness every positive pair.
+Alternating comparison algebra of the four-vertex path
+Survivor sets omitting zero: 32768
+Generating: 31232 Nongenerating: 1536
+Inclusion-minimal deletions destroying generation by size: {8: 15}
+These coincide with the 15 distinct witness families.
+Every family spans and has its defining profile as unique common detector.
+Internal subalgebras by size: {1: 1, 4: 20, 16: 1}
+Every active profile belongs to four cells and the full space.
+For each witness pair, three cells keep the distinction while omitting both witnesses.
+Unique complementary partner tests: 120 (4 pairs per family)
+Proper subdeletions preserving generation: 3825 (255 per family)
+Full family deletions: 15 each with 8 reachable and 4 internal profiles.
+Generating subfamilies by size, per family: {4: 56, 5: 56, 6: 28, 7: 8, 8: 1}
+Inclusion-minimal generating subfamilies per family: 56, all of size 4.
+All 840 bases occur in exactly one witness family.

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fifth State Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+</style>
+<main>
+<header><a class="brand" href="index.html">Obelisk / Persistence</a><nav><a href="index.html">Overview</a><a href="Fifth.lean">Lean proof ↗</a></nav></header>
+<h1>The Fifth State Theorem</h1>
+<p class="intro">For three names, every <code>ii → 0</code> and every <code>ijki → 110</code> with distinct i, j, k force at least four reachable states. <strong>Erasing any observable distinction requires a fifth.</strong> Here that one extra state lets four questions erase them all.</p>
+<div class="between tools">
+<div class="row"><small>Trial</small><button data-word="XXZX">XXZX</button><button data-word="XX">XX</button><button data-word="XZYX">XZYX</button><button data-word="XXZ">XXZ</button></div>
+<div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div>
+</div>
+<section class="card">
+<div class="between cap"><div class="row"><b class="a">A · start 0</b><b class="b">B · start Y</b><span>Rings show current states · Δ marks answer changes</span></div><span>Drag or use arrow keys to rotate both views</span></div>
+<svg id="chart" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="Synchronized three-dimensional change profiles"></svg>
+<div class="play"><button id="prev" aria-label="Previous question">←</button><input type="range" value="4" min="0" max="4" id="step" aria-label="Questions asked"><button id="next" aria-label="Next question">→</button><span id="meter"></span></div>
+</section>
+<div id="tables" class="twin" aria-live="polite"></div>
+<div class="twin">
+<article><small>Coordinates</small><h2>Two states answer 000</h2><p>Each coordinate is the change bit from a fresh pair of questions at that state, in order <code>XZ, ZY, YX</code>. The preparation <strong>0</strong> and the absorbing state <strong>E</strong> both answer <code>000</code> to the three individual questions. Paired questions separate them perfectly. Their points are <code>111</code> and <code>000</code>.</p></article>
+<article><small>One altered rule</small><h2>Where the reset enters</h2><p>Asking <code>i</code> at 0 enters state <code>i</code>. Asking a different name at an active state gives answer 1 and moves to the third name. All other answers are 0. Asking the active name returns to 0 in four states and enters E in five. Every question leaves E fixed.</p></article>
+<article><small>Shortest split from 0</small><h2>One read beyond XXZ</h2><p>All words of at most three questions agree from 0. The first two Xs take 0 to 0 or E. The next pair ZX reveals the difference. From 0 the full <code>XXZX</code> record is <strong>001</strong> in four states and <strong>000</strong> in five.</p></article>
+<article><small>All preparations</small><h2>How XXZX gathers five points</h2><p>In the rival, XX leaves only <code>E, Y, Z</code>. The next Z leaves <code>E, X</code>. A final X leaves only E. In four states, the same word exchanges 0 with Y and X with Z. Every question permutes all four points, so every pair stays distinguishable.</p></article>
+</div>
+<footer><span>Fresh trials start at 0. The second route starts at Y, reached by asking Y once.</span><span id="checks"></span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), svg=$('chart'), Q='XZY', names='0XZYE', paths=['#63edc8','#ff94b4'], tones=['#62d9ff','#ffbf72','#b8a5ff'];
+const states=n=>Array.from(names.slice(0,n));
+function run(n,s,w){
+ let route=s,raw='',change='';
+ for(const i of w){
+  const bit=Number(Q.includes(s)&&i!==s);
+  if(raw.length)change+=bit^Number(raw.slice(-1));
+  raw+=bit;
+  s=s==='E'?'E':s==='0'?i:s===i?(n===4?'0':'E'):[...Q].find(j=>j!==i&&j!==s);
+  route+=s;
+ }
+ return {s,route,raw,change}
+}
+const probes=['XZ','ZY','YX'], point=(n,s)=>probes.map(w=>Number(run(n,s,w).change));
+const after=(n,w)=>new Set(states(n).map(s=>run(n,s,w).s));
+function check(b){if(!b)throw new Error('Machine verification failed')}
+function verify(){
+ let layer=[''];
+ for(let d=0;d<=4;d++){
+  for(const w of layer){
+   if(d<4)check(run(4,'0',w).raw===run(5,'0',w).raw&&after(5,w).size>1);
+   check(after(4,w).size===4)
+  }
+  layer=layer.flatMap(w=>[...Q].map(i=>w+i))
+ }
+ for(const n of [4,5]){
+  for(const i of Q){
+   check(run(n,'0',i+i).change==='0');
+   for(const j of Q)for(const k of Q)if(new Set(i+j+k).size===3)check(run(n,'0',i+j+k+i).change==='110')
+  }
+  check(states(n).every((s,j)=>point(n,s).join('')===['111','010','001','100','000'][j]));
+  check(run(n,'0','XXZX').change===(n===4?'001':'000'));
+  check(states(n).map(s=>run(n,s,'XXZX').s).join('')===(n===4?'YZX0':'EEEEE'))
+ }
+ $('checks').textContent='Verified all 121 words through length 4.'
+}
+let word='XXZX', t=4, yaw=.54, pitch=.54;
+const scale=175, half=280, h=456, font='ui-monospace,Consolas,monospace', white='#eff6ff', sub='#aac1d7', bg='#081523';
+function project([x,y,z]){
+ x-=.5;y-=.5;z-=.5;
+ const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch),d=s*x+c*z;
+ return [half+scale*(x*c-z*s),230+scale*(d*u-y*v),v*d+u*y]
+}
+const line=(a,b,color,width=1.3,extra='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+const text=(x,y,s,color=white,size=16,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" stroke="'+bg+'" stroke-width="5" stroke-linejoin="round" paint-order="stroke">'+s+'</text>';
+const dot=(p,r,fill,border,width=2)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+border+'" stroke-width="'+width+'"/>';
+function draw(n){
+ const runs=['0','Y'].map(s=>run(n,s,word.slice(0,t))), pts=Object.fromEntries(states(n).map(s=>[s,project(point(n,s))]));
+ let out=text(22,31,n===4?'Four states':'Five states',white,20,'start');
+ const left=after(n,word.slice(0,t)).size;
+ out+=text(538,31,left+' / '+n+' remain',left===n?paths[0]:paths[1],16,'end');
+ for(let k=0;k<3;k++){
+  for(const a of [0,1])for(const b of [0,1]){
+   const from=[a,b];from.splice(k,0,0);
+   const to=[...from];to[k]=1;
+   const axis=!a&&!b;
+   out+=line(project(from),project(to),axis?tones[k]:'#284054',axis?2:1.1,axis?'':'stroke-dasharray="4 4"');
+   if(axis){to[k]=1.28;const p=project(to);out+=text(p[0],p[1]+5,probes[k],tones[k],16)}
+  }
+ }
+ for(const [r,trial] of runs.entries()){
+  const route=trial.route;
+  for(let j=1;j<route.length;j++){
+   const a=pts[route[j-1]],b=pts[route[j]],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+   if(len<2)continue;
+   const ux=dx/len,uy=dy/len,shift=r?5:-5,offset=(f,k)=>[a[0]+dx*f-uy*k,a[1]+dy*f+ux*k];
+   const active=j===t,opacity=active?1:.56;
+   out+='<g opacity="'+opacity+'">'+line(offset(0,shift),offset(1,shift),paths[r],active?4:2.4);
+   const f=.59;
+   for(const side of [-1,1])out+=line(offset(f,shift),offset(f-9/len,shift+side*5),paths[r],2.7);
+   out+='</g>'
+  }
+ }
+ for(const s of states(n).sort((a,b)=>pts[a][2]-pts[b][2])){
+  const p=pts[s],id=point(n,s).join('');
+  let rad=20;
+  for(const r of [0,1])if(runs[r].s===s){out+=dot(p,rad,'none',paths[r],3.5);rad+=6}
+  out+=dot(p,14,s==='E'?'#56263d':'#152e46',s==='E'?paths[1]:'#c0d7ec');
+  out+=text(p[0],p[1]+5,s,white,16);
+  const dir=s==='E'?-1:p[0]<half?-1:1;
+  out+=text(p[0]+dir*(rad+6),p[1]+5,id,sub,16,dir===1?'start':'end')
+ }
+ for(const [r,trial] of runs.entries())out+=text(22,400+r*29,(r?'B  ':'A  ')+trial.route.split('').join(' → '),paths[r],17,'start')+text(538,400+r*29,'Δ '+(trial.change||'–'),paths[r],17,'end');
+ return out
+}
+function paint(){
+ const narrow=svg.clientWidth<720, W=narrow?560:1120,H=narrow?h*2:h;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.setAttribute('width',W);svg.setAttribute('height',H);svg.style.height='auto';
+ svg.innerHTML='<rect width="100%" height="100%" fill="'+bg+'"/><g font-family="'+font+'">'+draw(4)+'<g transform="translate('+(narrow?'0 '+h:'560 0')+')">'+draw(5)+'</g></g>'+line(narrow?[0,h]:[560,0],narrow?[560,h]:[560,h],'#283d53');
+}
+function render(){
+ $('step').max=word.length;$('step').value=t;
+ $('meter').textContent=t+' / '+word.length+' · '+word.slice(0,t).padEnd(word.length,'·');
+ $('prev').disabled=!t;$('next').disabled=t===word.length;
+ document.querySelectorAll('[data-word]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.word===word));
+ $('tables').innerHTML=[4,5].map(n=>'<article><small>'+n+' states · '+(word.slice(0,t)||'start')+'</small><table><thead><tr><th>Start</th><th>State route</th><th>Answers</th><th>Changes</th></tr></thead><tbody>'+['0','Y'].map((s,r)=>{
+  const a=run(n,s,word.slice(0,t));return '<tr class="'+(r?'b':'a')+'"><td>'+(r?'B':'A')+'</td><td>'+a.route.split('').join('→')+'</td><td>'+(a.raw||'–')+'</td><td>'+(a.change||'–')+'</td></tr>'
+ }).join('')+'</tbody></table><p>All starts now occupy <strong class="mono">'+[...after(n,word.slice(0,t))].sort((a,b)=>names.indexOf(a)-names.indexOf(b)).join(' · ')+'</strong></p></article>').join('');
+ paint()
+}
+document.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{word=b.dataset.word;t=word.length;render()});
+$('step').oninput=e=>{t=+e.target.value;render()};$('prev').onclick=()=>{t--;render()};$('next').onclick=()=>{t++;render()};
+$('home').onclick=()=>{yaw=.54;pitch=.54;paint()};
+let drag=null;
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+svg.onlostpointercapture=()=>drag=null;
+svg.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=drag[3]+(e.clientY-drag[1])*.009;paint()}};
+svg.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();yaw+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.1*((e.key==='ArrowDown')-(e.key==='ArrowUp'));paint()};
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true), box=svg.viewBox.baseVal;
+ clone.removeAttribute('style');clone.setAttribute('width',box.width*6);clone.setAttribute('height',box.height*6);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));
+ const link=document.createElement('a');link.href=url;link.download='Fifth-'+word+'-'+t+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+};
+verify();render();window.addEventListener('resize',paint)
+</script>
+</html>

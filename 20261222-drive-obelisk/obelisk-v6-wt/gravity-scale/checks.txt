@@ -1,0 +1,102 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+protocol.md: OK
+upstream/backend.py: OK
+upstream/clock.py: OK
+upstream/emit.py: OK
+split-plan.md: OK
+ray-plan.md: OK
+Partner passed
+Budget passed
+Lag passed
+Boost passed
+Split passed
+Ray passed
+Testing probe
+four flags source dim 4 auxiliary dim 8 active rank 3
+m | relative error all symbols | refresh | midpoint reversal | idle register mismatch | sign efficiencies on the two odd levels
+ 1 | 1.9e-15 | 0 | None | 1.96591e-15 | [1.0, 1.0]
+ 2 | 1.7e-15 | 1e-15 | 0.0 | 0.585786 | [0.45959173, 0.907280599]
+ 4 | 1.8e-15 | 1.5e-15 | 0.0 | 0.705457 | [0.168646064, 0.857362215]
+ 8 | 2.7e-15 | 3.3e-15 | 0.0 | 0.979119 | [0.162797285, 0.856358723]
+16 | 5.1e-15 | 6.8e-15 | 0.0 | 0.984621 | [0.150105813, 0.854181211]
+reserved coupled flags source dim 16 auxiliary dim 80 active rank 15
+m | relative error all symbols | refresh | midpoint reversal | idle register mismatch | sign efficiencies on the two odd levels
+ 3 | 9.9e-15 | 2.9e-15 | None | 0.701397 | []
+ 7 | 2e-14 | 5.8e-15 | None | 0.905357 | []
+12 | 1.7e-14 | 1.1e-14 | 0.0 | 0.976939 | []
+record each half-turn source dim 4 auxiliary dim 16 active rank 3
+m | relative error all symbols | refresh | midpoint reversal | idle register mismatch | sign efficiencies on the two odd levels
+ 5 | 3.7e-15 | 3.6e-15 | None | 0.99767 | []
+11 | 6.5e-15 | 8.7e-15 | None | 0.985288 | []
+Odd winding control, endpoint error on energy operator: 2.0 counted-path error: 0.0
+Testing scale
+T=1, R=4, energies in pi*hbar. Speeds in units of the adopted radial signal speed.
+m   mode   energy      u4           2pi*hbar*G  reset       single       fixed-mode energy  group speed
+   4   2  0.304481870  0.076120467   1.000000000  0.250000000  0.062500000  0.076858878  1.202235
+  16   4  0.307435514  0.076858878   1.000000000  0.062500000  0.003906250  0.019272701  0.612894
+  64   8  0.308177493  0.077044373   1.000000000  0.015625000  0.000244141  0.004819082  0.307930
+ 256  16  0.308363211  0.077090803   1.000000000  0.003906250  0.000015259  0.001204785  0.154151
+1024  32  0.308409655  0.077102414   1.000000000  0.000976562  0.000000954  0.000301196  0.077099
+Targets energy, u4: 0.30842513753404244 0.07710628438351061
+All-mode maximum group speed pi with tick h. Fixed-mode coordinates have vanishing energy.
+Mean release lag divided by T
+1 1 1.0
+2 7/8 0.875
+4 25/32 0.78125
+8 93/128 0.7265625
+16 357/512 0.697265625
+64 5525/8192 0.6744384765625
+256 87637/131072 0.6686172485351562
+1024 1399125/2097152 0.6671547889709473
+Flux ticks t=0,8,16,32,40,48,63: ['0', '1/4', '1', '1', '3/4', '0', '0']
+Total input and output 32 32 . At shutoff input=0, output=1.
+Harmonic modulus at 1/T 0.31831038552704294 target 0.3183098861837907
+Testing carry
+A -> B aged gains (25, 25)
+A -> C aged gains (25, 25)
+A -> D aged gains (34, 16)
+B -> A aged gains (40, 10)
+B -> C aged gains (25, 25)
+B -> D aged gains (34, 16)
+C -> A aged gains (40, 10)
+C -> B aged gains (25, 25)
+C -> D aged gains (34, 16)
+D -> A aged gains (40, 10)
+D -> B aged gains (25, 25)
+D -> C aged gains (25, 25)
+Just after tick 11 slow-start ratio 121/256 carried at 16 1 forget and restart at 11: 25/256
+Orthogonal-label superposition, conditional gains: 31 19
+Two unit writes: separate labels 2, parallel reuse 4, opposite reuse 0.
+Gram counterexample: unit column norms, failed coherent transport.
+Stationary record: generator and collision transport for all a, graph metric I+a^2 K.
+Normalized register probability at a=1, eigenvalues 1 and 3: 1/2 3/4
+Testing rivals
+m    optimal sign gain/m^2   fresh/m^2    matched/m^2
+1 1 1 1
+2 2/3 1/2 1
+3 1/2 1/3 1
+4 2/5 1/4 1
+8 2/9 1/8 1
+16 2/17 1/16 1
+32 2/33 1/32 1
+Explicit sign distributions and all symbolic square identities passed.
+Common collision rest clock u: [5/4, 3/4, 0, 0]
+Direction [1, 0, 0] mean retarded-time delay/T 1/3
+Direction [-1, 0, 0] mean retarded-time delay/T 4/3
+Direction [0, 0, 1] mean retarded-time delay/T 5/6
+All 100 tensor kernel components have reciprocal boost factors.
+Energy weighted time shift before mean-age factor: separate 25/2 together 10
+Testing split
+v=1, m=4 early 1/4 outside after two boosts 15/16 0 split distance 3/4
+v=1, m=16 early 1/4 outside after two boosts 15/16 0 split distance 3/4
+v=-1, m=4 early 1/4 outside after two boosts 0 15/16 split distance 3/4
+v=-1, m=16 early 1/4 outside after two boosts 0 15/16 split distance 3/4
+v=0, m=4 early 1/4 outside after two boosts 15/16 15/16 split distance 1
+v=0, m=16 early 1/4 outside after two boosts 207/256 207/256 split distance 1
+transverse orbit early 0 outside after two boosts 1/2 1/2 split distance 1/4
+half-window cap only early 1/4 outside after two boosts 3/8 3/8 split distance 3/16
+instantaneous early 1 outside after two boosts 0 0 split distance 0
+Testing ray
+Null rotation preserves metric and p, translates y/u by its parameter.
+Isolated ray, 12 even window lengths through 1024. At T: split 1, unsplit 1/4, distance 3/4.
+All checks passed.

@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "claim_id": "finite_native_descent_controls",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/Users/will/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "check.py",
+    "checks/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Beta vanishes exactly on disconnected loopless column lists, and the signed maximum has the weighted beta coefficient. For spanning maximal diagrams passing the positive circuit criterion, every projected component intersection is covered wordwise and cross noncommutation is detected by a two- or four-term state witness.",
+    "coefficient_domain": "F2, integers, exact rational kernels",
+    "conventions": "bit masks, bitwise XOR, weights 2^i with larger i more significant; maximal subspace antichains only",
+    "inputs": [
+      "nonzero F2^3 column multisets and the five ordered fixtures in check.py",
+      "all antichains of nonzero subspaces spanning F2^3, all 8 alternating forms on each passing antichain"
+    ],
+    "bounds": {
+      "multisets_max_length": 5,
+      "direct_max_length": 7,
+      "dimension": 3
+    },
+    "non_claims": [
+      "No channel or state continuum is enumerated. No claim of a formal proof or of empirical testing at larger sizes."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-11T22:42:39.878004+00:00",
+    "runtime_seconds": 0.776491,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 90.0,
+    "max_output_bytes": 262144,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "check.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "check.py",
+      "sha256": "70042cf9b846ac8644e6015f3ed738d47fd604e504c7dd793b0ba4409a678c9b",
+      "sha256_after": "70042cf9b846ac8644e6015f3ed738d47fd604e504c7dd793b0ba4409a678c9b"
+    }
+  ],
+  "output_directory": "checks",
+  "declared_results": [
+    "checks/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "checks/stdout.txt",
+      "sha256": "3f0d299daa93818fcc03a686d1f9cd3c720a57540f8565b0445b7687e9d10a94",
+      "kind": "log"
+    },
+    {
+      "path": "checks/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "checks/results.json",
+      "sha256": "3f0d299daa93818fcc03a686d1f9cd3c720a57540f8565b0445b7687e9d10a94",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the bit stays · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091625;color:#f5f1df;font:15px/1.5 system-ui,sans-serif;--orange:#ffad6a;--aqua:#65ead5;--blue:#9ab4c9}main{width:min(1500px,96%);margin:0 auto;padding:20px 12px 48px}nav,header,.group,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav,.bar,header{justify-content:space-between}nav{padding:0 0 14px;border-bottom:1px solid #305166}a,.link{color:var(--aqua);text-underline-offset:4px}nav,.micro,label{font:600 11px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase}h1,h2,p{margin:0}h1{font:400 clamp(35px,4.9vw,70px)/1.06 Georgia;letter-spacing:-.045em}header{padding:22px 0 18px;gap:16px}h2{font:normal 24px Georgia;color:#f5f1df}.description{font:16px/1.55 system-ui;color:#b7c9d5;max-width:56ch}.controls,.bar{padding:12px 0}button{border:1px solid #416077;padding:8px 13px;border-radius:5px;background:#102436;color:#e5ebe7;cursor:pointer;font:600 13px/1.2 system-ui}button:hover,button:focus-visible{background:#24465d}button[aria-pressed=true]{background:#65ead5;color:#0b202c;border-color:#65ead5}.bar{border-top:1px solid #27465c;gap:13px 25px}label,.micro{color:#9ab4c9}#sheet{width:100%;display:block;height:auto;touch-action:none;cursor:grab}#sheet:active{cursor:grabbing}figure{margin:0;padding:0;border:1px solid #315168;border-radius:6px;overflow:hidden}.legend{display:flex;flex-wrap:wrap;gap:16px;padding:12px 18px;background:#102236;color:#c7d7e2;font-size:13px}.legend b{font-weight:600}#status{color:#f0d5b4;font-size:14px}footer{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4vw}footer p{color:#bed2e1;font-size:14px;margin-top:8px}#mobile{display:none}@media(max-width:840px){main{width:100%;padding:13px 12px}header{padding:17px 0}footer{grid-template-columns:1fr;gap:18px}nav{font-size:10px}button{padding:8px 9px}#mobile{display:flex}.legend{gap:8px}nav .micro{display:none}.bar{gap:12px}.description{font-size:14px}#sheet{border-radius:0}}
+</style></head>
+<body><main>
+<nav><a href="Index.html#the-order-rank-theorem">← The Order Rank Theorem</a><span class="micro">Obelisk &nbsp; / &nbsp; 4 binary dimensions &nbsp; / &nbsp; 16 addresses</span><a href="stack.html">Memory curve →</a></nav>
+<header><h1>Where the bit stays</h1><p class="description">Two commands, each used twice. All sixteen addresses return. A separate probe can keep a record of their order. Add cells to see which records disappear.</p></header>
+<div class="bar"><div class="group" id="cellSelectors"><label>Register</label><button data-j="0">4 cells</button><button data-j="1">5 cells</button><button data-j="2">6 cells</button></div>
+<div class="group" id="stepGroup"><button id="play">Replay</button><button data-i="0">Start</button><button data-i="1">H</button><button data-i="2">G</button><button data-i="3">H</button><button data-i="4">G</button></div>
+<div class="group"><button id="reset">Reset view</button><button id="vec">SVG</button><button id="png">8K PNG</button></div></div>
+<figure><svg id="sheet" role="group" aria-label="Rotatable address paths and selectable binary order matrix" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="legend"><b style="color:#63ead4">● &nbsp;G · row command</b><b style="color:#b59afa">● &nbsp;H · column command</b><b style="color:#ffac69">● &nbsp;Extra probe</b><span>Drag paths to rotate. Select a square in the order table to change the commands.</span></div></figure>
+<div class="bar"><span id="status" role="status"></span><div class="group"><button id="prev">Previous pair</button><button id="next">Next pair</button><button id="best">First witness</button></div></div>
+<footer><section><h2>Read the paths</h2><p>Each point is an encoded address after the indicated prefix. The horizontal axis counts commands. Depth separates fibers b. Height is the two-bit value a, shown as 0–3. We draw joins between successive states to track identity. Distances have no algebraic role.</p></section>
+<section><h2>Read the extra probe</h2><p>The orange path records its first output bit. For these lifts, the loop bit equals the difference between GH and HG. The probe starts with t₂ = 1 and all other coordinates zero. It lies outside the address span. The packed states below the paths show every coordinate in hexadecimal, with unused slots zero.</p></section>
+<section><h2>Read the table</h2><p>Index A0 flips the first bit of a in fiber 0. B1 flips its second bit in fiber 1. Each orange square marks a pair whose two orders disagree on the probe reading. The table rank counts independent binary rows. <a href="curve.py">Check the matrices</a>.</p></section></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], svg=$('#sheet');
+const teal='#65ead5',violet='#b49bff',orange='#ffae68',ink='#091625',white='#f7f2e3',dim='#96afc6',slate='#39536a';
+let j=0,g=0,h=5,step=4,angle=.57,tilt=.51,timer=null,small=false;
+const bit=i=>1<<i, parity=x=>{let a=0;while(x){x&=x-1;a^=1}return a};
+const dual=[4,9,10,8], enc=[4,1,2,11], mask=[0,10,15];
+const swap=x=>((x&3)<<2)|((x&12)>>2);
+function gate(id,x){
+ const dir=id>>2,row=dual[id&3],hh=mask[j],t=x>>(dir+2)&1;
+ const ctrl=parity(row&(x>>4));
+ return x^(ctrl<<dir)^((swap(row&~hh)|((row&hh)<<4))*t<<4);
+}
+function trace(x,g,h){
+ const out=[x];for(const id of [h,g,h,g])out.push(x=gate(id,x));return out;
+}
+const label=i=>'AB'[i>>2]+(i&3), name=i=>i===0?'Start':label(i%2?h:g);
+function calc(){
+ const M=Array.from({length:8},(_,a)=>Array.from({length:8},(_,b)=>(gate(a,gate(b,8))^gate(b,gate(a,8)))&1));
+ let pivots={},r=0;
+ for(let row of M){let x=row.reduce((s,v,i)=>s|(v<<i),0);while(x){let i=31-Math.clz32(x);if(pivots[i])x^=pivots[i];else{pivots[i]=x;r++;break}}}
+ return {M,r};
+}
+const line=(x,y,a,b,c=slate,w=1,o=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
+const path=(a,b,c,w,o,d)=>line(...a,...b,c,w,o,d);
+const txt=(x,y,v,c=white,z=16,anchor='start',weight=500,font='Arial,sans-serif',extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="'+font+'" font-weight="'+weight+'" text-anchor="'+anchor+'" font-size="'+z+'" '+extra+'>'+v+'</text>';
+const dot=(p,r,c,o=1,edge=ink)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="1.4" opacity="'+o+'"/>';
+const rect=(x,y,w,h,c,rx=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+c+'"/>';
+const cap=(x,y,v,c=dim)=>txt(x,y,v,c,13,'start',650,'Arial,sans-serif','letter-spacing="1.6"');
+function draw(forceWide=false){
+ small=!forceWide&&window.innerWidth<841;
+ const width=small?942:1380,height=small?2050:794;
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ const {M,r}=calc(),probe=trace(8,g,h);
+ const light=M[g][h],nOnes=M.flat().reduce((a,b)=>a+b,0);
+ const rows=Array.from({length:16},(_,i)=>trace((enc[i>>2]<<4)|(i&3),g,h));
+ const back=rows.filter(row=>row[step]===row[0]).length;
+ const alive=probe[step]&1;
+ let s=rect(0,0,width,height,ink,0)+cap(34,40,'01    /    ADDRESS PATHS')+txt(34,86,back+' of 16 return',white,37,'start',400,'Georgia,serif');
+ s+=txt(905,41,'G = '+label(g)+'    ·    H = '+label(h),dim,16,'end',550,'monospace')+txt(905,82,'Prefix '+step+' / 4',white,23,'end');
+ const co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ function v(i,b,a){let x=(i-2)*165,z=(b-1.5)*106,y=(a-1.5)*80;return [co*x+si*z,st*(si*x-co*z)-ct*y,ct*(si*x-co*z)+st*y]}
+ let pts=rows.flatMap((row,idx)=>row.map((x,i)=>v(i,idx>>2,x&3)));
+ const scale=Math.min(803/Math.max(...pts.map(a=>Math.abs(a[0])*2)),400/Math.max(...pts.map(a=>Math.abs(a[1])*2)));
+ function P(i,b,a){let p=v(i,b,a);return [469+scale*p[0],328+scale*p[1]]}
+ for(let b=0;b<4;b++){
+  for(let a=0;a<4;a++)s+=path(P(0,b,a),P(4,b,a),'#2a4259',1.3,.69,'3 7');
+  for(let i of [0,4])s+=path(P(i,b,0),P(i,b,3),'#243d54',1.2,.95);
+  const [x,y]=P(0,b,3);s+=txt(x-8,y-12,'b'+b,dim,14,'end',550,'monospace');
+ }
+ for(let i=0;i<=4;i++){
+  s+=path(P(i,0,0),P(i,3,0),i===step?dim:slate,1.5,.75);
+  const [x,y]=P(i,0,0);
+  s+=txt(x,y+27,name(i),i===step?white:dim,16,'middle',600,'monospace');
+ }
+ let marks=[];
+ for(let idx=0;idx<16;idx++){
+  const row=rows[idx], b=idx>>2,touched=row.some(vv=>vv!==row[0]);
+  const color=b===(g&3)&&b===(h&3)?white:b===(g&3)?teal:b===(h&3)?violet:'#5e7891';
+  for(let i=0;i<=4;i++){
+   const a=row[i]&3,p=P(i,b,a),color2=i<=step?color:slate;
+   if(i){let active=row[i]!==row[i-1],c=active?(i%2?violet:teal):color;
+    marks.push([v(i-.5,b,(a+(row[i-1]&3))/2)[2],path(P(i-1,b,row[i-1]&3),p,c,active?3.2:touched?2.1:1.5,i>step?.14:active?.96:touched?.65:.45)])}
+   marks.push([v(i,b,a)[2]+1,dot(p,i===step?6.5:touched?5:3.65,color2,i>step?.35:1,i===step&&touched?white:ink)]);
+  }
+ }
+ s+=marks.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+ s+=line(32,580,906,580)+cap(35,611,'02    /    EXTRA PROBE     ·     FIRST OUTPUT BIT',orange);
+ s+=txt(904,615,'Bit '+alive,alive?orange:white,25,'end',600);
+ for(let i=0;i<=4;i++){
+  let x=83+193*i, y=693-44*(probe[i]&1);
+  if(i)s+=line(x-193,693-44*(probe[i-1]&1),x,y,orange,3,i>step?.25:1);
+  s+=dot([x,y],i==step?8:6,orange,i>step?.35:1)+txt(x,y-13,String(probe[i]&1),orange,17,'middle',600);
+  s+=txt(x,732,name(i),i===step?white:dim,17,'middle',550,'monospace')+txt(x,761,'0x'+probe[i].toString(16).padStart(3,'0'),dim,16,'middle',500,'monospace');
+ }
+ 
+ const tx=small?'translate(35 802) scale(1.95)':'translate(933 0)';
+ s+='<g transform="'+tx+'">'+rect(0,0,447,small?635:794,'#102338',0)+cap(35,40,'03    /    ORDER TABLE')+txt(35,88,'Rank '+r+' of 8',white,37,'start',400,'Georgia,serif');
+ s+=txt(35,120,(j+4)+' cells   ·   '+nOnes+' nonzero entries',dim,17);
+ for(let i=0;i<8;i++){
+  const u=78+41*i+19;
+  s+=txt(u,165,label(i),i===h?white:dim,15,'middle',600,'monospace')+txt(52,178+41*i+25,label(i),i===g?white:dim,15,'middle',600,'monospace');
+  for(let l=0;l<8;l++){
+   let x=78+l*41,y=178+i*41,f=M[i][l],sel=g===i&&h===l;
+   s+='<g data-g="'+i+'" data-h="'+l+'" style="cursor:pointer"><title>G '+label(i)+' · H '+label(l)+' · bit '+f+'</title>';
+   if(sel)s+=rect(x-2,y-2,42,42,white);
+   s+=rect(x,y,38,38,f?orange:sel?'#476481':(i==g||l===h)?'#294960':'#1d384f')+txt(x+19,y+25,f,f?ink:sel?white:'#8ca9bc',16,'middle',600,'monospace')+'</g>';
+  }
+ }
+ s+=line(42,532,401,532)+txt(40,573,label(g)+' × '+label(h)+'   →   '+(light?'Order detected':'Same reading'),light?orange:white,22,'start',500,'Georgia,serif');
+ s+=txt(40,607,light?'This loop leaves one bit on the probe.':'This pair leaves the probe bit at zero.',dim,16);
+ if(!small){
+  s+=cap(40,662,'MINIMUM RANK BY TOTAL CELLS');
+  for(let i=0;i<3;i++){
+   let x=42+126*i;
+   s+=rect(x,688,110,7,i===j?teal:'#38536a')+txt(x,732,(8-4*i),i===j?teal:dim,29,'start',600)+txt(x,762,(4+i)+' cells',dim,16)
+  }
+ }
+ s+='</g>';svg.innerHTML=s;
+ $('#status').textContent=back+' / 16 addresses at their start · probe bit '+alive+' · full-loop order bit '+light+' · binary rank '+r+'.';
+ all('[data-j]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===j));
+ all('[data-i]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.i===step);b.textContent=name(+b.dataset.i)});
+}
+let down;
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Replay'}
+function run(){if(timer){stop();return}step=0;draw();$('#play').textContent='Pause';timer=setInterval(()=>{step++;draw();if(step===4)stop()},750)}
+function choose(a,b){stop();g=a;h=b;step=4;draw()}
+all('[data-j]').forEach(b=>b.onclick=()=>{stop();j=+b.dataset.j;step=4;draw()});
+all('[data-i]').forEach(b=>b.onclick=()=>{stop();step=+b.dataset.i;draw()});
+$('#play').onclick=run;
+$('#reset').onclick=()=>{angle=.57;tilt=.51;draw()};
+$('#prev').onclick=()=>{let b=(g*8+h+63)%64;choose(b>>3,b&7)};
+$('#next').onclick=()=>{let b=(g*8+h+1)%64;choose(b>>3,b&7)};
+$('#best').onclick=()=>{let n=calc().M.flat().indexOf(1);if(n<0){j=0;n=5}choose(n>>3,n&7)};
+svg.onpointerdown=e=>{let t=e.target.closest('[data-g]');if(t){choose(+t.dataset.g,+t.dataset.h);return}down=[e.clientX,e.clientY,angle,tilt];svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(down){angle=Math.min(1.39,Math.max(-1.38,down[2]+(e.clientX-down[0])*.006));tilt=Math.min(1.4,Math.max(-1.25,down[3]+(e.clientY-down[1])*.006));draw()}};
+svg.onpointerup=svg.onpointercancel=()=>down=null;
+function save(blob,ext){let a=document.createElement('a');a.download='Order-'+(j+4)+'-'+label(g)+'-'+label(h)+'.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function exportSheet(png){
+ stop();draw(true);let clone=svg.cloneNode(true);clone.setAttribute('width','1380');clone.setAttribute('height','794');draw();
+ let blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'});
+ if(!png){save(blob,'svg');return}
+ let img=new Image(),url=URL.createObjectURL(blob);img.onload=()=>{let c=document.createElement('canvas');c.width=8192;c.height=Math.round(8192*794/1380);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>save(b,'png'))};img.src=url;
+}
+$('#vec').onclick=()=>exportSheet(false);$('#png').onclick=()=>exportSheet(true);
+addEventListener('resize',()=>draw());
+for(j=0;j<=2;j++){const {M,r}=calc();if(r!==8-4*j)throw Error('Rank');for(g=0;g<8;g++)for(h=0;h<8;h++){if((trace(8,g,h)[4]&1)!==M[g][h])throw Error('Witness');for(let x=0;x<16;x++){let row=trace((enc[x>>2]<<4)|(x&3),g,h);if(row[0]!==row[4])throw Error('Address')}}}
+j=0;g=0;h=5;draw();
+</script></body></html>

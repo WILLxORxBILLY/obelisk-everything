@@ -1,0 +1,48 @@
+
+\newpage
+\head{16. Recover the metric from pair readings}
+The second experiment gives the reconstruction program \emph{only} a
+table of simulated Pauli means, the clock and radius coordinates, and
+the calibration. It never sees the generating luminosity, charge function,
+potential or the target solution. A separate program component prepares
+the state on page 10 from the specified smooth pulse. The experiment
+tests the composition of the mathematics. The readings are exact model
+expectations up to floating-point arithmetic, with no experimental noise.
+
+\sub{Two directions at each shell}
+Take $k^v=1$. Choose a radial outgoing ray, then an oblique ray with
+$h=1$ in the $\theta$ direction. For the latter a screen vector is
+$e_1=\partial_r-r^{-1}\partial_\theta$. It has unit norm and is orthogonal
+to the ray. Hence $\FF(k,e_1)=E$. The corresponding stimuli are
+$(0,0,\sqrt\rho)$ and $(E,0,\sqrt\rho)$. Use $W=3\sqrt{\ln2}/2$ so that
+the optimal coupling in our units is one. This is a calibration choice.
+
+Let $\eta$ be the grid step and $\mathbf r(s)$ the measured Bloch means.
+For either direction compute
+\[
+ t=\frac{\mathbf r(\eta)-\mathbf r(-\eta)}{2\eta},\qquad
+ C=\frac{\|t\|^2}{\ln2}.
+\]
+Assume leading slot saturation and evolve $f_v=-r C_{\rm radial}$ from
+flat data. Build the spin links using only that metric. Use the signed
+oblique reading $t_1/\sqrt{\ln2}$ to set $A_v=rE$ in the given radial
+gauge. Withhold the oblique \emph{focusing} record from the metric
+evolution. Compare $C_{\rm oblique}-C_{\rm radial}$ with
+$\mathcal D(f-1)$ computed from neighboring shells.
+
+\panel{At $\eta=1/64$ the predicted $f$ at $v=36,r=10$ was
+$0.805000010$ for either sign, against the analytic $0.805$.
+The signed finite-loop readings were $\pm0.009984399$ against $\pm0.01$.
+The commutator entry was $-1.753446988\times10^{-6}$.
+The maximum sampled oblique residual fell from $9.69\times10^{-7}$
+to $3.79\times10^{-9}$ as the grid spacing fell by a factor of 16.}
+
+\sub{A failed estimate and its correction}
+An initial raw transverse error bound $0.0004\eta$ failed. A forward
+face compares a field transported from the face center to its base.
+In the static frame the half-step in angle contributes
+$[\sqrt f\,L_{21},b_*K_2]\eta/2=-\sqrt f\, b_*K_1\eta/2$.
+The time half-step commutator has no $K_1$ component.
+The measured off-axis entry divided by $\eta$ approaches $0.000426179$,
+as this correction predicts. The raw error and corrected tests both
+remain visible in \texttt{from\_readings.py} and its log.

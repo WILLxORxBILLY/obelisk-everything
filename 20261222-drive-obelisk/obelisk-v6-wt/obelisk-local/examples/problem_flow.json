@@ -1,0 +1,20 @@
+{
+  "tool":"problem_flow",
+  "input":{
+    "steps":[
+      {"tool":"problem_run","input":{"job":"memory_check","data":{
+        "preparations":[[1,0],[0,1]],"gates":[[[0,1],[1,0]]],
+        "words":[[],[0]],"targets":[[1],[0],[0],[1]],"readout":[[1],[-1]]
+      }}},
+      {"tool":"recovery","input":{
+        "records":{"$step":0,"path":["result","probabilities"]},
+        "targets":[0,1,0,1],"probes":[[0,0,1,1]]
+      }},
+      {"tool":"memory","input":{
+        "observations":{"$step":1,"path":["classes"]},
+        "actions":[[0,1,0,1]]
+      }}
+    ],
+    "return_steps":[0,1,2]
+  }
+}

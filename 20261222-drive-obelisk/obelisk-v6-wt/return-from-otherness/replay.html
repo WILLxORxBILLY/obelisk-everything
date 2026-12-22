@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Replay Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.toolbar{margin:22px 0 14px;gap:11px}.row{gap:6px}
+#preset button{font:650 16px var(--mono);color:var(--tone);min-width:38px}
+#guide button{padding:9px 15px}
+.pair{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+figure{background:#091623;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.heading{padding:18px 21px 4px}.heading h2{color:var(--tint)}
+.heading p{margin-top:6px;min-height:44px;font-size:14px}
+.result{font:600 13px var(--mono);color:var(--tint);background:#11283a;padding:6px 9px;border-radius:7px}
+svg{display:block;user-select:none;-webkit-user-select:none;width:100%;cursor:grab;touch-action:none}
+svg:active{cursor:grabbing}figcaption{display:grid;grid-template-columns:1.22fr 1fr 1fr;border-top:1px solid var(--line);padding:13px 20px;gap:9px;background:var(--panel)}
+figcaption div+div{border-left:1px solid var(--line);padding-left:19px}
+figcaption b{display:block;font:600 22px/1.45 var(--mono);color:var(--text);letter-spacing:.065em}
+figcaption b.last{color:var(--tint)}.camera{margin:11px 0 14px;font-size:13px;color:var(--muted)}
+.camera button{font-size:12px;min-height:31px;padding:5px 9px}input{accent-color:var(--mint);width:94px}
+#outcome{border-radius:14px;padding:19px 22px;background:#102338;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+#outcome p{margin-top:5px;max-width:880px}#advance{background:var(--mint);color:#061626;font-weight:660}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+article{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px}
+article h3{margin:5px 0 9px}article p,article a{font-size:14px}article a{display:block;padding-top:14px}
+footer{padding:18px 0 0;font-size:13px;color:var(--muted)}
+.work{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(395px,1fr);gap:17px;margin-top:15px}
+.slab{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bar{padding:15px 18px;gap:9px}.bar button,.row button{min-height:33px;padding:6px 11px;font-size:13px}
+.buttons{margin:17px 0;gap:11px}.buttons .row{gap:6px}.buttons button{font-size:14px}
+.info{padding:17px 21px}.info h2{margin:5px 0 6px}.info p,.bar p{font-size:14px}
+#trace{background:#091623}.readout{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.readout>div{border:1px solid var(--line);background:#091623;border-radius:10px;padding:8px 12px}
+.readout b{display:block;font:600 24px var(--mono);letter-spacing:.07em;color:var(--mint);margin:4px 0}
+.dim{font-size:13px;color:var(--muted)}.sep{border-top:1px solid var(--line)}
+table{width:100%;text-align:center;font:600 15px var(--mono);border-collapse:collapse;margin:9px 0 9px}
+td,th{padding:5px 0;border-bottom:1px solid var(--line)}
+th{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td:nth-child(4){color:var(--mint)}
+#report{border-left:3px solid var(--mint);padding-left:12px;margin:14px 0 0}#proof{margin-top:14px}
+#report p{font-size:14px}#report b{font-size:16px}
+#track{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 18px 13px}
+#track div{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+#track button{font:610 15px var(--mono);letter-spacing:.05em;flex:1;min-width:27px;padding:5px 3px;color:var(--q);min-height:32px}
+#track button.past{border-color:var(--q)}#track button.current{background:var(--q);color:#091623}
+#track small{width:100%;text-align:center;margin-bottom:3px}
+#step{width:100%;margin:0}#scrub{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;align-items:center;gap:9px;padding:0 18px 16px}
+#scrub button{font-size:13px;padding:5px 11px;min-height:31px}
+#point{font:580 15px var(--mono);color:var(--mint)}
+#formula{font:570 15px var(--mono);color:var(--mint);margin:9px 0}
+#proof article p{font-size:14px}
+#proof a{padding:0;display:inline;font:inherit}
+kbd{font:600 14px var(--mono);color:#ebf4ff}
+button:disabled{opacity:.37;cursor:default}.mono{font-family:var(--mono)}
+@media(max-width:970px){.work{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.buttons{justify-content:flex-start}.info{padding:15px}.bar{padding:12px}.bar h2{font-size:19px}}
+@media(max-width:520px){.brand{font-size:11px}nav{gap:7px}nav a{font-size:12px}.row button{padding:6px 8px}.info h2{font-size:20px}.readout b{font-size:19px}.readout>div{padding:8px}.buttons .row{gap:4px}#track{gap:9px;padding:10px}.dim{font-size:12px}#formula{font-size:13px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Return</span><nav><a href="witness.html">Third witness ↗</a><a href="index.html">Silent question ↗</a><a href="horizon.html">Hidden memory ↗</a><a href="README.md">Derivation ↗</a></nav></header>
+<h1>The Replay Theorem</h1>
+<p class="intro">Run any sequence twice in the same order. Under two laws of disagreement, every future change record returns to its original behavior. Watch the comparison profile close while an unread counter keeps advancing.</p>
+<div class="ends buttons">
+<div class="row"><button id="native">Charges</button><button id="clock">Unread counter</button><button id="entry">Rival start</button></div>
+<div class="row"><small>Add</small><button data-q="1" style="color:var(--x)">X</button><button data-q="2" style="color:var(--z)">Z</button><button data-q="3" style="color:var(--y)">Y</button><button id="undo">Undo</button><button id="resetRun">Reset</button></div>
+</div>
+<div class="work">
+<section class="slab">
+<div class="bar ends"><h2>Second changes in 3D</h2><span id="point"></span></div>
+<svg id="trace" viewBox="0 0 740 440" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="Trajectory through the second changes of XZX, ZYZ and YXY. Arrow keys rotate."></svg>
+<div class="bar ends dim"><span>Drag to rotate · Ring marks the current profile</span><div class="row"><input id="zoom" type="range" aria-label="Zoom" min="65" max="160" value="100"><button id="reset">Reset view</button><button id="export">Save SVG</button></div></div>
+<div class="sep" id="track"></div>
+<div id="scrub"><button id="begin">Start</button><input id="step" type="range" min="0" aria-label="Step through both runs"><button id="next">Next →</button></div>
+</section>
+<section class="slab info">
+<div class="readout"><div><small>At the start</small><b id="start"></b><span class="dim" id="startHint"></span></div><div><small>After two runs</small><b id="end"></b><span class="dim" id="endHint"></span></div></div>
+<div id="report"><b id="verdict"></b><p id="because"></p></div>
+<div class="sep" style="margin:16px 0 11px"></div>
+<small id="at"></small>
+<h2>Ask i, j, i from this point</h2>
+<p>Each row is a separate continuation. The first change is A. The second is C. Their XOR gives the change E between the two outside answers.</p>
+<table><thead><tr><th>Trial</th><th>A</th><th>C</th><th>E = A ⊕ C</th></tr></thead><tbody id="probes"></tbody></table>
+<div id="formula"></div>
+<p id="why"></p>
+</section>
+</div>
+<section id="proof" class="grid">
+<article><small>01 / Stability</small><h3>Compare the two outside answers</h3><p>For each ordered pair i, j, the bit E must agree after every possible history. Here it is 1 for distinct active questions. This law also holds for the rival start.</p></article>
+<article><small>02 / Binary difference</small><h3>Check every triangle</h3><p>At each history the second changes must obey C(i,j) ⊕ C(j,k) = C(i,k), including repeated names. All three displayed coordinates then have even parity. The test above checks all 27 ordered triples.</p></article>
+<article><small>03 / Consequence</small><h3>Each contribution cancels in pairs</h3><p>Asking i changes coordinate C(j,k) by E(j,i) ⊕ E(k,i). A second pass adds the same bits again. The <a href="Triangle.lean">proof</a> works for any question set. The plot uses three.</p></article>
+</section>
+<footer><span>Try Rival start. Each sequence fits separately. The second changes fail the triangle test at the beginning.</span><div class="row"><a href="Fit.lean">Exact criterion</a> · <a href="Against.lean">Counterexamples</a> · <a href="check.log">Verification</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),svg=$('trace'),N=['0','X','Z','Y'],colors=['#edf5ff','#62d9ff','#ffbd6b','#af9cff'],mint='#62eac6',pink='#ff849e',white='#edf5ff',Q=[1,2,3]
+let mode='clock',word=[1,2],pos=4,az=.60,el=.59,zoom=1,drag=null
+function ask(s,q){
+ const p=s===4?Number(q===1):s
+ return [Number(p!==0&&p!==q),p^q]
+}
+function test(s,i,j){
+ const [a,u]=ask(s,i),[b,v]=ask(u,j),[c]=ask(v,i)
+ return [a^b,b^c,a^c]
+}
+const C=(s,i,j)=>test(s,i,j)[1]
+const profile=s=>[C(s,1,2),C(s,2,3),C(s,3,1)]
+const code=s=>profile(s).join('')
+const check=s=>Q.every(i=>Q.every(j=>Q.every(k=>(C(s,i,j)^C(s,j,k))===C(s,i,k))))
+function trail(){
+ const t=[mode==='entry'?4:0]
+ for(const q of word.concat(word))t.push(ask(t.at(-1),q)[1])
+ return t
+}
+function project(v){
+ const [x,y,z]=v.map(i=>i-.5),c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),b=Math.sin(el)
+ const d=c*z-s*x,u=c*x+s*z,h=a*y-b*d
+ return [370+u*234*zoom,222-h*234*zoom,b*y+a*d]
+}
+function draw(){
+ const run=trail(),cur=run[pos],pts=N.concat(['e']).map((_,p)=>project(profile(p)))
+ let s='<rect width="740" height="440" fill="#091623"/>'
+ const line=(a,b,c,w,o=1,dash='')=>s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" opacity="'+o+'" stroke-dasharray="'+dash+'"/>'
+ const label=(x,y,t,c,size=18,anchor='start')=>s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="620" font-family="monospace" stroke="#091623" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'">'+t+'</text>'
+ const circle=(x,y,r,c,stroke,w)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+ for(let m=0;m<8;m++)for(let j=0;j<3;j++)if(!(m&(1<<j))){
+   const v=[m&1,(m>>1)&1,m>>2],u=v.slice();u[j]=1
+   line(project(v),project(u),[colors[1],colors[2],colors[3]][j],m?1.2:2.4,m?.32:.77,m?'4 6':'')
+ }
+ for(let i=0;i<4;i++)for(let j=0;j<i;j++)line(pts[i],pts[j],'#597892',1.4,.56)
+ for(let k=0;k<pos;k++){
+   const [x,y]=pts[run[k]],[u,v]=pts[run[k+1]],d=Math.hypot(u-x,v-y)||1,a=(u-x)/d,b=(v-y)/d
+   const c=colors[word[k%word.length]],active=k===pos-1,x1=.54*u+.46*x,y1=.54*v+.46*y
+   line([x,y],[u,v],c,active?5:3.6,active?1:.62)
+   for(let side of [-1,1])line([x1,y1],[x1-14*a+side*8*b,y1-14*b-side*8*a],c,3.8)
+ }
+ for(let p of (mode==='entry'?[0,1,2,3,4]:[0,1,2,3])){
+   const [x,y]=pts[p],c=p===4?pink:colors[p],right=p===3||x>=370
+   if(cur===p)circle(x,y,21,'#091623',p===4?pink:mint,3)
+   circle(x,y,cur===p?12:9,c,white,1.4);circle(x-3,y-3,2.7,'#ffffffbb','none',0)
+   label(x+(right?30:-30),y+(p===3?-11:7),code(p),p===cur&&p!==4?mint:c,22,right?'start':'end')
+ }
+ label(21,30,['CHARGES','UNREAD COUNTER','RIVAL START'][['native','clock','entry'].indexOf(mode)],mint,15)
+ label(718,30,'STEP '+pos+' / '+(run.length-1),white,15,'end')
+ for(let j=0;j<3;j++)label(21,357+j*28,['XZ','ZY','YX'][j]+'  '+profile(cur)[j],colors[j+1],17)
+ label(718,412,mode==='clock'?'COUNTER '+pos:cur===4?'ENTRY':'CHARGE '+N[cur],white,17,'end')
+ svg.innerHTML=s
+}
+function paint(){
+ const run=trail(),s=run[pos],first=run[0],end=run.at(-1),good=check(s)
+ for(const id of ['native','clock','entry'])$(id).setAttribute('aria-pressed',mode===id)
+ $('step').max=run.length-1;$('step').value=pos;$('undo').disabled=word.length===1
+ document.querySelectorAll('[data-q]').forEach(b=>b.disabled=word.length>=8)
+ $('next').textContent=pos===run.length-1?'Repeat ↻':'Next →'
+ $('point').textContent='C = '+code(s)
+ $('start').textContent=code(first);$('end').textContent=code(end)
+ $('start').style.color=first===4?pink:mint
+ $('startHint').textContent=first===4?'Entry state':mode==='clock'?'Counter 0':'Charge 0'
+ $('endHint').textContent=mode==='clock'?'Counter '+(run.length-1):'Charge '+N[end]
+ $('report').style.borderColor=first===4?pink:mint
+ $('verdict').textContent=first===4?'The start cannot return.':mode==='clock'?'All comparisons return. The counter advances.':'The comparison profile and charge return.'
+ $('because').textContent=first===4?'The entry profile 100 has odd parity. Every later profile has even parity, whatever questions you ask.':mode==='clock'?'Future changes agree for every continuation, even though the two full states have different counter values.':'Changing the order of the second pass would give the same final profile.'
+ $('at').textContent='After '+pos+' of '+(run.length-1)+' questions'
+ $('probes').innerHTML=[[1,2],[2,3],[3,1],[2,1],[3,2],[1,3]].map(([i,j])=>'<tr><td>'+N[i]+N[j]+N[i]+'</td>'+test(s,i,j).map((v,k)=>'<td style="color:'+(k===1?([1,2,3].indexOf(i)===((j+1)%3)?colors[i]:white):k===2?mint:white)+'">'+v+'</td>').join('')+'</tr>').join('')
+ $('formula').textContent='C(X,Z) ⊕ C(Z,Y) = '+(C(s,1,2)^C(s,2,3))+'    ·    C(X,Y) = '+C(s,1,3)
+ $('formula').style.color=good?mint:pink
+ $('why').textContent=good?'All 27 triangle checks pass here. The three equal-question probes give zeros.':'The triangle fails. XZX and ZXZ also give different second changes for the same unordered pair.'
+ $('track').innerHTML=[0,1].map(j=>'<div><small>'+(j?'Second pass':'First pass')+'</small>'+word.map((q,i)=>{let n=word.length*j+i+1;return '<button style="--q:'+colors[q]+'" class="'+(n===pos?'current':n<pos?'past':'')+'" data-pos="'+n+'" aria-label="After question '+n+'">'+N[q]+'</button>'}).join('')+'</div>').join('')
+ document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{pos=+b.dataset.pos;paint()})
+ draw()
+}
+for(const id of ['native','clock','entry'])$(id).onclick=()=>{mode=id;pos=id==='entry'?0:word.length*2;paint()}
+$('begin').onclick=()=>{pos=0;paint()};$('next').onclick=()=>{pos=(pos+1)%(2*word.length+1);paint()}
+$('undo').onclick=()=>{if(word.length>1)word.pop();pos=word.length*2;paint()}
+$('step').oninput=e=>{pos=+e.target.value;paint()}
+$('resetRun').onclick=()=>{word=[1,2];pos=mode==='entry'?0:4;paint()}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(word.length<8)word.push(+b.dataset.q);pos=word.length*2;paint()})
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.009;el=drag[3]+(e.clientY-drag[1])*.009;draw()}}
+svg.onlostpointercapture=svg.onpointerup=svg.onpointercancel=()=>drag=null
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+$('reset').onclick=()=>{az=.60;el=.59;zoom=1;$('zoom').value=100;draw()}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+$('export').onclick=()=>{
+ const src='<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="4757" viewBox="0 0 740 440">'+svg.innerHTML+'</svg>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));a.download='replay-'+mode+'-'+pos+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+paint()
+</script>
+</html>

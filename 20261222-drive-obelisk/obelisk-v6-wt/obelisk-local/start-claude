@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x ./obelisk ] || [ ! -f .mcp.json ]; then
+    echo 'Run ./install.sh first.' >&2
+    exit 1
+fi
+client="$HOME/.local/bin/claude"
+if [ ! -x "$client" ]; then client="$(command -v claude)"; fi
+exec "$client" --restricted --tools "" --disable-slash-commands --strict-mcp-config \
+    --mcp-config "$PWD/.mcp.json" --append-system-prompt-file "$PWD/CLAUDE.md"

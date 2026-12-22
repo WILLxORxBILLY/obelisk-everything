@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One backup, many futures · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#0d1e30;--line:#263b52;--white:#f3f6f9;--fog:#a9bed2;--ice:#64ecdf;--orange:#ffc579;--blue:#a29afa;--ink:#051325}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1560px;margin:auto;padding:26px clamp(16px,4vw,66px) 50px}header,.row,.ruler,nav,.foot,.choices,.switches,.fighead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:28px}.caps,.micro,dt,.key,small{font:500 12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--fog)}.caps{color:var(--ice);font-weight:600;letter-spacing:.17em}h1,h2,p,dl,dd{margin:0}h1{font:400 clamp(34px,4.1vw,63px)/1.08 Georgia,serif;letter-spacing:-.037em}h2{font:400 28px/1.12 Georgia,serif;letter-spacing:-.02em}a{color:var(--ice);text-underline-offset:4px}.dek{max-width:820px;color:var(--fog);margin:13px 0 22px;font-size:17px}.row,.choices,.switches{justify-content:flex-start;gap:8px}nav{gap:14px;margin:18px 0}button,select,input{font:inherit;color:inherit;accent-color:var(--ice)}button,select{border:1px solid #36516a;border-radius:7px;background:transparent;padding:9px 14px;cursor:pointer;line-height:1.35;font-size:14px;font-weight:500}button:hover,select:hover{background:#213955}button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange);outline-offset:2px}button[aria-pressed=true]{background:var(--ice);color:var(--ink);border-color:var(--ice)}.choices button{color:var(--fog);padding:7px 10px}.choices button[aria-pressed=true]{color:var(--ink)}.switches button{flex:1;padding:9px 7px;border-color:var(--col,#36516a)}.switches button[aria-pressed=true]{background:var(--col,var(--ice))}.switches .tog:before{content:"− ";font-weight:bold}.switches .tog[aria-pressed=false]:before{content:"+ "}.switches .tog[aria-pressed=false]{color:var(--col);border-style:dashed}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(296px,26%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}figure{min-width:0;margin:0;align-self:center;padding:10px 22px 15px 0}svg#plot{display:block;width:100%;aspect-ratio:4/3;touch-action:none;cursor:grab;user-select:none}svg#plot:active{cursor:grabbing}svg [data-pick]{cursor:pointer}.fighead{gap:6px}.ruler{gap:12px;justify-content:flex-start;color:var(--fog);font-size:13px}.ruler label{min-width:105px;flex:1;display:flex;align-items:center;gap:10px}.ruler input{min-width:55px;width:100%;flex:1}.ruler button{padding:6px 9px;font-size:13px}
+aside{border-left:1px solid var(--line);padding:25px 0 24px 26px}aside>section{margin-bottom:22px}aside p,.note{font-size:15px;line-height:1.54;color:var(--fog);margin-top:12px}aside label{display:block;color:var(--fog);margin-bottom:6px;font-size:14px}aside select{width:100%;background:var(--panel)}.metric{color:var(--ice);font-size:43px;letter-spacing:-.05em;font-weight:500;line-height:1.2;margin:17px 0 10px}.metric small{letter-spacing:0;text-transform:none;font:400 21px/1.4 -apple-system,sans-serif;color:var(--white)}.num,dd,output{font-variant-numeric:tabular-nums}dt{margin-bottom:6px}dl{padding:16px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 27px}dd{font-size:20px}.detail{padding:19px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.detail .mono{font:13px/1.55 ui-monospace,monospace;color:var(--white)}.detail ul{list-style:none;padding:0;margin:8px 0}.detail li{padding:5px 0;font-variant-numeric:tabular-nums}.detail b{color:var(--white)}.fact{color:var(--ice);font-size:13px;margin-top:14px}.foot{margin-top:18px}.foot p{max-width:800px;color:var(--fog);font-size:14px}.foot a{font-size:14px}.lab{margin-top:42px;border-top:1px solid var(--line);padding-top:23px}.labgrid{display:grid;grid-template-columns:1.08fr 1fr;gap:6vw;margin-top:20px}.lab label{font-size:14px;display:block;margin:11px 0;color:var(--fog)}.lab output{float:right;color:var(--white)}.lab input{width:100%;display:block;margin:9px 0}.lab .metric{font-size:32px}.strip{height:12px;display:flex;border-radius:3px;overflow:hidden;margin:18px 0 10px}.strip i{display:block}.fine{font-size:13px;color:var(--fog)}#labexplain{margin-top:12px}#exportstatus{font-size:13px;color:var(--orange)}[hidden]{display:none!important}
+@media(max-width:970px){.scene{grid-template-columns:1fr}aside{border-left:none;border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}aside>section{margin:0}figure{padding:5px 0 13px}.detail{border-top:0;padding:0}.labgrid{gap:4vw}}
+@media(max-width:620px){main{padding-top:16px}header{margin-bottom:20px}.scene{display:flex;flex-direction:column}figure{width:100%}.ruler{gap:8px}aside{grid-template-columns:1fr;padding-bottom:20px;width:100%}.detail{border-top:1px solid var(--line);padding-top:14px}.dek{font-size:15px}.micro{font-size:11px}.row button{padding:8px 10px}.labgrid{grid-template-columns:1fr}.lab{margin-top:24px}nav{margin:11px 0}.choices{gap:4px}.choices button{font-size:13px;padding:8px}.fighead{font-size:12px}svg#plot{aspect-ratio:1/1}aside .metric{font-size:34px}h2{font-size:24px}.ruler label{font-size:12px}.foot{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="caps">Obelisk &nbsp; / &nbsp; Persistent memory</span><span class="micro">12 Dec 2026 &nbsp; · &nbsp; Exact recovery</span></header>
+<h1 id="heading">The Independent Horizons Theorem</h1>
+<p id="dek" class="dek"></p>
+<nav aria-label="Views and export">
+<div class="row" id="tabs"><button data-tab="0" aria-pressed="true">Backup labels</button><button data-tab="1" aria-pressed="false">Actual directions</button><button data-tab="2" aria-pressed="false">Corrections</button><button data-tab="3" aria-pressed="false">Pairings</button><button data-tab="4" aria-pressed="false">Finite precision</button><button data-tab="5" aria-pressed="false">Bin size</button></div>
+<div class="choices"><span id="exportstatus" role="status"></span><button id="vector">Save SVG</button><button id="png">Save 16K PNG</button></div>
+</nav>
+<div class="scene">
+<figure>
+<svg id="plot" xmlns="http://www.w3.org/2000/svg" width="100%" role="img" tabindex="0" aria-label="Rotatable three-dimensional graph"></svg>
+<figcaption class="ruler"><label>Rotate<input id="yaw" type="range" min="-180" max="180" value="29"></label><label>Tilt<input id="pitch" type="range" min="-75" max="75" value="26"></label><button id="home">Reset view</button></figcaption>
+</figure>
+<aside>
+<section><div id="tools"></div><div id="numbers" aria-live="polite"></div><p id="why"></p></section>
+<section class="detail"><div id="select"></div><div id="detail"></div></section>
+</aside>
+</div>
+<div class="foot"><p id="geometry"></p><a id="proof" href="Cube.md">Read the proof ↗</a></div>
+<section class="lab">
+<div class="caps">Beyond the cube &nbsp; / &nbsp; More recovery times</div>
+<div class="row" style="margin-top:12px;justify-content:space-between"><h2>The Last Bit Theorem</h2><button id="example">Load 992 starts</button></div>
+<p class="note">How much can a larger decoder save? The lower and upper bounds apply to the construction with distinct, sufficiently large prime exponents. An interval means the optimum is still unresolved between its endpoints.</p>
+<div class="labgrid">
+<div>
+<label>Recovery times <output for="times" id="rv"></output><input type="range" min="1" max="18" value="5" id="times"></label>
+<label>Starts per binary word <output for="copies" id="uv"></output><input type="range" min="1" max="256" value="31" id="copies"></label>
+<label>Exchanges per decoder <output for="gates" id="lv"></output><input type="range" min="3" max="32" value="3" id="gates"></label>
+</div>
+<div aria-live="polite"><div class="metric" id="range"></div><div id="labels"></div><div class="strip" id="strip"></div><div class="fine">Teal bits are required. Gold bits remain unresolved. Gray bits can be saved.</div><p id="labexplain"></p></div>
+</div>
+</section>
+<div class="foot"><p>Only fixed backup bits are charged. Each label may select a different exact program at each requested time. Encoding, program storage and constant precision are free.</p><a href="Timing.md">The bounds and their proofs ↗</a></div>
+</main>
+<script type="application/json" id="data">{
+  "horizons": [
+    "2844025997739425959550176796",
+    "4666311611881762957186445542",
+    "2177269429456716558521004234"
+  ],
+  "starts": [
+    {
+      "start": 0,
+      "word": "000",
+      "prime": 23,
+      "modulus": "47071589413",
+      "start_numerator": "1470987169",
+      "root_numerator": "31871388665",
+      "records": [
+        "1470987169",
+        "1470987169",
+        "1470987169"
+      ]
+    },
+    {
+      "start": 1,
+      "word": "000",
+      "prime": 29,
+      "modulus": "34315188682441",
+      "start_numerator": "3217048938978",
+      "root_numerator": "1072349646326",
+      "records": [
+        "3217048938978",
+        "3217048938978",
+        "3217048938978"
+      ]
+    },
+    {
+      "start": 2,
+      "word": "001",
+      "prime": 31,
+      "modulus": "308836698141973",
+      "start_numerator": "48255734084683",
+      "root_numerator": "221976376789543",
+      "records": [
+        "48255734084683",
+        "48255734084683",
+        "221976376789543"
+      ]
+    },
+    {
+      "start": 3,
+      "word": "001",
+      "prime": 37,
+      "modulus": "225141952945498681",
+      "start_numerator": "49249802206827836",
+      "root_numerator": "91463918384108839",
+      "records": [
+        "49249802206827836",
+        "49249802206827836",
+        "91463918384108839"
+      ]
+    },
+    {
+      "start": 4,
+      "word": "010",
+      "prime": 41,
+      "modulus": "18236498188585393201",
+      "start_numerator": "5129015115539641837",
+      "root_numerator": "13867337164236809413",
+      "records": [
+        "5129015115539641837",
+        "13867337164236809413",
+        "5129015115539641837"
+      ]
+    },
+    {
+      "start": 5,
+      "word": "010",
+      "prime": 43,
+      "modulus": "164128483697268538813",
+      "start_numerator": "56419166270936060216",
+      "root_numerator": "73515883322734866343",
+      "records": [
+        "56419166270936060216",
+        "73515883322734866343",
+        "56419166270936060216"
+      ]
+    },
+    {
+      "start": 6,
+      "word": "011",
+      "prime": 47,
+      "modulus": "13294407179478751643893",
+      "start_numerator": "5400852916663242855331",
+      "root_numerator": "10663222425206915381039",
+      "records": [
+        "5400852916663242855331",
+        "10663222425206915381039",
+        "10663222425206915381039"
+      ]
+    },
+    {
+      "start": 7,
+      "word": "011",
+      "prime": 53,
+      "modulus": "9691622833840009948398361",
+      "start_numerator": "4542948203362504663311731",
+      "root_numerator": "4744857012400838203903364",
+      "records": [
+        "4542948203362504663311731",
+        "4744857012400838203903364",
+        "4744857012400838203903364"
+      ]
+    },
+    {
+      "start": 8,
+      "word": "100",
+      "prime": 59,
+      "modulus": "7065193045869367252382405533",
+      "start_numerator": "3753383805618101352828152939",
+      "root_numerator": "3606192283829156201736852824",
+      "records": [
+        "3606192283829156201736852824",
+        "3753383805618101352828152939",
+        "3753383805618101352828152939"
+      ]
+    },
+    {
+      "start": 9,
+      "word": "100",
+      "prime": 61,
+      "modulus": "63586737412824305271441649801",
+      "start_numerator": "37754625338864431254918479569",
+      "root_numerator": "54976033388171013932600593057",
+      "records": [
+        "54976033388171013932600593057",
+        "37754625338864431254918479569",
+        "37754625338864431254918479569"
+      ]
+    },
+    {
+      "start": 10,
+      "word": "101",
+      "prime": 67,
+      "modulus": "46354731573948918542880962705293",
+      "start_numerator": "30420292595403977793765631775348",
+      "root_numerator": "25591674723117632112215531493547",
+      "records": [
+        "25591674723117632112215531493547",
+        "30420292595403977793765631775348",
+        "25591674723117632112215531493547"
+      ]
+    },
+    {
+      "start": 11,
+      "word": "101",
+      "prime": 71,
+      "modulus": "3754733257489862401973357979128773",
+      "start_numerator": "2698714528820838601418351047498805",
+      "root_numerator": "2151149262103567001130569675542526",
+      "records": [
+        "2151149262103567001130569675542526",
+        "2698714528820838601418351047498805",
+        "2151149262103567001130569675542526"
+      ]
+    },
+    {
+      "start": 12,
+      "word": "110",
+      "prime": 73,
+      "modulus": "33792599317408761617760221812158961",
+      "start_numerator": "26400468216725595013875173290749188",
+      "root_numerator": "20064355844711452210545131700969383",
+      "records": [
+        "20064355844711452210545131700969383",
+        "20064355844711452210545131700969383",
+        "26400468216725595013875173290749188"
+      ]
+    },
+    {
+      "start": 13,
+      "word": "110",
+      "prime": 79,
+      "modulus": "24634804902390987219347201701063882933",
+      "start_numerator": "20785616636392395466324201435272651224",
+      "root_numerator": "15140140512927794228557134378778844719",
+      "records": [
+        "15140140512927794228557134378778844719",
+        "15140140512927794228557134378778844719",
+        "20785616636392395466324201435272651224"
+      ]
+    },
+    {
+      "start": 14,
+      "word": "111",
+      "prime": 83,
+      "modulus": "1995419197093669964767123337786174517613",
+      "start_numerator": "1808348647366138405570205524868720656586",
+      "root_numerator": "1267922614819936123445776287551631724733",
+      "records": [
+        "1267922614819936123445776287551631724733",
+        "1267922614819936123445776287551631724733",
+        "1267922614819936123445776287551631724733"
+      ]
+    },
+    {
+      "start": 15,
+      "word": "111",
+      "prime": 89,
+      "modulus": "1454660594681285404315232913246121223340241",
+      "start_numerator": "1409202451097495235430381884707179935110858",
+      "root_numerator": "954621015259593546581871599317767052817033",
+      "records": [
+        "954621015259593546581871599317767052817033",
+        "954621015259593546581871599317767052817033",
+        "954621015259593546581871599317767052817033"
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "mask": 0,
+      "cells": {
+        "": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "labels": 1,
+      "bits": 0
+    },
+    {
+      "mask": 1,
+      "cells": {
+        "0": [
+          0,
+          1,
+          4,
+          5,
+          8,
+          9,
+          12,
+          13
+        ],
+        "1": [
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          14,
+          15
+        ]
+      },
+      "labels": 2,
+      "bits": 1
+    },
+    {
+      "mask": 2,
+      "cells": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9,
+          10,
+          11
+        ],
+        "1": [
+          4,
+          5,
+          6,
+          7,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "labels": 2,
+      "bits": 1
+    },
+    {
+      "mask": 3,
+      "cells": {
+        "00": [
+          0,
+          1,
+          8,
+          9
+        ],
+        "01": [
+          2,
+          3,
+          10,
+          11
+        ],
+        "10": [
+          4,
+          5,
+          12,
+          13
+        ],
+        "11": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "labels": 4,
+      "bits": 2
+    },
+    {
+      "mask": 4,
+      "cells": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "1": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "labels": 2,
+      "bits": 1
+    },
+    {
+      "mask": 5,
+      "cells": {
+        "00": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "01": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "10": [
+          8,
+          9,
+          12,
+          13
+        ],
+        "11": [
+          10,
+          11,
+          14,
+          15
+        ]
+      },
+      "labels": 4,
+      "bits": 2
+    },
+    {
+      "mask": 6,
+      "cells": {
+        "00": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "01": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "10": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "11": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "labels": 4,
+      "bits": 2
+    },
+    {
+      "mask": 7,
+      "cells": {
+        "000": [
+          0,
+          1
+        ],
+        "001": [
+          2,
+          3
+        ],
+        "010": [
+          4,
+          5
+        ],
+        "011": [
+          6,
+          7
+        ],
+        "100": [
+          8,
+          9
+        ],
+        "101": [
+          10,
+          11
+        ],
+        "110": [
+          12,
+          13
+        ],
+        "111": [
+          14,
+          15
+        ]
+      },
+      "labels": 8,
+      "bits": 3
+    }
+  ]
+}</script>
+<script>
+'use strict'
+const QD={"starts":["938525771385702/2779530283277761","972412021026704/2779530283277761","1007145558470145/2779530283277761","1041889556256827/2779530283277761","1042318494501108/2779530283277761","1008008601352550/2779530283277761","973269833742351/2779530283277761","938091470606255/2779530283277761"],"times":[{"n":2,"pairs":[[0,7],[1,6],[2,5],[3,4]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]},{"n":6,"pairs":[[1,7],[0,2],[3,6],[4,5]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]},{"n":10,"pairs":[[2,7],[1,3],[0,4],[5,6]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]},{"n":14,"pairs":[[3,7],[2,4],[1,5],[0,6]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]},{"n":18,"pairs":[[4,7],[3,5],[2,6],[0,1]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]},{"n":22,"pairs":[[5,7],[4,6],[0,3],[1,2]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]},{"n":26,"pairs":[[6,7],[0,5],[1,4],[2,3]],"signatures":[[0,4,8,4],[1,5,7,3],[2,6,6,2],[3,7,5,1]]}],"margin":"415499742963229/50031545098999698","menus":[{"labels":1,"bits":0,"coloring":[0,0,0,0,0,0,0,0]},{"labels":2,"bits":1,"coloring":[0,0,0,0,1,1,1,1]},{"labels":2,"bits":1,"coloring":[0,0,1,0,0,1,1,1]},{"labels":2,"bits":1,"coloring":[0,0,1,0,1,0,1,1]},{"labels":2,"bits":1,"coloring":[0,0,0,1,1,0,1,1]},{"labels":2,"bits":1,"coloring":[0,1,0,0,1,1,0,1]},{"labels":2,"bits":1,"coloring":[0,1,1,0,1,0,1,0]},{"labels":3,"bits":2,"coloring":[0,0,1,1,2,0,2,2]},{"labels":2,"bits":1,"coloring":[0,0,0,0,1,1,1,1]},{"labels":2,"bits":1,"coloring":[0,0,0,0,1,1,1,1]},{"labels":2,"bits":1,"coloring":[0,0,1,0,0,1,1,1]},{"labels":3,"bits":2,"coloring":[0,0,1,1,0,2,2,2]},{"labels":2,"bits":1,"coloring":[0,1,0,0,1,0,1,1]},{"labels":3,"bits":2,"coloring":[0,0,0,1,2,1,2,2]},{"labels":3,"bits":2,"coloring":[0,0,1,1,2,1,2,2]},{"labels":3,"bits":2,"coloring":[0,1,1,0,2,0,2,2]},{"labels":2,"bits":1,"coloring":[0,1,0,0,0,1,1,1]},{"labels":2,"bits":1,"coloring":[0,1,1,1,0,0,0,1]},{"labels":2,"bits":1,"coloring":[0,1,1,1,1,0,0,0]},{"labels":3,"bits":2,"coloring":[0,1,1,0,1,2,2,2]},{"labels":2,"bits":1,"coloring":[0,1,1,0,1,1,0,0]},{"labels":3,"bits":2,"coloring":[0,1,0,0,1,1,2,2]},{"labels":3,"bits":2,"coloring":[0,1,1,0,2,1,2,0]},{"labels":4,"bits":2,"coloring":[0,1,1,0,1,2,3,2]},{"labels":2,"bits":1,"coloring":[0,1,0,1,1,0,1,0]},{"labels":3,"bits":2,"coloring":[0,1,0,0,1,2,2,2]},{"labels":3,"bits":2,"coloring":[0,1,1,0,0,2,2,2]},{"labels":3,"bits":2,"coloring":[0,1,1,1,0,2,2,2]},{"labels":3,"bits":2,"coloring":[0,1,0,0,1,2,1,2]},{"labels":4,"bits":2,"coloring":[0,1,0,0,1,2,3,2]},{"labels":3,"bits":2,"coloring":[0,1,2,2,1,0,1,0]},{"labels":4,"bits":2,"coloring":[0,1,1,0,2,3,2,3]},{"labels":2,"bits":1,"coloring":[0,0,1,1,0,0,1,1]},{"labels":2,"bits":1,"coloring":[0,0,1,1,0,0,1,1]},{"labels":2,"bits":1,"coloring":[0,0,1,1,1,0,0,1]},{"labels":3,"bits":2,"coloring":[0,0,1,1,0,2,2,1]},{"labels":2,"bits":1,"coloring":[0,0,1,1,1,1,0,0]},{"labels":3,"bits":2,"coloring":[0,0,1,1,2,0,1,2]},{"labels":3,"bits":2,"coloring":[0,0,1,1,1,0,2,2]},{"labels":4,"bits":2,"coloring":[0,0,1,1,2,0,3,2]},{"labels":2,"bits":1,"coloring":[0,0,1,1,0,1,1,0]},{"labels":3,"bits":2,"coloring":[0,0,1,2,0,2,1,1]},{"labels":3,"bits":2,"coloring":[0,0,1,1,0,1,2,2]},{"labels":3,"bits":2,"coloring":[0,0,1,2,0,2,1,1]},{"labels":3,"bits":2,"coloring":[0,0,1,1,2,2,1,0]},{"labels":3,"bits":2,"coloring":[0,1,2,2,1,0,2,1]},{"labels":4,"bits":2,"coloring":[0,0,1,1,2,1,3,2]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":2,"bits":1,"coloring":[0,1,0,1,0,0,1,1]},{"labels":3,"bits":2,"coloring":[0,1,0,1,0,2,2,1]},{"labels":3,"bits":2,"coloring":[0,1,2,1,1,0,0,2]},{"labels":3,"bits":2,"coloring":[0,1,2,2,1,0,0,2]},{"labels":3,"bits":2,"coloring":[0,1,0,2,1,0,2,2]},{"labels":3,"bits":2,"coloring":[0,1,0,2,1,1,2,2]},{"labels":3,"bits":2,"coloring":[0,1,2,2,2,1,0,0]},{"labels":4,"bits":2,"coloring":[0,1,2,2,1,0,3,3]},{"labels":3,"bits":2,"coloring":[0,1,0,1,1,0,2,2]},{"labels":4,"bits":2,"coloring":[0,1,0,1,2,2,3,3]},{"labels":4,"bits":2,"coloring":[0,1,2,1,0,2,3,3]},{"labels":4,"bits":2,"coloring":[0,1,2,1,0,3,3,2]},{"labels":3,"bits":2,"coloring":[0,1,0,2,2,0,1,1]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,2,1]},{"labels":4,"bits":2,"coloring":[0,1,2,2,1,0,3,3]},{"labels":4,"bits":2,"coloring":[0,1,2,2,1,0,3,3]},{"labels":2,"bits":1,"coloring":[0,0,0,1,1,1,0,1]},{"labels":2,"bits":1,"coloring":[0,1,0,1,0,1,0,1]},{"labels":2,"bits":1,"coloring":[0,1,1,0,0,1,1,0]},{"labels":3,"bits":2,"coloring":[0,0,1,0,1,2,1,2]},{"labels":2,"bits":1,"coloring":[0,0,0,1,1,1,0,1]},{"labels":3,"bits":2,"coloring":[0,0,0,1,2,1,2,1]},{"labels":3,"bits":2,"coloring":[0,0,1,2,1,2,0,2]},{"labels":3,"bits":2,"coloring":[0,0,1,2,1,2,1,2]},{"labels":2,"bits":1,"coloring":[0,0,0,1,1,1,1,0]},{"labels":3,"bits":2,"coloring":[0,0,0,1,2,1,1,2]},{"labels":3,"bits":2,"coloring":[0,0,1,0,2,1,1,2]},{"labels":4,"bits":2,"coloring":[0,0,1,0,2,3,1,2]},{"labels":3,"bits":2,"coloring":[0,0,0,1,1,2,1,2]},{"labels":3,"bits":2,"coloring":[0,0,0,1,2,2,1,2]},{"labels":4,"bits":2,"coloring":[0,0,1,2,2,3,1,3]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":2,"bits":1,"coloring":[0,1,1,0,0,1,0,1]},{"labels":3,"bits":2,"coloring":[0,1,0,1,0,2,2,1]},{"labels":3,"bits":2,"coloring":[0,1,1,0,2,1,2,0]},{"labels":4,"bits":2,"coloring":[0,1,1,0,2,3,2,3]},{"labels":3,"bits":2,"coloring":[0,1,0,2,2,1,2,1]},{"labels":3,"bits":2,"coloring":[0,1,2,0,2,1,0,1]},{"labels":3,"bits":2,"coloring":[0,1,1,0,2,1,2,0]},{"labels":4,"bits":2,"coloring":[0,1,1,0,2,3,2,3]},{"labels":3,"bits":2,"coloring":[0,1,0,1,2,2,1,0]},{"labels":3,"bits":2,"coloring":[0,1,1,0,2,2,2,1]},{"labels":3,"bits":2,"coloring":[0,1,2,0,0,2,1,2]},{"labels":4,"bits":2,"coloring":[0,1,1,0,2,3,2,3]},{"labels":4,"bits":2,"coloring":[0,1,0,2,2,3,1,3]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,2,1]},{"labels":4,"bits":2,"coloring":[0,1,1,0,2,3,2,3]},{"labels":4,"bits":2,"coloring":[0,1,1,0,2,3,2,3]},{"labels":2,"bits":1,"coloring":[0,1,0,1,0,1,1,0]},{"labels":3,"bits":2,"coloring":[0,0,1,2,1,2,2,1]},{"labels":3,"bits":2,"coloring":[0,0,1,2,1,2,0,1]},{"labels":3,"bits":2,"coloring":[0,1,2,1,2,1,0,2]},{"labels":3,"bits":2,"coloring":[0,0,1,2,1,1,0,2]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":3,"bits":2,"coloring":[0,0,1,2,2,1,0,2]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":3,"bits":2,"coloring":[0,0,1,2,2,1,1,0]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":3,"bits":2,"coloring":[0,1,2,1,0,2,2,0]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":3,"bits":2,"coloring":[0,0,1,2,2,2,1,0]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":4,"bits":2,"coloring":[0,0,1,2,3,2,1,3]},{"labels":3,"bits":2,"coloring":[0,1,0,1,0,2,2,1]},{"labels":3,"bits":2,"coloring":[0,1,0,1,0,2,2,1]},{"labels":4,"bits":2,"coloring":[0,1,2,1,0,3,3,2]},{"labels":4,"bits":2,"coloring":[0,1,2,1,0,3,3,2]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,1,2]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,2,1]},{"labels":4,"bits":2,"coloring":[0,1,2,3,2,1,0,3]},{"labels":4,"bits":2,"coloring":[0,1,2,3,2,1,0,3]},{"labels":3,"bits":2,"coloring":[0,1,0,1,2,2,1,0]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,2,1]},{"labels":4,"bits":2,"coloring":[0,1,2,1,0,3,3,2]},{"labels":4,"bits":2,"coloring":[0,1,2,1,0,3,3,2]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,2,1]},{"labels":4,"bits":2,"coloring":[0,1,0,2,3,3,2,1]},{"labels":4,"bits":2,"coloring":[0,1,2,3,3,2,1,0]},{"labels":8,"bits":3,"coloring":[0,1,2,3,4,5,6,7]}]};
+let activeTimes=127,vertex=7;
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),svg=$('plot'),bits=[4,2,1],letters='ABC',palette=['#66eadf','#ffc477','#ac9cff'],col=['#67ebe1','#8bc5ff','#ffcc79','#ec91cd','#a9b3ff','#a6f1a1','#ff9780','#e4e98a'],ink='#f3f6f9',muted='#a9bed2',bg='#081321',mono='ui-monospace, SFMono-Regular, Consolas, monospace';
+const format=n=>n.toLocaleString('en-US'),pad=i=>String(i).padStart(2,'0'),word=i=>i.toString(2).padStart(3,'0'),ids=Array.from({length:8},(_,i)=>i),TAU=2*Math.PI;
+let mode=0,mask=7,horizon=0,focus=10,rep=3,pair=2,yaw=29,pitch=26,width=960,height=720,content='',drag=null;
+const powmod=(a,b,m)=>{let r=1n;while(b){if(b&1n)r=r*a%m;b>>=1n;a=a*a%m}return r};
+let recordsChecked=0;
+D.starts.forEach(s=>s.records.forEach((v,j)=>{
+ const m=BigInt(s.modulus),z=BigInt(v),x=BigInt(s.start_numerator),n=BigInt(D.horizons[j]);
+ if(powmod(m-3n,n,m)*x%m!==z||z*(s.word[j]==='1'?3n:1n)%m!==x)throw Error('Incorrect integer record');
+ recordsChecked++
+}));
+function line(a,b,c,w=2,o=1,extra=''){content+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" '+extra+'/>'}
+function circle(p,r,fill,stroke='none',w=1,o=1){content+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+o+'"/>'}
+function label(x,y,txt,size=18,c=ink,align='middle',font=mono,weight=500){content+='<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" dominant-baseline="middle" font-weight="'+weight+'" font-family="'+font+'" font-size="'+(width<800?Math.max(size,21):size)+'" fill="'+c+'">'+txt+'</text>'}
+function pick(i,alt){content+='<g data-pick="'+i+'"><title>'+alt+'</title>'}
+function end(){content+='</g>'}
+function project(X,Y,Z,scale){
+ let a=yaw*TAU/360,e=pitch*TAU/360,s=Math.sin(a),c=Math.cos(a),d=X*s+Y*c;
+ return [width/2+scale*(X*c-Y*s),height/2-scale*(Z*Math.cos(e)+d*Math.sin(e)),d*Math.cos(e)-Z*Math.sin(e)]
+}
+function point(i,mask){return project(...bits.map(b=>mask&b?(i&b?1:-1):0),Math.min(width*.24,height*.258))}
+function arrow(p,q,c){
+ const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy);if(len<62)return;
+ const x=p[0]+dx*.57,y=p[1]+dy*.57,ux=dx/len,uy=dy/len;
+ for(const s of [-1,1])line([x-13*ux+6*s*uy,y-13*uy-6*s*ux],[x,y],c,3.4)
+}
+function coding(){
+ const d=Math.floor(Math.log2(1+3/rep)),cols=bits.map((_,i)=>Math.floor(i/rep)+1<2**d?Math.floor(i/rep)+1:0);
+ const syn=i=>bits.reduce((z,b,j)=>i&b?z^cols[j]:z,0),centers=ids.filter(i=>syn(i)===0),flows=[];
+ ids.forEach(i=>{if(syn(i))bits.forEach((b,j)=>{if(cols[j]===syn(i))flows.push([i,i^b,j])})});
+ return {centers,flows,cols,d}
+}
+function graph(){
+ const m=mode===0?mask:7,N=ids.filter(i=>(i&m)===i),sel=focus>>1,code=coding();
+ const V=i=>point(i,m);
+ for(let j=0;j<3;j++)for(const i of ids)if(!(i&bits[j]))line(point(i,7),point(i|bits[j],7),'#7993b1',1.3,.26)
+ const edges=[];
+ if(mode===0){
+ for(let j=0;j<3;j++)if(m&bits[j])for(let i of N)if(!(i&bits[j]))edges.push([i,i|bits[j],j]);
+ }else edges.push(...code.flows)
+ edges.sort((a,b)=>V(b[0])[2]+V(b[1])[2]-V(a[0])[2]-V(a[1])[2]);
+ for(const [i,k,j] of edges){
+ const p=V(i),q=V(k),highlight=mode===2&&(i===sel||k===sel),c=palette[j];
+ line(p,q,c,highlight?6:3.7,highlight?1:.79);if(mode===2)arrow(p,q,c)
+ }
+ N.sort((a,b)=>V(b)[2]-V(a)[2]);
+ for(const i of N){
+ const p=V(i),[x,y,z]=p,selected=i===(sel&m),center=mode===0||code.centers.includes(i),c=mode===0?col[i]:center?palette[0]:muted;
+ const r=(width<800?30:34)-z*1.8;
+ pick(i,word(i)+(mode===2?(center?' · center':' · split between centers'):' · choose this group'));
+ if(selected)circle(p,r+8,'none',ink,1.6,.95);
+ circle(p,r,bg,c,center?2.8:1.4);circle(p,r-2,c,'none',0,center?.11:.025);
+ const text=bits.map(b=>m&b?(i&b?1:0):'·').join('');
+ label(x,y-4,text,mode===2&&center?22:21,ink);
+ if(mode===0)bits.forEach((b,j)=>{if(m&b)circle([x+13*(j-1),y+13],4,i&b?palette[j]:bg,palette[j],1.7)});
+ else if(center)circle([x,y+13],4,c);
+ else line([x-7,y+13],[x+7,y+13],c,2.5);
+ end();
+ }
+ for(let i=0;i<3;i++){
+ const x=width/2+(i-1)*134;line([x-47,height-25],[x-17,height-25],m&bits[i]?palette[i]:muted,3.8,m&bits[i]?1:.3);
+ label(x+23,height-25,'Time '+letters[i],17,m&bits[i]?ink:muted)
+ }
+}
+function orbit(){
+ const S=Math.min(width*.337,height*.356),O=(a,z,r=1)=>project(r*Math.cos(a),r*Math.sin(a),z,S);
+ const nodes=[];
+ for(const z of [-.65,.65]){
+ const p=O(0,z),q=O(Math.PI/2,z),c=project(0,0,z,S);
+ content+='<circle cx="0" cy="0" r="1" fill="none" stroke="#46617c" stroke-width="1.6" vector-effect="non-scaling-stroke" transform="matrix('+(p[0]-c[0])+' '+(p[1]-c[1])+' '+(q[0]-c[0])+' '+(q[1]-c[1])+' '+c[0]+' '+c[1]+')"/>';
+ for(let t=0;t<32;t++)line(O(t*TAU/32,z,1.025),O(t*TAU/32,z,t%8?1.047:1.08),muted,1.3,.7);
+ }
+ for(const s of D.starts){
+ let p=O(TAU*Number(s.start_numerator)/Number(s.modulus),-.65),q=O(TAU*Number(s.records[horizon])/Number(s.modulus),.65),sel=s.start===focus,c=palette[s.word[horizon]==='0'?0:1];
+ line(p,q,c,sel?5:2.1,sel?1:.44);
+ nodes.push({p,q,c,i:s.start,sel})
+ }
+ nodes.sort((a,b)=>Number(a.sel)-Number(b.sel));
+ for(const {p,q,i,c,sel} of nodes){
+ pick(i,'Start '+pad(i)+' · '+D.starts[i].word);
+ for(const a of [p,q]){if(sel)circle(a,16,bg,ink,1.6);circle(a,sel?10:7,c,bg,1.6);circle(a,13,'transparent')}
+ end()
+ }
+ label(width/2,63,'RECORD  u    /    TIME '+letters[horizon],18,muted);
+ label(width/2,height-32,'START  x    /    16 DIRECTIONS',18,muted)
+}
+function pairs(){
+ const P=(i,z)=>project(i%2?.93:-.93,i&2?.81:-.81,z,height*.235);
+ const groups=[[[0,1],[2,3]],[[0,2],[1,3]]];
+ for(let i=0;i<4;i++)line(P(i,-1),P(i,1),muted,1.5,.5,'stroke-dasharray="6 7"');
+ for(const j of [1,0]){
+ const z=j?1:-1,visible=pair===2||pair===j,c=palette[j];
+ for(const [a,b] of groups[j])line(P(a,z),P(b,z),c,6,visible?1:.15);
+ if(!j)line(P(1,z),P(2,z),c,2,visible?.8:.12,'stroke-dasharray="6 7"');
+ for(const i of [0,1,2,3]){const p=P(i,z);circle(p,24,bg,visible?c:'#40536d',2.7);label(p[0],p[1]+1,i,22)}
+ }
+ label(width/2,65,'TWO ROUNDS    /    02   13',18,palette[1]);
+ label(width/2,height-32,'ONE ROUND    /    01   23',18,palette[0])
+}
+function conflicts(){
+ const t=QD.menus[activeTimes],V=i=>{const a=TAU*i/7;return i===7?project(0,0,.58,height*.34):project(Math.cos(a),Math.sin(a),-.06,height*.34)};
+ const edges=[];
+ QD.times.forEach((row,j)=>{if(activeTimes&(1<<j))for(const [a,b] of row.pairs)edges.push({a,b,j,hot:a===vertex||b===vertex})});
+ edges.sort((a,b)=>a.hot-b.hot);
+ for(const e of edges)line(V(e.a),V(e.b),col[e.j],e.hot?4.6:2.7,e.hot?1:.49);
+ for(const i of ids.slice().sort((a,b)=>V(b)[2]-V(a)[2])){
+ const p=V(i),r=32-p[2]*3,c=col[t.coloring[i]];
+ pick(i,'Start '+i+' · Label '+t.coloring[i]);
+ if(i===vertex)circle(p,r+8,'none',ink,1.6);
+ circle(p,r,bg,c,2.4);circle(p,r-1,c,'none',0,.11);
+ label(p[0],p[1]-8,i,23,ink);label(p[0],p[1]+13,'L'+t.coloring[i],16,c);end()
+ }
+ label(width/2,height-26,edges.length+' PAIRS WITH MATCHING READINGS',18,muted)
+}
+function precisionPanel(){
+ const t=QD.menus[activeTimes],rows=QD.times.filter((a,j)=>activeTimes&(1<<j));
+ $('tools').innerHTML='<label>Possible times in rounds</label><div class="row">'+QD.times.map((e,j)=>'<button data-round="'+j+'" aria-pressed="'+!!(activeTimes&(1<<j))+'" style="padding:7px 10px;border-bottom:3px solid '+col[j]+'">'+e.n+'</button>').join('')+'</div>';
+ $('tools').querySelectorAll('button').forEach((b,j)=>{b.onclick=()=>{activeTimes^=1<<j;update();$('tools').querySelectorAll('button')[j].focus({preventScroll:true})}});
+ stats(t.bits,t.bits===1?'backup bit':'backup bits',[['Labels',t.labels],['Times',rows.length]]);
+ $('why').textContent=rows.length===7?'Every pair collides once. Remove any one time and four labels become enough.':rows.length===6?'The four pairs from the missing time can share labels. Restoring that time splits all four.':'Equal readings force different labels for the connected starts. The counts are exact for all 128 selections.';
+ $('select').innerHTML='<label for="which">Inspect a start</label><select id="which">'+ids.map(i=>'<option value="'+i+'">Start '+i+'   ·   Label '+t.coloring[i]+'</option>').join('')+'</select>';
+ $('which').value=vertex;$('which').onchange=e=>{vertex=+e.target.value;update();$('which').focus({preventScroll:true})};
+ $('detail').innerHTML='<p>Round · partner · four bin readings</p><ul>'+QD.times.map((row,j)=>{
+ const k=row.pairs.findIndex(e=>e.includes(vertex)),other=row.pairs[k].find(v=>v!==vertex);
+ return activeTimes&(1<<j)?'<li style="color:'+col[j]+'" class="mono">'+pad(row.n)+' &nbsp; · &nbsp; '+other+' &nbsp; · &nbsp; '+row.signatures[k].join(' ')+'</li>':''
+ }).join('')+'</ul><p>Each wire has nine bins. Every reading stays in its bin under angular errors smaller than π / 162.</p>'
+}
+let bins=9;
+function signatures(){
+ return [5,6].map(n=>[n,n+50,100-n,50-n].map(x=>Math.floor(x*bins/100)))
+}
+function split(){
+ const table=signatures(),scale=Math.min(height*.323,width*.263);
+ const pos=(i,j,z)=>project((i-1.5)*.93,j?.47:-.47,1.9*z/bins-.78,scale);
+ for(const j of [1,0]){
+  for(let n=0;n<bins;n++)line(pos(0,j,n),pos(3,j,n),'#7894ad',n?1:2,n?.13:.55);
+  for(let i=0;i<4;i++){
+   const a=pos(i,j,0),b=pos(i,j,table[j][i]),c=palette[j];
+   line(a,pos(i,j,bins-1),'#5b7596',1.5,.38);
+   line(a,b,c,4);
+   circle(a,4.5,c);circle(b,24,bg,c,2.6);
+   label(b[0],b[1],table[j][i],22,ink)
+  }
+ }
+ for(let i=0;i<4;i++){
+  const left=pos(i,0,0),right=pos(i,1,0),x=(left[0]+right[0])/2,y=Math.max(left[1],right[1])+46;
+  const same=table[0][i]===table[1][i];
+  label(x,y,['u','Ju','−u','J(−u)'][i],22,ink);
+  label(x,y+28,same?'same':'differs',18,same?muted:palette[1]);
+ }
+ label(width*.30,height-28,'A   =   π / 180',19,palette[0]);label(width*.70,height-28,'B   =   π / 150',19,palette[1])
+}
+function splitPanel(){
+ buttons(['9 bins','10 bins','18 bins'],i=>bins=[9,10,18][i],i=>bins===[9,10,18][i]);
+ const [a,b]=signatures(),count=a.filter((v,i)=>v!==b[i]).length;
+ stats(count?0:1,count?'backup bits':'backup bit',[['Different wires',count+' of 4'],['Round',2]]);
+ $('why').textContent=bins===10?'The half-turn shifts by exactly five bins. Both starts produce identical readings on every wire.':bins===9?'The first wire puts both starts in bin zero. The partner wires separate them because a half-turn shifts by four and a half bins.':'Every older nine-bin interval has split in two. The first wire now distinguishes the starts directly.';
+ $('detail').innerHTML='<div class="micro">Same two starts in every test</div><p>First recorded angles</p><p class="mono">A &nbsp; π / 20<br>B &nbsp; 3π / 50</p><p>All four readings</p><p class="mono" style="color:'+palette[0]+'">A &nbsp; '+a.join(' &nbsp; ')+'</p><p class="mono" style="color:'+palette[1]+'">B &nbsp; '+b.join(' &nbsp; ')+'</p><p>Try 9, then 10, then 18 bins. Only the last grid subdivides every interval of the original nine-bin grid.</p>'
+}
+function paint(){
+ width=svg.clientWidth<525?650:960;height=matchMedia('(max-width:620px)').matches?width:width*.75;
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);content='<rect width="100%" height="100%" fill="'+bg+'"/>';
+ const info=[D.menus[mask].bits+(D.menus[mask].bits===1?' BIT   /   ':' BITS   /   ')+D.menus[mask].labels+' LABEL'+(mask?'S':''),'16 STARTS   /   '+letters[horizon],coding().centers.length+' CENTERS   /   '+rep+' PER WORD',pair===2?'4 SHARED LABELS':'2 LABELS',QD.menus[activeTimes].bits+(QD.menus[activeTimes].bits===1?' BIT':' BITS')+'   /   '+QD.menus[activeTimes].labels+(activeTimes?' LABELS':' LABEL'),bins+' BINS PER WIRE'][mode];
+ label(10,22,['BACKUP LABELS','DIRECTIONS','CORRECTIONS','PAIRINGS','ROUNDED RECORDS','WIRE READINGS'][mode],17,muted,'start');
+ label(width-10,22,info,17,palette[0],'end');
+ if(mode===5)split();else if(mode===4)conflicts();else if(mode===1)orbit();else if(mode===3)pairs();else graph();
+ svg.innerHTML=content;
+ $('pitch').value=pitch;$('yaw').value=yaw
+}
+function buttons(vals,fn,selected,toggle=false){
+ $('tools').innerHTML='<div class="switches">'+vals.map((v,i)=>'<button data-opt="'+i+'" '+(toggle?'class="tog" ':'')+' aria-pressed="'+selected(i)+'" style="--col:'+palette[i%3]+'">'+v+'</button>').join('')+'</div>';
+ $('tools').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{fn(i);update();$('tools').querySelectorAll('button')[i].focus({preventScroll:true})})
+}
+function stats(n,u,pairs){$('numbers').innerHTML='<div class="metric">'+n+' <small>'+u+'</small></div><dl>'+pairs.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'}
+function selector(){
+ let list=mode===2?ids:D.starts.map(s=>s.start);
+ $('select').innerHTML='<label for="which">'+(mode===2?'Inspect a word':'Inspect a start')+'</label><select id="which">'+list.map(i=>'<option value="'+i+'">'+(mode===2?word(i):'Start '+pad(i)+'   ·   '+D.starts[i].word)+'</option>').join('')+'</select>';
+ $('which').value=mode===2?focus>>1:focus;
+ $('which').onchange=e=>{focus=+e.target.value*(mode===2?2:1);update();$('which').focus({preventScroll:true})}
+}
+function update(){
+ document.querySelectorAll('[data-tab]').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ const s=D.starts[focus],menu=D.menus[mask],code=coding();
+ const heading=['The Independent Horizons Theorem','The Independent Horizons Theorem','The Repeated Columns Theorem','The Crossed Pairings Theorem','The Quantized Pairings Theorem','The Split Bin Theorem'][mode];
+ $('heading').textContent=heading;
+ $('dek').textContent=['Choose the times the backup must serve. Each additional time doubles the minimum number of labels on these 16 starts, even though the decoder learns the time.','Each line connects an initial direction to its first recorded wire. A zero bit says to return that wire. A one bit says to triple the recorded angle with one exchange.','Give a decoder three exchanges. It can handle its usual case and correct one other start at each time. Follow the arrows to see which words can share a decoder.','Each round count permits two pairs. A backup prepared before the round count is known must work for both arrangements.','Eight starts. Seven possible times. Each line links two starts that give identical readings at one time. Even unlimited computation needs a backup to tell them apart.','More bins can erase a distinction. Hold the two initial directions and the recovery time fixed, and change only the number of bins on each wire.'][mode];
+ $('tools').innerHTML='';$('select').innerHTML='';
+ if(mode<3)selector();
+ if(mode===0){
+ $('tools').innerHTML='';buttons(['A','B','C'],i=>mask^=bits[i],i=>!!(mask&bits[i]),true);
+ const k=bits.map((b,j)=>mask&b?s.word[j]:'').join(''),cell=menu.cells[k];
+ stats(menu.bits,menu.bits===1?'backup bit':'backup bits',[['Labels',menu.labels],['Starts per label',cell.length]]);
+ $('why').textContent='Each time is a binary coordinate. Switch a time off to merge the groups that differ only along its axis. A dot marks an unused coordinate.';
+ $('detail').innerHTML='<p>Stored label &nbsp; <b class="mono">'+(k||'empty')+'</b></p><p>Starts in this group</p><p class="mono">'+cell.map(pad).join(' · ')+'</p><p>'+(mask?'This assignment stores exactly the selected bits.':'No time was requested, so a single empty label works.')+'</p>'
+ }else if(mode===1){
+ buttons(['Time A','Time B','Time C'],i=>horizon=i,i=>i===horizon);
+ const n=D.horizons[horizon],a=s.start_numerator,u=s.records[horizon],m=s.modulus,v=s.word[horizon]==='1';
+ stats(v?'3u':'u','recovers x',[['Teal','Return u'],['Gold','Triple u']]);
+ $('why').innerHTML='Time '+letters[horizon]+' in rounds<br><span class="mono" style="font-size:13px;overflow-wrap:anywhere">'+n+'</span>';
+ $('detail').innerHTML='<p>Exact numerators in units of π / m</p><p class="mono">x &nbsp; '+a+'<br>u &nbsp; '+u+'<br>m &nbsp; '+m+'</p><p class="fact">'+recordsChecked+' / 48 integer records checked</p>';
+ }else if(mode===2){
+ buttons(['1','2','3','4'],i=>rep=i+1,i=>rep===i+1);$('tools').insertAdjacentHTML('afterbegin','<label>Starts per word</label>');
+ const w=focus>>1,center=code.centers.includes(w),moves=code.flows.filter(e=>e[center?1:0]===w);
+ stats(3-code.d,code.d===2?'bit sufficient':'bits sufficient',[['Centers',code.centers.length],['Starts',8*rep]]);
+ $('why').textContent='Teal centers keep their own starts. Each arrow sends one other start to a center. Its color identifies the only time that needs a correction. This shows an achievable cost.';
+ $('detail').innerHTML='<p><b>'+word(w)+'</b> '+(center?'keeps its '+rep+' start'+(rep===1?'':'s')+'.':'splits its starts as shown.')+'</p><ul>'+moves.map(([a,b,j])=>'<li class="mono" style="color:'+palette[j]+'">'+word(a)+' → '+word(b)+' &nbsp; Time '+letters[j]+'</li>').join('')+'</ul><p>Columns &nbsp; <b class="mono">'+code.cols.map(x=>code.d?x.toString(2).padStart(code.d,'0'):'∅').join(' · ')+'</b></p>';
+ }else if(mode===5){splitPanel()}else if(mode===4){precisionPanel()}else{
+ buttons(['1 round','2 rounds','Both'],i=>pair=i,i=>pair===i);
+ stats(pair===2?2:1,pair===2?'backup bits':'backup bit',[['Labels',pair===2?4:2],['Starts',4]]);
+ $('why').textContent=pair===2?'No two starts share a working pair in both layers. Each needs its own persistent label.':'The bright links form a cover with two labels. With one round the dashed 12 pair also works.';
+ $('detail').innerHTML='<p><b>Initial slopes</b></p><p class="mono">0 &nbsp; 1/2<br>1 &nbsp; −11/2<br>2 &nbsp; 1199/718<br>3 &nbsp; 130656229/2726446322</p><p>Each start is the next point along the same rational orbit. The one-exchange solver checks every feasible pair.</p>';
+ }
+ $('geometry').textContent=['The three axes encode the choices at A, B and C. The eight vertices are binary words. The cube describes backup assignments, with two real directions at each full word.','Angles are doubled so directions modulo π appear once around each ring. Height separates start and record. Lines join endpoints only. Two pairs at B appear coincident at screen precision. Select a start for exact values.','This is a separate family with three times, a three-exchange budget and an adjustable number of starts per word. The arrows show reassignment of labels.','Height separates two recovery times. Vertical dashed lines connect the same start. Solid links mark an optimal cover for one time. The dashed teal link is the extra feasible pair.','The seven outer points and the raised eighth point are start identifiers. Edge colors mark recovery times. L numbers and node colors show an optimal assignment of labels.','The four columns correspond to the four record wires. Teal and gold identify the two starts. Height gives the bin index on the selected grid.'][mode]+' Drag to rotate or use the sliders.';
+ $('proof').href=['Cube.md','Cube.md','Timing.md#the-repeated-columns-theorem','Crossing/README.md','Precision.md','Resolution.md#the-split-bin-theorem'][mode];
+ svg.setAttribute('aria-label',heading+'. '+$('numbers').innerText+'. '+$('geometry').textContent);
+ paint()
+}
+function home(){yaw=[29,22,29,29,14,24][mode];pitch=[26,24,26,16,66,21][mode];paint()}
+document.querySelectorAll('[data-tab]').forEach((b,i)=>b.onclick=()=>{mode=i;home();update();try{history.replaceState(null,'',['#labels','#directions','#corrections','#pairings','#precision','#resolution'][i])}catch(e){}});
+$('home').onclick=home;
+$('yaw').oninput=e=>{yaw=+e.target.value;paint()};$('pitch').oninput=e=>{pitch=+e.target.value;paint()};
+const clamp=a=>Math.max(-75,Math.min(75,a)),wrap=a=>((a+180)%360+360)%360-180;
+svg.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:yaw,b:pitch,id:e.target.closest('[data-pick]')?.dataset.pick};svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(!drag)return;yaw=wrap(Math.round(drag.a+(e.clientX-drag.x)*.48));pitch=clamp(Math.round(drag.b+(e.clientY-drag.y)*.4));paint()};
+svg.onpointerup=e=>{if(drag&&drag.id!==undefined&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5){if(mode===4)vertex=+drag.id;else focus=+drag.id*(mode===1?1:2);update()}drag=null};
+svg.onpointercancel=()=>drag=null;
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw=wrap(yaw+5*((e.key==='ArrowRight')-(e.key==='ArrowLeft')));pitch=clamp(pitch+5*((e.key==='ArrowDown')-(e.key==='ArrowUp')));paint()}};
+new ResizeObserver(paint).observe(svg);
+function bounds(r,u,l){
+ const k=Math.floor((l-1)/2),t=Math.ceil(u/k),d=Math.floor(Math.log2(1+Math.floor(r/t))),n=2**r*u;
+ const lo=Math.ceil(n/(u+2*l*r)),hi=Math.min(2**(r-d),Math.ceil(n/(u+k)));
+ return {lo,hi,n,lb:Math.ceil(Math.log2(lo)),ub:Math.ceil(Math.log2(hi))}
+}
+function lab(){
+ const [r,u,l]=['times','copies','gates'].map(x=>+$(x).value),{n,lo,hi,lb,ub}=bounds(r,u,l);
+ const range=(a,b)=>a===b?format(a):format(a)+'–'+format(b);
+ $('rv').textContent=r;$('uv').textContent=u;$('lv').textContent=l;
+ $('range').textContent=range(lb,ub)+' backup '+(lb===ub&&ub===1?'bit':'bits');
+ $('labels').textContent=range(lo,hi)+' labels for '+format(n)+' starts';
+ $('strip').innerHTML=[lb,ub-lb,r-ub].map((v,i)=>'<i style="width:'+v*100/r+'%;background:'+['#64ecdf','#ffc579','#44596f'][i]+'"></i>').join('');
+ $('labexplain').textContent=lb===r&&hi<2**r?'At least one label can be removed. Getting down to '+format(2**(r-1))+' labels would save a bit, and the lower bound rules that out.':lb===ub?'Both bounds give the same fixed backup length.':'The construction saves at least '+(r-ub)+' of the '+r+' bits. At most '+(r-lb)+' can be saved under the stated assumptions.'
+}
+for(const id of ['times','copies','gates'])$(id).oninput=lab;
+$('example').onclick=()=>{$('times').value=5;$('copies').value=31;$('gates').value=3;lab()};
+function vector(){
+ const copy=svg.cloneNode(true);copy.setAttribute('width',width);copy.setAttribute('height',height);copy.removeAttribute('tabindex');
+ return new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'})
+}
+function download(blob,ext){
+ const a=document.createElement('a');a.download='obelisk-'+['labels','directions','corrections','pairings','precision','bins'][mode]+'.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('vector').onclick=()=>download(vector(),'svg');
+$('png').onclick=async()=>{
+ const url=URL.createObjectURL(vector()),pic=new Image();
+ $('exportstatus').textContent='Rendering…';$('png').disabled=true;
+ try{pic.src=url;await pic.decode();const c=document.createElement('canvas');c.width=15360;c.height=Math.round(15360*pic.naturalHeight/pic.naturalWidth);const ctx=c.getContext('2d');ctx.drawImage(pic,0,0,c.width,c.height);
+ const png=await new Promise(resolve=>c.toBlob(resolve,'image/png'));c.width=c.height=0;if(!png)throw Error('Export unavailable');download(png,'png');$('exportstatus').textContent='Saved'}
+ catch(e){$('exportstatus').textContent='Insufficient memory. Try SVG.'}finally{URL.revokeObjectURL(url);$('png').disabled=false}
+};
+function deepLink(){const i=['#labels','#directions','#corrections','#pairings','#precision','#resolution'].indexOf(location.hash);if(i>=0){mode=i;home();update()}}
+window.addEventListener('hashchange',deepLink);deepLink()
+update();lab();
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+Local artifact verification, date 2026-12-12 CST
+Gravity-Orthogonality 18 unmatched [] e8743eb2b1c0907398111ef67710aa6d789c3a6aa27198aa7a0af9617ab793ca
+Grouping 34 unmatched [] a6fc0bb467a997318d04731ed3584b9781ac69f0f06f25768c305bd470f1faf7
+Edge-Parity 14 unmatched [] 8dc04c24fb2277ea8db40ecac53248c793a5e8bc93858bb01cad0282dc89e47c
+Transfer 44 unmatched [] be798a56722438b0b6c7f995f07fda4e6aa2fbc5c51e9234a10fe38738d6cb74
+Petersen 18 unmatched [] 9187df0dfe7b1f8e9c8ea531944986fd78d8dd89ae0674d155a468f9055459ca
+Five-Circles 9 unmatched [] 52f7bbf4e6103dd9c73a3c1a1522ffcf3596a549378f55bb4e01d2d26b0204ff
+Gravity-Identity 8 unmatched [] 6290cf5ff33b9658069a54a0affdb7818adfb1ed6452ea38b4bffebfc8766a27
+Gravity-Fusion 6 unmatched [] ee739d0dc5e626403596b1347d5d4213c11052b2771f14168c5abb05a4de86d0
+Charge-Removal 10 unmatched [] 8c3b38ca7f422c45df6446e34541c124b91f960ff6363a1dba532691c5c33cbd
+Charge-Separation 7 unmatched [] dd20b1774db3f2e363ac95556d41331ac4766c013df54156c382e3f30a257b0c
+Neutral-Records 8 unmatched [] 59ee9746f43c1c7875f078eadfa32e8ffaef043ce248bd76470d1ea4bbfced8a
+Composition-Cost 9 unmatched [] b4f909951491a87a0033957f3c6010ba88d70881dedd723dbd8c6ef8d19e9245
+origin 11 unmatched [] aed4d64e5376d895ad936718e053e34f6b586de968d3c3f86fa43d9a85a1889e
+profile-identity 5 unmatched [] e53c6b8ba0c3a94aed33d99ea4c05621f49e3a1c6b960bbbd026855a9b559d0f
+reciprocity 13 unmatched [] 8ff71131217f4b5c4a436b8ef2c15e4d974c59063037fb1fb42824f737a87008
+relation 13 unmatched [] 8bc8cdc78cbe7b9db064c1cbb360e6ba4964960876e8507576d977945cc32101
+recursive-otherness 11 unmatched [] a825767809866a67bceed0c55d3c78becd9069c9af49d24d8e0e49f8fb62eea7
+witness 11 unmatched [] 509c691ed1e2a723c405462e24d3531516f8d33d0de29b16ab907e2692802078
+
+---- pair-memory/menus.py c23986edad313bc7dc7a612c59732d348c5fd103eaebe4ecc235f353c503df84
+720 symplectic maps. Odd dependencies: 10 grids and 6 Petersen menus.
+lines | 2 qubits | 3 qubits | 4 qubits
+0 | 1 | 0 | 0
+1 | 15 | 0 | 0
+2 | 105 | 0 | 0
+3 | 455 | 0 | 0
+4 | 1365 | 0 | 0
+5 | 3003 | 0 | 0
+6 | 4995 | 0 | 10
+7 | 6345 | 0 | 90
+8 | 6075 | 0 | 360
+9 | 4165 | 0 | 840
+10 | 1782 | 6 | 1215
+11 | 300 | 0 | 1065
+12 | 20 | 0 | 435
+13 | 0 | 0 | 105
+14 | 0 | 0 | 15
+15 | 0 | 0 | 1
+total | 28626 | 6 | 4136
+Three-qubit certificate: integer phases, 10 products and 4096 calibrated moments passed.
+Alternating forms compatible with Petersen lines: zero and the original pairing.
+Petersen plus one: all 10 generator commutations verified and all 15 labels generated.
+Petersen cycle and star, zero-based line IDs: [1, 2, 8, 6, 13, 4, 12, 9, 3, 10]
+pair-memory/menus.py exit 0
+
+---- minimum-recovery/balance/audit.py eac27c9a1fa4628d9d757d084feb30d0222c6d4d67d7a94a583e7bc36717a53d
+First.two_probe: n, labeled tables, qualifying tables, anchors, ordered (a,b,c,z)
+0, 1, 0, 0, 0
+1, 1, 0, 0, 0
+2, 2, 0, 0, 0
+3, 8, 0, 0, 0
+4, 64, 4, 12, 24
+5, 1024, 0, 0, 0
+6, 32768, 0, 0, 0
+Symplectic n=4, silent=0, pair distance=2, margins exact, positive pairs closed=3/3, active pairs closed=3/3
+  edge-containing active triples, raw sign bias: {4: 1}
+  triangles only: {4: 1}
+Symplectic n=16, silent=0, pair distance=8, margins exact, positive pairs closed=60/60, active pairs closed=105/105
+  edge-containing active triples, raw sign bias: {0: 420, 16: 20}
+  triangles only: {0: 60, 16: 20}
+Latin n=36, silent=0, pair distance=18, margins exact, positive pairs closed=0/315, active pairs closed=0/595
+  edge-containing active triples, raw sign bias: {-28: 1, -12: 336, -4: 2304, 4: 2744, 12: 600}
+  triangles only: {-28: 1, -12: 24, -4: 96, 4: 536, 12: 288}
+  minimum=-28, IDs=(3, 18, 21), coordinates=((0, 3), (3, 0), (3, 3)), patterns 000..111=[1, 8, 8, 1, 8, 1, 1, 8]
+Twisted n=64, silent=0, pair distance=32, margins exact, positive pairs closed=288/1008, active pairs closed=513/1953
+  edge-containing active triples, raw sign bias: {-32: 480, 0: 34080, 32: 960, 64: 96}
+  triangles only: {0: 4800, 32: 480, 64: 96}
+  minimum=-32, IDs=(4, 39, 1), coordinates=((0, 4), (4, 7), (0, 1)), patterns 000..111=[4, 12, 12, 4, 12, 4, 4, 12]
+minimum-recovery/balance/audit.py exit 0
+
+---- minimum-recovery/gravity/verify.py 608de79f1d93d0761e27b9e192efb0dd7e086429e925656601b497f3be15e9f2
+SymPy 1.14.0
+Cosine accelerations -2b and c-a, area acceleration -a-c
+Curvature ranks: traces 9, shear 10, joined 19, +timelike 20
+Determinant with timelike datum: 16698832846848/15625
+Exterior tide: 9 zero traces, radial contrast 0, tangential contrast -6
+Timelike only: 19 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 20, 21)
+Light and timelike: 19 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20)
+Mixed determinant: -559872
+Timelike determinant: -9685512225/4194304
+Schwarzschild metric to tetrad: K = diag(-3,3) m/r^3, chi = 6 m/r
+q=1: two histories in 256, removing x leaves chi=2
+minimum-recovery/gravity/verify.py exit 0
+
+---- gravity-five-circles/discordance.py d27d3d4532d30f540bea5712dc7f04d83dc6153b3a78ee943209be9572c798a8
+Example yes probabilities: 5/8 21/40
+Discordance: 79/160 P-only given discordance: 95/158
+First passing number of discordances: 316
+Reject equality if P-only count <= 140 or >= 176
+Null size 0.0487922638; power 0.9515338215
+Best smaller count 314 power 0.9497094913
+Expected number of independent pairs for this alternative 640 640.0
+gravity-five-circles/discordance.py exit 0
+
+---- gravity-five-circles/verify.py d7f5e16c8a8746c3cf30d53f1bb60725ad92e2347b630c850e5dac911fed5c54
+Timelike frame determinant -32 and all rest-plane bases verified.
+All 4,096 directed subsets agree with the rank formula.
+Complete subsets by size: {9: 128, 10: 60, 11: 12, 12: 1}
+Five circles rank: 9   Any one omitted:
+ABC 8 hidden vector [1/5, 1/5, 0, 1/5, 1, 0, 1, 1, 1, 0]
+ABD 8 hidden vector [0, 0, 0, 1/5, 0, 0, 1, 0, 1, 0]
+BAC 7 hidden vector [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+CAD 7 hidden vector [0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+DAB 7 hidden vector [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+Rank for all 32 scan masks (ABC has weight 1):
+[0, 2, 2, 3, 2, 4, 4, 5, 2, 4, 4, 5, 4, 6, 6, 7, 2, 4, 4, 5, 4, 6, 6, 7, 4, 6, 6, 7, 6, 8, 8, 9]
+All 792 five-circle sets by rank: [(6, 48), (7, 204), (8, 372), (9, 168)]
+Energy and geometry totals, N=5: [(3/4, 3/4), (3/4, 3/4)]
+Energy and geometry totals, N=5: [(3/4, 1/4), (3/4, 5/4)]
+gravity-five-circles/verify.py exit 0
+
+---- gravity-fusion/verify.py ae5cf47a1d5256342b1775ea7578e05f46ebc85bf6a97915d0633fb00596851c
+Metric differentiated. G = diag(1,-1,0,0)/R^2. Positive comoving dust is covariantly constant.
+Actual ABC plane. Opposite ordered gaps (energy, geometry) = (0, +/-15/(4 sqrt(2) R^2)).
+Normal Hessian jumps annihilate their normal identically. Example spacelike normal gives rank six.
+10 future packet stresses span all 10 symmetric components. Contact ranks 4, 7, 9.
+20 signed labels. 19 unlike fusions connect all gains. Deleting any path edge permits two gains.
+All 19 collisions have a spacelike normal of squared norm 3, matching stress flux and opposite charges.
+Hidden pair term passes vacuum collisions and all side walls. A comoving spectator exposes it.
+Nonzero common gap 5*sqrt(66)*rho/11 geometric gap 0
+Nonzero common gap 5*sqrt(66)*rho/11 geometric gap 5*sqrt(66)/(8*R**2)
+Two neutral output tags: equal total momentum, normal geometric energy flux 2 vs 4.
+A fixed input velocity has energy gap 105/64 but geometry gaps 105/64 vs 210/64.
+gravity-fusion/verify.py exit 0
+
+---- gravity-identity/verify.py e48af328eeabc0d77799aa31a718aa2f7be9c63b632421c7bc565ce097aae5fe
+36 exact analog gap checks. Cumulative ranks 4, 7, 9. Kernel exactly the metric.
+At S=8, opposite xx or xy examples attain 99.9% of the separate upper bounds.
+Falsifier: equal normalized energy gap 1 on circles with gains 1/2 and 2 gives bits 0,1.
+Static spatial sphere: mixed G = diag(-3,-1,-1,-1)*b^2/4. Flat control b=0.
+Static spherical metric differentiated with two arbitrary radial functions.
+All mixed field components, charge reversal, angular sectional curvature verified.
+Uncharged Ricci-flat control: every deficit gap vanishes for any m; angular tide = 2*m/r**3.
+gravity-identity/verify.py exit 0
+
+---- forcing/grouping/verify.py 9e8f9688410601b909e584612c4f3624d78d4718460345daf8ec45d91d9937ed
+Four definition bodies agree with reduction (whitespace ignored).
+64 signed record pairs agree on incidence contrast, B and K.
+Five silences have rank 5. Signed maximal minors: (0, -1, -1, -1, 1, 0)
+6,561 bag pairs checked. Fixed-probe collision gives 1 vs 2.
+Both bracket conventions agree on 32,805 label and bag triples.
+4,096 probe and input pairs, 8 distinct local laws. Pair outputs 3 vs 5, triple outputs 0 vs 7.
+forcing/grouping/verify.py exit 0
+
+---- forcing/transfer/verify.py 740cc64734c74251a0f825fd4dc2e88df6fa6c3eb57b042aa8f5cf8a330fa93f
+One register: 961 pairs. (first, second, total) in T powers: [(2, 2, 0), (2, 2, 4)]
+Six unordered gate pairs (centrality relative to the pair): {'trivial': 3, 'central': 2, 'noncentral': 1}
+Encoded U,V and inverses: 7225 ordered loop pairs, three starts each.
+UUU, VV prefix forms: [(3, 0, 0), (3, 2, 6), (0, 2, 6), (0, 0, 6)]
+VV, UUU prefix forms: [(0, 2, 0), (3, 2, 0), (3, 0, -6), (0, 0, -6)]
+Record programs: 14641 ordered pairs. Four probes separate 89 bags.
+Quadratic commutator and complement: 6561 label and input pairs.
+Direct command table: 5329 input pairs. Joint copies give 1, 16, 81, 256.
+forcing/transfer/verify.py exit 0
+
+---- forcing/transfer/rigidity.py 81ab90da19159a77b3c66e1c488d59b8371082456b5da7b2913cf02ce77f7706
+1x1      64 pairs     0 false zeros     0 missed zeros
+1x2     512 pairs     0 false zeros     0 missed zeros
+2x1     512 pairs     0 false zeros     0 missed zeros
+1x3    4096 pairs     0 false zeros     0 missed zeros
+3x1    4096 pairs     0 false zeros     0 missed zeros
+1x4   32768 pairs     0 false zeros     0 missed zeros
+2x2    4096 pairs   128 false zeros     0 missed zeros
+4x1   32768 pairs     0 false zeros     0 missed zeros
+Identical flat labels ['A', '-B', 'B', '-A']
+count(as, bt) = 8    count(a, btsB) = 0
+forcing/transfer/rigidity.py exit 0
+
+---- charge-removal/verify.py 22249985e92d499520126a2e2dffb57f3bc5144e3ce86b26e8015e8ec363dec3
+legs 1 labels 2 ambiguous pairs 0
+legs 2 labels 3 ambiguous pairs 1
+legs 3 labels 8 ambiguous pairs 0
+legs 4 labels 13 ambiguous pairs 3
+legs 5 labels 32 ambiguous pairs 0
+legs 6 labels 54 ambiguous pairs 10
+legs 7 labels 128 ambiguous pairs 0
+legs 8 labels 221 ambiguous pairs 35
+legs 9 labels 512 ambiguous pairs 0
+legs 10 labels 898 ambiguous pairs 126
+exchange 0 to 1 trace distance 1/2
+exchange 0 to -1 trace distance 1/2
+Discarding a sharp leg kills all cross-bit matrix units.
+Distinct response lines and proper half-turn verified.
+All checks passed.
+charge-removal/verify.py exit 0
+
+---- neutral-records/verify.py 7554ab912affbd8079bf512d1b3da0e068f31d656d781efcad91dec878658675
+Minimum leg support {'I': 0, 'Z': 1, 'X': 2, 'Y': 2}
+1 pairs, invariant basis size 2 at cost two 1
+2 pairs, invariant basis size 8 at cost two 3
+3 pairs, invariant basis size 32 at cost two 6
+4 pairs, invariant basis size 128 at cost two 10
+5 pairs, invariant basis size 512 at cost two 15
+6 pairs, invariant basis size 2048 at cost two 21
+Off-diagonal units vanish in either bank, n = 1..3
+Half turn verified. Contact constraint ranks 9,9,10. Comoving control 9.
+Neutral exchange distinguishes both phase signs. All checks passed.
+neutral-records/verify.py exit 0
+
+---- charge-separation/verify.py 522fadc555d9aace6cef66eb9ae4aaedc2b6940b2318805b2f62ab7c886379a1
+labels 1 rank counts 0/2/4/6 1 0 0 0
+labels 2 rank counts 0/2/4/6 1 1 0 0
+labels 3 rank counts 0/2/4/6 1 7 0 0
+labels 4 rank counts 0/2/4/6 1 35 28 0
+labels 5 rank counts 0/2/4/6 1 155 868 0
+labels 6 rank counts 0/2/4/6 1 651 18228 13888
+no bridge reach X2 from Z1 None transfer ordered frame None
+five turns reach X2 from Z1 3 transfer ordered frame 9
+all turns reach X2 from Z1 1 transfer ordered frame 3
+X,Y,Z at steps 0..9 [['XI', 'YI', 'ZI'], ['-YX', 'XX', 'ZI'], ['ZX', 'XX', 'YI'], ['ZX', '-YX', 'XI'], ['-ZY', 'YY', 'XI'], ['IZ', 'YY', '-YX'], ['IZ', '-ZY', 'ZX'], ['IY', 'ZZ', 'ZX'], ['IX', 'ZZ', '-ZY'], ['IX', 'IY', 'IZ']]
+Final unitary = -(1+i)/sqrt(2) * SWAP
+All reachable fixed-total sectors fit 5 levels and restore the reference.
+charge-separation/verify.py exit 0
+
+---- composition-cost/verify.py 2ab2d8fe5d345e6a2f5e0f8e32ce009a5b44c541ad396a5f040d34f52194b598
+Exact short multiset and reachable target checks in F2^4: 17745 with nonempty peel: 3360
+Chain 1 signed states at depth 0 1 exact threshold 1
+Chain 2 signed states at depth 2 13 exact threshold 3
+Three axes, step 1 nonzero coefficients 2 fidelity 0.25
+Three axes, step 2 nonzero coefficients 4 fidelity 0.125
+Three axes, step 3 nonzero coefficients 8 fidelity 0.25
+Three axes, step 4 nonzero coefficients 4 fidelity 0.5
+Three axes, step 5 nonzero coefficients 2 fidelity 1.0
+Chain 3 signed states at depth 4 154 exact threshold 5
+Chain 4 signed states at depth 6 1534 exact threshold 7
+Non-Clifford ancilla-assisted numerical trials: 1000
+All hub targets through 6 qubits and all nonempty block sizes passed.
+composition-cost/verify.py exit 0
+
+---- pair-memory/verify.py 7d6057d2bd7be5ebcf70d67f2a1af99c0dcb206f88572e2fe62cbdbd06a57c53
+1 cells: 4 offsets invisible before intervention, all separated by each of 3 flips
+2 cells: 16 offsets invisible before intervention, all separated by each of 15 flips
+3 cells: 64 offsets invisible before intervention, all separated by each of 63 flips
+rank 2: 24 routes, 21 off-diagonal signatures, 6 anchored mod-four signatures
+rank 3: 40320 routes, 40313 off-diagonal signatures, 512 anchored mod-four signatures
+1 cells: direct complex matrices passed 64 signed moments including marginals
+  0 Bell pairs: local dimension 4, 4 classical shares per side
+  1 Bell pairs: local dimension 2, 1 classical shares per side
+2 cells: direct complex matrices passed 4096 signed moments including marginals
+  0 Bell pairs: local dimension 16, 16 classical shares per side
+  1 Bell pairs: local dimension 8, 4 classical shares per side
+  2 Bell pairs: local dimension 4, 1 classical shares per side
+3 cells: direct complex matrices passed 262144 signed moments including marginals
+  0 Bell pairs: local dimension 64, 64 classical shares per side
+  1 Bell pairs: local dimension 32, 16 classical shares per side
+  2 Bell pairs: local dimension 16, 4 classical shares per side
+  3 Bell pairs: local dimension 8, 1 classical shares per side
+Nondegenerate forms: [(0, 1), (8, 15), (10, 12)]
+2 cells: lines violated by 32768 choices of signs: [(3, 640), (4, 1920), (5, 2304), (6, 3840), (7, 7680), (8, 7680), (9, 3840), (10, 2304), (11, 1920), (12, 640)]
+2 cells: anticommuting lines for 64 alternating forms: [(0, 2), (6, 20), (8, 30), (10, 12)]
+Canonical sign conflicts: [(5, 10, 15), (6, 11, 13), (7, 9, 14)]
+Born-rule error with exact one-question calibration: 3 / 45 = 1 / 15
+15-state control: every off-diagonal moment = -1/15, all compatible checks exact
+pair-memory/verify.py exit 0
+
+---- pair-memory/pooling/check.py b2b7d8f76c6c8e5a1534765cdd0500a62099644f00ac70b0ddbfdb7cabdd4c78
+cells 1 contexts 3 nonempty proper menus 6 all joint histograms agree
+cells 2 contexts 5 nonempty proper menus 30 all joint histograms agree
+cells 3 contexts 9 nonempty proper menus 510 all joint histograms agree
+rows 1 all relinking budgets 0 to 1 verified
+rows 2 all relinking budgets 0 to 2 verified
+rows 3 all relinking budgets 0 to 3 verified
+rows 4 all relinking budgets 0 to 4 verified
+rows 5 all relinking budgets 0 to 5 verified
+rows 6 all relinking budgets 0 to 6 verified
+rows 7 all relinking budgets 0 to 7 verified
+rows 8 all relinking budgets 0 to 8 verified
+rows 9 all relinking budgets 0 to 9 verified
+pair-memory/pooling/check.py exit 0
+
+---- minimum-recovery/origin/verify.py 4137c9c59a1a7866f5a442300d50858c1c455bb975d212841935a103528c06de
+16 transvections including identity. Group order 720 by both methods.
+Full orbits {0}, W minus {0}. Fixing A,B,C,D pointwise: 16 singleton orbits.
+Ordered nonzero pairs at distances 0,1,2: [15, 120, 90]
+65536 subsets. Each row excludes zero. Adding zero shifts size by one.
+rank 0 size=count 0=1
+rank 1 size=count 1=15
+rank 2 size=count 2=105 3=35
+rank 3 size=count 3=420 4=525 5=315 6=105 7=15
+rank 4 size=count 4=840 5=2688 6=4900 7=6420 8=6435 9=5005 10=3003 11=1365 12=455 13=105 14=15 15=1
+62464 spanning subsets including 31232 without zero.
+Spanning subsets invariant under all transvections: W minus {0}, W.
+Zero-free spanning subsets closed under their own transvections by size: {6: 10, 10: 6, 15: 1}
+Full group orbits of zero-free spanning subsets by size: {4: 4, 5: 12, 6: 19, 7: 23, 8: 24, 9: 21, 10: 15, 11: 9, 12: 5, 13: 2, 14: 1, 15: 1} total 136
+Weak = setwise stabilizer fixes no common nonzero profile in W.
+Indispensable XOR fixed on all 136 representatives; nonzero iff any indispensable.
+6840 sets have indispensable originals. None weak.
+Spanning sets surviving every single deletion at minimal size 5: 168
+Bipartite spanning sets surviving every single deletion: 60 all survive deleting both endpoints of any edge.
+Weak sets by size: {5: 78, 6: 190, 9: 190, 10: 78, 12: 35, 15: 1} total 572
+Weak orbits by size: {5: 2, 6: 3, 9: 3, 10: 2, 12: 2, 15: 1} total 13
+Minimum weak size 5 and weak bipartite size 6
+Weak bipartite sets by size: {6: 60} orbits 1
+0011 = A xor C xor D, hits C,D. 1100 = A xor B xor D, hits A,B.
+Path reversal identifies the two five-object graphs, each with a triangle.
+Holding A,B,C,D fixed, 0011 is original in the first and derived-only in the second.
+Fifth response and indispensable originals: 0001:BD 0011:B 0110:BC 0111:AB 1000:AC 1001:- 1011:D 1100:C 1101:A 1110:CD 1111:AD
+Only 1001 passes weak among the 11, giving C5 with stabilizer order 10.
+C6 on A,B,C,D,A xor C,B xor D passes weak with no indispensable, stabilizer order 12.
+All 25 deletion cases checked against all 16 possible orthogonality witnesses.
+minimum-recovery/origin/verify.py exit 0
+
+---- minimum-recovery/identity/check.py f82e4281673c10d08f638b8b13768211bdb95ec2a42f01b3a8c9e030223fe7bd
+fifth=AB    hits=ABC   triangle    profiles=16
+fifth=AC    hits=D     binary      profiles=16
+fifth=BC    hits=ABCD  triangle    profiles=16
+fifth=ABC   hits=ACD   triangle    profiles=16
+fifth=AD    hits=BC    triangle    profiles=16
+fifth=BD    hits=A     binary      profiles=16
+fifth=ABD   hits=AB    triangle    profiles=16
+fifth=CD    hits=BCD   triangle    profiles=16
+fifth=ACD   hits=CD    triangle    profiles=16
+fifth=BCD   hits=ABD   triangle    profiles=16
+fifth=ABCD  hits=AD    five-cycle  profiles=16
+All eleven choices passed. 2 bipartite, 8 with triangles, 1 five-cycle.
+minimum-recovery/identity/check.py exit 0
+
+---- minimum-recovery/witness/verify.py af082aaf0383193d29b953f72f9d9dcbf32f01d4224b20d17bd63f8480c1523f
+Bare comparisons on 0 through 6 labelled vertices
+n | graphs | marked pairs | positive pairs | external witness | no external | positive without external
+0 | 1 | 0 | 0 | 0 | 0 | 0
+1 | 1 | 0 | 0 | 0 | 0 | 0
+2 | 2 | 2 | 1 | 0 | 2 | 1
+3 | 8 | 24 | 12 | 12 | 12 | 6
+4 | 64 | 384 | 192 | 288 | 96 | 48
+5 | 1024 | 10240 | 5120 | 8960 | 1280 | 640
+6 | 32768 | 491520 | 245760 | 460800 | 30720 | 15360
+Total | 33868 | 502170 | 251085 | 470060 | 32110 | 16055
+Transposition fails iff an external witness exists. Both endpoints witness every positive pair.
+Alternating comparison algebra of the four-vertex path
+Survivor sets omitting zero: 32768
+Generating: 31232 Nongenerating: 1536
+Inclusion-minimal deletions destroying generation by size: {8: 15}
+These coincide with the 15 distinct witness families.
+Every family spans and has its defining profile as unique common detector.
+Internal subalgebras by size: {1: 1, 4: 20, 16: 1}
+Every active profile belongs to four cells and the full space.
+For each witness pair, three cells keep the distinction while omitting both witnesses.
+Unique complementary partner tests: 120 (4 pairs per family)
+Proper subdeletions preserving generation: 3825 (255 per family)
+Full family deletions: 15 each with 8 reachable and 4 internal profiles.
+Generating subfamilies by size, per family: {4: 56, 5: 56, 6: 28, 7: 8, 8: 1}
+Inclusion-minimal generating subfamilies per family: 56, all of size 4.
+All 840 bases occur in exactly one witness family.
+minimum-recovery/witness/verify.py exit 0
+
+---- minimum-recovery/reciprocity/verify.py 7129f5c5597e6f70eead9f5aa07295d8daeaee84a02b95e5ed0750f91d9e1f70
+0011 full 16 removed:reachable/internal A=16/16 B=8/4 C=16/16 D=16/16 E=16/16
+1001 full 16 removed:reachable/internal A=16/16 B=16/16 C=16/16 D=16/16 E=16/16
+C6 full 16 removed:reachable/internal A=16/16 B=16/16 C=16/16 D=16/16 F=16/16 G=16/16
+K2 full 4 removed:reachable/internal A=2/1 B=2/1
+K3 full 4 removed:reachable/internal A=4/4 B=4/4 C=4/4
+K4 full 16 removed:reachable/internal A=8/4 B=8/4 C=8/4 D=8/4
+Zero-free spanning sets 31232 with at least one indispensable 6840
+Marked deletions 239760
+Indispensable 16/8/4 11040 dispensable 16/16/16 228720
+Hidden witness type composite only 480
+Hidden witness type silent original 6480
+Hidden witness type twins without a silent original 4080
+Set size | indispensable deletions | dispensable deletions
+4 | 3360 | 0
+5 | 4200 | 9240
+6 | 2520 | 26880
+7 | 840 | 44100
+8 | 120 | 51360
+9 | 0 | 45045
+10 | 0 | 30030
+11 | 0 | 15015
+12 | 0 | 5460
+13 | 0 | 1365
+14 | 0 | 210
+15 | 0 | 15
+minimum-recovery/reciprocity/verify.py exit 0
+
+---- minimum-recovery/relation/verify.py e892665492c0fa532117332d4ef6dd4a4c397ed9cddfa633e2688fd5eedf7a9f
+n, tables, external records, fixed points, external-only fixed points, majority exact on every pair
+2, 2, 1, 2, 1, 1
+3, 8, 4, 5, 4, 4
+4, 64, 32, 15, 8, 8
+5, 1024, 512, 52, 31, 16
+6, 32768, 16384, 203, 107, 47
+Completed tables for every labelled graph with 2 through 5 generators, including repeats across graphs
+Profile count, matches minus disagreements, distinct unordered pairs tested
+4, -2, 594
+4, 2, 594
+16, -2, 53760
+16, 2, 53760
+Both decoders succeeded on 108708 pairs.
+minimum-recovery/relation/verify.py exit 0
+
+---- minimum-recovery/recursive-otherness/counterexample.py 17eb6f43358e81864637537c53ca3c29fdf7f320454a378d26d072c625d9250f
+ABCDPQRUV maps to ABCDPQRUV
+ABCDPQRUV maps to ABCDQPRVU
+Every edge has a unique name, each vertex is an edge name, all rows distinct.
+Bipartition ACRUV BDPQ
+362880 permutations checked. 2 automorphisms. Both preserve names.
+minimum-recovery/recursive-otherness/counterexample.py exit 0
+
+---- minimum-recovery/recursive-otherness/verify.py 364c9676a3bddea082874dfd3a9662356a6c8ad7a3abef6b70cd3489216b6455
+rank 2: profiles=4, alpha(nonzero)=1, chi=3, difference bits=2
+rank 4: profiles=16, alpha(nonzero)=3, chi=5, difference bits=3
+rank 6: profiles=64, alpha(nonzero)=7, chi=9, difference bits=4
+n=2: 1 graphs, rank counts {2: 1}
+n=3: 7 graphs, rank counts {2: 7}
+n=4: 63 graphs, rank counts {2: 35, 4: 28}
+n=5: 1023 graphs, rank counts {2: 155, 4: 868}
+n=6: 32767 graphs, rank counts {2: 651, 4: 18228, 6: 13888}
+33861 nonempty labeled simple graphs verified
+Start with inequality on n labels. Compare second closure sizes.
+n=2: first=4, induced=4, reset=16
+n=4: first=16, induced=16, reset=65536
+n=16: first=65536, induced=65536, reset=2^65536 (by I+J identity)
+minimum-recovery/recursive-otherness/verify.py exit 0
+
+---- minimum-recovery/realization/verify.py abf4864836eb49abf38506df09fdafb6f468347df67590770290fa05163dfb7c
+Collection 1 : 96 rows, 40 distinct triples, 10 joins
+Joint counts. Rows AB. Columns BC. Order 0 X Z Y
+0 24  8  8  8
+X  8  8  0  0
+Z  8  0  8  0
+Y  8  0  0  8
+All distinct: 0
+Collection 2 : 96 rows, 64 distinct triples, 16 joins
+Joint counts. Rows AB. Columns BC. Order 0 X Z Y
+0 36  4  4  4
+X  4  4  4  4
+Z  4  4  4  4
+Y  4  4  4  4
+All distinct: 24
+Both supports closed under 256 common maps and 27 slot maps. Counts invariant under 24 x 6 renamings.
+Of 64 extensions of the ten joins, just two respect all renamings.
+All ordered pair projections and every one-slot deletion checked for 2 through 7 slots (deletions from 3 up).
+Bounds and parity checked on 243848 candidate counts for N from 0 to 15.
+minimum-recovery/realization/verify.py exit 0
+
+---- minimum-recovery/realization/menus.py 43d69309b68a11eb42825b8bbef1483dead59d6929ab3e90c25592619767e5bd
+Subgroups of S4: 30
+Conjugacy class sizes: [1, 3, 6, 6, 8]
+Renaming-invariant subgroups, ordered by size:
+I size 1 report actions 1 lifts per action 1
+V4 size 4 report actions 1 lifts per action 4
+A4 size 12 report actions 3 lifts per action 4
+S4 size 24 report actions 6 lifts per action 4
+All 24 substitutions preserve the join on all 64 triples.
+All 16 single endpoint-pair probes give identical supports and normalized counts.
+Two reports separate the menus on 6 of 16 ordered inputs, precisely the distinct nonzero pairs.
+Retaining only the joined output hides the difference on all 16 inputs.
+A4 substitutions exchanging X and Z while fixing Y: 0
+S4 substitutions exchanging X and Z while fixing Y: 4
+minimum-recovery/realization/menus.py exit 0

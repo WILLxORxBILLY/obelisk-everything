@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Delayed Erasure Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(390px,1fr);gap:15px}
+.card .cap{gap:10px}.card h2{font-size:18px;margin:0}
+#home,#export{padding:6px 10px;min-height:30px;font-size:13px}
+input{accent-color:var(--a);min-width:55px}
+#budget{width:clamp(110px,15vw,210px)}#budgetValue{min-width:57px;font:640 15px var(--mono);color:var(--a)}
+.section{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.metrics small{letter-spacing:.07em;display:block}
+.metrics b{font:630 26px/1.4 var(--mono);color:var(--a)}
+.metrics div:last-child b{color:#ffbf79}
+#word{font:600 15px/1.7 var(--mono);letter-spacing:.05em;word-break:break-all;color:#69839f;margin:7px 0 10px}
+#word span{color:var(--ink)}#word b{background:var(--a);color:#07111e;padding:2px 2px;border-radius:3px}
+#trace{font:590 14px/1.45 var(--mono);margin:8px 0;overflow-wrap:anywhere}
+#trace div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:4px;padding:3px 0}
+#trace label{color:var(--sub);font-size:12px}
+#trace b{color:var(--b)}
+#now{color:var(--a);font:620 14px var(--mono)}
+#ledger{margin-bottom:8px}#summary{margin-top:5px}
+#explain{border-left:3px solid var(--a);padding:3px 0 3px 12px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.card .cap,.play{padding:9px 10px;gap:7px}.play button{padding:6px 9px}article{padding:14px}.metrics small{font-size:10px}.metrics b{font-size:21px}#meter{font-size:12px}.tools button{font-size:13px}.intro{font-size:15px}#trace div{grid-template-columns:65px minmax(0,1fr)}#trace{font-size:13px}.brand{font-size:12px}.cap small{font-size:10px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Minimality</span><nav><a href="index.html">Overview ↗</a><a href="Depth.lean">Lean proof ↗</a></nav></header>
+<h1>The Delayed Erasure Theorem</h1>
+<p class="intro">A machine can pass every test up to any chosen length and still forget every starting state. Each return to the origin spends one unit of memory. Spend the last unit and enter <strong>E</strong>, where every question gives 0 forever.</p>
+<div class="between tools">
+<label class="row"><small>Return budget</small><input id="budget" type="range" min="1" max="10" value="3"><span id="budgetValue"></span></label>
+<div class="row"><button id="reset">Shortest reset</button><button id="split">First disagreement</button><button id="finish">To end →</button></div>
+</div>
+<div class="grid">
+<section class="card">
+<div class="between cap"><h2>Possible futures</h2><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="chart" viewBox="0 0 680 512" tabindex="0" role="img" aria-label="3D trajectories using the XZ and ZY change bits and remaining budget. Drag or press arrow keys to rotate." xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="play"><button id="prev" aria-label="Previous step">←</button><input id="step" type="range" min="0" value="6" aria-label="Trial step"><button id="next" aria-label="Next step">→</button><span id="meter"></span></div>
+<div class="between cap"><span>Drag or use arrow keys to rotate.</span><small>Height = remaining budget</small></div>
+</section>
+<article>
+<div class="metrics"><div><small>Futures</small><b id="states"></b></div><div><small>Agree to</small><b id="limit"></b></div><div><small>Reset cost</small><b id="cost"></b></div></div>
+<div class="section">
+<div class="between"><small id="trial"></small><span id="now"></span></div>
+<div id="word"></div>
+<table><thead><tr><th>Start</th><th>Before</th><th>Read</th><th>After</th><th>Budget</th></tr></thead><tbody id="ledger"></tbody></table>
+<p id="summary"></p>
+</div>
+<div class="section"><h2>Changes from the origin</h2>
+<div id="trace"></div>
+<p id="explain"></p>
+</div>
+</article>
+</div>
+<div class="twin">
+<article><small>01 / The projection</small><h2>Why every level counts</h2>
+<p>The two horizontal coordinates are the changes on fresh XZ and ZY trials. Each positive level contains 0 at 11, X at 01, Z at 00 and Y at 10. E sits at 00 on level zero. Different names on a positive level are already distinguishable. To separate copies of a name at different heights, ask that active name to reach the origin, then use XX pairs until only the lower copy is exhausted. XZ now separates them.</p></article>
+<article><small>02 / The exact cost</small><h2>One arrival per question</h2>
+<p>Imagine the original four starts continuing forever, even past exhaustion. Each question permutes them, so exactly one reaches the origin on each step. To erase all four, each needs at least m arrivals. This takes at least 4m questions. XXZX gives one arrival to each in four steps. Repeating the block m times also erases every lower level.</p></article>
+<article><small>03 / The trial</small><h2>Why the difference appears late</h2>
+<p>Starting at 0, each return takes at least two questions. Repeated X reaches E in 2m questions. E and 0 agree on the next reading, so every word through length 2m + 1 has the same record in both machines. The final XZ in the disagreement trial reveals the split. The four-start table follows the machine with the budget.</p></article>
+<article><small>04 / The rule</small><h2>Where the pictures come from</h2>
+<p>Before moving, answer 1 only at an active name different from the question. From 0 adopt the name asked. From a different active name go to the third. From the same name return to 0 and spend one unit. The original machine ignores the budget. The slider shows the first ten positive budgets. The proof allows arbitrarily large ones.</p></article>
+</div>
+<footer><span>Coordinates show change outcomes and a count. The trajectory colors identify the four initial states.</span><a href="Depth.lean">The Delayed Erasure Theorem ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),svg=$('chart'),names=['0','X','Z','Y'],colors=['#63edc8','#6acbff','#ffbf79','#cf9eff'],ink='#eff6ff',sub='#b0c6da',alert='#ff94b4';
+let m=3,t=6,mode=0,az=.57,el=.36,drag;
+const word=()=>mode?'X'.repeat(2*m)+'XZ':'XXZX'.repeat(m);
+const label=([p,k])=>k?names[p]:'E';
+const read=([p,k],i)=>+(k>0&&p!==0&&p!==i);
+const step=([p,k],i)=>k?[p^i,k-(p===i?1:0)]:[0,0];
+function run(p,k,w){
+ const s=[[p,k]],a=[],d=[];
+ for(const q of w){let i=names.indexOf(q),b=read(s.at(-1),i);if(a.length)d.push(a.at(-1)^b);a.push(b);s.push(step(s.at(-1),i))}
+ return {s,a,d:d.join('')};
+}
+const pos=([p,k])=>k?[[1,1],[0,1],[0,0],[1,0]][p]:[0,0];
+function project(x,y,k){
+ const u=(x-.5)*216,v=(y-.5)*216,d=v*Math.cos(az)-u*Math.sin(az),h=(k/m-.5)*316;
+ return [333+u*Math.cos(az)+v*Math.sin(az),266-h*Math.cos(el)-d*Math.sin(el),h*Math.sin(el)-d*Math.cos(el)];
+}
+const xy=s=>project(...pos(s),s[1]);
+function draw(){
+ const w=word(),runs=names.map((_,i)=>run(i,m,w)),candidates=[];
+ let s='<rect width="680" height="512" fill="#081523"/>';
+ function line(a,b,c,width=1,alpha=1,dash=''){s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+width+'" opacity="'+alpha+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+ function dot(a,r,c,b='none',size=1){s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+size+'"/>'}
+ function text(x,y,str,c,size=16,anchor='start'){s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="600" font-family="ui-monospace,Consolas,monospace" stroke="#081523" stroke-width="4" paint-order="stroke">'+str+'</text>'}
+ text(20,28,'XZ · ZY · k',sub,16);text(660,28,'STEP '+t+' / '+w.length,ink,16,'end');
+ for(let i=0;i<4;i++)line(xy([i,m]),project(...pos([i,m]),0),'#405a72',1,.7,'4 5');
+ for(let k=m;k>0;k--){
+  for(let p=0;p<4;p++){
+    let a=xy([p,k]);line(a,xy([(p+1)%4,k]),p%2?'#50699a':'#41788c',1.2,.65);
+    candidates.push([a,k,p]);
+  }
+  const h=project(.5,.5,k)[1];text(30,h+5,'k '+k,sub,15);line([74,h],[122,h],'#44607d',1,.7,'2 5')
+ }
+ const end=xy([0,0]);line([78,end[1]],end,'#405a72',1,.6,'3 4');text(30,end[1]+5,'k 0',sub,15);
+ for(const [a,k,p] of candidates.sort((a,b)=>a[0][2]-b[0][2]))dot(a,k===m?8:5,'#162d42','#86a1be',1.4);
+ dot(end,11,'#301f35',alert,2);
+ const grouped=new Map();
+ runs.forEach(({s:route},p)=>{
+  let r=route[t],c=colors[p],key=r.join(',');
+  if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(p);
+  for(let j=1;j<=t;j++){
+   let a=xy(route[j-1]),b=xy(route[j]),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+   if(l<1)continue;
+   let now=j===t,u=dx/l,v=dy/l,off=now?3:1.6;
+   a=[a[0]-v*off,a[1]+u*off];b=[b[0]-v*off,b[1]+u*off];
+   line(a,b,c,now?4.7:2.2,now?1:.39);
+   if(now&&l>28){
+    const tip=[a[0]+dx*.64,a[1]+dy*.64];
+    for(let q of [-1,1])line(tip,[tip[0]-10*u+q*5*v,tip[1]-10*v-q*5*u],c,3)
+   }
+  }
+ });
+ for(const ps of grouped.values()){
+   let r=runs[ps[0]].s[t],a=xy(r);
+   ps.forEach((p,i)=>dot(a,14+4*i,'none',colors[p],2.8));
+   dot(a,11,'#112038',ink,1.2);text(a[0],a[1]+5,label(r),ink,14,'middle');
+ }
+ names.forEach((q,p)=>{let a=xy([p,m]),d=a[0]<333?-1:1;text(a[0]+d*24,a[1]+5,q+' · '+pos([p,m]).join(''),ink,15,d<0?'end':'start')});
+ text(end[0]-35,end[1]+6,'E',alert,18,'end');
+ for(let i=0;i<4;i++){dot([30+i*115,485],6,colors[i]);text(45+i*115,491,'From '+names[i],colors[i],15)}
+ text(658,491,grouped.size+' / 4 occupied',ink,15,'end');
+ svg.innerHTML=s;
+}
+function paint(){
+ let w=word(),live=w.slice(0,t),runs=names.map((_,p)=>run(p,m,live)),native=run(0,Infinity,live);
+ $('step').max=w.length;$('step').value=t;$('meter').textContent=t+' / '+w.length;
+ $('budgetValue').textContent='m = '+m;$('states').textContent=4*m+1;$('limit').textContent=2*m+1;$('cost').textContent=4*m;
+ $('prev').disabled=t===0;$('next').disabled=$('finish').disabled=t===w.length;
+ $('reset').setAttribute('aria-pressed',mode===0);$('split').setAttribute('aria-pressed',mode===1);
+ $('trial').textContent=mode?'First disagreement':'Shortest reset';
+ $('now').textContent=t?'Ask '+live.at(-1):'Initial states';
+ $('word').innerHTML=t?'<span>'+live.slice(0,-1)+'</span><b>'+live.at(-1)+'</b>'+w.slice(t):w;
+ $('ledger').innerHTML=runs.map(({s,a},p)=>'<tr style="color:'+colors[p]+'"><td>'+names[p]+'</td><td>'+(t?label(s[t-1]):'–')+'</td><td>'+(t?a.at(-1):'–')+'</td><td>'+label(s[t])+'</td><td>'+s[t][1]+'</td></tr>').join('');
+ const gone=runs.filter(r=>!r.s[t][1]).length;
+ $('summary').textContent=gone===4?'All four starts have reached E. Every lower level has also reached E.':gone+' of the four starts have reached E.';
+ const a=native.d,b=runs[0].d;
+ $('trace').innerHTML=[['Original',a],['Budget '+m,b]].map(([tag,d])=>'<div><label>'+tag+'</label><span>'+(Array.from(d,(v,j)=>a[j]===b[j]?v:'<b>'+v+'</b>').join('')||'–')+'</span></div>').join('');
+ $('explain').textContent=a!==b?'The first differing change is between questions '+(Array.from(a).findIndex((c,j)=>c!==b[j])+1)+' and '+(Array.from(a).findIndex((c,j)=>c!==b[j])+2)+'. Pink marks every difference.':t<=2*m+1?'All possible trials from 0 through '+(2*m+1)+' questions agree. Select First disagreement to see what happens on question '+(2*m+2)+'.':'This trial still agrees. Select First disagreement to expose the split.';
+ draw();
+}
+$('budget').oninput=e=>{m=+e.target.value;t=mode?word().length:2*m;paint()};
+$('reset').onclick=()=>{mode=0;t=0;paint()};$('split').onclick=()=>{mode=1;t=word().length;paint()};
+$('finish').onclick=()=>{t=word().length;paint()};
+$('step').oninput=e=>{t=+e.target.value;paint()};$('prev').onclick=()=>{t--;paint()};$('next').onclick=()=>{t++;paint()};
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=Math.max(-1.34,Math.min(1.34,drag[3]+(e.clientY-drag[1])*.008));draw()}};
+svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null;
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowDown'?-.1:e.key==='ArrowUp'?.1:0;draw()}};
+$('home').onclick=()=>{az=.57;el=.36;draw()};
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true);clone.setAttribute('width',8500);clone.setAttribute('height',6400);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));
+ const a=document.createElement('a');a.href=url;a.download='delayed-erasure-'+m+'-'+t+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+paint();
+</script>
+</main>
+</html>

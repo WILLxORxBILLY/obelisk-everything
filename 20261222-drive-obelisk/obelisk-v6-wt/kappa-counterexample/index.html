@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · The Split Offset Theorem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071219;color:#f5f4e9;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--gold:#ffcd78;--teal:#6ce6cb;--blue:#87bdff;--stroke:#2a424f}main{max-width:1440px;margin:auto;padding:2.5vw}header,nav,.row,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.row{justify-content:space-between}header,.overline,small{font:600 12px/1.5 ui-monospace,monospace;color:#abc1cf;letter-spacing:.075em;text-transform:uppercase}a{color:var(--teal);text-underline-offset:4px}h1,h2,p{margin:0}h1{font:400 clamp(34px,4vw,66px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:24px 0 12px}h2{font:normal 24px Georgia,serif}p{color:#bbced8;max-width:910px}button{cursor:pointer;color:inherit;font:inherit;border:1px solid #3a5260;border-radius:7px;background:#142631;padding:8px 12px;font-size:14px}button:hover{border-color:white}button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#103334}button:focus-visible{outline:2px solid var(--gold)}nav{margin:24px 0 12px}nav button{font-size:15px}#center{margin-left:auto}.wrap{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);gap:14px}.canvas,aside{border-radius:14px;background:#0d202c;border:1px solid var(--stroke);min-width:0;overflow:hidden;display:flex;flex-direction:column}.canvas{background:#091924}#stage{width:100%;aspect-ratio:820/586;max-height:68vh;cursor:grab;touch-action:none;flex:1}#stage:active{cursor:grabbing}.bar{padding:12px 15px;border-top:1px solid var(--stroke);font-size:13px;color:#b6cbd8}.bar span{margin-right:auto}.bar button{font-size:12px}aside{padding:20px;gap:14px}aside p,footer p{font-size:14px}.result{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.value{font:normal 40px/1.2 Georgia,serif;color:var(--gold);white-space:nowrap}#formula{font:600 16px ui-monospace,monospace;color:var(--teal);padding:10px 0;border-block:1px solid var(--stroke)}.btns{display:flex;flex-wrap:wrap;gap:6px}.btns button{flex:auto;padding:7px 9px}.links{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.links button{padding:8px 0;font:600 14px ui-monospace,monospace}.links button[aria-pressed=false]{color:#97afbd}#explain{color:#d3e1e7;min-height:64px}footer{display:grid;gap:20px;grid-template-columns:1fr 1fr 1fr;margin-top:24px}article{border-top:1px solid var(--stroke);padding:14px 0}article p{margin:8px 0}#sequence{display:flex;gap:7px}#sequence button{flex:1;padding:10px 2px;font-size:14px}#sequence strong{display:block;font-size:20px}b{color:#eff5f4}#extra{font-size:14px;color:#b9cfd9}
+@media(max-width:970px){.wrap{grid-template-columns:1fr}#stage{max-height:none}footer{grid-template-columns:1fr}aside{gap:10px}.value{font-size:36px}#explain{min-height:auto}}
+@media(max-width:550px){main{padding:13px}nav{gap:5px}nav button,.btns button{font-size:12px;padding:7px}#center{margin:0}.bar{padding:9px}aside{padding:14px}header{font-size:10px}.value{font-size:30px}#sequence button{font-size:12px}#formula{font-size:14px}}
+#stage{flex:none;max-height:none}#dots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#dots button,.links button{padding:6px 0;font:600 13px ui-monospace,monospace}#dots button[data-first="yes"]{color:var(--teal)}#dots button[aria-pressed="true"],.links button[aria-pressed="true"]{border-color:var(--gold);background:#49391f;color:var(--gold)}#dots button[data-first="no"]:not([aria-pressed="true"]){color:var(--blue)}.links{grid-template-columns:repeat(7,1fr)}.links .core{color:var(--teal)}.links .other{color:#cfb0ff}.canvas{justify-content:center}#note{padding:15px 18px;border-top:1px solid var(--stroke);color:#b8d2dd;font-size:14px;flex:1}#explain{min-height:0}aside{gap:12px}.value{font-size:36px}#title{font-size:clamp(36px,4vw,64px)}.hot{color:var(--gold)}#formula{font:600 15px/1.5 ui-monospace,monospace}.bar button{padding:6px 8px}.overline{letter-spacing:.05em}#restore{font-size:13px}footer{margin-top:18px}
+</style></head><body><main>
+<header><span>◈ &nbsp; Obelisk &nbsp; / &nbsp; Exact quantum memory</span><a href="README.md">Proofs &amp; certificates ↗</a></header>
+<h1 id="title">The Split Offset Theorem</h1>
+<p id="lead">The same 26 triples require five qubits in one signed Pauli encoding. A fixed device with two eight-dimensional blocks passes every test in four qubits per station.</p>
+<nav><button id="offsets">64 offsets</button><button id="deletes">26 deletions</button><button id="copies">Copies</button><button id="center">Reset camera</button></nav>
+<section class="wrap"><div class="canvas">
+<svg id="stage" viewBox="0 0 820 586" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 3D diagram of the calibrated offsets or the unique line dependency"></svg>
+<div class="bar"><span>Drag to rotate · Scroll to zoom</span><button id="svg">SVG ↓</button><button id="png">8K PNG ↓</button></div>
+<div id="note"></div></div>
+<aside><div class="result"><div><small>Device D</small><div class="value" id="real">16</div></div><div><small>Lift 2<sup>κ</sup></small><div class="value" id="lift">32</div></div></div>
+<div id="formula"></div><div class="overline" id="ask"></div>
+<div id="choices"></div><div class="row" id="options"></div>
+<p id="explain"></p><div id="extra"></div></aside></section>
+<footer>
+<article><h2>The occupied support</h2><p>Both detectors stay installed. The source selects the occupied block before the questions arrive. The local dimension includes both eight-dimensional spaces.</p><a href="device.log">262,144 correlations</a></article>
+<article><h2>The obstruction</h2><p>Every possible four-qubit lift has too little commutator rank. Two enumerations check the bound, and a five-qubit realization attains it.</p><a href="audit.log">51 candidate images</a> · <a href="full.log">524,288 forms</a></article>
+<article><h2>The minimum</h2><p>Three cells are necessary. Every single deletion restores equality. A different menu with fewer triples remains possible.</p><a href="witness.json">Full witness</a> · <a href="encodings.json">27 encodings</a></article>
+</footer></main>
+<script>
+const data={"triples": [[5, 43, 46], [7, 19, 20], [7, 32, 39], [8, 34, 42], [8, 35, 43], [9, 33, 40], [9, 39, 46], [11, 32, 43], [11, 53, 62], [12, 19, 31], [12, 35, 47], [12, 49, 61], [13, 17, 28], [13, 32, 45], [13, 33, 44], [15, 19, 28], [15, 35, 44], [17, 39, 54], [17, 47, 62], [19, 38, 53], [19, 42, 57], [21, 35, 54], [28, 40, 52], [30, 42, 52], [31, 33, 62], [31, 43, 52]], "permutation": [0, 1, 45, 44, 53, 46, 2, 22, 9, 8, 36, 48, 60, 61, 17, 16, 34, 54, 26, 27, 13, 25, 58, 59, 62, 63, 19, 18, 11, 31, 38, 39, 55, 35, 15, 14, 24, 12, 47, 33, 43, 42, 6, 7, 30, 10, 41, 50, 21, 20, 56, 57, 32, 52, 23, 3, 28, 29, 49, 37, 51, 40, 4, 5], "minus": [11, 19, 28, 31, 33, 38, 40, 43, 53, 54, 61]};
+const costs=[5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 4, 3, 4, 3, 3, 3, 4, 3, 4, 4, 4, 4, 4, 3, 4];
+const $=x=>document.getElementById(x),stage=$('stage'),A='#ffcb74',T='#73ebd4',B='#86bbff',P='#c0a6ff',F='#eff5f6',D='#8ca8bb',bg='#091924';
+const lab=(x,y,t,c=F,sz=18,anc='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'" fill="'+c+'" font-family="Menlo,Consolas,monospace" font-size="'+sz+'" font-weight="600">'+t+'</text>';
+function proj([x,y,z]){
+ let u=Math.cos(angle)*x+Math.sin(angle)*z,w=Math.cos(angle)*z-Math.sin(angle)*x;
+ let v=Math.cos(tilt)*y-Math.sin(tilt)*w,h=Math.cos(tilt)*w+Math.sin(tilt)*y;
+ let a=zoom*960/(960-h);
+ return [410+a*u,291+a*v,h,Math.sqrt(a)]
+}
+let copies=4,mode=0,off=0,del=0,angle=0,tilt=0,zoom=1,mark=false;
+const cycle=[10,16,13,19,11,17,15,25];
+const pretty=x=>String(x).padStart(2,'0');
+function pair(x,y){let a=0;for(let i=0;i<6;i++)a^=(x>>(i^1))&(y>>i)&1;return a}
+const shifts=Array.from({length:64},(_,d)=>Array.from({length:64},(_,i)=>i).find(t=>data.permutation.every((y,x)=>pair(y,t)===pair(x,d))));
+const chars=x=>[x&3,(x>>2)&3,x>>4].map(i=>'IXZY'[i]).reverse().join('');
+function draw(){
+ let lines=[],points=[],labels=[],st='<rect width="820" height="586" fill="'+bg+'"/>';
+ const point=(xyz,id,c,r,value,active=false)=>points.push({p:proj(xyz),id,c,r,value,active});
+ function link(i,j,c,width,opacity,word){
+  const [x,y,z]=points[i].p,[a,b,d]=points[j].p;
+  lines.push('<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+width+'" opacity="'+opacity+'"/>');
+  if(word){
+   let e=i+4===j?.30:.5,x0=x*(1-e)+a*e,y0=y*(1-e)+b*e;
+   labels.push('<rect x="'+(x0-14)+'" y="'+(y0-12)+'" width="28" height="24" fill="'+bg+'" stroke="'+c+'" rx="5"/>'+lab(x0,y0+5,word,F,14))
+  }
+ }
+ let header,key;
+ if(!mode){
+   header=mark?'ALL AVAILABLE SHIFTS':'OCCUPIED SUPPORT';
+   key=[['BLOCK A'+(mark?' AVAILABLE':'  /  ZERO'),T],[mark?'BLOCK B ONLY':'BLOCK B  /  NONZERO',B],['OFFSET '+pretty(off),A]];
+   for(let i=0;i<64;i++){
+    const x=(i&3)-1.5,y=((i>>2)&3)-1.5,z=(i>>4)-1.5;
+    point([x*178+z*43,y*111+z*17,z*15-x*4],pretty(i),(!i||mark&&shifts[i]!==undefined)?T:B,15.5,i,i===off)
+   }
+   for(let i=0;i<64;i++)for(let j of [1,4,16])if((i/j&3)<3)link(i,i+j,j===16?P:B,j===16?1.7:1.1,j===16?.49:.25);
+ }else if(mode===2){
+   header=copies+' COPIES   /   ONE DOT PER QUBIT';
+   key=[['DEVICE  '+(3*copies+1),T],['ONE FLAG',A],['SIGNED LIFT  '+(5*copies),P]];
+   for(let i=0;i<copies;i++){
+    let y=(i-(copies-1)/2)*48+17;
+    for(let j=0;j<8;j++){
+      let u=j<3?j:j-3;
+      point([(j<3?-285:65)+u*58,y+u*4,u*19-41],String(i+1),j<3?T:P,16,'copy'+i)
+    }
+   }
+   point([-225,17-(copies-1)*24-58,0],'F',A,17,'flag');
+   for(let i=0;i<copies;i++){
+    for(let j of [0,1,3,4,5,6])link(i*8+j,i*8+j+1,j<3?T:P,2,.65);
+   }
+ }else{
+   header='UNIQUE EVEN DEPENDENCY';
+   key=[['8 DEPENDENT LINES',T],['18 OTHER LINES',P],['SHARED LABEL',F]];
+   cycle.forEach((i,j)=>{
+    let a=(j+.5)*Math.PI/4;
+    point([242*Math.cos(a),178*Math.sin(a),62*Math.cos(3*a)],pretty(i),T,23,i,i===del)
+   });
+   for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){
+    let x=data.triples[cycle[i]-1].find(t=>data.triples[cycle[j]-1].includes(t));
+    if(x)link(i,j,del===cycle[i]||del===cycle[j]?A:j===i+4?B:T,j===i+4?2:3,.85,pretty(x))
+   }
+   let t=0;
+   for(let i=1;i<=26;i++)if(!cycle.includes(i)){
+    point([(t>=9?1:-1)*342,(t%9-4)*49,0],pretty(i),P,15,i,i===del);t++
+   }
+ }
+ st+=lines.join('')+labels.join('');
+ for(let {p:[x,y,z,h],id,c,r,value,active} of points.sort((a,b)=>a.active-b.active||a.p[2]-b.p[2])){
+    let radius=r*h;
+    st+='<g data-index="'+value+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="'+(radius+(active?4:1))+'" fill="'+bg+'" stroke="'+(active?A:c)+'" stroke-width="'+(active?3:1)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(radius-2)+'" fill="'+(active?A:c)+'"/>'+lab(x,y+(r>20?6:5)*h,id,bg,(r>20?18:14)*h)+'</g>'
+ }
+ st+='<rect width="820" height="48" fill="'+bg+'"/><rect y="538" width="820" height="48" fill="'+bg+'"/>'+lab(20,32,header,D,17,'start')+lab(800,32,mode===2?'RATIO '+(2**(2*copies-1)).toLocaleString('en-US')+'×':mode?(del?'OMIT '+pretty(del):'26 TRIPLES'):'4 × 4 × 4',A,17,'end');
+ key.forEach(([s,c],i)=>st+=lab((i+.5)*820/3,570,s,c,15));
+ stage.innerHTML=st;
+}
+function btn(parent,text,value,cb,cls=''){
+ let b=document.createElement('button');b.textContent=text;b.onclick=cb;b.className=cls;b.setAttribute('aria-pressed',value);$(parent).append(b);return b
+}
+function render(){
+ $('offsets').setAttribute('aria-pressed',!mode);$('deletes').setAttribute('aria-pressed',mode===1);$('copies').setAttribute('aria-pressed',mode===2);
+ if(mode===2){
+  $('title').textContent='The Unbounded Gap Theorem';
+  $('lead').textContent='Require exact products between each pair of copies. Each copy costs five qubits in the lift, while the device uses three per copy plus a single flag for the whole register.';
+  $('real').textContent='2^'+(3*copies+1);$('lift').textContent='2^'+(5*copies);
+  $('formula').textContent=(3*copies+1)+' vs '+5*copies+' qubits  /  '+(2**(2*copies-1)).toLocaleString('en-US')+'× dimension';
+  $('ask').textContent='Copies · '+3*copies+' cells';
+  $('choices').replaceChildren();$('options').replaceChildren();
+  let e=document.createElement('div');e.id='dots';$('choices').append(e);
+  for(let i=1;i<=8;i++)btn('dots',i,copies===i,()=>{copies=i;render()});
+  $('explain').textContent='The menu has '+(26*copies+3969*copies*(copies-1)/2).toLocaleString('en-US')+' triples. The cost difference is '+(2*copies-1)+' qubit'+(copies===1?'':'s')+' per station.';
+  $('extra').innerHTML='<a href="README.md#the-unbounded-gap-theorem">Proof for every copy count</a>';
+  $('note').innerHTML='<b>Every dot represents one qubit of register capacity.</b> Each row is a copy, labeled by its number. Gold is the single local flag. Its two values select between two allocations of the same teal register. Violet shows the signed Pauli lift. Depth separates coordinates within a copy.';
+  draw();return
+ }
+ $('title').textContent=mode?'The Eight-Line Deletion Theorem':'The Split Offset Theorem';
+ $('lead').textContent=mode?'Remove a single triple. Eight choices lower the physical cost to three qubits. The other eighteen lower the signed lift cost while the device stays at four qubits.':'The same 26 triples require five qubits in one signed Pauli encoding. A fixed device with two eight-dimensional blocks passes every test in four qubits per station.';
+ let q=mode?costs[del]:5,actual=Math.min(q,4);
+ $('real').textContent=1<<actual;$('lift').textContent=1<<q;
+ $('choices').replaceChildren();$('options').replaceChildren();
+ if(!mode){
+  $('formula').textContent='Offset '+pretty(off)+'  →  Block '+(off?'B':'A')+'  /  8 of 16';
+  $('ask').textContent='Select an offset';
+  const e=document.createElement('div');e.id='dots';$('choices').append(e);
+  for(let i=0;i<64;i++)btn('dots',pretty(i),off===i,()=>{off=i;render()}).dataset.first=(!i||mark&&shifts[i]!==undefined)?'yes':'no';
+  btn('options','Used by device',!mark,()=>{mark=false;render()});
+  btn('options','A availability',mark,()=>{mark=true;render()});
+  $('explain').textContent=off?'Both stations occupy B. The source applies '+chars(off)+' on the right of the entangled state. No joint challenge is required at this offset.':'Both stations occupy A. Its signed permutation passes the complete zero-offset table and all 26 joint challenges.';
+  $('extra').textContent=shifts[off]===undefined?'Block A cannot calibrate this offset. Its labels admit no corresponding shift.':'Block A could supply this offset using shift '+chars(shifts[off])+'. Block B can calibrate all 64 offsets.';
+  $('note').innerHTML='<b>One axis per cell.</b> Right, down and diagonal depth represent the low, middle and high base-four digits. Every node is a calibrated offset. '+(mark?'Teal marks the 16 offsets that A can implement. B can implement all 64.':'Teal marks the one offset assigned to A. Blue marks the 63 assigned to B.')+' Gold marks the current selection.';
+ }else{
+  $('formula').textContent=(del?'Omit '+pretty(del):'Intact')+'  /  '+actual+' device qubits  /  κ = '+q;
+  $('ask').textContent='Select one line to omit';
+  const e=document.createElement('div');e.id='rows';e.className='links';$('choices').append(e);
+  for(let i=1;i<=26;i++)btn('rows',pretty(i),del===i,()=>{del=i;render()},cycle.includes(i)?'core':'other');
+  btn('options','Restore all 26',!del,()=>{del=0;render()}).id='restore';
+  $('explain').textContent=del?'Omitted triple { '+data.triples[del-1].join(', ')+' }. '+(cycle.includes(del)?'The unique dependency breaks. Three qubits now suffice for both models.':'The dependency survives. A four-qubit lift now exists and matches the device.'):'All 26 lines are present. No common four-qubit lift exists. The two-block device fits in 16 dimensions.';
+  $('extra').innerHTML='<a href="encodings.json">Read encoding '+del+'</a> · <a href="certify.log">Check all deletions</a>';
+  $('note').innerHTML='<b>Circles are triple IDs.</b> The inner eight form the unique collection in which every label occurs evenly. Each edge gives the shared label in a square. Violet circles sit outside this dependency. Positions are for readability. Gold indicates the omission.';
+ }
+ draw()
+}
+function home(){angle=tilt=0;zoom=1;draw()}
+$('center').onclick=home;$('copies').onclick=()=>{mode=2;home();render()};
+$('offsets').onclick=()=>{mode=0;home();render()};
+$('deletes').onclick=()=>{mode=1;home();render()};
+let drag=null;
+stage.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false,ix:e.target.closest('[data-index]')?.dataset.index};stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<4)return;drag.moved=true;angle+=dx*.008;tilt+=dy*.008;drag.x=e.clientX;drag.y=e.clientY;draw()};
+stage.onpointerup=()=>{if(mode!==2&&drag&&!drag.moved&&drag.ix!==undefined){if(mode)del=+drag.ix;else off=+drag.ix;render()}drag=null};
+stage.onpointercancel=stage.onlostpointercapture=()=>drag=null;
+stage.onwheel=e=>{e.preventDefault();zoom=Math.max(.52,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)));draw()};
+function vector(){let v=stage.cloneNode(true);v.setAttribute('width',8200);v.setAttribute('height',5860);return new Blob([new XMLSerializer().serializeToString(v)],{type:'image/svg+xml;charset=utf-8'})}
+function save(b,s){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Obelisk-'+(mode===2?'copies-'+copies:mode?'line-'+del:'offset-'+off)+'.'+s;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+$('svg').onclick=()=>save(vector(),'svg');
+$('png').onclick=()=>{let im=new Image(),url=URL.createObjectURL(vector());im.onload=()=>{let c=document.createElement('canvas');c.width=8200;c.height=5860;c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(url);c.toBlob(b=>save(b,'png'))};im.src=url};
+render()
+</script></body></html>

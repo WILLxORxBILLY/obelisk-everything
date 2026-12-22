@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Unbounded Irreducibility Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(385px,1fr);gap:14px}
+.tools{gap:10px 16px}.tools button{font:550 13px system-ui;padding:7px 11px}
+#n{width:clamp(90px,15vw,220px);accent-color:var(--a)}
+#count{color:var(--a);font:620 15px var(--mono);min-width:120px}
+select{background:#15283b;border:1px solid #40566e;border-radius:8px;min-height:36px;padding:5px 10px;font:620 15px var(--mono)}
+select#a,.a{color:var(--a)}select#b,.b{color:var(--b)}
+#home,#export{padding:6px 10px;min-height:31px;font-size:13px}
+.cap h2{font-size:18px;margin:0}.cap{padding:12px 15px}
+.cap.note{font-size:13px}
+#chart{max-height:630px}
+.play{padding:12px 15px;gap:8px}.play button{padding:6px 11px;min-height:32px}
+#selected{font:600 15px var(--mono);color:#ffbe79}
+#word{font:600 20px/1.55 var(--mono);letter-spacing:.14em;overflow-wrap:anywhere;margin:9px 0 6px;color:#7690aa}
+#word span{color:var(--ink)}#word b{color:var(--bg);background:#ffbe79;border-radius:4px;padding:1px 0 1px 3px}
+#test{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+#tag{font:630 16px var(--mono);color:#ffbe79}
+#route{margin:9px 0 6px}#route td,#route th{width:25%}
+#outcome{padding:3px 0 3px 14px;border-left:3px solid var(--a);margin:11px 0 0}
+#outcome h2{font-size:17px}
+#nine{margin-top:13px}
+#records{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:12px 0}
+#records>div{padding:10px 4px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#091624;font:600 15px/1.7 var(--mono)}
+#records span{display:block;color:var(--sub);letter-spacing:.13em}
+#records>div.keyA{border-color:#398975;background:#102f34}
+#records>div.keyB{border-color:#a35675;background:#322238}
+#records>div.keyA b{color:var(--a)}#records>div.keyB b{color:var(--b)}
+#rule td{font-size:14px;padding:4px 0}
+#rule td:first-child{color:#ffbe79}
+#why{margin-top:5px}
+#rule{margin-top:11px}
+#paircount{font:590 14px var(--mono);color:var(--a)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}#records{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.cap{padding:10px 11px}.cap h2{font-size:16px}#home,#export{font-size:12px;padding:6px 7px}.play{padding:10px}.play button{font-size:13px;padding:6px 9px}.tools{margin:14px 0}article{padding:14px}small{font-size:10px}.brand{font-size:11px}nav a{font-size:13px}#word{font-size:17px}#rule td{font-size:12px}#records>div{padding:6px 3px;font-size:14px}.intro{font-size:15px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Minimality</span><nav><a href="index.html">Overview ↗</a><a href="Ladder.lean">Lean proof ↗</a><a href="README.md">Derivation ↗</a></nav></header>
+<h1>The Unbounded Irreducibility Theorem</h1>
+<p class="intro">The same nine records admit arbitrarily large machines in which <strong>no two states can be identified</strong> while respecting the transitions. Even replacing every answer leaves the obstruction intact. Pick two states to see which records would contradict each other.</p>
+<div class="between tools">
+<label class="row"><small>Length n</small><input id="n" type="range" min="3" max="12" value="6"><b id="count"></b></label>
+<div class="row"><label for="a" class="a">A</label><select id="a" aria-label="First state"></select><label for="b" class="b">B</label><select id="b" aria-label="Second state"></select></div>
+<div class="row"><button id="chain">Two levels</button><button id="off">Level and name</button><button id="core">Two names</button></div>
+</div>
+<div class="grid">
+<section class="card">
+<div class="between cap"><h2>Two histories</h2><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="chart" viewBox="0 0 680 508" tabindex="0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D plot of a machine using answers to Z and Y and chain index. Two paths lead to the origin and an active state. Drag or use arrow keys to rotate."></svg>
+<div class="play"><button id="begin" aria-label="Start of path">Start</button><button id="prev" aria-label="Previous question">←</button><input type="range" id="step" aria-label="Number of common questions" min="0"><button id="next" aria-label="Next question">→</button><button id="finish">End</button><span id="meter"></span></div>
+<div class="between cap note"><span>Drag or use arrow keys to rotate.</span><span>Height = chain index</span></div>
+</section>
+<article>
+<div class="between"><small>01 / Common questions</small><span id="selected"></span></div>
+<div id="word"></div>
+<p id="method"></p>
+<table id="route"><thead><tr><th>Run</th><th>Start</th><th>Now</th><th>End</th></tr></thead><tbody id="routeRows"></tbody></table>
+<p>One state in a deterministic quotient has one successor for each question. If both starts represented the same state, they would still agree at the end.</p>
+<div id="test">
+<div class="between"><small>02 / At the end</small><span id="tag"></span></div>
+<h2 id="challenge"></h2>
+<table><thead><tr><th>From</th><th>Trial</th><th>Answers</th><th>Changes</th></tr></thead><tbody id="result"></tbody></table>
+<div id="outcome"><h2>One state cannot give both records</h2><p id="why"></p></div>
+</div>
+</article>
+</div>
+<article id="nine">
+<div class="between"><h2>The nine observations from 0</h2><span id="paircount"></span></div>
+<p>Each trial starts fresh. The first row in each box lists the questions. The second lists the changes. The highlights show which two observations force the contradiction above.</p>
+<div id="records"></div>
+<p id="source"></p>
+</article>
+<div class="twin">
+<article><small>03 / Construction</small><h2>How the machine moves</h2>
+<p>The chain begins at 0, then X, then E2 up to the chosen last level. Repeating X reaches every level. Asking Z or Y at the origin reaches the two remaining states. The table gives the new state after a question.</p>
+<table id="rule"><thead><tr><th>From</th><th>Ask X</th><th>Ask Z</th><th>Ask Y</th><th>Answers</th></tr></thead><tbody id="rules"></tbody></table>
+<p>Answers are read before moving, in X, Z, Y order. Every question immediately repeats its own answer. The two horizontal coordinates are the Z and Y answer bits. Z and Y sit at chain index zero.</p>
+</article>
+<article><small>04 / What is forced</small><h2>Why a smaller machine can still fit</h2>
+<p>The origin and each E level give the same three individual answers, 000. Near the top, Z treats the last level differently. The path sends one member of a selected pair to 0 and the other to a state reached by one question. Two of the nine trials already force different changes from those states.</p>
+<h2 style="margin-top:16px">Two kinds of erasure</h2>
+<p>Applying Y sends every E level to 0. This erases their distinction for the future. Treating them as identical in advance would have to work for every possible sequence of questions, including the separating one.</p>
+<p style="margin-top:10px">A different transition rule can fit the nine observations using four states. Compressing this machine while retaining its transitions is a stricter task. The slider covers n from 3 to 12. The proof works for all n ≥ 3.</p>
+</article>
+</div>
+<footer><span>Every highlighted change is computed from the selected machine. The impossibility argument also allows new answer assignments.</span><a href="Ladder.lean">Lean proof ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),svg=$('chart'),ink='#eff6ff',sub='#adc3d9',aqua='#63edc8',pink='#ff94b4',gold='#ffbe79',blue='#80c1ff',purple='#c0a5ff';
+let n=6,a=2,b=4,t=0,az=.54,el=.39,drag;
+const Z=-1,Y=-2,names=['X','Z','Y'];
+const label=s=>s===0?'0':s===1?'X':s===Z?'Z':s===Y?'Y':'E'+s;
+const read=(s,q)=>+(s!==0&&s<2&&label(s)!==q);
+function move(s,q){
+ if(q==='X')return s<0?(s===Z?Y:Z):Math.min(n,s+1);
+ if(q==='Z')return s===0||s===n?Z:s===1?Y:s===Y?1:0;
+ return s===0?Y:s===1?Z:s===Z?1:0;
+}
+function run(s,w){
+ let route=[s],raw='',d='';
+ for(const q of w){const v=read(s,q);if(raw)d+=(v^Number(raw.at(-1)));raw+=v;s=move(s,q);route.push(s)}
+ return {route,raw,d,end:s}
+}
+const states=()=>[0,1,...Array.from({length:n-1},(_,i)=>i+2),Z,Y];
+function prepare(p,r){
+ if(p===r)throw Error('Please choose distinct states');
+ const j=Math.min(p,r),k=Math.max(p,r);
+ let w='',method='';
+ if(k<2){
+   if(!p||!r){method='These states are already the origin and an active name. Go directly to the test below.'}
+   else{w=label(p===1?r:p);method='Ask one of the selected Z or Y names. Its own state returns to 0. The other reaches the remaining active name.'}
+ }else if(j>=0){
+   w='X'.repeat(n-1-j)+'Z';
+   method='Move the lower state to E'+(n-1)+' with X. The higher one reaches E'+n+' and stays there. Asking Z sends them to 0 and Z.';
+   if(j===n-1)method='These are the top two levels. Asking Z sends E'+(n-1)+' to 0 and E'+n+' to Z.';
+ }else{
+   w='X'.repeat(n-k);
+   const extra=run(j,w).end===Y;
+   w+=extra?'XY':'Y';
+   method='X moves the chain state up to E'+n+' and swaps Z with Y.'+(extra?' One more X places the other state at Z.':' The other state is now Z.')+' Asking Y sends them to 0 and X.';
+ }
+ const runs=[run(p,w),run(r,w)],ends=runs.map(x=>x.end);
+ if(!ends.includes(0)||ends[0]===ends[1]||Math.max(...ends)>1)throw Error('No separating endpoint');
+ const i=label(ends[0]||ends[1]),probe=names.filter(q=>q!==i).join('')+i,origin=probe+probe[0],active=i+probe;
+ return {w,method,runs,ends,i,probe,origin,active};
+}
+const trials=['XX','ZZ','YY','XZYX','XYZX','ZXYZ','ZYXZ','YXZY','YZXY'];
+function check(){
+ const pts=states();
+ for(const w of trials)if(run(0,w).d!==(w.length===2?'0':'110'))throw Error('Trial failed '+w);
+ let total=0;
+ for(const p of pts){
+   for(const q of names)if(run(p,q+q).d!=='0')throw Error('Repeat failed');
+   for(const r of pts)if(p!==r){
+     let h=prepare(p,r);
+     if(!trials.includes(h.origin)||!trials.includes(h.active))throw Error('Trial absent');
+     for(const s of h.ends)if(run(s,h.probe).d!==(s?'10':'11'))throw Error('Changes failed');
+     total++;
+   }
+ }
+ $('paircount').textContent='All '+(total/2)+' unordered pairs checked';
+}
+function proj(x,y,h){
+ const u=(x-.5)*248,v=(y-.5)*248,z=(h/n-.5)*294;
+ const d=v*Math.cos(az)-u*Math.sin(az),r=u*Math.cos(az)+v*Math.sin(az);
+ return [346+r,246-z*Math.cos(el)-d*Math.sin(el),z*Math.sin(el)-d*Math.cos(el)];
+}
+const xy=p=>proj(read(p,'Z'),read(p,'Y'),Math.max(0,p));
+function draw(){
+ const {w,runs}=prepare(a,b);
+ let s='<rect width="680" height="508" fill="#081523"/>';
+ function line(p,q,c,width=1,alpha=1,dash=''){s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+width+'" opacity="'+alpha+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+ function dot(p,r,c,b='none',size=1){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+size+'"/>'}
+ function text(x,y,str,c,size=16,anchor='start'){s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="600" font-family="ui-monospace,Consolas,monospace" stroke="#081523" stroke-width="4" paint-order="stroke">'+str+'</text>'}
+ function arrow(p,q,color,off=0,width=2,alpha=1){
+   const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);
+   if(l<2)return;
+   const u=dx/l,v=dy/l,r=[p[0]-off*v,p[1]+off*u],z=[q[0]-off*v,q[1]+off*u];
+   line(r,z,color,width,alpha);
+   const tip=[r[0]+dx*.61,r[1]+dy*.61],sz=Math.min(l*.23,10);
+   for(let a of [-1,1])line(tip,[tip[0]-sz*u+a*sz*.55*v,tip[1]-sz*v-a*sz*.55*u],color,Math.min(width,3),alpha)
+ }
+ const base=[proj(0,0,0),proj(1,0,0),proj(1,1,0),proj(0,1,0)],top=[proj(0,0,n),proj(1,0,n),proj(1,1,n),proj(0,1,n)];
+ for(let i=0;i<4;i++){
+  line(base[i],base[(i+1)%4],i%2?purple:blue,2,.62);
+  line(base[i],top[i],'#385572',1.3,.85,'4 6');
+  line(top[i],top[(i+1)%4],'#385572',1.1,.8,'4 6');
+ }
+ line(xy(0),xy(n),'#6789a8',1.6,.9);
+ for(let i=0;i<n;i++)arrow(xy(i),xy(i+1),'#7090aa',0,1.8,.85);
+ for(let k=0;k<2;k++){
+  const c=k?pink:aqua,r=runs[k].route,off=k?-6:6;
+  for(let j=1;j<=w.length;j++){
+   if(r[j]===r[j-1])continue;
+   const now=j===t,done=j<=t;
+   arrow(xy(r[j-1]),xy(r[j]),c,off,now?5:done?3.2:2,now?1:done?.76:.19);
+  }
+ }
+ const current=runs.map(r=>r.route[t]),starts=[a,b];
+ for(const p of states().sort((p,q)=>xy(p)[2]-xy(q)[2])){
+  const a=xy(p),active=current.indexOf(p),begin=starts.indexOf(p),color=active===0?aqua:active===1?pink:ink;
+  const rad=active>=0?10:6;
+  dot(a,rad,active>=0?color:'#1a354d',active>=0?'#f3f7ff':'#95b2cd',1.5);
+  if(active>=0)dot(a,14,'none',color,2.4);
+  if(begin>=0)dot(a,active>=0?3:4,begin===0?aqua:pink,active>=0?'#081523':'none',active>=0?1.5:0);
+  let dir=p===Z||p===Y?(a[0]<346?-1:1):p===1?1:-1;
+  let caption=label(p)+(p<2?' · '+read(p,'Z')+read(p,'Y'):'');
+  if(p===n)caption+=' · 00';
+  text(a[0]+dir*22,a[1]+6,caption,color,16,dir<0?'end':'start')
+ }
+ text(20,28,'Z BIT',blue,14);text(83,28,'Y BIT',purple,14);text(146,28,'INDEX',sub,14);
+ text(658,28,(n+3)+' STATES',ink,16,'end');
+ for(const [k,c] of [[0,aqua],[1,pink]]){
+  const p=runs[k].route;
+  dot([27+205*k,483],6,c);text(41+k*205,489,(k?'B  ':'A  ')+label(p[0])+' → '+label(p[t]),c,17);
+ }
+ text(658,489,t?'ASK '+w[t-1]:'START',gold,16,'end');
+ svg.innerHTML=s;
+}
+function paint(){
+ const {w,method,runs,ends,i,probe,origin,active}=prepare(a,b);
+ t=Math.max(0,Math.min(t,w.length));
+ $('count').textContent=n+' · '+(n+3)+' states';
+ $('a').value=a;$('b').value=b;
+ for(const k of ['a','b'])for(const option of $(k).options)option.disabled=+option.value===(k==='a'?b:a);
+ $('step').max=w.length;$('step').value=t;$('meter').textContent=t+' / '+w.length;
+ $('begin').disabled=$('prev').disabled=t===0;$('next').disabled=$('finish').disabled=t===w.length;
+ $('step').disabled=!w.length;
+ $('selected').textContent=t?'Ask '+w[t-1]:'Start';
+ $('word').innerHTML=!w?'No move needed':t?'<span>'+w.slice(0,t-1)+'</span><b>'+w[t-1]+'</b>'+w.slice(t):w;
+ $('method').textContent=method;
+ $('routeRows').innerHTML=runs.map(({route:r},k)=>'<tr class="'+(k?'b':'a')+'"><td>'+(k?'B':'A')+'</td><td>'+label(r[0])+'</td><td>'+label(r[t])+'</td><td>'+label(r.at(-1))+'</td></tr>').join('');
+ $('tag').textContent='Ask '+probe;
+ $('challenge').textContent='Compare 0 with '+i;
+ $('result').innerHTML=ends.map((s,k)=>{
+  const r=run(s,probe);
+  return '<tr class="'+(k?'b':'a')+'"><td>'+label(s)+'</td><td>'+probe+'</td><td>'+r.raw+'</td><td>'+r.d+'</td></tr>'
+ }).join('');
+ $('why').innerHTML='The same three questions give <strong>11</strong> from 0 and <strong>10</strong> from '+i+'. Both results are compulsory even if all answers may be chosen again.';
+ const cls=ends[0]===0?'keyA':'keyB',oth=cls==='keyA'?'keyB':'keyA';
+ $('records').innerHTML=trials.map(q=>{
+  const d=run(0,q).d;
+  return '<div class="'+(q===origin?cls:q===active?oth:'')+'">'+q+'<span>'+(q===origin?'<b>'+d.slice(0,2)+'</b>0':q===active?'1<b>'+d.slice(1)+'</b>':d)+'</span></div>'
+ }).join('');
+ $('source').innerHTML='Use the first two changes of <code>'+origin+'</code> to read <code>'+probe+'</code> from 0. The first question of <code>'+active+'</code> reaches '+i+'. Its last two changes read that same trial from '+i+'. No absolute answer label enters this comparison.';
+ $('rules').innerHTML=[0,1,2,n,Z,Y].map(s=>'<tr><td>'+(s===2&&n>3?'E2…E'+(n-1):label(s))+'</td>'+names.map(q=>'<td>'+(s===2&&q==='X'&&n>3?'Next level':label(move(s,q)))+'</td>').join('')+'<td>'+names.map(q=>read(s,q)).join('')+'</td></tr>').join('');
+ draw();
+}
+function choose(p,r){a=p;b=r;t=prepare(a,b).w.length;paint()}
+function rebuild(){
+ for(const k of ['a','b'])$(k).innerHTML=states().map(p=>'<option value="'+p+'">'+label(p)+'</option>').join('');
+ check();choose(2,Math.min(n,4))
+}
+$('n').oninput=e=>{n=+e.target.value;rebuild()};
+$('a').onchange=e=>choose(+e.target.value,b);$('b').onchange=e=>choose(a,+e.target.value);
+$('chain').onclick=()=>choose(2,Math.min(n,4));$('off').onclick=()=>choose(2,Y);$('core').onclick=()=>choose(1,Z);
+$('step').oninput=e=>{t=+e.target.value;paint()};
+$('prev').onclick=()=>{t--;paint()};$('next').onclick=()=>{t++;paint()};
+$('begin').onclick=()=>{t=0;paint()};$('finish').onclick=()=>{t=prepare(a,b).w.length;paint()};
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=Math.max(-1.25,Math.min(1.25,drag[3]+(e.clientY-drag[1])*.008));draw()}};
+svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null;
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowDown'?-.1:e.key==='ArrowUp'?.1:0;draw()}};
+$('home').onclick=()=>{az=.54;el=.39;draw()};
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true);clone.setAttribute('width',8500);clone.setAttribute('height',6350);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));
+ const x=document.createElement('a');x.href=url;x.download='ladder-'+n+'-'+label(a)+'-'+label(b)+'-'+t+'.svg';x.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+rebuild();
+</script>
+</main>
+</html>

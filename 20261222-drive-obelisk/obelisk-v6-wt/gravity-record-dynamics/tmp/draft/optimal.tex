@@ -1,0 +1,47 @@
+
+\newpage
+\head{9. The sharp detector at fixed exposure}
+Put $x=(b_1,b_2,X(k))$ in fixed, independently calibrated units.
+A query supplies a relative phase with derivative $2w_i v_i\cdot x$
+at launch, $w_i\ge0$, $\|v_i\|\le1$. The charge for interrogation is
+$W=\sum_i w_i$. Queries have fixed directions and may be surrounded by
+arbitrary source-independent quantum operations including ancillas.
+Only these phase gates carry the source. We require a deterministic
+output with $\rho_0=I/d$, $d\ge2$. Discarding a failed branch for free
+would change the experiment.
+
+\panel{\lead{Sharp bound.} If $Q(x)=d\tr(\dot\rho_0(x)^2)=g^2\|x\|^2$
+for every real $x$, then $3|g|\le2W$. One observed qubit of a single
+Bell pair attains equality for three independent inputs. This also
+maximizes $Q/\ln d$ over the allowed memory dimensions at fixed exposure.}
+
+\lead{Proof.} Purify all operations and reshape the final vector into a
+coefficient matrix $M$ with $MM^\dagger=I/d$ at launch. Center each
+two-eigenvalue phase generator by subtracting its scalar midpoint.
+This changes only a global phase. Differentiating one query at a time
+gives $\dot M=\sum_i D_i(v_i\cdot x)$ with $\|D_i\|_{\rm HS}\le w_i$.
+For the real Hilbert space of Hermitian outputs put
+$u_i=\sqrt d(D_iM^\dagger+MD_i^\dagger)$. Since
+$\|M\|_{\rm op}=1/\sqrt d$, each $\|u_i\|_{\rm HS}\le2w_i$.
+The map $B=\sum u_i v_i^T$ has $B^*B=g^2 I_3$. For $g\ne0$ set
+$V=B/|g|$. Then $3|g|=\tr(V^*B)=\sum v_i\cdot V^*u_i\le2W$.
+The zero case is immediate.
+
+\sub{A single pair attains the bound}
+Start with $\Phi^+=(|00\rangle+|11\rangle)/\sqrt2$. Cycle the Pauli
+matrices $\sigma_1,\sigma_2,\sigma_3$ and take
+\[
+ H_j=\sigma_{j+1}\otimes\sigma_{j+2}^T,\quad
+ U=\prod_{j=1}^3\exp(-i\theta_j H_j),\quad \theta_j=s W x_j/3 .
+\]
+Each generator has balanced eigenvalues $\pm1$, hence uses one phase
+query up to a change of basis and global phase. They commute, and
+$-i H_j\Phi^+=(\sigma_j\otimes I)\Phi^+$. The reduced Bloch vector has
+$r_j=\sin(2\theta_j)\cos(2\theta_{j+1})$ exactly, by Pauli multiplication.
+Thus $\dot r=2Wx/3$. Reversing the two field components acts by $Z\otimes Z$
+on the pair and leaves the spectrum unchanged. Finite angles retain higher
+order anisotropy. The equality is a tangent statement.
+
+This construction assumes coherent interaction across the pair. The query
+budget is additional structure. Doubling it can quadruple the response.
+A physical theory needs to specify why a particular exposure is selected.

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Returning Register Theorem</title>
+<style>
+body{background:#091421;color:#eaf2f7;max-width:1320px;padding:2vw 4vw;margin:auto;font:16px/1.5 system-ui}h1{font:normal clamp(30px,4vw,58px) Georgia;margin:10px 0}small{color:#71e2c6;letter-spacing:.13em}p{color:#b9cbda;max-width:780px}button,select{border:1px solid #465973;border-radius:7px;color:inherit;background:#112336;font:inherit;padding:8px 13px}button{cursor:pointer}button:hover{border-color:#71e2c6}section,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}section{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:2vw;border-block:1px solid #37485d;margin:22px 0;padding:20px 0}svg{width:100%;display:block;touch-action:none;cursor:grab}input,select{width:100%;accent-color:#71e2c6}label{display:block;margin:12px 0}strong{font-size:32px;color:#71e2c6;font-weight:500}output{float:right}aside{min-width:0}a{color:#71e2c6}@media(max-width:790px){section{grid-template-columns:1fr}aside{display:grid;gap:6px}button{font-size:14px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; 33 STARTS</small><h1>The Returning Register Theorem</h1>
+<p>The same 33 readings reach four different registers. Each strand follows one possible start. Where strands meet, the register alone can no longer tell those starts apart.</p>
+<section><div><svg id="plot" viewBox="0 0 1000 780" role="img" aria-label="Register state trajectories and number of occupied states by reading"></svg>
+<nav><button id="reset">Reset view</button><button id="vector">Save SVG</button><button id="png">Save 16K PNG</button></nav></div>
+<aside><label>Register policy<select id="policy"><option value="cycle">Reversible addition</option><option value="keep">Hold after reading 16</option><option value="raw">Latest reading only</option><option value="blank">Discard all readings</option></select></label>
+<label>Reading <output id="number"></output><input id="step" type="range" min="0" max="33" value="16"></label>
+<nav><button data-t="15">15</button><button data-t="16">16</button><button data-t="17">17</button><button data-t="33">33</button></nav>
+<div aria-live="polite"><strong id="count"></strong><p id="detail"></p></div>
+<label>Rotation <input id="rot" type="range" min="-180" max="180" value="-22"></label>
+<label>Highlight start<select id="row"></select></label></aside></section>
+<p>Horizontal position tracks reading number. Each cross section places the blank value at the center and nonzero labels around a circle. Colors track starts. A gold ring marks the selected reading. Drag to rotate. The lower trace counts occupied register values. This layout is a drawing convention.</p>
+<a href="README.md">Proofs and scope</a>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),I=Array.from({length:33},(_,i)=>i),plot=el('plot');
+el('row').innerHTML='<option value="-1">All starts</option>'+I.map(i=>'<option>'+i+'</option>').join('');
+function draw(){
+ const k=el('policy').value,table=data[k],t=+el('step').value,a=+el('rot').value*Math.PI/180,row=+el('row').value;
+ const counts=table.map(r=>new Set(r).size),c=counts[t],m=Math.max(...table[t].map(v=>table[t].filter(w=>w===v).length));
+ el('count').textContent=c+' / 33 states'; el('number').textContent=t;el('detail').textContent=c===33?'Every start is identifiable from this register.':'The largest group sharing one value contains '+m+' starts.';
+ let s='<rect width="1000" height="780" fill="#091421"/>',lines=[],dots=[];
+ const label=(x,y,z,size=19,color='#bfcede')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="Arial,sans-serif" font-size="'+size+'">'+z+'</text>';
+ const line=(p,q,col,w,o)=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+col+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round"/>';
+ const x=i=>75+i*850/33;
+ const pos=(i,v)=>{const b=a+2*Math.PI*(v-1)/(k==='raw'?2:32),z=v?Math.cos(b):0;return [x(i)+56*z,315+145*(v?Math.sin(b):0)-i*1.8+42*z,z]};
+ s+=label(40,44,el('policy').selectedOptions[0].textContent,29,'#eef4fc')+label(40,81,'Reading '+t+'    /    '+c+' occupied values    /    largest group '+m);
+ for(let i=0;i<=33;i++)if(i%4===0||i===33||i===t)s+='<ellipse cx="'+x(i)+'" cy="'+(315-i*1.8)+'" rx="57" ry="162" stroke="'+(i===t?'#ffbd6b':'#243950')+'" stroke-width="'+(i===t?3:1)+'" fill="none"/>';
+ for(const j of I){
+  const color='hsl('+((tableForColor(j)*137.51)%360)+' 78% 69%)',hot=row<0||row===j;
+  for(let i=1;i<=33;i++){
+   const p=pos(i-1,table[i-1][j]),q=pos(i,table[i][j]);
+   lines.push([p[2]+q[2]+(hot?6:0),line(p,q,table[i-1][j]===0&&table[i][j]===0&&row!==j?'#637891':color,hot?row===j?5:2.6:1.2,hot?i<=t?.94:.38:.1)])
+  }
+ }
+ function tableForColor(j){return data.cycle[16][j]}
+ s+=lines.sort((a,b)=>a[0]-b[0]).map(v=>v[1]).join('');
+ for(const v of new Set(table[t])){
+ const p=pos(t,v),n=table[t].filter(w=>w===v).length;
+ s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(4+Math.sqrt(n)*1.6)+'" stroke="#091421" stroke-width="1.6" fill="'+(row>=0&&table[t][row]===v?'#ffffff':'#ffbd6b')+'"/>'
+ }
+ s+=label(40,530,'Occupied register values',21);
+ const y=n=>702-(n-1)*4.6;
+ for(const n of [1,17,33])s+=line([75,y(n)],[925,y(n)],'#374b61',1,1)+label(30,y(n)+6,n);
+ for(let i=1;i<=33;i++)s+=line([x(i-1),y(counts[i-1])],[x(i),y(counts[i])],'#71e2c6',4,1);
+ s+=line([x(t),545],[x(t),714],'#ffbd6b',2,.85)+'<circle cx="'+x(t)+'" cy="'+y(c)+'" r="7" fill="#ffbd6b"/>';
+ for(const i of [0,4,8,12,16,20,24,28,33])s+=label(x(i)-7,737,i);
+ plot.innerHTML=s+label(450,770,'Reading');
+}
+document.querySelectorAll('input,select').forEach(v=>v.oninput=draw);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{el('step').value=b.dataset.t;draw()});
+el('reset').onclick=()=>{el('rot').value=-22;el('row').value=-1;draw()};
+let drag;plot.onpointerdown=e=>{drag=[e.clientX,+el('rot').value];plot.setPointerCapture(e.pointerId)};
+plot.onpointermove=e=>{if(drag){el('rot').value=((drag[1]+e.clientX-drag[0]+540)%360)-180;draw()}};plot.onlostpointercapture=()=>drag=null;
+function blob(){let v=plot.cloneNode(true);v.setAttribute('width',1000);v.setAttribute('height',780);return new Blob([new XMLSerializer().serializeToString(v)],{type:'image/svg+xml'})}
+function save(b,s){let l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=el('policy').value+'-'+el('step').value+'.'+s;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),4000)}
+el('vector').onclick=()=>save(blob(),'svg');
+el('png').onclick=async()=>{let im=new Image();im.src=URL.createObjectURL(blob());await im.decode();let c=document.createElement('canvas');c.width=16000;c.height=12480;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{save(b,'png');c.width=1;URL.revokeObjectURL(im.src)})};
+draw();
+</script></html>

@@ -1,0 +1,624 @@
+% The derivation of the boundary from the four distinctions: the spine of the emergent geometry.
+\chapter{The boundary from the four distinctions}
+
+This chapter puts in order one derivation of the boundary between the two fields, from the four distinctions (is, is not; both, neither) to the invariants of \texttt{Obelisk/Primitives.lean} on one side and to the sandwich data on the other.
+Lean core only, except where a section says Mathlib.
+Three things are stated choices, not consequences: the four distinctions are put on a projective line, and each duality is asked to be a projective map that exchanges its own pair and fixes the other; the finite cylinder needs a normalisation, which is the comparison with the invariant state $\omega = \tfrac12 I$; and picking the positive rather than the negative definite half is a positivity convention.
+Square zero of a generator is not by itself a non-invertible symmetry (its flow $I + sA$ is invertible); the non-invertible statement is the relation of Section~\ref{sec:em-swap}.
+
+\section{The four distinctions and the harmonic quadruple}
+
+\begin{theorem}[The fourth distinction is forced]
+  \label{thm:em-harmonic}
+  \lean{ObeliskV6.Forms.HarmonicQuadruple.neither_forced, ObeliskV6.Forms.HarmonicQuadruple.cross_ratio, ObeliskV6.Forms.HarmonicQuadruple.first_swap_forced, ObeliskV6.Forms.HarmonicQuadruple.second_swap_forced}
+  \leanok
+  With is $= [0:1]$, is not $= [1:0]$, both $= [1:1]$ and neither $= [c:1]$: a projective map fixing is and is not and exchanging both with neither forces $c^2 = 1$, so $c = -1$. The four points have cross-ratio $-1$: a harmonic quadruple. The two swaps are then forced up to scale: $Z = \mathrm{diag}(1,-1)$, $x \mapsto -x$, and $X = \begin{pmatrix}0&1\\1&0\end{pmatrix}$, $x \mapsto 1/x$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A map fixing $0$ and $\infty$ is diagonal; the two exchange conditions give $a = cd$ and $ac = d$.
+\end{proof}
+
+\begin{theorem}[The same, in the invariants]
+  \label{thm:em-distinctions}
+  \lean{Obelisk.Distinctions.four_harmonic, Obelisk.Distinctions.harmonic_iff, Obelisk.Distinctions.exch_anticommute, Obelisk.Substrate.Harmonic.harmonic_forced, Obelisk.Substrate.Harmonic.ising_selects_harmonic}
+  \leanok
+  \uses{thm:em-harmonic}
+  The same four directions as ports of the exterior field: they are a harmonic quadruple, and neither is the only direction completing is, is not, both to one. Over $\mathbb{R}$ (Mathlib): on the pairing space of a line with two fusion channels, the channel sign of one pairing exchanges the other pairing's channels exactly when $d^2 = 2$.
+\end{theorem}
+
+\section{The sign}
+
+\begin{theorem}[Commute as maps of the line, anticommute as matrices]
+  \label{thm:em-sign}
+  \lean{ObeliskV6.Forms.HarmonicQuadruple.swaps_commute_projectively, ObeliskV6.Forms.HarmonicQuadruple.lifts_anticommute, ObeliskV6.Forms.HarmonicQuadruple.XZ_sq, ObeliskV6.Forms.HarmonicQuadruple.word_group, ObeliskV6.Forms.HarmonicQuadruple.word_dihedral}
+  \leanok
+  \uses{thm:em-harmonic}
+  $XZ$ and $ZX$ act alike on every point of the line, while $XZ = -ZX$ and $(XZ)^2 = -1$. The eight signed words $\pm X^i Z^j$ form the dihedral group of order 8.
+\end{theorem}
+
+\begin{theorem}[The sign is a cocycle class, and $\pi$ is its cup product]
+  \label{thm:em-cocycle}
+  \lean{ObeliskV6.Bridges.SignedWords.lift_mul, ObeliskV6.Bridges.SignedWords.omega_cocycle, ObeliskV6.Bridges.SignedWords.omega_not_coboundary_Q, ObeliskV6.Bridges.SignedWords.pi_eq_cup, ObeliskV6.Bridges.SignedWords.datum_klein_not_projective}
+  \leanok
+  \uses{thm:em-sign, thm:pi-not-coboundary}
+  The lift $W(a) = X^{a_2} Z^{a_1}$ of $\mathbb{Z}/2 \times \mathbb{Z}/2$ has $W(a)W(b) = (-1)^{\omega(a,b)} W(a+b)$ with $\omega(a,b) = a_1 b_2$, a 2-cocycle whose class over $\mathbb{Q}/\mathbb{Z}$ is not zero. The repository's 4-cocycle is $\pi = \omega \smile \sigma$, with $\sigma(c,d) = c_2 d_2$ the sign of the complex structure $XZ$. The Klein group of the two-category datum ($\pm 1, \pm Z$) is not the projective Klein group of the swaps.
+\end{theorem}
+
+\begin{theorem}[The ladder above the sign]
+  \label{thm:em-ladder}
+  \lean{ObeliskV6.Cocycles.Ladder.pi5_not_coboundary_Q, ObeliskV6.Bridges.Ladder.junction_is_pauli, ObeliskV6.Bridges.Ladder.jacobi, ObeliskV6.Bridges.Ladder.triple_is_det, ObeliskV6.Bridges.Ladder.star_triple_zero, ObeliskV6.Bridges.Ladder.triangle}
+  \leanok
+  \uses{thm:em-cocycle}
+  A nonzero degree-5 class on $\mathbb{Z}/2$. On the junction labels of two gapped boundaries the bulk form is twice the commutator sign of $\omega$. For three traceless elements the triple product $\operatorname{tr}(A[B,C])$ is a determinant: zero on a star of shared ports, nonzero on a triangle.
+\end{theorem}
+
+\section{Roundness}
+
+\begin{theorem}[The invariant form is round]
+  \label{thm:em-round}
+  \lean{ObeliskV6.Forms.HarmonicQuadruple.invariant_form_iff, ObeliskV6.Forms.HarmonicQuadruple.square_round, ObeliskV6.Forms.HarmonicQuadruple.mulC_assoc, ObeliskV6.Forms.HarmonicQuadruple.square_c, ObeliskV6.Forms.HarmonicQuadruple.round_iff}
+  \leanok
+  \uses{thm:em-sign}
+  A symmetric form fixed by both swaps is a multiple of the identity. $(aX + bZ)^2 = (a^2+b^2)\cdot 1$. In the associative algebra with $XZ + ZX = 2c$, $(aX+bZ)^2 = (a^2 + 2cab + b^2)\cdot 1$, unchanged by the quarter turn exactly when $c = 0$.
+\end{theorem}
+
+\begin{theorem}[The matched control: the commuting law]
+  \label{thm:em-rival}
+  \lean{ObeliskV6.Forms.HarmonicQuadruple.comm_probes, ObeliskV6.Forms.HarmonicQuadruple.comm_square_realised, ObeliskV6.Forms.HarmonicQuadruple.corner_not_state, ObeliskV6.Forms.HarmonicQuadruple.cone_not_pyramid}
+  \leanok
+  \uses{thm:em-round}
+  With $XZ = ZX$ the normalised probes are $\pm X, \pm Z$, the responses fill a square and the boundary is a square pyramid; the point $(3/5, 4/5, t = 1)$ is on the boundary of the anticommuting law and strictly inside the pyramid.
+\end{theorem}
+
+\begin{theorem}[The channel signs obey the law]
+  \label{thm:em-clifford}
+  \lean{Obelisk.Substrate.cliffRep_mul, Obelisk.Substrate.twoChanC_zero_iff}
+  \leanok
+  \uses{thm:em-round, thm:em-distinctions}
+  Mathlib. For a line with two fusion channels and quantum dimension $d$, the two channel signs obey $XZ + ZX = 2c$ with $c = 2/d^2 - 1$; $c = 0$ exactly when $d^2 = 2$.
+\end{theorem}
+
+\section{Changes of directions and fixed directions}
+
+\begin{definition}[Traceless matrices and their fixed directions]
+  \label{def:em-traceless}
+  \lean{ObeliskV6.Forms.Traceless.Traceless, ObeliskV6.Forms.Traceless.Traceless.fixPoly, ObeliskV6.Forms.Traceless.Traceless.sq}
+  \leanok
+  A change of directions, up to its multiple of the identity, is $A = \begin{pmatrix} a & b \\ c & -a\end{pmatrix}$. It fixes the direction $v = (u, w)$ when $v \wedge Av = c u^2 - 2a uw - b w^2 = 0$. No quadratic form is put in.
+\end{definition}
+
+\begin{theorem}[The square law and the Killing form]
+  \label{thm:em-square-law}
+  \lean{ObeliskV6.Forms.Traceless.mul_self, ObeliskV6.Forms.Traceless.killing_eq, ObeliskV6.Forms.Traceless.flow_invertible, ObeliskV6.Forms.Traceless.fixed_iff_eigen}
+  \leanok
+  \uses{def:em-traceless}
+  $A^2 = (a^2 + bc)\cdot I$; with $a = x$, $b = z - t$, $c = z + t$ this is $(x^2 + z^2 - t^2)\cdot I$. The Killing form is $4\operatorname{tr}(AB)$, of signature $(2,1)$: it comes from the commutator alone. A fixed direction is an eigenvector. A square-zero $A$ has invertible flow $I + sA$.
+\end{theorem}
+
+\begin{theorem}[One object stated twice]
+  \label{thm:em-bridge}
+  \lean{ObeliskV6.Forms.Traceless.ofForm_matrix, ObeliskV6.Forms.Traceless.toForm_ofForm, ObeliskV6.Forms.Traceless.ofForm_toForm, ObeliskV6.Forms.Traceless.fixPoly_ofForm, ObeliskV6.Forms.Traceless.sq_ofForm}
+  \leanok
+  \uses{thm:em-square-law, thm:em-sign}
+  For a symmetric form $Q = tI + xX + zZ$, $JQ$ with $J = XZ$ is traceless, and every traceless matrix is one. The fixed-direction quadratic of $JQ$ is the value of $Q$: ports are roots. $\mathrm{sq}(JQ) = -\det Q$.
+\end{theorem}
+
+\begin{theorem}[The four parts]
+  \label{thm:em-four-parts}
+  \lean{ObeliskV6.Forms.BinaryForm.psd_iff, ObeliskV6.Forms.BinaryForm.posDef_iff, ObeliskV6.Forms.BinaryForm.indefinite_iff, ObeliskV6.Forms.BinaryForm.zero_iff, ObeliskV6.Forms.Traceless.exterior_two_ports, ObeliskV6.Forms.Traceless.boundary_square, ObeliskV6.Forms.Traceless.boundary_image_eq_kernel, ObeliskV6.Forms.Traceless.interior_no_port, ObeliskV6.Forms.Traceless.zero_all_ports, ObeliskV6.Forms.BinaryForm.rank_one_one_root, ObeliskV6.Forms.NoRationalPort.no_sqrt3, ObeliskV6.Forms.NoRationalPort.no_rational_port, ObeliskV6.Forms.NoRationalPort.remainder_exterior}
+  \leanok
+  \uses{thm:em-bridge}
+  Exterior ($\mathrm{sq} > 0$, $\det Q < 0$) with $\mathrm{sq}$ the square of a rational: two fixed directions (over $\mathbb{R}$ every exterior element has two); over $\mathbb{Q}$ an exterior element can have none: the cell $(r, h) = (1, \tfrac12)$ read with $(1, 0)$ has the port equation $u^2 + 4uw + w^2 = 0$, with no nonzero rational root. The boundary count is \texttt{rank\_one\_one\_root}. Boundary ($A \ne 0$, $A^2 = 0$, $\det Q = 0$): one, image equal to kernel. Interior ($\mathrm{sq} < 0$, definite $Q$): none. $A = 0$: every direction.
+\end{theorem}
+
+\begin{theorem}[Roots and factors]
+  \label{thm:em-roots}
+  \lean{ObeliskV6.Forms.BinaryForm.rank_one_is_square, ObeliskV6.Forms.BinaryForm.square_is_rank_one, ObeliskV6.Forms.BinaryForm.rank_one_one_root, ObeliskV6.Forms.BinaryForm.indefinite_two_roots, ObeliskV6.Forms.BinaryForm.three_roots_zero, ObeliskV6.Forms.BinaryForm.factor_of_root, ObeliskV6.Forms.BinaryForm.share_root_iff_share_factor}
+  \leanok
+  \uses{thm:em-four-parts}
+  Boundary forms are exactly $\lambda \ell^2$. Exterior forms factor into two non-proportional linear forms; three distinct roots force the zero form. Two forms share a root exactly when they share a linear factor.
+\end{theorem}
+
+\begin{theorem}[The exterior field by ports, in the invariants]
+  \label{thm:em-exterior-field}
+  \lean{Obelisk.ExteriorField.wired_iff, Obelisk.ExteriorField.norm_eq, Obelisk.ExteriorField.norm_eq_zero_iff, Obelisk.ExteriorField.interior_has_no_port}
+  \leanok
+  An excitation is two ports; its form is $[p\,w][q\,w]$ and $4ac - h^2 = -[p\,q]^2$, so an excitation is never in the interior field and is on the boundary exactly when its two ports coincide.
+\end{theorem}
+
+\begin{theorem}[Harmonic's objects are the core ones]
+  \label{thm:em-agree}
+  \lean{ObeliskV6.Analysis.Substrate.HarmonicAgree.Z_agree, ObeliskV6.Analysis.Substrate.HarmonicAgree.X_agree, ObeliskV6.Analysis.Substrate.HarmonicAgree.portForm_agree, ObeliskV6.Analysis.Substrate.HarmonicAgree.det_agree, ObeliskV6.Analysis.Substrate.HarmonicAgree.fixPoly_agree, ObeliskV6.Analysis.Substrate.HarmonicAgree.ising_is_binary_angle, Obelisk.Substrate.Harmonic.exterior_two_ports, Obelisk.Substrate.Harmonic.tangent_gap_sq}
+  \leanok
+  \uses{thm:em-bridge, thm:em-distinctions}
+  Mathlib. The real derivation of \texttt{Analysis.Substrate.Harmonic} reads the core objects over $\mathbb{R}$: $Z$, $X$, the port form and the determinant agree, and $d^2 = 2$ is $1/d^2 = 1/2$, the binary angle.
+\end{theorem}
+
+\section{Ports, contacts and the commutator}
+
+\begin{theorem}[Two tangent contacts]
+  \label{thm:em-contacts}
+  \lean{ObeliskV6.Forms.BinaryForm.contact_rank_one, ObeliskV6.Forms.BinaryForm.root_contact, ObeliskV6.Forms.BinaryForm.tangency, ObeliskV6.Forms.BinaryForm.tangency_trace, ObeliskV6.Forms.BinaryForm.contact_eq_iff, ObeliskV6.Forms.BinaryForm.contacts_sum, ObeliskV6.Forms.BinaryForm.contacts_gap}
+  \leanok
+  \uses{thm:em-roots}
+  Each root of an exterior form gives a rank-one form at the same trace with its double root there, tangent to the form ($\operatorname{tr}((Q - C)C) = 0$). Two distinct contacts satisfy $r^2(p_1 + p_2) = 2t^2 v$ and $r^2|p_1 - p_2|^2 = 4t^2(r^2 - t^2)$: they coalesce on the boundary.
+\end{theorem}
+
+\begin{theorem}[Shared ports are commutators of square zero]
+  \label{thm:em-shared-port}
+  \lean{ObeliskV6.Forms.SharedPort.shares_one_iff, ObeliskV6.Forms.SharedPort.shared_port_is_kernel, ObeliskV6.Forms.SharedPort.boundary_is_commutator, ObeliskV6.Forms.SharedPort.boundary_iff_commutator}
+  \leanok
+  \uses{thm:em-four-parts}
+  Two exterior elements share exactly one port if and only if their commutator is nonzero with square zero, and then the shared port is the kernel of the commutator. Every nonzero square-zero element is the commutator of two exterior elements of square $I$ sharing exactly one port. So the boundary has two equal descriptions.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A common eigenvector is killed by $[A,B]$; conversely $A$ anticommutes with $[A,B]$ (since $\operatorname{tr}(A[A,B]) = 0$), so it keeps its kernel. For the second part, $A$ is the reflection fixing the kernel line of $N$ and $B = A + N/2$.
+\end{proof}
+
+\begin{theorem}[Up to scale, an exterior element is a pair of directions]
+  \label{thm:em-pairs}
+  \lean{ObeliskV6.Forms.PortCrossRatio.ports_portElt, ObeliskV6.Forms.PortCrossRatio.sq_portElt, ObeliskV6.Forms.PortCrossRatio.exterior_is_portElt, ObeliskV6.Forms.PortCrossRatio.portElt_proportional_iff, ObeliskV6.Forms.PortCrossRatio.share_iff_member, Obelisk.Games.Agent.two_shared_same}
+  \leanok
+  \uses{thm:em-shared-port}
+  The element with ports $[P], [Q]$ has exactly those ports and square $[P,Q]^2/4$; every exterior element with a rational port is of this form; two are proportional exactly when their unordered pairs agree; sharing a port is sharing a member. The known shape, not proved: the unordered pairs of points of a circle form a M\"obius band whose edge is the boundary.
+\end{theorem}
+
+\begin{theorem}[The four distinctions are the ports of the two dualities]
+  \label{thm:em-ports-XZ}
+  \lean{ObeliskV6.Forms.PortCrossRatio.ports_Z, ObeliskV6.Forms.PortCrossRatio.ports_X, ObeliskV6.Forms.PortCrossRatio.distinctions_cross_ratio, ObeliskV6.Forms.PortCrossRatio.XZ_share_none, ObeliskV6.Forms.PortCrossRatio.comm_XZ}
+  \leanok
+  \uses{thm:em-pairs, thm:em-harmonic}
+  $Z$ and $X$ are exterior; the ports of $Z$ are is and is not, of $X$ both and neither, with cross-ratio $-1$. They share no port and $[X,Z] = 2XZ$ is an interior element.
+\end{theorem}
+
+\begin{theorem}[The cross-ratio of four ports, from the matrices]
+  \label{thm:em-cross-ratio}
+  \lean{ObeliskV6.Forms.PortCrossRatio.crossInv_eq, ObeliskV6.Forms.PortCrossRatio.crossRatio_map, ObeliskV6.Forms.PortCrossRatio.sq_comm, ObeliskV6.Forms.PortCrossRatio.crossInv_one_iff, ObeliskV6.Bridges.Games.CrossRatio.payoff_invariant}
+  \leanok
+  \uses{thm:em-pairs}
+  $\operatorname{tr}(AB)^2/(\operatorname{tr}(A^2)\operatorname{tr}(B^2)) = ((1+\chi)/(1-\chi))^2$ for the cross-ratio $\chi$ of the four ports; conjugation keeps $\chi$; $[A,B]^2 = (\operatorname{tr}(AB)^2 - \operatorname{tr}(A^2)\operatorname{tr}(B^2))\cdot I$, so the matrix expression is $1$ exactly when a port is shared.
+\end{theorem}
+
+\begin{theorem}[Shared, linked, neither]
+  \label{thm:em-linking}
+  \lean{Obelisk.SharedPorts.cross_boundary_iff, Obelisk.SharedPorts.cross_interior_iff, Obelisk.SharedPorts.cross_exterior_iff, Obelisk.SharedPorts.distinctions_linked, ObeliskV6.Bridges.ExcitationJoin.form_agree, ObeliskV6.Bridges.ExcitationJoin.cross_agree, ObeliskV6.Bridges.ExcitationJoin.sq_comm_eq_resultant, ObeliskV6.Bridges.ExcitationJoin.trichotomy_agree, ObeliskV6.Bridges.ExcitationJoin.commutator_trichotomy, ObeliskV6.Bridges.ExcitationJoin.interleave_iff}
+  \leanok
+  \uses{thm:em-cross-ratio, thm:em-exterior-field, thm:em-ports-XZ}
+  An excitation is the element with its two ports, and the cross of two excitations is $-2$ times their commutator. The square of the commutator is the resultant: the commutator is on the boundary when a port is shared, interior when the two are linked, exterior otherwise. With no shared port, linked is a negative cross-ratio, and on the affine line that is the two pairs interleaving. The two pairs of distinctions are linked.
+\end{theorem}
+
+\begin{theorem}[Games on ports]
+  \label{thm:em-games}
+  \lean{Obelisk.Games.contact_linked_iff, Obelisk.Games.pair_contact_ess_iff, Obelisk.Games.triple_star, Obelisk.Games.triple_triangle, ObeliskV6.Analysis.Games.shared_port_worth, ObeliskV6.Analysis.Games.triangle_relEnt_const}
+  \leanok
+  \uses{thm:em-linking, thm:em-ladder}
+  A reading that adds payoffs. Two agents are shared, linked or unlinked, and a game read from the contact is common-interest. For three agents the triple product is zero on a star and nonzero on a triangle; a shared port is worth one bit to a Kelly bettor at the even mix, and the triangle flow keeps relative entropy.
+\end{theorem}
+
+\section{The join to the invariants}
+
+\begin{theorem}[The invariants are the signatures of one remainder]
+  \label{thm:em-invariants}
+  \lean{ObeliskV6.Forms.BinaryForm.four_det_remainder, ObeliskV6.Bridges.FormBoundary.pointA_iff, ObeliskV6.Bridges.FormBoundary.interior_iff, ObeliskV6.Bridges.FormBoundary.interface_iff, ObeliskV6.Bridges.FormBoundary.exterior_iff, ObeliskV6.Bridges.FormBoundary.inCone_iff, ObeliskV6.Bridges.FormBoundary.isCell_iff, Obelisk.Distinctions.onInterface_iff_coincide}
+  \leanok
+  \uses{thm:em-four-parts}
+  The stated normalisation: a point is read with $(x,z)$, $r^2 = x^2 + z^2$, and its remainder $D = \rho - h\omega$ has $4\det D = (1-h)^2 - x^2 - z^2$. The point $A$ is the zero remainder, $\Gamma_0$ the rank-one one, the interior field the positive definite one, the exterior sites those with $\det D \le 0$, the closed region $C$ the positive semidefinite one, and a cell is an exterior site whose $\rho$ is a state. Under this chart ($h$ enters linearly as the weight of $\omega$, and $r$ is the length of $(x, z)$), the boundary $r = 1 - h$ is the rank-one locus of the remainder, and each invariant is equivalent, under the chart, to a signature condition on one form; the locked predicates remain definitions.
+\end{theorem}
+
+\begin{theorem}[Setpoints and contacts]
+  \label{thm:em-setpoints}
+  \lean{ObeliskV6.Forms.BinaryForm.remainder_psd_iff, ObeliskV6.Forms.BinaryForm.remainder_at_max, ObeliskV6.Forms.BinaryForm.decomposition, ObeliskV6.Bridges.FormBoundary.vertical_is_hmax, ObeliskV6.Bridges.FormBoundary.radial_is_level_boundary, ObeliskV6.Bridges.FormBoundary.contact_on_level, ObeliskV6.Bridges.FormBoundary.contact_off_meridian, ObeliskV6.Bridges.FormBoundary.contacts_straddle, ObeliskV6.Bridges.FormBoundary.boundary_all_one, ObeliskV6.Bridges.FormBoundary.cell_contacts_witness}
+  \leanok
+  \uses{thm:em-invariants, thm:em-contacts}
+  The vertical setpoint is the comparison at $h_{\max} = 1 - r$, the largest removable share of $\omega$. The radial setpoint is the boundary at the cell's level and meridian. The two contacts lie on $\Gamma_0$ at the cell's height, straddle the radial setpoint and never lie in the cell's meridian; the four points coincide exactly on $\Gamma_0$. A cell's setpoints are not its contacts (witness $(x,z) = (1,0)$, $h = 1/5$).
+\end{theorem}
+
+\begin{theorem}[Two derivations, one boundary]
+  \label{thm:em-ray}
+  \lean{ObeliskV6.Bridges.FormBoundary.det_contract, ObeliskV6.Bridges.FormBoundary.boundary_is_ray, Obelisk.ScaleGauge.contraction_invariant_is_cone}
+  \leanok
+  \uses{thm:em-invariants}
+  Rescaling about $A$ scales the remainder, so its zero set is the ray $\varphi(d) = d$, the rescaling-invariant boundary of the scale-gauge derivation.
+\end{theorem}
+
+\begin{theorem}[Entropies mark the boundary]
+  \label{thm:em-entropy}
+  \lean{ObeliskV6.Analysis.Information.FormEntropy.spectral_function_of_det, ObeliskV6.Analysis.Information.FormEntropy.point_on_boundary_iff_entropy, ObeliskV6.Analysis.Information.FormEntropy.entropies_mark_boundary, ObeliskV6.Analysis.Information.FormEntropy.fortyfive_iff_equal_weights, ObeliskV6.Analysis.Information.FormEntropy.curvature_ratio, ObeliskV6.Analysis.Information.BoundaryEntropy.fold_cost_eq, ObeliskV6.Analysis.Information.BoundaryEntropy.boundary_iff_cost_eq}
+  \leanok
+  \uses{thm:em-invariants}
+  Mathlib. Every spectral quantity of a two-state law is a function of its determinant; $\Gamma_0$ is where the state's entropy equals the reference's, for every strictly decreasing entropy of the magnitude. Under equal Fisher weights $\cos^2 = 1/2$, and the boundary's curvature is half the base's. The fold's cost is a function of $h_{\max}$ alone.
+\end{theorem}
+
+\section{The join to the sandwich}
+
+\begin{theorem}[The plane is the line of $\mathrm{Rep}(D_4)$]
+  \label{thm:em-rep-d4}
+  \lean{ObeliskV6.Bridges.SignedWords.toSym_mul, ObeliskV6.Bridges.SignedWords.act_matrix, ObeliskV6.Bridges.SignedWords.characters_fuse}
+  \leanok
+  \uses{thm:em-sign}
+  The signed words are the reflection group of the meridian acting by their matrices, and their trace and sign characters fuse as $\mathrm{Rep}(D_4)$: $m \otimes m = 1 + a + b + ab$.
+\end{theorem}
+
+\begin{theorem}[The angle is the dimension]
+  \label{thm:em-angle}
+  \lean{ObeliskV6.Bridges.SignedWords.boundary_angle_iff, ObeliskV6.Bridges.SignedWords.rank_one_angle, ObeliskV6.Bridges.SignedWords.distinctions_unbiased, ObeliskV6.Bridges.SignedWords.angle_matches_ty_number}
+  \leanok
+  \uses{thm:em-four-parts}
+  In the trace pairing a form has $\cos^2 = 1/2$ against the identity exactly on the boundary; in dimension $n$ a rank-one form has $\cos^2 = 1/n$, the number $1/d_m^2$ of $\mathrm{TY}(\mathbb{Z}/n)$. The two pairs of distinctions are unbiased bases.
+\end{theorem}
+
+\begin{theorem}[The junction labels are the two dualities]
+  \label{thm:em-junction}
+  \lean{ObeliskV6.Bridges.JunctionPair.junction_phase, ObeliskV6.Bridges.JunctionPair.junction_ports}
+  \leanok
+  \uses{thm:em-ports-XZ, thm:em-cocycle}
+  Stated choice: the junction labels $0011$, $0202$ of two gapped boundaries of $(\mathbb{Z}/4)^4$ are realised by $X$ and $Z$. Their phase is the anticommutation; each boundary carries one duality, and the four distinctions are the junction's ports.
+\end{theorem}
+
+\section{The swap relation}
+\label{sec:em-swap}
+
+\begin{theorem}[Invertible above, a relation below]
+  \label{thm:em-swap}
+  \lean{ObeliskV6.Bridges.SwapShadow.sigma_invol, ObeliskV6.Bridges.SwapShadow.R_two_iff, ObeliskV6.Bridges.SwapShadow.R_three, ObeliskV6.Bridges.SwapShadow.R_two_not_id, ObeliskV6.Bridges.SwapShadow.R_not_function, ObeliskV6.Bridges.SwapShadow.swap_not_lumpable, ObeliskV6.Bridges.SwapShadow.swap_reading_not_closed}
+  \leanok
+  \uses{thm:em-invariants}
+  Stated choice: the angle label is kept where the radius is zero. The swap of the two magnitudes is an involution there; on the cylinder it is a relation $R$ with $R^3 = R$ and $R^2 \ne 1$ ($R^2$ identifies the angles on the face $t = 0$), and on a finite model the swap is not lumpable, so no table on the cylinder carries it.
+\end{theorem}
+
+\section{The rung $n = 3$}
+
+\begin{theorem}[Changes of a three-dimensional space]
+  \label{thm:em-three}
+  \lean{ObeliskV6.Forms.TracelessThree.cayley_hamilton, ObeliskV6.Forms.TracelessThree.disc_roots, ObeliskV6.Forms.TracelessThree.embed_invariants, ObeliskV6.Forms.TracelessThree.embed_interior_one_port, ObeliskV6.Forms.TracelessThree.jordan_two_ports, ObeliskV6.Forms.TracelessThree.split_plane_ports, ObeliskV6.Forms.TracelessThree.rank_one_nilpotent, ObeliskV6.Forms.TracelessThree.regular_nilpotent, ObeliskV6.Forms.TracelessThree.boundary_not_nilpotent, ObeliskV6.Analysis.Substrate.ThreeFixed.odd_fixes}
+  \leanok
+  \uses{thm:em-four-parts}
+  For traceless $A$, $A^3 = sA + dI$ with $s = \operatorname{tr}(A^2)/2$, $d = \det A$; the discriminant $4s^3 - 27d^2$ is the squared product of root differences. The $n = 2$ elements embed with discriminant $4\,\mathrm{sq}^3$, an interior one gaining exactly one port. Every real change in odd dimension fixes a direction (Mathlib): no port-free interior. The repeated-eigenvalue boundary is strictly larger than the nilpotent elements, which split into $N^2 = 0$ and $N^3 = 0 \ne N^2$.
+\end{theorem}
+
+\begin{theorem}[Shared ports at $n = 3$]
+  \label{thm:em-three-shared}
+  \lean{ObeliskV6.Forms.TracelessThree.share_one_kills, ObeliskV6.Forms.TracelessThree.share_two_square_zero, ObeliskV6.Forms.TracelessThree.share_one_not_nilpotent, ObeliskV6.Forms.TracelessThree.diag_ports, ObeliskV6.Forms.TracelessThree.singular_without_share}
+  \leanok
+  \uses{thm:em-three, thm:em-shared-port}
+  Sharing one port makes the commutator singular, sharing two makes it square to zero; sharing one does not make it nilpotent, and a singular commutator can come from two elements with no shared port.
+\end{theorem}
+
+\section{Three and one: Hermitian forms}
+
+\begin{theorem}[The Pauli algebra and the Hermitian forms]
+  \label{thm:em-pauli}
+  \lean{ObeliskV6.Forms.Gauss.GQ.instField, ObeliskV6.Forms.Hermitian.pauli_relations, ObeliskV6.Forms.Hermitian.pauliWord_mul, ObeliskV6.Forms.Hermitian.pauli_center, ObeliskV6.Forms.Hermitian.herm_iff, ObeliskV6.Forms.Hermitian.det_herm, ObeliskV6.Forms.Hermitian.herm_slice, ObeliskV6.Forms.Hermitian.conj_fixed_iff}
+  \leanok
+  \uses{thm:em-sign, thm:em-four-parts}
+  Over the Gaussian rationals, with $Y = iXZ$: $X, Y, Z$ square to $I$, pairwise anticommute and $XYZ = iI$; the sixteen words are the Pauli group, with the four phases as its center and the Klein group as quotient. The Hermitian forms are exactly $tI + xX + yY + zZ$, with $\det = t^2 - x^2 - y^2 - z^2$. The slice $y = 0$ is the symmetric forms, and it is exactly what conjugation fixes.
+\end{theorem}
+
+\begin{theorem}[The parts in three and one]
+  \label{thm:em-herm-parts}
+  \lean{ObeliskV6.Forms.Hermitian.psd_iff, ObeliskV6.Forms.Hermitian.indefinite_of_det_neg, ObeliskV6.Forms.Hermitian.outer_rank_one, ObeliskV6.Forms.Hermitian.rank_one_outer, ObeliskV6.Forms.Hermitian.boundary_angle_iff, ObeliskV6.Forms.Hermitian.Z_isotropic_circle, ObeliskV6.Forms.Hermitian.Z_real_isotropic}
+  \leanok
+  \uses{thm:em-pauli}
+  Positive semidefinite exactly for $t \ge 0$, $\det \ge 0$; $\det < 0$ takes both signs. Rank-one forms are $w w^\dagger$ up to scale, so the boundary rays are the directions of $\mathbb{C}^2$. $\cos^2 = 1/2$ against $I$ exactly on the boundary. An exterior form has a circle of isotropic directions ($Z$: $|w| = 1$), of which the real slice keeps two.
+\end{theorem}
+
+\begin{theorem}[Fixed directions over $\mathbb{C}$]
+  \label{thm:em-complex-change}
+  \lean{ObeliskV6.Forms.ComplexChange.eigen_vecs, ObeliskV6.Forms.ComplexChange.two_ports, ObeliskV6.Forms.ComplexChange.two_ports_distinct, ObeliskV6.Forms.ComplexChange.one_port, ObeliskV6.Forms.ComplexChange.conj_port, ObeliskV6.Forms.ComplexChange.real_exterior_ports_real, ObeliskV6.Forms.ComplexChange.real_interior_ports_swap, ObeliskV6.Forms.ComplexChange.J_ports, ObeliskV6.Forms.ComplexChange.Y_ports, ObeliskV6.Forms.ComplexChange.octahedron}
+  \leanok
+  \uses{thm:em-four-parts, thm:em-ports-XZ}
+  A traceless complex change with $A^2 = sI$ has two fixed directions when $s \ne 0$, one when $s = 0 \ne A$, all when $A = 0$: over $\mathbb{C}$ there is no interior. In the real slice the exterior has two real ports, each fixed by conjugation, and the interior has two conjugate ports, exchanged by it; $J$ has the ports $[1:i]$, $[1:-i]$. The ports of $Z$, $X$, $Y$ are three mutually harmonic pairs: the six vertices of an octahedron.
+\end{theorem}
+
+\begin{theorem}[The shared-port theorem over $\mathbb{C}$]
+  \label{thm:em-complex-shared}
+  \lean{ObeliskV6.Forms.ComplexChange.shares_one_iff, ObeliskV6.Forms.ComplexChange.shared_port_kernel, ObeliskV6.Forms.ComplexChange.second_port}
+  \leanok
+  \uses{thm:em-complex-change, thm:em-shared-port}
+  Verbatim, with exterior read as $s \ne 0$: two elements share exactly one port if and only if their commutator is nonzero with square zero, and the shared port is its kernel.
+\end{theorem}
+
+\begin{theorem}[The invariants as a cone over a sphere]
+  \label{thm:em-herm-boundary}
+  \lean{ObeliskV6.Bridges.HermitianBoundary.four_det, ObeliskV6.Bridges.HermitianBoundary.four_det_eq_detAt, ObeliskV6.Bridges.HermitianBoundary.interior_iff, ObeliskV6.Bridges.HermitianBoundary.boundary_iff, ObeliskV6.Bridges.HermitianBoundary.exterior_iff, ObeliskV6.Bridges.HermitianBoundary.inCone_iff, ObeliskV6.Bridges.HermitianBoundary.pointA_iff, ObeliskV6.Bridges.HermitianBoundary.isCell_iff, ObeliskV6.Bridges.HermitianBoundary.slice, ObeliskV6.Bridges.HermitianBoundary.contact_tangent, ObeliskV6.Bridges.HermitianStrata.interior_iff, ObeliskV6.Bridges.HermitianStrata.interface_iff, ObeliskV6.Bridges.HermitianStrata.interface_square, ObeliskV6.Bridges.HermitianStrata.exterior_iff, ObeliskV6.Bridges.HermitianStrata.strict_exterior_iff}
+  \leanok
+  \uses{thm:em-herm-parts, thm:em-invariants}
+  Stated choice: a point is read with $(x, y, z)$, $r^2 = x^2 + y^2 + z^2$. The remainder has $4\det = (1-h)^2 - r^2$, and the invariants are its signatures as before, now a cone over a sphere; cells are exterior sites whose state lies in the Bloch ball. Under the chart, the interior is the positive definite Hermitian remainders, $\Gamma_0$ the rank-one ones ($ww^\dagger$ up to a factor), the exterior sites those with $\det D \le 0$, strictly indefinite off $\Gamma_0$. The real slice is the earlier join; the two contacts become a circle.
+\end{theorem}
+
+\section{The Lorentz action and the light cone}
+
+\begin{theorem}[The Lorentz action on the Hermitian forms]
+  \label{thm:em-lorentz}
+  \lean{ObeliskV6.Bridges.LorentzCone.lorentz_herm, ObeliskV6.Bridges.LorentzCone.lorentz_det, ObeliskV6.Bridges.LorentzCone.lorentz_det_one, ObeliskV6.Bridges.LorentzCone.lorentz_neg, ObeliskV6.Bridges.LorentzCone.lorentz_kernel, ObeliskV6.Bridges.LorentzCone.real_slice}
+  \leanok
+  \uses{thm:em-pauli, thm:em-herm-parts}
+  $Q \mapsto g Q g^\dagger$ keeps Hermitian forms and multiplies $\det$ by $|\det g|^2$, so $\det g = 1$ keeps $\det$; $g$ and $-g$ act alike, and a $g$ with $\det g = 1$ fixing $I$, $Z$, $X$ is $\pm I$. Real $g$ keep the real slice: $SL(2, \mathbb{R})$ on the $2 + 1$ cone.
+\end{theorem}
+
+\begin{theorem}[The strata are the causal classes]
+  \label{thm:em-causal}
+  \lean{ObeliskV6.Bridges.LorentzCone.future_causal_iff, ObeliskV6.Bridges.LorentzCone.timelike_iff_posDef, ObeliskV6.Bridges.LorentzCone.spacelike_iff, ObeliskV6.Bridges.LorentzCone.null_is_square, ObeliskV6.Bridges.LorentzCone.spinor_unique}
+  \leanok
+  \uses{thm:em-lorentz}
+  The interior is the future timelike cone ($t > 0$, $\det > 0$, positive definite), the exterior is the spacelike region ($\det < 0$), the boundary is the future light cone and the point $A$ is the origin. A future null form is $c\,w w^\dagger$ for a positive scalar $c$ (required over $\mathbb{Q}(i)$, where e.g.\ $1/3$ is not a sum of two rational squares), and the spinor $w$ is unique up to scale and phase.
+\end{theorem}
+
+\begin{theorem}[The derivation's cone is the duality response's light cone]
+  \label{thm:em-light-cone}
+  \lean{ObeliskV6.Bridges.LorentzCone.selfdual_basis, ObeliskV6.Bridges.LorentzCone.selfdual_wedge, ObeliskV6.Bridges.LorentzCone.sigma_sq, ObeliskV6.Bridges.LorentzCone.conj_keeps_sq, ObeliskV6.Bridges.LorentzCone.hodge_of_det, ObeliskV6.Bridges.LorentzCone.hodge_euclid, ObeliskV6.Bridges.LorentzCone.det_is_eta, ObeliskV6.Bridges.StarConformal.diag_star_unique, ObeliskV6.Bridges.StarConformal.diag_star_exists}
+  \leanok
+  \uses{thm:em-causal, thm:em-complex-change}
+  $S_i = e_{0i} + i e_{jk}$ span the self-dual 2-forms of $J_-$, with $S_i \wedge S_j = 2i\delta_{ij}$; $\sum z_i S_i \mapsto \sum z_i \sigma_i$ carries the wedge to $2i$ times the square of the traceless matrix, which conjugation by $\det g = 1$ keeps ($SO(3, \mathbb{C})$; equivariance cited from Penrose--Rindler). The Hodge star of $\mathrm{diag}(-1,1,1,1)$, and of $\mathrm{diag}(1,-1,-1,-1)$, is exactly $J_-$; the Euclidean star is $J_+$. So the Hodge star of the metric of $\det Q$ (and of its negative) is $J_-$; a diagonal metric whose star is $J_-$ is a multiple of $\mathrm{diag}(-1,1,1,1)$, and, assuming the classical fact that a Hodge star on 2-forms in four dimensions determines its conformal class (cited, Rubilar), the light cone of the response $J_-$ is $\det Q = 0$ under the stated identification $v \mapsto tI + xX + yY + zZ$.
+\end{theorem}
+
+\begin{theorem}[The spinor form of the 2-forms]
+  \label{thm:em-spinor-forms}
+  \lean{ObeliskV6.Bridges.SpinorTwoForms.pair_coords, ObeliskV6.Bridges.SpinorTwoForms.dual_coords, ObeliskV6.Bridges.SpinorTwoForms.pair_lorentz, ObeliskV6.Bridges.SpinorTwoForms.dual_lorentz, ObeliskV6.Bridges.SpinorTwoForms.adj_inv, ObeliskV6.Bridges.SpinorTwoForms.penrose_rindler_minus, ObeliskV6.Bridges.SpinorTwoForms.penrose_rindler_plus, ObeliskV6.Bridges.SpinorTwoForms.phiPlus_J, ObeliskV6.Bridges.SpinorTwoForms.phiMinus_J}
+  \leanok
+  \uses{thm:em-light-cone}
+  For Hermitian forms $P = \mathrm{herm}(v)$, $Q = \mathrm{herm}(w)$: $P\,\mathrm{adj}\,Q - Q\,\mathrm{adj}\,P = -2\sum(p_i + i q_i)\sigma_i$ and $\mathrm{adj}\,P\,Q - \mathrm{adj}\,Q\,P = 2\sum(p_i - i q_i)\sigma_i$, with $(p, q)$ the components of $v \wedge w$. Under $Q \mapsto g Q g^\dagger$ the first is conjugated by $g$ and the second by $(g^\dagger)^{-1}$, times $\overline{\det g}$ and $\det g$. So the $-i$ half of $J_-$ carries $A \mapsto g A g^{-1}$ and the $+i$ half carries $A \mapsto (g^\dagger)^{-1} A g^\dagger$: the step cited from Penrose--Rindler is a theorem.
+\end{theorem}
+
+\begin{theorem}[What the 2-form data fixes]
+  \label{thm:em-spinor-fixes}
+  \lean{ObeliskV6.Bridges.SpinorTwoForms.phiPlus_anticomm, ObeliskV6.Bridges.SpinorTwoForms.nilpotent_null, ObeliskV6.Bridges.SpinorTwoForms.lambda_two_id, ObeliskV6.Bridges.SpinorTwoForms.center, ObeliskV6.Bridges.SpinorTwoForms.lorentz_scalar, ObeliskV6.Bridges.SpinorTwoForms.parity_herm, ObeliskV6.Bridges.SpinorTwoForms.parity_swaps}
+  \leanok
+  \uses{thm:em-spinor-forms}
+  The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ (i.e.\ $\Lambda^2 L = I$) is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. Fixing the induced exterior-square action $\Lambda^2 L = I$ (not merely preserving the wedge pairing, which every $L \in \mathrm{SL}(4)$ preserves) fixes a map of 4-vectors up to sign, and the centraliser of $X$, $Z$ is the scalars, acting by a positive scale. That the remaining freedom is exactly Lorentz $\times$ positive scale $\times$ orientation is the classical stabiliser of the Hodge star, not proved here.
+\end{theorem}
+
+\begin{theorem}[Neither handedness fixes the orientation]
+  \label{thm:em-orientation}
+  \lean{ObeliskV6.Bridges.DualityOrientation.other_root, ObeliskV6.Bridges.DualityOrientation.generator_even, ObeliskV6.Bridges.DualityOrientation.both_roots, ObeliskV6.Bridges.DualityOrientation.parity_flips_star, ObeliskV6.Bridges.DualityOrientation.S_sq, ObeliskV6.Bridges.DualityOrientation.S_on_halves, ObeliskV6.Bridges.DualityOrientation.handedness, ObeliskV6.Bridges.DualityOrientation.S_not_conj_Sinv, ObeliskV6.Bridges.DualityOrientation.reversal, ObeliskV6.Bridges.DualityOrientation.modular_pairs, ObeliskV6.Bridges.DualityOrientation.q_mirror, ObeliskV6.Bridges.DualityOrientation.chi_mirror, ObeliskV6.Bridges.DualityOrientation.gauss_sum, ObeliskV6.Bridges.DualityOrientation.mod2_collapses}
+  \leanok
+  \uses{thm:em-spinor-fixes}
+  The response equation $b\kappa^2 + 2a\kappa - c = 0$ has two roots, with opposite complex structures $\pm J$. For $XZ$ these are $\pm J_-$, both Lagrangian, and space inversion conjugates one to the other: the orientation is the choice of root. The equation is the same for $A$ and $-A$, and $S^{-1} = -S$, so the duality's handedness does not choose the root; on the graph $S$ acts as $+i$ on one half and $-i$ on the other, and changing $S$ or the root exchanges them. $S$ and $S^{-1}$ are not conjugate in $SL(2, \mathbb{Z})$, and $(ST)^3 = S^2$ ties $S$'s handedness to $T$'s. The toric braiding is its own mirror: its spins and linking equal their negatives, its Gauss sum is $2$, and modulo $2$ we have $S \equiv S^{-1}$, $T \equiv T^{-1}$. So neither the duality nor the braiding on the unit fixes the orientation. The scale is the same gap as the vacuum condition for Unruh's $2\pi$.
+\end{theorem}
+
+\begin{theorem}[Positive energy fixes the orientation]
+  \label{thm:em-energy-orientation}
+  \lean{ObeliskV6.Bridges.EnergyOrientation.jm_matrix, ObeliskV6.Bridges.EnergyOrientation.energy_resp, ObeliskV6.Bridges.EnergyOrientation.positive_iff, ObeliskV6.Bridges.EnergyOrientation.negative_iff, ObeliskV6.Bridges.EnergyOrientation.root_selected, ObeliskV6.Bridges.EnergyOrientation.parity_flips_energy, ObeliskV6.Bridges.EnergyOrientation.pauli_orientation, ObeliskV6.Bridges.EnergyOrientation.orientation_from_energy}
+  \leanok
+  \uses{thm:em-orientation}
+  With $F = E \wedge d\sigma + B$ and $H = -\mathcal{H} \wedge d\sigma + D$, the energy density $\tfrac12(E \wedge D + B \wedge \mathcal{H})$ of the response $\alpha I + \lambda J_-$ is $\tfrac12 \lambda \sum_k F_k^2$: positive on every nonzero 2-form exactly when $\lambda > 0$, and $\alpha$ carries none. Of the two roots $\pm J_-$ only $J_-$ has positive energy, and space inversion negates the energy form. The spatial orientation is the sign in $XYZ = \pm iI$, and the time orientation is fixed by the interior being the positive definite forms. Under the cited sign of the electromagnetic energy (Itin--Hehl), the identification is fixed up to a proper orthochronous Lorentz transformation and a positive scale. The scale is the same gap as the vacuum condition for Unruh's $2\pi$.
+\end{theorem}
+
+\begin{theorem}[One positivity along the boost axis]
+  \label{thm:em-null-energy}
+  \lean{ObeliskV6.Bridges.NullEnergy.boost_commutes_J, ObeliskV6.Bridges.NullEnergy.boosted_energy, ObeliskV6.Bridges.NullEnergy.plus_boost, ObeliskV6.Bridges.NullEnergy.minus_boost, ObeliskV6.Bridges.NullEnergy.null_nonneg_iff, ObeliskV6.Bridges.NullEnergy.one_sign, ObeliskV6.Bridges.NullEnergy.wrong_root, ObeliskV6.Bridges.NullEnergy.one_datum}
+  \leanok
+  \uses{thm:em-energy-orientation}
+  The boost along $z$ commutes with $J_-$. In the frame boosted by $a$ the energy of $\alpha I + \lambda J_-$ is $\tfrac12 \lambda (a^2 P_+ + a^{-2} P_- + 2P_0)$, where $P_\pm$ are sums of squares: the generators of translations along the null directions $t \pm z$. The boost scales them, $P_\pm \mapsto a^{\pm 2} P_\pm$. Positive energy ($\lambda > 0$) makes both nonnegative, and the root $-J_-$ makes $P_+$ negative. So the positivity that fixes the orientation is, along the boost axis, the classical form of the spectrum condition. Positive-frequency quantization and the restriction of the field's vacuum to the cell separate it from the quantum spectrum condition that the Information lane needs for $2\pi$.
+\end{theorem}
+
+\section{Every $n$: the spin factor}
+
+\begin{theorem}[The spin factor and its positive cone]
+  \label{thm:em-spin-factor}
+  \lean{ObeliskV6.Bridges.SpinFactor.jmul_comm, ObeliskV6.Bridges.SpinFactor.one_jmul, ObeliskV6.Bridges.SpinFactor.gamma_sq, ObeliskV6.Bridges.SpinFactor.gamma_anti, ObeliskV6.Bridges.SpinFactor.jmul_self, ObeliskV6.Bridges.SpinFactor.norm_one, ObeliskV6.Bridges.SpinFactor.norm_gamma, ObeliskV6.Bridges.SpinFactor.psd_iff_dual, ObeliskV6.Bridges.SpinFactor.action_eq_actF, ObeliskV6.Bridges.SpinFactor.actF_anticomm, ObeliskV6.Bridges.SpinFactor.realise_jordan}
+  \leanok
+  \uses{thm:em-herm-boundary}
+  On $V_n = \alpha\cdot 1 \oplus \alpha^n$ over an ordered field, the symmetrised product $(s,u)\circ(t,v) = (st + u\cdot v,\ sv + tu)$ is commutative with unit $1$; the generators $\gamma_i$ satisfy $\gamma_i \circ \gamma_i = 1$ and $\gamma_i \circ \gamma_j = 0$ for $i \neq j$. Every element satisfies $a \circ a - 2t\,a + N(a)\,1 = 0$ with the Jordan norm $N(t, v) = t^2 - v \cdot v$. The cone $t \ge 0$, $N \ge 0$ is exactly the dual of the squares: $\langle a, b \circ b\rangle \ge 0$ for every $b$. The signed matrices of the cube realise $V_n$: $(x\cdot\gamma)(y\cdot\gamma) + (y\cdot\gamma)(x\cdot\gamma) = 2(x\cdot y)$, and $a \mapsto t + x\cdot\gamma$ is a Jordan map.
+\end{theorem}
+
+\begin{theorem}[The invariants are the strata of the spin factor, for every $n$]
+  \label{thm:em-spin-strata}
+  \lean{ObeliskV6.Bridges.SpinFactor.norm_remainder, ObeliskV6.Bridges.SpinFactor.norm_remainder_one, ObeliskV6.Bridges.SpinFactor.pointA_iff, ObeliskV6.Bridges.SpinFactor.interface_iff, ObeliskV6.Bridges.SpinFactor.interior_iff, ObeliskV6.Bridges.SpinFactor.exterior_iff, ObeliskV6.Bridges.SpinFactor.strict_exterior_iff, ObeliskV6.Bridges.SpinFactor.inCone_iff, ObeliskV6.Bridges.SpinFactor.isCell_iff, ObeliskV6.Bridges.SpinFactor.form_two, ObeliskV6.Bridges.SpinFactor.herm_three}
+  \leanok
+  \uses{thm:em-spin-factor}
+  Read a point $p = (r, \theta, h)$ with $x \in \alpha^n$, $r \ge 0$, $r^2 = x \cdot x$, and let $D = \rho - h\omega$ with $\rho = c(1 + x\cdot\gamma)$, $\omega = c\cdot 1$, $c > 0$. Then $N(D) = c^2((1-h)^2 - r^2)$, and: $p$ is the point $A$ iff $D = 0$; $p$ is on $\Gamma_0$ iff $0 \le h \le 1$, $N(D) = 0$, $D \ne 0$; $p$ is interior iff $h \ge 0$ and $D$ is positive definite; $p$ is an exterior site iff $0 \le h < 1$ and $N(D) \le 0$ (strictly off $\Gamma_0$ iff $N(D) < 0$); $p \in C$ iff $0 \le h \le 1$ and $D$ is positive semidefinite; $p$ is a cell iff it is exterior and $\rho$ is positive semidefinite. At $n = 2$ and $n = 3$, $c = \tfrac12$, these are the binary and the Hermitian forms.
+\end{theorem}
+
+\begin{theorem}[Reflections and boosts keep the strata]
+  \label{thm:em-spin-group}
+  \lean{ObeliskV6.Bridges.SpinFactor.norm_refl, ObeliskV6.Bridges.SpinFactor.psd_refl, ObeliskV6.Bridges.SpinFactor.posDef_refl, ObeliskV6.Bridges.SpinFactor.refl_refl, ObeliskV6.Bridges.SpinFactor.norm_boost, ObeliskV6.Bridges.SpinFactor.psd_boost, ObeliskV6.Bridges.SpinFactor.posDef_boost, ObeliskV6.Bridges.SpinFactor.boost_inv}
+  \leanok
+  \uses{thm:em-spin-strata}
+  The reflection of $\alpha^n$ along any $u$ with $u \cdot u \neq 0$ and the boost $(t, v_i) \mapsto (Ct + Sv_i, St + Cv_i)$ with $C^2 - S^2 = 1$, $C > 0$ keep $N$ and the positive cones, so they keep every stratum; each is invertible within its family.
+\end{theorem}
+
+\begin{theorem}[What changes with $n$: a sphere of isotropic null rays]
+  \label{thm:em-spin-isotropic}
+  \lean{ObeliskV6.Bridges.SpinFactor.ray_null, ObeliskV6.Bridges.SpinFactor.center_in_plane, ObeliskV6.Bridges.SpinFactor.isotropic_sphere, ObeliskV6.Bridges.SpinFactor.isotropic_interior, ObeliskV6.Bridges.SpinFactor.isotropic_boundary, ObeliskV6.Bridges.SpinFactor.bloch_null, ObeliskV6.Bridges.SpinFactor.hval_eq_pair, ObeliskV6.Bridges.SpinFactor.Z_sphere}
+  \leanok
+  \uses{thm:em-spin-strata}
+  A null ray $(1, u)$, $u \cdot u = 1$, is isotropic for $D = (\tau, x)$, $x \cdot x \neq 0$, exactly when $x \cdot u = -\tau$ and $|u - c|^2 = -N(D)/(x\cdot x)$, $c = -(\tau/(x\cdot x))\,x$: a sphere $S^{n-2}$ in a hyperplane for an exterior element, the single ray $c$ for a boundary element, none for an interior element. The value $w^\dagger Q w$ of a Hermitian form is its pairing with the null element of $w$, so the circle of isotropic directions of $Z$ is this sphere at $n = 3$.
+\end{theorem}
+
+\begin{theorem}[Of the spin factors, local tomography picks $n = 3$]
+  \label{thm:em-local-tomography}
+  \lean{ObeliskV6.Bridges.LocalTomography.family_iff, ObeliskV6.Bridges.LocalTomography.spin_family_iff, ObeliskV6.Bridges.LocalTomography.spin_family_iff_two, ObeliskV6.Bridges.LocalTomography.excess, ObeliskV6.Bridges.LocalTomography.real_counts, ObeliskV6.Bridges.LocalTomography.complex_counts, ObeliskV6.Bridges.LocalTomography.quaternion_counts, ObeliskV6.Bridges.LocalTomography.real_is_strings_9_10, ObeliskV6.Bridges.LocalTomography.conj_letters, ObeliskV6.Bridges.LocalTomography.quaternion_letters, ObeliskV6.Bridges.LocalTomography.quaternion_J_sq, ObeliskV6.Bridges.LocalTomography.tomography_picks_three}
+  \leanok
+  \uses{thm:em-spin-strata, thm:em-relational}
+  In the family of $V_n$ ($2\times2$ Hermitian matrices over an algebra of dimension $k = n - 1$, dimension $N + kN(N-1)/2$ at size $N$), the formula $\dim = (n+1)^2$ for two copies holds exactly when $n = 1$ or $n = 3$, a fact about a quadratic in $k$ that describes a composite only at $k = 0, 1, 2, 4$. For the Kronecker composite the counts are exact: real $10$ against $9$ local products, complex $16 = 16$, quaternionic $136$ against $36$, missing $1, 0, 100$. Under the theorem of Barnum and Wilce (cited) a qubit of a locally tomographic Jordan theory is $V_3$, whose strata are $3+1$ Minkowski space.
+\section{The cone from an operational requirement}
+
+\begin{theorem}[Sufficiency forces the anticommutator]
+  \label{thm:em-sufficiency}
+  \lean{ObeliskV6.Forms.ResponseSufficiency.off_block, ObeliskV6.Forms.ResponseSufficiency.anticomm_blocks, ObeliskV6.Forms.ResponseSufficiency.sufficiency_forces, ObeliskV6.Forms.ResponseSufficiency.scalar_forces_sufficiency, ObeliskV6.Forms.ResponseSufficiency.compressed_effects, ObeliskV6.Forms.ResponseSufficiency.quadratic_law, ObeliskV6.Forms.ResponseSufficiency.gram_identity, ObeliskV6.Forms.ResponseSufficiency.three_port_bound, ObeliskV6.Forms.ResponseSufficiency.three_kernels_witness, ObeliskV6.Forms.ResponseSufficiency.certificate, ObeliskV6.Forms.ResponseSufficiency.centred_anticomm, ObeliskV6.Forms.ResponseSufficiency.differences_needed, ObeliskV6.Forms.ResponseSufficiency.nsq_closed, ObeliskV6.Forms.ResponseSufficiency.parallelogram_defect, ObeliskV6.Forms.ResponseSufficiency.defect_zero_iff}
+  \leanok
+  In any ring, with $U = P - Q$ for complementary idempotents and $V^2 = 1$: the compressions $PVP$, $QVQ$ are scalar (every internal state of an outcome gives the same next probabilities) exactly when $UV + VU = 2\kappa$, and then $P(b \mid a) = (1 + ab\kappa)/2$. The square of $\sum x_i U_i$ is $x^\top G x$; three ports satisfy $1 + 2G_{12}G_{23}G_{31} - \sum G^2 \ge 0$, and three valid kernels at $-9/10$ violate it. Two spectral values in the $m^2$ directions $A_i$, $A_i \pm A_j$ make the span a spin factor; the differences are needed. Without sufficiency the parallelogram defect is $4\Delta$, zero exactly under sufficiency.
+\end{theorem}
+
+\begin{theorem}[A signed cycle derives the angle]
+  \label{thm:em-signed-cycle}
+  \lean{ObeliskV6.Forms.SignedCycle.triangle_sos, ObeliskV6.Forms.SignedCycle.triangle_saturated, ObeliskV6.Forms.SignedCycle.square_sos, ObeliskV6.Forms.SignedCycle.square_saturated, ObeliskV6.Forms.SignedCycle.sign_class_invariant, ObeliskV6.Forms.SignedCycle.frustration}
+  \leanok
+  \uses{thm:em-sufficiency}
+  In any ring, for involutions $U_i$: $(U_1 - U_2 + U_3)^2 = 3 - 2S_3$, and with a central $s$, $s^2 = 2$, $L_1^2 + L_2^2 = 2\sqrt2\,(2\sqrt2 - S_4)$. Saturation forces the untested pairs ($C_{13} = -\tfrac12$ at $n = 3$; $C_{13} = C_{24} = 0$ at $n = 4$, step $\pi/4$) and the round cone. The sign class $\prod \varepsilon_i$ is invariant under relabelling, and commuting ports reach only $n - 2$ in the negative class.
+\end{theorem}
+
+\begin{theorem}[Sparse data and the Gram completion]
+  \label{thm:em-gram-completion}
+  \lean{ObeliskV6.Forms.GramCompletion.det_completion, ObeliskV6.Forms.GramCompletion.valid_c_le, ObeliskV6.Forms.GramCompletion.unique_iff, ObeliskV6.Forms.GramCompletion.forced_scalar, ObeliskV6.Forms.GramCompletion.fair_not_enough}
+  \leanok
+  \uses{thm:em-sufficiency}
+  With certified $c_{12} = a$, $c_{23} = b$: $\det G = (1 - a^2)(1 - b^2) - (c - ab)^2$, and the untested $c_{13}$ is fixed exactly when $(1 - a^2)(1 - b^2) = 0$; then $U_1 = aU_2$ and the untested anticommutator is $2ab$. Fair relations alone leave it free: $Z \otimes I$, $X \otimes I$, $Z \otimes Z$.
+\end{theorem}
+
+\begin{theorem}[Four ports on one qubit]
+  \label{thm:em-qubit-port-bound}
+  \lean{ObeliskV6.Forms.QubitPortBound.pair_bound, ObeliskV6.Forms.QubitPortBound.dominance, ObeliskV6.Forms.QubitPortBound.posdef, ObeliskV6.Forms.QubitPortBound.tetrahedron, ObeliskV6.Forms.QubitPortBound.tetrahedron_psd, ObeliskV6.Forms.QubitPortBound.gram_is_norm, ObeliskV6.Forms.QubitPortBound.cofactor_relation, ObeliskV6.Forms.QubitPortBound.four_dependent, ObeliskV6.Forms.QubitPortBound.one_qubit_bound}
+  \leanok
+  \uses{thm:em-gram-completion}
+  Four Bloch vectors in $\mathbb{Q}^3$ are dependent, while a unit-diagonal $4 \times 4$ Gram matrix with every $|g| < 1/3$ is positive definite; so on one qubit some pair of four ports has $|\{U_i, U_j\}| \ge 2/3$. The regular tetrahedron attains it.
+\end{theorem}
+
+\begin{theorem}[The chart is forced]
+  \label{thm:em-chart-forced}
+  \lean{ObeliskV6.Bridges.ChartForced.chart_forced, ObeliskV6.Bridges.ChartForced.chart_works, ObeliskV6.Bridges.ChartForced.boost_witness, ObeliskV6.Bridges.ChartForced.curved_witness}
+  \leanok
+  \uses{thm:em-invariants}
+  A reading of the invariants as remainders that is linear (compatible with mixtures), respects the predicates, commutes with the swap of the two fields and reads the axis as a multiple of $\omega$ is the stated chart up to a positive scale. Without the comparison with $\omega$ the boosts qualify; without mixtures the curved reading $(d^2, r^2)/(r + d)$ does.
+\end{theorem}
+
+\begin{theorem}[The gate-pencil invariant]
+  \label{thm:em-pencil}
+  \lean{ObeliskV6.Forms.PencilInvariant.inv_conj, ObeliskV6.Forms.PencilInvariant.inv_tp, ObeliskV6.Forms.PencilInvariant.inv_pencil, ObeliskV6.Forms.PencilInvariant.inv_lazy, ObeliskV6.Forms.PencilInvariant.inv_free, ObeliskV6.Forms.PencilInvariant.rank_one_overlap, ObeliskV6.Forms.PencilInvariant.inv_overlap, ObeliskV6.Forms.PencilInvariant.normal_form_unique, ObeliskV6.Forms.PencilInvariant.path_identities, ObeliskV6.Forms.PencilInvariant.path_invariant, ObeliskV6.Forms.PencilInvariant.not_universal, ObeliskV6.Forms.PencilInvariant.weights, ObeliskV6.Forms.PencilInvariant.family_invariant_one}
+  \leanok
+  $\mathcal I(A, B) = \operatorname{tr}([A,B]^2)/(2\det(B - A))$ is invariant under simultaneous similarity, transposition and the choice of gates on the pencil, and scales by $l^2$ under lazification. For rank-one endpoint defects $\mathcal I = \operatorname{tr}(R_0R_1)$. For the reversible three-state path $\mathcal I = s^2$; $\mathcal I \le 1$ is not universal ($81/25$); the reconstructed zero-holding family has $\mathcal I = 1$.
+\end{theorem}
+
+\begin{theorem}[Two-step contrasts from one-step contrasts]
+  \label{thm:em-contrast-composition}
+  \lean{ObeliskV6.Forms.ContrastComposition.contrast_one, ObeliskV6.Forms.ContrastComposition.contrast_factor, ObeliskV6.Forms.ContrastComposition.blk_mul, ObeliskV6.Forms.ContrastComposition.composition, ObeliskV6.Forms.ContrastComposition.composition_inv}
+  \leanok
+  \uses{thm:em-pencil}
+  For a three-state model whose preparation differences sum to zero and whose gates have rows of one common sum, $\det C_0 \cdot C_{UV} = C_U \operatorname{adj}(C_0) C_V$; hence $C_{UV} = C_U C_0^{-1} C_V$ when $C_0$ is invertible.
+\end{theorem}
+
+\begin{theorem}[The path trace identity]
+  \label{thm:em-path-trace}
+  \lean{ObeliskV6.Forms.PathTrace.path_trace, ObeliskV6.Forms.PathTrace.kappa_eq, ObeliskV6.Forms.PathTrace.stationary_kappa, ObeliskV6.Forms.PathTrace.scalar_form, ObeliskV6.Forms.PathTrace.ceiling, ObeliskV6.Forms.PathTrace.witnesses, ObeliskV6.Forms.PathTrace.no_common_row}
+  \leanok
+  \uses{thm:em-pencil}
+  For two gates with a common hub of escape $s$: $\tfrac12\operatorname{tr}[U,V]^2 = s^2\delta + \kappa(\kappa + sT)$, $\kappa$ the return asymmetry. So $\mathcal I = s^2 + \kappa(\kappa + sT)/\delta$, equal to $s^2$ exactly when $\kappa = 0$ or $\kappa = -sT$; common stationarity gives $\kappa = 0$, not conversely; for $\delta < 0$, $\mathcal I \le s^2(1 + T^2/(4|\delta|))$, attained.
+\end{theorem}
+
+\begin{theorem}[The three-state hub threshold with return asymmetry]
+  \label{thm:em-hub-threshold}
+  \lean{ObeliskV6.Bridges.HubThreshold.hub_sq_le_one, ObeliskV6.Bridges.HubThreshold.m4_equal, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_rat_obstruction, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_pythagorean, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_witness, ObeliskV6.Bridges.HubThreshold.hub_threshold, ObeliskV6.Bridges.HubThreshold.m4_room}
+  \leanok
+  \uses{thm:em-path-trace}
+  In the hub class with escape $s \le 1$ and $\delta < 0$, $\mathcal I \le 1 + T^2/(4|\delta|)$, and $\mathcal I \le 1$ when $\kappa(\kappa + sT) \ge 0$. At $m = 4$ with equal damping $\mathcal I(aS_0, aS_1) = 2a^2$; over $\mathbb Q$, $s^2 = 2a^2$ forces $a = s = 0$ since $2$ is not a rational square, while for unequal Pythagorean damping $a^2 + b^2 = c^2$ with $\kappa = 0$, the threshold $a^2 + b^2 \le 1$ is equivalent to $s \le 1$ (witnessed at $a = 3/10, b = 4/10, c = 5/10, s = 12/25$). Hub pairs with $\kappa \ne 0$ reach $9/8$, so the bound at $m = 4$ comes from the preparations.
+\end{theorem}
+
+\begin{theorem}[The intrinsic triangle and its capacity]
+  \label{thm:em-triangle-capacity}
+  \lean{ObeliskV6.Forms.TriangleCapacity.sq_rows, ObeliskV6.Forms.TriangleCapacity.anticomm_rows, ObeliskV6.Forms.TriangleCapacity.eigenrows, ObeliskV6.Forms.TriangleCapacity.vertex_action, ObeliskV6.Forms.TriangleCapacity.barycentric, ObeliskV6.Forms.TriangleCapacity.scale_invariant, ObeliskV6.Forms.TriangleCapacity.sign_swaps, ObeliskV6.Forms.TriangleCapacity.sheared_same, ObeliskV6.Forms.TriangleCapacity.sheared_capacity, ObeliskV6.Forms.TriangleCapacity.orientation_range, ObeliskV6.Forms.TriangleCapacity.orientation_ends}
+  \leanok
+  \uses{thm:em-pencil}
+  At the Gram floor with $\mathcal I = 1$: the path $T(c_g)$ acts on the intrinsic triangle as $L_g$; barycentric preparations make $q(L_A), q(L_B) \le 1$ and $\Xi \le 1$ sufficient; $\Xi$ is scale and sign invariant; a sheared pair with the same Gram, $\mathcal I$ and spectra has $\Xi = (1 + 2\sqrt3)/4 > 1$; at symmetric saturation $d_{\max} \in [1, 8 - 4\sqrt3]$, both ends attained.
+\end{theorem}
+
+\begin{theorem}[Saturation forces the common path]
+  \label{thm:em-saturation-face}
+  \lean{ObeliskV6.Forms.SaturationFace.pencil_min, ObeliskV6.Forms.SaturationFace.det_le, ObeliskV6.Forms.SaturationFace.tangent_cancel, ObeliskV6.Forms.SaturationFace.saturation}
+  \leanok
+  \uses{thm:em-triangle-capacity}
+  On a common face, $\mathcal I$ is four times the pencil minimum of $q$; cancelling the tangent gives $\mathcal I \le 1$, and $\mathcal I = 1$ forces zero off-face mass: the path support with zero hub holding.
+\end{theorem}
+
+\begin{theorem}[The two fields fold into the cone]
+  \label{thm:em-fold}
+  \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}
+  \leanok
+  \uses{thm:em-sufficiency}
+  $\det(uv^\top + vu^\top) = -[u\,v]^2$ and $2\,u \otimes v = S + [u\,v]\,\varepsilon$. Real pairs land in the exterior or on the boundary; a conjugate pair $u, \bar u$ has norm $4m^2$, $m = \operatorname{Im}(u_1 \bar u_2)$, and lands in the interior when $m \ne 0$.
+\end{theorem}
+
+\begin{theorem}[Finster's causal Lagrangian as a commutator norm]
+  \label{thm:em-causal-commutator}
+  \lean{ObeliskV6.Bridges.CausalCommutator.in_F_iff, ObeliskV6.Bridges.CausalCommutator.lagrangian_one, ObeliskV6.Bridges.CausalCommutator.bridge, ObeliskV6.Bridges.CausalCommutator.lagrangian_same_sign, ObeliskV6.Bridges.CausalCommutator.lagrangian_conjugate, ObeliskV6.Bridges.CausalCommutator.lagrangian_commutator, ObeliskV6.Bridges.CausalCommutator.involution_q, ObeliskV6.Bridges.CausalCommutator.collision_form, ObeliskV6.Bridges.CausalCommutator.four_port_g, ObeliskV6.Bridges.CausalCommutator.four_port_action, ObeliskV6.Bridges.CausalCommutator.action_min_iff, ObeliskV6.Bridges.CausalCommutator.lightlike_empty, ObeliskV6.Bridges.CausalCommutator.border_is_shared}
+  \leanok
+  \uses{thm:em-fold}
+  At spin dimension one over $\mathbb{R}^2$, $F$ is the exterior and boundary of the cone. For exterior $X$, $Y$ and $A = JX$, $B = JY$: $L(\operatorname{adj} X, Y) = \tfrac12 \max(0, q([A, B]))$, timelike exactly when $q([A,B]) > 0$; for involutions $L = 2\max(0, g^2 - 1)$, positive exactly for separated port pairs. $L/W^2 = 2^{-H_2} - 1/2$. On four ports the summed action is least exactly at the harmonic quadruple. There are no lightlike pairs; Finster's causal border is the shared-port relation, not the cone's boundary.
+\end{theorem}
+
+\section{Many cells: the gapped boundaries as maximal sets of dualities}
+
+\begin{theorem}[The words on $n$ cells and their form]
+  \label{thm:em-many-words}
+  \lean{ObeliskV6.Bridges.ManyCells.commSign_eq_symp, ObeliskV6.Bridges.ManyCells.symp_self, ObeliskV6.Bridges.ManyCells.symp_comm, ObeliskV6.Bridges.ManyCells.symp_nondegenerate, ObeliskV6.Bridges.ManyCells.kron_rule, ObeliskV6.Bridges.ManyCells.sq_sign}
+  \leanok
+  \uses{thm:em-cocycle}
+  On $n$ cells the one-cell sign applies cell by cell; the sign by which two words fail to commute is $\sum_i (a_i b'_i + b_i a'_i)$, alternating and nondegenerate, for every $n$. For two cells the Kronecker products obey the rule exactly, and a word squares to $(-1)^{\sum a_i b_i}$.
+\end{theorem}
+
+\begin{theorem}[The maximal commuting sets are the Lagrangian subgroups]
+  \label{thm:em-lagrangians}
+  \lean{ObeliskV6.Bridges.ManyCells.lagrangian_count, ObeliskV6.Bridges.ManyCells.no_isotropic_eight, ObeliskV6.Bridges.ManyCells.isotropic_extends, ObeliskV6.Bridges.ManyCells.bosonic_count, ObeliskV6.Bridges.ManyCells.one_cell, ObeliskV6.Bridges.ManyCells.one_cell_hyperbolic}
+  \leanok
+  \uses{thm:em-many-words, thm:count-eq-divisors}
+  For two cells the maximal sets of words that commute pairwise are exactly the 15 Lagrangian subgroups, 6 bosonic and 9 fermionic. For one cell they are the three lines $\langle X\rangle$, $\langle Z\rangle$, $\langle XZ\rangle$: the hyperbolic $L_1$, $L_2$ and the spin Lagrangian, the three boundaries of the degree-5 ladder and the three pairs of the octahedron.
+\end{theorem}
+
+\begin{theorem}[Joint fixed directions and entanglement]
+  \label{thm:em-stabiliser}
+  \lean{ObeliskV6.Bridges.ManyCells.stabiliser_rank_one, ObeliskV6.Bridges.ManyCells.overlap_rule, ObeliskV6.Bridges.ManyCells.product_det_zero, ObeliskV6.Bridges.ManyCells.det_zero_product, ObeliskV6.Bridges.ManyCells.det_local, ObeliskV6.Bridges.ManyCells.product_lagrangians}
+  \leanok
+  \uses{thm:em-lagrangians, thm:em-complex-shared}
+  Each Lagrangian subgroup and choice of signs has exactly one joint fixed direction. Two of them overlap in $0$ or $|L \cap L'|/4$, so different boundaries share no joint fixed direction and meet as much as their common words. A vector of two cells is a product exactly when its coefficient determinant vanishes, a quantity local changes only rescale; the joint fixed directions are products for the 9 product subgroups and entangled for the other 6.
+\end{theorem}
+
+\begin{theorem}[The one relation no local probe sees]
+  \label{thm:em-relational}
+  \lean{ObeliskV6.Bridges.RelationalCoordinate.strings_9_10, ObeliskV6.Bridges.RelationalCoordinate.trace_orthogonal, ObeliskV6.Bridges.RelationalCoordinate.Q_twice_interior, ObeliskV6.Bridges.RelationalCoordinate.congruence_det, ObeliskV6.Bridges.RelationalCoordinate.completion_iff, ObeliskV6.Bridges.RelationalCoordinate.one_extra_needed, ObeliskV6.Bridges.RelationalCoordinate.reach_iff, ObeliskV6.Bridges.RelationalCoordinate.reachers, ObeliskV6.Bridges.RelationalCoordinate.read_out, ObeliskV6.Bridges.RelationalCoordinate.words_keep_Q, ObeliskV6.Bridges.RelationalCoordinate.swap_keeps_Q, ObeliskV6.Bridges.RelationalCoordinate.closure_path, ObeliskV6.Bridges.RelationalCoordinate.closure_directed, ObeliskV6.Bridges.RelationalCoordinate.Y1Y3_hidden, ObeliskV6.Bridges.RelationalCoordinate.bell_split, ObeliskV6.Bridges.RelationalCoordinate.Q_in_bell_lagrangian}
+  \leanok
+  \uses{thm:em-stabiliser}
+  On two cells in the real slice the local products are 9 of the 10 real symmetric directions; the missing one is $Q = J \otimes J = -Y \otimes Y$, the interior element on each cell, unchanged up to sign by local changes. A coupling keeps the local description closed exactly when it sends $Q$ to $\pm Q$; otherwise one extra coordinate is necessary and sufficient. The flows that reach $Q$ are those of the two-cell words pairing an interior element with an exterior one; signed words, single-cell flows and the swaps do not reach it, so the relational coordinate is allowed by the derivation, not forced. On three cells the reachable strings are the even-$Y$ ones (36); with a directed coupling they are 35. $Q$ splits the real Bell states into two mixtures with equal local statistics.
+\end{theorem}
+
+\section{Responses}
+
+\begin{theorem}[Every exterior element is a harmonic conjugation, and only it]
+  \label{thm:em-harmonic-response}
+  \lean{ObeliskV6.Forms.HarmonicResponse.response_involution, ObeliskV6.Forms.HarmonicResponse.response_fixed_iff_port, ObeliskV6.Forms.HarmonicResponse.portElt_eigen, ObeliskV6.Forms.HarmonicResponse.harmonic_response, ObeliskV6.Forms.HarmonicResponse.respond_split, ObeliskV6.Forms.HarmonicResponse.frame_value, ObeliskV6.Forms.HarmonicResponse.response_unique, ObeliskV6.Forms.HarmonicResponse.swap_frame_det_neg, ObeliskV6.Forms.HarmonicResponse.frame_stabiliser_scalar}
+  \leanok
+  \uses{thm:em-pairs, thm:em-square-law}
+  An element acts on directions by $[v] \mapsto [Av]$, an involution whose fixed directions are its ports; for an exterior element it sends each direction to its harmonic conjugate with respect to the two ports. A response rule that depends only on lines, is symmetric in the ports, equivariant under every invertible rational matrix and not the identity at one frame is harmonic conjugation. The group is $\mathrm{PGL}(2, \mathbb{Q})$ with both signs of determinant: the map exchanging the two ports and fixing the probe has negative determinant, and the positive part fixes the frame only trivially.
+\end{theorem}
+
+\begin{theorem}[Von Staudt over the rationals]
+  \label{thm:em-von-staudt}
+  \lean{ObeliskV6.Forms.VonStaudt.H_map, ObeliskV6.Forms.VonStaudt.H_replace, ObeliskV6.Forms.VonStaudt.midpoint, ObeliskV6.Forms.VonStaudt.additive, ObeliskV6.Forms.VonStaudt.fixes_rationals, ObeliskV6.Forms.VonStaudt.von_staudt, ObeliskV6.Forms.VonStaudt.incidence_not_enough}
+  \leanok
+  \uses{thm:em-harmonic-response}
+  A map of rational directions that respects lines, is injective and onto, and keeps harmonic quadruples is given by an invertible rational matrix. Normalising $0, \infty, 1$, the harmonic quadruple $(\infty, a; x, 2a - x)$ makes the affine coordinate additive, and additivity with $1 \mapsto 1$ fixes every rational. Incidence of shared ports alone is not enough: exchanging two directions keeps every incidence and breaks a harmonic quadruple.
+\end{theorem}
+
+\begin{theorem}[The boundary: responses, envelope, modular generators]
+  \label{thm:em-boundary-response}
+  \lean{ObeliskV6.Forms.BoundaryResponse.dilation_stabilises, ObeliskV6.Forms.BoundaryResponse.dilation_fixed, ObeliskV6.Forms.BoundaryResponse.boundary_response, ObeliskV6.Forms.BoundaryResponse.wired_outside, ObeliskV6.Forms.BoundaryResponse.wired_contains_square, ObeliskV6.Forms.BoundaryResponse.wired_touches_once, ObeliskV6.Forms.BoundaryResponse.boundary_in_its_plane, ObeliskV6.Forms.BoundaryResponse.modular_relations, ObeliskV6.Forms.BoundaryResponse.farey_reflections, ObeliskV6.Forms.BoundaryResponse.lifts_exchange}
+  \leanok
+  \uses{thm:em-harmonic-response, thm:em-roots}
+  At a boundary element the dilations stabilise the input, so a covariant response is the probe or the merged port. The forms wired to one port make a plane that meets no interior form and touches the boundary along one ray, and every boundary form lies in the plane of its port: the boundary is their envelope. The boundary flows $T = I + N_1$, $U = I + N_2$ satisfy the relations of $\mathrm{SL}(2, \mathbb{Z})$, and harmonic reflections from $\{0, 1, \infty\}$ give $-1, 2, 1/2$.
+\end{theorem}
+
+\begin{theorem}[The majority theorem]
+  \label{thm:em-majority}
+  \lean{ObeliskV6.Bridges.Majority.minus_one_is_respond, ObeliskV6.Bridges.Majority.majority_is_harmonic, ObeliskV6.Bridges.Majority.harmonic_unique, ObeliskV6.Bridges.Majority.keeps_of_conjugates, ObeliskV6.Bridges.Majority.majority_theorem}
+  \leanok
+  \uses{thm:em-von-staudt, thm:em-harmonic-response}
+  In a response system below one bit (every law symmetric under $u \mapsto u^{-1}$, collision probability above $\tfrac12$, leaving the probe not a majority) the majority response of every pair and probe is the harmonic conjugate, the response of the exterior element with those ports. A bijection of directions carrying the majority responses of one such system to those of another is projective, with a matrix of either sign of determinant: the group is $\mathrm{PGL}(2, \mathbb{Q})$ with orientation reversal, which the symmetry of each law already uses.
+\end{theorem}
+
+\begin{theorem}[One bit from the two lifts; the modular group from two boundary flows]
+  \label{thm:em-modular-cover}
+  \lean{ObeliskV6.Bridges.ModularCover.lifts_same_ports, ObeliskV6.Bridges.ModularCover.lifts_order_ports, ObeliskV6.Bridges.ModularCover.lifts_same_response, ObeliskV6.Bridges.ModularCover.lift_law_one_bit, ObeliskV6.Bridges.ModularCover.exchange_fixes_harmonic, ObeliskV6.Bridges.ModularCover.generate_SL2Z, ObeliskV6.Bridges.ModularCover.S_is_dual}
+  \leanok
+  \uses{thm:em-boundary-response, thm:em-majority}
+  An exterior element and its negative have the same ports in opposite order and the same response; an even choice between them has collision probability exactly $\tfrac12$, the one-bit threshold, and the label exchange fixes exactly the multipliers $\pm 1$, the harmonic one being $-1$. Every integer matrix of determinant $1$ is a product of the boundary flows $T = I + N_1$, $U = I + N_2$ and their inverses, and $S = T U^{-1} T$ is the inverse of the interior generator $XZ$ of the duality response.
+\end{theorem}
+
+\begin{theorem}[Two-rung square foundation and setpoint valuation signatures]
+  \label{thm:em-square-foundation}
+  \lean{Obelisk.SquareFoundation.hasMeridianPort_iff_isSquare, Obelisk.SquareFoundation.nappe_invisible_rung0, Obelisk.SquareFoundation.isCell_iff_disc_nonneg, Obelisk.SquareFoundation.order_separates_nappes, Obelisk.SquareFoundation.no_order_when_neg_one_square, Obelisk.SquareFoundation.rat_cell_port_split, Obelisk.SquareFoundation.zi_rung0_witness, ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_port_iff, ObeliskV6.Bridges.SquareFoundationJoin.meridianPort_iff_setpointRatio_square, ObeliskV6.Bridges.SquareFoundationJoin.nappe_grading_matches_factor, ObeliskV6.Bridges.SetpointRatio.setpoint_class, ObeliskV6.Bridges.SetpointRatio.native_2_7_anticomm, ObeliskV6.Bridges.SetpointRatio.native_2_3_impossible, ObeliskV6.Analysis.Substrate.InertValuationSignature.inert_even_vp, ObeliskV6.Analysis.Substrate.InertValuationSignature.family_memory_lower, ObeliskV6.Analysis.Substrate.InertValuationSignature.no_semialgebraic_sigBit}
+  \leanok
+  Over any commutative ring or field, in every characteristic, a point has a meridian port iff $\Delta = (1-h)^2 - r^2$ is a square; the $\mathbb{Z}/2$ nappe grading is invisible at Rung~0 and separated by any order at Rung~1, while no order exists when $-1$ is a square. Off $\Gamma_0$, $(J D(p))^2$ lies in the rational square class of the setpoint ratio $(r + (1-h))/(r - (1-h))$, whose $p$-adic valuation parity at $n$ inert primes XORs under depth composition, forces $2^n$ compatibility-memory states, and admits no one-dimensional semialgebraic sign formula.
+\end{theorem}

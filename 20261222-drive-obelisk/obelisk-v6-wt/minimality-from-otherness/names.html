@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Three-Name Exception Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+select{font:600 15px var(--mono);color:var(--ink);background:#11243a;border-radius:7px;border:1px solid #30475f;padding:7px 12px}
+.flex{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(320px,1fr);gap:14px;align-items:start}
+#numbers{gap:6px;flex:1}
+#numbers button{padding:6px 10px;min-width:36px}
+.tools>.row:last-child button{font:560 14px system-ui}
+#chart{aspect-ratio:780/620}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;margin-right:7px;border-radius:50%}
+#legend span.b:before{border-radius:0;transform:rotate(45deg)}
+#legend{font-size:14px;font-weight:600}
+.explainer{padding:17px 18px}
+#title{font-size:25px;margin-top:4px;line-height:1.25}
+#costs{margin:10px 0 14px}
+#costs td{font-size:17px;padding:8px 3px}
+#costs td:first-child{font:600 14px system-ui}
+#headline{line-height:1.3;margin:9px 0}
+#explain{font-size:15px}
+#meeting{margin-top:14px;border-top:1px solid var(--line);padding:14px 0 0}
+#meeting .pair,#meeting p{margin-top:7px}
+#meeting .pair{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;gap:5px;flex-wrap:wrap;font:660 17px var(--mono)}
+#meeting .pair b{min-width:45%;padding:9px 5px;text-align:center;border-radius:8px;border:1px solid #29425a;background:#102237}
+#meeting .pair b span{color:var(--a)}
+#meeting .pair.lost b span{color:var(--b)}
+.heading{margin:24px 0 4px}
+#demo{margin-top:12px}
+#demo h2{margin:0}
+#demo table{margin-top:9px}
+#demo td{font-size:15px}
+#run{font:600 14px var(--mono)}
+#trial{max-width:100%}
+#origin{margin-top:8px}
+#summary{font-weight:610;color:var(--ink)}
+#evidence{font-size:14px;color:var(--sub);margin:7px 0 12px}
+article a,footer a{color:var(--a)}
+@media(max-width:1040px){.flex{grid-template-columns:1fr}.tools{justify-content:flex-start}.explainer{padding:15px}#meeting .pair b{flex:1}.tools #numbers{flex:1 0 100%}}
+@media(max-width:630px){#demo td{font-size:13px}#legend{font-size:13px}.cap{padding:10px 12px}#numbers button{min-width:31px;padding:6px 8px}#numbers{max-width:100%;gap:4px}.responsive{display:none}#costs td{font-size:15px}#costs td:first-child{font-size:13px}#title{font-size:22px}#legend{gap:5px 10px}#demo{padding:12px}#demo td:first-child{width:56px}}
+@media(max-width:430px){#demo td{font-size:12px}#demo td:first-child{width:40px}#demo tr{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}#demo tr>:nth-child(2){order:4;grid-column:1/-1}#demo thead tr>:nth-child(2){display:none}#demo td:first-child{width:auto}#demo td{font-size:14px}#demo td:nth-child(2){color:var(--sub);border:0}}
+</style>
+<main>
+<header><a class="brand" href="index.html">Obelisk / Minimality</a><nav><a href="index.html">Two minima ↗</a><a href="README.md">Derivation ↗</a><a href="Larger.lean">Lean proof ↗</a></nav></header>
+<h1>The Three-Name Exception Theorem</h1>
+<p class="intro">With three question names, every instrument using the fewest internal states preserves all distinctions. With four or more names, <strong>every minimum-state instrument must erase a distinction</strong>.</p>
+<div class="between tools"><div class="row" id="numbers"><small>Number of names</small></div><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<div class="flex">
+<section class="card">
+<div class="between cap" id="legend"><span class="a">Minimize internal states</span><span class="b">Minimize futures, then states</span></div>
+<svg id="chart" viewBox="0 0 780 620" xmlns="http://www.w3.org/2000/svg" role="img" tabindex="0" aria-label="Rotatable three-dimensional scatter plot of question count, reachable internal states, and observable futures"></svg>
+<div class="cap" id="help">Drag or use arrow keys to rotate. Select a point to compare both minima for its menu. Each dot is a whole instrument. Dotted guides mark the selected coordinates.</div>
+</section>
+<article class="explainer" aria-live="polite">
+<small id="step"></small><h2 id="title"></h2><p id="evidence"></p>
+<table id="costs"><thead><tr><th>Minimize</th><th>States</th><th>Futures</th></tr></thead><tbody id="costBody"></tbody></table>
+<p id="summary"></p>
+<div id="meeting">
+<small>Minimum internal states</small>
+<h2 id="headline"></h2>
+<div class="pair" id="pair"></div>
+<p id="explain"></p>
+</div>
+</article>
+</div>
+<article id="demo">
+<div class="between"><h2>Try the two constructions</h2><label><small>Fresh trial </small><select id="trial" aria-label="Fresh trial"></select></label></div>
+<p id="origin"></p>
+<table><thead><tr><th>States</th><th>Route</th><th>Answers</th><th>Changes</th></tr></thead><tbody id="routes"></tbody></table>
+<p id="run"></p>
+</article>
+<div class="twin">
+<article><small>01 / Tests at the start</small><h2>The same rule at every size</h2><p>Each question reads a bit and then moves. Retain only changes between consecutive answers. Every <code>ii</code> must give <strong>0</strong>. Every <code>ijki</code> with three different names must give <strong>110</strong>. These tests begin at the origin. They impose no general repetition condition after arbitrary histories.</p></article>
+<article><small>02 / Internal states</small><h2>Where a fourth name intervenes</h2><p>The origin and the states reached by each first question are distinct. If XY lands among those states, the trial XYZX forces its destination to be Z. With W available, XYWX forces that same destination to be W. Thus XY must go elsewhere. With only one extra state, every pair of different questions must reach it. <a href="Larger.lean">Proof ↗</a></p></article>
+<article><small>03 / Observable futures</small><h2>Three futures at every size</h2><p>A future is everything a continuation can reveal through its own changes. Two states that give opposite constant answers have the same future. The construction minimizing futures uses one origin, one state per first name and two constant states. Those three groups have different futures. Their total internal cost is <strong>n + 3</strong>, the least possible for three futures.</p></article>
+<article><small>04 / The extra cost</small><h2>Why one extra state cannot do both jobs</h2><p>If two different first names had the same future, their answer rows would still differ somewhere. Asking that question would force different successors to compensate for the opposite answers. Both successors must be outside the first layer. At the minimum of n + 2 internal states for n ≥ 4, only one such state is available. <a href="README.md">Derivation ↗</a></p></article>
+</div>
+<footer><span>Only integer menu sizes 3–12 are plotted. The bounds cover every finite size from three onward.</span><span id="checks"></span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),svg=$('chart'),alphabet='XZYWRSTUVPQL',colors=['#63edc8','#ff94b4'],white='#eff6ff',sub='#abc1da',bg='#081523',names='#80dcff',futures='#bcadff',memory='#ffbf72'
+const range=k=>Array.from({length:k},(_,i)=>i)
+const points=[]
+function example(n,f){
+ const Q=[...alphabet.slice(0,n)]
+ const states=f?['A',...Q.map(q=>'B'+q),'C0','C1']:n===3?['0',...Q]:['0',...Q,'E']
+ function run(start,word){
+  let raw='',change='',s=start,route=[s]
+  for(const q of word){
+   const bit=f?Number(s==='C1'||s.startsWith('B')&&s[1]!==q):Number(Q.includes(s)&&s!==q)
+   if(raw)change+=bit^Number(raw.at(-1))
+   raw+=bit
+   if(f)s=s==='A'?'B'+q:s.startsWith('B')?(s[1]===q?'C1':'C0'):s
+   else if(s==='0')s=q
+   else if(n>3)s='E'
+   else s=s===q?'0':Q.find(i=>i!==s&&i!==q)
+   route.push(s)
+  }
+  return {s,raw,change,route}
+ }
+ const test=w=>run(states[0],w)
+ const check=b=>{if(!b)throw Error('Incorrect witness at '+n)}
+ let trials=0
+ for(const i of Q){
+  check(test(i+i).change==='0');trials++
+  for(const j of Q)for(const k of Q)if(new Set(i+j+k).size===3){
+   check(test(i+j+k+i).change==='110');trials++
+  }
+ }
+ const reach=new Set([states[0]])
+ for(const s of reach)for(const i of Q)reach.add(run(s,i).s)
+ check(reach.size===states.length)
+ const changes=states.map(s=>Q.flatMap(i=>Q.map(j=>run(s,i+j).change)).join(''))
+ let classes=states.map(()=>0),count=1
+ for(;;){
+  const rows=states.map((s,r)=>changes[r]+' '+Q.map(i=>classes[states.indexOf(run(s,i).s)]).join(','))
+  const reps=[...new Set(rows)]
+  classes=rows.map(r=>reps.indexOf(r))
+  if(reps.length===count)break
+  count=reps.length
+ }
+ check(count===(f?3:states.length))
+ check(states.length===(f?n+3:n===3?4:n+2))
+ return {n,f,cost:states.length,classes:count,run,test,trials,Q}
+}
+for(let n=3;n<=12;n++)for(const f of [0,1])points.push(example(n,f))
+let n=4,yaw=-.8,pitch=.42,drag=null,spots=[]
+const line=(a,b,c,w=1.3,d='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>'
+const text=(x,y,t,c=white,size=16,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" stroke="'+bg+'" stroke-width="5" paint-order="stroke" stroke-linejoin="round">'+t+'</text>'
+function project(a,b,c){
+ const x=47*(a-7.5),z=26*(c-8.5),y=24*(b-9.5),r=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch)
+ const d=x*s+z*r
+ return [390+x*r-z*s,291+d*u-y*v,d*v+y*u]
+}
+const pos=p=>project(p.n,p.cost,p.classes)
+function paint(){
+ const r=Math.cos(yaw),s=Math.sin(yaw),frontX=s>=0?12:3,frontZ=r>=0?14:3
+ const edgeX=r>=0?3:12,edgeZ=s>=0?14:3
+ const ground=(a,c)=>project(a,3,c)
+ const at=(p,t,color,size=15)=>text(p[0],p[1]+5,t,color,size)
+ let o='<rect width="780" height="620" fill="'+bg+'"/><g font-family="ui-monospace,Consolas,monospace">'
+ o+=text(24,31,n+' NAMES',white,18,'start')+text(757,31,'INTERNAL STATES / FUTURES',sub,15,'end')
+ for(let i=3;i<=14;i++)o+=line(ground(3,i),ground(12,i),'#233a4e',1)
+ for(let i=3;i<=12;i++)o+=line(ground(i,3),ground(i,14),'#233a4e',1)
+ o+=line(ground(3,frontZ),ground(12,frontZ),names,1.9)+line(ground(frontX,3),ground(frontX,14),futures,1.9)
+ for(let i=3;i<=12;i++){
+  const t=ground(i,frontZ)
+  o+=text(t[0],t[1]+22,i,names,15)
+ }
+ for(const i of [3,5,7,9,11,14]){
+  const a=ground(frontX,i)
+  o+=text(a[0]+(s*r<0?-18:18),a[1]+16,i,futures,14)
+ }
+ const ticks=i=>{const p=project(edgeX,i,edgeZ);return [p[0]-30,p[1]]}
+ o+=line(ticks(3),ticks(15),memory,1.7)
+ for(let i=3;i<=15;i++){
+  const p=ticks(i)
+  o+=line([p[0]-5,p[1]],p,memory,1.5)+text(p[0]-10,p[1]+5,i,memory,15,'end')
+ }
+ for(const k of points.filter(p=>p.n===n)){
+  const base=ground(k.n,k.classes),color=colors[k.f]
+  o+=line(base,pos(k),color,1.9,'5 5')+line(base,ground(k.n,frontZ),color,1.9,'5 5')+line(base,ground(frontX,k.classes),color,1.9,'5 5')
+ }
+ spots=points.map(item=>({item,p:pos(item)})).sort((a,b)=>(a.item.n===n)-(b.item.n===n)||a.p[2]-b.p[2])
+ for(const {item:d,p} of spots){
+  const [x,y]=p,c=colors[d.f],hot=d.n===n
+  o+='<g transform="translate('+x+' '+y+')"><title>'+d.n+' names · '+d.cost+' internal states · '+d.classes+' futures</title>'
+  if(hot)o+='<circle r="16" fill="'+bg+'" stroke="'+c+'" stroke-width="3"/>'
+  o+=d.f?'<path d="M0 -10L10 0L0 10L-10 0Z" fill="'+c+'" stroke="'+bg+'" stroke-width="2"/>':'<circle r="9" fill="'+c+'" stroke="'+bg+'" stroke-width="2"/>'
+  o+='</g>'
+ }
+ for(const {item:d,p} of spots.filter(e=>e.item.n===n)){
+  const dir=p[0]>665?-1:1
+  o+=text(p[0]+dir*24,p[1]+6,d.cost+' / '+d.classes,colors[d.f],18,dir===1?'start':'end')
+ }
+ o+=text(24,588,'↑ INTERNAL STATES',memory,15,'start')+text(390,588,'NAMES',names,15)+text(756,588,'OBSERVABLE FUTURES',futures,15,'end')
+ svg.innerHTML=o+'</g>'
+}
+function showTrial(){
+ const w=$('trial').value,a=points.filter(p=>p.n===n)
+ $('routes').innerHTML=a.map(p=>{
+  const out=p.test(w)
+  return '<tr class="'+(p.f?'b':'a')+'"><td>'+p.cost+'</td><td>'+out.route.join(' → ')+'</td><td>'+out.raw+'</td><td>'+out.change+'</td></tr>'
+ }).join('')
+ $('run').textContent=a[0].test(w).change===a[1].test(w).change?'Both examples give the same changes.':'This extra trial separates the two constructions.'
+}
+function select(k){
+ n=k
+ const a=points.filter(p=>p.n===n),p=a[0]
+ for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===n)
+ $('step').textContent=n+' question names'
+ $('title').textContent=n===3?'The third name is unique':'All crossings lead to one state'
+ $('evidence').textContent=p.trials.toLocaleString('en-US')+' required trials · '+p.Q.join(' ')
+ $('costBody').innerHTML=a.map(i=>'<tr class="'+(i.f?'b':'a')+'"><td>'+(i.f?'Futures':'States')+'</td><td>'+i.cost+'</td><td>'+i.classes+'</td></tr>').join('')
+ $('summary').textContent='Saving '+(p.classes-3)+' future'+(p.classes===4?'':'s')+' costs '+(n===3?'two extra states.':'one extra state.')
+ $('headline').textContent='Prepare X and Y. Ask Z.'
+ $('pair').className='pair'+(n===3?'':' lost')
+ $('pair').innerHTML=['X','Y'].map(i=>'<b>'+i+' → <span>'+p.run(i,'Z').s+'</span></b>').join('')
+ $('explain').textContent=n===3?'The question exchanges X and Y. All four futures remain distinct under any shared continuation.':'The preparations are distinguishable before asking Z. Both cross to the same extra state E. Every continuation now gives identical change records. This merger is forced in every instrument with '+p.cost+' reachable states.'
+ $('origin').textContent=n===3?'In the four-state rule, asking the active name restores 0. Asking another name moves to the remaining name. The second rule moves from A to a named B state and then to a constant C state.':'One witness moves from 0 to the first name, then to E on the next question. E always answers 0 and stays fixed. The other moves from A to a named B state and then to C1 on a repeat or C0 on a change of name.'
+ const prev=$('trial').value
+ const menu=['XZYX','XX','XXX','XY','XYY','XZYY','XXZX']
+ if(n>=4)menu.push('XYWX','XYZX','XWW')
+ $('trial').innerHTML=menu.map(w=>'<option>'+w+'</option>').join('')
+ if(menu.includes(prev))$('trial').value=prev
+ showTrial();paint()
+}
+for(let i=3;i<=12;i++){
+ const b=document.createElement('button');b.textContent=i;b.dataset.n=i;b.onclick=()=>select(i);$('numbers').append(b)
+}
+$('trial').onchange=showTrial
+$('checks').textContent=points.reduce((k,p)=>k+p.trials,0).toLocaleString('en-US')+' witness trials checked.'
+$('home').onclick=()=>{yaw=-.8;pitch=.42;paint()}
+function rotate(a,b){yaw=a;pitch=Math.max(.14,Math.min(.72,b));paint()}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch,false]}
+svg.onpointermove=e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];if(drag[4]||Math.hypot(x,y)>4){drag[4]=true;rotate(drag[2]+x*.009,drag[3]+y*.009)}}
+svg.onpointerup=e=>{
+ if(drag&&!drag[4]){
+  const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+  const d=b=>Math.hypot(a.x-b.p[0],a.y-b.p[1])
+  const near=spots.slice().sort((p,q)=>d(p)-d(q))[0]
+  if(d(near)<22)select(near.item.n)
+ }
+ drag=null
+}
+svg.onlostpointercapture=svg.onpointercancel=()=>drag=null
+svg.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();rotate(yaw+.09*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),pitch+.08*((e.key==='ArrowDown')-(e.key==='ArrowUp')))}
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true);clone.setAttribute('width',9360);clone.setAttribute('height',7440)
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}))
+ const a=document.createElement('a');a.href=url;a.download='Names-'+n+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+select(4)
+</script>
+</html>

@@ -1,0 +1,93 @@
+return-from-otherness/verify.py
+118096 active-only runs matched in all answers and final states through length nine.
+Neutral question X 0 Z from zero gives 000 vs 001. No shorter word separates them.
+1099 labeled symmetric irreflexive tables checked through five states.
+46916 two-question machines exhausted up to three states. 3820 passed both global laws and all replay checks.
+912 stable-only and 6604 coherent-only machines failed even a single-question replay.
+invariant-of-replay/verify.py
+000/000/000    1 change classes    1 minimum raw states
+010/000/000    2 change classes   12 minimum raw states
+010/001/000    4 change classes    4 minimum raw states
+010/001/100    4 change classes   24 minimum raw states
+011/101/110    4 change classes    4 minimum raw states
+All 64 ordered outer tables, 256 signatures, 2048 normalized starts.
+Change classes, minimum raw states, outer table count, signature count
+1 1 1 4
+2 2 6 24
+2 4 3 12
+2 12 12 48
+4 4 16 64
+4 8 6 24
+4 24 20 80
+All first-change tables are fourfold ambiguous across signatures.
+Distinct records from raw simulations: {'XZXZYZYXY': 256, 'XZYZYXYXZ': 128}
+All 19683 labeled words of length nine, rank counts: {0: 3, 1: 180, 2: 1188, 3: 3348, 4: 4980, 5: 5352, 6: 3498, 7: 1074, 8: 60}
+Square calibration reached rank n^2 - 1 with n^2 questions for n = 1 through 50.
+persistence-from-otherness/verify.py
+Minimal machines, without renaming symmetry
+  n=3, 6 ordered loops, 8 root rows, 2 surviving labeled machines
+  n=4, 24 ordered loops, 16 root rows, 0 surviving labeled machines
+Normalized symmetric machines, one active state per name and a root
+  n=3, survivors for empty / 1 / 11 / 110 = [64, 16, 6, 1]
+    length 0, matches -> words {64: 1}, merging matches -> words {17: 1}, cumulative joint survivors 64
+    length 1, matches -> words {64: 3}, merging matches -> words {17: 3}, cumulative joint survivors 64
+    length 2, matches -> words {48: 3, 16: 6}, merging matches -> words {6: 3, 11: 6}, cumulative joint survivors 8
+    length 3, matches -> words {48: 3, 44: 6, 10: 12, 6: 6}, merging matches -> words {6: 9, 2: 6, 7: 6, 4: 6}, cumulative joint survivors 1
+  n=4, survivors for empty / 1 / 11 / 110 = [48, 12, 4, 0]
+Hidden countdown, every native trial through budget + 1 at n=3, all ordered loops for budgets at least 3
+  n=3, budget 0, 8 raw states, common reset verified at length 2
+  n=3, budget 3, 32 raw states, common reset verified at length 5
+  n=3, budget 6, 56 raw states, common reset verified at length 8
+  n=4, budget 3, 64 raw states, common reset verified at length 5
+Silent erasure on perfect matchings
+  n=4, 6 distinguishable pairs, 2 silent erasers per distinct pair, 8 two-letter resets
+  n=6, 15 distinguishable pairs, 4 silent erasers per distinct pair, 24 two-letter resets
+  n=8, 28 distinguishable pairs, 6 silent erasers per distinct pair, 48 two-letter resets
+  n=10, 45 distinguishable pairs, 8 silent erasers per distinct pair, 80 two-letter resets
+Missing triangle, every symmetric zero-diagonal table and four endpoint rules
+  n=1, 1 tables, 1 closed, 4 rules tested, 4 repeatable, 0 repeatable with loss
+  n=2, 2 tables, 2 closed, 8 rules tested, 6 repeatable, 0 repeatable with loss
+  n=3, 8 tables, 5 closed, 32 rules tested, 18 repeatable, 3 repeatable with loss
+  n=4, 64 tables, 15 closed, 256 rules tested, 130 repeatable, 49 repeatable with loss
+All finite checks passed.
+minimality-from-otherness/verify.py
+Predictors 2304
+  By raw minimum [(6, 4), (7, 15), (8, 37), (9, 109), (10, 164), (11, 244), (12, 419), (13, 160), (14, 629), (15, 12), (16, 417), (18, 94)]
+  By outcome (0 reset, 1 one bit, 2 no mergers)
+    0 count 2176 min 6 max 18
+    1 count 64 min 8 max 14
+    2 count 64 min 10 max 18
+Predictors 36
+  By raw minimum [(11, 1), (12, 4), (13, 3), (14, 10), (16, 12), (18, 6)]
+  By outcome (0 reset, 1 one bit, 2 no mergers)
+    0 count 34 min 11 max 18
+    1 count 1 min 12 max 12
+    2 count 1 min 14 max 14
+PASS. All three-future predictors, every starting row and all continuations by closure.
+witness-scalar/gate_check.py
+8 witnesses, 24 ordered pairs, 12 roots, 2 presentations per root
+Roots commuting with both / X only / Z only / neither = 2 / 2 / 2 / 6
+Both choices I and JI give involutions X,Y,Z with XYZ equal to the chosen root
+Group orders <X,Z> = 8, <X,Z,I> = 16, <all roots> = 32
+Odd readings: dimension 4 over Q. Gate algebra: 8 over Q, 4 over Q(i). Center = Q[i]
+PASS including reversible circuits, signed matrix products and negative controls
+witness-composition/raw_check.py
+Names 1 tables by rank {0: 1}
+Names 2 tables by rank {0: 1, 2: 1}
+Names 3 tables by rank {0: 1, 2: 7}
+Names 4 tables by rank {0: 1, 2: 35, 4: 28}
+Names 5 tables by rank {0: 1, 2: 155, 4: 868}
+Names 6 tables by rank {0: 1, 2: 651, 4: 18228, 6: 13888}
+PASS 33867 tables and all inequality tests
+measurement-memory/Quantum/check.py
+Exact integer amplitudes and rational Born weights. No random sampling.
+k=1..8, dimensions 4..512. Orthogonal basis, sharp effects and both branch laws passed.
+All prefixes through 2(k+1) reports: marginals, transcript supports and decoder labels passed.
+Bell basis, two reports: repeat 2 bits, cyclic shift 1 bit.
+Two P-repeatable first instruments, then qubit two: plain 1 bit, Hadamard 2 bits.
+All 502 nonempty retained subsets checked for the separate and shared encoders.
+All 36 (k,r) cases passed the compatibility test for existence of a triple.
+Boundary cases (3,2), (6,3): four per group attained and no five compatible words.
+k=4, r=2: 32 preparations, six possible subsets, 3 separate bits and 4 shared bits.
+General instrument optimality and unbounded families use the written proofs.
+example.json reproduced exactly.

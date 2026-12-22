@@ -1,0 +1,146 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checked Terms
+Checked Identity
+Checked Origin
+Checked Span
+Checked Family
+Checked Cells
+Checked OneCell
+Checked Sign
+Checked Root
+Checked Gates
+Checked Glue
+Checked Phase
+Checked Weyl
+Checked Transport
+'Frontier.Test.swap' does not depend on any axioms
+'Frontier.Test.globalize' does not depend on any axioms
+'Frontier.Test.transport' depends on axioms: [Classical.choice]
+'Frontier.Test.central' does not depend on any axioms
+'Frontier.Test.exchange' does not depend on any axioms
+'Frontier.Test.reverse' depends on axioms: [Classical.choice, Quot.sound]
+'Frontier.Test.reduce' depends on axioms: [Classical.choice]
+'Frontier.Test.allowed' depends on axioms: [Classical.choice]
+'Frontier.Test.all_pairs' depends on axioms: [Classical.choice]
+Checked Registers
+'Frontier.Registers.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.real_centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.real_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Compact
+'Frontier.Registers.HasGates.list_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.preserves_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.compact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.parity_collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.Registers.HasGates.two_slot_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sector
+'WitnessSector.Kernel.even_phase' depends on axioms: [propext, Quot.sound]
+'WitnessSector.Kernel.unique_phase' depends on axioms: [propext, Quot.sound]
+'WitnessSector.Kernel.transposition' depends on axioms: [propext, Quot.sound]
+'WitnessSector.Kernel.all_pairs' depends on axioms: [propext, Quot.sound]
+'WitnessSector.Kernel.generate_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.Kernel.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.Kernel.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.Kernel.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.all_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.coherent_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.TurnTest.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.TurnTest.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessSector.TurnTest.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Reversal
+'Frontier.Reversal.product_square' does not depend on any axioms
+'Frontier.Reversal.product_central' does not depend on any axioms
+'Frontier.Reversal.to_scalar' does not depend on any axioms
+'Frontier.Reversal.keep_profile' does not depend on any axioms
+'Frontier.Reversal.to_involution' does not depend on any axioms
+'Frontier.Reversal.reversal_iff' does not depend on any axioms
+'Frontier.Reversal.axes_iff' does not depend on any axioms
+Checked Isometry
+'Response.Algebra.diagonal_preserves' depends on axioms: [propext]
+'Response.Algebra.lift_unique' depends on axioms: [propext]
+'Response.Algebra.profile_axis' depends on axioms: [propext]
+Marked X,Z: 40320 permutations -> 32 signed gates -> 5 intermediate groups
+  Unique selected group <X,Z,I> of order 16, two isometric involutions
+  No matching involution for the full group, even in S8
+All involution factorizations of a fixed R with two four-cycles:
+  fixed points (0, 0): 4 pairs, 32 gates, 5 groups, 1 selected
+  fixed points (0, 4): 4 pairs, 32 gates, 5 groups, 1 selected
+  fixed points (2, 2): 8 pairs, 16 gates, 2 groups, 0 selected
+  fixed points (4, 0): 4 pairs, 32 gates, 5 groups, 1 selected
+PASS order-agreement selection
+dim E=2: 1 maximal menus, 1 diagonal lifts, 1 invariant
+dim E=4: 28 maximal menus, 4 diagonal lifts, 1 invariant
+dim E=6: 496 maximal menus, 16 diagonal lifts, 1 invariant
+dim E=8: 8128 maximal menus, 64 diagonal lifts, 1 invariant
+PASS reciprocal pair and stabilizer counts
+G0: order 16, centralizer shifts (0, 1, 2, 3), faithful pair relations 4, faithful triple relations 32
+  identity: pair classes 64, least triple classes 512, symmetric cancelling extensions 3, surviving one more insertion 1
+  sign: pair classes 32, least triple classes 128, symmetric cancelling extensions 1, surviving one more insertion 1
+  phase: pair classes 16, least triple classes 32, symmetric cancelling extensions 1, surviving one more insertion 1
+  opposite: pair classes 16, least triple classes 16, symmetric cancelling extensions 0, surviving one more insertion 0
+G1: order 32, centralizer shifts (0, 2), faithful pair relations 2, faithful triple relations 6
+  identity: pair classes 64, least triple classes 512, symmetric cancelling extensions 2, surviving one more insertion 1
+  sign: pair classes 32, least triple classes 128, symmetric cancelling extensions 1, surviving one more insertion 1
+G2: order 32, centralizer shifts (0, 2), faithful pair relations 2, faithful triple relations 6
+  identity: pair classes 64, least triple classes 512, symmetric cancelling extensions 2, surviving one more insertion 1
+  sign: pair classes 32, least triple classes 128, symmetric cancelling extensions 1, surviving one more insertion 1
+sign quotient: 4096 descending one-slot maps, 384 permutations
+phase quotient: 64 descending one-slot maps, 32 permutations
+PASS local-gate quotients and spectator cancellation
+n=1 admissible=1 largest=1 symmetric=1 extendible=1 blocked=0
+n=2 admissible=3 largest=2 symmetric=3 extendible=2 blocked=1
+n=3 admissible=11 largest=4 symmetric=2 extendible=5 blocked=6
+n=4 admissible=51 largest=8 symmetric=4 extendible=16 blocked=35
+n=5 admissible=307 largest=16 symmetric=2 extendible=67 blocked=240
+n=6 admissible=2451 largest=32 symmetric=4 extendible=374 blocked=2077
+n=7 admissible=26387 largest=64 symmetric=2 extendible=2825 blocked=23562
+through n=2: insertion families=3, with cancellation=3
+through n=3: insertion families=3, with cancellation=2
+through n=4: insertion families=6, with cancellation=4
+through n=5: insertion families=6, with cancellation=2
+through n=6: insertion families=9, with cancellation=4
+through n=7: insertion families=9, with cancellation=2
+PASS invisible subgroups, spectator insertion and cancellation
+Eight witnesses: 67 subgroups containing J, 29 transitive
+  Nontransitive by order: {2: 1, 4: 15, 8: 19, 16: 3}
+  Transitive by (order, full permutation centralizer): {(8, 'C2^3'): 2, (8, 'C4xC2'): 6, (8, 'D8'): 6, (8, 'Q8'): 2, (16, 'C4'): 6, (16, 'V4'): 6, (32, 'C2'): 1}
+  All 12 roots commute with five transitive H each; unique largest has order 16
+Data bits 2, label dimension 4, 8 states
+  Transitive H by order: {8: 16, 16: 12, 32: 1}
+  Counts for each |H| and |A| shown as elementary / quarter-turn (* sharp)
+  H=8: 2: 16/0, 4: 24/24, 8*: 2/6
+  H=16: 2: 12/0, 4*: 6/6
+  H=32: 2*: 1/0
+  Total (H,A)=97, sharp=21
+Six labels: 2825 subspaces, all 1017 transitive centralizers verified on 16 states
+Data bits 3, label dimension 6, 16 states
+  Transitive H by order: {16: 512, 32: 448, 64: 56, 128: 1}
+  Counts for each |H| and |A| shown as elementary / quarter-turn (* sharp)
+  H=16: 2: 512/0, 4: 1792/1792, 8: 448/1344, 16*: 8/56
+  H=32: 2: 448/0, 4: 672/672, 8*: 56/168
+  H=64: 2: 56/0, 4*: 28/28
+  H=128: 2*: 1/0
+  Total (H,A)=8081, sharp=345
+Data bits 4, label dimension 8, 32 states
+  Transitive H by order: {32: 65536, 64: 61440, 128: 8960, 256: 240, 512: 1}
+  Counts for each |H| and |A| shown as elementary / quarter-turn (* sharp)
+  H=32: 2: 65536/0, 4: 491520/491520, 8: 286720/860160, 16: 15360/107520, 32*: 64/960
+  H=64: 2: 61440/0, 4: 215040/215040, 8: 53760/161280, 16*: 960/6720
+  H=128: 2: 8960/0, 4: 13440/13440, 8*: 1120/3360
+  H=256: 2: 240/0, 4*: 120/120
+  H=512: 2*: 1/0
+  Total (H,A)=3074401, sharp=13425
+PASS transitive Weyl centralizers and abelian choices
+Compiler matched all 29 transitive gate menus and all 45 optimal choices
+sign pair/triple sizes 32 128
+phase pair/triple sizes 16 32
+Klein pair/triple sizes 16 32
+regular pair/triple sizes 8 8
+1000 slots: 3000 raw bits, 1002 compact bits; composition and decoding checked
+PASS compiler, representatives, operations, conflicts, malformed inputs
+All 24 ordered anchor/data choices: 6 distinct local menus, 4 choices per menu
+No initial phase table supplied. Each chosen pair selects one 16-gate menu.
+PASS raw inequality -> signed profiles -> compact code on 8, 16, 32 records

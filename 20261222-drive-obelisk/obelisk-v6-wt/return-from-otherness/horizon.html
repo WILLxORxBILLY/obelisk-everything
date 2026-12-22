@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Finite Horizon Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:0 34px}
+nav,footer,.bar,.row,.actions,.legend,.modes,.group,.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:600}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(36px,4.8vw,62px);line-height:1.07;font-weight:630;letter-spacing:-.055em;margin:28px 0 11px}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.22;font-weight:610}
+p{color:var(--muted)}
+strong{color:var(--text);font-weight:600}
+.lead{font-size:clamp(16px,1.5vw,19px);max-width:920px;line-height:1.55}
+.mini,.tag{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.mono,.bits,output{font-family:var(--mono)}
+.mint{color:var(--mint)}.pink{color:var(--pink)}.X{color:var(--x)}.Z{color:var(--z)}.Y{color:var(--y)}
+button,select{font:550 13px/1.2 system-ui;color:var(--text);border:1px solid #304860;background:#102033;border-radius:8px;min-height:37px;padding:7px 13px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:#88adc8;background:#173049}
+button:disabled{cursor:default;opacity:.48}
+button[aria-pressed=true]{background:#123735;border-color:#389881;color:var(--mint)}
+:focus-visible{outline:3px solid #93d6ff;outline-offset:4px}
+input[type=range]{accent-color:var(--mint);width:100%;min-width:0;margin:0;min-height:28px;display:block;cursor:pointer}
+input:disabled{opacity:.4;cursor:default}
+.modes{justify-content:flex-start;margin:23px 0 15px;gap:7px;flex-wrap:wrap}
+.modes .mini{margin-right:5px}
+#resetRun{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(360px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.figure{background:#091726;display:flex;flex-direction:column}
+.bar{padding:14px 17px}
+.tools{display:flex;gap:5px}
+.tools button{padding:7px 10px;min-width:36px;background:#122338}
+.tools .symbol{font-size:19px;padding:4px}
+#camera{touch-action:none;display:block;width:100%;margin:auto 0;cursor:grab;user-select:none;-webkit-user-select:none}
+#camera:active{cursor:grabbing}
+#camera:focus-visible{outline-offset:-3px}
+.legend{flex-wrap:wrap;justify-content:flex-start;gap:8px 16px;font-size:12px;color:var(--muted);padding:14px 17px;border-top:1px solid var(--line)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:17px;border-top:3px solid var(--mint)}
+.legend .alt{border-top:3px dashed var(--pink)}
+#how{margin-left:auto}
+.control{display:flex;flex-direction:column;justify-content:space-between;padding:22px 23px;gap:18px}
+.field{font-size:14px;font-weight:580}
+.field select{font:600 16px var(--mono);min-width:96px}
+.subtle{font-size:13px;color:var(--muted)}
+.controls{display:grid;gap:12px}
+.range{display:grid;gap:3px}
+output{font-weight:600;font-size:16px}
+.group{gap:6px;justify-content:flex-start}
+.group button{font:650 15px var(--mono);min-width:37px;padding:6px 10px}
+.group #undo{font:550 13px system-ui;margin-left:auto}
+#suffix{font:600 14px var(--mono);letter-spacing:.08em}
+.block{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.live{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#0e2236;border-radius:9px;padding:10px 12px;font-size:13px;color:#c9daeb}
+.live b{font:600 16px var(--mono)}
+.live span:last-child{white-space:nowrap}
+.reading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);background:#091726;border-radius:10px}
+.reading b{font-size:15px;letter-spacing:-.015em}
+.reading small{display:block;font-size:12px;color:var(--muted)}
+.bits{font-size:22px;letter-spacing:.14em;font-weight:600}
+.reading .bits{white-space:nowrap}
+#verdict{font-size:14px;line-height:1.5;min-height:63px;margin-top:3px}
+#probe{font:600 18px var(--mono);letter-spacing:.08em}
+.stepper{padding:13px 17px;border-top:1px solid var(--line);gap:9px}
+.stepper button{min-width:39px;padding:6px 9px}
+#play{background:var(--mint);color:#07211e;font-weight:680;border-color:var(--mint);min-width:78px}
+#play:hover{background:#a4ffe7}
+#position{font:560 13px var(--mono);min-width:8ch;text-align:right;white-space:nowrap}
+.tape{margin-top:16px;padding:20px 22px}
+.tape h2{font-size:20px}
+#stage{font-size:14px;color:#c7d9e9;text-align:right}
+.scroller{overflow:auto;padding:13px 0 6px;scrollbar-color:#3b536d #102033}
+table{width:100%;border-collapse:separate;border-spacing:4px 3px;font:550 15px/1.5 var(--mono);text-align:center;white-space:nowrap}
+th,td{padding:4px 7px;min-width:32px;border-radius:5px;position:relative}
+th:first-child{font:550 13px/1.4 system-ui;text-align:left;position:sticky;left:0;background:var(--panel);z-index:1;padding-left:0;width:130px}
+td{background:#102338}
+tr:nth-child(2) td,tr:nth-child(4) td{color:var(--mint)}
+tr:nth-child(3) td,tr:nth-child(5) td{color:var(--pink)}
+tr:nth-child(4) td,tr:nth-child(5) td{background:#0e1f31;font-size:13px}
+td.diverge{background:#3d2334!important}
+th.selected,td.selected{box-shadow:inset 0 0 0 1px #7397b2}
+th.cut,td.cut{border-left:2px solid var(--z)}
+th button{background:none;border:none;font:640 16px var(--mono);padding:0 3px;min-height:36px}
+th button small{display:block;font:500 10px var(--mono);color:var(--muted);padding-bottom:2px}
+th button:hover:not(:disabled){background:#1b3950}
+th[data-col],td[data-col]{cursor:pointer}
+.tape .foot{display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:space-between;margin-top:7px;font-size:13px;color:var(--muted)}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin:32px 0 26px}
+.explain p{font-size:15px;margin-top:11px}
+.explain h2{margin-bottom:13px}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer span{display:flex;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:1070px){main{padding:0 20px}.control{padding:18px}.grid{gap:12px}.legend{padding:13px;gap:6px 12px}#how{margin-left:0}}
+@media(max-width:930px){main{max-width:780px}.grid{grid-template-columns:1fr}.control{display:grid;grid-template-columns:1fr 1fr;gap:25px}.block{border:none;padding-top:0}.explain{grid-template-columns:1fr;gap:22px}}
+@media(max-width:650px){main{padding:0 14px}nav{padding:16px 0}.mini{font-size:10px;letter-spacing:.06em}h1{margin-top:23px}.lead{font-size:15px}.modes{margin:18px 0 11px;gap:6px}.modes .mini{display:none}.modes button{padding:6px 9px;font-size:12px}.tools{gap:4px}.tools button{min-width:32px;font-size:12px;padding:7px}.bar{padding:10px 12px;gap:4px}.stepper{gap:5px;padding:11px 10px}.stepper button{min-width:30px;padding:5px 7px}#play{min-width:60px}#position{font-size:12px}.legend{font-size:11px;gap:6px 15px}.control{display:flex;padding:17px;gap:15px}.controls{gap:14px}.block{border-top:1px solid var(--line);padding-top:14px}#verdict{min-height:0}.tape{padding:16px 14px}.tape .row{display:grid;gap:5px}#stage{text-align:left;font-size:13px}.tape .foot{font-size:12px}table{font-size:14px;border-spacing:3px 2px}th:first-child{font-size:12px;width:100px}th,td{min-width:31px;padding:4px 6px}.explain{margin:25px 0 21px}.explain p{font-size:14px}#how{width:100%}}
+@media(max-width:370px){main{padding:0 10px}.modes button{padding:6px 7px}.mini{letter-spacing:0}.bar .mini{font-size:9px}.tools button{min-width:28px;padding:5px}.tools .symbol{font-size:16px}.stepper{padding:10px 7px}#play{min-width:55px}.legend{gap:7px 10px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Return from otherness</a><span class="mini">Obelisk &nbsp; / &nbsp; Dynamics</span></nav>
+<h1>The Finite Horizon Theorem</h1>
+<p class="lead">Two machines can agree on <strong>every test through question N</strong>. One can always recover its starting behavior. The other can freeze forever after answering question N.</p>
+<div class="modes" role="group" aria-label="Extra memory">
+<span class="mini">Extra memory</span>
+<button id="timer" aria-pressed="true">Freeze after N</button>
+<button id="clock" aria-pressed="false">Unread clock</button>
+<button id="resetRun">Start over</button>
+</div>
+<section class="grid" aria-label="Comparison experiment">
+<figure class="panel figure">
+<div class="bar"><span class="mini">State over time</span><div class="tools">
+<button class="symbol" id="minus" aria-label="Zoom out">−</button>
+<button class="symbol" id="plus" aria-label="Zoom in">+</button>
+<button id="reset" aria-label="Reset camera">Reset</button>
+<button id="export">Save SVG</button></div></div>
+<svg id="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" role="img" tabindex="0" aria-describedby="how"></svg>
+<figcaption class="legend"><span><i></i>Reference</span><span><i class="alt"></i><span id="layer">Timer</span></span><span id="how">Drag or use arrows to rotate · + / − to zoom</span></figcaption>
+<div class="stepper">
+<button id="play">Replay</button>
+<button id="prev" aria-label="Previous step">←</button>
+<input type="range" id="step" min="0" max="11" value="11" aria-label="Elapsed questions">
+<button id="next" aria-label="Next step">→</button>
+<output id="position" for="step"></output></div>
+</figure>
+<section class="panel control" aria-label="Configure the run">
+<div class="controls">
+<h2>Set the experiment</h2>
+<div class="field row"><label for="start">Starting answers &nbsp;<span class="mono"><span class="X">X</span><span class="Z">Z</span><span class="Y">Y</span></span></label><select id="start"><option value="0">000</option><option value="1">011</option><option value="2">101</option><option value="3">110</option></select></div>
+<div class="range"><div class="field row"><label for="horizon" id="hlabel">Horizon N</label><output for="horizon" id="n" class="Z"></output></div>
+<input id="horizon" type="range" min="2" max="18" value="9" step="1" style="accent-color:var(--z)">
+<div class="row subtle"><span id="prefix" class="mono"></span><span id="remaining"></span></div></div>
+<div class="field row"><span>Extra questions</span><output id="suffix" aria-live="polite"></output></div>
+<div class="group" role="group" aria-label="Append a question before restoring the reference">
+<button class="X" data-q="X">X</button><button class="Z" data-q="Z">Z</button><button class="Y" data-q="Y">Y</button><button id="undo">Undo</button></div>
+<p class="subtle" id="repair"></p>
+<div class="live"><span id="current"></span><span id="readout"></span></div>
+</div>
+<div class="block">
+<div class="row"><h2>The final test</h2><span id="probe"></span></div>
+<div class="reading"><div><b>Reference</b><small id="refChange"></small></div><span id="refBits" class="bits mint"></span></div>
+<div class="reading"><div><b id="testLayer">Timer</b><small id="altChange"></small></div><span id="altBits" class="bits pink"></span></div>
+<p id="verdict" aria-live="polite"></p>
+</div>
+</section>
+</section>
+<section class="panel tape">
+<div class="row"><h2>Ordered answers</h2><span id="stage"></span></div>
+<div class="scroller" tabindex="0" role="region" aria-label="Select a column to inspect the state after each question">
+<table aria-label="Questions, answers and adjacent changes" id="table"></table>
+</div>
+<div class="foot"><span>Select a column to inspect that step. A change of 1 means adjacent answers differ.</span><span id="first"></span></div>
+</section>
+<section class="explain">
+<div>
+<h2>How to read the paths</h2>
+<p>The four reference states store two bits, <span class="mono X">X</span> and <span class="mono Z">Z</span>. Their third answer <span class="mono Y">Y</span> is X XOR Z. Each question reads its own bit, then flips both other answers. Asking a sequence in reverse restores the starting state.</p>
+<p>The base of the plot shows the stored X and Z coordinates. Height counts questions asked. The dashed path follows the extra machine. While the paths coincide, both machines store the same two bits.</p>
+<p id="plotNote"></p>
+<p>The default sequence <strong class="mono">XZYZYXYXZ</strong> returns the reference to its start. The slider shortens or repeats this sequence. Extra questions come next. A single question restores the reference when needed. The last pair is chosen from the original profile and kept fixed for that start.</p>
+</div>
+<div>
+<h2>What the proof requires</h2>
+<p>For any deterministic machine with binary answers and any finite N, a second machine can store its state, a countdown and the last bit. Both machines answer every word of length at most N identically. An adaptive test within that budget also receives the same answers. Immediate repeatability carries over whenever the original has it.</p>
+<p><strong>Suppose N is at least two</strong> and one pair of questions gives different consecutive answers at the start. After N questions the timer repeats the last bit for every future question. That same pair now gives equal answers after every possible continuation. Observable return has failed.</p>
+<p>This construction allows additional states. Without a bound on them, a finite test cannot certify observable return in general. The theorem constructs a machine for each proposed horizon. The <a href="Clock.lean">unread clock</a> preserves the entire answer function while preventing exact return of its full state.</p>
+</div>
+</section>
+<footer><a href="index.html">← Return from otherness</a><span><a href="Horizon.lean">Horizon proof</a><a href="Horizon.log">Verification</a><a href="Clock.lean">Clock proof</a><a href="Clock.log">Verification</a></span></footer>
+<noscript>Enable JavaScript to run the experiment and rotate the plot.</noscript>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), svg=$('camera')
+const mint='#62eac6', pink='#ff849e', amber='#ffbd6b', cyan='#62d9ff', white='#edf5ff', muted='#abc0d5'
+const base='XZYZYXYXZ', shift={X:1,Z:2,Y:3}, labels=['','X','Z','Y']
+const stored=s=>s.toString(2).padStart(2,'0')
+const answer=(s,q)=>q==='X'?s>>1:q==='Z'?s&1:(s>>1)^(s&1)
+const colorWord=w=>[...w].map(q=>'<span class="'+q+'">'+q+'</span>').join('')
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const buttons=[...document.querySelectorAll('[data-q]')]
+let mode='timer', extra='', data, pos=0, playing=0
+function experiment(start,n,more,useTimer){
+  const head=base.repeat(Math.ceil(n/base.length)).slice(0,n)
+  const repair=labels[[...(head+more)].reduce((p,q)=>p^shift[q],0)]
+  const probe=['XZ','ZY','XY','XZ'][start]
+  const word=head+more+repair+probe
+  const a=[],b=[],main=[start],copy=[start],count=[useTimer?n:0]
+  let ref=start, s=start, remaining=n, last=0
+  for(const q of word){
+    a.push(answer(ref,q))
+    ref^=shift[q]
+    if(!useTimer||remaining>0){
+      last=answer(s,q)
+      s^=shift[q]
+      remaining--
+    }
+    b.push(last)
+    main.push(ref)
+    copy.push(s)
+    count.push(useTimer?remaining:b.length)
+  }
+  return {start,n,head,more,repair,probe,word,a,b,main,copy,count,total:word.length,useTimer}
+}
+const modeName=()=>mode==='timer'?'Timer':'Clock'
+function configure(){
+  pause()
+  const d=data=experiment(+$('start').value,+$('horizon').value,extra,mode==='timer')
+  pos=d.total
+  $('step').max=d.total
+  $('timer').setAttribute('aria-pressed',d.useTimer)
+  $('clock').setAttribute('aria-pressed',!d.useTimer)
+  $('layer').textContent=d.useTimer?'Timer':'Unread clock'
+  $('testLayer').textContent=modeName()
+  $('hlabel').textContent=d.useTimer?'Horizon N':'Prefix length N'
+  $('n').textContent=d.n+' questions'
+  $('prefix').innerHTML=colorWord(d.head)
+  $('suffix').innerHTML=extra?colorWord(extra):'—'
+  buttons.forEach(b=>b.disabled=extra.length>=12)
+  $('undo').disabled=!extra
+  $('repair').innerHTML=(d.repair?'The run adds <strong class="'+d.repair+'">'+d.repair+'</strong> to restore the reference before the test.':'The reference returns to its start before the test.')+(extra.length>=12?' The display allows 12 extra questions.':'')
+  $('probe').innerHTML=colorWord(d.probe)
+  for(const [id,arr] of [['ref',d.a],['alt',d.b]]){
+    const bits=arr.slice(-2)
+    $(id+'Bits').textContent=bits.join(' ')
+    $(id+'Change').textContent=bits[0]!==bits[1]?'Change 1 · different answers':'Change 0 · equal answers'
+  }
+  $('verdict').innerHTML=d.useTimer?
+    '<strong>The distinction is lost.</strong> After question '+d.n+' the timer can only answer '+d.b[d.n-1]+'. Every possible continuation leaves this pair with equal answers.':
+    '<strong>Every answer still matches.</strong> The clock advances with each question. The whole state can never return to time zero.'
+  $('plotNote').innerHTML=d.useTimer?
+    'At the gold plane the timer reaches zero. The stored coordinates stop moving. The machine now reads only the last answer, even when its stored profile would have given a different bit.':
+    'The clock stores elapsed time and always reads the reference state. The dashed line overlays the reference at every step. The selected prefix length only sets the length of the demonstration.'
+  const first=d.a.findIndex((v,i)=>v!==d.b[i])
+  $('first').innerHTML=first>=0?'<span class="pink">First different answer at '+(first+1)+'</span>':'<span class="mint">All answers agree</span>'
+  timeline()
+  update(false)
+}
+function timeline(){
+  const {word,a,b,n,useTimer}=data, diff=v=>v.map((t,i)=>i?(t^v[i-1]):'–')
+  const rows=[['Question',[...word]],['Reference',a],[modeName(),b],['Ref. change',diff(a)],[modeName()+' change',diff(b)]]
+  $('table').innerHTML=rows.map(([title,vals],row)=>'<tr><th scope="row">'+title+'</th>'+vals.map((v,i)=>{
+    const cls=(useTimer&&i===n?'cut ':'')+((row===2||row===4)&&v!==rows[row-1][1][i]?'diverge':'')
+    const attrs=' data-col="'+(i+1)+'" class="'+cls+'"'
+    return row===0?'<th scope="col"'+attrs+'><button class="'+v+'" aria-label="After question '+(i+1)+' '+v+'"><small>'+(i+1)+'</small>'+v+'</button></th>':'<td'+attrs+'>'+v+'</td>'
+  }).join('')+'</tr>').join('')
+}
+function update(follow=true){
+  const d=data
+  $('step').value=pos
+  $('position').textContent=pos+' / '+d.total
+  $('prev').disabled=pos===0
+  $('next').disabled=pos===d.total
+  $('play').textContent=playing?'Pause':pos===d.total?'Replay':'Play'
+  $('remaining').textContent=d.useTimer?(d.count[pos]?d.count[pos]+' left':'Frozen at '+d.b[d.n-1]):'Clock '+pos
+  const q=pos?d.word[pos-1]:''
+  $('current').innerHTML=pos?'Step '+pos+' &nbsp; Ask <b class="'+q+'">'+q+'</b>':'Initial state'
+  $('readout').innerHTML=pos?'Answers &nbsp;<b class="mint">'+d.a[pos-1]+'</b> / <b class="pink">'+d.b[pos-1]+'</b>':'Ready to ask <b class="X">X</b>'
+  const phase=pos===0?'Start':pos<=d.n?'Prefix':pos<=d.n+extra.length?'Extra':pos===d.total-2?'Restore':'Final test'
+  $('stage').innerHTML=pos?phase+' · '+pos+' <strong class="'+q+'">'+q+'</strong> &nbsp; Stored XZ &nbsp; <b class="mono mint">'+stored(d.main[pos])+'</b> / <b class="mono pink">'+stored(d.copy[pos])+'</b>':'Starting XZ &nbsp; <b class="mono mint">'+stored(d.start)+'</b>'
+  $('table').querySelectorAll('[data-col]').forEach(el=>el.classList.toggle('selected',+el.dataset.col===pos))
+  const scroller=document.querySelector('.scroller')
+  if(follow){
+    const head=$('table').rows[0].cells[pos]
+    const r=head.getBoundingClientRect(), v=scroller.getBoundingClientRect()
+    if(!pos)scroller.scrollLeft=0
+    else if(r.left<v.left+125||r.right>v.right)scroller.scrollLeft+=r.left-v.left-v.width*.55
+  }else scroller.scrollLeft=scroller.scrollWidth
+  draw()
+}
+function pause(){clearInterval(playing);playing=0}
+function jump(i){pause();pos=clamp(i,0,data.total);update()}
+$('play').onclick=()=>{
+  if(playing){pause();update();return}
+  if(pos===data.total)pos=0
+  playing=setInterval(()=>{pos++;if(pos===data.total)pause();update()},720)
+  update()
+}
+$('prev').onclick=()=>jump(pos-1)
+$('next').onclick=()=>jump(pos+1)
+$('table').onclick=e=>{const el=e.target.closest('[data-col]');if(el)jump(+el.dataset.col)}
+$('step').oninput=e=>jump(+e.target.value)
+for(const m of ['timer','clock'])$(m).onclick=()=>{mode=m;configure()}
+$('horizon').oninput=configure
+$('start').onchange=configure
+buttons.forEach(b=>b.onclick=()=>{if(extra.length<12){extra+=b.dataset.q;configure()}})
+$('undo').onclick=()=>{extra=extra.slice(0,-1);configure()}
+$('resetRun').onclick=()=>{extra='';mode='timer';$('horizon').value=9;$('start').value=0;resetCamera();configure()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();update(false)}})
+
+let yaw=-.52, tilt=.27, zoom=1
+function resetCamera(){yaw=-.52;tilt=.27;zoom=1;draw()}
+function adjustZoom(f){zoom=clamp(zoom*f,.6,2.8);draw()}
+$('plus').onclick=()=>adjustZoom(1.15)
+$('minus').onclick=()=>adjustZoom(1/1.15)
+$('reset').onclick=resetCamera
+function draw(){
+  if(!data)return
+  const d=data,T=d.total, small=svg.clientWidth<490,W=small?470:680,H=small?452:490
+  const side=small?208:292,high=clamp(T*30,254,350)
+  const c=Math.cos(yaw),s=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt)
+  const span=(Math.abs(c)+Math.abs(s))*side
+  const k=Math.min((W-(small?139:216))/span,(H-100)/(high*ct+span*st))*zoom
+  const cx=W*.516,cy=H*.49
+  function project(x,z,t){
+    const u=side*(x-.5),v=side*(z-.5),depth=u*s+v*c
+    return [cx+k*(u*c-v*s),cy+k*(depth*st+(0.5-t/T)*high*ct),depth*ct+(t/T-.5)*high*st]
+  }
+  const pt=(p,t)=>project(p>>1,p&1,t)
+  const corners=t=>[0,2,3,1].map(p=>pt(p,t))
+  const xy=p=>p[0].toFixed(2)+','+p[1].toFixed(2)
+  const path=(a,b,color,width,attrs='')=>'<path d="M'+xy(a)+' L'+xy(b)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+attrs+'/>'
+  const dot=(p,r,col,attrs='')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'" '+attrs+'/>'
+  const text=(x,y,item,col,size=13,anchor='middle',attrs='')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" '+attrs+'>'+item+'</text>'
+  const plate=(t,fill,stroke,alpha=1)=>'<polygon points="'+corners(t).map(xy).join(' ')+'" stroke="'+stroke+'" fill="'+fill+'" opacity="'+alpha+'" stroke-width="1.25"/>'
+  const outline='paint-order="stroke" stroke="#091726" stroke-width="4" stroke-linejoin="round"'
+  const fs=small?14:13, unit=high*ct*k/T,xaxis=small?40:54
+  const y0=cy+high*ct*k/2
+  let buf='<title>The Finite Horizon Theorem</title><desc>Stored X and Z versus elapsed questions. '+modeName()+' and reference after '+pos+' of '+T+' questions. Sequence '+d.word+'.</desc>'
+  buf+='<defs><radialGradient id="light"><stop stop-color="#102c40"/><stop offset="1" stop-color="#091726"/></radialGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#light)"/>'
+  const range=[0,1,2,3]
+  buf+=plate(0,'#123149','#426786')
+  for(const i of range){
+    buf+=path(pt(i,0),pt(i,T),'#496782',1.25,'opacity=".78" stroke-dasharray="3 5"')
+    for(let j=0;j<=T;j++)buf+=dot(pt(i,j),1.65,'#55758f')
+  }
+  buf+=plate(T,'none','#39516a')
+  if(d.useTimer)buf+=plate(d.n,'#ffbd6b1a',amber,.82)
+  if(pos>0&&pos<T&&(!d.useTimer||pos!==d.n))buf+=plate(pos,'#62d9ff0a','#6395ad',.6)
+  buf+=path(pt(0,0),pt(2,0),cyan,2.3)
+  buf+=path(pt(0,0),pt(1,0),amber,2.3)
+  for(const i of range){
+    const P=pt(i,0),sgn=P[0]>cx?1:-1
+    const tx=P[0]+sgn*11,ty=P[1]+21
+    buf+=text(tx,ty,'<tspan fill="'+cyan+'">'+(i>>1)+'</tspan><tspan fill="'+amber+'">'+(i&1)+'</tspan>',white,fs+2,'middle',outline)
+  }
+  const segments=[]
+  for(let j=1;j<=T;j++){
+    const u=pt(d.main[j-1],j-1),v=pt(d.main[j],j)
+    const h=pt(d.copy[j-1],j-1),t=pt(d.copy[j],j)
+    const opacity=j<=pos?'1':'.22', shared=!d.useTimer||j<=d.n
+    let raw=path(u,v,'#061729',8)+path(u,v,mint,shared?5:3.7)
+    if(shared)raw+=path(u,v,pink,2.2,'stroke-dasharray="5 9"')
+    else raw+=path(h,t,'#061729',7)+path(h,t,pink,3.9,'stroke-dasharray="5 5"')
+    segments.push({z:(u[2]+v[2])/2,s:'<g opacity="'+opacity+'">'+raw+'</g>'})
+  }
+  segments.sort((a,b)=>a.z-b.z).forEach(e=>buf+=e.s)
+  for(let j=0;j<=T;j++){
+    const p=pt(d.main[j],j),q=pt(d.copy[j],j)
+    const shared=d.main[j]===d.copy[j],here=j===pos
+    const r=here?8:(j===0||j===d.n?6.3:4.8)
+    buf+='<g opacity="'+(j<=pos?1:.4)+'">'
+    if(here){
+      buf+=dot(p,15,'#62eac630')
+      if(!shared)buf+=dot(q,15,'#ff849e30')
+    }
+    buf+=dot(p,r,mint,'stroke="#061523" stroke-width="2"')
+    if(shared)buf+=dot(p,r*.44,pink)
+    else buf+=dot(q,r,pink,'stroke="#061523" stroke-width="2"')
+    if(here){
+      buf+=dot(p,11,'none','stroke="'+white+'" stroke-width="1.3"')
+      if(!shared)buf+=dot(q,11,'none','stroke="'+white+'" stroke-width="1.3"')
+    }
+    buf+='</g>'
+  }
+  const axisTop=y0-T*unit
+  buf+=text(xaxis-4,20,'STEPS',muted,small?12:11)
+  buf+=path([xaxis,axisTop],[xaxis,y0],'#4d6982',1.3)
+  for(let j=0;j<=T;j++){
+    const yp=y0-j*unit, atCut=d.useTimer&&j===d.n
+    const color=atCut?amber:j===pos?white:muted
+    const show=j===0||j===T||atCut||(j%Math.ceil(39/unit)===0&&Math.min(j,T-j,Math.abs(j-d.n))*unit>22)
+    buf+=path([xaxis-(show?6:3),yp],[xaxis+(show?6:3),yp],color,show?1.5:1)
+    if(show)buf+=text(xaxis-10,yp+4,j,color,fs,'end',outline)
+    if(j===pos)buf+=dot([xaxis,yp],4.1,mint)
+  }
+  if(d.useTimer){
+    const edge=corners(d.n).sort((a,b)=>b[0]-a[0])[0]
+    buf+=path([edge[0]+5,edge[1]],[W-18,edge[1]],amber,1.3,'stroke-dasharray="3 4"')
+    buf+=text(W-17,edge[1]-8,'N = '+d.n,amber,fs,'end',outline)
+  }else buf+=text(W-17,21,'CLOCK +'+pos,pink,fs,'end',outline)
+  buf+=text(17,H-17,'STORED  <tspan fill="'+cyan+'">X</tspan><tspan fill="'+amber+'">Z</tspan>',muted,12,'start')
+  buf+=text(W-17,H-17,'STEP '+String(pos).padStart(2,'0')+' / '+T,muted,12,'end')
+  svg.setAttribute('viewBox','0 0 '+W+' '+H)
+  svg.setAttribute('aria-label','Stored X Z by step. Step '+pos+' of '+T+'. Reference '+stored(d.main[pos])+'. '+modeName()+' '+stored(d.copy[pos])+'.')
+  svg.innerHTML=buf
+}
+const touches=new Map()
+function distance(){
+  const [a,b]=touches.values()
+  return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))
+}
+svg.addEventListener('pointerdown',e=>{
+  svg.setPointerCapture(e.pointerId)
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY})
+})
+svg.addEventListener('pointermove',e=>{
+  const p=touches.get(e.pointerId)
+  if(!p)return
+  const was=touches.size===2?distance():0
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(was)adjustZoom(distance()/was)
+  else{
+    yaw+=(e.clientX-p.x)*.009
+    tilt=clamp(tilt+(e.clientY-p.y)*.005,.08,1.32)
+    draw()
+  }
+})
+for(const name of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(name,e=>touches.delete(e.pointerId))
+svg.addEventListener('wheel',e=>{e.preventDefault();adjustZoom(Math.exp(-e.deltaY*.001))},{passive:false})
+svg.addEventListener('dblclick',resetCamera)
+svg.addEventListener('keydown',e=>{
+  switch(e.key){
+    case 'ArrowLeft':yaw-=.12;break
+    case 'ArrowRight':yaw+=.12;break
+    case 'ArrowDown':tilt=clamp(tilt+.08,.08,1.32);break
+    case 'ArrowUp':tilt=clamp(tilt-.08,.08,1.32);break
+    case '+':case '=':adjustZoom(1.15);break
+    case '-':adjustZoom(1/1.15);break
+    case 'Home':resetCamera();break
+    default:return
+  }
+  e.preventDefault()
+  draw()
+})
+$('export').onclick=()=>{
+  pause();update(false)
+  const d=data
+  const start=$('start').selectedOptions[0].textContent
+  const out='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">'+
+    '<title>The Finite Horizon Theorem</title><rect width="900" height="900" fill="#091726"/>'+
+    '<g font-family="system-ui,sans-serif" fill="'+white+'"><text x="44" y="55" font-size="29" font-weight="650">The Finite Horizon Theorem</text>'+
+    '<text x="44" y="86" font-size="17" fill="'+muted+'">Obelisk · '+$('layer').textContent+' · Start '+start+' · N = '+d.n+' · Step '+pos+' of '+d.total+'</text></g>'+
+    '<svg x="16" y="104" width="868" height="590" viewBox="'+svg.getAttribute('viewBox')+'">'+svg.innerHTML+'</svg>'+
+    '<g font-size="19" font-family="monospace" fill="'+white+'"><text x="44" y="744">Questions</text><text x="254" y="744">'+d.word+'</text>'+
+    '<g fill="'+mint+'"><text x="44" y="780">Reference</text><text x="254" y="780">'+d.a.join('')+'</text></g>'+
+    '<g fill="'+pink+'"><text x="44" y="816">'+modeName()+' (dashed)</text><text x="254" y="816">'+d.b.join('')+'</text></g></g>'+
+    '<text x="44" y="865" fill="'+muted+'" font-size="15" font-family="system-ui,sans-serif">Stored XZ coordinates · Height counts questions · Final test '+d.probe+'</text></svg>'
+  const url=URL.createObjectURL(new Blob([out],{type:'image/svg+xml;charset=utf-8'}))
+  const link=document.createElement('a')
+  link.href=url;link.download='obelisk-horizon-'+mode+'-'+d.n+'.svg'
+  document.body.appendChild(link);link.click();link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+configure()
+new ResizeObserver(()=>draw()).observe(svg.parentElement)
+</script>
+</body>
+</html>

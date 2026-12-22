@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Silent Question Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.toolbar{margin:22px 0 14px;gap:11px}.row{gap:6px}
+#preset button{font:650 16px var(--mono);color:var(--tone);min-width:38px}
+#guide button{padding:9px 15px}
+.pair{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+figure{background:#091623;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.heading{padding:18px 21px 4px}.heading h2{color:var(--tint)}
+.heading p{margin-top:6px;min-height:44px;font-size:14px}
+.result{font:600 13px var(--mono);color:var(--tint);background:#11283a;padding:6px 9px;border-radius:7px}
+svg{display:block;user-select:none;-webkit-user-select:none;width:100%;cursor:grab;touch-action:none}
+svg:active{cursor:grabbing}figcaption{display:grid;grid-template-columns:1.22fr 1fr 1fr;border-top:1px solid var(--line);padding:13px 20px;gap:9px;background:var(--panel)}
+figcaption div+div{border-left:1px solid var(--line);padding-left:19px}
+figcaption b{display:block;font:600 22px/1.45 var(--mono);color:var(--text);letter-spacing:.065em}
+figcaption b.last{color:var(--tint)}.camera{margin:11px 0 14px;font-size:13px;color:var(--muted)}
+.camera button{font-size:12px;min-height:31px;padding:5px 9px}input{accent-color:var(--mint);width:94px}
+#outcome{border-radius:14px;padding:19px 22px;background:#102338;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+#outcome p{margin-top:5px;max-width:880px}#advance{background:var(--mint);color:#061626;font-weight:660}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+article{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px}
+article h3{margin:5px 0 9px}article p,article a{font-size:14px}article a{display:block;padding-top:14px}
+footer{padding:18px 0 0;font-size:13px;color:var(--muted)}
+@media(max-width:1030px){.toolbar{justify-content:flex-start}.heading h2{font-size:20px}.heading{padding:13px 14px 0}.heading p{min-height:63px}figcaption{padding:11px 13px}figcaption b{font-size:18px}figcaption div+div{padding-left:9px}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.heading p{min-height:0}#outcome{grid-template-columns:1fr}.toolbar{margin-top:16px}#guide button{padding:8px;font-size:13px}#guide{gap:4px}#outcome{padding:16px}nav{gap:10px}nav a{font-size:13px}.camera .row{gap:4px}input{width:69px}.heading h2{font-size:19px}.result{font-size:12px}main{max-width:640px}.heading p{margin-bottom:4px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Return</span><nav><a href="replay.html">Replay ↗</a><a href="witness.html">Third witness ↗</a><a href="names.html">Renaming ↗</a><a href="growth.html">Infinite growth ↗</a><a href="horizon.html">Hidden memory ↗</a><a href="README.md">Derivation ↗</a></nav></header>
+<h1>The Silent Question Theorem</h1>
+<p class="intro">Start both systems at <strong>0</strong>. Ask X, then ask 0. The answers agree even as the states diverge. A third question reveals which system returned.</p>
+<div class="ends toolbar">
+ <div class="row" id="preset"><small>First question</small><button data-q="1" style="--tone:var(--x)">X</button><button data-q="2" style="--tone:var(--z)">Z</button><button data-q="3" style="--tone:var(--y)">Y</button></div>
+ <div class="row" id="guide"><button data-step="1">1 · Leave</button><button data-step="2">2 · Ask 0</button><button data-step="3">3 · Test</button></div>
+ <div class="row"><small>Questions</small><b style="font:650 21px var(--mono);letter-spacing:.08em" id="seq"></b></div>
+</div>
+<div class="pair">
+ <figure style="--tint:var(--mint)">
+  <div class="heading"><div class="ends"><h2>Compare two endpoints</h2><span id="aStatus" class="result"></span></div><p>If the answer is zero, adopt the question as the new state. Otherwise keep the current state.</p></div>
+  <svg viewBox="0 0 650 344" id="a" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-endpoint update in the three-dimensional answer cube" tabindex="0"></svg>
+  <figcaption id="aInfo"></figcaption>
+ </figure>
+ <figure style="--tint:var(--pink)">
+  <div class="heading"><div class="ends"><h2>Consult another row</h2><span id="bStatus" class="result"></span></div><p>Use the same rule, with one extra test. Adopt the question only if some state answers it with a one. No state does that for 0.</p></div>
+  <svg viewBox="0 0 650 344" id="b" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Update using a third variable in the same answer cube" tabindex="0"></svg>
+  <figcaption id="bInfo"></figcaption>
+ </figure>
+</div>
+<div class="ends camera"><span>Coordinates give answers to <strong style="color:var(--x)">X</strong>, <strong style="color:var(--z)">Z</strong>, <strong style="color:var(--y)">Y</strong>. The ring marks the state after the step. Drag either cube to turn both.</span><div class="row"><input id="zoom" aria-label="Zoom both scenes" type="range" min="60" max="180" value="100"><button id="reset">Reset view</button><button id="save">Save SVG</button><button id="png">8K PNG</button></div></div>
+<section id="outcome"><div><h3 id="headline"></h3><p id="explain"></p></div><button id="advance"></button></section>
+<div class="grid">
+<article><small>01 / the positive case</small><h3>The One-Question Return Theorem</h3><p>Learn why a family closed under every renaming of pure labels can return from an irreversible merge.</p><a href="names.html">Try two different returns →</a></article>
+<article><small>02 / the obstruction</small><h3>The Growing Neighborhood Theorem</h3><p>Every state has the same structural role. The comparison table still contains a direction that never leads back.</p><a href="growth.html">Explore the infinite example →</a></article>
+<article><small>03 / the test limit</small><h3>The Finite Horizon Theorem</h3><p>A rival can match all observations through any chosen depth and lose the capacity to return at that depth.</p><a href="horizon.html">Extend the nine-question test →</a></article>
+</div>
+<footer><span>Each answer is read before updating. The two rules share the same four-charge comparison table.</span><div class="row"><a href="Neutral.lean">Lean proof</a> · <a href="Access.lean">Question access</a> · <a href="check.log">Verification</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),N=['0','X','Z','Y'],colors=['#edf5ff','#62d9ff','#ffbd6b','#af9cff'],mint='#62eac6',pink='#ff849e'
+let question=1,k=2,az=-.38,el=.37,zoom=1,drag=null
+const profile=p=>[p>>1,p&1,(p>>1)^(p&1)]
+const compare=(p,q)=>Number(p!==0&&q!==0&&p!==q)
+function trial(extra){
+ const word=[question,0,question%3+1],states=[0],bits=[],changes=[]
+ for(const q of word){
+  const s=states.at(-1),b=compare(s,q)
+  bits.push(b)
+  if(bits.length>1)changes.push(b^bits.at(-2))
+  states.push(b||extra&&q===0?s:q)
+ }
+ return {states,bits,changes,word}
+}
+function project(v){
+ const [x,y,z]=v.map(x=>x-.5),c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),b=Math.sin(el)
+ const d=c*z-s*x,u=c*x+s*z,h=a*y-b*d
+ return [328+u*195*zoom,173-h*195*zoom,b*y+a*d]
+}
+function view(id,extra){
+ const {states,bits,word}=trial(extra),u=states[k-1],v=states[k],q=word[k-1],tint=extra?pink:mint
+ let s='<title>'+(!extra?'Two endpoints':'Another row')+' · '+word.slice(0,k).map(i=>N[i]).join(' ')+'</title>'
+ s+='<defs><radialGradient id="bg'+id+'"><stop stop-color="#10283e"/><stop offset="1" stop-color="#091623"/></radialGradient>'
+ for(let i=0;i<4;i++)s+='<radialGradient id="dot'+id+i+'" cx=".29" cy=".25" r=".78"><stop stop-color="#fff"/><stop offset=".4" stop-color="'+colors[i]+'"/><stop offset="1" stop-color="'+colors[i]+'" stop-opacity=".37"/></radialGradient>'
+ s+='</defs><rect width="650" height="344" fill="url(#bg'+id+')"/>'
+ function line(a,b,c,w,alpha=1,dash=''){s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-linecap="round" stroke-width="'+w+'" opacity="'+alpha+'" stroke-dasharray="'+dash+'"/>'}
+ function circle(a,r,fill,stroke,w,alpha=1){s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+alpha+'"/>'}
+ function label(x,y,txt,color,size,align='start'){s+='<text x="'+x+'" y="'+y+'" fill="'+color+'" stroke="#091623" stroke-width="5" paint-order="stroke" stroke-linejoin="round" text-anchor="'+align+'" font-family="monospace" font-size="'+size+'" font-weight="600">'+txt+'</text>'}
+ const pts=N.map((_,p)=>project(profile(p)))
+ for(let mask=0;mask<8;mask++)for(let i=0;i<3;i++)if(!(mask&(1<<i))){
+  const a=[mask&1,(mask>>1)&1,mask>>2],b=a.slice();b[i]=1
+  line(project(a),project(b),colors[i+1],mask?1.3:2.1,mask?.34:.68,mask?'4 6':'')
+ }
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)line(pts[i],pts[j],'#7999b4',1.5,.27)
+ function arrow(i,j){
+  const a=pts[i],b=pts[j],d=Math.hypot(b[0]-a[0],b[1]-a[1])
+  if(d<.1){circle(a,32,'none',tint,2.5);return}
+  const l=(b[0]-a[0])/d,m=(b[1]-a[1])/d
+  line(a,b,tint,19,.16);line(a,b,tint,5)
+  let verts=[[0,0],[-23,11],[-18,0],[-23,-11]].map(([x,y])=>[a[0]+l*(.65*d+x)-m*y,a[1]+m*(.65*d+x)+l*y].join(','))
+  s+='<polygon points="'+verts.join(' ')+'" stroke-linejoin="round" fill="'+tint+'" stroke="'+tint+'" stroke-width="2"/>'
+ }
+ arrow(u,v)
+ for(const i of [0,1,2,3].sort((a,b)=>pts[a][2]-pts[b][2])){
+   const pt=pts[i],r=(v===i?15:10)+pt[2]*1.4,dir=pt[0]>328?1:-1
+   if(v===i){circle(pt,29,tint,'none',0,.1);circle(pt,23,'none',tint,3)}
+   circle(pt,r,'url(#dot'+id+i+')',colors[i],1.5)
+   const right=pt[0]<138?1:pt[0]>516?-1:dir
+   label(pt[0]+right*(v===i?36:21),pt[1]+7,N[i]+' · '+profile(i).join(''),colors[i],20,right===1?'start':'end')
+ }
+ label(20,30,'ASK '+N[q],colors[q],17)
+ label(630,325, u===v ? N[v]+' stays' : N[u]+' → '+N[v],tint,20,'end')
+ $(id).innerHTML=s
+}
+function paint(){
+ for(const id of ['a','b']){
+  const extra=id==='b',r=trial(extra)
+  $(id+'Info').innerHTML=[['States',r.states.slice(0,k+1).map(x=>N[x]).join('→')],['Answers',r.bits.slice(0,k).join('')],['Changes',r.changes.slice(0,k-1).join('')||'–']].map(([l,x],j)=>'<div><small>'+l+'</small><b class="'+(j===2?'last':'')+'">'+x+'</b></div>').join('')
+  $(id+'Status').textContent=(extra?['','Left 0','Unable to return','Change detected']:['','Left 0','Returned to 0','No change in answers'])[k]
+  view(id,extra)
+ }
+ const r=trial(false),x=N[question],z=N[question%3+1]
+ $('seq').innerHTML=r.word.map((n,i)=>'<span style="opacity:'+(i>=k?.38:1)+';color:'+colors[n]+'">'+N[n]+'</span>').join(' ')
+ $('headline').textContent=['','Same answer, same move.','The answers still agree. Only one state returned.','A single change bit exposes the loss.'][k]
+ $('explain').textContent=['','Both rules read 0 and move from 0 to '+x+'. Now ask the silent question. Its answer is always 0, whatever the state.','The first rule adopts 0. The second stays at '+x+' forever because no question can take it back to 0. Ask '+z+' to see the distinction.','The '+z+' question reads 0 at state 0 and 1 at '+x+'. From this start, no two questions can distinguish the rules. The third reveals the difference.'][k]
+ $('advance').textContent=['','Ask 0 →','Ask '+z+' →','Repeat experiment ↺'][k]
+ document.querySelectorAll('[data-step]').forEach(b=>{let j=+b.dataset.step;b.setAttribute('aria-pressed',j===k);b.textContent=['','1 · Ask '+x,'2 · Ask 0','3 · Ask '+z][j]})
+ document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===question))
+ document.querySelector('.intro').innerHTML='Start both systems at <strong>0</strong>. Ask '+x+', then ask 0. The answers agree even as the states diverge. A third question reveals which system returned.'
+}
+$('advance').onclick=()=>{k=k%3+1;paint()}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{question=+b.dataset.q;paint()})
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{k=+b.dataset.step;paint()})
+function redraw(){view('a',false);view('b',true)}
+for(const svg of [$('a'),$('b')]){
+ svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+ svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.009;el=drag[3]+(e.clientY-drag[1])*.009;redraw()}}
+ svg.onlostpointercapture=svg.onpointerup=svg.onpointercancel=()=>drag=null
+ svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;redraw()}}
+}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;redraw()}
+$('reset').onclick=()=>{az=-.38;el=.37;zoom=1;$('zoom').value=100;redraw()}
+function vector(){
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 466" width="8000" height="2868"><rect width="1300" height="466" fill="#091623"/>'
+ for(let [j,id] of ['a','b'].entries()){
+   s+='<g transform="translate('+j*650+',64)">'+$(id).innerHTML
+   s+='<text x="24" y="-23" font-family="sans-serif" font-size="24" fill="'+(j?pink:mint)+'">'+(j?'Consult another row':'Compare two endpoints')+'</text>'
+   s+='<text x="24" y="380" font-family="monospace" font-size="19" fill="#edf5ff">'+[...$(id+'Info').children].map(div=>div.firstChild.textContent+'  '+div.lastChild.textContent).join('    ·    ')+'</text></g>'
+ }
+ return new Blob([s+'</svg>'],{type:'image/svg+xml;charset=utf-8'})
+}
+function save(b,ext){
+ const a=document.createElement('a');a.download='Obelisk-step-'+k+'.'+ext;a.href=URL.createObjectURL(b);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('save').onclick=()=>save(vector(),'svg')
+$('png').onclick=()=>{
+ const im=new Image(),url=URL.createObjectURL(vector())
+ im.onload=()=>{let c=document.createElement('canvas');c.width=8000;c.height=2868;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>save(b,'png'));URL.revokeObjectURL(url)}
+ im.src=url
+}
+paint()
+</script>
+</html>

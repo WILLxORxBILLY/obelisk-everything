@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · What must survive?</title>
+<style>
+:root{--bg:#f7f6f1;--ink:#182d31;--text:#41585b;--line:#d0d8d3;--accent:#05745c;--clay:#a74629}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(1190px,93vw);margin:auto;padding:24px 0 52px}
+header,nav,.search,.metric{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:14px}
+.k,.tag,nav,.small{font:12px/1.45 ui-monospace,Menlo,monospace;color:var(--text)}
+.k{letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+h1,h2{font:normal 48px/1.07 Georgia,serif;letter-spacing:-.035em;margin:13px 0}
+h2{font-size:32px;margin:0 0 6px}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;padding:30px 0}
+p{margin:9px 0;color:var(--text);max-width:68ch}
+strong{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line)}
+th{font:500 13px ui-monospace,monospace}
+td{font-size:15px}
+td:first-child{text-align:left}
+td b{color:var(--clay);font-size:17px}
+.lab{background:#e7efea;border-top:3px solid var(--accent);padding:17px 22px;align-self:center}
+.lab p{font-size:14px}
+.metric{margin-top:14px;font-size:14px}
+output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+#rates{font:15px/1.4 ui-monospace,Menlo,monospace;color:var(--ink)}
+.nums{display:flex;border-block:1px solid var(--line);padding:15px 0;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.nums span{min-width:160px;color:var(--text);font-size:13px}
+.nums b{display:block;color:var(--ink);font:26px Georgia,serif;margin-bottom:3px}
+section{display:grid;grid-template-columns:218px minmax(0,1fr);gap:34px;margin-top:30px}
+aside{display:flex;flex-direction:column;gap:2px}
+aside .k{margin:16px 0 5px}
+aside .k:first-child{margin-top:0}
+button,input[type=search]{font:inherit;color:inherit;border:1px solid transparent;border-radius:4px}
+button{cursor:pointer;background:none;padding:8px 10px;font-size:13px}
+aside button{display:flex;justify-content:space-between;width:100%;text-align:left}
+button:hover{background:#e1e8e3}
+button.active{background:#174339;color:white}
+input[type=search]{flex:auto;padding:11px 13px;min-width:140px;border-color:#a6b5ac;background:white}
+.search{margin-bottom:8px}
+#desc{font-size:14px;margin:5px 0 15px}
+details{border-top:1px solid var(--line);background:#fffefa}
+summary{padding:13px 14px;cursor:pointer;overflow-wrap:anywhere}
+summary b{font:600 14px/1.5 ui-monospace,Menlo,monospace}
+summary:hover{background:#edf1ec}
+summary .small{display:block;padding-left:17px;margin-top:4px}
+.tag{color:var(--clay);margin-left:12px}
+pre,.more{font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;background:#f2f4f0;margin:0}
+.more{background:transparent;color:var(--text);font-size:12px}
+.path{display:block;padding:2px 16px 16px;font-size:13px;overflow-wrap:anywhere}
+footer{margin-top:16px;display:flex;align-items:center;gap:12px}
+footer button{border:1px solid var(--line)}
+[disabled]{opacity:.4;cursor:auto}
+@media(max-width:800px){.hero,section{grid-template-columns:minmax(0,1fr);gap:16px}aside{display:grid;grid-template-columns:1fr 1fr}aside .k{grid-column:1/-1}h1{font-size:38px}.lab{padding:14px}.nums span{min-width:43%}td{font-size:14px}summary b{font-size:12px}main{width:92vw}.tag{display:block;margin-left:17px}}
+</style></head>
+<body><main>
+<header><div class="k">Obelisk &nbsp; / &nbsp; Proof audit &nbsp; / &nbsp; 11 Dec 2026</div>
+<nav><a href="README.md">Guide</a><a href="control/Criterion.lean">Criterion.lean</a><a href="data/reach.csv">Dependency paths</a><a href="data/removed-negative.csv">13 removals</a></nav></header>
+<div class="hero"><article>
+<div class="k">Distinct names · Four witnesses · One probability</div>
+<h1>What must survive?</h1>
+<p>Both rows use <strong>u, v</strong>. One adds <strong>w</strong> and the other <strong>z</strong>. Each name counts once. Let a = ½ and b = ¾. Only the pair (b, a) lies strictly inside.</p>
+<table><thead><tr><th>Case</th><th>u</th><th>v</th><th>w</th><th>z</th><th>Inside</th></tr></thead>
+<tbody><tr><td>First</td><td>(b,b)</td><td>(a,a)</td><td>(a,b)</td><td>(a,b)</td><td>0</td></tr>
+<tr><td>Second</td><td><b>(b,a)</b></td><td>(a,b)</td><td>(a,b)</td><td>(a,b)</td><td><b>¼</b></td></tr></tbody></table>
+<p>Separate the two columns of every pair and shuffle them independently. Both cases give the same lists in each row and across all four names. No decoder of those lists can recover the difference.</p></article>
+<div class="lab"><div class="k">Paired readings · Calibrated device</div>
+<h2>Vary the alignment</h2>
+<p>For a fixed device to work across all legal finite mixtures, the paired unit directions must have one common nonzero dot product. This uses the nine sign settings and a nonempty set of allowed pairs closed under cycling the axes.</p>
+<label class="metric">Dot product <output id="dot"></output></label>
+<input type="range" min="-100" max="100" step="1" value="100" id="angle" aria-label="Dot product in hundredths">
+<div id="rates"></div><p id="plan"></p>
+<div class="small">The device is recalibrated at each setting. Both numbers are ideal probabilities, rounded for display. At zero the display uses the limiting rule.</div>
+</div></div>
+<div class="nums"><span><b>10,990</b>Live theorems checked</span><span><b>0</b>Admitted proofs detected</span><span><b>1,653</b>Live types with negation</span><span><b>146</b>Premises removed in replay</span><span><b>82</b>Externally conditioned results</span></div>
+<section><aside id="menu" aria-label="Filters"></aside>
+<div><div class="search"><input id="q" type="search" aria-label="Search selected group" placeholder="Search this group by theorem, text or path"><span class="k" id="count"></span></div><p id="desc"></p>
+<div id="list"></div><footer><button id="prev">← Back</button><span class="small" id="page"></span><button id="next">Next →</button></footer>
+</div></section>
+</main>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('records').textContent),angle=el('angle')
+function slide(){
+const t=angle.value/100,d=Math.abs(t),gain=d/(96*(1+d)),k=100/(1+d)
+el('dot').textContent=t.toFixed(2)
+el('rates').textContent='First  0.500000    Second  '+(.5+gain/4).toFixed(6)
+el('plan').textContent=t===0?'Perpendicular directions can erase all cross information. This case stands for the impossibility of recovery for the full allowed family.':'Cross '+(t<0?'agreement ':'disagreement ')+k.toFixed(1)+'% · first self agreement '+(.6*d*k).toFixed(1)+'% · second self agreement '+(.4*d*k).toFixed(1)+'%. Each axis gets a third of each share.'
+}
+slide();angle.oninput=slide
+const menu=['The proof',['start','Key results','Start with the criterion. Expand a row to see its Lean statement, dependency information and source path.'],['fraction','Fraction proof','Theorem statements on the five main dependency paths. The CSV also lists definitions and generated helpers.'],['five','Five inputs','The five negative premises on the fraction paths. One can be removed by changing the proof. Four have Lean counterexamples. See code/Five.lean.'],['witness','Failed deletions','Seven binders lay beyond the matched lambda prefix. Each deletion is independently refuted in code/Witnesses.lean.'],['negdrop','Removed negatives','Thirteen negative premises across eleven statements. The kernel accepted the displayed stronger versions.'],['drop','All removals','Each strengthened type passed synchronous kernel checking. Binder numbers start at zero.'],['external','External inputs','Live results explicitly marked by WALL as using a cited hypothesis, external certificate or conjecture. Categories overlap.'],'Statements',['hyp','Input negation','A binder type contains Not, Ne, False or Bool.not. Includes embedded negations in data types.'],['result','Output negation','The result after leading binders contains a negative expression. This includes nested conditions and equivalences.'],['live','Live library','Published live statements matched by declaration name and checked axiom list.'],['research','Research proofs','Theorems with source locations in the supplementary modules selected for fresh replay.'],['archive','Archive','Archived guard statements and their listed axioms. These entries were indexed from the archive and were not compiled in this pass.'],'Source lines',['trust','Trust checks','Four unsafe inspector entry points and one refusal to run with kernel checks disabled.'],['comments','Trust words in text','Mentions of sorry, admit, sorryAx and axiom in comments or strings.'],['notation','Negative notation','Source lines with negative operators, Not, False or Boolean negation. This lexical scan may include punctuation.'],['names','Names and tactics','Heuristic index of negative names and contradiction tactics.'],['prose','Negation in text','Textual mentions in comments or strings.'],['all','All entries','Search across all indexed statements and lines. Files with identical source bytes share one entry.']]
+let group='start',p=0,shown=[],buttons={},notes={},size=24
+function node(t,text,c){const a=document.createElement(t);a.textContent=text||'';if(c)a.className=c;return a}
+for(const item of menu){
+ if(typeof item==='string'){el('menu').append(node('div',item,'k'));continue}
+ const [id,label,note]=item; notes[id]=note; const b=node('button',label)
+ b.append(node('span',data.filter(r=>id==='all'||r[0].includes(id)).length.toLocaleString('en-US')))
+ b.onclick=()=>{group=id;el('q').value='';filter()};buttons[id]=b;el('menu').append(b)
+}
+function filter(){
+ for(const [id,b] of Object.entries(buttons)){b.className=id===group?'active':'';b.setAttribute('aria-pressed',id===group)}
+ el('desc').textContent=notes[group];const terms=el('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+ shown=data.filter(r=>{if(group!=='all'&&!r[0].includes(group))return false;if(!terms.length)return true;const row=r.slice(1).join(' ').toLowerCase();return terms.every(t=>row.includes(t))})
+ el('count').textContent=shown.length.toLocaleString('en-US')+' entries';p=0;render()
+}
+function render(){
+ el('list').replaceChildren()
+ for(const [tags,n,path,line,sig,note,extra] of shown.slice(p*size,p*size+size)){
+ const d=node('details'),s=node('summary');s.append(node('b',n))
+ if(note)s.append(node('span',note,'tag'))
+ s.append(node('span',path.replace(/^(\.\.\/)+/,'')+(line?' · '+line:''),'small'))
+ d.append(s,node('pre',sig)); if(extra)d.append(node('div',extra,'more'))
+ const a=node('a','Open local source'+(line?' · line '+line:''),'path');a.href=path+(line?'#L'+line:'');d.append(a)
+ if(group==='start'&&p===0&&n==='Anon.Population.criterion')d.open=true
+ el('list').append(d)}
+ el('prev').disabled=p===0;el('next').disabled=(p+1)*size>=shown.length
+ el('page').textContent=shown.length?'Page '+(p+1)+' of '+Math.ceil(shown.length/size):'No matching entries'
+}
+el('q').oninput=filter
+function move(n){p+=n;render();el('q').scrollIntoView({block:'start'})}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);filter()
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "tool": "recovery",
+  "input": {
+    "records": [["open",2],["open",2],["closed",0],["closed",0]],
+    "targets": ["dispatch","wait","wait","wait"],
+    "probes": [["ready","blocked","ready","blocked"],[2,2,0,0]]
+  }
+}

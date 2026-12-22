@@ -1,0 +1,43 @@
+{
+  "claim_id": "obelisk-gravity-conditional-optics-20261211",
+  "mathematics": {
+    "assertion_tested": "Exact polynomial loop and Bell identities, four metric families with specified sources, spherical oblique tides, algebraic curvature inversion and finite controls",
+    "coefficient_domain": "Rational and complex symbolic expressions over real variables with formal differentiable functions, in regular coordinate charts",
+    "conventions": "c=hbar=1. Signature -+++, Ric_bd=g^ac R_abcd, J''=-KJ. Ordered bivectors 01 02 03 23 31 12.",
+    "inputs": [
+      "Definitions and independent residuals in check.py"
+    ],
+    "bounds": {
+      "dimensions": 4,
+      "null_directions": 9,
+      "shear_pairs": 5,
+      "angular_screen_dimension": 2,
+      "metric_families": 4,
+      "cosine_steps": 24
+    },
+    "non_claims": [
+      "No physical validation or scale determination",
+      "No numerical estimate of convergence",
+      "No microscopic construction of a common spacetime",
+      "No proof of general relativity for arbitrary initial data"
+    ]
+  },
+  "execution_artifacts": [
+    "check.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.9.6"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

@@ -1,0 +1,13 @@
+rank 2: profiles=4, alpha(nonzero)=1, chi=3, difference bits=2
+rank 4: profiles=16, alpha(nonzero)=3, chi=5, difference bits=3
+rank 6: profiles=64, alpha(nonzero)=7, chi=9, difference bits=4
+n=2: 1 graphs, rank counts {2: 1}
+n=3: 7 graphs, rank counts {2: 7}
+n=4: 63 graphs, rank counts {2: 35, 4: 28}
+n=5: 1023 graphs, rank counts {2: 155, 4: 868}
+n=6: 32767 graphs, rank counts {2: 651, 4: 18228, 6: 13888}
+33861 nonempty labeled simple graphs verified
+Start with inequality on n labels. Compare second closure sizes.
+n=2: first=4, induced=4, reset=16
+n=4: first=16, induced=16, reset=65536
+n=16: first=65536, induced=65536, reset=2^65536 (by I+J identity)

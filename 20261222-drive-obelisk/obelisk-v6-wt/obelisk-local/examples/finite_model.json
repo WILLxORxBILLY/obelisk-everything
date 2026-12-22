@@ -1,0 +1,15 @@
+{
+  "tool": "finite_model",
+  "input": {
+    "domains": [[0,1,2],[0,1,2],[0,1,2]],
+    "records": [
+      {"op":"eq","args":[{"var":0},{"var":1}]},
+      {"op":"eq","args":[{"var":1},{"var":2}]}
+    ],
+    "target": {"op":"eq","args":[{"var":0},{"var":2}]},
+    "probes": [
+      {"op":"xor","args":[{"var":0},{"var":1}]},
+      {"op":"xor","args":[{"var":1},{"var":2}]}
+    ]
+  }
+}

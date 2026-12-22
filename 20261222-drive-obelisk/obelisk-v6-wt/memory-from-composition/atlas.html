@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What the answer leaves out · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091625;color:#f8f2df;font:16px/1.53 system-ui;--a:#73edce;--b:#adc4d9}main{margin:auto;width:min(1430px,95%);padding:22px 6px 44px}a{color:var(--a);text-underline-offset:4px}nav,section,.group,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav,section,footer{justify-content:space-between}nav,.cap{font:600 12px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase}nav{padding-bottom:16px;border-bottom:1px solid #415669}h1{font:400 clamp(36px,5vw,66px)/1.1 Georgia;margin:20px 0;letter-spacing:-.046em}p{color:var(--b);margin:0;max-width:57ch}button,select{font:600 14px/1.3 system-ui;border:1px solid #41617d;border-radius:5px;color:#f1eee3;background:#12293d;padding:9px 14px;cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:#78e2d3}button[aria-pressed=true]{background:var(--a);color:#092234;border-color:var(--a)}#board{display:block;width:100%;height:auto;touch-action:none;cursor:grab;border:1px solid #31546a;border-radius:7px}#board:active{cursor:grabbing}.tools{padding:11px 0;gap:10px}.group{gap:6px}footer{margin-top:20px;align-items:start;font-size:15px}footer p{flex:1;min-width:260px}.cap{color:var(--b);margin-right:4px}#hint{font-size:14px;margin:10px 0;max-width:none}#intro{font-size:16px}#slice{display:none}output{color:var(--a)}
+@media(max-width:900px){main{padding:10px 4px}h1{margin-bottom:8px}nav{font-size:10px}button,select{font-size:13px;padding:8px}.tools{margin:6px 0}#intro{font-size:14px}#hint{font-size:13px}.cap{font-size:10px}}
+</style></head><body><main><nav><a href="Index.html">← The proofs</a><span>Obelisk &nbsp; / &nbsp; Composition</span><a href="flow.html">Pair replacements →</a></nav>
+<section><h1>What the answer leaves out</h1><p id="intro"></p></section>
+<section class="tools"><div id="mode" class="group"></div><div class="group"><button id="home">Reset view</button><button id="vec">SVG ↓</button><button id="png">8K PNG ↓</button></div></section>
+<section class="tools"><div class="group"><span class="cap">Select block</span><select id="slice" aria-label="Reading with C"></select><select id="choice" aria-label="Selected block"></select></div><div class="group" id="tests"></div></section>
+<svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotatable grid with one point for each reusable record" tabindex="0"></svg>
+<p id="hint">Drag to rotate, or use the arrow keys. Click a point to inspect its record. Choose a neighbor to test which distinctions survive.</p>
+<footer><p id="note"></p><p id="meaning"></p></footer></main>
+<script>
+const data={"hist2": [0, 0, 8, 2, 4, 0, 2], "hist3": [0, 0, 0, 113, 312, 771, 758, 1089, 852, 1352, 774, 1098, 786, 870, 372, 999, 696, 774, 249, 180, 234, 870, 204, 432, 564, 270, 18, 306, 96, 300, 840, 192, 0, 258, 144, 36, 306, 60, 0, 1056, 0, 0, 36, 48, 0, 822, 0, 0, 252, 0, 0, 66, 0, 0, 30, 0, 0, 132, 0, 0, 0, 0, 0, 66], "ex2": [[1, 0], [0, 0]], "ex3": [[1, 0, 2], [1, 2, 0], [0, 0, 1]], "ex4": [[1, 0, 2, 3], [1, 2, 3, 0], [0, 0, 1, 3], [0, 1, 3, 2]], "ex5": [[1, 0, 2, 3, 4], [1, 2, 3, 4, 0], [0, 0, 1, 3, 4], [0, 1, 3, 2, 4], [0, 1, 0, 2, 3]], "fold": [[0, 0, 1, 2, [0, 0]], [0, 0, 2, 1, [0]], [0, 1, 0, 2, [1, 0, 1]], [0, 1, 2, 0, [2, 1]], [0, 2, 0, 1, [1, 2]], [0, 2, 1, 0, [2, 0, 2]], [1, 0, 1, 2, [1, 1]], [1, 0, 2, 1, [2, 0, 1]], [1, 1, 0, 2, [0, 0, 2]], [1, 1, 2, 0, [0, 2]], [1, 2, 0, 1, [2, 0]], [1, 2, 1, 0, [1]], [2, 0, 1, 2, [2, 2]], [2, 0, 2, 1, [1, 0, 2]], [2, 1, 0, 2, [2]], [2, 1, 2, 0, [1, 0]], [2, 2, 0, 1, [0, 1]], [2, 2, 1, 0, [0, 0, 1]]], "zero": [[1, 2, 3, [0]], [1, 3, 2, [0, 1]], [2, 1, 3, [0, 3]], [2, 3, 1, [0, 1, 3]], [3, 1, 2, [0, 1, 2]], [3, 2, 1, [0, 2]]]};
+const $=s=>document.getElementById(s),svg=$('board'),alphabet='ABC',c=['#64e9cf','#ffad6e','#baa5ff','#f3d574'],white='#fff5dc',dim='#a9c2d8',base='#091625',grid='#39556d';
+const names=['3 · First split','5 · Bare pairs','9 · Renaming','18 · Left fold','6 · Silent blocks','63 · Ceiling'];
+const intros=['Two marks suffice. Both 1 and 00 answer 1. Joining a single 1 separates them.','A distinct pair gives the remaining mark. Five records suffice if the longer answers can single out A.','Keep exactly the same pair answers. Require cyclic renaming on triples of different marks. Now nine records are necessary.','Prescribe the left fold on every string. Each of the three answers now has six distinct records.','All six blocks read zero. Put one legal nonzero direction on the left to test their different actions.','Among all 19,683 three-mark tables, 66 reach the largest possible left-fold count. Inspect one of them in three slices.'];
+const notes=['Weights 1, 2, 3 combine by addition capped at 3. A lone 1 has weight 1, a lone 0 has weight 2. Only weight 2 reads zero.','A, B, C weigh 0, 1, 2 modulo three. Products return half the total weight. Single B and C carry separate records. This realization privileges A.','This implementation stores first and last marks. A pair and its reversal agree in isolation. A neighboring mark reveals which end was retained.','Each point is a shortest representative of a record. The left action is a permutation, so knowing its results on A and B also determines its result on C.','The coordinates are the results after prepending X, Y and Z. They are the six permutations of X, Y, Z. The leading 0 in each label is the zero direction.','The columns of this extremizing table, in A B C order, are BAC, BCA and AAB. Each point has a shortest representative. The fourth coordinate is fixed by the C slice control.'];
+let view=2,rows=[],pick=1,probe=1,theta=-.50,phi=.25,drag=null,marks='ABC';
+const ab=(x,y)=>((6-x-y)%3);
+function fill(){
+ marks=view===0?'01':view===4?'0XYZ':'ABC';
+ const mk=(w,v,a)=>({w,v,a,pos:view===4?a.map(x=>x-2):[v,a[0],a[1]].map(x=>x-(marks.length-1)/2)});
+ if(view===0)rows=[mk('1',1,[1,0]),mk('0',0,[1,1]),mk('00',1,[1,1])];
+ if(view===1)rows=[[0,0,'A'],[1,1,'B'],[2,2,'C'],[1,2,'AC'],[2,1,'AB']].map(([v,y,w])=>mk(w,v,[0,1,2].map(x=>ab(x,y))));
+ if(view===2)rows=Array.from({length:9},(_,i)=>{let a=i/3|0,b=i%3;return mk(marks[a]+(a===b?'':marks[b]),ab(a,b),[0,1,2].map(x=>ab(x,b)))});
+ if(view===3)rows=data.fold.map(([v,a,b,h,w])=>mk(w.map(x=>marks[x]).join(''),v,[a,b,h]));
+ if(view===4)rows=data.zero.map(([a,b,h,w])=>mk(w.map(x=>marks[x]).join(''),0,[a,b,h]));
+ if(view===5){
+ let q=data.ex3.map((col,i)=>[i,...col,marks[i]]),set=new Set(q.map(u=>u.slice(0,4).join('')));
+ for(let [v,a,b,h,w] of q)for(let i=0;i<3;i++){let t=[v,a,b,h].map(x=>data.ex3[i][x]),key=t.join('');if(!set.has(key)){set.add(key);q.push([...t,w+marks[i]])}}
+ if(q.length!==63)throw Error('ceiling');
+ rows=q.filter(r=>r[3]==+$('slice').value).map(([v,a,b,h,w])=>mk(w,v,[a,b,h]));
+ }
+ if(new Set(rows.map(r=>r.pos.join())).size!==rows.length)throw Error('projection collision');
+ pick=view===2?5:0;probe=view===0?1:0;
+ $('intro').textContent=intros[view];$('note').textContent=notes[view];
+ $('slice').style.display=view===5?'inline':'none';
+ $('choice').innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+r.w+'  →  '+marks[r.v]+'</option>').join('');
+ $('tests').innerHTML='<span class="cap">Prepend</span>'+[...marks].slice(view===4?1:0).map((x,i)=>'<button data-t="'+i+'">'+x+'</button>').join('');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{probe=+b.dataset.t;draw()});
+ $('meaning').textContent=view===4?'All points have the same standalone answer. Color shows the answer after the selected prefix. The coordinates are readings, with no metric imposed.':'Colors encode the standalone answer. The three axes are that answer, the answer with '+marks[0]+' on the left and the answer with '+marks[1]+' on the left. Edges of the grid only locate coordinates.';
+ draw();
+}
+const text=(x,y,s,col=white,size=18,align='start',font='Arial')=>'<text font-family="'+font+'" font-size="'+size+'" fill="'+col+'" text-anchor="'+align+'" x="'+x+'" y="'+y+'">'+s+'</text>';
+const line=([x,y],[a,b],stroke=grid,w=1,o=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+o+'" stroke-dasharray="'+d+'"/>';
+const rect=(x,y,w,h,col,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" rx="'+r+'"/>';
+const cap=(x,y,s)=>text(x,y,s,dim,16,'start','monospace');
+function draw(wide=false){
+ let small=!wide&&innerWidth<800;
+ let width=small?840:1340,height=small?1630:784;
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ $('choice').value=pick;
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===probe));
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===view));
+ let focus=rows[pick],same=rows.filter(x=>x.v===focus.v),prefix=marks[probe+(view===4?1:0)];
+ let s=rect(0,0,width,height,base)+cap(30,40,'01  /  '+names[view].toUpperCase())+text(30,89,rows.length+(view===5?' records in slice '+marks[+$('slice').value]:' distinguishable records'),white,38,'start','Georgia');
+ const h=view===0?.5:1,co=Math.cos(theta),si=Math.sin(theta),st=Math.sin(phi),ct=Math.cos(phi);
+ function geom([x,y,z]){let u=co*x-si*y,v=si*x+co*y;return [u,st*v-ct*z,ct*v+st*z]}
+ let all=[];for(let a of [-h,h])for(let b of [-h,h])for(let d of [-h,h])all.push(geom([a,b,d]));
+ let scale=Math.min(304/Math.max(...all.map(t=>Math.abs(t[0]))),227/Math.max(...all.map(t=>Math.abs(t[1]))));
+ function pos(p){let [u,v]=geom(p);return [414+scale*u,407+scale*v]}
+ let labels=view===4?['X + block','Y + block','Z + block']:['Alone',marks[0]+' + block',marks[1]+' + block'];
+ for(let k=0;k<3;k++){
+  for(let i=-h;i<=h;i++)for(let j=-h;j<=h;j++){
+   let v=[-h,-h,-h];v[(k+1)%3]=i;v[(k+2)%3]=j;let p=pos(v);v[k]=h;
+   s+=line(p,pos(v),grid,i===j&&j===-h?2:1,.68)
+  }
+  let v=[-h,-h,-h];v[k]=h;let [a,b]=pos(v);
+  const tx=136+k*268; s+=text(tx,707,(k+1)+' / '+labels[k],dim,17,'middle','monospace'); let choices=Array.from({length:24},(_,i)=>[a+47*Math.cos(i*Math.PI/12),b+47*Math.sin(i*Math.PI/12)]); let [lx,ly]=choices.find(([tx,ty])=>ty>108&&ty<670&&rows.every(r=>Math.hypot(tx-pos(r.pos)[0],ty-pos(r.pos)[1])>44))||[a,b-39]; s+=line([a,b],[lx,ly],dim,1,.6,'3 4')+text(lx,ly+5,k+1,white,17,'middle','monospace')
+ }
+ let pool=rows.map((r,i)=>({r,i,depth:geom(r.pos)[2]})).sort((a,b)=>a.depth-b.depth);
+ for(let {r,i} of pool){
+  const [x,y]=pos(r.pos),v=view===4?r.a[probe]:r.v,lit=r.v===focus.v,col=c[v],radius=view===5?20:view===3?24:27;
+  s+='<g data-p="'+i+'" style="cursor:pointer"><title>'+r.w+' alone gives '+marks[r.v]+' · with '+prefix+' gives '+marks[r.a[probe]]+'</title>';
+  if(i===pick)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(radius+7)+'" stroke="'+white+'" stroke-width="3" fill="none"/>';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+(lit?col:'#10263c')+'" stroke="'+col+'" stroke-width="2"/>'+text(x,y+6,r.w,lit?base:col,Math.min(20,Math.round(2.6*radius/r.w.length)),'middle','monospace')+'</g>';
+ }
+ s+=text(32,743,view===4?'Color = reading with '+prefix+' on the left':'Filled points share the answer '+marks[focus.v],dim,19);
+ s+='<g transform="'+(small?'translate(150 798) scale(1.06)':'translate(842 0)')+'">'+rect(0,0,498,784,'#11263a')+cap(32,40,'02  /  ONE ANSWER')+text(32,89,'Records reading '+marks[focus.v]+'',white,35,'start','Georgia');
+ s+=text(32,132,same.length+' records in this view',dim,19)+line([32,155],[465,155]);
+ s+=cap(32,191,'BLOCK')+cap(151,191,'ALONE');
+ let tests=marks.slice(view===4?1:0);
+ for(let i=0;i<tests.length;i++)s+=text(285+i*68,191,tests[i]+' ·',i===probe?white:dim,20,'middle','monospace');
+ for(let i=0;i<same.length;i++){
+  let r=same[i],y=229+i*43;
+  if(r===focus)s+=rect(26,y-27,438,37,'#294659',5);
+  s+=text(40,y,r.w,white,19,'start','monospace')+text(175,y,marks[r.v],c[r.v],20,'middle','monospace');
+  r.a.forEach((a,l)=>s+=text(285+l*68,y,marks[a],l===probe?c[a]:dim,21,'middle','monospace'));
+ }
+ const q=focus.a[probe];
+ s+=line([32,605],[464,605])+cap(32,649,'03  /  INSERT THE SAME NEIGHBOR')+text(32,706,prefix+' · '+focus.w+'  →  '+marks[q],c[q],36,'start','monospace')+text(32,752,same.filter(r=>r.a[probe]!==q).length+' other records in the list give a different answer.',dim,17)+'</g>';
+ svg.innerHTML=s;
+}
+function setup(i){view=i;theta=-.50;phi=.25;location.hash='v'+i;fill()}
+$('mode').innerHTML=names.map((x,i)=>'<button data-v="'+i+'">'+x+'</button>').join('');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setup(+b.dataset.v));
+$('slice').innerHTML=[...'ABC'].map((x,i)=>'<option value="'+i+'">C · block → '+x+'</option>').join('');
+$('slice').onchange=fill;$('choice').onchange=()=>{pick=+$('choice').value;draw()};
+$('home').onclick=()=>{theta=-.50;phi=.25;draw()};
+svg.onpointerdown=e=>{let u=e.target.closest('[data-p]');if(u){pick=+u.dataset.p;draw();return}drag=[e.clientX,e.clientY,theta,phi];svg.setPointerCapture(e.pointerId)};
+svg.onpointerup=svg.onpointercancel=()=>drag=null;
+svg.onpointermove=e=>{if(drag){theta=drag[2]+.008*(e.clientX-drag[0]);phi=Math.max(-1.4,Math.min(1.4,drag[3]+.008*(e.clientY-drag[1])));draw()}};
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();theta+=e.key==='ArrowLeft'?-.15:e.key==='ArrowRight'?.15:0;phi+=e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0;draw()}};
+function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Memory-'+view+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function download(png){
+ draw(true);let clone=svg.cloneNode(true);clone.setAttribute('width',1340);clone.setAttribute('height',784);draw();
+ let blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'});
+ if(!png)return save(blob,'svg');let img=new Image(),u=URL.createObjectURL(blob);img.onload=()=>{let a=document.createElement('canvas');a.width=8192;a.height=Math.round(8192*784/1340);a.getContext('2d').drawImage(img,0,0,a.width,a.height);a.toBlob(b=>save(b,'png'));URL.revokeObjectURL(u)};img.src=u;
+}
+$('vec').onclick=()=>download(false);$('png').onclick=()=>download(true);window.onresize=()=>draw();
+let modeNum=Number(location.hash.slice(2));if(!location.hash||!(modeNum>=0&&modeNum<=5))modeNum=2;
+view=modeNum;fill();
+</script></body></html>

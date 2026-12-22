@@ -1,0 +1,47 @@
+
+\newpage
+\head{13. How much focusing can this memory carry?}
+Combine the shell and detector theorems. On a family identifying $\kappa$
+by page 6 or 7, require enough area slots to leading order on each
+beam as on page 12. Use the reliable regime $\gamma=0$. Allow a different
+available dimension for each beam. Fix a single phase protocol of page 10
+whose response depends on the beam only through
+$x=(\FF(k,e_1),\FF(k,e_2),X(k))$. Require the test for every screen basis.
+Suppose at least one event has both $|E|>0$ and $\rho>0$.
+
+\panel{\lead{Sharp conditional maximum.} With total calibrated exposure
+$W$ and observed dimension $d\ge2$, any nonnegative coupling obeys
+\[
+             \kappa\le \frac{4W^2}{9\ln d}
+                     \le \boxed{\frac{4W^2}{9\ln2}} .
+\]
+The outer bound is attained in the leading coefficients by the single
+Bell pair on page 10 with three equal exposures. At $W>0$ any such
+optimum has $d=2$ and equal sensitivity in all three input directions.}
+
+\lead{Proof.} The area constraint is
+$\kappa\ln d\,\|x\|^2\le \|Bx\|^2$ with $B$ the detector derivative on
+page 10. At a mixed event, take $k^v=1$. The null relation permits
+every transverse speed $h\ge0$ by choosing $k^r=(f-h^2)/2$.
+The field amplitude has magnitude $|E|h$, and the third component is
+$\sqrt\rho$. Screen rotations supply every transverse azimuth.
+Homogeneity and continuity extend the quadratic inequality to all real $x$.
+Therefore all three singular values of $B$ are at least $\sqrt{\kappa\ln d}$.
+Their sum is at most $2W$ by the triangle inequality for the trace norm
+of $B=\sum u_i v_i^T$. This gives the bound and the equality conditions.
+
+Conversely choose $d=2$ and the commuting gates of page 10.
+Then $Q/\ln2=4W^2(T+N)\kk/(9\ln2)$ on every beam. Use the explicit
+metric on page 6 at this coupling. It supplies exactly the required leading
+coefficients. The reserve on page 12 covers the subleading coding cost
+for each fixed beam. No finite equality of dimensions is asserted.
+
+\sub{What an optimization principle would add}
+For the three separate pairs on page 9, sufficiency alone gives the smaller
+of their two gains, $\kappa\le\min(4\ell^2,\beta^2)/(3\ln2)$.
+Equality of both gains is needed only to saturate every ray. In the
+common fixed-budget class above, minimizing the leading integrated slot
+count with fixed local stimulus and full-support weights selects the largest
+allowed $\kappa$, since every nonzero contribution decreases with it.
+The existence of the optimizer does not explain why the vacuum should
+implement it. An apparatus free to choose $W$ could change this maximum.

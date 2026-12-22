@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Memory under composition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071219;color:#f5f4e9;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--gold:#ffcd78;--teal:#6ce6cb;--blue:#87bdff;--stroke:#2a424f}main{max-width:1440px;margin:auto;padding:2.5vw}header,nav,.row,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.row{justify-content:space-between}header,.overline,small{font:600 12px/1.5 ui-monospace,monospace;color:#abc1cf;letter-spacing:.075em;text-transform:uppercase}a{color:var(--teal);text-underline-offset:4px}h1,h2,p{margin:0}h1{font:400 clamp(34px,4vw,66px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:24px 0 12px}h2{font:normal 24px Georgia,serif}p{color:#bbced8;max-width:910px}button{cursor:pointer;color:inherit;font:inherit;border:1px solid #3a5260;border-radius:7px;background:#142631;padding:8px 12px;font-size:14px}button:hover{border-color:white}button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#103334}button:focus-visible{outline:2px solid var(--gold)}nav{margin:24px 0 12px}nav button{font-size:15px}#center{margin-left:auto}.wrap{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);gap:14px}.canvas,aside{border-radius:14px;background:#0d202c;border:1px solid var(--stroke);min-width:0;overflow:hidden;display:flex;flex-direction:column}.canvas{background:#091924}#stage{width:100%;aspect-ratio:820/586;max-height:68vh;cursor:grab;touch-action:none;flex:1}#stage:active{cursor:grabbing}.bar{padding:12px 15px;border-top:1px solid var(--stroke);font-size:13px;color:#b6cbd8}.bar span{margin-right:auto}.bar button{font-size:12px}aside{padding:20px;gap:14px}aside p,footer p{font-size:14px}.result{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.value{font:normal 40px/1.2 Georgia,serif;color:var(--gold);white-space:nowrap}#formula{font:600 16px ui-monospace,monospace;color:var(--teal);padding:10px 0;border-block:1px solid var(--stroke)}.btns{display:flex;flex-wrap:wrap;gap:6px}.btns button{flex:auto;padding:7px 9px}.links{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.links button{padding:8px 0;font:600 14px ui-monospace,monospace}.links button[aria-pressed=false]{color:#97afbd}#explain{color:#d3e1e7;min-height:64px}footer{display:grid;gap:20px;grid-template-columns:1fr 1fr 1fr;margin-top:24px}article{border-top:1px solid var(--stroke);padding:14px 0}article p{margin:8px 0}#sequence{display:flex;gap:7px}#sequence button{flex:1;padding:10px 2px;font-size:14px}#sequence strong{display:block;font-size:20px}b{color:#eff5f4}#extra{font-size:14px;color:#b9cfd9}
+@media(max-width:970px){.wrap{grid-template-columns:1fr}#stage{max-height:none}footer{grid-template-columns:1fr}aside{gap:10px}.value{font-size:36px}#explain{min-height:auto}}
+@media(max-width:550px){main{padding:13px}nav{gap:5px}nav button,.btns button{font-size:12px;padding:7px}#center{margin:0}.bar{padding:9px}aside{padding:14px}header{font-size:10px}.value{font-size:30px}#sequence button{font-size:12px}#formula{font-size:14px}}
+</style></head><body><main>
+<header><span>◈ &nbsp; Obelisk &nbsp; / &nbsp; Memory under composition</span><a href="README.md">Five theorems ↗</a></header>
+<h1 id="title">The Neighborhood Deficit Theorem</h1>
+<p id="lead"></p>
+<nav><button id="network">Cell links</button><button id="pairs">Bit pairing</button><button id="free">Petersen lift</button><button id="center">Reset camera</button></nav>
+<section class="wrap"><div class="canvas">
+<svg id="stage" viewBox="0 0 820 586" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotatable three-dimensional mathematical diagram"></svg>
+<div class="bar"><span>Drag to rotate · Scroll to zoom</span><button id="svg">SVG ↓</button><button id="png">8K PNG ↓</button></div></div>
+<aside>
+<div class="result"><div><small>Qubits / station</small><div class="value" id="qubits"></div></div><div><small>Dimension</small><div class="value" id="dim"></div></div></div>
+<div id="formula"></div>
+<div id="presets" class="btns"></div>
+<div class="overline" id="ask"></div>
+<div id="controls"></div>
+<p id="explain"></p>
+<div id="extra"></div>
+</aside></section>
+<footer><article><h2>What stays fixed?</h2><p>Every pair of single questions remains calibrated at every offset. Reuse tests at zero demand that two answers and their product agree with the same single-question detectors.</p></article>
+<article><h2>What changes?</h2><p>In the graph experiment, a link allows sharing. A compatible pair must pass reuse whenever no link crosses between its two supports. More links relax the requirements.</p></article>
+<article><h2>What do the axes mean?</h2><p>The layouts separate cells, binary coordinates and qubit slots. Depth helps read the connections. Distances carry no physical meaning.</p><p><a href="lift.log">Binary results</a> · <a href="graphs.log">Graph census</a> · <a href="checks.log">Lean checks</a></p></article></footer>
+</main>
+<script>
+const $=x=>document.getElementById(x),stage=$('stage'),A='#ffcb74',T='#73ebd4',B='#86bbff',P='#c0a6ff',F='#eff5f6',D='#8ca8bb',bg='#091924';
+let view=0,extra=0,added=false,angle=0,tilt=0,zoom=1;
+const edges=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)edges.push([i,j]);
+const mask=s=>s.split(' ').reduce((m,p)=>m|(1<<edges.findIndex(([i,j])=>p==''+(i+1)+(j+1))),0);
+const presets={Star:mask('12 13 14 15 16'),Path:mask('12 23 34 45 56'),'Two triangles':mask('12 13 23 45 46 56'),All:32767,None:0};
+let menu=presets.Star;
+const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n},ids=m=>[0,1,2,3,4,5].filter(i=>m>>i&1);
+function solve(m){
+ let g=Array(6).fill(0);
+ edges.forEach(([i,j],b)=>{if(m>>b&1){g[i]|=1<<j;g[j]|=1<<i}});
+ let d=0,S=0,N=0;
+ for(let s=1;s<64;s++){
+  let t=0;for(let j=0;j<6;j++)if(s>>j&1)t|=g[j];
+  if(!(t&s)&&pc(s)-pc(t)>d){d=pc(s)-pc(t);S=s;N=t}
+ }
+ const r=Array(6).fill(-1);
+ function find(i,seen){
+  for(let j=0;j<6;j++)if(g[i]>>j&1&&!seen[j]){
+    seen[j]=true;
+    if(r[j]<0||find(r[j],seen)){r[j]=i;return true}
+  }
+  return false
+ }
+ for(let i=0;i<6;i++)find(i,[]);
+ const M=r.filter(x=>x>=0).length;if(M+d!==6)throw Error('Bounds disagree');
+ return {d,S,N,g,r,M,k:6+d}
+}
+const cost=(s,a)=>s===0?(a?4:3):Math.max(4,2+s);
+const lab=(x,y,t,c=F,sz=18,anc='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'" fill="'+c+'" font-family="Menlo,Consolas,monospace" font-size="'+sz+'" font-weight="600">'+t+'</text>';
+function proj([x,y,z]){
+ let u=Math.cos(angle)*x+Math.sin(angle)*z,w=Math.cos(angle)*z-Math.sin(angle)*x;
+ let v=Math.cos(tilt)*y-Math.sin(tilt)*w,h=Math.cos(tilt)*w+Math.sin(tilt)*y;
+ let a=zoom*960/(960-h);
+ return [410+a*u,291+a*v,h,Math.sqrt(a)]
+}
+function draw(){
+ const {S,N,M,d,k,r,g}=solve(menu);
+ const q=view===2?cost(extra,added):k;
+ let scene=[],out='<rect width="820" height="586" fill="'+bg+'"/>',points=[];
+ function node(xyz,id,c,rad=25){let p=proj(xyz);points.push({p,id,c,rad});return points.length-1}
+ function edge(i,j,c,width=3,alpha=1,dash=false){
+  let a=points[i].p,b=points[j].p;
+  scene.push([(a[2]+b[2])/2,'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" opacity="'+alpha+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="6 7"':'')+'/>'])
+ }
+ let legend=[];
+ if(view===0){
+  let hub=g.findIndex((v,i)=>v===(63^(1<<i)));
+  if(hub!==-1&&pc(menu)===5){
+    for(let i=0,j=0;i<6;i++)if(i===hub)node([0,0,100],i+1,B,32);else{
+     let a=j++*2*Math.PI/5-Math.PI/2;node([246*Math.cos(a),189*Math.sin(a),-40+Math.cos(2*a)*55],i+1,A,31)
+    }
+  }else for(let i=0;i<6;i++){
+    let a=(i-1)*Math.PI/3;
+    node([258*Math.cos(a),198*Math.sin(a),i%2?-63:51],i+1,S>>i&1?A:N>>i&1?B:T,30)
+  }
+  edges.forEach(([i,j],b)=>{if(menu>>b&1)edge(i,j,(S>>i&1||S>>j&1)?B:T,4,.77)});
+  legend=d?[['INDEPENDENT SET  '+pc(S),A],['NEIGHBORS  '+pc(N),B],['REMAINDER  '+(6-pc(S|N)),T]]:[['ALL SIX CAN PAIR',T],['DEFICIT  0',F]];
+ }else if(view===1){
+  for(let side=0;side<2;side++)for(let i=0;i<6;i++){
+   let paired=side?r[i]>=0:r.includes(i);
+   node([(side?1:-1)*212,(i-2.5)*73,(side?1:-1)*40+((i%3)-1)*35],(side?'Z':'X')+(i+1),paired?(side?P:T):A,24);
+  }
+  for(let i=0;i<6;i++)for(let j of ids(g[i]))if(r[j]!==i)edge(i,j+6,D,2,.35,true);
+  for(let j=0;j<6;j++)if(r[j]>=0)edge(r[j],j+6,T,5);
+  legend=[['PAIRS  '+M,T],['UNPAIRED BITS  '+(12-2*M),A],['AVAILABLE LINK',D]];
+ }else{
+  let full=extra===0&&!added;
+  for(let i=0;i<q;i++){
+   let a=(i-(q-1)/2)*Math.min(162,600/(q-1)),z=50*Math.cos(i*1.65);
+   let pair=full||i<2*extra;
+   let top=node([a,-119,z-46],full?'X'+(i+1):i<4?'A'+(i+1):'E5',i<4?T:P,28);
+   let bottom=node([a,119,z+46],pair?(full?'Z'+(i+1):'E'+(i<4?i+1:6)):'–',pair?(full?B:P):D,28);
+   edge(top,bottom,pair?T:D,4,.8,!pair);
+  }
+  legend=full?[['LIFT BASIS X',T],['LIFT BASIS Z',B]]:[['OLD BITS',T],['NEW BITS',P],['UNUSED PARTNER',D]];
+ }
+ out+=scene.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+ for(const {p:[x,y,z,h],id,c,rad} of points.sort((a,b)=>a.p[2]-b.p[2])){
+  let radius=rad*h;
+  out+='<circle cx="'+x+'" cy="'+y+'" r="'+(radius+5)+'" fill="'+bg+'" stroke="'+c+'" stroke-width="1.1"/><circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+c+'"/>'+lab(x,y+7*h,id,bg,21*h);
+ }
+ let head=view===2?(added?'ELEVEN LINES':'PETERSEN')+'  /  +'+extra+' CELLS':(Object.keys(presets).find(p=>presets[p]===menu)||'Custom').toUpperCase()+'  /  '+(view?'BIT PAIRING':pc(menu)+' LINKS');
+ out+='<rect width="820" height="59" fill="'+bg+'"/><rect y="527" width="820" height="59" fill="'+bg+'"/>'+lab(24,36,head,D,17,'start')+lab(796,36,q+' QUBITS  /  D = '+(1<<q),A,17,'end');
+ legend.forEach(([txt,c],i)=>out+=lab(820*(i+.5)/legend.length,562,txt,c,16));
+ stage.innerHTML=out
+}
+function btn(t,on,act,where){let e=document.createElement('button');e.textContent=t;e.setAttribute('aria-pressed',on);e.onclick=act;$(where).append(e);return e}
+function render(){
+ let {d,S,N,M,k}=solve(menu),is=view===2,q=is?cost(extra,added):k;
+ $('qubits').textContent=q+' qubits';$('dim').textContent=(1<<q).toLocaleString('en-US');
+ $('title').textContent=is?'The Free Cell Theorem':'The Neighborhood Deficit Theorem';
+ $('lead').textContent=is?'Add cells to the calibrated memory while keeping reuse tests on the original two cells. Watch where the new bits fit.':'Six cells, five links. Switch between Star and Path. The same number of links can change the minimum local dimension by a factor of sixteen.';
+ ['network','pairs','free'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===view));
+ $('presets').replaceChildren();$('controls').replaceChildren();
+ if(!is){
+  $('formula').textContent=view===0?'6 cells + '+d+' deficit = '+k:'12 bits − '+M+' pairs = '+k;
+  for(let [key,m] of Object.entries(presets))btn(key,m===menu,()=>{menu=m;reset();render()},'presets');
+  $('ask').textContent='Toggle allowed links · '+pc(menu)+' of 15';
+  $('controls').className='links';
+  edges.forEach(([i,j],b)=>btn((i+1)+'–'+(j+1),!!(menu>>b&1),()=>{menu^=1<<b;render()},'controls'));
+  $('explain').textContent=view===0?(d?'Cells '+ids(S).map(i=>i+1).join(', ')+' have '+pc(N)+' distinct neighbors outside their set. The shortage is '+pc(S)+' − '+pc(N)+' = '+d+'. No other independent set has a larger shortage.':'Every independent set has enough neighbors. All twelve coordinates fit into six pairs.'):'Each solid line packs a first bit and a second bit onto one qubit. Each unmatched bit needs its own qubit. Dashed links are available alternatives.';
+  $('extra').textContent=view?'The two columns hold the first and second bits of each cell. A cell may appear in two different pairs.':'Open Bit pairing to see a memory layout that attains the bound.';
+ }else{
+  $('formula').textContent='Floor '+(2+extra)+' · Required '+q+' qubits';
+  ['Petersen','Add the 11th line'].forEach((t,i)=>btn(t,added===!!i,()=>{added=!!i;render()},'presets'));
+  $('ask').textContent='Extra cells · qubits required';$('controls').className='';let box=document.createElement('div');box.id='sequence';$('controls').append(box);
+  for(let i=0;i<=3;i++)btn('',extra===i,()=>{extra=i;render()},'sequence').innerHTML='+'+i+' cells<strong>'+cost(i,added)+'</strong>';
+  $('explain').textContent=extra===0?(added?'Only the zero commutator form survives. Four independent commuting bits each need a separate qubit.':'Six directions in the lifted space form three anticommuting pairs. Each column represents one qubit. The X and Z directions are a basis of the lift.'):'The original four bits occupy X positions. Two extra cells can put all four of their bits on the vacant Z partners. A third cell needs a fifth qubit.';
+  $('extra').textContent='Each column is one qubit. The encoding can be redesigned at each step. Added cells have no new reuse tests.';
+ }
+ draw()
+}
+function reset(){angle=tilt=0;zoom=1;draw()}
+['network','pairs','free'].forEach((id,i)=>$(id).onclick=()=>{view=i;reset();render()});$('center').onclick=reset;
+let drag=null;
+stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.009;tilt+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=()=>drag=null;
+stage.onwheel=e=>{e.preventDefault();zoom=Math.max(.54,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)));draw()};
+function vector(){let v=stage.cloneNode(true);v.setAttribute('width',8200);v.setAttribute('height',5860);return new Blob([new XMLSerializer().serializeToString(v)],{type:'image/svg+xml;charset=utf-8'})}
+function save(b,s){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Obelisk-'+['graph-'+menu,'pairs-'+menu,'lift-'+extra+'-'+Number(added)][view]+'.'+s;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+$('svg').onclick=()=>save(vector(),'svg');
+$('png').onclick=()=>{let im=new Image(),url=URL.createObjectURL(vector());im.onload=()=>{let c=document.createElement('canvas');c.width=8200;c.height=5860;c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(url);c.toBlob(b=>save(b,'png'))};im.src=url};
+render()
+</script></body></html>

@@ -1,0 +1,29 @@
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+What local observation leaves out\par}
+{\large Two theorems on physical memory and composition\par}
+\vspace{3pt}
+
+Each interface can test some sharp observables. Someone must store a state before learning which test will be requested. Separately, someone must decide whether different local descriptions that agree on overlaps can describe one physical system. These two tasks place different demands on the same set of observables.
+
+\panel{\lead{Combined theorem.} For a finite family of faithful binary word algebras, the following guarantees hold together exactly when one declared interface contains the entire generated word algebra.
+
+\textbf{Exact erasure.} A single physical encoder gives identical outputs on all states agreeing on the visible tests, and every visible test can still be answered exactly.
+
+\textbf{Universal extension.} Every family of local states agreeing on overlaps has a joint state. Equivalently, every family of agreeing native channels has a joint channel.}
+
+\sub{The proof in two cases}
+Assume every declared interface is proper. Use $X$ for the union of visible word labels, $V$ for their binary span, and $\tau$ for the normalized coefficient trace. The full definitions follow on page 2.
+
+\lead{A product is hidden.} If $m\in V\setminus X$, the two states
+\[
+            \rho_\pm(a)=\tau\big((I\pm W_m)a\big)
+\]
+agree on every local algebra. Yet every encoder that preserves all visible sharp tests must keep these states perfectly distinguishable. Their hidden sign is a product of visible words, up to phase. Theorem 2 shows why exact recovery of the factors forces recovery of that sign. Exact erasure fails.
+
+\lead{Every product is visible somewhere.} If $X=V$, step 1 on page 3 constructs agreeing local states with no global state, using a rank-one projection in a matrix block. Each interface misses part of its expansion. The local restrictions of a signed functional can all be physical even though the full list assigns that projection a negative probability. Universal extension fails.
+
+Conversely, if one interface is full, it supplies the extension, and storing the state restricted to the generated algebra gives exact erasure. \done
+
+\sub{How to read the result}
+The two failures can coexist. Pages 2--7 classify extension alone, including arrangements with cycles. Pages 8--9 give the memory theorem and connect it to the boundary. Page 10 separates the fixed-channel and multitime questions. All results here concern finite complex systems and exact tests with unrestricted input states.

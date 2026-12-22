@@ -1,0 +1,34 @@
+d=4  rows per test=256  masks=8  full words
+  a=   0  b=   4  live=  200  gates=   952
+  a=   1  b=   5  live=  168  gates=   792
+  a=   2  b=   6  live=  200  gates=   948
+  a=   3  b=   7  live=  168  gates=   788
+  a=   8  b=  12  live=  248  gates=  1176
+  a=   9  b=  13  live=  208  gates=   976
+  a=  10  b=  14  live=  248  gates=  1172
+  a=  11  b=  15  live=  208  gates=   972
+  first cross flip distinguishes exactly 8/16 borrowers outside U
+d=6  rows per test=4096  masks=4  full words
+  a=   0  b=  16  live= 3584  gates= 11444
+  a=  15  b=  31  live= 3584  gates= 10996
+  a=  32  b=  48  live= 3584  gates= 11316
+  a=  47  b=  63  live= 3584  gates= 11124
+  first cross flip distinguishes exactly 32/64 borrowers outside U
+d=8  rows per test=65536  masks=4  full words
+  a=   0  b=  64  live=25088  gates= 80340
+  a=  63  b= 127  live=25088  gates= 77204
+  a= 128  b= 192  live=25088  gates= 80276
+  a= 191  b= 255  live=25088  gates= 77268
+  first cross flip distinguishes exactly 128/256 borrowers outside U
+d=10  rows per test=11264  masks=4  affine segments
+  a=   0  b= 256  live=40960  gates=132644
+  a= 255  b= 511  live=40960  gates=127524
+  a= 512  b= 768  live=40960  gates=132132
+  a= 767  b=1023  live=40960  gates=128036
+  first cross flip distinguishes exactly 512/1024 borrowers outside U
+Private words on three registers. Every encountered test is compared.
+d=4 a=11 b=15 full-word rows=4096, matched borrower pairs=256/256, equal tests per pair=1136
+d=6 a=47 b=63 full-word rows=384, matched borrower pairs=4096/4096, equal tests per pair=22344
+d=8 a=191 b=255 full-word rows=1536, matched borrower pairs=256/65536, equal tests per pair=162344
+d=10 a=767 b=1023 full-word rows=6144, matched borrower pairs=1024/1048576, equal tests per pair=266648
+All primitive gate checks passed.

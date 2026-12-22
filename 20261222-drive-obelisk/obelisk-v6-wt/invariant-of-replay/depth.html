@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Question Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.row{gap:7px}input{accent-color:var(--mint)}svg{display:block;width:100%;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;background:#091623}svg:active{cursor:grabbing}
+.tools{margin:22px 0 14px}.tools small{margin-right:4px}
+.work{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(400px,1fr);gap:17px}
+.slab{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.bar{padding:15px 19px}.bar button{font-size:13px;padding:6px 11px;min-height:32px}
+.under{font-size:13px;color:var(--muted);gap:9px}
+.slide{width:92px;vertical-align:middle}
+.info{padding:19px 22px;display:flex;flex-direction:column}
+.info h2{margin:6px 0 8px}.info p{font-size:14px}
+table{margin:16px 0 14px;width:100%;border-collapse:collapse;text-align:center;font:600 16px var(--mono)}
+td,th{border-bottom:1px solid var(--line);padding:11px 3px}
+th{padding:7px 3px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.065em;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+td:last-child{font-size:18px}
+th:last-child{color:var(--mint)}
+td:first-child{letter-spacing:.075em}
+td:nth-child(2),td:nth-child(3){color:#b4cbe1;letter-spacing:.12em}
+.suffix{color:var(--text)}
+.parity{padding:14px 15px;border-radius:13px;background:#071522;border:1px solid #244059;margin:1px 0 13px}
+.parity h3{margin:6px 0;font:620 21px var(--mono)}
+#why{min-height:44px}
+#headline{margin-top:auto;font-size:15px}
+#replayHint{margin-top:4px}
+#word{font:600 17px var(--mono);color:var(--text);letter-spacing:.12em}
+#replayInput{margin:12px 0 10px;display:grid;gap:8px}
+#scrub{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px}
+#step{min-width:0;width:100%}
+[hidden]{display:none!important}
+button:disabled{opacity:.36;cursor:default}
+.proof{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:17px}
+article{border:1px solid var(--line);background:#0a1827;border-radius:15px;padding:17px 20px}
+article h3{margin:4px 0 6px}article p{font-size:14px}
+footer{font-size:13px;color:var(--muted);padding-top:18px}
+code{font-family:var(--mono);color:var(--text)}
+#readout{font:600 12px var(--mono);color:var(--mint)}
+@media(max-width:980px){.work{grid-template-columns:1fr}.proof{grid-template-columns:1fr}#why{min-height:0}.tools{justify-content:flex-start}.info{padding:17px}.bar{padding:13px}.bar h2{font-size:20px}}
+@media(max-width:520px){.tools small{display:block;flex-basis:100%}.work,.proof{gap:13px}.tools{margin-top:15px;gap:9px}.row button,.bar button{font-size:13px;padding:6px 9px}.row{gap:5px}.bar{padding:11px 13px}.info{padding:14px}h1{font-size:33px}h2{font-size:20px}.parity h3{font-size:18px}table{font-size:14px}th{font-size:10px}small{font-size:10px}.brand{font-size:12px}nav a{font-size:13px}nav{gap:8px}article{padding:14px}td:nth-child(2),td:nth-child(3){letter-spacing:.04em}.under{font-size:12px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Invariant</span><nav><a href="index.html">Overview ↗</a><a href="Local.lean">Lean proof ↗</a></nav></header>
+<h1>The Fourth Question Theorem</h1>
+<p class="intro">Two instruments can agree on every answer through three questions. The fourth can reveal how one question changes the effect of another. Even then, repeating a sequence can restore the entire observable future.</p>
+<div class="ends tools">
+<div class="row"><small>Response rule</small><button id="and">AND</button><button id="zero">Always 0</button><button id="xor">XOR</button></div>
+<div class="row"><small>Experiment</small><button id="three">Depth 3</button><button id="four">Depth 4</button><button id="replay">Replay</button></div>
+</div>
+<div class="work">
+<section class="slab">
+<div class="ends bar"><h2 id="figureTitle">Four trials from one start</h2><div class="row"><button id="reset">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="cube" viewBox="0 0 730 484" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="Height shows the final change after testing XZ from each of four question histories. Drag or use the arrow keys to rotate."></svg>
+<div class="ends bar under"><div class="row"><span style="color:var(--x)">━ Ask X</span><span style="color:var(--z)">━ Ask Z</span><span>· Drag to rotate</span></div><label>Zoom <input id="zoom" class="slide" aria-label="Zoom" type="range" min="63" max="145" value="100"></label></div>
+</section>
+<section class="slab info">
+<div class="ends"><small id="ruleTitle"></small><span id="readout"></span></div>
+<h2 id="rule"></h2>
+<p id="ruleText"></p>
+<div id="trials">
+<table><thead><tr><th>Trial</th><th>Answers</th><th>Changes</th><th>Last</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div id="repeat" hidden>
+<div id="replayInput">
+<div class="row"><small>Add</small><button id="addX" style="color:var(--x)">X</button><button id="addZ" style="color:var(--z)">Z</button><button id="undo">Undo</button><button id="example">Reset</button></div>
+<div class="ends"><small>Sequence</small><span id="word"></span></div>
+<div id="scrub"><button id="begin">Start</button><input id="step" aria-label="Number of questions asked" type="range" min="0" value="0"><button id="next">Next →</button></div>
+</div>
+<table><thead><tr><th>Stage</th><th>X odd</th><th>Z odd</th><th>Test XZ</th></tr></thead><tbody id="stages"></tbody></table>
+</div>
+<div class="parity" aria-live="polite"><small id="criterion"></small><h3 id="equation"></h3><p id="why"></p></div>
+<strong id="headline"></strong>
+<p id="replayHint"></p>
+</section>
+</div>
+<div class="proof">
+<article><small>01 / The local test</small><h3>Compare one question’s effect twice</h3><p>After the same history, try <code>jk</code>, <code>ijk</code>, <code>tjk</code> and <code>tijk</code>. Read the final change in each trial. Their XOR vanishes exactly when inserting <code>i</code> has the same effect with and without <code>t</code>. Require this for every history and all choices of the four letters, including repeats. Then every question contributes a fixed change to each entry of the disagreement table.</p></article>
+<article><small>02 / The sharp limit</small><h3>Why three questions cannot settle it</h3><p>Take the entire tree of answers through depth three after a single history. An additive model can copy it by matching the initial table and the effect of each possible first question. The model can differ at the next history. This rules out any criterion applied independently to each three-level tree. Four is the depth of a local test. No finite set of histories certifies all histories.</p></article>
+</div>
+<footer><span>The examples use two question names. The proof allows any number of questions and internal states.</span><div class="row"><a href="Local.lean#L70">Equivalence</a> · <a href="Local.lean#L237">Rival</a> · <a href="Local.lean#L333">Depth bound</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),svg=$('cube'),mint='#62eac6',pink='#ff849e',white='#edf5ff',blue='#62d9ff',gold='#ffbd6b',dim='#91a9c1',bg='#091623'
+const names=['Start','X','Z','ZX'],trials=['XZ','XXZ','ZXZ','ZXXZ']
+let mode='four',rule='and',word='ZX',step=4,az=.68,el=.51,zoom=1,drag=null
+function bit(p){const x=p&1,z=p>>1;return rule==='and'?x&z:rule==='xor'?x^z:0}
+function route(w){const path=[0];for(const q of w)path.push(path.at(-1)^(q==='X'?1:2));return path}
+function trial(w){
+ let x=0,z=0,p=0,answers=[],changes=[]
+ for(const q of w){
+  const a=q==='X'?x:z
+  if(answers.length>0)changes.push(a^answers.at(-1))
+  answers.push(a)
+  if(q==='X'){z=x^bit(p);p^=1}else{x=z;p^=2}
+ }
+ return {answers:answers.join(''),changes:changes.join(''),final:changes.at(-1)}
+}
+const cword=w=>[...w].map(q=>'<span style="color:'+(q==='X'?blue:gold)+'">'+q+'</span>').join('')
+function project(p,b){
+ const x=(p&1)-.5,z=(p>>1)-.5,y=(b-.5)*.76
+ const c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),h=Math.sin(el),u=c*x-s*z,d=c*z+s*x,m=zoom*256
+ return [365+m*u,235-m*(a*y+h*d),m*(h*y-a*d)]
+}
+function draw(){
+ const shallow=mode==='three',playing=mode==='replay',known=shallow?3:4
+ const b=[0,1,2,3].map(bit),fit=b[0]^b[1]^b[2],path=route(word+word),pos=path[step]
+ const pts=b.map((a,p)=>project(p,a)),base=b.map((a,p)=>project(p,0)),top=b.map((a,p)=>project(p,1))
+ let s='<rect width="730" height="484" fill="'+bg+'"/>'
+ const line=(a,b,c,width,opacity=1,dash='')=>s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+opacity+'"/>'
+ const text=(x,y,t,c,size=18,anchor='start')=>s+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="monospace" font-weight="600" fill="'+c+'" stroke="'+bg+'" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'">'+t+'</text>'
+ const circle=(x,y,r,fill,col=fill,w=0)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+w+'"/>'
+ const node=(a,c,t)=>{circle(a[0],a[1],19,bg,c,2.8);text(a[0],a[1]+8,t,c,24,'middle')}
+ const edges=[[0,1,blue],[2,3,blue],[0,2,gold],[1,3,gold]]
+ for(const [a,q,c] of edges){
+   line(base[a],base[q],c,1.7,.45,'5 6')
+   line(top[a],top[q],c,1.5,.32,'5 6')
+ }
+ for(let i=0;i<4;i++){
+   line(base[i],top[i],dim,1.35,.42,'4 6')
+   circle(base[i][0],base[i][1],3,dim)
+   circle(top[i][0],top[i][1],3,dim)
+ }
+ for(const [a,q,c] of edges){
+   if(q<known)line(pts[a],pts[q],c,playing?2.2:3.5,playing?.36:.83)
+ }
+ if(!playing&&(shallow||fit!==b[3])){
+   const ghost=project(3,fit),[x,y]=ghost
+   for(let p=1;p<=2;p++)line(pts[p],ghost,p===1?gold:blue,2,.77,'5 6')
+   circle(x,y,14,bg,mint,1.8)
+   text(x,y+6,''+fit,mint,18,'middle')
+   text(x,y+46,'Additive fit',mint,17,'middle')
+   if(!shallow)line([x,y-18],[x,pts[3][1]+24],pink,2,.68,'4 6')
+ }
+ if(playing)for(let j=1;j<=step;j++){
+   const [x,y]=pts[path[j-1]],[u,v]=pts[path[j]]
+   const d=Math.hypot(u-x,v-y)||1,a=(u-x)/d,k=(v-y)/d,ex=.56*u+.44*x,ey=.56*v+.44*y
+   const c=(path[j]^path[j-1])===1?blue:gold
+   line([x,y],[u,v],c,4.5,j===step?1:.73)
+   for(const side of [-1,1])line([ex,ey],[ex-14*a+side*8*k,ey-14*k-side*8*a],c,3.7)
+ }
+ for(let p=0;p<known;p++){
+   const [x,y]=pts[p],selected=playing&&pos===p
+   const c=p===3&&b[p]!==fit?pink:b[p]?mint:white
+   if(selected)circle(x,y,27,'none',mint,2.7)
+   node(pts[p],c,b[p])
+   const offset=selected?39:31
+   const align=x>=365?'start':'end'
+   text(x+(x>=365?offset:-offset),y+7,names[p],c,21,align)
+ }
+ if(shallow){
+   const [x,y]=top[3]
+   node(top[3],dim,'?');text(x+30,y+6,'ZX',dim,19)
+ }
+ text(20,29,mode==='replay'?'REPLAY  '+step+' / '+(path.length-1):shallow?'DEPTH 3':'DEPTH 4',mint,15)
+ text(710,29,rule==='zero'?'ALWAYS 0':rule.toUpperCase(),white,15,'end')
+ text(20,461,'HEIGHT  ·  FINAL CHANGE IN XZ',dim,15)
+ text(710,461,playing?'CURRENT  '+(pos&1)+(pos>>1):shallow?'ZX UNKNOWN':'XOR  '+(fit^b[3]),playing?mint:shallow?dim:b[3]===fit?mint:pink,15,'end')
+ svg.innerHTML=s
+}
+function paint(){
+ const shallow=mode==='three',playing=mode==='replay'
+ const records=trials.map(trial),b=records.map(r=>r.final),fit=b[0]^b[1]^b[2],fails=fit!==b[3]
+ const path=route(word+word),position=path[step]
+ for(const id of ['and','zero','xor','three','four','replay'])$(id).setAttribute('aria-pressed',id===rule||id===mode)
+ $('trials').hidden=playing;$('repeat').hidden=!playing
+ $('figureTitle').textContent=playing?'Two passes in the same order':shallow?'Three observed corners':'Four trials from one start'
+ $('ruleTitle').textContent=playing?'Inspect one sequence':'Test XZ after each prefix'
+ $('readout').textContent=playing?'Step '+step+' / '+(path.length-1):shallow?'3 of 4 corners':'4 of 4 corners'
+ $('rule').textContent=rule==='and'?'Both counts odd':rule==='xor'?'Exactly one count odd':'No change'
+ $('ruleText').textContent=rule==='and'?'The two answers to XZ differ exactly when the earlier counts of X and Z are both odd. Other ordered pairs always agree.':rule==='xor'?'The two answers to XZ differ exactly when one earlier count is odd and the other is even. Every other ordered pair gives zero.':'The two answers to XZ always agree. Every other ordered pair also gives zero.'
+ $('rows').innerHTML=records.map((r,p)=>{
+   const hide=p===3&&shallow
+   return '<tr><td>'+cword(trials[p].slice(0,-2))+'<span class="suffix">XZ</span></td><td>'+(hide?'—':r.answers)+'</td><td>'+(hide?'—':r.changes)+'</td><td style="color:'+(hide?dim:p===3&&fails?pink:mint)+'">'+(hide?'?':r.final)+'</td></tr>'
+ }).join('')
+ $('word').innerHTML=cword(word)
+ $('step').max=path.length-1;$('step').value=step
+ $('undo').disabled=word.length===1;$('addX').disabled=$('addZ').disabled=word.length>=9
+ $('next').textContent=step===path.length-1?'Repeat ↻':'Next →'
+ $('stages').innerHTML=[0,word.length,path.length-1].map((n,i)=>'<tr><td>'+['Start','Once','Twice'][i]+'</td><td>'+(path[n]&1)+'</td><td>'+(path[n]>>1)+'</td><td style="color:'+mint+'">'+bit(path[n])+'</td></tr>').join('')
+ $('criterion').textContent=playing?'Parity now · X then Z':shallow?'Prediction from the first three':'XOR of the four final changes'
+ $('equation').textContent=playing?''+(position&1)+(position>>1)+'   ·   XZ gives '+bit(position):shallow?b.slice(0,3).join(' ⊕ ')+' = '+fit:b.join(' ⊕ ')+' = '+(fit^b[3])
+ $('equation').style.color=!playing&&!shallow&&fails?pink:mint
+ $('why').textContent=playing?'Ask the same sequence twice. Each count has changed by an even number. Every future change depends only on those parities.':shallow?'Any additive rule matching these three corners must give '+fit+' at ZX. Increase the depth to reveal the measured bit.':fails?'Asking X alone has no effect. Asking X after Z changes the test result. No fixed contribution of X can do both.':'The two effects of asking X agree. For this rule the same test passes for every prior history and choice of questions.'
+ $('headline').textContent=playing?(fails?'Replay holds. Additivity fails.':'Replay and additivity both hold.'):shallow?'Can the fourth bit be predicted?':fails?'The fourth question breaks the tie.':'This rule adds a fixed effect.'
+ $('replayHint').textContent=playing?'The ring shows the current count parities. XZ is a separate test from that point.':shallow?'Compare AND and Always 0. Their entire answer trees coincide through depth three from this start.':fails?'Compare Always 0. Every trial through depth three agrees, yet ZXXZ gives different final changes. Both rules pass replay.':rule==='zero'?'This constant rule fits all answers of AND through three questions from this start. It disagrees on the fourth.':'Each X or Z toggles the final change. Two toggles always cancel.'
+ draw()
+}
+for(const id of ['and','zero','xor'])$(id).onclick=()=>{rule=id;paint()}
+for(const id of ['three','four','replay'])$(id).onclick=()=>{mode=id;paint()}
+$('begin').onclick=()=>{step=0;paint()}
+$('next').onclick=()=>{step=(step+1)%(word.length*2+1);paint()}
+$('step').oninput=e=>{step=+e.target.value;paint()}
+$('example').onclick=()=>{word='ZX';step=4;paint()}
+$('undo').onclick=()=>{if(word.length>1)word=word.slice(0,-1);step=word.length*2;paint()}
+for(const q of ['X','Z'])$('add'+q).onclick=()=>{if(word.length<9)word+=q;step=word.length*2;paint()}
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=Math.min(1.5,Math.max(-1.5,drag[3]+(e.clientY-drag[1])*.008));draw()}}
+svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+$('reset').onclick=()=>{az=.68;el=.51;zoom=1;$('zoom').value=100;draw()}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+$('export').onclick=()=>{
+ const src='<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="5304" viewBox="0 0 730 484">'+svg.innerHTML+'</svg>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));a.download='fourth-question-'+rule+'-'+mode+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+paint()
+</script>
+</html>

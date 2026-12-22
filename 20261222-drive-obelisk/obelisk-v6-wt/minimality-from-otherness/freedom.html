@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Diagonal Separation Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--ink:#eff6ff;--sub:#afc3d8;--line:#263b51;--a:#63edc8;--b:#ff94b4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1360px;padding:0 3.6% 24px;margin:auto}
+header,.row,.between,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}header,.between,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}small,.brand{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+.brand{color:var(--a);font-size:13px}a{color:var(--sub);text-decoration:none;font-size:14px}a:hover{text-decoration:underline;color:var(--a)}
+h1,h2,p{margin:0}h1{font-weight:630;font-size:clamp(32px,4.6vw,62px);line-height:1.1;letter-spacing:-.055em;margin:23px 0 12px}
+h2{font-size:20px;font-weight:610;letter-spacing:-.03em;margin:2px 0 6px}p,footer{color:var(--sub)}.intro{max-width:1020px;font-size:clamp(16px,1.4vw,19px)}
+strong{font-weight:620;color:var(--ink)}code{font-family:var(--mono);color:var(--ink)}
+button{cursor:pointer;padding:8px 13px;border-radius:8px;border:1px solid #30475f;background:#102237;color:var(--ink);font:560 14px system-ui;min-height:36px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#1d3851}
+button[aria-pressed=true]{background:#143534;border-color:#328675;color:var(--a)}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{margin:20px 0 12px}.tools .row{gap:6px}.tools button{font:600 15px var(--mono)}
+.card,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#chart{width:100%;display:block;background:#081523;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}
+.cap,.play{padding:12px 17px}.play{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;color:var(--sub)}#step{min-width:30px;flex:1;accent-color:var(--a)}
+#meter{font:600 14px var(--mono);color:var(--a)}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+article{padding:15px 18px}article p{font-size:14px}.mono{font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:center;font:600 15px/1.6 var(--mono)}
+th{font:580 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+td,th{border-bottom:1px solid var(--line);padding:6px 0}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}#trace table,#pairs table{table-layout:fixed}#trace td,#pairs td{overflow-wrap:anywhere}#trace th:nth-child(2),#pairs th:nth-child(3){width:51%}th{overflow-wrap:anywhere}.a{color:var(--a)}.b{color:var(--b)}.dim{color:#829bb8}footer{padding-top:14px;font-size:13px}
+@media(max-width:810px){.twin{grid-template-columns:1fr}.cap{font-size:13px}.row{gap:6px}article{padding:13px 14px}}
+@media(max-width:600px){header{padding:13px 0}h1{margin-top:16px}button,.tools button{font-size:13px;padding:7px 10px}.tools{margin-top:13px}.play,.cap{padding:11px;gap:7px}.play button{padding:7px 9px}td{font-size:13px}th{font-size:10px}.brand{font-size:12px}#meter{font-size:12px}nav{gap:8px}.intro{font-size:15px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(390px,1fr);gap:14px}
+.tools{gap:10px 15px}.tools button{font:550 13px system-ui;padding:7px 10px}
+#n{width:clamp(96px,10vw,160px);accent-color:var(--a)}
+#count{color:var(--a);font:620 15px var(--mono);min-width:50px}
+input[type=text]{min-height:36px;width:130px;padding:6px 9px;border:1px solid #40566e;border-radius:8px;background:#081623;font:620 15px var(--mono)}
+#u,.a{color:var(--a)}#v,.b{color:var(--b)}
+#home,#export{padding:6px 10px;min-height:31px;font-size:13px}
+.cap h2{font-size:18px;margin:0}.cap{padding:12px 15px}
+.cap.note{font-size:13px}
+#chart{max-height:615px}
+.play{padding:12px 15px;gap:8px}.play button{padding:6px 10px;min-height:32px}
+#selected{font:600 15px var(--mono);color:#ffbe79}
+#word{font:600 20px/1.6 var(--mono);letter-spacing:.14em;overflow-wrap:anywhere;color:#7690aa;margin:6px 0}
+#word span{color:var(--ink)}#word b{color:var(--bg);background:#ffbe79;border-radius:4px;padding:1px 0 1px 3px}
+#target{font-size:15px;overflow-wrap:anywhere}
+.rowCell{margin:11px 0;border-top:1px solid var(--line);padding-top:8px}
+.rowCell p{margin:4px 0;font:570 14px/1.45 var(--mono);overflow-wrap:anywhere}
+.rowCell label{display:inline-block;width:78px;font:500 13px system-ui}
+.rowCell strong{font-weight:600}
+#trace{border-top:1px solid var(--line);margin-top:13px;padding-top:10px}
+#trace table{font-size:14px}
+#trace td{padding:5px 1px}
+#trace td b{color:#ffbe79}
+#why{margin-top:8px;border-left:3px solid var(--a);padding-left:12px}
+#pairs table{font:600 14px/1.6 var(--mono)}
+#pairs td{overflow-wrap:anywhere}
+#pairs h2{margin-top:6px}
+#error{background:#2d1d2e;color:var(--b);padding:16px 20px;border-radius:10px;margin:12px 0}
+#tip{font-size:13px;margin:-3px 0 13px}
+@media(max-width:970px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cap{padding:10px 11px}.cap h2{font-size:16px}#home,#export{font-size:12px;padding:6px 7px}.play{padding:10px}.play button{font-size:13px;padding:6px 9px}.tools{margin:14px 0}article{padding:14px}small{font-size:10px}.brand{font-size:11px}nav a{font-size:13px}#word{font-size:17px}#pairs table{font-size:12px}.intro{font-size:15px}input[type=text]{width:105px;font-size:13px}.tools{gap:9px 6px}.rowCell p,#trace table{font-size:13px}.rowCell label{font-size:12px;width:66px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Minimality</span><nav><a href="index.html">Overview ↗</a><a href="Diagonal.lean">Lean proof ↗</a><a href="README.md">Derivation ↗</a></nav></header>
+<h1>The Diagonal Separation Theorem</h1>
+<p class="intro">Fix the cutoff n. <strong>One repeatable instrument can agree with every trial through length n + 1 and still distinguish every pair of different histories later.</strong> Choose A. The last comparison of its test recognizes A against every possible B.</p>
+<div class="between tools">
+<label class="row a">A <input id="u" type="text" placeholder="Empty" value="XZ" maxlength="10" autocomplete="off" spellcheck="false" aria-label="History A"></label>
+<label class="row b">B <input id="v" type="text" value="ZX" maxlength="10" autocomplete="off" spellcheck="false" aria-label="History B"></label>
+<label class="row"><small>Cutoff</small><input id="n" type="range" min="4" max="12" value="6"><b id="count"></b></label>
+<div class="row"><button id="example">Empty vs XX</button><button id="order">XZ vs ZX</button><button id="tail">Z vs ZZ</button></div>
+</div>
+<p id="tip">Use up to ten letters from X, Z, Y. Leave a field empty for the initial history ε. Changing A changes the test. Changing B gives the same test a different history. The instrument stays fixed until you change n.</p>
+<div id="error" role="alert" hidden></div>
+<div id="experiment">
+<div class="grid">
+<section class="card">
+<div class="between cap"><h2>The common trial</h2><div class="row"><button id="home">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="chart" viewBox="0 0 700 488" tabindex="0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D plot by question position, prior length with trailing repeats removed, and answer bit. Drag or use arrow keys to turn." ></svg>
+<div class="play"><button id="begin">First</button><button id="prev" aria-label="Previous question">←</button><input type="range" id="step" aria-label="Position in common trial" min="1"><button id="next" aria-label="Next question">→</button><button id="finish">Last</button><span id="meter"></span></div>
+<div class="between cap note"><span>Drag or use arrow keys to rotate.</span><span>Rings mark the selected read.</span></div>
+</section>
+<article>
+<div class="between"><small>01 / Append to both histories</small><span id="selected"></span></div>
+<div id="word"></div>
+<p>Remove trailing copies of the question being asked before measuring the prior length. If the trimmed length exceeds n, X yields 1 precisely on a doubled history r r followed by X and n + 1 + |r| copies of Z. All other reads beyond that limit yield 0.</p>
+<p id="target"></p>
+<div class="rowCell" id="rowA"></div>
+<div class="rowCell" id="rowB"></div>
+<div id="trace">
+<h2>The final XZ comparison</h2>
+<table><thead><tr><th>Run</th><th>Answers on shared trial</th><th>Last change</th></tr></thead><tbody id="result"></tbody></table>
+<p id="why"></p>
+</div>
+</article>
+</div>
+<div class="twin">
+<article id="pairs"><small>02 / Control</small><h2>Compare the original instrument</h2>
+<p id="control"></p>
+<table><thead><tr><th>History</th><th>State</th><th>Shared answers</th><th>Last Δ</th></tr></thead><tbody id="base"></tbody></table>
+<p style="margin-top:10px">The original rule has states 0, X, Z, Y. Asking a name exchanges 0 with that name and swaps the other two. Only a different active name answers 1. Each chain of repeated questions gives one repeated answer.</p></article>
+<article><small>03 / Construction</small><h2>What the extra memory does</h2>
+<p>The modified instrument keeps the whole history. With trimmed length at most n it uses the original answer on the full history. Beyond n it counts the final Z run. Its length gives the required size of r. It checks for the X delimiter and two identical blocks of that size. Immediate repetition leaves the trimmed history unchanged. The original rule also repeats its own answer, so either branch gives the same bit again.</p>
+<p style="margin-top:10px">The horizontal axis counts questions in the common trial. Depth counts all earlier letters after trimming. Height gives the answer. Lines connect consecutive reads. If the two runs have identical plotted coordinates, the rings nest.</p></article>
+</div>
+</div>
+<div class="twin">
+<article><small>04 / The separating word</small><h2>Why the last change differs</h2>
+<p>Append A, one X, then n + 1 + |A| copies of Z, then XZ. The first run brings AA to the delimiter. The second brings BA. The final Z run fixes the length of each block at |A|. Only AA can pass the test when B differs from A. The last Z always yields 0. The last changes are therefore 1 and 0.</p></article>
+<article><small>05 / Quantifiers</small><h2>One rule for every history</h2>
+<p>A single instrument recognizes all finite histories this way. It has unbounded memory. The <a href="Finite.lean">finite version</a> can instead separate any one chosen pair with bounded storage on this menu. Both proofs work for any immediately repeatable original instrument with at least two question names.</p></article>
+</div>
+<footer><span>Only changes wholly inside the shared trial are compared. The example displays individual answers to explain the calculation.</span><a href="Diagonal.lean">The Diagonal Separation Theorem ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),svg=$('chart'),ink='#eff6ff',sub='#adc3d9',aqua='#63edc8',pink='#ff94b4',gold='#ffbe79',blue='#80c1ff',purple='#bfabff';
+let n=6,u='',v='XX',t=8,az=.39,el=.43,drag;
+const names=['0','X','Z','Y'],spell=h=>h||'ε',word=()=>u+'X'+'Z'.repeat(n+1+u.length)+'XZ';
+function marked(h){
+ let k=h.length;while(k>0&&h[k-1]==='Z')k--;
+ const block=h.length-k-n-1;
+ return block>=0&&k===2*block+1&&h[k-1]==='X'&&h.slice(0,block)===h.slice(block,2*block);
+}
+const native=h=>[...h].reduce((s,q)=>s^names.indexOf(q),0);
+const plain=(h,q)=>+(native(h)!==0&&native(h)!==names.indexOf(q));
+function read(h,q){
+ let k=h.length;while(k>0&&h[k-1]===q)k--;
+ let trim=h.slice(0,k),raw=plain(h,q),bit=k<=n?raw:+(q==='X'&&marked(trim));
+ return {q,h,trim,k,raw,bit};
+}
+function run(h){
+ let steps=[],raw='',bits='';
+ for(let q of word()){
+  const r=read(h,q);steps.push(r);raw+=r.raw;bits+=r.bit;h+=q;
+ }
+ return {steps,raw,bits};
+}
+const last=r=>+r.at(-1)^+r.at(-2);
+function draw(){
+ const w=word(),runs=[run(u),run(v)],max=Math.max(u.length,v.length)+w.length-1;
+ let s='<rect width="700" height="488" fill="#081523"/>';
+ function line(p,q,c,width=1,alpha=1,dash=''){s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+width+'" opacity="'+alpha+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+ function dot(p,r,c,b='none',size=1){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+size+'"/>'}
+ function text(x,y,str,c,size=16,anchor='start'){s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="600" font-family="ui-monospace,Consolas,monospace" stroke="#081523" stroke-width="4" paint-order="stroke">'+str+'</text>'}
+ function proj(i,d,h){
+   let x=(i/(w.length-1)-.5)*432,y=(d/max-.5)*210,z=(h-.5)*182;
+   let k=y*Math.cos(az)-x*Math.sin(az);
+   return [351+x*Math.cos(az)+y*Math.sin(az),228-z*Math.cos(el)-k*Math.sin(el)];
+ }
+ const L=w.length-1;
+ for(const h of [0,1])for(const dep of [0,max])line(proj(0,dep,h),proj(L,dep,h),blue,1.3,.42);
+ for(const h of [0,1])for(const i of [0,L])line(proj(i,0,h),proj(i,max,h),purple,1.3,.5);
+ for(const i of [0,L])for(const dep of [0,max])line(proj(i,dep,0),proj(i,dep,1),sub,1.25,.38,'3 4');
+ for(let i=0;i<=L;i++){
+   const a=proj(i,0,0);text(a[0],a[1]+27,w[i],i===t-1?gold:blue,15,'middle');
+   line(a,proj(i,max,0),purple,.75,.25)
+ }
+ for(const h of [0,1]){
+  let p=proj(0,0,h);text(p[0]-26,p[1]+5,h,ink,17,'end');
+  line(proj(0,n,h),proj(L,n,h),gold,1.6,.55,'6 6');
+ }
+ const b=proj(L,n,0),m=proj(L,max,0);
+ text(b[0]+22,b[1]+15,'n='+n,gold,15);
+ text(m[0]+22,m[1]+4,max,purple,15);
+ const pts=runs.map(r=>r.steps.map((q,i)=>proj(i,q.k,q.bit)));
+ for(let j=0;j<2;j++){
+  let c=j?pink:aqua;
+  for(let i=1;i<=L;i++)line(pts[j][i-1],pts[j][i],c,j?2.5:4,i<t?.95:.5,j?'6 4':'');
+ }
+ for(let j=0;j<2;j++){
+   const c=j?pink:aqua;
+   pts[j].forEach((p,i)=>{
+    const shared=Math.hypot(p[0]-pts[1-j][i][0],p[1]-pts[1-j][i][1])<4;
+    if(i===t-1)dot(p,shared?(j?13:17):13,'none',c,2.6);
+    dot(p,shared?(j?4:8):6,c,'#081523',1.3)
+   });
+   const peak=pts[j][L-1];
+   text(peak[0]+(j?-14:7),peak[1]-21,j?'B · 0':'A · 1',c,16,j?'end':'middle')
+ }
+ text(18,25,'ANSWER',ink,14);text(108,25,'TRIMMED LENGTH',purple,14);text(269,25,'POSITION',blue,14);
+ text(680,25,'READ '+t+' / '+w.length,gold,15,'end');
+ for(const [j,c] of [[0,aqua],[1,pink]]){
+  const r=runs[j].steps[t-1];dot([22+j*330,464],6,c);text(37+j*330,470,(j?'B':'A')+'    Length '+r.k+'    Answer '+r.bit,c,16)
+ }
+ svg.innerHTML=s;
+}
+function paint(){
+ let w=word(),runs=[run(u),run(v)];
+ $('step').max=w.length;$('step').value=t;$('meter').textContent=t+' / '+w.length;
+ $('begin').disabled=$('prev').disabled=t===1;$('finish').disabled=$('next').disabled=t===w.length;
+ $('selected').textContent='Read '+w[t-1]+' at '+t;
+ $('word').innerHTML='<span>'+w.slice(0,t-1)+'</span><b>'+w[t-1]+'</b>'+w.slice(t);
+ $('target').innerHTML='A’s pattern &nbsp; <code class="a">'+spell(u)+' · '+spell(u)+'</code> · <code>X · '+'Z'.repeat(n+1+u.length)+'</code>';
+ runs.forEach((r,j)=>{
+   const a=r.steps[t-1],h=j?v:u;
+   $('row'+(j?'B':'A')).innerHTML='<div class="between"><small class="'+(j?'b':'a')+'">'+(j?'B':'A')+' · Answer '+a.bit+'</small><small>'+(a.k<=n?'Original rule':a.bit?'Target hit':'Outside target')+'</small></div>'+
+     '<p><label>Prior</label><span class="'+(j?'b':'a')+'">'+spell(h)+'</span> + <strong>'+spell(w.slice(0,t-1))+'</strong></p>'+
+     '<p><label>Trimmed</label><strong>'+spell(a.trim)+'</strong> · '+a.k+'</p>';
+ });
+ $('result').innerHTML=runs.map((r,j)=>'<tr class="'+(j?'b':'a')+'"><td>'+(j?'B':'A')+'</td><td>'+r.bits.slice(0,-2)+'<b>'+r.bits.slice(-2)+'</b></td><td>'+last(r.bits)+'</td></tr>').join('');
+ $('why').textContent='The last XZ changes are 1 and 0. Both reads use trimmed lengths greater than '+n+'. The instrument agrees with every original trial from ε through length '+(n+1)+'.';
+ $('control').textContent=native(u)===native(v)?'The two histories reach the same original state. Every future experiment agrees there. The modified instrument separates them.':'The histories already reach different original states. The modified instrument guarantees separation using this particular trial.';
+ $('base').innerHTML=runs.map((r,j)=>'<tr class="'+(j?'b':'a')+'"><td>'+spell(j?v:u)+'</td><td>'+names[native(j?v:u)]+'</td><td>'+r.raw+'</td><td>'+last(r.raw)+'</td></tr>').join('');
+ draw();
+}
+function update(){
+ n=+$('n').value;
+ $('count').textContent='n = '+n;
+ const aa=$('u').value.toUpperCase(),bb=$('v').value.toUpperCase();
+ let error=!/^[XZY]*$/.test(aa+bb)?'Use only X, Z and Y, or an empty history.':aa===bb?'These histories are identical. Enter a different history in either field to see how the construction separates them.':'';
+ $('experiment').hidden=!!error;$('error').hidden=!error;$('error').textContent=error;
+ if(error)return;
+ u=aa;v=bb;$('u').value=u;$('v').value=v;t=word().length-1;paint();
+}
+function set(a,b){$('u').value=a;$('v').value=b;update()}
+$('example').onclick=()=>set('','XX');$('order').onclick=()=>set('XZ','ZX');$('tail').onclick=()=>set('Z','ZZ');
+for(const k of ['n','u','v'])$(k).oninput=update;
+$('step').oninput=e=>{t=+e.target.value;paint()};
+$('prev').onclick=()=>{t--;paint()};$('next').onclick=()=>{t++;paint()};
+$('begin').onclick=()=>{t=1;paint()};$('finish').onclick=()=>{t=word().length;paint()};
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=Math.max(-1.25,Math.min(1.25,drag[3]+(e.clientY-drag[1])*.008));draw()}};
+svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null;
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowDown'?-.1:e.key==='ArrowUp'?.1:0;draw()}};
+$('home').onclick=()=>{az=.39;el=.43;draw()};
+$('export').onclick=()=>{
+ const clone=svg.cloneNode(true);clone.setAttribute('width',8750);clone.setAttribute('height',6100);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));
+ const x=document.createElement('a');x.href=url;x.download='freedom-'+n+'-'+(u||'empty')+'-'+(v||'empty')+'-'+t+'.svg';x.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+update();
+</script>
+</html>

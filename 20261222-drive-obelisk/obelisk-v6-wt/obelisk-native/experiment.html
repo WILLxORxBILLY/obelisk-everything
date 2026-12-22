@@ -1,0 +1,95 @@
+<section class="lab" id="lab" aria-label="Live minimum overlap calculation">
+<div class="eyebrow">EXACT ENUMERATION &nbsp; / &nbsp; 15 NAMES · 10 RECORDS</div>
+<div class="labtitle">Can the interior be removed?</div>
+<p>An edge is a name. The three edges at each dot give a record. The two endpoint lists at every dot must stay fixed.</p>
+<div class="choices"><button id="pet" aria-pressed="true">Petersen</button><button id="prism" aria-pressed="false">Prism</button><button id="reverse">Exchange R and V</button><button id="next">Move interior →</button></div>
+<div class="sides">
+<div><svg viewBox="0 0 340 326" id="system" role="img" aria-label="Assignment"></svg>
+<div class="legend"><b><i>A</i> Radial</b><b><i>B</i> Vertical</b><b><i>C</i> Cell</b><b><i>I</i> Interior</b></div></div>
+<div aria-live="polite">
+<div id="answer"></div>
+<div id="location"></div>
+<div class="line"></div>
+<div class="stat"><span>Matching pairs</span><b id="paircount"></b></div>
+<div class="stat"><span>Pairs using only cells</span><b id="clear"></b></div>
+<div class="stat"><span>Patterns possible at each row</span><b id="local"></b></div>
+<div class="stat"><span>Endpoint lists verified</span><b id="passed"></b></div>
+<div class="stat"><span>Positive determinant sum</span><b id="cost"></b></div>
+<div class="stat"><span>Signed departure total</span><b id="signed"></b></div>
+<div class="stat"><span>Absolute departure total</span><b id="absolute"></b></div>
+<div class="minor">Determinants count each name once. Departure totals count both occurrences. The depths are ½ and ¾.</div>
+</div>
+</div>
+<div class="line"></div>
+<div class="eyebrow">THE TEN ROWS &nbsp; / &nbsp; ORDERED BY VERTEX NUMBER</div>
+<div id="rows"></div>
+<div class="minor" id="notes">Every row has radial depths ½, ½, ¾ and vertical depths ½, ¾, ¾. The controls change the assignments while keeping both lists.</div>
+</section>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), out=(id,s)=>el(id).textContent=s
+ const seq=n=>Array.from({length:n},(_,i)=>i)
+ const colors={A:'#167566',B:'#445993',C:'#485757',I:'#b3471d'}
+ const xy=seq(10).map(i=>{
+    const a=i*2*Math.PI/5-Math.PI/2, r=i<5?154:79
+    return [170+r*Math.cos(a),174+r*Math.sin(a)]
+ })
+ let edges,rows,states,step,minimum,at,flip
+ const contain=(mask,i)=>(mask>>i)&1
+ const size=x=>{let k=0;while(x){k++;x&=x-1}return k}
+ function load(k){
+   step=k;flip=false;at=0
+   edges=[...seq(5).map(i=>[i,(i+1)%5]),...seq(5).map(i=>[5+i,5+(i+k)%5]),...seq(5).map(i=>[i,i+5])]
+   rows=seq(10).map(i=>seq(15).filter(j=>edges[j].includes(i)))
+   const masks=rows.map(t=>t.reduce((s,i)=>s|(1<<i),0)), m=[]
+   for(let x=1;x<(1<<15);x++)if(size(x)===5&&masks.every(t=>size(t&x)===1))m.push(x)
+   const pairs=m.flatMap(r=>m.map(v=>({r,v,d:size(r&v)})))
+   const patterns=rows.map(row=>new Set(pairs.map(({r,v})=>row.findIndex(i=>contain(r,i))*3+row.findIndex(i=>contain(v,i)))).size)
+   if(!patterns.every(n=>n===9))throw Error('Missing local pattern')
+   out('local',patterns[0]+' / 9')
+   minimum=Math.min(...pairs.map(p=>p.d))
+   states=pairs.filter(p=>p.d===minimum&&p.r<p.v).sort((a,b)=>(a.r&a.v)-(b.r&b.v))
+   out('paircount',m.length+' × '+m.length+' = '+pairs.length)
+   out('clear',pairs.filter(p=>p.d===0).length)
+   out('answer',minimum?'One interior is unavoidable.':'All names can be cells.')
+   out('next',minimum?'Move interior →':'Next assignment →')
+   el('pet').setAttribute('aria-pressed',k===2)
+   el('prism').setAttribute('aria-pressed',k===1)
+   draw()
+ }
+ function draw(){
+   let {r,v}=states[at];if(flip)[r,v]=[v,r]
+   const letters=edges.map((_,i)=>contain(r,i)?(contain(v,i)?'I':'B'):(contain(v,i)?'A':'C'))
+   const depths={A:[2,2],B:[3,3],C:[2,3],I:[3,2]}
+   const lines=rows.map(t=>t.map(i=>letters[i]))
+   const counts=lines.map(t=>[0,1].map(j=>t.map(x=>depths[x][j]).sort().join('')))
+   const passed=counts.reduce((s,[x,y])=>s+(x==='223')+(y==='233'),0)
+   if(passed!==20||letters.filter(x=>x==='I').length!==minimum)throw Error('Broken record')
+   const d=lines.flat().map(x=>depths[x][1]-depths[x][0])
+   out('passed',passed+' / 20')
+   const cost=letters.reduce((sum,x)=>sum+Math.max(0,depths[x][0]**2-depths[x][1]**2),0)
+   if(cost!==5*minimum)throw Error('Incorrect determinant sum')
+   out('cost',cost?cost+'/64':'0')
+   out('signed',d.reduce((x,y)=>x+y,0)/4)
+   out('absolute',d.reduce((x,y)=>x+Math.abs(y),0)/4)
+   const where=letters.indexOf('I')
+   out('location',minimum?'Interior on edge '+edges[where].join('–')+' · location '+(at+1)+' of '+states.length:'Disjoint pair '+(at+1)+' of '+states.length)
+   el('rows').innerHTML=lines.map((t,i)=>'<span class="'+(t.includes('I')?'hot':'')+'"><small>'+i+'</small>'+t.sort().join(' ')+'</span>').join('')
+   let links='',points='',labels=''
+   edges.forEach(([i,j],k)=>{
+     const [x,y]=xy[i],[u,w]=xy[j],c=letters[k],color=colors[c]
+     const path='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+w+'"'
+     if(c==='I') links+=path+' stroke="#fac7a6" stroke-width="10"/>'
+     links+=path+' stroke="'+color+'" stroke-width="3"/>'
+     points+='<g transform="translate('+((x+u)/2)+' '+((y+w)/2)+')"><title>Edge '+i+'–'+j+' · '+c+'</title><circle r="11.4" fill="'+color+'" stroke="#f0f4ed" stroke-width="1.5"/><text y="4.3" fill="white" font-size="12.5">'+c+'</text></g>'
+   })
+   xy.forEach(([x,y],i)=>labels+='<g transform="translate('+x+' '+y+')"><circle r="10" fill="#fafbf7" stroke="#203a39" stroke-width="1.5"/><text fill="#183537" font-size="12" y="4">'+i+'</text></g>')
+   el('system').setAttribute('aria-label',edges.map(([i,j],k)=>i+' to '+j+' '+letters[k]).join(', '))
+   el('system').innerHTML='<g text-anchor="middle" font-weight="700">'+links+points+labels+'</g>'
+ }
+ el('pet').onclick=()=>load(2);el('prism').onclick=()=>load(1)
+ el('next').onclick=()=>{at=(at+1)%states.length;draw()}
+ el('reverse').onclick=()=>{flip=!flip;draw()}
+ load(2)
+})()
+</script>

@@ -1,0 +1,24 @@
+Doerner OR after Boolean duality and one complement = local NAND, all 17 edges.
+Doerner OR | 3 private | 15 edges | extensions [1, 1, 1, 1]
+CMU NAND | 7 private | 23 edges | extensions [2, 3, 3, 2]
+Obelisk NAND | 4 private | 17 edges | extensions [1, 1, 1, 1]
+Wrong xyz | abcd after deleting one edge, in F,T,B notation
+  Ba   FTF | BTBF
+  Fb   TFF | TFBB
+  Tc   FTF | TBTF
+  ab   FFF | TTBB
+  ad   TFF | TBFT
+  az   FFF | FTBB
+  bc   FTF | TBBF
+  bd   TFF | TBFB
+  bx   TTT | FTFB
+  cx   FTF | TBFF
+  dy   TFF | TBFF
+Güngör Fig. 7 works on all 9 input color pairs with 2 true colors.
+With x=T, y=F it forces z=B, which violates the Obelisk guard.
+Full labeled edge subsets with frame and Boolean guards fixed
+  k=0 | 1 graphs | 0 satisfy premise | 0 violate conclusion | 0 exact OR | 0 exact NAND
+  k=1 | 64 graphs | 0 satisfy premise | 0 violate conclusion | 0 exact OR | 0 exact NAND
+  k=2 | 8,192 graphs | 0 satisfy premise | 0 violate conclusion | 0 exact OR | 0 exact NAND
+  k=3 | 2,097,152 graphs | 114 satisfy premise | 0 violate conclusion | 12 exact OR | 0 exact NAND
+Checked 2,105,409 graphs. All 12 labeled minimum ORs are relabelings of Doerner.

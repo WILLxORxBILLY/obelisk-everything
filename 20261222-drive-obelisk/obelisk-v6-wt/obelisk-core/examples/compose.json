@@ -1,0 +1,10 @@
+{
+  "steps": [
+    {"op":"word","input":{"words":["Z","X","Z","X"],"positions":["0","1"]}},
+    {"op":"comparison","input":{"comparison":["01","10"],"terms":[0,1,[0,1],[2,2]],"probes":[0,1]}},
+    {"op":"finite","input":{"records":{"ref":1,"path":["records"]},"targets":["O","O","Y","O"],"actions":[[1,0,2,3]],"table":[[3,2,1,0],[2,3,0,1],[1,0,3,2],[0,1,2,3]]}},
+    {"op":"apply","input":{"program":{"ref":2,"path":["memory","compose"]},"ids":[0,1,2,3],"right":[1,2,3,0]}},
+    {"op":"apply","input":{"program":{"ref":2,"path":["memory","target","decoder"]},"ids":{"ref":3,"path":["outputs"]}}}
+  ],
+  "outputs":[0,1,4]
+}

@@ -1,0 +1,29 @@
+16 transvections including identity. Group order 720 by both methods.
+Full orbits {0}, W minus {0}. Fixing A,B,C,D pointwise: 16 singleton orbits.
+Ordered nonzero pairs at distances 0,1,2: [15, 120, 90]
+65536 subsets. Each row excludes zero. Adding zero shifts size by one.
+rank 0 size=count 0=1
+rank 1 size=count 1=15
+rank 2 size=count 2=105 3=35
+rank 3 size=count 3=420 4=525 5=315 6=105 7=15
+rank 4 size=count 4=840 5=2688 6=4900 7=6420 8=6435 9=5005 10=3003 11=1365 12=455 13=105 14=15 15=1
+62464 spanning subsets including 31232 without zero.
+Spanning subsets invariant under all transvections: W minus {0}, W.
+Zero-free spanning subsets closed under their own transvections by size: {6: 10, 10: 6, 15: 1}
+Full group orbits of zero-free spanning subsets by size: {4: 4, 5: 12, 6: 19, 7: 23, 8: 24, 9: 21, 10: 15, 11: 9, 12: 5, 13: 2, 14: 1, 15: 1} total 136
+Weak = setwise stabilizer fixes no common nonzero profile in W.
+Indispensable XOR fixed on all 136 representatives; nonzero iff any indispensable.
+6840 sets have indispensable originals. None weak.
+Spanning sets surviving every single deletion at minimal size 5: 168
+Bipartite spanning sets surviving every single deletion: 60 all survive deleting both endpoints of any edge.
+Weak sets by size: {5: 78, 6: 190, 9: 190, 10: 78, 12: 35, 15: 1} total 572
+Weak orbits by size: {5: 2, 6: 3, 9: 3, 10: 2, 12: 2, 15: 1} total 13
+Minimum weak size 5 and weak bipartite size 6
+Weak bipartite sets by size: {6: 60} orbits 1
+0011 = A xor C xor D, hits C,D. 1100 = A xor B xor D, hits A,B.
+Path reversal identifies the two five-object graphs, each with a triangle.
+Holding A,B,C,D fixed, 0011 is original in the first and derived-only in the second.
+Fifth response and indispensable originals: 0001:BD 0011:B 0110:BC 0111:AB 1000:AC 1001:- 1011:D 1100:C 1101:A 1110:CD 1111:AD
+Only 1001 passes weak among the 11, giving C5 with stabilizer order 10.
+C6 on A,B,C,D,A xor C,B xor D passes weak with no indispensable, stabilizer order 12.
+All 25 deletion cases checked against all 16 possible orthogonality witnesses.

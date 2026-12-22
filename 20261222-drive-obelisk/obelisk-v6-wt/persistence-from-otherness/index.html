@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The First Layer Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.row{gap:6px}input{accent-color:var(--mint)}
+svg{display:block;width:100%;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;background:#091623}
+svg:active{cursor:grabbing}svg .pick{cursor:pointer}
+.tools{margin:20px 0 14px}.tools small{margin-right:4px}
+.work{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(423px,1fr);gap:17px}
+.slab{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.bar{padding:14px 19px}.bar button{font-size:13px;padding:6px 11px;min-height:32px}
+.under{font-size:13px;color:var(--muted);gap:9px}
+.slide{width:92px;vertical-align:middle}.brand{letter-spacing:.15em}nav{gap:10px 17px}
+.lead{max-width:1110px;font-size:clamp(16px,1.4vw,19px)}
+.under strong{font-family:var(--mono);font-weight:600}
+.tools button{font-size:14px}.tools small{margin-right:5px}
+.side{padding:18px 21px;display:flex;flex-direction:column}
+.side p{font-size:14px}.side h2{margin:5px 0 8px}
+#order{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 15px}
+#order button{font:610 16px var(--mono);letter-spacing:.10em;padding:7px 2px}
+#order button[aria-pressed="true"]{background:#19373c;border-color:#50918d}
+.hair{margin:1px 0 14px;border-top:1px solid var(--line)}
+#trace{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:5px;align-items:stretch;margin:9px 0 14px}
+#trace>div{display:grid;gap:4px;justify-items:start;align-content:space-around;padding-top:4px}
+#trace>div small{font-size:11px;letter-spacing:.06em}
+#trace button{display:grid;padding:5px 2px 7px;gap:5px;place-items:center;font:600 17px var(--mono);color:var(--text)}
+#trace button span:first-child{font-size:19px;color:var(--q)}
+#trace button span:nth-child(3){color:var(--mint)}
+#trace button[aria-pressed=true]{border-color:var(--mint);background:#12363b}
+#scrub{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px}
+#step{width:100%;min-width:0}
+#scrub button,.bar button{font-size:13px;padding:6px 10px;min-height:31px}
+#stepLabel{font:600 13px var(--mono);color:var(--mint)}
+#conclusion{border-left:3px solid var(--mint);padding-left:12px;margin:13px 0 0}
+#conclusion h3{margin-bottom:4px;font-size:17px}
+.band{margin:11px 0 0;color:var(--muted);font-size:14px}
+code{font-family:var(--mono);color:var(--text)}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0}
+article{border:1px solid var(--line);background:#0a1827;border-radius:15px;padding:18px 20px}
+article h3{margin:4px 0 6px}article p{font-size:14px}
+article p+p{margin-top:8px}
+#survivors{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#survivors span{padding:6px 8px;min-width:39px;text-align:center;background:#0b1928;border-radius:8px;font:610 17px var(--mono);border:1px solid #304156;color:#a3aec1;text-decoration:line-through}
+#survivors span.yes{background:#102f33;border-color:var(--mint);color:var(--mint);text-decoration:none}
+#survivors span.open{background:#142739;border-color:#3c536d;color:var(--text);text-decoration:none;font-size:14px}
+#survivors span.must{background:#392132;border-color:var(--pink);color:var(--pink);text-decoration:none}
+article .row{margin-top:13px}
+.hot{color:var(--mint)}
+#fourth{padding:7px 11px}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 20px}
+.links a{padding:16px 17px;border:1px solid var(--line);border-radius:14px;background:#0a1827}
+.links a:hover{border-color:#558486;text-decoration:none}
+.links a h3{margin-top:7px;letter-spacing:-.022em;color:var(--text);font-weight:600}
+.links p{margin-top:7px;font-size:14px}.links small{color:var(--mint)}
+footer{font-size:13px;color:var(--muted);padding:3px 0 0}
+@media(max-width:1070px){.work{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}.tools{justify-content:flex-start}.side{padding:17px}.bar{padding:13px}.bar h2{font-size:20px}.intro{width:100%}}
+@media(max-width:760px){.twin{grid-template-columns:1fr}.links{gap:9px}.links a{padding:14px}.brand{font-size:12px}}
+@media(max-width:510px){.links{grid-template-columns:1fr}.tools small{display:block;flex-basis:100%}.work,.twin{gap:13px}.tools{margin-top:15px;gap:9px}.row button,.bar button{font-size:13px;padding:6px 8px}.row{gap:5px}.bar{padding:11px 13px}.side{padding:14px}h1{font-size:34px}h2{font-size:20px}small{font-size:10px}nav a{font-size:13px}nav{gap:8px}article{padding:14px}.under{font-size:12px}#trace>div small{font-size:10px}#trace button{font-size:15px}#order button{font-size:15px}.links a{padding:13px 15px}.links a h3{margin-top:4px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Persistence</span><nav><a href="fifth.html">Test the fifth state ↗</a><a href="charge.html">Relative charge ↗</a><a href="Layer.lean">Lean proof ↗</a><a href="README.md">Derivation ↗</a></nav></header>
+<h1>The First Layer Theorem</h1>
+<p class="lead">Start with at least three question names. Two short patterns force a distinct state for every first question, plus the starting state. <strong>If every pair lands at the start or a first state, exactly three names and the entire update rule follow.</strong></p>
+<div class="ends tools">
+<div class="row"><small>Coordinates</small><button id="raw">Raw answers</button><button id="diff">Future changes</button></div>
+<div class="row"><small>Answer labels</small><button id="normal">Original</button><button id="flip">Flip all bits</button></div>
+</div>
+<div class="work">
+<section class="slab">
+<div class="ends bar"><h2 id="figureTitle">The four forced states</h2><div class="row"><button id="reset">Reset view</button><button id="export">Save SVG</button></div></div>
+<svg id="shape" viewBox="0 0 740 482" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="img" aria-label="A rotatable cube with four occupied vertices. Each vertex shows the answer profile of one state. Drag or use arrow keys to rotate."></svg>
+<div class="ends bar under"><span id="axes"></span><label>Zoom <input id="zoom" class="slide" aria-label="Zoom" type="range" min="65" max="150" value="100"></label></div>
+<div class="bar under" style="border-top:1px solid var(--line)">Drag to rotate. The ring marks the state after the selected step. The cube shows the solution when the first layer is closed.</div>
+</section>
+<section class="slab side">
+<small>01 / What is observed</small>
+<h2>Two patterns from the same start</h2>
+<p>Ask any name twice. The answers agree, so the change is <strong>0</strong>. For every ordered triple of distinct names, ask the three in order, then repeat the first. The changes are always <strong>110</strong>.</p>
+<div id="order" aria-label="Choose the four-question trial"></div>
+<div class="hair"></div>
+<div class="ends"><small>02 / Reconstructed trial</small><span id="stepLabel"></span></div>
+<div id="trace"></div>
+<div id="scrub"><button id="begin">Start</button><input id="step" type="range" min="0" max="4" value="2" aria-label="Number of questions asked"><button id="next">Next →</button></div>
+<p class="band" id="caption"></p>
+<div id="conclusion" aria-live="polite"><h3 id="headline"></h3><p id="explain"></p></div>
+</section>
+</div>
+<div class="twin">
+<article>
+<small>03 / Without a memory bound</small>
+<h3>Why every first question costs a state</h3>
+<p id="departure"></p>
+<p id="split"></p>
+<p>The instrument reads a bit before each deterministic update. The argument allows arbitrary hidden memory and gives no special role to a symmetry of the question names.</p>
+</article>
+<article>
+<div class="ends"><small>04 / After two questions</small><button id="fourth" aria-pressed="false">Add a fourth name W</button></div>
+<h3 id="target"></h3>
+<p id="test"></p>
+<div id="survivors" aria-label="Possible destinations"></div>
+<p id="needed"></p>
+</article>
+</div>
+<article style="margin:14px 0 22px;border-color:#5f465c"><small style="color:var(--pink)">05 / Remove the memory restriction</small>
+<h3><a href="fifth.html">The Fifth State Theorem ↗</a></h3>
+<p>One extra state lets the instrument pass all the trials above and still erase every distinction. Ask <strong>XXZX</strong> to see the first disagreement between the two models.</p></article>
+<small>Further experiments</small>
+<section class="links">
+<a href="charge.html"><small>Relative charge ↗</small><h3>The Four-Question Theorem</h3><p>With the origin, one state per name and full exchange symmetry, one four-question record suffices. Follow two runs under common questions.</p></a>
+<a href="matching.html"><small>Erasing a distinction ↗</small><h3>The Silent Erasure Theorem</h3><p>Watch a single question merge two partners while both answers are zero.</p></a>
+<a href="fork.html"><small>Static obstruction ↗</small><h3>The Missing Triangle Theorem</h3><p>Test when two endpoints can lose a distinction under a repeatable rule.</p></a>
+<a href="infinite.html"><small>Unbounded memory ↗</small><h3>The Escaping Pair Theorem</h3><p>Every fixed experiment can leave some pair distinct while every fixed pair can eventually merge.</p></a>
+</section>
+<footer><span>The letters X, Z and Y label the states reached by asking those questions once. The symbol 0 marks the initial state.</span><div class="row"><a href="Layer.lean">Proof</a> · <a href="README.md">Full derivation</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),svg=$('shape'),mint='#62eac6',white='#edf5ff',blue='#62d9ff',gold='#ffbd6b',purple='#af9cff',pink='#ff849e',dim='#9ab2c8',bg='#091623'
+const N=['0','X','Z','Y'],Q=[1,2,3],V=[0,1,2,3],C=[white,blue,gold,purple],trials=[]
+for(const i of Q)for(const j of Q)if(i!==j)trials.push([i,j,i^j,i])
+let trial=0,step=2,flip=0,mode='raw',fourth=false,az=.37,el=.39,zoom=1,drag=null
+const answer=(p,q)=>Number(p!==0&&p!==q)^flip
+const move=(p,q)=>p^q
+function run(w,p=0){
+ const states=[p],raw=[],changes=[]
+ for(const q of w){
+  const b=answer(p,q)
+  if(raw.length)changes.push(b^raw.at(-1))
+  raw.push(b);p=move(p,q);states.push(p)
+ }
+ return {states,raw,changes}
+}
+const profile=p=>mode==='raw'?Q.map(q=>answer(p,q)):Q.map(q=>run([q,q%3+1],p).changes[0])
+const code=p=>profile(p).join('')
+const pretty=w=>w.map(q=>N[q]).join(' ')
+const tag=i=>'<strong style="color:'+C[i]+'">'+N[i]+'</strong>'
+function project(v){
+ const [x,y,z]=v.map(i=>i-.5),c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),h=Math.sin(el)
+ const u=c*x+s*z,d=c*z-s*x,m=zoom*257
+ return [370+m*u,237-m*(a*y-h*d),m*(a*d+h*y)]
+}
+function draw(){
+ const w=trials[trial],r=run(w),p=r.states[step],pts=V.map(i=>project(profile(i)))
+ let s='<rect width="740" height="482" fill="'+bg+'"/>'
+ const line=(a,b,c,width,opacity=1,dash='')=>s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+opacity+'"/>'
+ const text=(x,y,t,c,size=18,anchor='start')=>s+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="monospace" font-weight="600" fill="'+c+'" stroke="'+bg+'" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'">'+t+'</text>'
+ const circle=(x,y,r,fill,col=fill,w=0)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+w+'"/>'
+ for(let mask=0;mask<8;mask++)for(let j=0;j<3;j++)if(!(mask&(1<<j))){
+   const v=[mask&1,(mask>>1)&1,mask>>2],t=v.slice();t[j]=1
+   line(project(v),project(t),C[j+1],mask===0?2.5:1.5,mask===0?.7:.4,mask===0?'':'4 6')
+ }
+ for(let a=0;a<4;a++)for(let i=0;i<a;i++)line(pts[a],pts[i],'#6d899f',1.45,.46)
+ for(let j=1;j<=step;j++){
+   const [x,y]=pts[r.states[j-1]],[u,v]=pts[r.states[j]],c=C[w[j-1]],d=Math.hypot(u-x,v-y)||1
+   const a=(u-x)/d,k=(v-y)/d,active=j===step
+   const ex=.43*x+.57*u,ey=.43*y+.57*v
+   if(active)line([x,y],[u,v],c,17,.12)
+   line([x,y],[u,v],c,active?5:3.8,active?1:.75)
+   for(const side of [-1,1])line([ex,ey],[ex-16*a+side*8*k,ey-16*k-side*8*a],c,active?4.8:3.7)
+ }
+ for(const i of [...V].sort((a,b)=>pts[a][2]-pts[b][2])){
+   const [x,y]=pts[i],here=i===p,right=x>=370,c=C[i]
+   if(here){circle(x,y,33,bg,mint,3.2);circle(x,y,27,bg)}
+   circle(x,y,21,c,white,1.7)
+   s+='<text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-family="monospace" font-size="26" font-weight="720" fill="'+bg+'">'+N[i]+'</text>'
+   const offset=here?43:32
+   text(x+(right?offset:-offset),y+7,code(i),c,22,right?'start':'end')
+ }
+ text(20,32,mode==='raw'?'RAW ANSWERS':'FUTURE CHANGES',mint,15)
+ text(720,32,'STEP  '+step+' / 4',dim,16,'end')
+ text(20,460,mode==='raw'?'X   Z   Y':'XZ   ZY   YX',dim,16)
+ text(720,460,step?'ASK '+N[w[step-1]]+'   ·   '+N[r.states[step-1]]+' → '+N[p]:'START   0',step?C[w[step-1]]:white,17,'end')
+ svg.innerHTML=s
+}
+function reasoning(){
+ const w=trials[trial],a=N[w[0]],b=N[w[1]],c=N[w[2]]
+ $('departure').innerHTML='If the first question '+tag(w[0])+' left the start unchanged, the following trial <code>'+b+c+a+'</code> would produce the same changes with or without that first question. Instead, its changes are <strong>10</strong> after '+a+' and <strong>11</strong> from the start.'
+ $('split').innerHTML='Two distinct names also cannot land together. After one question, repeating it gives the first answer. Any other question gives its opposite. If the two initial answers match, asking the first name separates the two states. If they differ, asking any third name separates them.'
+ $('fourth').setAttribute('aria-pressed',fourth)
+ $('fourth').textContent=fourth?'Remove W':'Add a fourth name W'
+ $('target').textContent='Where could '+a+' then '+b+' land?'
+ $('test').innerHTML='After <code>'+a+b+'</code>, the next two questions <code>'+c+a+'</code> must agree. From the origin they differ. They also differ after any single name other than '+a+' or '+c+'. The state '+a+' itself would give the wrong third answer.'
+ $('survivors').innerHTML=V.map(i=>'<span class="'+(!fourth&&i===w[2]?'yes':'')+'">'+N[i]+'</span>').join('')+(fourth?'<span>W</span>':'')+'<span class="open '+(fourth?'must':'')+'">'+(fourth?'New state required':'Or a new state')+'</span>'
+ $('needed').innerHTML=fourth?'With W, both <code>'+a+b+c+a+'</code> and <code>'+a+b+'W'+a+'</code> must give 110. They force different destinations inside the first layer, '+c+' and W. The same first two questions cannot reach both. <strong>Closure is impossible.</strong> The cube above shows only the three-name case.':'Only '+tag(w[2])+' remains in the first layer. If every pair stays inside that layer, this determines every crossing. The last bit of 110 then forces asking a name at its own state to return to 0.'
+}
+function paint(){
+ const w=trials[trial],r=run(w),p=r.states[step],[i,j,k]=w
+ for(const id of ['raw','diff'])$(id).setAttribute('aria-pressed',mode===id)
+ $('normal').setAttribute('aria-pressed',!flip);$('flip').setAttribute('aria-pressed',!!flip)
+ for(const b of $('order').children)b.setAttribute('aria-pressed',+b.dataset.trial===trial)
+ $('trace').innerHTML='<div><small>Ask</small><small>Answer</small><small>Change</small><small>State</small></div>'+w.map((q,t)=>'<button aria-label="After question '+(t+1)+'" aria-pressed="'+(step===t+1)+'" data-step="'+(t+1)+'" style="--q:'+C[q]+'"><span>'+N[q]+'</span><span>'+r.raw[t]+'</span><span>'+(t?r.changes[t-1]:'–')+'</span><span>'+N[r.states[t+1]]+'</span></button>').join('')
+ for(const b of $('trace').children)if(b.tagName==='BUTTON')b.onclick=()=>{step=+b.dataset.step;paint()}
+ $('step').value=step;$('stepLabel').textContent='Step '+step+' of 4'
+ $('next').textContent=step===4?'Repeat ↻':'Next →'
+ $('caption').innerHTML='Answers <code>'+r.raw.join('')+'</code> &nbsp; · &nbsp; Changes <strong class="hot">'+r.changes.join('')+'</strong> &nbsp; · &nbsp; Start <code>0</code>'
+ $('figureTitle').textContent=mode==='raw'?'The four answer profiles':'The four future profiles'
+ $('axes').innerHTML=(mode==='raw'?'Answers to ':'Changes in ')+Q.map(q=>'<strong style="color:'+C[q]+'">'+N[q]+(mode==='diff'?N[q%3+1]:'')+'</strong>').join(', ')+' from each state'
+ $('headline').textContent=['The origin answers every name alike.',N[i]+' records the first question.',N[i]+' then '+N[j]+' forces '+N[k]+'.',N[k]+' returns the run to 0.','The first move repeats.'][step]
+ $('explain').innerHTML=[
+   'The first and third answers agree. When the layer closes, the first two questions lead to the state named by the third. Asking the third name there gives its initial bit. Varying the order shows that all initial bits agree. Flip all answer labels and the changes stay fixed.',
+   'The first state gives '+flip+' to '+tag(i)+' and '+(1-flip)+' to the other names. The repeated question test and the first change force those values.',
+   'Among the first states, only '+tag(k)+' can give the required next answers. If two steps cannot leave the first layer, the destination is forced.',
+   'After two distinct questions, asking the remaining name restores the origin. All future trials now agree with the initial ones.',
+   'The same name from the same start has the same effect. The path is <code>'+r.states.map(x=>N[x]).join(' → ')+'</code>.'
+ ][step]
+ reasoning();draw()
+}
+for(const [n,w] of trials.entries()){
+ const b=document.createElement('button');b.dataset.trial=n;b.innerHTML=w.map(tag).join('');b.setAttribute('aria-label',pretty(w))
+ b.onclick=()=>{trial=n;paint()};$('order').appendChild(b)
+}
+$('raw').onclick=()=>{mode='raw';paint()};$('diff').onclick=()=>{mode='diff';paint()}
+$('normal').onclick=()=>{flip=0;paint()};$('flip').onclick=()=>{flip=1;paint()}
+$('fourth').onclick=()=>{fourth=!fourth;reasoning()}
+$('step').oninput=e=>{step=+e.target.value;paint()}
+$('begin').onclick=()=>{step=0;paint()};$('next').onclick=()=>{step=(step+1)%5;paint()}
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=drag[3]+(e.clientY-drag[1])*.008;draw()}}
+svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>drag=null
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+$('reset').onclick=()=>{az=.37;el=.39;zoom=1;$('zoom').value=100;draw()}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+$('export').onclick=()=>{
+ const src='<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="5211" viewBox="0 0 740 482">'+svg.innerHTML+'</svg>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));a.download='first-layer-'+mode+'-'+step+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+paint()
+</script>
+</html>

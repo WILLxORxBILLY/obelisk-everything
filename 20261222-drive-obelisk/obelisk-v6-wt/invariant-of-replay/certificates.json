@@ -1,0 +1,268 @@
+{
+  "flag": {
+    "questions": [
+      "X",
+      "Z"
+    ],
+    "unreachable": [],
+    "observable_classes": 4,
+    "relation_basis": [
+      "01"
+    ],
+    "mask_basis": [
+      "10"
+    ],
+    "persistent_bits": 1,
+    "persistent_classes": 2,
+    "replay_everywhere": false,
+    "states": [
+      {
+        "id": 0,
+        "members": [
+          "00"
+        ],
+        "history": [],
+        "coordinates": "0",
+        "next": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": 1,
+        "members": [
+          "10"
+        ],
+        "history": [
+          "X"
+        ],
+        "coordinates": "1",
+        "next": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "members": [
+          "01"
+        ],
+        "history": [
+          "Z"
+        ],
+        "coordinates": "0",
+        "next": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": 3,
+        "members": [
+          "11"
+        ],
+        "history": [
+          "X",
+          "Z"
+        ],
+        "coordinates": "1",
+        "next": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "cycle": {
+    "questions": [
+      "tick"
+    ],
+    "unreachable": [],
+    "observable_classes": 3,
+    "relation_basis": [
+      "1"
+    ],
+    "mask_basis": [],
+    "persistent_bits": 0,
+    "persistent_classes": 1,
+    "replay_everywhere": false,
+    "states": [
+      {
+        "id": 0,
+        "members": [
+          "a"
+        ],
+        "history": [],
+        "coordinates": "",
+        "next": [
+          1
+        ]
+      },
+      {
+        "id": 1,
+        "members": [
+          "b"
+        ],
+        "history": [
+          "tick"
+        ],
+        "coordinates": "",
+        "next": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "members": [
+          "c"
+        ],
+        "history": [
+          "tick",
+          "tick"
+        ],
+        "coordinates": "",
+        "next": [
+          0
+        ]
+      }
+    ]
+  },
+  "obelisk": {
+    "questions": [
+      "X",
+      "Z",
+      "Y"
+    ],
+    "unreachable": [],
+    "observable_classes": 4,
+    "relation_basis": [
+      "111"
+    ],
+    "mask_basis": [
+      "110",
+      "101"
+    ],
+    "persistent_bits": 2,
+    "persistent_classes": 4,
+    "replay_everywhere": true,
+    "states": [
+      {
+        "id": 0,
+        "members": [
+          "0"
+        ],
+        "history": [],
+        "coordinates": "00",
+        "next": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": 1,
+        "members": [
+          "X"
+        ],
+        "history": [
+          "X"
+        ],
+        "coordinates": "11",
+        "next": [
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "members": [
+          "Z"
+        ],
+        "history": [
+          "Z"
+        ],
+        "coordinates": "10",
+        "next": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "members": [
+          "Y"
+        ],
+        "history": [
+          "Y"
+        ],
+        "coordinates": "01",
+        "next": [
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "fork": {
+    "questions": [
+      "X",
+      "Z"
+    ],
+    "unreachable": [],
+    "observable_classes": 3,
+    "relation_basis": [
+      "11"
+    ],
+    "mask_basis": [
+      "11"
+    ],
+    "persistent_bits": 1,
+    "persistent_classes": 2,
+    "replay_everywhere": false,
+    "states": [
+      {
+        "id": 0,
+        "members": [
+          "0"
+        ],
+        "history": [],
+        "coordinates": "0",
+        "next": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": 1,
+        "members": [
+          "X"
+        ],
+        "history": [
+          "X"
+        ],
+        "coordinates": "1",
+        "next": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": 2,
+        "members": [
+          "Z"
+        ],
+        "history": [
+          "Z"
+        ],
+        "coordinates": "1",
+        "next": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Six Petersen Exceptions Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#09131c;--ink:#f7f5ed;--dim:#abc0c9;--line:#2b4050;--a:#73e1d4;--b:#ffcd7d;--c:#ff8d91;--accent:var(--b)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}main{width:min(1560px,96%);margin:auto;padding:18px 1.8vw 36px}
+header,.row,.left,.actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.left{justify-content:flex-start}.nav,header,.tag,small,.pill{font:600 11px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--dim)}header{padding:0 0 15px;border-bottom:1px solid var(--line)}
+a{color:var(--a);text-underline-offset:4px}h1,h2,p{margin:0}h1{font:400 clamp(35px,3.85vw,64px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:23px 0 10px}h2{font-size:21px;letter-spacing:-.03em}
+p{color:var(--dim);max-width:870px}button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:#101f2c;padding:7px 11px;cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #fadd94}button:hover,select:hover{background:#203546;border-color:#7796a5}button[aria-pressed=true]{background:#263e4e;border-color:#819dab;color:#fff}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(370px,1fr);gap:18px;align-items:stretch;margin:22px 0 16px}.plate,aside{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0f1d29}.plate{display:flex;flex-direction:column;background:#0a1824}
+.view{display:flex;gap:5px;padding:11px;align-items:center;flex-wrap:wrap;font-size:13px;border-bottom:1px solid var(--line)}.view button{background:none;border-color:transparent}.view button[aria-pressed=true]{background:#1e3445;color:#ffdfa4;border-color:#405167}
+#stage{width:100%;aspect-ratio:820/586;flex:auto;touch-action:none;user-select:none;display:block;cursor:grab;min-height:300px;max-height:68vh}
+#stage [data-line]{cursor:pointer}#stage:active{cursor:grabbing}#detail{min-height:72px;border-top:1px solid var(--line);font-size:13px;padding:13px 16px;color:var(--dim)}#detail b{color:var(--ink)}
+aside{padding:18px;display:flex;flex-direction:column;gap:12px}#cost{color:var(--accent);font:44px/1 Georgia,serif;letter-spacing:-.04em}.result{display:grid;grid-template-columns:1fr auto;align-items:end}.result .tag{display:block;margin-bottom:7px}.r{text-align:right}.num{font-size:24px;font-weight:500;line-height:1.1}#why{font-size:14px;min-height:64px;border-left:2px solid var(--accent);padding-left:12px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.presets button{flex:auto;padding:7px}.rule{border-top:1px solid var(--line);padding-top:13px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#cards button{position:relative;font:600 14px/1.4 ui-monospace,Menlo,monospace;text-align:left;padding:8px 4px 7px 9px;letter-spacing:.02em;color:#a9c2ce;background:#0c1924}#cards b{display:block;font:500 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:var(--dim);margin-bottom:3px}#cards i{position:absolute;right:8px;top:6px;font-style:normal;color:var(--dim)}
+#cards button[aria-pressed=true]{background:#183441;color:#f9f8ef;border-color:#427782}#cards button[aria-pressed=true] i{color:var(--a)}#cards button[aria-pressed=false] i{visibility:hidden}#cards button.focus{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.note{font-size:13px;color:var(--dim)}.actions{padding-top:10px;border-top:1px solid var(--line);margin-top:auto;font-size:13px}
+#hist{display:grid;grid-template-columns:repeat(16,1fr);margin-top:15px;gap:5px}#hist button{display:flex;flex-direction:column;align-items:center;padding:7px 2px;width:100%;font:12px ui-monospace,monospace;gap:7px}
+#hist em{display:block;font-style:normal;color:var(--dim)}#hist strong{font-weight:500}#hist button[aria-pressed=true]{border-color:var(--b);background:#172d3c}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}article{padding:13px 0;border-top:1px solid var(--line)}article strong{font:32px Georgia,serif;display:block;margin-top:4px}footer{border-top:1px solid var(--line);margin-top:14px;padding-top:18px;font-size:13px}.inline{display:flex;gap:6px;align-items:center}#reset{margin-left:auto}.chip{font-size:12px}#readout{color:var(--ink);min-height:41px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}main{max-width:840px}#stage{max-height:none}#why{min-height:38px}#cards button{font-size:15px}#detail{min-height:0}}
+@media(max-width:670px){main{width:100%;padding:12px}.grid{margin:16px 0;gap:10px}#hist{grid-template-columns:repeat(8,1fr)}header{font-size:10px}.view{gap:2px;padding:6px}.view button{padding:7px 6px;font-size:12px}#stage{min-height:0}.totals{gap:9px}.totals small{font-size:10px}article strong{font-size:26px}aside{padding:12px}#cost{font-size:36px}#cards button{font-size:13px;padding-left:5px}.num{font-size:20px}h1{font-size:35px}.tag{font-size:10px}#cards{gap:5px}}
+@media(max-width:365px){#hist{grid-template-columns:repeat(4,minmax(0,1fr))} #cards button{font-size:12px;padding:7px 3px}.actions{gap:5px}}
+</style></head><body><main>
+<header><span>◈ &nbsp; Obelisk &nbsp; / &nbsp; Quantum memory</span><div class=left><a href="index.html">45 checks</a> &nbsp; <a href="Menus.md">Proof</a> &nbsp; <a href="Theorems.md">All theorems</a></div></header>
+<h1>The Six Petersen Exceptions Theorem</h1>
+<p>Fifteen triples, 32,768 ways to choose which must be reusable. Only six choices need exactly three qubits per station. Start with one of them. Remove one triple, then restore it and add another.</p>
+<div class=grid><div class=plate>
+<div class=view><button data-view=0>3D wiring</button><button data-view=1>4-bit space</button><button data-view=2>6-bit lift</button><button id=reset title="Reset camera">Recenter</button><button id=svg>SVG ↓</button><button id=png>8K ↓</button></div>
+<svg id=stage xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 586" role=img aria-label="Rotatable comparison network"></svg>
+<div id=detail></div></div>
+<aside><div class=result aria-live=polite><div><span class=tag>Per station</span><span id=cost></span></div><div class=r><span class=tag>Local dimension</span><span class=num id=dimension></span></div></div>
+<p id=why></p>
+<div class=presets><button id=less>− One</button><button id=pet>Petersen</button><button id=more>+ One</button><button id=grid>Grid</button><button id=every>All</button></div>
+<div class="row rule"><span class=tag id=which></span><select id=core class=chip aria-label="Choose reference Petersen configuration"></select></div>
+<div id=cards></div>
+<div id=readout class=note></div>
+<div class=actions><button id=clear>Clear</button><button id=undo>Undo</button><label for="zoom">Zoom</label><input aria-label="Camera zoom" type=range id=zoom min=65 max=180 value=100 style="width:26%"></div>
+</aside></div>
+<section><div class=row><h2>Every choice, by number of triples</h2><span class=note>Select a column to try an example.</span></div>
+<div class=totals><article><small>2 qubits</small><strong style="color:var(--a)">28,626</strong></article><article><small>3 qubits</small><strong style="color:var(--b)">6</strong></article><article><small>4 qubits</small><strong style="color:var(--c)">4,136</strong></article></div>
+<div id=hist></div><p class=note style="margin-top:10px">Each column gives the number of choices requiring 2, 3 and 4 qubits, in that order. Click again to cycle through the choices at that size.</p></section>
+<footer><p>Both stations must match all sixteen offset calibrations. A selected triple adds three exact consistency checks at zero offset. The dimension budget is the same on both sides. Labels are two-qubit Pauli coordinates. Positions are diagrams of incidence and binary coordinates, with no assumed physical distance.</p></footer>
+</main><script>
+const data={
+ "lines": [
+  [
+   1,
+   4,
+   5
+  ],
+  [
+   1,
+   8,
+   9
+  ],
+  [
+   1,
+   12,
+   13
+  ],
+  [
+   2,
+   4,
+   6
+  ],
+  [
+   2,
+   8,
+   10
+  ],
+  [
+   2,
+   12,
+   14
+  ],
+  [
+   3,
+   4,
+   7
+  ],
+  [
+   3,
+   8,
+   11
+  ],
+  [
+   3,
+   12,
+   15
+  ],
+  [
+   5,
+   10,
+   15
+  ],
+  [
+   5,
+   11,
+   14
+  ],
+  [
+   6,
+   9,
+   15
+  ],
+  [
+   6,
+   11,
+   13
+  ],
+  [
+   7,
+   9,
+   14
+  ],
+  [
+   7,
+   10,
+   13
+  ]
+ ],
+ "grid": 2587,
+ "core": 14174,
+ "order": [
+  1,
+  2,
+  8,
+  6,
+  13,
+  4,
+  12,
+  9,
+  3,
+  10
+ ],
+ "grids": [
+  1968,
+  2587,
+  5165,
+  6534,
+  9411,
+  10600,
+  17221,
+  20696,
+  24630,
+  32256
+ ],
+ "pets": [
+  14174,
+  15093,
+  20206,
+  23923,
+  28061,
+  29611
+ ],
+ "maps": {
+  "14174": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "15093": [
+   0,
+   1,
+   2,
+   3,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   4,
+   5,
+   6,
+   7
+  ],
+  "20206": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   12,
+   13,
+   14,
+   15,
+   8,
+   9,
+   10,
+   11
+  ],
+  "23923": [
+   0,
+   1,
+   2,
+   3,
+   12,
+   13,
+   14,
+   15,
+   8,
+   9,
+   10,
+   11,
+   4,
+   5,
+   6,
+   7
+  ],
+  "28061": [
+   0,
+   1,
+   2,
+   3,
+   8,
+   9,
+   10,
+   11,
+   4,
+   5,
+   6,
+   7,
+   12,
+   13,
+   14,
+   15
+  ],
+  "29611": [
+   0,
+   1,
+   2,
+   3,
+   12,
+   13,
+   14,
+   15,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "embed": [
+  0,
+  39,
+  41,
+  34,
+  61,
+  16,
+  20,
+  31,
+  46,
+  9,
+  7,
+  6,
+  53,
+  18,
+  22,
+  23
+ ],
+ "shift": [
+  0,
+  24,
+  58,
+  34,
+  21,
+  13,
+  47,
+  55,
+  32,
+  56,
+  26,
+  2,
+  53,
+  45,
+  15,
+  23
+ ],
+ "counts": [
+  [
+   1,
+   0,
+   0
+  ],
+  [
+   15,
+   0,
+   0
+  ],
+  [
+   105,
+   0,
+   0
+  ],
+  [
+   455,
+   0,
+   0
+  ],
+  [
+   1365,
+   0,
+   0
+  ],
+  [
+   3003,
+   0,
+   0
+  ],
+  [
+   4995,
+   0,
+   10
+  ],
+  [
+   6345,
+   0,
+   90
+  ],
+  [
+   6075,
+   0,
+   360
+  ],
+  [
+   4165,
+   0,
+   840
+  ],
+  [
+   1782,
+   6,
+   1215
+  ],
+  [
+   300,
+   0,
+   1065
+  ],
+  [
+   20,
+   0,
+   435
+  ],
+  [
+   0,
+   0,
+   105
+  ],
+  [
+   0,
+   0,
+   15
+  ],
+  [
+   0,
+   0,
+   1
+  ]
+ ]
+}
+;
+const $=id=>document.getElementById(id), V=$('stage'), lines=data.lines, bits=x=>x.toString(2).split('1').length-1,
+ alphabet='IXZY',name=x=>alphabet[x>>2]+alphabet[x&3], triple=i=>lines[i].map(name).join(' '),
+ id=i=>String(i+1).padStart(2,'0'), ids=lines.map((_,i)=>i), byMask=m=>ids.filter(i=>m>>i&1),
+ has=(m,s)=>(m&s)===s, cost=m=>data.grids.some(g=>has(m,g))?4:data.pets.includes(m)?3:data.pets.some(p=>has(m,p))?4:2;
+const teal='#78ead5',gold='#ffd082',red='#ff9699',ink='#eff8fa',slate='#9fbac9',purple='#c6b1ff',blue='#79bbff',tones=['','',teal,gold,red];
+let menu=data.core,core=data.core,mode=0,chosen=1,over=-1,historyList=[],yaw=.09,pitch=-.16,zoom=1;
+let rot=null,dragged=false;
+const pick=()=>over>=0?over:chosen;
+function pose(){yaw=[.09,-.4,-.75][mode];pitch=[-.16,.26,.29][mode];zoom=1;$('zoom').value=100}
+function enter(m,i=-1){historyList.push([menu,chosen,core]);menu=m;chosen=i>=0?i:(byMask(m)[0]??0);over=-1;refresh()}
+function toggle(i){enter(menu^(1<<i),i)}
+function changeCore(c){core=c;$('core').value=c;chosen=byMask(c)[0]}
+function map(){const g=data.maps[core];return data.order.map(i=>lines.findIndex(l=>lines[i].every(a=>l.includes(g[a]))))}
+const pt=(p,q,t)=>p.map((v,i)=>v*(1-t)+q[i]*t), pol=(a,r,z)=>[r*Math.cos(a),r*Math.sin(a),z];
+function point([x,y,z]){
+ const c=Math.cos(yaw),s=Math.sin(yaw),t=Math.cos(pitch),u=Math.sin(pitch);
+ const a=c*x+s*z,b=-s*x+c*z,h=t*y-u*b,j=u*y+t*b,k=zoom*242/(1-j*.124);
+ return [410+k*a,296+k*h,j];
+}
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
+const txt=([x,y],s,color,size=15,w=500,anchor='middle')=>'<text x="'+x+'" y="'+y+'" dominant-baseline="central" fill="'+color+'" font-family="Menlo,Consolas,monospace" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+anchor+'">'+safe(s)+'</text>';
+const line=(a,b,col,w=1.6,opacity=1,dash='')=>'<path d="M '+a[0]+' '+a[1]+' L '+b[0]+' '+b[1]+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" opacity="'+opacity+'" stroke-dasharray="'+dash+'"/>';
+const ball=([x,y],r,color,stroke,w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+function tile([x,y],s,color,w=42){return '<rect x="'+(x-w/2)+'" y="'+(y-12)+'" width="'+w+'" height="24" rx="5" stroke="'+color+'" stroke-opacity=".48" fill="#0b1c2a"/>'+txt([x,y],s,color,15,600)}
+function node(p,i,highlight){
+ const on=!!(menu>>i&1),c=on?highlight?gold:teal:'#647f94',r=highlight?22:18;
+ return '<g data-line="'+i+'"><title>'+triple(i)+'</title>'+ball(p,r+5,'#0b1b28',c,.65)+ball(p,r,on?c:'#10222f',c,1.8)+txt(p,id(i),on?'#09202c':slate,17,700)+'</g>';
+}
+function wiring(){
+ const idx=map(),P=[],R=[],edges={},segments=[],labels=[];
+ for(let j=0;j<10;j++)P[idx[j]]=point(pol((j%5)*Math.PI*.4-Math.PI*.5,j<5?.994:.51,j<5?-.28:.37));
+ for(let a=1;a<=15;a++){
+   let [i,j]=idx.filter(j=>lines[j].includes(a));
+   let p=P[i],q=P[j],mid=pt(p,q,.5),isp=idx.indexOf(i)>4;
+   let active=(menu>>i&1)+(menu>>j&1),hi=lines[pick()].includes(a);
+   if(isp)mid=pt(p,q,.29);
+   edges[a]=mid;
+   segments.push([mid[2],line(p,q,hi?gold:active===2?blue:'#476478',hi?4.1:2.35,hi?1:active===2?.84:.44,active===2?'':'5 5')]);
+   labels.push(tile(mid,name(a),hi?gold:active===2?ink:slate,36))
+ }
+ let outside=ids.filter(i=>!(core>>i&1));
+ outside.forEach((i,j)=>{
+   let p=point([j<3?-1.38:1.38,j<3?-.58+j*.58:(j-3.5)*.76,0]);
+   P[i]=p;
+   if((menu>>i&1)||i===pick())for(const a of lines[i])
+    segments.push([1,line(p,edges[a],i===pick()?gold:purple,2.4,.94,'6 5')]);
+ });
+ return segments.sort((a,b)=>a[0]-b[0]).map(s=>s[1]).join('')+labels.join('')+
+ ids.map(i=>node(P[i],i,i===pick())).join('');
+}
+function spatial(){
+ const t=pick(),active=lines[t],g=data.maps[core],lift=mode===2;
+ const vertices=[],labels=[],segs=[],aux=[],c0=lift?['I','X','Z','Y']:['0','1'];
+ const order=[0,1,2],tints=[teal,blue,purple,gold];
+ function pos(i){
+  if(lift){const a=data.embed[g.indexOf(i)];return [a>>4,a>>2&3,a&3].map(x=>(x-1.5)*.471)}
+  const w=i&8?1:-1;return [(i&1?.51:-.51)+w*.183,(i&2?.51:-.51)-w*.152,(i&4?.51:-.51)+w*.23]
+ }
+ for(let i=0;i<16;i++){
+   const p=point(pos(i)),lit=active.includes(i),u=data.embed[g.indexOf(i)];
+   const color=lift?tints[u&3]:(i&8?purple:teal);
+   if(!lift)for(let b=1;b<=8;b*=2)if(!(i&b)){
+    segs.push(line(p,point(pos(i+b)),b===8?gold:color,1.5,.47,b===8?'4 5':''))
+   }
+   vertices.push([p[2],ball(p,lit?14:9,lit?gold:color,'#0a1621',2.5)+
+    tile([p[0],p[1]-24],lift?name(i)+' '+alphabet[u>>4]+alphabet[u>>2&3]+alphabet[u&3]:name(i)+' '+i.toString(2).padStart(4,'0'),lit?gold:color,lift?70:80)]);
+ }
+ if(lift)for(const a of order){
+  const base=[-.83,-.83,-.83],end=base.slice();end[a]=.85;
+  aux.push(line(point(base),point(end),'#7698ac',1.6,.7));
+  const nameAx=['I','II','III'][a];
+  aux.push(txt(point(end),nameAx,ink,16));
+ }
+ for(let j=0;j<3;j++)segs.push(line(point(pos(active[j])),point(pos(active[(j+1)%3])),gold,3.2,.96,'6 6'));
+ return aux.join('')+segs.join('')+vertices.sort((a,b)=>a[0]-b[0]).map(e=>e[1]).join('');
+}
+function draw(){
+ const c=cost(menu),t=pick(),tag=mode===0?'01   INCIDENCE':mode===1?'02   FOUR BITS':'03   SIX BITS';
+ V.innerHTML='<defs><radialGradient id="sky" r="69%"><stop stop-color="#193249"/><stop offset="1" stop-color="#081520"/></radialGradient></defs><rect width="820" height="586" fill="url(#sky)"/>'+
+  (mode===0?wiring():spatial())+
+  txt([22,25],tag,slate,14,600,'start')+txt([798,25],bits(menu)+' TRIPLES   /   '+c+' QUBITS',tones[c],14,600,'end')+
+  txt([22,562],id(t)+'   '+triple(t),gold,16,600,'start')+
+  txt([798,562],mode===0?'EDGE = SHARED LABEL':mode===1?'TEAL  0    VIOLET  1':'TWO CELLS  →  THREE',slate,14,600,'end');
+ $('detail').innerHTML=[
+  '<b>Drag to rotate.</b> The ten inner nodes form the reference Petersen graph. Each edge carries the label shared by two triples. The five outer buttons add a triple across three edges. Gold follows the selected triple.',
+  '<b>Four coordinates projected into three.</b> The high bit offsets two cubes, teal for 0 and violet for 1. Gold dashes connect three labels whose binary XOR is zero. Edges of the cubes change one bit.',
+  '<b>Three Pauli letters per vertex.</b> Axes I, II and III each use the order I, X, Z, Y. Color follows the last letter. Gold dashes mark the inspected triple. The lift satisfies exactly the ten triples of the reference Petersen graph.'
+ ][mode];
+ const g=data.maps[core], enc=i=>{let k=g.indexOf(i),u=data.embed[k];return (k===1||k===2?'−':'+')+alphabet[u>>4]+alphabet[u>>2&3]+alphabet[u&3]};
+ $('readout').textContent=mode===2?triple(t)+'  →  '+lines[t].map(enc).join('  ')+'. '+(core>>t&1?'Product preserved.':'Product fails in this lift.'):
+   'Triple '+id(t)+'   ·   '+lines[t].map(x=>x.toString(2).padStart(4,'0')).join('  ⊕  ')+' = 0000. Changing this triple gives '+cost(menu^(1<<t))+' qubits.';
+ ids.forEach(i=>$('cards').children[i].classList.toggle('focus',t===i));
+}
+function refresh(){
+ const n=bits(menu),v=cost(menu),g=data.grids.find(g=>has(menu,g));
+ document.documentElement.style.setProperty('--accent',tones[v]);
+ $('cost').textContent=v+' qubits';$('dimension').textContent=1<<v;
+ $('why').textContent=v===2?'A consistent choice of detector signs exists. Two Bell pairs suffice for every selected triple.':v===3?'One of six Petersen configurations. Three Bell pairs work. No device with local dimension seven or less on both sides can pass.':g?'A six-triple grid forces sixteen joint outcomes. A complete classical profile attains the minimum.':'A Petersen configuration plus one extra triple forces all fifteen operators to commute.';
+ $('which').textContent=n+' of 15 selected';$('undo').disabled=!historyList.length;
+ ids.forEach(i=>$('cards').children[i].setAttribute('aria-pressed',!!(menu>>i&1)));
+ [...$('hist').children].forEach((b,i)=>b.setAttribute('aria-pressed',n===i));
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.view)===mode));
+ draw()
+}
+ids.forEach(i=>{
+ let b=document.createElement('button');b.innerHTML='<b>'+id(i)+'</b><i>✓</i>'+triple(i);b.onclick=()=>toggle(i);
+ b.onmouseenter=()=>{over=i;draw()};b.onmouseleave=()=>{over=-1;draw()};b.onfocus=()=>{over=i;draw()};b.onblur=()=>{over=-1;draw()};$('cards').append(b);
+});
+data.pets.forEach((p,i)=>$('core').add(new Option('Petersen '+(i+1),p)));
+$('core').value=core;$('core').onchange=e=>{const x=+e.target.value;enter(x);changeCore(x);refresh()};
+$('pet').onclick=()=>enter(core);$('less').onclick=()=>{const i=byMask(core)[0];enter(core^(1<<i),i)};
+$('more').onclick=()=>{const i=byMask(32767^core)[0];enter(core^(1<<i),i)};
+$('grid').onclick=()=>enter(data.grid);$('every').onclick=()=>enter(32767);$('clear').onclick=()=>enter(0);
+$('undo').onclick=()=>{[menu,chosen,core]=historyList.pop();$('core').value=core;refresh()};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.view);pose();refresh()});
+$('zoom').oninput=()=>{zoom=+$('zoom').value/100;draw()};$('reset').onclick=()=>{pose();draw()};
+V.onpointerdown=e=>{rot={x:e.clientX,y:e.clientY,i:e.target.closest('[data-line]')?.dataset.line};dragged=false;V.setPointerCapture(e.pointerId)};
+V.onpointermove=e=>{if(!rot)return;let dx=e.clientX-rot.x,dy=e.clientY-rot.y;if(!dragged&&Math.abs(dx)+Math.abs(dy)<3)return;dragged=true;yaw+=dx*.008;pitch-=dy*.008;rot.x=e.clientX;rot.y=e.clientY;draw()};
+V.onpointerup=e=>{if(rot&&!dragged&&rot.i!==undefined)toggle(+rot.i);rot=null};V.onpointercancel=()=>{rot=null};
+function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Obelisk-'+['Wiring','Profiles','Lift'][mode]+'-'+menu+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function vector(){let node=V.cloneNode(true);node.setAttribute('width',8200);node.setAttribute('height',5860);return new Blob([new XMLSerializer().serializeToString(node)],{type:'image/svg+xml;charset=utf-8'})}
+$('svg').onclick=()=>save(vector(),'.svg');
+$('png').onclick=()=>{const image=new Image(),src=URL.createObjectURL(vector());image.onload=()=>{let c=document.createElement('canvas');c.width=8200;c.height=5860;c.getContext('2d').drawImage(image,0,0);URL.revokeObjectURL(src);c.toBlob(b=>save(b,'.png'))};image.src=src};
+const examples=Array.from({length:16},()=>[]);
+for(let m=0;m<32768;m++)examples[bits(m)].push(m);
+const cycle=Array(16).fill(0);
+data.counts.forEach((counts,j)=>{
+ let b=document.createElement('button');b.innerHTML='<em>'+j+'</em>'+counts.map((v,i)=>'<strong style="color:'+tones[i+2]+'">'+v+'</strong>').join('');b.onclick=()=>enter(examples[j][cycle[j]++%examples[j].length]);$('hist').append(b)
+});
+refresh()
+</script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The congruence boundary</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091625;color:#f7f1df;font:16px/1.5 system-ui,sans-serif}main{width:min(1320px,95%);margin:auto;padding:20px 0 45px}nav,header,section,footer{display:flex;align-items:center;gap:13px;flex-wrap:wrap;justify-content:space-between}nav{border-bottom:1px solid #38576d;padding-bottom:14px;font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase}a{color:#69e8d0;text-underline-offset:4px}h1{font:400 clamp(38px,5vw,68px)/1.05 Georgia;margin:22px 0 8px;letter-spacing:-.05em}p{color:#b8cdda;max-width:62ch;margin:0}.tools{border-block:1px solid #38576d;padding:11px 0;margin:15px 0}button{border:1px solid #466980;background:#122b40;color:#f5f0e1;border-radius:5px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}button:hover{border-color:#6ce9d0;color:#6ce9d0}#view{display:block;width:100%;height:auto;border:1px solid #31536a;border-radius:7px;touch-action:none;cursor:grab}#view:active{cursor:grabbing}footer{align-items:flex-start;margin-top:20px}footer p{flex:1;min-width:260px}.micro{color:#9bb6ca;font:600 12px system-ui;letter-spacing:.1em;text-transform:uppercase}@media(max-width:700px){main{width:100%;padding:12px}.micro{font-size:10px}.tools{gap:7px}button{font-size:12px;padding:8px 10px}}
+</style></head><body><main>
+<nav><a href="Index.html#the-congruence-boundary-theorem">← The Congruence Boundary Theorem</a><span class="micro">Obelisk / composition</span><a href="copies.html">Copy counts →</a></nav>
+<header><h1>The distinction appears after the context</h1><p>Two records share the same current observation. One common composition sends them to different observations. The top equality cannot be a safe summary.</p></header>
+<section class="tools"><span class="micro">Rotate the contextual square</span><div><button id="reset">Reset view</button> <button id="svg">SVG ↓</button> <button id="png">8K PNG ↓</button></div></section>
+<svg id="view" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rotatable three-dimensional contextual square" tabindex="0"></svg>
+<p class="micro" style="margin-top:10px">Teal means the same observed answer · orange and violet are different answers · dotted depth is composition, not time</p>
+<footer><p>The carrier has three records. \(a\) and \(b\) both read 0. The shared context \(c\) leaves \(a\) at answer 0 and sends \(b\) to answer 1.</p><p>A summary that merges \(a\) and \(b\) must apply the same context to both, so it cannot reproduce both bottom observations. This is the entire lower-bound witness.</p></footer>
+</main><script>
+'use strict';
+const svg=document.querySelector('#view'),teal='#64e9cf',orange='#ffad6e',violet='#bea8ff',white='#fff5de',dim='#a9c1d2',grid='#35556b',base='#091625';
+let theta=-.54,phi=.48,drag=null;
+const text=(x,y,t,c=white,z=18,a='start',f='Arial')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="'+f+'" font-size="'+z+'" text-anchor="'+a+'">'+t+'</text>';
+const line=([x,y],[u,v],c=grid,w=1,o=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-dasharray="'+d+'"/>';
+const circle=([x,y],r,c,s=base,w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+function draw(wide=false){
+ const small=!wide&&innerWidth<760,W=small?860:1320,H=small?1440:730;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ const co=Math.cos(theta),si=Math.sin(theta),cp=Math.cos(phi),sp=Math.sin(phi);
+ const raw=[[-1,0,1],[1,0,1],[-1,0,-1],[1,0,-1],[-1,1,1],[1,1,1],[-1,1,-1],[1,1,-1]];
+ function q([x,y,z]){let u=co*x-si*y,v=si*x+co*y;return [u,sp*v-cp*z,cp*v+sp*z]}
+ const scale=small?230:275;
+ function P(v){let [x,y]=q(v);return [small?305+scale*x:405+scale*x,small?430+scale*y:334+scale*y]}
+ let s='<rect width="'+W+'" height="'+H+'" fill="'+base+'"/>';
+ for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++){let a=raw[i],b=raw[j],diff=a.map((x,k)=>x!==b[k]).filter(Boolean).length;if(diff===1)s+=line(P(a),P(b),grid,1.2,.7)}
+ const pts=[{p:raw[0],label:'a',c:teal,o:'0'},{p:raw[1],label:'b',c:teal,o:'0'},{p:raw[4],label:'a ⋆ c',c:teal,o:'0'},{p:raw[5],label:'b ⋆ c',c:orange,o:'1'}];
+ const order=pts.map((x,i)=>({x,i,z:q(x.p)[2]})).sort((a,b)=>a.z-b.z);
+ s+=text(32,39,'01  /  THE CONTEXTUAL SQUARE',dim,13,'start','monospace');
+ s+=text(32,88,'One equal pair becomes two answers',white,38,'start','Georgia');
+ s+=text(W-32,41,'o(a) = o(b)     ·     o(a⋆c) ≠ o(b⋆c)',dim,16,'end','monospace');
+ s+=line(P(raw[0]),P(raw[4]),dim,2,.9,'5 6')+line(P(raw[1]),P(raw[5]),dim,2,.9,'5 6');
+ s+=line(P(raw[0]),P(raw[1]),teal,3,1)+line(P(raw[4]),P(raw[5]),orange,3,1);
+ s+=text(small?72:110,small?265:205,'same current answer',teal,16,'start','monospace');
+ s+=text(small?410:500,small?625:535,'different after composition',orange,16,'start','monospace');
+ for(const item of order){let p=P(item.x.p),r=item.i<2?27:30;s+=circle(p,r,item.x.c,base,2)+text(p[0],p[1]+7,item.x.label,base,18,'middle','monospace')}
+ s+=text(32,small?1010:650,'The vertical arrows are the same context c.',dim,20,'start','Georgia');
+ s+=text(32,small?1051:682,'They are a composition step, not a time axis.',dim,16,'start','monospace');
+ if(small)s+='<g transform="translate(20 1110)">'+text(0,0,'a → a⋆c   answer 0 → 0',teal,18,'start','monospace')+text(0,38,'b → b⋆c   answer 0 → 1',orange,18,'start','monospace')+'</g>';
+ svg.innerHTML=s;
+}
+function save(blob,ext){let a=document.createElement('a');a.download='Congruence-boundary.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function exportView(png){draw(true);let c=svg.cloneNode(true);c.setAttribute('width','1320');c.setAttribute('height','730');draw();let b=new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'});if(!png)return save(b,'svg');let u=URL.createObjectURL(b),im=new Image();im.onload=()=>{let can=document.createElement('canvas');can.width=8192;can.height=Math.round(8192*730/1320);can.getContext('2d').drawImage(im,0,0,can.width,can.height);can.toBlob(saveP);URL.revokeObjectURL(u)};im.src=u;function saveP(x){save(x,'png')}}
+document.querySelector('#reset').onclick=()=>{theta=-.54;phi=.48;draw()};document.querySelector('#svg').onclick=()=>exportView(false);document.querySelector('#png').onclick=()=>exportView(true);
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,theta,phi];svg.setPointerCapture(e.pointerId)};svg.onpointermove=e=>{if(drag){theta=drag[2]+(e.clientX-drag[0])*.007;phi=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.007));draw()}};svg.onpointerup=svg.onpointercancel=()=>drag=null;svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();theta+=(e.key==='ArrowLeft'?-0.12:e.key==='ArrowRight'?.12:0);phi+=(e.key==='ArrowUp'?.1:e.key==='ArrowDown' ?-.1:0);draw()}};
+addEventListener('resize',()=>draw());draw();
+</script></body></html>

@@ -1,0 +1,20 @@
+selector  d=2  triples=64  two_gate_choices=16384  matches=0
+selector  d=4  triples=4096  gates=[(1, 2), (6, 8), (20, 8)]  output=48
+d=2  refs=()        m=3  tuples=  64  forms= 8/ 8  (G,K)=15  vector_functions=2^17  compiled_gates=70+34
+d=2  refs=(1,)      m=2  tuples=  16  forms= 7/ 8  (G,K)=10  vector_functions=2^15  compiled_gates=54+28
+d=2  refs=(1, 2)    m=2  tuples=  16  forms=16/32  (G,K)=16  vector_functions=2^32  compiled_gates=281+105
+d=4  refs=()        m=3  tuples=4096  forms= 8/ 8  (G,K)=29  vector_functions=2^24  compiled_gates=70+34
+d=4  refs=(1, 2)    m=2  tuples= 256  forms=32/32  (G,K)=80  vector_functions=2^128  compiled_gates=437+133
+d=4  refs=(1, 4)    m=2  tuples= 256  forms=31/32  (G,K)=64  vector_functions=2^124  compiled_gates=401+143
+d=4  refs=(1, 2, 4) m=2  tuples= 256  forms=112/128  (G,K)=160  vector_functions=2^464  compiled_gates=2373+517
+composition  d=2  m=2  refs=()  maps=256  ordered_pairs=65536  permutations=36
+lifts  d=2  m=2  refs=(1,)  Gram_orbit_sizes=[1, 6]  permutations=1105920
+samples  d=2  m=2  refs=(1,)  assignments_passing_sizes_1_to_4=[16, 16, 16, 8]  sharp=4
+samples  d=2  m=2  refs=()    assignments_passing_sizes_1_to_4=[8, 8, 4, 4]  sharp=3
+tuple_swaps  d=2  m=1  stocks=5  proper_stock_pairs_moving=3  proper_stock_pairs_fixed=3
+tuple_swaps  d=2  m=2  stocks=5  proper_stock_pairs_moving=18  proper_stock_pairs_fixed=18
+tuple_swaps  d=2  m=3  stocks=5  proper_stock_pairs_moving=84  proper_stock_pairs_fixed=0
+tuple_swaps  d=4  m=1  stocks=67  proper_stock_pairs_moving=60  proper_stock_pairs_fixed=60
+tuple_swaps  d=4  m=2  stocks=67  proper_stock_pairs_moving=1440  proper_stock_pairs_fixed=1440
+tuple_swaps  d=4  m=3  stocks=67  proper_stock_pairs_moving=26880  proper_stock_pairs_fixed=0
+PASS

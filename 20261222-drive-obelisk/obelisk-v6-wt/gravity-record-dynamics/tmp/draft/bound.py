@@ -1,0 +1,16 @@
+from pathlib import Path
+p=Path('charge.tex')
+t=p.read_text()
+t=t.replace('Pages 9--13','Pages 9--14').replace('on page 14','on page 15').replace('on page 16','on page 17')
+for i in [15,14,13]:
+    t=t.replace('\\head{'+str(i)+'. ','\\head{'+str(i+1)+'. ')
+t=t.replace('\\newpage\n\\head{14. Construct',Path('tmp/draft/bound.tex').read_text()+'\n\\newpage\n\\head{14. Construct')
+t=t.replace('The second history on page 7 holds charge fixed after',r'For a second test (page 6), replace $q$ by $\pm P(2v)$ and keep $L$ unchanged. This holds charge fixed after')
+t=t.replace('The geometry here is conditional.',r'At fixed coherent phase exposure $W$, one Bell pair attains the sharp conditional limit $\kappa\le 4W^2/(9\ln2)$ in the detector class on page 14. The geometry here is conditional.')
+t=t.replace('The charge for interrogation is','The total exposure is')
+t=t.replace('credible','credible')
+t=t.replace('The finite table is',r'\texttt{profile.py} checks the pulse rescaling and both counterexamples on page 7. The finite table is')
+t=t.replace('an assumption','an assumption')
+p.write_text(t)
+b=Path('build.py')
+b.write_text(b.read_text().replace("'Unknown settings','Spin transport'","'Unknown settings','Optimal coupling','Spin transport'"))

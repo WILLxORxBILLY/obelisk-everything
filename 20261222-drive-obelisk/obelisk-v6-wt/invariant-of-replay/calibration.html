@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Square Calibration Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.row{gap:6px}
+.tool{margin:19px 0 14px}.tool .row{gap:7px}
+#words{font:620 18px var(--mono);letter-spacing:.24em}
+.work{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(378px,1fr);gap:16px}
+.slab,article{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.bar{padding:15px 19px;gap:8px 12px}.bar button{font-size:13px;min-height:32px}
+#count{color:var(--mint);font:620 24px var(--mono)}
+#plot{width:100%;background:#091623;display:block;cursor:grab;user-select:none;touch-action:none}
+#plot:active{cursor:grabbing}#plot .point{cursor:pointer}
+.legend{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;font:600 13px var(--mono);padding:12px 19px}
+.bottom{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+input[type=range]{accent-color:var(--mint);cursor:pointer;margin:0;min-width:0}
+#zoom{width:85px;vertical-align:middle}
+.info{padding:18px 21px}.info p,article p{font-size:14px}
+.control{display:flex;align-items:center;gap:10px;margin:11px 0 8px}
+.control input{flex:1}
+.control button,.mini{padding:5px 10px;min-height:31px;font-size:13px}
+#record{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0 9px}
+#record button{font:600 20px var(--mono);min-width:0;display:block;padding:5px 0 6px}
+#record span{display:block;font:570 11px var(--mono);margin-bottom:5px}
+#record button[aria-pressed=false]{color:#8098af;border-style:dashed;background:#0d1d2e}
+#bar{border-top:1px solid var(--line);margin:15px 0}
+#number{color:var(--mint);font:650 13px var(--mono)}
+#caption{color:var(--muted);font-size:13px;line-height:1.4}
+#status{margin:7px 0 6px;font-size:17px;color:var(--mint)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+table{width:100%;font:610 15px var(--mono);text-align:center;border-collapse:collapse}
+tr+tr{border-top:1px solid #1c3147}td,th{padding:5px 0}th{font-size:13px}
+td.unknown{color:#6f8ba6}td.empty{color:#e48ba3}
+#preview{font:600 16px var(--mono);word-break:break-all;color:var(--mint);letter-spacing:.08em}
+#trial{background:#091623;border:1px solid #375066;font:600 16px var(--mono);text-transform:uppercase;letter-spacing:.06em;min-width:0;width:100%;color:var(--text);border-radius:7px;padding:7px 9px}
+#predict{font-size:13px;margin-top:5px}#pick:disabled,#split:disabled{opacity:.43;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:17px}
+article{padding:17px 19px}article h3{margin:6px 0 7px}article p+p{margin-top:6px}
+.math{font:600 14px/1.6 var(--mono);color:var(--mint)}
+code{font:600 14px var(--mono);color:var(--text)}
+footer{padding:18px 0 0;font-size:13px;color:var(--muted)}
+@media(max-width:940px){.work,.cards{grid-template-columns:1fr}.info,.bar{padding:15px}.tool{justify-content:flex-start}}
+@media(max-width:470px){.brand{font-size:11px}nav{gap:8px}nav a,.tool button{font-size:12px}.bar{padding:12px}.bar h2{font-size:19px}#count{font-size:20px}.legend{font-size:12px;padding:10px 12px}#record{gap:3px}#record span{font-size:10px}.info{padding:13px 12px}button{font-size:13px}.read{gap:9px}small{font-size:10px}.control{gap:7px}.control button,.mini{padding:5px 8px}.tool .row{gap:5px}#words{font-size:15px}.control .mini{white-space:nowrap}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Invariant</span><nav><a href="index.html">Invariant ↗</a><a href="Calibration.lean">Lean proof ↗</a><a href="verify.py">Enumeration ↗</a></nav></header>
+<h1>The Square Calibration Theorem</h1>
+<p class="intro">Three named questions admit <strong>256 distinct futures</strong> under the two replay laws. One sequence of nine questions identifies the future from eight changes. Reveal them one by one.</p>
+<div class="ends tool">
+ <div class="row"><button id="square">Square calibration</button><button id="earlier">Earlier nine</button></div>
+ <div class="row"><small>Sequence</small><div id="words"></div></div>
+ <div class="row"><button id="native">Obelisk example</button><button id="cycle">Directed cycle</button></div>
+</div>
+<div class="work">
+ <section class="slab">
+  <div class="bar ends"><h2><span id="count"></span> compatible</h2><div class="row"><button id="reset">Reset view</button><button id="export">Save SVG</button></div></div>
+  <svg id="plot" viewBox="0 0 740 498" tabindex="0" role="img" aria-label="All 256 possible signatures, grouped by two initial comparison bits and six ordered outer changes. Drag or use the arrow keys to rotate." xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="legend" id="legend"></div>
+  <div class="bar bottom ends"><span>Drag to rotate. Select a point to load its record.</span><label>Zoom &nbsp;<input id="zoom" type="range" min="68" max="185" value="100" aria-label="Zoom the 3D plot"></label></div>
+ </section>
+ <section class="slab info">
+  <div class="ends"><small>Adjacent changes</small><span id="number"></span></div>
+  <div id="record"></div>
+  <div class="control"><button id="start">Clear</button><input id="reveal" aria-label="Number of adjacent changes retained" type="range" min="0" max="8" step="1" value="3"><button id="next">Next</button><button id="all">All</button></div>
+  <p id="caption">Tap a bit to flip it. Only the solid cells constrain the plot. Each label shows the two consecutive questions.</p>
+  <div id="bar"></div>
+  <div class="ends"><small>At the original start</small><button class="mini" id="pick">Load a match</button></div>
+  <h3 id="status"></h3>
+  <p id="aside"></p>
+  <div class="read"><table id="C" aria-label="Second changes"></table><table id="E" aria-label="Outer changes"></table></div>
+  <div id="bar2" style="border-top:1px solid var(--line);margin:13px 0"></div>
+  <div class="ends"><small>Predict another trial</small><button class="mini" id="split">Find a split</button></div>
+  <div class="control"><input type="text" id="trial" spellcheck="false" value="XZYZYX" aria-label="Trial using X, Z and Y from the same initial condition" maxlength="15"><span aria-hidden="true">→</span><span id="preview"></span></div>
+  <p id="predict"></p>
+ </section>
+</div>
+<div class="cards">
+ <article><small>01 / Reading a point</small><h3>One signature, one future</h3><p>Ask <strong>i, j, i</strong>. Let C(i,j) be the second change and E(i,j) the change between the outside answers. Under replay, E is stable and C obeys the binary triangle identity at every history.</p><p>The axes encode C and the two directions of E. Read each group as a binary number, most significant bit first.</p></article>
+ <article><small>02 / Decoding by XOR</small><h3>Recover all eight coordinates</h3><p>Number the eight square changes 1 through 8. Each group below lists the positions to combine by XOR.</p><p class="math">C · XZ = 2 &nbsp; XY = 2⊕6<br>E · XZ = 1⊕2 &nbsp; ZX = 2⊕3<br>E · ZY = 4⊕5 &nbsp; YZ = 5⊕6<br>E · YX = 7⊕8 &nbsp; XY = 1⊕5⊕8</p></article>
+ <article><small>03 / The lower bound</small><h3>Why nine questions</h3><p>Eight questions reveal seven changes at most. They can distinguish only 128 records. Exactly 60 of the 19,683 nine-question words separate all 256 signatures.</p><p>Under the replay laws, the earlier nine-question word separates only 128 records. Its original result assumes a bound on the number of hidden states.</p></article>
+</div>
+<footer><span>The prediction starts a fresh trial from the same initial condition. A single trial cannot verify the replay laws themselves.</span><div class="row"><a href="Calibration.lean">Proof</a> · <a href="verify.py">Checks</a> · <a href="index.html">Invariant</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),svg=$('plot'),names='XZY',Q=[0,1,2]
+const white='#edf5ff',mint='#62eac6',pink='#ff849e',colors=['#62d9ff','#ffbd6b','#af9cff','#66f0bc']
+const words=['XZXZYZYXY','XZYZYXYXZ']
+const bin=(v,k)=>v.toString(2).padStart(k,'0')
+function signature(id){
+ const c=id>>6,f=(id>>3)&7,r=id&7,b=[0,c>>1,c&1],C=b.map(i=>b.map(j=>i^j))
+ const E=[[0,f>>2,r&1],[r>>2,0,(f>>1)&1],[(f&1),(r>>1)&1,0]]
+ return {id,c,f,r,C,E,b}
+}
+function observe(s,w){
+ let b=s.b.slice(),a=b.slice(),prior=null,bits=''
+ for(const q of w){
+   const i=names.indexOf(q)
+   if(prior!==null)bits+=prior^a[i]
+   prior=a[i]
+   a=Q.map(j=>prior^s.E[i][j]^b[i]^b[j])
+   b=Q.map(j=>b[j]^s.E[j][i])
+ }
+ return bits
+}
+const data=Array.from({length:256},(_,i)=>signature(i))
+for(const s of data)s.words=words.map(w=>observe(s,w))
+let mode=0,actual=data[63],bits=actual.words[mode],matches=[],k=3
+let az=-.62,el=.43,zoom=1,drag=null
+const wbit=()=>bits.slice(0,k)
+const color=q=>colors[names.indexOf(q)]
+const fixed=n=>n.toFixed(2)
+function project(f,c,r){
+ const x=f-3.5,y=(c-1.5)*1.59,z=r-3.5,C=Math.cos(az),S=Math.sin(az),d=C*z-S*x,u=C*x+S*z
+ const h=Math.cos(el)*y-Math.sin(el)*d,v=Math.sin(el)*y+Math.cos(el)*d
+ const scale=zoom*44.5
+ return [370+u*scale,244-h*scale,v]
+}
+function draw(){
+ const prefix=wbit()
+ let s='<rect width="740" height="498" fill="#091623"/>'
+ function line(a,b,c,width,alpha=1,dash=''){
+   s+='<line x1="'+fixed(a[0])+'" y1="'+fixed(a[1])+'" x2="'+fixed(b[0])+'" y2="'+fixed(b[1])+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" opacity="'+alpha+'" stroke-dasharray="'+dash+'"/>'
+ }
+ function label(x,y,t,c,size=15,anchor='start'){
+   s+='<text x="'+fixed(x)+'" y="'+fixed(y)+'" fill="'+c+'" stroke="#091623" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'" font-family="monospace" font-size="'+size+'" font-weight="600">'+t+'</text>'
+ }
+ const circle=(x,y,r,c,border,w,a=1)=>s+='<circle cx="'+fixed(x)+'" cy="'+fixed(y)+'" r="'+fixed(r)+'" fill="'+c+'" stroke="'+border+'" stroke-width="'+w+'" opacity="'+a+'"/>'
+ for(let c=0;c<4;c++){
+   for(let u=0;u<8;u++){
+     const edge=u===0||u===7
+     line(project(u,c,0),project(u,c,7),colors[c],edge?1.2:.7,edge?.38:.14)
+     line(project(0,c,u),project(7,c,u),colors[c],edge?1.2:.7,edge?.38:.14)
+   }
+ }
+ for(const i of [0,7])for(const j of [0,7])line(project(i,0,j),project(i,3,j),'#b2c9dc',1.2,.5,'4 5')
+ const pts=data.map(p=>({p,v:project(p.f,p.c,p.r),active:p.words[mode].startsWith(prefix)}))
+ pts.sort((a,b)=>Number(a.active)-Number(b.active)||a.v[2]-b.v[2])
+ for(const {p,v,active} of pts){
+   const [x,y,depth]=v,fill=colors[p.c],r=zoom*(active?(matches.length<5?8:5.6):3.1)*(1+depth*.039)
+   s+='<g class="point" data-id="'+p.id+'"><title>C '+bin(p.c,2)+' · forward '+bin(p.f,3)+' · reverse '+bin(p.r,3)+' · '+p.words[mode]+'</title>'
+   if(active&&matches.length<5)circle(x,y,r+5,'#091623',mint,2.1)
+   if(active)circle(x,y,r+4,fill,'none',0,.15)
+   circle(x,y,r,active?fill:'#47637f',active?white:'#172838',active?1.05:.6,active?1:.59)
+   if(active)circle(x-r*.26,y-r*.26,r*.33,'white','none',0,.55)
+   s+='</g>'
+ }
+ const A=project(0,0,0),B=project(7,0,0),C=project(0,0,7),D=project(0,3,0)
+ label(21,30,(mode?'EARLIER NINE':'SQUARE')+'  ·  '+words[mode],mint,15)
+ label(717,30,(prefix+'·'.repeat(8-k))+'  /  '+matches.length,white,16,'end')
+ label(21,462,'E →   XZ  ZY  YX',colors[0],15)
+ label(21,483,'E ←   ZX  YZ  XY',colors[1],15)
+ label(717,483,'C ↑   XZ  XY',colors[2],15,'end')
+ function axis(u,v,col,name){
+  const [x,y]=u,[a,b]=v,dx=a-x,dy=b-y,d=Math.hypot(dx,dy)||1,U=dx/d,V=dy/d
+  const end=[x+U*36,y+V*36]
+  line(u,end,col,2.3)
+  for(const f of [-1,1])line(end,[end[0]-U*9+f*4*V,end[1]-V*9-f*4*U],col,2.3)
+  label(x+U*55,y+V*55+6,name,col,15,'middle')
+ }
+ const origin=[648,144]
+ for(const [v,col,name] of [[B,colors[0],'E→'],[C,colors[1],'E←'],[D,colors[2],'C']])axis(origin,[origin[0]+v[0]-A[0],origin[1]+v[1]-A[1]],col,name)
+ svg.innerHTML=s
+}
+function consensus(vals){
+ if(!vals.length)return '—'
+ return Array.from(vals[0],(v,i)=>vals.every(a=>a[i]===v)?v:'?').join('')
+}
+function table(name){
+ let s='<tr><th style="color:'+mint+'">'+name+'</th>'+[...names].map(q=>'<th style="color:'+color(q)+'">'+q+'</th>').join('')+'</tr>'
+ for(const i of Q){
+   s+='<tr><th style="color:'+colors[i]+'">'+names[i]+'</th>'
+   for(const j of Q){
+     const v=consensus(matches.map(p=>String(p[name][i][j])))
+     s+='<td class="'+(v==='?'?'unknown':v==='—'?'empty':'')+'">'+v+'</td>'
+   }
+   s+='</tr>'
+ }
+ $(name).innerHTML=s
+}
+function prediction(){
+ const w=$('trial').value.toUpperCase().replace(/[^XZY]/g,'')
+ $('trial').value=w
+ const possible=new Set(matches.map(p=>observe(p,w)))
+ $('preview').textContent=consensus([...possible])||'—'
+ $('predict').textContent=!matches.length?'No compatible signature for these changes.':w.length<2?'Enter at least two letters from X, Z and Y.':possible.size===1?'All compatible signatures agree on this trial.':possible.size+' possible records. A ? marks a disagreement among them.'
+}
+function findSplit(){
+ for(const i of names)for(const j of names){
+   const w=i+j
+   if(new Set(matches.map(p=>observe(p,w))).size>1)return w
+ }
+ for(const i of names)for(const j of names){
+   const w=i+j+i
+   if(new Set(matches.map(p=>observe(p,w))).size>1)return w
+ }
+ return ''
+}
+function update(){
+ matches=data.filter(p=>p.words[mode].startsWith(wbit()))
+ $('square').setAttribute('aria-pressed',mode===0)
+ $('earlier').setAttribute('aria-pressed',mode===1)
+ $('words').innerHTML=[...words[mode]].map(q=>'<span style="color:'+color(q)+'">'+q+'</span>').join('')
+ $('record').innerHTML=[...bits].map((b,i)=>'<button data-bit="'+i+'" aria-label="Flip change '+(i+1)+'" aria-pressed="'+(i<k)+'"><span>'+words[mode].slice(i,i+2)+'</span>'+b+'</button>').join('')
+ $('reveal').value=k
+ $('number').textContent=k+' / 8 kept'
+ $('next').textContent=k===8?'Reset':'Next'
+ $('count').textContent=matches.length+' / 256'
+ $('count').style.color=matches.length?mint:pink
+ $('legend').innerHTML='<small>Initial C</small>'+[0,1,2,3].map(c=>'<span style="color:'+colors[c]+'">● '+bin(c,2)+' · '+matches.filter(p=>p.c===c).length+'</span>').join('')
+ $('status').textContent=!matches.length?'This prefix is impossible.':matches.length===1?'One future remains.':k===8?'Two futures survive all eight changes.':matches.length+' futures remain.'
+ $('status').style.color=matches.length?mint:pink
+ $('aside').textContent=matches.length===0?'Flip a bit or load an example to test a valid record.':matches.length===1?'Both tables are fixed. Try predicting a fresh sequence.':'Each ? is a bit that still varies among the matches.'
+ $('split').disabled=matches.length<2
+ $('pick').disabled=!matches.length
+ table('C');table('E');prediction();draw()
+}
+function load(p,n=8){
+ actual=p;bits=p.words[mode];k=n;update()
+}
+$('record').onclick=e=>{
+ const b=e.target.closest('[data-bit]');if(!b)return
+ const i=+b.dataset.bit
+ bits=bits.slice(0,i)+(bits[i]==='0'?'1':'0')+bits.slice(i+1);k=Math.max(k,i+1);update()
+}
+$('trial').oninput=prediction
+$('split').onclick=()=>{$('trial').value=findSplit();prediction()}
+$('pick').onclick=()=>{if(matches.length)load(matches[0])}
+$('square').onclick=()=>{const p=actual.words[mode]===bits?actual:matches.find(p=>p.words[mode]===bits)||matches[0]||actual;mode=0;load(p,8)}
+$('earlier').onclick=()=>{const p=actual.words[mode]===bits?actual:matches.find(p=>p.words[mode]===bits)||matches[0]||actual;mode=1;load(p,8)}
+$('native').onclick=()=>load(data[63]);$('cycle').onclick=()=>load(data[56])
+$('reveal').oninput=e=>{k=+e.target.value;update()}
+$('next').onclick=()=>{k=k===8?0:k+1;update()}
+$('start').onclick=()=>{k=0;update()};$('all').onclick=()=>{k=8;update()}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+$('reset').onclick=()=>{az=-.62;el=.43;zoom=1;$('zoom').value=100;draw()}
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el,e.target.closest('[data-id]')?.dataset.id];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4){az=drag[2]+(e.clientX-drag[0])*.008;el=drag[3]+(e.clientY-drag[1])*.008;drag[4]=undefined;draw()}}
+svg.onpointerup=()=>{if(drag&&drag[4]!==undefined)load(data[+drag[4]]);drag=null}
+svg.onpointercancel=svg.onlostpointercapture=()=>drag=null
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+$('export').onclick=()=>{
+ const src='<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="5384" viewBox="0 0 740 498">'+svg.innerHTML+'</svg>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));a.download='calibration-'+words[mode]+'-'+wbit()+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+update()
+</script>
+</main>
+</html>

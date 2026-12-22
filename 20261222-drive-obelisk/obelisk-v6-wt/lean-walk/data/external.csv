@@ -1,0 +1,834 @@
+name,file,line,WALL_line,input,statement
+ObeliskV6.Forms.GodelBridge.robinson_defines_Z,../../obelisk-v6/core/ObeliskV6/Forms/GodelBridge.lean,236,28496,**takes a cited hypothesis**: `ObeliskV6.Forms.GodelBridge.RobinsonHard`,"ObeliskV6.Forms.GodelBridge.robinson_defines_Z (h : ObeliskV6.Forms.GodelBridge.RobinsonHard) (q : Rat) :
+  ObeliskV6.Forms.GodelBridge.RobinsonSet q ↔ ∃ (n : Int), q = (↑n : Rat)"
+ObeliskV6.Forms.FieldLanguage.Z_definable,../../obelisk-v6/core/ObeliskV6/Forms/FieldLanguage.lean,174,28550,**takes a cited hypothesis**: `ObeliskV6.Forms.GodelBridge.RobinsonHard`,"ObeliskV6.Forms.FieldLanguage.Z_definable (hR : ObeliskV6.Forms.GodelBridge.RobinsonHard) :
+  ∃ (φ : ObeliskV6.Forms.FieldLanguage.Formula),
+    ∀ (v : Nat → Rat), ObeliskV6.Forms.FieldLanguage.Formula.eval v φ ↔ ∃ (n : Int), v 0 = (↑n : Rat)"
+ObeliskV6.Bridges.IsingExchange.N_sits_at_exchange,../../obelisk-v6/core/ObeliskV6/Bridges/IsingExchange.lean,49,31271,**takes a cited hypothesis**: `ObeliskV6.Cited.ENO.GradeOneClass`,"ObeliskV6.Bridges.IsingExchange.N_sits_at_exchange (c1 : (Nat × Nat) × Nat × Nat)
+  (h : ObeliskV6.Cited.ENO.GradeOneClass c1 (ObeliskV6.Fusion.Ising.grade true).length) :
+  c1 = ObeliskV6.Forms.Orthogonal.exchangeRel"
+ObeliskV6.Bridges.TwoCategory.meridian_components,../../obelisk-v6/core/ObeliskV6/Bridges/TwoCategory.lean,41,31894,**takes a cited hypothesis**: `ObeliskV6.Cited.FusionTwo.CorollaryE`,"ObeliskV6.Bridges.TwoCategory.meridian_components (components : Nat)
+  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE ObeliskV6.Bridges.TwoCategory.meridianInclusion components) :
+  components = 3"
+ObeliskV6.Bridges.TwoCategoryDatum.klein_components,../../obelisk-v6/core/ObeliskV6/Bridges/TwoCategoryDatum.lean,123,32174,**takes a cited hypothesis**: `ObeliskV6.Cited.FusionTwo.CorollaryE`,"ObeliskV6.Bridges.TwoCategoryDatum.klein_components (components : Nat)
+  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion components) :
+  components = 2"
+ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,63,32305,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one (size : Nat) (hs : 0 < size) (dsq : Nat → Nat)
+  (h1 : dsq 0 = 1) (hpos : ∀ (a : Nat), a < size → 0 < dsq a) (e : Nat → Rat)
+  (he : ObeliskV6.Cited.ZSMV.Eq_4_4 size dsq e) :
+  (∀ (a : Nat), a < size → e a = e 0) ↔ ∀ (a : Nat), a < size → dsq a = 1"
+ObeliskV6.Bridges.Information.EntropicOrder.pointed_values,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,80,32313,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.pointed_values (size : Nat) (dsq : Nat → Nat)
+  (h : ∀ (a : Nat), a < size → dsq a = 1) (e : Nat → Rat) (he : ObeliskV6.Cited.ZSMV.Eq_4_4 size dsq e) (a : Nat) :
+  a < size → e a = (↑size : Rat)"
+ObeliskV6.Bridges.Information.EntropicOrder.ising_values,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,101,32328,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.ising_values (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  e 0 = 4 ∧ e 1 = 4 ∧ e 2 = 2"
+ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,111,32343,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  (∀ (a : Nat), a < ObeliskV6.Fusion.ising.size → e a = e 0) ↔
+    ∀ (a : Nat), a < ObeliskV6.Fusion.ising.size → ObeliskV6.Fusion.ising.Invertible a"
+ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,117,32352,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  e 2 ≠ e 0"
+ObeliskV6.Bridges.Information.EntropicOrder.repS3_values,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,135,32370,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.repS3_values (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+  e 0 = 6 ∧ e 1 = 6 ∧ e 2 = 3 / 2"
+ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible,../../obelisk-v6/core/ObeliskV6/Bridges/Information/EntropicOrder.lean,145,32385,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+  (∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → e a = e 0) ↔
+    ∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → ObeliskV6.Fusion.repS3.Invertible a"
+ObeliskV6.Bridges.LadderSurface.ty_exists,../../obelisk-v6/core/ObeliskV6/Bridges/LadderSurface.lean,78,34715,**takes a cited hypothesis**: `ObeliskV6.Cited.HigherDefects.TYClassification`,"ObeliskV6.Bridges.LadderSurface.ty_exists (exists_ : Bool → Prop)
+  (h : ObeliskV6.Cited.HigherDefects.TYClassification ObeliskV6.Bridges.LadderSurface.tyRequirement exists_)
+  (ε : Bool) : exists_ ε"
+ObeliskV6.Bridges.DualityResponse.light_cone_from_interior,../../obelisk-v6/core/ObeliskV6/Bridges/DualityResponse.lean,202,36153,**takes a cited hypothesis**: `ObeliskV6.Cited.PremetricLightCone.ClosureSymmetryGivesMetric`,"ObeliskV6.Bridges.DualityResponse.light_cone_from_interior (lorentzianConformal : (Nat → Nat → Int) → Prop)
+  (h :
+    ObeliskV6.Cited.PremetricLightCone.ClosureSymmetryGivesMetric
+      (fun (M : Nat → Nat → Int) => ObeliskV6.Bridges.DualityResponse.squaresToB M (-1) = true)
+      (fun (M : Nat → Nat → Int) => ObeliskV6.Bridges.DualityResponse.selfAdjoint M = true) lorentzianConformal) :
+  lorentzianConformal ObeliskV6.Bridges.DualityResponse.jMinus"
+ObeliskV6.Bridges.ToricAction.fractionalization_unique,../../obelisk-v6/core/ObeliskV6/Bridges/ToricAction.lean,68,36808,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedBraided.Fractionalization`,"ObeliskV6.Bridges.ToricAction.fractionalization_unique (existsFrac uniqueFrac : Prop)
+  (h :
+    ObeliskV6.Cited.PointedBraided.Fractionalization
+      (ObeliskV6.Bridges.ToricAction.kerNorm = ObeliskV6.Bridges.ToricAction.imNorm)
+      (ObeliskV6.Bridges.ToricAction.kerNorm = ObeliskV6.Bridges.ToricAction.imNorm) existsFrac uniqueFrac) :
+  existsFrac ∧ uniqueFrac"
+ObeliskV6.Bridges.ToricAction.toric_category,../../obelisk-v6/core/ObeliskV6/Bridges/ToricAction.lean,98,36824,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedBraided.PreMetricEquivalence`,"ObeliskV6.Bridges.ToricAction.toric_category (fromGroup : (ObeliskV6.Cocycles.Z2xZ2.G → Int) → Prop)
+  (h : ObeliskV6.Cited.PointedBraided.PreMetricEquivalence ObeliskV6.Bridges.ToricAction.NondegQuadratic fromGroup) :
+  fromGroup ObeliskV6.Bridges.OneFormSandwich.qf"
+ObeliskV6.Bridges.EnergyOrientation.orientation_from_energy,../../obelisk-v6/core/ObeliskV6/Bridges/EnergyOrientation.lean,158,38445,**takes a cited hypothesis**: `ObeliskV6.Cited.EnergySign.PositiveEnergy`,"ObeliskV6.Bridges.EnergyOrientation.orientation_from_energy
+  (physical : (ObeliskV6.Bridges.EnergyOrientation.F6 → ObeliskV6.Bridges.EnergyOrientation.F6) → Prop)
+  (hcite : ObeliskV6.Cited.EnergySign.PositiveEnergy physical ObeliskV6.Bridges.EnergyOrientation.PositiveOn)
+  (α l : Rat) (hphys : physical (ObeliskV6.Bridges.EnergyOrientation.resp α l)) : 0 < l"
+ObeliskV6.Bridges.NullEnergy.one_datum,../../obelisk-v6/core/ObeliskV6/Bridges/NullEnergy.lean,132,38570,**takes a cited hypothesis**: `ObeliskV6.Cited.EnergySign.PositiveEnergy`,"ObeliskV6.Bridges.NullEnergy.one_datum
+  (physical : (ObeliskV6.Bridges.EnergyOrientation.F6 → ObeliskV6.Bridges.EnergyOrientation.F6) → Prop)
+  (hcite : ObeliskV6.Cited.EnergySign.PositiveEnergy physical ObeliskV6.Bridges.EnergyOrientation.PositiveOn)
+  (α l : Rat) (hphys : physical (ObeliskV6.Bridges.EnergyOrientation.resp α l)) :
+  0 < l ∧
+    (∀ (F : ObeliskV6.Bridges.EnergyOrientation.F6), 0 ≤ l * ObeliskV6.Bridges.NullEnergy.Pplus F) ∧
+      (∀ (F : ObeliskV6.Bridges.EnergyOrientation.F6), 0 ≤ l * ObeliskV6.Bridges.NullEnergy.Pminus F) ∧
+        ∀ (a a' : Rat),
+          a * a' = 1 →
+            ∀ (F : ObeliskV6.Bridges.EnergyOrientation.F6),
+              ObeliskV6.Bridges.NullEnergy.Pplus (ObeliskV6.Bridges.NullEnergy.boostF a a' F) =
+                  a * a * ObeliskV6.Bridges.NullEnergy.Pplus F ∧
+                ObeliskV6.Bridges.NullEnergy.Pminus (ObeliskV6.Bridges.NullEnergy.boostF a a' F) =
+                  a' * a' * ObeliskV6.Bridges.NullEnergy.Pminus F"
+ObeliskV6.Bridges.LocalTomography.tomography_picks_three,../../obelisk-v6/core/ObeliskV6/Bridges/LocalTomography.lean,185,39471,**takes a cited hypothesis**: `ObeliskV6.Cited.LocalTomography.JordanLocalTomography`,"ObeliskV6.Bridges.LocalTomography.tomography_picks_three {Sys : Type} (isJordan lt hasQubit : Prop)
+  (isComplexQuantum : Sys → Prop) (dimOf : Sys → Nat)
+  (hBW : ObeliskV6.Cited.LocalTomography.JordanLocalTomography isJordan lt hasQubit isComplexQuantum)
+  (hdim : ∀ (s : Sys), isComplexQuantum s → dimOf s = ObeliskV6.Bridges.LocalTomography.famDim 2 2) (hJ : isJordan)
+  (hL : lt) (hQ : hasQubit) (s : Sys) :
+  dimOf s = 3 + 1 ∧ ObeliskV6.Bridges.LocalTomography.famDim (3 - 1) 4 = (3 + 1) * (3 + 1)"
+ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect,../../obelisk-v6/core/ObeliskV6/Bridges/MirrorTwoCategory.lean,288,40066,**takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectCriterion`,"ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect
+  (hasDefect : ObeliskV6.Cited.FusionExtensions.TYGroupData ObeliskV6.Bridges.MirrorExtension.D → Prop)
+  (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectCriterion ObeliskV6.Bridges.MirrorTwoCategory.d8X hasDefect) :
+  hasDefect ObeliskV6.Bridges.MirrorTwoCategory.d8X"
+ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion,../../obelisk-v6/core/ObeliskV6/Bridges/MirrorTwoCategory.lean,293,40074,**takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectFusion`,"ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion (fusionIs : List ObeliskV6.Bridges.MirrorExtension.D → Prop)
+  (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectFusion ObeliskV6.Bridges.MirrorTwoCategory.d8X fusionIs) :
+  fusionIs
+    [ObeliskV6.Bridges.MirrorExtension.one,
+      ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝]"
+ObeliskV6.Bridges.QuaternionFourClass.invisible_twist,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionFourClass.lean,354,43221,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`,"ObeliskV6.Bridges.QuaternionFourClass.invisible_twist
+  (morita :
+    (ObeliskV6.Bridges.QuaternionFourClass.G → Bool) →
+      (ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+        Prop)
+  (hD :
+    ∀ (A : Fin 16 → Bool),
+      ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul A (morita A)) :
+  ¬morita ObeliskV6.Bridges.QuaternionFourClass.univ
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om) ∧
+    ∀ (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool),
+      (∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+          A a = true →
+            A b = true →
+              ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
+        morita A (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)"
+ObeliskV6.Bridges.QuaternionFourClass.centres_differ,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionFourClass.lean,364,43243,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`; **takes an external conjecture**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`,"ObeliskV6.Bridges.QuaternionFourClass.centres_differ
+  (morita centreEquiv :
+    (ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+      Prop)
+  (hD :
+    ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ morita)
+  (hC : ObeliskV6.Cited.PointedMorita.CentreDetectsMorita centreEquiv morita) :
+  ¬centreEquiv (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)"
+ObeliskV6.Bridges.QuaternionFourClass.only_blind,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionFourClass.lean,390,43289,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.SpannedBy3`,"ObeliskV6.Bridges.QuaternionFourClass.only_blind
+  (hK :
+    ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3))
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+      f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l"
+ObeliskV6.Bridges.QuaternionSandwich.boundaries,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionSandwich.lean,126,43365,**takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`,"ObeliskV6.Bridges.QuaternionSandwich.boundaries (hasT hasU : (ObeliskV6.Bridges.QuaternionClass.Q → Bool) → Prop)
+  (hT :
+    ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.QuaternionClass.mul
+      ObeliskV6.Bridges.QuaternionSandwich.ω hasT)
+  (hU :
+    ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.QuaternionClass.mul
+      (fun (x x_1 x_2 : Fin 8) => 0) hasU) :
+  (∀ (s : Fin 256),
+      ObeliskV6.Bridges.QuaternionSandwich.isSub s = true →
+        ObeliskV6.Bridges.QuaternionSandwich.isAb s = true →
+          hasT (ObeliskV6.Bridges.QuaternionSandwich.memQ s) ∧ hasU (ObeliskV6.Bridges.QuaternionSandwich.memQ s)) ∧
+    hasU (ObeliskV6.Bridges.QuaternionSandwich.memQ ObeliskV6.Bridges.QuaternionSandwich.full) ∧
+      ¬hasT (ObeliskV6.Bridges.QuaternionSandwich.memQ ObeliskV6.Bridges.QuaternionSandwich.full)"
+ObeliskV6.Bridges.QuaternionDomainWall.field_gives_Q8,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionDomainWall.lean,64,45027,"**takes a cited hypothesis**: `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`","ObeliskV6.Bridges.QuaternionDomainWall.field_gives_Q8 (isZero : List (Nat × Nat × Nat × Nat) → Prop) (hasQ8 : Prop)
+  (hF : ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols isZero)
+  (hW : ObeliskV6.Cited.QuaternionEmbedding.WittQ8 isZero hasQ8) : hasQ8"
+ObeliskV6.Bridges.QuaternionDomainWall.forced_twist,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionDomainWall.lean,169,45161,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.SpannedBy3`,"ObeliskV6.Bridges.QuaternionDomainWall.forced_twist
+  (hK :
+    ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3))
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f)
+  (hs : ∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+    ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+    f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l"
+ObeliskV6.Bridges.QuaternionDomainWall.forced_zero,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionDomainWall.lean,183,45186,**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.SpannedBy3`,"ObeliskV6.Bridges.QuaternionDomainWall.forced_zero
+  (hK :
+    ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3))
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f)
+  (hs : ∃ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f = (↑M : Rat)) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+    ObeliskV6.Bridges.QuaternionFourClass.univ f"
+ObeliskV6.Bridges.BoundaryTwoCategory.boundary_two_category,../../obelisk-v6/core/ObeliskV6/Bridges/BoundaryTwoCategory.lean,146,46985,"**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`, `ObeliskV6.Cited.PointedMorita.SpannedBy3`, `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`; **takes an external conjecture**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`","ObeliskV6.Bridges.BoundaryTwoCategory.boundary_two_category (isZero : List (Nat × Nat × Nat × Nat) → Prop)
+  (hasQ8 : Prop) (hF : ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols isZero)
+  (hW : ObeliskV6.Cited.QuaternionEmbedding.WittQ8 isZero hasQ8)
+  (hK :
+    ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3))
+  (morita :
+    (ObeliskV6.Bridges.QuaternionFourClass.G → Bool) →
+      (ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+        Prop)
+  (hD :
+    ∀ (A : Fin 16 → Bool),
+      ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul A (morita A))
+  (centreEquiv :
+    (ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+      Prop)
+  (hC :
+    ObeliskV6.Cited.PointedMorita.CentreDetectsMorita centreEquiv (morita ObeliskV6.Bridges.QuaternionFourClass.univ)) :
+  hasQ8 ∧
+    (¬morita ObeliskV6.Bridges.QuaternionFourClass.univ ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+        ∀ (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool),
+          (∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+              A a = true →
+                A b = true →
+                  ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
+            morita A ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc) ∧
+      ¬centreEquiv ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+        (∀
+            (f :
+              ObeliskV6.Bridges.QuaternionFourClass.G →
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+            ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+              ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                  ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                      f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l) ∧
+          ∀
+            (f :
+              ObeliskV6.Bridges.QuaternionFourClass.G →
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+            ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+              ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                  ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                  (∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) →
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                      f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l"
+ObeliskV6.Bridges.SwapFusion.odd_sector_simples,../../obelisk-v6/core/ObeliskV6/Bridges/SwapFusion.lean,91,47221,**takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`,"ObeliskV6.Bridges.SwapFusion.odd_sector_simples (hasModule : (ObeliskV6.Bridges.SwapFusion.NG → Bool) → Prop)
+  (hO :
+    ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.SwapFusion.nmul (fun (x x_1 x_2 : Fin 4) => 0)
+      hasModule)
+  (m : Fin 16) :
+  ObeliskV6.Cited.DijkgraafWitten.IsSubgroup ⋯ ObeliskV6.Bridges.SwapFusion.nmul (ObeliskV6.Bridges.SwapFusion.memN m) →
+    hasModule (ObeliskV6.Bridges.SwapFusion.memN m)"
+ObeliskV6.Bridges.SwapTwist.odd_sector_three,../../obelisk-v6/core/ObeliskV6/Bridges/SwapTwist.lean,152,47378,**takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`,"ObeliskV6.Bridges.SwapTwist.odd_sector_three (hasModule : (ObeliskV6.Bridges.SwapTwist.NG → Bool) → Prop)
+  (hO :
+    ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.SwapTwist.nmul
+      (fun (a b c : Fin 4) => (↑(ObeliskV6.Bridges.SwapTwist.xi 0 a b c) : Rat) / 2) hasModule)
+  (hsub :
+    ∀ (e : ObeliskV6.Bridges.SwapTwist.NG),
+      ObeliskV6.Cited.DijkgraafWitten.IsSubgroup ⋯ ObeliskV6.Bridges.SwapTwist.nmul
+        (ObeliskV6.Bridges.SwapTwist.sub2 e)) :
+  hasModule (ObeliskV6.Bridges.SwapTwist.sub2 0) ∧
+    hasModule (ObeliskV6.Bridges.SwapTwist.sub2 1) ∧
+      hasModule (ObeliskV6.Bridges.SwapTwist.sub2 2) ∧ ¬hasModule (ObeliskV6.Bridges.SwapTwist.sub2 3)"
+ObeliskV6.Bridges.QuaternionResolution.spanned_by_three,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionResolution.lean,897,55181,**takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`,"ObeliskV6.Bridges.QuaternionResolution.spanned_by_three
+  (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0) :
+  ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+    (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+    (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+    (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3)"
+ObeliskV6.Bridges.QuaternionResolution.only_blind,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionResolution.lean,954,55191,**takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`,"ObeliskV6.Bridges.QuaternionResolution.only_blind
+  (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+      f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l"
+ObeliskV6.Bridges.QuaternionResolution.forced_twist,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionResolution.lean,961,55213,**takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`,"ObeliskV6.Bridges.QuaternionResolution.forced_twist
+  (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f)
+  (hs : ∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+    ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+    f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l"
+ObeliskV6.Bridges.QuaternionResolution.forced_zero,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionResolution.lean,969,55234,**takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`,"ObeliskV6.Bridges.QuaternionResolution.forced_zero
+  (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f)
+  (hs : ∃ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f = (↑M : Rat)) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+    ObeliskV6.Bridges.QuaternionFourClass.univ f"
+ObeliskV6.Bridges.QuaternionResolution.boundary_two_category,../../obelisk-v6/core/ObeliskV6/Bridges/QuaternionResolution.lean,976,55254,"**takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`, `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`, `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`; **takes an external conjecture**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`","ObeliskV6.Bridges.QuaternionResolution.boundary_two_category (isZero : List (Nat × Nat × Nat × Nat) → Prop)
+  (hasQ8 : Prop) (hF : ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols isZero)
+  (hW : ObeliskV6.Cited.QuaternionEmbedding.WittQ8 isZero hasQ8)
+  (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+  (morita :
+    (ObeliskV6.Bridges.QuaternionFourClass.G → Bool) →
+      (ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+        Prop)
+  (hD :
+    ∀ (A : Fin 16 → Bool),
+      ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul A (morita A))
+  (centreEquiv :
+    (ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+      Prop)
+  (hCe :
+    ObeliskV6.Cited.PointedMorita.CentreDetectsMorita centreEquiv (morita ObeliskV6.Bridges.QuaternionFourClass.univ)) :
+  hasQ8 ∧
+    (¬morita ObeliskV6.Bridges.QuaternionFourClass.univ ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+        ∀ (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool),
+          (∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+              A a = true →
+                A b = true →
+                  ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
+            morita A ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc) ∧
+      ¬centreEquiv ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+        (∀
+            (f :
+              ObeliskV6.Bridges.QuaternionFourClass.G →
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+            ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+              ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                  ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                      f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l) ∧
+          ∀
+            (f :
+              ObeliskV6.Bridges.QuaternionFourClass.G →
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+            ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+              ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                  ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                  (∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) →
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                      f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l"
+ObeliskV6.Bridges.ComparisonTheorem.boundary_two_category,../../obelisk-v6/core/ObeliskV6/Bridges/ComparisonTheorem.lean,760,55896,"**takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`, `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`; **takes an external conjecture**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`","ObeliskV6.Bridges.ComparisonTheorem.boundary_two_category (isZero : List (Nat × Nat × Nat × Nat) → Prop) (hasQ8 : Prop)
+  (hF : ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols isZero)
+  (hW : ObeliskV6.Cited.QuaternionEmbedding.WittQ8 isZero hasQ8)
+  (morita :
+    (ObeliskV6.Bridges.QuaternionFourClass.G → Bool) →
+      (ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+        Prop)
+  (hD :
+    ∀ (A : Fin 16 → Bool),
+      ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul A (morita A))
+  (centreEquiv :
+    (ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+      Prop)
+  (hCe :
+    ObeliskV6.Cited.PointedMorita.CentreDetectsMorita centreEquiv (morita ObeliskV6.Bridges.QuaternionFourClass.univ)) :
+  hasQ8 ∧
+    (¬morita ObeliskV6.Bridges.QuaternionFourClass.univ ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+        ∀ (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool),
+          (∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+              A a = true →
+                A b = true →
+                  ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
+            morita A ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc) ∧
+      ¬centreEquiv ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+        (∀
+            (f :
+              ObeliskV6.Bridges.QuaternionFourClass.G →
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+            ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+              ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                  ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                      f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l) ∧
+          ∀
+            (f :
+              ObeliskV6.Bridges.QuaternionFourClass.G →
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+            ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+              ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                  ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                  (∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) →
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                      f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l"
+ObeliskV6.Bridges.PairingJonesMemory.memory_quantization,../../obelisk-v6/core/ObeliskV6/Bridges/PairingJonesMemory.lean,116,60579,**takes a cited hypothesis**: `ObeliskV6.Cited.JonesIndex.PositivityRestriction`,"ObeliskV6.Bridges.PairingJonesMemory.memory_quantization.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+  [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+  (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K)
+  (hJones :
+    ObeliskV6.Cited.JonesIndex.PositivityRestriction ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive cosSq)
+  (d : K) (h : ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d) :
+  ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.PairingJonesMemory.memoryValue d)"
+ObeliskV6.Bridges.PairingJonesMemory.rational_channel_memory_quantization,../../obelisk-v6/core/ObeliskV6/Bridges/PairingJonesMemory.lean,146,60607,**takes a cited hypothesis**: `ObeliskV6.Cited.JonesIndex.PositivityRestriction`,"ObeliskV6.Bridges.PairingJonesMemory.rational_channel_memory_quantization
+  (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares Rat)
+  (hJones :
+    ObeliskV6.Cited.JonesIndex.PositivityRestriction ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive cosSq)
+  (d : Rat) (h : ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d)
+  (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (hX : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality X)
+  (hZ : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality Z)
+  (hanti :
+    ObeliskV6.Bridges.Information.MemoryInvariant.add (X.mul Z) (Z.mul X) =
+      { a := 2 * ObeliskV6.Bridges.PairingGram.gramC d, b := 0, c := 0,
+        d := 2 * ObeliskV6.Bridges.PairingGram.gramC d }) :
+  ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.Information.MemoryInvariant.inv X Z)"
+ObeliskV6.Bridges.PairingJonesMemory.channel_memory_quantization,../../obelisk-v6/core/ObeliskV6/Bridges/PairingJonesMemory.lean,215,60672,**takes a cited hypothesis**: `ObeliskV6.Cited.JonesIndex.PositivityRestriction`,"ObeliskV6.Bridges.PairingJonesMemory.channel_memory_quantization {K : Type} [Lean.Grind.Field K] [LE K] [LT K]
+  [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+  (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K)
+  (hJones :
+    ObeliskV6.Cited.JonesIndex.PositivityRestriction ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive cosSq)
+  (d : K) (h : ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d)
+  (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 K) (hX : ObeliskV6.Bridges.PairingChannelMemory.Duality X)
+  (hZ : ObeliskV6.Bridges.PairingChannelMemory.Duality Z)
+  (hanti :
+    ObeliskV6.Bridges.PairingChannelMemory.add (X.mul Z) (Z.mul X) =
+      { a := 2 * (2 / (d * d) - 1), b := 0, c := 0, d := 2 * (2 / (d * d) - 1) }) :
+  ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.PairingChannelMemory.invariant X Z)"
+ObeliskV6.Bridges.MirrorBoundaryCount.boundary_count,../../obelisk-v6/core/ObeliskV6/Bridges/MirrorBoundaryCount.lean,963,62851,**takes a cited hypothesis**: `ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification`,"ObeliskV6.Bridges.MirrorBoundaryCount.boundary_count (Bd : Type)
+  (hB : ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification Bd) :
+  ∃ (l : List Bd), l.length = 14 ∧ l.Nodup ∧ ∀ (b : Bd), b ∈ l"
+ObeliskV6.Bridges.MirrorConeDefect.mirror_defect_fusion_reads_X_commutator,../../obelisk-v6/core/ObeliskV6/Bridges/MirrorConeDefect.lean,181,63028,**takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectFusion`,"ObeliskV6.Bridges.MirrorConeDefect.mirror_defect_fusion_reads_X_commutator
+  (fusionIs : List ObeliskV6.Bridges.MirrorExtension.D → Prop)
+  (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectFusion ObeliskV6.Bridges.MirrorTwoCategory.d8X fusionIs) :
+  fusionIs
+      (List.map ObeliskV6.Bridges.MirrorExtension.iota
+        [ObeliskV6.Cocycles.Z2xZ2.zero, ObeliskV6.Bridges.ConeFluxProbes.axis true]) ∧
+    (∀ (s t : Bool),
+        ObeliskV6.Bridges.QuaternionClass.mul
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Cocycles.Z2xZ2.zero))
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false)) =
+          ObeliskV6.Bridges.QuaternionClass.mul
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false))
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Cocycles.Z2xZ2.zero))) ∧
+      ∀ (s t : Bool),
+        ObeliskV6.Bridges.QuaternionClass.mul
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Bridges.ConeFluxProbes.axis true))
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false)) =
+          ObeliskV6.Bridges.QuaternionClass.mul
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (true, ObeliskV6.Cocycles.Z2xZ2.zero))
+            (ObeliskV6.Bridges.QuaternionClass.mul
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false))
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Bridges.ConeFluxProbes.axis true)))"
+ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_boundary_count_and_defect_join,../../obelisk-v6/core/ObeliskV6/Bridges/MirrorFluxMajoranaJoin.lean,340,63884,**takes a cited hypothesis**: `ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification`,"ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_boundary_count_and_defect_join :
+  (ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 3 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [1])) 3
+        (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [0])) ∧
+      ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 5 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (5, [0])) 3
+          (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [0])) ∧
+        ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 5 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (5, [1])) 3
+            (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [0])) ∧
+          ¬ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 9 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (9, [0])) 9
+                (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (9, [1])) ∧
+            ∀ (Bd : Type),
+              ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification Bd →
+                ∃ (l : List Bd), l.length = 14 ∧ l.Nodup ∧ ∀ (b : Bd), b ∈ l) ∧
+    (∀ (n : ObeliskV6.Bridges.DistinctionGroup.Name) (f : ObeliskV6.Bridges.KleinFluxProbes.Co),
+        ObeliskV6.Bridges.KleinFluxProbes.same f
+            (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n)) →
+          ObeliskV6.Bridges.KleinFluxProbes.probe
+                (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n))
+                (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both) =
+              0 ∧
+            ObeliskV6.Bridges.MirrorConeDefect.diagProbe f =
+              ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Bridges.DistinctionGroup.toG n)
+                (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both)) ∧
+      ∀ (g h : ObeliskV6.Cocycles.Z2xZ2.G),
+        (ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h1 : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h2 : ObeliskV6.Bridges.MirrorExtension.D) =>
+              ObeliskV6.Bridges.MirrorExtension.mul
+                  (ObeliskV6.Bridges.MirrorExtension.mul h1 (ObeliskV6.Bridges.MirrorExtension.iota g)) h2 ==
+                ObeliskV6.Bridges.MirrorExtension.iota h) =
+          ((ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+                  (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct g.fst g.snd) false (1, 1, 1)).snd.fst ==
+            (ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+                  (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct h.fst h.snd) false (1, 1, 1)).snd.fst)"
+ObeliskV6.Analysis.Bethe.block_angle_stability,../../obelisk-v6/ObeliskV6/Analysis/BetheCited.lean,228,66232,**takes a cited hypothesis**: `ObeliskV6.Analysis.Bethe.NarangPerkins45`,"ObeliskV6.Analysis.Bethe.block_angle_stability (hNP : ObeliskV6.Analysis.Bethe.NarangPerkins45) {α : ℝ} (hα0 : 0 < α)
+  (hα1 : α < 1) :
+  ∃ (δ₀ : ℝ),
+    0 < δ₀ ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ δ₀ →
+            δ < 1 / 6 →
+              ∃ (c : ℝ),
+                0 < c ∧
+                  c < √2 ∧
+                    ∀ (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ),
+                      (∀ (i j : Fin m), 0 ≤ A i j) →
+                        0 < A.permanent →
+                          (√2 - c) ^ m < A.permanent / ObeliskV6.Analysis.Bethe.bethe A →
+                            (1 - α) * (↑m : ℝ) ≤
+                                (↑(ObeliskV6.Analysis.Bethe.coveredCount (ObeliskV6.Analysis.Bethe.thr A δ)) : ℝ) ∧
+                              ∀ (i i' j j' : Fin m),
+                                ObeliskV6.Analysis.Bethe.C4At (ObeliskV6.Analysis.Bethe.thr A δ) i i' j j' →
+                                  (1 - 6 * δ) / (1 + 2 * δ) ≤
+                                    min (A i j * A i' j') (A i j' * A i' j) / max (A i j * A i' j') (A i j' * A i' j)"
+ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if,../../obelisk-v6/ObeliskV6/Analysis/BetheCited.lean,293,66276,**takes a cited hypothesis**: `ObeliskV6.Analysis.Bethe.NarangPerkins45`,"ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if {n : ℕ} (hNP : ObeliskV6.Analysis.Bethe.NarangPerkins45)
+  (A : Matrix (Fin n) (Fin n) ℝ) (hA : ∀ (i j : Fin n), 0 ≤ A i j) (hper : 0 < A.permanent)
+  (heq : A.permanent = √2 ^ n * ObeliskV6.Analysis.Bethe.bethe A) :
+  Even n ∧
+    ∀ (i : Fin n),
+      ∃ (i' : Fin n) (j : Fin n) (j' : Fin n),
+        i ≠ i' ∧
+          j ≠ j' ∧
+            ObeliskV6.Analysis.Bethe.InM A i j ∧
+              ObeliskV6.Analysis.Bethe.InM A i j' ∧
+                ObeliskV6.Analysis.Bethe.InM A i' j ∧
+                  ObeliskV6.Analysis.Bethe.InM A i' j' ∧
+                    (∀ (a b : Fin n), ObeliskV6.Analysis.Bethe.InM A a b → (a = i ∨ a = i' ↔ b = j ∨ b = j')) ∧
+                      A i j * A i' j' = A i j' * A i' j"
+ObeliskV6.Analysis.Information.EntropicOrder.ising_nats,../../obelisk-v6/ObeliskV6/Analysis/Information/EntropicOrder.lean,47,70662,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Analysis.Information.EntropicOrder.ising_nats (e : ℕ → ℚ)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  Real.log (↑(e 0) : ℝ) = Real.log 4 ∧
+    Real.log (↑(e 1) : ℝ) = Real.log 4 ∧
+      Real.log (↑(e 2) : ℝ) = Real.log 2 ∧ Real.log (↑(e 0) : ℝ) - Real.log (↑(e 2) : ℝ) = Real.log 2"
+ObeliskV6.Analysis.Information.EntropicOrder.repS3_nats,../../obelisk-v6/ObeliskV6/Analysis/Information/EntropicOrder.lean,57,70672,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Analysis.Information.EntropicOrder.repS3_nats (e : ℕ → ℚ)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+  Real.log (↑(e 0) : ℝ) = Real.log 6 ∧ Real.log (↑(e 1) : ℝ) = Real.log 6 ∧ Real.log (↑(e 2) : ℝ) = Real.log (3 / 2)"
+ObeliskV6.Analysis.Information.EntropicOrder.z2_is_fold,../../obelisk-v6/ObeliskV6/Analysis/Information/EntropicOrder.lean,65,70680,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Analysis.Information.EntropicOrder.z2_is_fold (e : ℕ → ℚ)
+  (he : ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.vec2.size (fun (x : ℕ) => 1) e) :
+  Real.log (↑(e 0) : ℝ) = Real.log 2 ∧
+    Real.log (↑(e 1) : ℝ) = Real.log 2 ∧
+      (ObeliskV6.Analysis.Information.Shannon.loss ObeliskV6.Analysis.Information.Shannon.forget fun (x : Fin 2) =>
+            if x = 0 then 1 else 0) =
+          Real.log 2 ∧
+        ObeliskV6.Analysis.FoldBit.loss 0 1 = Real.log 2"
+ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter,../../obelisk-v6/ObeliskV6/Analysis/Information/BoundaryEntropy.lean,81,71368,**takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`,"ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter (e : ℕ → ℚ)
+  (he : ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.vec2.size (fun (x : ℕ) => 1) e) :
+  ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 0 = Real.log (↑(e 0) : ℝ) ∧
+    ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 0 = ObeliskV6.Analysis.FoldBit.loss 0 1"
+ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation,../../obelisk-v6/ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean,184,73930,"**takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement`, `ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi`","ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation.{u_1} {ι : Type u_1} [Fintype ι]
+  {p H q : ι → ℝ} {η δN : ℝ} {N : ℝ → ℝ} (hbw : ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi p H)
+  (hq : ∑ i : ι, q i = 0) (hN : HasDerivAt N δN 0)
+  (hmax :
+    ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement
+      (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q)) :
+  η * δN = -(2 * Real.pi * ∑ i : ι, q i * H i)"
+ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits,../../obelisk-v6/ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean,192,73941,"**takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement`, `ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi`","ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+  {δN : ℝ} {N : ℝ → ℝ} (hbw : ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi p H)
+  (hq : ∑ i : ι, q i = 0) (hN : HasDerivAt N δN 0)
+  (hmax :
+    ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement
+      (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen (Real.log 2 / 2) N p q)) :
+  Real.log 2 / 2 * δN = -(2 * Real.pi * ∑ i : ι, q i * H i)"
+ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area,../../obelisk-v6/ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean,205,73958,"**takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement`, `ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi`","ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+  {δN u : ℝ} {N : ℝ → ℝ} (hu : u ≠ 0) (hbw : ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi p H)
+  (hq : ∑ i : ι, q i = 0) (hN : HasDerivAt N δN 0)
+  (hmax :
+    ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement
+      (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen (Real.log 2 / 2) N p q)) :
+  HasDerivAt (fun (ε : ℝ) => u * N ε / 2) (u * δN / 2) 0 ∧
+    ObeliskV6.Analysis.Information.CutBits.eta u * (u * δN / 2) = -(2 * Real.pi * ∑ i : ι, q i * H i)"
+ObeliskV6.Analysis.Memory.DesignGap.slice_gap,../../obelisk-v6/ObeliskV6/Analysis/Memory/DesignGap.lean,292,75168,"**takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`","ObeliskV6.Analysis.Memory.DesignGap.slice_gap (ε a' : ℝ) (hε : 4858763021242055e-18 ≤ ε)
+  (ha1 : 0.760308581336484998 ≤ a') (ha2 : a' ≤ 0.760308581336484999)
+  (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
+  (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) (a : ℝ) (hlo : 1 / √3 ≤ a) (hhi : a ≤ 1) :
+  (a - a') ^ 2 / 50000 ≤ ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a (1 / √3 / a) (1 / 2)"
+ObeliskV6.Analysis.Memory.DesignGap.design_gap,../../obelisk-v6/ObeliskV6/Analysis/Memory/DesignGap.lean,324,75177,"**takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`","ObeliskV6.Analysis.Memory.DesignGap.design_gap (ε a' : ℝ) (hε : 4858763021242055e-18 ≤ ε)
+  (ha1 : 0.760308581336484998 ≤ a') (ha2 : a' ≤ 0.760308581336484999)
+  (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
+  (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) (a b l : ℝ)
+  (hD : ObeliskV6.Analysis.Memory.BoundaryMemory.Domain a b l) :
+  (1 - 2 * l) * ε + l / 25000 * max ((max a (1 / √3) - a') ^ 2) ((min 1 (1 / √3 / b) - a') ^ 2) ≤
+    ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l"
+ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates,../../obelisk-v6/ObeliskV6/Analysis/Memory/DesignGap.lean,364,75188,"**takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.BM010PeakValue (inline hpeak)`, `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`","ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates (a' b' ε : ℝ) (ha1 : 0.760308581336484998 ≤ a')
+  (ha2 : a' ≤ 0.760308581336484999) (hb1 : 0.759363084097707267 ≤ b') (hb2 : b' ≤ 0.759363084097707268)
+  (hab : a' * b' = 1 / √3) (hε1 : 4858763021242055e-18 ≤ ε) (hε2 : ε ≤ 4858763021242056e-18)
+  (hpeak : ObeliskV6.Analysis.Memory.BoundaryMemory.dist a' b' (1 / 2) = ε)
+  (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
+  (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) : ObeliskV6.Analysis.Memory.BoundaryMemory.DesignOptimum"
+ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible,../../obelisk-v6/ObeliskV6/Analysis/Memory/ReversibleArchitecture.lean,88,80050,**takes an external certificate**: `ObeliskV6.Analysis.Memory.ReversibleArchitecture.GateClassification`,"ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible
+  (hcert : ObeliskV6.Analysis.Memory.ReversibleArchitecture.GateClassification) (a : ℝ) (h1 : 377 / 500 ≤ a)
+  (h2 : a ≤ 383 / 500) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+  (hM : ObeliskV6.Analysis.Memory.ReversibleArchitecture.Minimiser a M) :
+  ∃ (π : Fin 3 → ℝ),
+    (∀ (i : Fin 3), 0 < π i) ∧
+      ∑ i : Fin 3, π i = 1 ∧
+        (∀ (i j : Fin 3), π i * M.U i j = π j * M.U j i) ∧
+          (∀ (i j : Fin 3), π i * M.V i j = π j * M.V j i) ∧
+            (∀ (j : Fin 3), ∑ i : Fin 3, π i * M.U i j = π j) ∧
+              (∀ (j : Fin 3), ∑ i : Fin 3, π i * M.V i j = π j) ∧
+                (fun (i j : Fin 3) => ∑ k : Fin 3, M.U i k * M.V k j) ≠ fun (i j : Fin 3) =>
+                  ∑ k : Fin 3, M.V i k * M.U k j"
+ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector,../../obelisk-v6/ObeliskV6/Analysis/Memory/SpiralMemory.lean,184,80144,**takes a cited hypothesis**: `ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector`,"ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector (k : ℕ) (hk : 3 ≤ k)
+  (hsec : ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector k) (γ ω : ℝ) (hγ : 0 < γ) (hω : ω ≠ 0)
+  (Q : Fin k → Fin k → ℝ) (hQ : ∀ (i j : Fin k), i ≠ j → 0 ≤ Q i j) (hQ1 : ∀ (i : Fin k), ∑ j : Fin k, Q i j = 0)
+  (w : Fin k → ℂ) (hw : w ≠ 0)
+  (hev : ∀ (i : Fin k), ∑ j : Fin k, (↑(Q i j) : ℂ) * w j = (-(↑γ : ℂ) + (↑ω : ℂ) * Complex.I) * w i) :
+  Real.pi / Real.arctan (γ / |ω|) ≤ (↑k : ℝ)"
+ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central,../../obelisk-v6/ObeliskV6/Analysis/Memory/ExteriorBankProof.lean,100,80441,"**takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.BM010PeakValue (inline hpeak)`, `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`","ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central (a' b' ε : ℝ)
+  (ha1 : 0.760308581336484998 ≤ a') (ha2 : a' ≤ 0.760308581336484999) (hb1 : 0.759363084097707267 ≤ b')
+  (hb2 : b' ≤ 0.759363084097707268) (hab : a' * b' = 1 / √3) (hε1 : 4858763021242055e-18 ≤ ε)
+  (hε2 : ε ≤ 4858763021242056e-18) (hpeak : ObeliskV6.Analysis.Memory.BoundaryMemory.dist a' b' (1 / 2) = ε)
+  (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a') :
+  ObeliskV6.Analysis.Memory.BoundaryMemory.DesignOptimum"
+ObeliskV6.Analysis.NonlinearEquilibrium.nonlinear_null_equation,../../obelisk-v6/ObeliskV6/Analysis/NonlinearEquilibrium.lean,88,80659,**takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius`,"ObeliskV6.Analysis.NonlinearEquilibrium.nonlinear_null_equation {f0 f2 A0 A2 η ħ T : ℝ} (hf0 : 0 < f0) (hη : η ≠ 0)
+  (hħ : ħ ≠ 0) (hA0 : A0 = f0⁻¹ ^ 2) (hA2 : A2 = -2 * f2 / f0 ^ 3)
+  (clausius : ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius A0 A2 η ħ T) :
+  f2 = Real.pi / (ħ * η) * T * f0"
+ObeliskV6.Analysis.LadderBound.reading_essential,../../obelisk-v6/ObeliskV6/Analysis/LadderBound.lean,561,88432,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`","ObeliskV6.Analysis.LadderBound.reading_essential {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+  {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) ≠ 0 ∧
+    MvPolynomial.IsHomogeneous (Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)) (d + 2) ∧
+      ∀ (v : ObeliskV6.Analysis.LadderBound.V n),
+        v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)"
+ObeliskV6.Analysis.LadderBound.ladder_bound,../../obelisk-v6/ObeliskV6/Analysis/LadderBound.lean,584,88444,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`","ObeliskV6.Analysis.LadderBound.ladder_bound {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+  {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  2 ^ n - 2 ≤ d + 1"
+ObeliskV6.Analysis.LadderBound.ladder_reading,../../obelisk-v6/ObeliskV6/Analysis/LadderBound.lean,593,88453,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`","ObeliskV6.Analysis.LadderBound.ladder_reading {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+  {n d : ℕ} (hd : d + 1 = 2 ^ n - 2) {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)}
+  (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+  (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderBound.ladder_unique,../../obelisk-v6/ObeliskV6/Analysis/LadderBound.lean,603,88463,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`","ObeliskV6.Analysis.LadderBound.ladder_unique {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+  {n d : ℕ} (hd : d + 1 = 2 ^ n - 2) {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)}
+  (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+  (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f')
+  (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f') (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') :
+  ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')"
+ObeliskV6.Analysis.LadderBound.ladder_exists,../../obelisk-v6/ObeliskV6/Analysis/LadderBound.lean,678,88522,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`","ObeliskV6.Analysis.LadderBound.ladder_exists {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+  (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ) {n d : ℕ} (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+  ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+    ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+      ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+        ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+          Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderBound.ladder_three,../../obelisk-v6/ObeliskV6/Analysis/LadderBound.lean,731,88559,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`","ObeliskV6.Analysis.LadderBound.ladder_three {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+  {d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain 3 (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  6 ≤ d + 1 ∧
+    (d + 1 = 6 →
+      Θ 3 (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+        (ObeliskV6.Analysis.LadderBound.Sq1 3 : ObeliskV6.Analysis.LadderBound.R 3 → ObeliskV6.Analysis.LadderBound.R 3)
+          ObeliskV6.Analysis.LadderBound.y3)"
+ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_of_integral,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,249,88731,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`,"ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_of_integral
+  (h : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) :
+  ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo"
+ObeliskV6.Analysis.LadderBoundDischarge.integral_of_bocksteinExponentTwo,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,253,88738,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`,"ObeliskV6.Analysis.LadderBoundDischarge.integral_of_bocksteinExponentTwo
+  (h : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo) :
+  ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo"
+ObeliskV6.Analysis.LadderBoundDischarge.reading_essential_bock,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,321,88783,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderBoundDischarge.reading_essential_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+  (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) :
+  Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) ≠ 0 ∧
+    MvPolynomial.IsHomogeneous (Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)) (d + 2) ∧
+      ∀ (v : ObeliskV6.Analysis.LadderBound.V n),
+        v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_bock,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,342,88796,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+  (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) : 2 ^ n - 2 ≤ d + 1"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_pow,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,352,88805,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_pow {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+  (hnz :
+    ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) =>
+        2 ^ (n - 1) * f x) :
+  2 ^ n - 2 ≤ d + 1"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_reading_bock,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,358,88817,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderBoundDischarge.ladder_reading_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+  (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) :
+  Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_bock,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,369,88827,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+  {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+  (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f))
+  (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f')
+  (hvan' : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f')
+  (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f')) :
+  ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock (f - f')) ∧
+    ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) =>
+      2 ^ (n - 1) * (f - f') x"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_bock,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,386,88842,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`","ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ) {n d : ℕ}
+  (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+  ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+    ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+      ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f ∧
+        (∀ (m : ℕ) (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n),
+            ¬Function.Surjective (⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) →
+              ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) =>
+                2 ^ (m - 1) * ObeliskV6.Analysis.LadderBound.pullQ φ f x) ∧
+          ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+            ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f) ∧
+              Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_integral,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,417,88859,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`","ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_integral {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ)
+  (hI : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) {n d : ℕ}
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  2 ^ n - 2 ≤ d + 1"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_integral,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,422,88869,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`","ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_integral {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ)
+  (hI : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+  {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f)
+  (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f')
+  (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') : ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')"
+ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_integral,../../obelisk-v6/ObeliskV6/Analysis/LadderBoundDischarge.lean,429,88880,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`, `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`","ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_integral {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ)
+  (hI : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ)
+  {n d : ℕ} (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+  ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+    ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+      ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+        ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+          Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderExponentTwo.ladder_bound_q,../../obelisk-v6/ObeliskV6/Analysis/LadderExponentTwo.lean,469,93360,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderExponentTwo.ladder_bound_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  2 ^ n - 2 ≤ d + 1"
+ObeliskV6.Analysis.LadderExponentTwo.ladder_reading_q,../../obelisk-v6/ObeliskV6/Analysis/LadderExponentTwo.lean,474,93369,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderExponentTwo.ladder_reading_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+  {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderExponentTwo.ladder_unique_q,../../obelisk-v6/ObeliskV6/Analysis/LadderExponentTwo.lean,480,93378,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderExponentTwo.ladder_unique_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+  {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f)
+  (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f')
+  (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') : ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')"
+ObeliskV6.Analysis.LadderExponentTwo.ladder_exists_q,../../obelisk-v6/ObeliskV6/Analysis/LadderExponentTwo.lean,487,93388,"**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`","ObeliskV6.Analysis.LadderExponentTwo.ladder_exists_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ) {n d : ℕ}
+  (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+  ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+    ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+      ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+        ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+          Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n"
+ObeliskV6.Analysis.LadderExponentTwo.ladder_three_q,../../obelisk-v6/ObeliskV6/Analysis/LadderExponentTwo.lean,493,93400,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`,"ObeliskV6.Analysis.LadderExponentTwo.ladder_three_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+  (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {d : ℕ}
+  {f : ObeliskV6.Analysis.LadderBound.QCochain 3 (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+  (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+  6 ≤ d + 1 ∧
+    (d + 1 = 6 →
+      Θ 3 (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+        (ObeliskV6.Analysis.LadderBound.Sq1 3 : ObeliskV6.Analysis.LadderBound.R 3 → ObeliskV6.Analysis.LadderBound.R 3)
+          ObeliskV6.Analysis.LadderBound.y3)"
+ObeliskV6.Analysis.LadderQuillen.ladder_exists_of_sqOne,../../obelisk-v6/ObeliskV6/Analysis/LadderQuillen.lean,1042,94358,**takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.SqOneImage`,"ObeliskV6.Analysis.LadderQuillen.ladder_exists_of_sqOne
+  (hS : ObeliskV6.Analysis.LadderBound.SqOneImage ObeliskV6.Analysis.LadderQuillen.theta) {n d : ℕ} (hn : 2 ≤ n)
+  (hd : d + 1 = 2 ^ n - 2) :
+  ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+    ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+      ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+        ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+          ObeliskV6.Analysis.LadderQuillen.theta n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+            ObeliskV6.Analysis.LadderBound.L n"

@@ -1,0 +1,21 @@
+Twisted and untwisted tables, symmetric, silent and pair-balanced. Edge (4,39) in each.
+Untwisted representative 35. Twisted representatives 0 in number.
+Relabeled control, representative 34. Complete rows identical [0, 4, 5, 6, 7, 8, 16, 24, 32, 36, 37, 38, 39, 40, 48, 56]
+Signed expansion multiplied by 64 {1: -32, 2: 32, 33: 32, 34: 32}
+Any three of the four signed rows determine the target, no two of those four do.
+Patterns at 5 8 16 21 [('0000', 4), ('0001', 4), ('0010', 8), ('0100', 4), ('0101', 4), ('0111', 8), ('1000', 4), ('1001', 4), ('1011', 8), ('1100', 4), ('1101', 4), ('1110', 8)]
+Control rows passing the same quartet [34, 42, 50, 58]
+Omit 5 survivors [2, 7, 10, 15, 18, 23, 26, 31]
+Omit 8 survivors [14, 17, 22, 25, 33, 38, 41, 62]
+Omit 16 survivors [13, 29, 37, 53]
+Omit 21 survivors [34, 39, 42, 47, 50, 55, 58, 63]
+All triples, surviving row count -> frequency {4: 992, 8: 37620, 12: 928, 16: 2124}
+External XOR pairs 15 external positive refutations of size 4 224
+All 2016 pairs. Failures 1440 distinct missing profiles 510
+(edge, factorizations, external positive refutations) -> cases [((0, 2, 320), 480), ((0, 16, 320), 240), ((1, 2, 272), 480), ((1, 16, 224), 240)]
+m = 3 rows 64 four signed terms, refutation length 4 all shorter restrictions checked
+m = 4 rows 256 four signed terms, refutation length 5 all shorter restrictions checked
+m = 5 rows 1024 four signed terms, refutation length 6 upper certificate checked
+m = 6 rows 4096 four signed terms, refutation length 7 upper certificate checked
+m = 7 rows 16384 four signed terms, refutation length 8 upper certificate checked
+m = 8 rows 65536 four signed terms, refutation length 9 upper certificate checked

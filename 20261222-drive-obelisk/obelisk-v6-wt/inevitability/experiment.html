@@ -1,0 +1,74 @@
+<section id="lab" class="lab" aria-label="Matched experiment">
+ <div class="eyebrow">EXPERIMENT &nbsp; / &nbsp; 10 CELLS, 15 INPUTS</div>
+ <div class="labtitle">Change the inner connections</div>
+ <p>Each dot receives the three lines that end there. Line crossings have no effect. The first experiment joins inner neighbors. The second joins every other inner dot.</p>
+ <div class="choices">
+ <button type="button" id="two">Two messages</button>
+ <button type="button" id="three">Three messages</button>
+ <button type="button" id="next">Next solution →</button>
+ </div>
+ <div class="pair">
+ <div><h3>Pentagonal prism</h3><svg id="prism" viewBox="-147 -144 294 280" role="img"></svg><div id="pout"></div></div>
+ <div><h3>Petersen</h3><svg id="peter" viewBox="-147 -144 294 280" role="img"></svg><div id="sout"></div></div>
+ </div>
+ <div id="reason" aria-live="polite"></div>
+ <div class="minor" id="legend"></div>
+</section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const graphs=[1,2].map(s=>[...seq(5).map(i=>[i,(i+1)%5]),...seq(5).map(i=>[5+i,5+(i+s)%5]),...seq(5).map(i=>[i,i+5])])
+function solve(edges) {
+ const used=seq(10).map(()=>new Set()),out=[],a=[]
+ function visit(i){
+  if(i==15){out.push(a.slice());return}
+  const [u,v]=edges[i]
+  for(let k=0;k<(i?3:1);k++){
+   if(used[u].has(k)||used[v].has(k))continue
+   used[u].add(k);used[v].add(k);a.push(k);visit(i+1)
+   a.pop();used[u].delete(k);used[v].delete(k)
+  }
+ }
+ visit(0);return out
+}
+const answers=graphs.map(solve)
+const pt=seq(10).map(i=>{let t=2*Math.PI*(i%5)/5-Math.PI/2,d=i<5?126:65;return [d*Math.cos(t),d*Math.sin(t)]})
+let three=true,k=0
+function diagram(el,edges,vals,bad){
+ let svg='',tags=''
+ const paint=three?['#065e60','#aa4116','#4f51b0']:['#125f6a','#9a421c']
+ const words=three?['1','ω','ω²']:['1','−2']
+ edges.forEach(([a,b],i)=>{
+  let [x,y]=pt[a],[u,v]=pt[b],idx=vals[i]
+  const t=el.id==='peter'&&i>=5&&i<10?0.235:0.5
+  let xx=x+(u-x)*t,yy=y+(v-y)*t
+  svg+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="#fafbf7" stroke-width="9"/><path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+paint[idx]+'" stroke-width="4"/>'
+  tags+='<circle cx="'+xx+'" cy="'+yy+'" r="10" fill="'+paint[idx]+'"/><text text-anchor="middle" x="'+xx+'" y="'+(yy+4)+'" fill="white" font-weight="600" font-size="12">'+words[idx]+'</text>'
+ })
+ pt.forEach(([x,y],i)=>{
+  let warn=bad.includes(i)
+  tags+='<circle cx="'+x+'" cy="'+y+'" r="'+(warn?9:6)+'" fill="'+(warn?'#ffe1cf':'white')+'" stroke="'+(warn?'#b33214':'#163332')+'" stroke-width="2.6"/>'
+  if(warn)tags+='<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#aa3010">!</text>'
+ })
+ el.innerHTML=svg+tags
+ el.setAttribute('aria-label',el.id+' with '+bad.length+' failed local conditions')
+}
+function draw(){
+ $('two').setAttribute('aria-pressed',!three);$('three').setAttribute('aria-pressed',three)
+ $('next').disabled=!three
+ graphs.forEach((edges,j)=>{
+  const list=answers[j],a=three?(list.length?list[k]:answers[0][k]):seq(15).map(i=>i<10?0:1)
+  let bad=seq(10).filter(v=>{
+   const b=a.filter((_,i)=>edges[i].includes(v))
+   return three?new Set(b).size!==3:b.reduce((t,i)=>t+(i?-2:1),0)!==0
+  })
+  diagram($(j?'peter':'prism'),edges,a,bad)
+  $(j?'sout':'pout').textContent=three?(j?list.length+' solutions · '+bad.length+' failed cells shown':'Solution '+(k+1)+' of '+list.length+' · all pass'):'10 of 10 sums vanish'
+ })
+ $('reason').textContent=three?'Every dot must see 1, ω and ω² once each. Copying the prism values onto the rewired graph fails at the marked dots. Exhaustive search also rules out every other assignment on Petersen.':'The signed values around each dot are 1, 1 and −2. They sum to zero in both graphs, giving the same two-message code.'
+ $('legend').textContent=three?'The search fixes one line at 1 to remove the arbitrary common phase. Conjugate solutions count separately.':'Line labels are signed kernel entries. Input probabilities are proportional to their absolute values here.'
+}
+$('two').onclick=()=>{three=false;draw()};$('three').onclick=()=>{three=true;draw()}
+$('next').onclick=()=>{k=(k+1)%answers[0].length;draw()};draw()
+})()
+</script>

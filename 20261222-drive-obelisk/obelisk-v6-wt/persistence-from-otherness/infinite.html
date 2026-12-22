@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Escaping Pair Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;padding:0 3.4% 28px;margin:auto}
+header,nav,.row,.ends,footer{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+header,.ends,footer{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:560;color:var(--muted)}nav a:hover{color:var(--mint)}
+small,.brand{font:580 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.17em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,4.7vw,62px);line-height:1.1;letter-spacing:-.055em;font-weight:640;margin:22px 0 11px}
+p{color:var(--muted);font-size:15px}.intro{font-size:clamp(16px,1.4vw,19px);max-width:980px}
+b,strong{font-weight:610;color:var(--text)}h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;font-weight:600}h3{font-size:18px;line-height:1.32;letter-spacing:-.015em;font-weight:600}
+button{font:550 14px system-ui;cursor:pointer;background:#112236;color:var(--text);border:1px solid #314861;border-radius:8px;padding:7px 12px;min-height:36px}
+button:hover{background:#19344c}button[aria-pressed=true]{color:var(--mint);border-color:#328675;background:#143534}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.row{gap:7px}input{accent-color:var(--mint)}svg{display:block;width:100%;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;background:#091623}svg:active{cursor:grabbing}
+.tools{margin:22px 0 14px}.tools small{margin-right:4px}
+.work{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(400px,1fr);gap:17px}
+.slab{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.bar{padding:15px 19px}.bar button{font-size:13px;padding:6px 11px;min-height:32px}
+.under{font-size:13px;color:var(--muted);gap:9px}
+.slide{width:92px;vertical-align:middle}
+.info{padding:19px 22px;display:flex;flex-direction:column}
+.row button.mini,button.mini{font-size:13px;min-height:31px;padding:5px 9px}
+button:disabled{opacity:.42;cursor:default}
+input[type=range]{cursor:pointer;min-width:0;margin:0;vertical-align:middle}
+input[type=text]{background:#091623;border:1px solid #35526e;border-radius:7px;font:600 16px var(--mono);letter-spacing:.055em;color:var(--text);padding:7px 10px;text-transform:uppercase;width:100%;min-width:0}
+label{font:550 13px var(--mono);color:var(--muted)}
+.wordControl{display:grid;grid-template-columns:minmax(142px,1fr) auto auto auto;gap:6px;flex:1;min-width:260px}
+.slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.slider b{font:610 14px var(--mono);color:var(--mint);min-width:22px;text-align:right}
+.slider input{width:100%}
+#size{width:105px}
+#badge{font:610 14px var(--mono);color:var(--mint)}
+#word{font:600 16px var(--mono);letter-spacing:.025em;overflow-wrap:anywhere}
+#scrub{padding:0 18px 15px}
+#scrub input{width:100%}
+#scrub b{font:600 14px var(--mono)}
+#group{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+#group div+div{border-left:1px solid var(--line);padding-left:14px}
+#group b{display:block;font:620 17px var(--mono);margin-top:3px}
+.box{border-radius:11px;border:1px solid #263e53;background:#091623;padding:11px 14px;margin:11px 0}
+.box .ends{margin:4px 0 7px}
+#tone{font:640 20px var(--mono)}
+#tail{font:620 16px/1.65 var(--mono);letter-spacing:.035em}
+.info h3{margin:2px 0 5px;font-size:17px}
+.sep{border-top:1px solid var(--line);margin:16px 0}
+#erase{background:var(--mint);color:#06202a;font-weight:650}
+.info .slider{margin-top:10px}
+#diag{font:610 15px/1.6 var(--mono);color:#e1eeff}
+#limit{font-size:12px;margin-top:7px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+article{padding:17px 19px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+article h3{margin:6px 0 8px}article p{font-size:14px}article p+p{margin-top:7px}
+.formula{font:580 14px/1.6 var(--mono);color:var(--mint)}
+footer{padding-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:975px){.work,.cards{grid-template-columns:1fr}.bar,.info{padding:14px}.tools{justify-content:flex-start}.wordControl{flex-basis:100%}.info h2{font-size:21px}}
+@media(max-width:520px){nav{gap:8px}.brand{font-size:11px}nav a{font-size:12px}button{font-size:13px}.tools{gap:9px}.wordControl{grid-template-columns:minmax(95px,1fr) auto auto auto;gap:4px}.wordControl button,.bar button{font-size:12px;padding:6px 8px}.slider{gap:7px}.slide{width:65px}#group{padding:11px 13px;gap:5px}#group b{font-size:14px}#group div+div{padding-left:9px}small{font-size:10px}.bar h2{font-size:19px}#scrub{padding:0 13px 15px}#tone{font-size:18px}.row{gap:6px}#erase{font-size:12px}#tail{font-size:15px}.box{padding:10px}.slider label{font-size:12px}}
+</style>
+<main>
+<header><span class="brand">Obelisk &nbsp; / &nbsp; Persistence</span><nav><a href="index.html">Persistence ↗</a><a href="Escape.lean">Lean proof ↗</a></nav></header>
+<h1>The Escaping Pair Theorem</h1>
+<p class="intro">Choose any finite group of starting levels. One sequence can merge them all. Choose the sequence first and infinitely many distinguishable futures remain. <strong>There is no fixed pair that survives every sequence.</strong></p>
+<div class="ends tools">
+ <div class="slider"><label for="size">Bound B</label><input id="size" type="range" min="1" max="32" value="4"><b id="bound">4</b></div>
+ <div class="row"><button id="merge">Merge 0 to B</button><button id="example">Example</button></div>
+ <div class="wordControl"><input type="text" id="custom" aria-label="Common continuation using X and Z" maxlength="36" spellcheck="false" value="XXZZZZZZ"><button id="X" style="color:var(--x)">+ X</button><button id="Z" style="color:var(--z)">+ Z</button><button id="undo">Undo</button></div>
+</div>
+<div class="work">
+ <section class="slab">
+  <div class="bar ends"><h2>A finite window</h2><div class="row"><button id="flat" aria-pressed="false">Collapse depth</button><button id="reset">Reset view</button><button id="export">Save SVG</button></div></div>
+  <svg id="space" viewBox="0 0 740 494" role="img" tabindex="0" aria-label="Paths plotted by question count, current level and starting level. Drag or use arrow keys to rotate." xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="bar ends under"><span>Drag to rotate · Collapse depth to see identical levels coincide.</span><label>Zoom &nbsp;<input id="zoom" type="range" class="slide" min="62" max="164" value="100"></label></div>
+  <div class="slider" id="scrub"><button id="play" class="mini">Play</button><input id="step" type="range" min="0" max="8" value="8" aria-label="Step through the sequence"><b id="position"></b></div>
+  <div id="group"><div><small>Group at this step</small><b id="groupNow" style="color:var(--x)"></b></div><div><small>Pair at this step</small><b id="pairNow"></b></div></div>
+ </section>
+ <section class="slab info">
+  <div class="ends"><small>One common continuation</small><span id="badge"></span></div>
+  <h2 id="word"></h2>
+  <p id="plain"></p>
+  <div class="box"><small>Group at the finish</small><div class="ends"><b id="tone"></b></div><p id="summary"></p></div>
+  <h3>Two higher starting levels</h3>
+  <p>After fixing the word, select two starts above its length. Both stay high enough that no boundary exception affects a move.</p>
+  <div class="slider"><label for="offset">Extra height</label><input id="offset" type="range" min="0" max="22" value="0"><b id="offsetRead"></b></div>
+  <div class="slider"><label for="gap">Gap</label><input id="gap" type="range" min="1" max="8" value="1"><b id="gapRead"></b></div>
+  <div class="box"><div id="tail"></div><p id="formula"></p></div>
+  <div class="ends"><button id="erase">Merge this pair too</button><small id="nextBound"></small></div>
+  <p id="limit"></p>
+  <div class="sep"></div>
+  <h3>Distinguish the two final levels</h3>
+  <p id="prepare"></p>
+  <div id="diag"></div>
+  <p id="witness"></p>
+ </section>
+</div>
+<section class="cards">
+ <article><small>01 / Two questions</small><h3>The rule at each level</h3><p><b style="color:var(--x)">X</b> reads the parity of the current level and adds 2. <b style="color:var(--z)">Z</b> reads 1 exactly at levels 1 and 2. It moves 0, 1, 2, 3 to 0, 1, 1, 0 respectively and subtracts 1 above 3.</p><p>Both questions repeat their answers immediately. Every level can reach every other level.</p></article>
+ <article><small>02 / Choose the starts first</small><h3>Erase any finite group</h3><p>Let B be an upper bound on the starts. Two X questions put every start at level 4 or higher. The next B + 2 Z questions take each to 3, then 0, where it stays.</p><p class="formula">0 ≤ n ≤ B &nbsp; → &nbsp; final level 0</p></article>
+ <article><small>03 / Choose the word first</small><h3>Find a surviving pair</h3><p>Let L be the word length and K the number of X questions. For every nonnegative h the starting and ending levels obey</p><p class="formula">L + 3 + h &nbsp; → &nbsp; 3 + 3K + h</p><p>Increasing h preserves the difference exactly. Every fixed finite sequence leaves an infinite family.</p></article>
+</section>
+<footer><span>Level labels are coordinates of this example. The distinguishing test uses only adjacent answer changes.</span><div class="row"><a href="Escape.lean">Proof</a> · <a href="index.html">Persistence</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),svg=$('space'),mint='#62eac6',pink='#ff849e',white='#edf5ff',blue='#62d9ff',gold='#ffbd6b',purple='#af9cff'
+let flat=false,B=4,w='XXZZZZZZ',k=8,extra=0,gap=1,az=-.52,el=.36,zoom=1,drag=null,timer=null
+function ask(n,q){
+ if(q==='X')return [n%2,n+2]
+ return [Number(n===1||n===2),n<2?n:n===2?1:n===3?0:n-1]
+}
+function run(n,word){
+ const levels=[n],answers=[],changes=[]
+ for(const q of word){
+   const [bit,next]=ask(n,q);answers.push(bit)
+   if(answers.length>1)changes.push(bit^answers.at(-2))
+   levels.push(next);n=next
+ }
+ return {levels,answers,changes,end:n}
+}
+const resetWord=b=>'XX'+'Z'.repeat(b+2)
+function model(){
+ const group=Array.from({length:B+1},(_,i)=>run(i,w)),L=w.length,K=[...w].filter(q=>q==='X').length
+ const h=Math.max(0,B+1-L-3)+extra,p=L+3+h,q=p+gap
+ const first=run(p,w),second=run(q,w),all=group.concat([first,second])
+ const peak=Math.max(...all.flatMap(a=>a.levels)),a=first.end,b=second.end
+ const prep='XX'+'Z'.repeat(a+1),probe=(b-a)%2===1?'XZ':'ZXZ'
+ const left=run(a,prep+probe),right=run(b,prep+probe)
+ return {group,L,K,h,p,q,first,second,all,peak,a,b,prep,probe,left,right}
+}
+function draw(){
+ const d=model(),L=d.L||1,max=d.peak
+ const scale=zoom,co=flat?1:Math.cos(az),si=flat?0:Math.sin(az),ca=flat?1:Math.cos(el),sa=flat?0:Math.sin(el)
+ function xyz(step,level,start){
+   const x=416*(step/L-.5),y=255*(level/max-.5),z=224*(start/d.q-.5)
+   const u=co*x+si*z,r=co*z-si*x
+   return [363+u*scale,247-(ca*y-sa*r)*scale,sa*y+ca*r]
+ }
+ const num=x=>x.toFixed(2)
+ let source='<rect width="740" height="494" fill="#091623"/>'
+ function line(a,b,c,width,alpha=1,dash=''){
+  source+='<line x1="'+num(a[0])+'" y1="'+num(a[1])+'" x2="'+num(b[0])+'" y2="'+num(b[1])+'" stroke="'+c+'" stroke-width="'+width+'" opacity="'+alpha+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>'
+ }
+ function label(a,t,c,size=15,anchor='start'){
+  source+='<text x="'+num(a[0])+'" y="'+num(a[1])+'" fill="'+c+'" stroke="#091623" stroke-width="5" paint-order="stroke" text-anchor="'+anchor+'" font-family="monospace" font-size="'+size+'" font-weight="600">'+t+'</text>'
+ }
+ function circle(a,r,c,border,width,alpha=1){
+  source+='<circle cx="'+num(a[0])+'" cy="'+num(a[1])+'" r="'+r+'" fill="'+c+'" stroke="'+border+'" stroke-width="'+width+'" opacity="'+alpha+'"/>'
+ }
+ const origin=xyz(0,0,0),t=xyz(L,0,0),height=xyz(0,max,0),depth=xyz(0,0,d.q)
+ for(let i=0;i<=L;i++)line(xyz(i,0,0),xyz(i,0,d.q),'#3b5773',1,.45,'3 5')
+ for(const h of [...new Set([0,3,Math.floor(max/2),max])]){
+   line(xyz(0,h,0),xyz(L,h,0),'#40607b',1,.6,'3 5')
+   line(xyz(0,h,0),xyz(0,h,d.q),'#40607b',1,.6,'3 5')
+ }
+ for(let z of [0,B,d.q])line(xyz(0,0,z),xyz(L,0,z),'#4a6380',1.35,.55)
+ for(let z of [0,d.q])for(let x of [0,L])line(xyz(x,0,z),xyz(x,max,z),'#47627b',1,.5,'4 5')
+ line(origin,t,blue,1.9,.75);line(origin,height,mint,1.9,.75);line(origin,depth,purple,1.9,.75)
+ label([height[0],height[1]-11],'level '+max,mint,14,'middle')
+ if(!flat)label([depth[0]-4,depth[1]+21],'start '+d.q,purple,14,'middle')
+ label([t[0]+9,t[1]+14],'step '+d.L,blue,14)
+ if(k!==0&&k!==d.L){
+  line(xyz(k,0,0),xyz(k,0,d.q),white,1.35,.8)
+  line(xyz(k,0,d.q),xyz(k,max,d.q),white,1.35,.7,'4 4')
+ }
+ const paths=d.all.map((s,i)=>({s,i,z:xyz(0,s.levels[k],s.levels[0])[2]}))
+ const groupColor=i=>'hsl('+(188+66*i/B)+',88%,74%)'
+ const tint=i=>i<=B?groupColor(i):i===B+1?mint:gold
+ for(const {s,i} of paths.sort((a,b)=>a.z-b.z)){
+   const dots=s.levels.map((y,x)=>xyz(x,y,s.levels[0])),c=tint(i),pair=i>B
+   for(let j=1;j<dots.length;j++)line(dots[j-1],dots[j],c,pair?3.2:2,j<=k?(pair?1:.85):.18)
+   for(let j=0;j<dots.length;j++)if(j!==k)circle(dots[j],pair?2.85:1.9,c,'none',0,j<k?.82:.25)
+   if(pair)circle(dots[k],9,'#091623',c,1.5)
+   circle(dots[k],pair?5.3:4,c,white,1.1)
+ }
+ const ends=[d.first,d.second].map(s=>xyz(k,s.levels[k],s.levels[0]))
+ for(let i=0;i<2;i++){
+   const p=ends[i],color=i?gold:mint,sign=i?1:-1
+   const target=[p[0]+20,p[1]-sign*32]
+   line(p,target,color,1.1,.77)
+   label([target[0]+6,target[1]+5],String([d.first,d.second][i].levels[k]),color,17)
+ }
+ label([20,29],'B = '+B+'   ·   STEP '+k+' / '+d.L,white,15)
+ label([719,29],'L = '+d.L+'   ·   K = '+d.K,white,15,'end')
+ if(flat)label([370,50],'DEPTH COLLAPSED',purple,14,'middle')
+ label([20,471],'●  GROUP 0…'+B,blue,15)
+ label([290,471],'●  START '+d.p,mint,15)
+ label([500,471],'●  START '+d.q,gold,15)
+ svg.innerHTML=source
+}
+function paintStep(){
+ const {group,first,second}=model()
+ $('step').value=k;$('position').textContent=k+' / '+w.length
+ const count=new Set(group.map(p=>p.levels[k])).size
+ $('groupNow').textContent=count===1?'1 level · '+group[0].levels[k]:count+' levels'
+ $('pairNow').innerHTML='<span style="color:'+mint+'">'+first.levels[k]+'</span> and <span style="color:'+gold+'">'+second.levels[k]+'</span>'
+ draw()
+}
+function paint(){
+ const d=model(),levels=new Set(d.group.map(s=>s.end)),merge=levels.size===1
+ $('size').value=B;$('bound').textContent=B;$('custom').value=w
+ $('badge').textContent='L = '+d.L+' · K = '+d.K
+ $('word').innerHTML=[...w].map((q,i)=>'<span style="color:'+(q==='X'?blue:gold)+'">'+q+'</span>').join('')||'ε'
+ $('plain').textContent=w===resetWord(B)?'Two X questions followed by '+(B+2)+' Z questions. All starts receive exactly the same word.':'An edited word. The graph shows every start from 0 through '+B+' and two higher starts chosen after the word.'
+ $('tone').textContent=merge?'Merged at '+d.group[0].end:levels.size+' final levels'
+ $('tone').style.color=merge?mint:white
+ $('summary').textContent=merge?'The '+(B+1)+' starts from 0 to '+B+' now have identical futures.':'Some of the '+(B+1)+' starts retain different futures. Select Merge 0 to B to erase this entire group.'
+ $('offset').value=extra;$('gap').value=gap;$('offsetRead').textContent=extra;$('gapRead').textContent=gap
+ $('tail').innerHTML='<span style="color:'+mint+'">Start '+d.p+' → finish '+d.a+'</span><br><span style="color:'+gold+'">Start '+d.q+' → finish '+d.b+'</span>'
+ $('formula').textContent='Their gap stays '+gap+' at every step. The two heights h are '+d.h+' and '+(d.h+gap)+'.'
+ $('erase').disabled=d.q>32;$('nextBound').textContent='Next B = '+d.q
+ $('limit').textContent=d.q>32?'The next group exceeds this viewer’s bound of 32. The proof covers every finite bound.':'Raise B to include this pair. A new pair survives higher up.'
+ $('prepare').textContent='From each finish, ask X twice and then Z '+(d.a+1)+' times. This brings them to 3 and '+(3+gap)+'.'+(gap%2===0?' Ask one more Z.':'')
+ $('diag').innerHTML='XZ changes &nbsp; <span style="color:'+mint+'">'+d.left.changes.at(-1)+'</span> and <span style="color:'+gold+'">'+d.right.changes.at(-1)+'</span>'
+ $('witness').textContent='Only the last comparison in this test is needed to distinguish them.'
+ $('step').max=w.length;$('step').disabled=$('play').disabled=$('undo').disabled=w.length===0
+ $('X').disabled=$('Z').disabled=w.length>=36
+ paintStep()
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='Play'}
+function load(v){stop();w=v.toUpperCase().replace(/[^XZ]/g,'').slice(0,36);k=w.length;paint()}
+$('size').oninput=e=>{B=+e.target.value;load(resetWord(B))}
+$('merge').onclick=()=>load(resetWord(B))
+$('example').onclick=()=>{B=4;extra=0;gap=1;load(resetWord(B))}
+$('erase').onclick=()=>{B=model().q;extra=0;gap=1;load(resetWord(B))}
+$('offset').oninput=e=>{extra=+e.target.value;paint()}
+$('gap').oninput=e=>{gap=+e.target.value;paint()}
+$('custom').oninput=e=>load(e.target.value)
+$('X').onclick=()=>load(w+'X');$('Z').onclick=()=>load(w+'Z');$('undo').onclick=()=>load(w.slice(0,-1))
+$('play').onclick=()=>{
+ if(timer!==null){stop();return}
+ if(k===w.length)k=0
+ $('play').textContent='Pause';paintStep()
+ timer=setInterval(()=>{k++;paintStep();if(k===w.length)stop()},Math.max(170,Math.min(560,4900/w.length)))
+}
+$('step').oninput=e=>{stop();k=+e.target.value;paintStep()}
+svg.onpointerdown=e=>{if(flat)toggle();drag=[e.clientX,e.clientY,az,el];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.008;el=drag[3]+(e.clientY-drag[1])*.008;draw()}}
+svg.onpointercancel=svg.onpointerup=svg.onlostpointercapture=()=>drag=null
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();if(flat)toggle();az+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;el+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+$('zoom').oninput=e=>{zoom=+e.target.value/100;draw()}
+function toggle(){flat=!flat;$('flat').setAttribute('aria-pressed',flat);$('flat').textContent=flat?'Restore depth':'Collapse depth';draw()}
+$('flat').onclick=toggle
+$('reset').onclick=()=>{if(flat)toggle();az=-.52;el=.36;zoom=1;$('zoom').value=100;draw()}
+$('export').onclick=()=>{
+ const s='<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="5341" viewBox="0 0 740 494">'+svg.innerHTML+'</svg>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));a.download='escape-B'+B+'-'+k+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+paint()
+</script>
+</html>

@@ -1,0 +1,23 @@
+Timing.md replay. Run python3 -B bounds.py with Python 3.9+ and no dependencies.
+Placement inputs: r=1..7, L=3..10, U=1..12 plus kr and k(2^r-1), deduplicated.
+Exact partitions and gate budgets: {'dropped': 726, 'parity': 456, 'layered': 726, 'repeated': 726} (parity when U<=kr).
+Full-price arithmetic: h=1..32, L=1..16, B=2Lh+1, 0<=r<=h. 8960 cases.
+Thresholds: L=3..18, r=1..24, U=1..100. 38400 cases.
+For U>=k, layered gap <=5 bits and repeated-column gap <=3 bits: 37056 cases.
+Full witness: L=3, h=r=5, B=31, k=1. Words 00000..11111, copies 1..31 in order.
+s, H, D, M = 7 27 108 7811548138660323964293660672
+First 992 odd primes p with 3^p>2M^2+1. First and last: 127 8123
+m=(3^p-1)/2. All 992 distinct, odd, coprime to 3, m>M^2. Angles v=pi/m, x=3pi/m.
+Least positive even CRT times n with n=-bit mod p. Coordinates left to right.
+Time bit lengths: [11402, 11403, 11403, 11403, 11402]
+SHA256 of comma-separated lowercase hexadecimal times, no prefixes or newline: 4024ee76a0946070a22b7be87b2effa308cdf754a2c2daa96b64683066fadbfb
+Drop 01010. Copy j joins the j-th remaining word in ascending order.
+One shared partition: 31 labels, each with 31 own starts and one extra.
+Verified 4960 CRT congruences, four-wire records, and corrected answers.
+Programs by gate count: {0: 45, 1: 30, 2: 32, 3: 48} corrections: 80
+Menus checked by size: {0: 1, 1: 5, 2: 10, 3: 10, 4: 5, 5: 1} budgets 1..3.
+Conditional on the written lower bound, all menus of size r cost r bits.
+Full menu at L=3: 17 <= optimum labels <= 31. Both endpoints cost five bits.
+Scope: finite placements, integer inequalities and modular decoding using the correction rule.
+Excluded: the general two-exchange correction lemma, cyclotomic independence,
+the written lower proof, and any exhaustive search over real-constant programs.

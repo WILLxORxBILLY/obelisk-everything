@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>The Fifteen Mark Theorem</title>
+<style>
+*{box-sizing:border-box}body{background:#091422;color:#f4f6ff;font:16px/1.5 system-ui;margin:auto;max-width:1300px;padding:3vw}h1{font:500 clamp(32px,4vw,58px) Georgia;margin:10px 0}header,aside{display:flex;gap:18px;flex-wrap:wrap;align-items:center}small,label{color:#a7c3d9}strong{color:#60e5cd}select,button{font:inherit;color:white;background:#13263b;padding:8px;border:1px solid #42617b;border-radius:6px}svg{width:100%;touch-action:none;cursor:grab;background:#0e1d30;border-radius:14px;margin:16px 0}p{max-width:820px;color:#c0d2e4}input{accent-color:#60e5cd;vertical-align:middle}b{color:#ffd297}button{cursor:pointer}text{user-select:none}
+</style>
+<small>OBELISK　 /　 COMPOSITION　04</small>
+<h1>The Fifteen Mark Theorem</h1>
+<p>Can a binary question hide the selected pair? Every edge joins two answers that must agree for the pair to stay hidden. A color marks one connected component. A single color forces a constant answer.</p>
+<header>
+<label>Directions　<select id="dirs"><option>15 · All</option><option>12 · Orthogonal omissions</option><option>11 · Best depth 3</option><option>5 · Best depth 4</option><option>4 · Basis</option></select></label>
+<label>Pair　<select id="pair"></select></label>
+<label>Depth　<input type=range min=0 max=7 value=1 id="depth"> <b id="r"></b></label>
+<button id="hard">Find hardest pair</button></header>
+<svg viewBox="0 0 1100 495" id="scene" aria-label="Rotatable graph of reachable pairs"></svg>
+<aside><strong id="stats"></strong><label><input type=checkbox id="tree" checked> Spanning forest only</label><button id="save">Save vector</button></aside>
+<p id="cut"></p>
+<small>Drag to rotate both cubes. Each label gives the first four bits. The fifth makes parity even. Left and right fix the leading bit at 0 and 1. Coordinates display the other three bits. Zero is excluded. Rings mark the starting pair. Depth counts nested flips.</small>
+<script>
+const $=id=>document.getElementById(id), X=Array.from({length:15},(_,i)=>i+1),bits=x=>x.toString(2).padStart(4,'0'),odd=x=>x.toString(2).split('1').length%2===0,mask=x=>x+16*odd(x),B=(x,y)=>odd(mask(x)&mask(y))
+const sets=[X,X.filter(x=>![12,2,14].includes(x)),[3,5,6,9,10,12,15,1,2,4,7],[3,5,9,1,14],[3,6,12,8]]
+for(const x of X)for(const y of X)if(x<y)$('pair').add(new Option(bits(x)+' / '+bits(y)+'   ·   B = '+Number(B(x,y)),[x,y]))
+$('pair').value='3,5'
+const colors=['#60e5cd','#ffb566','#bc9bff','#ff819b','#89c7ff','#e2ed83','#d59974','#68b3ab','#e4acda','#a5f0b2','#e87e55','#9aabdc','#f6e8ce','#a8a6a1']
+function graph(pair,r){
+ let P=[0,...X],E=[],seen=new Set(),root=x=>P[x]==x?x:root(P[x]),D=sets[$('dirs').selectedIndex],front=[pair]
+ for(let i=0;i<=r;i++){
+ let next=[]
+ for(let [x,y] of front){
+ let key=Math.min(x,y)*16+Math.max(x,y)
+ if(seen.has(key))continue
+ seen.add(key)
+ let a=root(x),b=root(y)
+ E.push([x,y,a!=b])
+ P[b]=a
+ for(let z of D)next.push([B(x,z)?x^z:x,B(y,z)?y^z:y])
+ }
+ front=next
+ }
+ let groups=[...new Set(X.map(root))].map(a=>X.filter(x=>root(x)==a))
+ return {E,groups}
+}
+let yaw=.53,pitch=.34,svg=$('scene')
+function draw(){
+ let pair=$('pair').value.split(',').map(Number),r=+$('depth').value,{E,groups}=graph(pair,r),c=groups.length
+ $('r').textContent=r
+ $('stats').textContent=c+' component'+(c==1?'':'s')+'　 /　 '+(2**(c-1)-1)+' hiding questions up to reversal'
+ $('cut').textContent=c==1?'Every nonconstant question separates this pair within the selected depth.':'One hiding question answers yes exactly on '+groups[0].map(bits).join(', ')+'. All other marks answer no.'
+ let pts={},s=''
+ for(let n of X){
+ let x=n&1?1:-1,y=n&2?1:-1,z=n&4?1:-1,h=z*Math.cos(yaw)-x*Math.sin(yaw)
+ pts[n]=[(n&8?815:285)+132*(x*Math.cos(yaw)+z*Math.sin(yaw)),244+132*(y*Math.cos(pitch)-h*Math.sin(pitch)),colors[groups.findIndex(g=>g.includes(n))]]
+ }
+ for(let [a,b,keep] of E){
+ if(!keep&&$('tree').checked)continue
+ let [x,y,color]=pts[a],[u,v]=pts[b]
+ s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" opacity="'+(keep?.68:.18)+'" stroke-width="'+(keep?3:1.5)+'"/>'
+ }
+ for(let a of X){
+ let [x,y,color]=pts[a]
+ s+='<g transform="translate('+x+' '+y+')">'+(pair.includes(a)?'<circle r="31" fill="#0e1d30" stroke="white" stroke-width="2"/>':'')+'<circle r="25" fill="'+color+'"/><text text-anchor="middle" y="5" font-family="monospace" font-weight="bold" font-size="15" fill="#091422">'+bits(a)+'</text></g>'
+ }
+ svg.innerHTML=s
+}
+for(let id of ['pair','tree','depth','dirs'])$(id).oninput=draw
+$('hard').onclick=()=>{
+ let max=-1
+ for(let opt of $('pair').options){
+ let i=0
+ while(i<=7&&graph(opt.value.split(',').map(Number),i).groups.length>1)i++
+ if(i>max){max=i;$('pair').value=opt.value}
+ }
+ $('depth').value=max-1;draw()
+}
+svg.onpointerdown=e=>svg.setPointerCapture(e.pointerId)
+svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.009;pitch-=e.movementY*.009;draw()}}
+$('save').onclick=()=>{
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 495"><rect width="1100" height="495" fill="#0e1d30"/>'+svg.innerHTML+'</svg>'],{type:'image/svg+xml'}))
+ a.download='components.svg';a.click()
+}
+draw()
+</script>

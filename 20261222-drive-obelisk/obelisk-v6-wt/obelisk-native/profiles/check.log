@@ -1,0 +1,17 @@
+Exhaustive table comparison, 1 to 5 ordered bins including unused bins
+ k    profiles    impossible    loop    no-loop    ambiguous no-loop    max cut
+ 1          55            20       0         35                    0          1
+ 2         371           189      35        147                   21          2
+ 3        1742          1016     371        355                  109          3
+ 4        6376          4001    1899        476                  206          4
+ 5       19490         12804    6348        338                  171          5
+ 6       51990         35245   16636        109                   55          6
+Total ordered margin pairs checked 80024
+Two occurrences, no duplication, two different tables (zero-based bins) [((0, 1), (1, 2)), ((0, 2), (1, 1))]
+Five occurrences, six compatible cells (bins below start at one)
+  radial (1, 1, 1, 2, 0, 0) vertical (0, 0, 2, 1, 1, 1) surplus [1, 2, 1, 2, 1]
+  clique [(1, 3), (2, 3), (3, 3), (4, 4), (4, 5), (4, 6)]
+  complete tables 9 unit cut size 6
+  clique fits in a single row False
+Every predicted value attained for k=1 through 30
+All finite checks passed.

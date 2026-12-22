@@ -1,0 +1,56 @@
+
+\newpage
+\head{17. Eliminate the mass before comparison}
+A direct test uses one event in the final static exterior. Take an
+orthonormal time axis, radial and transverse spatial axes and fix the
+orientation of the electric comparison. Let $a_*,b_*$ be the radial and
+transverse curvature coefficients of page 16, and let $E$ be half the
+oriented determinant phase per unit area of the time--radial face.
+
+\panel{\lead{A local consistency relation.} For nonzero field the three
+readings determine both geometric quantities without a supplied mass or
+charge,
+\[
+ \boxed{\displaystyle
+ \widehat\kappa=\frac{-2(a_*+2b_*)}{E^2},\qquad
+ \widehat m=-r^3(a_*+3b_*).}
+\]
+Indeed $a_*=2m/r^3-3\kappa E^2/2$ and
+$b_*=-m/r^3+\kappa E^2/2$. This uses the static spherical solution
+with zero cosmological constant. At zero field only the numerator of the
+first expression can be tested for vanishing.}
+
+The sign change acts on the phase alone in this comparison. The
+dimensionless ratio of two inferred couplings at different radii must be one
+if the same calibration works at both radii. In particular the test needs
+no input from the initial mass. It still needs a common normalization of
+the electromagnetic phase and energy.
+
+\sub{A finite test on the reconstructed links}
+The program \texttt{invariant.py} uses four rectangles based at the same
+vertex in each coordinate plane. Weighting each by its orientation and
+averaging cancels first-order position offsets. The table shows raw
+estimates and the separate Richardson estimate
+$(4\widehat\kappa_h-\widehat\kappa_{2h})/3$. All values use the positive
+pulse. The negative pulse gave the same displayed estimates.
+
+\begin{center}
+\small
+\begin{tabular}{rr|rrr}
+$r$&$h$&$\widehat\kappa_h$&$\widehat m_h$&Extrapolated coupling\\\hline
+10&$1/4$&.578817&.970582&---\\
+10&$1/16$&.973558&.998155&.999968\\
+10&$1/64$&.998347&.999885&1.000000\\
+20&$1/4$&.146612&.968566&---\\
+20&$1/16$&.946374&.998025&.999923\\
+20&$1/64$&.996646&.999876&.999998
+\end{tabular}
+\end{center}
+
+The first guessed absolute error bound $1.1h^2$ for the coupling failed
+all 20 charged cases. The numerator cancels terms of order $r^{-3}$ to
+extract a term of order $r^{-4}$. This amplifies discretization errors
+at large radii. Raw errors still fell by factors between 3.98 and 4.01
+on step halving for these tests. This is numerical evidence for convergence.
+The input exposure was selected for $\kappa=1$. Recovering one here is
+an internal consistency check, not a measurement of Newton's constant.

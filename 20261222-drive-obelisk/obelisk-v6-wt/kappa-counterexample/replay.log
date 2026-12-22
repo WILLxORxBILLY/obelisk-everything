@@ -1,0 +1,82 @@
+Active labels 35 presentation dimension 10 line dependencies 1
+u = 6 quotients 1 rank needed 4 rank histogram [(0, 1)]
+u = 7 quotients 15 rank needed 6 rank histogram [(0, 15), (2, 45)]
+u = 8 quotients 35 rank needed 8 rank histogram [(0, 35), (2, 645), (4, 742), (6, 50)]
+Visited 1533 quotient/form pairs. No four-qubit lift.
+Single deletions with four-qubit witnesses 26
+128 fixed 16-dimensional Hermitian involutions. Neutral detectors are identities.
+Offsets also implementable in the first sector: [0, 2, 4, 6, 8, 10, 12, 14, 49, 51, 53, 55, 57, 59, 61, 63]
+262144/262144 Bell correlations exactly equal, including the neutral row and column.
+26 triples, 78 pair choices, 312 scaled projectors and 936 challenge identities passed.
+Full menu: explicit 5-qubit lift with two extra X coordinates from bits [1, 4]
+Verified single deletions by explicit signed Pauli labels and all shifts: [(3, 8), (4, 18)]
+Deletions reaching three qubits: [10, 11, 13, 15, 16, 17, 19, 25]
+Printed lines, signs, permutation, eight-line dependency, shared labels and deletion groups passed.
+Two copies: 3969 cross-copy products checked for both zero encodings.
+1 copies | triples 26 | lift 32 | device 16 | ratio 2
+2 copies | triples 4021 | lift 1024 | device 128 | ratio 8
+3 copies | triples 11985 | lift 32768 | device 1024 | ratio 32
+4 copies | triples 23918 | lift 1048576 | device 8192 | ratio 128
+5 copies | triples 39820 | lift 33554432 | device 65536 | ratio 512
+6 copies | triples 59691 | lift 1073741824 | device 524288 | ratio 2048
+7 copies | triples 83531 | lift 34359738368 | device 4194304 | ratio 8192
+8 copies | triples 111340 | lift 1099511627776 | device 33554432 | ratio 32768
+Full enumeration of 2^19 forms on the ten-dimensional active presentation
+qubits, rank, presentation dimension -> count
+(5, 6, 10) -> 50
+(5, 8, 10) -> 6544
+(5, 10, 10) -> 136192
+(6, 0, 10) -> 1
+(6, 2, 10) -> 45
+(6, 4, 10) -> 742
+(6, 6, 10) -> 10202
+(6, 8, 10) -> 286000
+(7, 2, 10) -> 330
+(7, 4, 10) -> 7206
+(7, 6, 10) -> 71988
+(8, 4, 10) -> 4988
+Totals by cost [(5, 142786), (6, 296990), (7, 79524), (8, 4988)]
+'PairMemory.Cert.grid_swap' depends on axioms: [propext]
+'PairMemory.Cert.eleventh_line' depends on axioms: [propext, Quot.sound]
+'MemoryInvariant.gap' depends on axioms: [propext, Quot.sound]
+'MemoryInvariant.sector_bound' depends on axioms: [propext, Quot.sound]
+'MemoryInvariant.matching_cost' depends on axioms: [propext, Quot.sound]
+PASS. Both enumerations and both Lean modules replayed.
+Portable replay with extracted comparison definitions
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Recursive.only_bit' depends on axioms: [Quot.sound]
+'Recursive.first_triangle' depends on axioms: [propext, Quot.sound]
+'Recursive.unique' depends on axioms: [propext, Quot.sound]
+'Recursive.alternating' does not depend on any axioms
+'Recursive.triangle' does not depend on any axioms
+'Recursive.no_cut' does not depend on any axioms
+'Recursive.complete' does not depend on any axioms
+'Recursive.consistent' does not depend on any axioms
+'Recursive.fusion' does not depend on any axioms
+'Recursive.stable' depends on axioms: [Quot.sound]
+'Response.identity' depends on axioms: [Quot.sound]
+'Response.recover' depends on axioms: [Quot.sound]
+'Response.substitute' does not depend on any axioms
+'Response.compatible' does not depend on any axioms
+'Response.copies' depends on axioms: [propext, Quot.sound]
+'Response.Algebra.all_pairs' depends on axioms: [propext, Quot.sound]
+'Response.Algebra.exact' depends on axioms: [propext, Quot.sound]
+'Response.Algebra.separated_iff' depends on axioms: [propext, Quot.sound]
+'Response.Algebra.presentation' depends on axioms: [propext, Quot.sound]
+'Response.Algebra.respects' does not depend on any axioms
+'Response.Algebra.flip_auto' depends on axioms: [propext]
+'Response.Algebra.twice' depends on axioms: [propext]
+'Response.Algebra.move' depends on axioms: [propext]
+'Response.Algebra.intrinsic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.decomposes' does not depend on any axioms
+'Response.Algebra.hide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.reveal' depends on axioms: [propext]
+'Response.Algebra.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMemory.bothBits' does not depend on any axioms
+'Response.Algebra.all_commute' does not depend on any axioms
+'PairMemory.two_cells' depends on axioms: [propext, Quot.sound]
+'PairMemory.Cert.grid_swap' depends on axioms: [propext]
+'PairMemory.Cert.eleventh_line' depends on axioms: [propext, Quot.sound]
+PASS: Lean modules and finite controls.
+PASS

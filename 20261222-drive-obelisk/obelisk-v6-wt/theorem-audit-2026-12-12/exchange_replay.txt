@@ -1,0 +1,246 @@
+Checking minimum-recovery/reverse/verify.py
+Ten determinants in lexicographic order: 1 2/3 -2/3 -2/3 -1/3 -2/3 1/3 2/3 2/3 -1/3
+Fifth projections: -1/9 7/9
+11 unit ties verified. Reduced matrix rank 11. Inverse row norms:
+1 2 1 14 2 1 2 15 1 1 1
+Uniform component bounds on the cube: 3 17 18
+Numerical example, gamma=log(2), initial v=X, fixed reference X
+t   coherence   fold_bits     fixed_gap     self_gap      fixed_scale  self_scale
+0   0.5         1.0000000e+00 8.1704166e-02 8.1704166e-02            9            9
+1   0.25        1.8872188e-01 2.0131243e-02 5.0151718e-03           36          144
+2   0.125       4.5565997e-02 5.0151718e-03 3.1310751e-04          144         2304
+3   0.0625      1.1300592e-02 1.2527021e-03 1.9567892e-05          576        36864
+4   0.03125     2.8196011e-03 3.1310751e-04 1.2229881e-06         2304       589824
+6   0.0078125   1.7611740e-04 1.9567892e-05 4.7772959e-09        36864    150994944
+8   0.001953125 1.1006918e-05 1.2229881e-06 1.8661312e-11       589824  38654705664
+Checking minimum-recovery/focusing/verify.py
+35/35 four-ray determinants nonzero. Smallest absolute value: 576
+Two indistinguishable sources on the first six rays:
+  a = [2/721, -690/103, 838/103, 2] readings = [1036800/519841, 194688/519841, 288/10609, 2592, 56448, 460800, 1213021497888/519841]
+  a = [1440/721, -546/103, 810/103, 0] readings = [1036800/519841, 194688/519841, 288/10609, 2592, 56448, 460800, 1212348718368/519841]
+7/7 deletions reveal an exact ambiguity.
+Measured circulation density = b(u)
+Transverse tidal matrix = Matrix([[(b(u)**2 - 4*d(u) - 4*h(u))/4, -e(u)], [-e(u), (b(u)**2 + 4*d(u) - 4*h(u))/4]])
+Only possibly nonzero Ricci entry, uu = (b(u)**2 - 4*h(u))/2
+Scalar curvature = 0. Wave equation = 0. At h=0, Ric = T/2 for every profile.
+Control h=b²/4, d=e=0 has identical circulation and zero tide.
+Checking minimum-recovery/selection/verify.py
+SymPy 1.14.0
+Profile span determinant 6/125 . Replication acceleration and score invariance passed.
+Position and velocity matched. Separation multipliers cosh(u) and 1.
+First two records [15, 3, 3, 3] [30, 6, 6, 6]
+[98, 10, 10, 10] adjacent scores 19/16 19/16 first to third 233/128
+[60, 12, 12, 12] adjacent scores 19/16 19/16 first to third 59/32
+Gap 3/128
+Checking minimum-recovery/counts/verify.py
+SymPy 1.14.0
+Raw mismatch 3,-1,-1,-1. Squared response 9,1,1,1.
+Lift, recovery and profile sign reversal verified
+Rational example: [1, 1, 1, 1] [2, 1, 1, 1] [11/3, 1, 1, 1]
+Pulled-back metric and 256 constant-curvature identities verified
+Matched initial data. Relative separation is cosh(u) vs 1.
+Checking minimum-recovery/sufficiency/verify.py
+SymPy 1.14.0
+Groups: 30 transitive: 9 nontransitive: 21
+All 24 single-generator extensions of the named exchanges checked.
+(13, 13, 12, 12) 41/27, 17/18, 2261/2700 rate 937/1250
+(15, 17, 2, 20) 41/27, 17/18, 89/108 rate 37/54
+(30, 4, 1, 1) 1, 35/36, 29/24 rate 7/24
+(6, 4, 1, 1) 1, 49/36, 55/24 rate 5/8
+Both decoders checked for every positive four-bin bag with entries 1..9 (6561).
+Concrete panel formula holds symbolically for arbitrary probe.
+Metric connection for lambda=1, replication, speed and general conformal correction checked.
+One-mixture formula and squared normalized score checked.
+Tied/uniform proper time ratio at lambda=0: sqrt(6)/3 ~ 0.816496580927726 ; at lambda=1: 1
+Checking minimum-recovery/geometry/verify.py
+Lie span of two phase clocks, determinant = 1
+det of the two real output columns = cos(t)/2 + 1/2
+At pi, coherent output for X = 0, incoherent norm squared = 1.
+Pooled entropy second derivative in bits = -w**2/(9*log(2))
+Opposite null Ricci at identity for f=c(1-Re U22) = 1/2 - 2*c
+A scale with period pi/8 evades midpoint tests with halves of length pi/8.
+Inversion derivative = m - [a,b].
+Checking minimum-recovery/local-reversal/verify.py
+SymPy 1.14.0
+[12, 4, 1, 1] mismatch pairs: 162 of 324 rate 1/2
+[30, 4, 1, 1] mismatch pairs: 378 of 1296 rate 7/24
+[6, 4, 1, 1] mismatch pairs: 90 of 144 rate 5/8
+All local displacements on the selected ray reflect as d -> -d.
+Replication score and W = -grad(log f)/2 verified in four coordinates.
+Tangent acceleration defect for lambda=1: [1/27, -28/27, -16/27, -16/27, -8] squared norm 8/9
+Checking minimum-recovery/frontier/verify.py
+Cell 4 profiles; 6 pairs; 0 at 2; 3 of 3 positive pairs represented
+  positive edges by L: {'1': 3} and by support: {1: 3}
+  complete partners at each reference (including itself): 4
+Two planes 16 profiles; 120 pairs; 0 at 2; 60 of 60 positive pairs represented
+  positive edges by L: {'1': 60} and by support: {1: 60}
+  complete partners at each reference (including itself): 16
+Latin 36 profiles; 630 pairs; 0 at 2; 0 of 315 positive pairs represented
+  positive edges by L: {'13/3': 3, '5': 312} and by support: {33: 315}
+  complete partners at each reference (including itself): 1
+Twisted 64 profiles; 2016 pairs; 1440 at 2; 288 of 1008 positive pairs represented
+  positive edges by L: {'1': 288, '2': 720} and by support: {1: 288, 4: 720}
+  4 XOR 39 signed basis: [(1, -32), (2, 32), (33, 32), (34, 32)]
+  complete partners at each reference (including itself): 2
+Switched 64 profiles; 2016 pairs; 192 at 2; 528 of 1008 positive pairs represented
+  positive edges by L: {'1': 528, '2': 96, '5/2': 384} and by support: {1: 528, 4: 96, 8: 384}
+  complete partners at each reference (including itself): 8
+Lift (12, 13, {'origin': 0}) 144 profiles; 10296 pairs; 0 at 2; 180 of 5148 positive pairs represented
+  positive edges by L: {'1': 180, '16/3': 48, '17/3': 194, '3': 940, '37/9': 172, '41/9': 120, '47/9': 336, '65/9': 24, '67/9': 184, '7': 192, '7/3': 104, '71/9': 80, '79/9': 1454, '80/9': 56, '9': 1064} and by support: {1: 180, 6: 104, 9: 940, 31: 172, 36: 120, 53: 384, 54: 192, 58: 194, 66: 192, 78: 96, 81: 60, 84: 544, 87: 268, 90: 910, 93: 792}
+Lift (24, 25, {'origin': 2}) 144 profiles; 10296 pairs; 0 at 2; 186 of 5148 positive pairs represented
+  positive edges by L: {'1': 186, '16/3': 18, '17/3': 84, '19/3': 78, '23/3': 16, '25/3': 92, '3': 980, '31/9': 72, '37/9': 252, '38/9': 52, '41/9': 74, '47/9': 196, '58/9': 10, '67/9': 74, '7/3': 76, '71/9': 358, '79/9': 1008, '80/9': 68, '9': 1454} and by support: {1: 186, 6: 76, 9: 980, 14: 72, 31: 304, 36: 74, 53: 214, 58: 84, 75: 88, 78: 732, 81: 78, 84: 314, 87: 820, 90: 502, 93: 388, 99: 236}
+Lift (10, 16, {}) 64 profiles; 2016 pairs; 576 at 2; 336 of 1008 positive pairs represented
+  positive edges by L: {'1': 336, '2': 288, '5/2': 384} and by support: {1: 336, 4: 288, 8: 384}
+Lift (10, 16, {'split': True}) 64 profiles; 2016 pairs; 528 at 2; 264 of 1008 positive pairs represented
+  positive edges by L: {'1': 264, '11/4': 96, '13/4': 96, '2': 264, '4': 64, '5/2': 64, '7/2': 128, '9/2': 32} and by support: {1: 264, 4: 264, 7: 64, 16: 224, 18: 128, 21: 32, 24: 32}
+Lift (32, 33, {}) 256 profiles; 32640 pairs; 0 at 2; 11424 of 16320 positive pairs represented
+  positive edges by L: {'1': 11424, '23/8': 3456, '29/8': 1152, '5/2': 288} and by support: {1: 11424, 8: 288, 32: 4608}
+Checking forcing/recursion/verify.py
+Checked 60 rational ports including infinity and both poles.
+Checked 3840 triples for matrix action, involution and both transports.
+Paired replies agree with squaring. Repeating T(x) agrees with T(E(x)).
+Two occurrences implement the translation and swap, including poles.
+E(-7) = 7/24, E(5) = -5/12, shared-anchor exchange returns 1.
+Nonexistence of a rational preimage of 1 is an unbounded Lean theorem.
+Checking forcing/composition/verify.py
+Reversal, partner and two-valued selector checked on 60 inputs.
+Answers on is, isn't, both, neither: no, no, yes, yes.
+All 14 informative yes/no assignments on the frame admit separation.
+Budget 0: 6 different profiles on the four named inputs, including empty.
+Budget 1: 12 different profiles on the four named inputs, including empty.
+Budget 2: 16 different profiles on the four named inputs, including empty.
+Prior signed count at neither: [1, 1, 2, 0] before translation and [0, 0, 3, 1] after.
+Checked the original count identity on 6561 signed input pairs.
+Checking forcing/reversibility/verify.py
+Two raw controlled exchanges and the symmetric four-register family verified.
+Triples: 216 involution checks. Four registers: 1296 recoveries and initialized lifts.
+Five registers: both directions verified on 1024 states including nonblank memory.
+64 distinct complete starts all give (0, 0) simultaneously.
+At (1, 3), simultaneous gives (2, -2), left first (2, -1), right first (-3, -2).
+Both sequential orders invert by reversing the order on all 16 named pairs.
+64 directed loop-free graphs on three vertices, 25 acyclic.
+425 sufficient coordinate sets checked on 64 starts each.
+87 insufficient coordinate sets witnessed by four colliding starts each.
+Checking forcing/execution/verify.py
+Term size  1,   47 gates, 4 scratch ports allocated
+All 64 named triples and eight off-initialization states passed.
+Term size  0,   10 gates, 4 scratch ports allocated
+Term size  0,   10 gates, 4 scratch ports allocated
+Term size  1,   47 gates, 4 scratch ports allocated
+Term size  1,   47 gates, 4 scratch ports allocated
+Term size  3,  329 gates, 6 scratch ports allocated
+Term size  4,  329 gates, 7 scratch ports allocated
+Term size 10, 1457 gates, 9 scratch ports allocated
+Term size 10, 1457 gates, 9 scratch ports allocated
+Term size 16, 5781 gates, 9 scratch ports allocated
+Read-only leaves, clean outputs and reverse execution verified.
+Checking forcing/bisection/verify.py
+Signed controls: 24. Centralizer: 4. No square root. Orbit of P under centralizer: 2.
+All 64 cyclic orders divisible by 4 through 256: parity, depth and all pair products passed.
+Reduction modulo sqrt(2): MX,MZ -> identity. F,G -> odd permutations.
+624 signed integer bags: both raw substitutions agree with the rotations.
+MX^7 approximates the positive half, uniform error < 1/10.
+F^2 MX^104 approximates the positive half, uniform error < 1/1000.
+MX^349 approximates the positive half, uniform error < 1/100.
+MX^520 approximates the positive half, uniform error < 1/1000.
+Exact midpoint V reaches (B+C)/sqrt(2), conjugates P to FP, and moves A.
+Both candidate lift squares have field norm 1/8, excluding either exact root in the lift group.
+Checking forcing/dynamics/verify.py
+SymPy 1.14.0
+Cyclic products 1 possible ranks [4]
+Cyclic products 2 possible ranks [7]
+Cyclic products 3 possible ranks [9]
+The kernel equals the three-dimensional commutator image.
+Whole exchanges: 24 maps, no square root of F.
+axis sign 1 transverse sign 1 word trace -1/2 axis orbit rank 3, same-answer probability sqrt(2)/4 + 1/2
+axis sign 1 transverse sign -1 word trace -1/2 axis orbit rank 3, same-answer probability 1/2 - sqrt(2)/4
+axis sign -1 transverse sign 1 word trace -1/2 axis orbit rank 3, same-answer probability sqrt(2)/4 + 1/2
+axis sign -1 transverse sign -1 word trace -1/2 axis orbit rank 3, same-answer probability 1/2 - sqrt(2)/4
+Integer observations agree for all n. Half-step yes rates: [sqrt(2)/4 + 1/2, 1/2 - sqrt(2)/4]
+Checking forcing/transfer/verify.py
+One register: 961 pairs. (first, second, total) in T powers: [(2, 2, 0), (2, 2, 4)]
+Six unordered gate pairs (centrality relative to the pair): {'trivial': 3, 'central': 2, 'noncentral': 1}
+Encoded U,V and inverses: 7225 ordered loop pairs, three starts each.
+UUU, VV prefix forms: [(3, 0, 0), (3, 2, 6), (0, 2, 6), (0, 0, 6)]
+VV, UUU prefix forms: [(0, 2, 0), (3, 2, 0), (3, 0, -6), (0, 0, -6)]
+Record programs: 14641 ordered pairs. Four probes separate 89 bags.
+Quadratic commutator and complement: 6561 label and input pairs.
+Direct command table: 5329 input pairs. Joint copies give 1, 16, 81, 256.
+Checking forcing/grouping/verify.py
+Four definition bodies agree with reduction (whitespace ignored).
+64 signed record pairs agree on incidence contrast, B and K.
+Five silences have rank 5. Signed maximal minors: (0, -1, -1, -1, 1, 0)
+6,561 bag pairs checked. Fixed-probe collision gives 1 vs 2.
+Both bracket conventions agree on 32,805 label and bag triples.
+4,096 probe and input pairs, 8 distinct local laws. Pair outputs 3 vs 5, triple outputs 0 vs 7.
+Checking forcing/duplication/verify.py
+Checked 60 port inputs, four initial target values, and 1024 arbitrary register states.
+Crossed event on the copied ports in order is, isn't, both, neither: (False, False, True, True)
+All four nonconstant one-exclusion patterns verified against 26244 exact signed-record exchanges.
+Original signed mark and H definitions match the local replay.
+Checking forcing/second/verify.py
+First comparison: O followed by O admits I, O or D.
+27 chains yield 16 ordered products with one output each.
+Chains per product: {1: 6, 2: 9, 3: 1}
+SQL joins match the set calculation, including witness multiplicities.
+All six active labelings agree with v6 add, chiB and qCone.
+Refinements on (0,X,Z,XZ): [(0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 0), (0, 1, 1, 1)]
+Only (0,1,1,1) gives all active changes equal values.
+Matrix lift: 8 signed elements, all products, squares and commutation signs verified.
+Checking forcing/frontier/mixed.py
+as × ABst gives 2(e+f)²+d².   a × s gives −ef.
+Silence alone through five letters: 1474 pairs, no separation.
+Joint answers through seven letters: 13040 pairs.
+Cheapest nonempty masks: {1: 3, 2: 3, 3: 6, 4: 2, 5: 5, 6: 5}
+Sharp costs: 6 for nonscalar direction, 8 for integral closure.
+Checking forcing/frontier/index_check.py
+Signed word pairs including a / bbs: 5476 matched the table and H.
+Diagonal silence tests ('a', 'b', 's', 't', 'ab', 'as', 'at') have rank 14. All seven six-test subsets have rank 12.
+I and H survive the seven tests on additive substitutions.
+Common updates with entries -3 through 3: 21 of 2401, all in Z[J].
+Nonzero responses in [-8,8]^2: 288 finite quotients verified. Origin has infinite index.
+a / bbs gives (2,1), (-1,4) and nine classes distinguished by 4u+v modulo 9.
+Checking forcing/frontier/generators.py
+a x s   generates=True   coefficients=(0, 0, 0, -1, 0, 0)
+bT x aBs   generates=True   coefficients=(2, 2, 1, 3, -1, 1)
+a x bs   generates=False   coefficients=(0, 2, 0, -1, 0, 1)
+Canonical pairs through nine letters: 73472
+Cheapest costs by nonempty rejection mask: {1: 3, 2: 4, 3: 7, 4: 4, 8: 3, 12: 7, 23: 5, 31: 9, 46: 5, 47: 9, 48: 2, 54: 6, 59: 8, 61: 8}
+Minimum cost to exclude six rivals: 10
+Checking forcing/transfer/rigidity.py
+1x1      64 pairs     0 false zeros     0 missed zeros
+1x2     512 pairs     0 false zeros     0 missed zeros
+2x1     512 pairs     0 false zeros     0 missed zeros
+1x3    4096 pairs     0 false zeros     0 missed zeros
+3x1    4096 pairs     0 false zeros     0 missed zeros
+1x4   32768 pairs     0 false zeros     0 missed zeros
+2x2    4096 pairs   128 false zeros     0 missed zeros
+4x1   32768 pairs     0 false zeros     0 missed zeros
+Identical flat labels ['A', '-B', 'B', '-A']
+count(as, bt) = 8    count(a, btsB) = 0
+Checking forcing/computation/search.py
+0 internal vertices, 1 column sets, 0 successful maximal graphs
+1 internal vertices, 75 column sets, 0 successful maximal graphs
+2 internal vertices, 2,775 column sets, 0 successful maximal graphs
+3 internal vertices, 67,525 column sets, 0 successful maximal graphs
+4 internal vertices, 1,215,450 column sets, 2 successful maximal graphs
+Edges after fixing the frame and guards: Ba Fb Tc ab ad bc bd xb xc yd za
+x y z | a b c d
+F F T | F T B B
+F T T | F T B B
+T F T | F B F T
+T T F | T B F F
+Edges after fixing the frame and guards: Ba Fb Tc ab ad bc bd xd yb yc za
+x y z | a b c d
+F F T | F T B B
+F T T | F B F T
+T F T | F T B B
+T T F | T B F F
+Minimum: four internal vertices. Both solutions have unique extensions.
+All eleven inner constraints and three Boolean guards are essential.
+All 5476 input pairs, 20001 shifts and 27905 distinct programs through depth 16 verified.
+The nine classes are 0 through 8 copies of b. The ninth copy returns to zero.
+a / bbs: 9 returning classes, 12 gates.
+U^3 V^3 U^-3 V^-3
+Program normal form (0, 0, 9)
+Complete

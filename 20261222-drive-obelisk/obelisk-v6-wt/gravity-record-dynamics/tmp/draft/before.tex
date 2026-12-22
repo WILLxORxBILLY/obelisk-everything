@@ -1,0 +1,669 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.96in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152E48}
+\definecolor{pine}{HTML}{006753}
+\definecolor{wash}{HTML}{EAF5EF}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{18}{22}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{pine}\sffamily\bfseries\large #1\par}}
+\newcommand{\lead}[1]{\textcolor{pine}{\textbf{#1}}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\kk}{(k,k)}
+{\color{ink}\sffamily\bfseries\fontsize{26}{30}\selectfont Charge and otherness\par}
+{\color{pine}\sffamily\large What can change while every gravitational reading stays fixed?\par}
+\medskip
+Send two copies of the same two-component amplitude around a loop in an
+antisymmetric state. Compare them with a coherent reference that reaches
+the same endpoint. Separately, send a Hermitian record around the loop.
+There is a precise way to reverse the phase of the pair while preserving
+the transformation of every such record, even on a network of noncommuting
+loops.
+
+\panel{\lead{An exact answer for two ports.}
+Allow every complex linear link $U$ with $|\det U|=1$. The only continuous
+group automorphisms preserving $H\mapsto UHU^\dagger$ pointwise are the
+identity and
+\[
+                  \boxed{C(U)=(\det U)^{-1}U.}
+\]
+The second exchanges the two signs of the determinant phase.
+In three or more complex dimensions only the identity survives the same
+requirements. The group assumption matters. On Obelisk's original
+determinant-one links $C$ acts trivially.}
+
+\sub{The gravitational result}
+Identify the phase curvature with an electric field and ask whether one
+spacetime can fit all light beams during a charged pulse. Under the local
+response assumptions on pages 5--6, a constant-charge stage followed by
+a changing-charge stage forces one coupling $\kappa$ for electric energy and
+the incoming stream. Even a continuous nonlinear dependence on the local
+radial electric field is fixed. In the stated normalization the result is
+\[
+ f(v,r)=1-\frac{2m(v)}{r}+\frac{\kappa q(v)^2}{2r^2},
+ \qquad 2m'(v)=\kappa L(v).
+\]
+Reversing the entire charge history reverses the phase reading and leaves
+the geometry unchanged. Reversing one charge relative to a fixed background
+can change both the total field energy and the geometry.
+
+\sub{The open physical question}
+A coherent detector converts the loop phase into a pair of probabilities.
+Its optimal memory cost gives exactly the null Maxwell stress at leading
+order, up to a detector constant. Equating the resulting bit budget to the
+area of a physical beam requires a further dynamical principle. Pages 8--10
+give the operational theorem, the extra principle and a countermodel.
+The geometry here is conditional. Neither the value of Newton's constant
+nor a unified theory follows from the exchange of labels.
+
+\newpage
+\head{1. Which other transport is possible?}
+On a real coefficient plane use the exchange $X$ and the sign reversal $Z$,
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Z=\mathrm{diag}(1,-1),
+ \quad J=XZ,\quad J^2=-I,\quad XJX=-J .
+\]
+On this plane $X(uI+vJ)X=uI-vJ$. This implements phase reversal in the
+coefficient construction of the neighboring \textit{One law} study. The
+coefficient plane is separate from the two positions it multiplies.
+Extending the coefficients continuously and allowing all cone-preserving
+complex linear lifts are choices. A binary swap alone generates a finite
+group.
+
+\sub{An exact classification}
+Let $d\ge2$. Put $\LL_d=\{U\in\mathrm{GL}_d(\mathbb C):|\det U|=1\}$
+and $\pi(U)H=UHU^\dagger$ on every Hermitian $H$. This is the full
+complex linear group preserving $\det H$ in this action, by
+$\det(\pi(U)H)=|\det U|^2\det H$. If $W$ acts trivially, $H=I$ gives
+unitarity. It then commutes with all Hermitian matrices and hence with
+all matrix units, so $W=zI$, $|z|=1$. The converse is immediate.
+
+Suppose $\alpha$ is a continuous automorphism with $\pi\alpha=\pi$.
+Then $\alpha(U)=\chi(U)U$ for a continuous circle character $\chi$.
+Every elementary shear $I+tE_{ij}$ is a commutator in $\SL_d(\mathbb C)$.
+Conjugate a shear by the diagonal matrix with entries $2,1/2$ in slots
+$i,j$ and ones elsewhere, then multiply by the inverse shear. This triples
+the parameter. The shears generate $\SL_d$ by elimination, since signed
+row swaps and reciprocal scalings are products of shears. Indeed
+$U(a)L(-1/a)U(a)$ has off-diagonals $a,-1/a$ and zeros on the diagonal
+for the upper and lower shears $U,L$. Multiplication by the same word
+at $a=-1$ gives $\mathrm{diag}(a,1/a)$.
+
+Thus $\chi$ factors continuously through the determinant, using the
+section $z\mapsto\mathrm{diag}(z,1,\ldots,1)$. A continuous circle
+character is $z^n$ for an integer $n$. Lift its value on $e^{it}$ to an
+angle vanishing at zero. The additive defect is continuous in $2\pi\mathbb Z$,
+hence zero. The angle is linear and periodicity gives integral slope.
+
+\panel{On the center $\alpha(zI)=z^{1+dn}I$. Injectivity forces
+$1+dn=\pm1$. The sole nonidentity possibility is $d=2,n=-1$.
+It does work, since $\det C(U)=(\det U)^{-1}$ and $C^2=1$.
+The proof fixes each Hermitian action and requires a single rule for the
+whole group. Arbitrary graph relabelings have no such uniqueness.}
+
+\newpage
+\head{2. How to read the sign}
+Write $U=zS$ with $S\in\SL_2(\mathbb C)$ and $z^2=\det U$. The two choices
+$(z,S)$ and $(-z,-S)$ describe the same link. Then $C(zS)=z^{-1}S$.
+Equivalently $C(U)=J U^{-T}J^{-1}$. This is a rule for changing a
+transport. Entrywise conjugation of a general spin matrix also changes
+its action on Hermitian forms. A swap of the two position labels alone
+does not perform $C$.
+
+\sub{The smallest phase comparison that removes the spin transport}
+For the normalized alternating vector $w=(|01\rangle-|10\rangle)/\sqrt2$,
+\[
+             (U\otimes U)w=(\det U)w .
+\]
+This follows by expansion, or by $U J U^T=(\det U)J$. A single copy
+has no invariant vector since $-I\in\SL_2$. For two copies diagonal
+reciprocal scalings leave only $|01\rangle,|10\rangle$, and an upper
+shear forces opposite coefficients. The invariant line is unique.
+Any invariant vector in $2j$ copies picks up $(\det U)^j$.
+
+For two paths with common endpoints use
+$D=\det(U_{\rm ref}^{-1}U_{\rm sig})=u+iv$. Changes of endpoint frames
+cancel. A coherent equal superposition of the paths gives the path qubit
+$(|0\rangle+D|1\rangle)/\sqrt2$. Its Pauli means are $u,v$.
+With the same path orientation and a fixed quadrature convention, $C$
+sends $(u,v)$ to $(u,-v)$. Reversing the comparison also reverses the sign.
+An isolated pair has no observable global phase.
+
+\panel{\lead{Exact finite example.} Take
+$A=\frac{3+4i}{5}\left(\begin{smallmatrix}1&1+i\\0&1\end{smallmatrix}\right)$
+and $B=\frac{5-12i}{13}\left(\begin{smallmatrix}1&0\\2-i&1\end{smallmatrix}\right)$.
+The two orders have different Hermitian actions. Both give
+$\det(AB)=(3713-2016i)/4225$. The other transport changes the second
+mean from $-2016/4225$ to $+2016/4225$ while preserving both actions.}
+
+The pair sees twice the scalar phase angle. Together $\pi(U)$ and
+$\det U$ determine $U$ up to sign. On a connected graph, independent
+edge signs modulo vertex signs leave one bit per independent cycle,
+as fixing a spanning tree shows. A globally chosen square root may fail.
+
+General boosts are nonunitary on a qubit. The comparison assumes coherent
+access to the unit-modulus action on the alternating line. For heralded
+arms of positive amplitudes $a,b$, the visibility falls to $2ab/(a^2+b^2)$.
+This qualification matters for a physical implementation.
+
+
+\newpage
+\head{3. From a link to a signed field}
+For a smooth family of small links use the connection
+$\mathcal B=\omega+\ii A I$, $\tr\omega=0$, $A$ real.
+The two readings separate before any field equation is used,
+\[
+ \mathcal R=d\mathcal B+\mathcal B\wedge\mathcal B
+       =d\omega+\omega\wedge\omega+\ii\FF I,\qquad \FF=dA .
+\]
+The derivative of $C$ subtracts $\tr(\mathcal B)I$, so $A\mapsto-A$.
+The determinant of an oriented infinitesimal loop gives
+$\arg D=2\FF(u,w)\,\delta a+o(\delta a)$ for a rectangle spanned by
+$u,w$ with parameter area $\delta a$. This uses the convention for
+links on page 11. The determinant on a closed boundary of faces cancels
+edge by edge. On a smooth local branch $d\FF=0$.
+
+\sub{What supplies the other Maxwell equation?}
+Declare a local flux two-form $\HH$ and require that its net flux out of
+each three-cell equals the signed current through it. The oriented
+boundary of a boundary vanishes, hence the current is conserved. In a
+smooth limit the balance is $d\HH=\mathcal J$, $d\mathcal J=0$.
+This is extra physics. Take a homogeneous vacuum with a real linear,
+derivative-free constitutive law that commutes with proper Lorentz
+transformations. In an oriented orthonormal frame,
+\[
+                  \HH=a\FF+b\,{*}\FF .
+\]
+Indeed rotations force four scalar blocks on electric and magnetic
+three-vectors. A boost mixes the two by opposite cross products,
+so the diagonal blocks agree and the off-diagonal blocks have opposite
+signs. These are precisely $I,*$ on two-forms. For constant $a,b$ and
+$b\ne0$, rescale the current to obtain $d{*}\FF=\mathcal J/b$.
+The exact linear calculation in \texttt{field.py} has rank 34 on 36 unknowns.
+
+\sub{What does charge mean here?}
+For a compact scalar phase $z$ a continuous one-dimensional response is
+$z^n$. Composition adds the integer weights. Reversing the phase exchanges
+$n$ and $-n$. A representation $S\mapsto R(S)$ combined with $z^n$
+descends through $(S,z)\sim(-S,-z)$ precisely if $R(-I)=(-1)^n I$.
+This parity condition refers to the chosen lift. It does not identify
+standard-model particles or set an electric charge unit.
+
+For the remaining calculation assume the normalized Maxwell stress
+$T_{\mu\nu}=\FF_{\mu a}\FF_\nu{}^a-\tfrac14g_{\mu\nu}\FF_{ab}\FF^{ab}$
+and a stream $N=X\otimes X$ with $X$ null. Require independent conservation
+of the \emph{sum}, $\nabla^\mu(T+N)_{\mu\nu}=0$. An electric field and
+its source can each gain or lose energy. This exchange supplies the test.
+
+\newpage
+\head{4. One geometry for the entire pulse}
+Use $c=1$, signature $(-+++)$ and $R^a{}_{bcd}=\partial_c\Gamma^a_{db}
+-\partial_d\Gamma^a_{cb}+\Gamma^a_{ce}\Gamma^e_{db}-\Gamma^a_{de}\Gamma^e_{cb}$.
+Consider a spherical exterior in an incoming null chart with areal radius
+$r$, advanced time $v$ normalized at infinity, and
+\[
+ ds^2=-e^{2\psi}f\,dv^2+2e^\psi dv\,dr+r^2d\Omega^2,\qquad
+ \FF=E e^\psi dv\wedge dr,\quad E=q(v)/r^2,\quad X=\sqrt{\rho}\,dv .
+\]
+Here $q$ is electric flux divided by $4\pi$ up to orientation. This
+radial field models charge advected by an incoming current. Use a region
+with $\rho\ge0$ and flat asymptotics, allowing a nonzero initial mass.
+
+\panel{\lead{Local response hypothesis.}
+All null beams see one metric. Its $\Ric\kk$ is a continuous universal
+scalar function of the metric at the point, the oriented field $\FF$,
+the stream covector $X$ and the beam tangent $k$. There are no derivatives,
+preferred observer, shell labels or hidden dependence on accumulated charge.
+The function is Lorentz covariant. For the necessity result its values are
+only required on the stated family of solutions.}
+
+At a point take null covectors $\ell,n$ with $\ell\cdot n=-1$ and
+$X=x\ell$, $x>0$. A radial boost rescales $\ell,n$ inversely and
+preserves $\FF$. Since a single Ricci tensor fits all directions, rotations
+leave on null vectors only the three quadratic terms $\ell(k)^2,n(k)^2$
+and the squared transverse speed $h^2=2\ell(k)n(k)$. Their coefficients
+must scale as $x^2,x^{-2},1$, respectively. Continuity at $x=0$ kills the
+second. Angular quadraticity here uses the common metric. Consequently
+\[
+            \Ric\kk=A(E)\rho(k^v)^2+B(E)h^2,
+\qquad h^2=r^2[(k^\theta)^2+\sin^2\theta(k^\phi)^2].
+\]
+At $\FF=X=0$ Lorentz invariance makes $B(0)=0$. The inward radial test
+gives $R_{rr}=2\psi_r/r=0$. Absorb $\psi(v)$ into the time coordinate,
+transforming $\rho$ accordingly. In the normalized chart define
+$\mathcal D u=u_{rr}/2-u/r^2$. Curvature and conservation now give
+\[
+ \boxed{\displaystyle
+ -f_v/r=A(E)\rho,\qquad \mathcal D(f-1)=B(E),\qquad
+ r^2\rho=L(v)-\frac{q q'}{r}.}
+\]
+Indeed $\Ric\kk=-(f_v/r)(k^v)^2+\mathcal D(f-1)h^2$.
+The divergences of $T$ and $N$ are $-qq'\,dv/r^4$ and
+$\partial_r(r^2\rho)\,dv/r^2$. The luminosity per solid angle $L$ is the
+large-radius flux. No gravitational potential has been specified.
+
+\newpage
+\head{5. A charged pulse fixes the relative coupling}
+Assume that the family on page 5 includes constant-charge stages at
+both signs with nonzero injected energy, and stages connecting those
+charges to zero. Use overlapping radial exteriors extending to infinity.
+The conclusion applies over the field range covered by both tests.
+For arbitrary ranges admit such probes at the required strengths.
+
+\sub{Step one. Hold charge fixed while energy enters}
+On a plateau $q=q_0\ne0$ integrate from $v_1$ to $v_2$ and write
+$\Delta f=f(v_2,r)-f(v_1,r)$ and $I=\int_{v_1}^{v_2}L\,dv\ne0$.
+The two equations give
+\[
+            \Delta f=-\frac{I}{r} A(q_0/r^2),\qquad
+            \mathcal D\Delta f=0 .
+\]
+The homogeneous modes are $1/r$ and $r^2$. Flat asymptotics remove the
+second. Thus $A$ is constant over the sampled interval. Continuity at zero
+makes all these constants the same $\kappa$, including the two signs.
+Here continuity of $A$ follows by testing at fixed positive $x$ in a
+radial frame. This step never differentiates a detector response.
+
+\sub{Step two. Let charge change}
+For any two times in the test range the radial equation now gives
+\[
+      \Delta f=-\kappa I/r+\kappa\,\Delta(q^2)/(2r^2).
+\]
+Since $\mathcal D(r^{-2})=2r^{-4}$, the angular equation forces
+$\Delta B=\kappa\Delta(E^2)$. Connect to $q=0$ and use $B(0)=0$.
+
+\panel{\lead{Necessity and sufficiency.} In this sector
+$A(E)=\kappa$, $B(E)=\kappa E^2$. Integrating the angular equation and
+imposing flat asymptotics yields exactly
+\[
+ f=1-\frac{2m(v)}r+\frac{\kappa q(v)^2}{2r^2},\qquad
+ 2m'=\kappa L .
+\]
+Conversely these functions solve both equations for the prescribed
+conserved flux. Direct substitution gives $G_{\mu\nu}=\kappa(T+N)_{\mu\nu}$.
+Initial mass is free. Positive focusing gives $\kappa\ge0$, including zero.}
+
+For constant gains $\kappa_d,\kappa_e$ the short test is
+$2m'=\kappa_d L+(\kappa_e-\kappa_d)qq'/r$ on two distinct shells.
+If $qq'\ne0$, equality forces $\kappa_e=\kappa_d$. On a history with
+increasing $|q|$, restrict to $L\ge qq'/r$. The negative-density
+continuation is outside this model. The resulting solution is charged
+Vaidya with a Reissner--Nordstr\"om exterior after the pulse.
+
+
+\newpage
+\head{6. What survives outside spherical symmetry?}
+The shell proof constrains local radial data. For example, adding a term
+proportional to $(\FF_{ab}{*}\FF^{ab})^2 T\kk$ leaves all its electric
+tests unchanged. Allowing global charge as a separate input also defeats
+the proof. With $e=k_0+a q^2$ and $d=k_0+2a q^2$, the identity
+$(e q^2)'=2dqq'$ permits different gains in the angular and radial
+equations. Use $f=1-2m/r+e q^2/(2r^2)$ and $2m'=dL$.
+Here $q$ cannot be reconstructed from the local electric magnitude alone.
+
+\sub{A sufficient extension to general electromagnetic fields}
+Suppose the pure-field null response is unchanged under constant duality
+rotations $\FF\mapsto\cos\theta\,\FF+\sin\theta\,{*}\FF$. Suppose
+also that field and stream responses add on every direction.
+For a non-null field the two invariants $|\mathbf B|^2-|\mathbf E|^2$
+and $2\mathbf E\cdot\mathbf B$ rotate by twice the angle. Set the second to
+zero and the first negative. A transverse boost then removes the magnetic
+field, since $|\mathbf B|<|\mathbf E|$ and the two vectors are orthogonal.
+The radial pure-electric test is now enough. The Maxwell stress is
+invariant under these rotations. Continuity covers null fields.
+A single stream alone is covered by the zero-field test up to Lorentz frame.
+This yields $\Ric\kk=\kappa(T+N)\kk$ on every null direction.
+
+For a symmetric tensor vanishing on the null cone, testing $(1,\pm\mathbf n)$
+for all unit spatial $\mathbf n$ kills the mixed components and forces
+the spatial block to be a multiple of the identity. Thus the difference
+of $G$ and $\kappa(T+N)$ is proportional to $g$. Contracted Bianchi and
+total conservation force the coefficient to be constant on each connected
+component. This is Einstein's equation with an undetermined cosmological
+constant. Flat asymptotics set it to zero.
+
+\sub{Another test without assuming duality}
+For a pure non-null field use a frame with parallel electric and magnetic
+vectors. Boosts along them and transverse rotations force any covariant
+quadratic null profile to be $a(\FF)T\kk$ up to a trace invisible on nulls.
+Require as an \emph{additional} consistency test that $\divg(aT)$ be closed
+for arbitrary source-free Maxwell fields on a fixed flat background, with
+$a$ smooth. Add a plane pulse $u(\ell\cdot x)\ell\wedge p$ to a constant
+field, with $\ell=dt+dy$, $p=dx$ or $dz$, fields initially along $x$.
+Then $T\ell^\sharp$ as a covector is constant by conservation. Closedness
+gives $a''\,\ell\wedge(T\ell^\sharp)=0$. The wedge is nonzero. A compact
+pulse makes $a$ constant, since it was constant before arrival. The two
+polarizations vary the two invariants independently (Jacobian magnitude
+$4(E^2+B^2)$). Thus $a$ is locally constant, hence constant on the connected
+non-null invariant plane. This is a source test, with no assertion that
+the flat background solves the coupled equations.
+
+\newpage
+\head{7. How a phase can change a record}
+At an event choose a future null tangent $k$ and orthonormal spacelike
+screen vectors $e_1,e_2$ perpendicular to it, modulo shifts by $k$.
+The two electric measurements are $b_A=\FF(k,e_A)$. Antisymmetry
+makes them independent of the chosen representatives, and
+\[
+                  b_1^2+b_2^2=T\kk .
+\]
+Indeed the covector $\FF(k,\cdot)$ annihilates $k$. Its norm squared is
+its squared transverse part and the trace term of $T$ drops out.
+
+\sub{A coherent detector using two copies}
+For each $A$ consider the relative determinant phase around a rectangle of
+affine length $s$ in direction $k$ and transverse width $\ell/n$ along $e_A$.
+Use the same oriented loop $n$ times coherently. For a smooth field, integrating
+$2\FF$ on the small rectangle gives
+\[
+            \theta_A(s)=2\ell s\, b_A+O(s^2+s/n)
+\]
+for fixed $\ell$ in calibrated units. Take the ideal local limit $n\to\infty$.
+The apparatus length and repeated coherent access are inputs. The physical
+cost of these interrogations is separate from storing the outgoing record.
+
+A phase on one side of a Bell pair alone leaves its Schmidt values fixed.
+Instead interfere the path qubit on page 3 in the $Y$ basis, and copy the
+resulting basis label coherently to a fresh qubit on the opposite side.
+The one-side eigenvalues are $(1\pm\sin\theta_A)/2$.
+The slope of the signed difference is $2\ell b_A$. Phase reversal exchanges
+the two probabilities. The unsigned optimal storage cost is the same.
+
+\sub{One block for two sources}
+Use two such pairs and one independent stream pair with a calibrated
+angle slope $\beta X(k)$. Prepare their product with a common known basis.
+Call its observed three-qubit state $\rho_s$, so $\rho_0=I/8$.
+The stream sensitivity $\beta$ must be measured separately.
+Multiplication of the three probability laws gives
+\[
+       Q(k)=8\tr(\dot\rho_0^2)=4\ell^2 T\kk+\beta^2 N\kk .
+\]
+The two field readings rotate with the screen. Their squared sum is invariant.
+The detector is specific to the incident ray. There is no shared three-vector
+linear in both $k$ and all fields across all rays.
+
+\panel{\lead{A comparison with no free sign flag.} Requiring one encoder
+and decoder for a finite set of possible signs or screen settings changes
+the logarithmic cost by at most the log of the number of settings, relative
+to the worst single cost. Project onto the span of their optimal subspaces.
+The same isometric decoder handles that entire span.}
+
+\newpage
+\head{8. The sharp memory cost of a weak record}
+Take $N$ independent copies of a differentiable $d$-state source
+$\rho_s$ with $\rho_0=I/d$. Use one quantum memory of dimension $K$,
+charging every flag, and require squared overlap at least $1-\epsilon$
+with a purification after encoding and decoding the observed side.
+All logs on this page are natural. This is source coding. Uniform preservation
+of specified Majorana observables for every input is a different experiment.
+
+\panel{Let $s\to0$, $a=Ns^2\to\infty$, $\epsilon\to0$ and
+$-\ln\epsilon/a\to\gamma\in[0,\infty)$. With $Q=d\tr(\dot\rho_0^2)$,
+the least feasible dimension obeys
+\[
+        \boxed{\displaystyle\lim\frac{N\ln d-\ln K}{a}
+           =\tfrac12(\sqrt Q-\sqrt{2\gamma})_+^2.}
+\]}
+
+\lead{Finite reduction.} Write $\sigma=\rho_s^{\otimes N}$. For encoder
+and decoder Kraus operators $E_i,D_j$, the square root of the purification
+overlap is $\sup|\tr\sigma A|$ over $A=\sum x_{ij}D_jE_i$,
+$\sum|x_{ij}|^2=1$. Completeness gives $\|A\|_{\rm op}\le1$.
+Dualizing the trace norm over unitaries $V$ and moving the trace to the
+memory gives
+\[
+ \|A\|_1^2\le K\sup_V\sum_{ij}\|E_i V D_j\|_{\rm HS}^2=K^2 .
+\]
+Thus the optimum root fidelity is at most the mass of the largest $K$
+eigenvalues, by the singular value trace inequality. Projection onto their
+span, dumping the complement to a code vector and embedding back achieves
+it. This finite formula is also proved by Farber and Gour, linked on page 13.
+
+\lead{Asymptotics.} Let $P$ be the spectral law of $\sigma$, $U$ uniform,
+$Y=\ln(P/U)$ and $\delta=1-\sqrt{1-\epsilon}$. We minimize $U(S)=K/d^N$
+subject to $P(S)\ge1-\delta$. For fixed real $z$, Taylor expansion at $I$ gives
+\[
+ a^{-1}\ln\mathbb E_U e^{zY}
+   =s^{-2}\ln[d^{-1}\tr(d\rho_s)^z]\ \longrightarrow\ Q z(z-1)/2.
+\]
+For $Q>0$, the upper tail under $U$ above $-Q/2$ and lower tail under $P$
+below $Q/2$ for $Y/a$ have respective exponents
+$I_U(x)=(x+Q/2)^2/(2Q)$ and $I_P(x)=(x-Q/2)^2/(2Q)$.
+Indeed exponential Markov gives one side. Tilt $U$ by $e^{zY}$ with
+$Q(z-1/2)=x$. Under the tilt, Markov at $\pm h$ gives concentration
+within $\eta$ of $x$ with exponent at least $h\eta-Qh^2/2>0$
+for small $h>0$. Untilting on that interval and approaching the threshold
+from inside the tail gives the reverse bound.
+
+
+\newpage
+\head{9. When can memory determine area?}
+\lead{Completing the proof.}
+For $Q>0$ put $b=\max(-Q/2,Q/2-\sqrt{2Q\gamma})$.
+For $-Q/2<x<b$ choose $S=\{Y\ge ax\}$. The missed mass is smaller
+than $\delta$ eventually since $I_P(x)>\gamma$. This attains savings
+approaching $I_U(b)$. If $b=-Q/2$ the trivial lower bound suffices.
+For $\gamma>0$ and $b<x<Q/2$, every feasible $S$ has
+\[
+ U(S)\ge e^{-ax}\big(P\{Y\le ax\}-\delta\big).
+\]
+The tail dominates $\delta$, so savings are at most $x+I_P(x)=I_U(x)$
+in the limit. Send $x\downarrow b$. For $\gamma=0$ take $x>Q/2$,
+where $P\{Y\le ax\}\to1$, and send $x\downarrow Q/2$. The same argument
+with $x>0$ handles $Q=0$ for any $\gamma$, directly by Markov.
+This proves the formula with no restriction relative to $\ln N$.
+
+\sub{A necessary inequality and the missing equality}
+Use a fresh initially parallel null pencil with Jacobi matrix $J(0)=I$,
+$J'(0)=0$, $J''=-\mathcal T J$ and $\tr\mathcal T=\Ric\kk$.
+Its fractional area is $1-\Ric\kk s^2/2+o(s^2)$. Assume its physical
+slots are proportional to that area with initial log dimension $N\ln d$
+and rounding $o(Ns^2)$. In the regime $\gamma=0$, storing the record
+requires $\Ric\kk\le Q(k)/\ln d$. An entirely flat geometry with full
+slots can always store the records via the identity. Capacity sufficiency
+alone therefore cannot force gravity.
+
+\panel{\lead{Conditional selection.} If the geometry minimizes the required
+total slots to second order over the sky with any positive full-support
+weight, and a smooth metric attaining every bound is feasible, it must
+saturate every direction. A continuous nonnegative slack integrating to
+zero vanishes everywhere. For the three pairs on page 8 and an exchanging
+charged pulse, this requires
+\[
+      \kappa=\frac{4\ell^2}{3\ln2}=\frac{\beta^2}{3\ln2}.
+\]
+With the indicated matter normalization $\kappa=8\pi G$ in Einstein units.
+The equality tests the two detector calibrations. The minimization and the
+conversion of slots into physical area are additional hypotheses.}
+
+At fixed positive $\gamma$, the bound uses
+$(\sqrt{Q(k)}-\sqrt{2\gamma})_+^2$ instead. For an active ray a rescaling
+of $k$ crosses the threshold. Equality then fails the required quadratic
+homogeneity if the error exponent is held fixed under this rescaling.
+At finite $N$ vanishing error can require the full rank. The order of
+limits is part of the proposed physical test.
+
+
+\newpage
+\head{10. Construct each edge once}
+Obelisk's original even two-port loops based at one cell preserve both
+lines and commute. The odd swaps cannot approach the identity. Adding a
+central phase cannot change that Hermitian action. To test the full
+connection we allow two independently weighted shear directions and an
+oriented coframe tying each local cone to coordinate displacements.
+These enlarge the microscopic rule.
+
+With $a=(1+f)/2$, $b=(1-f)/2$, use the coframe
+\[
+ e^0=a\,dv-dr,\quad e^1=b\,dv+dr,\quad e^2=r\,d\theta,\quad
+ e^3=r\sin\theta\,d\phi .
+\]
+Requiring metric compatibility and zero torsion gives a unique connection.
+Indeed the lowered difference of two such connections would be
+antisymmetric in its first two indices and symmetric in its last two.
+Cycling forces it to vanish. With $K_i=E_{0i}+E_{i0}$,
+$L_{ij}=E_{ij}-E_{ji}$ in matrix units, substitution into
+$de+\Omega\wedge e=0$ gives
+\[
+\begin{aligned}
+ \Omega_v&=f_r K_1/2, &\Omega_r&=0,\\
+ \Omega_\theta&=-bK_2+aL_{21},&
+ \Omega_\phi&=\sin\theta(-bK_3+aL_{31})+\cos\theta\,L_{32}.
+\end{aligned}
+\]
+Lift boosts to $\sigma_j/2$ and spatial rotations about axis $j$ to
+$-i\sigma_j/2$ with the Pauli matrices, giving $\omega$. At each positive
+edge midpoint take the backward map
+\[
+ U_\mu=e^{\ii h A_\mu}(I-h\omega_\mu/2)^{-1}(I+h\omega_\mu/2),
+                         \qquad A=(q/r)\,dv .
+\]
+Tracelessness gives the spin factor determinant one. Store the same edge
+for all incident faces and use its inverse backwards. The product for
+the two positive paths, first $\mu$ then $\nu$ times the inverse of the
+other, is $I+h^2(\partial_\mu\mathcal B_\nu-\partial_\nu\mathcal B_\mu+
+[\mathcal B_\mu,\mathcal B_\nu])+O(h^3)$. This follows by multiplying the
+midpoint expansions $I+h\mathcal B+h^2(\partial_\mu\mathcal B+
+\mathcal B^2)/2$ along each axis for smooth inputs.
+
+\sub{Four small shears}
+For a determinant-one spin factor $g=I+O(h)$ write its entries $a,b,c,d$
+in row order, reusing the letters locally. With $U,L$ the unit upper and
+lower shears, take
+\[
+ y=\sqrt h,\quad z=(d-1)/y,\quad x=(b-z)/d,\quad w=(c-y)/d.
+\]
+Then $g=U(x)L(y)U(z)L(w)$ exactly. All four parameters are $O(\sqrt h)$.
+Four $O(h)$ shears on these two axes have no first-order diagonal part.
+The construction shares whole edges. It does not prove that the original
+primitive joins generate those edges without additional controls.
+
+\newpage
+\head{11. A prediction with the angular data withheld}
+Set $\kappa=1$ in the chosen units. For $x$ equal to $v/30$ clipped to
+$[0,1]$, put $P=10x^3-15x^4+6x^5$. Supply only $L=2P'$ and $q=\pm P$
+or $q=0$. For $r\ge10$ the stream density stays nonnegative.
+The code starts with $f=1$, forms $\rho$ from conservation, and integrates
+$f_v=-r\rho$ by the midpoint rule. It computes $f_r$ by centered differences.
+The withheld angular test is $\mathcal D(f-1)-q^2/r^4=0$.
+It uses the same edges in six face orientations and checks reversed faces
+and cancellation of the determinant around a cube.
+
+\sub{Two loops after the pulse}
+In the final static orthonormal frame use $R_{01}=a_* K_1$ and
+$R_{02}=b_* K_2$. The coframe connection on page 11 gives
+\[
+ a_*=-f_{rr}/2=2m/r^3-3q^2/(2r^4),\qquad
+ b_*=-f_r/(2r)=-m/r^3+q^2/(2r^4) .
+\]
+For the commutator of the two area-normalized curvature estimates, the
+entry $(1,2)$ tends to $a_* b_*$. Divide the oriented $vr$ determinant
+angle by twice its coordinate area to read the signed field $E$. The
+forecasts at $v=36$, $r=10$, $q=+1$, $m=1$ and the computed values are
+\begin{center}
+\small
+\begin{tabular}{r|rrrr}
+$h$&$E$&$10^3a_*$&$10^3b_*$&$10^6 [R_{01},R_{02}]_{12}$\\\hline
+$1/4$ & .0097561&1.786686&$-.941643$&$-1.682422$\\
+$1/8$ & .0098765&1.817320&$-.947903$&$-1.722643$\\
+$1/16$& .0099379&1.833395&$-.949475$&$-1.740764$\\
+$1/32$& .0099688&1.841630&$-.949869$&$-1.749307$\\
+$1/64$& .0099844&1.845798&$-.949967$&$-1.753448$\\\hline
+Limit&.0100000&1.850000&$-.950000$&$-1.757500$
+\end{tabular}
+\end{center}
+Changing $q$ to $-q$ reversed only the field column among these four
+quantities. The commutator error dropped by a factor of $18.5$.
+The maximum angular residual on the sampled shells and times fell from
+$1.09\times10^{-6}$ to $4.27\times10^{-9}$. The neutral pulse gives a
+different final tide, $a_*=.002$, $b_*=-.001$ at $r=10$.
+The pre-pulse control uses a face entirely before arrival.
+
+\panel{\lead{A discriminating control.} Keep the radial response fixed and
+double only the electric coupling. At $v=15,r=10$ the limiting angular
+residual becomes $-0.000025$. Refining the grid cannot remove this mismatch.
+These are simulations of an assumed evolution, with no observational data
+or fitted loop weights.}
+
+
+\newpage
+\head{12. How to check the result}
+The archive includes the source, standalone Lean lemmas, programs and
+logs. See the README for exact replay commands. The analytic classification,
+continuum implications and asymptotic coding result are paper proofs.
+The formal and computational checks have narrower scopes.
+
+\sub{Exact and numerical evidence}
+\texttt{OtherCharge.lean} checks exchange, rotation and the two balanced
+readouts. \texttt{DualLift.lean} proves the dual transformation identities.
+\texttt{Exchange.lean} proves the two-shell test and a counterexample using
+variable gains. \texttt{Shear.lean} proves the chart, inverse word, bounds
+and first-order diagonal obstruction. These four logs cover 29 declarations.
+
+\texttt{links.py} uses symbolic complex matrices and exact rational phases.
+\texttt{field.py} starts with an unspecified metric function and computes the
+connection, Ricci tensor, separate stress divergences, all Einstein components
+after substitution, and the linear vacuum constitutive freedom.
+\texttt{lattice.py} tests the evolution at two radii with both charge signs
+and a neutral control. \texttt{compression.py} checks finite spectral masses
+and illustrates the joint limit using binomial tails. The finite table is
+an illustration of convergence, which can be slow near zero exponent.
+
+\sub{Related results and conventions}
+The local starting points are Obelisk v6's \texttt{LorentzCone},
+\texttt{PortTransport}, \texttt{HermitianHilbert} and \texttt{CutBits}.
+The coefficient example uses the separate coefficient copy in
+\texttt{one-law/Scalar.lean}. The enlarged group is the usual
+$(\SL_2(\mathbb C)\times U(1))/\{(I,1),(-I,-1)\}$.
+Only local frames and explicit finite networks were used.
+
+The two flux equations and the distinction between conservation and a
+constitutive law are discussed by
+\link{https://arxiv.org/pdf/0807.4249}{Hehl}.
+For metric conventions, frame connections, Maxwell stress and the static
+charged solution see Tong's
+\link{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S3.html}{geometry},
+\link{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html}{field equations}
+and \link{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S6.html}{black holes}.
+For the charged Vaidya solution and the critical radius see
+\link{https://arxiv.org/abs/1512.02422}{Chatterjee, Ganguli and Virmani}.
+Our geometric squared charge equals $\kappa q^2/2$.
+For an entropy balance approach to gravity with different inputs see
+\link{https://arxiv.org/abs/gr-qc/9504004}{Jacobson}.
+
+For the finite unassisted source fidelity formula see
+\link{https://arxiv.org/abs/2610.14785}{Farber and Gour}.
+For moderate deviations in quantum source coding see
+\link{https://arxiv.org/abs/2112.07167}{the fully quantum coding analysis}.
+Here the source itself approaches the maximally mixed state. Page 9
+derives the needed spectral exponents in this varying-source limit.
+
+\panel{\lead{An independent physical test.}
+Calibrate the stream and phase detectors before applying the charged pulse.
+Use one clock, fixed path orientation and the same slot density.
+Compare the two resulting values of $\kappa$ with the observed transverse
+tide. Defining the field energy or the detector length from that tide
+would eliminate the test.}
+\end{document}
+

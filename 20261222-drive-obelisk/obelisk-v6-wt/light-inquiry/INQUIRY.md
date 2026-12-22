@@ -1,0 +1,88 @@
+# What the light leaves out
+
+*An inquiry into colour, energy, information and the conditions of distinction*  
+Obelisk · 11 December 2026
+
+## Start with the sea
+
+A wave breaks. Water that looked dark a moment ago turns white. Where was the white before it broke?
+
+[Lucretius, Book II, lines 730–841](https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/2242/Lucretius_1496_Bk.pdf#page=90) used the foam to argue that the most enduring constituents of things could be colourless. He could imagine an arrangement that produced a quality none of its parts possessed. His argument leaves us owing an explanation of how an arrangement comes to appear white. That debt is the interesting part.
+
+Consider the same foam in complete darkness. Its surfaces can scatter light. Whether they look white to anyone is a separate question. It is possible to distinguish a material arrangement, an illumination and a visual appearance without assigning them a temporal order.
+
+**Begin with otherness.** Which differences can hold independently, and which are already fixed by the others? In a triangle of comparisons, two agreements force the third. Two disagreements force an agreement only if there are just two possible values. The conditions of the comparison matter even before we assign a clock, an observer or a physical mechanism.
+
+[What otherness determines](../otherness/Otherness.html) supplies the foundational argument and the corrected reading of the square. The historical and physical studies in this volume ask what additional structures are available in particular cases. Their references to time, energy and perception belong to those cases.
+
+## Three meanings of illumination
+
+[Plato's sun](https://classics.mit.edu/Plato/republic.7.vi.html) makes the visible available to sight. Plato borrows that structure for the relation between the Good and intelligibility. In the [Timaeus](bridges/02.md), by contrast, he attempts a physical story about vision. Even within one writer the word light does different work. [Aristotle](https://classics.mit.edu/Aristotle/soul.2.ii.html) shifts the question to what must be actual in the medium for colour to affect an eye. His account of light's travel failed. His distinction between something capable of being seen and an event of seeing remains useful.
+
+The [later Mohist texts](bridges/05.md) ask how an image can be inverted. The [Indian debate over self-awareness](bridges/04.md) asks how I can remember having seen blue, over and above remembering blue. Dignāga treats the later availability of the seeing as evidence about the original cognition. A Nyāya alternative allows a later act to take the first as its object. The disagreement survives in a concrete question for any theory of memory. Was the earlier state already about itself, or can a later system reconstruct that attribution from a trace? An accurate retrospective report alone cannot distinguish those explanations.
+
+[Suhrawardi](https://plato.stanford.edu/entries/suhrawardi/) takes the strongest ontological position in this inquiry. Light in his central sense is manifest in itself and can make something else manifest. Here the attraction is a possible end to the regress of explanation. If I need a further witness for everything that appears, what illuminates the last witness? An account of self-presence can answer that challenge on its own terms. Identifying such presence with electromagnetic radiation would add a separate physical thesis. An ordering of degrees of manifestation cannot even fix the intervals between them. [Two different scales illustrate the gap](bridges/06.md).
+
+These traditions are interlocutors across time. I do not assume that one transmitted a doctrine to the next.
+
+## The experiment changes the question
+
+[Ibn al-Haytham](bridges/07.md) screens one lamp and observes which patch disappears. The revealing act is the interruption. Leonardo asks how a painter can make a mountain recede on a flat panel. In [notebook §16](https://www.gutenberg.org/cache/epub/5000/pg5000.html) he separates changes in apparent size, colour and clarity. Depth can be suggested by an arrangement in which the painted mountain is no farther from the viewer than the painted tree. [Kepler's retinal image](histories/01.md) moves this puzzle inside the eye.
+
+[Descartes's walking stick](https://historyofscience101.files.wordpress.com/2013/08/descartes-dioptrique.pdf#page=2) gives the hand a distinction between surfaces without delivering a little copy of the surface. The blind traveller can act on the difference. The physical conjecture of instantaneous transmission failed the [astronomical tests](histories/03.md). The insight about signs survived. Spinoza asks if the same order expressed in two ways could be one reality. Leibniz asks what exactly an inspection inside the mechanism would reveal about experience. They diverge where an informational account is most tempted to declare victory. [A perfect translation preserves structure while leaving identity undecided](bridges/10.md).
+
+Newton held the path into a second prism fixed while changing which part of the first spectrum entered. The second deflections differed. Goethe looked through a prism at extended fields and insisted on the coloured borders. Helmholtz could account for those borders through overlapping displaced images. One can take Goethe's observation seriously and decline his verdict on Newton. The key advance was to say which physical arrangement and which act of seeing each claim described. [Experiments and sources](histories/02.md).
+
+Enlightenment thinkers also had to invent operations that made comparison possible. Bouguer moved a source until two surfaces looked equally bright. Émilie du Châtelet appealed to impact experiments in arguing about the measure of living force. Kant asked what it meant for an appearance to have a degree at all. These are three different achievements. Ordering, measuring a ratio and identifying a conserved quantity each require something the previous step did not supply. [Photometry and mechanics](histories/04.md) · [Kant and Goethe](bridges/12.md).
+
+## Colour is the hard case
+
+Suppose we repair the eye's limitations by adding two instruments. Measure the total energy and count photons as well as recording three standard colour coordinates. Could two lights then agree while sharing **no wavelengths at all**?
+
+Yes. Using the [CIE's published tables](https://cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer), I constructed a light composed of 460, 500 and 580 nm lines and a second composed of 420, 540 and 630 nm lines. In the ideal six-line model every one of those five readings agrees exactly. A filter around 500 nm passes 63.2% of the first light and none of the second. [Calculation and replay](COLOR.md).
+
+This is a particularly good example for Obelisk because it cuts both ways. A matching colour need not determine the light. In [Berthier's mathematical model of perceived colour](https://link.springer.com/article/10.1186/s13408-020-00092-x), identical entropy need not determine even the chromatic direction. The region of positive semidefinite Obelisk remainders in the real chart, with its stated height range, is exactly the lower half of that model's effect space. On normalization, the entropy gives the radius. Its slope gives the project's log-odds distance up to a factor. Opposite directions still give opposite answers to a suitable port. This second result uses a proposed model of perception. The CIE calculation stands independently of it. Neither is evidence that a visual system is a relativistic spacetime.
+
+## Where the intuition about entropy works best
+
+Joule could track a falling weight into warmer water. Maxwell could compare a speed obtained electrically with one measured optically. Poynting could tell us where energy flowed. These were tests of unification because the quantities could be obtained independently. [Primary experiments and field equations](histories/04.md).
+
+**Light has more structure than the energy it carries.** In a fixed-frequency mode one photon carries energy $h_{\rm P}\nu$ above the vacuum. Horizontal and vertical polarization give orthogonal states of that same energy. Either pure state has entropy zero. A fair mixture still has the same energy and has polarization entropy $\ln 2$ in nats. Changing the frequency of a pure single-mode photon changes energy while entropy stays zero. This rules out either quantity being a universal function of the other. Nothing here suggests an energy-free optical signal. [Optical tests and limitations](histories/11.md).
+
+There is a much stronger version of the intuition about entropy. **The full equilibrium entropy function, with its variables specified, can encode a thermodynamics.** In a simple equilibrium system its energy derivative at fixed volume and particle number gives $1/T$. If the function is strictly increasing in energy there, one can invert it. For ideal blackbody radiation $U=aVT^4$ and $S_{\rm th}=4aVT^3/3$. Eliminate $T$ to get $U=(3S_{\rm th}/4)^{4/3}(aV)^{-1/3}$. That is a genuine reconstruction given the radiation law and volume. A scalar entropy picked up anywhere in nature comes with no such equation of state. Einstein's use of the volume dependence of radiation entropy to argue for quanta in the Wien regime shows how much the **dependence** can reveal. [Clausius to Einstein](histories/05.md) · [Statistical physics of photons](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S3.html).
+
+Hawking makes the distinction urgent. A thermal spectrum at infinity, modified by transmission through the exterior potential, concerns certain outgoing observations. The purity of all radiation after evaporation concerns a joint state. Two qubits in a Bell state and two independent maximally mixed qubits look identical on either side alone. Their joint entropies are zero and $2\ln2$. [Page and the island calculations](histories/07.md) make it impossible to treat a local thermal appearance as sufficient evidence of global destruction. The [modern review, §§7–9](https://arxiv.org/pdf/2006.06872#page=29) explains why a successful entropy curve still leaves microscopic questions open.
+
+## The result for the shared conversation
+
+The [shared exchange](https://chatgpt.com/share/6b1c8a07-d3d0-83ea-bdd3-b97f8eb8c7d5) asks whether an interaction boundary can tell us how distinctions are acquired, retained and physically lost. Its proposed maximum is right for the specified kind of reduction, with a representation qualification. **An observer can know the exact maximum loss and remain unable to tell whether any loss would occur.**
+
+Take a horizontal/vertical detector. Feed it either a diagonal pure photon or an equal mixture of horizontal and vertical photons. Each record is a fair bit. Physically deleting coherence leaves the mixture unchanged and increases the pure state's entropy by one bit. At fixed energy the corresponding decreases of state free energy are zero and $k_BT\ln2$. Rotating the analyzer before deletion makes the preparations distinguishable. Looking at the old record for longer cannot accomplish that.
+
+**A correction about counting.** Nine comparisons can be written as three rows and three columns. Keep their row and column parities. If the entries are independent binary labels, sixteen tables share each possible record. If each entry says whether two binary endpoints differ, the record fixes the entire table. If at least three endpoint labels are available, the largest class has ten tables. The same drawing supports three different answers. [Proof and interactive comparison](../otherness/Otherness.html#nine).
+
+The three proof chapters give conditional results.
+
+1. [An exact impossibility for adaptive experiments](synthesis/01.md). Suppose every outcome, including failed attempts, maps every subsequently visible test back to a visible test. Then the full transcript cannot distinguish states agreeing on those tests. Even with unlimited independent preparations the best worst-case expected absolute error in estimating the loss is exactly **half its maximum**. For one fully represented binary cycle at 300 K this is about $1.44\times10^{-21}$ J. The proof also identifies when an instrument defeats the obstruction.
+2. [The full interval for a given record](synthesis/02.md). For binary overlap, group microscopic labels by the vertex parities they share. Within each label sort the observed block's eigenvalues. The largest hidden loss in units of $k_BT$ is the uncertainty left about the label given its parity and its position in those sorted lists. The graph gives a ceiling. The record can lower it to zero. In a three-dimensional example the maximum for two visibly independent records is **1.50869 bits**, while any product preparation reaches at most **1.37744 bits**. Hidden correlations explain the difference. For long visible product records the per-copy maximum approaches the label uncertainty given parity alone.
+3. [A physical acquisition model](synthesis/03.md). An observed memory can have the same response to every allowed control and the same complete history distribution in devices powered through different unresolved channels. Their dissipation differs. In the example both devices learn 0.03158 nats from the cue in the same time. One takes 0.483 and the other 1.174 units of $k_BT$ in mean work. Closing just the neutral switching path reveals which device is present.
+
+The first two statements price the change of a state under a specified map. An observer overlooking a distinction need not have caused that change. Resetting a fair degenerate bit instead takes it from mixed to definite, increasing its free energy. That is why the same $k_BT\ln2$ can appear in a maximum decrease and a minimum work input. [Audit and assumptions](AUDIT.md) · [The erasure experiment](histories/06.md).
+
+## How far can an agent reach?
+
+A light cone in relativity limits possible causal influence. A detector has a different limit on what it can distinguish. A third limit concerns what an agent can use to alter a future outcome. [Michael Levin](https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/) calls the extent of goals an agent can pursue its cognitive light cone. The useful part of this comparison is the invitation to measure a range. A future event can be causally reachable, observable, and still beyond the agent's ability to correct. [A proposed delayed-control test](histories/09.md) separates those cases.
+
+[Friston's variational free energy](histories/10.md) concerns how a distribution over possible causes fits an observation under a model. With a specified Gibbs reference one has a real thermodynamic identity, $F_T(\rho)-F_T(\gamma)=k_BT D(\rho\Vert\gamma)$. For an arbitrary posterior the symbols alone confer no such physical interpretation. A [2025 decision experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC11928029/) fitted an active-inference model to choices about whether to pay for a cue. Explaining those choices and measuring the work of forming the belief require different observations.
+
+A subject can see the cue, report it, act on it, and later remember having seen it. Which of those is consciousness? The [2025 adversarial experiment involving 256 participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12137136/) put specific neural predictions at risk. Several failed or received partial support. [The dispute about which predictions really followed](histories/08.md) is precisely why philosophical analysis belongs at the start. A theorem about detectors becomes a theorem about consciousness only if a theory supplies and defends the intervening premises.
+
+## What the comparison supplies
+
+The strongest [information-first position](histories/12.md) says that objects are the stable relations among possible interactions. Wheeler's detector click is compelling because it is an event where alternatives cease to be interchangeable for someone. Yet the detector, its preparation and the possible alternatives have already entered the story. An information-first theory has to derive those, or say which it accepts as primitive.
+
+I withdraw my earlier priority claim about what can happen next. It assumed the very order it was supposed to explain. Here is the part that survives. Fix the questions being considered. Two arrangements are indistinguishable relative to these questions when every answer agrees. Any exact representation must separate arrangements with different answers. The rows of answers themselves suffice. This argument is about equality and factorization. It requires no experiment to have happened.
+
+With a separate model of physical intervention, we can ask whether one encounter writes a distinction available at another. That question needs a system, dynamics, a way to compare its states and a means of observation. The [earlier steering discussion](../../turn-master-1/history/STEERING_SESSION/record/turns/turn_178.md) specified such a test. The physical proofs in this volume retain their own hypotheses.
+
+Return to the foam. Its visible whiteness depends on the relation of a surface, a light and a perceiver. Two different spectra can meet the same five constraints. That is a precise kind of agreement amid difference. The remaining philosophical question is whether otherness is fundamental or itself has conditions. The mathematics here begins by stating those it uses.

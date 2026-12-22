@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long must a record live? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{--ink:#16343b;--teal:#006f68;--rust:#a43a21;--line:#c2cecb;--blue:#445392;background:#f7f6f0;color:var(--ink);margin:0;font:16px/1.52 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:22px 4% 50px}a{color:var(--teal);text-underline-offset:3px}
+header,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding:0 0 15px}
+.tag,header{font:600 13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}h1,h2{font:normal 54px/1.05 Georgia,serif;letter-spacing:-.04em;margin:22px 0 13px}h2{font-size:32px;margin:0 0 10px}
+p{max-width:780px;margin:10px 0 16px}section{border-top:1px solid var(--line);padding-top:23px;margin:26px 0}
+.charts{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,1fr);gap:24px;align-items:start}
+figure,.panel{margin:0;background:#fff;padding:18px;border:1px solid var(--line);border-radius:5px}
+svg{display:block;width:100%;height:auto;overflow:visible;font:14px system-ui,sans-serif;fill:var(--ink)}
+figcaption,small{font-size:14px;color:#4c6367}figcaption{margin-top:10px}label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}select,button{font:15px system-ui,sans-serif;color:var(--ink);border-radius:4px;padding:8px 11px;cursor:pointer;background:white;border:1px solid #829d9d}select{width:100%}
+button:hover,button.sel{background:var(--ink);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6375c4;outline-offset:3px}input[type=range]{width:100%;display:block;accent-color:var(--teal);margin:8px 0 15px}output{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}aside{padding:0 0 0 2px}
+.big{font-size:39px;color:var(--teal);display:block;letter-spacing:-.055em;margin:0;line-height:1.24}
+.hint{background:#e3efea;border-radius:4px;padding:13px 15px;font-size:15px;margin-top:14px}
+.key{gap:5px 16px;justify-content:flex-start;font-size:13px;margin-top:8px}.key i{display:inline-block;width:15px;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}.pairs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pairs button{flex-grow:1}
+.progress{background:#e1e8e6;height:11px;border-radius:3px;overflow:hidden;margin:5px 0 16px}.progress span{display:block;height:100%;background:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+@media(max-width:775px){.charts,.pair{grid-template-columns:1fr;gap:18px}h1{font-size:39px}h2{font-size:28px}header,.tag{font-size:11px}main{padding:15px 4% 30px}figure,.panel{padding:12px}svg{font-size:17px}aside{padding:0}.big{font-size:32px}.key{font-size:12px}section{margin:20px 0;padding-top:17px}}
+</style></head><body><main>
+<header><span>Obelisk &nbsp; / &nbsp; Gravity 03</span><a href="Report.html">Read the derivation ↗</a></header>
+<h1>How long must a record live?</h1>
+<p>Keep the physical recording interval fixed. Divide it into more ticks. A single comparison fades as the cells shrink. A record that evolves in step with its source adds the comparisons before the strength is measured.</p>
+<section class="pair">
+<div><h2>One light pulse, two ways to count it</h2>
+<p>Hold the total energy fixed within each comparison. Give each packet of energy E a recording time T. If its momentum alone sets a covariant clock, one packet of energy kE takes kT. Splitting the pulse changes the predicted record.</p>
+<label class="row" for="packets">Equal packets <output id="nparts"></output></label>
+<input id="packets" type="range" min="2" max="8" value="2">
+<label class="row" for="when">Laboratory time <output id="whenval"></output></label>
+<input id="when" type="range" min="0" max="200" step="1" value="100">
+<div class="pairs"><button id="unit">At T</button><button id="finish">When both finish</button></div>
+</div>
+<div class="panel"><div class="tag">Gap in recorded fractions</div>
+<output id="gap" class="big" aria-live="polite"></output><div id="splitbars"></div>
+<small>Both start blank. The bars show the fastest quadratic release on an isolated light ray. Each reaches the same total. A record that already exists can evade this startup test. <a href="Report.html#s8">See the assumptions</a>.</small></div>
+</section>
+<section class="charts"><figure>
+<div class="tag">Response during one interval</div>
+<svg id="plot" viewBox="0 0 540 316" role="img" aria-label="Fraction of final coupling by elapsed time"></svg>
+<div class="key"><span style="color:#006f68"><i></i>Aligned record</span><span style="color:#445392"><i></i>Fresh signs</span><span style="color:#a43a21"><i></i>Chosen test</span></div>
+<figcaption>The vertical scale is the coefficient relative to a fully aligned record at time T. Each path uses the same source for the same duration. The selected method can overlap a reference curve.</figcaption>
+</figure>
+<aside>
+<div class="tag">Response at selected tick</div>
+<output id="strength" class="big"></output>
+<label for="kind">How the comparison is retained</label>
+<select id="kind"><option value="carry">Aligned record</option><option value="reset">Fresh signs at every tick</option><option value="single">Single comparison only</option><option value="echo">Reverse after half the ticks</option><option value="low">Held signs · lower energy state</option><option value="high">Held signs · upper energy state</option></select>
+<label class="row" for="power">Ticks per interval <output id="count"></output></label>
+<input id="power" type="range" min="1" max="10" value="4">
+<label class="row" for="age">Elapsed ticks <output id="elapsed"></output></label>
+<input id="age" type="range" min="0" max="16" value="8">
+<div class="pairs"><button id="half">Halfway</button><button id="end">At T</button><button id="reverse">Reverse & finish</button></div>
+<div class="hint" id="insight"></div></aside></section>
+<section class="pair">
+<div><h2>The fastest positive response</h2><p>Start with an empty record. Even a perfect comparison can only accumulate one unit of amplitude per tick. After half the time, at most one quarter of the final strength can have formed.</p>
+<p>Release each increase as soon as possible. The average delay approaches two thirds of the interval. A source that starts and stops therefore looks different from its record.</p>
+<table><tr><th>At the current refinement</th><th>Delay / T</th></tr><tr><td>Earliest mean</td><td id="mean"></td></tr><tr><td>Wait until complete</td><td>1</td></tr><tr><td>Continuum lower bound</td><td>2/3</td></tr></table></div>
+<figure><div class="tag">A pulse lasting two intervals</div>
+<svg id="delay" viewBox="0 0 540 270" role="img" aria-label="Rectangular incoming flux and delayed release"></svg>
+<div class="key"><span style="color:#445392"><i></i>Incoming flux</span><span style="color:#006f68"><i></i>Earliest release</span></div>
+<figcaption>The incoming signal stops at 2T. Half an interval later, the release rate is still 75% of the pulse height. The total input and output agree.</figcaption></figure></section>
+<section class="pair">
+<div><h2>What survives a collision?</h2><p>At tick 11 of a 16-tick interval, redistribute 50 excitations between two outgoing banks. A transfer that preserves the record’s inner products keeps the age of the incoming signal.</p>
+<label for="route">Outgoing energies</label><select id="route"><option value="34">D · 34 and 16</option><option value="25">B or C · 25 and 25</option><option value="40">A · 40 and 10</option></select>
+<small>These are the four prepared channels from the previous experiment. The labels and transfer are specified inputs.</small></div>
+<div class="panel"><div class="tag">Final recorded strength · tick 16</div><div id="banks"></div>
+<small>The bars show the sum across both banks. A restart leaves only five ticks to accumulate a new response.</small></div></section>
+<section class="pair">
+<div><h2>Which clock sets the delay?</h2><p>A common rest frame for the whole collision gives a possible physical clock. In the laboratory the system travels along +x at 3/5 of light speed. Light arriving at different directions samples different retarded delays.</p>
+<label class="row" for="angle">Observation angle from +x <output id="degrees"></output></label><input id="angle" type="range" min="0" max="180" step="1" value="90"></div>
+<div class="panel"><div class="tag">Mean retarded delay / T</div><output id="doppler" class="big"></output><p id="dopinfo"></p><small>The formula assumes a collective clock at the center of momentum. A different grouping of the sources generally changes this clock.</small></div></section>
+<footer>All curves are predictions of a conditional model. No physical measurement determines T here. &nbsp; <a href="Report.html">Proof and limitations</a> · <a href="checks.txt">Replay log</a> · <a href="protocol.md">Test plan</a></footer></main>
+<script>
+const $=s=>document.getElementById(s);
+function frame(w,h,xmax,xticks){
+ const x=a=>55+a*(w-78)/xmax,y=b=>h-47-b*(h-78);
+ let grid='';
+ for(const a of [0,.25,.5,.75,1])grid+='<path d="M55 '+y(a)+'H'+x(xmax)+'" stroke="#d8e0df"/><text x="44" y="'+(y(a)+5)+'" text-anchor="end">'+a+'</text>';
+ for(const a of xticks)grid+='<text x="'+x(a)+'" y="'+(h-18)+'" text-anchor="middle">'+(a===0?'0':(a===1?'T':a+'T'))+'</text>';
+ const path=(points,color,thick=3,dash="")=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+thick+'" stroke-dasharray="'+dash+'" stroke-linejoin="round" points="'+points.map(([a,b])=>x(a)+','+y(b)).join(" ")+'"/>';
+ return {x,y,grid,path}
+}
+const teal='#006f68',blue='#445392',rust='#a43a21';
+let m=16;
+function run(){
+ const progress=+$("age").value/m;m=2**(+$("power").value);$("age").max=m;$("age").value=Math.round(m*progress);
+ const k=+$("age").value,kind=$("kind").value;
+ function eff(t,mode){
+ if(t===0)return 0;
+ switch(mode){
+ case 'carry':return (t/m)**2;
+ case 'single':return 1/m**2;
+ case 'reset':return t/m**2;
+ case 'echo':return (Math.min(t,m-t)/m)**2;
+ default:const lambda=1+(mode==='high'?1:-1)/Math.SQRT2;
+ return (t/m)**2*(lambda/2+(1-lambda/2)*(Math.sin(Math.PI*t/Math.SQRT2)/(t*Math.sin(Math.PI/Math.SQRT2)))**2)
+ }}
+ const z=eff(k,kind);
+ $("strength").textContent=(100*z).toFixed(z<.001&&z>0?6:2)+'%';
+ $("count").textContent=m;$("elapsed").textContent=k+' / '+m;
+ $("insight").textContent=({carry:"The stored difference evolves with the source. Its final strength stays fixed as the number of ticks increases.",reset:"Each fresh sign removes the earlier cross terms. The final fraction is 1 / "+m+".",single:"One comparison gives a final fraction of 1 / "+m*m+".",echo:"The source energy stays fixed. Opposite phases in the second half erase the response.",low:"The original exchange signs are reused while the source evolves. This energy level approaches 14.64% at T under refinement.",high:"The same sign schedule approaches 85.36% for this energy level. A common calibration fails."})[kind];
+ const A=frame(540,316,1,[0,.25,.5,.75,1]);
+ const line=(mode)=>Array.from({length:m+1},(_,j)=>[j/m,eff(j,mode)]);
+ $("plot").innerHTML=A.grid+A.path(line('carry'),teal,4)+A.path(line('reset'),blue,3)+A.path(line(kind),rust,2.5,"5 5")+'<path stroke="#9eaca9" stroke-dasharray="3 3" d="M'+A.x(k/m)+' '+A.y(0)+'V'+A.y(z)+'"/><circle cx="'+A.x(k/m)+'" cy="'+A.y(z)+'" r="6" fill="'+rust+'" stroke="white" stroke-width="2"/>';
+ $("mean").textContent=((m+1)*(4*m-1)/(6*m*m)).toFixed(5);
+ const B=frame(540,270,3,[0,.5,1,1.5,2,2.5,3]);
+ const F=a=>Math.max(0,Math.min(1,a/m))**2,steps=[[0,0]];
+ for(let t=1;t<=3*m;t++)steps.push([t/m,F(t-1)-F(t-1-2*m)],[t/m,F(t)-F(t-2*m)]);
+ $("delay").innerHTML=B.grid+B.path([[0,1],[2,1],[2,0],[3,0]],blue,3)+B.path(steps,teal,3);
+}
+function banks(){
+ let a=+$("route").value;
+ $("banks").innerHTML=[["Carry the record",1],["Restart after collision",25/256]].map(([title,g])=>'<div style="margin-top:20px" class="row"><b>'+title+'</b><output>'+(g*a).toFixed(2)+' + '+(g*(50-a)).toFixed(2)+'</output></div><div class="progress"><span style="width:'+100*g+'%"></span></div>').join("");
+}
+function dop(){const ang=+$("angle").value,s=1.25-.75*Math.cos(Math.PI*ang/180);
+ $("degrees").textContent=ang+"°";$("doppler").textContent=(2*s/3).toFixed(4);
+ $("dopinfo").textContent="The rest-frame mean is 2T/3. At this angle, multiply that delay by "+s.toFixed(4)+".";
+}
+$("kind").onchange=$("age").oninput=$("power").oninput=run;
+$("half").onclick=()=>{$("age").value=m/2;run()};
+$("end").onclick=()=>{$("age").value=m;run()};
+$("reverse").onclick=()=>{$("kind").value="echo";$("age").value=m;run()};
+$("route").onchange=banks;$("angle").oninput=dop;
+function ray(){
+ const k=+$("packets").value;
+ $("when").max=k*100;
+ const t=+$("when").value/100,a=Math.min(1,t)**2,b=(t/k)**2;
+ $("nparts").textContent=k;$("whenval").textContent=t.toFixed(2)+" T";
+ $("gap").textContent=(100*(a-b)).toFixed(2)+" pp";
+ $("splitbars").innerHTML=[[k+" packets of energy E",a,teal],["One packet of energy "+k+"E",b,rust]].map(([name,r,c])=>'<div class="row" style="margin-top:17px"><b>'+name+'</b><output>'+(r*100).toFixed(2)+'%</output></div><div class="progress"><span style="background:'+c+';width:'+(100*r)+'%"></span></div>').join("");
+}
+$("unit").onclick=()=>{$("when").value=100;ray()};
+$("finish").onclick=()=>{$("when").value=$("when").max;ray()};
+$("packets").oninput=$("when").oninput=ray;
+run();banks();dop();ray()
+</script></body></html>

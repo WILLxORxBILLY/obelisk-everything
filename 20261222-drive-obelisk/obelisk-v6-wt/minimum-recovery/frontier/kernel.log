@@ -1,0 +1,15 @@
+table, n, binary rank, kernel size, failed unordered pairs, failed positive pairs
+Plane, 4, 2, 4, 0, 0
+Two planes, 16, 4, 16, 0, 0
+Latin, 36, 34, 1, 595, 315
+Twisted, 64, 10, 2, 1440, 720
+Quadratic, 64, 8, 8, 1152, 576
+One switched pair of blocks, 64, 8, 8, 960, 480
+64 masks by (rank, kernel, failed pairs, failed positive pairs): {(6, 64, 0, 0): 1, (8, 8, 960, 480): 21, (8, 8, 1152, 576): 7, (8, 8, 1344, 672): 7, (10, 8, 1344, 672): 28}
+Switched n=64: 480/1008 positive pairs fail, 8 rows compose universally
+Switched n=256: 4992/16320 positive pairs fail, 16 rows compose universally
+Larger switched tables by label pairs: n, kernel, failed/total positive pairs
+1024, 32, 44544/261888
+4096, 64, 374784/4193280
+65536, 256, 24870912/1073725440
+1048576, 1024, 1605894144/274877644800

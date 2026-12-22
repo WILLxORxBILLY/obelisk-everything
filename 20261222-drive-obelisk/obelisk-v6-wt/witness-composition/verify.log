@@ -1,0 +1,73 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checked Terms
+Checked Identity
+Checked Origin
+Checked Span
+Checked Family
+Checked Cells
+Checked OneCell
+Checked Sign
+Checked Root
+Checked Gates
+Checked Common
+Checked Four
+'Response.Algebra.four_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.root_from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NoAxes
+'Response.Algebra.move_off_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.no_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.invariant_axis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.move_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.move_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Anchors
+'Response.Algebra.anchor_cross' does not depend on any axioms
+'Response.Algebra.anchors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Response.Algebra.anchors_dual' does not depend on any axioms
+'Response.Algebra.reserve_name' depends on axioms: [propext, Quot.sound]
+Checked Weyl
+'Response.Algebra.weyl_mul' depends on axioms: [propext]
+'Response.Algebra.weyl_commutes_iff' depends on axioms: [propext]
+'Response.Algebra.weyl_square' depends on axioms: [propext]
+'Response.Algebra.weyl_bijective' depends on axioms: [propext]
+'Response.Algebra.weyl_phase' depends on axioms: [propext]
+'Response.Algebra.weyl_eq_iff' depends on axioms: [propext]
+'Response.Algebra.weylMate_ne' does not depend on any axioms
+'Response.Algebra.weyl_centralizer' depends on axioms: [propext]
+Checked Glue
+'Response.Algebra.glued_flip' does not depend on any axioms
+'Response.Algebra.glued_eq_iff' does not depend on any axioms
+'Response.Algebra.glued_distinct' does not depend on any axioms
+Checked Phase
+'Response.Algebra.balance_blind' does not depend on any axioms
+'Response.Algebra.compare_carry' depends on axioms: [propext]
+'Response.Algebra.carry_exists' depends on axioms: [propext]
+'Phase.add_laws' depends on axioms: [propext, Quot.sound]
+'Phase.add_forced' depends on axioms: [propext]
+'Phase.no_affine_carry' does not depend on any axioms
+Names 1 tables by rank {0: 1}
+Names 2 tables by rank {0: 1, 2: 1}
+Names 3 tables by rank {0: 1, 2: 7}
+Names 4 tables by rank {0: 1, 2: 35, 4: 28}
+Names 5 tables by rank {0: 1, 2: 155, 4: 868}
+Names 6 tables by rank {0: 1, 2: 651, 4: 18228, 6: 13888}
+PASS 33867 tables and all inequality tests
+Rank 6: 720 symmetries, 120 ordered scalar pairs
+  120 stabilizers, each of order 6: 28 bases, orbits (1, 3, 3, 3, 6, 6, 6)
+  Unique fixed unordered basis per pair; no fixed ordering
+  3360 bases across all pairs, global orbits [120, 360, 360, 360, 720, 720, 720]
+  The 120 fixed-basis assignments form one equivariant orbit
+Ambient rank 4: U basis size 1, nonzero orbits [1], invariant bases 1
+Ambient rank 6: U basis size 3, nonzero orbits [1, 3, 3], invariant bases 1
+Ambient rank 8: U basis size 5, nonzero orbits [1, 15, 15], invariant bases 0
+Ambient rank 10: U basis size 7, nonzero orbits [1, 63, 63], invariant bases 0
+Ambient rank 12: U basis size 9, nonzero orbits [1, 255, 255], invariant bases 0
+PASS dual triples and stabilizer orbits
+2 factors: 64 tuples -> 32 signed rows -> 16 phase classes
+  4,096 comparisons, binary rank 6, 64 completed rows, 32 witnesses
+  Phase-invariant probes: 0 original, 16 completed (data and total phase parity only)
+3 factors: 512 tuples -> 128 signed rows -> 32 phase classes
+  262,144 comparisons, binary rank 8, 256 completed rows, 128 witnesses
+  Phase-invariant probes: 0 original, 32 completed (data and total phase parity only)
+Pair probe (0100,0100): (0100,0100) -> 0, (0101,1101) -> 1 at the same data 00 and phase 0
+PASS signed and phase composition
+PASS 512 triple products, 65,536 carry checks, all 16 common detectors

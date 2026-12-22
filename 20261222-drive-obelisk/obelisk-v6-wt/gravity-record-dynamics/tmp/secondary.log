@@ -1,0 +1,91 @@
+Running links.py
+Symbolic duality, alternating pair, exchange, phase reversal passed
+16 ordered link pairs passed. AB and BA give distinct Hermitian actions.
+det(AB) = det(BA) = 3713/4225 - 2016*I/4225
+Odd quadrature after conjugation: 2016/4225
+Centralizer of all matrix units consists of scalars
+Running field.py
+General spherical rr, null Ricci and separate divergences passed
+Radial modes, electric forcing and all 16 Einstein components passed
+Horizon-regular coframe and 64 connection coefficients checked
+Lorentz commutant on real two-forms has dimension 2 (rank 34/36)
+Running profile.py
+Fixed-radius rescaling and angular operator checked
+Power-law and arbitrary bump counterexamples checked exactly
+Running probe.py
+Three commuting Pauli generators, balanced spectra and exact slopes passed
+Exact Bloch law r_i = sin(2 theta_i) cos(2 theta_(i+1)). Conjugation is Z ⊗ Z.
+1000 finite unitary state tests passed
+Running compression.py
+33 exact leading-mass comparisons passed. For the large N table ranks are relaxed by <1.
+s = N^(−1/3). Entries are (N ln 2 − ln k)/(Ns²) for b=1.
+delta = exp(−gamma a)/a, with a=Ns². Squared infidelity is 2 delta − delta².
+N                  0.000       0.020       0.125       0.500       0.750
+32768           0.297192    0.264283    0.150527    0.018521    0.002874
+2097152         0.333495    0.278431    0.129979    0.004642    0.000033
+134217728       0.388229    0.301734    0.126034    0.001209    0.000000
+limit           0.500000    0.320000    0.125000    0.000000    0.000000
+21 balanced detector comparisons passed
+Running lattice.py
+κ = 1. Columns are raw outputs at v = 36 and r = 10 for the positive pulse.
+h          odd field    radial       transverse   commutator12   max angular residual
+0.25       0.009756098  0.001786686  -0.000941643  -1.6824215228e-06  1.0944e-06
+0.125      0.009876543  0.001817320  -0.000947903  -1.7226427897e-06  2.7348e-07
+0.0625     0.009937888  0.001833395  -0.000949475  -1.7407635869e-06  6.8362e-08
+0.03125    0.009968847  0.001841630  -0.000949869  -1.7493073096e-06  1.7090e-08
+0.015625   0.009984399  0.001845798  -0.000949967  -1.7534478267e-06  4.2727e-09
+forecast   .010000000  .001850000  -.000950000  -1.7575000000e-06  0
+Absolute error reduction factors: [ 15.63  15.07  15.91  18.53 256.14]
+Checked ± and neutral pulses, two radii, flat control, 6 faces, reversal and determinant closure
+Unequal gains at v=15,r=10. Predicted angular residual limit −0.000025.
+h = 0.25 residual -2.558680360180473e-05
+h = 0.0625 residual -2.503665426280763e-05
+h = 0.015625 residual -2.5002290492673938e-05
+Constant-charge stage sign -1 at radii (10, 14, 20) −r Δf [0.92901238 0.92901238 0.92901238] angular err 4.099045185487001e-09
+Constant-charge stage sign 1 at radii (10, 14, 20) −r Δf [0.92901238 0.92901238 0.92901238] angular err 4.099045185487001e-09
+Running from_readings.py
+Readout-only reconstruction at r=10 in calibrated units. Exposure W=3√(ln2)/2.
+h          sign    odd field      f           radial         commutator12   max |oblique residual|
+  Raw transverse off-axis / h 0.0004237445, limit 0.0004261785
+0.25       +1      +0.009756064  0.805002615   0.001786543   -1.682218294e-06    9.68574e-07
+0.25       -1      -0.009756064  0.805002615   0.001786543   -1.682218294e-06    9.68574e-07
+  Raw transverse off-axis / h 0.0004255679, limit 0.0004261785
+0.125      +1      +0.009876535  0.805000654   0.001817283   -1.722590425e-06    2.42065e-07
+0.125      -1      -0.009876535  0.805000654   0.001817283   -1.722590425e-06    2.42065e-07
+  Raw transverse off-axis / h 0.0004260257, limit 0.0004261785
+0.0625     +1      +0.009937886  0.805000163   0.001833386   -1.740750309e-06    6.05115e-08
+0.0625     -1      -0.009937886  0.805000163   0.001833386   -1.740750309e-06    6.05115e-08
+  Raw transverse off-axis / h 0.0004261403, limit 0.0004261785
+0.03125    +1      +0.009968847  0.805000041   0.001841628   -1.749303967e-06    1.51246e-08
+0.03125    -1      -0.009968847  0.805000041   0.001841628   -1.749303967e-06    1.51246e-08
+  Raw transverse off-axis / h 0.0004261690, limit 0.0004261785
+0.015625   +1      +0.009984399  0.805000010   0.001845798   -1.753446988e-06    3.78674e-09
+0.015625   -1      -0.009984399  0.805000010   0.001845798   -1.753446988e-06    3.78674e-09
+Absolute error reduction factors: [ 15.64 255.99  15.1   18.57 255.78]
+Opposite sign and neutral control checks passed at all resolutions.
+Running invariant.py
+Four oriented faces per plane, the same links in each incident face.
+h         r    sign     signed E       raw κ          raw mass      extrapolated κ
+0.25      10    +1       +0.010006218    0.578816694    0.970581992    ---
+0.25      10    -1       -0.010006218    0.578816694    0.970581992    ---
+0.25      20    +1       +0.002500390    0.146612447    0.968566189    ---
+0.25      20    -1       -0.002500390    0.146612447    0.968566189    ---
+0.125     10    +1       +0.010001554    0.894326009    0.992623596    0.999495781
+0.125     10    -1       -0.010001554    0.894326009    0.992623596    0.999495781
+0.125     20    +1       +0.002500098    0.785728899    0.992108698    0.998767716
+0.125     20    -1       -0.002500098    0.785728899    0.992108698    0.998767716
+0.0625    10    +1       +0.010000388    0.973557760    0.998154524    0.999968344
+0.0625    10    -1       -0.010000388    0.973557760    0.998154524    0.999968344
+0.0625    20    +1       +0.002500024    0.946374209    0.998025112    0.999922646
+0.0625    20    -1       -0.002500024    0.946374209    0.998025112    0.999922646
+0.03125   10    +1       +0.010000097    0.993387967    0.999538546    0.999998036
+0.03125   10    -1       -0.010000097    0.993387967    0.999538546    0.999998036
+0.03125   20    +1       +0.002500006    0.986589840    0.999506147    0.999995051
+0.03125   20    -1       -0.002500006    0.986589840    0.999506147    0.999995051
+0.015625  10    +1       +0.010000024    0.998346882    0.999884630    0.999999853
+0.015625  10    -1       -0.010000024    0.998346882    0.999884630    0.999999853
+0.015625  20    +1       +0.002500002    0.996645990    0.999876498    0.999998040
+0.015625  20    -1       -0.002500002    0.996645990    0.999876498    0.999998040
+Failed initial heuristic |κ−1| < 1.1 h²: 20 of 20. That constant is excluded.
+Raw error reductions for step halving (coupling, mass, and neutral residual): 3.9827468506067203 4.00050590818527
+Two radii and both signs passed. In the neutral controls both numerator and denominator approach zero.

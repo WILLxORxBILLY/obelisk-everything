@@ -1,0 +1,67 @@
+Selected reruns on temporary copies. Python 3.9 and Lean 4.36.0.
+Running check_placement
+24b45daab5d4abc491cfff4081666ad4023a497ac1d65caeab5a4247524db9c5  check_placement.py
+Q, missing units, remaining common signs: (15, 3, 24)
+Q, missing units, remaining common signs: (16, 2, 22)
+Q, missing units, remaining common signs: (17, 0, 20)
+Q, missing units, remaining common signs: (27, 0, 0)
+1080 connected mixed module configurations passed
+All movement budgets through three per module plus two, t=1,3,4,5,7,11,30 passed
+Passing singleton tests, ordered by (total, missing): [((15, 0), 1), ((16, 0), 15), ((16, 1), 60), ((16, 2), 240)]
+3876 four-slot subspace families over F2^3 passed
+Running verify
+0b1b9ea625b1d4a798a73baa3e9de3551e8c20374bd400664b7fc6da68b48a85  verify.py
+PASS   2+3, period six, means [0, 0, 1, -1, 1, 0] and affine dimension 3
+PASS   all 36 balanced two-block sizes 5 through 40, unique saturated solution by symmetry
+PASS   2 blocks of 2 symbols, 4 incompatible positives, 4 vertices
+PASS   2 blocks of 3 symbols, 6 incompatible positives, 9 vertices
+PASS   3 blocks of 2 symbols, 6 incompatible positives, 8 vertices
+PASS   3 blocks of 3 symbols, 9 incompatible positives, 27 vertices
+PASS   4 blocks of 3 symbols, 12 incompatible positives, 81 vertices
+PASS   6 blocks of 3 symbols, 18 incompatible positives, 729 vertices
+PASS   4 blocks of 4 symbols, 16 incompatible positives, 256 vertices
+PASS   10 blocks of 2 symbols, 20 incompatible positives, 1024 vertices
+PASS   fixed-contrast obstruction, both orientations [1, sqrt(2)/2, sqrt(2)/2, 1/3]
+Running check_bounds
+92e797fbbbb69f0eabba114603b22ce8dfde79b58f2a2b7a040fa0bc0bc82488  check_bounds.py
+Scalar inequalities passed. At a = 0.816, conservative rational upper bounds
+Angle in degrees 45125/136119   radius ratio 7803/7727
+Both constants attained in the linear relaxation. No geometric attainability assumed.
+Running check_residues
+bd30af57428cd2f1910f5e5d9ec7d2814209a6406f55612c5f88f8b7b0f3d605  check_residues.py
+modulus 2 orbit 60 lower-right values 16 scalar residues 16 of 16
+modulus 3 orbit 720 lower-right values 81 scalar residues 81 of 81
+modulus 5 orbit 3125 lower-right values 125 scalar residues 125 of 625
+Running certify
+4fad99ecedb2854a3524d5ae3ff49dc068de2ddd5b51934d2d282bb43fa1961f  certify.py
+Stationary rectangle: both derivatives positive at lower corner, negative at upper.
+Upper bound for the profile in the rectangle is below -2e-13.
+1.078066172756 < C_occ < 1.078066172757
+0.9275868 < explicit folded-degree to deficit ratio < 0.9275869
+1.91227328895 < 2u*/(cosh(u*) ln 2) < 1.91227328896
+The translated-filter mean degree is 30, below 0.99 (36 - log2 37).
+Running check_identities
+cee9c1ad7841bf168ec8d5267b08eba095a28de60966599d8ef2d56dd8345db1  check_identities.py
+D=8, k=3: both marginals, 64 Bell probabilities and 8 shift sums passed.
+4 Majoranas: reversion, signs, energy, bounds passed. Max finite-difference discrepancy 6.5e-09.
+6 Majoranas: reversion, signs, energy, bounds passed. Max finite-difference discrepancy 1.06e-07.
+8 Majoranas: reversion, signs, energy, bounds passed. Max finite-difference discrepancy 5.08e-08.
+All checks passed.
+All weight classes up to side 64, cells checked: 2251465
+12 7 5 [5.720809, 6.771666]
+24 11 9 [9.874018, 10.903367]
+32 13 11 [12.412674, 13.424886]
+48 17 15 [17.177892, 18.157936]
+62 21 17 [21.119241, 22.074266]
+63 20 20 [19.315121, 20.558929]
+64 21 19 [21.66913, 22.620802]
+100 31 27 [31.158117, 32.056992]
+101 28 28 [28.611788, 29.763898]
+200 55 47 [55.144415, 55.941274]
+201 50 50 [50.914823, 51.931354]
+500 119 99 [118.71433, 119.342364]
+501 110 110 [110.3187, 111.15104]
+1000 213 179 [213.843605, 214.321155]
+1001 200 200 [199.580532, 200.270064]
+Gravity 03 proofs and calculations matched checks.txt
+

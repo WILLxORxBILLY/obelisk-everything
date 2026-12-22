@@ -1,0 +1,50 @@
+<section class="lab" id="lab" aria-label="Triangle experiment">
+<div class="labtitle">When can the third message be read?</div>
+<div class="field">Choose the loop phase and how often the closing connection may be used. The two solid connections can be used freely.</div>
+<div class="sides">
+<svg viewBox="0 0 340 192" role="img" aria-label="Ports 1 and 3 connect through port 2. The closing gate is the lower edge.">
+<path d="M46 145L170 29L294 145" stroke="#177166" fill="none" stroke-width="3"/>
+<path d="M46 145L294 145" stroke="#a14422" stroke-dasharray="7 4" fill="none" stroke-width="3"/>
+<g fill="#143e40"><circle cx="46" cy="145" r="18"/><circle cx="170" cy="29" r="18"/><circle cx="294" cy="145" r="18"/></g>
+<g text-anchor="middle" font-weight="600" fill="#fff" font-size="15"><text x="46" y="150">1</text><text x="170" y="34">2</text><text x="294" y="150">3</text>
+<text x="170" y="105" fill="#a14422" font-size="22" id="phaseLabel"></text><text x="170" y="124" fill="#415958" font-size="12">loop phase</text>
+<text x="170" y="172" fill="#a14422" id="uses"></text></g>
+</svg>
+<div class="controls">
+<label for="phase">Loop phase <output id="phi"></output></label><input type="range" id="phase" min="0" max="180" value="10" step="0.5">
+<label for="gates">Closing gates <output id="number"></output></label><input type="range" id="gates" min="0" max="72" value="3" step="1">
+<div class="presets"><button type="button" data-preset="0,4">Real loop</button><button type="button" data-preset="10,3">One short</button><button type="button" data-preset="10,4">Four uses</button><button type="button" data-preset="175,8">Near 180°</button></div>
+</div></div>
+<div class="line"></div><div aria-live="polite"><div id="answer"></div><div id="exp" class="field"></div></div>
+<div class="grid"><div><b>Before the decoder</b><div class="tiles" id="old"></div></div><div><b>After the attempted decoder</b><div class="tiles" id="new"></div></div></div>
+<div class="field">Rows are the three fixed messages. Columns give the probabilities of ports 1, 2 and 3. The displayed decoder uses as much of the required rotation as the budget allows. Below threshold a separate two-message code works perfectly. The near-miss probabilities shown here are for this construction alone.</div>
+<div class="line"></div>
+<div class="field" id="cal"></div><a href="#triangle">Derivation and optimality proof ↓</a>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),deg=Math.PI/180,chi=Math.asin(1/Math.sqrt(3))/deg
+function tiles(id,values){
+ const box=$(id);box.replaceChildren()
+ values.flat().forEach((v,i)=>{
+  const tile=document.createElement('div');tile.className='tile'
+  const t=v===0?'0':v===1?'100': v<.00001?'<0.001':v>.99999?'>99.999':(100*v).toFixed(v<.01?3:2)
+  tile.textContent=t+'%';tile.title='Message '+(Math.floor(i/3)+1)+', port '+(i%3+1)+' • '+(100*v).toPrecision(8)+'%'
+  tile.style.backgroundColor='rgba(9,105,94,'+(.06+.94*v)+')';tile.style.color=v>.6?'white':'#132f30';box.append(tile)
+ })
+}
+function update(){
+ const phi=+$('phase').value,k=+$('gates').value,d=Math.min(phi,180-phi),need=d?Math.ceil(chi/d):Infinity,done=k>=need
+ $('phi').textContent=$('phaseLabel').textContent=phi+'°';$('number').textContent=k
+ $('uses').textContent=k+' closing '+(k===1?'gate':'gates')
+ $('answer').textContent=done?'All three messages are perfectly readable.':'At most two messages can be read perfectly.'
+ $('exp').textContent=d?'Distance from a real phase is '+d+'°. The first exact three-message decoder needs '+need+' '+(need===1?'use':'uses')+'. The threshold is '+chi.toFixed(4)+'°.':'The closing gate is real. No finite number of uses unlocks a third message.'
+ const err=Math.max(0,chi-k*d)*deg,c=Math.cos(err),p=(1+c)**2/4,q=(1-c)**2/4,s=Math.sin(err)**2/2
+ tiles('old',Array(9).fill(1/3));tiles('new',[[p,q,s],[q,p,s],[s,s,c*c]])
+ $('cal').textContent='Independent loop test · The predicted return probability at port 1 is '+(50*(1+Math.cos(phi*deg))).toFixed(5)+'%. This test uses the closing gate once, separately from decoding.'
+}
+for(const id of ['phase','gates'])$(id).addEventListener('input',update)
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const a=b.dataset.preset.split(',');$('phase').value=a[0];$('gates').value=a[1];update()})
+update()
+})()
+</script>
+</section>

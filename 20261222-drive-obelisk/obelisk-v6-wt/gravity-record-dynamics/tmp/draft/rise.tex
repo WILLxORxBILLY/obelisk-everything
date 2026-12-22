@@ -1,0 +1,48 @@
+
+\newpage
+\head{6. When a rising pulse is enough}
+The same forcing works without a plateau. It also reveals which histories
+can conceal a wrong law. Consider a rising branch $q=\sigma s^2$, with
+$\sigma=\pm1$, $s>0$, $s'(v)>0$. Here $s$ labels charge, separately
+from the affine beam parameter used later. Compare shells at the same
+field $E=\sigma/y^2$ by setting $r=sy$. Define
+\[
+ H_s(y)=f(v(s),sy)-1,\quad \lambda(s)=L(v(s))v'(s)/s^2 .
+\]
+The angular equation gives $\mathcal D_y H_s=s^2 B(\sigma/y^2)$.
+Subtract two slices after dividing by $s^2$. The homogeneous modes
+and flat asymptotics imply on their common exterior
+\[
+                     H_s(y)=s^2 H(y)+u(s)/y .
+\]
+Use a reference slice on a compact interval of $s>0$ so that the same
+$H$ works throughout. Differentiate at fixed $r$, where $dy/ds=-y/s$.
+Multiplying the radial equation by $yv'(s)/s$ gives
+\[
+ 2yH-y^2H'+\frac{u'(s)+u(s)/s}{s}
+                 =-A(\sigma/y^2)\big(\lambda(s)-2/y\big).
+\]
+Subtract at two different $s$. The left difference is constant in $y$.
+If the two $\lambda$ values differ, $A$ is constant over the whole overlap.
+
+\panel{For the simulation $q=\pm P$, $L=2P'$ one has $\lambda=4/s$.
+Every interval on the open rise works. Overlaps extend to zero field,
+so continuity identifies their constants. The changing-charge argument
+on page 6 fixes $B$. A single sign covers its tested branch. Two signs
+cover both. This inference uses the full smooth history, beyond the finite
+sample table.}
+
+\sub{A history that does hide a wrong law}
+For $s$ rising from zero to one take $L=s^2 s'$ on $r\ge10$, so
+$\lambda=1$ and $r^2\rho=s^2s'(1-2s/r)\ge0$. With $z=|E|=1/y^2$ set
+\[
+ A=1+z,\quad B=z^2(1-\sqrt z+3z),\qquad
+ H_s=s^2\left(-\frac1{3y}+\frac1{2y^2}-\frac1{5y^3}+\frac1{3y^4}\right).
+\]
+Direct substitution satisfies both equations. The gains are positive and
+unequal. Even smoothness can be retained. Start with the first two terms in
+the parentheses and add a small smooth bump $\delta h(y)$ supported in
+$20<y<30$. Add $\delta\mathcal D_y h$ to $B=z^2$ and subtract
+$\delta(2yh-y^2h')/(1-2/y)$ from $A=1$ on that interval. These changes
+depend only on local $z$ and vanish near zero. Thus one restricted input
+history need not identify the law.

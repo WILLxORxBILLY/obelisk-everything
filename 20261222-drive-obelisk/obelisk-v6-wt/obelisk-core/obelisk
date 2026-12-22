@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+case "${1-}" in
+  serve|run|schema) ;;
+  *) echo 'Use serve, run or schema.' >&2; exit 2 ;;
+esac
+[ "$#" -eq 1 ] || exit 2
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+bin="$root/bin/obelisk-core"
+[ -x "$bin" ] || { echo 'Obelisk executable is missing.' >&2; exit 2; }
+(
+  cd "$root/bin"
+  /usr/bin/shasum -a 256 -c obelisk-core.sha256 >/dev/null
+) || { echo 'Obelisk executable checksum failed.' >&2; exit 2; }
+[ -x /usr/bin/sandbox-exec ] || { echo 'The macOS sandbox is unavailable.' >&2; exit 2; }
+/usr/bin/env -i PATH=/usr/bin:/bin LANG=C /usr/bin/sandbox-exec -f "$root/sandbox.sb" -D "BIN=$bin" "$bin" "$1"

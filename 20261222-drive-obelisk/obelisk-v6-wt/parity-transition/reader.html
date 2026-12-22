@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every switch up to the last</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:68px}body{background:#fcfbf6;color:#182d30;line-height:1.6;font:18px/1.63 Georgia,serif;margin:0}main{margin:auto;width:min(800px,91%)}header{position:sticky;top:0;background:#112e30;color:white;overflow-x:auto;z-index:4}nav{margin:auto;width:max-content;display:flex;gap:21px;padding:15px 18px;font:600 14px system-ui}nav a{color:#e3f3f1;white-space:nowrap;text-decoration:none}nav a:hover{color:#fdcd85}article{border-bottom:1px solid #c7d6d0;padding:56px 0 76px}.kicker{font:650 12px system-ui;color:#a04924;letter-spacing:2px}h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.13;text-wrap:balance}h1{font-size:clamp(35px,5.5vw,56px);margin:16px 0 30px}h2{font-size:34px;margin:48px 0 16px}h3{font-size:25px;margin:36px 0 15px}a{color:#066955;text-underline-offset:3px}li{padding:4px 0}strong{color:#0e4342}.scroll,pre,.equation{display:block;overflow:auto}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}td,th{padding:10px 12px;border-bottom:1px solid #ccd2ca}th{background:#e2eee8;text-align:left}figure{background:#122f31;color:#e6f6ea;border-radius:12px;padding:26px;margin:18px 0 28px;font:15px/1.5 system-ui}figure b{display:block;overflow-wrap:anywhere;font:500 clamp(18px,3.3vw,28px)/1.25 Georgia,serif;margin:8px 0}figure strong{color:#c9ebd9}figure small{opacity:.9}.panel,.legend,#strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.panel{justify-content:space-between}.legend{gap:18px;font-size:13px;margin:15px 0 22px}.legend span:before{content:'';display:inline-block;width:12px;height:12px;background:#8cdeb8;border-radius:3px;margin-right:6px}.legend span:nth-child(2):before{background:#ffbf7e}.legend span:nth-child(3):before{background:#ccbaff}#out{border-top:1px solid #53706f;padding-top:18px}select,button{font:650 15px system-ui;color:#102d34;border-radius:6px;border:0;padding:8px;cursor:pointer}button{width:39px;height:42px;background:#8cdeb8}button.odd{background:#ffbf7e}button.tie{background:#ccbaff}button[aria-pressed="true"],button:hover{outline:2px solid white;outline-offset:2px}.equation{padding:10px 1px;text-align:center;line-height:1.45}.equation math{margin:auto;min-width:max-content}.katex{font-size:1.02em}math{font-family:'STIX Two Math','Cambria Math',math}pre{background:#ebefe9;padding:17px;font:14px/1.5 monospace}footer{padding:20px;font:13px system-ui}p,li,td{overflow-wrap:anywhere}@media(max-width:550px){nav{font-size:13px;gap:14px}body{font-size:17px}article{padding:35px 0}figure{padding:16px}h2{font-size:28px}ol,ul{padding-left:22px}.legend{gap:10px}.katex{font-size:.95em}}@media print{header,figure,footer{display:none}article{break-before:page}article:first-child{break-before:auto}body{font-size:11pt}h1{font-size:27pt}h2,h3{break-after:avoid}.scroll,pre,.equation{overflow:visible}}
+button.last{border-bottom:5px solid #f35b4c}#idx{font:14px/1.6 system-ui;margin:10px 0 14px}#count{font:500 16px/1.5 monospace;overflow-wrap:anywhere}figure .legend{margin-bottom:6px}.equation{max-width:100%}math{color:inherit} @media(max-width:550px){#count{font-size:13px}}
+</style></head>
+<body><header><nav><a href="#README">Results</a><a href="#switches">Switches</a><a href="#rounding">Rounding</a><a href="#exclude">Exclusion</a><a href="#uniform">Expansion</a><a href="#small">Small q</a><a href="#prior">Origins</a><a href="#verification">Checks</a></nav></header>
+<main><!--paper--><footer>11 December 2026 · <a href="#README">Return to results</a></footer></main>
+<script>
+const data=/*data*/;
+const el=id=>document.getElementById(id);
+const select=el('N');
+for(const t of data){
+ const o=document.createElement('option');o.value=t.side;o.textContent=t.side+' × '+t.side;select.appendChild(o)
+}
+select.value='60';
+function draw(q){
+ const t=data.find(u=>u.side===+select.value), n=t.side;
+ const colors=w=>w==='M'?'tie':((w==='E')!==(n%2===1)?'even':'odd');
+ const words={even:'All zeros',odd:'All ones',tie:'Two records · all zeros on one margin, all ones on the other'};
+ el('strip').replaceChildren();
+ t.winners.forEach((w,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=i+3;
+  b.className=colors(w)+(i+3===t.Q?' last':'');
+  b.setAttribute('aria-label',(i+3)+' labels, '+words[colors(w)]);
+  b.setAttribute('aria-pressed',i+3===q?'true':'false');
+  b.onclick=()=>{draw(i+3);el('strip').children[i].focus({preventScroll:true})};
+  el('strip').appendChild(b)
+ });
+ el('chg').textContent=t.J+' changes from 3 labels onward';
+ const p=(n+1)%2, r=p+2*Math.floor((t.terminal[1]-p)/2);
+ el('idx').textContent='Final switch at '+t.Q+' → '+(t.Q+1)+' labels. The rounded prediction is '+r+(r===t.Q?' (exact).':' (off by '+Math.abs(r-t.Q)+').');
+ el('weights').textContent=q+' labels · '+words[colors(t.winners[q-3])];
+ el('count').textContent=BigInt(t.maxima[q-3]).toLocaleString('en-US');
+}
+select.onchange=()=>draw(data.find(u=>u.side===+select.value).Q);draw(21);
+</script></body></html>

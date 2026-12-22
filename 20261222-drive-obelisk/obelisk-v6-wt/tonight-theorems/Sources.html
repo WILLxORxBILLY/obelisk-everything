@@ -1,0 +1,275 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk · Sources</title><style>
+*{box-sizing:border-box}body{--ink:#192f32;--teal:#006e60;--line:#c2cdc8;--orange:#88431c;background:#f8f7f2;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}main{max-width:1190px;margin:auto;padding:25px 40px 90px}a{color:var(--teal);text-underline-offset:3px}nav,header,.caption,.line,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;justify-content:space-between}.caption,header,.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}header{border-bottom:1px solid var(--line);padding-bottom:12px}header nav{gap:8px 13px}h1,h2,h3{font:normal 28px/1.13 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(43px,5.7vw,74px);margin:29px 0 13px}h2{margin:8px 0 12px}h3{font-size:24px;margin:3px 0 10px}p{margin:9px 0 13px;max-width:87ch}p.intro{font:20px/1.46 Georgia,serif;margin-bottom:23px}.tabs{justify-content:start;border-top:1px solid var(--line);padding:15px 0;gap:7px}button,input,select{background:white;color:inherit;border-radius:5px;border:1px solid #92a7a3;font:inherit;padding:9px 13px;max-width:100%;cursor:pointer}button:hover,button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9680c2;outline-offset:3px}input{cursor:text;width:100%}label{font-size:13px;font-weight:600;display:block}select,input{font-size:15px;font-weight:400;display:block;margin-top:4px;width:100%}
+#controls{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}.caption{margin:5px 0 14px;letter-spacing:.05em}.caption b{color:var(--teal)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card,article{border:1px solid var(--line);padding:22px 24px;background:white;border-radius:6px;overflow-wrap:anywhere;scroll-margin-top:12px}.card{display:flex;flex-direction:column}.card:first-child{background:#e3efe9;border-color:#8cb7aa}.eyebrow{color:var(--teal)}.card .desc{margin:0 0 15px}.bottom{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.bottom button{font-size:14px;padding:5px 10px}small,.sub{font-size:14px;color:#4c6265}.tag{font:600 12px/1.4 ui-monospace,monospace;color:var(--orange);display:block}article+article{margin-top:12px}.claim{font-size:17px}.limit{border-left:3px solid #d6ac95;padding-left:12px;font-size:15px}.source{font-size:14px;overflow-wrap:anywhere}details{margin:10px 0}summary{cursor:pointer;color:var(--teal);font-size:15px;font-weight:600}article p{max-width:100ch}.id{font-family:ui-monospace,monospace;color:var(--teal);font-size:13px;letter-spacing:.04em}footer{margin-top:36px;border-top:1px solid var(--line);padding:12px 0}#up{position:fixed;right:13px;bottom:12px;background:var(--ink);color:white;padding:9px 15px;border-radius:8px;text-decoration:none}
+@media(max-width:760px){main{padding:18px 14px 70px}.grid{grid-template-columns:1fr}#controls{grid-template-columns:1fr 1fr;gap:9px}.card,article{padding:17px}.tabs button{font-size:14px;padding:7px 9px}header{font-size:11px}.caption{font-size:11px}p.intro{font-size:18px}select{padding:8px 4px}h2{font-size:26px}}
+main{max-width:1070px}h1{font-size:clamp(39px,5.2vw,60px)}h2{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}p,li{max-width:88ch;line-height:1.65}li{margin-bottom:12px}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px;margin:18px 0}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);min-width:130px}td:first-child{min-width:156px}td{background:white}th{background:#e0ece7}a,p,li{overflow-wrap:anywhere}@media(max-width:690px){td,th{min-width:200px}} </style><main><header>Obelisk · December 11, 2026<nav><a href="Index.html">Theorem register</a><a href="Findings.html">Findings</a><a href="Sources.html">Sessions</a></nav></header><h1>Session and source audit</h1>
+<p>December 11, 2026 · Chicago time · Codex replies through 9:32 pm · evening starts at 6 pm</p>
+<p>These counts track coverage. A proof can appear in many sessions. An answer can be an erratum, a warning, or a replay. No count of messages measures originality. Source links use local paths, the Codex app and your authenticated ChatGPT history. Private transcripts are not bundled.</p>
+<h2>Codex</h2>
+<p>The dated local scan included 109 files across 17 named threads plus associated work and continuation records. There were 442 distinct whitespace-normalized final texts dated December 11, including 330 during the evening. The locator below omits this inventory’s own summaries. It keeps 437 answer locations. A named thread with no new final text can appear because the thread list records updates, including to earlier conversations.</p>
+<p>Only assistant final texts were indexed in the Codex rollout pass. Embedded history can repeat in a fork. The same normalized answer has one locator. The inventory also checks the originating files, saved transcripts and handoffs.</p>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th align="right">Files</th>
+<th align="right">Final texts</th>
+<th align="right">Evening</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="codex://threads/01a26729-6475-7ff0-818c-8d816bf2cc13">Review the provided context</a></td>
+<td align="right">2</td>
+<td align="right">7</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a26737-41e2-70f3-9efd-ef08cc89ff66">Prove sharp joint-record memory law</a></td>
+<td align="right">3</td>
+<td align="right">11</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a267b6-5db1-7e20-b07c-ece0ee34678b">Find the fewest types needed</a></td>
+<td align="right">1</td>
+<td align="right">14</td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a2677b-b45f-7851-b9ee-fe721d2c3d28">Research light, energy, and information</a></td>
+<td align="right">1</td>
+<td align="right">13</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a26759-4efe-76b1-b0b8-2292d8568d7c">Scan all Codex sessions</a></td>
+<td align="right">1</td>
+<td align="right">7</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a26738-42df-77d1-a7a3-7a5bf5beb57b">Independent proof of the joint quantum…</a></td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a267af-acd4-7640-88dc-a79aba158b9e">Find the irreducible invariant</a></td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a266e7-3e80-7882-aeef-aa69f9fac4bc">Prove causal boundary rigidity</a></td>
+<td align="right">1</td>
+<td align="right">13</td>
+<td align="right">11</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a26807-ce67-7143-9df8-4f5d800c5507">Find Obelisk theorems without prior…</a></td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a267ee-2449-7160-a1e8-b336bef780db">Identify foundational obelisk theorems</a></td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a267da-5bd6-7c51-bf2e-f64102058b6e">Find irreducible proof axioms</a></td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a267c5-5c63-7a83-9d43-d949105ef3ca">Write A Theorem</a></td>
+<td align="right">2</td>
+<td align="right">20</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a2673d-bbc7-7640-b742-a53d189e8783">Identify the irreducible theorems</a></td>
+<td align="right">1</td>
+<td align="right">8</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a266ca-f048-7343-bc42-1cba1c37cadf">Review Obelisk v6 repository</a></td>
+<td align="right">1</td>
+<td align="right">5</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a26755-3b88-7052-9831-51a316a56b57">Revise categorical overlap proof</a></td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a24769-f4b6-7f20-b652-e23e2b41f192">Reframe obelisk geometry formally</a></td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="codex://threads/01a1fefc-bf0f-7673-8cb4-7a3282ab2aa1">Assess Obelisk for quantum babbling</a></td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p><a href="Files.csv">File index</a> · <a href="Codex.csv">Deduplicated answer locators</a></p>
+<h2>ChatGPT and the archives</h2>
+<p>The 14 Obelisk research conversations returned at the top of ChatGPT’s December 11 history were paged through the day boundary. A shared branch can have a different title from the live chat. Matching uses the backing conversation ID. Last update time can be later than the last authored reply.</p>
+<table>
+<thead>
+<tr>
+<th>ChatGPT thread</th>
+<th align="right">Dec 11 turns</th>
+<th align="right">At preview cap</th>
+<th>Matching archive</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://chatgpt.com/c/6b1bbfa8-6d84-83ea-bc0b-3654776f109e">Generalizing Obelisk Theory</a></td>
+<td align="right">19</td>
+<td align="right">2</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/GENERALIZING_OBELISK/record/transcript_verbatim.md">GENERALIZING_OBELISK</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1bfa53-31c8-83e9-bb3e-8322646ba92d">nets</a></td>
+<td align="right">11</td>
+<td align="right">3</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/AUDIT_GEOMETRY/record/transcript_verbatim.md">AUDIT_GEOMETRY</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c502d-8a20-83ea-aa7b-a9d7ae354e4a">ipu</a></td>
+<td align="right">9</td>
+<td align="right">2</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/AUDIT_GEOMETRY_IPU/record/transcript_verbatim.md">AUDIT_GEOMETRY_IPU</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c8f19-a468-83ea-859c-b991416181ff">Literature scan for Obelisk</a></td>
+<td align="right">12</td>
+<td align="right">2</td>
+<td>Live branch</td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c1342-9ad4-83e9-9ba0-7d8ca727c7ea">Literature scan for Obelisk</a></td>
+<td align="right">14</td>
+<td align="right">2</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/LITERATURE_SCAN_OBELISK/record/transcript_verbatim.md">LITERATURE_SCAN_OBELISK</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c7032-3e20-83e9-a8ff-0bb96a38e447">Branch · comp</a></td>
+<td align="right">18</td>
+<td align="right">6</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/AUDIT_GEOMETRY_COMP_BRANCH/record/transcript_verbatim.md">AUDIT_GEOMETRY_COMP_BRANCH</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c5862-87a0-83e9-a4b3-a4528bca5b2b">mem law</a></td>
+<td align="right">14</td>
+<td align="right">1</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/AUDIT_GEOMETRY_MEM_LAW/record/transcript_verbatim.md">AUDIT_GEOMETRY_MEM_LAW</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c2bb0-d89c-83ea-a4f2-e67596b808ac">anom</a></td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/ANOM/record/transcript_verbatim.md">ANOM</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1bb7af-e3d0-83e8-9cd3-bef389c14633">Repository Feasibility Check</a></td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/REPOSITORY_FEASIBILITY_BRANCH/record/transcript_verbatim.md">REPOSITORY_FEASIBILITY_BRANCH</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1c0f7d-4b48-83ea-a44d-88ef3be9f8b4">Research status update</a></td>
+<td align="right">9</td>
+<td align="right">0</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/RESEARCH_STATUS_UPDATE/record/transcript_verbatim.md">RESEARCH_STATUS_UPDATE</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1a3e00-8aa4-83e9-b27e-5a5bd049fe0a">Continue Chat Discussion</a></td>
+<td align="right">15</td>
+<td align="right">1</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/CONTINUE_CHAT/record/transcript_verbatim.md">CONTINUE_CHAT</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1bc953-13c8-83e8-95bb-a8e6cd52b70d">Branch · Repository Feasibility Check</a></td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/REPOSITORY_FEASIBILITY/record/transcript_verbatim.md">REPOSITORY_FEASIBILITY</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1a780e-ff70-83e9-98f6-5145dffe4743">Branch · Continue Chat Discussion</a></td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/CONTINUE_CHAT_FRONTIER/record/transcript_verbatim.md">CONTINUE_CHAT_FRONTIER</a></td>
+</tr>
+<tr>
+<td><a href="https://chatgpt.com/c/6b1a7971-b7e8-83ea-96e6-ce6ce531ee23">Branch · Continue Chat Discussion</a></td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/CONTINUE_CHAT_FINSTER/record/transcript_verbatim.md">CONTINUE_CHAT_FINSTER</a></td>
+</tr>
+</tbody></table>
+<p>Across 153 dated turns including branch repeats, 21 assistant previews reached the 20,000-character ceiling. 3 of those lack a direct turn-ID match in the corresponding transcript. 18 turns had no assistant body exposed in the preview. Archived text and papers supplied longer arguments where available. Two of those three capped previews exactly match previews in the sibling literature conversation, which has an archive. The remaining one covers Clifford forgetting in Continue Chat Discussion. The list does not cover inaccessible private sessions, every branch, missing file contents or unsaved work.</p>
+<p><a href="ChatGPT.csv">Live turn locators</a> · <a href="Archives.csv">Archive checksums</a> · <a href="Headings.csv">Additional heading leads</a>. The 52 principal transcript files were scanned for theorem-related headings (1402 hits). This deliberately broad index includes questions and repeated material. It is a retrieval aid, not a proof list.</p>
+<h2>The original six packages</h2>
+<p>The zip checks compare the bytes of transcript members to their matching extracted records. Other members, missing external attachments and later updates are outside this comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th align="right">Transcript members</th>
+<th align="right">Identical extracted copies</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/GENERALIZING_OBELISK.zip">GENERALIZING_OBELISK</a></td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/AUDIT_GEOMETRY.zip">AUDIT_GEOMETRY</a></td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/RESEARCH_STATUS_UPDATE.zip">RESEARCH_STATUS_UPDATE</a></td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/LITERATURE_SCAN_OBELISK.zip">LITERATURE_SCAN_OBELISK</a></td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/CODEX_SHARES.zip">CODEX_SHARES</a></td>
+<td align="right">13</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td><a href="file:///Users/will/Developer/turn-master-1/history/AUDIT_GEOMETRY_IPU.zip">AUDIT_GEOMETRY_IPU</a></td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<p>The current <a href="file:///Users/will/Developer/turn-master-1/history/CODEX_SHARES/AGENT.md">CODEX_SHARES index</a> contains 13 named folders. The earlier answer described 12. The Markov conversation is included here, with its endpoint cancellation law linked in the catalog. The count alone does not date a particular addition. The <a href="file:///Users/will/.codex/attachments/d99f3335-7895-41c2-8b55-b680cfc0170d/Pasted%20text.txt">original pasted document</a> contains the sign-rounding threshold. Its proof is also in the repository-feasibility archive.</p>
+<h2>Code and earlier inventories</h2>
+<p>The first comparison used ceac0e4. Main advanced to b52ee00 during the review. F50 and F51 now link to the landed source. The <a href="Commits.csv">local Git locator</a> contains 185 nonmerge commits on local refs for the day, including 18 in the evening window. The branch review distinguishes main from unlanded developments. No new fetch or publication was used for this snapshot.</p>
+<ul>
+<li><a href="file:///Users/will/Developer/obelisk-v6-wt/prior-art-2026-12-11/Across-sessions.md">Across-sessions</a></li>
+<li><a href="file:///Users/will/Developer/obelisk-v6-wt/prior-art-2026-12-11/Candidates.md">Candidates</a></li>
+<li><a href="file:///Users/will/Developer/obelisk-v6-wt/prior-art-2026-12-11/Obelisk.md">Obelisk</a></li>
+<li><a href="file:///Users/will/Developer/obelisk-v6-wt/prior-art-2026-12-11/Proofs.md">Proofs</a></li>
+<li><a href="file:///Users/will/Developer/obelisk-v6-wt/prior-art-2026-12-11/Session-index.md">Session-index</a></li>
+</ul>
+<p>Those earlier inventories supply starting claims and search records. Their 102 session groups differ from the chapter’s 102 numbered corollaries. The local counts do not add to an originality total. The 14 older search records and nine recovered archive records are separately flagged. The set of 25 chapter IDs is the union of those 14 and 18 chapter tags with seven IDs in common.</p>
+</main></html>

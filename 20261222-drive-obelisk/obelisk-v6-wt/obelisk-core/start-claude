@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+cd "$root"
+./configure.sh
+client="$HOME/.local/bin/claude"
+if [ ! -x "$client" ]; then client=$(command -v claude); fi
+exec "$client" --restricted --tools "" --disable-slash-commands --strict-mcp-config   --mcp-config "$root/.mcp.json" --append-system-prompt-file "$root/CLAUDE.md"

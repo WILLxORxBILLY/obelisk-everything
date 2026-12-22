@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Single Probe Theorem · Sixteen addresses</title>
+<style>
+:root{color-scheme:dark;--ink:#f7efde;--blue:#091625;--soft:#acc0cb;--sea:#56e4d3;--amber:#ffaa69;--line:#294457}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--blue);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1240px,94%);margin:auto;padding:23px 0 40px}
+header,.menu,.flex,.actions,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:17px;border-bottom:1px solid var(--line)}
+a{color:var(--sea);text-decoration:none}a:hover{text-decoration:underline}
+button,a{touch-action:manipulation}
+button{appearance:none;background:transparent;color:inherit;border:1px solid var(--line);border-radius:7px;padding:8px 13px;font:inherit;cursor:pointer;transition:background .13s,border-color .13s}
+button:hover{border-color:var(--sea)}button:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button[aria-pressed=true]{color:var(--sea);border-color:var(--sea);background:#11353e}
+button:disabled{opacity:.36;cursor:auto}
+.kicker,.label,header{font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+.kicker{color:var(--sea)}.label{color:var(--soft)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,4.6vw,63px)/1.09 Georgia,serif;letter-spacing:-.04em;margin:22px 0 12px}
+h2{font:normal 28px/1.14 Georgia,serif;letter-spacing:-.02em}
+.intro{color:#c6d6dc;font-size:17px;max-width:775px}
+.menu{margin:24px 0 12px;flex-wrap:wrap}
+.modes,.actions{display:flex;gap:7px}.actions{font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(360px,1fr);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+figure{margin:0;align-self:center;position:relative}
+svg{display:block;width:100%;touch-action:none;cursor:grab;user-select:none;aspect-ratio:700/550}
+svg:active{cursor:grabbing}
+figcaption{font-size:13px;text-align:center;color:var(--soft);padding:0 12px 20px}
+aside{background:#0e2032;border-left:1px solid var(--line);padding:23px;min-width:0}
+.depths{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 18px}
+.depths button{padding:10px 0 8px;line-height:1.2}
+.depths b{display:block;font:normal 31px Georgia,serif}
+.depths small{font-size:12px;display:block}
+.metrics{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:0 0 16px;margin:0 0 16px}
+.metrics strong{display:block;font:normal 34px/1.1 Georgia,serif;letter-spacing:-.03em;margin-top:3px}
+.metrics>div+div{text-align:right}
+.sea{color:var(--sea)}.amber{color:var(--amber)}
+.explain{font-size:15px;color:#d6e1e3;min-height:70px;margin:10px 0}
+.row{margin:14px 0 9px}
+.picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.picks button{padding:6px 0;font:14px ui-monospace,monospace}
+.picks button.new{border-bottom:2px solid var(--amber)}
+.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+.trace{padding:13px 0 0;border-top:1px solid var(--line);margin-top:17px;min-height:88px}
+.trace p{margin-top:6px}
+.hint{color:var(--soft);font-size:13px}
+.runs{font-size:14px;color:var(--ink);display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:10px 0 0}
+.runs code{background:#172e41;border-radius:4px;padding:3px 5px}
+.runs span{color:var(--soft)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:23px}
+.notes p{color:#bbcdd5;margin-top:7px;font-size:15px}
+.notes strong{color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:930px){main{width:min(96%,760px)}.stage{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.explain{min-height:0}.trace{min-height:0}svg{max-height:485px}figure{width:100%}}
+@media(max-width:630px){main{width:94%;padding-top:16px}header{font-size:10px;letter-spacing:.08em}.menu{gap:8px;margin-top:17px}.modes,.actions{width:100%}.modes button,.actions button{flex:1;padding:8px 4px;font-size:14px}.actions button{white-space:nowrap}.actions button:nth-child(-n+2){flex:.65}.notes{grid-template-columns:1fr;gap:18px}aside{padding:17px}.label{font-size:10px}.metrics strong{font-size:30px}.intro{font-size:15px}.depths{margin:8px 0 12px}.depths button{padding:7px 0}.depths b{font-size:28px}figcaption{font-size:12px;padding-bottom:12px}.mono{font-size:13px}.notes p{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="Index.html#sight">← Return to the proof</a><span>The Single Probe Theorem</span></header>
+<h1>One probe, sixteen addresses</h1>
+<p class="intro">A row move leaves its own readings unchanged. So does a column move. Alternate the two and a single fixed probe can recover every balanced-cut response.</p>
+<nav class="menu" aria-label="Diagram controls">
+<div class="modes"><button id="probe" aria-pressed="true">Probe ranks</button><button id="corner" aria-pressed="false">Corner cycle</button></div>
+<div class="actions"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="reset">Reset view</button><button id="save">Save SVG</button></div>
+</nav>
+<section class="stage">
+<figure>
+<svg id="scene" viewBox="0 0 700 550" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotatable four by four grid of binary addresses" tabindex="0"></svg>
+<figcaption id="caption">Drag to rotate · Select a point to trace its address · Arrow keys turn the view</figcaption>
+</figure>
+<aside>
+<section id="ranks">
+<div class="flex"><span class="label">Layer budget</span><span class="label">Rank below</span></div>
+<div class="depths" id="depths"></div>
+<div class="metrics" aria-live="polite"><div><span class="label">Observed rank</span><strong class="sea" id="rank"></strong></div><div><span class="label">Partitions per reply</span><strong class="amber" id="ambiguity"></strong></div></div>
+<h2 id="title"></h2><p class="explain" id="description"></p>
+<div class="row"><span class="label">Independent cuts</span><span class="hint">Orange underline for new cuts</span></div>
+<div id="cuts" class="picks"></div>
+<div class="row"><span class="label">Row parities</span><span class="mono" id="parities"></span></div>
+</section>
+<section id="cycle" hidden>
+<div class="flex"><span class="label">Moves applied</span><span class="label">Support below</span></div>
+<div class="depths" id="steps" style="grid-template-columns:repeat(5,1fr)"></div>
+<div class="metrics"><div><span class="label">Moved</span><strong class="amber" id="moved"></strong></div><div><span class="label">Fixed</span><strong class="sea" id="fixed"></strong></div></div>
+<h2>Three points change places</h2>
+<p class="explain">Choose the corner by selecting a point. Apply a row move, a column move, then repeat. At move four only the corner and its two neighbors have moved.</p>
+<div class="row"><span class="label">Chosen corner</span><span class="mono" id="anchor"></span></div>
+<div class="runs" id="word"></div>
+<p class="hint" style="margin-top:15px">Each arc runs from a starting address to its current destination. The arrowhead marks the destination.</p>
+</section>
+<div class="trace"><div class="flex"><span class="label" id="traceLabel"></span><span id="readout" class="mono"></span></div><div class="runs" id="trace"></div><p class="hint" id="path"></p></div>
+</aside>
+</section>
+<section class="notes">
+<div><span class="kicker">Coordinates and moves</span><p>Each point starts at a two-bit column <strong>a</strong> and a two-bit row <strong>b</strong>. H changes a on one row. G changes b on one column. Each move adds a two-bit offset by XOR. F adds a fixed offset v to b whenever the binary dot product of a and v is one. Each H or G label gives the slice first and the offset second. The probe reads the last bit of b.</p></div>
+<div><span class="kicker">What the rank counts</span><p>Each cut is an actual list of eight zeros and eight ones. The browser keeps independent cuts by binary elimination, starting with a free constant. Rank 15 gives every even vector on sixteen addresses. The partition count uses at most two blocks and all queries within the budget.</p></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),scene=$('scene');
+const all=Array.from({length:16},(_,i)=>i);
+const a=x=>x&3,b=x=>x>>2,bin=x=>x.toString(2).padStart(2,'0'),addr=x=>bin(a(x))+'·'+bin(b(x));
+const dot=(x,y)=>((x&y)^((x&y)>>1))&1;
+const gate=(type,key,v)=>({type,key,v});
+const H=(row,v)=>gate('H',row,v),G=(col,v)=>gate('G',col,v),F=v=>gate('F',0,v);
+function apply(x,g){
+ if(g.type==='H')return x^(b(x)===g.key?g.v:0);
+ if(g.type==='G')return x^(a(x)===g.key?g.v<<2:0);
+ return x^(dot(a(x),g.v)?g.v<<2:0);
+}
+const run=(x,word)=>word.reduce(apply,x);
+const name=g=>g.type==='F'?'F('+bin(g.v)+')':g.type+'('+bin(g.key)+', '+bin(g.v)+')';
+const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
+const basis=[],pivots=[],ranks=[];
+function add(v){
+ while(v){const i=31-Math.clz32(v);if(pivots[i])v^=pivots[i];else{pivots[i]=v;return true}}
+ return false;
+}
+function test(word){
+ const perm=all.map(x=>run(x,word));
+ const bits=perm.map(x=>b(x)&1);
+ check(new Set(perm).size===16 && bits.reduce((t,x)=>t+x,0)===8,'Invalid permutation or cut');
+ const mask=bits.reduce((v,x,i)=>v|(x<<i),0);
+ if(add(mask))basis.push({word,bits,depth:word.length});
+}
+add(65535);test([]);ranks.push(1+basis.length);
+for(let c=1;c<=3;c++)test([G(c,[1,3].find(v=>dot(c,v)))]);
+ranks.push(1+basis.length);
+for(const cut of basis.slice())if(cut.depth===1)
+ for(let row=1;row<=3;row++)for(let u=1;u<=3;u++)if(dot(row,u))test([H(row,u),...cut.word]);
+ranks.push(1+basis.length);
+for(const cut of basis.slice())for(let v=1;v<=3;v++)test([F(v),...cut.word]);
+ranks.push(1+basis.length);
+check(ranks.join()==='2,5,13,15','Incorrect rank ladder');
+const text=[
+ ['One fixed reading','The probe reports the low bit of the row. Together with the constant, this gives two independent vectors.'],
+ ['Every column is visible','A column move can reverse the reading on that column alone. Three new cuts, together with the constant, give all column indicators.'],
+ ['One shared parity','Row moves create pairs inside each row. All four row parities still agree, leaving three independent constraints.'],
+ ['All balanced replies','The last move can shift the two ends of a row pair differently. Two new cuts release the remaining constraints except total even parity.']
+];
+const ink='#f7efde',sea='#56e4d3',amber='#ffaa69',soft='#acc0cb',navy='#091625';
+let depth=3,chosen=12,selected=5,mode='probe',step=4,angle=-.54,tilt=.64;
+let hits=[];
+const cornerWord=()=>[H(b(selected),1),G(a(selected),1),H(b(selected),1),G(a(selected),1)];
+const support=word=>all.filter(x=>run(x,word)!==x).length;
+for(let x=0;x<16;x++){
+ const w=[H(b(x),1),G(a(x),1),H(b(x),1),G(a(x),1)];
+ check(support(w)===3 && run(run(run(x,w),w),w)===x,'Incorrect corner');
+}
+function buttons(node,n,label,curr,click){
+ node.replaceChildren();
+ for(let i=0;i<n;i++){
+  const el=document.createElement('button');
+  el.innerHTML=label(i);el.setAttribute('aria-pressed',String(curr===i));el.onclick=()=>click(i);node.append(el);
+ }
+}
+function panel(){
+ const isProbe=mode==='probe',cut=basis[chosen],word=isProbe?cut.word:cornerWord().slice(0,step);
+ $('probe').setAttribute('aria-pressed',String(isProbe));$('corner').setAttribute('aria-pressed',String(!isProbe));
+ $('ranks').hidden=!isProbe;$('cycle').hidden=isProbe;
+ $('caption').textContent='Drag to rotate · Select a point to '+(isProbe?'trace its address':'move the corner')+' · Arrow keys turn the view';
+ if(isProbe){
+  buttons($('depths'),4,i=>'<small>'+i+' layer'+(i===1?'':'s')+'</small><b>'+ranks[i]+'</b>',depth,i=>{
+    depth=i;chosen=i===0?0:ranks[i-1]-1;render();
+  });
+  $('rank').textContent=ranks[depth]+' / 15';
+  $('ambiguity').textContent=(2**(15-ranks[depth])).toLocaleString('en-US');
+  $('title').textContent=text[depth][0];$('description').textContent=text[depth][1];
+  buttons($('cuts'),ranks[depth]-1,i=>String(i+1).padStart(2,'0'),chosen,i=>{chosen=i;render()});
+  Array.from($('cuts').children).forEach((el,i)=>{el.classList.toggle('new',basis[i].depth===depth);el.title='Cut '+(i+1)+' · '+basis[i].depth+' layers'});
+  $('parities').textContent=[0,1,2,3].map(r=>cut.bits.slice(4*r,4*r+4).reduce((x,y)=>x^y)).join('  ');
+ }else{
+  const full=cornerWord(),m=support(word);
+  buttons($('steps'),5,i=>'<small>'+i+' move'+(i===1?'':'s')+'</small><b>'+support(full.slice(0,i))+'</b>',step,i=>{step=i;render()});
+  $('moved').textContent=m;$('fixed').textContent=16-m;$('anchor').textContent=addr(selected);
+  $('word').innerHTML=full.map((g,i)=>'<code class="'+(i<step?'sea':'')+'">'+name(g)+'</code>').join(' <span>→</span> ');
+ }
+ $('traceLabel').textContent=isProbe?'Trace of '+addr(selected):'Corner trajectory';
+ $('readout').textContent=isProbe?'Probe = '+cut.bits[selected]:addr(run(selected,word));
+ $('readout').style.color=isProbe&&!cut.bits[selected]?amber:sea;
+ let y=selected;
+ $('trace').innerHTML=[addr(y),...word.map(g=>addr(y=apply(y,g)))].map(t=>'<code>'+t+'</code>').join(' <span>→</span> ');
+ $('path').textContent=(word.length?word.map(name).join(' → '):'No moves')+(isProbe?' → read b':'');
+}
+function project(i,j,z=0){
+ const x=i-1.5,y=j-1.5,c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const v=x*s+y*c,scale=122*Math.min(1,.66/st);
+ return [350+scale*(x*c-y*s),308+scale*(v*st-z*ct),v*ct+z*st];
+}
+const pos=p=>p[0].toFixed(2)+','+p[1].toFixed(2);
+const line=(p,q,color,width=1,dash='')=>'<path d="M'+pos(p)+' L'+pos(q)+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+const circle=(p,r,fill,stroke='none',w=1)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const label=(p,txt,color=soft,size=15,anchor='middle',weight=400)=>'<text x="'+p[0]+'" y="'+p[1]+'" fill="'+color+'" font-family="Arial, sans-serif" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+txt+'</text>';
+function draw(){
+ const isProbe=mode==='probe',cut=basis[chosen],word=cornerWord().slice(0,step);
+ let s='<title>'+(isProbe?'Single probe, depth '+depth+', rank '+ranks[depth]+', cut '+(chosen+1):'Corner after '+step+' moves')+'</title>';
+ s+='<defs><marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L12,7 L0,13 L3,7 Z" fill="'+amber+'"/></marker></defs>';
+ s+='<rect width="700" height="550" fill="'+navy+'"/>';
+ s+=label([24,32],isProbe?'CUT '+String(chosen+1).padStart(2,'0')+'    /    RANK '+ranks[depth]:'CORNER '+addr(selected)+'    /    MOVE '+step,ink,16,'start',600);
+ s+=circle([458,26],7,sea)+label([473,32],isProbe?'1  ·  high':'Fixed',sea,16,'start');
+ s+=circle([586,26],7,amber)+label([601,32],isProbe?'0  ·  low':'Moved',amber,16,'start');
+ const base=x=>project(a(x),b(x)),top=x=>project(a(x),b(x),isProbe?cut.bits[x]*.91:0);
+ for(let i=0;i<4;i++){
+  s+=line(project(i,0),project(i,3),'#35546a',1.4)+line(project(0,i),project(3,i),'#35546a',1.4);
+ }
+ const ax=Math.cos(angle)>=0?3.41:-.41;
+ const bx=Math.sin(angle)>=0?3.41:-.41;
+ for(let i=0;i<4;i++){
+  const p=project(i,ax),q=project(bx,i);
+  s+=label([p[0],p[1]+6],bin(i),soft,17)+label([q[0],q[1]+6],bin(i),soft,17);
+ }
+ s+=label([24,528],'a  /  COLUMNS',soft,15,'start',600)+label([676,528],'b  /  ROWS',soft,15,'end',600);
+ const az=project(1.5,ax+(ax>0?.34:-.34)),bz=project(bx+(bx>0?.34:-.34),1.5);
+ s+=label([az[0],az[1]+5],'a',ink,19)+label([bz[0],bz[1]+5],'b',ink,19);
+ hits=[];
+ if(isProbe){
+  for(const x of all)if(cut.bits[x]){
+   s+=line(base(x),top(x),'#4e9c9f',2.2)+circle(base(x),6,navy,'#4e9c9f',2);
+   hits.push({p:base(x),x});
+  }
+ }else{
+  for(const x of all){
+   const y=run(x,word);if(x===y)continue;
+   const p=base(x),q=base(y),dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy);
+   const z=run(y,word),r=base(z);
+   const bow=z===x?35:Math.sign(dx*(r[1]-p[1])-dy*(r[0]-p[0]))*24;
+   const mid=[(p[0]+q[0])/2+dy*bow/len,(p[1]+q[1])/2-dx*bow/len];
+   function toward(t,r){const span=Math.hypot(mid[0]-t[0],mid[1]-t[1]);return t.map((v,i)=>v+(mid[i]-v)*r/span)}
+   s+='<path d="M'+pos(toward(p,15))+' Q'+pos(mid)+' '+pos(toward(q,21))+'" stroke="'+amber+'" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>';
+  }
+ }
+ for(const x of all.slice().sort((x,y)=>top(x)[2]-top(y)[2])){
+  const p=top(x),positive=isProbe?cut.bits[x]:run(x,word)===x,color=positive?sea:amber;
+  s+='<g><title>'+addr(x)+(isProbe?' → '+cut.bits[x]:' → '+addr(run(x,word)))+'</title>';
+  s+=circle(p,15,navy)+circle(p,12,color);
+  if(x===selected)s+=circle(p,18,'none',ink,2);
+  if(isProbe)s+=label([p[0],p[1]+5],cut.bits[x],navy,14,'middle',700);
+  s+='</g>';hits.push({p,x});
+ }
+ scene.innerHTML=s;
+}
+function render(){panel();draw()}
+function rotate(da,dt){angle+=da;tilt=Math.max(.35,Math.min(.9,tilt+dt));draw()}
+$('left').onclick=()=>rotate(-.22,0);$('right').onclick=()=>rotate(.22,0);
+$('reset').onclick=()=>{angle=-.54;tilt=.64;draw()};
+$('probe').onclick=()=>{mode='probe';render()};$('corner').onclick=()=>{mode='corner';render()};
+scene.addEventListener('keydown',e=>{
+ const movement={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.07],ArrowDown:[0,-.07]}[e.key];
+ if(movement){e.preventDefault();rotate(...movement)}
+});
+let drag=null;
+scene.addEventListener('pointerdown',e=>{scene.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,d:0}});
+scene.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ drag.d+=Math.hypot(dx,dy);drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.d>4)rotate(dx*.008,-dy*.004);
+});
+scene.addEventListener('pointerup',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(drag.d<=4){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse());
+  let best=29;for(const hit of hits){const d=Math.hypot(hit.p[0]-p.x,hit.p[1]-p.y);if(d<=best){best=d;selected=hit.x}}
+  render();
+ }
+ drag=null;
+});
+scene.addEventListener('pointercancel',()=>{drag=null});
+$('save').onclick=()=>{
+ const out=scene.cloneNode(true);out.setAttribute('width','1400');out.setAttribute('height','1100');
+ const source=new XMLSerializer().serializeToString(out);
+ const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download=mode==='probe'?'probe-depth-'+depth+'-cut-'+(chosen+1)+'.svg':'corner-step-'+step+'.svg';
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+render();
+</script>
+</body>
+</html>

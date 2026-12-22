@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {"op":"operator","input":{"factors":[{"width":1,"terms":[{"word":"X","coefficient":1}]}]}},
+    {"op":"quantum","input":{"columns":[[1,0]],"effects":[[[1,0],[0,0]]]}},
+    {"op":"quantum","input":{"state":{"ref":1,"path":["state"]},"channels":[[{"ref":0,"path":["operator"]}]],"effects":[[[1,0],[0,0]]]}},
+    {"op":"finite","input":{"records":[{"ref":1,"path":["records",0]},{"ref":2,"path":["records",0]}],"targets":[0,1],"actions":[[1,0]]}},
+    {"op":"apply","input":{"program":{"ref":3,"path":["memory","actions",0]},"ids":[0,1]}},
+    {"op":"apply","input":{"program":{"ref":3,"path":["memory","target","decoder"]},"ids":{"ref":4,"path":["outputs"]}}}
+  ],
+  "outputs":[2,5]
+}

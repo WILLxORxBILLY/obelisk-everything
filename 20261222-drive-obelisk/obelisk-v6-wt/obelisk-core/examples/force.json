@@ -1,0 +1,81 @@
+{
+  "steps": [
+    {
+      "op": "force_compile",
+      "input": {
+        "clauses": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "op": "phase_fold",
+      "input": {
+        "ref": 0,
+        "path": [
+          "fold"
+        ]
+      }
+    },
+    {
+      "op": "force_graph",
+      "input": {
+        "ref": 0,
+        "path": [
+          "graph"
+        ]
+      }
+    },
+    {
+      "op": "force_compile",
+      "input": {
+        "clauses": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      }
+    },
+    {
+      "op": "phase_fold",
+      "input": {
+        "ref": 3,
+        "path": [
+          "fold"
+        ]
+      }
+    },
+    {
+      "op": "force_graph",
+      "input": {
+        "ref": 3,
+        "path": [
+          "graph"
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "expected": "11cf5f02c7771ba89ad9961060b87ecb6afa0d96ef3521ac6547a4b407997a50"
+}

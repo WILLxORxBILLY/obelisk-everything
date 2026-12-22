@@ -1,0 +1,18 @@
+Collection 1 : 96 rows, 40 distinct triples, 10 joins
+Joint counts. Rows AB. Columns BC. Order 0 X Z Y
+0 24  8  8  8
+X  8  8  0  0
+Z  8  0  8  0
+Y  8  0  0  8
+All distinct: 0
+Collection 2 : 96 rows, 64 distinct triples, 16 joins
+Joint counts. Rows AB. Columns BC. Order 0 X Z Y
+0 36  4  4  4
+X  4  4  4  4
+Z  4  4  4  4
+Y  4  4  4  4
+All distinct: 24
+Both supports closed under 256 common maps and 27 slot maps. Counts invariant under 24 x 6 renamings.
+Of 64 extensions of the ten joins, just two respect all renamings.
+All ordered pair projections and every one-slot deletion checked for 2 through 7 slots (deletions from 3 up).
+Bounds and parity checked on 243848 candidate counts for N from 0 to 15.

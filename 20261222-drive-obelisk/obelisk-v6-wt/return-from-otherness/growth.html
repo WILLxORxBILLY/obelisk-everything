@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Growing Neighborhood Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:0 34px}
+nav,footer,.bar,.controls,.between,.fields label,.key,.subhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:600}
+.kicker,.mini,.formula{font-family:var(--mono)}
+.kicker,.mini{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.8vw,62px);line-height:1.07;font-weight:630;letter-spacing:-.055em;margin:28px 0 11px}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.22;font-weight:610}
+p{color:var(--muted)}
+.lead{font-size:clamp(16px,1.5vw,19px);max-width:860px;line-height:1.55}
+strong{color:var(--text);font-weight:600}
+.x{color:var(--x)}.z{color:var(--z)}.y{color:var(--y)}
+.even{color:var(--mint)}.odd{color:var(--pink)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:23px 0 15px}
+.examples .mini{margin-right:6px}
+button{font:inherit;color:var(--text);border:1px solid #304860;background:#102033;border-radius:8px;min-height:37px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:550;line-height:1.25}
+button:hover:not(:disabled){border-color:#88adc8;background:#173049}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed=true]{background:#123735;border-color:#389881;color:var(--mint)}
+:focus-visible{outline:3px solid #93d6ff;outline-offset:4px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(365px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.figure{display:flex;flex-direction:column;margin:0;background:#091726}
+.bar{padding:15px 19px}
+.bar .mini{color:#c8d8e9}
+.tools{display:flex;align-items:center;gap:5px}
+.tools button{background:#122338;padding:7px 10px;min-width:36px;line-height:1.1}
+.tools .symbol{font-size:20px;padding:5px}
+#camera{touch-action:none;display:block;width:100%;margin:auto 0;cursor:grab;user-select:none;-webkit-user-select:none}
+#camera:active{cursor:grabbing}
+.key{flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding:14px 19px;border-top:1px solid var(--line)}
+.key span{display:flex;align-items:center;gap:7px}
+.dot,.edge{display:inline-block;width:10px;height:10px;background:var(--mint);border-radius:50%}
+.edge{background:#62eac61a;border:1px solid var(--mint);border-radius:2px;transform:rotate(45deg)}
+.dot{background:var(--accent);box-shadow:0 0 0 3px #d1ebff15}
+.control{padding:22px 24px 21px}
+.fields{display:grid;gap:8px;margin:17px 0}
+.fields label{font-size:14px;gap:13px;font-weight:570}
+.fields label b{min-width:16px;font:600 16px var(--mono);color:var(--tone)}
+.fields label span{display:flex;align-items:center;gap:8px;min-width:73px}
+output{font:600 17px var(--mono);color:var(--tone);min-width:2.2ch;text-align:right}
+input[type=range]{width:100%;min-width:0;accent-color:var(--tone);cursor:pointer;display:block;margin:0;min-height:31px}
+input[type=range]:disabled{opacity:.65;cursor:default}
+.rule{height:1px;background:var(--line);margin:17px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stats>div{border-left:1px solid var(--line);padding-left:14px}
+.stats>div:first-child{padding:0;border:none}
+.stats .mini{font-size:10px;letter-spacing:.09em}
+.value{font-size:30px;letter-spacing:-.035em;display:block;line-height:1.35;font-weight:570}
+#low{color:var(--accent)}
+#summary{margin-top:18px}
+#reason{font-size:14px;line-height:1.6;margin-top:6px}
+#status{font-size:18px;line-height:1.26;letter-spacing:-.015em;margin:0;color:var(--accent)}
+#range{font-size:13px;margin-top:11px;color:#cedeee}
+.result{font:550 14px var(--mono);color:var(--text);overflow-wrap:anywhere}
+.align{margin-top:16px;padding:24px;display:grid;grid-template-columns:1fr 1.27fr;gap:38px;align-items:center}
+.align p,#evidence{font-size:14px;margin-top:8px}
+.selector{display:flex;align-items:center;gap:9px;margin:14px 0 0}
+.selector label{min-width:max-content;font-size:14px}
+#b{--tone:var(--pink)}
+#selected{color:var(--pink);min-width:2.2ch}
+#evidence{color:var(--muted);font-size:13px}
+.witness{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.entry{background:#0d2230;border:1px solid #213849;border-radius:8px;padding:10px 9px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.entry.odd{background:#221b2c;border-color:#463246}
+.entry .bits{font:600 16px var(--mono);letter-spacing:.15em}
+.entry .count{font:600 14px var(--mono);color:var(--text)}
+.entry.empty{background:#0c1929;border-color:#233349}
+.entry.empty span{color:#8ba1b7}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:34px 0 28px}
+.explain p{margin:11px 0;font-size:15px}
+.formula{font-size:14px;line-height:1.7;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer span{display:flex;gap:20px}
+#camera:focus-visible{outline-offset:-3px}
+@media(min-width:961px) and (max-width:1090px){main{padding:0 20px}.workspace{gap:12px}.control{padding:19px}.key{font-size:11px;padding:14px}.align{gap:22px}}
+@media(max-width:960px){main{max-width:780px;padding:0 21px}.workspace{grid-template-columns:1fr}.control{display:grid;grid-template-columns:1fr 1fr;gap:21px}.fields{margin:16px 0 0}.control .rule{display:none}.align{grid-template-columns:1fr;gap:19px}.explain{gap:22px;grid-template-columns:1fr}.figure{position:relative}.stats .mini{font-size:9px}}
+@media(max-width:670px){main{padding:0 14px}nav{padding:16px 0}.kicker{font-size:10px;letter-spacing:.07em}h1{margin-top:25px}.lead{font-size:15px}.control{display:block;padding:19px}.control .rule{display:block}.align{padding:19px}.bar{padding:11px 12px;gap:3px}.tools button{min-width:33px;padding:7px 8px;font-size:12px}.tools{gap:4px}.bar .mini{font-size:10px;letter-spacing:.04em}.examples .mini{width:100%;font-size:10px}.examples{gap:6px;margin:20px 0 13px}.examples button{font-size:12px;padding:6px 10px}.key{padding:13px;font-size:11px}.key span:last-child{width:100%}.witness{gap:5px}.entry{padding:9px 3px}.entry .bits{font-size:14px}.selector{gap:7px}.formula{font-size:13px}.fields label{gap:9px}.lead strong{font-weight:600}}
+@media(max-width:370px){.bar .mini{font-size:9px}.tools button{min-width:30px}.control,.align{padding:15px}.key{padding:10px}.kicker{letter-spacing:0}.mini{letter-spacing:.08em}}
+.intro{max-width:900px}
+.controls{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.control{display:flex;flex-direction:column;gap:18px}
+.statusline{margin-top:17px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.statusline span{display:flex;align-items:center;gap:10px}
+.statusline span:first-child{font-size:14px}
+#step{color:var(--mint);font:600 16px var(--mono)}
+#preview{display:block;font-size:17px;font-weight:620;margin:0 0 5px;letter-spacing:-.015em}
+#why{font-size:14px;min-height:63px}
+.formrow{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.formrow label{font-size:14px;font-weight:590;color:var(--muted)}
+.formrow div{display:flex;align-items:center;gap:6px}
+select,input[type=number]{font:600 16px var(--mono);background:#091726;color:var(--text);border:1px solid #39526c;border-radius:8px;min-height:38px;padding:6px 8px}
+select{width:68px}
+input[type=number]{width:101px}
+.control .rule{margin:0;display:block}
+.fold{display:grid;gap:10px}
+#apply{font-size:15px;background:var(--mint);color:#07211e;border-color:var(--mint);font-weight:680;padding:13px 16px;flex-grow:1}
+#apply:hover{background:#a4ffe7}
+.action{display:flex;gap:9px}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:27px;margin-top:16px;padding:23px 25px}
+.test h2{margin-bottom:9px}.test p{font-size:15px}
+.runs{display:flex;flex-direction:column;gap:11px;justify-content:center}
+.run{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:9px;background:#0a1625;padding:12px 15px}
+.run div{display:grid;gap:4px}.run b{color:var(--text);font-size:16px}.run strong{font-family:var(--mono);font-size:16px}
+#after.changed{border-color:#88455c;background:#221c2c}#after.changed strong{color:var(--pink)}
+#testname{font:600 20px var(--mono);color:var(--z);display:block;margin:10px 0}
+#cards{display:flex;gap:7px;overflow-x:auto;padding:8px 0 5px;min-height:46px;align-items:center;font-size:13px}
+#cards>span{flex-shrink:0;padding:6px 11px;background:#102639;border-radius:7px;font:560 13px var(--mono)}
+#cards>span.yes{background:#143434;color:var(--mint)}
+.crumb{color:#bed0e1;font-size:13px;margin-left:auto}
+#fixed{color:var(--z)}
+.legend{display:flex;gap:9px;align-items:center}.legend i{width:10px;height:10px;display:inline-block;border-radius:50%}
+.key{justify-content:flex-start;gap:15px}
+#how{margin-left:auto}
+#add{min-height:42px}
+.bar{padding:14px 16px}
+#tip{font-size:13px}
+#resetRun{margin-left:auto}
+.path{margin-top:16px;padding:15px 20px}
+.controls button{font-size:12px}
+.examples{margin-top:14px}
+@media(max-width:960px){.control{display:grid;grid-template-columns:1fr 1fr;gap:20px}.control .rule{display:none}.test{grid-template-columns:1fr;gap:16px}.intro{font-size:16px}#how{margin-left:0}.key{gap:12px}.examples{margin:13px 0}.examples .mini{width:auto}}
+@media(max-width:670px){.control{display:flex;gap:15px}.control .rule{display:block}.test{padding:18px}.run strong{font-size:14px}.run{padding:10px 13px}.examples{margin-top:12px}.examples .mini{width:100%}.control{padding:17px}.statusline{flex-wrap:wrap;gap:5px}.statusline span:first-child{font-size:13px}.key{gap:7px 13px}.legend span{width:auto}.path{padding:13px}.statusline{padding:11px 12px}#step{font-size:14px}#why{min-height:0}.tools button{padding:7px;white-space:nowrap}.tools{flex-shrink:0}.crumb{font-size:12px}.bar{padding:12px}.control .mini{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Return from otherness</a><span class="kicker">Obelisk &nbsp; / &nbsp; Dynamics</span></nav>
+<h1>The Growing Neighborhood Theorem</h1>
+<p class="lead intro">Each state has a set of questions it answers yes. A yes moves it to the smallest strictly larger set. A no leaves it in place. <strong>After the first yes, one fixed pair of questions can detect the change forever.</strong></p>
+<div class="bar statusline"><span><span class="mini">Run</span><span id="step"></span></span><span id="sizes" class="crumb"></span></div>
+<div class="examples" role="group" aria-label="Change labels while preserving the comparison table">
+<span class="mini">Relabel the same run</span>
+<button id="flip">Swap shores</button><button id="shift">L + 1 &nbsp; R − 1</button><button id="resetRun">Start over</button>
+</div>
+<div class="workspace">
+<figure class="panel figure">
+<div class="bar"><span class="mini">Two infinite shores</span><div class="tools">
+<button class="symbol" id="minus" aria-label="Zoom out">−</button>
+<button class="symbol" id="plus" aria-label="Zoom in">+</button>
+<button id="reset" aria-label="Reset camera">Reset</button>
+<button id="export">Save SVG</button></div></div>
+<svg id="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" tabindex="0" role="img" aria-label="Growing neighborhoods" aria-describedby="how"></svg>
+<figcaption class="key">
+<span class="legend"><i style="background:var(--mint)"></i>Current yes set</span>
+<span class="legend"><i style="background:var(--z)"></i>Question</span>
+<span class="legend"><i style="background:var(--pink)"></i>New yes</span>
+<span id="how">Drag or use arrows to rotate · + / − to zoom</span></figcaption>
+</figure>
+<section class="panel control" aria-label="Configure the experiment">
+<div class="fold">
+<h2>Choose a comparison</h2>
+<div class="formrow"><label for="si">Start state</label><div><select id="ss" aria-label="Starting shore"><option>L</option><option>R</option></select><input id="si" type="number" step="1" value="0" min="-999999" max="999999" aria-label="Starting index"></div></div>
+<div class="formrow"><label for="qi">Question</label><div><select id="qs" aria-label="Question shore"><option>R</option><option>L</option></select><input id="qi" type="number" step="1" value="0" min="-999999" max="999999" aria-label="Question index"></div></div>
+<div class="controls"><button id="positive">Boundary yes</button><button id="self">Ask self</button><button id="outside">Just outside</button></div>
+<p id="tip">Changing the start clears the run. The same question can be asked again.</p>
+</div>
+<div class="rule"></div>
+<div class="fold">
+<div aria-live="polite"><div id="preview"></div><p id="why"></p></div>
+<div class="action"><button id="apply">Ask now →</button><button id="add">Add 5 trials</button></div>
+<p id="tip2" style="font-size:13px">The five trials mix yes and no questions. Check the fixed test below to see which change persists.</p>
+</div>
+</section>
+</div>
+<section class="panel path">
+<div class="between"><span class="mini">Question log</span><span class="crumb" id="historyCount"></span></div>
+<div id="cards" tabindex="0" role="region" aria-label="Run history with questions and answers"></div>
+</section>
+<section class="panel test">
+<div><h2>One test stays fixed</h2>
+<span id="testname"></span>
+<p id="testtext"></p></div>
+<div class="runs">
+<div class="run"><div><span class="mini">Initial state</span><b id="p0"></b></div><strong id="initial"></strong></div>
+<div class="run" id="after"><div><span class="mini">Current state</span><b id="p1"></b></div><strong id="current"></strong></div>
+</div>
+</section>
+<section class="explain">
+<div><h2>Read the two shores</h2>
+<p>A state and a question are vertices of the same graph. On opposite shores, <strong>Lᵢ and Rⱼ answer yes exactly when i + j ≥ 0</strong>. Same-shore comparisons always answer no, including a question about the state itself.</p>
+<p>The horizontal coordinate follows L indices and reverses R indices. The gap separates the shores. Height shows trial time. The violet trail shows the preceding step. The graph displays nine consecutive vertices per shore, centered on the current state and its first yes. The rails and pale guides mark positions. Only cross-shore segments represent comparisons.</p>
+<p>The display follows the state. A vertex leaving the window still exists. Calculations use the entire integer rule. The higher pink link previews the single yes newly gained by a positive step.</p></div>
+<div><h2>Why return fails</h2>
+<p>At Lᵢ the yes set is every Rⱼ with j ≥ −i. At Lᵢ₊₁ the set gains exactly R₋ᵢ₋₁. The same argument holds on the other shore. No neighborhood lies strictly between those two, so comparison alone identifies the successor.</p>
+<p><strong>Moving on yes is a choice of dynamics.</strong> Keeping the state fixed after every question respects the same table too. Once growth is chosen, each old yes remains a yes. There is no question that removes a neighbor.</p>
+<p>Swap the shores or slide their labels in opposite directions. The comparisons and the fixed test agree after relabeling. No origin or preferred vertex is needed.</p></div>
+</section>
+<footer><a href="index.html">← Return from otherness</a><span><a href="Growth.lean">Lean proof</a><a href="Growth.log">Verification</a></span></footer>
+<noscript>Enable JavaScript to compare states and rotate the graph.</noscript>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const svg=el('camera'),mint='#62eac6',pink='#ff849e',white='#edf5ff',amber='#ffbd6b',cyan='#62d9ff',purple='#af9cff'
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi))
+const other=s=>s==='L'?'R':'L'
+const nameOf=p=>p[0]+String(p[1]).replace('-','−')
+const D=(q,p)=>q[0]!==p[0]&&p[1]+q[1]>=0
+const next=p=>[p[0],p[1]+1]
+const witness=p=>[other(p[0]),-p[1]]
+const step=(q,p)=>D(q,p)?next(p):p
+const same=(p,q)=>p[0]===q[0]&&p[1]===q[1]
+const test=(s,q,r)=>{const a=+D(q,s),b=+D(r,step(q,s)); return [a,b,a^b]}
+const row=([a,b,x])=>a+' XOR '+b+' = '+x
+let start=['L',0],question=['R',0],present=start,log=[],view,frame
+function ask(q){
+  const yes=D(q,present)
+  log.push({q,yes,before:present})
+  present=step(q,present)
+}
+function relabel(f){
+  start=f(start);question=f(question);present=f(present)
+  log=log.map(m=>({q:f(m.q),yes:m.yes,before:f(m.before)}))
+  update()
+}
+function restart(){present=start;log=[];update()}
+function update(){
+  el('ss').value=start[0];el('si').value=start[1];el('qs').value=question[0];el('qi').value=question[1]
+  const fixed=witness(next(start)),gain=present[1]-start[1]
+  const p=nameOf(present),q=nameOf(question),r=nameOf(fixed),out=step(question,present),yes=D(question,present)
+  el('step').textContent=nameOf(start)+'  →  '+p
+  el('sizes').textContent='Trial '+log.length+'   ·   '+gain+' new '+(gain===1?'neighbor':'neighbors')
+  el('preview').textContent=q+' at '+p+'   ·   '+(yes?'Yes → ':'No → ')+nameOf(out)
+  el('preview').style.color=yes?mint:white
+  const reason=question[0]===present[0]?'They share a shore.':'The indices sum to '+(question[1]+present[1])+'.'
+  el('why').textContent=reason+(yes?' The successor adds '+nameOf(witness(out))+' to the yes set and keeps every earlier yes.':' The state stays put. Its yes set is unchanged.')
+  el('testname').textContent=nameOf(start)+' then '+r
+  el('p0').textContent=nameOf(start);el('p1').textContent=p
+  el('initial').textContent=row(test(start,start,fixed))
+  el('current').textContent=row(test(present,start,fixed))
+  el('after').classList.toggle('changed',gain>0)
+  el('testtext').textContent=(gain?'The first yes added '+r+'. No later question can remove it.':'The two answers still agree. The first yes will add '+r+'.')+' The opening question shares the state’s shore and leaves it unchanged. These tests run on copies.'
+  el('historyCount').textContent=log.length?(log.length>24?'Last 24 of '+log.length:'All '+log.length+' trials'):'Before the first trial'
+  el('cards').innerHTML=log.length?log.slice(-24).map(m=>'<span class="'+(m.yes?'yes':'')+'">'+nameOf(m.q)+' · '+(m.yes?'Yes':'No')+' → '+nameOf(step(m.q,m.before))+'</span>').join(''):'<p>Ask a question to start recording the path.</p>'
+  el('cards').scrollLeft=el('cards').scrollWidth
+  svg.setAttribute('aria-label','Current state '+p+'. '+el('preview').textContent+'. '+el('why').textContent)
+  queue()
+}
+function readInput(s,i){
+  const n=Number(el(i).value)
+  return [el(s).value,Number.isSafeInteger(n)&&Math.abs(n)<=999999?n:(s==='ss'?start:question)[1]]
+}
+for(const id of ['ss','si'])el(id).onchange=()=>{start=readInput('ss','si');restart()}
+for(const id of ['qs','qi'])el(id).onchange=()=>{question=readInput('qs','qi');update()}
+el('flip').onclick=()=>relabel(([s,i])=>[other(s),i])
+el('shift').onclick=()=>relabel(([s,i])=>[s,i+(s==='L'?1:-1)])
+el('resetRun').onclick=()=>{start=['L',0];question=['R',0];restart()}
+el('positive').onclick=()=>{question=witness(present);update()}
+el('outside').onclick=()=>{question=witness(next(present));update()}
+el('self').onclick=()=>{question=present;update()}
+el('apply').onclick=()=>{ask(question);update()}
+el('add').onclick=()=>{for(const f of [witness,p=>p,p=>witness(next(p)),witness,witness])ask(f(present));update()}
+function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){
+  frame=0
+  const {yaw,pitch,zoom}=view
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch)
+  const scale=zoom*Math.min(62,165/(Math.abs(sb)*(4*Math.abs(sa)+1.88*Math.abs(ca))+1.75*cb))
+  const side=s=>s==='L'?1:-1
+  const center=side(present[0])*present[1]
+  const world=(s,x)=>[s,side(s)*(center+x)]
+  const offset=p=>side(p[0])*p[1]-center
+  const nodes=['L','R'].flatMap(s=>Array.from({length:9},(_,i)=>world(s,i-4)))
+  const visible=p=>Math.abs(offset(p))<=4
+  function project(p,t=0){
+    const x=offset(p),y=side(p[0])*1.87,h=1.6*t
+    return [340+scale*(ca*x-sa*y),245+scale*(sb*(sa*x+ca*y)-cb*h)]
+  }
+  let html='<title>The Growing Neighborhood Theorem</title><desc>'+svg.getAttribute('aria-label')+'</desc>'
+  html+='<defs><radialGradient id="space"><stop stop-color="#112c3e"/><stop offset="1" stop-color="#091726"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r=".8" fill="#547596" opacity=".35"/></pattern></defs><rect width="680" height="490" fill="url(#space)"/><rect width="680" height="490" fill="url(#dots)"/>'
+  function line(a,b,c,w=1,o=1,d=''){
+    html+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" stroke-dasharray="'+(d||'none')+'"/>'
+  }
+  function circ(p,r,c,b='none',w=0,o=1){
+    html+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" opacity="'+o+'"/>'
+  }
+  function label([x,y],s,c,size=15,anchor='middle'){
+    html+='<text x="'+x+'" y="'+y+'" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" fill="'+c+'" paint-order="stroke" stroke="#091726" stroke-width="4.5" stroke-linejoin="round">'+s+'</text>'
+  }
+  const small=svg.getBoundingClientRect().width<510,fs=small?21:16
+  const p=present,yes=D(question,p),newP=step(question,p),added=witness(newP)
+  const questionVisible=visible(question)
+  const prev=log.slice(-1)
+  // The current comparison plane. Only the edges across the two rails encode D.
+  for(const a of nodes.slice(0,9))for(const b of nodes.slice(9))if(D(a,b))line(project(a),project(b),'#6188a8',1.15,.35)
+  for(const s of ['L','R']){
+    line(project(world(s,-4.75)),project(world(s,4.75)),'#8aacc9',1.7,.7,'4 5')
+    for(const i of [-4.62,4.62])label(project(world(s,i)),'…','#a9c2db',18)
+  }
+  for(const item of nodes)if(D(item,p))line(project(p),project(item),mint,2.5,.93)
+  if(questionVisible&&yes)line(project(p),project(question),amber,3)
+  prev.forEach((v,i)=>{
+    const time=i-prev.length,pt=project(v.before,time)
+    line(pt,project(step(v.q,v.before),time+1),purple,3,.8)
+    circ(pt,5,purple,'#0b1626',2)
+  })
+  const up=project(newP,1)
+  line(project(newP),up,'#94abc7',1.5,.85,'4 5')
+  line(project(p),up,white,2.4,.93,'6 5')
+  if(yes){
+    const lifted=project(added,1)
+    line(project(added),lifted,pink,1.5,.8,'3 5')
+    line(lifted,up,pink,3)
+    circ(lifted,7,pink,white,1.5)
+    label([lifted[0]-12,lifted[1]-13],'+ '+nameOf(added),pink,fs,'end')
+  }
+  circ(up,10,'#091726',white,2.5)
+  circ(up,4,white)
+  label([up[0]+16,up[1]-10],nameOf(newP)+' next',white,fs,'start')
+  const occupied=[]
+  for(const v of nodes){
+    const a=project(v),selected=same(v,p),asked=same(v,question),hot=D(v,p),col=hot||selected?mint:v[0]==='L'?cyan:purple
+    if(selected)showHalo(a)
+    circ(a,selected?9:6,selected||hot?col:'#0b1b2d',selected?white:col,selected?2.5:2)
+    if(asked)circ(a,selected?15:11,'none',amber,3)
+    const name=nameOf(v),sz=Math.min(small?21:16,Math.max(9,Math.round(71/name.length)))
+    const dx=side(v[0])*(sa>0?-1:1)*Math.min(13,Math.abs(sa)*17)
+    let y=a[1]+(a[1]>245?1:-1)*(selected||asked?32:26)+5
+    if(occupied.some(z=>Math.abs(z[0]-a[0])<name.length*sz*.63&&Math.abs(z[1]-y)<sz+2))y+=side(v[0])*(sz+4)
+    occupied.push([a[0],y])
+    label([a[0]+dx,y],name,asked?amber:col,sz)
+  }
+  function showHalo(a){circ(a,19,mint,'none',0,.17)}
+  label([18,26],'Trial '+log.length+'   ·   '+nameOf(p)+'   →   '+nameOf(newP),white,fs,'start')
+  label([662,26],nameOf(question)+'   '+(yes?'YES':'NO'),amber,fs,'end')
+  label([18,465],questionVisible?'9 vertices per shore   ·   Finite window':'Question outside the visible window',white,fs,'start')
+  svg.innerHTML=html
+}
+function reset(){view={yaw:-.19,pitch:.76,zoom:1};queue()}
+function zoom(d){view.zoom=clamp(view.zoom*d,.58,1.65);queue()}
+function rotate(dx,dy){view.yaw+=dx;view.pitch=clamp(view.pitch+dy,-1.555,1.555);queue()}
+el('reset').onclick=reset
+el('plus').onclick=()=>zoom(1.12)
+el('minus').onclick=()=>zoom(1/1.12)
+const pointers=new Map()
+function span(){const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return
+  svg.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
+})
+svg.addEventListener('pointermove',e=>{
+  const p=pointers.get(e.pointerId)
+  if(!p)return
+  const old=pointers.size===2?span():0
+  pointers.set(e.pointerId,[e.clientX,e.clientY])
+  if(pointers.size===1)rotate((e.clientX-p[0])*.009,(e.clientY-p[1])*.009)
+  else if(old>2)zoom(span()/old)
+})
+for(const event of ['lostpointercapture','pointercancel','pointerup'])svg.addEventListener(event,e=>pointers.delete(e.pointerId))
+svg.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  zoom(Math.exp(-clamp(e.deltaY,-140,140)*.0016))
+},{passive:false})
+svg.addEventListener('keydown',e=>{
+  const keys={ArrowLeft:()=>rotate(-.13,0),ArrowRight:()=>rotate(.13,0),ArrowUp:()=>rotate(0,-.11),ArrowDown:()=>rotate(0,.11),'+':()=>zoom(1.12),'=':()=>zoom(1.12),'-':()=>zoom(1/1.12),Home:reset}
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
+})
+el('export').onclick=()=>{
+  draw()
+  const copy=svg.cloneNode(true)
+  copy.removeAttribute('tabindex');copy.removeAttribute('aria-describedby')
+  copy.setAttribute('width','1360');copy.setAttribute('height','980')
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.download='growth-'+nameOf(present)+'-trial-'+log.length+'.svg';a.href=url
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+window.addEventListener('resize',queue)
+reset();update()
+</script>
+</body>
+</html>

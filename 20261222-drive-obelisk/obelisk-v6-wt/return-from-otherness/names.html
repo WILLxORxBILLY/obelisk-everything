@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One-Question Return Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:0 34px}
+nav,footer,.bar,.controls,.between,.fields label,.key,.subhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:600}
+.kicker,.mini,.formula{font-family:var(--mono)}
+.kicker,.mini{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.8vw,62px);line-height:1.07;font-weight:630;letter-spacing:-.055em;margin:28px 0 11px}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.22;font-weight:610}
+p{color:var(--muted)}
+.lead{font-size:clamp(16px,1.5vw,19px);max-width:860px;line-height:1.55}
+strong{color:var(--text);font-weight:600}
+.x{color:var(--x)}.z{color:var(--z)}.y{color:var(--y)}
+.even{color:var(--mint)}.odd{color:var(--pink)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:23px 0 15px}
+.examples .mini{margin-right:6px}
+button{font:inherit;color:var(--text);border:1px solid #304860;background:#102033;border-radius:8px;min-height:37px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:550;line-height:1.25}
+button:hover:not(:disabled){border-color:#88adc8;background:#173049}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed=true]{background:#123735;border-color:#389881;color:var(--mint)}
+:focus-visible{outline:3px solid #93d6ff;outline-offset:4px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(365px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.figure{display:flex;flex-direction:column;margin:0;background:#091726}
+.bar{padding:15px 19px}
+.bar .mini{color:#c8d8e9}
+.tools{display:flex;align-items:center;gap:5px}
+.tools button{background:#122338;padding:7px 10px;min-width:36px;line-height:1.1}
+.tools .symbol{font-size:20px;padding:5px}
+#camera{touch-action:none;display:block;width:100%;margin:auto 0;cursor:grab;user-select:none;-webkit-user-select:none}
+#camera:active{cursor:grabbing}
+.key{flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding:14px 19px;border-top:1px solid var(--line)}
+.key span{display:flex;align-items:center;gap:7px}
+.dot,.edge{display:inline-block;width:10px;height:10px;background:var(--mint);border-radius:50%}
+.edge{background:#62eac61a;border:1px solid var(--mint);border-radius:2px;transform:rotate(45deg)}
+.dot{background:var(--accent);box-shadow:0 0 0 3px #d1ebff15}
+.control{padding:22px 24px 21px}
+.fields{display:grid;gap:8px;margin:17px 0}
+.fields label{font-size:14px;gap:13px;font-weight:570}
+.fields label b{min-width:16px;font:600 16px var(--mono);color:var(--tone)}
+.fields label span{display:flex;align-items:center;gap:8px;min-width:73px}
+output{font:600 17px var(--mono);color:var(--tone);min-width:2.2ch;text-align:right}
+input[type=range]{width:100%;min-width:0;accent-color:var(--tone);cursor:pointer;display:block;margin:0;min-height:31px}
+input[type=range]:disabled{opacity:.65;cursor:default}
+.rule{height:1px;background:var(--line);margin:17px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stats>div{border-left:1px solid var(--line);padding-left:14px}
+.stats>div:first-child{padding:0;border:none}
+.stats .mini{font-size:10px;letter-spacing:.09em}
+.value{font-size:30px;letter-spacing:-.035em;display:block;line-height:1.35;font-weight:570}
+#low{color:var(--accent)}
+#summary{margin-top:18px}
+#reason{font-size:14px;line-height:1.6;margin-top:6px}
+#status{font-size:18px;line-height:1.26;letter-spacing:-.015em;margin:0;color:var(--accent)}
+#range{font-size:13px;margin-top:11px;color:#cedeee}
+.result{font:550 14px var(--mono);color:var(--text);overflow-wrap:anywhere}
+.align{margin-top:16px;padding:24px;display:grid;grid-template-columns:1fr 1.27fr;gap:38px;align-items:center}
+.align p,#evidence{font-size:14px;margin-top:8px}
+.selector{display:flex;align-items:center;gap:9px;margin:14px 0 0}
+.selector label{min-width:max-content;font-size:14px}
+#b{--tone:var(--pink)}
+#selected{color:var(--pink);min-width:2.2ch}
+#evidence{color:var(--muted);font-size:13px}
+.witness{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.entry{background:#0d2230;border:1px solid #213849;border-radius:8px;padding:10px 9px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.entry.odd{background:#221b2c;border-color:#463246}
+.entry .bits{font:600 16px var(--mono);letter-spacing:.15em}
+.entry .count{font:600 14px var(--mono);color:var(--text)}
+.entry.empty{background:#0c1929;border-color:#233349}
+.entry.empty span{color:#8ba1b7}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:34px 0 28px}
+.explain p{margin:11px 0;font-size:15px}
+.formula{font-size:14px;line-height:1.7;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer span{display:flex;gap:20px}
+#camera:focus-visible{outline-offset:-3px}
+@media(min-width:961px) and (max-width:1090px){main{padding:0 20px}.workspace{gap:12px}.control{padding:19px}.key{font-size:11px;padding:14px}.align{gap:22px}}
+@media(max-width:960px){main{max-width:780px;padding:0 21px}.workspace{grid-template-columns:1fr}.control{display:grid;grid-template-columns:1fr 1fr;gap:21px}.fields{margin:16px 0 0}.control .rule{display:none}.align{grid-template-columns:1fr;gap:19px}.explain{gap:22px;grid-template-columns:1fr}.figure{position:relative}.stats .mini{font-size:9px}}
+@media(max-width:670px){main{padding:0 14px}nav{padding:16px 0}.kicker{font-size:10px;letter-spacing:.07em}h1{margin-top:25px}.lead{font-size:15px}.control{display:block;padding:19px}.control .rule{display:block}.align{padding:19px}.bar{padding:11px 12px;gap:3px}.tools button{min-width:33px;padding:7px 8px;font-size:12px}.tools{gap:4px}.bar .mini{font-size:10px;letter-spacing:.04em}.examples .mini{width:100%;font-size:10px}.examples{gap:6px;margin:20px 0 13px}.examples button{font-size:12px;padding:6px 10px}.key{padding:13px;font-size:11px}.key span:last-child{width:100%}.witness{gap:5px}.entry{padding:9px 3px}.entry .bits{font-size:14px}.selector{gap:7px}.formula{font-size:13px}.fields label{gap:9px}.lead strong{font-weight:600}}
+@media(max-width:370px){.bar .mini{font-size:9px}.tools button{min-width:30px}.control,.align{padding:15px}.key{padding:10px}.kicker{letter-spacing:0}.mini{letter-spacing:.08em}}
+.intro{max-width:900px}
+.controls{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.control{display:flex;flex-direction:column;gap:18px}
+.statusline{margin-top:17px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.statusline span{display:flex;align-items:center;gap:10px}
+.statusline span:first-child{font-size:14px}
+#step{color:var(--mint);font:600 16px var(--mono)}
+#preview{display:block;font-size:17px;font-weight:620;margin:0 0 5px;letter-spacing:-.015em}
+#why{font-size:14px;min-height:63px}
+.formrow{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.formrow label{font-size:14px;font-weight:590;color:var(--muted)}
+.formrow div{display:flex;align-items:center;gap:6px}
+select,input[type=number]{font:600 16px var(--mono);background:#091726;color:var(--text);border:1px solid #39526c;border-radius:8px;min-height:38px;padding:6px 8px}
+select{width:68px}
+input[type=number]{width:101px}
+.control .rule{margin:0;display:block}
+.fold{display:grid;gap:10px}
+#apply{font-size:15px;background:var(--mint);color:#07211e;border-color:var(--mint);font-weight:680;padding:13px 16px;flex-grow:1}
+#apply:hover{background:#a4ffe7}
+.action{display:flex;gap:9px}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:27px;margin-top:16px;padding:23px 25px}
+.test h2{margin-bottom:9px}.test p{font-size:15px}
+.runs{display:flex;flex-direction:column;gap:11px;justify-content:center}
+.run{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:9px;background:#0a1625;padding:12px 15px}
+.run div{display:grid;gap:4px}.run b{color:var(--text);font-size:16px}.run strong{font-family:var(--mono);font-size:16px}
+#after.changed{border-color:#88455c;background:#221c2c}#after.changed strong{color:var(--pink)}
+#testname{font:600 20px var(--mono);color:var(--z);display:block;margin:10px 0}
+#cards{display:flex;gap:7px;overflow-x:auto;padding:8px 0 5px;min-height:46px;align-items:center;font-size:13px}
+#cards>span{flex-shrink:0;padding:6px 11px;background:#102639;border-radius:7px;font:560 13px var(--mono)}
+#cards>span.yes{background:#143434;color:var(--mint)}
+.crumb{color:#bed0e1;font-size:13px;margin-left:auto}
+#fixed{color:var(--z)}
+.legend{display:flex;gap:9px;align-items:center}.legend i{width:10px;height:10px;display:inline-block;border-radius:50%}
+.key{justify-content:flex-start;gap:15px}
+#how{margin-left:auto}
+#add{min-height:42px}
+.bar{padding:14px 16px}
+#tip{font-size:13px}
+#resetRun{margin-left:auto}
+.path{margin-top:16px;padding:15px 20px}
+.controls button{font-size:12px}
+.examples{margin-top:14px}
+@media(max-width:960px){.control{display:grid;grid-template-columns:1fr 1fr;gap:20px}.control .rule{display:none}.test{grid-template-columns:1fr;gap:16px}.intro{font-size:16px}#how{margin-left:0}.key{gap:12px}.examples{margin:13px 0}.examples .mini{width:auto}}
+@media(max-width:670px){.control{display:flex;gap:15px}.control .rule{display:block}.test{padding:18px}.run strong{font-size:14px}.run{padding:10px 13px}.examples{margin-top:12px}.examples .mini{width:100%}.control{padding:17px}.statusline{flex-wrap:wrap;gap:5px}.statusline span:first-child{font-size:13px}.key{gap:7px 13px}.legend span{width:auto}.path{padding:13px}.statusline{padding:11px 12px}#step{font-size:14px}#why{min-height:0}.tools button{padding:7px;white-space:nowrap}.tools{flex-shrink:0}.crumb{font-size:12px}.bar{padding:12px}.control .mini{font-size:10px}}
+
+.formrow{gap:6px}.control{gap:15px}.formrow label{font-size:13px}.formrow .twins{font:600 16px var(--mono);display:flex;gap:8px;align-items:center}.twins select{width:64px}
+#words{font-size:14px;line-height:1.5}
+#status{font-size:14px;font-weight:560;color:var(--mint)}
+#why{min-height:41px}
+#tryA{color:var(--x)}#tryB{color:var(--z)}
+#scope{font-size:13px;max-width:700px}.subhead{align-items:end;margin:20px 0 14px;flex-wrap:wrap}
+.subhead label{font-size:14px;font-weight:550}
+.subhead div{display:flex;align-items:center;gap:10px}
+.subhead select{width:66px}
+#apply{width:100%}.key{gap:11px;padding:13px 16px}.key span{line-height:1.55}
+#answer{font:500 14px var(--mono);color:var(--text)}
+#effects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.resultbox{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:9px;padding:11px}
+.resultbox span:first-child{font-weight:650;font-size:15px}
+.resultbox .outcome{color:var(--muted);font-size:13px}
+#rename{width:auto;min-width:0;flex-grow:1;font:600 16px var(--mono);border:1px solid #39526c;border-radius:8px;background:var(--bg);padding:7px 10px;letter-spacing:.08em}
+.edit{display:flex;gap:8px;min-width:0}
+#message{font-size:13px;min-height:1.6em}.test{align-items:center}.test .mini{margin-bottom:6px}
+.heroCode{display:block;color:var(--text);font-weight:630;font-size:13px}.strut{font-size:13px}
+#cards .first{color:var(--mint)}
+#cards .step{color:#d1ddef}
+.hint{font-size:13px}.flags{margin:10px 0 0}.flags .run{padding:10px 13px}
+@media(max-width:1000px){.control{padding:18px}.test{gap:15px}.test>div{min-width:0}}
+@media(max-width:670px){.subhead{align-items:center}.tools button{padding:7px;white-space:nowrap}.bar .mini{letter-spacing:.05em}.control .mini{font-size:11px}.controls button{padding:8px 10px}.resultbox{padding:10px 8px}.edit{flex-wrap:wrap}#rename{width:100%}.subhead label{font-size:13px}.subhead div{gap:6px}}
+@media(max-width:375px){.twins select{max-width:54px;padding:6px}.tools button{min-width:27px;padding:6px}.formrow label{max-width:92px}.subhead{gap:8px}.bar .mini{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Return from otherness</a><span class="kicker">Obelisk &nbsp; / &nbsp; Symmetry</span></nav>
+<h1>The One-Question Return Theorem</h1>
+<p class="lead intro">A question can send two different starts to the same state. <strong>Either start can be restored in one question if you know which one to choose.</strong> No single inverse can restore both.</p>
+<div class="subhead">
+  <div><label for="size">Names in this example</label><select id="size" aria-label="Number of names"></select></div>
+  <div><button id="shuffle">Shuffle names</button><button id="resetRun">Start over</button></div>
+</div>
+<div class="workspace">
+<figure class="panel figure">
+  <div class="bar"><span class="mini">Two possible starts</span><div class="tools">
+    <button class="symbol" id="minus" aria-label="Zoom out">−</button>
+    <button class="symbol" id="plus" aria-label="Zoom in">+</button>
+    <button id="reset" aria-label="Reset camera">Reset</button>
+    <button id="export">Save SVG</button>
+  </div></div>
+  <svg id="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" tabindex="0" role="img" aria-label="Two starts merging" aria-describedby="how"></svg>
+  <figcaption class="key">
+    <span class="legend"><i style="background:var(--x)"></i>First start</span>
+    <span class="legend"><i style="background:var(--z)"></i>Second start</span>
+    <span class="legend"><i style="background:var(--mint)"></i>Shared state</span>
+    <span id="how">Drag or use arrows to rotate · + / − to zoom</span>
+  </figcaption>
+</figure>
+<section class="panel control" aria-label="Choose the questions">
+  <div class="fold">
+    <h2>Merge two starts</h2>
+    <div class="formrow"><label for="from">First question</label><div class="twins"><select id="from" aria-label="First start and source of merge"></select> → <select id="to" aria-label="Second start and destination of merge"></select></div></div>
+    <p id="words"></p>
+    <p class="hint">Changing either start begins a new run.</p>
+  </div>
+  <div class="rule"></div>
+  <div class="fold">
+    <h2>Try a return</h2>
+    <div class="controls"><button id="tryA">Restore A</button><button id="tryB">Restore B</button><button id="third">Third name</button></div>
+    <div class="formrow"><label for="left">Next question</label><div class="twins"><select id="left" aria-label="Source of next question"></select> → <select id="right" aria-label="Destination of next question"></select></div></div>
+    <div aria-live="polite">
+      <p id="why"></p>
+      <div id="effects"></div>
+    </div>
+    <button id="apply">Apply to both starts</button>
+  </div>
+</section>
+</div>
+<section class="panel path">
+  <div class="between"><span class="mini">Applied questions</span><span class="crumb" id="historyCount"></span></div>
+  <div id="cards" tabindex="0" role="region" aria-label="Run history with answers and resulting states"></div>
+  <p class="hint">The bottom level holds the starts. The middle shows where the entire history ends. The top previews one more question. Circle positions only arrange the names.</p>
+</section>
+<section class="panel test">
+  <div>
+    <h2>Rename every state</h2>
+    <p>Enter each displayed letter once. The first replacement becomes the new name of A, the second replaces B, and so on. The questions, starts and history change labels together.</p>
+  </div>
+  <div class="runs">
+    <div><div class="mini">Current alphabet</div><div id="alphabet" class="formula"></div></div>
+    <div class="edit"><input id="rename" aria-label="Replacement alphabet" spellcheck="false" autocapitalize="characters" autocomplete="off"><button id="relabel">Apply renaming</button></div>
+    <p id="message" role="status"></p>
+  </div>
+</section>
+<section class="explain">
+<div><h2>What this example does</h2>
+<p>Each ordered pair (i, j) is a question. When the names differ, it answers <strong>0 at every state</strong>, sends i to j, and fixes all other states. When i = j, it preserves the state and answers 1 exactly when the current name differs from i. Repeating either kind of question gives the same bit.</p>
+<p>After the merge, both possibilities have the same state and the same first answer. Applying any common question gives the same answer and the same next state. This remains true for every continuation, however long. Restoring one start therefore rules out restoring the other.</p>
+<p>Try a third name, apply the question, then compare the two return buttons. They offer different questions from the same current state. The machine does not remember which start was yours.</p>
+</div>
+<div><h2>Why one question suffices</h2>
+<p>The theorem allows any number of states. The comparison table records only whether two names differ. <strong>The available questions must be closed under every renaming.</strong> Each renamed question must reproduce the original answers and updates after relabeling. This is an assumption about which questions are available.</p>
+<p>Suppose some question moves a to b with a ≠ b. For any distinct p and t, first swap a with p. Then swap the new name of b with t. The second swap leaves p fixed. Both swaps preserve inequality. Closure supplies a question taking p to t in one step.</p>
+<p>After any finite history, set p to the current state and t to the known start. If they coincide, use zero questions. Otherwise the history contained a move, so the argument applies. The swaps are changes of names used in the proof. They need no implementation as questions.</p></div>
+</section>
+<footer><a href="index.html">← Return from otherness</a><span><a href="Names.lean">Lean proof</a><a href="Names.log">Verification</a></span></footer>
+<noscript>Enable JavaScript to explore the questions and return choices.</noscript>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const svg=el('camera'),mint='#62eac6',pink='#ff849e',white='#edf5ff',amber='#ffbd6b',cyan='#62d9ff',purple='#af9cff'
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi))
+let alphabet,names,from,to,current,left,right,historyQ,view,frame
+const move=(i,j,p)=>p===i?j:p
+const answer=(i,j,p)=>Number(i===j && p!==i)
+const tag=i=>names[i]
+const arrow=(i,j)=>tag(i)+' → '+tag(j)
+function options(id,now,exclude=-1){
+  const select=el(id)
+  select.innerHTML=Array.from(alphabet).map(s=>'<option value="'+names.indexOf(s)+'"'+(names.indexOf(s)===exclude?' disabled':'')+'>'+s+'</option>').join('')
+  select.value=now
+}
+function initialize(n){
+  alphabet='ABCDEFGHIJKL'.slice(0,n)
+  names=[...alphabet]
+  el('size').value=n
+  from=0;to=Math.floor(n/2)
+  begin()
+}
+function begin(){
+  current=to
+  historyQ=[{i:from,j:to,result:to,bit:0}]
+  left=to;right=from
+  el('message').style.color=''
+  el('message').textContent='Any permutation preserves the outcome of both paths.'
+  update()
+}
+function preview(i,j){left=i;right=j;update()}
+function apply(){
+  const bit=answer(left,right,current)
+  current=move(left,right,current)
+  historyQ.push({i:left,j:right,result:current,bit})
+  preview(current,current===from?to:from)
+}
+function update(){
+  for(const [id,v,e] of [['from',from],['to',to,from],['left',left],['right',right]])options(id,v,e)
+  const f=tag(from),t=tag(to),c=tag(current),next=move(left,right,current),out=tag(next)
+  const bit=answer(left,right,current),count=historyQ.length
+  el('words').innerHTML='Starting at either <strong class="x">'+f+'</strong> or <strong class="z">'+t+'</strong>, the first answer is 0 and both end at <strong class="even">'+t+'</strong>.'+(count>1?' Both are now at <strong class="even">'+c+'</strong>.':'')
+
+  el('tryA').textContent='Restore '+f
+  el('tryB').textContent='Restore '+t
+  el('why').textContent=left===right?'Both answer '+bit+' to this inequality test. Neither moves.':left===current?'Both answer 0 and move from '+c+' to '+out+'.':'Both answer 0. Only '+tag(left)+' would move, so both stay at '+c+'.'
+  el('effects').innerHTML=[from,to].map((start,index)=>'<div class="resultbox"><span class="'+(index?'z':'x')+'">Start '+tag(start)+' → '+out+'</span><span class="outcome">'+(next===start?(current===start?'Already home':'Restored'):'Not restored')+'</span></div>').join('')
+  el('apply').textContent='Apply '+arrow(left,right)+' to both'
+  const recent=historyQ.slice(-15)
+  el('historyCount').textContent=(count>15?'Last 15 of ':'')+count+(count===1?' question':' questions')
+  el('cards').innerHTML=recent.map((e,i)=>'<span class="'+(i===0&&count<=15?'first':'step')+'">'+arrow(e.i,e.j)+' · bit '+e.bit+' · at '+tag(e.result)+'</span>').join('')
+  el('cards').scrollLeft=el('cards').scrollWidth
+  el('alphabet').textContent=[...alphabet].join('   ')
+  el('rename').value=alphabet
+  el('rename').maxLength=4*alphabet.length
+  svg.setAttribute('aria-label','Starting at '+f+' and '+t+', both reach '+c+'. '+el('why').textContent)
+  queue()
+}
+function rename(letters){
+  letters=letters.toUpperCase().replace(/\s/g,'')
+  if([...letters].sort().join('')!==alphabet){
+    el('message').textContent='Use each letter exactly once, from A through '+alphabet.at(-1)+'.'
+    el('message').style.color=pink
+    return
+  }
+  names=names.map(s=>letters[alphabet.indexOf(s)])
+  el('message').textContent=[...alphabet].map((ch,i)=>ch+'→'+letters[i]).join('   ')
+  el('message').style.color=mint
+  update()
+}
+function shuffle(){
+  const a=[...alphabet]
+  for(let k=a.length-1;k>0;k--){
+    const j=Math.floor(Math.random()*(k+1))
+    ;[a[j],a[k]]=[a[k],a[j]]
+  }
+  if(a.join('')===alphabet)a.push(a.shift())
+  rename(a.join(''))
+}
+el('size').innerHTML=Array.from({length:7},(_,i)=>'<option>'+(6+i)+'</option>').join('')
+el('size').onchange=()=>initialize(+el('size').value)
+el('from').onchange=()=>{const old=from;from=+el('from').value;if(from===to)to=old;begin()}
+el('to').onchange=()=>{to=+el('to').value;begin()}
+el('left').onchange=()=>preview(+el('left').value,right)
+el('right').onchange=()=>preview(left,+el('right').value)
+el('tryA').onclick=()=>preview(current,from)
+el('tryB').onclick=()=>preview(current,to)
+el('third').onclick=()=>preview(current,names.findIndex((_,k)=>![from,to,current].includes(k)))
+el('apply').onclick=apply
+el('resetRun').onclick=()=>initialize(+el('size').value)
+el('shuffle').onclick=shuffle
+el('relabel').onclick=()=>rename(el('rename').value)
+el('rename').onkeydown=e=>{if(e.key==='Enter')rename(e.currentTarget.value)}
+function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){
+  frame=0
+  const {yaw,pitch,zoom}=view
+  const cb=Math.cos(pitch),sb=Math.sin(pitch),n=names.length,next=move(left,right,current)
+  function at(i,h){
+    const a=yaw+i*2*Math.PI/n
+    return [340-zoom*195*Math.cos(a),244+zoom*(195*sb*Math.sin(a)-145*cb*h),195*cb*Math.sin(a)+145*sb*h]
+  }
+  let html='<title>The One-Question Return Theorem</title><desc>'+svg.getAttribute('aria-label')+'</desc>'
+  html+='<defs><radialGradient id="space"><stop stop-color="#112c3e"/><stop offset="1" stop-color="#091726"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r=".8" fill="#547596" opacity=".35"/></pattern></defs><rect width="680" height="490" fill="url(#space)"/><rect width="680" height="490" fill="url(#dots)"/>'
+  function line(a,b,c,w=1,o=1,d=''){
+    html+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" stroke-dasharray="'+(d||'none')+'"/>'
+  }
+  function circ(p,r,c,b='none',w=0,o=1){
+    html+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" opacity="'+o+'"/>'
+  }
+  function label([x,y],s,c,size=15,anchor='middle'){
+    html+='<text x="'+x+'" y="'+y+'" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" fill="'+c+'" paint-order="stroke" stroke="#091726" stroke-width="4.5" stroke-linejoin="round">'+s+'</text>'
+  }
+  const small=svg.getBoundingClientRect().width<510,fs=small?20:16
+  const selected=(i,h)=> h<0?(i===from?cyan:i===to?amber:null):h===0?(i===current?mint:null):(i===next?white:null)
+  const order=names.map((_,i)=>i).sort((a,b)=>at(a,0)[2]-at(b,0)[2])
+  for(const i of order)line(at(i,-1),at(i,1),'#547795',1.2,.42,'4 6')
+  for(const h of [-1,0,1]){
+    const centerY=244-zoom*145*cb*h
+    html+='<ellipse cx="340" cy="'+centerY+'" rx="'+195*zoom+'" ry="'+Math.abs(195*sb*zoom)+'" fill="#294463" fill-opacity=".105" stroke="#476682" stroke-opacity=".7" stroke-width="1.4"/>'
+    label([18,centerY-8],h<0?'START':h===0?'NOW':'NEXT',h===0?mint:'#b4cbe3',fs-1,'start')
+    label([18,centerY+17],h<0?tag(from)+' or '+tag(to):h===0?tag(current):tag(next),white,fs+3,'start')
+  }
+  function node(i,h,hot){
+    const p=at(i,h),c=selected(i,h),r=hot?19:small?14:12.5
+    if(hot)circ(p,r+9,c,'none',0,.11)
+    circ(p,r,hot?c:'#102339',hot?white:'#6687a4',hot?1.7:1.2)
+    const size=hot?fs+4:fs
+    const ink=hot?'#07111e':'#c0d6eb'
+    html+='<text x="'+p[0]+'" y="'+(p[1]+size*.34)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="'+size+'" fill="'+ink+'" font-weight="700">'+tag(i)+'</text>'
+  }
+  for(const h of [-1,0,1])for(const i of order)if(!selected(i,h))node(i,h,false)
+  function path(a,b,c,dashed){
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1])
+    if(length<48)return
+    const dx=(b[0]-a[0])/length,dy=(b[1]-a[1])/length
+    const end=[b[0]-24*dx,b[1]-24*dy],base=[end[0]-13*dx,end[1]-13*dy]
+    line(a,base,'#081424',8,.9)
+    line(a,base,c,4,.98,dashed?'8 6':'')
+    html+='<polygon points="'+end.join(',')+' '+[base[0]+6*dy,base[1]-6*dx].join(',')+' '+[base[0]-6*dy,base[1]+6*dx].join(',')+'" fill="'+c+'"/>'
+  }
+  path(at(from,-1),at(current,0),cyan,false)
+  path(at(to,-1),at(current,0),amber,false)
+  path(at(current,0),at(next,1),mint,true)
+  node(from,-1,true);node(to,-1,true);node(current,0,true);node(next,1,true)
+  label([18,25],n+' names',white,fs,'start')
+  label([662,25],'Try '+arrow(left,right),mint,fs,'end')
+  label([18,474],'Merged by '+arrow(from,to),'#c1d7ea',fs,'start')
+  label([662,474],next===from||next===to?'Restores '+tag(next)+' only':'Neither restored',next===from||next===to?mint:pink,fs,'end')
+  svg.innerHTML=html
+}
+function reset(){view={yaw:.28,pitch:.30,zoom:1};queue()}
+function zoom(d){view.zoom=clamp(view.zoom*d,.58,1.65);queue()}
+function rotate(dx,dy){view.yaw+=dx;view.pitch=clamp(view.pitch+dy,-1.555,1.555);queue()}
+el('reset').onclick=reset
+el('plus').onclick=()=>zoom(1.12)
+el('minus').onclick=()=>zoom(1/1.12)
+const pointers=new Map()
+function span(){const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return
+  svg.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
+})
+svg.addEventListener('pointermove',e=>{
+  const p=pointers.get(e.pointerId)
+  if(!p)return
+  const old=pointers.size===2?span():0
+  pointers.set(e.pointerId,[e.clientX,e.clientY])
+  if(pointers.size===1)rotate((e.clientX-p[0])*.009,(e.clientY-p[1])*.009)
+  else if(old>2)zoom(span()/old)
+})
+for(const event of ['lostpointercapture','pointercancel','pointerup'])svg.addEventListener(event,e=>pointers.delete(e.pointerId))
+svg.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  zoom(Math.exp(-clamp(e.deltaY,-140,140)*.0016))
+},{passive:false})
+svg.addEventListener('keydown',e=>{
+  const keys={ArrowLeft:()=>rotate(-.13,0),ArrowRight:()=>rotate(.13,0),ArrowUp:()=>rotate(0,-.11),ArrowDown:()=>rotate(0,.11),'+':()=>zoom(1.12),'=':()=>zoom(1.12),'-':()=>zoom(1/1.12),Home:reset}
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
+})
+el('export').onclick=()=>{
+  draw()
+  const copy=svg.cloneNode(true)
+  copy.removeAttribute('tabindex');copy.removeAttribute('aria-describedby')
+  copy.setAttribute('width','1360');copy.setAttribute('height','980')
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.download='return-'+tag(from)+'-'+tag(to)+'-to-'+tag(move(left,right,current))+'.svg';a.href=url
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+window.addEventListener('resize',queue)
+reset();initialize(8)
+</script>
+</body>
+</html>
