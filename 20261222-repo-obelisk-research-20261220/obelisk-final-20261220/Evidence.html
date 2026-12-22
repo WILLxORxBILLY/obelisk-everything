@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verification by claim</title><style>:root{--ink:#152c37;--jade:#006858;--line:#cfdbd8;--base:#fafaf6;color:var(--ink);background:var(--base);font-family:system-ui,sans-serif;line-height:1.6}*{box-sizing:border-box}
+body{margin:0}nav{background:#112f38;color:white;position:sticky;top:0;z-index:5;padding:14px 4vw;display:flex;gap:1.3rem;align-items:center;overflow:auto;white-space:nowrap;font-size:14px}nav a{color:#fff;text-decoration:none}.brand{margin-right:auto;color:#99dec9;font-size:12px;font-weight:800;letter-spacing:2px}
+main{width:min(91vw,1360px);margin:auto;padding:3.5rem 0 7rem}main>*:not(.grid){max-width:910px;margin-inline:auto}main p,main li{font-size:1.03rem}li{padding:.2rem 0}a{color:var(--jade);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:#a45124}h1,h2,h3{line-height:1.14;letter-spacing:-.026em;text-wrap:balance}h1{font:500 clamp(38px,5.6vw,78px)/1.05 Georgia,serif;margin:0 0 1rem}h2{font:500 clamp(30px,4vw,46px)/1.13 Georgia,serif;border-top:2px solid var(--ink);padding-top:1.3rem;margin-top:4rem}h3{font-size:1.55rem;margin-top:2.6rem}h3[id^=p]{border-top:1px solid #71958e;padding-top:1.6rem}h3[id^=p]+p{font-size:.94rem;color:var(--jade);border-left:4px solid #61bba3;padding-left:1rem}h3[id^=p]~ul li strong{color:#145c52}
+.grid{overflow:auto;margin:1.5rem auto;max-width:1100px}.ranking{max-width:100%;max-height:74vh;border:1px solid var(--line);border-radius:7px}
+table{border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;line-height:1.43;width:100%;font-variant-numeric:tabular-nums}th{background:#204653;color:#fff;position:sticky;top:0;z-index:1}td,th{padding:.75rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}td{background:white}tr:nth-child(even) td{background:#f2f6f4}tr:hover td{background:#e1f2ed}.ranking th{cursor:pointer}.ranking td:nth-child(2){min-width:270px;width:28%;font-weight:650}.ranking td:nth-child(3){font-size:11px;font-weight:800;letter-spacing:.035em}.ranking td:last-child{min-width:235px;width:24%}.ranking td:nth-child(11){min-width:105px}.ranking td:nth-child(10){font-weight:bold}.tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.6rem auto .6rem}input,button,select{font:inherit;padding:.46rem .75rem;color:var(--ink);border:1px solid #98b3ad;border-radius:6px;background:white;max-width:100%}input{flex:1;min-width:180px}button{cursor:pointer}button:hover{background:#d6efe8}small,output{color:#385e65;font-size:.9rem}details{padding:1rem;border-bottom:1px solid var(--line);background:white}summary{cursor:pointer;color:var(--jade);font-weight:600}details p{overflow-wrap:anywhere}#hits{max-height:63vh;overflow:auto}math[display="block"],pre{display:block;overflow:auto;padding:1rem;background:#edf3f0}pre{font-size:14px}code{overflow-wrap:anywhere}[id]{scroll-margin-top:85px}p,li{overflow-wrap:anywhere}
+@media(max-width:720px){nav{gap:15px;padding:12px 16px}main{padding-top:2rem}.ranking{max-height:65vh}h3{font-size:1.3rem}td,th{padding:8px}main p,main li{font-size:.98rem}}
+@media print{nav,.tools,#hits,button{display:none}.grid,.ranking{overflow:visible;max-height:none}table{font-size:8px}.ranking td{min-width:unset!important}tr{break-inside:avoid}h2,h3{break-after:avoid}th{position:static;color:black}main{width:100%;padding:0}}
+main>.plots{max-width:1130px;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:2rem auto}.plots figure{background:white;border:1px solid var(--line);padding:1.1rem;border-radius:10px;margin:0;min-width:0}.plots svg{width:100%;font:14px system-ui;fill:#324e58}.plots h4{margin:0 0 1rem;font-size:1.2rem}.plots figcaption,.plots figcaption p{font-size:.92rem;margin:.3rem 0}
+@media(max-width:800px){main>.plots{grid-template-columns:1fr}}
+</style><body><nav><a class="brand" href="index.html">OBELISK &nbsp; / &nbsp; 20 DEC 26</a><a href="index.html#matrix">Matrix</a><a href="index.html#dossiers">Dossiers</a><a href="index.html#sleepers">Survivors</a><a href="index.html#roadmap">Roadmap</a><a href="index.html#library">Library</a><a href="index.html#receipt">Receipt</a></nav><main><h1>Verification by claim</h1>
+<p>All paths below are local unless they point to a public paper. This is a private review. No external referee endorsement, upload, repository push or claim of exhaustive global priority is attached.</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence class</th>
+<th>Reproduce or inspect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full permutation CNOTs and square-root-distance family</td>
+<td>Closed Lean proof with actual physical representation</td>
+<td><a href="recheck/Product/Physical.lean">Formal realization</a> · <a href="recheck/Gauge/Result.lean">Statement</a> · <a href="Lean.log">Replay</a></td>
+</tr>
+<tr>
+<td>Exponent arbitrarily close to one, budgets eight</td>
+<td>Lean implication with PK and HLL as explicit parameters. The written chain appeals to published inputs.</td>
+<td><a href="recheck/Gauge/Inputs.lean">Exact assumptions</a> · <a href="recheck/Gauge/Result.lean#L69">Equation and proof</a> · <a href="../b03a-frontier-20261220/Report.md">Reading of the two papers</a></td>
+</tr>
+<tr>
+<td>Weight five, degree six and removal of HLL from the written route</td>
+<td>Written reduction and finite incidence checks, still needs the appropriate inner family</td>
+<td><a href="tripod/Review.html">Proof</a> · <a href="tripod/retest.log">Cylinder checks</a> · <a href="Lean.log">Tripod checks</a></td>
+</tr>
+<tr>
+<td>Optimal ordinary HGP frontier</td>
+<td>Written, with formal scaling results. Intrinsic five extends to D≥4. The three-layer counterexample kills one compression technique.</td>
+<td><a href="../b03a-frontier-20261220/Converse.md">All fixed weights</a> · <a href="frontier/Frontier.html">Extension</a> · <a href="frontier/check.log">Controls</a></td>
+</tr>
+<tr>
+<td>Universal optimal tradeoff in Problem 6.2</td>
+<td>Open in this audit</td>
+<td><a href="../b03a-frontier-20261220/Report.md">Unrestricted versus subclass bounds</a></td>
+</tr>
+<tr>
+<td>Deterministic future rows</td>
+<td>39 theorem axiom checks and successful compiled-module replay</td>
+<td><a href="logic/Foundations.lean">Lean</a> · <a href="logic/proof.log">Axioms</a> · <a href="logic/kernel.log">Kernel</a></td>
+</tr>
+<tr>
+<td>Palette optimization</td>
+<td>Formalized combinatorial core. The conversion to physical dimension is a separate proof.</td>
+<td><a href="frontier/Graph.lean">Lean</a> · <a href="frontier/proof.log">Axioms</a> · <a href="frontier/kernel.log">Kernel</a> · <a href="frontier/Graph.html">Scope</a></td>
+</tr>
+<tr>
+<td>Exact dimension under selectors</td>
+<td>Written proof, second derivation and exhaustive small comparisons</td>
+<td><a href="Memory.html">Full menu</a> · <a href="tripod/GraphReview.html">Restricted menu</a> · <a href="graph.log">59,310</a> · <a href="menus.log">36,720</a></td>
+</tr>
+<tr>
+<td>Sharp quantum futures, composition, growth</td>
+<td>Written proof and separate derivation. Scope includes all initial states and sharp pulled effects.</td>
+<td><a href="Quantum.html">Argument</a> · <a href="logic/QuantumReview.html">Second review</a></td>
+</tr>
+<tr>
+<td>Classical and monitored quantum first returns</td>
+<td>Written proof. A finite rational check covers the fixed-pair classical criterion.</td>
+<td><a href="Return.html">Proofs</a> · <a href="return.log">Check</a></td>
+</tr>
+<tr>
+<td>Pointed phases, condensation and lift</td>
+<td>Restricted written argument with explicit counterexample</td>
+<td><a href="Lifts.html">Proof</a> · <a href="lifts.log">Pentagon test</a></td>
+</tr>
+<tr>
+<td>S1, 01, S10, S2</td>
+<td>Written reviews, local symbolic and numerical controls</td>
+<td><a href="../frontier-closure-20261220/S1.md">Rank</a> · <a href="../frontier-closure-20261220/Parity.md">Parity</a> · <a href="../frontier-closure-20261220/Quantum.md">Quantum</a></td>
+</tr>
+<tr>
+<td>B03b, B03c</td>
+<td>Arithmetic-dependent written theorem and finite classification</td>
+<td><a href="../frontier-closure-20261220/B03bc.md">Coding review</a> · <a href="../frontier-closure-20261220/B03c_run/stdout.txt">Census</a></td>
+</tr>
+<tr>
+<td>Eight and nine modes, Fisher</td>
+<td>Earlier proof review, corrected row evidence and archived dependencies</td>
+<td><a href="../frontier-second-pass-20261220/index.html#eIntegrity">Certificate audit</a> · <a href="sources.log">Fresh checks</a></td>
+</tr>
+<tr>
+<td>Historical archive and formal diagnostics</td>
+<td>14 Git object receipts. Missing October file bytes, older source hashes and false lemmas are itemized.</td>
+<td><a href="../frontier-closure-20261220/Integrity.md">Receipt</a> · <a href="../frontier-closure-20261220/PacketReceipt.csv">Ledger</a></td>
+</tr>
+<tr>
+<td>Source, toolchain and reader integrity</td>
+<td>Computational checks</td>
+<td><a href="Reproduce.md">Reproduction</a> · <a href="checks.log">Checks</a> · <a href="html.log">Reader test</a> · <a href="SHA256SUMS">SHA-256</a></td>
+</tr>
+</tbody></table></div>
+<p>The common historical source integrity figure is 166 comparable matches plus one entry H12 without an original digest. The fresh comparison of 167 selected sources to the previous audit passed. The 33 TeX comparison uses a Git blob header, so a bare SHA-1 digest is not the same check.</p>
+<p>The renewed loose-file search used exact filenames OPEN-ITEMS.md, REMAINING-SCOPE.*, AdjointSewing.lean and MomentumZeroFullTest.lean, and the reconciliation packet name with the October 13 date, under the working tree, Downloads and Documents. It returned no filenames or traversal errors. The earlier larger archive searches are documented separately. No claim that an unseen archive does not exist follows.</p>
+</main></body></html>

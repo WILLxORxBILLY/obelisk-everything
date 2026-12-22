@@ -1,0 +1,86 @@
+@page{size:456px 800px;margin:41px 26px 44px}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact}
+html,body{margin:0;padding:0;color:#142e3a;background:white;font:17px/1.43 "Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+body{width:404px}
+a{color:#006e66;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3,h4,h5{break-after:avoid;line-height:1.14;text-wrap:balance}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.8px}
+h1{font-size:39px;margin:12px 0 18px}h2{font-size:29px;margin:22px 0 12px}h3{font-size:20px;margin:20px 0 8px}h4,h5{margin:15px 0 7px;font-size:18px}
+p{margin:0 0 12px;orphans:3;widows:3}li{margin-bottom:9px;orphans:2;widows:2}ul,ol{padding-left:21px}strong{font-weight:650}
+section{break-before:page}section:first-child{break-before:auto}
+.tag,.top{font-size:12px;font-weight:720;letter-spacing:1.1px;text-transform:uppercase;color:#006e66;break-after:avoid}
+.top{display:flex;justify-content:space-between;align-items:center;border-top:3px solid #006e66;padding:10px 0 5px;margin-bottom:8px}
+.hero{background:#123741;color:white;padding:24px 21px;margin-bottom:16px;border-radius:13px}
+.hero h1{margin:15px 0 14px;font-size:40px;color:white}
+.hero p{color:#e4f4f2;font-size:17px;margin:0}.hero .tag{color:#96ddca}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 5px;border-bottom:1px solid #c6d9d7;color:#123741;font-size:16px;font-weight:550;text-decoration:none;line-height:1.27;break-inside:avoid}
+.menu em{font:700 13px "Helvetica Neue";color:#087667;min-width:26px}.menu b{flex:1}.menu a:after{content:"›";font-size:21px;color:#087667}
+.muted{font-size:14px;color:#425c67;margin:11px 0}
+.accent{background:#ecf6f3;border-left:3px solid #07766b;padding:12px 15px;margin:8px 0 15px;break-inside:avoid}
+.accent p:last-child{margin-bottom:0}
+.go{color:#97431e;font-weight:700;font-size:13px}
+.row{display:block;break-inside:avoid;padding:9px 0 10px;border-top:1px solid #a9c6bf;text-decoration:none;color:inherit}
+.row b{display:block;color:#06685d;line-height:1.18;font-size:16px}.row small{display:block;color:#415867;font-size:13px;margin-top:5px}
+.scores{display:flex;gap:4px;justify-content:space-between;margin-top:7px}
+.scores span{flex:1;padding:4px 0;text-align:center;background:#ebf3f1;color:#315557;font-size:12px;border-radius:4px}.scores strong{display:block;font-size:18px;color:#082e35}
+.scores span:last-child{background:#fbecdf}
+.card h2,.rec h3{font:600 22px/1.17 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.35px;margin:10px 0}
+.card .scores{margin:13px 0}
+.card p{font-size:16px}
+.reason{display:flex;gap:8px;break-inside:avoid;border-top:1px solid #d8e1df;padding:8px 0;line-height:1.32;font-size:15.5px}
+.reason b{width:88px;color:#08675f;font-size:14px;flex:none}.reason span{flex:1}
+.rec{break-inside:avoid;border-top:2px solid #0a7569;padding:12px 0 11px;font-size:16px}.rec h3{font-size:18.5px}.rec p{margin:6px 0}.rec strong{font-size:14px;color:#135e58}
+.refs{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.proof{font-size:16.5px}.proof h1{font-size:32px}.proof h2{font:650 21px/1.2 "Helvetica Neue";letter-spacing:-.25px}.proof h3{font-size:18px}
+.katex{font-size:1.04em}.katex-display{margin:11px 0;break-inside:avoid}
+code{font:inherit;color:#355669}pre{white-space:pre-wrap;font:13px/1.4 Menlo,monospace;break-inside:avoid;background:#eef4f3;padding:8px}
+table{font-size:14px;border-collapse:collapse;width:100%;margin:10px 0 15px;table-layout:fixed}th,td{text-align:left;padding:6px;border:1px solid #c7d8d7;vertical-align:top}th{background:#e4f2ee}tr{break-inside:avoid}
+.tile{break-inside:avoid;padding:10px 12px;background:#eef5f4;margin:10px 0;border-radius:6px}
+.tile h4{font-size:18px;margin:0 0 6px}.tile p{font-size:15.5px;margin:6px 0}.tile p:last-child{margin-bottom:0}
+figure{margin:16px 0 21px;break-inside:avoid}figure h4{margin:4px 0}svg{width:100%;font:15px Helvetica;fill:#2a505d}figcaption,figcaption p{font-size:14px;margin-top:6px}
+blockquote{margin:12px 0;padding-left:12px;border-left:3px solid #369f8d}
+.ranges{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ranges a{background:#eaf4f2;text-decoration:none;padding:11px 8px;font-size:15px;font-weight:bold;border-radius:5px;text-align:center}
+.menu a{padding:7px 4px}
+#proofmenu .menu a{font-size:15px;padding:4px 0}
+#proofmenu .menu a:after{font-size:17px}
+.card .reason{padding:6px 0;line-height:1.29}
+.card.small .reason{font-size:15px;padding:4px 0;line-height:1.23}
+.card.small h2{font-size:20px;margin:8px 0}
+.card.small .accent{font-size:15px;padding:8px;margin:10px 0}
+.card.small .scores{margin:8px 0}
+.card.tight .reason{font-size:14px;line-height:1.2;padding:3px 0}
+.card.tight .top{padding:6px 0 3px;margin:4px 0}
+.card .tag{font-size:12px}
+.card.long h3{break-before:page;border-top:3px solid #007269;padding-top:14px;margin-top:0}
+.card .reason:last-of-type{break-after:avoid}
+.card .reason:has(+ .top){break-after:avoid}
+#plots svg{display:block;height:188px}
+#plots figure{margin:10px 0}
+#plots figcaption p{line-height:1.27}
+#plots figcaption{font-size:14px}
+#plots h4{font-size:17px}
+.rec p{orphans:2;widows:2}
+.proof>p:last-child,.rec:last-child{break-before:auto}
+.menu a:after{content:attr(data-pg);font-size:13px;font-weight:bold;min-width:25px;text-align:right}
+#proofmenu .menu a:after{font-size:13px}
+#proofmenu .menu a {padding:7px 0}
+.ranges a{padding:8px 3px}
+.ranges a:after{display:block;content:"Page " attr(data-pg);font-weight:400;font-size:13px;color:#3c5762}
+.row small:after{float:right;content:"p. " attr(data-pg);font-size:13px;color:#06685d;font-weight:bold}
+#pB03a .reason{font-size:15px;line-height:1.23;padding:4px 0}
+#pB03a p{line-height:1.34}
+.grid{display:grid;grid-template-columns:2.25fr 0.7fr 0.8fr;font-size:16px;background:#f1f7f5;border-radius:9px;padding:6px 11px;margin:12px 0 17px}
+.grid>*{padding:6px 0;border-bottom:1px solid #c6dad4}
+.grid>b{color:#006e66}
+.grid.two{grid-template-columns:2fr 1fr}
+.grid.three{grid-template-columns:1.6fr 1fr 1fr}
+section:not(:first-child) h1{font-size:33px}
+section{display:flow-root}
+section.small{font-size:16px;line-height:1.38}
+section.tiny{font-size:15.75px;line-height:1.32}
+section.small p{margin-bottom:10px}
+section.small h1{font-size:30px}
+.menu a{padding:5px 3px}
+.hero{padding:18px}
+.hero h1{font-size:36px}
+.katex-display{font-size:1.06em}

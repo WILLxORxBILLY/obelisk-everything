@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What a future requires us to remember</title><style>:root{--ink:#152c37;--jade:#006858;--line:#cfdbd8;--base:#fafaf6;color:var(--ink);background:var(--base);font-family:system-ui,sans-serif;line-height:1.6}*{box-sizing:border-box}
+body{margin:0}nav{background:#112f38;color:white;position:sticky;top:0;z-index:5;padding:14px 4vw;display:flex;gap:1.3rem;align-items:center;overflow:auto;white-space:nowrap;font-size:14px}nav a{color:#fff;text-decoration:none}.brand{margin-right:auto;color:#99dec9;font-size:12px;font-weight:800;letter-spacing:2px}
+main{width:min(91vw,1360px);margin:auto;padding:3.5rem 0 7rem}main>*:not(.grid){max-width:910px;margin-inline:auto}main p,main li{font-size:1.03rem}li{padding:.2rem 0}a{color:var(--jade);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:#a45124}h1,h2,h3{line-height:1.14;letter-spacing:-.026em;text-wrap:balance}h1{font:500 clamp(38px,5.6vw,78px)/1.05 Georgia,serif;margin:0 0 1rem}h2{font:500 clamp(30px,4vw,46px)/1.13 Georgia,serif;border-top:2px solid var(--ink);padding-top:1.3rem;margin-top:4rem}h3{font-size:1.55rem;margin-top:2.6rem}h3[id^=p]{border-top:1px solid #71958e;padding-top:1.6rem}h3[id^=p]+p{font-size:.94rem;color:var(--jade);border-left:4px solid #61bba3;padding-left:1rem}h3[id^=p]~ul li strong{color:#145c52}
+.grid{overflow:auto;margin:1.5rem auto;max-width:1100px}.ranking{max-width:100%;max-height:74vh;border:1px solid var(--line);border-radius:7px}
+table{border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;line-height:1.43;width:100%;font-variant-numeric:tabular-nums}th{background:#204653;color:#fff;position:sticky;top:0;z-index:1}td,th{padding:.75rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}td{background:white}tr:nth-child(even) td{background:#f2f6f4}tr:hover td{background:#e1f2ed}.ranking th{cursor:pointer}.ranking td:nth-child(2){min-width:270px;width:28%;font-weight:650}.ranking td:nth-child(3){font-size:11px;font-weight:800;letter-spacing:.035em}.ranking td:last-child{min-width:235px;width:24%}.ranking td:nth-child(11){min-width:105px}.ranking td:nth-child(10){font-weight:bold}.tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.6rem auto .6rem}input,button,select{font:inherit;padding:.46rem .75rem;color:var(--ink);border:1px solid #98b3ad;border-radius:6px;background:white;max-width:100%}input{flex:1;min-width:180px}button{cursor:pointer}button:hover{background:#d6efe8}small,output{color:#385e65;font-size:.9rem}details{padding:1rem;border-bottom:1px solid var(--line);background:white}summary{cursor:pointer;color:var(--jade);font-weight:600}details p{overflow-wrap:anywhere}#hits{max-height:63vh;overflow:auto}math[display="block"],pre{display:block;overflow:auto;padding:1rem;background:#edf3f0}pre{font-size:14px}code{overflow-wrap:anywhere}[id]{scroll-margin-top:85px}p,li{overflow-wrap:anywhere}
+@media(max-width:720px){nav{gap:15px;padding:12px 16px}main{padding-top:2rem}.ranking{max-height:65vh}h3{font-size:1.3rem}td,th{padding:8px}main p,main li{font-size:.98rem}}
+@media print{nav,.tools,#hits,button{display:none}.grid,.ranking{overflow:visible;max-height:none}table{font-size:8px}.ranking td{min-width:unset!important}tr{break-inside:avoid}h2,h3{break-after:avoid}th{position:static;color:black}main{width:100%;padding:0}}
+main>.plots{max-width:1130px;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:2rem auto}.plots figure{background:white;border:1px solid var(--line);padding:1.1rem;border-radius:10px;margin:0;min-width:0}.plots svg{width:100%;font:14px system-ui;fill:#324e58}.plots h4{margin:0 0 1rem;font-size:1.2rem}.plots figcaption,.plots figcaption p{font-size:.92rem;margin:.3rem 0}
+@media(max-width:800px){main>.plots{grid-template-columns:1fr}}
+</style><body><nav><a class="brand" href="../index.html">OBELISK &nbsp; / &nbsp; 20 DEC 26</a><a href="../index.html#matrix">Matrix</a><a href="../index.html#dossiers">Dossiers</a><a href="../index.html#sleepers">Survivors</a><a href="../index.html#roadmap">Roadmap</a><a href="../index.html#library">Library</a><a href="../index.html#receipt">Receipt</a></nav><main><h1>What a future requires us to remember</h1>
+<p>Suppose the current record is a bit a, and the next reply must preserve both a and a ∧ b. There are four preparations, but <strong>three necessary and sufficient records</strong>. When a = 0, both choices of b have the same future. When a = 1, the future needs b. A subsequent promise to report b unconditionally invalidates precisely the first merge. Computing longer descriptions of the three records cannot repair it.</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>History</th>
+<th>Required answers</th>
+<th>Minimal guarded record</th>
+<th>New answer if b is requested</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00</td>
+<td>00</td>
+<td>(0, absent)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>01</td>
+<td>00</td>
+<td>(0, absent)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>(1, 0)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11</td>
+<td>(1, 1)</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p><a href="Foundations.lean">Foundations.lean</a> proves this example in <code>Conjunction.three_labels</code> and <code>delayed_column</code>. The prior bit is explicitly owed here. If the sole obligation were AND, its two answers would suffice. Three labels still require two bits in a fixed-width binary register. Whether a conditional omission saves a physical measurement depends on when that measurement is commissioned.</p>
+<h2>One theorem behind the construction</h2>
+<p>Let H be the possible histories, T the admitted future tests and Y the declared observable outcomes. A deterministic response table Q assigns row Q(h) to each h. Encode refusals and observable side effects in Y whenever the contract distinguishes them. A finite table suffices for every counting result here. The factorization itself requires no finite bound on T.</p>
+<p>An encoder e is exact if equality of its labels implies equality of whole response rows. The canonical state is the row itself, restricted to rows that occur. Then</p>
+<pre><code class="language-text">Exact Q e   ⇔   there is a unique d on the attained labels of e
+                with d(e(h)) = Q(h) for every h.
+</code></pre>
+<p>For each attained label take any history carrying it. Exactness makes its row independent of the representative. Every row occurs, so d is onto. Conversely such a d prevents an equal-label collision with unequal rows. This is <code>universal</code> and <code>factor_onto</code>. The direction matters. A redundant record decodes to the minimal state. Reconstructing the redundant record from that state needs a converse implication. On finite H this converse holds for exact e precisely when the two attained cardinalities agree (<code>optimum_iff</code>). Thus m available labels suffice exactly when m bounds the number of distinct rows (<code>capacity</code>). A history-free domain uses zero attained labels.</p>
+<p>For compatible processes the same argument descends updates between different obligations. A map u descends from Q to R precisely when R after u is constant on Q classes. Uniqueness forces the descended maps to compose (<code>descends_iff</code>, <code>descend_comp</code>). <a href="../../../../ArkenOS/qntm-oblsk/obelisk/spec/F22/text.md">Authored F22</a> is the case Q(ha)(t) = Q(h)(at). In <code>prefix_step</code> the prefix may carry a shorter test horizon into a longer one. This distinction prevents a common error. Agreement on tests of length at most n guarantees agreement after one action on suffixes of length at most n−1. A same-horizon update requires a closure argument. <a href="../../obl-reconciliation-20261220/Blueprint.md#06--what-to-remember-what-to-forget-what-to-release">Reconciliation §06</a> fixes the interface. <a href="../../obl-reconciliation-20261220/Decisions.md">Decision 02</a> separates predictive state, private storage and occurrence records.</p>
+<p>Adding a family of columns intersects the two equality relations (<code>columns_iff</code>). Repeating this operation handles successive extensions. For finite H the label count strictly increases exactly when some old equal-row pair is separated by one new column (<code>new_column_splits</code>). On a shared history set the joint count is at most the product. On independent histories with all pairs allowed, the count is exactly the product (<code>join_bound</code>, <code>product_count</code>). Summing per-component memory budgets without checking admissible combinations can overstate the minimum.</p>
+<p>A group preserving row equality acts on the canonical states through <code>quotientAction</code>. Simultaneous relabeling of histories, tests and replies suffices (<code>response_symmetry</code>). The canonical decoder intertwines the induced actions on any other exact encoding that also respects the relabeling (<code>equivariant_factor</code>). A named choice has a stronger constraint. Every symmetry fixing a view must also fix its equivariantly chosen action (<code>fixed_required</code>). A symmetry that exchanges two candidates at a fixed view defeats a unique equivariant selection from those two.</p>
+<h2>How much must be acquired</h2>
+<p>Let v be the chooser&#39;s prior record. With v available to the decoder, the <strong>smallest additional alphabet</strong> is the maximum number of different required rows within any attained v class, with empty maximum zero. Necessity follows by restricting an exact encoder to that class. Sufficiency uses a separate encoder on each class and reuses its labels elsewhere (<code>conditional_capacity</code>). This assumes freedom to design the encoding. A real menu of instruments need not realize that partition.</p>
+<p>For one paid observation, <code>paid_iff</code> derives the missing test. Within each prior class there must be <strong>one common</strong> legal, affordable action whose replies separate every pair requiring different answers. The action may depend on the prior. Choosing it independently for each hidden history would violate the observation boundary. <code>paid_bound</code> gives the alphabet obstruction. <code>no_free_repair</code> proves that any purported extra reading already computable from the prior leaves exact recoverability unchanged.</p>
+<p>Take three hidden bits ((s,x,y)) with s already visible. The request asks for x when s is zero and y otherwise. The two sensors read x and y separately and each costs one. <code>Selector.price</code> proves exact recovery iff the budget is at least one. <code>no_fixed</code> rules out either globally fixed sensor. <code>forced</code> proves that every successful selector chooses exactly the sensor named by s. Even so, <code>optional_trace</code> exhibits idle and invoked traces under the same explicitly optional occurrence law. It diagnoses the missing enactment premise. It supplies no mechanism compelling a request or a response.</p>
+<p>The converse operation is conditional erasure. Given a sufficient pair (v,r), dropping r wherever a guard computed from v is false is safe iff the required answer is already constant throughout every dropped class (<code>dead_slot</code>). Computing the guard from v prevents the missing-slot marker from secretly communicating another fact.</p>
+<h2>Boundaries of the synthesis</h2>
+<p><a href="../../obl-a1-a2-derivation/Findings.md">The A1–A2 derivation</a> proves a separate rigidity claim under whole-carrier comparison preservation and a restricted update family. The quotient argument supplies neither those assumptions nor the transformation. Its A2 result for an unresolved binary question and one binary reading is the two-label case of the separation test. Both labels are occupied, leaving only a polarity choice. The <a href="../../obl-a1-a2-derivation/Boundary.lean">earlier Lean proof</a> checks that specialization directly.</p>
+<p><a href="../../Grand150/Foundations.md">Grand150</a> distinguishes the existence of a profile, access to it and the occurrence that produces it. The same separation explains why exact memory, a sufficient experiment and a conducted experiment need independent evidence. A static answer table cannot determine who must act, what they are authorized to learn, how to break ties, which future family to adopt, or whether an obligation exists. The optional-trace example is a countermodel to deriving execution from these static premises. Authored F22 explicitly leaves the stronger enactment claim open. No withdrawn F23 or F24 premise is used. State-changing experiments, stochastic output laws, physical storage costs and release privacy require their own contracts.</p>
+<h2>Verification</h2>
+<p>Run from this directory with the study&#39;s direct compiler.</p>
+<pre><code class="language-sh">../../b03a-frontier-20261220/lean.sh -o Foundations.olean Foundations.lean
+../../b03a-frontier-20261220/lean.sh Check.lean
+</code></pre>
+<p><a href="Check.lean">Check.lean</a> audits all 39 named theorems. The <a href="check.log">compiler output</a> lists only standard Lean dependencies drawn from <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The factorization and capacity proofs use classical choice. These are existence results. An executable table builder would also need enumerations and decidable equality of the outputs.</p>
+</main></body></html>

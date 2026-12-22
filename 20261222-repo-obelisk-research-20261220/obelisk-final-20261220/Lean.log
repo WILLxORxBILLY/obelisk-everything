@@ -1,0 +1,137 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+compile ./Product/Tensor.lean
+compile ./Product/Quotient.lean
+compile ./Product/Marked.lean
+compile ./Sparse.lean
+compile ./Product/Rows.lean
+compile ./Product/RowSpan.lean
+compile ./Product/Normalize.lean
+compile ./Product/Helpers.lean
+compile ./Product/Interval.lean
+compile ./Flags/Flags.lean
+compile ./Rates.lean
+compile ./Main.lean
+compile ./Product/IntervalGrowth.lean
+compile ./Product/Physical.lean
+compile ./Polynomial.lean
+compile ./Numeric.lean
+compile ./Flags/Exponent.lean
+compile Gauge/Gauge.lean
+'B03a.Gauge.binary_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.Certificate.fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.rank_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.rank_logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.cube_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.extend_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.doubleCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+compile Gauge/Routing.lean
+compile Gauge/Incidence.lean
+'B03a.Gauge.cube_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.cube_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.Routed.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.sparse_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+compile Gauge/Coordinates.lean
+compile Gauge/SparseFix.lean
+'B03a.Gauge.sparse_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+compile Gauge/Inputs.lean
+compile Gauge/Result.lean
+'Phantom.Product.b03a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.joint_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Physical.physical_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Physical.strings_coordinates' depends on axioms: [propext, Quot.sound]
+'Phantom.Product.Physical.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Phantom.Product.b03a (pk : B03a.Gauge.PK) (hll : B03a.Gauge.HLL) {ε : ℝ} (he : 0 < ε) (he' : ε < 1) :
+  ∃ L U,
+    0 < L ∧
+      0 < U ∧
+        ∀ᶠ (k : ℕ) in Filter.atTop,
+          ∃ n d,
+            Phantom.Product.PhantomCSS k n d ∧
+              2 ^ k ^ 2 ≤ n ∧ 8 < d ∧ L * ↑k ≤ √(Real.log ↑n) ∧ √(Real.log ↑n) ≤ U * ↑k ∧ ↑n ^ (1 - ε) ≤ ↑d
+'Phantom.Product.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.quotientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.quotientEquiv_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.logical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.zlogical_iff_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.x_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.x_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.z_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.z_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.d₂_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.d₃_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.project_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.detect_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.marked_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.zlogical_iff_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.xrow_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.zrow_syndrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.xlogical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.zlogical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.normalize_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.normalize_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.base_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.base_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.dz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.interval_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.exact_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.interval_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.example_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Product.Interval.example_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.Based.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.Based.sparse_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.Physical.based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.based_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.dualWt_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.based_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B03a.Gauge.Based.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.symmetry_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.shift_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.shift_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.shift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.mark_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.row_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.col_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.marks_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.rows_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.upper_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameCode.cnot_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.fixed_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.hgp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.target_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.zero_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.leading_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.copy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.copy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.leading_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phantom.Exponent.distance_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled 24 modules
+replaying Result
+ 3083581 164233122 /Users/will/Developer/obelisk-v6-wt/obelisk-final-20261220/recheck/.replay.wPyvT1/result.ndjson
+Lean default kernel
+Lean default kernel accepts the solution
+Lean paranoid kernel
+Lean default kernel accepts the solution
+Nanoda type checker
+t V E F b0 b1 b2 check degree
+0 7 6 0 1 0 0 3 3
+1 16 18 3 1 0 0 5 5
+2 26 39 15 1 0 1 5 5
+3 39 63 27 1 0 2 5 6
+4 52 87 39 1 0 3 5 6
+5 65 111 51 1 0 4 5 6
+PASS
