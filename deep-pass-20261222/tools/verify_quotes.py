@@ -13,7 +13,7 @@ def src(f):
     t=open(p,encoding='utf8',errors='replace').read() if p else None
     cache[f]=(None if t is None else (ws(t),al(t)))
   return cache[f]
-w=csv.writer(open(sys.argv[3],'w')); w.writerow(['id','result','speaker','date','file','line','quote'])
+w=csv.writer(open(sys.argv[3],'w')); w.writerow(['id','result','date','file','line','quote'])
 tot=collections.Counter()
 for p in sorted(glob.glob(sys.argv[2]+'/*.jsonl')):
   c=collections.Counter()
@@ -23,6 +23,6 @@ for p in sorted(glob.glob(sys.argv[2]+'/*.jsonl')):
     except Exception: c['bad-json']+=1; continue
     s=src(e.get('file','')); q=e.get('quote','')
     r='no-such-file' if s is None else 'exact' if ws(q) and ws(q) in s[0] else 'loose' if len(al(q))>20 and al(q) in s[1] else 'missing'
-    c[r]+=1; w.writerow([e.get('id'),r,e.get('speaker'),e.get('date'),e.get('file'),e.get('line'),q])
+    c[r]+=1; w.writerow([e.get('id'),r,e.get('date'),e.get('file'),e.get('line'),q])
   print(os.path.basename(p),dict(c)); tot+=c
 print('TOTAL',dict(tot))
